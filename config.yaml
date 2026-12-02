@@ -83,7 +83,7 @@ music_volume: 0.18            # 0 = silent, 1 = loud
 # For Telegram alerts too, add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID secrets.
 
 # Facebook Graph API version
-graph_version: v23.0
+graph_version: v24.0
 
 # ============================================================
 #  NICHES  -  add more later (news, showbiz...) and switch "niche" above
