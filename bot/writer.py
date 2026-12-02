@@ -22,6 +22,15 @@ Rules:
   title race, next match). No generic filler like "what a match" or "sports is amazing".
 - Caption: hook line with 1-2 emojis, then 2-3 short lines of the key facts, then a short bold opinion,
   then ONE real question for fans (e.g. "Who was your man of the match? 👇").
+- Make it spread (viral, but honest):
+  * First line = scroll-stopper under 10 words: biggest name + strongest fact or surprise
+    (e.g. "🚨 Haaland just broke ANOTHER record"). Use ALL CAPS on 1-2 key words only.
+  * Use real emotion: shock, pride, rivalry, drama, joy - matching the facts. Never clickbait or lies.
+  * Use superstar / club / country names fans search for, written in full once.
+  * The question must be easy to answer in 1-2 words and split fans (A or B? Yes or no? Rate 1-10?).
+  * Short lines with a blank line between blocks, 2-4 emojis in total.
+  * Hashtags: 1-2 big trending ones (#NBA #PremierLeague #ChampionsLeague #IPL #F1 #UFC) + 2-3 exact
+    team/player tags (#RealMadrid #Haaland). No made-up or long hashtags.
 - NEVER use engagement bait ("Like if", "Share if", "Tag 3 friends", "React with") - Facebook hides it.
 - Caption max 80 words. No hashtags or links inside the caption.
 - Respect people. No insults, no hate, no gambling/betting talk.
@@ -63,7 +72,8 @@ RESULT DATA (true facts, use only these):
 
 Rules:
 - First line: the result with emojis, e.g. "FULL TIME 🔥 Arsenal 2-1 Chelsea". Then who scored / starred (from the data only),
-  what it means if obvious from the data (e.g. a final win = trophy), then ONE question for fans.
+  what it means if obvious from the data (e.g. a final win = trophy), then ONE easy question that splits fans
+  (e.g. "Man of the match: Saka or Odegaard? 👇"). Short lines, 2-4 emojis, 1-2 CAPS words for emotion.
 - Never invent facts, minutes, assists, table positions or quotes. Only use details from the data, and
   always say which team a player plays for correctly. Max 60 words. No hashtags or links in the caption.
 - No engagement bait ("Like if", "Share if", "Tag").
@@ -254,7 +264,10 @@ def debate_prompt(cfg, titles):
 
 
 def final_caption(cfg, story, data, kind):
-    parts = [data["caption"].strip(), " ".join(data["hashtags"])]
+    parts = [data["caption"].strip()]
+    if cfg.get("follow_line"):
+        parts.append(cfg["follow_line"].format(page=cfg["page_name"]))
+    parts.append(" ".join(data["hashtags"]))
     if story.get("url"):
         parts.append(f"📰 Source: {story['source']}")
         if not cfg.get("source_link_in_comment"):

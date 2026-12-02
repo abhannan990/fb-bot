@@ -4,7 +4,7 @@
 # ============================================================
 
 # Your Facebook page name (shown on images and reels)
-page_name: "Sports Pulse"
+page_name: "Alfha"
 
 # Which niche this page uses (must match a name under "niches" below)
 niche: sports
@@ -65,6 +65,7 @@ breaking:
              "sacked", "signs", "confirmed", "ruled out", "knockout", "pole"]
 
 # ---------------- Caption options ----------------
+follow_line: "⚡ Follow {page} for live results and breaking sports news"   # "" = off
 source_link_in_comment: true   # put the source link in the first comment (Facebook shows link posts less)
 ai_label: "🤖 Image made with AI"   # added when an AI image or AI voice is used (honest labelling)
 
