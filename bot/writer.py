@@ -115,10 +115,19 @@ def _ask_gemini(cfg, prompt):
     if not key:
         raise RuntimeError("GEMINI_API_KEY secret is missing")
     client = genai.Client(api_key=key)
-    resp = client.models.generate_content(
-        model=cfg["gemini_model"], contents=prompt,
-        config={"response_mime_type": "application/json", "temperature": 0.9})
-    return resp.text
+    last = None
+    for model in dict.fromkeys([cfg["gemini_model"], "gemini-flash-latest", "gemini-3.5-flash",
+                                "gemini-3.5-flash-lite", "gemini-flash-lite-latest"]):
+        try:
+            resp = client.models.generate_content(
+                model=model, contents=prompt,
+                config={"response_mime_type": "application/json", "temperature": 0.9})
+            return resp.text
+        except Exception as e:  # model retired / not found / busy: try the next one
+            last = e
+            if not any(x in str(e) for x in ("404", "NOT_FOUND", "no longer available", "503", "429")):
+                raise
+    raise last
 
 
 def _ask_claude(cfg, prompt):

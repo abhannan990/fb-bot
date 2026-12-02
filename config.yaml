@@ -11,7 +11,7 @@ niche: sports
 
 # Which AI writes the captions: "gemini" (free) or "claude" (paid, few $/month)
 ai_provider: gemini        # if Gemini's free limit runs out and a Claude key exists, Claude is used as backup
-gemini_model: gemini-2.5-flash
+gemini_model: gemini-flash-latest   # if Google retires a model, the bot tries newer ones by itself
 claude_model: claude-haiku-5-5
 
 # ---------------- Posting ----------------
