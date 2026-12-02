@@ -103,7 +103,6 @@ niches:
         - https://feeds.bbci.co.uk/sport/football/rss.xml
         - https://www.theguardian.com/football/rss
         - https://www.skysports.com/rss/11095
-        - https://www.goal.com/en/feeds/news?fmt=rss
         - https://www.90min.com/posts.rss
         - https://www.skysports.com/rss/12040
         - https://www.independent.co.uk/sport/football/rss
@@ -115,7 +114,6 @@ niches:
         - https://www.crictracker.com/feed/
       basketball:
         - https://news.google.com/rss/search?q=NBA+when:1h&hl=en-US&gl=US&ceid=US:en
-        - https://www.nba.com/news/rss.xml
         - https://www.cbssports.com/rss/headlines/nba/
       american-football:
         - https://www.cbssports.com/rss/headlines/nfl/
@@ -128,11 +126,9 @@ niches:
       tennis:
         - https://news.google.com/rss/search?q=tennis+when:1h&hl=en-GB&gl=GB&ceid=GB:en
         - https://feeds.bbci.co.uk/sport/tennis/rss.xml
-        - https://www.tennis.com/rss
       ufc:
         - https://news.google.com/rss/search?q=UFC+when:2h&hl=en-US&gl=US&ceid=US:en
         - https://www.mmafighting.com/rss/index.xml
-        - https://www.bloodyelbow.com/rss/index.xml
       boxing:
         - https://feeds.bbci.co.uk/sport/boxing/rss.xml
       golf:
