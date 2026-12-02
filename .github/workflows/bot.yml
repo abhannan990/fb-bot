@@ -2,7 +2,7 @@ name: Facebook bot
 
 on:
   schedule:
-    - cron: "*/5 * * * *"    # every 5 minutes (GitHub often starts late). For ~1 minute speed use the server (guide 5)
+    - cron: "*/5 * * * *"    # runs every 5 minutes (GitHub often starts late). For ~1 minute speed use the server (guide 5)
   workflow_dispatch:          # lets you press "Run workflow" by hand
     inputs:
       mode:
