@@ -26,6 +26,8 @@ Rules:
 - Caption max 80 words. No hashtags or links inside the caption.
 - Respect people. No insults, no hate, no gambling/betting talk.
 - If the story is about death, crime, abuse, violence, tragedy or politics, or is too unclear, set "skip": true.
+- Also skip MINOR stories global fans don't care about: college/school/local sport, schedules, ticket news,
+  lower-league or minor transfers, betting/predictions, listicles, "how to watch" pages.
 
 Reel (only used for big stories): tell THIS story like a sports TV reporter.
 - reel_scenes: 4-5 on-screen lines in story order: what happened -> key moment(s) with numbers -> what it means/what's next.

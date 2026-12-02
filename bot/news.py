@@ -26,6 +26,26 @@ SOURCE_NAMES = {
 }
 
 
+# Google News brings stories from thousands of sites. We only keep well-known sports media.
+TRUSTED = ["bbc", "espn", "sky sports", "reuters", "associated press", "ap news", "the guardian", "the athletic",
+           "cbs sports", "yahoo sports", "nbc sports", "fox sports", "goal", "marca", "as.com", "bleacher report",
+           "cnn", "al jazeera", "the independent", "the telegraph", "mirror", "daily mail", "the sun", "evening standard",
+           "times of india", "hindustan times", "ndtv", "dawn", "geo", "espncricinfo", "cricbuzz", "wisden",
+           "formula 1", "formula1", "autosport", "motorsport", "the race", "planetf1", "ufc", "mma fighting",
+           "mmajunkie", "atp tour", "wta", "nba.com", "nfl.com", "sporting news", "football london", "90min",
+           "football365", "fourfourtwo", "talksport", "givemesport", "sportskeeda", "the times", "usa today",
+           "si.com", "sports illustrated", "the ringer", "tennis.com", "golf digest", "pga tour", "boxing scene",
+           "ring magazine", "dazn", "tnt sports", "fifa", "uefa", "icc", "pcb", "bcci", "arab news", "gulf news",
+           "khaleej times", "the national", "express tribune", "news18", "india today", "firstpost"]
+JUNK = re.compile(r"(university|college|high school|athletics announces|schedule announced|tickets? on sale|"
+                  r"live stream|how to watch|tv channel|betting|odds|prediction|preview:|^[A-Z0-9-]+/?$)", re.I)
+
+
+def _trusted(source):
+    s = source.lower()
+    return any(t in s for t in TRUSTED)
+
+
 def _source_name(url):
     host = urlparse(url).netloc.lower().replace("www.", "")
     key = host.split(".")[0] if not host.startswith("feeds.bbci") else "bbc"
@@ -78,6 +98,10 @@ def _read_feed(item):
         if "news.google.com" in url:  # Google News: real site name is in <source>, title ends with " - Site"
             source = (e.get("source") or {}).get("title") or source
             title = re.sub(r"\s+-\s+[^-]+$", "", title)
+            if not _trusted(source):
+                continue
+        if JUNK.search(title) or len(title.split()) < 4:
+            continue
         items.append({
             "id": hashlib.sha1(_norm_url(link).encode()).hexdigest()[:16],
             "title": title,
@@ -120,7 +144,7 @@ def fetch_candidates(cfg, state):
         if now - s["published"] > max_age or s["id"] in seen_ids:
             continue
         text = f" {s['title']} {s['summary']} ".lower()
-        if any(re.search(rf"\b{re.escape(w)}\b", text) for w in banned):
+        if any(re.search(rf"\b{re.escape(w)}", text) for w in banned):  # also catches "raped", "abused"...
             continue
         if any(similar(s["title"], t) for t in seen_titles):
             continue

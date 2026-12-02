@@ -103,10 +103,9 @@ niches:
         - https://feeds.bbci.co.uk/sport/football/rss.xml
         - https://www.theguardian.com/football/rss
         - https://www.skysports.com/rss/11095
-        - https://www.espn.com/espn/rss/soccer/news
-        - https://www.goal.com/feeds/en/news
+        - https://www.goal.com/en/feeds/news?fmt=rss
         - https://www.90min.com/posts.rss
-        - https://www.football365.com/feed
+        - https://www.skysports.com/rss/12040
         - https://www.independent.co.uk/sport/football/rss
       cricket:
         - https://news.google.com/rss/search?q=cricket+when:1h&hl=en-GB&gl=GB&ceid=GB:en
@@ -116,10 +115,11 @@ niches:
         - https://www.crictracker.com/feed/
       basketball:
         - https://news.google.com/rss/search?q=NBA+when:1h&hl=en-US&gl=US&ceid=US:en
-        - https://www.espn.com/espn/rss/nba/news
+        - https://www.nba.com/news/rss.xml
         - https://www.cbssports.com/rss/headlines/nba/
       american-football:
-        - https://www.espn.com/espn/rss/nfl/news
+        - https://www.cbssports.com/rss/headlines/nfl/
+        - https://news.google.com/rss/search?q=NFL+when:1h&hl=en-US&gl=US&ceid=US:en
       f1:
         - https://news.google.com/rss/search?q=F1+OR+%22Formula+1%22+when:1h&hl=en-GB&gl=GB&ceid=GB:en
         - https://feeds.bbci.co.uk/sport/formula1/rss.xml
@@ -128,20 +128,20 @@ niches:
       tennis:
         - https://news.google.com/rss/search?q=tennis+when:1h&hl=en-GB&gl=GB&ceid=GB:en
         - https://feeds.bbci.co.uk/sport/tennis/rss.xml
-        - https://www.espn.com/espn/rss/tennis/news
+        - https://www.tennis.com/rss
       ufc:
         - https://news.google.com/rss/search?q=UFC+when:2h&hl=en-US&gl=US&ceid=US:en
-        - https://www.mmafighting.com/rss/current
-        - https://mmajunkie.usatoday.com/feed
+        - https://www.mmafighting.com/rss/index.xml
+        - https://www.bloodyelbow.com/rss/index.xml
       boxing:
         - https://feeds.bbci.co.uk/sport/boxing/rss.xml
       golf:
         - https://feeds.bbci.co.uk/sport/golf/rss.xml
       general:
         - https://feeds.bbci.co.uk/sport/rss.xml
-        - https://www.espn.com/espn/rss/news
+        - https://www.cbssports.com/rss/headlines/
         - https://www.theguardian.com/uk/sport/rss
-    banned_words: ["betting", "bet365", "odds", "casino", "gambling", "sexual", "rape", "assault", "suicide", "murder", "abuse", "porn"]
+    banned_words: ["betting", "bet365", "casino", "gambling", "sexual", "rape", "assault", "suicide", "murder", "abuse", "porn", "stabb", "shooting", "died", "dies", "death"]
 
   news:
     audience: "general readers in Pakistan and South Asia"
