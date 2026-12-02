@@ -20,7 +20,7 @@ class Facebook:
         if not self.page or not self.token:
             raise FBError("FB_PAGE_ID or FB_PAGE_TOKEN secret is missing")
         self.base = f"https://graph.facebook.com/{cfg.get('graph_version', 'v23.0')}"
-        self.version = cfg.get("graph_version", "v24.0")
+        self.version = cfg.get("graph_version", "v27.0")
 
     def _check(self, r):
         try:
