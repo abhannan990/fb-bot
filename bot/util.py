@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "data")
+DATA = os.environ.get("BOT_DATA_DIR") or os.path.join(ROOT, "data")  # a server keeps its own copy
 OUTPUT = os.path.join(ROOT, "output")
 ASSETS = os.path.join(ROOT, "assets")
 FONTS = os.path.join(ASSETS, "fonts")

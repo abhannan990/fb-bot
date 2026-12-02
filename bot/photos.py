@@ -11,6 +11,7 @@ import html
 import io
 import os
 import re
+import time
 
 import requests
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps
@@ -80,18 +81,35 @@ def _commons_info(titles):
         if min(info.get("width", 0), info.get("height", 0)) < 700:
             continue
         artist = _short((meta.get("Artist", {}) or {}).get("value", "") or "Unknown", 30)
+        when = ((meta.get("DateTimeOriginal", {}) or {}).get("value", "") + " " +
+                (meta.get("DateTime", {}) or {}).get("value", ""))
+        years = re.findall(r"(?:19|20)\d\d", when)
         out.append({"url": info.get("thumburl") or info["url"], "credit": f"{artist} / {lic} / Wikimedia Commons",
-                    "title": page["title"], "desc": desc})
+                    "title": page["title"], "desc": desc, "year": int(years[0]) if years else 0,
+                    "landscape": info.get("width", 0) >= info.get("height", 0)})
     order = {t: i for i, t in enumerate(titles)}
-    return sorted(out, key=lambda x: order.get(x["title"], 99))
+    # newest photos first (players look like they do today, current kit); then search order
+    return sorted(out, key=lambda x: (-x["year"], order.get(x["title"], 99)))
 
 
-def wikimedia_people(name, limit=3):
+def _wiki_page(name, hint=""):
+    """Find the right Wikipedia page, e.g. 'Arsenal' -> 'Arsenal F.C.' (uses a search, so close names work)."""
+    j = _get("https://en.wikipedia.org/w/api.php", params={
+        "action": "query", "format": "json", "list": "search", "srsearch": f"{name} {hint}".strip(),
+        "srlimit": 1}).json()
+    hits = j.get("query", {}).get("search", [])
+    return hits[0]["title"] if hits else name
+
+
+def wikimedia_people(name, limit=3, hint=""):
     """Photos of a player/team: their Wikipedia main photo first, then other Commons photos."""
     files = []
     try:
+        title = _wiki_page(name, hint)
+        if title != name:
+            log(f"Wikipedia: '{name}' -> '{title}'")
         j = _get("https://en.wikipedia.org/w/api.php", params={
-            "action": "query", "format": "json", "titles": name, "redirects": 1,
+            "action": "query", "format": "json", "titles": title, "redirects": 1,
             "prop": "pageimages", "piprop": "name"}).json()
         for p in (j.get("query", {}).get("pages") or {}).values():
             if p.get("pageimage"):
@@ -100,7 +118,7 @@ def wikimedia_people(name, limit=3):
         log(f"Wikipedia lookup failed for {name}: {e}")
     try:
         j = _get(COMMONS, params={"action": "query", "format": "json", "list": "search", "srnamespace": 6,
-                                  "srsearch": f'"{name}" filetype:bitmap', "srlimit": 15}).json()
+                                  "srsearch": f'"{name}" filetype:bitmap', "srlimit": 20}).json()
         files += [r["title"] for r in j.get("query", {}).get("search", []) if r["title"] not in files]
     except Exception as e:
         log(f"Commons search failed for {name}: {e}")
@@ -112,6 +130,29 @@ def wikimedia_people(name, limit=3):
             continue  # make sure the photo is really about this person
         try:
             found.append(Photo(_load(f["url"]), f["credit"], "wikimedia"))
+        except Exception:
+            continue
+        if len(found) >= limit:
+            break
+    return found
+
+
+def wikimedia_event(query, keys, limit=2):
+    """Photos of the actual match/event, if someone uploaded free ones (e.g. 'Arsenal Chelsea 2025')."""
+    if not query:
+        return []
+    j = _get(COMMONS, params={"action": "query", "format": "json", "list": "search", "srnamespace": 6,
+                              "srsearch": f"{query} filetype:bitmap", "srlimit": 20}).json()
+    files = [r["title"] for r in j.get("query", {}).get("search", [])]
+    keys = [k.lower() for k in keys if len(k) > 2]
+    found = []
+    for f in _commons_info(files):
+        if keys and not any(k in (f["title"] + f["desc"]).lower() for k in keys):
+            continue
+        if f["year"] < time.gmtime().tm_year - 1:  # only recent photos count as "this event"
+            continue
+        try:
+            found.append(Photo(_load(f["url"]), f["credit"], "wikimedia-event"))
         except Exception:
             continue
         if len(found) >= limit:
@@ -179,13 +220,29 @@ def openverse(query, limit=3):
 # ---------- put it together ----------
 
 def find_photos(data, want=4):
-    """Return up to `want` real photos for a story: people first, then general sports photos."""
+    """Return up to `want` real photos: the actual match first, then the main player, other people, then stock."""
     photos = []
-    for name in (data.get("people") or [])[:3]:
+    people = [p for p in (data.get("people") or []) if p][:3]
+    keys = [w for p in people for w in p.replace(".", " ").split() if w.lower() not in ("f", "c", "fc", "national", "team")]
+    try:
+        got = wikimedia_event(data.get("event_photo_search"), keys, limit=1 if want == 1 else 2)
+        log(f"Wikimedia event photos: {len(got)} for '{data.get('event_photo_search')}'")
+        photos += got
+    except Exception as e:
+        log(f"Wikimedia event search failed: {e}")
+    if people and len(photos) < want:
+        try:
+            got = wikimedia_people(people[0], limit=1 if want == 1 else 2, hint=data.get("sport_hint", ""))
+            log(f"Wikimedia: {len(got)} photo(s) of {people[0]}")
+            photos += got
+        except Exception as e:
+            log(f"Wikimedia failed for {people[0]}: {e}")
+    for name in people[1:]:
         if len(photos) >= want:
             break
         try:
-            got = wikimedia_people(name, limit=2 if len(data.get("people") or []) > 1 else 3)
+            got = wikimedia_people(name, limit=2 if len(data.get("people") or []) > 1 else 3,
+                                   hint=data.get("sport_hint", ""))
             log(f"Wikimedia: {len(got)} photo(s) of {name}")
             photos += got
         except Exception as e:
@@ -200,16 +257,22 @@ def find_photos(data, want=4):
             photos += got
         except Exception as e:
             log(f"{fn.__name__} failed: {e}")
-    return photos[:want]
+    unique, keys_seen = [], set()
+    for p in photos:
+        k = (p.credit, p.img.size)
+        if k not in keys_seen:
+            keys_seen.add(k)
+            unique.append(p)
+    return unique[:want]
 
 
 # ---------- editing helpers ----------
 
 def grade(img, warm=True):
     """Punchy 'sports page' look: more contrast and colour, a little sharper."""
-    img = ImageEnhance.Contrast(img).enhance(1.18)
-    img = ImageEnhance.Color(img).enhance(1.22)
-    img = ImageEnhance.Brightness(img).enhance(0.96)
+    img = ImageEnhance.Contrast(img).enhance(1.22)
+    img = ImageEnhance.Color(img).enhance(1.3)
+    img = ImageEnhance.Brightness(img).enhance(1.02)
     return img.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=3))
 
 

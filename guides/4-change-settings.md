@@ -8,13 +8,15 @@ The next run uses the new settings.
 | Change the page name on pictures | `page_name` |
 | Use my own logo | Upload a square `logo.png` into the `assets` folder |
 | Change colours | `colors` under your niche (background, accent) |
-| Post at night too | `active_hours: [0, 24]` |
-| Limit posts per day | `max_posts_per_day: 25` (0 = no limit) |
-| More or fewer reels | `reel_every` and `reel_every_peak` (0 = no reels) |
-| Every breaking result as a reel | `breaking_reels: true` |
+| Don't post at night | `active_hours: [8, 24]` |
+| Limit posts per day | `max_posts_per_day: 30` (0 = no limit) |
+| More or fewer reels | `reels: min_importance` (lower = more reels) and `reels: max_per_day` |
+| Add/remove a league for live results | `results: leagues` |
+| Mark a team as "big" (its results become reels) | add it to `results: big_teams` |
+| Less of one sport | remove some of its links under `feeds` |
 | Change the reel voice | `voice` (e.g. `en-GB-RyanNeural`, `en-IN-PrabhatNeural`) |
 | Turn off the 9 pm fan debate | `debate_post_hour: -1` |
-| Add or remove a news website | add or remove its RSS link under `feeds` |
+| Add or remove a news website | add or remove its RSS link under `feeds` (grouped by sport) |
 | Block a topic | add a word to `banned_words` |
 | Switch to Claude | `ai_provider: claude` (needs `ANTHROPIC_API_KEY`) |
 

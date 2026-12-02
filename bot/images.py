@@ -159,15 +159,87 @@ def prepare_photo(img, w, h, focus=0.25):
     return grade(smart_crop(img, w, h, focus))
 
 
+# ---------- scoreboard (results) ----------
+
+def _team_box(d, x, y, w, h, side, accent):
+    from .colors import text_on
+    col = hex_rgb(side["color"].lstrip("#")) if side.get("color") else accent
+    d.rounded_rectangle((x, y, x + w, y + h), radius=14, fill=col + (255,))
+    name = strip_emoji(side["short"] or side["name"]).upper()
+    f, lines, size = fit_text(d, name, "black", w - 30, h - 20, 46, 22, 1.0)
+    ty = y + (h - len(lines) * size) / 2
+    for line in lines:
+        d.text((x + w / 2, ty), line, font=f, fill=text_on(col), anchor="ma")
+        ty += size
+
+
+def league_pill(d, x, y, text, accent, size=24):
+    f = font("black", size)
+    text = strip_emoji(text).upper()
+    w = d.textlength(text, font=f) + 30
+    d.rounded_rectangle((x, y, x + w, y + size + 18), radius=8, fill=(255, 255, 255, 235))
+    d.text((x + 15, y + (size + 18) / 2 + 1), text, font=f, fill=accent, anchor="lm")
+
+
+def draw_scoreboard(img, result, y, accent, W):
+    """Big 'HOME 2 - 1 AWAY' board. Returns the y below it."""
+    d = ImageDraw.Draw(img)
+    s = result["sides"]
+    pad = 60
+    if result["kind"] == "race":  # podium
+        f = font("black", 46)
+        for i, x in enumerate(s[:3]):
+            d.rounded_rectangle((pad, y, W - pad, y + 70), radius=12, fill=(0, 0, 0, 150))
+            d.rounded_rectangle((pad, y, pad + 80, y + 70), radius=12, fill=accent + (255,))
+            d.text((pad + 40, y + 36), str(i + 1), font=f, fill="white", anchor="mm")
+            d.text((pad + 110, y + 36), strip_emoji(x["name"]).upper(), font=font("black", 38), fill="white", anchor="lm")
+            y += 84
+        return y
+    bw, bh = 330, 120
+    d.rounded_rectangle((pad - 10, y - 10, W - pad + 10, y + bh + 10), radius=22, fill=(0, 0, 0, 165))
+    _team_box(d, pad, y, bw, bh, s[0], accent)
+    _team_box(d, W - pad - bw, y, bw, bh, s[1], accent)
+    if result["kind"] == "fight":
+        mid, mf = "DEF.", font("black", 64)
+    else:
+        mid, mf = f"{s[0]['score']} - {s[1]['score']}", font("black", 92)
+    d.text((W / 2, y + bh / 2 + 4), mid, font=mf, fill="white", anchor="mm")
+    y += bh + 26
+    if result.get("details"):
+        ff = font("bold", 24)
+        abbr = [x.get("abbr", "") for x in s]
+        left = [g.rsplit(" (", 1)[0] for g in result["details"] if g.endswith(f"({abbr[0]})")][:4]
+        right = [g.rsplit(" (", 1)[0] for g in result["details"] if g.endswith(f"({abbr[1]})")][:4]
+        for i in range(max(len(left), len(right))):
+            if i < len(left):
+                d.text((pad + 6, y), left[i], font=ff, fill=(235, 235, 235))
+            if i < len(right):
+                d.text((W - pad - 6, y), right[i], font=ff, fill=(235, 235, 235), anchor="ra")
+            y += 32
+    return y
+
+
+def vignette(w, h, strength=120):
+    m = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(m)
+    d.ellipse((-w * 0.25, -h * 0.2, w * 1.25, h * 1.15), fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(w // 8))
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 255))
+    layer.putalpha(m.point(lambda v: int((255 - v) * strength / 255)))
+    return layer
+
+
 # ---------- the post image ----------
 
 def make_post_image(cfg, data, story, bg, out_path, credit=None):
     W = H = 1080
     accent = hex_rgb(cfg["n"]["colors"][1])
     dark = hex_rgb(cfg["n"]["colors"][0])
+    result = story.get("result")
     img = bg.convert("RGBA")
-    img.alpha_composite(top_shade(W, H))
-    img.alpha_composite(dark_gradient(W, H, 0.30, 245, tuple(int(c * 0.35) for c in dark)))
+    img.alpha_composite(vignette(W, H))
+    img.alpha_composite(top_shade(W, H, 0.2, 140))
+    img.alpha_composite(dark_gradient(W, H, 0.42 if not result else 0.30, 248, dark))
     d = ImageDraw.Draw(img)
     pad = 60
 
@@ -178,43 +250,54 @@ def make_post_image(cfg, data, story, bg, out_path, credit=None):
     label = story.get("label") or ("BREAKING" if story.get("breaking") else "LATEST")
     tag_label(d, W - pad, pad + 6, label, accent, right=True)
 
-    # bottom block, built from the bottom up
+    footer_h = 64
     max_w = W - 2 * pad
     headline = strip_emoji(data["image_headline"]).upper()
-    sub = strip_emoji(data.get("image_subline", ""))
-    sf, slines, ssize = fit_text(d, sub, "medium", max_w, 100, 38, 28, 1.25) if sub else (None, [], 0)
-    hf, hlines, hsize = fit_text(d, headline, "black", max_w, 330, 118, 60, 1.02)
-    stat = data.get("stat")
 
-    footer_h = 64
-    y_sub = H - footer_h - 26 - int(len(slines) * ssize * 1.25)
-    y_head = y_sub - 18 - int(len(hlines) * hsize * 1.02)
-    if stat:
-        vf, lf = font("black", 96), font("bold", 28)
-        val, lab = strip_emoji(str(stat["value"]))[:10], strip_emoji(stat.get("label", "")).upper()[:28]
-        vw = d.textlength(val, font=vf)
-        by = y_head - 130
-        d.rectangle((pad, by + 8, pad + 10, by + 100), fill=accent)
-        d.text((pad + 28, by + 104), val, font=vf, fill=accent, anchor="ls")
-        d.text((pad + 28 + vw + 22, by + 60), lab, font=lf, fill="white", anchor="ls")
+    if result:
+        # headline, then the big scoreboard, then the competition
+        board_h = 140 + 32 * min(4, max(1, len(result.get("details") or []))) if result["kind"] != "race" else 84 * 3
+        hf, hlines, hsize = fit_text(d, headline, "black", max_w, 170, 84, 48, 1.02)
+        y_board = H - footer_h - 40 - board_h
+        y_head = y_board - 36 - int(len(hlines) * hsize * 1.02)
+        league_pill(d, pad, y_head - 58, result["league_name"], accent)
+        rich_lines(d, hlines, hf, pad, y_head, hsize, data.get("highlight"), accent, 1.02)
+        draw_scoreboard(img, result, y_board, accent, W)
     else:
-        d.rectangle((pad, y_head - 30, pad + 130, y_head - 20), fill=accent)
-    rich_lines(d, hlines, hf, pad, y_head, hsize, data.get("highlight"), accent)
-    y = y_sub
-    for line in slines:
-        d.text((pad, y), line, font=sf, fill=(230, 230, 230))
-        y += int(ssize * 1.25)
+        sub = strip_emoji(data.get("image_subline", ""))
+        sf, slines, ssize = fit_text(d, sub, "medium", max_w, 100, 38, 28, 1.25) if sub else (None, [], 0)
+        hf, hlines, hsize = fit_text(d, headline, "black", max_w, 330, 118, 60, 1.02)
+        stat = data.get("stat")
+        y_sub = H - footer_h - 26 - int(len(slines) * ssize * 1.25)
+        y_head = y_sub - 18 - int(len(hlines) * hsize * 1.02)
+        if stat:
+            vf, lf = font("black", 96), font("black", 30)
+            val, lab = strip_emoji(str(stat["value"]))[:10], strip_emoji(stat.get("label", "")).upper()[:28]
+            vw = d.textlength(val, font=vf)
+            by = y_head - 130
+            d.rounded_rectangle((pad - 6, by, pad + vw + 40 + d.textlength(lab, font=lf) + 30, by + 112),
+                                radius=14, fill=(0, 0, 0, 150))
+            d.rectangle((pad - 6, by, pad + 4, by + 112), fill=accent)
+            d.text((pad + 22, by + 100), val, font=vf, fill=accent, anchor="ls")
+            d.text((pad + 22 + vw + 20, by + 70), lab, font=lf, fill="white", anchor="ls")
+        else:
+            d.rectangle((pad, y_head - 30, pad + 130, y_head - 20), fill=accent)
+        rich_lines(d, hlines, hf, pad, y_head, hsize, data.get("highlight"), accent)
+        y = y_sub
+        for line in slines:
+            d.text((pad, y), line, font=sf, fill=(235, 235, 235))
+            y += int(ssize * 1.25)
 
     # footer bar: source + photo credit
-    d.rectangle((0, H - footer_h, W, H), fill=tuple(int(c * 0.6) for c in dark) + (235,))
-    d.rectangle((0, H - footer_h, W, H - footer_h + 5), fill=accent)
+    d.rectangle((0, H - footer_h, W, H), fill=dark + (255,))
+    d.rectangle((0, H - footer_h, W, H - footer_h + 6), fill=accent)
     ff = font("medium", 21)
     left = f"Source: {story['source']}" if story.get("url") else cfg["page_name"]
-    d.text((pad, H - footer_h / 2 + 2), left, font=ff, fill=(235, 235, 235), anchor="lm")
-    right = f"Photo: {credit}" if credit else "AI-generated image"
-    while d.textlength(right, font=ff) > W - 2 * pad - d.textlength(left, font=ff) - 40 and len(right) > 20:
+    d.text((pad, H - footer_h / 2 + 3), left, font=ff, fill=(235, 235, 235), anchor="lm")
+    right = f"Photo: {credit}" if credit else ("AI-generated image" if data.get("used_ai_image") else "")
+    while right and d.textlength(right, font=ff) > W - 2 * pad - d.textlength(left, font=ff) - 40 and len(right) > 20:
         right = right[:-2]
-    d.text((W - pad, H - footer_h / 2 + 2), right, font=ff, fill=(185, 185, 185), anchor="rm")
+    d.text((W - pad, H - footer_h / 2 + 3), right, font=ff, fill=(190, 190, 190), anchor="rm")
 
     img.convert("RGB").save(out_path, quality=93)
     return out_path

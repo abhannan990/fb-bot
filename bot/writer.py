@@ -5,42 +5,80 @@ import re
 
 from .util import log
 
-PROMPT = """You run a popular Facebook page called "{page}".
+PROMPT = """You run a popular global sports Facebook page called "{page}".
 Audience: {audience}.
 Writing style: {style}.
 
-Write a post about this news story. Write it in your OWN words - never copy sentences from the article.
+Write a post about this story. Use your OWN words - never copy sentences from the article.
 
 HEADLINE: {title}
 SOURCE: {source}
-SUMMARY: {summary}
+DETAILS: {summary}
 ARTICLE TEXT (may be empty): {article}
 
 Rules:
-- Use ONLY facts and numbers found above. Never invent scores, stats, quotes or dates.
-  You may add widely known career facts only if you are 100% sure they are correct.
-- Hook in the first line with 1-2 emojis. Then 1-3 short lines with key facts/stats.
-- Give a short bold opinion, then ask the fans a question to make them comment (e.g. "Comment below 👇").
-- NEVER use engagement bait like "Like if...", "Share if...", "Tag 3 friends", "React with..." -
-  Facebook hides pages that do this. A real question is fine.
-- Caption max 70 words. No hashtags and no links inside the caption.
-- Respect people. No insults, no hate, no gambling or betting talk.
+- Use ONLY facts and numbers found above. Never invent scores, stats, quotes, names or dates.
+- Be SPECIFIC to this story: the score, who starred, the turning point, what it means (table, series,
+  title race, next match). No generic filler like "what a match" or "sports is amazing".
+- Caption: hook line with 1-2 emojis, then 2-3 short lines of the key facts, then a short bold opinion,
+  then ONE real question for fans (e.g. "Who was your man of the match? 👇").
+- NEVER use engagement bait ("Like if", "Share if", "Tag 3 friends", "React with") - Facebook hides it.
+- Caption max 80 words. No hashtags or links inside the caption.
+- Respect people. No insults, no hate, no gambling/betting talk.
 - If the story is about death, crime, abuse, violence, tragedy or politics, or is too unclear, set "skip": true.
+
+Reel (only used for big stories): tell THIS story like a sports TV reporter.
+- reel_scenes: 4-5 on-screen lines in story order: what happened -> key moment(s) with numbers -> what it means/what's next.
+- voiceover: 55-80 words, narrates the same facts (score, key players, turning point, what's next), then one question.
 
 Return ONLY JSON in exactly this shape:
 {{
   "skip": false,
-  "image_headline": "max 6 words, punchy, for the picture",
-  "image_subline": "max 12 words with the key fact or stat",
-  "caption": "the Facebook caption",
-  "hashtags": ["3 to 5 hashtags, specific ones first"],
-  "reel_scenes": ["4 short on-screen lines, max 8 words each, telling the story"],
-  "voiceover": "spoken script for a 20-30 second reel, 50-70 words, ends with a question to the viewers",
+  "importance": 1-10 (10 = huge global story like a World Cup final or a superstar transfer; 5 = normal league news; 2 = minor),
+  "image_headline": "max 6 words, punchy",
   "highlight": "ONE word from image_headline to colour (the most exciting word)",
-  "stat": {{"value": "the single most impressive number from the facts, e.g. 112 or 3-1 (or empty)", "label": "max 4 words, e.g. RUNS OFF 98 BALLS"}},
-  "people": ["exact English Wikipedia page names of the 1-3 main players/coaches/teams, most important first, e.g. Babar Azam"],
-  "photo_keywords": "3-4 English words to search free stock photos, e.g. cricket batsman stadium",
-  "image_prompt": "a background scene for this story in English. NO people, NO faces, NO logos, NO text. e.g. an empty cricket stadium at sunset"
+  "image_subline": "max 12 words with the key fact",
+  "stat": {{"value": "the single most impressive number from the facts, e.g. 112 or 45 (or empty)", "label": "max 4 words, e.g. POINTS IN THE GAME"}},
+  "caption": "the Facebook caption",
+  "hashtags": ["3 to 5 hashtags, specific ones first (team/player/competition)"],
+  "reel_scenes": ["4-5 lines, max 9 words each"],
+  "voiceover": "the spoken script",
+  "people": ["exact English Wikipedia page names of the 1-3 main PLAYERS in this story (most important first), then the team, e.g. Erling Haaland, Manchester City F.C."],
+  "event_photo_search": "words to find photos of THIS match/event on Wikimedia Commons, e.g. Pakistan v England 2025 Lahore",
+  "photo_keywords": "3-4 English words for general stock photos, e.g. football stadium night",
+  "team_colors": ["main colour of the main team/athlete/country as hex, e.g. #6CABDD for Manchester City", "second colour"],
+  "image_prompt": "a background scene in English. NO people, NO faces, NO logos, NO text."
+}}"""
+
+RESULT_PROMPT = """You run a popular global sports Facebook page called "{page}".
+A match has JUST finished. Write the result post fans will see within a minute of the final whistle.
+Audience: {audience}. Style: {style}.
+
+RESULT DATA (true facts, use only these):
+{summary}
+
+Rules:
+- First line: the result with emojis, e.g. "FULL TIME 🔥 Arsenal 2-1 Chelsea". Then who scored / starred (from the data only),
+  what it means if obvious from the data (e.g. a final win = trophy), then ONE question for fans.
+- Never invent facts, minutes, assists, table positions or quotes. Max 60 words. No hashtags or links in the caption.
+- No engagement bait ("Like if", "Share if", "Tag").
+
+Return ONLY JSON:
+{{
+  "skip": false,
+  "importance": 1-10 (finals, derbies, giants losing = 8-10; normal league game = 5),
+  "image_headline": "max 5 words, e.g. ARSENAL WIN THE DERBY",
+  "highlight": "one word from image_headline",
+  "image_subline": "max 10 words, e.g. Saka and Odegaard on target at the Emirates",
+  "caption": "the caption",
+  "hashtags": ["3-5 hashtags: teams, competition"],
+  "reel_scenes": ["4 lines telling the result story, max 9 words each"],
+  "voiceover": "50-70 words like a TV reporter: result, scorers/key moments, what it means, one question",
+  "people": ["Wikipedia names of the star player(s) from the data (scorers/winner), then the winning team, e.g. Bukayo Saka, Arsenal F.C."],
+  "event_photo_search": "words to find photos of this fixture on Wikimedia Commons, e.g. Arsenal Chelsea Emirates Stadium",
+  "photo_keywords": "3-4 words for stock photos, e.g. football stadium celebration",
+  "team_colors": ["winning team's main colour hex", "second colour hex"],
+  "image_prompt": "background scene, NO people, NO text"
 }}"""
 
 
@@ -125,6 +163,10 @@ def write_post(cfg, story, article, prompt=None):
     data.setdefault("reel_scenes", [data["image_headline"]])
     data.setdefault("image_prompt", n["image_style"])
     data.setdefault("people", [])
+    try:
+        data["importance"] = int(data.get("importance") or 5)
+    except (TypeError, ValueError):
+        data["importance"] = 5
     data.setdefault("photo_keywords", cfg["niche"])
     if not isinstance(data.get("stat"), dict) or not str(data["stat"].get("value", "")).strip():
         data["stat"] = None
@@ -134,6 +176,31 @@ def write_post(cfg, story, article, prompt=None):
             tags.append(t)
     data["hashtags"] = [t.replace(" ", "") for t in tags][:7]
     return data
+
+
+def result_prompt(cfg, story):
+    n = cfg["n"]
+    return RESULT_PROMPT.format(page=cfg["page_name"], audience=n["audience"], style=n["style"], summary=story["summary"])
+
+
+def fallback_result(story):
+    """If the AI is down, still post the result straight away with a simple caption."""
+    r = story["result"]
+    s = r["sides"]
+    if r["kind"] == "match":
+        head = f"{s[0]['short']} {s[0]['score']}-{s[1]['score']} {s[1]['short']}"
+    else:
+        head = story["title"]
+    cap = f"🚨 FULL TIME: {story['title']}"
+    if r["details"]:
+        cap += "\n⚽ " + ", ".join(r["details"][:6])
+    cap += "\n\nWhat did you make of that? 👇"
+    tags = ["#" + "".join(ch for ch in x["short"] if ch.isalnum()) for x in s[:2]]
+    return {"skip": False, "importance": 6, "image_headline": head.upper(), "highlight": "",
+            "image_subline": r["league_name"], "caption": cap, "hashtags": tags + ["#FullTime"],
+            "reel_scenes": [story["title"]], "voiceover": story["title"], "people": [x["name"] for x in s if x["winner"]][:1],
+            "event_photo_search": r["event_name"], "photo_keywords": f"{story['sport']} stadium",
+            "team_colors": [x["color"] for x in s if x["winner"] and x["color"]][:1], "image_prompt": "stadium at night", "stat": None}
 
 
 def debate_prompt(cfg, titles):

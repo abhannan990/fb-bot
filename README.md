@@ -1,21 +1,24 @@
 # Automatic Sports Facebook Page Bot
 
-This bot runs on GitHub for free, so your laptop can stay off.
-Every 10 minutes it:
+A global sports page that runs by itself, with your laptop off.
 
-1. Reads the latest news from about 30 sports websites plus Google News (cricket, football, tennis, F1...).
-2. Picks the newest story it has not posted yet. Breaking results go first. The same story from 5 sites is posted only once.
-3. Asks AI (Gemini, free) to write an exciting caption in its own words: key stats, an opinion, a question for fans, and hashtags.
-4. Finds **real, free-to-use photos** of the players and teams (Wikimedia Commons, Openverse, Pexels, Pixabay) and edits them
-   into a **1080x1080 post** (full photo, big headline with a coloured key word, stat badge, logo, credits) or a **reel**
-   (a different photo in every scene with zoom and pan, boxed news-style text, a big counting stat, AI voice and music).
-5. Posts it to your Facebook Page and puts the source link in the first comment.
+**Live results.** It checks live scores (football, NBA, NFL, UFC, F1) every 45 seconds. When a match ends,
+it posts a **FULL TIME** card with the score, the scorers and team colours, about 1 minute later (server mode).
 
-Extra growth features:
-- During peak hours (1-3 pm and 7 pm to midnight, Pakistan time) every 2nd post is a reel. Reels reach the most new people.
-- Every day at 9 pm it posts a **fan debate** question ("Who is the best captain right now?"). Lots of comments means more reach.
-- Captions never use "Like if / Share if / Tag friends". Facebook punishes that.
-- Only free-licence photos are used, with the photographer credited. Press photos and match videos are never used, so there are no copyright strikes. AI voice or AI images are labelled.
+**News.** It reads about 40 sports sites plus Google News (football, cricket, NBA, NFL, F1, tennis, UFC, boxing, golf).
+Each new story is posted right away, with breaking stories first. Sports are mixed, and the same story from many sites is posted only once.
+
+**Captions.** AI (Gemini, free) writes in its own words, specific to the story: score, star player, turning point,
+what it means, and one question for fans. It never invents facts and never uses "Like if / Share if" bait.
+
+**Pictures.** It uses **real, free-licence photos**: first photos of the actual match, then the newest photos of the players
+(Wikimedia Commons, Openverse, Pexels, Pixabay). They are edited into a pro design with team colours, a big headline, a stat badge
+or scoreboard, your logo, and photographer credits. Press photos are never used.
+
+**Reels only for big stories** (finals, superstar news, big-team results). A reel shows a different photo in every scene,
+a scoreboard, a counting stat and an AI voice telling the actual story. Everything else is a picture post.
+
+**Daily fan debate** at 9 pm (Pakistan time) to get comments.
 
 ## Setup (about 30-45 minutes, one time)
 
@@ -25,6 +28,9 @@ Follow these guides in order:
 2. [guides/2-ai-key.md](guides/2-ai-key.md): get a free Gemini key
 3. [guides/3-github.md](guides/3-github.md): put the bot on GitHub and switch it on
 4. [guides/4-change-settings.md](guides/4-change-settings.md): change page name, logo, music, schedule, niche
+5. [guides/5-oracle-server.md](guides/5-oracle-server.md): **fastest mode**, a free always-on server (results in about 1 minute)
+
+GitHub alone works too (steps 1-3), but it only checks every 5 minutes and often starts late.
 
 ## Files
 

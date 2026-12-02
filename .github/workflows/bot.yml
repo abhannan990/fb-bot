@@ -2,11 +2,11 @@ name: Facebook bot
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # every 10 minutes (GitHub sometimes starts a few minutes late)
+    - cron: "*/5 * * * *"    # every 5 minutes (GitHub often starts late). For ~1 minute speed use the server (guide 5)
   workflow_dispatch:          # lets you press "Run workflow" by hand
     inputs:
       mode:
-        description: "auto = normal | now = post now | preview = make files, don't post | check = test keys | demo = design test, no keys needed"
+        description: "auto = normal | now = post now | preview = make files, don't post | check = test keys | demo = design test with real results, nothing posted"
         default: preview
         type: choice
         options: [auto, now, preview, check, demo]

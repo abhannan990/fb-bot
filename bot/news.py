@@ -22,6 +22,7 @@ SOURCE_NAMES = {
     "independent": "The Independent", "mirror": "Mirror", "wisden": "Wisden", "crictracker": "CricTracker",
     "cricketaddictor": "CricketAddictor", "dawn": "Dawn", "geo": "Geo News", "cricket": "cricket.com.au",
     "autosport": "Autosport", "cbssports": "CBS Sports", "aljazeera": "Al Jazeera",
+    "mmafighting": "MMA Fighting", "mmajunkie": "MMA Junkie", "motorsport": "Motorsport.com",
 }
 
 
@@ -49,7 +50,16 @@ def similar(a, b):
     return difflib.SequenceMatcher(None, norm_title(a), norm_title(b)).ratio() > 0.72
 
 
-def _read_feed(url):
+def feed_list(niche):
+    """feeds can be a plain list, or grouped by sport: {football: [...], cricket: [...]}"""
+    f = niche["feeds"]
+    if isinstance(f, dict):
+        return [(sport, u) for sport, urls in f.items() for u in (urls or [])]
+    return [("general", u) for u in f]
+
+
+def _read_feed(item):
+    sport, url = item
     try:
         r = requests.get(url, headers={"User-Agent": UA}, timeout=20)
         r.raise_for_status()
@@ -75,6 +85,7 @@ def _read_feed(url):
             "url": link,
             "source": source,
             "published": calendar.timegm(ts) if ts else time.time(),
+            "sport": sport,
         })
     return url, items, None
 
@@ -82,14 +93,15 @@ def _read_feed(url):
 def fetch_candidates(cfg, state):
     """Return fresh, not-yet-posted, allowed stories, newest first, grouped by topic."""
     niche = cfg["n"]
-    with ThreadPoolExecutor(max_workers=12) as pool:
-        results = list(pool.map(_read_feed, niche["feeds"]))
+    feeds = feed_list(niche)
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        results = list(pool.map(_read_feed, feeds))
     stories, dead = [], []
     for url, items, err in results:
         stories += items
         if err:
             dead.append(f"{url} ({err})")
-    log(f"Read {len(niche['feeds']) - len(dead)}/{len(niche['feeds'])} feeds, {len(stories)} stories")
+    log(f"Read {len(feeds) - len(dead)}/{len(feeds)} feeds, {len(stories)} stories")
     for d in dead:
         log(f"  feed problem: {d}")
 
@@ -98,6 +110,9 @@ def fetch_candidates(cfg, state):
     seen_titles = [s["title"] for s in state["seen"][-300:]]
     banned = [w.lower() for w in niche.get("banned_words", [])]
     now = time.time()
+
+    # matches we already posted a result card for: skip news reports of the same match for 4 hours
+    done_matches = [m["teams"] for m in state.get("results_posted", []) if now - m["ts"] < 4 * 3600]
 
     stories.sort(key=lambda s: s["published"])  # oldest first, so a cluster keeps its earliest report
     clusters = []
@@ -109,9 +124,13 @@ def fetch_candidates(cfg, state):
             continue
         if any(similar(s["title"], t) for t in seen_titles):
             continue
+        if any(all(t.lower() in text for t in teams) for teams in done_matches):
+            continue
         for c in clusters:  # same story from another site -> join its cluster
             if similar(s["title"], c["title"]):
                 c["sources"].add(s["source"])
+                if c["sport"] == "general":
+                    c["sport"] = s["sport"]
                 c["latest"] = max(c["latest"], s["published"])
                 c["also"].append(s)
                 break

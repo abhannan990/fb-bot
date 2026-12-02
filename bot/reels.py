@@ -124,6 +124,21 @@ def _hook_layer(cfg, data, story):
     return layer
 
 
+def _score_layer(cfg, data, story):
+    """Results: league, headline and a big scoreboard in the middle of the screen."""
+    from .images import draw_scoreboard, league_pill
+    layer, accent = _layer(), hex_rgb(cfg["n"]["colors"][1])
+    d = ImageDraw.Draw(layer)
+    r = story["result"]
+    y = int(H * 0.40)
+    league_pill(d, 70, y, r["league_name"], accent, 34)
+    y += 80
+    f, lines, size = fit_text(d, strip_emoji(data["image_headline"]).upper(), "black", W - 140, 260, 110, 60, 1.0)
+    y = rich_lines(d, lines, f, 70, y, size, data.get("highlight"), accent, 1.0)
+    draw_scoreboard(layer, r, y + 50, accent, W)
+    return layer
+
+
 def _box_layer(cfg, text, highlight=None):
     """Story lines in solid boxes (news-reel style), lower third."""
     layer = _layer()
@@ -188,10 +203,10 @@ def _number_parts(value):
 
 def make_reel(cfg, data, story, out_path, workdir, photos=()):
     accent = hex_rgb(cfg["n"]["colors"][1])
-    is_own = not story.get("url")
+    is_own = not story.get("url") and not story.get("result")
     # ---- scenes ----
     lines = [x for x in data.get("reel_scenes", []) if x.strip()][:4]
-    scenes = [("hook", None)] + [("line", x) for x in lines[1:] or lines]
+    scenes = [("score" if story.get("result") else "hook", None)] + [("line", x) for x in lines[1:] or lines]
     if data.get("stat"):
         scenes.insert(2 if len(scenes) > 1 else 1, ("stat", data["stat"]))
     if not is_own:
@@ -218,6 +233,8 @@ def make_reel(cfg, data, story, out_path, workdir, photos=()):
     for kind, val in scenes:
         if kind == "hook":
             layers.append(_hook_layer(cfg, data, story))
+        elif kind == "score":
+            layers.append(_score_layer(cfg, data, story))
         elif kind == "line":
             layers.append(_box_layer(cfg, val, data.get("highlight")))
         elif kind == "outro":
@@ -299,7 +316,7 @@ def make_reel(cfg, data, story, out_path, workdir, photos=()):
             frame.alpha_composite(static)
         text_frame(si, frame, f)
         if scenes[si][0] != "outro":
-            _credit(frame, credits[si], "" if is_own else story["source"])
+            _credit(frame, credits[si], story["source"] if story.get("url") else "")
         return frame
 
     for f in range(total):
