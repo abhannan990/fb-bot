@@ -275,7 +275,7 @@ def make_reel(cfg, data, story, out_path, workdir, photos=()):
             d = ImageDraw.Draw(frame)
             num, pre, post = _number_parts(strip_emoji(str(val["value"])))
             count_t = min(1.0, local / (0.9 * FPS))
-            shown = f"{pre}{int(num * (1 - (1 - count_t) ** 3)):,}{post}" if num is not None else pre
+            shown = f"{pre}{round(num * (1 - (1 - count_t) ** 3)):,}{post}" if num is not None else pre
             vf = font("black", 300 if len(shown) <= 4 else 210)
             cy = H * 0.56
             d.text((W / 2 + 6, cy + 8), shown, font=vf, fill=(0, 0, 0), anchor="ms")
