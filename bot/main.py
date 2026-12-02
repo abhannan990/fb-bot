@@ -88,14 +88,17 @@ def make_media(cfg, data, story, kind, stamp):
         os.makedirs(work, exist_ok=True)
         return make_reel(pcfg, data, story, os.path.join(OUTPUT, f"{stamp}-reel.mp4"), work, photos)
     data["used_ai_image"] = False
+    W, H = cfg.get("post_size", [1080, 1350])
     if photos:
-        bg, credit = prepare_photo(photos[0].img, 1080, 1080), photos[0].credit
+        bg, credit = prepare_photo(photos[0].img, W, H), photos[0].credit
         data["photo_credits"] = [credit]
     else:
         credit = None
-        bg = ai_background(data["image_prompt"], cfg["n"]["image_style"], 1080, 1080)
+        bg = ai_background(data["image_prompt"], cfg["n"]["image_style"], W, H)
         data["used_ai_image"] = bg is not None
-        bg = bg or template_background(pcfg["n"]["colors"], 1080, 1080)
+        bg = bg or template_background(pcfg["n"]["colors"], W, H)
+    if bg.size != (W, H):
+        bg = prepare_photo(bg, W, H)
     return make_post_image(pcfg, data, story, bg, os.path.join(OUTPUT, f"{stamp}-post.jpg"), credit)
 
 

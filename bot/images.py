@@ -1,4 +1,4 @@
-"""Makes the 1080x1080 post image: AI background + headline + logo + source credit."""
+"""Makes the 1080x1350 (4:5) post image: AI background + headline + logo + source credit."""
 import io
 import os
 import random
@@ -244,7 +244,7 @@ def vignette(w, h, strength=120):
 # ---------- the post image ----------
 
 def make_post_image(cfg, data, story, bg, out_path, credit=None):
-    W = H = 1080
+    W, H = bg.size
     accent = hex_rgb(cfg["n"]["colors"][1])
     dark = hex_rgb(cfg["n"]["colors"][0])
     result = story.get("result")

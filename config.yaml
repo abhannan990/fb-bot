@@ -72,6 +72,7 @@ ai_label: "🤖 Image made with AI"   # added when an AI image or AI voice is us
 # ---------------- Photos ----------------
 # Real photos come from Wikimedia Commons (free licences, no key) and Openverse (no key).
 # For even more photos add free keys as GitHub secrets: PEXELS_API_KEY and PIXABAY_API_KEY (see guide 2).
+post_size: [1080, 1350]   # 4:5 portrait fills the phone screen. [1080, 1080] = square
 use_real_photos: true
 
 # ---------------- Reel options ----------------
