@@ -25,9 +25,9 @@ concurrency:
 
 jobs:
   run:
-    # Automatic runs start only after you add the variable BOT_ENABLED = true (see guides/3-github.md).
+    # Automatic runs are ON. To pause them, add the variable BOT_ENABLED = false (Settings > Secrets and variables > Actions > Variables).
     # Pressing "Run workflow" by hand always works.
-    if: github.event_name == 'workflow_dispatch' || vars.BOT_ENABLED == 'true'
+    if: github.event_name == 'workflow_dispatch' || vars.BOT_ENABLED != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
