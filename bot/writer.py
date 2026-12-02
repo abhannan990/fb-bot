@@ -33,10 +33,12 @@ Reel (only used for big stories): tell THIS story like a sports TV reporter.
 - reel_scenes: 4-5 on-screen lines in story order: what happened -> key moment(s) with numbers -> what it means/what's next.
 - voiceover: 55-80 words, narrates the same facts (score, key players, turning point, what's next), then one question.
 
-Return ONLY JSON in exactly this shape:
+importance = a number 1-10: 10 = huge global story (World Cup final, superstar transfer), 5 = normal league news, 2 = minor.
+
+Return ONLY valid JSON in exactly this shape:
 {{
   "skip": false,
-  "importance": 1-10 (10 = huge global story like a World Cup final or a superstar transfer; 5 = normal league news; 2 = minor),
+  "importance": 5,
   "image_headline": "max 6 words, punchy",
   "highlight": "ONE word from image_headline to colour (the most exciting word)",
   "image_subline": "max 12 words with the key fact",
@@ -65,10 +67,12 @@ Rules:
 - Never invent facts, minutes, assists, table positions or quotes. Max 60 words. No hashtags or links in the caption.
 - No engagement bait ("Like if", "Share if", "Tag").
 
-Return ONLY JSON:
+importance = a number 1-10: finals, derbies, giants losing = 8-10; normal league game = 5.
+
+Return ONLY valid JSON:
 {{
   "skip": false,
-  "importance": 1-10 (finals, derbies, giants losing = 8-10; normal league game = 5),
+  "importance": 5,
   "image_headline": "max 5 words, e.g. ARSENAL WIN THE DERBY",
   "highlight": "one word from image_headline",
   "image_subline": "max 10 words, e.g. Saka and Odegaard on target at the Emirates",
@@ -144,7 +148,11 @@ def _parse(text):
     m = re.search(r"\{.*\}", text, re.S)
     if not m:
         raise ValueError("AI did not return JSON")
-    return json.loads(m.group(0))
+    try:
+        return json.loads(m.group(0))
+    except json.JSONDecodeError:
+        from json_repair import repair_json  # fixes small mistakes like a missing comma
+        return json.loads(repair_json(m.group(0)))
 
 
 def write_post(cfg, story, article, prompt=None):

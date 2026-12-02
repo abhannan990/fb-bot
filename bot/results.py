@@ -171,7 +171,7 @@ def result_story(r):
         lines.append(f"{x['name']}: {x['score']}{' (winner)' if x['winner'] else ''}")
     if r["details"]:
         lines.append("Scorers: " + "; ".join(r["details"]))
-    stars = [x["star_line"] for x in s if x.get("star_line")]
+    stars = [f"{x['star_line']} (for {x['name']})" for x in s if x.get("star_line")]
     if stars:
         lines.append("Top performers: " + "; ".join(stars))
     if r["notes"]:

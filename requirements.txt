@@ -7,3 +7,4 @@ google-genai>=1.0
 anthropic>=0.40
 imageio-ffmpeg>=0.5
 gTTS>=2.5
+json-repair>=0.30
