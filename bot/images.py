@@ -195,16 +195,28 @@ def draw_scoreboard(img, result, y, accent, W):
             d.text((pad + 110, y + 36), strip_emoji(x["name"]).upper(), font=font("black", 38), fill="white", anchor="lm")
             y += 84
         return y
-    bw, bh = 330, 120
+    long_score = len(f"{s[0]['score']}{s[1]['score']}") > 3
+    bw, bh = (290 if long_score else 330), 120
     d.rounded_rectangle((pad - 10, y - 10, W - pad + 10, y + bh + 10), radius=22, fill=(0, 0, 0, 165))
     _team_box(d, pad, y, bw, bh, s[0], accent)
     _team_box(d, W - pad - bw, y, bw, bh, s[1], accent)
     if result["kind"] == "fight":
         mid, mf = "DEF.", font("black", 64)
     else:
-        mid, mf = f"{s[0]['score']} - {s[1]['score']}", font("black", 92)
+        mid = f"{s[0]['score']} - {s[1]['score']}"
+        size = 92
+        while size > 40 and d.textlength(mid, font=font("black", size)) > W - 2 * pad - 2 * bw - 30:
+            size -= 4
+        mf = font("black", size)
     d.text((W / 2, y + bh / 2 + 4), mid, font=mf, fill="white", anchor="mm")
     y += bh + 26
+    if not result.get("details") and any(x.get("star_line") for x in s):
+        ff = font("bold", 24)
+        if s[0].get("star_line"):
+            d.text((pad + 6, y), s[0]["star_line"], font=ff, fill=(235, 235, 235))
+        if s[1].get("star_line"):
+            d.text((W - pad - 6, y), s[1]["star_line"], font=ff, fill=(235, 235, 235), anchor="ra")
+        y += 32
     if result.get("details"):
         ff = font("bold", 24)
         abbr = [x.get("abbr", "") for x in s]

@@ -37,7 +37,15 @@ def _side(c):
     name = team.get("displayName") or ath.get("displayName") or "?"
     color = team.get("color") or ""
     alt = team.get("alternateColor") or ""
+    star, star_line = "", ""
+    for cat in c.get("leaders") or []:  # NBA/NFL: top performer of each team
+        if cat.get("name") in ("points", "rating", "passingYards") and cat.get("leaders"):
+            top = cat["leaders"][0]
+            star = (top.get("athlete") or {}).get("displayName", "")
+            star_line = f"{star} {top.get('displayValue', '')} {cat.get('abbreviation', '').upper()}".strip()
+            break
     return {
+        "star": star, "star_line": star_line,
         "name": name,
         "short": team.get("shortDisplayName") or ath.get("shortName") or name,
         "abbr": team.get("abbreviation") or "",
@@ -163,6 +171,9 @@ def result_story(r):
         lines.append(f"{x['name']}: {x['score']}{' (winner)' if x['winner'] else ''}")
     if r["details"]:
         lines.append("Scorers: " + "; ".join(r["details"]))
+    stars = [x["star_line"] for x in s if x.get("star_line")]
+    if stars:
+        lines.append("Top performers: " + "; ".join(stars))
     if r["notes"]:
         lines.append(f"Note: {r['notes']}")
     if r["espn_headline"]:

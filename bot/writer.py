@@ -189,10 +189,17 @@ def fallback_result(story):
     """If the AI is down, still post the result straight away with a simple caption."""
     r = story["result"]
     s = r["sides"]
-    if r["kind"] == "match":
-        head = f"{s[0]['short']} {s[0]['score']}-{s[1]['score']} {s[1]['short']}"
-    else:
-        head = story["title"]
+    winner = next((x for x in s if x["winner"]), None)
+    loser = next((x for x in s if x is not winner), s[-1]) if winner else None
+    head = f"{winner['short']} WIN" if winner else "HONOURS EVEN"
+    # star players for the photo: winning team's scorers (football) or top scorer (NBA)
+    stars = [g.rsplit(" ", 2)[0] for g in r["details"] if winner and g.endswith(f"({winner['abbr']})")]
+    stars = [" ".join(w for w in g.split() if not w[0].isdigit() and not w.startswith("(")) for g in stars]
+    stars += [x["star"] for x in ([winner] if winner else s) if x.get("star")]
+    scenes = [f"{winner['name']} beat {loser['name']}" if winner else story["title"]]
+    if r["details"]:
+        scenes.append("Goals: " + ", ".join(d.rsplit(" (", 1)[0] for d in r["details"][:3]))
+    scenes += [x["star_line"] for x in s if x.get("star_line")]
     cap = f"🚨 FULL TIME: {story['title']}"
     if r["details"]:
         cap += "\n⚽ " + ", ".join(r["details"][:6])
@@ -200,8 +207,8 @@ def fallback_result(story):
     tags = ["#" + "".join(ch for ch in x["short"] if ch.isalnum()) for x in s[:2]]
     return {"skip": False, "importance": 6, "image_headline": head.upper(), "highlight": "",
             "image_subline": r["league_name"], "caption": cap, "hashtags": tags + ["#FullTime"],
-            "reel_scenes": [story["title"]], "voiceover": story["title"], "people": [x["name"] for x in s if x["winner"]][:1],
-            "event_photo_search": r["event_name"], "photo_keywords": f"{story['sport']} stadium",
+            "reel_scenes": scenes[:4], "voiceover": "Full time. " + ". ".join(scenes[:3]) + ". What did you make of that?", "people": list(dict.fromkeys(stars))[:2],
+            "event_photo_search": r["event_name"], "photo_keywords": f"{story['sport'].replace('-', ' ')} game action",
             "team_colors": [x["color"] for x in s if x["winner"] and x["color"]][:1], "image_prompt": "stadium at night", "stat": None}
 
 

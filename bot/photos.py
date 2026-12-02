@@ -20,7 +20,11 @@ from .util import log
 
 UA = f"SportsPageBot/1.0 (https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'sports-page-bot')})"
 OK_LICENSE = re.compile(r"^(cc[ -]by(-sa)?[ -]?[\d.]*|cc0|public domain|pd\b|pdm|by|by-sa)", re.I)
-BAD = re.compile(r"\b(nc|nd|non-?commercial|no-?deriv|fair use|non-free|logo|crest|badge|emblem|kit|map|flag|signature|chart|diagram)\b", re.I)
+BAD = re.compile(r"\b(nc|nd|non-?commercial|no-?deriv|fair use|non-free|logo|crest|badge|emblem|kit|map|flag|signature|"
+                 r"chart|diagram|programme|program|ticket|scan|document|poster|stamp|plaque|statue|card|cover|book|"
+                 r"magazine|newspaper|autograph|shirt|jersey|military|air force|army|navy|volunteer|charity|"
+                 r"hospital|school|building|exterior|construction|grave|memorial|museum|mural|sign)s?\b", re.I)
+TEAM_WORDS = re.compile(r"\b(club|team|franchise|f\.c\.|fc|national .* team|association football|organisation|organization)\b", re.I)
 
 
 class Photo:
@@ -76,7 +80,8 @@ def _commons_info(titles):
         meta = info.get("extmetadata", {})
         lic = (meta.get("LicenseShortName", {}) or {}).get("value", "")
         desc = (meta.get("ImageDescription", {}) or {}).get("value", "") + page.get("title", "")
-        if not OK_LICENSE.match(lic.strip()) or BAD.search(lic) or BAD.search(page.get("title", "")):
+        if (not OK_LICENSE.match(lic.strip()) or BAD.search(lic) or BAD.search(page.get("title", ""))
+                or BAD.search(re.sub(r"<[^>]+>", " ", desc)[:300])):
             continue
         if min(info.get("width", 0), info.get("height", 0)) < 700:
             continue
@@ -93,21 +98,27 @@ def _commons_info(titles):
 
 
 def _wiki_page(name, hint=""):
-    """Find the right Wikipedia page, e.g. 'Arsenal' -> 'Arsenal F.C.' (uses a search, so close names work)."""
+    """Find the right Wikipedia page ('Haaland' -> 'Erling Haaland') and whether it is a team, not a person."""
     j = _get("https://en.wikipedia.org/w/api.php", params={
-        "action": "query", "format": "json", "list": "search", "srsearch": f"{name} {hint}".strip(),
-        "srlimit": 1}).json()
-    hits = j.get("query", {}).get("search", [])
-    return hits[0]["title"] if hits else name
+        "action": "query", "format": "json", "generator": "search", "gsrsearch": f"{name} {hint}".strip(),
+        "gsrlimit": 1, "prop": "description"}).json()
+    pages = list((j.get("query", {}).get("pages") or {}).values())
+    if not pages:
+        return name, False
+    return pages[0]["title"], bool(TEAM_WORDS.search(pages[0].get("description", "") or ""))
 
 
 def wikimedia_people(name, limit=3, hint=""):
     """Photos of a player/team: their Wikipedia main photo first, then other Commons photos."""
     files = []
     try:
-        title = _wiki_page(name, hint)
+        title, is_team = _wiki_page(name, hint)
         if title != name:
             log(f"Wikipedia: '{name}' -> '{title}'")
+        if is_team:  # team searches return programmes, buildings, crests... use player/match photos instead
+            log(f"'{title}' is a team - skipping team photo search")
+            return []
+        name = re.sub(r"\s*\(.*?\)", "", title)
         j = _get("https://en.wikipedia.org/w/api.php", params={
             "action": "query", "format": "json", "titles": title, "redirects": 1,
             "prop": "pageimages", "piprop": "name"}).json()
@@ -122,8 +133,7 @@ def wikimedia_people(name, limit=3, hint=""):
         files += [r["title"] for r in j.get("query", {}).get("search", []) if r["title"] not in files]
     except Exception as e:
         log(f"Commons search failed for {name}: {e}")
-    generic = {"national", "cricket", "football", "team", "club", "fc", "the", "of", "and", "men's", "women's", "f.c."}
-    keys = [t for t in name.lower().split() if t not in generic and len(t) > 2] or [name.lower()]
+    keys = [name.split()[-1].lower()]  # the surname must appear in the photo's title or description
     found = []
     for f in _commons_info(files):
         if not any(k in (f["title"] + f["desc"]).lower() for k in keys):
