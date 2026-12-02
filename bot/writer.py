@@ -42,7 +42,7 @@ Return ONLY valid JSON in exactly this shape:
   "image_headline": "max 6 words, punchy",
   "highlight": "ONE word from image_headline to colour (the most exciting word)",
   "image_subline": "max 12 words with the key fact",
-  "stat": {{"value": "the single most impressive number from the facts, e.g. 112 or 45 (or empty)", "label": "max 4 words, e.g. POINTS IN THE GAME"}},
+  "stat": {{"value": "ONLY a really impressive number from the facts (goals, points, runs, record, fee), e.g. 45 or 100M. Leave EMPTY if there is none - never things like '2 players' or '1 week'", "label": "max 4 words, e.g. POINTS IN THE GAME"}},
   "caption": "the Facebook caption",
   "hashtags": ["3 to 5 hashtags, specific ones first (team/player/competition)"],
   "reel_scenes": ["4-5 lines, max 9 words each"],
@@ -64,7 +64,8 @@ RESULT DATA (true facts, use only these):
 Rules:
 - First line: the result with emojis, e.g. "FULL TIME 🔥 Arsenal 2-1 Chelsea". Then who scored / starred (from the data only),
   what it means if obvious from the data (e.g. a final win = trophy), then ONE question for fans.
-- Never invent facts, minutes, assists, table positions or quotes. Max 60 words. No hashtags or links in the caption.
+- Never invent facts, minutes, assists, table positions or quotes. Only use details from the data, and
+  always say which team a player plays for correctly. Max 60 words. No hashtags or links in the caption.
 - No engagement bait ("Like if", "Share if", "Tag").
 
 importance = a number 1-10: finals, derbies, giants losing = 8-10; normal league game = 5.
