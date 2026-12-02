@@ -268,7 +268,7 @@ def find_photos(data, want=4):
             log(f"Wikimedia failed for {name}: {e}")
     # general stock photos only when we found NOTHING about this story (better to reuse a relevant photo)
     query = data.get("photo_keywords") or "sports stadium"
-    for fn in (pexels, pixabay, openverse):
+    for fn in (pexels, pixabay):  # (Openverse photos were too random for news, so it is not used)
         if photos:
             break
         try:

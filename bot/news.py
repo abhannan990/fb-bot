@@ -39,7 +39,7 @@ TRUSTED = ["bbc", "espn", "sky sports", "reuters", "associated press", "ap news"
            "khaleej times", "the national", "express tribune", "news18", "india today", "firstpost"]
 JUNK = re.compile(r"(university|college|high school|athletics announces|schedule announced|tickets? on sale|"
                   r"live stream|how to watch|tv channel|betting|odds|prediction|preview:|fantasy|mock draft|squads|all.access|"
-                  r"podcast|quiz|ranking the|power rankings|^[A-Z0-9-]+/?$)", re.I)
+                  r"podcast|quiz|ranking the|power rankings| \| |^[A-Z0-9-]+/?$)", re.I)
 
 
 def _trusted(source):

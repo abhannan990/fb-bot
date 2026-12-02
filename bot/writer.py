@@ -217,7 +217,7 @@ def fallback_news(story):
     import re as _re
     title = story["title"].strip()
     words = title.split()
-    head = " ".join(words[:7]) + ("..." if len(words) > 7 else "")
+    head = title if len(words) <= 12 else " ".join(words[:12]).rstrip(",:;") + "..."
     summ = story.get("summary", "")
     summ = summ if len(summ) < 220 else summ[:217].rsplit(" ", 1)[0] + "..."
     names = _re.findall(r"\b[A-Z][a-z]+(?:[ -][A-Z][a-z]+)+\b", title)  # e.g. "Max Verstappen"
