@@ -131,12 +131,18 @@ def _ask_gemini(cfg, prompt):
     if not key:
         raise RuntimeError("GEMINI_API_KEY secret is missing")
     try:  # fail fast (45s) instead of the SDK's long hidden retries, then try the next model
-        client = genai.Client(api_key=key, http_options={"timeout": 45000, "retry_options": {"attempts": 1}})
+        client = genai.Client(api_key=key, http_options={"api_version": "v1beta", "timeout": 45000, "retry_options": {"attempts": 1}})
     except Exception:
-        client = genai.Client(api_key=key, http_options={"timeout": 45000})
+        client = genai.Client(api_key=key, http_options={"api_version": "v1beta", "timeout": 45000})
     last = None
-    for model in dict.fromkeys([cfg["gemini_model"], "gemini-flash-latest", "gemini-3.5-flash",
-                                "gemini-3.5-flash-lite", "gemini-flash-lite-latest"]):
+    models = [cfg["gemini_model"], "gemini-flash-latest", "gemini-3.5-flash",
+              "gemini-flash-lite-latest", "gemini-3.5-flash-lite"]
+    try:  # also try any other Flash model this key can use, newest first
+        names = [m.name.split("/")[-1] for m in client.models.list()]
+        models += sorted((n for n in names if "flash" in n and not any(x in n for x in ("image", "tts", "audio", "live", "embed", "preview-0"))), reverse=True)
+    except Exception:
+        pass
+    for model in list(dict.fromkeys(models))[:8]:
         t0 = time.time()
         try:
             resp = client.models.generate_content(
