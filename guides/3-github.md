@@ -38,7 +38,11 @@ In your repo: **Settings → Secrets and variables → Actions → New repositor
 3. Run again with mode **preview**. When it finishes, scroll down to **Artifacts** and download `bot-output`
    to see the picture or reel and caption. Nothing is posted yet.
 4. Happy? Run with mode **now**. It posts to your page.
-5. From now on it runs **by itself every 10 minutes**. You can turn your laptop off. 🎉
+5. **Switch on automatic posting:** **Settings → Secrets and variables → Actions → Variables tab → New repository variable**.
+   Name `BOT_ENABLED`, value `true`. From now on it runs **by itself every 10 minutes**. You can turn your laptop off. 🎉
+   (To pause it, change the value to `false`.)
+6. Before step 5, make the repo **public**: **Settings → General →** scroll to the bottom **→ Change visibility → Public**.
+   Private repos only get 2,000 free minutes a month, which a 10-minute schedule uses up in about two weeks.
 
 ## Errors and alerts
 - When a run fails, GitHub **emails you** automatically.
@@ -47,4 +51,4 @@ In your repo: **Settings → Secrets and variables → Actions → New repositor
 - If the "Save what was posted" step fails: **Settings → Actions → General → Workflow permissions → Read and write**.
 
 ## To pause the bot
-**Actions** → **Facebook bot** → **⋯** (top right) → **Disable workflow**. Enable it again the same way.
+Set the variable `BOT_ENABLED` to `false` (step 5). Set it back to `true` to start again.
