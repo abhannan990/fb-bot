@@ -173,7 +173,12 @@ def do_news(cfg, state, args, now):
         breaking = is_breaking(story, cfg)
         log(f"Story [{story['sport']}]: {story['title']}  [{', '.join(sorted(story['sources']))}]"
             f"{'  BREAKING' if breaking else ''}")
-        data = write_post(cfg, story, article_text(story["url"]))
+        try:
+            data = write_post(cfg, story, article_text(story["url"]))
+        except Exception as e:  # AI down: still post the news with a simple caption
+            from .writer import fallback_news
+            log(f"AI failed, using simple caption: {str(e)[:120]}")
+            data = fallback_news(story)
         if data.get("skip"):
             log("AI says this topic is not suitable - skipping it.")
             st.mark_seen(state, story, "skipped")
@@ -316,6 +321,24 @@ def run_demo(cfg):
             for d in json.load(f):
                 publish(cfg, d["content"], {**d["story"], "breaking": True}, d.get("kind", "photo"), "preview")
         return
+    from .news import article_text, fetch_candidates
+    from .writer import fallback_news
+    news, nsports = [], set()
+    for c in sport_mix_order(fetch_candidates(cfg, {"seen": []}), {}, cfg, lambda c, cfg: False):
+        if c["sport"] not in nsports and len(c["sources"]) >= 1:
+            news.append(c)
+            nsports.add(c["sport"])
+        if len(news) == 3:
+            break
+    for story in news:
+        log(f"Demo news [{story['sport']}]: {story['title']}")
+        try:
+            data = write_post(cfg, story, article_text(story["url"]))
+        except Exception as e:
+            log(f"(no AI: {str(e)[:60]}) using simple caption")
+            data = fallback_news(story)
+        if not data.get("skip"):
+            publish(cfg, data, {**story, "breaking": False}, "photo", "preview")
     for i, r in enumerate(picked):
         story = result_story(r)
         try:

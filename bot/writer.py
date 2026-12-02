@@ -212,6 +212,23 @@ def fallback_result(story):
             "team_colors": [x["color"] for x in s if x["winner"] and x["color"]][:1], "image_prompt": "stadium at night", "stat": None}
 
 
+def fallback_news(story):
+    """Simple post when the AI is not available: real headline, summary and source."""
+    import re as _re
+    title = story["title"].strip()
+    words = title.split()
+    head = " ".join(words[:7]) + ("..." if len(words) > 7 else "")
+    summ = story.get("summary", "")
+    summ = summ if len(summ) < 220 else summ[:217].rsplit(" ", 1)[0] + "..."
+    names = _re.findall(r"\b[A-Z][a-z]+(?:[ -][A-Z][a-z]+)+\b", title)  # e.g. "Max Verstappen"
+    return {"skip": False, "importance": 5, "image_headline": head, "highlight": "", "image_subline": "",
+            "stat": None, "caption": f"🚨 {title}\n\n{summ}\n\nWhat do you think? 👇".replace("\n\n\n", "\n\n"),
+            "hashtags": [f"#{story.get('sport', 'sports').replace('-', '').title()}"],
+            "reel_scenes": [head], "voiceover": title, "people": names[:2] or [title],
+            "event_photo_search": title, "photo_keywords": f"{story.get('sport', 'sports').replace('-', ' ')} action",
+            "team_colors": [], "image_prompt": "stadium"}
+
+
 def debate_prompt(cfg, titles):
     n = cfg["n"]
     return DEBATE_PROMPT.format(page=cfg["page_name"], audience=n["audience"],
