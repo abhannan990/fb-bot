@@ -1,6 +1,7 @@
 """Asks the AI (Gemini or Claude) to write the caption, image text and reel script."""
 import json
 import os
+import time
 import re
 
 from .util import log
@@ -129,18 +130,24 @@ def _ask_gemini(cfg, prompt):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("GEMINI_API_KEY secret is missing")
-    client = genai.Client(api_key=key)
+    try:  # fail fast (45s) instead of the SDK's long hidden retries, then try the next model
+        client = genai.Client(api_key=key, http_options={"timeout": 45000, "retry_options": {"attempts": 1}})
+    except Exception:
+        client = genai.Client(api_key=key, http_options={"timeout": 45000})
     last = None
     for model in dict.fromkeys([cfg["gemini_model"], "gemini-flash-latest", "gemini-3.5-flash",
                                 "gemini-3.5-flash-lite", "gemini-flash-lite-latest"]):
+        t0 = time.time()
         try:
             resp = client.models.generate_content(
                 model=model, contents=prompt,
                 config={"response_mime_type": "application/json", "temperature": 0.9})
+            log(f"AI: {model} answered in {time.time() - t0:.0f}s")
             return resp.text
-        except Exception as e:  # model retired / not found / busy: try the next one
+        except Exception as e:  # model retired / not found / busy / slow: try the next one
             last = e
-            if not any(x in str(e) for x in ("404", "NOT_FOUND", "no longer available", "503", "429")):
+            log(f"AI: {model} failed after {time.time() - t0:.0f}s: {str(e)[:120]}")
+            if not any(x in str(e).lower() for x in ("404", "not_found", "no longer available", "503", "429", "500", "timeout", "timed out", "unavailable", "overloaded")):
                 raise
     raise last
 
