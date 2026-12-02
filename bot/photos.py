@@ -48,6 +48,9 @@ def _load(url, min_side=700):
     img = ImageOps.exif_transpose(img).convert("RGB")
     if min(img.size) < min_side:
         raise ValueError("photo too small")
+    sat = img.convert("HSV").resize((64, 64)).getchannel("S")
+    if sum(sat.getdata()) / 4096 < 25:
+        raise ValueError("black-and-white photo")
     return img
 
 
@@ -109,8 +112,8 @@ def _wiki_page(name, hint=""):
 
 
 def wikimedia_people(name, limit=3, hint=""):
-    """Photos of a player/team: their Wikipedia main photo first, then other Commons photos."""
-    files = []
+    """Photos of a player: their Wikipedia main photo first, then other recent Commons photos."""
+    files, lead = [], None
     try:
         title, is_team = _wiki_page(name, hint)
         if title != name:
@@ -124,7 +127,8 @@ def wikimedia_people(name, limit=3, hint=""):
             "prop": "pageimages", "piprop": "name"}).json()
         for p in (j.get("query", {}).get("pages") or {}).values():
             if p.get("pageimage"):
-                files.append("File:" + p["pageimage"])
+                lead = "File:" + p["pageimage"].replace("_", " ")
+                files.append(lead)
     except Exception as e:
         log(f"Wikipedia lookup failed for {name}: {e}")
     try:
@@ -133,11 +137,16 @@ def wikimedia_people(name, limit=3, hint=""):
         files += [r["title"] for r in j.get("query", {}).get("search", []) if r["title"] not in files]
     except Exception as e:
         log(f"Commons search failed for {name}: {e}")
-    keys = [name.split()[-1].lower()]  # the surname must appear in the photo's title or description
+    tokens = [t for t in re.sub(r"[^\w\s-]", " ", name.lower()).split() if len(t) > 1]
+    min_year = time.gmtime().tm_year - 8
     found = []
     for f in _commons_info(files):
-        if not any(k in (f["title"] + f["desc"]).lower() for k in keys):
-            continue  # make sure the photo is really about this person
+        text = (f["title"] + " " + re.sub(r"<[^>]+>", " ", f["desc"])).lower()
+        if f["title"] != lead:
+            if not all(t in text for t in tokens):
+                continue  # full name must match (avoids an old hockey player with the same surname)
+            if f["year"] < min_year:
+                continue  # only recent photos: current team, current kit
         try:
             found.append(Photo(_load(f["url"]), f["credit"], "wikimedia"))
         except Exception:
@@ -257,12 +266,13 @@ def find_photos(data, want=4):
             photos += got
         except Exception as e:
             log(f"Wikimedia failed for {name}: {e}")
+    # general stock photos only when we found NOTHING about this story (better to reuse a relevant photo)
     query = data.get("photo_keywords") or "sports stadium"
     for fn in (pexels, pixabay, openverse):
-        if len(photos) >= want:
+        if photos:
             break
         try:
-            got = fn(query, limit=want - len(photos))
+            got = fn(query, limit=min(want, 2))
             log(f"{fn.__name__}: {len(got)} photo(s) for '{query}'")
             photos += got
         except Exception as e:
