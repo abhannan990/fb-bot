@@ -195,7 +195,7 @@ def fallback_result(story):
     # star players for the photo: winning team's scorers (football) or top scorer (NBA)
     stars = [g.rsplit(" ", 2)[0] for g in r["details"] if winner and g.endswith(f"({winner['abbr']})")]
     stars = [" ".join(w for w in g.split() if not w[0].isdigit() and not w.startswith("(")) for g in stars]
-    stars += [x["star"] for x in ([winner] if winner else s) if x.get("star")]
+    stars += [x["star"] for x in ([winner] if winner else []) + s if x.get("star")]  # winner's star first
     scenes = [f"{winner['name']} beat {loser['name']}" if winner else story["title"]]
     if r["details"]:
         scenes.append("Goals: " + ", ".join(d.rsplit(" (", 1)[0] for d in r["details"][:3]))
