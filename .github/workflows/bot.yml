@@ -60,6 +60,11 @@ jobs:
         run: |
           git config user.name "facebook-bot"
           git config user.email "facebook-bot@users.noreply.github.com"
+          if [ "${{ inputs.mode }}" = "demo" ]; then
+            rm -rf demo-output && mkdir -p demo-output
+            cp output/*.jpg output/*.mp4 output/*.txt demo-output/ 2>/dev/null || true
+            git add demo-output/
+          fi
           git add data/
           if ! git diff --cached --quiet; then
             git commit -m "bot: update posted list" -q

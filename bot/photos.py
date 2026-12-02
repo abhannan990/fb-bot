@@ -49,6 +49,9 @@ def _load(url, min_side=700):
 def _short(text, n=38):
     text = re.sub(r"<[^>]+>", "", html.unescape(text or "")).strip()
     text = re.sub(r"\s+", " ", text)
+    if text.startswith("http"):  # artist given only as a web link
+        m = re.search(r"flickr\.com/(?:photos|people)/([^/]+)", text)
+        text = f"{m[1]} (Flickr)" if m and "@" not in m[1] else ("Flickr user" if "flickr" in text else "Unknown")
     return text if len(text) <= n else text[: n - 1] + "…"
 
 

@@ -31,11 +31,24 @@ def audio_duration(path):
 
 
 def make_voice(text, voice, path):
-    """Free Microsoft neural voice (edge-tts). Returns None if it fails."""
+    """Free AI voice. Tries Microsoft neural voices (edge-tts) first, then Google's voice (gTTS)."""
+    import edge_tts
+    for v in dict.fromkeys([voice, "en-GB-RyanNeural", "en-US-GuyNeural"]):
+        try:
+            asyncio.run(edge_tts.Communicate(text, v, rate="+8%").save(path))
+            if os.path.getsize(path) > 1000:
+                return path
+        except Exception as e:
+            log(f"Voice {v} failed: {str(e)[:120]}")
     try:
-        import edge_tts
-        asyncio.run(edge_tts.Communicate(text, voice, rate="+8%").save(path))
-        return path if os.path.getsize(path) > 1000 else None
+        from gtts import gTTS
+        raw = path.replace(".mp3", "-g.mp3")
+        gTTS(text, lang="en", tld="co.uk").save(raw)
+        # Google's voice is a bit slow: speed it up 15% and boost it
+        subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", raw, "-filter:a", "atempo=1.15,volume=1.4", path],
+                       check=True)
+        log("Using Google voice (backup)")
+        return path
     except Exception as e:
         log(f"Voiceover failed (reel will have music only): {e}")
         return None
