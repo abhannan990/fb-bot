@@ -1,0 +1,16 @@
+{
+  "story": {"id": "demo-babar", "title": "Babar Azam hits century as Pakistan beat England", "summary": "Demo story to test the design.",
+            "url": "https://www.espncricinfo.com/", "source": "ESPNcricinfo", "sources": ["ESPNcricinfo", "BBC Sport"]},
+  "content": {
+    "skip": false,
+    "image_headline": "BABAR'S MASTERCLASS LEVELS SERIES", "highlight": "MASTERCLASS",
+    "image_subline": "Pakistan chase 289 with 11 balls to spare in Lahore",
+    "stat": {"value": "112", "label": "runs off 98 balls"},
+    "people": ["Babar Azam", "Pakistan national cricket team"], "photo_keywords": "cricket batsman stadium",
+    "caption": "🔥 BABAR IS BACK! 🇵🇰\n112 off 98 balls. Chase of 289 done with 11 balls to spare.\nThis is the King we know. 👑 Is Babar still the best batter in the world? Comment below 👇",
+    "hashtags": ["#BabarAzam", "#PAKvENG", "#Cricket"],
+    "reel_scenes": ["Babar Azam is BACK", "Pakistan chase down 289 in Lahore", "Series level 1-1. Decider next!"],
+    "voiceover": "Babar Azam is back! The King smashed one hundred and twelve off just ninety eight balls as Pakistan chased down two hundred and eighty nine in Lahore. The series is level, one all. Is Babar still the best batter in the world? Tell us in the comments!",
+    "image_prompt": "empty cricket stadium at night under floodlights"
+  }
+}

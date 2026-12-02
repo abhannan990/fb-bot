@@ -1,0 +1,219 @@
+"""Finds REAL photos that are free to use, with the right credit line.
+
+Order of sources:
+  1. Wikimedia Commons / Wikipedia photos of the players or teams in the story (CC BY, CC BY-SA, CC0, public domain)
+  2. Pexels and Pixabay (free licence, need a free API key each, optional)
+  3. Openverse (millions of Creative Commons photos, no key)
+  4. AI-made background (only if no real photo was found)
+Press/agency photos (Getty, AP, Reuters...) are never used, because they are copyrighted.
+"""
+import html
+import io
+import os
+import re
+
+import requests
+from PIL import Image, ImageEnhance, ImageFilter, ImageOps
+
+from .util import log
+
+UA = f"SportsPageBot/1.0 (https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'sports-page-bot')})"
+OK_LICENSE = re.compile(r"^(cc[ -]by(-sa)?[ -]?[\d.]*|cc0|public domain|pd\b|pdm|by|by-sa)", re.I)
+BAD = re.compile(r"\b(nc|nd|non-?commercial|no-?deriv|fair use|non-free|logo|crest|badge|emblem|kit|map|flag|signature|chart|diagram)\b", re.I)
+
+
+class Photo:
+    def __init__(self, img, credit, source):
+        self.img, self.credit, self.source = img, credit, source
+
+    def __repr__(self):
+        return f"<Photo {self.img.size} {self.credit}>"
+
+
+def _get(url, **kw):
+    kw.setdefault("timeout", 25)
+    kw.setdefault("headers", {"User-Agent": UA})
+    r = requests.get(url, **kw)
+    r.raise_for_status()
+    return r
+
+
+def _load(url, min_side=700):
+    img = Image.open(io.BytesIO(_get(url, timeout=60).content))
+    img = ImageOps.exif_transpose(img).convert("RGB")
+    if min(img.size) < min_side:
+        raise ValueError("photo too small")
+    return img
+
+
+def _short(text, n=38):
+    text = re.sub(r"<[^>]+>", "", html.unescape(text or "")).strip()
+    text = re.sub(r"\s+", " ", text)
+    return text if len(text) <= n else text[: n - 1] + "…"
+
+
+# ---------- 1. Wikimedia ----------
+
+COMMONS = "https://commons.wikimedia.org/w/api.php"
+
+
+def _commons_info(titles):
+    """Licence + url for Commons files. Only free licences pass."""
+    if not titles:
+        return []
+    j = _get(COMMONS, params={
+        "action": "query", "format": "json", "titles": "|".join(titles[:20]), "prop": "imageinfo",
+        "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1600}).json()
+    out = []
+    for page in (j.get("query", {}).get("pages") or {}).values():
+        info = (page.get("imageinfo") or [None])[0]
+        if not info or info.get("mime") not in ("image/jpeg", "image/png", "image/webp"):
+            continue
+        meta = info.get("extmetadata", {})
+        lic = (meta.get("LicenseShortName", {}) or {}).get("value", "")
+        desc = (meta.get("ImageDescription", {}) or {}).get("value", "") + page.get("title", "")
+        if not OK_LICENSE.match(lic.strip()) or BAD.search(lic) or BAD.search(page.get("title", "")):
+            continue
+        if min(info.get("width", 0), info.get("height", 0)) < 700:
+            continue
+        artist = _short((meta.get("Artist", {}) or {}).get("value", "") or "Unknown", 30)
+        out.append({"url": info.get("thumburl") or info["url"], "credit": f"{artist} / {lic} / Wikimedia Commons",
+                    "title": page["title"], "desc": desc})
+    order = {t: i for i, t in enumerate(titles)}
+    return sorted(out, key=lambda x: order.get(x["title"], 99))
+
+
+def wikimedia_people(name, limit=3):
+    """Photos of a player/team: their Wikipedia main photo first, then other Commons photos."""
+    files = []
+    try:
+        j = _get("https://en.wikipedia.org/w/api.php", params={
+            "action": "query", "format": "json", "titles": name, "redirects": 1,
+            "prop": "pageimages", "piprop": "name"}).json()
+        for p in (j.get("query", {}).get("pages") or {}).values():
+            if p.get("pageimage"):
+                files.append("File:" + p["pageimage"])
+    except Exception as e:
+        log(f"Wikipedia lookup failed for {name}: {e}")
+    try:
+        j = _get(COMMONS, params={"action": "query", "format": "json", "list": "search", "srnamespace": 6,
+                                  "srsearch": f'"{name}" filetype:bitmap', "srlimit": 15}).json()
+        files += [r["title"] for r in j.get("query", {}).get("search", []) if r["title"] not in files]
+    except Exception as e:
+        log(f"Commons search failed for {name}: {e}")
+    generic = {"national", "cricket", "football", "team", "club", "fc", "the", "of", "and", "men's", "women's", "f.c."}
+    keys = [t for t in name.lower().split() if t not in generic and len(t) > 2] or [name.lower()]
+    found = []
+    for f in _commons_info(files):
+        if not any(k in (f["title"] + f["desc"]).lower() for k in keys):
+            continue  # make sure the photo is really about this person
+        try:
+            found.append(Photo(_load(f["url"]), f["credit"], "wikimedia"))
+        except Exception:
+            continue
+        if len(found) >= limit:
+            break
+    return found
+
+
+# ---------- 2. Pexels / Pixabay (optional keys) ----------
+
+def pexels(query, limit=3):
+    key = os.environ.get("PEXELS_API_KEY")
+    if not key:
+        return []
+    j = _get("https://api.pexels.com/v1/search", headers={"Authorization": key, "User-Agent": UA},
+             params={"query": query, "per_page": 15}).json()
+    out = []
+    for p in j.get("photos", [])[:limit * 2]:
+        try:
+            out.append(Photo(_load(p["src"]["large2x"]), f"{_short(p['photographer'], 28)} / Pexels", "pexels"))
+        except Exception:
+            continue
+        if len(out) >= limit:
+            break
+    return out
+
+
+def pixabay(query, limit=3):
+    key = os.environ.get("PIXABAY_API_KEY")
+    if not key:
+        return []
+    j = _get("https://pixabay.com/api/", params={"key": key, "q": query[:100], "image_type": "photo",
+                                                "safesearch": "true", "per_page": 15}).json()
+    out = []
+    for p in j.get("hits", [])[:limit * 2]:
+        try:
+            out.append(Photo(_load(p["largeImageURL"]), f"{_short(p['user'], 28)} / Pixabay", "pixabay"))
+        except Exception:
+            continue
+        if len(out) >= limit:
+            break
+    return out
+
+
+# ---------- 3. Openverse (no key) ----------
+
+def openverse(query, limit=3):
+    j = _get("https://api.openverse.org/v1/images/", params={
+        "q": query, "license_type": "commercial,modification", "page_size": 20, "mature": "false"}).json()
+    out = []
+    for r in j.get("results", []):
+        if BAD.search(r.get("title") or "") or (r.get("width") or 0) < 900:
+            continue
+        lic = f"CC {r.get('license', '').upper()} {r.get('license_version') or ''}".strip()
+        if r.get("license") in ("cc0", "pdm"):
+            lic = "CC0" if r["license"] == "cc0" else "Public domain"
+        try:
+            out.append(Photo(_load(r["url"]), f"{_short(r.get('creator') or 'Unknown', 26)} / {lic} / {(r.get('source') or 'Openverse').title()}", "openverse"))
+        except Exception:
+            continue
+        if len(out) >= limit:
+            break
+    return out
+
+
+# ---------- put it together ----------
+
+def find_photos(data, want=4):
+    """Return up to `want` real photos for a story: people first, then general sports photos."""
+    photos = []
+    for name in (data.get("people") or [])[:3]:
+        if len(photos) >= want:
+            break
+        try:
+            got = wikimedia_people(name, limit=2 if len(data.get("people") or []) > 1 else 3)
+            log(f"Wikimedia: {len(got)} photo(s) of {name}")
+            photos += got
+        except Exception as e:
+            log(f"Wikimedia failed for {name}: {e}")
+    query = data.get("photo_keywords") or "sports stadium"
+    for fn in (pexels, pixabay, openverse):
+        if len(photos) >= want:
+            break
+        try:
+            got = fn(query, limit=want - len(photos))
+            log(f"{fn.__name__}: {len(got)} photo(s) for '{query}'")
+            photos += got
+        except Exception as e:
+            log(f"{fn.__name__} failed: {e}")
+    return photos[:want]
+
+
+# ---------- editing helpers ----------
+
+def grade(img, warm=True):
+    """Punchy 'sports page' look: more contrast and colour, a little sharper."""
+    img = ImageEnhance.Contrast(img).enhance(1.18)
+    img = ImageEnhance.Color(img).enhance(1.22)
+    img = ImageEnhance.Brightness(img).enhance(0.96)
+    return img.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=3))
+
+
+def smart_crop(img, w, h, focus_y=0.3):
+    """Fill w x h. Tall photos keep the top part (where faces usually are)."""
+    s = max(w / img.width, h / img.height)
+    img = img.resize((max(w, int(img.width * s + 0.5)), max(h, int(img.height * s + 0.5))), Image.LANCZOS)
+    x = (img.width - w) // 2
+    y = int((img.height - h) * focus_y)
+    return img.crop((x, y, x + w, y + h))

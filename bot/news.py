@@ -1,0 +1,163 @@
+"""Reads news from RSS feeds, removes duplicates and banned topics, finds breaking stories."""
+import calendar
+import difflib
+import hashlib
+import html
+import re
+import time
+from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
+from urllib.parse import urlparse, urlunparse
+
+import feedparser
+import requests
+
+from .util import log
+
+UA = "Mozilla/5.0 (compatible; NewsCardBot/1.0)"
+
+SOURCE_NAMES = {
+    "bbc": "BBC Sport", "espncricinfo": "ESPNcricinfo", "skysports": "Sky Sports", "theguardian": "The Guardian",
+    "espn": "ESPN", "goal": "Goal", "90min": "90min", "football365": "Football365", "fourfourtwo": "FourFourTwo",
+    "independent": "The Independent", "mirror": "Mirror", "wisden": "Wisden", "crictracker": "CricTracker",
+    "cricketaddictor": "CricketAddictor", "dawn": "Dawn", "geo": "Geo News", "cricket": "cricket.com.au",
+    "autosport": "Autosport", "cbssports": "CBS Sports", "aljazeera": "Al Jazeera",
+}
+
+
+def _source_name(url):
+    host = urlparse(url).netloc.lower().replace("www.", "")
+    key = host.split(".")[0] if not host.startswith("feeds.bbci") else "bbc"
+    return SOURCE_NAMES.get(key, host)
+
+
+def _clean(text):
+    text = re.sub(r"<[^>]+>", " ", html.unescape(text or ""))
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _norm_url(url):
+    p = urlparse(url)
+    return urlunparse((p.scheme, p.netloc.lower(), p.path.rstrip("/"), "", "", ""))
+
+
+def norm_title(t):
+    return re.sub(r"[^a-z0-9 ]", "", t.lower())
+
+
+def similar(a, b):
+    return difflib.SequenceMatcher(None, norm_title(a), norm_title(b)).ratio() > 0.72
+
+
+def _read_feed(url):
+    try:
+        r = requests.get(url, headers={"User-Agent": UA}, timeout=20)
+        r.raise_for_status()
+        d = feedparser.parse(r.content)
+        if not d.entries:
+            return url, [], "no stories"
+    except Exception as e:  # dead feed: skip it, never crash the bot
+        return url, [], str(e)[:80]
+    items = []
+    for e in d.entries[:40]:
+        link, title = e.get("link", ""), _clean(e.get("title", ""))
+        if not link or not title:
+            continue
+        ts = e.get("published_parsed") or e.get("updated_parsed")
+        source = _source_name(url)
+        if "news.google.com" in url:  # Google News: real site name is in <source>, title ends with " - Site"
+            source = (e.get("source") or {}).get("title") or source
+            title = re.sub(r"\s+-\s+[^-]+$", "", title)
+        items.append({
+            "id": hashlib.sha1(_norm_url(link).encode()).hexdigest()[:16],
+            "title": title,
+            "summary": _clean(e.get("summary", ""))[:600],
+            "url": link,
+            "source": source,
+            "published": calendar.timegm(ts) if ts else time.time(),
+        })
+    return url, items, None
+
+
+def fetch_candidates(cfg, state):
+    """Return fresh, not-yet-posted, allowed stories, newest first, grouped by topic."""
+    niche = cfg["n"]
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        results = list(pool.map(_read_feed, niche["feeds"]))
+    stories, dead = [], []
+    for url, items, err in results:
+        stories += items
+        if err:
+            dead.append(f"{url} ({err})")
+    log(f"Read {len(niche['feeds']) - len(dead)}/{len(niche['feeds'])} feeds, {len(stories)} stories")
+    for d in dead:
+        log(f"  feed problem: {d}")
+
+    max_age = cfg["max_story_age_hours"] * 3600
+    seen_ids = {s["id"] for s in state["seen"]}
+    seen_titles = [s["title"] for s in state["seen"][-300:]]
+    banned = [w.lower() for w in niche.get("banned_words", [])]
+    now = time.time()
+
+    stories.sort(key=lambda s: s["published"])  # oldest first, so a cluster keeps its earliest report
+    clusters = []
+    for s in stories:
+        if now - s["published"] > max_age or s["id"] in seen_ids:
+            continue
+        text = f" {s['title']} {s['summary']} ".lower()
+        if any(re.search(rf"\b{re.escape(w)}\b", text) for w in banned):
+            continue
+        if any(similar(s["title"], t) for t in seen_titles):
+            continue
+        for c in clusters:  # same story from another site -> join its cluster
+            if similar(s["title"], c["title"]):
+                c["sources"].add(s["source"])
+                c["latest"] = max(c["latest"], s["published"])
+                c["also"].append(s)
+                break
+        else:
+            clusters.append({**s, "sources": {s["source"]}, "latest": s["published"], "also": []})
+    clusters.sort(key=lambda c: (len(c["sources"]), c["latest"]), reverse=True)
+    return clusters
+
+
+def is_breaking(story, cfg):
+    b = cfg.get("breaking", {})
+    if not b.get("enabled"):
+        return False
+    if time.time() - story["published"] > b["max_age_minutes"] * 60:
+        return False
+    if len(story["sources"]) >= b["min_sources"]:
+        return True
+    title = story["title"].lower()
+    return any(re.search(rf"\b{re.escape(k.lower())}\b", title) for k in b["keywords"])
+
+
+class _P(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.inp, self.parts = False, []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "p":
+            self.inp = True
+
+    def handle_endtag(self, tag):
+        if tag == "p":
+            self.inp = False
+
+    def handle_data(self, data):
+        if self.inp and data.strip():
+            self.parts.append(data.strip())
+
+
+def article_text(url, limit=3000):
+    """Best effort: grab the article's paragraphs so the AI has real facts to use."""
+    try:
+        r = requests.get(url, headers={"User-Agent": UA}, timeout=20, allow_redirects=True)
+        p = _P()
+        p.feed(r.text)
+        text = " ".join(x for x in p.parts if len(x) > 40)
+        return text[:limit]
+    except Exception:
+        return ""

@@ -1,0 +1,76 @@
+name: Facebook bot
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # every 10 minutes (GitHub sometimes starts a few minutes late)
+  workflow_dispatch:          # lets you press "Run workflow" by hand
+    inputs:
+      mode:
+        description: "auto = normal | now = post now | preview = make files, don't post | check = test keys | demo = design test, no keys needed"
+        default: preview
+        type: choice
+        options: [auto, now, preview, check, demo]
+      kind:
+        description: "Post type (only for now/preview)"
+        default: auto
+        type: choice
+        options: [auto, photo, reel]
+
+permissions:
+  contents: write   # so the bot can save data/state.json (what it already posted)
+
+concurrency:
+  group: facebook-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Run bot
+        env:
+          BOT_MODE: ${{ inputs.mode || 'auto' }}
+          BOT_KIND: ${{ inputs.kind != 'auto' && inputs.kind || '' }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m bot.main
+
+      - name: Save what was posted
+        if: always()
+        run: |
+          git config user.name "facebook-bot"
+          git config user.email "facebook-bot@users.noreply.github.com"
+          git add data/
+          if ! git diff --cached --quiet; then
+            git commit -m "bot: update posted list" -q
+            git pull --rebase -q && git push -q
+          fi
+
+      - name: Keep the image/reel so you can download it
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bot-output
+          path: |
+            output/*.jpg
+            output/*.mp4
+            output/*.txt
+          retention-days: 3
+          if-no-files-found: ignore

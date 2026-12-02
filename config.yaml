@@ -1,0 +1,134 @@
+# ============================================================
+#  BOT SETTINGS  -  you can edit this file directly on GitHub
+#  (open the file, click the pencil icon, change, "Commit changes")
+# ============================================================
+
+# Your Facebook page name (shown on images and reels)
+page_name: "Sports Pulse"
+
+# Which niche this page uses (must match a name under "niches" below)
+niche: sports
+
+# Which AI writes the captions: "gemini" (free) or "claude" (paid, few $/month)
+ai_provider: gemini        # if Gemini's free limit runs out and a Claude key exists, Claude is used as backup
+gemini_model: gemini-2.5-flash
+claude_model: claude-haiku-5-5
+
+# ---------------- Posting schedule ----------------
+# The bot checks all news sites every 10 minutes and posts each NEW story right away
+# (one post per check, biggest/most-reported story first). Same story from many sites = posted once.
+timezone: Asia/Karachi      # times below are in this time zone
+active_hours: [8, 24]       # post between 8:00 and midnight. Use [0, 24] to post all night too
+max_posts_per_day: 0        # 0 = no limit. If Facebook starts showing your posts less, set e.g. 25
+min_gap_minutes: 8          # tiny gap between posts
+max_story_age_hours: 3      # only post fresh news (older stories are ignored)
+reel_every: 4               # every 4th post is a reel (video). 0 = no reels
+breaking_reels: false       # true = every breaking story becomes a reel (slower, ~2 min extra)
+
+# ---------------- Growth features ----------------
+peak_hours: [13, 14, 19, 20, 21, 22, 23]  # when most fans are online; more reels at these hours
+reel_every_peak: 2          # during peak hours every 2nd post is a reel (reels reach the most new people)
+debate_post_hour: 21        # every day at 21:00 a "fan debate" question post (comments = more reach). -1 = off
+
+# Breaking stories (results, big signings...) jump to the front of the queue.
+breaking:
+  enabled: true
+  max_age_minutes: 90         # story must be this fresh to count as breaking
+  min_sources: 2              # ...and reported by this many sites, OR has a keyword below
+  keywords: ["breaking", "beat", "beats", "win", "wins", "won", "thrash", "stun", "stuns", "draw",
+             "final", "champions", "title", "century", "hat-trick", "record", "retire", "retires",
+             "sacked", "signs", "confirmed", "injury", "ruled out", "squad announced"]
+
+# ---------------- Caption options ----------------
+source_link_in_comment: true   # put the source link in the first comment (Facebook shows link posts less)
+ai_label: "🤖 Image made with AI"   # added when an AI image or AI voice is used (honest labelling)
+
+# ---------------- Photos ----------------
+# Real photos come from Wikimedia Commons (free licences, no key) and Openverse (no key).
+# For even more photos add free keys as GitHub secrets: PEXELS_API_KEY and PIXABAY_API_KEY (see guide 2).
+use_real_photos: true
+
+# ---------------- Reel options ----------------
+voiceover: true
+voice: en-US-AndrewNeural     # free Microsoft voice. Others: en-GB-RyanNeural, en-US-GuyNeural, en-IN-PrabhatNeural
+music_volume: 0.18            # 0 = silent, 1 = loud
+
+# ---------------- Alerts (optional) ----------------
+# GitHub emails you automatically when a run fails.
+# For Telegram alerts too, add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID secrets.
+
+# Facebook Graph API version
+graph_version: v23.0
+
+# ============================================================
+#  NICHES  -  add more later (news, showbiz...) and switch "niche" above
+# ============================================================
+niches:
+  sports:
+    audience: "sports fans in Pakistan, India, UK and the Gulf; they love cricket and football most"
+    style: "energetic, bold, short sentences, a strong opinion and a question to start debate"
+    hashtags: ["#Sports"]          # always added; the AI adds story-specific ones
+    image_style: "dramatic sports stadium atmosphere, floodlights, cinematic, no people, no faces, no logos, no text"
+    colors: ["#0B1E3F", "#E63946"]   # background + accent
+    # Google News searches catch stories from hundreds of sites within minutes (fastest source).
+    # The sites below are checked directly too. A dead link is just skipped and shown in the log.
+    feeds:
+      # --- fast aggregators ---
+      - https://news.google.com/rss/search?q=cricket+when:2h&hl=en-PK&gl=PK&ceid=PK:en
+      - https://news.google.com/rss/search?q=football+OR+soccer+when:2h&hl=en-GB&gl=GB&ceid=GB:en
+      - https://news.google.com/rss/search?q=Pakistan+cricket+when:6h&hl=en-PK&gl=PK&ceid=PK:en
+      # --- cricket (10) ---
+      - https://www.espncricinfo.com/rss/content/story/feeds/0.xml
+      - https://feeds.bbci.co.uk/sport/cricket/rss.xml
+      - https://www.theguardian.com/sport/cricket/rss
+      - https://www.skysports.com/rss/12123
+      - https://wisden.com/feed
+      - https://www.crictracker.com/feed/
+      - https://www.cricketaddictor.com/feed/
+      - https://www.dawn.com/feeds/sport
+      - https://www.geo.tv/rss/1/4
+      - https://www.cricket.com.au/rss
+      # --- football (10) ---
+      - https://feeds.bbci.co.uk/sport/football/rss.xml
+      - https://www.theguardian.com/football/rss
+      - https://www.skysports.com/rss/11095
+      - https://www.espn.com/espn/rss/soccer/news
+      - https://www.goal.com/feeds/en/news
+      - https://www.90min.com/posts.rss
+      - https://www.football365.com/feed
+      - https://www.fourfourtwo.com/feeds/all
+      - https://www.independent.co.uk/sport/football/rss
+      - https://www.mirror.co.uk/sport/football/?service=rss
+      # --- other sports (10) ---
+      - https://feeds.bbci.co.uk/sport/rss.xml
+      - https://feeds.bbci.co.uk/sport/tennis/rss.xml
+      - https://feeds.bbci.co.uk/sport/formula1/rss.xml
+      - https://www.espn.com/espn/rss/news
+      - https://www.skysports.com/rss/12040
+      - https://www.theguardian.com/uk/sport/rss
+      - https://www.autosport.com/rss/f1/news/
+      - https://www.cbssports.com/rss/headlines/
+      - https://www.independent.co.uk/sport/rss
+      - https://news.google.com/rss/search?q=tennis+OR+F1+OR+hockey+OR+UFC+when:2h&hl=en-GB&gl=GB&ceid=GB:en
+    banned_words: ["betting", "bet365", "odds", "casino", "gambling", "sexual", "rape", "assault", "suicide", "murder", "abuse", "porn"]
+
+  news:
+    audience: "general readers in Pakistan and South Asia"
+    style: "clear, neutral, factual, then one simple question to the reader"
+    hashtags: ["#News", "#BreakingNews"]
+    image_style: "abstract news studio background, blue light, cinematic, no people, no faces, no text"
+    colors: ["#111827", "#F59E0B"]
+    feeds:
+      - https://feeds.bbci.co.uk/news/world/rss.xml
+      - https://www.aljazeera.com/xml/rss/all.xml
+    banned_words: ["sexual", "rape", "suicide", "beheaded", "porn", "graphic"]
+
+  showbiz:
+    audience: "entertainment fans in South Asia"
+    style: "fun, light, gossip-style but never insulting, ask the reader's opinion"
+    hashtags: ["#Showbiz", "#Entertainment", "#Bollywood"]
+    image_style: "glamorous red carpet lights, bokeh, cinematic, no people, no faces, no text"
+    colors: ["#2D0B3F", "#FF4FA3"]
+    feeds:
+      - https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml
+    banned_words: ["sexual", "rape", "suicide", "porn", "nude"]
