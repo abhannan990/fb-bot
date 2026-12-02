@@ -34,7 +34,22 @@ class Facebook:
             raise FBError(f"Facebook error {e.get('code')}: {e.get('message')}{hint}", e.get("code"))
         return j
 
+    def diagnose(self):
+        """Say what kind of token we have, without printing the token."""
+        me = requests.get(f"{self.base}/me", params={"fields": "id,name", "access_token": self.token}, timeout=30).json()
+        log(f"Token belongs to: {me.get('name')} (id {me.get('id')}) {'= the page, good' if me.get('id') == self.page else '<- NOT the page id ' + self.page}")
+        if me.get("error"): log(f"  /me error: {me['error'].get('message')}")
+        perms = requests.get(f"{self.base}/me/permissions", params={"access_token": self.token}, timeout=30).json()
+        if perms.get("data"):
+            log("  permissions: " + ", ".join(f"{p['permission']}={p['status']}" for p in perms["data"]))
+        elif perms.get("error"):
+            log(f"  permissions check: {perms['error'].get('message')}")
+        tok = requests.get(f"{self.base}/{self.page}", params={"fields": "access_token,tasks", "access_token": self.token}, timeout=30).json()
+        log(f"  page token available: {'yes' if tok.get('access_token') else 'no'}; tasks: {tok.get('tasks')}; {tok.get('error', {}).get('message', '')}")
+
     def check(self):
+        try: self.diagnose()
+        except Exception as e: log(f"  diagnose failed: {e}")
         j = self._check(requests.get(f"{self.base}/{self.page}", params={"fields": "id,name", "access_token": self.token}, timeout=30))
         return j.get("name")
 
