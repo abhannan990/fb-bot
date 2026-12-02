@@ -23,7 +23,7 @@ OK_LICENSE = re.compile(r"^(cc[ -]by(-sa)?[ -]?[\d.]*|cc0|public domain|pd\b|pdm
 BAD = re.compile(r"\b(nc|nd|non-?commercial|no-?deriv|fair use|non-free|logo|crest|badge|emblem|kit|map|flag|signature|"
                  r"chart|diagram|programme|program|ticket|scan|document|poster|stamp|plaque|statue|card|cover|book|"
                  r"magazine|newspaper|autograph|shirt|jersey|military|air force|army|navy|volunteer|charity|"
-                 r"hospital|school|building|exterior|construction|grave|memorial|museum|mural|sign)s?\b", re.I)
+                 r"hospital|school|building|exterior|construction|grave|memorial|museum|mural|sign|gala|met gala|red carpet|premiere|fashion|vogue|wedding|concert|festival|oscars?|grammys?|emmys?|golden globes?|fundraiser|dinner|party|white house|senate|congress|campaign|rally|cosplay)s?\b", re.I)
 TEAM_WORDS = re.compile(r"\b(club|team|franchise|f\.c\.|fc|national .* team|association football|organisation|organization)\b", re.I)
 
 
