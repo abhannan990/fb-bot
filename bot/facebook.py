@@ -19,8 +19,28 @@ class Facebook:
         self.token = os.environ.get("FB_PAGE_TOKEN", "").strip()
         if not self.page or not self.token:
             raise FBError("FB_PAGE_ID or FB_PAGE_TOKEN secret is missing")
-        self.base = f"https://graph.facebook.com/{cfg.get('graph_version', 'v23.0')}"
+        self.base = f"https://graph.facebook.com/{cfg.get('graph_version', 'v27.0')}"
         self.version = cfg.get("graph_version", "v27.0")
+        self._use_page_token()
+
+    def _use_page_token(self):
+        """If the secret holds a USER token, swap it for the page's own token (needed to post)."""
+        try:
+            me = requests.get(f"{self.base}/me", params={"fields": "id", "access_token": self.token}, timeout=30).json()
+            if not me.get("id") or me["id"] == self.page:
+                return
+            j = requests.get(f"{self.base}/{self.page}", params={"fields": "access_token", "access_token": self.token}, timeout=30).json()
+            tok = j.get("access_token")
+            if not tok:
+                acc = requests.get(f"{self.base}/me/accounts", params={"fields": "id,access_token", "limit": 100, "access_token": self.token}, timeout=30).json()
+                tok = next((a.get("access_token") for a in acc.get("data", []) if a.get("id") == self.page), None)
+            if tok:
+                self.token = tok
+                log("Note: FB_PAGE_TOKEN is a user token - switched to the page's own token automatically.")
+            else:
+                log(f"Warning: could not get a page token for page {self.page}: {j.get('error', {}).get('message')}")
+        except Exception as e:
+            log(f"Warning: page token check failed: {e}")
 
     def _check(self, r):
         try:
@@ -44,8 +64,8 @@ class Facebook:
             log("  permissions: " + ", ".join(f"{p['permission']}={p['status']}" for p in perms["data"]))
         elif perms.get("error"):
             log(f"  permissions check: {perms['error'].get('message')}")
-        tok = requests.get(f"{self.base}/{self.page}", params={"fields": "access_token,tasks", "access_token": self.token}, timeout=30).json()
-        log(f"  page token available: {'yes' if tok.get('access_token') else 'no'}; tasks: {tok.get('tasks')}; {tok.get('error', {}).get('message', '')}")
+        tok = requests.get(f"{self.base}/{self.page}", params={"fields": "access_token", "access_token": self.token}, timeout=30).json()
+        log(f"  page token available: {'yes' if tok.get('access_token') else 'no'}; {tok.get('error', {}).get('message', '')}")
 
     def check(self):
         try: self.diagnose()
