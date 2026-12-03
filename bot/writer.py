@@ -23,8 +23,9 @@ Rules:
 - Use ONLY facts and numbers found above. Never invent scores, stats, quotes, names or dates.
 - Be SPECIFIC to this story: the score, who starred, the turning point, what it means (table, series,
   title race, next match). No generic filler like "what a match" or "sports is amazing".
-- Caption: hook line with 1-2 emojis, then 2-3 short lines of the key facts, then a short bold opinion,
-  then ONE real question for fans (e.g. "Who was your player of the match? 👇").
+- Caption: SHORT (max 45 words). Line 1 starts with ONE tag that fits: "🚨 BREAKING:", "✅ OFFICIAL:",
+  "🗣️ QUOTE:", "📊 STATS:", "🤕 INJURY:", "🔥 RECORD:" or "📰 NEWS:", then the key fact in one line.
+  Then 1-2 short lines of detail. Last line: ONE easy question for fans (e.g. "Who is your player of the match? 👇").
 - Make it spread (viral, but honest):
   * First line = scroll-stopper under 10 words: biggest name + strongest fact or surprise
     (e.g. "🚨 Babar Azam just broke ANOTHER record"). Use ALL CAPS on 1-2 key words only.
@@ -35,7 +36,7 @@ Rules:
   * Hashtags: 1-2 big trending ones (#Cricket #PakistanCricket #PSL #IPL #BBL #T20WorldCup) + 2-3 exact
     team/player tags (#BabarAzam #ShaheenAfridi #PAKvIND). No made-up or long hashtags.
 - NEVER use engagement bait ("Like if", "Share if", "Tag 3 friends", "React with") - Facebook hides it.
-- Caption max 80 words. No hashtags or links inside the caption.
+- No hashtags or links inside the caption.
 - Respect people. No insults, no hate, no gambling/betting talk.
 - If the story is about death, crime, abuse, violence, tragedy or politics, or is too unclear, set "skip": true.
 - Also skip MINOR stories global fans don't care about: college/school/local sport, schedules, ticket news,
@@ -51,6 +52,7 @@ Return ONLY valid JSON in exactly this shape:
 {{
   "skip": false,
   "importance": 5,
+  "template": "news | quote | stat  (quote = the story is mainly what a player/coach SAID: image_headline is the key quote, max 7 words; stat = there is a big impressive number: fill stat; else news)",
   "kicker": "1-2 word label above the headline: BREAKING, INJURY, TRANSFER, OFFICIAL, REPORT, BANNED, RETIRED, RECORD, CONFIRMED...",
   "image_headline": "2-6 EASY words, a COMPLETE punchy phrase (never a cut-off sentence or quote), like a big news page: 'BANNED', 'BABAR IS CAPTAIN AGAIN', 'MOONEY HITS RECORD 100'",
   "highlight": "ONE word from image_headline to put in a colour box (the most exciting word)",
