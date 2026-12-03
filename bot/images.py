@@ -492,10 +492,10 @@ def make_clean_image(cfg, data, story, bg, out_path, credit=None):
     dark = tuple(int(c * 0.35) for c in hex_rgb(cfg["n"]["colors"][0]))
     result = story.get("result")
     img = bg.convert("RGBA")
-    img.alpha_composite(top_shade(W, H, 0.16, 120))
-    img.alpha_composite(dark_gradient(W, H, 0.34, 255, dark))
-    # last ~12% almost solid, like the reference pages
-    img.alpha_composite(dark_gradient(W, H, 0.80, 200, (0, 0, 0)))
+    img.alpha_composite(top_shade(W, H, 0.12, 90))
+    # photo stays bright in the top half; shade only behind the text at the bottom
+    img.alpha_composite(dark_gradient(W, H, 0.50 if result else 0.55, 215, dark))
+    img.alpha_composite(dark_gradient(W, H, 0.86, 170, (0, 0, 0)))
     d = ImageDraw.Draw(img)
     pad, cx, max_w = 56, W / 2, W - 2 * 64
 

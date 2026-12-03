@@ -80,6 +80,9 @@ def make_media(cfg, data, story, kind, stamp):
                           "tennis": "tennis", "cricket": "cricket", "american-football": "american football"
                           }.get(story.get("sport"), "")
     data.setdefault("title_hint", story.get("title", "") if not story.get("result") else "")
+    if story.get("url") and not story.get("result"):  # the article's own photo comes first
+        data["article_urls"] = [story["url"]] + [o["url"] for o in story.get("also", []) if o.get("url")]
+        data["article_urls"].sort(key=lambda u: "news.google.com" in u)  # direct site links first
     data.setdefault("generic_photo_search", cfg["n"].get("photo_search", ""))
     if cfg.get("use_real_photos", True):
         from .photos import find_photos

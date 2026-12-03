@@ -15,6 +15,7 @@ import re
 import time
 
 import requests
+from urllib.parse import urlparse
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 from .util import log
@@ -198,6 +199,31 @@ def wikimedia_generic(query, limit=2):
     return found
 
 
+# ---------- 0. the news article's own photo ----------
+
+def article_photos(urls, limit=1):
+    """The photo the news site itself used (og:image): usually a fresh, professional action shot."""
+    from .news import page_image, resolve_url
+    out, tried = [], 0
+    for url in urls:
+        if len(out) >= limit or tried >= 4:
+            break
+        tried += 1
+        real = resolve_url(url)
+        if "news.google.com" in real:
+            continue
+        img_url = page_image(real)
+        if not img_url:
+            continue
+        try:
+            img = _load(img_url, min_side=450)
+        except Exception:
+            continue
+        site = urlparse(real).netloc.replace("www.", "")
+        out.append(Photo(img, f"Photo: {site}", "article"))
+    return out
+
+
 # ---------- 2. Pexels / Pixabay (optional keys) ----------
 
 def pexels(query, limit=3):
@@ -260,6 +286,15 @@ def openverse(query, limit=3):
 def find_photos(data, want=4):
     """Return up to `want` real photos: the actual match first, then the main player, other people, then stock."""
     photos = []
+    if data.get("article_urls"):
+        try:
+            got = article_photos(data["article_urls"], limit=1)
+            log(f"Article photo: {len(got)} ({got[0].credit if got else 'none found'})")
+            photos += got
+        except Exception as e:
+            log(f"Article photo failed: {e}")
+        if photos and want == 1:
+            return photos
     people = [p for p in (data.get("people") or []) if p][:3]
     if not people and data.get("title_hint"):  # AI gave no names: take them from the headline ("Mooney hits...")
         t = data["title_hint"]
@@ -322,17 +357,47 @@ def find_photos(data, want=4):
 # ---------- editing helpers ----------
 
 def grade(img, warm=True):
-    """Punchy 'sports page' look: more contrast and colour, a little sharper."""
-    img = ImageEnhance.Contrast(img).enhance(1.22)
+    """Punchy 'sports page' look: bright, more contrast and colour, a little sharper."""
+    img = ImageEnhance.Contrast(img).enhance(1.15)
     img = ImageEnhance.Color(img).enhance(1.3)
-    img = ImageEnhance.Brightness(img).enhance(1.02)
+    img = ImageEnhance.Brightness(img).enhance(1.08)
     return img.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=3))
 
 
+def _face_center(img):
+    """Centre of the biggest face (x, y as 0-1), or None. Needs opencv; without it the crop is centred."""
+    try:
+        import cv2
+        import numpy as np
+    except Exception:
+        return None
+    small = img.copy()
+    small.thumbnail((900, 900))
+    found = []
+    try:
+        gray = cv2.cvtColor(np.array(small), cv2.COLOR_RGB2GRAY)
+        for name in ("haarcascade_frontalface_default.xml", "haarcascade_profileface.xml"):
+            cas = cv2.CascadeClassifier(cv2.data.haarcascades + name)
+            found += list(cas.detectMultiScale(gray, 1.1, 6, minSize=(small.width // 30, small.width // 30)))
+            if found:
+                break
+    except Exception:
+        return None
+    if not found:
+        return None
+    x, y, fw, fh = max(found, key=lambda f: f[2] * f[3])
+    return (x + fw / 2) / small.width, (y + fh / 2) / small.height
+
+
 def smart_crop(img, w, h, focus_y=0.3):
-    """Fill w x h. Tall photos keep the top part (where faces usually are)."""
+    """Fill w x h. Keeps the player's face in the picture (face detection), else the top-centre part."""
     s = max(w / img.width, h / img.height)
     img = img.resize((max(w, int(img.width * s + 0.5)), max(h, int(img.height * s + 0.5))), Image.LANCZOS)
-    x = (img.width - w) // 2
-    y = int((img.height - h) * focus_y)
+    face = _face_center(img)
+    if face:
+        x = int(min(max(face[0] * img.width - w / 2, 0), img.width - w))
+        y = int(min(max(face[1] * img.height - h * 0.3, 0), img.height - h))  # face in the upper third
+    else:
+        x = (img.width - w) // 2
+        y = int((img.height - h) * focus_y)
     return img.crop((x, y, x + w, y + h))

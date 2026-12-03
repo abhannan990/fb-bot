@@ -199,6 +199,50 @@ class _P(HTMLParser):
             self.parts.append(data.strip())
 
 
+def resolve_url(url):
+    """Google News links hide the real article behind a redirect page. Find the real link (best effort)."""
+    if "news.google.com" not in url:
+        return url
+    try:
+        import json as _json
+        aid = urlparse(url).path.rstrip("/").split("/")[-1]
+        page = requests.get(f"https://news.google.com/articles/{aid}", headers={"User-Agent": UA}, timeout=15).text
+        sg = re.search(r'data-n-a-sg="([^"]+)"', page)
+        ts = re.search(r'data-n-a-ts="([^"]+)"', page)
+        if not (sg and ts):
+            return url
+        inner = ('["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,null,null,null,null,null,0,1],'
+                 f'"X","X",1,[1,1,1],1,1,null,0,0,null,0],"{aid}",{ts[1]},"{sg[1]}"]')
+        body = {"f.req": _json.dumps([[["Fbv4je", inner, None, "generic"]]])}
+        r = requests.post("https://news.google.com/_/DotsSplashUi/data/batchexecute", data=body, timeout=15,
+                          headers={"User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"})
+        m = re.search(r'garturlres\\",\\"(https?://[^"\\]+)', r.text)
+        return m[1] if m else url
+    except Exception:
+        return url
+
+
+def page_image(url):
+    """The article's own main photo (og:image), e.g. a big action shot of the player."""
+    try:
+        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                                       "(KHTML, like Gecko) Chrome/124 Safari/537.36"}, timeout=20)
+        head = r.text[:300000]
+    except Exception:
+        return ""
+    for pat in (r'<meta[^>]+(?:property|name)=["\'](?:og:image|og:image:url|twitter:image)["\'][^>]*content=["\']([^"\']+)',
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\'](?:og:image|twitter:image)'):
+        m = re.search(pat, head, re.I)
+        if m:
+            img = html.unescape(m[1]).strip()
+            if img.startswith("//"):
+                img = "https:" + img
+            if re.search(r"logo|default|placeholder|fallback|favicon|sprite", img, re.I):
+                return ""
+            return img
+    return ""
+
+
 def article_text(url, limit=3000):
     """Best effort: grab the article's paragraphs so the AI has real facts to use."""
     try:
