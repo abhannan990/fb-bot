@@ -1,8 +1,10 @@
 """Live scores: notices the moment a match ends, so a FULL TIME card can be posted at once.
 
-Uses ESPN's public scoreboards (no key). Football, NBA, NFL, UFC, F1...
+Uses ESPN's public scoreboards (no key). Cricket (all current matches in one call), plus optional
+football, NBA, NFL, UFC, F1 leagues.
 """
 import datetime as dt
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -74,11 +76,122 @@ def _details(comp, sides):
     return out
 
 
+# ---------------------------------------------------------------- cricket
+
+CRICKET_URL = "https://site.api.espn.com/apis/v2/scoreboard/header"
+# ESPN often has no colour for cricket teams: national colours so the card is not grey
+CRICKET_COLORS = {
+    "pakistan": ("#01411C", "#FFFFFF"), "india": ("#1C4FA1", "#FF9933"), "australia": ("#FFCD00", "#00843D"),
+    "england": ("#002E5D", "#E30613"), "south africa": ("#007A4D", "#FFB612"), "new zealand": ("#111111", "#FFFFFF"),
+    "sri lanka": ("#0B2D7A", "#FFBE29"), "bangladesh": ("#006A4E", "#F42A41"), "afghanistan": ("#0066B3", "#D32011"),
+    "west indies": ("#7B0041", "#FFC72C"), "ireland": ("#169B62", "#FFFFFF"), "zimbabwe": ("#D40000", "#FCE300"),
+    "lahore qalandars": ("#00A651", "#E31B23"), "karachi kings": ("#0072CE", "#FFFFFF"),
+    "islamabad united": ("#E4002B", "#000000"), "peshawar zalmi": ("#FFD200", "#000000"),
+    "quetta gladiators": ("#5C2D91", "#FFD200"), "multan sultans": ("#5DB648", "#003B71"),
+}
+
+
+def _cricket_side(c):
+    name = c.get("displayName") or c.get("name") or "?"
+    score = re.sub(r",?\s*target \d+", "", str(c.get("score") or "")).replace("()", "").strip()
+    score = re.sub(r"/\d+ ov\)", " ov)", score)  # "(47.4/50 ov)" -> "(47.4 ov)"
+    col = c.get("color") or ""
+    key = re.sub(r"\s+(women|under-19s|a)$", "", name.lower())
+    fallback = CRICKET_COLORS.get(key, ("", ""))
+    return {"star": "", "star_line": "", "name": name,
+            "short": name if len(name) <= 14 else (c.get("abbreviation") or c.get("name") or name),
+            "abbr": c.get("abbreviation") or "", "score": score, "winner": bool(c.get("winner")),
+            "color": (col if col.startswith("#") else f"#{col}") if col else fallback[0], "alt": fallback[1],
+            "home": c.get("homeAway") == "home"}
+
+
+def cricket_wanted(league_name, event, sides, cc):
+    """Pakistan-first filter: Pakistan teams always; men's internationals; big leagues (PSL, IPL, BBL...)."""
+    names = " ".join(x["name"].lower() for x in sides)
+    lg = league_name.lower()
+    for t in cc.get("always_teams", ["Pakistan"]):  # "Pakistan", "Pakistan A", "Pakistan Shaheens", "Pakistan Women"...
+        pat = rf"{re.escape(t.lower())}( a| shaheens| women| under-19s| u19| under-19s women| women under-19s)?"
+        if any(re.fullmatch(pat, x["name"].lower().strip()) for x in sides):
+            return True
+    youth_or_women = any(w in names or w in lg for w in ("women", "under-19", "u19", "under 19"))
+    if youth_or_women:
+        return False
+    if str((event.get("class") or {}).get("internationalClassId", "0")) not in ("", "0"):
+        return True  # Test / ODI / T20I
+    return any(k.lower() in lg for k in cc.get("leagues", []))
+
+
+def fetch_cricket(cfg, state, raw=False, lookback_days=0):
+    """Finished cricket matches (one ESPN call covers every series). raw=True: every finished match, no filter."""
+    cc = (cfg.get("results") or {}).get("cricket") or {}
+    try:
+        r = requests.get(CRICKET_URL, params={"sport": "cricket", "lang": "en", "region": "pk"}, timeout=15,
+                         headers={"User-Agent": "Mozilla/5.0"})
+        r.raise_for_status()
+        data = r.json()
+    except Exception as e:
+        log(f"Cricket scores not reachable: {str(e)[:80]}")
+        return [], 0
+    seen = set(state.setdefault("results_seen", []))
+    now, found, total = time.time(), [], 0
+    for lg in (data.get("sports") or [{}])[0].get("leagues", []):
+        abbr, lname = lg.get("abbreviation") or "", lg.get("name") or ""
+        league_name = abbr if abbr and len(abbr) <= 24 else lname
+        for ev in lg.get("events", []):
+            total += 1
+            fs = ev.get("fullStatus") or {}
+            if ev.get("status") != "post" and (fs.get("type") or {}).get("state") != "post":
+                continue
+            summary = fs.get("longSummary") or fs.get("summary") or ev.get("summary") or ""
+            if re.search(r"abandon|no result|cancel|postpone|called off", summary, re.I):
+                continue
+            rid = f"cricket-{ev.get('id')}"
+            if rid in seen and not raw:
+                continue
+            sides = [_cricket_side(c) for c in ev.get("competitors", [])]
+            if len(sides) != 2:
+                continue
+            if not raw and not cricket_wanted(lname, ev, sides, cc):
+                seen.add(rid)
+                continue
+            fmt = (ev.get("class") or {}).get("eventType") or ev.get("eventType") or ""
+            start = _ts(ev.get("date", ""))
+            max_h = {"T20": 10, "ODI": 16}.get(fmt, 6 * 24)  # Tests / first-class run for days
+            if now - start > max_h * 3600 + lookback_days * 86400 and not raw:
+                seen.add(rid)
+                continue
+            sides.sort(key=lambda x: not x["home"])
+            found.append({
+                "id": rid, "sport": "cricket", "league": lg.get("id", ""), "league_name": league_name,
+                "series": lname, "event_name": ev.get("name", ""), "kind": "cricket", "sides": sides,
+                "status": summary or "Result", "summary_line": summary, "format": fmt,
+                "match_title": ev.get("title", ""), "venue": ev.get("location", ""),
+                "international": str((ev.get("class") or {}).get("internationalClassId", "0")) not in ("", "0"),
+                "details": [], "notes": ev.get("description", ""),
+                "espn_headline": "", "start": start,
+            })
+            seen.add(rid)
+    state["results_seen"] = list(seen)[-3000:]
+    return found, total
+
+
 def fetch_results(cfg, state, lookback_days=0):
     """Return matches that JUST finished and were not posted yet. (lookback_days is only for testing)"""
     rc = cfg.get("results") or {}
     if not rc.get("enabled"):
         return []
+    cricket = []
+    if (rc.get("cricket") or {}).get("enabled"):
+        first = not state.get("cricket_init")
+        cricket, _ = fetch_cricket(cfg, state, lookback_days=lookback_days)
+        if lookback_days and not cricket:  # demo / test: nothing big finished lately, show any real result
+            cricket, _ = fetch_cricket(cfg, state, raw=True)
+        if first and not lookback_days:
+            state["cricket_init"] = True
+            log(f"Cricket results: first run, {len(cricket)} finished matches marked as already done")
+            cricket = []
+    if not rc.get("leagues"):
+        return cricket
     dates = [None] + [time.strftime("%Y%m%d", time.gmtime(time.time() - 86400 * d)) for d in range(1, lookback_days + 1)]
     jobs = [(s, lg, d) for s, leagues in (rc.get("leagues") or {}).items() for lg in leagues for d in dates]
     with ThreadPoolExecutor(max_workers=12) as pool:
@@ -140,17 +253,19 @@ def fetch_results(cfg, state, lookback_days=0):
     if first_time:
         state["results_init"] = True
         log(f"Live results: first run, {len(found)} finished matches marked as already done")
-        return []
+        return cricket
     bad = [f"{s}/{lg}" for s, lg, d, e in boards if e]
     if bad:
         log(f"Scoreboards not reachable: {', '.join(bad)}")
-    return found
+    return cricket + found
 
 
 def is_big(result, cfg):
     big = [b.lower() for b in (cfg.get("results") or {}).get("big_teams", [])]
     names = " ".join(s["name"].lower() for s in result["sides"])
     text = (result["notes"] + " " + result["league_name"]).lower()
+    if result["kind"] == "cricket":
+        return any(b in names for b in big) or bool(re.search(r"\bfinal\b", text)) or "world cup" in text
     return (any(b in names for b in big) or "final" in text or result["kind"] in ("race",)
             or (result["kind"] == "fight"))
 
@@ -158,7 +273,9 @@ def is_big(result, cfg):
 def result_story(r):
     """Turn a result into a 'story' (same shape as a news story) for captions/photos."""
     s = r["sides"]
-    if r["kind"] == "race":
+    if r["kind"] == "cricket":
+        title = r["summary_line"] or f"{s[0]['name']} v {s[1]['name']}"
+    elif r["kind"] == "race":
         title = f"{s[0]['name']} wins the {r['event_name']}"
     elif r["kind"] == "fight":
         w = next((x for x in s if x["winner"]), s[0])
@@ -166,7 +283,9 @@ def result_story(r):
         title = f"{w['name']} defeats {lose['name']} ({r['status']})"
     else:
         title = f"{s[0]['name']} {s[0]['score']}-{s[1]['score']} {s[1]['name']} ({r['league_name']})"
-    lines = [f"Competition: {r['league_name']}", f"Event: {r['event_name']}", f"Status: {r['status']}"]
+    lines = [f"Competition: {r.get('series') or r['league_name']}", f"Event: {r['event_name']}", f"Status: {r['status']}"]
+    if r["kind"] == "cricket":
+        lines += [f"Match: {r['match_title']} ({r['format']})", f"Venue: {r['venue']}"]
     for x in s:
         lines.append(f"{x['name']}: {x['score']}{' (winner)' if x['winner'] else ''}")
     if r["details"]:
@@ -179,6 +298,7 @@ def result_story(r):
     if r["espn_headline"]:
         lines.append(f"Report: {r['espn_headline']}")
     return {"id": "res-" + r["id"], "title": title, "summary": "\n".join(lines), "url": "",
-            "source": "Full time", "sport": {"soccer": "football", "basketball": "basketball", "racing": "f1",
+            "source": "Result" if r["kind"] == "cricket" else "Full time", "sport": {"soccer": "football", "basketball": "basketball", "racing": "f1",
                                             "mma": "ufc", "football": "american-football"}.get(r["sport"], r["sport"]),
             "result": r, "breaking": True, "label": "FULL TIME" if r["kind"] == "match" else "RESULT"}
+

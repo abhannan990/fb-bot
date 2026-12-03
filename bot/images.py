@@ -195,6 +195,24 @@ def draw_scoreboard(img, result, y, accent, W):
             d.text((pad + 110, y + 36), strip_emoji(x["name"]).upper(), font=font("black", 38), fill="white", anchor="lm")
             y += 84
         return y
+    if result["kind"] == "cricket":
+        bw, bh = 400, 120
+        d.rounded_rectangle((pad - 10, y - 10, W - pad + 10, y + bh + 90), radius=22, fill=(0, 0, 0, 165))
+        _team_box(d, pad, y, bw, bh, s[0], accent)
+        _team_box(d, W - pad - bw, y, bw, bh, s[1], accent)
+        d.text((W / 2, y + bh / 2 + 4), "V", font=font("black", 56), fill="white", anchor="mm")
+        for i, x in enumerate(s[:2]):
+            sc, size = strip_emoji(x["score"] or "-"), 44
+            while size > 22 and d.textlength(sc, font=font("black", size)) > bw - 10:
+                size -= 2
+            cx = pad + bw / 2 if i == 0 else W - pad - bw / 2
+            d.text((cx, y + bh + 40), sc, font=font("black", size), fill="white", anchor="mm")
+        y += bh + 100
+        if result.get("summary_line"):
+            f = font("bold", 30)
+            d.text((W / 2, y), strip_emoji(result["summary_line"]), font=f, fill=(240, 240, 240), anchor="ma")
+            y += 44
+        return y
     long_score = len(f"{s[0]['score']}{s[1]['score']}") > 3
     bw, bh = (290 if long_score else 330), 120
     d.rounded_rectangle((pad - 10, y - 10, W - pad + 10, y + bh + 10), radius=22, fill=(0, 0, 0, 165))
@@ -269,6 +287,8 @@ def make_post_image(cfg, data, story, bg, out_path, credit=None):
     if result:
         # headline, then the big scoreboard, then the competition
         board_h = 140 + 32 * min(4, max(1, len(result.get("details") or []))) if result["kind"] != "race" else 84 * 3
+        if result["kind"] == "cricket":
+            board_h = 270
         hf, hlines, hsize = fit_text(d, headline, "black", max_w, 170, 84, 48, 1.02)
         y_board = H - footer_h - 40 - board_h
         y_head = y_board - 36 - int(len(hlines) * hsize * 1.02)
@@ -389,6 +409,8 @@ def _clean_score(img, result, y, accent, W, pad):
             y += 84
         return y
     bh = 112
+    if result["kind"] == "cricket":
+        return _cricket_rows(img, result, y, accent, W, pad, bh)
     mid = "DEF." if result["kind"] == "fight" else f"{s[0]['score']} - {s[1]['score']}"
     size = 120
     while size > 60 and d.textlength(mid, font=font("anton", size)) > 330:
@@ -420,7 +442,43 @@ def _clean_score(img, result, y, accent, W, pad):
     return y
 
 
+def _cricket_rows(img, result, y, accent, W, pad, bh):
+    """Cricket:  [ PAKISTAN ]  V  [ INDIA ]  then each side's score under it, then 'Pakistan won by 5 wickets'."""
+    d = ImageDraw.Draw(img)
+    s = result["sides"]
+    mw = 110
+    bw = (W - 2 * pad - mw) / 2
+    d.rectangle((pad, y, W - pad, y + bh), fill=(8, 8, 10, 235))
+    _clean_team(d, pad, y, bw, bh, s[0], accent)
+    _clean_team(d, W - pad - bw, y, bw, bh, s[1], accent)
+    d.text((W / 2, y + bh / 2), "V", font=font("anton", 70), fill="white", anchor="mm")
+    y += bh
+    d.rectangle((pad, y, W - pad, y + 70), fill=(0, 0, 0, 200))
+    for i, x in enumerate(s[:2]):
+        sc = strip_emoji(x["score"] or "-")
+        size = 50
+        while size > 26 and d.textlength(sc, font=font("anton", size)) > bw - 24:
+            size -= 2
+        cx = pad + bw / 2 if i == 0 else W - pad - bw / 2
+        col = (255, 255, 255) if x["winner"] or not any(z["winner"] for z in s) else (175, 175, 175)
+        d.text((cx, y + 36), sc, font=font("anton", size), fill=col, anchor="mm")
+    y += 70 + 14
+    line = strip_emoji(result.get("summary_line") or "").upper()
+    if line:
+        f = font("black", 30)
+        while d.textlength(line, font=f) > W - 2 * pad and f.size > 20:
+            f = font("black", f.size - 2)
+        tw = d.textlength(line, font=f)
+        d.rectangle((W / 2 - tw / 2 - 18, y, W / 2 + tw / 2 + 18, y + 46), fill=accent + (255,))
+        from .colors import text_on
+        d.text((W / 2, y + 24), line, font=f, fill=text_on(accent), anchor="mm")
+        y += 46
+    return y
+
+
 def _result_rows(result):
+    if result["kind"] == "cricket":
+        return 112 + 70 + 14 + (46 if result.get("summary_line") else 0)
     if result["kind"] == "race":
         return 3 * 84
     n = len(result.get("details") or []) and min(3, max(
