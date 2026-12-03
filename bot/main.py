@@ -62,7 +62,7 @@ def sport_mix_order(cands, state, cfg, is_breaking):
         b = is_breaking(c, cfg)
         text = f" {c['title']} {c.get('summary', '')} ".lower()
         p = bool(prio) and any(re.search(rf"\b{re.escape(k)}", text) for k in prio)  # e.g. Pakistan stories first
-        return (b and p, b, p, b or c.get("sport") != tired, len(c["sources"]), c["latest"])
+        return (b and p, p, b, b or c.get("sport") != tired, len(c["sources"]), c["latest"])
     return sorted(cands, key=key, reverse=True)
 
 
