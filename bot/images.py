@@ -353,8 +353,13 @@ def _center_words(img, line, fnt, cx, y, highlight, accent):
     words = line.split()
     x = cx - d.textlength(line, font=fnt) / 2
     for w in words:
-        col = accent if hl and re.sub(r"[^A-Z0-9]", "", w.upper()) == hl else (255, 255, 255)
-        _soft_text(img, (x, y), w, fnt, col, blur=12, shadow=220)
+        if hl and re.sub(r"[^A-Z0-9]", "", w.upper()) == hl:  # key word: solid colour box, dark text
+            from .colors import text_on
+            l, t, r, b = d.textbbox((x, y), w, font=fnt)
+            d.rectangle((l - 12, t - 10, r + 12, b + 10), fill=accent + (255,))
+            d.text((x, y), w, font=fnt, fill=text_on(accent))
+        else:
+            _soft_text(img, (x, y), w, fnt, (255, 255, 255), blur=12, shadow=220)
         x += d.textlength(w, font=fnt) + space
 
 
@@ -504,19 +509,11 @@ def make_clean_image(cfg, data, story, bg, out_path, credit=None):
     dark = tuple(int(c * 0.35) for c in hex_rgb(cfg["n"]["colors"][0]))
     result = story.get("result")
     img = bg.convert("RGBA")
-    img.alpha_composite(top_shade(W, H, 0.12, 90))
-    # photo stays bright in the top half; shade only behind the text at the bottom
-    img.alpha_composite(dark_gradient(W, H, 0.50 if result else 0.55, 215, dark))
-    img.alpha_composite(dark_gradient(W, H, 0.86, 170, (0, 0, 0)))
+    img.alpha_composite(top_shade(W, H, 0.10, 70))  # only so the logo reads; the photo stays bright
     d = ImageDraw.Draw(img)
     pad, cx, max_w = 56, W / 2, W - 2 * 64
 
     _wordmark(img, cfg, W, pad, accent)
-    if credit:  # small photo credit top-left (the licence needs it), like "Getty Images" on big pages
-        c = credit if len(credit) < 60 else credit[:57] + "..."
-        d.text((pad, pad - 6), c, font=font("medium", 19), fill=(255, 255, 255, 200))
-    elif data.get("used_ai_image"):
-        d.text((pad, pad - 6), "AI-generated image", font=font("medium", 19), fill=(255, 255, 255, 200))
 
     headline = strip_emoji(data["image_headline"]).upper()
     kicker = strip_emoji(data.get("kicker") or story.get("label") or ("BREAKING" if story.get("breaking") else "LATEST")).upper()
@@ -530,7 +527,7 @@ def make_clean_image(cfg, data, story, bg, out_path, credit=None):
         y_board = bottom - board_h
         hf, hlines, hs = fit_text(d, headline, "anton", max_w, 250, 150, 70, 1.0)
         y_head = y_board - 34 - int(len(hlines) * hs * 1.0)
-        img.alpha_composite(_text_shade(W, H, y_head - 70))
+        img.alpha_composite(_text_shade(W, H, y_head - 70, 235))
         _kicker(img, f"{kicker} · {league}" if league else kicker, cx, y_head - 44, accent, W)
         y = y_head
         for line in hlines:
@@ -539,7 +536,7 @@ def make_clean_image(cfg, data, story, bg, out_path, credit=None):
         _clean_score(img, result, y_board, accent, W, pad)
     else:
         sub = strip_emoji(data.get("image_subline", ""))
-        sf = font("medium", 36)
+        sf = font("bold", 36)
         slines = wrap(d, sub, sf, max_w - 20)[:2] if sub else []
         y_sub = bottom - len(slines) * 46
         hf, hlines, hs = fit_text(d, headline, "anton", max_w, 380, 170, 76, 1.0)
@@ -548,7 +545,7 @@ def make_clean_image(cfg, data, story, bg, out_path, credit=None):
             hf, hlines, hs = fit_text(d, headline, "anton", max_w - 110, 300, 150, 76, 1.0)
         head_h = len(hlines) * hs
         y_head = y_sub - (64 if boxed else 54) - head_h
-        img.alpha_composite(_text_shade(W, H, y_head - (96 if boxed else 72)))
+        img.alpha_composite(_text_shade(W, H, y_head - (96 if boxed else 72), 235))
         if boxed:  # ESPN style: headline inside an accent outline box
             bw = max(d.textlength(l, font=hf) for l in hlines) + 100
             d.rounded_rectangle((cx - bw / 2, y_head - 26, cx + bw / 2, y_head + head_h + 20), radius=18,
@@ -560,7 +557,7 @@ def make_clean_image(cfg, data, story, bg, out_path, credit=None):
         for line in hlines:
             _center_words(img, line, hf, cx, y - hs * 0.12, data.get("highlight"), accent)
             y += hs
-        if not boxed:  # Cricinfo style: thick accent bar under the headline
+        if not boxed and not data.get("highlight"):  # accent bar only when no word is boxed
             lw = d.textlength(hlines[-1], font=hf)
             d.rectangle((cx - lw / 2 - 20, y + 6, cx + lw / 2 + 20, y + 20), fill=accent)
         y = y_sub

@@ -83,12 +83,15 @@ def make_media(cfg, data, story, kind, stamp):
     if story.get("url") and not story.get("result"):  # the article's own photo comes first
         data["article_urls"] = [story["url"]] + [o["url"] for o in story.get("also", []) if o.get("url")]
         data["article_urls"].sort(key=lambda u: "news.google.com" in u)  # direct site links first
+        data["feed_images"] = [x for x in [story.get("image")] + [o.get("image") for o in story.get("also", [])] if x]
     data.setdefault("generic_photo_search", cfg["n"].get("photo_search", ""))
     if cfg.get("use_real_photos", True):
         from .photos import find_photos
         photos = find_photos(data, want=4 if kind == "reel" else 1)
     # colour scheme for THIS post: team colours, else the photo's colours
     dark, accent = make_palette(cfg, data, photos[0].img if photos else None, story.get("result"))
+    if cfg["n"].get("brand_accent") and cfg.get("post_style") == "clean":
+        accent = cfg["n"]["brand_accent"]  # one bright brand colour: never blue-on-blue with the jersey
     pcfg = {**cfg, "n": {**cfg["n"], "colors": [dark, accent]}}
     log(f"Colours: {dark} / {accent}")
     if kind == "reel":
@@ -357,11 +360,14 @@ def run_demo(cfg):
     from .news import article_text, fetch_candidates
     from .writer import fallback_news
     news, nsports = [], set()
-    for c in sport_mix_order(fetch_candidates(cfg, {"seen": []}), {}, cfg, lambda c, cfg: False):
-        if c["sport"] not in nsports and len(c["sources"]) >= 1:
+    cands = sport_mix_order(fetch_candidates(cfg, {"seen": []}), {}, cfg, lambda c, cfg: False)
+    one_sport = len({c["sport"] for c in cands}) <= 1
+    for c in cands:
+        key = c["id"] if one_sport else c["sport"]  # cricket-only page: just the top stories
+        if key not in nsports:
             news.append(c)
-            nsports.add(c["sport"])
-        if len(news) == 3:
+            nsports.add(key)
+        if len(news) == cfg.get("demo_news", 3):
             break
     for n, story in enumerate(news):
         log(f"Demo news [{story['sport']}]: {story['title']}")

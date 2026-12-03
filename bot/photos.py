@@ -170,6 +170,8 @@ def wikimedia_event(query, keys, limit=2):
     for f in _commons_info(files):
         if keys and not any(k in (f["title"] + f["desc"]).lower() for k in keys):
             continue
+        if "cricket" not in (f["title"] + f["desc"]).lower():
+            continue  # never a football / other-sport photo
         if f["year"] < time.gmtime().tm_year - 1:  # only recent photos count as "this event"
             continue
         try:
@@ -189,7 +191,10 @@ def wikimedia_generic(query, limit=2):
     files = [r["title"] for r in j.get("query", {}).get("search", [])]
     random.shuffle(files)
     found = []
-    for f in _commons_info(files[:12]):
+    for f in _commons_info(files[:20]):
+        words = query.lower().split()[:1]  # e.g. "cricket": the photo must really be about it
+        if not all(w in (f["title"] + f["desc"]).lower() for w in words):
+            continue
         try:
             found.append(Photo(_load(f["url"]), f["credit"], "wikimedia-general"))
         except Exception:
@@ -222,6 +227,78 @@ def article_photos(urls, limit=1):
         site = urlparse(real).netloc.replace("www.", "")
         out.append(Photo(img, f"Photo: {site}", "article"))
     return out
+
+
+BAD_HOSTS = re.compile(r"gettyimages|shutterstock|alamy|istockphoto|dreamstime|123rf|depositphotos|pinterest|"
+                       r"pinimg|facebook|fbcdn|instagram|tiktok|youtube|ytimg|wallpaper|clipart|vectorstock|"
+                       r"freepik|logo|icon|\.svg|\.gif", re.I)
+
+
+def bing_images(query, limit=2, keys=()):
+    """Web image search (Bing Images, large photos only), like picking a photo from Google Images."""
+    import json as _json
+    r = requests.get("https://www.bing.com/images/search", timeout=20,
+                     params={"q": query, "qft": "+filterui:imagesize-large+filterui:photo-photo", "form": "IRFLTR"},
+                     headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, "
+                              "like Gecko) Chrome/124 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"})
+    out, keys = [], [k.lower() for k in keys if len(k) > 2]
+    for m in re.finditer(r'class="iusc"[^>]*?\sm="([^"]+)"', r.text):
+        try:
+            j = _json.loads(html.unescape(m[1]))
+        except Exception:
+            continue
+        url, title = j.get("murl", ""), j.get("t", "") + " " + j.get("purl", "")
+        if not url or BAD_HOSTS.search(url):
+            continue
+        if keys and not any(k in (title + url).lower() for k in keys):
+            continue  # must really be about this player / team
+        try:
+            img = _load(url, min_side=650)
+        except Exception:
+            continue
+        out.append(Photo(img, urlparse(j.get("purl", url)).netloc.replace("www.", ""), "web"))
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _good(p):
+    return max(p.img.size) >= 1000 and min(p.img.size) >= 600
+
+
+def news_photos(data, people, keys, want=1):
+    """Best photo for THIS story: the news site's own photo if it is big and sharp, else a web image search."""
+    found = []
+    for url in (data.get("feed_images") or [])[:3]:
+        try:
+            found.append(Photo(_load(url, min_side=500), urlparse(url).netloc, "feed"))
+            log(f"Feed photo: {found[-1].img.size}")
+            break
+        except Exception:
+            continue
+    if not any(_good(p) for p in found) and data.get("article_urls"):
+        try:
+            got = article_photos(data["article_urls"], limit=1)
+            log(f"Article photo: {got[0].img.size if got else 'none'}")
+            found += got
+        except Exception as e:
+            log(f"Article photo failed: {e}")
+    good = [p for p in found if _good(p)]
+    if len(good) < want:
+        queries = [q for q in [data.get("photo_search"), f"{people[0]} cricket" if people else ""] if q]
+        hint_keys = [k for k in keys if k[0].isupper()][-2:] if keys else []
+        for q in queries[:2]:
+            try:
+                got = bing_images(q, limit=max(1, want - len(good)), keys=hint_keys)
+                log(f"Web image search: {len(got)} for '{q}'")
+                good += got
+            except Exception as e:
+                log(f"Web image search failed: {e}")
+            if len(good) >= want:
+                break
+    if not good and found:
+        good = found  # small, but still the real news photo
+    return good[:want]
 
 
 # ---------- 2. Pexels / Pixabay (optional keys) ----------
@@ -285,16 +362,6 @@ def openverse(query, limit=3):
 
 def find_photos(data, want=4):
     """Return up to `want` real photos: the actual match first, then the main player, other people, then stock."""
-    photos = []
-    if data.get("article_urls"):
-        try:
-            got = article_photos(data["article_urls"], limit=1)
-            log(f"Article photo: {len(got)} ({got[0].credit if got else 'none found'})")
-            photos += got
-        except Exception as e:
-            log(f"Article photo failed: {e}")
-        if photos and want == 1:
-            return photos
     people = [p for p in (data.get("people") or []) if p][:3]
     if not people and data.get("title_hint"):  # AI gave no names: take them from the headline ("Mooney hits...")
         t = data["title_hint"]
@@ -303,6 +370,12 @@ def find_photos(data, want=4):
         stop = {"The", "A", "An", "In", "On", "At", "After", "Breaking", "Watch", "Test", "Day", "Final", "Record"}
         people = [n for n in names if n not in stop][:2]
     keys = [w for p in people for w in p.replace(".", " ").split() if w.lower() not in ("f", "c", "fc", "national", "team")]
+    photos = []
+    # 1-3: the news photo itself (feed / article page), then a web image search for this exact story / player
+    best = news_photos(data, people, keys, want)
+    photos += best
+    if len(photos) >= want:
+        return photos[:want]
     try:
         got = wikimedia_event(data.get("event_photo_search"), keys, limit=1 if want == 1 else 2)
         log(f"Wikimedia event photos: {len(got)} for '{data.get('event_photo_search')}'")
@@ -358,9 +431,13 @@ def find_photos(data, want=4):
 
 def grade(img, warm=True):
     """Punchy 'sports page' look: bright, more contrast and colour, a little sharper."""
-    img = ImageEnhance.Contrast(img).enhance(1.15)
-    img = ImageEnhance.Color(img).enhance(1.3)
-    img = ImageEnhance.Brightness(img).enhance(1.08)
+    lum = sum(img.convert("L").resize((64, 64)).getdata()) / 4096
+    if lum < 105:  # dark photo: lift it so the post looks bright on the feed
+        img = ImageOps.autocontrast(img, cutoff=1)
+        img = ImageEnhance.Brightness(img).enhance(min(1.35, 115 / max(lum, 40)))
+    img = ImageEnhance.Contrast(img).enhance(1.12)
+    img = ImageEnhance.Color(img).enhance(1.25)
+    img = ImageEnhance.Brightness(img).enhance(1.05)
     return img.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=3))
 
 
@@ -383,7 +460,16 @@ def _face_center(img):
                 break
     except Exception:
         return None
-    if not found:
+    if not found:  # no face visible (side-on / helmet): look for a whole person instead
+        try:
+            hog = cv2.HOGDescriptor()
+            hog.setSVMDetector(cv2.HOGDescriptor_getDefaultPeopleDetector())
+            rects, _ = hog.detectMultiScale(np.array(small), winStride=(8, 8))
+            if len(rects):
+                x, y, fw, fh = max(rects, key=lambda f: f[2] * f[3])
+                return (x + fw / 2) / small.width, (y + fh * 0.18) / small.height
+        except Exception:
+            pass
         return None
     x, y, fw, fh = max(found, key=lambda f: f[2] * f[3])
     return (x + fw / 2) / small.width, (y + fh / 2) / small.height
