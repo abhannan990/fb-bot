@@ -83,6 +83,25 @@ def feed_list(niche):
     return [("general", u) for u in f]
 
 
+def _feed_image(e):
+    """Big photo that some feeds attach to each story (Cricinfo 1400px, Wisden 1200px, BBC...)."""
+    best, best_w = "", 0
+    for m in (e.get("media_content") or []) + (e.get("media_thumbnail") or []):
+        url = m.get("url", "")
+        if not url or (m.get("medium") and m.get("medium") != "image"):
+            continue
+        url = re.sub(r"/standard/\d+/", "/standard/1024/", url)  # BBC: ask for the big version
+        w = int(m.get("width") or 0) or (1024 if "/standard/1024/" in url else 500)
+        if w > best_w:
+            best, best_w = url, w
+    for l in e.get("links", []):
+        if (l.get("type") or "").startswith("image/") and not best:
+            best = l.get("href", "")
+    if best.startswith("http://p.imgci.com"):
+        best = best.replace("http://", "https://")
+    return best if best_w >= 600 or "1024" in best else ""
+
+
 def _read_feed(item):
     sport, url = item
     try:
@@ -108,6 +127,7 @@ def _read_feed(item):
         if JUNK.search(title) or len(title.split()) < 4:
             continue
         items.append({
+            "image": _feed_image(e),
             "id": hashlib.sha1(_norm_url(link).encode()).hexdigest()[:16],
             "title": title,
             "summary": _clean(e.get("summary", ""))[:600],

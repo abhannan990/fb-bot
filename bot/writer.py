@@ -52,15 +52,16 @@ Return ONLY valid JSON in exactly this shape:
   "skip": false,
   "importance": 5,
   "kicker": "1-2 word label above the headline: BREAKING, INJURY, TRANSFER, OFFICIAL, REPORT, BANNED, RETIRED, RECORD, CONFIRMED...",
-  "image_headline": "2-6 EASY words, punchy, like a big sports page: 'BANNED', 'BABAR IS CAPTAIN AGAIN', 'MOONEY HITS RECORD 100'",
-  "highlight": "ONE word from image_headline to colour (the most exciting word)",
+  "image_headline": "2-6 EASY words, a COMPLETE punchy phrase (never a cut-off sentence or quote), like a big news page: 'BANNED', 'BABAR IS CAPTAIN AGAIN', 'MOONEY HITS RECORD 100'",
+  "highlight": "ONE word from image_headline to put in a colour box (the most exciting word)",
   "image_subline": "one plain sentence in easy words, max 12 words, with the key fact (who, what, when)",
   "stat": {{"value": "ONLY a really impressive number from the facts (goals, points, runs, record, fee), e.g. 45 or 100M. Leave EMPTY if there is none - never things like '2 players' or '1 week'", "label": "max 4 words, e.g. POINTS IN THE GAME"}},
   "caption": "the Facebook caption",
   "hashtags": ["3 to 5 hashtags, specific ones first (team/player/competition)"],
   "reel_scenes": ["4-5 lines, max 9 words each"],
   "voiceover": "the spoken script",
-  "people": ["exact English Wikipedia page names of the 1-3 main PLAYERS in this story (most important first), then the team, e.g. Erling Haaland, Manchester City F.C."],
+  "people": ["full names of the 1-3 main PLAYERS in this story (most important first), then the team, e.g. Babar Azam, Pakistan national cricket team"],
+  "photo_search": "4-8 words to find the BEST news photo for this exact story on Google/Bing Images: player full name + what/where, e.g. 'Beth Mooney century WBBL 2026' or 'South Africa v Bangladesh Test Gqeberha 2026'",
   "event_photo_search": "words to find photos of THIS match/event on Wikimedia Commons, e.g. Pakistan v England 2025 Lahore",
   "photo_keywords": "3-4 English words for general stock photos, e.g. football stadium night",
   "team_colors": ["main colour of the main team/athlete/country as hex, e.g. #6CABDD for Manchester City", "second colour"],
@@ -101,6 +102,7 @@ Return ONLY valid JSON:
   "reel_scenes": ["4 lines telling the result story, max 9 words each"],
   "voiceover": "50-70 words like a TV reporter: result, scorers/key moments, what it means, one question",
   "people": ["Wikipedia names of the star player(s) from the data (scorers/winner), then the winning team, e.g. Bukayo Saka, Arsenal F.C."],
+  "photo_search": "4-8 words to find the best news photo of the WINNING team / star player in this match on Google/Bing Images, e.g. 'Pakistan cricket team celebrate win Sri Lanka 2026'",
   "event_photo_search": "words to find photos of this fixture on Wikimedia Commons, e.g. Pakistan v England Gaddafi Stadium",
   "photo_keywords": "3-4 words for stock photos, e.g. cricket stadium celebration",
   "team_colors": ["winning team's main colour hex", "second colour hex"],
@@ -282,17 +284,20 @@ def fallback_news(story):
     for pat in (r"“(.{6,90}?)”", r'(?:^|\s)"([^"]{6,90})"', r"(?:^|\s)[‘'](.{6,90}?)[’'](?=$|\s|[,.!?])"):
         quote = quote or _re.search(pat, rest)
     qt = quote.group(1).strip() if quote else ""
-    if len(qt) > 40:
-        qt = qt.split(",")[0] if len(qt.split(",")[0]) <= 40 else ""
+    if len(qt) > 34:
+        qt = qt.split(",")[0] if len(qt.split(",")[0]) <= 34 else ""
     if qt:  # "Langer: ... left 'nowhere to go'"  ->  'NOWHERE TO GO'
         head = f"'{qt}'"
     elif speaker.strip() and len(speaker.split()) <= 7:
         head = speaker.strip()
     else:
-        w = (rest or title).split()[:7]
-        while len(w) > 3 and w[-1].lower().strip(",:;") in {"in", "at", "of", "the", "a", "an", "for", "to", "with", "on", "and", "as", "after", "from", "by", "is"}:
-            w.pop()
-        head = " ".join(w).rstrip(",:;")
+        w = (rest or title).split()
+        if len(w) <= 7:
+            head = " ".join(w).rstrip(",:;")
+        else:  # never cut a sentence in half: use the main name(s) instead ("KANE WILLIAMSON")
+            who = _re.findall(r"\b[A-Z][a-z]+(?:[ -][A-Z][a-z]+)+\b", title)
+            who = [n for n in who if n.split()[0] not in {"The", "In", "After", "On", "At"}]
+            head = who[0] if who else " ".join(w[:5]).rstrip(",:;")
     sub = title if head != title else ""
     sub = sub if len(sub) < 110 else sub[:107].rsplit(" ", 1)[0] + "..."
     summ = story.get("summary", "")
@@ -322,13 +327,10 @@ def final_caption(cfg, story, data, kind):
     if cfg.get("follow_line"):
         parts.append(cfg["follow_line"].format(page=cfg["page_name"]))
     parts.append(" ".join(data["hashtags"]))
-    if story.get("url"):
+    if story.get("url") and cfg.get("source_in_caption"):
         parts.append(f"📰 Source: {story['source']}")
-        if not cfg.get("source_link_in_comment"):
-            parts[-1] += f" - {story['url']}"
-    credits = data.get("photo_credits") or []
-    if credits:
-        parts.append("📷 Photo: " + " · ".join(dict.fromkeys(credits)) + f" (edited by {cfg['page_name']})")
+    if cfg.get("photo_credit_in_caption") and data.get("photo_credits"):
+        parts.append("📷 Photo: " + " · ".join(dict.fromkeys(data["photo_credits"])))
     label = cfg.get("ai_label")
     if label and kind == "reel" and data.get("used_ai_voice"):
         parts.append("🤖 AI voiceover" + (" and AI images" if data.get("used_ai_image") else ""))

@@ -73,6 +73,8 @@ breaking:
 # ---------------- Caption options ----------------
 follow_line: "🏏 Follow {page} for live cricket results and breaking cricket news"   # "" = off
 source_link_in_comment: true   # put the source link in the first comment (Facebook shows link posts less)
+source_in_caption: false       # "📰 Source: ..." line under the caption
+photo_credit_in_caption: false # "📷 Photo: ..." line under the caption
 ai_label: "🤖 Image made with AI"   # added when an AI image or AI voice is used (honest labelling)
 
 # ---------------- Photos ----------------
@@ -108,6 +110,7 @@ niches:
     hashtags: ["#Cricket"]          # always added; the AI adds story-specific ones
     image_style: "dramatic cricket stadium atmosphere, floodlights, green outfield, cinematic, no people, no faces, no logos, no text"
     colors: ["#0A1A10", "#00C853"]   # default dark + Pakistan green (team colours are used when known)
+    brand_accent: "#FFD200"           # one bright brand colour for highlight boxes (never clashes with photos)
     # Stories that mention these go first (after breaking news). Empty = all cricket news treated the same.
     # Example: ["Pakistan", "PSL", "Babar", "Shaheen"]
     priority_keywords: []
