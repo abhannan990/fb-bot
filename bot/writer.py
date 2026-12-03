@@ -18,6 +18,8 @@ DETAILS: {summary}
 ARTICLE TEXT (may be empty): {article}
 
 Rules:
+- Follow the writing style exactly. If it asks for simple English, every line (caption, image text,
+  voiceover) must use easy everyday words a non-native reader knows.
 - Use ONLY facts and numbers found above. Never invent scores, stats, quotes, names or dates.
 - Be SPECIFIC to this story: the score, who starred, the turning point, what it means (table, series,
   title race, next match). No generic filler like "what a match" or "sports is amazing".
@@ -50,9 +52,9 @@ Return ONLY valid JSON in exactly this shape:
   "skip": false,
   "importance": 5,
   "kicker": "1-2 word label above the headline: BREAKING, INJURY, TRANSFER, OFFICIAL, REPORT, BANNED, RETIRED, RECORD, CONFIRMED...",
-  "image_headline": "2-6 words, punchy, like a big sports page: 'BANNED', 'RETIREMENT IN NOVEMBER 2027', 'LEBRON DRAGGED INTO BETTING PROBE'",
+  "image_headline": "2-6 EASY words, punchy, like a big sports page: 'BANNED', 'BABAR IS CAPTAIN AGAIN', 'MOONEY HITS RECORD 100'",
   "highlight": "ONE word from image_headline to colour (the most exciting word)",
-  "image_subline": "one plain sentence, max 14 words, with the key fact (who, what, when)",
+  "image_subline": "one plain sentence in easy words, max 12 words, with the key fact (who, what, when)",
   "stat": {{"value": "ONLY a really impressive number from the facts (goals, points, runs, record, fee), e.g. 45 or 100M. Leave EMPTY if there is none - never things like '2 players' or '1 week'", "label": "max 4 words, e.g. POINTS IN THE GAME"}},
   "caption": "the Facebook caption",
   "hashtags": ["3 to 5 hashtags, specific ones first (team/player/competition)"],
@@ -80,6 +82,7 @@ Rules:
   Then both teams' scores / who starred (from the data only), what it means if obvious from the data
   (e.g. series win, a final win = trophy), then ONE easy question that splits fans
   (e.g. "Player of the match: Babar or Shaheen? 👇"). Short lines, 2-4 emojis, 1-2 CAPS words for emotion.
+- Easy everyday English words only (readers are not native speakers).
 - Never invent facts, minutes, assists, table positions or quotes. Only use details from the data, and
   always say which team a player plays for correctly. Max 60 words. No hashtags or links in the caption.
 - No engagement bait ("Like if", "Share if", "Tag").

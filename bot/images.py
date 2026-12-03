@@ -354,8 +354,20 @@ def _center_words(img, line, fnt, cx, y, highlight, accent):
     x = cx - d.textlength(line, font=fnt) / 2
     for w in words:
         col = accent if hl and re.sub(r"[^A-Z0-9]", "", w.upper()) == hl else (255, 255, 255)
-        _soft_text(img, (x, y), w, fnt, col, blur=12, shadow=150)
+        _soft_text(img, (x, y), w, fnt, col, blur=12, shadow=220)
         x += d.textlength(w, font=fnt) + space
+
+
+def _text_shade(W, H, top, strength=225):
+    """Dark fade that starts just above the text and is solid behind it, so white words always stand out."""
+    grad = Image.new("L", (1, H))
+    start = max(0, top - 230)
+    for y in range(H):
+        t = 0 if y < start else min(1.0, (y - start) / max(1, top + 60 - start))
+        grad.putpixel((0, y), int(strength * t ** 1.3))
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    layer.putalpha(grad.resize((W, H)))
+    return layer
 
 
 def _kicker(img, text, cx, y, accent, W):
@@ -518,6 +530,7 @@ def make_clean_image(cfg, data, story, bg, out_path, credit=None):
         y_board = bottom - board_h
         hf, hlines, hs = fit_text(d, headline, "anton", max_w, 250, 150, 70, 1.0)
         y_head = y_board - 34 - int(len(hlines) * hs * 1.0)
+        img.alpha_composite(_text_shade(W, H, y_head - 70))
         _kicker(img, f"{kicker} · {league}" if league else kicker, cx, y_head - 44, accent, W)
         y = y_head
         for line in hlines:
@@ -535,6 +548,7 @@ def make_clean_image(cfg, data, story, bg, out_path, credit=None):
             hf, hlines, hs = fit_text(d, headline, "anton", max_w - 110, 300, 150, 76, 1.0)
         head_h = len(hlines) * hs
         y_head = y_sub - (64 if boxed else 54) - head_h
+        img.alpha_composite(_text_shade(W, H, y_head - (96 if boxed else 72)))
         if boxed:  # ESPN style: headline inside an accent outline box
             bw = max(d.textlength(l, font=hf) for l in hlines) + 100
             d.rounded_rectangle((cx - bw / 2, y_head - 26, cx + bw / 2, y_head + head_h + 20), radius=18,

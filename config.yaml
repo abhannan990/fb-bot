@@ -102,7 +102,7 @@ niches:
   sports:   # (name kept so nothing else breaks) - this page is now CRICKET ONLY, for a Pakistani audience
     page_type: "cricket"
     audience: "cricket fans, mostly in Pakistan and South Asia (also the UAE, Saudi Arabia, UK, Australia) - they follow ALL cricket: every international team, men's and women's, IPL, BBL, PSL, Ashes"
-    style: "energetic, bold, short sentences in simple English that Pakistani fans read easily, facts first, fair and excited about every team, a strong opinion and a question to start debate. Now and then one short Roman Urdu phrase is fine (e.g. 'Kya baat hai!', 'Zabardast!') if it fits naturally"
+    style: "VERY SIMPLE English that a Pakistani fan with basic school English understands at once: short common words (win, lose, big, star, out, back), short sentences of 5-10 words, no idioms, no difficult or fancy words (no 'sensation', 'consolation', 'milestone', 'snubs', 'underwhelming'). Energetic, facts first, fair to every team, one easy question at the end. Now and then one short Roman Urdu phrase is fine (e.g. 'Kya baat hai!', 'Zabardast!')"
     importance_hint: "10 = huge cricket story (Pakistan v India, World Cup / Champions Trophy final, Babar or Shaheen record or captaincy news), 8 = big news about any top team or PSL / IPL, 5 = normal international / league news (men or women), 2 = minor (club or school cricket, schedules)."
     result_importance_hint: "Pakistan v India, finals, World Cup games, Ashes = 8-10; Pakistan matches and other big internationals = 6-8; league games (PSL, IPL, BBL) = 5-6; domestic = 4."
     hashtags: ["#Cricket"]          # always added; the AI adds story-specific ones
