@@ -133,6 +133,13 @@ def publish(cfg, data, story, kind, mode):
     from .facebook import Facebook
     fb = Facebook(cfg)
     fb_id = fb.post_reel(media, caption) if kind == "reel" else fb.post_photo(media, caption)
+    if kind == "reel":
+        from . import youtube
+        if youtube.enabled(cfg):
+            try:  # a YouTube problem must never stop the Facebook post
+                youtube.upload_short(cfg, media, data, story, caption)
+            except Exception as e:
+                log(f"YouTube Shorts upload failed: {str(e)[:300]}")
     log(f"Posted {kind} to Facebook: {fb_id}")
     if cfg.get("source_link_in_comment") and story.get("url"):
         fb.comment(fb_id, f"📰 Read more ({story['source']}): {story['url']}")

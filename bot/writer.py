@@ -44,7 +44,8 @@ Rules:
 
 Reel (only used for big stories): tell THIS story like a sports TV reporter.
 - reel_scenes: 4-5 on-screen lines in story order: what happened -> key moment(s) with numbers -> what it means/what's next.
-- voiceover: 55-80 words, narrates the same facts (score, key players, turning point, what's next), then one question.
+- voiceover: 50-75 words (20-35 seconds). The FIRST sentence is the hook, max 8 words, the most surprising
+  fact (e.g. "Babar Azam just broke a huge record."). Then the facts with numbers, then one short question.
 
 importance = a number 1-10: {importance_hint}
 
@@ -102,7 +103,7 @@ Return ONLY valid JSON:
   "caption": "the caption",
   "hashtags": ["3-5 hashtags: teams, competition"],
   "reel_scenes": ["4 lines telling the result story, max 9 words each"],
-  "voiceover": "50-70 words like a TV reporter: result, scorers/key moments, what it means, one question",
+  "voiceover": "30-45 words like a TV reporter. First sentence = the result in max 8 words (e.g. 'Pakistan win by six wickets!'), then key moments, then one short question",
   "people": ["Wikipedia names of the star player(s) from the data (scorers/winner), then the winning team, e.g. Bukayo Saka, Arsenal F.C."],
   "photo_search": "4-8 words to find the best news photo of the WINNING team / star player in this match on Google/Bing Images, e.g. 'Pakistan cricket team celebrate win Sri Lanka 2026'",
   "event_photo_search": "words to find photos of this fixture on Wikimedia Commons, e.g. Pakistan v England Gaddafi Stadium",
