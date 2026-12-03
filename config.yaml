@@ -39,6 +39,7 @@ reels:
 # ---------------- Live results ----------------
 # Checks live scores (ESPN public scoreboards). When a match ends, a "FULL TIME" result card is posted at once.
 results:
+  max_per_run: 3          # spread results out so they don't all land at once (0 = no limit)
   enabled: true
   leagues:
     soccer: [eng.1, esp.1, ita.1, ger.1, fra.1, uefa.champions, uefa.europa, usa.1, ksa.1, eng.fa, eng.league_cup,

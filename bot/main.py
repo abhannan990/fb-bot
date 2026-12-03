@@ -131,10 +131,21 @@ def publish(cfg, data, story, kind, mode):
 
 def do_results(cfg, state, args):
     """Post every match that has just finished. Returns how many were posted."""
-    from .results import fetch_results, result_story
+    from .results import fetch_results, is_big, result_story
     from .writer import fallback_result, result_prompt, write_post
     done = 0
+    # Spread results out: at most N per run (big games first), the rest wait in a queue for the next runs.
+    limit = cfg.get("results", {}).get("max_per_run", 3) or 999
+    now_ts = int(time.time())
+    queue = [q for q in state.get("results_queue", []) if now_ts - q.get("queued", now_ts) < 6 * 3600]
     for r in fetch_results(cfg, state):
+        r["queued"] = now_ts
+        queue.append(r)
+    queue.sort(key=lambda r: (not is_big(r, cfg), r.get("queued", 0)))
+    todo, state["results_queue"] = queue[:limit], queue[limit:]
+    if state["results_queue"]:
+        log(f"{len(state['results_queue'])} more result(s) waiting for the next runs")
+    for r in todo:
         story = result_story(r)
         log(f"RESULT: {story['title']}")
         try:
