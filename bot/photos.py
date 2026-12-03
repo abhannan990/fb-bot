@@ -266,39 +266,107 @@ def _good(p):
     return max(p.img.size) >= 1000 and min(p.img.size) >= 600
 
 
-def news_photos(data, people, keys, want=1):
-    """Best photo for THIS story: the news site's own photo if it is big and sharp, else a web image search."""
-    found = []
-    for url in (data.get("feed_images") or [])[:3]:
+JUDGE_PROMPT = """You choose the background photo for a cricket news post on Facebook.
+HEADLINE: {title}
+MAIN PEOPLE: {people}
+
+There are {n} candidate photos, in order (photo 1, photo 2, ...).
+For EACH photo give:
+- score 0-10: how good it is as THE photo for this exact story. 10 = sharp, real photo where the main
+  person's face is clearly visible (or the exact match / event), looks like a professional news photo.
+  Give 0-2 if: it is a screenshot (video player, browser bar, phone UI, tweet), a collage, has big text /
+  graphics / watermarks, shows the wrong person or another sport, is blurry, or the person is tiny or cut off.
+- shows: which MAIN PEOPLE are clearly visible (exact names from the list, [] if none).
+Also say needs_both = true if the story is equally about TWO of the main people (e.g. a wedding of A attended
+by B, A replaces B, A vs B) so the post should show both faces.
+
+Return ONLY JSON: {{"photos": [{{"score": 7, "shows": ["Name"]}}, ...], "needs_both": false}}"""
+
+
+def _judge(cfg, cands, title, people):
+    """Ask the AI (it can see images) which candidate photo really fits the story."""
+    from .writer import _ask_gemini, _parse
+    thumbs = []
+    for p in cands:
+        t = p.img.copy()
+        t.thumbnail((640, 640))
+        thumbs.append(t)
+    prompt = JUDGE_PROMPT.format(title=title, people=", ".join(people) or "(not given)", n=len(cands))
+    data = _parse(_ask_gemini(cfg, [prompt] + thumbs, first="gemini-flash-lite-latest"))  # own free quota
+    rows = data.get("photos") or []
+    out = []
+    for i, p in enumerate(cands):
+        r = rows[i] if i < len(rows) and isinstance(rows[i], dict) else {}
+        out.append((float(r.get("score", 0) or 0), [x for x in (r.get("shows") or []) if isinstance(x, str)], p))
+    return out, bool(data.get("needs_both"))
+
+
+def _split(a, b, W=1080, H=1350):
+    """Two people side by side (each half cropped on the face), thin dark line between."""
+    from PIL import ImageDraw
+    left, right = smart_crop(a.img, W // 2, H), smart_crop(b.img, W - W // 2, H)
+    img = Image.new("RGB", (W, H))
+    img.paste(left, (0, 0))
+    img.paste(right, (W // 2, 0))
+    ImageDraw.Draw(img).rectangle((W // 2 - 3, 0, W // 2 + 3, H), fill=(10, 10, 10))
+    return Photo(img, f"{a.credit} · {b.credit}", "split")
+
+
+def news_photos(data, people, keys, want=1, cfg=None):
+    """Collect candidate photos (news site's own, web image search for each person / the event),
+    then let the AI look at them and pick the one that really fits. Two-person stories get a split photo."""
+    cands = []
+    for url in (data.get("feed_images") or [])[:2]:
         try:
-            found.append(Photo(_load(url, min_side=500), urlparse(url).netloc, "feed"))
-            log(f"Feed photo: {found[-1].img.size}")
+            cands.append(Photo(_load(url, min_side=500), urlparse(url).netloc, "feed"))
             break
         except Exception:
             continue
-    if not any(_good(p) for p in found) and data.get("article_urls"):
+    if data.get("article_urls"):
         try:
-            got = article_photos(data["article_urls"], limit=1)
-            log(f"Article photo: {got[0].img.size if got else 'none'}")
-            found += got
+            cands += article_photos(data["article_urls"], limit=1)
         except Exception as e:
             log(f"Article photo failed: {e}")
-    good = [p for p in found if _good(p)]
-    if len(good) < want:
-        queries = [q for q in [data.get("photo_search"), f"{people[0]} cricket" if people else ""] if q]
-        hint_keys = [k for k in keys if k[0].isupper()][-2:] if keys else []
-        for q in queries[:2]:
-            try:
-                got = bing_images(q, limit=max(1, want - len(good)), keys=hint_keys)
-                log(f"Web image search: {len(got)} for '{q}'")
-                good += got
-            except Exception as e:
-                log(f"Web image search failed: {e}")
-            if len(good) >= want:
-                break
-    if not good and found:
-        good = found  # small, but still the real news photo
-    return good[:want]
+    searches = []
+    for person in people[:2]:
+        if not TEAM_WORDS.search(person):
+            searches.append((f"{person} cricketer", [w for w in person.split() if len(w) > 2][-1:], 2))
+    if data.get("photo_search"):
+        searches.append((data["photo_search"], [k for k in keys if k[:1].isupper()][-2:], 2))
+    elif people:
+        searches.append((f"{people[0]} cricket", [k for k in keys if k[:1].isupper()][-2:], 1))
+    for q, k, n in searches[:3]:
+        try:
+            got = bing_images(q, limit=n, keys=k)
+            log(f"Web image search: {len(got)} for '{q}'")
+            cands += got
+        except Exception as e:
+            log(f"Web image search failed: {e}")
+    if not cands:
+        return []
+    if cfg is not None and len(cands) > 1:
+        try:
+            scored, needs_both = _judge(cfg, cands, data.get("title_hint") or data.get("image_headline", ""), people)
+            log("Photo judge: " + ", ".join(f"{p.source}={sc:.0f}{'/' + '+'.join(w) if w else ''}"
+                                            for sc, w, p in scored))
+            scored.sort(key=lambda x: -x[0])
+            ok = [x for x in scored if x[0] >= 6]
+            if needs_both and len(people) >= 2 and want == 1:
+                both = [x for x in ok if len(set(x[1]) & set(people[:2])) >= 2]
+                if not both:
+                    a = next((x for x in ok if people[0] in x[1]), None)
+                    b = next((x for x in ok if people[1] in x[1] and x is not a), None)
+                    if a and b:
+                        log(f"Split photo: {people[0]} + {people[1]}")
+                        return [_split(a[2], b[2])]
+            if ok:
+                return [x[2] for x in ok][:want]
+            log("Photo judge: no candidate fits well, trying other sources")
+            return []
+        except Exception as e:
+            log(f"Photo judge unavailable ({str(e)[:80]}), using the usual order")
+    good = [p for p in cands if _good(p)]
+    return (good or cands)[:want]
 
 
 # ---------- 2. Pexels / Pixabay (optional keys) ----------
@@ -360,7 +428,7 @@ def openverse(query, limit=3):
 
 # ---------- put it together ----------
 
-def find_photos(data, want=4):
+def find_photos(data, want=4, cfg=None):
     """Return up to `want` real photos: the actual match first, then the main player, other people, then stock."""
     people = [p for p in (data.get("people") or []) if p][:3]
     if not people and data.get("title_hint"):  # AI gave no names: take them from the headline ("Mooney hits...")
@@ -372,7 +440,7 @@ def find_photos(data, want=4):
     keys = [w for p in people for w in p.replace(".", " ").split() if w.lower() not in ("f", "c", "fc", "national", "team")]
     photos = []
     # 1-3: the news photo itself (feed / article page), then a web image search for this exact story / player
-    best = news_photos(data, people, keys, want)
+    best = news_photos(data, people, keys, want, cfg)
     photos += best
     if len(photos) >= want:
         return photos[:want]

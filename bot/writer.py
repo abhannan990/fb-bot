@@ -137,7 +137,7 @@ Return ONLY JSON:
 }}"""
 
 
-def _ask_gemini(cfg, prompt):
+def _ask_gemini(cfg, prompt, first=None):
     from google import genai
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
@@ -147,7 +147,7 @@ def _ask_gemini(cfg, prompt):
     except Exception:
         client = genai.Client(api_key=key, http_options={"api_version": "v1beta", "timeout": 45000})
     last = None
-    models = [cfg["gemini_model"], "gemini-flash-latest", "gemini-3.5-flash",
+    models = ([first] if first else []) + [cfg["gemini_model"], "gemini-flash-latest", "gemini-3.5-flash",
               "gemini-flash-lite-latest", "gemini-3.5-flash-lite"]
     try:  # also try any other Flash model this key can use, newest first
         names = [m.name.split("/")[-1] for m in client.models.list()]

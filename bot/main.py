@@ -87,7 +87,7 @@ def make_media(cfg, data, story, kind, stamp):
     data.setdefault("generic_photo_search", cfg["n"].get("photo_search", ""))
     if cfg.get("use_real_photos", True):
         from .photos import find_photos
-        photos = find_photos(data, want=4 if kind == "reel" else 1)
+        photos = find_photos(data, want=4 if kind == "reel" else 1, cfg=cfg)
     # colour scheme for THIS post: team colours, else the photo's colours
     dark, accent = make_palette(cfg, data, photos[0].img if photos else None, story.get("result"))
     if cfg["n"].get("brand_accent") and cfg.get("post_style") == "clean":
