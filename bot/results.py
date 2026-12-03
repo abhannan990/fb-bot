@@ -106,18 +106,17 @@ def _cricket_side(c):
 
 
 def cricket_wanted(league_name, event, sides, cc):
-    """Pakistan-first filter: Pakistan teams always; men's internationals; big leagues (PSL, IPL, BBL...)."""
+    """Pakistan teams always; every international (men and women); big leagues (PSL, IPL, BBL...)."""
     names = " ".join(x["name"].lower() for x in sides)
     lg = league_name.lower()
     for t in cc.get("always_teams", ["Pakistan"]):  # "Pakistan", "Pakistan A", "Pakistan Shaheens", "Pakistan Women"...
         pat = rf"{re.escape(t.lower())}( a| shaheens| women| under-19s| u19| under-19s women| women under-19s)?"
         if any(re.fullmatch(pat, x["name"].lower().strip()) for x in sides):
             return True
-    youth_or_women = any(w in names or w in lg for w in ("women", "under-19", "u19", "under 19"))
-    if youth_or_women:
-        return False
+    if any(w in names or w in lg for w in ("under-19", "u19", "under 19", "under-23")):
+        return False  # youth
     if str((event.get("class") or {}).get("internationalClassId", "0")) not in ("", "0"):
-        return True  # Test / ODI / T20I
+        return True  # Test / ODI / T20I, men and women
     return any(k.lower() in lg for k in cc.get("leagues", []))
 
 

@@ -79,6 +79,8 @@ def make_media(cfg, data, story, kind, stamp):
     data["sport_hint"] = {"football": "football", "basketball": "basketball", "f1": "racing driver", "ufc": "fighter",
                           "tennis": "tennis", "cricket": "cricket", "american-football": "american football"
                           }.get(story.get("sport"), "")
+    data.setdefault("title_hint", story.get("title", "") if not story.get("result") else "")
+    data.setdefault("generic_photo_search", cfg["n"].get("photo_search", ""))
     if cfg.get("use_real_photos", True):
         from .photos import find_photos
         photos = find_photos(data, want=4 if kind == "reel" else 1)
@@ -188,7 +190,8 @@ def do_news(cfg, state, args, now):
         st.save(state)
         return
     cands = sport_mix_order(cands, state, cfg, is_breaking)
-    for story in cands[:4]:  # if the AI skips a story (sensitive topic), try the next one
+    want, posted = max(1, cfg.get("news_per_run", 1)), 0
+    for story in cands[:want + 4]:  # if the AI skips a story (sensitive topic), try the next one
         breaking = is_breaking(story, cfg)
         log(f"Story [{story['sport']}]: {story['title']}  [{', '.join(sorted(story['sources']))}]"
             f"{'  BREAKING' if breaking else ''}")
@@ -208,16 +211,18 @@ def do_news(cfg, state, args, now):
         kind = choose_kind(cfg, state, data, story, args.kind)
         log(f"Importance {data['importance']}/10 -> {kind}")
         fb_id, caption = publish(cfg, data, story, kind, args.mode)
-        if fb_id is None:
+        posted += 1
+        if fb_id is not None:
+            st.record_post(state, story, kind, fb_id, caption)
+            for other in story["also"]:
+                st.mark_seen(state, other, "duplicate")
+            remember_sport(state, story["sport"])
+            st.save(state)
+        if posted >= want:
             return
-        st.record_post(state, story, kind, fb_id, caption)
-        for other in story["also"]:
-            st.mark_seen(state, other, "duplicate")
-        remember_sport(state, story["sport"])
-        st.save(state)
-        return
     st.save(state)
-    log("No suitable story this time.")
+    if not posted:
+        log("No suitable story this time.")
 
 
 def debate_post(cfg, state, now, args, write_post, debate_prompt):

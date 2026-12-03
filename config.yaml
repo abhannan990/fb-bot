@@ -19,7 +19,8 @@ claude_model: claude-haiku-5-5
 timezone: Asia/Karachi      # times below are in this time zone
 active_hours: [0, 24]       # post all day and night (global page). e.g. [8, 24] = not at night
 max_posts_per_day: 0        # 0 = no limit. If Facebook starts showing your posts less, set e.g. 30
-min_gap_minutes: 3          # tiny gap between normal news posts (match results ignore this)
+min_gap_minutes: 0          # gap between news posts (0 = none; match results ignore this)
+news_per_run: 3             # up to this many new stories are posted each run (every 5 minutes)
 max_story_age_hours: 3      # only post fresh news (older stories are ignored)
 max_same_sport_in_row: 2    # only matters if the page covers more than one sport
 
@@ -44,13 +45,17 @@ results:
   cricket:
     enabled: true
     always_teams: ["Pakistan"]   # every match of these teams is posted (also Pakistan A, Shaheens, Women, U19)
-    # Also posted: all men's Tests / ODIs / T20Is, and these leagues/tournaments (part of the name is enough)
+    # Also posted: every international (Tests / ODIs / T20Is, men and women), and these leagues/tournaments
+    # (part of the name is enough). Small domestic, youth and club games are skipped.
     leagues: ["Pakistan Super League", "PSL", "Indian Premier League", "IPL", "Big Bash League", "BBL",
-              "International League T20", "ILT20", "ICC", "World Cup", "Champions Trophy", "Asia Cup",
-              "World Test Championship"]
+              "International League T20", "ILT20", "SA20", "Caribbean Premier League", "The Hundred",
+              "Lanka Premier League", "Bangladesh Premier League", "Major League Cricket",
+              "Women's Premier League", "Women's Big Bash", "WBBL", "ICC", "World Cup", "Champions Trophy",
+              "Asia Cup", "World Test Championship", "Ashes", "Border-Gavaskar", "Ranji Trophy Final",
+              "Sheffield Shield", "County Championship", "Quaid-e-Azam Trophy"]
   # Other sports (ESPN league codes) - empty = cricket only. Old example: {soccer: [eng.1], basketball: [nba]}
   leagues: {}
-  big_teams: ["Pakistan"]   # these results (and finals / World Cup games) go first and can become reels
+  big_teams: ["Pakistan", "India", "Australia", "England"]   # these results (and finals / World Cup games) go first and can become reels
 
 # ---------------- Growth features ----------------
 debate_post_hour: 21        # every day at 21:00 a "fan debate" question post (comments = more reach). -1 = off
@@ -96,24 +101,23 @@ graph_version: v27.0
 niches:
   sports:   # (name kept so nothing else breaks) - this page is now CRICKET ONLY, for a Pakistani audience
     page_type: "cricket"
-    audience: "cricket fans in Pakistan (plus Pakistani fans in the UAE, Saudi Arabia, the UK and the rest of South Asia)"
-    style: "energetic, bold, short sentences in simple English that Pakistani fans read easily, facts first, proud of Pakistan cricket but fair to every team, a strong opinion and a question to start debate. Now and then one short Roman Urdu phrase is fine (e.g. 'Kya baat hai!', 'Zabardast!') if it fits naturally"
-    importance_hint: "10 = huge cricket story (Pakistan v India, World Cup / Champions Trophy final, Babar or Shaheen record or captaincy news), 8 = big Pakistan team or PSL news, 5 = normal international / IPL / BBL news, 2 = minor (domestic, county, other teams' minor news)."
-    result_importance_hint: "Pakistan matches, Pakistan v India, finals, World Cup games = 8-10; other international = 5-6; league games (IPL, BBL, ILT20) = 4-6."
+    audience: "cricket fans, mostly in Pakistan and South Asia (also the UAE, Saudi Arabia, UK, Australia) - they follow ALL cricket: every international team, men's and women's, IPL, BBL, PSL, Ashes"
+    style: "energetic, bold, short sentences in simple English that Pakistani fans read easily, facts first, fair and excited about every team, a strong opinion and a question to start debate. Now and then one short Roman Urdu phrase is fine (e.g. 'Kya baat hai!', 'Zabardast!') if it fits naturally"
+    importance_hint: "10 = huge cricket story (Pakistan v India, World Cup / Champions Trophy final, Babar or Shaheen record or captaincy news), 8 = big news about any top team or PSL / IPL, 5 = normal international / league news (men or women), 2 = minor (club or school cricket, schedules)."
+    result_importance_hint: "Pakistan v India, finals, World Cup games, Ashes = 8-10; Pakistan matches and other big internationals = 6-8; league games (PSL, IPL, BBL) = 5-6; domestic = 4."
     hashtags: ["#Cricket"]          # always added; the AI adds story-specific ones
     image_style: "dramatic cricket stadium atmosphere, floodlights, green outfield, cinematic, no people, no faces, no logos, no text"
     colors: ["#0A1A10", "#00C853"]   # default dark + Pakistan green (team colours are used when known)
-    # Stories that mention these go first (after breaking news)
-    priority_keywords: ["Pakistan", "PCB", "PSL", "Babar", "Shaheen", "Rizwan", "Naseem Shah", "Shadab",
-                        "Fakhar", "Saim Ayub", "Haris Rauf", "Salman Agha", "Mohsin Naqvi", "Gaddafi", "Rawalpindi",
-                        "Lahore Qalandars", "Karachi Kings", "Islamabad United", "Peshawar Zalmi",
-                        "Quetta Gladiators", "Multan Sultans"]
+    # Stories that mention these go first (after breaking news). Empty = all cricket news treated the same.
+    # Example: ["Pakistan", "PSL", "Babar", "Shaheen"]
+    priority_keywords: []
+    photo_search: "cricket match stadium"   # backup photo search when no photo of the player/match is found
     # Cricket news sites. Google News searches catch stories from hundreds of sites within minutes.
     # A dead link is just skipped and shown in the log.
     feeds:
       cricket:
         - https://news.google.com/rss/search?q=cricket+when:1h&hl=en-PK&gl=PK&ceid=PK:en
-        - https://news.google.com/rss/search?q=%28Pakistan+cricket%29+OR+PSL+OR+PCB+OR+%22Babar+Azam%22+OR+%22Shaheen+Afridi%22+when:2h&hl=en-PK&gl=PK&ceid=PK:en
+        - https://news.google.com/rss/search?q=%22Pakistan+cricket%22+OR+%22Pakistan+Super+League%22+OR+%22Babar+Azam%22+when:2h&hl=en-PK&gl=PK&ceid=PK:en
         - https://news.google.com/rss/search?q=%28IPL+OR+%22Big+Bash%22+OR+ICC+OR+%22Test+match%22%29+cricket+when:1h&hl=en-GB&gl=GB&ceid=GB:en
         - https://www.espncricinfo.com/rss/content/story/feeds/0.xml
         - https://tribune.com.pk/feed/cricket

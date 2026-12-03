@@ -10,6 +10,7 @@ Press/agency photos (Getty, AP, Reuters...) are never used, because they are cop
 import html
 import io
 import os
+import random
 import re
 import time
 
@@ -179,6 +180,24 @@ def wikimedia_event(query, keys, limit=2):
     return found
 
 
+def wikimedia_generic(query, limit=2):
+    """Any good free photo for the topic (e.g. 'cricket match stadium'), picked at random so posts don't repeat."""
+    j = _get(COMMONS, params={"action": "query", "format": "json", "list": "search", "srnamespace": 6,
+                              "srsearch": f"{query} filetype:bitmap", "srlimit": 40,
+                              "sroffset": random.choice([0, 0, 40, 80])}).json()
+    files = [r["title"] for r in j.get("query", {}).get("search", [])]
+    random.shuffle(files)
+    found = []
+    for f in _commons_info(files[:12]):
+        try:
+            found.append(Photo(_load(f["url"]), f["credit"], "wikimedia-general"))
+        except Exception:
+            continue
+        if len(found) >= limit:
+            break
+    return found
+
+
 # ---------- 2. Pexels / Pixabay (optional keys) ----------
 
 def pexels(query, limit=3):
@@ -242,6 +261,12 @@ def find_photos(data, want=4):
     """Return up to `want` real photos: the actual match first, then the main player, other people, then stock."""
     photos = []
     people = [p for p in (data.get("people") or []) if p][:3]
+    if not people and data.get("title_hint"):  # AI gave no names: take them from the headline ("Mooney hits...")
+        t = data["title_hint"]
+        t = t.split()[0].title() if t.isupper() else t  # "MOONEY HITS HER FIFTH CENTURY" -> "Mooney"
+        names = re.findall(r"\b[A-Z][a-z]+(?:[ -][A-Z][a-z]+)*\b", t)
+        stop = {"The", "A", "An", "In", "On", "At", "After", "Breaking", "Watch", "Test", "Day", "Final", "Record"}
+        people = [n for n in names if n not in stop][:2]
     keys = [w for p in people for w in p.replace(".", " ").split() if w.lower() not in ("f", "c", "fc", "national", "team")]
     try:
         got = wikimedia_event(data.get("event_photo_search"), keys, limit=1 if want == 1 else 2)
@@ -277,6 +302,14 @@ def find_photos(data, want=4):
             photos += got
         except Exception as e:
             log(f"{fn.__name__} failed: {e}")
+    # last resort: a free photo of a ground / match in this sport from Wikimedia Commons (never a blank card)
+    if not photos:
+        try:
+            got = wikimedia_generic(data.get("generic_photo_search") or query, limit=min(want, 2))
+            log(f"Wikimedia general: {len(got)} photo(s) for '{data.get('generic_photo_search') or query}'")
+            photos += got
+        except Exception as e:
+            log(f"Wikimedia general search failed: {e}")
     unique, keys_seen = [], set()
     for p in photos:
         k = (p.credit, p.img.size)
