@@ -259,11 +259,33 @@ def fallback_news(story):
     import re as _re
     title = story["title"].strip()
     words = title.split()
-    head = title if len(words) <= 12 else " ".join(words[:12]).rstrip(",:;") + "..."
+    speaker, _, rest = title.partition(":") if ":" in title[:45] else ("", "", title)
+    quote = None
+    for pat in (r"“(.{6,90}?)”", r'(?:^|\s)"([^"]{6,90})"', r"(?:^|\s)[‘'](.{6,90}?)[’'](?=$|\s|[,.!?])"):
+        quote = quote or _re.search(pat, rest)
+    qt = quote.group(1).strip() if quote else ""
+    if len(qt) > 40:
+        qt = qt.split(",")[0] if len(qt.split(",")[0]) <= 40 else ""
+    if qt:  # "Langer: ... left 'nowhere to go'"  ->  'NOWHERE TO GO'
+        head = f"'{qt}'"
+    elif speaker.strip() and len(speaker.split()) <= 7:
+        head = speaker.strip()
+    else:
+        w = (rest or title).split()[:7]
+        while len(w) > 3 and w[-1].lower().strip(",:;") in {"in", "at", "of", "the", "a", "an", "for", "to", "with", "on", "and", "as", "after", "from", "by", "is"}:
+            w.pop()
+        head = " ".join(w).rstrip(",:;")
+    sub = title if head != title else ""
+    sub = sub if len(sub) < 110 else sub[:107].rsplit(" ", 1)[0] + "..."
     summ = story.get("summary", "")
     summ = summ if len(summ) < 220 else summ[:217].rsplit(" ", 1)[0] + "..."
     names = _re.findall(r"\b[A-Z][a-z]+(?:[ -][A-Z][a-z]+)+\b", title)  # e.g. "Max Verstappen"
-    return {"skip": False, "importance": 5, "image_headline": head, "highlight": "", "image_subline": "",
+    names = [" ".join(n.split()[:2]) for n in names]
+    if speaker.strip():
+        sp = speaker.strip().split()
+        names = [" ".join(sp) if len(sp) <= 2 else sp[-1]] + names
+    return {"skip": False, "importance": 5, "image_headline": head, "highlight": "", "image_subline": sub,
+            "kicker": "QUOTE" if qt else "REPORT",
             "stat": None, "caption": f"🚨 {title}\n\n{summ}\n\nWhat do you think? 👇".replace("\n\n\n", "\n\n"),
             "hashtags": [f"#{story.get('sport', 'sports').replace('-', '').title()}"],
             "reel_scenes": [head], "voiceover": title, "people": names[:2] or [title],
