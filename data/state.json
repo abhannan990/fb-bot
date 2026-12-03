@@ -5,52 +5,130 @@
    "title": "Former Serie A hero Nainggolan: ‘I will retire in 2027, I’m bored of training’",
    "status": "posted",
    "ts": 1796245133
+  },
+  {
+   "id": "res-usa.1-401933719",
+   "title": "New England Revolution 2-1 Philadelphia Union (MLS)",
+   "status": "posted",
+   "ts": 1796267810
+  },
+  {
+   "id": "res-nba-401910076",
+   "title": "Detroit Pistons 97-89 Memphis Grizzlies (National Basketball Association)",
+   "status": "posted",
+   "ts": 1796267909
+  },
+  {
+   "id": "res-nba-401910077",
+   "title": "Philadelphia 76ers 119-103 Denver Nuggets (National Basketball Association)",
+   "status": "posted",
+   "ts": 1796267960
+  },
+  {
+   "id": "res-nba-401910078",
+   "title": "Boston Celtics 105-99 Charlotte Hornets (National Basketball Association)",
+   "status": "posted",
+   "ts": 1796268003
+  },
+  {
+   "id": "7664f7c17db21c6d",
+   "title": "Max Verstappen Hunts Record Sixth Win In Seven Years At Season Finale",
+   "status": "posted",
+   "ts": 1796268046
   }
  ],
  "day": "2026-12-03",
- "today_posts": 1,
+ "today_posts": 6,
  "today_reels": 0,
- "last_post_ts": 1796245133,
+ "last_post_ts": 1796268046,
  "results_seen": [
-  "uefa.europa-401915519",
   "uefa.europa-401915507",
-  "uefa.europa-401915502",
-  "uefa.europa-401915504",
+  "uefa.nations-401861189",
+  "conmebol.america-703953",
+  "eng.1-401878750",
+  "uefa.europa-401915513",
+  "eng.1-401879223",
+  "eng.1-401879219",
+  "uefa.nations-401861196",
+  "uefa.europa-401915508",
+  "uefa.europa-401915517",
+  "esp.1-401882698",
   "uefa.nations-401861193",
   "uefa.europa-401915503",
+  "fifa.worldq.uefa-761955",
   "uefa.nations-401861191",
+  "uefa.europa-401915505",
+  "uefa.nations-401861192",
+  "eng.1-401879217",
+  "uefa.nations-401861194",
+  "esp.1-401882700",
+  "uefa.europa-401915515",
   "fifa.worldq.uefa-761954",
   "f1-401839142",
-  "uefa.europa-401915517",
-  "uefa.euro-703945",
-  "uefa.nations-401861195",
-  "uefa.europa-401915505",
   "uefa.europa-401915501",
-  "uefa.europa-401915514",
-  "uefa.europa-401915515",
-  "fifa.worldq.uefa-761953",
-  "esp.1-401882698",
-  "uefa.europa-401915506",
-  "uefa.europa-401915508",
-  "uefa.europa-401915520",
-  "uefa.nations-401861196",
-  "uefa.europa-401915516",
-  "conmebol.america-703953",
+  "uefa.nations-401861195",
+  "uefa.europa-401915519",
   "uefa.nations-401861190",
-  "uefa.europa-401915513",
-  "uefa.europa-401915512",
+  "nba-401910076",
   "fifa.world-760517",
-  "uefa.nations-401861189",
-  "uefa.europa-401915521",
+  "uefa.euro-703945",
+  "uefa.europa-401915520",
   "fifa.worldq.uefa-761952",
-  "uefa.nations-401861192",
-  "fifa.worldq.uefa-761955",
-  "uefa.nations-401861194",
-  "uefa.europa-401915518"
+  "eng.1-401879222",
+  "nba-401910078",
+  "usa.1-401933719",
+  "uefa.europa-401915506",
+  "uefa.europa-401915502",
+  "uefa.europa-401915512",
+  "uefa.europa-401915516",
+  "eng.1-401879220",
+  "uefa.europa-401915521",
+  "uefa.europa-401915504",
+  "eng.1-401879218",
+  "uefa.europa-401915518",
+  "nba-401910077",
+  "uefa.europa-401915514",
+  "fifa.worldq.uefa-761953",
+  "eng.1-401878751"
  ],
  "results_init": true,
- "total_posts": 1,
+ "total_posts": 6,
  "recent_sports": [
-  "football"
+  "football",
+  "football",
+  "basketball",
+  "basketball",
+  "basketball",
+  "f1"
+ ],
+ "results_posted": [
+  {
+   "teams": [
+    "New England",
+    "Philadelphia"
+   ],
+   "ts": 1796267810
+  },
+  {
+   "teams": [
+    "Pistons",
+    "Grizzlies"
+   ],
+   "ts": 1796267909
+  },
+  {
+   "teams": [
+    "76ers",
+    "Nuggets"
+   ],
+   "ts": 1796267960
+  },
+  {
+   "teams": [
+    "Celtics",
+    "Hornets"
+   ],
+   "ts": 1796268003
+  }
  ]
 }
