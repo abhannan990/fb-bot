@@ -49,9 +49,10 @@ Return ONLY valid JSON in exactly this shape:
 {{
   "skip": false,
   "importance": 5,
-  "image_headline": "max 6 words, punchy",
+  "kicker": "1-2 word label above the headline: BREAKING, INJURY, TRANSFER, OFFICIAL, REPORT, BANNED, RETIRED, RECORD, CONFIRMED...",
+  "image_headline": "2-6 words, punchy, like a big sports page: 'BANNED', 'RETIREMENT IN NOVEMBER 2027', 'LEBRON DRAGGED INTO BETTING PROBE'",
   "highlight": "ONE word from image_headline to colour (the most exciting word)",
-  "image_subline": "max 12 words with the key fact",
+  "image_subline": "one plain sentence, max 14 words, with the key fact (who, what, when)",
   "stat": {{"value": "ONLY a really impressive number from the facts (goals, points, runs, record, fee), e.g. 45 or 100M. Leave EMPTY if there is none - never things like '2 players' or '1 week'", "label": "max 4 words, e.g. POINTS IN THE GAME"}},
   "caption": "the Facebook caption",
   "hashtags": ["3 to 5 hashtags, specific ones first (team/player/competition)"],

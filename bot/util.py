@@ -33,7 +33,8 @@ def log(msg):
 
 def font(weight, size):
     from PIL import ImageFont
-    name = {"black": "Inter-Black.otf", "bold": "Inter-Bold.otf", "medium": "Inter-Medium.otf"}[weight]
+    name = {"black": "Inter-Black.otf", "bold": "Inter-Bold.otf", "medium": "Inter-Medium.otf",
+            "anton": "Anton-Regular.ttf", "bebas": "BebasNeue-Regular.ttf"}[weight]
     return ImageFont.truetype(os.path.join(FONTS, name), size)
 
 

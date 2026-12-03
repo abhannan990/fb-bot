@@ -70,7 +70,7 @@ def remember_sport(state, sport):
 
 def make_media(cfg, data, story, kind, stamp):
     from .colors import make_palette
-    from .images import ai_background, make_post_image, prepare_photo, template_background
+    from .images import ai_background, make_clean_image, make_post_image, prepare_photo, template_background
     photos = []
     data["sport_hint"] = {"football": "football", "basketball": "basketball", "f1": "racing driver", "ufc": "fighter",
                           "tennis": "tennis", "cricket": "cricket", "american-football": "american football"
@@ -99,7 +99,8 @@ def make_media(cfg, data, story, kind, stamp):
         bg = bg or template_background(pcfg["n"]["colors"], W, H)
     if bg.size != (W, H):
         bg = prepare_photo(bg, W, H)
-    return make_post_image(pcfg, data, story, bg, os.path.join(OUTPUT, f"{stamp}-post.jpg"), credit)
+    draw = make_clean_image if cfg.get("post_style", "classic") == "clean" else make_post_image
+    return draw(pcfg, data, story, bg, os.path.join(OUTPUT, f"{stamp}-post.jpg"), credit)
 
 
 def publish(cfg, data, story, kind, mode):
@@ -309,6 +310,7 @@ def run_demo(cfg):
     Nothing is posted."""
     from .results import fetch_results, is_big, result_story
     from .writer import fallback_result, result_prompt, write_post
+    cfg["post_style"] = cfg.get("demo_post_style", cfg.get("post_style"))  # try a new design before going live
     res = fetch_results(cfg, {"results_init": True, "results_seen": []}, lookback_days=1)
     res.sort(key=lambda r: (is_big(r, cfg), r["kind"] == "match", r["start"]), reverse=True)
     picked, sports = [], set()
@@ -333,7 +335,7 @@ def run_demo(cfg):
             nsports.add(c["sport"])
         if len(news) == 3:
             break
-    for story in news:
+    for n, story in enumerate(news):
         log(f"Demo news [{story['sport']}]: {story['title']}")
         try:
             data = write_post(cfg, story, article_text(story["url"]))
@@ -341,7 +343,7 @@ def run_demo(cfg):
             log(f"(no AI: {str(e)[:60]}) using simple caption")
             data = fallback_news(story)
         if not data.get("skip"):
-            publish(cfg, data, {**story, "breaking": False}, "photo", "preview")
+            publish(cfg, data, {**story, "breaking": n == 0}, "photo", "preview")
     for i, r in enumerate(picked):
         story = result_story(r)
         try:

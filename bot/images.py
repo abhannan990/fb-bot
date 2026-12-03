@@ -313,3 +313,188 @@ def make_post_image(cfg, data, story, bg, out_path, credit=None):
 
     img.convert("RGB").save(out_path, quality=93)
     return out_path
+
+
+# ---------- "clean" style: like the big sports pages (full photo, one huge condensed headline) ----------
+
+def _soft_text(img, xy, text, fnt, fill, anchor="la", blur=10, shadow=170):
+    """Text with a soft dark glow behind it, so it reads on any photo."""
+    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).text((xy[0], xy[1] + 4), text, font=fnt, fill=(0, 0, 0, shadow), anchor=anchor)
+    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(blur)))
+    ImageDraw.Draw(img).text(xy, text, font=fnt, fill=fill, anchor=anchor)
+
+
+def _center_words(img, line, fnt, cx, y, highlight, accent):
+    """One centred headline line; the highlight word in the accent colour."""
+    d = ImageDraw.Draw(img)
+    hl = re.sub(r"[^A-Z0-9]", "", (highlight or "").upper())
+    space = d.textlength(" ", font=fnt)
+    words = line.split()
+    x = cx - d.textlength(line, font=fnt) / 2
+    for w in words:
+        col = accent if hl and re.sub(r"[^A-Z0-9]", "", w.upper()) == hl else (255, 255, 255)
+        _soft_text(img, (x, y), w, fnt, col, blur=12, shadow=150)
+        x += d.textlength(w, font=fnt) + space
+
+
+def _kicker(img, text, cx, y, accent, W):
+    """Small spaced-out label with thin lines either side:  ——  B R E A K I N G  ——"""
+    d = ImageDraw.Draw(img)
+    f = font("bebas", 46)
+    spaced = "  ".join(strip_emoji(text).upper())
+    tw = d.textlength(spaced, font=f)
+    _soft_text(img, (cx, y), spaced, f, (255, 255, 255), anchor="mm", blur=8, shadow=200)
+    gap, ln = 26, min(220, (W - tw) / 2 - 90)
+    if ln > 40:
+        d.line((cx - tw / 2 - gap - ln, y, cx - tw / 2 - gap, y), fill=accent, width=5)
+        d.line((cx + tw / 2 + gap, y, cx + tw / 2 + gap + ln, y), fill=accent, width=5)
+
+
+def _wordmark(img, cfg, W, pad, accent):
+    d = ImageDraw.Draw(img)
+    path = os.path.join(ASSETS, "logo.png")
+    if os.path.exists(path):
+        lg = logo(cfg, 110)
+        img.alpha_composite(lg, (W - pad - lg.width, pad - 14))
+        return
+    f = font("anton", 50)
+    name = cfg["page_name"].upper()
+    tw = d.textlength(name, font=f)
+    _soft_text(img, (W - pad, pad - 12), name, f, (255, 255, 255), anchor="ra", blur=8)
+    d.rectangle((W - pad - tw, pad + 58, W - pad, pad + 64), fill=accent)
+
+
+def _clean_team(d, x, y, w, h, side, accent, right=False):
+    from .colors import text_on
+    col = hex_rgb(side["color"].lstrip("#")) if side.get("color") else accent
+    d.rectangle((x, y, x + w, y + h), fill=col + (255,))
+    name = strip_emoji(side["short"] or side["name"]).upper()
+    size = 64
+    while size > 28 and d.textlength(name, font=font("anton", size)) > w - 28:
+        size -= 2
+    d.text((x + w / 2, y + h / 2), name, font=font("anton", size), fill=text_on(col), anchor="mm")
+
+
+def _clean_score(img, result, y, accent, W, pad):
+    """Flat scoreboard:  [ HOME ]  2 - 1  [ AWAY ]  with scorers / top players under it. Returns bottom y."""
+    d = ImageDraw.Draw(img)
+    s = result["sides"]
+    if result["kind"] == "race":
+        for i, x in enumerate(s[:3]):
+            d.rectangle((pad, y, W - pad, y + 72), fill=(0, 0, 0, 170))
+            d.rectangle((pad, y, pad + 84, y + 72), fill=accent + (255,))
+            d.text((pad + 42, y + 36), str(i + 1), font=font("anton", 52), fill="white", anchor="mm")
+            d.text((pad + 112, y + 36), strip_emoji(x["name"]).upper(), font=font("anton", 46), fill="white", anchor="lm")
+            y += 84
+        return y
+    bh = 112
+    mid = "DEF." if result["kind"] == "fight" else f"{s[0]['score']} - {s[1]['score']}"
+    size = 120
+    while size > 60 and d.textlength(mid, font=font("anton", size)) > 330:
+        size -= 4
+    mw = d.textlength(mid, font=font("anton", size)) + 60
+    bw = (W - 2 * pad - mw) / 2
+    d.rectangle((pad, y, W - pad, y + bh), fill=(8, 8, 10, 235))
+    _clean_team(d, pad, y, bw, bh, s[0], accent)
+    _clean_team(d, W - pad - bw, y, bw, bh, s[1], accent)
+    d.text((W / 2, y + bh / 2), mid, font=font("anton", size), fill="white", anchor="mm")
+    y += bh + 18
+    ff = font("bold", 26)
+    if result.get("details"):
+        abbr = [x.get("abbr", "") for x in s]
+        left = [g.rsplit(" (", 1)[0] for g in result["details"] if g.endswith(f"({abbr[0]})")][:3]
+        right = [g.rsplit(" (", 1)[0] for g in result["details"] if g.endswith(f"({abbr[1]})")][:3]
+        for i in range(max(len(left), len(right))):
+            if i < len(left):
+                d.text((pad + 4, y), left[i], font=ff, fill=(225, 225, 225))
+            if i < len(right):
+                d.text((W - pad - 4, y), right[i], font=ff, fill=(225, 225, 225), anchor="ra")
+            y += 34
+    elif any(x.get("star_line") for x in s):
+        if s[0].get("star_line"):
+            d.text((pad + 4, y), s[0]["star_line"], font=ff, fill=(225, 225, 225))
+        if s[1].get("star_line"):
+            d.text((W - pad - 4, y), s[1]["star_line"], font=ff, fill=(225, 225, 225), anchor="ra")
+        y += 34
+    return y
+
+
+def _result_rows(result):
+    if result["kind"] == "race":
+        return 3 * 84
+    n = len(result.get("details") or []) and min(3, max(
+        sum(1 for g in result["details"] if g.endswith(f"({x.get('abbr', '')})")) for x in result["sides"]))
+    return 112 + 18 + 34 * (n or (1 if any(x.get("star_line") for x in result["sides"]) else 0))
+
+
+def make_clean_image(cfg, data, story, bg, out_path, credit=None):
+    W, H = bg.size
+    accent = hex_rgb(cfg["n"]["colors"][1])
+    dark = tuple(int(c * 0.35) for c in hex_rgb(cfg["n"]["colors"][0]))
+    result = story.get("result")
+    img = bg.convert("RGBA")
+    img.alpha_composite(top_shade(W, H, 0.16, 120))
+    img.alpha_composite(dark_gradient(W, H, 0.34, 255, dark))
+    # last ~12% almost solid, like the reference pages
+    img.alpha_composite(dark_gradient(W, H, 0.80, 200, (0, 0, 0)))
+    d = ImageDraw.Draw(img)
+    pad, cx, max_w = 56, W / 2, W - 2 * 64
+
+    _wordmark(img, cfg, W, pad, accent)
+    if credit:  # small photo credit top-left (the licence needs it), like "Getty Images" on big pages
+        c = credit if len(credit) < 60 else credit[:57] + "..."
+        d.text((pad, pad - 6), c, font=font("medium", 19), fill=(255, 255, 255, 200))
+    elif data.get("used_ai_image"):
+        d.text((pad, pad - 6), "AI-generated image", font=font("medium", 19), fill=(255, 255, 255, 200))
+
+    headline = strip_emoji(data["image_headline"]).upper()
+    kicker = strip_emoji(data.get("kicker") or story.get("label") or ("BREAKING" if story.get("breaking") else "LATEST")).upper()
+    bottom = H - 64
+
+    if result:
+        league = strip_emoji(result.get("league_name", "")).upper()
+        if len(league) > 22:
+            league = {"NATIONAL BASKETBALL ASSOCIATION": "NBA", "NATIONAL FOOTBALL LEAGUE": "NFL"}.get(league, league[:22])
+        board_h = _result_rows(result)
+        y_board = bottom - board_h
+        hf, hlines, hs = fit_text(d, headline, "anton", max_w, 250, 150, 70, 1.0)
+        y_head = y_board - 34 - int(len(hlines) * hs * 1.0)
+        _kicker(img, f"{kicker} · {league}" if league else kicker, cx, y_head - 44, accent, W)
+        y = y_head
+        for line in hlines:
+            _center_words(img, line, hf, cx, y - hs * 0.12, data.get("highlight"), accent)
+            y += hs
+        _clean_score(img, result, y_board, accent, W, pad)
+    else:
+        sub = strip_emoji(data.get("image_subline", ""))
+        sf = font("medium", 36)
+        slines = wrap(d, sub, sf, max_w - 20)[:2] if sub else []
+        y_sub = bottom - len(slines) * 46
+        hf, hlines, hs = fit_text(d, headline, "anton", max_w, 380, 170, 76, 1.0)
+        boxed = story.get("breaking") and len(hlines) <= 2
+        if boxed:
+            hf, hlines, hs = fit_text(d, headline, "anton", max_w - 110, 300, 150, 76, 1.0)
+        head_h = len(hlines) * hs
+        y_head = y_sub - (64 if boxed else 54) - head_h
+        if boxed:  # ESPN style: headline inside an accent outline box
+            bw = max(d.textlength(l, font=hf) for l in hlines) + 100
+            d.rounded_rectangle((cx - bw / 2, y_head - 26, cx + bw / 2, y_head + head_h + 20), radius=18,
+                                outline=accent, width=7, fill=(0, 0, 0, 70))
+            _kicker(img, kicker, cx, y_head - 70, accent, W)
+        else:
+            _kicker(img, kicker, cx, y_head - 46, accent, W)
+        y = y_head
+        for line in hlines:
+            _center_words(img, line, hf, cx, y - hs * 0.12, data.get("highlight"), accent)
+            y += hs
+        if not boxed:  # Cricinfo style: thick accent bar under the headline
+            lw = d.textlength(hlines[-1], font=hf)
+            d.rectangle((cx - lw / 2 - 20, y + 6, cx + lw / 2 + 20, y + 20), fill=accent)
+        y = y_sub
+        for line in slines:
+            _soft_text(img, (cx, y), line, sf, (240, 240, 240), anchor="ma", blur=8)
+            y += 46
+
+    img.convert("RGB").save(out_path, quality=93)
+    return out_path
