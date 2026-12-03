@@ -6,7 +6,7 @@ import re
 
 from .util import log
 
-PROMPT = """You run a popular global sports Facebook page called "{page}".
+PROMPT = """You run a popular {page_type} Facebook page called "{page}".
 Audience: {audience}.
 Writing style: {style}.
 
@@ -22,16 +22,16 @@ Rules:
 - Be SPECIFIC to this story: the score, who starred, the turning point, what it means (table, series,
   title race, next match). No generic filler like "what a match" or "sports is amazing".
 - Caption: hook line with 1-2 emojis, then 2-3 short lines of the key facts, then a short bold opinion,
-  then ONE real question for fans (e.g. "Who was your man of the match? 👇").
+  then ONE real question for fans (e.g. "Who was your player of the match? 👇").
 - Make it spread (viral, but honest):
   * First line = scroll-stopper under 10 words: biggest name + strongest fact or surprise
-    (e.g. "🚨 Haaland just broke ANOTHER record"). Use ALL CAPS on 1-2 key words only.
+    (e.g. "🚨 Babar Azam just broke ANOTHER record"). Use ALL CAPS on 1-2 key words only.
   * Use real emotion: shock, pride, rivalry, drama, joy - matching the facts. Never clickbait or lies.
   * Use superstar / club / country names fans search for, written in full once.
   * The question must be easy to answer in 1-2 words and split fans (A or B? Yes or no? Rate 1-10?).
   * Short lines with a blank line between blocks, 2-4 emojis in total.
-  * Hashtags: 1-2 big trending ones (#NBA #PremierLeague #ChampionsLeague #IPL #F1 #UFC) + 2-3 exact
-    team/player tags (#RealMadrid #Haaland). No made-up or long hashtags.
+  * Hashtags: 1-2 big trending ones (#Cricket #PakistanCricket #PSL #IPL #BBL #T20WorldCup) + 2-3 exact
+    team/player tags (#BabarAzam #ShaheenAfridi #PAKvIND). No made-up or long hashtags.
 - NEVER use engagement bait ("Like if", "Share if", "Tag 3 friends", "React with") - Facebook hides it.
 - Caption max 80 words. No hashtags or links inside the caption.
 - Respect people. No insults, no hate, no gambling/betting talk.
@@ -43,7 +43,7 @@ Reel (only used for big stories): tell THIS story like a sports TV reporter.
 - reel_scenes: 4-5 on-screen lines in story order: what happened -> key moment(s) with numbers -> what it means/what's next.
 - voiceover: 55-80 words, narrates the same facts (score, key players, turning point, what's next), then one question.
 
-importance = a number 1-10: 10 = huge global story (World Cup final, superstar transfer), 5 = normal league news, 2 = minor.
+importance = a number 1-10: {importance_hint}
 
 Return ONLY valid JSON in exactly this shape:
 {{
@@ -65,37 +65,41 @@ Return ONLY valid JSON in exactly this shape:
   "image_prompt": "a background scene in English. NO people, NO faces, NO logos, NO text."
 }}"""
 
-RESULT_PROMPT = """You run a popular global sports Facebook page called "{page}".
-A match has JUST finished. Write the result post fans will see within a minute of the final whistle.
+IMPORTANCE_NEWS = "10 = huge global story (World Cup final, superstar transfer), 5 = normal league news, 2 = minor."
+IMPORTANCE_RESULT = "finals, derbies, giants losing = 8-10; normal league game = 5."
+
+RESULT_PROMPT = """You run a popular {page_type} Facebook page called "{page}".
+A match has JUST finished. Write the result post fans will see within a minute of the end.
 Audience: {audience}. Style: {style}.
 
 RESULT DATA (true facts, use only these):
 {summary}
 
 Rules:
-- First line: the result with emojis, e.g. "FULL TIME 🔥 Arsenal 2-1 Chelsea". Then who scored / starred (from the data only),
-  what it means if obvious from the data (e.g. a final win = trophy), then ONE easy question that splits fans
-  (e.g. "Man of the match: Saka or Odegaard? 👇"). Short lines, 2-4 emojis, 1-2 CAPS words for emotion.
+- First line: the result with emojis, e.g. "🏏 PAKISTAN WIN by 5 wickets!" or "FULL TIME 🔥 Arsenal 2-1 Chelsea".
+  Then both teams' scores / who starred (from the data only), what it means if obvious from the data
+  (e.g. series win, a final win = trophy), then ONE easy question that splits fans
+  (e.g. "Player of the match: Babar or Shaheen? 👇"). Short lines, 2-4 emojis, 1-2 CAPS words for emotion.
 - Never invent facts, minutes, assists, table positions or quotes. Only use details from the data, and
   always say which team a player plays for correctly. Max 60 words. No hashtags or links in the caption.
 - No engagement bait ("Like if", "Share if", "Tag").
 
-importance = a number 1-10: finals, derbies, giants losing = 8-10; normal league game = 5.
+importance = a number 1-10: {result_importance_hint}
 
 Return ONLY valid JSON:
 {{
   "skip": false,
   "importance": 5,
-  "image_headline": "max 5 words, e.g. ARSENAL WIN THE DERBY",
+  "image_headline": "max 5 words, e.g. PAKISTAN WIN THE SERIES",
   "highlight": "one word from image_headline",
-  "image_subline": "max 10 words, e.g. Saka and Odegaard on target at the Emirates",
+  "image_subline": "max 10 words, e.g. Babar's century seals it in Lahore",
   "caption": "the caption",
   "hashtags": ["3-5 hashtags: teams, competition"],
   "reel_scenes": ["4 lines telling the result story, max 9 words each"],
   "voiceover": "50-70 words like a TV reporter: result, scorers/key moments, what it means, one question",
   "people": ["Wikipedia names of the star player(s) from the data (scorers/winner), then the winning team, e.g. Bukayo Saka, Arsenal F.C."],
-  "event_photo_search": "words to find photos of this fixture on Wikimedia Commons, e.g. Arsenal Chelsea Emirates Stadium",
-  "photo_keywords": "3-4 words for stock photos, e.g. football stadium celebration",
+  "event_photo_search": "words to find photos of this fixture on Wikimedia Commons, e.g. Pakistan v England Gaddafi Stadium",
+  "photo_keywords": "3-4 words for stock photos, e.g. cricket stadium celebration",
   "team_colors": ["winning team's main colour hex", "second colour hex"],
   "image_prompt": "background scene, NO people, NO text"
 }}"""
@@ -183,6 +187,8 @@ def _parse(text):
 def write_post(cfg, story, article, prompt=None):
     n = cfg["n"]
     prompt = prompt or PROMPT.format(page=cfg["page_name"], audience=n["audience"], style=n["style"],
+                                     page_type=n.get("page_type", "global sports"),
+                                     importance_hint=n.get("importance_hint", IMPORTANCE_NEWS),
                                      title=story["title"], source=story["source"], summary=story["summary"],
                                      article=article or "(not available)")
     order = [_ask_claude] if cfg["ai_provider"] == "claude" else [_ask_gemini, _ask_gemini]
@@ -224,7 +230,9 @@ def write_post(cfg, story, article, prompt=None):
 
 def result_prompt(cfg, story):
     n = cfg["n"]
-    return RESULT_PROMPT.format(page=cfg["page_name"], audience=n["audience"], style=n["style"], summary=story["summary"])
+    return RESULT_PROMPT.format(page=cfg["page_name"], audience=n["audience"], style=n["style"], summary=story["summary"],
+                                page_type=n.get("page_type", "global sports"),
+                                result_importance_hint=n.get("result_importance_hint", IMPORTANCE_RESULT))
 
 
 def fallback_result(story):
@@ -233,7 +241,8 @@ def fallback_result(story):
     s = r["sides"]
     winner = next((x for x in s if x["winner"]), None)
     loser = next((x for x in s if x is not winner), s[-1]) if winner else None
-    head = f"{winner['short']} WIN" if winner else "HONOURS EVEN"
+    cricket = r["kind"] == "cricket"
+    head = f"{winner['short']} WIN" if winner else ("MATCH DRAWN" if cricket else "HONOURS EVEN")
     # star players for the photo: winning team's scorers (football) or top scorer (NBA)
     stars = [g.rsplit(" ", 2)[0] for g in r["details"] if winner and g.endswith(f"({winner['abbr']})")]
     stars = [" ".join(w for w in g.split() if not w[0].isdigit() and not w.startswith("(")) for g in stars]
@@ -243,14 +252,20 @@ def fallback_result(story):
         scenes.append("Goals: " + ", ".join(d.rsplit(" (", 1)[0] for d in r["details"][:3]))
     scenes += [x["star_line"] for x in s if x.get("star_line")]
     cap = f"🚨 FULL TIME: {story['title']}"
+    if cricket:
+        cap = f"🏏 RESULT: {story['title']}\n{s[0]['name']} {s[0]['score']} v {s[1]['name']} {s[1]['score']}"
+        scenes = [story["title"]] + [f"{x['name']}: {x['score']}" for x in s]
+        if winner:
+            stars = [winner["name"] + (" national cricket team" if r.get("international") else "")]
     if r["details"]:
         cap += "\n⚽ " + ", ".join(r["details"][:6])
     cap += "\n\nWhat did you make of that? 👇"
     tags = ["#" + "".join(ch for ch in x["short"] if ch.isalnum()) for x in s[:2]]
     return {"skip": False, "importance": 6, "image_headline": head.upper(), "highlight": "",
-            "image_subline": r["league_name"], "caption": cap, "hashtags": tags + ["#FullTime"],
-            "reel_scenes": scenes[:4], "voiceover": "Full time. " + ". ".join(scenes[:3]) + ". What did you make of that?", "people": list(dict.fromkeys(stars))[:2],
-            "event_photo_search": r["event_name"], "photo_keywords": f"{story['sport'].replace('-', ' ')} game action",
+            "image_subline": r["league_name"], "caption": cap, "hashtags": tags + (["#Cricket"] if cricket else ["#FullTime"]),
+            "reel_scenes": scenes[:4], "voiceover": ("" if cricket else "Full time. ") + ". ".join(scenes[:3]) + ". What did you make of that?", "people": list(dict.fromkeys(stars))[:2],
+            "event_photo_search": r["event_name"].replace(" v ", " ") if cricket else r["event_name"],
+            "photo_keywords": "cricket stadium" if cricket else f"{story['sport'].replace('-', ' ')} game action",
             "team_colors": [x["color"] for x in s if x["winner"] and x["color"]][:1], "image_prompt": "stadium at night", "stat": None}
 
 

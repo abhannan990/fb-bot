@@ -21,6 +21,7 @@ SOURCE_NAMES = {
     "espn": "ESPN", "goal": "Goal", "90min": "90min", "football365": "Football365", "fourfourtwo": "FourFourTwo",
     "independent": "The Independent", "mirror": "Mirror", "wisden": "Wisden", "crictracker": "CricTracker",
     "cricketaddictor": "CricketAddictor", "dawn": "Dawn", "geo": "Geo News", "cricket": "cricket.com.au",
+    "tribune": "The Express Tribune", "hindustantimes": "Hindustan Times",
     "autosport": "Autosport", "cbssports": "CBS Sports", "aljazeera": "Al Jazeera",
     "mmafighting": "MMA Fighting", "mmajunkie": "MMA Junkie", "motorsport": "Motorsport.com",
 }
@@ -36,7 +37,10 @@ TRUSTED = ["bbc", "espn", "sky sports", "reuters", "associated press", "ap news"
            "football365", "fourfourtwo", "talksport", "givemesport", "sportskeeda", "the times", "usa today",
            "si.com", "sports illustrated", "the ringer", "tennis.com", "golf digest", "pga tour", "boxing scene",
            "ring magazine", "dazn", "tnt sports", "fifa", "uefa", "icc", "pcb", "bcci", "arab news", "gulf news",
-           "khaleej times", "the national", "express tribune", "news18", "india today", "firstpost"]
+           "khaleej times", "the national", "express tribune", "news18", "india today", "firstpost",
+           "crictracker", "cricket addictor", "cricketaddictor", "sportstar", "arynews", "ary news", "dunya", "samaa", "the news",
+           "pakpassion", "cricket pakistan", "cricketpakistan", "cricket world", "rediff", "cricket.com.au",
+           "england and wales cricket", "psl", "pakistan cricket", "telecom asia sport", "the cricketer"]
 JUNK = re.compile(r"(university|college|high school|athletics announces|schedule announced|tickets? on sale|"
                   r"live stream|how to watch|tv channel|betting|odds|prediction|preview:|fantasy|mock draft|squads|all.access|"
                   r"podcast|quiz|ranking the|power rankings| \| |^[A-Z0-9-]+/?$)", re.I)

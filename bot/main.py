@@ -10,6 +10,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 import time
 import traceback
@@ -55,10 +56,13 @@ def sport_mix_order(cands, state, cfg, is_breaking):
     recent = state.get("recent_sports", [])
     n = cfg.get("max_same_sport_in_row", 2)
     tired = recent[-1] if len(recent) >= n and len(set(recent[-n:])) == 1 else None
+    prio = [k.lower() for k in (cfg.get("n") or {}).get("priority_keywords", [])]
 
     def key(c):
         b = is_breaking(c, cfg)
-        return (b, b or c.get("sport") != tired, len(c["sources"]), c["latest"])
+        text = f" {c['title']} {c.get('summary', '')} ".lower()
+        p = bool(prio) and any(re.search(rf"\b{re.escape(k)}", text) for k in prio)  # e.g. Pakistan stories first
+        return (b and p, b, p, b or c.get("sport") != tired, len(c["sources"]), c["latest"])
     return sorted(cands, key=key, reverse=True)
 
 
@@ -297,12 +301,16 @@ def run_check(cfg):
         ok = False
         print(f"PROBLEM: {e}")
     print("\n== Live scores ==")
+    if ((cfg.get("results") or {}).get("cricket") or {}).get("enabled"):
+        from .results import fetch_cricket
+        allc, total = fetch_cricket(cfg, {}, raw=True)
+        print(f"  cricket: {total} matches on ESPN now, {len(allc)} finished")
     for sport, leagues in (cfg.get("results") or {}).get("leagues", {}).items():
         for lg in leagues:
             _, _, data, err = _get(sport, lg)
             n = len((data or {}).get("events", []))
             print(f"  {sport}/{lg}: {'ERROR ' + err if err else f'{n} games today'}")
-    recent = fetch_results(cfg, {"results_init": True, "results_seen": []})
+    recent = fetch_results(cfg, {"results_init": True, "cricket_init": True, "results_seen": []})
     print(f"  finished in the last few hours: {len(recent)}")
     for r in recent[:8]:
         print(f"   - {r['league_name']}: " + " vs ".join(f"{s['name']} {s['score']}" for s in r["sides"])
@@ -323,12 +331,13 @@ def run_demo(cfg):
     from .writer import fallback_result, result_prompt, write_post
     cfg["post_style"] = cfg.get("demo_post_style", cfg.get("post_style"))  # try a new design before going live
     res = fetch_results(cfg, {"results_init": True, "results_seen": []}, lookback_days=1)
-    res.sort(key=lambda r: (is_big(r, cfg), r["kind"] == "match", r["start"]), reverse=True)
+    res.sort(key=lambda r: (is_big(r, cfg), r["kind"] in ("match", "cricket"), r["start"]), reverse=True)
     picked, sports = [], set()
-    for r in res:  # one per sport, up to 3
-        if r["sport"] not in sports:
+    for r in res:  # one per sport (cricket: one per series), up to 3
+        key = r["league"] if r["sport"] == "cricket" else r["sport"]
+        if key not in sports:
             picked.append(r)
-            sports.add(r["sport"])
+            sports.add(key)
         if len(picked) == 3:
             break
     log(f"Demo: {len(res)} finished matches found, using {len(picked)}")
