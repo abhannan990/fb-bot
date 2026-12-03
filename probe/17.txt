@@ -1,0 +1,903 @@
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title><![CDATA[CricTracker]]></title>
+        <description><![CDATA[Latest Cricket News, Updates, Articles, Stats, Records, Etc]]></description>
+        <link>https://www.crictracker.com</link>
+        <generator>RSS for Node</generator>
+        <lastBuildDate>Thu, 03 Dec 2026 10:06:14 +0000</lastBuildDate>
+        <language><![CDATA[en-US]]></language>
+        <image>
+            <url>https://www.crictracker.com/favicon.png</url>
+            <title>CricTracker</title>
+            <link>https://www.crictracker.com</link>
+            <width>32</width>
+            <height>32</height>
+        </image>
+        <atom:link href="https://www.crictracker.com/feed" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[ILT20 2026: Match 18, SW vs DV Match Prediction – Who will win today’s match between Sharjah Warriorz vs Desert Vipers?]]></title>
+            <description><![CDATA[Sharjah Warriorz (SW) lock horns with Desert Vipers (DV) in match No. 18 of the International League T20 (ILT20) at the Sharjah Cricket Stadium on Friday, December 4.]]></description>
+            <link>https://www.crictracker.com/cricket-match-predictions/ilt20-2026-match-18-sw-vs-dv-match-prediction-who-will-win-todays-match-between-sharjah-warriorz-vs-desert-vipers-4228/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b1133b7ff5be40adcdc19e7</guid>
+            <category><![CDATA[Cricket Match Predictions]]></category>
+            <category><![CDATA[ILT20 2026]]></category>
+            <dc:creator><![CDATA[adreejkumarmitra]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 09:17:42 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1766662480538_Sharjah-Warriorz-and-Desert-Vipers.jpeg" width="600" height="400" alt="Sharjah Warriorz and Desert Vipers"/>
+              <figcaption>Sharjah Warriorz and Desert Vipers. (Photo Source: ILT20)</figcaption>
+              </figure><br><p><strong>Sharjah Warriorz (SW)</strong> lock horns with <strong>Desert Vipers (DV)</strong> in match No. 18 of the <strong><a href="https://www.crictracker.com/international-league-t20/?ref=hm">International League T20 (ILT20) 2026</a></strong> at the <strong>Sharjah Cricket Stadium</strong> on Friday, December 4.</p>
+<p>The Warriorz have played five matches so far. They have won one match and lost four. Sikandar Raza and Co. have lost their last two games and are positioned at No. 5 on the points table. They would want to turn things around now that the tournament is gradually getting to its business end.</p>
+<p>Meanwhile, the Desert Vipers are in an even more concerning position. They are at the foot of the table, having won only one in six matches. The Vipers are coming into this contest on the back of four consecutive defeats. Shadab Khan's men would want to get back to winning ways sooner rather than later.</p>
+<hr>
+<h2>SW vs DV Match Details</h2>
+<div class="table-responsive">
+<table border="1"><colgroup><col><col></colgroup>
+<tbody>
+<tr>
+<td>Match</td>
+<td>Sharjah Warriorz vs Desert Vipers, Match 18, International League T20 2026</td>
+</tr>
+<tr>
+<td>Venue</td>
+<td>Sharjah Cricket Stadium, Sharjah.&nbsp;</td>
+</tr>
+<tr>
+<td>Date &amp; Time (IST)</td>
+<td>Friday, December 4, 8:00 PM (IST)</td>
+</tr>
+<tr>
+<td>Broadcast and Live-Streaming</td>
+<td>Unite8 Sports 1, Unite8 Sports HD and Z5 in Hindi, and on Z Zest, Z Zest HD and FanCode in English<b id="docs-internal-guid-a9c051a3-7fff-518d-ced9-f5c3def54cee"></b></td>
+</tr>
+</tbody>
+</table>
+<hr></div>
+<h2>Sharjah Cricket Stadium, Sharjah Pitch Report</h2>
+<p>So far, the Sharjah Cricket Stadium has hosted four matches in ILT20 2026. The average first-innings total is around 166. The highest first-inning score is 203 and the lowest is 126. Teams batting first have won two games and so has teams batting second.</p>
+<hr>
+<h2><span>SW vs DV Head-to-Head Record in T20s</span></h2>
+<div class="table-responsive">
+<table border="1" height="149"><colgroup><col><col></colgroup>
+<tbody>
+<tr>
+<td><strong>Matches Played</strong></td>
+<td>08</td>
+</tr>
+<tr>
+<td><strong>SW Won</strong></td>
+<td>01</td>
+</tr>
+<tr>
+<td><strong>DV Won</strong></td>
+<td>07</td>
+</tr>
+<tr>
+<td><strong>Tied / No Results</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>First-ever fixture</strong></td>
+<td>15 January 2023</td>
+</tr>
+<tr>
+<td><strong>Most recent fixture</strong></td>
+<td>November 23, 2026</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-responsive"></div>
+<hr>
+<h2>SW vs DV Predicted Playing XIs</h2>
+<h3><span>Sharjah Warriorz:</span></h3>
+<p><span>Tim Seifert (WK), Paul Walter, James Vince, Brandon McMullen, Sikandar Raza (C), Mohammad Nabi, Ali Naseer, Craig Overton, Adam Milne, Junaid Siddique, Waqar Salamkheil</span>.</p>
+<h3>Desert Vipers:</h3>
+<p>Andries Gous, Babar Azam, Joe Clarke (WK), Shimron Hetmyer, Hasan Nawaz, Shadab Khan (C), Tom Curran, Sanjay Phal, Nangeyalia Kharoti, Ethan D'Souza, Mujeeb Ur Rahman.</p>
+<hr>
+<h2>Probable Top Performers from SW vs DV</h2>
+<h3>Probable Best Batter: Paul Walter&nbsp;</h3>
+<p>Paul Walter has done quite well so far with the bat, having notched up 204 runs in five innings at an average of 40.80 and a strike rate of 161.90. This includes a highest score of 75. Walter will look to get the Warriorz off to a solid start.</p>
+<h3>Probable Best Bowler: Shadab Khan</h3>
+<p>Shadab Khan has played six matches so far. The leg-spinner has picked up eight wickets at an average of 19.50 and an economy rate of 7.42. Shadab would want to lead his team from the front, especially at a time when the Vipers need him the most.</p>
+<hr>
+<h2><a href="https://www.crictracker.com/cricket-match-predictions/" target="_blank" rel="noopener">Today's Match Prediction</a>: Sharjah Warriorz to win the match</h2>]]></content:encoded>
+            <sIds>6ae991f8528a8c37b69d356e</sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["2332-NZ9f2mfIzJxF3WbxEEcfFm+L4iY"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA['Other teams should be scared': Abhishek Sharma's bold warning after 140-run blitz]]></title>
+            <description><![CDATA[Abhishek Sharma's 140 off 52 balls powered Punjab to 326/7 in a Syed Mushtaq Ali Trophy Super League clash against Mumbai at Nagpur on December 2.]]></description>
+            <link>https://www.crictracker.com/cricket-news/other-teams-should-be-scared-abhishek-sharmas-bold-warning-after-140-run-blitz-0643/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b1139aaff5be40adce07920</guid>
+            <category><![CDATA[Cricket News]]></category>
+            <category><![CDATA[Syed Mushtaq Ali Trophy Elite 2026]]></category>
+            <dc:creator><![CDATA[vishal_jagtap]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 09:55:55 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1796290803215_FotoJet-(17)-(1).jpeg" width="600" height="400" alt="'Other teams should be scared': Abhishek Sharma's bold warning after 140-run blitz"/>
+              <figcaption>'Other teams should be scared': Abhishek Sharma's bold warning after 140-run blitz (Source: BCCI Domestic/X)</figcaption>
+              </figure><br><p>At the Vidarbha Cricket Association Stadium in Nagpur on December 2, <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/abhishek-sharma/"><strong>Abhishek Sharma</strong></a> produced one of the most explosive batting displays in recent T20 cricket. The Punjab opener smashed 140 off just 52 balls, striking 9 fours and 8 sixes to power his team to 326 for 7 against Mumbai in a Syed Mushtaq Ali Trophy Super League encounter. Sharma reached his century in 38 balls, earning the Player of the Match award for his dominant innings.</p>
+<p>Prabhsimran Singh provided excellent support with 69 off 29 balls, and the opening partnership yielded 139 runs to set a commanding foundation. Mumbai's reply of 256 in 19.2 overs fell short by 70 runs, despite Sarfaraz Khan's 65 off 19 balls and Angkrish Raghuvanshi's 62 off 29 balls. The match produced 582 runs and 91 boundaries, marking the highest-scoring T20 encounter in history. Beyond his batting heroics, Sharma also took 2 wickets for 44 runs in 4 overs.</p>
+<p>Reflecting on Punjab's dominant display, Sharma spoke about the quality required to score big runs in T20 cricket and the importance of a consistent process over isolated performances.</p>
+<blockquote>
+<p>"Other teams should be wary of us. Scoring 50 runs cannot happen by fluke, and reaching a hundred is even more difficult. However, I believe the process is what matters most. I have always felt that whenever I score runs, the team should be on the winning side," Sharma said in a video released by BCCI Domestic.</p>
+</blockquote>
+<h3>How does Sharma view his role as captain and leader?</h3>
+<p>As captain, Sharma outlined his approach to setting team standards and ensuring the squad performs to its potential. He highlighted discussions within the dressing room about maintaining high performance levels across the batting lineup and the need for collective excellence.</p>
+<blockquote>
+<p>"As captain and a leader, I want to lead by example and set the right standards for the entire team. We have also discussed this in the dressing room, particularly with the batting line-up we have. We cannot afford to perform below our potential. Other teams should fear playing against us, and our focus must be on executing our plans," Sharma said.</p>
+</blockquote>
+<div class="ct-twitter mceNonEditable" data-post-url="https://x.com/BCCIdomestic/status/2128357070416335202" data-post-id="undefined">
+<blockquote class="twitter-tweet">
+<p lang="en" dir="ltr">Instilling fear in the opposition 👊<br>Setting the tone as Captain 🫡<br>The love for bowling with 2️⃣ big wickets 👌<br><br>🎥 Abhishek Sharma decodes his mindset &amp; approach after a magnificent knock and Punjab's crucial win 💪 - By <a href="https://x.com/jigsactin?ref_src=twsrc%5Etfw">@jigsactin</a> <a href="https://x.com/hashtag/SMAT?src=hash&amp;ref_src=twsrc%5Etfw">#SMAT</a> | <a href="https://x.com/mflone_?ref_src=twsrc%5Etfw">@mflone_</a> | <a href="https://x.com/OfficialAbhi04?ref_src=twsrc%5Etfw">@OfficialAbhi04</a> <a href="https://t.co/qf2ADTiGyX">pic.twitter.com/qf2ADTiGyX</a></p>
+— BCCI Domestic (@BCCIdomestic) <a href="https://x.com/BCCIdomestic/status/2128357070416335202?ref_src=twsrc%5Etfw">December 3, 2026</a></blockquote>
+<script type="text/javascript" src="https://platform.x.com/widgets.js"></script>
+</div>
+<p>Reflecting on the match execution and the team's approach going forward, Sharma acknowledged the quality of the pitch and stressed the importance of maintaining consistency across matches. He emphasised that individual performances must translate into team success and that every game presents a fresh opportunity to dominate.</p>
+<blockquote>
+<p>"I am pleased with the way we executed our plans today, and the wicket was also very good. Naturally, performing well individually feels great, but our focus remains on taking one match at a time. We had lost the previous match and needed to make amends. Every game presents a new challenge, and we will continue to set clear goals, approach each match with the right mindset and look to dominate," he added.</p>
+</blockquote>
+<h3>What are Punjab's plans moving forward?</h3>
+<p>Punjab's 326 for 7 marked the second-highest total in <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/tag/syed-mushtaq-ali-trophy/"><strong>Syed Mushtaq Ali Trophy</strong></a> history, behind Baroda's 349 for 5 against Sikkim in 2024. Sharma's 140 ranked as the sixth-highest individual score in the tournament's history. This was his third T20 century-plus score in his career, underlining his growing reputation as a destructive force in the shortest format.</p>]]></content:encoded>
+            <sIds>6af5553113b87632a378727b</sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["29dc-BPOAPtOTOuV6LDIMePmYGjI05QA"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA[Players globally prefer less Test cricket as ODIs and T20Is gain ground, WCA survey finds]]></title>
+            <description><![CDATA[A World Cricketers' Association report released Thursday shows only 26% of surveyed players now consider Test cricket the most important format, while ODIs and T20Is each command 32%.]]></description>
+            <link>https://www.crictracker.com/cricket-news/players-globally-prefer-less-test-cricket-as-odis-and-t20is-gain-ground-wca-survey-finds-0734/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b11352dff5be40adcdd22ac</guid>
+            <category><![CDATA[Cricket News]]></category>
+            <dc:creator><![CDATA[crictrackerstaff]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 09:55:05 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/featureimage/CT_350556.jpg" width="600" height="400" alt="Players globally prefer less Test cricket as ODIs and T20Is gain ground, WCA survey finds"/>
+              <figcaption>Players globally prefer less Test cricket as ODIs and T20Is gain ground, WCA survey finds(Photo by Paul Kane/Getty Images)</figcaption>
+              </figure><br><p>On Thursday, December 3, the World Cricketers' Association (WCA) published a comprehensive player survey that points to a significant realignment in how cricketers across the globe rank the formats they compete in. International cricket retains its primacy, yet Test cricket's standing among players has declined sharply since the previous edition of the survey in 2024.</p>
+<p>The WCA gathered responses from 248 male and female cricketers from 20 nationalities, with men accounting for 65% of participants while the rest being women. According to the report, 85% of respondents fell in the 21-to-35 age group, and 85% were active internationals. The countries covered were Afghanistan, Australia, Bangladesh, Canada, England, India, Ireland, Italy, Japan, Namibia, Netherlands, New Zealand, Pakistan, Scotland, South Africa, Sri Lanka, Uganda, USA, West Indies and Zimbabwe. However, the survey extended beyond format preferences, with players also raising concerns about a congested calendar and calling for, as the report stated, "minimum standards for how much international cricket is scheduled."</p>
+<h3>How have player preferences across formats shifted?</h3>
+<p>Across the 248 respondents, over 90% named international cricket as the type of cricket most important to them, leaving domestic leagues well behind. Only 10% of players pointed to leagues as their priority, a figure that slipped by 3 percentage points from 2024.</p>
+<p>The sharpest movement involved Test cricket. Just 26% of respondents now place Tests at the top, representing a 23-point drop from the 2024 baseline. Both ODIs and T20Is have climbed to 32% each, with ODIs up 11 percentage points and T20Is up 15 percentage points over the same period, putting the two shorter formats level and well clear of Tests in player esteem.</p>
+<p>Scheduling pressure sits at the heart of these shifts. T20 leagues are contesting calendar space that bilateral series and ICC events already occupy, and 82% of respondents felt that protected windows for international cricket were necessary. A further 79% said governing bodies should set firm limits on the volume of international fixtures scheduled each year.</p>
+<p>The survey also noted that 51% of respondents said they would consider turning down a national contract if franchise cricket offered substantially higher earnings, underlining the financial competition that international boards now face from expanding leagues.</p>
+<h3>What concerns did players raise about AI and their identities?</h3>
+<p>Artificial intelligence emerged as a fresh area of concern in this edition of the WCA report. Some 63% of respondents said AI-generated content risked being "harmful, misleading or damaging to their reputation," while 59% flagged worries about "unauthorised AI use of their identity."</p>
+<p>"consider rejecting a national contract if they were paid significantly more to be a free agent." The speaker said.</p>
+<p>As a point of recall from the 2024 survey, the current data shows how far sentiment has moved: Test cricket's share has fallen by 23 percentage points to just 26%, a decline that underscores the pace at which player priorities are shifting across the international game.</p>]]></content:encoded>
+            <sIds></sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["1db4-WzE00gO3F0DSC1vT2UYyhFmS6+Y"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA['He has set a benchmark for me' - Shafali Verma credits Vaibhav Sooryavanshi after double century feat]]></title>
+            <description><![CDATA[India's opening batter acknowledged the 15-year-old's historic List A double-century as she prepares for the Women's Champions Trophy at home.]]></description>
+            <link>https://www.crictracker.com/cricket-news/he-has-set-a-benchmark-for-me-shafali-verma-credits-vaibhav-sooryavanshi-after-double-century-feat-5531/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b113b79c27adf68611145ee</guid>
+            <category><![CDATA[Cricket News]]></category>
+            <category><![CDATA[Asia Cup Rising Stars 2026]]></category>
+            <dc:creator><![CDATA[crictrackerstaff]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 09:50:55 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1785074546401_FotoJet-(20)-(1).jpeg" width="600" height="400" alt="'He has set a benchmark for me' - Shafali Verma credits Vaibhav Sooryavanshi after double century feat"/>
+              <figcaption>'He has set a benchmark for me' - Shafali Verma credits Vaibhav Sooryavanshi after double century feat (Source: BCCI)</figcaption>
+              </figure><br><p>On November 24, 2026, at the University of Doha for Science and Technology, Vaibhav Sooryavanshi struck 204 runs from just 53 deliveries in a List A match. The 15-year-old's explosive innings included 28 sixes and seven fours, establishing multiple records. Sooryavanshi reached his fifty in the fastest List A time, completed his century in 28 balls, reached 150 in 40 deliveries, and scored his double-century in 52 balls. India A defeated UAE by seven wickets in the encounter.</p>
+<p>Speaking on the sidelines of the ICC Women's Champions Trophy schedule launch on Wednesday, December 3, 2026, Shafali Verma reflected on the impact of the teenage prodigy's record-breaking performance. The India opening batter acknowledged the significance of such a young player achieving a double-century in List A cricket and expressed admiration for Sooryavanshi's extraordinary display.</p>
+<p>Shafali watched Sooryavanshi's performance with keen interest and acknowledged the benchmark it has set for her own cricket. She recognised the historic nature of the achievement and its implications for the sport.</p>
+<blockquote>
+<p>"When Vaibhav scored 200, I had never even imagined that I would score 200 in T20 cricket. But he has set a benchmark for me. So, thanks to him for that. I saw the highlights, and he played unbelievably that day. For me, he has set a benchmark," said Shafali as quoted by NDTV Sports.</p>
+</blockquote>
+<h3>Preparing for the Champions Trophy at home</h3>
+<p>Shafali is preparing for India's upcoming commitments, which include an all-format tour of South Africa beginning Thursday, December 4, 2026. Following the South Africa tour, the fifth edition of the Women's Premier League is scheduled to take place. The inaugural ICC Women's Champions Trophy, which India will host, is set for February 14 to 28, 2027.</p>
+<p>Shafali emphasised the importance of consistency in the Champions Trophy, where all six teams are expected to be highly competitive. The opening batter expressed enthusiasm about playing the Champions Trophy at home.</p>
+<blockquote>
+<p>"Every match will be crucial because all six teams are very strong. We will have to treat every match like a knockout game and cannot afford to take any opponent lightly. There have been no injuries from the Zimbabwe series. We have all worked together on creating a good workload-management plan for the players," Shafali said.</p>
+<p>"First of all, India is hosting the Champions Trophy, which is a very exciting thing. Performing in front of Indian crowds and feeding off their energy is one of the biggest motivations for us," she added.</p>
+</blockquote>
+<div class="ct-read-more ct-box mceNonEditable" data-label-text="Read More" id="6b0cd71dff5be40adc4f6e8b" data-fantasy-id="" data-msg="Read More: cricket-news/in-south-african-conditions-this-young-man-could-be-a-game-changer-ab-de-villiers-backs-sooryavanshi-for-2027-world-cup-3860"></div>
+<h3>Continuity in the opening partnership</h3>
+<p>Shafali confirmed the stability of India's opening combination ahead of the Champions Trophy. The partnership between Shafali and Smriti Mandhana has been a cornerstone of India's batting approach in recent years.</p>
+<blockquote>
+<p>"Smriti and I have been opening together for the last five or six years, and before such a big event I don't think there will be any change," Shafali noted.</p>
+</blockquote>
+<h3>Building a balanced squad for the tournament</h3>
+<p>Shafali outlined the team's approach to squad selection for the tournament, emphasising the importance of performance in domestic conditions. The team will use upcoming matches against South Africa and the Women's Premier League to assess player form.</p>
+<blockquote>
+<p>"We have T20s against South Africa, followed by the WPL, and we will see which players perform well in Indian conditions. We want to build a balanced team that is mentally strong and includes players capable of winning matches from any situation," Shafali concluded.</p>
+</blockquote>]]></content:encoded>
+            <sIds>6af5928f563e4b94b8be08aa</sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["244e-NuWprohqDKGr/W3Oe/B/8j72lZk"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA['Without foreign players, IPL is just a glorified Syed Mushtaq Ali Trophy' – Aakash Chopra on overseas stars' importance]]></title>
+            <description><![CDATA[Aakash Chopra has raised concerns about the Indian Premier League's brand value if overseas players continue to depart, citing recent exits by Matt Henry and Marco Jansen.]]></description>
+            <link>https://www.crictracker.com/cricket-news/without-foreign-players-ipl-is-just-a-glorified-syed-mushtaq-ali-trophy-aakash-chopra-on-overseas-stars-importance-0633/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b1134dcff5be40adcdce6af</guid>
+            <category><![CDATA[Cricket News]]></category>
+            <category><![CDATA[IPL 2027]]></category>
+            <dc:creator><![CDATA[crictrackerstaff]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 09:22:46 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1776669197765_Untitled-design---2026-04-20T124315.jpeg" width="600" height="400" alt="'Without foreign players, IPL is just a glorified Syed Mushtaq Ali Trophy' – Aakash Chopra on overseas stars' importance"/>
+              <figcaption>'Without foreign players, IPL is just a glorified Syed Mushtaq Ali Trophy' – Aakash Chopra on overseas stars' importance (Source : cricketaakash on IG)</figcaption>
+              </figure><br><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/aakash-chopra/"><strong>Aakash Chopra </strong></a>has raised significant concerns about the role of overseas players in shaping the Indian Premier League's identity and global standing ahead of the 2027 season. The former Kolkata Knight Riders star has highlighted recent departures of international cricketers as a potential threat to what distinguishes the tournament in world cricket.</p>
+<p>The departures have prompted questions about the league's future direction and competitive standing. Matt Henry, after being released by his IPL franchise, secured a contract with Islamabad United for the Pakistan Super League in December 2026. Marco Jansen, the South African pacer, announced his retirement from the IPL on November 30, 2026, with immediate effect, a decision that freed ₹7 crore for Punjab Kings.</p>
+<p>Chopra expressed his perspective on the significance of overseas players to the tournament's brand identity and competitive appeal.</p>
+<blockquote>
+<p>"Without the foreign players, IPL is not really the IPL. It is the Indian Premier League, yes, but the Indian Premier League without the overseas players is just a glorified version of the Syed Mushtaq Ali Trophy. Correct, right? So if people continue to leave quickly, like Matt Henry, who just after getting released got a good contract with the PSL. Marco Jansen retired from the IPL; we had never seen anyone do that," Chopra said on his YouTube channel.</p>
+</blockquote>
+<p>During his IPL career, Jansen played 48 matches, claiming 45 wickets at an economy rate of 9.62, with a best bowling performance of 3-17. Despite these departures, Chopra maintained that the IPL's fundamentals remain strong and that the league does not face an existential crisis. He suggested that financial incentives will continue to attract overseas players back to the tournament as salaries increase over time.</p>
+<div class="ct-read-more ct-box mceNonEditable" data-label-text="Read More" id="6b0facb6c27adf6861053122" data-fantasy-id="" data-msg="Read More: cricket-news/compensate-players-very-very-very-well-ravichandran-ashwin-responds-to-criticism-over-ipls-player-revenue-sharing-model-2258"></div>
+<h3>Will financial growth attract overseas talent back?</h3>
+<p>Chopra addressed whether the departures pose a genuine threat to the IPL's brand value and long-term appeal to international cricketers.</p>
+<blockquote>
+<p>"When you look at it from that perspective, the question arises whether is there a problem for the brand IPL. Let's be very honest, there is no problem. Sure, Marco Jansen has taken the decision, but four years later, you may see him playing. When he will be 30 or 31, it is possible that he will be part of the IPL again. The pay will only grow further, it is not going to stop," Chopra added.</p>
+</blockquote>
+<p>Chopra projected significant growth in IPL contract values over the next five years. He noted that the current maximum contract stands at ₹27 crore and predicted that the top contract could reach ₹35-40 crore within five years, making the league increasingly attractive to international players.</p>]]></content:encoded>
+            <sIds>69b28b966bda914883829ef8</sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["1e84-f3/N7817N2lgYK3YTlC9uSnlpPE"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA['People don't deserve it' - Ben Stokes defends Australian players amid Sandpapergate storm]]></title>
+            <description><![CDATA[The former England captain expressed sympathy for players caught in the fallout from the 2018 ball-tampering scandal in South Africa.]]></description>
+            <link>https://www.crictracker.com/cricket-news/people-dont-deserve-it-ben-stokes-defends-australian-players-amid-sandpapergate-storm-0387/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b113333c27adf68610a32e9</guid>
+            <category><![CDATA[Cricket News]]></category>
+            <dc:creator><![CDATA[crictrackerstaff]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 09:15:41 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1796209371064_Ben-Stokes.jpeg" width="600" height="400" alt="'People don't deserve it' - Ben Stokes defends Australian players amid Sandpapergate storm"/>
+              <figcaption>'People don't deserve it' - Ben Stokes defends Australian players amid Sandpapergate storm (Photo Source: Adelaide Strikers)</figcaption>
+              </figure><br><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/ben-stokes/"><strong>Ben Stokes </strong></a>will return to cricket action with Adelaide Strikers in the Big Bash League, but his focus has turned to the ongoing fallout from the 2018 ball-tampering scandal involving Australian players in South Africa. The former England captain expressed concern about the continued public reaction directed at players involved in or connected to the incident, which has resurfaced following recent allegations about the broader scope of the cheating.</p>
+<p>Speaking to reporters in Adelaide on December 3, Stokes acknowledged that the situation has intensified following new claims. Usman Khawaja alleged that more players and staff possessed knowledge of the cheating than the three individuals who were initially found culpable and sanctioned in 2018.</p>
+<blockquote>
+<p>"It's obviously been piled on by things that have come out recently ... I'm not really sure of the full extent of what it has been like here," Stokes said as quoted by NDTV Sports.</p>
+</blockquote>
+<h3>Why has Sandpapergate resurfaced?</h3>
+<p>Stokes expressed sympathy for those caught in the public backlash, particularly those he believes bear no direct responsibility for the scandal. He emphasised that the reaction has become disproportionate for some individuals connected to the incident.</p>
+<blockquote>
+<p>"From a player's point of view, it's still quite tough to see some of the reaction people are getting and receiving. You just want to see the end of that for those people, particularly those who don't necessarily deserve to be affected by it," Stokes said.</p>
+</blockquote>
+<p>The England legend reiterated his view that the ongoing criticism directed at certain players lacks justification. He acknowledged that while accountability may be necessary, the scale of public reaction has become excessive for those on the periphery of the scandal.</p>
+<blockquote>
+<p>"I understand that things may need to happen, but it is quite sad seeing some of the reaction directed towards people who probably don't deserve it," Stokes said.</p>
+</blockquote>
+<div class="ct-read-more ct-box mceNonEditable" data-label-text="Read More" id="6b0e87d4c27adf68616b429b" data-fantasy-id="" data-msg="Read More: cricket-news/worried-for-everyone-involved-travis-head-on-sandpaper-forum-reopens-old-wounds-3490"></div>
+<h3>How does Stokes compare the situation to England's experience?</h3>
+<p>Stokes drew a parallel to his own experience with England's cricket team, noting that players often face intense scrutiny from former cricketers and media commentators. He reflected on how teams navigate such challenging periods in their history.</p>
+<blockquote>
+<p>"It's tough. When things like this happen, we've been on the receiving end of some pretty strong comments from former players and people in the media back home. You just have to try and ride it out, see what happens and keep moving forward," Stokes said.</p>
+</blockquote>
+<p>The former Test captain expressed hope that the situation could eventually be resolved and that the focus could shift away from the scandal. He acknowledged the steps being taken to address the matter but voiced a desire for the cricket world to move beyond the controversy.</p>
+<blockquote>
+<p>"I know they're taking steps to try and resolve the situation, if it can be resolved. But, honestly, it would be nice if one day people could talk about cricket without having to talk about sandpaper," Stokes said.</p>
+</blockquote>]]></content:encoded>
+            <sIds></sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["20a6-uaFpR/EGulxCJcs+e2fdzsmI23k"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA[Some think they are bigger than Indian cricket, says Sunil Gavaskar]]></title>
+            <description><![CDATA[The cricket legend has expressed concern over emerging players' conduct during India A's Asia Rising Stars Cup campaign, saying team success has taken a back seat to aggressive antics.]]></description>
+            <link>https://www.crictracker.com/cricket-news/some-think-they-are-bigger-than-indian-cricket-says-sunil-gavaskar-0217/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b1131eaff5be40adcdabcab</guid>
+            <category><![CDATA[Cricket News]]></category>
+            <category><![CDATA[Asia Cup Rising Stars 2026]]></category>
+            <dc:creator><![CDATA[crictrackerstaff]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 09:10:30 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1777287807474_Untitled-design---2026-04-27T163324.jpeg" width="600" height="400" alt="Some think they are bigger than Indian cricket, says Sunil Gavaskar"/>
+              <figcaption>Some think they are bigger than Indian cricket, says Sunil Gavaskar (image source : Instagram/Twitter)</figcaption>
+              </figure><br><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/sunil-gavaskar/"><strong>Sunil Gavaskar </strong></a>has expressed serious concern over the conduct of some players in Indian cricket, stating that their behaviour has damaged the sport's image. The 77-year-old former captain wrote a column following India's tour of New Zealand and India A's failure to reach the final of the Asia Rising Stars Cup, where the junior team's campaign ended in disappointment.</p>
+<p>Gavaskar's comments emerged after head coach Gautam Gambhir's press conference during the New Zealand tour drew significant attention. Rather than respond directly to Gambhir's remarks, the cricket legend chose to address what he perceived as a broader issue affecting Indian cricket across multiple levels, from emerging players to the senior team.</p>
+<blockquote>
+<p>"The image of Indian cricket has taken a beating thanks to the obnoxious behaviour of some players who clearly are beginning to think they are bigger than Indian cricket," Gavaskar said as quoted by NDTV Sports.</p>
+</blockquote>
+<h3>What prompted Gavaskar's criticism?</h3>
+<p>On November 22, India A faced Pakistan A in Doha, Qatar during the Asia Rising Stars Cup. During that match, player Harshit Rana was seen engaging with opposition players in a manner that drew scrutiny. Gavaskar highlighted that such conduct contradicts the values Indian cricket has traditionally upheld and the standards expected of its representatives.</p>
+<div class="ct-read-more ct-box mceNonEditable" data-label-text="Read More" id="6b0ff996ff5be40adcfe363f" data-fantasy-id="" data-msg="Read More: cricket-news/dilip-vengsarkar-backs-sarfaraz-khan-for-test-recall-ahead-of-border-gavaskar-trophy"></div>
+<p>Gavaskar emphasised that while celebrating victories is natural and expected in competitive sport, confrontational behaviour on the field undermines the team's reputation. He stressed the importance of maintaining composure and dignity in victory, which distinguishes Indian cricket from other teams.</p>
+<blockquote>
+<p>"Celebrating wins is natural, for that's what the tournament or a series is for, but when it gets down to having a face-to-face with the opposition, it just looks ugly and unbecoming of a team that has been recognised as a team that wins with grace," Gavaskar said.</p>
+</blockquote>
+<h3>Why is Gavaskar concerned about emerging players' behaviour?</h3>
+<p>The former captain expressed particular disappointment that emerging players were the ones displaying such conduct. He questioned whether these younger cricketers had witnessed similar behaviour from the senior team, which might explain their actions.</p>
+<blockquote>
+<p>"Even more disturbing is that it's the emerging players who are indulging in this. It would be interesting to know if they have seen the senior team do something similar, for then perhaps there could be an excuse to behave the way they did," Gavaskar said.</p>
+</blockquote>
+<p>Gavaskar concluded by highlighting the broader impact on Indian cricket's recent performance. He noted that India A's failure to reach the tournament final meant there had been limited cause for celebration across the system.</p>
+<blockquote>
+<p>"The India A team also did not make it to the final of a tournament called Asia Rising Stars Cup, so there's been no joy for Indian cricket for some time now. Yes, there have been a couple of outstanding individual performances, but what matters is the team doing well, and that hasn't happened," Gavaskar said.</p>
+</blockquote>]]></content:encoded>
+            <sIds>6af5928f563e4b94b8be08aa</sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["20d6-9F8Tgf0ffaEKfMWPswLhesYHFzE"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA['Why was there a need for such statements?': BCCI questions Gambhir's remarks]]></title>
+            <description><![CDATA[A BCCI source has questioned India coach Gautam Gambhir's remarks targeting commentators and former cricketers after the Test series draw with New Zealand.]]></description>
+            <link>https://www.crictracker.com/cricket-news/why-was-there-a-need-for-such-statements-bcci-questions-gambhirs-remarks/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b113011ff5be40adcd95952</guid>
+            <category><![CDATA[Cricket News]]></category>
+            <category><![CDATA[New Zealand vs India 2026]]></category>
+            <dc:creator><![CDATA[vishal_jagtap]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 09:02:30 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1753675848272_Gautam-Gambhir-in-Press-conference-.jpeg" width="600" height="400" alt="'Why Was There A Need For Such Statements?': BCCI questions Gambhir's remarks"/>
+              <figcaption>'Why Was There A Need For Such Statements?': BCCI questions Gambhir's remarks  (Source: Star Sports India)</figcaption>
+              </figure><br><p>The India versus New Zealand Test series concluded in a 0-0 draw, a result that significantly impacted the team's World Test Championship final qualification prospects. India had won both the T20I and ODI series against New Zealand, but the drawn Test matches drew considerable criticism from the cricket fraternity. Some observers urged the BCCI to take action against head coach <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/gautam-gambhir/"><strong>Gautam Gambhir</strong></a> following the outcome.</p>
+<p>At the post-match press conference in Christchurch, Gambhir responded to his critics with pointed remarks. He specifically targeted the decision to exclude Mohammed Siraj from the playing XI in both Tests, and without naming them directly, made indirect references to commentators Ravi Shastri, Sunil Gavaskar and Harsha Bhogle. His comments alluded to a commentator maintaining NRI status, another who became an NRI and now serves as a spokesperson, and a third who had never played cricket.</p>
+<blockquote>
+<p>"Look, I'll tell these ex-cricketers give as much as you're able to take. I have the strength to take it; they probably don't. And the commentators, which commentators are you speaking of?" Gambhir said in post-match press conference.</p>
+</blockquote>
+<blockquote>
+<p>"The one who comes here to maintain his NRI status? Or the one who's been sitting in the commentary box for 30 years, having first become an NRI and now a spokesperson? Or that commentator who has never touched a cricket bat," he added.</p>
+</blockquote>
+<h3>What did Gambhir say about his critics?</h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/sunil-gavaskar/"><strong>Gavaskar</strong></a> had declared himself an NRI in 2014 for tax purposes before later surrendering that status. Gambhir's reference appeared designed to undermine the credibility of his critics. The coach's remarks came after the fifth day's play was washed out, concluding the second Test without a result. Despite the drawn series, Gambhir emphasised India's T20I and ODI victories against New Zealand and noted the young squad's limited Test experience in the country.</p>
+<div class="ct-read-more ct-box mceNonEditable" data-label-text="Read More" id="6b1121fec27adf6861fd61f7" data-fantasy-id="" data-msg="Read More: cricket-news/gautam-gambhir-ruined-virat-kohlis-test-career-kris-srikkanths-blunt-remark-on-india-head-coach"></div>
+<h3>Why is the BCCI concerned about Gambhir's statements?</h3>
+<p>A BCCI source expressed evident frustration with Gambhir's approach. The source stated,</p>
+<blockquote>
+<p>"Such statements could have been avoided. Don't understand why there was a need for such statements?" BCCI source was quoted as saying by Times Now.</p>
+</blockquote>
+<blockquote>
+<p>"Let's see, he has said what he had to," the source added.</p>
+</blockquote>
+<p>The BCCI had not yet decided whether to seek formal clarification from Gambhir regarding his remarks.</p>
+<p>Gambhir's tenure as India coach has produced mixed results. However, the team suffered defeats to <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-teams/south-africa/"><strong>South Africa</strong></a> and New Zealand at home, lost the Border-Gavaskar Trophy in Australia, and drew 2-2 in England against a depleted squad. Many observers believed India should have won that series. The combination of these results and the New Zealand draw created tension between Gambhir and sections of the cricket establishment.</p>]]></content:encoded>
+            <sIds>6ac9f75f789e7cea532ee728</sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["2150-BketCtoy4XfA6SEsHO9TqQutMPU"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA[Mayank Yadav ruled out of India's white-ball series against Sri Lanka]]></title>
+            <description><![CDATA[The Delhi pacer is completing rehabilitation at the NCA in Bengaluru and will not be available for India's upcoming six-match white-ball series against Sri Lanka.]]></description>
+            <link>https://www.crictracker.com/cricket-news/mayank-yadav-ruled-out-of-indias-white-ball-series-against-sri-lanka-0909/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b112a62ff5be40adcd35b87</guid>
+            <category><![CDATA[Cricket News]]></category>
+            <dc:creator><![CDATA[crictrackerstaff]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 08:38:06 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1793514214046_FotoJet-(27)-(1).jpeg" width="600" height="400" alt="Mayank Yadav ruled out of India's white-ball series against Sri Lanka"/>
+              <figcaption>Mayank Yadav ruled out of India's white-ball series against Sri Lanka (Source: BCCI/X)</figcaption>
+              </figure><br><p>Visakhapatnam will host the opening ODI on December 13, but Delhi pacer <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/mayank-yadav/"><strong>Mayank Yadav </strong></a>will not be part of the Indian squad for any of the six white-ball fixtures against Sri Lanka. The series is now less than a fortnight away, and Yadav has been ruled out after sustaining a fresh injury while still working through a rehabilitation programme at the National Cricket Academy in Bengaluru.</p>
+<p>Reports surfaced on November 30 that the setback occurred during the Syed Mushtaq Ali Trophy, where Yadav bowled only eight deliveries against Railways before leaving the field. He was subsequently sent to the BCCI's Centre of Excellence in Bengaluru for further assessment and treatment, and no timeline for his return has been confirmed at this stage.</p>
+<p>The selection meeting to finalise the squad was scheduled for December 3, with players asked to assemble in Visakhapatnam by December 9, four days before the first ODI. Yadav's unavailability was confirmed ahead of that meeting, leaving the selectors to identify alternative pace options for the series.</p>
+<h3>What happened to Mayank Yadav at the Syed Mushtaq Ali Trophy?</h3>
+<p>Yadav had used the Syed Mushtaq Ali Trophy 2026 as his route back to competitive cricket following an earlier injury layoff. Before the fresh setback cut his campaign short, he had been in sharp touch, picking up 13 wickets across six games at an average of 8.00. His participation ended abruptly when he managed just eight balls against Railways and was forced off the field, after which the BCCI directed him back to the NCA facility in Bengaluru for evaluation.</p>
+<div class="ct-read-more ct-box mceNonEditable" data-label-text="Read More" id="6b11108cff5be40adcbeffca" data-fantasy-id="" data-msg="Read More: cricket-news/virat-kohli-dared-us-to-get-him-out-gurnoor-brar-on-nets-duel-with-india-icon-6124"></div>
+<p>The specific nature of the injury has not been disclosed by the BCCI or any official source, and no recovery timeline has been communicated publicly. Yadav's progress at the Centre of Excellence in Bengaluru will be monitored before any decision is taken on his next competitive appearance.</p>
+<h3>What does Yadav's absence mean for India's pace attack against Sri Lanka?</h3>
+<p>Across his India career, Yadav has featured in 12 Twenty20 Internationals and had been pressing for a more consistent role in the side. His absence compounds the pace bowling picture for the series, with Hardik Pandya also not expected to be available for selection at this stage.</p>
+<p>There are no immediate injury concerns involving any other players in the squad, according to available information. The six white-ball matches against Sri Lanka form a substantial block of fixtures, and the selectors will be working with a reduced pool of pace options as they put the group together. No replacement bowler has been announced in place of Yadav at this stage.</p>]]></content:encoded>
+            <sIds></sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["1c16-hKraD+AIK78seq5t6XXK+ex9atI"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA[Pierre de Bruyn steps down as Netherlands women's head coach after four months]]></title>
+            <description><![CDATA[Pierre de Bruyn has left the Netherlands women's head coaching position by mutual agreement, with the KNCB yet to name a replacement.]]></description>
+            <link>https://www.crictracker.com/cricket-news/pierre-de-bruyn-steps-down-as-netherlands-womens-head-coach-after-four-months-5696/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b112919ff5be40adcd26447</guid>
+            <category><![CDATA[Cricket News]]></category>
+            <category><![CDATA[Womens Emerging Nations Trophy 2026]]></category>
+            <dc:creator><![CDATA[crictrackerstaff]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 08:32:33 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1778072623663_Netherlands-Women's-Team-.jpeg" width="600" height="400" alt="Pierre de Bruyn steps down as Netherlands women's head coach after four months"/>
+              <figcaption>Pierre de Bruyn steps down as Netherlands women's head coach after four months (Source: Thananuwat Srirasant-ICC/ICC via Getty Images)</figcaption>
+              </figure><br><p>The Royal Dutch Cricket Board (KNCB) confirmed on December 1, 2026 that <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/pierre-de-bruyn/"><strong>Pierre de Bruyn</strong></a> had parted ways with the Netherlands women's cricket team. The separation from the head coaching role, which De Bruyn had held for roughly four months, was reached by mutual agreement between the coach and the board.</p>
+<p>Neil McRae had served as head coach before De Bruyn took charge in 2026. The KNCB has not disclosed any specific reason for the departure beyond confirming the mutual nature of the decision, and no statement has been attributed to De Bruyn at this stage.</p>
+<h3>Why did De Bruyn leave the Netherlands women's setup?</h3>
+<p>No official explanation has been provided for the exit beyond the mutual agreement confirmation. The KNCB has not publicly outlined the circumstances behind the decision, and no timeline or further detail has been shared by the board.</p>
+<div class="ct-read-more ct-box mceNonEditable" data-label-text="Read More" id="6b110dbfc27adf6861ed423a" data-fantasy-id="" data-msg="Read More: cricket-news/bhuvneshwar-kumars-selection-in-doubt-for-sri-lanka-series-after-poor-nz-t20i-comeback"></div>
+<p>During his tenure, De Bruyn led the Netherlands women's side at the ICC Women's Emerging Nations Trophy 2026 in the UAE. The squad advanced past the group stage into the Super Sixes, where they defeated Scotland, but results against Ireland and Sri Lanka ended their campaign without a place in the final.</p>
+<h3>Who will replace De Bruyn as Netherlands women's head coach?</h3>
+<p>The KNCB has not named a successor to De Bruyn, and no interim appointment has been confirmed. The board has also given no indication of a timeline for completing the search, leaving the position vacant as of the announcement.</p>
+<p>De Bruyn arrived in the Netherlands women's role with a strong coaching record built primarily in southern African cricket. His most prominent achievement came with the Namibia men's team, whom he steered to their first-ever ICC T20 World Cup qualification in 2021.</p>
+<p>Namibia subsequently featured at the 2022 and 2024 editions of the tournament, a run that reflected the depth of the programme he helped build. His background as a former South African wicketkeeper-batter was among the credentials cited when he was appointed to lead the Netherlands women's setup earlier in 2026. The KNCB's search for a new head coach is expected to be a priority as the women's programme looks ahead following the UAE tournament.</p>]]></content:encoded>
+            <sIds>6af161277cb830b392688bbe</sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["192f-KkwMWzgV1bnyaNcQUnaJPUavg50"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA['Gautam Gambhir ruined Virat Kohli's Test career' - Kris Srikkanth's blunt remark on India head coach]]></title>
+            <description><![CDATA[Former India opener Kris Srikkanth has criticised head coach Gautam Gambhir for damaging Virat Kohli's Test career and advised captain Shubman Gill to make independent decisions.]]></description>
+            <link>https://www.crictracker.com/cricket-news/gautam-gambhir-ruined-virat-kohlis-test-career-kris-srikkanths-blunt-remark-on-india-head-coach/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b1121fec27adf6861fd61f7</guid>
+            <category><![CDATA[Cricket News]]></category>
+            <dc:creator><![CDATA[crictrackerstaff]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 08:14:39 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1727778845915_Untitled-1.jpeg" width="600" height="400" alt="Virat Kohli and Gautam Gambhir"/>
+              <figcaption>Virat Kohli and Gautam Gambhir (Twitter)</figcaption>
+              </figure><br><p>Former India opening batter <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/kris-srikkanth/"><strong>Kris Srikkanth</strong></a> has launched a sharp critique of head coach Gautam Gambhir, claiming the coach damaged Virat Kohli's Test career. The criticism comes as India drew 0-0 in a two-Test series against New Zealand, a result that has affected the team's prospects of reaching the World Test Championship final.</p>
+<p>Srikkanth expressed frustration over how Kohli's Test journey concluded. Kohli, the former skipper, retired from Test cricket on May 12, 2025, five days after opening batter <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/rohit-sharma/"><strong>Rohit Sharma</strong></a> stepped away from the format and weeks before India's five-Test tour of England. Gambhir took charge in August 2024, meaning the final stretch of Kohli's red-ball career, including the Australia tour, unfolded under his watch.</p>
+<blockquote>
+<p>"<a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/gautam-gambhir/"><strong>Gautam Gambhir</strong></a> ruined Virat Kohli’s Test career and finished him. We couldn’t even give a proper send-off to a great player like Virat Kohli in Tests. You literally dropped Kohli. How can you drop a guy like Virat Kohli? No one scored in Australia, when you were beaten. Apart from KL Rahul and Yashasvi Jaiswal, only Virat Kohli scored," Srikkanth said in a video on his YouTube channel Cheeky Cheeka</p>
+</blockquote>
+<h3>Srikkanth's advice to captain Shubman Gill</h3>
+<p>Beyond his comments on Kohli, Srikkanth also offered advice to India captain <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/shubman-gill/"><strong>Shubman Gill</strong></a> regarding his relationship with Gambhir. The former opener stressed the importance of Gill maintaining independence in his decision-making as captain, even while accepting guidance from the coaching staff.</p>
+<blockquote>
+<p>"I advise Gill to take cricketing decisions on his own. You take suggestions from Gambhir, but at the end of the day, you are the captain. You have to decide what’s best for the team. You are doing reasonably well as captain, but beyond a point, Gambhir should not just dictate terms to you," Srikkanth said.</p>
+</blockquote>
+<p>Srikkanth's criticism highlights the manner in which Kohli's Test journey concluded. Kohli remains India's fourth-leading Test run-scorer behind <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/sachin-tendulkar/"><strong>Sachin Tendulkar</strong></a>, Rahul Dravid and Sunil Gavaskar, a testament to his sustained excellence in the format over nearly two decades.</p>]]></content:encoded>
+            <sIds></sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["1ae5-TNyTPqbH2l7YPsORd2ams3YYBTI"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA['This is what happens when you get desperate' - India warned ahead of do-or-die BGT series in bid for for WTC Final]]></title>
+            <description><![CDATA[Chopra has warned that desperation to secure a 5-0 whitewash against Australia could lead India to prepare rank turners that would neutralise their own spin bowling advantage in the upcoming series.]]></description>
+            <link>https://www.crictracker.com/cricket-news/this-is-what-happens-when-you-get-desperate-india-warned-ahead-of-do-or-die-bgt-series-in-bid-for-for-wtc-final/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b111f77c27adf6861fb7ded</guid>
+            <category><![CDATA[Cricket News]]></category>
+            <dc:creator><![CDATA[crictrackerstaff]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 08:09:13 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1795920677316_Team-India-23.jpeg" width="600" height="400" alt="'This is what happens when you get desperate' - India warned ahead of do-or-die BGT series in bid for for WTC Final"/>
+              <figcaption>'This is what happens when you get desperate' - India warned ahead of do-or-die BGT series in bid for for WTC Final. (Source:BCCI)</figcaption>
+              </figure><br><p>India's <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/tag/world-test-championship/"><strong>World Test Championship</strong></a> hopes have reached a critical juncture after the team failed to qualify for the final for the first time in the competition's history. With a win percentage of 48.71 and five matches remaining in the cycle, India faces an extraordinarily difficult mathematical challenge. The team requires a perfect 5-0 victory against Australia in the upcoming Border Gavaskar Trophy in January-February 2027 to maintain any realistic chance of reaching the WTC Final, a scenario that has raised concerns about the methods the team might employ to achieve such an ambitious target.</p>
+<p>Former India cricketer <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/aakash-chopra/"><strong>Aakash Chopra</strong></a> has expressed significant concern about how desperation might influence India's approach to pitch preparation during the series. Speaking on his YouTube channel, Chopra warned that the pressure to win all five matches could push the Indian team towards preparing surfaces that excessively favour spinners, a tactic that would ultimately undermine rather than strengthen India's position.</p>
+<p>"Do you know what my problem is? When you have to win all five matches, then you end up making an absolute rank turner. On rank turners, both sides become even. Even if you have Kuldeep Yadav, Ravindra Jadeja, Manav Suthar, and <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/washington-sundar/"><strong>Washington Sundar</strong></a>, the opposing team will also have Nathan Lyon and other spinners, who will get the work done on these pitches. They might not be great, but it will be enough for these pitches. This happens when you get desperate, and the Indian team might be desperate," he added.</p>
+<h3>Why does Chopra oppose extreme pitch preparation?</h3>
+<p>Chopra's concern centres on a fundamental strategic flaw in India's potential approach. Rank turners, by their nature, neutralise the advantage of superior spin bowling talent. When pitches deteriorate excessively, even competent spinners from the opposing team can become effective, eliminating the edge that India's world-class spin attack would normally provide. This paradox means that preparing extreme pitches in pursuit of victory could actually reduce India's chances of success rather than enhance them.</p>
+<h3>What is India's mathematical challenge in the WTC cycle?</h3>
+<p>The mathematical reality facing India is even more daunting than the pitch preparation challenge. With a current win percentage below 50 and only five matches against <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-teams/australia/"><strong>Australia</strong></a> remaining, even a flawless 5-0 record would yield a final win percentage of just 62. Multiple teams already possess win percentages exceeding 62, making India's path to qualification significantly steeper.</p>
+<blockquote>
+<p>"We have a win percentage of less than 50, and only five matches are left. Even if we win all those matches, the final win percentage will only be 62. Teams already have a win percentage of over 62 at the moment. Winning all five Tests will be quite difficult for us, and even if we falter a little bit, it is done. 60 points are up for grabs, and even if we draw one game, suddenly the math changes and gets messed up," Chopra said.</p>
+</blockquote>
+<p>The former cricketer acknowledged the severity of India's predicament while recognising that the task, though extraordinarily challenging, remains theoretically possible. However, the margin for error has effectively disappeared, with even a single draw or defeat rendering the mathematical equation impossible to solve.</p>
+<blockquote>
+<p>"We are hovering in the lane of improbable to impossible. We will see where we end up in the points table, but the task is undoubtedly difficult, there is no doubt about it," Chopra said.</p>
+</blockquote>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-teams/india/"><strong>India</strong></a>'s elimination from WTC Final contention followed a devastating 0-3 whitewash at home against New Zealand, which significantly damaged the team's qualification prospects. The team now faces the Border Gavaskar Trophy as their final opportunity to keep any mathematical hope alive, a scenario that underscores the severity of India's position in the WTC cycle.</p>]]></content:encoded>
+            <sIds></sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["29bf-5EOkDx7ce9J9IqLGvdbequth1Sk"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA[SA vs BAN 2nd ODI Match Prediction – Who will win today's match between South Africa vs Bangladesh?]]></title>
+            <description><![CDATA[The hosts won the opening match of the series.]]></description>
+            <link>https://www.crictracker.com/cricket-match-predictions/sa-vs-ban-2nd-odi-match-prediction-who-will-win-todays-match-between-south-africa-vs-bangladesh-9090/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b111640ff5be40adcc28e60</guid>
+            <category><![CDATA[Cricket Match Predictions]]></category>
+            <category><![CDATA[South Africa v Bangladesh 2026]]></category>
+            <dc:creator><![CDATA[crictrackerstaff]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 07:12:00 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1796139237090_FotoJet-(2)-(1).jpeg" width="600" height="400" alt="SA vs BAN 2nd ODI Match Prediction – Who will win today's match between South Africa vs Bangladesh?"/>
+              <figcaption>SA vs BAN 2nd ODI Match Prediction – Who will win today's match between South Africa vs Bangladesh? (Source: ProteasMenCSA/X)</figcaption>
+              </figure><br><p><span>South Africa will take on Bangladesh in the second ODI of the three-match series at St George's Park in Gqeberha on Friday, December 4. The hosts made a strong start to the series, defeating Bangladesh by six wickets in the opening match at Buffalo Park in East London.</span></p>
+<p><span>Bangladesh were bowled out for 245 in 49.3 overs in the first ODI. <strong><a href="https://www.crictracker.com/cricket-players/towhid-hridoy/" target="_blank" rel="noopener">Towhid Hridoy</a></strong> was their standout batter, scoring 68 runs off 87 balls with eight boundaries. However, the visitors could not put up a challenging total as South Africa's bowlers kept them in check. Duan Jansen was the pick of the bowlers, claiming four wickets for 45 runs in 9.3 overs.</span></p>
+<p><span>In reply, South Africa chased down the target comfortably, reaching 249/4 in 36.5 overs to secure a six-wicket victory. Quinton de Kock led the charge with an aggressive 70 off 48 balls, striking five fours and six sixes. </span></p>
+<hr>
+<h2>SA vs BAN: Match Details</h2>
+<div class="table-responsive">
+<table border="1"><colgroup><col><col></colgroup>
+<tbody>
+<tr>
+<td><strong>Match</strong></td>
+<td>South Africa vs Bangladesh, <strong>2nd ODI</strong>, Bangladesh tour of South Africa 2026</td>
+</tr>
+<tr>
+<td><strong>Date and Time (IST)</strong></td>
+<td>Friday, December 04, 2026, 5:00 PM IST</td>
+</tr>
+<tr>
+<td><strong>Venue</strong></td>
+<td><span>St George's Park, Gqeberha</span></td>
+</tr>
+<tr>
+<td><strong>Live Streaming</strong></td>
+<td>FanCode (App and Website)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2><span>St George's Park, Gqeberha</span>: Pitch Report</h2>
+<p>St George's Park generally offers a competitive surface, with batters expected to enjoy good conditions once they settle at the crease. However, the pitch can provide assistance to fast bowlers, particularly with the new ball. The surface is expected to offer some movement early in the innings, making the opening overs important for both teams.</p>
+<hr>
+<h2>SA vs BAN: Head-to-Head ODI Record</h2>
+<div class="table-responsive">
+<table border="1"><colgroup><col><col></colgroup>
+<tbody>
+<tr>
+<td><strong>Matches Played</strong></td>
+<td>26</td>
+</tr>
+<tr>
+<td><strong>Won by South Africa</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Won by Bangladesh</strong></td>
+<td>06</td>
+</tr>
+<tr>
+<td><strong>Tied / No Results</strong></td>
+<td>00</td>
+</tr>
+<tr>
+<td><strong>First-ever fixture</strong></td>
+<td>October 03, 2002 (South Africa Won)</td>
+</tr>
+<tr>
+<td><strong>Most recent fixture</strong></td>
+<td>December 01, 2026 (South Africa Won)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2>SA vs BAN: Predicted Playing XIs</h2>
+<h3>South Africa</h3>
+<p><span><strong><a href="https://www.crictracker.com/cricket-players/quinton-de-kock/" target="_blank" rel="noopener">Quinton de Kock</a></strong>(w), Lhuan-dre Pretorius, Tony de Zorzi, Tristan Stubbs, Dewald Brevis, Sinethemba Qeshile, Corbin Bosch, Duan Jansen, Keshav Maharaj(c), Lungi Ngidi, Bjorn Fortuin</span></p>
+<h3>Bangladesh</h3>
+<p><span>Tanzid Hasan Tamim, Parvez Hossain Emon, Litton Das(w/c), Najmul Hossain Shanto, Towhid Hridoy, Yasir Ali, Mehidy Hasan Miraz, Tanvir Islam, Shoriful Islam, Taskin Ahmed, Mustafizur Rahman</span></p>
+<hr>
+<h2>SA vs BAN: Probable Best Performers of the Match</h2>
+<h3>Probable Best Batter: Quinton de Kock</h3>
+<p>Quinton de Kock will be one of the key batters to watch in the second ODI after making an impressive start to the series. The left-handed opener scored 70 off just 48 deliveries in the first match, striking six sixes and five fours.</p>
+<h3>Probable Best Bowler: Mustafizur Rahman</h3>
+<p>Duan Jansen was instrumental in restricting Bangladesh to 245 in the opening ODI. The left-arm pacer claimed four wickets for 45 runs in 9.3 overs, troubling the opposition batters with his accuracy and ability to generate movement.</p>
+<hr>
+<h2><a href="https://www.crictracker.com/cricket-match-predictions/" target="_blank" rel="noopener">Today's Match Prediction</a>: South Africa to win the match</h2>]]></content:encoded>
+            <sIds>6ae8598822ab56c0763651a7</sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["2534-kleMW9AVeB+KA+Va9AhUbN05dXA"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA['Virat Kohli dared us to get him out' : Gurnoor Brar on nets duel with India icon]]></title>
+            <description><![CDATA[Young pacer Gurnoor Brar shared multiple net sessions with Virat Kohli and Rohit Sharma during India's ODI series against New Zealand, learning valuable lessons.]]></description>
+            <link>https://www.crictracker.com/cricket-news/virat-kohli-dared-us-to-get-him-out-gurnoor-brar-on-nets-duel-with-india-icon-6124/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b11108cff5be40adcbeffca</guid>
+            <category><![CDATA[Cricket News]]></category>
+            <dc:creator><![CDATA[vishal_jagtap]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 06:47:40 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1795790074862_Gurnoor-Brar-Debut-.jpeg" width="600" height="400" alt="'Virat Kohli dared us to get him out' : Gurnoor Brar on nets duel with India icon"/>
+              <figcaption>'Virat Kohli dared us to get him out' : Gurnoor Brar on nets duel with India icon (Source: BCCI)</figcaption>
+              </figure><br><p data-pm-slice="0 0 []">Gurnoor Brar, the young right-arm pacer who has emerged as one of India's most exciting fast-bowling talents, spent considerable time in the nets facing <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/virat-kohli/"><strong>Virat Kohli</strong></a> during the five-match ODI series against New Zealand. The 6ft. 5 in. tall bowler gained invaluable experience from multiple practice sessions alongside two of India's most accomplished batsmen, Kohli and Rohit Sharma, who shared their cricketing knowledge across both white-ball and red-ball formats.</p>
+<p>Brar made his ODI debut against Afghanistan and impressed during India's assignment on tour of the Kiwis, earning his maiden Test cap against New Zealand. During those nets encounters, he witnessed Kohli's relentless competitive nature firsthand. The India icon remained intensely focused on his preparation, constantly challenging the bowlers and maintaining the same mindset he brings to match situations.</p>
+<p>Brar described the experience in detail, explaining how Kohli's approach in the nets pushed him to perform at his highest level. The young pacer spoke about the intensity and banter that characterised their training sessions.</p>
+<blockquote>
+<p>"One thing about training with Virat (Kohli) paaji is that he remains very competitive in the nets. He keeps challenging us, saying, 'I will hit a boundary,' and dares us to get him out. Of course, there is a lot of banter in Punjabi, but the way he prepares in the nets motivates us to be at our best against him," Brar told The Times of India.</p>
+</blockquote>
+<div class="ct-read-more ct-box mceNonEditable" data-label-text="Read More" id="6b0d87d0ff5be40adcb7387d" data-fantasy-id="" data-msg="Read More: cricket-interviews/karun-nair-picks-all-time-test-xi-picks-sachin-tendulkar-and-ignores-virat-kohli-exclusive"></div>
+<h3>How did Kohli and Rohit help Brar develop across formats?</h3>
+<p>Beyond the white-ball format, Brar benefited from conversations with both Kohli and <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/rohit-sharma/"><strong>Rohit</strong></a> that extended into red-ball cricket strategy and technique. The senior players drew on their vast experience to provide inputs that went beyond the immediate ODI series, helping the young pacer develop a more rounded understanding of Test cricket. Brar acknowledged the depth of mentorship he received during these sessions, noting that their guidance covered multiple dimensions of the game.</p>
+<blockquote>
+<p>"Our conversations with him are not just about white-ball cricket. He gives us inputs regarding the red-ball game too, and it's the same with Rohit bhai. Both have so much experience, and they keep pushing us to get better," Brar added.</p>
+</blockquote>
+<p>The net sessions reinforced for Brar how Kohli and Rohit maintain their intensity and competitive edge regardless of the format or setting. Their willingness to share knowledge with emerging talent, combined with their demanding approach to preparation, created an environment where Brar could test himself against world-class batsmen while absorbing lessons that extended across all forms of the game.</p>]]></content:encoded>
+            <sIds></sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["1e58-SC589mLnbBac9ija1JVQiDBFXLw"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA[Bhuvneshwar Kumar's selection in doubt for Sri Lanka series after poor NZ T20I comeback]]></title>
+            <description><![CDATA[The 36-year-old seamer conceded 180 runs at an economy of 11.50 across four T20Is against New Zealand, raising serious questions ahead of India's home series.]]></description>
+            <link>https://www.crictracker.com/cricket-news/bhuvneshwar-kumars-selection-in-doubt-for-sri-lanka-series-after-poor-nz-t20i-comeback/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b110dbfc27adf6861ed423a</guid>
+            <category><![CDATA[Cricket News]]></category>
+            <dc:creator><![CDATA[crictrackerstaff]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 06:36:06 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1793363154580_Bhuvneshwar-Kumar--123-.jpeg" width="600" height="400" alt="Bhuvneshwar Kumar"/>
+              <figcaption>Bhuvneshwar Kumar. (Source:SonyLIV)</figcaption>
+              </figure><br><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/bhuvneshwar-kumar/"><strong>Bhuvneshwar Kumar</strong></a>'s return to India's T20I setup after a four-year absence has not gone to plan. Across four appearances in the T20I series against New Zealand, the 36-year-old seamer managed just one wicket while conceding 180 runs at an economy rate of 11.50, casting a shadow over his place in the squad for the upcoming home series against Sri Lanka.</p>
+<p>The BCCI squad for the Sri Lanka series is expected to be announced imminently, and a source within the board flagged the concern.</p>
+<blockquote>
+<p>"The Sri Lanka squad announcement is expected tomorrow. However, Bhuvneshwar Kumar’s selection remains a concern, considering his underwhelming performance during the New Zealand tour," the BCCI source was quoted as saying by The News Mill.</p>
+</blockquote>
+<h3>How did Bhuvneshwar Kumar fare across the New Zealand T20I series?</h3>
+<p>Bhuvneshwar's series against <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-teams/new-zealand/"><strong>New Zealand</strong></a> was a difficult one from the very first match. In the opening T20I, he bowled four overs and conceded 49 runs without taking a wicket, finishing with an economy rate of 12.25.</p>
+<p>His sole wicket of the series came in the second T20I, when he dismissed <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/daryl-mitchell/"><strong>Daryl Mitchell</strong></a>, though he still conceded 50 runs in that game. The third T20I brought no improvement on the wickets front, with Bhuvneshwar going wicketless again after giving away 40 runs. He was left out of the fourth T20I entirely. In the series finale, the fifth T20I, he returned to the side but conceded 41 runs without a dismissal to his name, rounding off a series to forget.</p>
+<p>The numbers across the four matches paint a stark picture: 180 runs conceded, one wicket taken and an economy rate of 11.50. For a bowler who had been away from the T20I format for four years, the comeback series offered little to suggest he had rediscovered his best white-ball rhythm.</p>
+<h3>What is the context for Bhuvneshwar Kumar's Sri Lanka series selection?</h3>
+<p>India are set to host <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-teams/sri-lanka/"><strong>Sri Lanka</strong></a> in a six-match white-ball series in December 2026, comprising three T20Is and three ODIs. The T20I leg is scheduled for December 13 and December 27, with the series providing an important opportunity for India to assess their bowling resources.</p>
+<p>Bhuvneshwar's <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/tag/ipl/"><strong>IPL</strong></a> campaign with Royal Challengers Bengaluru in the previous edition had been a different story altogether. He took 28 wickets in 16 matches in the season, emerging as one of the standout bowlers of the competition. That form was presumably a factor in his T20I recall, making the New Zealand series numbers all the more difficult to explain.</p>]]></content:encoded>
+            <sIds></sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["1d73-N26I317Vcx2OrE1a2rSOTUfBXG4"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA[Gautam Gambhir's 2016 anti-biopic tweet resurfaces amid fresh fan backlash]]></title>
+            <description><![CDATA[A decade-old post opposing biopics on cricketers has drawn renewed criticism online, coinciding with separate controversy surrounding Gambhir in December 2026.]]></description>
+            <link>https://www.crictracker.com/social-tracker-cricket/gautam-gambhirs-2016-anti-biopic-tweet-resurfaces-amid-fresh-fan-backlash-5477/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b110cfaff5be40adcbca815</guid>
+            <category><![CDATA[Social Cricket Tracker]]></category>
+            <category><![CDATA[Cricket News]]></category>
+            <dc:creator><![CDATA[crictrackerstaff]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 06:32:46 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1778934472158_Untitled-design---2026-05-16T175732.jpeg" width="600" height="400" alt="Gautam Gambhir's 2016 anti-biopic tweet resurfaces amid fresh fan backlash"/>
+              <figcaption>Gautam Gambhir's 2016 anti-biopic tweet resurfaces amid fresh fan backlash (Photo by Matthew Lewis-ICC/ICC via Getty Images)</figcaption>
+              </figure><br><p>A post <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/gautam-gambhir/"><strong>Gautam Gambhir </strong></a>shared on September 18, 2016, in which he argued against biopics being made on cricketers, has resurfaced on social media and is attracting a fresh wave of criticism as of December 3, 2026. The timing of its reappearance is notable: Gambhir is already under scrutiny for separate remarks he directed at commentators after India's draw against New Zealand on December 1, 2026.</p>
+<p>The original post came just days before the September 30, 2016 theatrical release of MS Dhoni: The Untold Story, a film that charts Mahendra Singh Dhoni's journey from Ranchi to the top of Indian cricket.</p>
+<blockquote>
+<p>"I don't believe in biopics on cricketers. I think those people who have contributed more to the country than the cricketers deserve a biopic. There are lots of people in the country who have done so many noble deeds for the nation. Therefore, biopics should be made on their lives," wrote Gambhir on X.</p>
+</blockquote>
+<div class="ct-twitter mceNonEditable" data-post-url="https://x.com/GautamGambhir/status/777399239366234112" data-post-id="undefined">
+<blockquote class="twitter-tweet">
+<p lang="zxx" dir="ltr"><a href="https://t.co/Uy7hwqipT3">pic.twitter.com/Uy7hwqipT3</a></p>
+— Gautam Gambhir (@GautamGambhir) <a href="https://x.com/GautamGambhir/status/777399239366234112?ref_src=twsrc%5Etfw">September 18, 2016</a></blockquote>
+<script type="text/javascript" src="https://platform.x.com/widgets.js"></script>
+</div>
+<h3>The 2016 tweet and its original context</h3>
+<p>The film, which cast Bollywood star Sushant Singh Rajput in the role of Dhoni, was shot extensively in Ranchi and went on to rank as the fifth highest-grossing Hindi film of 2016, earning approximately Rs 215.48 crore. Director Neeraj Pandey responded to Gambhir's remarks by pointing out that Dhoni holds the rank of Lt. Colonel in the Indian Army, while Rajput also publicly defended the production.</p>
+<div class="ct-read-more ct-box mceNonEditable" data-label-text="Read More" id="6b10fd1ac27adf6861e1552d" data-fantasy-id="" data-msg="Read More: cricket-news/very-insulting-and-humiliating-syed-kirmani-slams-gautam-gambhirs-nri-remarks-on-commentators-8726"></div>
+<p>On September 19, 2016, Gambhir posted a follow-up referencing the Uri attacks, stating that the martyrs of that incident deserved a biopic far more than any cricketer. Suresh Raina, among others associated with Dhoni, pushed back against the original comments.</p>
+<blockquote>
+<p>"My detractors got it wrong. Am not against ANY ONE cricketer's biopic, am against d very concept which includes a biopic on my life," Gambhir clarified.</p>
+</blockquote>
+<h3>Fan backlash in December 2026</h3>
+<p>Currently, the combination of the resurfaced 2016 post and the backlash over his December 1, 2026 commentator remarks has amplified criticism of Gambhir across social media platforms. The two controversies running in parallel have kept him at the centre of online discussion as of December 3, 2026.</p>]]></content:encoded>
+            <sIds></sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["1d5c-8RUJtQnrOEIyC4/MTLX763FX4P0"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA[Commentator allegedly paid to speak favourably about IPL cricketer, Delhi lawyer linked to claims]]></title>
+            <description><![CDATA[A Delhi-based lawyer operating in player management is alleged to have offered money to a commentator to make favourable remarks about an IPL cricketer's India call-up prospects.]]></description>
+            <link>https://www.crictracker.com/cricket-news/commentator-allegedly-paid-to-speak-favourably-about-ipl-cricketer-delhi-lawyer-linked-to-claims/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b1101aac27adf6861e4625c</guid>
+            <category><![CDATA[Cricket News]]></category>
+            <dc:creator><![CDATA[crictrackerstaff]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 05:44:32 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1762850778333_FotoJet---2025-11-11T141521.jpeg" width="600" height="400" alt="Bat and ball"/>
+              <figcaption>Bat and ball (Source /Getty Images)</figcaption>
+              </figure><br><p>A Delhi-based lawyer who operates in the player management business has allegedly offered money to a commentator in exchange for favourable on-air remarks about an <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/tag/ipl/"><strong>IPL</strong></a> cricketer, with the stated aim of improving that player's chances of earning an India call-up. The allegations point to an attempt to shape public opinion through commentary rather than through on-field performance alone.</p>
+<p>The Delhi-based lawyer at the centre of these claims appears to have extended that approach by allegedly targeting the commentary box directly, a space that has traditionally operated with little formal scrutiny or accountability within the sports management ecosystem.</p>
+<blockquote>
+<p>"This is quite alarming. Commentators are paid handsomely, yet some appear willing to indulge in such malpractices," a source was quoted as saying by mykhel.</p>
+</blockquote>
+<p>Reports suggest that some current Indian cricketers have allegedly spent substantial sums on public relations campaigns designed to influence how they are perceived by selectors and the wider public through their participation in the Indian Premier League or other popular state-based T20 leagues, which have become a norm in recent years, and a huge platform for scouting as well.</p>
+<h3>What questions do the allegations raise about oversight in Indian cricket's management ecosystem?</h3>
+<p>The claims highlight what critics describe as a gap in oversight within Indian cricket's sports business environment. A lawyer doubling as a player manager operating with reportedly little scrutiny points to a broader structural concern about who monitors the commercial relationships that surround professional cricketers.</p>
+<p>Questions have also been raised about individuals who serve as coaches at the <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/tag/ranji-trophy/"><strong>Ranji Trophy</strong></a> or state T20 league level while simultaneously working in commentary roles, a dual function that could create undisclosed conflicts of interest. The BCCI's conflict-of-interest framework has been cited in this context, though the specific details of how that framework applies to player managers, lawyers acting in management capacities and part-time commentators remain unresolved in the public domain.</p>
+<p>The identity of the specific IPL cricketer allegedly targeted for promotion, as well as the commentator who was reportedly approached, has not been confirmed.</p>]]></content:encoded>
+            <sIds></sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["187c-NFFgpsQdniAOZJgqSnERZ6vuNRY"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA[Gautam Gambhir's coaching record in Tests and ODIs compared]]></title>
+            <description><![CDATA[Gautam Gambhir has guided India to an ODI win rate of 58.06% against a Test win rate of just 37.50% since taking charge in July 2024.]]></description>
+            <link>https://www.crictracker.com/cricket-news/gautam-gambhirs-coaching-record-in-tests-and-odis-compared-0828/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b11052cff5be40adcb70ac7</guid>
+            <category><![CDATA[Cricket News]]></category>
+            <category><![CDATA[Analysis]]></category>
+            <dc:creator><![CDATA[crictrackerstaff]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 05:59:20 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1786618857185_Untitled-design---2026-08-13T163047.jpeg" width="600" height="400" alt="Gautam Gambhir's coaching record in Tests and ODIs compared"/>
+              <figcaption>Gautam Gambhir's coaching record in Tests and ODIs compared (Photo by Ranjith Kumar/NurPhoto via Getty Images)</figcaption>
+              </figure><br><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/gautam-gambhir/"><strong>Gautam Gambhir</strong></a>, who replaced Rahul Dravid as India's head coach on July 10, 2024, has produced a sharply contrasting record across the two longer formats. In ODIs, India have won 18 of 31 matches under him, with 11 losses, 1 tie and 1 no result, giving a win percentage of 58.06%. In Tests, the picture is considerably different: 9 wins, 10 losses and 5 draws from 24 matches, translating to a win rate of just 37.50%.</p>
+<p>The gap between those two numbers has drawn attention to how India have fared depending on the format. The ODI tally includes the 2025 ICC Champions Trophy, which India won under Gambhir's watch, a confirmed major title. In Tests, however, India have not added a World Test Championship title during this period, and the numbers reflect a side that has struggled to convert draws into victories at the highest level.</p>
+<h3>What has gone wrong in Tests under Gambhir?</h3>
+<p>Across 16 Tests against SENA nations, meaning Australia, New Zealand, England and South Africa, India managed only 3 wins against 10 losses and 3 draws. That record against the strongest Test-playing nations underlines where the difficulties have been most pronounced. India drew the 2025 Test series against England 2-2, a result that reflected both resilience and an inability to close out the series.</p>
+<p>Among the more notable low points, India suffered back-to-back home Test series defeats for the first time since the 1980s. New Zealand won 3-0 in India in 2024, and South Africa followed that up with a 2-0 series victory on Indian soil in 2025. Those two results together marked a historically rare occurrence for a side accustomed to dominance at home. Gambhir's Test win percentage of 37.50% compares unfavourably with the tenures of his two immediate predecessors, Ravi Shastri maintained a Test win rate of approximately 58.14% and Rahul Dravid approximately 58.33% during their respective stints as India head coach.</p>
+<div class="ct-read-more ct-box mceNonEditable" data-label-text="Read More" id="6b101c2aff5be40adc126f01" data-fantasy-id="" data-msg="Read More: cricket-appeal/top-5-cricketers-who-criticised-gautam-gambhir-after-the-new-zealand-series"></div>
+<p>Additionally, India lost a bilateral ODI series to Sri Lanka 0-2 in 2024, which was reported as the first such series defeat in 27 years, adding an early blemish to what has otherwise been a more productive ODI record.</p>
+<h3>Where has Gambhir's ODI record held up?</h3>
+<p>The 58.06% ODI win rate is the headline figure on the positive side of Gambhir's ledger. Beyond the Champions Trophy triumph in 2025, India also swept ODI series against England, Afghanistan and New Zealand during this period, results that contributed to the overall win tally of 18 from 31 matches.</p>
+<p>The contrast between the ODI and Test records raises a straightforward statistical question about format-specific performance rather than overall coaching quality. With 9 Test wins against 10 losses, Gambhir's side has more Test defeats than victories, a distinction that makes him the only India coach in the last 10 years to hold that record at this stage of a tenure. The ODI numbers, anchored by the Champions Trophy and the series sweeps, tell a different story, one where India have been considerably more consistent.</p>
+<div class="table-responsive"><table class="ct-responsive-table"><colgroup></colgroup>
+<tbody>
+<tr>
+<th colspan="undefined" rowspan="1">
+<p>Metric</p>
+</th>
+<th colspan="undefined" rowspan="1">
+<p>ODI Record</p>
+</th>
+<th colspan="undefined" rowspan="1">
+<p>Test Record</p>
+</th>
+</tr>
+<tr>
+<td colspan="undefined" rowspan="1">
+<p><strong>Total Matches</strong></p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>31</p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>24</p>
+</td>
+</tr>
+<tr>
+<td colspan="undefined" rowspan="1">
+<p><strong>Wins</strong></p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>18</p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>9</p>
+</td>
+</tr>
+<tr>
+<td colspan="undefined" rowspan="1">
+<p><strong>Losses</strong></p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>11</p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>10</p>
+</td>
+</tr>
+<tr>
+<td colspan="undefined" rowspan="1">
+<p><strong>Draws / Ties / NR</strong></p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>1 Tie, 1 NR</p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>5 Draws</p>
+</td>
+</tr>
+<tr>
+<td colspan="undefined" rowspan="1">
+<p><strong>Win Percentage</strong></p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>58.06%</p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>37.50%</p>
+</td>
+</tr>
+<tr>
+<td colspan="undefined" rowspan="1">
+<p><strong>Home Record (W-L-D/T)</strong></p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>7–2–0</p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>4–5–1</p>
+</td>
+</tr>
+<tr>
+<td colspan="undefined" rowspan="1">
+<p><strong>Away / Neutral Record (W-L-D/T)</strong></p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>11–9–2</p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>5–5–4</p>
+</td>
+</tr>
+<tr>
+<td colspan="undefined" rowspan="1">
+<p><strong>Record vs. SENA Nations</strong></p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>13–6–0</p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>3–10–3</p>
+</td>
+</tr>
+<tr>
+<td colspan="undefined" rowspan="1">
+<p><strong>Bilateral Series (W-L-D)</strong></p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>4–3–0</p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>2–3–2</p>
+</td>
+</tr>
+<tr>
+<td colspan="undefined" rowspan="1">
+<p><strong>Major Milestone / Result</strong></p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>2025 ICC Champions Trophy Winners</p>
+</td>
+<td colspan="undefined" rowspan="1">
+<p>Missed 2025 WTC Final; 2 home whitewashes</p>
+</td>
+</tr>
+</tbody>
+</table></div>
+<p></p>]]></content:encoded>
+            <sIds></sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["34ab-jDJx0j7Iu87Co78cyGo+t6QiNwc"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA[‘What does that have to do with patriotism?’: Ravichandran Ashwin responds to Gautam Gambhir's remarks]]></title>
+            <description><![CDATA[Ravichandran Ashwin criticises head coach Gautam Gambhir's post-match press conference in Christchurch, arguing that questioning team selection should not be conflated with lack of patriotism.]]></description>
+            <link>https://www.crictracker.com/cricket-news/what-does-that-have-to-do-with-patriotism-ravichandran-ashwin-responds-to-gautam-gambhirs-remarks-8027/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b1104bfff5be40adcb6b10f</guid>
+            <category><![CDATA[Cricket News]]></category>
+            <dc:creator><![CDATA[crictrackerstaff]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 05:57:35 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1786512592252_Untitled-design---2026-08-12T105949.jpeg" width="600" height="400" alt="‘What does that have to do with patriotism?’: Ravichandran Ashwin responds to Gautam Gambhir's remarks"/>
+              <figcaption>‘What does that have to do with patriotism?’: Ravichandran Ashwin responds to Gautam Gambhir's remarks (Photo by Pankaj Nangia/Getty Images)</figcaption>
+              </figure><br><p>Former India off-spinner <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/ravichandran-ashwin/"><strong>Ravichandran Ashwin</strong></a> has responded to head coach Gautam Gambhir's recent remarks about critics and commentators following the second Test against New Zealand in Christchurch. Ashwin questioned the need to bring patriotism into team selection discussions, saying differences of opinion over playing combinations should not turn into personal attacks.</p>
+<p>Gambhir had made headlines with his fiery press conference after the rain-affected Christchurch Test ended in a draw, leaving the two-match series level at 0-0. The India head coach took a dig at what he described as "NRI commentators, spokespersons of players and critics who have never touched a cricket bat". His comments came amid criticism over Mohammed Siraj's exclusion from both Tests.</p>
+<p>Ashwin addressed the issue on his YouTube channel, explaining that the team management was entitled to make its own decisions but should not dismiss differing opinions by questioning the credentials or patriotism of those raising concerns.</p>
+<h3><strong>Ashwin questions linking patriotism with team selection</strong></h3>
+<p>Ashwin questioned why discussions about a player's exclusion or a team's performance should turn into debates about patriotism. He maintained that commentators and former cricketers should be able to question selection decisions without having their national loyalty brought into the conversation.</p>
+<blockquote>
+<p>"Why is it that if you don't pick someone, don't win the match, or if someone asks why this player wasn't picked, you then have to start talking about patriotism? What does that have to do with patriotism?" Ashwin said on his YouTube channel.</p>
+</blockquote>
+<p>The former spinner also explained that he understood Gambhir's possible intention behind the remarks. According to Ashwin, the coach was entitled to make it clear that external opinions would not influence decisions inside the dressing room. However, he felt that such a message should not become a personal attack on those offering their views.</p>
+<blockquote>
+<p>"What Gambhir meant was, 'Your opinions do not matter in our dressing room.' I actually think that's okay. That's fair," Ashwin said.</p>
+</blockquote>
+<blockquote>
+<p>"But the line is crossed when it becomes a personal attack like, 'Who are you to give an opinion, what work do you do?' That becomes personal," he added.</p>
+</blockquote>
+<h3><strong>Ashwin says different opinions on team selection can have merit</strong></h3>
+<p>Ashwin further pointed out that discussions about India's playing combination were natural, particularly when experienced players were left out of important matches. Referring to the debate around Siraj, <a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/ravindra-jadeja/"><strong>Ravindra Jadeja </strong></a>and Washington Sundar, he said people could have different perspectives depending on whether they prioritised immediate results or the team's future.</p>
+<div class="ct-read-more ct-box mceNonEditable" data-label-text="Read More" id="6b10fd1ac27adf6861e1552d" data-fantasy-id="" data-msg="Read More: cricket-news/very-insulting-and-humiliating-syed-kirmani-slams-gautam-gambhirs-nri-remarks-on-commentators-8726"></div>
+<blockquote>
+<p>"If I say Siraj should play, Jadeja should play, or Washington Sundar should play, we can argue about it until the end of the day. One person might focus on the future, another on the present. Both arguments have merit," he said.</p>
+</blockquote>
+<p>The former India international's comments highlighted that disagreement over selection does not necessarily mean a lack of understanding of the team's requirements. While the coaching staff has the final say on team combinations, Ashwin believes that informed criticism should remain part of cricket discussions.</p>
+<h3><strong>Ashwin urges respect for contributions of previous generations</strong></h3>
+<p>Ashwin also spoke about the importance of recognising the contributions made by previous generations of Indian cricketers. He said the progress Indian cricket has achieved over the years was built on the sacrifices of players who represented the country before the current generation.</p>
+<blockquote>
+<p>"In the last 20 years, the Indian team has been extremely lucky. The sacrifices of many players over the last 20 years have built this... We are standing on the shoulders of those players from back then and commenting today. Indian cricket did not have those luxuries back then," Ashwin said.</p>
+</blockquote>
+<p>He added that the current generation should take pride in India's progress while respecting the efforts of those who helped the team reach its present position. Ashwin also cautioned against comparing players and teams across different eras, pointing out that each generation's contribution had helped create opportunities for the next.</p>
+<blockquote>
+<p>"We must look at where Indian cricket has reached today with pride, but also respect what those players did back then... So across generations, we should never compare. One person's sacrifice paved the way for another to play today," he added.</p>
+</blockquote>
+<p></p>]]></content:encoded>
+            <sIds></sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["2f2a-h9E0cxuIISjl82hEE6l5WfuooeA"]]></ETag>
+        </item>
+        <item>
+            <title><![CDATA['I hope I've led the country well' - Mitchell Marsh amid England series turmoil]]></title>
+            <description><![CDATA[Mitchell Marsh captained Australia through two white-ball series against England while navigating off-field pressure from the reignited ball-tampering scandal.]]></description>
+            <link>https://www.crictracker.com/cricket-news/i-hope-ive-led-the-country-well-mitchell-marsh-amid-england-series-turmoil-6023/</link>
+            <guid isPermaLink="false">https://www.crictracker.com/?p=6b110279c27adf6861e4f7f4</guid>
+            <category><![CDATA[Cricket News]]></category>
+            <category><![CDATA[Australia vs England 2026]]></category>
+            <dc:creator><![CDATA[crictrackerstaff]]></dc:creator>
+            <pubDate>Thu, 03 Dec 2026 05:47:46 +0000</pubDate>
+            <content:encoded><![CDATA[<figure>
+                  <img src="https://media.crictracker.com/media/attachments/1780986848880_Untitled-design---2026-06-09T120349.jpeg" width="600" height="400" alt="'I hope I've led the country well' - Mitchell Marsh amid England series turmoil"/>
+              <figcaption>'I hope I've led the country well' - Mitchell Marsh amid England series turmoil (Photo by Philip Brown/Getty Images)</figcaption>
+              </figure><br><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.crictracker.com/cricket-players/mitchell-marsh/"><strong>Mitchell Marsh </strong></a>led Australia through two white-ball series against England while managing significant off-field pressure stemming from the reignited ball-tampering scandal. The final T20 match took place in Canberra on December 2, 2026, where the 35-year-old batter delivered a match-winning performance that demonstrated his form despite the challenging circumstances surrounding the tour.</p>
+<p>Marsh reflected on the demanding period following the Canberra victory. He acknowledged the intensity of recent weeks and the external noise that had surrounded the squad, yet expressed confidence in his leadership through the difficult period.</p>
+<blockquote>
+<p>"It's been a big few weeks coming into this series, it's been a challenging time and I'm glad to have got through it. I hope I've led the country well," said Marsh as quoted by Cricinfo.</p>
+</blockquote>
+<h3>How did Marsh perform with the bat in the final T20?</h3>
+<p>England won the ODI series 2-1 and claimed the T20 sequence 3-2, yet Marsh's personal form stood out throughout the tour. He scored a match-winning 105 in Canberra just four days after his 119 in Sydney, becoming the first Australian batter to score back-to-back T20 centuries. In the Canberra match, Marsh struck nine sixes and seven fours while his teammates struggled to build momentum, with none scoring more than 21.</p>
+<p>England's stand-in captain Tom Banton acknowledged the difficulty of facing Marsh in such form. Banton reflected on the challenge of captaincy when Marsh was in full flow, noting that the Australian's aggressive batting had created significant pressure and uncertainty about tactical options during the match.</p>
+<div class="ct-read-more ct-box mceNonEditable" data-label-text="Read More" id="6b10ef4cff5be40adca82d87" data-fantasy-id="" data-msg="Read More: cricket-news/finn-allen-and-sunil-narine-steer-abu-dhabi-knight-riders-past-desert-vipers-3503"></div>
+<p>Marsh remained guarded about whether he would engage with Cricket Australia's truth forum, which was established to allow players, coaches and staff from the 2018 tour to provide their accounts of the ball-tampering scandal without fear of consequences. He indicated he had not yet engaged with the forum, choosing instead to concentrate on the immediate demands of captaincy and the series.</p>
+<blockquote>
+<p>"To be honest, it has probably allowed me to zero in even more and really focus on this group. They've been great. No doubt, it's a tricky period for Australian cricket but my sole focus is on this group, to help them grow and play cricket for Australia," said Marsh.</p>
+<p>"I have not looked at the forum or what it is. Others might, but I don't really have the capacity to focus on all that and do this job to the best of my ability. Now I've got five days at home with my six-week-old daughter and my wife and that will be my focus," he added.</p>
+</blockquote>
+<p>Marsh was part of the 2018 South Africa tour where the ball-tampering scandal first emerged. He played in the third Test at Cape Town, where Cameron Bancroft used sandpaper to alter the ball. That incident had resurfaced in recent weeks, adding complexity to his leadership during the England series.</p>]]></content:encoded>
+            <sIds>6a33995fc39c157e0fdb64b4</sIds>
+            <classification>U/A 13+</classification>
+            <ETag><![CDATA["1f0e-5/SpxE4kIE39q5dm/1Hf52vF2s4"]]></ETag>
+        </item>
+    </channel>
+</rss>

@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:wfw="http://wellformedweb.org/CommentAPI/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:slash="http://purl.org/rss/1.0/modules/slash/" version="2.0"><channel>
+                        <title>Cricket news | Latest Cricket Updates | The Express Tribune</title>
+                        <atom:link href="https://tribune.com.pk" rel="self" type="application/rss+xml"/>
+                        <link>https://tribune.com.pk</link>
+                        <description>CRICKET</description>
+                        <lastBuildDate>Thu, 03 Dec 26 14:32:09 +0500</lastBuildDate>
+                        <language>en-US</language>
+                        <sy:updatePeriod>hourly</sy:updatePeriod>
+                        <sy:updateFrequency>1</sy:updateFrequency>
+                        <generator>https://laravel.com/</generator><item>
+			<title>Dhananjaya de Silva, Kusal Mendis blast centuries to put Sri Lanka in control</title>
+			<link>https://tribune.com.pk/story/2639748/de-silva-leads-sri-lanka-fightback-on-the-third-day-of-the-first-test</link>
+			<comments>https://tribune.com.pk/story/2639748/de-silva-leads-sri-lanka-fightback-on-the-third-day-of-the-first-test#comments</comments>
+			<pubDate>Wed, 11 Nov 26 06:46:02 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[Our Correspondent]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2639748</guid>
+			<description>
+				<![CDATA[The duo share 249 for the fifth wicket unbroken stand to put Pakistan under pressure in Pindi]]>
+			</description>
+			<content:encoded>
+				<![CDATA[KARACHI: Dhananjaya de Silva and skipper Kusal Mendis blasted unbeaten centuries to put Sri Lanka in commanding position against Pakistan on the third day of their first Test at the Pindi Stadium in Rawalpindi on Wednesday.
+
+De Silva (167 not out) and Mendis (117 not out) put together 249 runs for the fifth wicket unbroken stand to enable Sri Lanka reach 404-4 in 102 overs in their first innings as bad light hastened the stumps. They still trail by 30 runs with six wickets in hand.
+
+The pair can breake the highest fifth-wicket stand on the fourth day as they are on the brink of achieving that milestone.
+
+The highest 280-run fifth-wicket stand had been shared by Thilan Samaraweera and Tilakaratne Dilshan against Bangladesh in Colombo on September 20, 2005. 
+
+De Silva, who completed his 14th Test century off 151 balls and brought in his 150 off 216 deliveries, smashed 20 fours in his marathon knock. 
+
+De Silva faced 241 balls in his fine innings which was full of patience as he waited for a loose delivery to be dispatched towards the boundary.
+
+Mendis, on the other hand, brought in his 11th Test century off 152 balls, smashing ten fours and four sixes. He faced 188 balls. 
+
+Mohammad Abbas was the only successful bowler on the third day as he removed Kamindu to finish the day with 2-64.
+
+Saqib Khan, who had taken two early wickets on Tuesday, finished the day at 2-105 in 26 overs.
+
+Young pacer Razaullah conceded 127 runs in 23 overs and was the most expensive bowler.
+
+Pakistan also utilized spinners Arafat Minhas and Salman Ali Agha but they also did not trouble Sri Lankan batsman.
+
+Resuming their first innings at 114-3 in reply to Pakistan&#39;s 434-9 declared, Sri Lanka did well to put the hosts under pressure which looked fatigued following superb batting display by the visitors.
+
+Saesoned pacer Mohammad Abbas provided breakthrough in the first session when he had Kamindu Mendis, who edged it to keeper Ghazi Ghori. Mendis, who hit eight fours in his 58, shared 90 runs for the fourth wicket stand with Dhananjaya de Silva. 
+
+On Tuesday Sri Lanka had lost two early wickets after beginning their reply, with Pasindu Sooriyabandara dismissed for a duck and Dinesh Chandimal falling for one. Lahiru Udara contributed 42.
+
+Pakistan had declared their first innings at 434-9, built around Saud Shakeel&#39;s 93, Tayyab Arif&#39;s 57, Arafat Minhas&#39;s 52, Mohammad Taha&#39;s 51 and captain Babar Azam&#39;s 50.]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/whatsapp-image-2026-11-11-at-6-17-52-am1794399656-0/whatsapp-image-2026-11-11-at-6-17-52-am1794399656-0.jpeg" class="featured_image"/>
+            </image>
+			</item><item>
+			<title>PSL 12 likely to start on March 19, 2027</title>
+			<link>https://tribune.com.pk/story/2632388/psl-12-likely-to-start-on-march-19-2027</link>
+			<comments>https://tribune.com.pk/story/2632388/psl-12-likely-to-start-on-march-19-2027#comments</comments>
+			<pubDate>Thu, 01 Oct 26 04:59:28 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[Saleem Khaliq]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2632388</guid>
+			<description>
+				<![CDATA[PCB settles on dates for next season as the marquee event once again overlaps with the IPL]]>
+			</description>
+			<content:encoded>
+				<![CDATA[The 12th edition of the Pakistan Super League is expected to begin on March 19, with the final scheduled for May 2. The dates have been tentatively agreed upon, with an official announcement expected after the franchises are taken into confidence.
+
+According to details, the league&rsquo;s broadcaster had pushed for a January start, arguing that an earlier window would help secure sponsorships. Franchise owners, however, preferred an April window. The PCB has now decided to tentatively hold PSL 12 from March 19 to May 2, with the final dates to be confirmed after consultations with the franchises.
+
+Ramadan is expected to begin on February 8 next year, meaning the league will be staged after eid. However, PSL 12 will once again overlap with the Indian Premier League (IPL), which is scheduled to run from March 10 to May 15.
+
+A similar clash has occurred in recent years, but it has not had a significant impact on the PSL. Pakistani fans have continued to prioritise their domestic league, while television ratings have remained largely unaffected. Officials are hopeful the trend will continue this time.
+
+Several prominent overseas players, who do not participate in the IPL, could also join the PSL. The date for the player auction has yet to be finalised, but some franchises have already begun contacting foreign stars.
+
+According to sources, several high-profile players could make their PSL debuts next season. While preparations are currently moving slowly, the process is expected to gather pace once the dates are officially announced.
+
+The venues and other logistical details will also be finalised in the coming weeks.]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/img-34271790830845-0/img-34271790830845-0.jpeg" class="featured_image"/>
+            </image>
+			</item><item>
+			<title>David Warner convicted, fined for drink driving</title>
+			<link>https://tribune.com.pk/story/2624551/australian-cricketer-warner-ordered-to-use-breathalyser-vehicle-lock</link>
+			<comments>https://tribune.com.pk/story/2624551/australian-cricketer-warner-ordered-to-use-breathalyser-vehicle-lock#comments</comments>
+			<pubDate>Tue, 18 Aug 26 08:54:13 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[AFP]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2624551</guid>
+			<description>
+				<![CDATA[He is fined A$1,500 for mid-range drink-driving and is also ordered to hold an 'interlock' licence for 12 months]]>
+			</description>
+			<content:encoded>
+				<![CDATA[Australian cricket great David Warner was fined and ordered to use a vehicle breathalyser lock on Tuesday after admitting to drink driving.
+
+Warner, a world-renowned former opening batsman for Australia, pleaded guilty last month to a &quot;middle range&quot; drink-driving offence.
+
+The 39-year-old was accused of stopping short of a random testing site while driving a van in April, before being breath-tested, arrested and taken to a police station.
+
+Judge Clare Farnan formally convicted Warner of the crime and fined him Aus$1,500, according to a court record of the sentencing at Sydney&#39;s Waverley Local Court.
+
+He was also ordered to hold an &quot;interlock&quot; licence for 12 months -- meaning he must use a breathalyser device that prevents a vehicle from being used if it detects alcohol on the driver&#39;s breath.
+
+Defence lawyer Awais Ahmad said Warner&#39;s decision to drive showed &quot;impaired, impulsive and frankly foolish decision-making&quot;, according to Australian public broadcaster ABC.
+
+But he said Warner had undertaken a traffic offender&#39;s programme and taken responsibility for his actions.
+
+Ahmad also pointed to negative media coverage of the case, including personal attacks, and predicted it would continue.
+
+&quot;He will be publicly denounced,&quot; he said.
+
+Police reportedly said Warner drank three glasses of wine before getting behind the wheel to drive to his family home.
+
+The judge said one poor decision could have serious consequences on the road, according to the ABC.
+
+&quot;Thankfully, on this occasion that decision did not have consequences for other people, but I accept it did have consequences for Mr Warner,&quot; she said.
+
+Warner left the court without speaking to reporters, according to AFP journalists there.]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/p12-anchor-aus-vs-sa1749259995-0/p12-anchor-aus-vs-sa1749259995-0.jpg" class="featured_image"/>
+            </image>
+			</item><item>
+			<title>All-rounder Mohammad Nawaz sanctioned for breaching ICC's anti-doping code</title>
+			<link>https://tribune.com.pk/story/2618766/all-rounder-mohammad-nawaz-sanctioned-for-breaching-iccs-anti-doping-code</link>
+			<comments>https://tribune.com.pk/story/2618766/all-rounder-mohammad-nawaz-sanctioned-for-breaching-iccs-anti-doping-code#comments</comments>
+			<pubDate>Fri, 17 Jul 26 10:44:44 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[Reuters]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category><category><![CDATA[Cricket]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2618766</guid>
+			<description>
+				<![CDATA[Nawaz admits anti-doping code violation, ICC says substance used outside competition]]>
+			</description>
+			<content:encoded>
+				<![CDATA[Mohammad Nawaz has been sanctioned by the International Cricket Council (ICC) after testing positive for a cannabis-related substance, ​the governing body said on Friday, with the all-rounder being handed a three-month ban that can be reduced upon completion of a rehabilitation programme.
+
+The 32-year-old tested positive for ​Carboxy-THC - a metabolite of THC, the psychoactive component ​in cannabis - after Pakistan&#39;s Twenty20 World Cup match ⁠against the Netherlands in February.
+
+Carboxy-THC is classified as ​a Substance of Abuse under the ICC&#39;s Anti-Doping Code.
+
+Nawaz admitted ​the violation and demonstrated that the substance had been used out of competition in a manner unrelated to sporting performance, the ICC ​said.
+
+
+
+Pakistan spin-bowling all-rounder has been sanctioned under the ICC Anti-Doping Code.https://t.co/GzjhKhKOWa
+&mdash; ICC (@ICC) July 17, 2026
+
+
+
+The all-rounder was handed a three-month suspension, backdated ​to May 1, the date he started a voluntary provisional suspension. The &zwnj;ICC ⁠said that after serving about two and a half months under the provisional suspension and agreeing to undergo rehabilitation, his provisional suspension had been lifted.
+
+Read:&nbsp;ICC revamps formats for major tournaments
+
+The governing body ​added that, in ​line with ⁠its anti-doping code, Nawaz&rsquo;s records from the Netherlands match on February 7 and subsequent ​matches until May 1 have been disqualified.
+
+Nawaz ​featured ⁠in all seven of Pakistan&#39;s matches at this year&#39;s men&#39;s T20 World Cup, from their opening game against the ⁠Netherlands through ​the Super Eights stage, where ​they were eliminated. He scored 15 runs and took seven wickets in ​the tournament.]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/et-shayan-31784285529-0/et-shayan-31784285529-0.png" class="featured_image"/>
+            </image>
+			</item><item>
+			<title>Babar Azam named Test captain for West Indies, England tours</title>
+			<link>https://tribune.com.pk/story/2616616/babar-azam-named-test-captain-for-west-indies-england-tours</link>
+			<comments>https://tribune.com.pk/story/2616616/babar-azam-named-test-captain-for-west-indies-england-tours#comments</comments>
+			<pubDate>Sun, 05 Jul 26 11:01:21 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[Web Desk]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2616616</guid>
+			<description>
+				<![CDATA[Pakistan Men’s National Selection Committee announces test squads during a press conference at Gaddafi Stadium]]>
+			</description>
+			<content:encoded>
+				<![CDATA[The Pakistan Cricket Board (PCB) on Sunday announced Pakistan&#39;s Test squads for the upcoming tours of the West Indies and England, naming Babar Azam as captain for both series, according to a press release issued by the PCB.
+
+The PCB said the Pakistan Men&rsquo;s National Selection Committee announced the test squads during a press conference at the Gaddafi Stadium in Lahore on Sunday.
+
+Pakistan will play a two-match Test series against the West Indies from July 25 to August 6, followed by a three-match Test series against England from August 19 to September 13.
+
+A 16-member squad has been named for the West Indies series, while a 17-member squad has been selected for the England series. The PCB said Saud Shakeel has been included as the 17th member for the England tour, &quot;subject to fitness&quot;.
+
+
+
+The board added that left-arm spinner Ali Usman, right-handed batter Muhammad Awais Zafar, right-arm fast bowler Ubaid Shah and wicketkeeper-batter Muhammad Ghazi Ghori are the uncapped players in the squads.
+
+16-member squad for the West Indies series:
+
+Babar Azam (captain), Aamir Jamal, Abdullah Fazal, Ali Usman, Azan Awais, Imam ul Haq, Khurram Shahzad, Mohammad Abbas, Mohammad Ali, Mohammad Rizwan (wicket-keeper), Mohammad Awais Zafar, Muhammad Ghazi Ghori (wicket-keeper), Sajid Khan, Salman Ali Agha, Shan Masood and Ubaid Shah
+
+17-member squad for the England series:
+
+Babar Azam (captain), Aamir Jamal, Abdullah Fazal, Ali Usman, Azan Awais, Imam ul Haq, Khurram Shahzad, Mohammad Abbas, Mohammad Ali, Mohammad Rizwan (wicket-keeper), Muhammad Awais Zafar, Muhammad Ghazi Ghori (wicket-keeper), Sajid Khan, Salman Ali Agha, Saud Shakeel (subject to fitness), Shan Masood and Ubaid Shah
+
+The West Indies series will be played at the Brian Lara Cricket Academy in Tarouba from July 25 to 29 and at Queen&#39;s Park Oval in Port of Spain from August 2 to 6.
+
+Pakistan will then travel to England for a three-match Test series, with matches scheduled in Leeds (August 19-23), Lord&#39;s (August 27-31)&nbsp;and Birmingham (September 9- 13), the PCB said.]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/pg12-lead1752099605-0/pg12-lead1752099605-0.jpg" class="featured_image"/>
+            </image>
+			</item><item>
+			<title>Rashid to lead Afghanistan in T20 World Cup</title>
+			<link>https://tribune.com.pk/story/2584804/rashid-to-lead-afghanistan-in-t20-world-cup</link>
+			<comments>https://tribune.com.pk/story/2584804/rashid-to-lead-afghanistan-in-t20-world-cup#comments</comments>
+			<pubDate>Wed, 31 Dec 25 14:26:02 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[REUTERS]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2584804</guid>
+			<description>
+				<![CDATA[Mujeeb Ur Rahman returned for the marquee tournament]]>
+			</description>
+			<content:encoded>
+				<![CDATA[All-rounder Rashid Khan will lead a strong Afghanistan side in the Twenty20 World Cup after seamer Fazalhaq Farooqi and off-spinner Mujeeb Ur Rahman returned for the marquee tournament set for February-March.
+All-rounder Gulbadin Naib and seamer Naveen-ul-Haq also found places in the 15-member squad for the 20-team tournament that will be played in India and Sri Lanka.
+The Reuters Daily Briefing newsletter provides all the news you need to start your day. Sign up here.
+Afghanistan reached the semi-finals of the last World Cup in 2022, registering victories against fancied sides including New Zealand, West Indies and Australia.
+The same side will play a three-match T20 series against West Indies in the United Arab Emirates next month.
+&ldquo;Afghanistan had a terrific run in the previous edition of the T20 World Cup,&quot; Afghanistan Cricket Board chief executive Naseeb Khan said in a statement on Wednesday.
+&quot;We cherish excellent memories from the past and hope for even better results this year, which will be played in Asian conditions.
+&quot;Hosting the West Indies team provides us with an incredible opportunity to fine-tune our combination and prepare adequately for the World Cup.&quot;
+Afghanistan&#39;s T20I series against West Indies runs from January 19 to 22. At the T20 World Cup, they are placed in Group D, alongside New Zealand, South Africa, UAE and Canada. Afghanistan start their campaign against New Zealand on February 8 in Chennai.
+They will begin their World Cup campaign against New Zealand on February 8 in Chennai.
+Afghanistan squad vs West Indies, and T20 World Cup 2026: Rashid Khan (capt), Ibrahim Zadran (vice-capt), Rahmanullah Gurbaz (wk), Mohammad Ishaq (wk), Sediqullah Atal, Darwish Rasooli, Shahidullah Kamal, Azmatullah Omarzai, Gulbadin Naib, Mohammad Nabi, Noor Ahmad, Mujeeb Ur Rahman, Naveen-ul-Haq, Fazalhaq Farooqi and Abdullah Ahmadzai.]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/whatsapp-image-2025-12-31-at-8-30-32-am1767191578-0/whatsapp-image-2025-12-31-at-8-30-32-am1767191578-0.jpeg" class="featured_image"/>
+            </image>
+			</item><item>
+			<title>Head hopes for post-series drinks</title>
+			<link>https://tribune.com.pk/story/2584803/head-hopes-for-post-series-drinks</link>
+			<comments>https://tribune.com.pk/story/2584803/head-hopes-for-post-series-drinks#comments</comments>
+			<pubDate>Wed, 31 Dec 25 14:23:16 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[REUTERS]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2584803</guid>
+			<description>
+				<![CDATA[Both teams routinely meet for drinks at the end of Ashes]]>
+			</description>
+			<content:encoded>
+				<![CDATA[Opening batsman Travis Head hopes Australia and England will share a drink after the Ashes winds up in Sydney to revive a tradition that fell by the wayside after the 2023 series.
+Players and staff from both teams routinely meet for drinks at the end of an Ashes series but extended farewells for several England players and staff prevented it at The Oval after the fifth test in 2023.
+The Reuters Daily Briefing newsletter provides all the news you need to start your day. Sign up here.
+Australia batter Head said he looked forward to the prospect of post-series drinks at the Sydney Cricket Ground, and that both teams had played the game &quot;in the right way&quot;.
+&quot;There&#39;s definitely mutual respect,&quot; he said in comments published by The Australian newspaper on Wednesday.
+&quot;I get along with a couple of them really well.
+&quot;There&rsquo;s some really good relationships with both teams. I&#39;m looking forward to having a beer with Ducky (Ben Duckett).
+&quot;So, yeah, it&rsquo;d be a nice moment. It&#39;s obviously nice going there knowing that we&#39;ve won the series.&quot;
+Australia lead the five-test series 3-1, having retained the urn with victory in the third test in Adelaide.
+Relations between the teams soured during the 2023 series due to a &quot;spirit of cricket&quot; furore after Australia wicketkeeper Alex Carey threw down the stumps in a controversial run-out of Jonny Bairstow.
+Australia players were abused by England fans in the Long Room at Lord&#39;s, and England head coach Brendon McCullum told the BBC he could not imagine his team meeting the tourists for beers any time soon.
+McCullum later changed his tune after England won the final test at The Oval by 49 runs to draw the series 2-2, saying England would meet the Australians for a beer.
+It never happened, though, triggering criticism of England in some Australian media reports.
+England captain Ben Stokes subsequently denied any snubbing of the Australians in a post on social media, saying his team&#39;s post-series wrap-up at The Oval had taken longer than expected due to player and staff farewells.
+The fifth test starts in Sydney on January 4.&nbsp;]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/whatsapp-image-2025-12-31-at-8-22-41-am1767191119-0/whatsapp-image-2025-12-31-at-8-22-41-am1767191119-0.jpeg" class="featured_image"/>
+            </image>
+			</item><item>
+			<title>Waqar backs Naseem for T20 comeback</title>
+			<link>https://tribune.com.pk/story/2581655/waqar-backs-naseem-for-t20-comeback</link>
+			<comments>https://tribune.com.pk/story/2581655/waqar-backs-naseem-for-t20-comeback#comments</comments>
+			<pubDate>Thu, 11 Dec 25 11:34:45 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[Saleem Khaliq]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2581655</guid>
+			<description>
+				<![CDATA[The former fast bowler also paid tribute to Mitchell Starc]]>
+			</description>
+			<content:encoded>
+				<![CDATA[Waqar Younis continues to have high hopes for Naseem Shah, saying that the ILT20 is a great opportunity for the pacer and that the selectors will surely be keeping an eye on him.
+The former legendary fast bowler also paid tribute to Mitchell Starc, stating that the Australian can continue playing for another two to three seasons. He added that comparing Wasim Akram and Starc is not possible.
+According to details, Naseem Shah played only one match for Pakistan in the triangular series held last month.
+He is currently representing Desert Vipers in the ongoing ILT20 in the UAE. Speaking in Dubai, former pacer Waqar Younis said that Naseem Shah remains a talented bowler.
+&ldquo;Sometimes a player loses form, and if he doesn&rsquo;t perform well, he can be dropped from the team,&rdquo; he said.
+&ldquo;However, the ILT20 is a good opportunity for Naseem Shah. The selectors always keep an eye on players performing in different leagues, and such performances can pave the way for a comeback.&rdquo;
+Talking about Mitchell Starc, who recently broke Wasim Akram&rsquo;s record of 414 wickets, Waqar Younis said, &ldquo;He is 35 years old but still performing brilliantly. I believe Starc can play for another two or three seasons. When he retires, he will remain among the best left-arm pacers in history. Wasim Akram was also a dangerous bowler, but there&rsquo;s really no comparison between the two &mdash; each has his own strengths and weaknesses.&rdquo;
+Waqar Younis praised the ILT20 as a top-quality league, saying that its popularity was evident right from the opening ceremony.
+&ldquo;So many people were eagerly waiting for the event to begin,&rdquo; he said. &ldquo;Leagues usually take time to establish themselves, but the ILT20 has made remarkable progress in just four years.
+&ldquo;Saudi Arabia and Kuwait also want to join it, and I&rsquo;m sure that in the coming years, many more countries will associate themselves with the ILT20, which will further promote the sport in the region.&rdquo;]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/whatsapp-image-2025-12-11-at-5-34-11-am1765452997-0/whatsapp-image-2025-12-11-at-5-34-11-am1765452997-0.jpeg" class="featured_image"/>
+            </image>
+			</item><item>
+			<title>Shakib wants home farewell series</title>
+			<link>https://tribune.com.pk/story/2581131/shakib-wants-home-farewell-series</link>
+			<comments>https://tribune.com.pk/story/2581131/shakib-wants-home-farewell-series#comments</comments>
+			<pubDate>Mon, 08 Dec 25 09:34:24 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[Reuters]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2581131</guid>
+			<description>
+				<![CDATA[The all-rounder says he is officially not retired]]>
+			</description>
+			<content:encoded>
+				<![CDATA[Former Bangladesh captain Shakib Al Hasan wants to return home to play a match in all three formats before ending his international career, the 38-year-old said.
+Considered the greatest cricketer ever produced by Bangladesh, Shakib left the country after the toppling of the Sheikh Hasina-led government last year.
+The all-rounder had been a member of parliament for the Awami League led by Hasina, whose 15-year rule as prime minister ended with her fleeing to India following deadly protests.
+&quot;I am officially not retired from all formats,&quot; Shakib said on the Beard Before Wicket podcast on Sunday.
+&quot;This is the first time I&#39;ll be revealing that. My plan is to go back to Bangladesh, play one full series of ODI, test, and T20, and retire.
+&quot;I mean, (I can) retire from all formats in a series ... I want to play a whole series and retire. That&#39;s what I want.&quot;
+Shakib has not played international cricket since his 71st test in India last year, after which he announced his retirement from T20 Internationals.
+He then requested to play a farewell test at home in the series against South Africa but the interim government was unable to guarantee his safety due to his political past.
+The all-rounder said been playing franchise cricket around the world in the hopes he will be able to play for Bangladesh again.
+&quot;I am hopeful. That&#39;s why I&#39;m playing (T20 leagues). I think it will happen,&quot; he added.
+Shakib has not played for Bangladesh since October 2024, when he featured in the second Test against India in Kanpur.
+His long absence has been tied to political unrest in Bangladesh, where the Awami League, the party he represented as an MP, was ousted from power in August.
+After the regime change, Shakib remained outside the country while continuing to feature in away Tests in Pakistan and India.
+Shakib Al Hasan had previously announced a step back from T20Is and said he wished to play his final Test during the home series against South Africa last October.
+However, protests around the Shere Bangla National Stadium and security concerns led the BCB, under the interim government, to omit him from the squad.&nbsp;]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/whatsapp-image-2025-12-08-at-3-34-04-am-11765186592-0/whatsapp-image-2025-12-08-at-3-34-04-am-11765186592-0.jpeg" class="featured_image"/>
+            </image>
+			</item><item>
+			<title>Bangladesh U19 beat Pakistan by seven wickets</title>
+			<link>https://tribune.com.pk/story/2580988/bangladesh-u19-beat-pakistan-by-seven-wickets</link>
+			<comments>https://tribune.com.pk/story/2580988/bangladesh-u19-beat-pakistan-by-seven-wickets#comments</comments>
+			<pubDate>Sun, 07 Dec 25 11:07:52 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[Sports Desk]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2580988</guid>
+			<description>
+				<![CDATA[The visitors were restricted to 86 for eight in their 20 overs]]>
+			</description>
+			<content:encoded>
+				<![CDATA[Bangladesh Women&rsquo;s U19 beat Pakistan Women&rsquo;s U19 by seven wickets in the third match of the five-match T20 series at the Cox&rsquo;s Bazar Academy Ground on Sunday.
+After opting to bat first, Pakistan managed to score 86 for eight in their 20 overs. Captain Eman Naseer provided a brisk start with a 16-ball 23, striking five fours. However, regular wickets halted momentum as Pakistan slipped to 31 for five in the seventh over.
+Zoofishan Ayyaz (14, 33b, 2x4s), Rozina Akram (8, 14b, 1x4) and Mahnoor Zaib (12, 15b, 1x4) attempted to rebuild, while Memoona Khalid returned unbeaten on 18 off 25 balls, which included two fours to guide the side past 80.
+For Bangladesh, Otoshi Mojumder and Habiba Islam Pinky claiming two wickets each.
+In turn, Bangladesh achieved the 87-run target in 13.3 overs. Despite losing two early wickets for eight runs, the hosts recovered through an unbeaten 30 from Achena Jannat Emanta.
+Captain Sadia Islam scored 35 off 28 balls with three fours and three sixes to steer her side to win. For Pakistan, Mahnoor Zaib, Memoona Khalid, Rozina Akram bagged one wicket apiece.
+With today&rsquo;s win, the hosts lead the five-match series 2-1. The fourth match will take place on 10 December, followed by fifth match on 12 December.
+Scores in brief:
+Bangladesh beat Pakistan by seven wickets
+Pakistan 86-8, 20 overs (Eman Naseer 23; Otoshi Mojumder 2-12, Habiba Islam Pinky 2-25)
+Bangladesh 87-3, 13.3 overs (Sadia Islam 35, Achena Jannat Emanta 30 not out)
+Player of the match &ndash; Sadia Islam (Bangladesh)]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/whatsapp-image-2025-12-07-at-5-06-52-am1765105749-0/whatsapp-image-2025-12-07-at-5-06-52-am1765105749-0.jpeg" class="featured_image"/>
+            </image>
+			</item><item>
+			<title>Shubman Gill emerges as front-runner for India ODI captaincy</title>
+			<link>https://tribune.com.pk/story/2560945/shubman-gill-emerges-as-front-runner-for-india-odi-captaincy</link>
+			<comments>https://tribune.com.pk/story/2560945/shubman-gill-emerges-as-front-runner-for-india-odi-captaincy#comments</comments>
+			<pubDate>Tue, 12 Aug 25 06:18:28 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[Sports Desk]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category><category><![CDATA[Cricket]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2560945</guid>
+			<description>
+				<![CDATA[A formal decision by BCCI is expected after clarity on Rohit Sharma and Virat Kohli’s ODI futures]]>
+			</description>
+			<content:encoded>
+				<![CDATA[Shubman Gill is being tipped as the likely successor to Rohit Sharma as India&rsquo;s One Day International captain,&nbsp;according to Indian media reports.
+
+The 25-year-old opener, who impressed with both bat and leadership during India&rsquo;s recent 2-2 Test series draw against England, has reportedly strengthened his credentials for the 50-over role.
+
+His steady form and growing authority on the field are said to have placed him ahead of other contenders, according to Hindustan Times.
+
+
+
+
+
+&nbsp;
+
+
+&nbsp;
+
+&nbsp;
+
+
+
+&nbsp;
+
+
+
+
+View this post on Instagram
+
+
+&nbsp;
+
+
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+
+
+&nbsp;
+
+&nbsp;
+
+
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+
+
+
+&nbsp;
+
+&nbsp;
+
+
+A post shared by Team India (@indiancricketteam)
+
+
+
+
+
+BCCI&nbsp;is understood to be delaying a decision until the futures of Sharma and fellow veteran Virat Kohli in the format are confirmed.
+
+Both players, key figures in Indian cricket for over a decade now, have already ended their Test and T20 international careers.
+
+Read more:&nbsp;Ganguly opens up about Kohli, Rohit&#39;s retirement
+
+Sharma and Kohli both&nbsp;stepped away from Tests in May, after the duo retired from T20Is last year following India&rsquo;s triumph at the 2024 ICC T20 World Cup.
+
+They remain active in ODIs but are widely expected to conclude their careers in the format following the upcoming home series against Australia in October.
+
+Reports suggest the BCCI does not view the pair as central to plans for the 2027 ICC ODI World Cup.
+
+To retain selection chances beyond October, they may be required to feature in the Vijay Hazare Trophy, India&rsquo;s domestic one-day competition starting in December - a scenario that could accelerate their formal retirements from the format.
+
+An official announcement on the next ODI captain is anticipated once the situation surrounding Sharma and Kohli becomes clear, with Gill seen by many as the natural choice to lead India into the next ICC ODI World Cup.]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/news-story-640-x-480-px-551754980256-0/news-story-640-x-480-px-551754980256-0.png" class="featured_image"/>
+            </image>
+			</item><item>
+			<title>Pakistan cricketers surge in ICC T20I rankings after West Indies series</title>
+			<link>https://tribune.com.pk/story/2559924/pakistan-cricketers-surge-in-icc-t20i-rankings-after-west-indies-series</link>
+			<comments>https://tribune.com.pk/story/2559924/pakistan-cricketers-surge-in-icc-t20i-rankings-after-west-indies-series#comments</comments>
+			<pubDate>Wed, 06 Aug 25 08:58:56 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[Sports Desk]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category><category><![CDATA[Cricket]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2559924</guid>
+			<description>
+				<![CDATA[Pakistan's cricketers rise in ICC T20I rankings, with Sufiyan Muqeem jumping 69 places to 34th among others]]>
+			</description>
+			<content:encoded>
+				<![CDATA[Several Pakistan cricketers have made significant strides in the latest ICC T20I rankings, thanks to stellar performances in the recent three-match series against the West Indies.
+
+Sufiyan Muqeem was among the standout performers, making a remarkable leap of 69 places to reach 34th in the bowler&rsquo;s rankings, with 542 points. His performance in the series caught the eye, as he continues to rise through the ranks.
+
+Middle-order batter Hassan Nawaz also enjoyed a notable rise, climbing 24 places to 30th after scoring 79 runs in the series, while top-order batter Saim Ayub, who scored 130 runs, including two half-centuries, moved up 25 places to 37th.
+
+Sahibzada Farhan, another top-order batter, surged 34 spots to secure 63rd with 484 points, following his contribution of 91 runs.
+
+Captain Salman Ali Agha and experienced batter Fakhar Zaman saw minor improvements, moving up 15 and three places to 76th and 78th positions, respectively.
+
+
+
+However, there was some movement in the rankings for Pakistan&rsquo;s established players. Babar Azam, who has been inactive in T20Is since 2024, dropped to 17th, while Mohammad Rizwan slipped to 19th, both losing three places.
+
+Wicketkeeper-batter Mohammad Haris, who struggled in the Caribbean series, fell 21 places to 86th.
+
+In the bowling rankings, Haris Rauf remains Pakistan&#39;s highest-ranked bowler, holding 26th position with 575 points.
+
+Young pacer Abbas Afridi slipped three spots to 27th, while Shaheen Afridi also fell one position to 36th. Mohammad Nawaz made a remarkable climb of 51 places to 56th.
+
+Meanwhile, New Zealand&rsquo;s Jacob Duffy continues to lead the bowling rankings, followed by England&#39;s Adil Rashid, and West Indies&#39; Akeal Hosein, who moved into third, replacing India&rsquo;s Varun Chakaravarthy.
+
+
+
+In the all-rounders&#39; category, Shadab Khan dropped two spots to 19th, while rising star Saim Ayub surged up 70 places to 24th with 119 rating points.
+
+Mohammad Nawaz jumped 13 places to 36th, with Abbas Afridi and Iftikhar Ahmed both slipping down in the rankings.
+
+India&#39;s Hardik Pandya remains the top-ranked T20I all-rounder, with Nepal&rsquo;s Dipendra Singh Airee and Afghanistan&rsquo;s Mohammad Nabi following in second and third, respectively.]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/news-story-640-x-480-px-2025-08-06t153921-2361754476773-0/news-story-640-x-480-px-2025-08-06t153921-2361754476773-0.png" class="featured_image"/>
+            </image>
+			</item><item>
+			<title>PCB grants central contracts and salary boost to women cricketers</title>
+			<link>https://tribune.com.pk/story/2559903/pcb-grants-central-contracts-and-salary-boost-to-women-cricketers</link>
+			<comments>https://tribune.com.pk/story/2559903/pcb-grants-central-contracts-and-salary-boost-to-women-cricketers#comments</comments>
+			<pubDate>Wed, 06 Aug 25 06:20:04 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[Sports Desk]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category><category><![CDATA[Cricket]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2559903</guid>
+			<description>
+				<![CDATA[The new contracts, effective from July, cover 20 players across five categories, with upgrades for key names]]>
+			</description>
+			<content:encoded>
+				<![CDATA[The Pakistan Cricket Board (PCB) has announced new central contracts for the national women cricketers, which include a significant salary increase across all categories.
+
+In a move to promote and support the women&rsquo;s game, the PCB has raised the players&rsquo; retainers by 50 percent.
+
+A total of 20 players were announced to have been awarded contracts, divided into five categories, with notable inclusions and promotions across the board. Sadia Iqbal, the ICC T20I&rsquo;s top-ranked bowler, has been placed in Category A, alongside Fatima Sana, Muneeba Ali, and Sidra Amin.
+
+Category B includes Aliya Riaz, Diana Baig, and Nashra Sandhu, while Rameen Shamim is the only player in Category C.
+
+
+
+🚨 Pakistan women&rsquo;s central contracts for the 2025-26 season announced
+
+A total of 20 players have been awarded enhanced contracts for the new cycle 📝
+
+Read more: https://t.co/zVONmNbpcb#BackOurGirls pic.twitter.com/eE0x3GA1sC
+&mdash; Pakistan Cricket (@TheRealPCB) August 6, 2025
+
+
+
+Ten players, including Gull Feroza, Najiha Alvi, and Omaima Sohail, are in Category D, while Category E comprises Eyman Fatima and Shawaal Zulfiqar.
+
+Among the 20 contracted players, Aliya Riaz, Natalia Pervaiz, Sidra Nawaz, Waheeda Akhtar, Eyman Fatima, and Shawaal Zulfiqar are new inclusions. These players will be under contract from July 1, 2025, to June 30, 2026.
+
+The announcement comes ahead of a busy year for the Pakistan women&rsquo;s team, who will participate in two major ICC events - the ICC Women&rsquo;s Cricket World Cup (September-October 2025) and the ICC Women&rsquo;s T20 World Cup (June 2026).
+
+The women&rsquo;s team will also play several bilateral series at home and abroad.
+
+Notable promotions include Diana Baig, who has moved from Category C to B, and Rameen Shamim, who has been promoted from Category D to C. The final list of players was approved by the women&rsquo;s selection committee in consultation with head coach Mohammad Wasim.
+
+The PCB&rsquo;s move to increase the salary structure reflects their continued commitment to supporting and developing women&rsquo;s cricket in Pakistan, ensuring the players are well-equipped for the challenges ahead.]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/news-story-640-x-480-px-21754462683-0/news-story-640-x-480-px-21754462683-0.jpg" class="featured_image"/>
+            </image>
+			</item><item>
+			<title>Pakistan begin training in Lauderhill for T20I series against West Indies</title>
+			<link>https://tribune.com.pk/story/2558475/pakistan-begin-training-in-lauderhill-for-t20i-series-against-west-indies</link>
+			<comments>https://tribune.com.pk/story/2558475/pakistan-begin-training-in-lauderhill-for-t20i-series-against-west-indies#comments</comments>
+			<pubDate>Tue, 29 Jul 25 08:04:46 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[Sports Desk]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category><category><![CDATA[Cricket]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2558475</guid>
+			<description>
+				<![CDATA[The squad landed in USA ahead of first T20I scheduled for July 31]]>
+			</description>
+			<content:encoded>
+				<![CDATA[The Pakistan cricket team has kicked off its preparations for the upcoming T20I series against the West Indies with an intense training session at Central Broward Park &amp; Broward County Stadium in Lauderhill.
+
+Currently touring the United States for a three-match T20I series, the squad underwent a comprehensive three-hour practice session under the supervision of their coaching staff.
+
+The session included fielding drills, net practice, and skill-specific routines designed to sharpen the players&#39; match readiness.
+
+
+
+https://www.instagram.com/p/DMrxMGTIrj0/
+
+
+
+
+The day began with physical warm-ups before progressing to focused net sessions aimed at improving both execution and technique.
+
+The opening T20I against the West Indies is scheduled for July 31 at the same venue in Lauderhill, with Salman Ali Agha leading the side for the series.
+
+Following the T20I matches, the tour will shift to the Caribbean, where Mohammad Rizwan will assume captaincy duties for the three-match ODI series, starting August 8 at the Brian Lara Cricket Academy in Trinidad &amp; Tobago.
+
+Pakistan&#39;s recent white-ball tour of Bangladesh ended in a 2-1 defeat in a T20I series. The series was head coach Mike Hesson&#39;s second assignment, following a 3-0 whitewash over Bangladesh at home in May.
+
+Pakistan T20I Squad:
+
+Salman Ali Agha (c), Abrar Ahmed, Faheem Ashraf, Fakhar Zaman, Haris Rauf, Hasan Ali, Hasan Nawaz, Hussain Talat, Khushdil Shah, Mohammad Haris (wk), Mohammad Nawaz, Sahibzada Farhan (wk), Saim Ayub, Shaheen Shah Afridi, Sufyan Moqim
+
+Pakistan ODI Squad:
+
+Mohammad Rizwan (c), Salman Ali Agha, Abdullah Shafique, Abrar Ahmed, Babar Azam, Faheem Ashraf, Fakhar Zaman, Hasan Ali, Hasan Nawaz, Hussain Talat, Mohammad Haris (wk), Mohammad Nawaz, Naseem Shah, Saim Ayub, Shaheen Shah Afridi, Sufyan Moqim
+
+Series Schedule:
+
+
+	
+	July 31 &ndash; First T20I v West Indies&nbsp;- USA
+	
+	
+	Aug 2 &ndash; Second T20I v West Indies -&nbsp;USA
+	
+	
+	Aug 3 &ndash; Third T20I v West Indies - USA
+	
+	
+	Aug 8 &ndash; First ODI v West Indies - Trinidad &amp; Tobago
+	
+	
+	Aug 10 &ndash; Second ODI v West Indies - Trinidad &amp; Tobago
+	
+	
+	Aug 12 &ndash; Third ODI v West Indies - Trinidad &amp; Tobago]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/news-story-640-x-480-px-2025-07-29t131624-0291753777087-0/news-story-640-x-480-px-2025-07-29t131624-0291753777087-0.png" class="featured_image"/>
+            </image>
+			</item><item>
+			<title>England confirmed as host for next three ICC WTC finals</title>
+			<link>https://tribune.com.pk/story/2557065/england-confirmed-as-host-for-next-three-icc-wtc-finals</link>
+			<comments>https://tribune.com.pk/story/2557065/england-confirmed-as-host-for-next-three-icc-wtc-finals#comments</comments>
+			<pubDate>Mon, 21 Jul 25 08:40:00 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[Sports Desk]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category><category><![CDATA[Cricket]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2557065</guid>
+			<description>
+				<![CDATA[ICC confirmed the decision in Singapore, rejecting BCCI's bid in the process]]>
+			</description>
+			<content:encoded>
+				<![CDATA[England has been granted the hosting rights for the next three ICC World Test Championship (WTC) finals, dealing a blow to the Board of Control for Cricket in India (BCCI), who had hoped to host the prestigious event in India starting from 2027.
+
+The decision, which was confirmed at the ICC&rsquo;s annual conference in Singapore, follows months of deliberation. England&rsquo;s successful track record in hosting previous WTC finals was a key factor in the outcome, with the country set to host the 2027, 2029, and 2031 finals.
+
+
+
+
+
+&nbsp;
+
+
+&nbsp;
+
+&nbsp;
+
+
+
+&nbsp;
+
+
+
+
+View this post on Instagram
+
+
+&nbsp;
+
+
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+
+
+&nbsp;
+
+&nbsp;
+
+
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+
+
+
+&nbsp;
+
+&nbsp;
+
+
+A post shared by ICC (@icc)
+
+
+
+
+
+While the BCCI, led by former secretary Jay Shah, had pushed for the finals to be held in India to capitalise on commercial opportunities, logistical challenges and England&#39;s proven ability to deliver packed stadiums ultimately swayed the decision.
+
+&ldquo;The ECB&#39;s successful history of hosting major finals, including packed stadiums and flawless organisation, made them the obvious choice,&quot; said Richard Gould, CEO of the England and Wales Cricket Board.
+
+Though India has featured in the first two WTC finals, both of which ended in defeat, the ICC has resisted pressure to relocate the event to India.
+
+The WTC final takes place in June, a time when England&#39;s climate is more conducive to hosting international cricket than the warmer conditions in India.
+
+Despite the commercial appeal of staging the final in India, where the BCCI&rsquo;s financial power looms large, the ICC favoured England&rsquo;s consistent ability to guarantee sell-out crowds for neutral matches.
+
+While specific venues for the future finals have yet to be confirmed, Lord&#39;s remains a strong contender, having received praise for its atmosphere during the 2025 edition.
+
+Despite England&#39;s dominance in securing the next three WTC finals, the BCCI may continue its pursuit of hosting rights in future cycles, particularly as global dynamics evolve and pressure for greater geographic diversity in hosting major cricket events increases.]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/news-story-640-x-480-px-2025-07-21t140114-6611753088475-0/news-story-640-x-480-px-2025-07-21t140114-6611753088475-0.png" class="featured_image"/>
+            </image>
+			</item><item>
+			<title>Mike Hesson labels Mirpur pitch "unacceptable" after Pakistan's defeat</title>
+			<link>https://tribune.com.pk/story/2557054/mike-hesson-labels-mirpur-pitch-unacceptable-after-pakistans-defeat</link>
+			<comments>https://tribune.com.pk/story/2557054/mike-hesson-labels-mirpur-pitch-unacceptable-after-pakistans-defeat#comments</comments>
+			<pubDate>Mon, 21 Jul 25 07:44:31 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[Sports Desk]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category><category><![CDATA[Cricket]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2557054</guid>
+			<description>
+				<![CDATA[Hesson stated the pitch was not up to international cricket standards after Bangladesh's thrashing win over Pakistan]]>
+			</description>
+			<content:encoded>
+				<![CDATA[Pakistan head coach Mike Hesson has criticised the pitch at the Shere Bangla National Stadium in Mirpur, calling it &quot;unacceptable&quot; for international cricket after his side was bowled out for just 110 in the first T20I against Bangladesh.
+
+While Hesson admitted that Pakistan&#39;s batters had misread the conditions, he emphasised that the pitch did not meet the standards expected for international play. &quot;It is not ideal for anybody,&quot; he said.
+
+&quot;Teams are preparing for the Asia Cup and the T20 World Cup, and this pitch is simply not acceptable,&quot; Hesson continued.
+
+Pakistan&rsquo;s collapse was swift, with the team slipping to 46 for 5 by the eighth over. Many of the batters fell while attempting high-risk shots, and Pakistan&rsquo;s cause was further hindered by three run-outs.
+
+Despite a bright start from Fakhar Zaman, who top-scored with 44 off 34 balls, Pakistan were eventually bowled out in 19.3 overs.
+
+Hesson reflected on the team&#39;s struggles: &quot;Fakhar Zaman played a few good shots, which gave us a false impression of how the surface was playing. We didn&rsquo;t adjust well in the middle overs and made poor decisions. As the ball started to bounce and nip through, we didn&rsquo;t recognise the increased difficulty of playing high-risk shots. The run-outs didn&rsquo;t help either.&quot;
+
+
+
+
+
+However, Bangladesh&rsquo;s opener, Parvez Hossain Emon, disagreed with Hesson&rsquo;s assessment, pointing to his team&rsquo;s dominant seven-wicket victory.
+
+&quot;We didn&rsquo;t feel it was a bad pitch, as we chased the target down in less than 16 overs,&quot; Emon said. &quot;We could have scored 150-160 runs if we batted the full 20 overs. It may be that Pakistan couldn&rsquo;t adjust to the pitch as well as we did. We adapted quickly, which was part of our strategy.&quot;
+
+Hesson, though, felt such surfaces would not aid Bangladesh&#39;s preparations for tougher conditions abroad. &quot;Good cricket wickets are needed to develop cricketers,&quot; he said.
+
+&quot;While there were better wickets in the BPL, this pitch doesn&rsquo;t meet the standard required for international cricket. It&rsquo;s challenging to bat first when you&rsquo;re unsure of what score is good enough,&quot; he added.
+
+Despite the pitch&#39;s challenges, Hesson acknowledged that his team still needed to perform better, regardless of the surface.
+
+&quot;We&rsquo;ll look at it as a team,&quot; he added.
+
+
+
+https://www.instagram.com/p/DMVbDLSotoz/
+
+
+
+
+&nbsp;]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/news-story-640-x-480-px-2025-07-21t130404-1091753085058-0/news-story-640-x-480-px-2025-07-21t130404-1091753085058-0.png" class="featured_image"/>
+            </image>
+			</item><item>
+			<title>Usman Khawaja continues to speak out for Palestine, urges action</title>
+			<link>https://tribune.com.pk/story/2556572/usman-khawaja-continues-to-speak-out-for-palestine-urges-action</link>
+			<comments>https://tribune.com.pk/story/2556572/usman-khawaja-continues-to-speak-out-for-palestine-urges-action#comments</comments>
+			<pubDate>Fri, 18 Jul 25 08:47:35 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[Sports Desk]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category><category><![CDATA[Cricket]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2556572</guid>
+			<description>
+				<![CDATA[The Australian cricketer shares a powerful video of Palestinian children's suffering, urging action from authorities]]>
+			</description>
+			<content:encoded>
+				<![CDATA[Australian cricketer Usman Khawaja has once again raised his voice in support of Palestine, highlighting the ongoing violence and its devastating impact on children.
+
+The Test cricket star shared a heart-wrenching video on social media showing injured Palestinian children, condemning the atrocities in Gaza.
+
+Known for his advocacy on humanitarian issues, Khawaja&rsquo;s post stressed the continued suffering of innocent civilians, especially children. He urged people not to ignore the violence, sharing UNICEF&#39;s description of the situation as &ldquo;a graveyard for children.&rdquo;
+
+&ldquo;Hard to watch... Imagine living it,&rdquo; Khawaja wrote, expressing his shock at the ongoing killings, starvation, and attacks on aid points.
+
+Read:&nbsp;https://tribune.com.pk/story/2535183/australian-cricketer-usman-khawaja-speaks-out-in-support-of-palestine
+
+He added, &ldquo;I will keep saying it&mdash;if this ever becomes normal for us, we are truly lost. Don&rsquo;t stop speaking up. Always stand for humanity, for equality, for a better tomorrow.&rdquo;
+
+
+
+https://www.instagram.com/reel/DMOJ1BHs-eu/
+
+
+
+
+This follows Khawaja&rsquo;s earlier condemnation of the deaths of over 130 Palestinian children in a single day, where he highlighted the lack of global outrage. &quot;These kids have names and families, just like you,&quot; he stated.
+
+Khawaja, born in Pakistan and a practicing Muslim, has consistently used his platform to oppose the violence in Gaza.
+
+During Australia&rsquo;s 2023 Test series, he attempted a silent protest with messages on his shoes, but was reprimanded by the International Cricket Council (ICC), leading him to wear a black armband instead.
+
+Khawaja criticised the ICC for its inconsistent rule enforcement, saying, &quot;Other guys that have religious things on their equipment, under the ICC guidelines, that&rsquo;s not technically allowed, but the ICC never says anything on that.&quot;
+
+Read:&nbsp;https://tribune.com.pk/story/2546195/icc-jay-shah-get-called-out-for-hypocrisy-after-fans-point-out-khawajas-ban
+
+Through his continued advocacy, Khawaja remains a vocal critic of the violence in Gaza, urging the world to not normalise such brutality.]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/news-story-640-x-480-px-2025-07-18t141206-6231752829929-0/news-story-640-x-480-px-2025-07-18t141206-6231752829929-0.png" class="featured_image"/>
+            </image>
+			</item><item>
+			<title>Muhammad Masroor confirms his departure as Pakistan's fielding coach</title>
+			<link>https://tribune.com.pk/story/2554169/muhammad-masroor-confirms-his-departure-as-pakistans-fielding-coach</link>
+			<comments>https://tribune.com.pk/story/2554169/muhammad-masroor-confirms-his-departure-as-pakistans-fielding-coach#comments</comments>
+			<pubDate>Fri, 04 Jul 25 10:15:01 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[Sports Desk]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category><category><![CDATA[Cricket]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2554169</guid>
+			<description>
+				<![CDATA[Masroor confirmed his departure on LinkedIn, with reports suggesting PCB looking at reshuffling coaching setup]]>
+			</description>
+			<content:encoded>
+				<![CDATA[The Pakistan Cricket Board (PCB) has opted not to extend Mohammad Masroor&rsquo;s role as the national team&rsquo;s fielding coach, bringing his tenure to an end just weeks before the Asia Cup 2025.
+
+Masroor, who held the position on a series-to-series basis, confirmed his departure through a message on LinkedIn, thanking players, colleagues, and fans.
+
+&ldquo;Though my chapter with the team ends here, I&rsquo;ll always be a part of Pakistan cricket&rsquo;s story,&rdquo; he wrote. &ldquo;I leave with no regrets, only pride.&rdquo;
+
+
+
+The 49-year-old had been tasked with addressing Pakistan&rsquo;s long-standing struggles in fielding, an area that has often proved costly in major tournaments.
+
+Despite pockets of improvement, the team&rsquo;s performance in key moments, including the ICC World Cup 2019, T20 World Cups, and the Asia Cup, continued to draw criticism.
+
+Masroor, known for his work with Pakistan&rsquo;s Under-19 side and domestic teams, was seen as a coach with modern techniques and a strong developmental record.
+
+However, the PCB&rsquo;s decision reflects its broader move to restructure the coaching setup ahead of a demanding international calendar.
+
+As part of that restructuring, Australian coach Shane McDermott has been appointed as the new fielding coach. McDermott brings with him international experience from previous roles with Australia, Bangladesh, and Sri Lanka.
+
+In a related development, Grant Luden has returned as the team&rsquo;s strength and conditioning coach, a role he has filled in the past and is familiar with the players&rsquo; fitness profile, as per media reports.
+
+Pakistan&rsquo;s preparation now shifts toward the Asia Cup 2025, scheduled to be held in India. With match-ups against India, Sri Lanka, Bangladesh, and potentially Afghanistan, the tournament will serve as an early test of the revamped support staff&rsquo;s effectiveness.]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/news-story-640-x-480-px-701751627384-0/news-story-640-x-480-px-701751627384-0.png" class="featured_image"/>
+            </image>
+			</item><item>
+			<title>Shadab Khan set to undergo surgery for shoulder injury: report</title>
+			<link>https://tribune.com.pk/story/2553598/shadab-khan-set-to-undergo-surgery-for-shoulder-injury-report</link>
+			<comments>https://tribune.com.pk/story/2553598/shadab-khan-set-to-undergo-surgery-for-shoulder-injury-report#comments</comments>
+			<pubDate>Tue, 01 Jul 25 06:14:41 +0500</pubDate>
+			<dc:creator>
+				<![CDATA[Sports Desk]]>
+			</dc:creator>
+			<category><![CDATA[Sports]]></category><category><![CDATA[Cricket]]></category>
+			<guid isPermaLink="false">https://tribune.com.pk/?p=2553598</guid>
+			<description>
+				<![CDATA[All-rounder likely to miss three months of action due to shoulder surgery in UK]]>
+			</description>
+			<content:encoded>
+				<![CDATA[Pakistan all-rounder Shadab Khan is set to undergo surgery on his right shoulder in the United Kingdom, according to local media reports, a development that is expected to sideline him for approximately three months.
+
+The 26-year-old has reportedly been experiencing persistent discomfort in his shoulder. Following medical consultations, surgery was advised to resolve the issue.
+
+He is likely to travel to the UK soon to proceed with the operation.
+
+This injury setback comes just weeks before Pakistan&rsquo;s scheduled three-match T20 international series against Bangladesh, which is set to begin later in July. Shadab, who last featured in the opening T20I against Bangladesh in Lahore on 28 May, will now miss the upcoming tour.
+
+Pakistan&#39;s squad for the Bangladesh series is expected to be announced later this week. While no major surprises are anticipated, reports have hinted at a possible debut for left-arm spinner Sufiyan Muqeem.
+
+The national training camp is slated to begin on 7 July at the National Bank Stadium in Karachi.
+
+Preparations will take place without some of Pakistan&rsquo;s marquee names &mdash; Babar Azam, Mohammad Rizwan, and Shaheen Shah Afridi &mdash; who remain out of the selection frame for the time being, with no official timeline for their return.
+
+The Bangladesh Cricket Board (BCB) has confirmed that all three T20Is will take place at the Shere-e-Bangla National Cricket Stadium in Dhaka. Each match is scheduled for a 5:00 PM start, Pakistan Standard Time.
+
+Pakistan&rsquo;s squad is due to arrive in Dhaka on 16 July. The series will kick off on 20 July, with subsequent matches on 22 and 24 July.
+
+The two sides last met in May 2025, when Pakistan secured a clean sweep at home, defeating Bangladesh 3-0 in the T20I series.
+
+As Pakistan readies for its next international assignment, Shadab&rsquo;s absence will be a notable void in the squad &mdash; both as a bowler and a seasoned campaigner]]>
+			</content:encoded>
+			<image>
+				    <img src="https://i.tribune.com.pk/media/images/news-story-640-x-480-px-521751350776-0/news-story-640-x-480-px-521751350776-0.png" class="featured_image"/>
+            </image>
+			</item>	</channel>
+                </rss>

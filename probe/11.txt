@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+<channel>
+<title>Cricinfo Live Scores</title>
+<ttl>2</ttl>
+<link>http://www.cricinfo.com</link>
+<description>Latest scores from Cricinfo</description>
+<copyright>(c)Cricinfo</copyright>
+<language>en-gb</language>
+<pubDate>Thu, 03 Dec 2026 10:04:03 +0000</pubDate>
+<item>
+<title>New South Wales 362/8 * v Western Australia</title>
+<link>http://www.cricinfo.com/ci/engine/match/1544879.html?CMP=OTC-RSS </link>
+<description>New South Wales 362/8 * v Western Australia</description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1544879.html</guid> </item>
+<item>
+<title>Victoria 237/3 * v Queensland</title>
+<link>http://www.cricinfo.com/ci/engine/match/1544880.html?CMP=OTC-RSS </link>
+<description>Victoria 237/3 * v Queensland</description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1544880.html</guid> </item>
+<item>
+<title>South Australia 254/9 * v Tasmania</title>
+<link>http://www.cricinfo.com/ci/engine/match/1544881.html?CMP=OTC-RSS </link>
+<description>South Australia 254/9 * v Tasmania</description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1544881.html</guid> </item>
+<item>
+<title>Bagmati Province Under-19s 128/10  v Madhesh Province Under-19s 129/9 *</title>
+<link>http://www.cricinfo.com/ci/engine/match/1564168.html?CMP=OTC-RSS </link>
+<description>Bagmati Province Under-19s 128/10  v Madhesh Province Under-19s 129/9 *</description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1564168.html</guid> </item>
+<item>
+<title>Sudur Paschim Province Under-19s 264/10  v Gandaki Province Under-19s 119/10 *</title>
+<link>http://www.cricinfo.com/ci/engine/match/1564169.html?CMP=OTC-RSS </link>
+<description>Sudur Paschim Province Under-19s 264/10  v Gandaki Province Under-19s 119/10 *</description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1564169.html</guid> </item>
+<item>
+<title>Gandaki Province Women 120/5  v Lumbini Province Women 108/4 *</title>
+<link>http://www.cricinfo.com/ci/engine/match/1565330.html?CMP=OTC-RSS </link>
+<description>Gandaki Province Women 120/5  v Lumbini Province Women 108/4 *</description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1565330.html</guid> </item>
+<item>
+<title>Koshi Province Women 101/5 * v Madhesh Province Women 100/7 </title>
+<link>http://www.cricinfo.com/ci/engine/match/1565331.html?CMP=OTC-RSS </link>
+<description>Koshi Province Women 101/5 * v Madhesh Province Women 100/7 </description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1565331.html</guid> </item>
+<item>
+<title>Peshawar Region Whites v Abbottabad Region 31 *</title>
+<link>http://www.cricinfo.com/ci/engine/match/1561238.html?CMP=OTC-RSS </link>
+<description>Peshawar Region Whites v Abbottabad Region 31 *</description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1561238.html</guid> </item>
+<item>
+<title>Burgher Recreation Club v Police Sports Club 76/2 *</title>
+<link>http://www.cricinfo.com/ci/engine/match/1560154.html?CMP=OTC-RSS </link>
+<description>Burgher Recreation Club v Police Sports Club 76/2 *</description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1560154.html</guid> </item>
+<item>
+<title>Colts Cricket Club v Nugegoda Sports Welfare Club 84/6 *</title>
+<link>http://www.cricinfo.com/ci/engine/match/1560152.html?CMP=OTC-RSS </link>
+<description>Colts Cricket Club v Nugegoda Sports Welfare Club 84/6 *</description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1560152.html</guid> </item>
+<item>
+<title>Kurunegala Youth Cricket Club v Nondescripts Cricket Club 90/3 *</title>
+<link>http://www.cricinfo.com/ci/engine/match/1560153.html?CMP=OTC-RSS </link>
+<description>Kurunegala Youth Cricket Club v Nondescripts Cricket Club 90/3 *</description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1560153.html</guid> </item>
+<item>
+<title>Bloomfield Cricket and Athletic Club 146/2 * v Colombo Cricket Club</title>
+<link>http://www.cricinfo.com/ci/engine/match/1560157.html?CMP=OTC-RSS </link>
+<description>Bloomfield Cricket and Athletic Club 146/2 * v Colombo Cricket Club</description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1560157.html</guid> </item>
+<item>
+<title>Moors Sports Club 186/5 * v Panadura Sports Club</title>
+<link>http://www.cricinfo.com/ci/engine/match/1560156.html?CMP=OTC-RSS </link>
+<description>Moors Sports Club 186/5 * v Panadura Sports Club</description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1560156.html</guid> </item>
+<item>
+<title>Sinhalese Sports Club v Ace Capital Cricket Club</title>
+<link>http://www.cricinfo.com/ci/engine/match/1560155.html?CMP=OTC-RSS </link>
+<description>Sinhalese Sports Club v Ace Capital Cricket Club</description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1560155.html</guid> </item>
+<item>
+<title>Armed Police Force Women 42/3 * v Bagmati Province Women 81/7 </title>
+<link>http://www.cricinfo.com/ci/engine/match/1565332.html?CMP=OTC-RSS </link>
+<description>Armed Police Force Women 42/3 * v Bagmati Province Women 81/7 </description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1565332.html</guid> </item>
+<item>
+<title>Sudur Paschim Province Women 115/8  v Tribhuwan Army Club Women 69 *</title>
+<link>http://www.cricinfo.com/ci/engine/match/1565333.html?CMP=OTC-RSS </link>
+<description>Sudur Paschim Province Women 115/8  v Tribhuwan Army Club Women 69 *</description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1565333.html</guid> </item>
+<item>
+<title>Perth Scorchers Women 199/2  v Brisbane Heat Women 9/2 *</title>
+<link>http://www.cricinfo.com/ci/engine/match/1543985.html?CMP=OTC-RSS </link>
+<description>Perth Scorchers Women 199/2  v Brisbane Heat Women 9/2 *</description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1543985.html</guid> </item>
+<item>
+<title>India Women Under-19s v England Women Under-19s</title>
+<link>http://www.cricinfo.com/ci/engine/match/1554274.html?CMP=OTC-RSS </link>
+<description>India Women Under-19s v England Women Under-19s</description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1554274.html</guid> </item>
+<item>
+<title>India A Women v England A Women</title>
+<link>http://www.cricinfo.com/ci/engine/match/1564397.html?CMP=OTC-RSS </link>
+<description>India A Women v England A Women</description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1564397.html</guid> </item>
+<item>
+<title>Abu Dhabi Knight Riders v Gulf Giants</title>
+<link>http://www.cricinfo.com/ci/engine/match/1557459.html?CMP=OTC-RSS </link>
+<description>Abu Dhabi Knight Riders v Gulf Giants</description>
+ <guid>http://www.cricinfo.com/ci/engine/match/1557459.html</guid> </item>
+</channel>
+</rss>

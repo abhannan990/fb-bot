@@ -1,0 +1,240 @@
+<rss version="2.0" 
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/">
+    
+    <channel>
+		<title>Amazing - Geo News</title>
+	<atom:link href="https://www.geo.tv/rss/1/7" rel="self" type="application/rss+xml" />
+	<link>https://www.geo.tv/</link>
+	<description>Latest Amazing news and updates from Geo.tv</description>
+	<lastBuildDate>Thu, 03 Dec 2026 15:08:31 +05:00</lastBuildDate>
+	<language>en-US</language>
+	
+			<item>
+				<title><![CDATA['Slopaganda' selected as Oxford's word of 2026]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/693391-slopaganda-selected-as-oxfords-word-of-2026]]></link>
+				<pubDate><![CDATA[Tue, 01 Dec 2026 20:52:20 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/693391-slopaganda-selected-as-oxfords-word-of-2026]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-12-01/693391_093401_updates.jpg"/>]]>
+	            	<![CDATA[A generic picture of an English dictionary and a thesaurus.&mdash; Reuters/File<p>"Slopaganda", a colloquial term describing low-quality online content produced using generative artificial intelligence, has been named the 2026 word of the year, Oxford University Press  announced...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA['Human' is Cambridge Dictionary's word of the year]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/691647-human-is-cambridge-dictionarys-word-of-the-year]]></link>
+				<pubDate><![CDATA[Wed, 18 Nov 2026 17:54:00 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/691647-human-is-cambridge-dictionarys-word-of-the-year]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-11-18/691647_045213_updates.jpg"/>]]>
+	            	<![CDATA[A robot being trained to collect a cart in a showroom at a robot company. — AFP/File<p class="">"Human", meaning to have the "qualities, faults, and feelings that people have, as opposed to gods, animals, or machines" has been named Cambridge Dictionary's Word of the Year.</p><p>In an era...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA[WATCH: 45-foot sperm whale spotted near Karachi for 'first time']]></title>
+				<link><![CDATA[https://www.geo.tv/latest/690000-watch-45-foot-sperm-whale-spotted-near-karachi-for-first-time]]></link>
+				<pubDate><![CDATA[Fri, 06 Nov 2026 14:20:00 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/690000-watch-45-foot-sperm-whale-spotted-near-karachi-for-first-time]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-11-06/690000_020814_updates.jpg"/>]]>
+	            	<![CDATA[This image shows sperm whale spotted along the Sindh coast. &mdash; Reporter<p class="">A sperm whale  has been spotted along the Sindh coast for the first time, with the sighting recorded around 40 nautical miles southwest of Karachi, the World Wide Fund for Nature-Pakistan  said...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA[Indian woman climbs 100-foot tower to marry lover, comes down after online nikah]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/688755-indian-woman-climbs-100-foot-tower-to-marry-lover-comes-down-after-online-nikah]]></link>
+				<pubDate><![CDATA[Thu, 29 Oct 2026 00:48:56 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/688755-indian-woman-climbs-100-foot-tower-to-marry-lover-comes-down-after-online-nikah]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-10-29/688755_033931_updates.jpg"/>]]>
+	            	<![CDATA[19-year-old Indian woman Mehak can be seen standing atop a 100-foot cellular tower in Uttar Pradesh after climbing it to demand marriage to her lover, Nooruddin. &mdash;Instagram/BBCUrdu<p>A 19-year-old woman in India's Uttar Pradesh climbed a nearly 100-foot mobile phone tower to insist on...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA[Pakistan's last antique restorers give old treasures new life]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/688478-pakistans-last-antique-restorers-give-old-treasures-new-life]]></link>
+				<pubDate><![CDATA[Tue, 27 Oct 2026 12:52:00 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/688478-pakistans-last-antique-restorers-give-old-treasures-new-life]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-10-27/688478_120812_updates.jpg"/>]]>
+	            	<![CDATA[<p class="">Sitting outside his small shop in a warren of alleyways in the ancient city of Rawalpindi, Ahsan Shakeel buffed an antique brass pot to a high shine, pressing it against a mechanised wheel.</p><p>"We've removed all the dents, but it still needs polishing," the 72-year-old restorer,...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA[Claude Monet's 'Iris' becomes most expensive artwork sold at auction in France]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/688084-claude-monets-iris-becomes-most-expensive-artwork-sold-at-auction-in-france]]></link>
+				<pubDate><![CDATA[Sat, 24 Oct 2026 15:19:27 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/688084-claude-monets-iris-becomes-most-expensive-artwork-sold-at-auction-in-france]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-10-24/688084_032140_updates.jpg"/>]]>
+	            	<![CDATA[A visitor walks past the painting "Iris, 1924-1925" by French painter Claude Monet  during the presentation of 28 art works from the Schlumberger Collection ahead of the auction at Sotheby's auction house in Paris, France, September 17, 2026. — Reuters<p class="">Claude Monet's "Iris" was...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA[WATCH: Iranian fishermen find floating iPhones, perfumes in Strait of Hormuz]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/686956-watch-iranian-fishermen-find-floating-iphones-perfumes-in-strait-of-hormuz]]></link>
+				<pubDate><![CDATA[Sat, 17 Oct 2026 10:44:44 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/686956-watch-iranian-fishermen-find-floating-iphones-perfumes-in-strait-of-hormuz]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-10-17/686956_110021_updates.jpg"/>]]>
+	            	<![CDATA[Screengrab shows iPhones floating in the water after a vessel reportedly met with an incident in the Strait of Hormuz. &mdash; X/@Telegraph<p class="">Iranian fishermen and salvage boat operators recovered hundreds of iPhones, French perfumes, and other imported goods from the Strait of...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA[Bones from Iraqi cave hint at violence and compassion in Neanderthals]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/686718-bones-from-iraqi-cave-hint-at-violence-and-compassion-in-neanderthals]]></link>
+				<pubDate><![CDATA[Thu, 15 Oct 2026 21:49:00 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/686718-bones-from-iraqi-cave-hint-at-violence-and-compassion-in-neanderthals]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-10-15/686718_093145_updates.jpg"/>]]>
+	            	<![CDATA[The entrance to Shanidar Cave in Iraq's Kurdistan region, a site of important Neanderthal remains, is seen in an undated photograph released on October 15, 2026. — Reuters<p>The bones of a Neanderthal from a cave in Iraq's Kurdistan region offer evidence of both violence and compassion in...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA[Isle of Wight fossil sheds light on enigmatic meat-eating dinosaurs]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/686439-isle-of-wight-fossil-sheds-light-on-enigmatic-meat-eating-dinosaurs]]></link>
+				<pubDate><![CDATA[Wed, 14 Oct 2026 13:01:00 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/686439-isle-of-wight-fossil-sheds-light-on-enigmatic-meat-eating-dinosaurs]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-10-14/686439_124148_updates.jpg"/>]]>
+	            	<![CDATA[The meat-eating dinosaur Invictibellatrix amberina feeds on a mammal while grasping another in its ecosystem alongside other dinosaurs and other kinds of animals on the Isle of Wight, United Kingdom, in the Cretaceous Period around 120 million years ago, in this illustration released on...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA[Hundreds queue in Hong Kong to glimpse Van Gogh painting unseen in public for 60 years]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/686339-hundreds-queue-in-hong-kong-to-glimpse-van-gogh-painting-unseen-in-public-for-60-years]]></link>
+				<pubDate><![CDATA[Tue, 13 Oct 2026 18:38:00 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/686339-hundreds-queue-in-hong-kong-to-glimpse-van-gogh-painting-unseen-in-public-for-60-years]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-10-13/686339_063104_updates.jpg"/>]]>
+	            	<![CDATA[Visitors look at Vincent van Gogh's "Chataigniers en fleurs" , on display ahead of its auction in New York, at Sotheby's in Hong Kong, China, October 13, 2026.— Reuters<p>Hundreds of people queued in Hong Kong on Tuesday to view a Vincent van Gogh painting never publicly exhibited in more...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA[Wealthy Gen Z collectors spend more on art than older buyers: report]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/685802-wealthy-gen-z-collectors-spend-more-on-art-than-older-buyers-report-shows]]></link>
+				<pubDate><![CDATA[Fri, 09 Oct 2026 19:50:00 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/685802-wealthy-gen-z-collectors-spend-more-on-art-than-older-buyers-report-shows]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-10-09/685802_075010_updates.jpg"/>]]>
+	            	<![CDATA[Visitors look at an artwork displayed at Art Basel, in Basel, Switzerland, June 17, 2026. — Reuters <p class="">Wealthy Gen Z collectors spend far more on fine art than purchasers from any other generation, according to a report published on Thursday by Art Basel and Swiss bank...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA[Ready, set, snooze: Sleep-deprived Japanese compete for best-rested]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/685198-ready-set-snooze-sleep-deprived-japanese-compete-for-best-rested]]></link>
+				<pubDate><![CDATA[Tue, 06 Oct 2026 10:26:00 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/685198-ready-set-snooze-sleep-deprived-japanese-compete-for-best-rested]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-10-06/685198_100927_updates.jpg"/>]]>
+	            	<![CDATA[Attendees take part in a sleep competition organized by a mattress brand in Tokyo on October 5, 2026.— AFP<p>In diligent, exhausted Japan, self-described elite "competitive sleepers" vied to lie down, relax and nap the fastest and deepest in a contest organised by a mattress...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA[US state Tennessee death row inmate Christa Pike survives lethal execution attempt]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/684497-tennessee-death-row-inmate-christa-pike-survives-lethal-execution-attempt]]></link>
+				<pubDate><![CDATA[Thu, 01 Oct 2026 11:27:36 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/684497-tennessee-death-row-inmate-christa-pike-survives-lethal-execution-attempt]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-10-01/684497_115450_updates.jpg"/>]]>
+	            	<![CDATA[Christa Gail Pike, the only woman on Tennessee's Death Row, is pictured in this 2004 Tennessee Department of Correction booking photograph obtained by Reuters on March 22, 2012.— Reuters<p>Christa Pike, convicted of murdering a schoolmate three decades ago, survived Tennessee's effort to...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA[India's fat dog vote goes viral]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/684343-indias-fat-dog-vote-goes-viral]]></link>
+				<pubDate><![CDATA[Wed, 30 Sep 2026 10:42:56 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/684343-indias-fat-dog-vote-goes-viral]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-09-30/684343_110716_updates.jpg"/>]]>
+	            	<![CDATA[Dogs enjoys their meal during the Grand Dinner for Dogs. &mdash; AFP<p class="">India's capital goes to the dogs on Wednesday, as voters choose which of the city's chubbiest canines deserves to be crowned its fattest.</p><p>The "Fat Dogs of Delhi" contest, in the style of Alaska's annual...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA[China sends two giant pandas to US after Trump-Xi summit]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/683891-china-sends-two-giant-pandas-to-us-after-trump-xi-summit]]></link>
+				<pubDate><![CDATA[Sun, 27 Sep 2026 11:43:00 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/683891-china-sends-two-giant-pandas-to-us-after-trump-xi-summit]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-09-27/683891_114438_updates.jpg"/>]]>
+	            	<![CDATA[A giant panda plays in a tree in Chengdu, Sichuan Province, China, December 5, 2025. &mdash; Reuters<p>China sent two giant pandas to the United States on Sunday, state media said, after a Washington summit that was heavy on symbolism and light on major breakthroughs.</p><p>The pandas'...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA[Doctors remove 14 pens, spoons, candle from woman's stomach in India]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/682615-doctors-remove-14-pens-spoons-candle-from-womans-stomach-in-india]]></link>
+				<pubDate><![CDATA[Fri, 18 Sep 2026 15:33:05 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/682615-doctors-remove-14-pens-spoons-candle-from-womans-stomach-in-india]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-09-18/682615_033719_updates.jpg"/>]]>
+	            	<![CDATA[Doctor shows the objects removed from woman's stomach in India's  Andhra Pradesh’s Palnadu district. — Reuters<p class="">Doctors at a private hospital in southern India were left stunned after they discovered and removed 20 unusual objects, including 14 pens, five wooden spoons and a...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA[New cat species identified in Bolivia, first in over a century]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/682591-new-cat-species-identified-in-bolivia-first-in-over-a-century]]></link>
+				<pubDate><![CDATA[Fri, 18 Sep 2026 12:42:16 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/682591-new-cat-species-identified-in-bolivia-first-in-over-a-century]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-09-18/682591_124540_updates.jpg"/>]]>
+	            	<![CDATA[A Leopardus tilcayo cat, a newly identified species through research led by National Geographic Explorer Paola Nogales Ascarrunz, walks at the Senda Verde animal refuge in the Yungas region, Bolivia, September 1, 2026. — Reuters<p class="">A diminutive wild cat that inhabits Bolivia's...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA[Astrophysics study suggests Venus may have swallowed its moon]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/682154-astrophysics-study-suggests-venus-may-have-swallowed-its-moon]]></link>
+				<pubDate><![CDATA[Tue, 15 Sep 2026 12:19:00 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/682154-astrophysics-study-suggests-venus-may-have-swallowed-its-moon]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-09-15/682154_020030_updates.jpg"/>]]>
+	            	<![CDATA[Data from Nasa's Magellan spacecraft and Pioneer Venus Orbiter is used in an undated composite image of the planet Venus. — Reuters<p>A California-based astrophysicist presented a new theory on Monday to explain why Venus, the ​planet most like Earth in size, mass and structure, lacks...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA[WATCH: Nepali woman found alive days after family began mourning rites]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/680955-watch-nepali-woman-found-alive-days-after-family-began-mourning-rites]]></link>
+				<pubDate><![CDATA[Mon, 07 Sep 2026 09:31:52 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/680955-watch-nepali-woman-found-alive-days-after-family-began-mourning-rites]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-09-07/680955_093653_updates.jpg"/>]]>
+	            	<![CDATA[Nepal Police officers assist Chandika Kumari Shrestha after she was rescued alive from a damaged house following deadly flash floods and mudslides, in Betrawati in Nuwakot district, Nepal, September 5, 2026. &mdash; Reuters<p class="">Believing she had perished in Nepal's deadly floods, the...]]>
+	            </description>
+			</item>
+		
+			<item>
+				<title><![CDATA[Star Wars creator George Lucas unveils art galaxy at his new LA museum]]></title>
+				<link><![CDATA[https://www.geo.tv/latest/680469-star-wars-creator-george-lucas-unveils-art-galaxy-at-his-new-la-museum]]></link>
+				<pubDate><![CDATA[Thu, 03 Sep 2026 15:43:00 +05:00]]></pubDate>				
+	            <guid><![CDATA[https://www.geo.tv/latest/680469-star-wars-creator-george-lucas-unveils-art-galaxy-at-his-new-la-museum]]></guid>
+	            <description>
+	            	<![CDATA[<img src="https://www.geo.tv/assets/uploads/2026-09-03/680469_033909_updates.jpg"/>]]>
+	            	<![CDATA[<p class="">George Lucas, the legendary creator of the "Star Wars" saga, on Wednesday showcased his long-awaited Museum of Narrative Art, the culmination of nearly two decades of work and numerous obstacles.</p>
+    
+
+An aerial view of the new Lucas Museum of Narrative Art before a media preview...]]>
+	            </description>
+			</item>
+		    </channel>
+</rss>

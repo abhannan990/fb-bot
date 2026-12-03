@@ -1,0 +1,1925 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+    <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom"  xmlns:media="http://search.yahoo.com/mrss/" xmlns:mi="http://schemas.ingestion.microsoft.com/common/" xmlns:jionews="http://jionews.com/specs/rss-1.0">
+
+
+<channel>
+<title>Cricket news from Cricinfo.com</title>
+<ttl>2</ttl>
+
+
+<image>
+<title>Cricket news from Cricinfo.com</title>
+<url>https://lwassets.hscicdn.com/espncricinfo/espncinew.png</url>
+<link>https://www.cricinfo.com/</link>
+</image>
+
+
+    <link>https://www.cricinfo.com/</link>
+    <description>Visit Cricinfo.com for up-to-the-minute cricket news, breaking cricket news, live cricket commentary, ball-by-ball commentary, cricket video, cricket audio and features.</description>
+
+<copyright>(c)Cricinfo</copyright>
+<language>en-gb</language>
+<item>
+    
+        <title>Super South Africa look to continue hot streak</title>
+        <description>Bangladesh must win in Gqeberha to keep the series alive</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425900/425970.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425900/425970.jpg" width="1400" height="1733" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565549.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565549.html</guid>
+        <url>https://www.cricinfo.com/story/sa-vs-ban-2nd-odi-super-south-africa-look-to-continue-hot-streak-1565549</url>
+        
+        
+            <pubDate>Thu, 03 Dec 2026 10:04:09 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Langer: Bowlers' ball-tampering statement in 2021 left 'nowhere to go'</title>
+        <description>The former head coach said he had no idea the bowlers were about respond to Cameron Bancroft's comment in 2021</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/285000/285018.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/285000/285018.jpg" width="1400" height="954" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565520.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565520.html</guid>
+        <url>https://www.cricinfo.com/story/australia-news-justin-langer-bowlers-ball-tampering-statement-in-2021-left-nowhere-to-go-1565520</url>
+        
+        
+            <pubDate>Thu, 03 Dec 2026 10:02:05 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Weatherald misses out as selectors prepare to name extra batter</title>
+        <description>Gabe Bell starred on the opening day in Adelaide as he claimed four wickets but SA fought back</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/426000/426055.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/426000/426055.jpg" width="1400" height="938" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565536.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565536.html</guid>
+        <url>https://www.cricinfo.com/story/sheffield-shield-2026-27-jake-weatherald-misses-out-as-selectors-prepare-to-name-extra-batter-1565536</url>
+        
+        
+            <pubDate>Thu, 03 Dec 2026 09:49:32 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Rapid Morris shines on comeback but Philippe's ton lifts New South Wales</title>
+        <description>The fast bowler was used in short spells on a very hot day in Sydney and, after an expensive start, caused plenty of problems</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/426000/426051.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/426000/426051.jpg" width="1400" height="1074" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565534.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565534.html</guid>
+        <url>https://www.cricinfo.com/story/sheffield-shield-2026-27-rapid-lance-morris-shines-on-comeback-but-josh-philippes-ton-lifts-new-south-wales-1565534</url>
+        
+        
+            <pubDate>Thu, 03 Dec 2026 09:28:45 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Eyes on changing MCG pitch as Chandrasinghe grafts century</title>
+        <description>Spinners bowled the majority of the overs on the opening day as runs were hard to come by</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/426000/426049.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/426000/426049.jpg" width="1400" height="896" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565535.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565535.html</guid>
+        <url>https://www.cricinfo.com/story/sheffield-shield-2026-27-eyes-on-changing-mcg-pitch-as-chandrasinghe-grafts-century-1565535</url>
+        
+        
+            <pubDate>Thu, 03 Dec 2026 08:35:31 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>International cricket still most important, but Tests lose ground in player survey</title>
+        <description>The World Cricketers' Association released its report on the state of the game on Thursday</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425500/425558.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425500/425558.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565546.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565546.html</guid>
+        <url>https://www.cricinfo.com/story/international-cricket-still-most-important-but-tests-lose-ground-in-player-survey-1565546</url>
+        
+        
+            <pubDate>Thu, 03 Dec 2026 08:19:01 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Kayley Knight, Emma McLeod in NZ squad for Bangladesh ODIs</title>
+        <description>Craig McMillan will step in as interim head coach for the white-ball series against Bangladesh</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/414200/414241.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/414200/414241.jpg" width="1400" height="1980" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565533.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565533.html</guid>
+        <url>https://www.cricinfo.com/story/nz-vs-ban-kayley-knight-emma-mcleod-in-nz-odi-squad-1565533</url>
+        
+        
+            <pubDate>Thu, 03 Dec 2026 04:50:59 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Green Bay Packers of the BBL: Hobart Hurricanes go to market</title>
+        <description>The club have followed Melbourne Renegades to confirming they will seek private investment</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/411600/411640.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/411600/411640.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565532.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565532.html</guid>
+        <url>https://www.cricinfo.com/story/green-bay-packers-of-the-bbl-hobart-hurricanes-go-to-market-1565532</url>
+        
+        
+            <pubDate>Thu, 03 Dec 2026 03:46:00 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>'Hope I've led the country well': Marsh reflects on tough challenge</title>
+        <description>Australia's T20I captain, who made back-to-back centuries against England, was still unsure whether he would take part in the 2018 forum</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/426000/426025.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/426000/426025.jpg" width="1400" height="934" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565519.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565519.html</guid>
+        <url>https://www.cricinfo.com/story/hope-ive-led-the-country-well-mitchell-marsh-reflects-tough-challenge-amid-sandpaper-fallout-1565519</url>
+        
+        
+            <pubDate>Thu, 03 Dec 2026 09:04:20 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Mandhana eyes 'lot more role clarity' and 'accountability' in T20Is ahead of CT'27</title>
+        <description>The Indian team has &quot;spoken a lot&quot; in the last two months about turning their T20 fortunes around in big tournaments, the India captain said</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/408800/408847.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/408800/408847.jpg" width="1399" height="947" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565517.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565517.html</guid>
+        <url>https://www.cricinfo.com/story/smriti-mandhana-eyes-role-clarity-and-accountability-in-t20is-ahead-of-champions-trophy-1565517</url>
+        
+        
+            <pubDate>Thu, 03 Dec 2026 03:17:18 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>De Bruyn steps down as Netherlands women's head coach four months into the role</title>
+        <description>The former South Africa wicketkeeper-batter took over from Neil McRae in August this year. </description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/419000/419043.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/419000/419043.jpg" width="1400" height="914" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565514.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565514.html</guid>
+        <url>https://www.cricinfo.com/story/pierre-de-bruyn-steps-down-as-netherlands-women-head-coach-four-months-into-the-role-1565514</url>
+        
+        
+            <pubDate>Wed, 02 Dec 2026 17:59:27 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Anuerin Donald confirmed as PSL direct signing ahead of auction</title>
+        <description>England batter strikes arrangement with PCB after opting not to enter running for IPL deal</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425700/425710.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425700/425710.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565490.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565490.html</guid>
+        <url>https://www.cricinfo.com/story/anuerin-donald-confirmed-psl-direct-signing-ahead-auction-1565490</url>
+        
+        
+            <pubDate>Wed, 02 Dec 2026 15:10:28 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Women's Champions Trophy 2027: Hosts India to begin campaign against England on February 14</title>
+        <description>The league stage will conclude on February 26, with the top two teams advancing to the final, scheduled for February 28 at the Brabourne Stadium</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/418300/418319.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/418300/418319.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565486.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565486.html</guid>
+        <url>https://www.cricinfo.com/story/womens-champions-trophy-2027-hosts-india-to-begin-campaign-against-england-on-february-14-1565486</url>
+        
+        
+            <pubDate>Wed, 02 Dec 2026 14:31:42 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>McCullum targets long-term success after faltering finish to triumphant tour</title>
+        <description>Coach proud of team's growth despite struggles endured by new boys in Canberra contest</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/426000/426037.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/426000/426037.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565483.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565483.html</guid>
+        <url>https://www.cricinfo.com/story/mccullum-targets-long-term-success-after-faltering-finish-to-triumphant-tour-1565483</url>
+        
+        
+            <pubDate>Wed, 02 Dec 2026 13:43:44 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Magnificent Marsh towers above all as Australia seal consolation win</title>
+        <description>Dramatic England collapse allows hosts to salvage 3-2 scoreline in final T20I</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/426000/426025.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/426000/426025.jpg" width="1400" height="934" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565481.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565481.html</guid>
+        <url>https://www.cricinfo.com/story/magnificent-marsh-towers-above-all-as-australia-seal-consolation-win-1565481</url>
+        
+        
+            <pubDate>Wed, 02 Dec 2026 12:19:10 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>The Hundred introduces semi-finals for 2027</title>
+        <description>Eliminator eliminated as part of expanded knockout stage</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/421100/421174.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/421100/421174.jpg" width="1400" height="960" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565467.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565467.html</guid>
+        <url>https://www.cricinfo.com/story/the-hundred-introduces-semi-finals-2027-1565467</url>
+        
+        
+            <pubDate>Wed, 02 Dec 2026 10:56:13 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Australia bat, bring in Owen; Rew and Tribe debut for England</title>
+        <description>Mitchell Owen to open with Jake Fraser-McGurk left out at Manuka Oval</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/426000/426016.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/426000/426016.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565426.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565426.html</guid>
+        <url>https://www.cricinfo.com/story/australia-bat-bring-in-mitchell-owen-thomas-rew-asa-tribe-debut-england-1565426</url>
+        
+        
+            <pubDate>Wed, 02 Dec 2026 08:15:46 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>New Zealand coach confident quick bowlers will be fresh for Perth</title>
+        <description>The team flew to Perth on Wednesday following the 0-0 draw with India ahead of four Tests in four weeks in Australia</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425900/425948.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425900/425948.jpg" width="1400" height="1103" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565393.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565393.html</guid>
+        <url>https://www.cricinfo.com/story/nz-vs-aus-2026-27-new-zealand-coach-rob-walter-confident-quick-bowlers-will-be-fresh-for-perth-1565393</url>
+        
+        
+            <pubDate>Wed, 02 Dec 2026 05:50:33 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>New Zealand get T20I revival plans going with three-team women's tri-series  </title>
+        <description>A number of centrally contracted players will be in action for the three teams alongside emerging players, but Melie Kerr, Izzy Gaze and Fran Jonas will be missing out</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/418800/418808.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/418800/418808.jpg" width="1400" height="1799" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565380.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565380.html</guid>
+        <url>https://www.cricinfo.com/story/new-zealand-get-t20i-revival-plans-going-with-three-team-womens-tri-series-1565380</url>
+        
+        
+            <pubDate>Wed, 02 Dec 2026 04:24:52 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Lyon named in New South Wales squad after Test omission</title>
+        <description>The offspinner will face a Western Australia side featuring Cameron Bancroft</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425200/425210.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425200/425210.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565313.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565313.html</guid>
+        <url>https://www.cricinfo.com/story/nathan-lyon-named-in-new-south-wales-squad-after-test-omission-1565313</url>
+        
+        
+            <pubDate>Wed, 02 Dec 2026 00:26:44 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Rew set for debut as England look to keep Australia down</title>
+        <description>Australia might recall Mitchell Owen in place of Lachlan Shaw for the dead rubber and rest Riley Meredith, opening the door for Ben Dwarshuis</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425900/425919.6.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425900/425919.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564877.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564877.html</guid>
+        <url>https://www.cricinfo.com/story/aus-vs-eng-5th-t20i-thomas-rew-set-for-debut-as-england-look-to-keep-australia-down-1564877</url>
+        
+        
+            <pubDate>Wed, 02 Dec 2026 07:46:48 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Duan Jansen's four-for sets up comfortable opening win for South Africa</title>
+        <description>Half-centuries from Lhuan-dre Pretorius, Quinton de Kock and Tony de Zorzi powered South Africa to their 246-run target in just 36.5 overs</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/426000/426003.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/426000/426003.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565267.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565267.html</guid>
+        <url>https://www.cricinfo.com/story/sa-vs-ban-lhuan-dre-pretorius-and-quinton-de-kock-power-south-africa-to-series-opening-win-1565267</url>
+        
+        
+            <pubDate>Wed, 02 Dec 2026 03:19:27 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Young guns inspiring Brisbane Heat's unlikely WBBL resurgence</title>
+        <description>Lucy Hamilton bowled a perfect super over after 16-year legspinner Ayaka Kato-Stafford had taken four wickets</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425900/425999.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425900/425999.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565312.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565312.html</guid>
+        <url>https://www.cricinfo.com/story/young-guns-lucy-hamilton-and-ayaka-kato-stafford-inspiring-brisbane-heats-unlikely-wbbl-resurgence-1565312</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 23:50:44 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Pakistan players to feature in ILT20 after PCB, Emirates agree strategic partnership</title>
+        <description>Pakistan ensure participation of players in exchange for access to UAE training and playing facilities</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/426000/426010.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/426000/426010.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565308.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565308.html</guid>
+        <url>https://www.cricinfo.com/story/pakistan-players-to-feature-in-ilt20-after-pcb-emirates-agree-strategic-partnership-1565308</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 19:26:53 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Bangladesh hand Ariful Islam maiden call-up for South Africa T20Is</title>
+        <description>Shamim, Taskin and Mondol made it back, with Bangladesh making four changes to the side from their previous assignment</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/375000/375077.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/375000/375077.jpg" width="1400" height="797" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565302.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565302.html</guid>
+        <url>https://www.cricinfo.com/story/sa-vs-ban-bangladesh-hand-ariful-islam-maiden-call-up-for-south-africa-t20is-1565302</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 17:06:54 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Rickelton: People see players as 'robots' who can 'rock up and turn it on'</title>
+        <description>South Africa's wicketkeeper Rickelton and SA20 league commissioner Graeme Smith weigh in on Jansen's shock IPL retirement</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/426000/426006.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/426000/426006.jpg" width="1400" height="934" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565299.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565299.html</guid>
+        <url>https://www.cricinfo.com/story/ryan-rickelton-on-marco-jansens-ipl-retirement-people-see-players-as-robots-who-can-rock-up-and-turn-it-on-1565299</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 15:19:08 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Ashwin: IPL really does compensate players 'very, very, very well'</title>
+        <description>The former India offspinner says the IPL need not be concerned by the possibility of a few overseas players opting out of the league</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/401300/401334.6.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/401300/401334.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564882.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564882.html</guid>
+        <url>https://www.cricinfo.com/story/r-ashwin-says-ipl-compensates-and-treats-players-well-following-marco-jansens-retirement-from-league-1564882</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 14:03:38 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>WTC final scenarios: Race heats up between India, Australia and New Zealand</title>
+        <description>While South Africa are comfortably placed at the top, Australia, New Zealand and India have series against one another in the next few months</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425800/425806.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425800/425806.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564893.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564893.html</guid>
+        <url>https://www.cricinfo.com/story/race-heats-up-between-india-australia-and-new-zealand-to-qualify-for-world-test-championship-final-1564893</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 13:36:30 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>'Give as much as you're able to take' - Gambhir attacks critics over Siraj non-selection</title>
+        <description>&quot;Everyone has a right to question my decision, but no one has a right to question my intention,&quot; Gautam Gambhir tells his perceived detractors</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425400/425442.6.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425400/425442.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564880.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564880.html</guid>
+        <url>https://www.cricinfo.com/story/nz-vs-ind-2nd-test-gautam-gambhir-attacks-critics-and-commentators-over-mohammed-siraj-non-selection-1564880</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 13:16:00 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>New Zealand and India play out rare 0-0 series after rain spoils last day</title>
+        <description>The draw took both New Zealand and India further away from qualification for the World Test Championship final</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425900/425966.6.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425900/425966.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564867.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564867.html</guid>
+        <url>https://www.cricinfo.com/story/nz-vs-ind-2nd-test-new-zealand-and-india-play-out-rare-0-0-series-after-rain-spoils-last-day-1564867</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 13:14:22 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Ashwin: Jadeja will cope with this better than Siraj </title>
+        <description>Ashwin also said Ravindra Jadeja should have played ahead of Washington Sundar in New Zealand</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425100/425132.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425100/425132.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564891.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564891.html</guid>
+        <url>https://www.cricinfo.com/story/r-ashwin-says-both-siraj-and-jadeja-should-have-played-in-indias-test-series-in-new-zealand-1564891</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 13:07:19 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Latham praises 'adaptive' New Zealand after drawn series against India</title>
+        <description>NZ will try &quot;to find ways to get yourself back in the game or keep the foot on the throat&quot; when they play four Tests in Australia, Tom Latham says</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425900/425944.6.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425900/425944.jpg" width="1400" height="1576" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564878.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564878.html</guid>
+        <url>https://www.cricinfo.com/story/nz-vs-ind-2nd-test-tom-latham-praises-adaptive-new-zealand-after-drawn-series-against-india-1564878</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 13:03:03 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Ice-cool Hamilton knocks Renegades out in Heat's Super Over win</title>
+        <description>Heat were also helped by 16-year-old Kato-Stafford, who took 4 for 19 in the game before Renegades' spinners tripped them up</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/426000/426000.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/426000/426000.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565277.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565277.html</guid>
+        <url>https://www.cricinfo.com/story/lucy-hamilton-knocks-melbourne-renegades-out-in-brisbane-heats-super-over-win-in-wbbl-2026-finals-1565277</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 12:59:47 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Bangladesh drop Fahima Khatun and Fariha Trisna for New Zealand tour</title>
+        <description>Nigar Sultana and Nahida Akter will captain the ODI and T20I sides respectively</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/407700/407784.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/407700/407784.jpg" width="1400" height="960" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565273.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565273.html</guid>
+        <url>https://www.cricinfo.com/story/bangladesh-drop-fahima-khatun-and-fariha-trisna-for-new-zealand-white-ball-tour-1565273</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 12:43:55 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Chelmsford to host Ireland Test against Bangladesh in 2027</title>
+        <description>Essex HQ will become UK's newest Test ground, in wake of successful ODI series in 2023</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/359800/359861.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/359800/359861.jpg" width="1400" height="1050" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565250.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565250.html</guid>
+        <url>https://www.cricinfo.com/story/chelmsford-host-ireland-test-bangladesh-2027-1565250</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 12:29:50 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Riaz, Baig, Zulfiqar in top tier of PCB's 72 women's domestic contracts</title>
+        <description>The PCB has raised the domestic contracts from 65 to 72 players after massively slashing the central contracts for 2026-27</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/406800/406843.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/406800/406843.jpg" width="1400" height="852" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1565256.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1565256.html</guid>
+        <url>https://www.cricinfo.com/story/aliya-riaz-diana-baig-shawaal-zulfiqar-in-top-tier-of-pcbs-72-womens-domestic-contracts-1565256</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 11:30:07 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>ECB to continue with injury replacements in County Championship</title>
+        <description>System for replacing ill and injured players to be enshrined in playing conditions from 2027</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/343200/343268.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/343200/343268.jpg" width="1400" height="934" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564843.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564843.html</guid>
+        <url>https://www.cricinfo.com/story/ecb-continue-injury-replacements-county-championship-1564843</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 10:22:29 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>'Been hard on guys' - Head's worry amid sandpaper controversy</title>
+        <description>Head hopes that returning to Test cricket next week against New Zealand will help the game move forward</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/424100/424167.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/424100/424167.jpg" width="1400" height="2043" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564879.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564879.html</guid>
+        <url>https://www.cricinfo.com/story/australia-news-travis-head-admits-watching-sandpaper-controversy-unfold-has-been-hard-1564879</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 09:56:01 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Bangladesh opt to bat in ODI series opener against South Africa</title>
+        <description>Bangladesh have three quicks in their XI, including two left-armers in Mustafizur Rahman and Shoriful Islam, while South Africa welcome Lungi Ngidi back to their XI</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425900/425969.6.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425900/425969.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564887.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564887.html</guid>
+        <url>https://www.cricinfo.com/story/sa-vs-ban-1st-odi-bangladesh-opt-to-bat-in-odi-series-opener-against-south-africa-1564887</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 08:01:46 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Jansen's IPL retirement: PBKS co-owner wants boards to take 'greater responsibility'</title>
+        <description>&quot;Better communication would help franchises plan much more effectively,&quot; Ness Wadia says after Marco Jansen opts out of IPL 2027 after being retained by Punjab Kings</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/398300/398375.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/398300/398375.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564850.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564850.html</guid>
+        <url>https://www.cricinfo.com/story/marco-jansens-ipl-retirement-pbks-co-owner-ness-wadia-wants-boards-to-take-greater-responsibility-1564850</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 05:14:45 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>SMAT: BCCI scraps 9am starts in Nagpur because of dew and dampness</title>
+        <description>Now two sets of matches in the Syed Mushtaq Ali Trophy Super League phase will be played at Nagpur's VCA Stadium and the Civil Lines Stadium from 11am and 4.30pm</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/411900/411957.6.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/411900/411957.jpg" width="1400" height="1061" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564876.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564876.html</guid>
+        <url>https://www.cricinfo.com/story/syed-mushtaq-ali-trophy-bcci-scraps-9am-starts-in-nagpur-because-of-dew-and-dampness-1564876</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 04:46:07 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Bangladesh look for repeat of 2022 to end winless streak</title>
+        <description>South Africa are on a high after beating Australia in ODIs and Tests and putting it past Bangladesh 2-0 in the Test series preceding the ODIs</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/413700/413768.6.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/413700/413768.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564750.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564750.html</guid>
+        <url>https://www.cricinfo.com/story/sa-vs-ban-1st-odi-bangladesh-look-for-repeat-of-2022-against-south-africa-to-end-winless-streak-1564750</url>
+        
+        
+            <pubDate>Tue, 01 Dec 2026 01:49:20 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Stuart Law resigns as Nepal men's head coach</title>
+        <description>Rajib Dutta has replaced him in an interim capacity</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/381700/381730.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/381700/381730.jpg" width="1400" height="962" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564760.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564760.html</guid>
+        <url>https://www.cricinfo.com/story/stuart-law-resigns-as-nepal-mens-head-coach-1564760</url>
+        
+        
+            <pubDate>Mon, 30 Nov 2026 18:25:49 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Taide's 53-ball 88 sets up comprehensive Vidarbha win over Kerala</title>
+        <description>Keralam's chase of Vidarbha's 179 never took off, with star batters Sanju Samson and Mohammed Azharuddeen failing and Salman Nizar's 48 their highest score</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/412100/412113.6.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/412100/412113.jpg" width="1400" height="935" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564745.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564745.html</guid>
+        <url>https://www.cricinfo.com/story/syed-mushtaq-ali-trophy-atharva-taides-53-ball-88-sets-up-vidarbha-win-over-sanju-samsons-kerala-1564745</url>
+        
+        
+            <pubDate>Mon, 30 Nov 2026 16:37:26 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Prasad trumps Suryakumar and Dube as Andhra hand Mumbai first defeat</title>
+        <description>Mumbai must now win both their remaining matches to have a chance of making it to the final</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/382700/382706.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/382700/382706.jpg" width="1400" height="2188" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564766.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564766.html</guid>
+        <url>https://www.cricinfo.com/story/smat-2026-27-sdnv-prasad-trumps-suryakumar-yadav-shivam-dube-as-andhra-beat-mumbai-1564766</url>
+        
+        
+            <pubDate>Mon, 30 Nov 2026 16:37:03 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Chahar leads Rajasthan's demolition of Punjab</title>
+        <description>Punjab had two collapses, going from 31 for 1 to 41 for 5 and then 94 for 5 to 104 all out, to set up an easy chase for Rajasthan in their Syed Mushtaq Ali Trophy Super League game</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/298000/298050.6.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/298000/298050.jpg" width="1400" height="982" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564724.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564724.html</guid>
+        <url>https://www.cricinfo.com/story/syed-mushtaq-ali-trophy-deepak-chahar-leads-rajasthans-demolition-of-abhishek-sharmas-punjab-1564724</url>
+        
+        
+            <pubDate>Mon, 30 Nov 2026 16:36:37 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Litton: Bangladesh 'haven't coped' away from home in ODIs</title>
+        <description>The Bangladesh ODI captain has lamented lack of games as preparation for next year's ODI World Cup</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/420600/420657.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/420600/420657.jpg" width="1400" height="1827" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564823.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564823.html</guid>
+        <url>https://www.cricinfo.com/story/captain-litton-das-says-bangladesh-havent-coped-away-from-home-in-odis-1564823</url>
+        
+        
+            <pubDate>Mon, 30 Nov 2026 16:24:15 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Jitesh stars in Baroda chase after Delhi lose 7 for 14</title>
+        <description>Baroda made light work of the modest target of 151 despite a double-strike from Digvesh Rathi</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/401600/401628.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/401600/401628.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564820.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564820.html</guid>
+        <url>https://www.cricinfo.com/story/smat-2026-jitesh-sharma-stars-in-baroda-chase-after-delhi-lose-7-for-14-1564820</url>
+        
+        
+            <pubDate>Mon, 30 Nov 2026 14:58:48 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Marco Jansen retires from IPL at the age of 26</title>
+        <description>The Punjab Kings allrounder said the decision was so that he could manage his workloads, mental well-being, and time at home</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/401200/401233.5.png</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/401200/401233.png" width="1400" height="934" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564729.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564729.html</guid>
+        <url>https://www.cricinfo.com/story/south-africa-allrounder-marco-jansen-retires-from-ipl-with-immediate-effect-1564729</url>
+        
+        
+            <pubDate>Mon, 30 Nov 2026 12:02:11 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Rain in Christchurch could impede India, New Zealand's push for a result</title>
+        <description>According to MetService's forecast, showers are expected in the morning as well as in the afternoon on Tuesday</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425900/425948.6.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425900/425948.jpg" width="1400" height="1103" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564753.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564753.html</guid>
+        <url>https://www.cricinfo.com/story/rain-in-christchurch-on-day-five-could-impede-india-new-zealands-push-for-a-result-1564753</url>
+        
+        
+            <pubDate>Mon, 30 Nov 2026 10:22:20 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>'Very scattered' - Richardson on memories of 2018 ball-tampering saga</title>
+        <description>The fast bowler says he was &quot;naive&quot; during the 2018 tour of South Africa when the sandpaper scandal erupted</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/405000/405023.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/405000/405023.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564754.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564754.html</guid>
+        <url>https://www.cricinfo.com/story/jhye-richardson-says-memories-of-2018-ball-tampering-saga-are-very-scattered-1564754</url>
+        
+        
+            <pubDate>Mon, 30 Nov 2026 10:02:37 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Can India chase down 418? 'I would say yes,' says batting coach Kotak</title>
+        <description>&quot;I think that is how a senior player should play and I think all the juniors should learn from that,&quot; Sitanshu Kotak says about KL Rahul's innings </description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425900/425949.6.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425900/425949.jpg" width="1400" height="1831" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564734.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564734.html</guid>
+        <url>https://www.cricinfo.com/story/nz-vs-ind-2nd-test-sitanshu-kotak-on-state-of-christchurch-test-kl-rahul-and-devdutt-padikkal-1564734</url>
+        
+        
+            <pubDate>Mon, 30 Nov 2026 09:53:41 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Rahul, Padikkal lead India's fight to keep win alive</title>
+        <description>Going into the final day, New Zealand need nine wickets for a series win, India 303 runs in 90 overs</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425900/425951.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425900/425951.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564722.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564722.html</guid>
+        <url>https://www.cricinfo.com/story/nz-vs-ind-kl-rahul-devdutt-padikkal-lead-indias-fight-to-keep-series-win-alive-1564722</url>
+        
+        
+            <pubDate>Mon, 30 Nov 2026 09:22:00 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Life after Lyon: Australia's spin bowling future</title>
+        <description>Corey Rocchiccioli will get the first chance this season but a number of spinners will travel to India in January</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/423200/423242.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/423200/423242.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564705.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564705.html</guid>
+        <url>https://www.cricinfo.com/story/life-after-nathan-lyon-australias-spin-bowling-future-rocchiccioli-murphy-kuhnemann-swepson-1564705</url>
+        
+        
+            <pubDate>Mon, 30 Nov 2026 02:55:10 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Crocombe final over trumps Marsh ton as England seal series</title>
+        <description>Australia captain smashes 119 off 57 but finds little support as visitors recover from poor start with bat</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425900/425917.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425900/425917.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564671.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564671.html</guid>
+        <url>https://www.cricinfo.com/story/aus-vs-eng-4th-t20i-2026-27-crocombe-final-over-trumps-marsh-ton-as-england-seal-series-1564671</url>
+        
+        
+            <pubDate>Mon, 30 Nov 2026 11:08:30 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Madushka and last-wicket pair hand Sri Lanka A title after see-saw final</title>
+        <description>Pakistan turned the match their way with three quick wickets when Sri Lanka were 19 runs away before the match turned again</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425900/425936.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425900/425936.jpg" width="1400" height="934" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564696.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564696.html</guid>
+        <url>https://www.cricinfo.com/story/rising-stars-asia-cup-final-nishan-madushka-and-last-wicket-pair-hand-sl-a-title-after-see-saw-final-1564696</url>
+        
+        
+            <pubDate>Mon, 30 Nov 2026 10:20:40 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Chahar asks BCCI to check weight of white balls used in domestic cricket and IPL</title>
+        <description>Chahar claimed that some of the balls being used in the tournaments could be heavier than the 156 grams to 163 grams range, which reduces the swing of the ball</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/371900/371983.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/371900/371983.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564698.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564698.html</guid>
+        <url>https://www.cricinfo.com/story/deepak-chahar-asks-bcci-to-check-weight-of-white-balls-used-in-domestic-cricket-and-ipl-1564698</url>
+        
+        
+            <pubDate>Sun, 29 Nov 2026 18:57:57 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Curran hails 'special' performance after Crocombe final-over heroics</title>
+        <description>Allrounder also plays vital hand with bat and ball to help England seal series at SCG</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425900/425923.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425900/425923.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564686.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564686.html</guid>
+        <url>https://www.cricinfo.com/story/sam-curran-hails-special-performance-after-henry-crocombe-final-over-heroics-1564686</url>
+        
+        
+            <pubDate>Sun, 29 Nov 2026 15:13:48 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>'Still enough there' - discipline the key for quicks at Hagley Oval, says Jamieson</title>
+        <description>&quot;You've just got to sort of play the game that's in front of you,&quot; Kyle Jamieson says about the possibility of rain on the last two days of the Christchurch Test</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425800/425860.6.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425800/425860.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564620.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564620.html</guid>
+        <url>https://www.cricinfo.com/story/nz-vs-ind-2nd-test-kyle-jamieson-speaks-on-the-match-situation-after-the-third-day-of-the-christchurch-test-1564620</url>
+        
+        
+            <pubDate>Sun, 29 Nov 2026 11:07:49 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Adelaide Strikers knocked out off last ball after Lee's 98</title>
+        <description>Brisbane Heat will play in the WBBL finals after last-placed Hobart Hurricanes chased down 217</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425800/425892.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425800/425892.jpg" width="1400" height="911" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564621.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564621.html</guid>
+        <url>https://www.cricinfo.com/story/wbbl-2026-27-adelaide-strikers-knocked-out-off-last-ball-after-lizelle-lees-98-1564621</url>
+        
+        
+            <pubDate>Sun, 29 Nov 2026 09:24:14 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>England bat first; Johnson returns for Australia among three changes</title>
+        <description>England are unchanged again as they aim to secure the series before Harry Brook departs</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/391100/391123.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/391100/391123.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564617.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564617.html</guid>
+        <url>https://www.cricinfo.com/story/england-bat-first-spencer-johnson-returns-for-australia-among-three-changes-1564617</url>
+        
+        
+            <pubDate>Sun, 29 Nov 2026 08:09:31 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Prasidh comes in as concussion sub for Akash Deep in Christchurch</title>
+        <description>Akash Deep was hit in the helmet twice in the same Kyle Jamieson over; Prasidh Krishna has now become India's first concussion substitute in Test cricket</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425800/425873.6.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425800/425873.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564588.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564588.html</guid>
+        <url>https://www.cricinfo.com/story/nz-vs-ind-2nd-test-prasidh-krishna-comes-in-as-concussion-sub-for-akash-deep-in-christchurch-1564588</url>
+        
+        
+            <pubDate>Sun, 29 Nov 2026 07:37:54 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>India fight back but New Zealand build commanding lead</title>
+        <description>New Zealand ended the third day 243 ahead with seven wickets in hand, not far from batting India out of the Test and the series</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425800/425882.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425800/425882.jpg" width="1400" height="929" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564601.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564601.html</guid>
+        <url>https://www.cricinfo.com/story/nz-vs-ind-india-fight-back-but-new-zealand-build-commanding-lead-1564601</url>
+        
+        
+            <pubDate>Sun, 29 Nov 2026 06:09:24 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Hamilton and Redmayne give Heat hope of finals</title>
+        <description>Hamilton took 5 for 19 and Redmayne made 78 not out as Heat beat Scorchers by eight wickets</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425800/425885.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425800/425885.jpg" width="1400" height="920" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564600.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564600.html</guid>
+        <url>https://www.cricinfo.com/story/hamilton-and-redmayne-give-heat-hope-of-finals-1564600</url>
+        
+        
+            <pubDate>Sun, 29 Nov 2026 05:36:34 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Naseem and Shamar ruled out of ILT20 with injuries</title>
+        <description>While Naseem Shah suffered a knee injury, Shamar Joseph has picked up a groin injury</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425500/425595.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425500/425595.jpg" width="1400" height="934" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564558.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564558.html</guid>
+        <url>https://www.cricinfo.com/story/desert-vipers-naseem-shah-ruled-out-of-ilt20-2026-with-knee-injury-1564558</url>
+        
+        
+            <pubDate>Sun, 29 Nov 2026 14:31:00 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Sydney Sixers to host WBBL final after thrilling derby victory</title>
+        <description>Sydney Thunder fell narrowly short in the chase despite fine hitting from Laura Harris and Tahlia Wilson</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425800/425874.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425800/425874.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564577.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564577.html</guid>
+        <url>https://www.cricinfo.com/story/sydney-sixers-to-host-wbbl-final-after-thrilling-derby-victory-1564577</url>
+        
+        
+            <pubDate>Sat, 28 Nov 2026 23:33:58 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Mushfiqur Rahim to retire from Test cricket in February 2027</title>
+        <description>The first Test against England in Dhaka will be his last international game</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/417100/417173.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/417100/417173.jpg" width="1400" height="1389" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564554.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564554.html</guid>
+        <url>https://www.cricinfo.com/story/bangladesh-news-mushfiqur-rahim-to-retire-from-tests-in-february-2027-1564554</url>
+        
+        
+            <pubDate>Sat, 28 Nov 2026 13:55:38 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>'Hope it's not the end' - Lyon given path to India, if he wants it</title>
+        <description>Australia's chair of selectors George Bailey all but guaranteed Lyon would tour India but the offspinner is considering his future after being dropped from the series against New Zealand</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/421300/421375.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/421300/421375.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564497.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564497.html</guid>
+        <url>https://www.cricinfo.com/story/australia-test-selection-nathan-lyon-dropped-for-nz-series-but-could-return-for-india-tour-1564497</url>
+        
+        
+            <pubDate>Sat, 28 Nov 2026 13:42:53 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Bailey: Bancroft's 2021 ball-tampering comments 'never' part of selection</title>
+        <description>In his 4000-word statement earlier this month, Bancroft questioned why he had never had another Test call-up</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425400/425443.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425400/425443.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564537.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564537.html</guid>
+        <url>https://www.cricinfo.com/story/cameorn-bancrofts-2021-ball-tampering-comments-never-part-of-selection-george-bailey-1564537</url>
+        
+        
+            <pubDate>Sat, 28 Nov 2026 11:35:17 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Tryon's stunning onslaught takes Melbourne Renegades into WBBL finals</title>
+        <description>The South Africa allrounder plundered 56 off 17 balls in the thrilling rain-affected contest</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425800/425862.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425800/425862.jpg" width="1400" height="953" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564528.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564528.html</guid>
+        <url>https://www.cricinfo.com/story/wbbl-2026-27-chloe-tryons-stunning-onslaught-takes-melbourne-renegades-into-finals-1564528</url>
+        
+        
+            <pubDate>Sat, 28 Nov 2026 11:15:00 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Rohit Sharma: Mumbai Indians 'needs a direction' right now </title>
+        <description>The new Mumbai Indians captain says he hesitated when he was first offered the job, but is now determined to make the team what it used to be</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/417300/417359.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/417300/417359.jpg" width="1400" height="2072" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564519.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564519.html</guid>
+        <url>https://www.cricinfo.com/story/rohit-sharma-says-mumbai-indians-needs-direction-after-taking-over-captaincy-once-again-1564519</url>
+        
+        
+            <pubDate>Sat, 28 Nov 2026 10:28:31 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Duffy bounces back from one of his 'worst weeks' with New Zealand</title>
+        <description>After conceding 201 in 33 overs in Wellington, the New Zealand quick took two wickets on the second day in Christchurch</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425800/425858.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425800/425858.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564527.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564527.html</guid>
+        <url>https://www.cricinfo.com/story/jacob-duffy-bounces-back-from-a-difficult-wellington-test-with-two-wickets-in-christchurch-1564527</url>
+        
+        
+            <pubDate>Sat, 28 Nov 2026 08:30:01 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>New Zealand pacers run riot as India stumble on second day</title>
+        <description>Akash Deep took five wickets to bowl New Zealand out for 356 but India are still 240 runs adrift </description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425800/425853.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425800/425853.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564515.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564515.html</guid>
+        <url>https://www.cricinfo.com/story/nz-vs-ind-new-zealand-pacers-run-riot-as-india-stumble-on-second-day-1564515</url>
+        
+        
+            <pubDate>Sat, 28 Nov 2026 07:47:23 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Kemp helps Perth Scorchers lock in top two finish</title>
+        <description>Scorchers still have a chance of finishing top, and hosting the grand final, if Sydney Sixers lose their final game</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425400/425471.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425400/425471.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564502.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564502.html</guid>
+        <url>https://www.cricinfo.com/story/wbbl-2026-27-freya-kemp-helps-perth-scorchers-lock-in-top-two-finish-1564502</url>
+        
+        
+            <pubDate>Sat, 28 Nov 2026 06:27:49 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Outclassed Australia search for answers to keep series alive</title>
+        <description>England have shown why they are the No.1-ranked team over the last two matches and could secure the series in Sydney</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425800/425824.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425800/425824.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564467.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564467.html</guid>
+        <url>https://www.cricinfo.com/story/aus-vs-eng-4th-t20i-2026-27-outclassed-australia-search-for-answers-to-keep-series-alive-1564467</url>
+        
+        
+            <pubDate>Sat, 28 Nov 2026 05:59:56 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Clayton reveals Labuschagne backing amid Test switch</title>
+        <description>The left hander is set to bat at either No. 3 or No. 4 in the first Test in Perth after being rewarded for consistent Sheffield Shield returns</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425100/425108.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425100/425108.jpg" width="1400" height="962" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564510.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564510.html</guid>
+        <url>https://www.cricinfo.com/story/australia-news-jack-clayton-reveals-marnus-labuschagne-backing-amid-test-switch-1564510</url>
+        
+        
+            <pubDate>Sat, 28 Nov 2026 03:58:57 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>O'Rourke returns to New Zealand Test squad for Australia tour</title>
+        <description>Tom Latham, the New Zealand captain, is set to play his 100th Test at the MCG</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/417800/417893.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/417800/417893.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564489.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564489.html</guid>
+        <url>https://www.cricinfo.com/story/will-orourke-returns-to-new-zealand-test-squad-for-australia-tour-1564489</url>
+        
+        
+            <pubDate>Sat, 28 Nov 2026 01:32:25 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Clayton and Rocchiccioli named in Australia Test squad for New Zealand series</title>
+        <description>The selectors have left one spot open to be filled after the next round of Sheffield Shield matches</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/391100/391177.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/391100/391177.jpg" width="1400" height="1006" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564482.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564482.html</guid>
+        <url>https://www.cricinfo.com/story/jack-clayton-and-corey-rocchiccioli-named-in-australia-test-squad-for-new-zealand-series-1564482</url>
+        
+        
+            <pubDate>Sat, 28 Nov 2026 13:43:51 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>CSA 4-day match in Newlands abandoned due to dangerous pitch</title>
+        <description>The game between Western Province and Titans was abandoned on the second morning after 14 wickets fell on the opening day</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/324100/324124.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/324100/324124.jpg" width="1400" height="882" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564474.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564474.html</guid>
+        <url>https://www.cricinfo.com/story/csa-4-day-match-in-newlands-abandoned-due-to-dangerous-pitch-1564474</url>
+        
+        
+            <pubDate>Fri, 27 Nov 2026 18:19:50 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Nawaz's all-round show, Moqim's three-for lead Pakistan A to final</title>
+        <description>Shahadat's 103* pushed Bangladesh A to 232, before Pakistan A's middle order bailed them out from 21 for 2</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425800/425834.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425800/425834.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564479.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564479.html</guid>
+        <url>https://www.cricinfo.com/story/asia-cup-rising-stars-ban-a-vs-pak-a-hasan-nawaz-sufyan-moqim-lead-pakistan-a-to-final-1564479</url>
+        
+        
+            <pubDate>Fri, 27 Nov 2026 18:18:26 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Shreyas Iyer to join Mumbai's squad for Super League phase of Syed Mushtaq Ali Trophy</title>
+        <description>His inclusion further strengthens an already robust Mumbai batting line-up</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/424100/424128.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/424100/424128.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564465.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564465.html</guid>
+        <url>https://www.cricinfo.com/story/syed-mushtaq-ali-trophy-shreyas-iyer-to-join-mumbais-squad-for-super-league-phase-1564465</url>
+        
+        
+            <pubDate>Fri, 27 Nov 2026 15:33:01 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Rohit Sharma to lead Mumbai Indians again in IPL 2027</title>
+        <description>Rohit Sharma, who turns 40 next April, last led Mumbai Indians in IPL 2023, when the team lost in Qualifier 2 to Gujarat Titans</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/415000/415048.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/415000/415048.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1563366.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1563366.html</guid>
+        <url>https://www.cricinfo.com/story/ipl-2027-rohit-sharma-to-captain-mumbai-indians-after-hardik-pandya-is-traded-to-pbks-1563366</url>
+        
+        
+            <pubDate>Fri, 27 Nov 2026 13:16:53 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Jamie Overton skittles Australia with five as England surge to series lead</title>
+        <description>The home side were bundled out for just 108 at the Gabba in a miserable batting display</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425800/425820.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425800/425820.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564453.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564453.html</guid>
+        <url>https://www.cricinfo.com/story/jamie-overton-skittles-australia-with-five-as-england-surge-to-t20i-series-lead-1564453</url>
+        
+        
+            <pubDate>Fri, 27 Nov 2026 11:46:13 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Victoria cling on after Weatherald's back-to-back hundreds</title>
+        <description>South Australia pushed harder for a shock victory late on the final but couldn't quite close it out</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425700/425798.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425700/425798.jpg" width="1400" height="935" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564381.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564381.html</guid>
+        <url>https://www.cricinfo.com/story/sa-v-vic-sheffield-shield-2026-27-victoria-cling-on-after-jake-weatheralds-back-to-back-hundreds-1564381</url>
+        
+        
+            <pubDate>Fri, 27 Nov 2026 11:13:08 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Lyon set to be dropped for first New Zealand Test in Perth</title>
+        <description>The offspinner is not expected to be part of the group for the opening Test after a lean run with the ball</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425700/425799.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425700/425799.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564361.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564361.html</guid>
+        <url>https://www.cricinfo.com/story/nathan-lyon-set-to-be-dropped-for-first-new-zealand-test-in-perth-1564361</url>
+        
+        
+            <pubDate>Fri, 27 Nov 2026 10:35:49 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>PCB slashes women's central contracts from 20 to eight</title>
+        <description>The PCB has scrapped Categories D and E altogether for the contracts that will run until the end of June 2027</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/407200/407294.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/407200/407294.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564421.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564421.html</guid>
+        <url>https://www.cricinfo.com/story/pcb-slashes-womens-central-contracts-from-20-to-eight-1564421</url>
+        
+        
+            <pubDate>Fri, 27 Nov 2026 08:55:37 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Latham, Blundell fifties give NZ advantage after hard-fought opening day</title>
+        <description>Bumrah went wicketless after India won the toss and inserted the hosts in Christchurch</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425700/425796.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425700/425796.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564389.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564389.html</guid>
+        <url>https://www.cricinfo.com/story/christchurch-latham-blundell-fifties-give-nz-advantage-after-hard-fought-opening-day-1564389</url>
+        
+        
+            <pubDate>Fri, 27 Nov 2026 08:35:14 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>England bowl, Owen and Stanlake come in for Australia</title>
+        <description>Billy Stanlake plays first T20I in seven years as hosts look to bounce back from Carrara mauling</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425800/425817.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425800/425817.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564420.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564420.html</guid>
+        <url>https://www.cricinfo.com/story/aus-vs-eng-3rd-t20i-2026-27-england-bowl-owen-and-stanlake-come-in-for-australia-1564420</url>
+        
+        
+            <pubDate>Fri, 27 Nov 2026 08:20:58 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>CA announces sandpaper forum will be 'confidential', includes 2017-18 Ashes</title>
+        <description>The independent forum will be open for six weeks, led by Independent Senior Counsel Fiona McLeod AO SC, with a report of 'themes' to be published but individual accounts to be kept private</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425300/425392.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425300/425392.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564356.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564356.html</guid>
+        <url>https://www.cricinfo.com/story/cricket-australia-announces-sandpaper-forum-will-be-confidential-includes-2017-18-ashes-1564356</url>
+        
+        
+            <pubDate>Fri, 27 Nov 2026 05:42:34 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Latham: 'No magic answer' to returning to form</title>
+        <description>&quot;He's been clear with us in terms of how he's tracking and what's important for him,&quot; Tom Latham says about Kyle Jamieson's workload</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425400/425448.6.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425400/425448.jpg" width="1400" height="1979" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564226.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564226.html</guid>
+        <url>https://www.cricinfo.com/story/nz-vs-ind-2nd-test-tom-latham-on-his-form-the-utility-of-glenn-phillips-and-kyle-jamiesons-workload-1564226</url>
+        
+        
+            <pubDate>Mon, 30 Nov 2026 05:25:34 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>India bowl in Christchurch; Brar debuts in place of Prasidh</title>
+        <description>Mohammed Siraj was left out as India made just the one change while New Zealand named the same XI as the Wellington Test</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425700/425790.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425700/425790.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564351.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564351.html</guid>
+        <url>https://www.cricinfo.com/story/nz-vs-ind-2nd-test-india-bowl-in-christchurch-gurnoor-brar-debuts-in-place-of-prasidh-krishna-1564351</url>
+        
+        
+            <pubDate>Thu, 26 Nov 2026 22:14:54 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>SL A storm into final after Croospulle, Jayawardena tons</title>
+        <description>Sri Lanka A posted a commanding win, chasing down India A's 317 with 51 balls to spare</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425700/425789.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425700/425789.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564343.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564343.html</guid>
+        <url>https://www.cricinfo.com/story/asia-cup-rising-stars-sri-lanka-a-storm-into-final-after-croospulle-jayawardena-tons-1564343</url>
+        
+        
+            <pubDate>Thu, 26 Nov 2026 18:15:43 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Afridi, Abrar shine amid concerns over tight Quaid-e-Azam Trophy schedule</title>
+        <description>The PCB's revised schedule has left teams with just one day between four-day matches, prompting concerns over fatigue, injuries and travel demands</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/417800/417825.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/417800/417825.jpg" width="1400" height="2104" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564346.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564346.html</guid>
+        <url>https://www.cricinfo.com/story/afridi-abrar-shine-amid-concerns-over-tight-quaid-e-azam-trophy-schedule-1564346</url>
+        
+        
+            <pubDate>Thu, 26 Nov 2026 18:08:48 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>2027 World Cup venue at Victoria Falls stages first official match</title>
+        <description>The Mosi-oa-Tunya Cricket Stadium in Zimbabwe will be hosting four games during next year's World Cup</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425700/425785.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425700/425785.jpg" width="1400" height="787" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564330.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564330.html</guid>
+        <url>https://www.cricinfo.com/story/2027-world-cup-mosi-oa-tunya-international-stadium-at-victoria-falls-stages-first-official-match-1564330</url>
+        
+        
+            <pubDate>Thu, 26 Nov 2026 15:48:18 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Daniel Sams back at Somerset for 2027 Blast</title>
+        <description>Australia allrounder returning after successful first spell at Taunton; Hilton Cartwright re-signs for Hampshire</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425700/425779.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425700/425779.jpg" width="1400" height="910" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564308.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564308.html</guid>
+        <url>https://www.cricinfo.com/story/daniel-sams-back-somerset-2027-blast-1564308</url>
+        
+        
+            <pubDate>Thu, 26 Nov 2026 14:26:17 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>'Carefree' Shami content to focus on white-ball cricket after Test retirement</title>
+        <description>Looking ahead to the Vijay Hazare Trophy, the Bengal quick said he can &quot;pick and choose&quot; games now</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/408900/408944.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/408900/408944.jpg" width="1400" height="934" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564312.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564312.html</guid>
+        <url>https://www.cricinfo.com/story/mohammed-shami-playing-white-ball-cricket-since-people-dont-like-my-skills-in-red-ball-cricket-1564312</url>
+        
+        
+            <pubDate>Thu, 26 Nov 2026 14:18:45 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Shaun Tait appointed Lahore Qalandars head coach ahead of PSL 2027</title>
+        <description>Currently Pakistan's fast-bowling coach, he had worked with Qalandars at the Global Super League earlier this year</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/424900/424982.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/424900/424982.jpg" width="1400" height="1120" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564304.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564304.html</guid>
+        <url>https://www.cricinfo.com/story/psl-2027-shaun-tait-appointed-lahore-qalandars-head-coach-1564304</url>
+        
+        
+            <pubDate>Thu, 26 Nov 2026 13:00:47 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Bancroft leads WA's late charge in thrilling Tasmania draw</title>
+        <description>Chasing a fourth innings target of 142 runs off 13 overs, WA fell agonisingly short at 137 for 6 with Bancroft finishing 57 not out from 36 balls</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/425700/425781.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/425700/425781.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564286.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564286.html</guid>
+        <url>https://www.cricinfo.com/story/wa-v-tas-sheffield-shield-2026-27-bancroft-leads-was-late-charge-in-thrilling-tasmania-draw-1564286</url>
+        
+        
+            <pubDate>Thu, 26 Nov 2026 12:32:26 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Women's county ins and outs 2026-27</title>
+        <description>Keep up to date with all the player movements ahead of the 2027 women's Tier 1 county season</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/386600/386659.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/386600/386659.jpg" width="1400" height="1819" />
+        
+        <link>https://www.cricinfo.com/county-cricket-2017/content/story/1562889.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/county-cricket-2017/content/story/1562889.html</guid>
+        <url>https://www.cricinfo.com/story/womens-county-ins-and-outs-2026-27-1562889</url>
+        
+        
+            <pubDate>Thu, 26 Nov 2026 11:16:56 GMT</pubDate>
+        
+
+
+</item>
+<item>
+    
+        <title>Hampshire re-sign Amanda-Jade Wellington for 2027 season</title>
+        <description>Australia legspinner took 58 wickets across formats for south-coast club last summer</description>
+        
+        <coverImages>https://p.imgci.com/db/PICTURES/CMS/421400/421402.5.jpg</coverImages>
+        <media:content medium="image" url="http://p.imgci.com/db/PICTURES/CMS/421400/421402.jpg" width="1400" height="933" />
+        
+        <link>https://www.cricinfo.com/ci/content/story/1564307.html?ex_cid=OTC-RSS</link>
+        
+        <guid>https://www.cricinfo.com/ci/content/story/1564307.html</guid>
+        <url>https://www.cricinfo.com/story/hampshire-re-sign-amanda-jade-wellington-2027-season-1564307</url>
+        
+        
+            <pubDate>Thu, 26 Nov 2026 11:06:38 GMT</pubDate>
+        
+
+
+</item>
+
+</channel>
+</rss>

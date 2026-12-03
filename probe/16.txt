@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title><![CDATA[BBC Sport]]></title>
+        <description><![CDATA[BBC Sport - Cricket]]></description>
+        <link>https://www.bbc.co.uk/sport/cricket</link>
+        <image>
+            <url>http://news.bbc.co.uk/sol/shared/img/sport_120x60.gif</url>
+            <title>BBC Sport</title>
+            <link>https://www.bbc.co.uk/sport/cricket</link>
+        </image>
+        <generator>RSS for Node</generator>
+        <lastBuildDate>Thu, 03 Dec 2026 10:08:22 GMT</lastBuildDate>
+        <atom:link href="https://feeds.bbci.co.uk/sport/cricket/rss.xml" rel="self" type="application/rss+xml"/>
+        <copyright><![CDATA[Copyright: (C) British Broadcasting Corporation, see https://www.bbc.co.uk/usingthebbc/terms-of-use/#15metadataandrssfeeds for terms and conditions of reuse.]]></copyright>
+        <language><![CDATA[en-gb]]></language>
+        <ttl>15</ttl>
+        <item>
+            <title><![CDATA[England 'asked cameras to look for 2017-18 Ashes ball-tampering']]></title>
+            <description><![CDATA[England were "absolutely convinced" that Australia were ball-tampering during 2017-18 Ashes and asked camera crews to look for proof, says Paul Farbrace.]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/ckq6ev4nzgqqo?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/ckq6ev4nzgqqo#0</guid>
+            <pubDate>Thu, 03 Dec 2026 09:16:36 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ba0c/live/aff18cf0-eef4-11f1-bfc2-e5f6281f8821.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Jersey closer than ever to ODI status - but can they take 'huge opportunity'?]]></title>
+            <description><![CDATA[Jersey prepare for the penultimate round of Cricket World Cup qualifying aiming to secure One Day International status]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/c6n831e42z04o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/c6n831e42z04o#0</guid>
+            <pubDate>Thu, 03 Dec 2026 06:50:51 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ff89/live/44aa0850-e977-11f1-acd8-af22a7ebb474.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Rew & Tribe 'will be better' for difficult debuts - McCullum]]></title>
+            <description><![CDATA[Coach Brendon McCullum insists Thomas Rew and Asa Tribe will be "better for the experience" after their difficult debuts against Australia.]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/c6n908qy88v2o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/c6n908qy88v2o#0</guid>
+            <pubDate>Wed, 02 Dec 2026 14:06:10 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b3e2/live/adfad0d0-ee56-11f1-b874-cd6f22e3a956.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Australia win T20 marked by two spectacular collapses]]></title>
+            <description><![CDATA[Australia seal a consolation victory in the fifth T20 against England in a match dominated by two spectacular batting collapses.]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/cm89488gk7z3o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/cm89488gk7z3o#0</guid>
+            <pubDate>Wed, 02 Dec 2026 12:48:43 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/97bb/live/dd78b050-ee4e-11f1-99a1-253766e7ad8b.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Lancashire appoint Hogg and Law to coaching staff]]></title>
+            <description><![CDATA[Lancashire appoint Stuart Law as batting coach and Kyle Hogg as bowling coach.]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/ckvg2j157nxxo?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/ckvg2j157nxxo#0</guid>
+            <pubDate>Wed, 02 Dec 2026 12:26:24 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ec2b/live/f16569c0-ee47-11f1-95b3-bff07e36c896.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[India's Gambhir hits back at critics after NZ draw]]></title>
+            <description><![CDATA[India coach Gautam Gambhir hits back at critics after his team selection for the drawn Test series against New Zealand is questioned.]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/cw4gnkx9ynv9o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/cw4gnkx9ynv9o#0</guid>
+            <pubDate>Tue, 01 Dec 2026 11:46:48 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/05ab/live/bb0da200-ed77-11f1-85fa-2f5ea19ff05f.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Australia players are one room together - Head]]></title>
+            <description><![CDATA[Australia batter Travis Head hopes "the cricket can do the talking" when the Test series against New Zealand starts next week amid the sandpaper fallout.]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/ck9q818d85n5o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/ck9q818d85n5o#1</guid>
+            <pubDate>Tue, 01 Dec 2026 08:42:09 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d679/live/878738c0-ed62-11f1-99b6-a35a62fa4264.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Test Match Special Podcast]]></title>
+            <description><![CDATA[Reaction from Tom Banton & Brendon McCullum as England lose final T20 in Canberra.]]></description>
+            <link>https://www.bbc.co.uk/sounds/play/p0pr1bwj?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sounds/play/p0pr1bwj#1</guid>
+            <pubDate>Wed, 02 Dec 2026 13:08:00 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/images/ic/240x135/p0pr1bxp.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Champions Warwickshire begin defence away to Somerset]]></title>
+            <description><![CDATA[County Champions Warwickshire launch their title defence with a trip to Somerset on 2 April - the earliest-ever start to a season.]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/cvglrg661jp2o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/cvglrg661jp2o#1</guid>
+            <pubDate>Tue, 01 Dec 2026 10:29:21 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/975a/live/8b11c180-ecd2-11f1-9bde-a990e3a760d4.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Injury replacements to remain in County Championship]]></title>
+            <description><![CDATA[Injury replacements will remain a fixture in the County Championship following a trial during the 2026 season.]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/c893rny7pxr9o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/c893rny7pxr9o#1</guid>
+            <pubDate>Tue, 01 Dec 2026 12:07:34 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/74b6/live/017b8350-ed7e-11f1-b51d-fbf7c298adc7.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Kent reopen social media comments after 'shielding players']]></title>
+            <description><![CDATA[Kent reopen comments on their social media accounts, after suspending them last season as a "duty of care" to players.]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/cwp9dk5ege3zo?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/cwp9dk5ege3zo#1</guid>
+            <pubDate>Tue, 01 Dec 2026 13:49:35 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b27e/live/0ddca5f0-ed8a-11f1-97fd-45a1fb62e199.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Chelmsford to host Test match cricket for first time]]></title>
+            <description><![CDATA[Essex's Ambassador Cruise Line Ground will host a one-off Test match between Ireland and Bangladesh next year.]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/cm0evxdrvvqqo?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/cm0evxdrvvqqo#2</guid>
+            <pubDate>Tue, 01 Dec 2026 09:05:59 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3d6b/live/0bb5e280-ecd3-11f1-9bde-a990e3a760d4.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Rew debut start of something special - Banton]]></title>
+            <description><![CDATA[Stand-in England captain Tom Banton predicts "the start of something special" when Thomas Rew makes his international debut against Australia on Wednesday.]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/c98r70zr38xno?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/c98r70zr38xno#2</guid>
+            <pubDate>Tue, 01 Dec 2026 07:54:29 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cea1/live/d945c8d0-ed4d-11f1-a6a2-d3c601b5b4c2.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sandpapergate: Can ball-tracking stats tell us what happened and when?]]></title>
+            <description><![CDATA[As accusations and denials swirl, BBC Sport looks at ball-tracking data in the search for clues over what went on during Australia's ball-tampering scandal.]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/cx5y1e4v68l5o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/cx5y1e4v68l5o#2</guid>
+            <pubDate>Mon, 30 Nov 2026 06:28:29 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9b03/live/3f79f630-ea65-11f1-ad88-915444d789fa.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[England hold nerve to seal T20 series victory]]></title>
+            <description><![CDATA[Henry Crocombe holds his nerve at the death as England beat Australia by seven runs in a thrilling fourth T20 international to clinch the series 3-1 with one match to play.]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/c8752qglyp5xo?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/c8752qglyp5xo#2</guid>
+            <pubDate>Sun, 29 Nov 2026 12:48:26 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7c60/live/94a2d840-ebee-11f1-a094-5fdc692f3e33.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Veteran Vince signs new Hampshire T20 deal]]></title>
+            <description><![CDATA[The T20 Blast's all-time leading run-scorer James Vince outlines a "determination" to win the competition again after signing a new Hampshire deal.]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/ckr5geej1m59o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/ckr5geej1m59o#2</guid>
+            <pubDate>Mon, 30 Nov 2026 14:58:30 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ee54/live/514f7720-ecc9-11f1-9bde-a990e3a760d4.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Cricket Australia may not like sandpaper forum findings - Vaughan]]></title>
+            <description><![CDATA[Cricket Australia will not like what it finds from a forum into the sandpaper scandal, according to former England captain Michael Vaughan.]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/c5pv903jvy2po?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/c5pv903jvy2po#2</guid>
+            <pubDate>Fri, 27 Nov 2026 14:05:57 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/abf3/live/e7861ae0-ea68-11f1-a828-d384c0290f6b.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Australia's sandpapergate probe to also include 2017-18 Ashes]]></title>
+            <description><![CDATA[Cricket Australia's fresh independent probe into the sandpapergate scandal has been widened to include the 2017-18 Ashes series against England.]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/cxdd1335nyj0o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/cxdd1335nyj0o#2</guid>
+            <pubDate>Fri, 27 Nov 2026 07:47:00 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7a6d/live/390ab730-e9fc-11f1-a094-5fdc692f3e33.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Test Match Special Podcast]]></title>
+            <description><![CDATA[Reaction from Harry Brook at the SCG where England win the T20 series down under.]]></description>
+            <link>https://www.bbc.co.uk/sounds/play/p0pqj4jt?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sounds/play/p0pqj4jt#4</guid>
+            <pubDate>Sun, 29 Nov 2026 14:45:00 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/images/ic/240x135/p0pqj4k8.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Test Match Special Podcast]]></title>
+            <description><![CDATA[Michael Vaughan reacts after England win and Cameron Bancroft breaks his silence.]]></description>
+            <link>https://www.bbc.co.uk/sounds/play/p0pnlrq2?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sounds/play/p0pnlrq2#4</guid>
+            <pubDate>Wed, 18 Nov 2026 12:24:00 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/images/ic/240x135/p0pnlrss.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Test Match Special Podcast]]></title>
+            <description><![CDATA[Reaction from Michael Vaughan and Tom Banton as England draw level in the ODI series.]]></description>
+            <link>https://www.bbc.co.uk/sounds/play/p0pn4jxf?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sounds/play/p0pn4jxf#4</guid>
+            <pubDate>Sun, 15 Nov 2026 12:33:00 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/images/ic/240x135/p0pn4jy8.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Stumped]]></title>
+            <description><![CDATA[Afghanistan leg-spinner Rashid Khan is first to 200 T20I wickets]]></description>
+            <link>https://www.bbc.co.uk/sounds/play/w3ct99g5?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sounds/play/w3ct99g5#4</guid>
+            <pubDate>Thu, 05 Nov 2026 15:40:00 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/images/ic/240x135/p0plgnsk.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[When is England's tour of Bangladesh this winter?]]></title>
+            <description><![CDATA[BBC Sport's Ask Me Anything team looks into England's upcoming two-Test series in Bangladesh]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/cq0k03edrmm6o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/cq0k03edrmm6o#6</guid>
+            <pubDate>Thu, 15 Oct 2026 11:57:45 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a232/live/cc524580-c887-11f1-a2e8-f71844f8002e.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[When is the next Ashes series?]]></title>
+            <description><![CDATA[Our Ask Me Anything team explore when the next Ashes series will be and what venues have been selected.]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/cql4dv4yxg9o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/cql4dv4yxg9o#6</guid>
+            <pubDate>Tue, 06 Jan 2026 15:44:21 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3893/live/344a1930-eb14-11f0-a422-4ba8a094a8fa.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[What are ECB central contracts and how do they work?]]></title>
+            <description><![CDATA[BBC Sport explains how ECB central contracts work and what it means for a player's salary]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/cmvg9e5p3j7lo?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/cmvg9e5p3j7lo#6</guid>
+            <pubDate>Mon, 19 Oct 2026 10:01:26 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7171/live/c8226450-c980-11f1-80fc-ab418b149008.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Which England player has had the most Test team-mates?]]></title>
+            <description><![CDATA[BBC Sport looks at which England cricketers have played with the highest number of different team-mates in their Test careers]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/c980y7n38qro?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/c980y7n38qro#6</guid>
+            <pubDate>Wed, 09 Sep 2026 11:27:50 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e150/live/2cdd44c0-a602-11f1-83fc-0df57e6b3866.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Who has played the most career Test matches?]]></title>
+            <description><![CDATA[Joe Root will move up the list of all-time Test appearances when England face Pakistan at Edgbaston]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/cy5zk6r5p6po?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/cy5zk6r5p6po#6</guid>
+            <pubDate>Tue, 08 Sep 2026 10:30:07 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d37b/live/cda85050-a5f0-11f1-8348-fb0cb1cd9761.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[How often does a team forfeit an innings?]]></title>
+            <description><![CDATA[BBC Sport's Ask Me Anything team looks into how often teams have forfeited an innings in the history of the County Championship ]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/c5ye2jzyqw9o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/c5ye2jzyqw9o#6</guid>
+            <pubDate>Wed, 02 Sep 2026 13:16:46 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1315/live/4bd6d2d0-a6b4-11f1-bf9b-4185c128a665.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[What are the ICC pitch ratings and how does the system work?]]></title>
+            <description><![CDATA[BBC Sport's Ask Me Anything team explains pitch ratings after the Lord's pitch was rated 'unsatisfactory' by ICC.]]></description>
+            <link>https://www.bbc.co.uk/sport/cricket/articles/cvg1gnd9zmyo?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/sport/cricket/articles/cvg1gnd9zmyo#6</guid>
+            <pubDate>Tue, 09 Jun 2026 12:57:25 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4908/live/fdb4f7c0-63fc-11f1-b1db-af71d47507d6.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sir Michael Caine stars in a 1965 classic spy thriller]]></title>
+            <description><![CDATA[Nobody can be trusted in this tense film based on Len Deighton's novel]]></description>
+            <link>https://www.bbc.co.uk/iplayer/episode/b0074sv0?at_mid=qCzVmVrJU7&amp;at_campaign=The_Ipcress_File&amp;at_medium=display_ad&amp;at_campaign_type=owned&amp;at_nation=NET&amp;at_audience_id=SS&amp;at_product=iplayer&amp;at_brand=b0074sv0&amp;at_ptr_name=bbc&amp;at_ptr_type=media&amp;at_format=image&amp;at_objective=consumption&amp;at_link_title=The_Ipcress_File&amp;at_bbc_team=BBC</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/iplayer/episode/b0074sv0?at_mid=qCzVmVrJU7&amp;at_campaign=The_Ipcress_File&amp;at_medium=display_ad&amp;at_campaign_type=owned&amp;at_nation=NET&amp;at_audience_id=SS&amp;at_product=iplayer&amp;at_brand=b0074sv0&amp;at_ptr_name=bbc&amp;at_ptr_type=media&amp;at_format=image&amp;at_objective=consumption&amp;at_link_title=The_Ipcress_File&amp;at_bbc_team=BBC#7</guid>
+            <pubDate>Sun, 11 Oct 2026 13:55:39 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a704/live/56932430-ee3f-11f1-99b6-a35a62fa4264.jpg"/>
+        </item>
+    </channel>
+</rss>
