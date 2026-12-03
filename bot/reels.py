@@ -30,14 +30,43 @@ def audio_duration(path):
     return int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]) if m else 0.0
 
 
-def make_voice(text, voice, path):
-    """Free AI voice. Tries Microsoft neural voices (edge-tts) first, then Google's voice (gTTS)."""
+async def _edge_tts(text, voice, path):
+    """Microsoft neural voice + the exact time of every spoken word (for word-by-word captions)."""
     import edge_tts
+    try:
+        comm = edge_tts.Communicate(text, voice, rate="+8%", boundary="WordBoundary")
+    except TypeError:  # older edge-tts: word boundaries are the default
+        comm = edge_tts.Communicate(text, voice, rate="+8%")
+    words = []
+    with open(path, "wb") as f:
+        async for ch in comm.stream():
+            if ch["type"] == "audio":
+                f.write(ch["data"])
+            elif ch["type"] == "WordBoundary":
+                words.append((ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7, ch["text"]))
+    return words
+
+
+def _even_words(text, dur):
+    """No timings from the voice: spread the words evenly (by length) over the audio."""
+    ws = text.split()
+    total = sum(len(w) + 2 for w in ws) or 1
+    out, t = [], 0.0
+    for w in ws:
+        d = dur * (len(w) + 2) / total
+        out.append((t, t + d, w))
+        t += d
+    return out
+
+
+def make_voice(text, voice, path):
+    """Free AI voice. Tries Microsoft neural voices (edge-tts) first, then Google's voice (gTTS).
+    Returns (path, words) where words = [(start_s, end_s, word), ...] for the captions."""
     for v in dict.fromkeys([voice, "en-GB-RyanNeural", "en-US-GuyNeural"]):
         try:
-            asyncio.run(edge_tts.Communicate(text, v, rate="+8%").save(path))
+            words = asyncio.run(_edge_tts(text, v, path))
             if os.path.getsize(path) > 1000:
-                return path
+                return path, words or _even_words(text, audio_duration(path))
         except Exception as e:
             log(f"Voice {v} failed: {str(e)[:120]}")
     try:
@@ -48,10 +77,55 @@ def make_voice(text, voice, path):
         subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", raw, "-filter:a", "atempo=1.15,volume=1.4", path],
                        check=True)
         log("Using Google voice (backup)")
-        return path
+        return path, _even_words(text, audio_duration(path))
     except Exception as e:
         log(f"Voiceover failed (reel will have music only): {e}")
-        return None
+        return None, []
+
+
+def _caption_chunks(words, delay):
+    """Group spoken words into short on-screen chunks (max 3 words / 18 letters), like TikTok captions."""
+    chunks, cur = [], []
+    for st, en, w in words:
+        w = strip_emoji(w).strip()
+        if not w:
+            continue
+        if cur and (len(cur) >= 3 or sum(len(x[2]) + 1 for x in cur) + len(w) > 18 or cur[-1][2][-1:] in ".!?,"):
+            chunks.append(cur)
+            cur = []
+        cur.append((st + delay, en + delay, w))
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
+def _draw_caption(frame, chunks, t, accent):
+    """Big centred caption; the word being spoken right now is yellow and a bit bigger."""
+    cur = None
+    for i, c in enumerate(chunks):
+        nxt = chunks[i + 1][0][0] if i + 1 < len(chunks) else c[-1][1] + 0.6
+        if c[0][0] <= t < nxt:
+            cur = c
+            break
+    if not cur:
+        return
+    d = ImageDraw.Draw(frame)
+    f = font("anton", 104)
+    words = [w.upper() for _, _, w in cur]
+    space = d.textlength(" ", font=f)
+    total = sum(d.textlength(w, font=f) for w in words) + space * (len(words) - 1)
+    while total > W - 120 and f.size > 60:
+        f = font("anton", f.size - 6)
+        space = d.textlength(" ", font=f)
+        total = sum(d.textlength(w, font=f) for w in words) + space * (len(words) - 1)
+    x, y = (W - total) / 2, int(H * 0.80)
+    for (st, en, _), w in zip(cur, words):
+        on = st <= t < max(en, st + 0.12)
+        col = (255, 210, 0) if on else (255, 255, 255)
+        for dx, dy in ((-5, 0), (5, 0), (0, -5), (0, 5), (-4, -4), (4, 4), (-4, 4), (4, -4), (0, 8)):
+            d.text((x + dx, y + dy), w, font=f, fill=(0, 0, 0), anchor="lm")  # thick black outline
+        d.text((x, y), w, font=f, fill=col, anchor="lm")
+        x += d.textlength(w, font=f) + space
 
 
 def pick_music(dur, path):
@@ -105,16 +179,16 @@ def _layer():
     return Image.new("RGBA", (W, H), (0, 0, 0, 0))
 
 
-def _hook_layer(cfg, data, story):
+def _hook_layer(cfg, data, story, captions=False):
     """Scene 1: big headline, like a magazine cover."""
     layer, accent = _layer(), hex_rgb(cfg["n"]["colors"][1])
     d = ImageDraw.Draw(layer)
     text = strip_emoji(data["image_headline"]).upper()
     f, lines, size = fit_text(d, text, "black", W - 140, 560, 150, 70, 1.0)
-    y = int(H * 0.70) - int(len(lines) * size * 1.0)
+    y = int(H * (0.66 if captions else 0.70)) - int(len(lines) * size * 1.0)
     d.rectangle((70, y - 44, 230, y - 30), fill=accent)
     y = rich_lines(d, lines, f, 70, y, size, data.get("highlight"), accent, 1.0)
-    sub = strip_emoji(data.get("image_subline", ""))
+    sub = "" if captions else strip_emoji(data.get("image_subline", ""))
     if sub:
         sf, sl, ss = fit_text(d, sub, "medium", W - 140, 160, 46, 32, 1.25)
         y += 20
@@ -130,7 +204,7 @@ def _score_layer(cfg, data, story):
     layer, accent = _layer(), hex_rgb(cfg["n"]["colors"][1])
     d = ImageDraw.Draw(layer)
     r = story["result"]
-    y = int(H * 0.40)
+    y = int(H * 0.30)
     league_pill(d, 70, y, r["league_name"], accent, 34)
     y += 80
     f, lines, size = fit_text(d, strip_emoji(data["image_headline"]).upper(), "black", W - 140, 260, 110, 60, 1.0)
@@ -212,13 +286,14 @@ def make_reel(cfg, data, story, out_path, workdir, photos=()):
     if not is_own:
         scenes.append(("outro", None))
 
-    voice = None
+    voice, words = None, []
     if cfg.get("voiceover", True):
-        voice = make_voice(data["voiceover"], cfg.get("voice", "en-US-AndrewNeural"),
-                           os.path.join(workdir, "voice.mp3"))
+        voice, words = make_voice(data["voiceover"], cfg.get("voice", "en-US-AndrewNeural"),
+                                  os.path.join(workdir, "voice.mp3"))
     data["used_ai_voice"] = bool(voice)
+    chunks = _caption_chunks(words, 0.3) if voice and cfg.get("reel_captions", True) else []
     dur = (audio_duration(voice) + 1.5) if voice else 3.2 * len(scenes)
-    dur = max(10.0, min(dur, 59.0))
+    dur = max(10.0, min(dur, float(cfg.get("reel_max_seconds", 45))))
     music = pick_music(dur, os.path.join(workdir, "music.m4a"))
 
     bgs, credits, used_ai = _scene_backgrounds(cfg, data, list(photos), len(scenes))
@@ -232,11 +307,11 @@ def make_reel(cfg, data, story, out_path, workdir, photos=()):
     layers = []
     for kind, val in scenes:
         if kind == "hook":
-            layers.append(_hook_layer(cfg, data, story))
+            layers.append(_hook_layer(cfg, data, story, captions=bool(chunks)))
         elif kind == "score":
             layers.append(_score_layer(cfg, data, story))
-        elif kind == "line":
-            layers.append(_box_layer(cfg, val, data.get("highlight")))
+        elif kind == "line":  # with word captions the spoken words are on screen already
+            layers.append(_layer() if chunks else _box_layer(cfg, val, data.get("highlight")))
         elif kind == "outro":
             layers.append(_outro_layer(cfg))
         else:
@@ -294,7 +369,7 @@ def make_reel(cfg, data, story, out_path, workdir, photos=()):
             count_t = min(1.0, local / (0.9 * FPS))
             shown = f"{pre}{round(num * (1 - (1 - count_t) ** 3)):,}{post}" if num is not None else pre
             vf = font("black", 300 if len(shown) <= 4 else 210)
-            cy = H * 0.56
+            cy = H * (0.50 if chunks else 0.56)
             d.text((W / 2 + 6, cy + 8), shown, font=vf, fill=(0, 0, 0), anchor="ms")
             d.text((W / 2, cy), shown, font=vf, fill=accent, anchor="ms")
             lab = strip_emoji(val.get("label", "")).upper()
@@ -315,8 +390,8 @@ def make_reel(cfg, data, story, out_path, workdir, photos=()):
         if scenes[si][0] != "outro":
             frame.alpha_composite(static)
         text_frame(si, frame, f)
-        if scenes[si][0] != "outro":
-            _credit(frame, credits[si], story["source"] if story.get("url") else "")
+        if chunks and scenes[si][0] != "outro":
+            _draw_caption(frame, chunks, f / FPS, accent)
         return frame
 
     for f in range(total):

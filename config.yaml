@@ -86,6 +86,11 @@ post_size: [1080, 1350]   # 4:5 portrait fills the phone screen. [1080, 1080] = 
 use_real_photos: true
 
 # ---------------- Reel options ----------------
+reel_captions: true           # big word-by-word captions synced to the voice (most people watch muted)
+reel_max_seconds: 45          # reels are 20-45 seconds
+youtube:
+  enabled: true               # also post every reel to YouTube Shorts (needs the 3 YT_ secrets, guide 6)
+  privacy: public             # public / unlisted / private
 voiceover: true
 voice: en-US-AndrewNeural     # free Microsoft voice. Others: en-GB-RyanNeural, en-US-GuyNeural, en-IN-PrabhatNeural
 music_volume: 0.18            # 0 = silent, 1 = loud
