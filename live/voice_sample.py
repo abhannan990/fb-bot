@@ -101,6 +101,9 @@ def real_lines(n=7):
         except Exception:
             continue
         picked, plain = [], []
+        import json as _j
+        with open(f"{OUT}/espn-ball-example.json", "w") as f:
+            _j.dump(balls[-3:], f, indent=1)
         for it in balls:
             short, text = (it.get("shortText") or "").strip(), (it.get("text") or "").strip()
             if not short:
