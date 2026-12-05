@@ -295,10 +295,17 @@ OPEN_SITES = re.compile(r"wikipedia|wikimedia|flickr|staticflickr|pexels|unsplas
 
 def _ddg_free(name, limit=4):
     """DuckDuckGo Images (ddgs library) with the 'free to share and use commercially' licence filter."""
-    try:
-        from ddgs import DDGS
-        res = DDGS().images(f"{name} cricketer", max_results=50, safesearch="moderate",
-                            license_image="ShareCommercially", backend="duckduckgo")
+    q = f"{name} cricketer"
+    try:  # same requests the ddgs library makes, done directly (its client fails on some servers)
+        page_html = requests.get("https://duckduckgo.com/", params={"q": q, "iax": "images", "ia": "images"},
+                                 headers=GOOGLE_UA, timeout=20).text
+        m = re.search(r'vqd=["\']?([\d-]+)', page_html)
+        if not m:
+            raise ValueError("no search token")
+        j = requests.get("https://duckduckgo.com/i.js", headers={**GOOGLE_UA, "Referer": "https://duckduckgo.com/"},
+                         timeout=20, params={"l": "us-en", "o": "json", "q": q, "vqd": m.group(1), "p": "1",
+                                             "f": ",,,,,license:ShareCommercially"}).json()
+        res = j.get("results", [])
     except Exception as e:
         log(f"DuckDuckGo failed for {name}: {e}")
         return []
