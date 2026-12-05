@@ -1,50 +1,59 @@
 {
  "abrar-ahmed": {
-  "checked": 1796484366,
+  "checked": 1796484515,
   "file": null,
   "name": "Abrar Ahmed",
   "team": "Pakistan"
  },
  "andre-russell": {
-  "checked": 1796484407,
+  "checked": 1796484589,
   "file": null,
   "name": "Andre Russell",
   "team": "West Indies"
  },
  "babar-azam": {
-  "checked": 1796484348,
-  "file": null,
+  "checked": 1796484477,
+  "credit": "Free licence (Bing filter) / etsy.com",
+  "file": "babar-azam.jpg",
   "name": "Babar Azam",
+  "score": 20.49,
+  "source": "bing-free",
   "team": "Pakistan"
  },
  "charith-asalanka": {
-  "checked": 1796484377,
+  "checked": 1796484532,
   "file": null,
   "name": "Charith Asalanka",
   "team": "Sri Lanka"
  },
  "dasun-shanaka": {
-  "checked": 1796484379,
-  "file": null,
+  "checked": 1796484535,
+  "credit": "Free licence (Bing filter) / rebelcheeranddance.squarespace.com",
+  "file": "dasun-shanaka.jpg",
   "name": "Dasun Shanaka",
+  "score": 11.24,
+  "source": "bing-free",
   "team": "Sri Lanka"
  },
  "fakhar-zaman": {
-  "checked": 1796484354,
+  "checked": 1796484485,
   "file": null,
   "name": "Fakhar Zaman",
   "team": "Pakistan"
  },
  "finn-allen": {
-  "checked": 1796484404,
+  "checked": 1796484587,
   "file": null,
   "name": "Finn Allen",
   "team": "New Zealand"
  },
  "hardik-pandya": {
-  "checked": 1796484391,
-  "file": null,
+  "checked": 1796484565,
+  "credit": "Free licence (Bing filter) / etsy.com",
+  "file": "hardik-pandya.jpg",
   "name": "Hardik Pandya",
+  "score": 20.08,
+  "source": "bing-free",
   "team": "India"
  },
  "haris-rauf": {
@@ -66,7 +75,7 @@
   "team": "Pakistan"
  },
  "jasprit-bumrah": {
-  "checked": 1796484389,
+  "checked": 1796484562,
   "file": null,
   "name": "Jasprit Bumrah",
   "team": "India"
@@ -81,25 +90,28 @@
   "team": "England"
  },
  "kane-williamson": {
-  "checked": 1796484396,
+  "checked": 1796484573,
   "file": null,
   "name": "Kane Williamson",
   "team": "New Zealand"
  },
  "kusal-mendis": {
-  "checked": 1796484371,
+  "checked": 1796484523,
   "file": null,
   "name": "Kusal Mendis",
   "team": "Sri Lanka"
  },
  "maheesh-theekshana": {
-  "checked": 1796484373,
-  "file": null,
+  "checked": 1796484527,
+  "credit": "Free licence (Bing filter) / pod.wave.co",
+  "file": "maheesh-theekshana.jpg",
   "name": "Maheesh Theekshana",
+  "score": 11.57,
+  "source": "bing-free",
   "team": "Sri Lanka"
  },
  "mohammad-rizwan": {
-  "checked": 1796484351,
+  "checked": 1796484482,
   "file": null,
   "name": "Mohammad Rizwan",
   "team": "Pakistan"
@@ -123,7 +135,7 @@
   "team": "Australia"
  },
  "pathum-nissanka": {
-  "checked": 1796484375,
+  "checked": 1796484529,
   "file": null,
   "name": "Pathum Nissanka",
   "team": "Sri Lanka"
@@ -138,19 +150,19 @@
   "team": "Afghanistan"
  },
  "rohit-sharma": {
-  "checked": 1796484385,
+  "checked": 1796484552,
   "file": null,
   "name": "Rohit Sharma",
   "team": "India"
  },
  "saim-ayub": {
-  "checked": 1796484363,
+  "checked": 1796484512,
   "file": null,
   "name": "Saim Ayub",
   "team": "Pakistan"
  },
  "salman-ali-agha": {
-  "checked": 1796484356,
+  "checked": 1796484489,
   "file": null,
   "name": "Salman Ali Agha",
   "team": "Pakistan"
@@ -165,7 +177,7 @@
   "team": "Pakistan"
  },
  "shadab-khan": {
-  "checked": 1796484361,
+  "checked": 1796484510,
   "file": null,
   "name": "Shadab Khan",
   "team": "Pakistan"
@@ -180,13 +192,16 @@
   "team": "Pakistan"
  },
  "shakib-al-hasan": {
-  "checked": 1796484402,
-  "file": null,
+  "checked": 1796484582,
+  "credit": "Free licence (Bing filter) / mojitomag.com",
+  "file": "shakib-al-hasan.jpg",
   "name": "Shakib Al Hasan",
+  "score": 11.06,
+  "source": "bing-free",
   "team": "Bangladesh"
  },
  "shubman-gill": {
-  "checked": 1796484387,
+  "checked": 1796484554,
   "file": null,
   "name": "Shubman Gill",
   "team": "India"
@@ -201,13 +216,13 @@
   "team": "Australia"
  },
  "suryakumar-yadav": {
-  "checked": 1796484393,
+  "checked": 1796484569,
   "file": null,
   "name": "Suryakumar Yadav",
   "team": "India"
  },
  "virat-kohli": {
-  "checked": 1796484382,
+  "checked": 1796484537,
   "file": null,
   "name": "Virat Kohli",
   "team": "India"
