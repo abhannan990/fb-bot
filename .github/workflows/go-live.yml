@@ -1,8 +1,11 @@
-name: Go live (YouTube)
+name: Go live (YouTube / Facebook)
 
 # Press "Run workflow" when the match starts. It finds the live match, streams it to YouTube with
 # the Urdu commentary, and stops by itself when the match ends (GitHub allows up to about 6 hours per run).
 on:
+  push:                       # also starts when the file live/GO changes (lets us start it before the merge)
+    branches: ["claude/**"]
+    paths: ["live/GO"]
   workflow_dispatch:
     inputs:
       team:
@@ -33,9 +36,10 @@ jobs:
       - name: Check the stream key
         env:
           YOUTUBE_STREAM_KEY: ${{ secrets.YOUTUBE_STREAM_KEY }}
+          FACEBOOK_STREAM_KEY: ${{ secrets.FACEBOOK_STREAM_KEY }}
         run: |
-          if [ -z "$YOUTUBE_STREAM_KEY" ]; then
-            echo "::error::Add your YouTube stream key as the secret YOUTUBE_STREAM_KEY (Settings > Secrets and variables > Actions)"
+          if [ -z "$YOUTUBE_STREAM_KEY$FACEBOOK_STREAM_KEY" ]; then
+            echo "::error::Add a stream key as the secret YOUTUBE_STREAM_KEY or FACEBOOK_STREAM_KEY (Settings > Secrets and variables > Actions)"
             exit 1
           fi
       - name: Stream
