@@ -30,7 +30,7 @@ BIG = ("four", "six", "wicket", "fifty", "hundred", "innings_break")
 
 LANG_RULES = {
     "ur": ("Write in natural spoken Urdu, in Urdu script, the way Pakistani TV commentators talk on PTV Sports "
-           "and Geo Super: warm, lively, flowing, mixing in the common English cricket words people really use "
+           "and Geo Super at their most professional: calm, composed, clear and measured, mixing in the common English cricket words people really use "
            "(shot, boundary, over, wicket, run rate, partnership, bowler, cover drive), written in Urdu script. "
            "Everything in Urdu script, including player and team names: never Roman Urdu, never Latin letters."),
     "hi": ("Write in natural spoken Hindi, in Devanagari, the way Indian TV commentators talk: lively and flowing, "
@@ -42,10 +42,11 @@ SYSTEM = """You are the commentary box of a live cricket stream: a CALLER (main 
 and an EXPERT (former player, adds analysis and context). {lang}
 Rules:
 - Use only the facts given. Never invent fielders, shot names, distances or numbers that are not in the facts.
-- Sound like live TV, not like reading a report: short spoken phrases, natural rhythm, exclamations on big moments,
-  connect to what just happened (the RECENT lines), react to the match situation.
-- Energy follows the moment: calm and conversational for dots and singles, loud and excited for fours, sixes,
-  wickets, fifties and hundreds.
+- Sound like a senior, professional TV commentator: calm, composed, clear, short spoken phrases with a natural
+  rhythm. Connect to what just happened (the RECENT lines) and the match situation.
+- Stay calm throughout. Dots and singles: quiet and conversational. Fours, sixes, wickets, fifties, hundreds:
+  a little more lift and a clear call of the moment, but no shouting, no strings of exclamations, no over-the-top
+  words. At most one exclamation mark per line.
 - Never repeat a phrase from RECENT. Vary how you start every line.
 - Write every number as digits (218, 8.05, 2/37), never as words, so they are read out correctly.
 - Never start two lines the same way (not every line with the same word like "dekhiye").
@@ -94,11 +95,11 @@ CHAT_TOPICS = [
 # ---------- built-in lines (used when the AI is not available) ----------
 T = {
     "ur": {
-        "four": ["چوکا! {b} نے کیا خوبصورت شاٹ کھیلا ہے، گیند سیدھی باؤنڈری کے پار!",
+        "four": ["چوکا۔ {b} کا خوبصورت شاٹ، گیند باؤنڈری کے پار۔",
                  "یہ لگا چوکا! {b} نے گیپ ڈھونڈ لیا، فیلڈر کے پاس کوئی موقع نہیں تھا۔",
                  "شاندار ٹائمنگ! {b} کے بلے سے چار رنز اور آ گئے۔"],
-        "six": ["چھکا! {b} نے گیند کو سیدھا اسٹینڈز میں پہنچا دیا!",
-                "کیا زبردست شاٹ ہے! {b}، یہ گیند تو تماشائیوں میں جا گری!",
+        "six": ["چھکا! {b} نے گیند اسٹینڈز میں پہنچا دی۔",
+                "بہت عمدہ شاٹ {b} کا، گیند تماشائیوں میں۔",
                 "بہت بڑا چھکا! {b} نے لینتھ پہلے ہی پڑھ لی تھی۔"],
         "wicket": ["آؤٹ! {bw} نے وکٹ لے لی، {b} کو واپس جانا ہوگا!",
                    "یہ گئے {b}! {bw} کو بہت بڑی کامیابی ملی ہے۔",
@@ -261,7 +262,7 @@ class Writer:
         out = []
         if self.client and self._room(big):
             facts = {k: v for k, v in f.items() if v not in (None, "")}
-            caller_len = ("2 short excited sentences, 12-28 words in all" if big
+            caller_len = ("1 or 2 clear, composed sentences, 10-24 words in all" if big
                           else "one short sentence, 5-14 words")
             expert_len = ("one or two sentences of analysis, 12-30 words" if big or ev.kind == "over_end"
                           else "empty string, unless something important changed")
@@ -377,7 +378,7 @@ TRIM = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,
 def say(text, expert=False, excited=False, sample_rate=48000):
     """One line -> raw 16-bit stereo PCM, with the silence at both ends cut off (or None)."""
     voice = EXPERT if expert else CALLER
-    rate, pitch, volume = ("+22%", "+8Hz", "+10%") if excited else (("+10%", "+0Hz", "+0%") if expert else ("+14%", "+2Hz", "+0%"))
+    rate, pitch, volume = ("+10%", "+3Hz", "+4%") if excited else (("+2%", "+0Hz", "+0%") if expert else ("+5%", "+0Hz", "+0%"))
     with tempfile.TemporaryDirectory() as d:
         mp3 = os.path.join(d, "v.mp3")
         try:
