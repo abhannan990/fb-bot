@@ -223,7 +223,7 @@ def _google_cc(name, limit=4):
     """Google Images, 'Creative Commons licences' filter only, through SerpApi (needs SERPAPI_KEY)."""
     key = os.environ.get("SERPAPI_KEY")
     if not key:
-        return []
+        return _google_direct(name, limit)
     try:
         j = requests.get("https://serpapi.com/search.json", timeout=40, params={
             "engine": "google_images", "q": f"{name} cricketer", "tbs": "il:cl", "api_key": key}).json()
@@ -249,6 +249,42 @@ def _google_cc(name, limit=4):
         out.append(photos.Photo(img, f"Creative Commons / {site}", "google-cc"))
         if len(out) >= limit:
             break
+    return out
+
+
+GOOGLE_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                           "Chrome/131.0 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"}
+
+
+def _google_direct(name, limit=4):
+    """Google Images with the 'Creative Commons licences' filter (tbs=il:cl), read straight from the results page
+    (no key needed). Only photos Google lists as free to reuse come back."""
+    try:
+        r = requests.get("https://www.google.com/search", timeout=25, headers=GOOGLE_UA,
+                         params={"q": f"{name} cricketer", "tbm": "isch", "tbs": "il:cl", "hl": "en"})
+        html = r.text
+    except Exception as e:
+        log(f"Google failed for {name}: {e}")
+        return []
+    # full-size images appear in the page data as ["https://...jpg",height,width]
+    urls = re.findall(r'\["(https?://[^"\\]+?\.(?:jpe?g|png|webp)[^"\\]*)",(\d+),(\d+)\]', html)
+    out, seen = [], set()
+    for url, h, w in urls:
+        url = url.encode().decode("unicode_escape") if "\\u" in url else url
+        if "gstatic.com" in url or url in seen or photos.BAD_HOSTS.search(url):
+            continue
+        seen.add(url)
+        if min(int(h), int(w)) < MIN_SIDE:
+            continue
+        try:
+            img = photos._load(url, min_side=MIN_SIDE)
+        except Exception:
+            continue
+        site = re.sub(r"^www\.", "", requests.utils.urlparse(url).netloc)
+        out.append(photos.Photo(img, f"Creative Commons / {site}", "google-cc"))
+        if len(out) >= limit:
+            break
+    log(f"  {name}: Google (free-to-use filter) gave {len(out)} photos ({len(urls)} results, status {r.status_code})")
     return out
 
 
