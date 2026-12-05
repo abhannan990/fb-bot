@@ -5,7 +5,7 @@ moments the expert jumps in. Between balls the two of them chat about the match,
 goes quiet. Lines are written by Gemini (free tier) from plain facts (bowler, batter, runs, wicket type,
 score), never copied from anyone's commentary. If the AI is not available, varied built-in lines are used.
 
-LIVE_LANG: ur (Urdu, default), hi (Hindi), en (English).
+LIVE_LANG: en (English, default), ur (Urdu), hi (Hindi).
 """
 import asyncio
 import json
@@ -18,11 +18,11 @@ import time
 
 from bot.util import log
 
-LANG = os.environ.get("LIVE_LANG", "ur").lower()
+LANG = os.environ.get("LIVE_LANG", "en").lower()
 VOICES = {
     "ur": ("ur-PK-AsadNeural", "ur-PK-UzmaNeural"),
     "hi": ("hi-IN-MadhurNeural", "hi-IN-SwaraNeural"),
-    "en": ("en-GB-RyanNeural", "en-IN-NeerjaNeural"),
+    "en": ("en-GB-RyanNeural", "en-IN-PrabhatNeural"),
 }
 CALLER = os.environ.get("LIVE_VOICE_1") or VOICES.get(LANG, VOICES["ur"])[0]
 EXPERT = os.environ.get("LIVE_VOICE_2") or VOICES.get(LANG, VOICES["ur"])[1]
@@ -35,7 +35,8 @@ LANG_RULES = {
            "Everything in Urdu script, including player and team names: never Roman Urdu, never Latin letters."),
     "hi": ("Write in natural spoken Hindi, in Devanagari, the way Indian TV commentators talk: lively and flowing, "
            "mixing in the common English cricket words people really use, written in Devanagari."),
-    "en": "Write in natural spoken English, like a TV commentator.",
+    "en": ("Write in natural spoken English, like a senior international TV cricket commentator: calm, composed, "
+           "clear and professional, the plain broadcast style of Sky Sports and the ICC world feed."),
 }
 
 SYSTEM = """You are the commentary box of a live cricket stream: a CALLER (main commentator, describes each ball)
@@ -125,10 +126,10 @@ T = {
                 "لائیو اسٹریم کو لائیک کریں اور چینل کو سبسکرائب کریں تاکہ کوئی میچ مس نہ ہو۔"],
     },
     "en": {
-        "four": ["FOUR! {b} finds the gap and it races away!", "Cracking shot from {b}, four more!"],
-        "six": ["SIX! {b} sends that into the crowd!", "That is huge! {b} clears the rope with ease!"],
-        "wicket": ["WICKET! {b} has to go, big moment for {bw}!", "Gone! {bw} strikes and {b} walks back!"],
-        "fifty": ["Fifty for {b}! A fine knock!"], "hundred": ["HUNDRED! What an innings from {b}!"],
+        "four": ["Four. {b} finds the gap, and that runs away to the rope.", "Lovely timing from {b}, four more."],
+        "six": ["Six. {b} has sent that into the crowd.", "That is a big hit from {b}, clean over the rope."],
+        "wicket": ["Wicket. {b} has to go, and that is a big moment for {bw}.", "Gone. {bw} strikes, and {b} walks back."],
+        "fifty": ["Fifty for {b}! A fine knock!"], "hundred": ["A hundred for {b}. What an innings this has been."],
         "dot": ["Good ball from {bw}, no run.", "Tight line, defended.", "{bw} keeps it quiet."],
         "run": ["{b} works it away for a run.", "Pushed into the gap, they take one.", "{b} rotates the strike."],
         "extra": ["An extra, {bw} will want that back."], "innings_break": ["That's the end of the innings!"],
@@ -201,6 +202,13 @@ class Writer:
         self.calls = []                      # times of AI calls (for the free per-minute limit)
         self.per_min = int(os.environ.get("LIVE_AI_PER_MIN", "12"))
         self.client = None
+        # Groq first (free, fast); several models, each with its own free daily allowance
+        self.groq_key = os.environ.get("GROQ_API_KEY")
+        self.groq_models = [m.strip() for m in os.environ.get(
+            "GROQ_MODELS", "openai/gpt-oss-120b,qwen/qwen3.8-27b,openai/gpt-oss-20b").split(",") if m.strip()]
+        self.groq_off = {}                   # model -> time it may be tried again
+        if self.groq_key:
+            self.client = True
         key = os.environ.get("GEMINI_API_KEY")
         if key:
             try:
@@ -225,8 +233,49 @@ class Writer:
             prompt += "\nIMPORTANT: your last answer used Roman/Latin letters. Write every word, including names and English cricket words, in " + ("Urdu script." if LANG == "ur" else "Devanagari." if LANG == "hi" else "English.")
         return None
 
+    def _groq(self, prompt):
+        import requests
+        sysmsg = SYSTEM.format(lang=LANG_RULES.get(LANG, LANG_RULES["ur"]))
+        for model in list(self.groq_models):
+            if self.groq_off.get(model, 0) > time.time():
+                continue
+            try:
+                body = {"model": model, "temperature": 0.9, "max_tokens": 600,
+                        "response_format": {"type": "json_object"},
+                        "messages": [{"role": "system", "content": sysmsg}, {"role": "user", "content": prompt}]}
+                if "gpt-oss" in model:
+                    body["reasoning_effort"] = "low"
+                r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=15, json=body,
+                                  headers={"Authorization": f"Bearer {self.groq_key}"})
+                if r.status_code == 429:
+                    wait = float(r.headers.get("retry-after") or 60)
+                    self.groq_off[model] = time.time() + min(max(wait, 20), 3600)
+                    log(f"Groq {model} busy (limit), trying the next one")
+                    continue
+                if r.status_code in (400, 404) and "model" in r.text.lower():
+                    self.groq_models.remove(model)
+                    log(f"Groq {model} not available: {r.text[:100]}")
+                    continue
+                r.raise_for_status()
+                txt = r.json()["choices"][0]["message"]["content"] or ""
+                i = txt.find("{")
+                if i < 0:
+                    continue
+                obj, _ = json.JSONDecoder().raw_decode(txt[i:])
+                if isinstance(obj, dict):
+                    return obj
+            except Exception as e:
+                log(f"Groq {model} failed: {str(e)[:100]}")
+        return None
+
     def _ask_once(self, prompt):
         self.calls.append(time.time())
+        if self.groq_key:
+            j = self._groq(prompt)
+            if j is not None:
+                return j
+        if self.client is True:              # no Gemini key: built-in lines
+            return None
         for model in list(self.models):
             cfg = {"system_instruction": SYSTEM.format(lang=LANG_RULES.get(LANG, LANG_RULES["ur"])),
                    "temperature": 1.0, "max_output_tokens": 600, "response_mime_type": "application/json"}
