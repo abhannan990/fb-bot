@@ -159,7 +159,8 @@ class MatchState:
              "score": f"{runs}/{wk}", "runs": runs, "wkts": wk, "overs": overs_str(balls), "balls": balls,
              "target": target, "crr": crr, "limit": limit}
         other = [t for t in teams if t["name"] == bowl_team]
-        v["other_score"] = other[0]["score"] if other else ""
+        # the other side's total only once they have batted (in the first innings they haven't)
+        v["other_score"] = other[0]["score"] if other and v["innings"] > 1 else ""
         if target and limit:
             left_b, left_r = max(0, limit - balls), max(0, target - runs)
             v["need"] = f"{bat_team} need {left_r} runs from {left_b} balls" if left_r else f"{bat_team} have won"
