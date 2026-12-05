@@ -109,7 +109,10 @@ class Mixer:
 class Output:
     """ffmpeg fed with raw RGB frames on stdin and raw audio through a named pipe."""
 
-    def __init__(self, out_file=None, rtmp=(), record=None, fps=FPS, bitrate="4500k"):
+    def __init__(self, out_file=None, rtmp=(), record=None, fps=FPS, bitrate=None, height=None, preset=None):
+        height = int(height or os.environ.get("LIVE_HEIGHT", "1080"))
+        bitrate = bitrate or os.environ.get("LIVE_BITRATE", "4500k" if height >= 1080 else "2800k")
+        preset = preset or os.environ.get("LIVE_PRESET", "veryfast")
         self.tmp = tempfile.mkdtemp()
         self.fifo = os.path.join(self.tmp, "audio")
         os.mkfifo(self.fifo)
@@ -117,8 +120,9 @@ class Output:
                "-thread_queue_size", "64", "-probesize", "32", "-analyzeduration", "0", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
                "-thread_queue_size", "1024", "-probesize", "32", "-analyzeduration", "0", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", self.fifo,
                "-map", "0:v", "-map", "1:a",
-               "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-g", str(fps * 2),
-               "-b:v", bitrate, "-maxrate", bitrate, "-bufsize", "9000k",
+               *(["-vf", f"scale=-2:{height}"] if height != H else []),
+               "-c:v", "libx264", "-preset", preset, "-pix_fmt", "yuv420p", "-g", str(fps * 2),
+               "-b:v", bitrate, "-maxrate", bitrate, "-bufsize", str(int(bitrate.rstrip("k")) * 2) + "k",
                "-c:a", "aac", "-b:a", "128k", "-ar", str(SR)]
         targets = [f"[f=flv:onfail=ignore]{u}" for u in rtmp]
         if record:
@@ -376,17 +380,26 @@ def run(args):
         prod.warm(items[:-1])
         todo = items[-1:]
         source = queue.Queue()
+        finished = threading.Event()
 
         def poller():
+            k = 0
             while not stop.is_set():
                 time.sleep(args.poll)
+                k += 1
                 try:
                     for it in match.poll():
                         source.put(it)
+                    if k % 8 == 0 and match.load_info()["status"].get("state") == "post":
+                        log("Match finished")
+                        finished.set()
+                        return
                 except Exception as e:
                     log(f"poll failed: {e}")
         threading.Thread(target=poller, daemon=True).start()
 
+    finished_at = None
+    last_ball = 0.0
     pending = []                      # updates waiting to go on screen
     for it in todo[:1]:
         pending += prod.ball(it)
@@ -423,8 +436,18 @@ def run(args):
                     try:
                         while True:
                             pending += prod.ball(source.get_nowait())
+                            last_ball = t
                     except queue.Empty:
                         pass
+                    if t - last_ball > args.idle_end * 60 and not pending:
+                        log(f"No ball for {args.idle_end} minutes (break, rain or stumps): ending this stream")
+                        break
+                    if finished.is_set() and finished_at is None:
+                        finished_at = t
+                        s = f"That's the end of the match. Thanks for watching with us, see you next time!"
+                        pending.append(Update(ren.cur.base, ren.cur.view, "stat", None, s, speak(s), None, ren.cur.facts))
+                    if finished_at is not None and t - finished_at > args.end_after:
+                        break
                     if not pending and t - quiet_since > 50 and not mix.busy() and ren.cur:
                         s = writer.stat_line(ren.cur.view)
                         if s:
@@ -455,6 +478,27 @@ def run(args):
     return 0
 
 
+def watch(args):
+    """Server mode: wait for the team's next live match, stream it, then wait again."""
+    while True:
+        try:
+            m = espn.find(tuple(w.strip() for w in args.team.split(",")))
+        except Exception as e:
+            log(f"match search failed: {e}")
+            m = None
+        if m and m[2] == "in":
+            log(f"Going live: {m[3]}")
+            a = argparse.Namespace(**vars(args))
+            a.league, a.event = m[0], m[1]
+            try:
+                run(a)
+            except Exception as e:
+                log(f"stream stopped: {e}")
+            time.sleep(args.idle_end * 60)  # after a break, check again later
+        else:
+            time.sleep(args.wait_every)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--team", default=os.environ.get("LIVE_TEAM", "Pakistan"), help="comma separated words to find the match")
@@ -467,7 +511,15 @@ def main():
     ap.add_argument("--out", help="write a video file instead of (or as well as) streaming")
     ap.add_argument("--record", help="also save the live stream to this file")
     ap.add_argument("--youtube-key"); ap.add_argument("--facebook-key")
-    raise SystemExit(run(ap.parse_args()))
+    ap.add_argument("--wait", action="store_true", help="server mode: wait for each live match and stream it")
+    ap.add_argument("--wait-every", type=int, default=300, help="seconds between checks while waiting")
+    ap.add_argument("--idle-end", type=int, default=25, help="minutes without a ball before the stream ends")
+    ap.add_argument("--end-after", type=int, default=90, help="seconds to stay on air after the match ends")
+    a = ap.parse_args()
+    if a.wait:
+        watch(a)
+    else:
+        raise SystemExit(run(a))
 
 
 if __name__ == "__main__":
