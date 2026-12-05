@@ -275,6 +275,18 @@ class Producer:
             lines = self.writer.ball(main, v)
             pop = self.screen.popup(main.kind, main, v) if main.kind in BIG else None
             ups.append(Update(base, v, main.kind, main, caption(main, v), speak_lines(lines), pop, ticker_facts(v)))
+        # graphics after the call: who is coming in, and the over in one card
+        for e in evs:
+            if e.kind == "new_batter" and len(self.state.items) > 1:
+                ups.append(Update(base, v, "card", None, f"New batter: {e.extra['player']}", None,
+                                  self.screen.card_new_batter(e.extra["player"], e.extra.get("team") or v["bat_team"], v),
+                                  ticker_facts(v)))
+        ov = next((e for e in evs if e.kind == "over_end"), None)
+        if ov and not (main and main.kind in BIG):
+            on = ov.extra.get("over", 0)
+            balls = self.state.overs.get((v["innings"], on), [])
+            ups.append(Update(base, v, "card", None, f"End of over {on}: {ov.extra.get('over_runs', 0)} runs", None,
+                              self.screen.card_over(on, balls, ov.extra.get("over_runs", 0), v), ticker_facts(v)))
         if not ups:
             ups.append(Update(base, v, facts=ticker_facts(v)))
         return ups
@@ -325,7 +337,8 @@ def prefetch_photos(items, stop=None):
             team = ((part or {}).get("team") or {}).get("displayName") or ((it.get("team") or {}).get("displayName"))
             c = country(team)
             try:
-                PL.get(nm, c.title() if c else None)
+                path, _ = PL.get(nm, c.title() if c else None)
+                log(f"photo {'ready' if path else 'not found'}: {nm}")
             except Exception as e:
                 log(f"photo search failed for {nm}: {e}")
             if stop and stop.is_set():
@@ -436,9 +449,13 @@ def run(args):
         log("No balls to replay")
         return 1
     stop = threading.Event()
-    threading.Thread(target=prefetch_photos, args=(list(reversed(items)), stop), daemon=True).start()
+    roster_items = [{"batsman": {"athlete": {"displayName": nm}, "team": {"displayName": team}}}
+                    for team, names in (match.info.get("rosters") or {}).items() for nm in names if nm]
+    # players on the field now first, then everyone who has played, then the full squads
+    threading.Thread(target=prefetch_photos, args=(list(reversed(items)) + roster_items, stop), daemon=True).start()
 
     screen = Screen(fetch_photos=False)
+    screen.set_match(match.info)
     writer = Writer()
     prod = Producer(match, screen, writer)
     rtmp = []
@@ -546,6 +563,8 @@ def run(args):
                 ren.set(up, t)
                 dur = mix.add_voice(up.pcm)
                 ball_voice_end = t + dur + 0.15
+                if up.popup is not None:   # let every graphic stay on screen long enough to read
+                    ball_voice_end = max(ball_voice_end, t + POP_SECONDS - 0.2)
                 if up.kind in ("six", "wicket", "hundred"):
                     mix.cheer(1.0)
                 elif up.kind in ("four", "fifty"):

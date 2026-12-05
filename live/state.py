@@ -81,6 +81,9 @@ class MatchState:
             nm = _name(part)
             if not nm:
                 continue
+            if nm not in self.batters and nm not in self.out:
+                ev.append(Event("new_batter", it, player=nm,
+                                team=(part.get("team") or {}).get("displayName", "") or (it.get("team") or {}).get("displayName", "")))
             before = self.batters.get(nm, {}).get("runs", 0)
             self.batters[nm] = {"name": nm, "runs": int(part.get("totalRuns") or 0), "balls": int(part.get("faced") or 0),
                                 "fours": int(part.get("fours") or 0), "sixes": int(part.get("sixes") or 0),

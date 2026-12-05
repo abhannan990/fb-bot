@@ -71,14 +71,21 @@ class Match:
         teams = []
         for c in comp["competitors"]:
             t = c["team"]
-            teams.append({"id": t["id"], "name": t.get("displayName") or t.get("name"),
+            logo = next((l.get("href") for l in t.get("logos") or [] if l.get("href")), "") or t.get("logo", "")
+            teams.append({"id": t["id"], "name": t.get("displayName") or t.get("name"), "logo": logo,
+                          "color": t.get("color", ""),
                           "abbr": t.get("abbreviation", ""), "location": t.get("location", ""),
                           "score": c.get("score", ""), "home": c.get("homeAway") == "home"})
         venue = ((j.get("gameInfo") or {}).get("venue") or {}).get("shortName", "")
         self.info = {"title": h.get("name", ""), "short": h.get("shortName", ""),
                      "description": h.get("description", ""), "format": comp.get("class", {}).get("eventType", ""),
                      "limited": comp.get("limitedOvers", True), "teams": teams, "venue": venue,
-                     "status": comp.get("status", {}).get("type", {}), "start": comp.get("date", "")}
+                     "status": comp.get("status", {}).get("type", {}), "start": comp.get("date", ""),
+                     "league": (h.get("league") or {}).get("name", ""),
+                     "league_logo": next((l.get("href") for l in (h.get("league") or {}).get("logos") or [] if l.get("href")), ""),
+                     "rosters": {(r.get("team") or {}).get("displayName", ""): [
+                         ((p.get("athlete") or {}).get("displayName") or "") for p in r.get("roster") or []]
+                         for r in j.get("rosters") or []}}
         return self.info
 
     # ---- balls ----

@@ -7,13 +7,14 @@ import re
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 from bot import players as PL
+from live import logos as LG
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, "assets", "fonts")
 W, H = 1920, 1080
 BG = (5, 20, 14); CARD = (4, 16, 11); PANEL = (10, 38, 26); PANEL2 = (14, 52, 36); GREEN = (1, 140, 72)
 LIME = (170, 255, 90); WHITE = (255, 255, 255); MUTED = (150, 180, 165); RED = (235, 64, 64)
-GOLD = (255, 196, 60); BLUE = (40, 90, 200); EDGE = (40, 110, 75)
+GOLD = (255, 196, 60); BLUE = (40, 90, 200); EDGE = (40, 110, 75); BLUE_L = (90, 170, 255)
 ACCENT = {"six": GOLD, "four": LIME, "wicket": RED, "fifty": GOLD, "hundred": GOLD}
 COUNTRIES = ["pakistan", "india", "sri lanka", "australia", "england", "south africa", "new zealand",
              "bangladesh", "afghanistan", "west indies"]
@@ -64,8 +65,40 @@ def _background():
 class Screen:
     def __init__(self, brand="ALFHA", sub="CRICKET", fetch_photos=True):
         self.brand, self.sub, self.fetch = brand, sub, fetch_photos
+        self.team_logo, self.league_logo, self.league = {}, None, ""
         self.bg = _background()
         self._photo_cache = {}
+
+    def set_match(self, info):
+        """Load the team and tournament logos once, before the stream starts."""
+        for t in info.get("teams", []):
+            im = LG.get(t.get("logo"), t["name"])
+            if im is not None:
+                self.team_logo[t["name"]] = im
+        self.league = info.get("league", "")
+        self.league_logo = LG.get(info.get("league_logo"), self.league)
+
+    def league_box(self, x0, y0, x1, y1):
+        """Tournament logo + name, right side of the top bar."""
+        d = self.d
+        x = x0
+        if self.league_logo is not None:
+            lg = self.league_logo.copy()
+            lg.thumbnail((y1 - y0, y1 - y0))
+            self.img.paste(lg, (x, y0 + (y1 - y0 - lg.height) // 2), lg)
+            x += lg.width + 14
+        if self.league:
+            words, l1, l2 = self.league.split(), "", ""
+            for wd in words:  # two lines at most
+                if not l2 and self.tw((l1 + " " + wd).strip(), IK(22)) <= x1 - x:
+                    l1 = (l1 + " " + wd).strip()
+                else:
+                    l2 = (l2 + " " + wd).strip()
+            if l2:
+                d.text((x, y0 + 2), l1, font=IK(22), fill=GOLD)
+                d.text((x, y0 + 30), l2, font=self.fit(l2, IB, 20, x1 - x), fill=WHITE)
+            else:
+                d.text((x, y0 + 14), l1, font=IK(24), fill=GOLD)
 
     # ---------- helpers ----------
     def _start(self):
@@ -115,6 +148,13 @@ class Screen:
         ImageDraw.Draw(img).rounded_rectangle((x, y, x + w, y + h), radius=16, outline=ring, width=4)
 
     def badge(self, x, y, team, col, r=46):
+        lg = self.team_logo.get(team)
+        if lg is not None:
+            self.d.ellipse((x - r, y - r, x + r, y + r), fill=(245, 248, 246), outline=WHITE, width=4)
+            im = lg.copy()
+            im.thumbnail((int(r * 1.5), int(r * 1.5)))
+            self.img.paste(im, (x - im.width // 2, y - im.height // 2), im)
+            return
         fl = PL.flag(country(team)) if country(team) else None
         if fl:
             fl = ImageOps.fit(fl, (2 * r, 2 * r), centering=(0.3 if country(team) == "pakistan" else 0.5, 0.5))
@@ -141,15 +181,13 @@ class Screen:
         a, b = (teams + [""])[:2]
         self.card(160, 150, W - 160, 880)
         self.ct(W / 2, 190, "STARTING SOON", IK(40), LIME)
-        title = info.get("title", "")
-        self.ct(W / 2, 250, title, self.fit(title, IB, 40, 1400), WHITE)
-        sub = " · ".join(x for x in (info.get("format", ""), info.get("venue", "")) if x)
-        self.ct(W / 2, 306, sub, self.fit(sub, IM, 26, 1400), MUTED)
-        self.badge(520, 500, a, GREEN, r=120)
-        self.badge(W - 520, 500, b, BLUE, r=120)
-        self.ct(520, 640, short(a, 22).upper(), self.fit(short(a, 22).upper(), IK, 34, 420), WHITE)
-        self.ct(W - 520, 640, short(b, 22).upper(), self.fit(short(b, 22).upper(), IK, 34, 420), WHITE)
-        self.ct(W / 2, 450, "VS", A(110), GOLD)
+        if self.league_logo is not None:  # big tournament logo between the two teams
+            lg = self.league_logo.copy()
+            lg.thumbnail((190, 190))
+            self.img.paste(lg, (W // 2 - lg.width // 2, 470 - lg.height // 2), lg)
+        if self.league:
+            self.ct(W / 2, 360, self.league.upper(), self.fit(self.league.upper(), IK, 28, 700), GOLD)
+        self.ct(W / 2, 580 if self.league_logo is not None else 450, "VS", A(80 if self.league_logo is not None else 110), GOLD)
         if start_text:
             self.ct(W / 2, 684, start_text, IB(26), MUTED)
         desc = (info.get("description") or "").split(" at ")[0]
@@ -176,11 +214,8 @@ class Screen:
         self.rr((330, 42, 422, 78), 10, RED)
         d.text((364, 47), "LIVE", font=IK(22), fill=WHITE)
         title = v["title"] + (f"  ·  {v['format']}" if v.get("format") else "")
-        self.ct(W / 2 - 110, 42, title, self.fit(title, IB, 28, 860), WHITE)
-        self.rr((W - 560, 40, W - 350, 80), 10, PANEL2)
-        d.text((W - 542, 48), "BALL BY BALL", font=IB(20), fill=LIME)
-        if watching:
-            d.text((W - 288, 46), f"{watching} watching", font=IB(22), fill=WHITE)
+        self.ct(W / 2 - 40, 42, title, self.fit(title, IB, 28, 820), WHITE)
+        self.league_box(W - 480, 30, W - 50, 90)
 
         # at the crease
         x0, y0, x1, y1 = 30, 112, 640, 520
@@ -404,6 +439,51 @@ class Screen:
             nxt = 50 if bt["runs"] < 50 else 100 if bt["runs"] < 100 else 150
             return f"Will {bt['name'].split()[-1]} reach {nxt}?"
         return f"Will {short(v['bat_team'], 16)} win?"
+
+    # ---------- cards ----------
+    def _card_frame(self, w, h, acc):
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle((0, 0, w - 1, h - 1), radius=26, fill=CARD + (245,))
+        d.rounded_rectangle((0, 0, w - 1, h - 1), radius=26, outline=acc, width=6)
+        return im, d
+
+    def card_new_batter(self, name, team, v):
+        acc = LIME
+        im, d = self._card_frame(620, 300, acc)
+        t = self.player_img(name, team, 170, 210)
+        m = Image.new("L", (170, 210), 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, 169, 209), radius=16, fill=255)
+        im.paste(t, (26, 44), m)
+        d.rounded_rectangle((26, 44, 196, 254), radius=16, outline=acc, width=4)
+        d.text((224, 40), "NEW BATTER", font=IK(30), fill=acc)
+        nf = A(64)
+        while d.textlength(name.upper(), font=nf) > 370 and nf.size > 28:
+            nf = A(nf.size - 4)
+        d.text((224, 84), name.upper(), font=nf, fill=WHITE)
+        d.text((224, 180), short(team, 26), font=IB(24), fill=MUTED)
+        d.text((224, 216), f"{short(team, 12)} {v['score']} · {v['overs']} ov", font=IB(24), fill=WHITE)
+        return im
+
+    def card_over(self, over_no, balls, runs, v):
+        acc = BLUE_L
+        im, d = self._card_frame(620, 250, acc)
+        d.text((30, 24), f"END OF OVER {over_no}", font=IK(30), fill=acc)
+        d.text((30, 64), f"{runs} run{'s' if runs != 1 else ''} from the over", font=IB(24), fill=WHITE)
+        x = 30
+        for b in balls[:9]:
+            col = {"4": LIME, "6": GOLD, "W": RED}.get(b, PANEL2)
+            d.ellipse((x, 110, x + 56, 166), fill=col)
+            f = IK(24 if len(b) <= 1 else 18)
+            d.text((x + 28 - d.textlength(b, font=f) / 2, 124 if len(b) <= 1 else 127), b, font=f,
+                   fill=BG if col in (LIME, GOLD) else WHITE)
+            x += 64
+        bw = v.get("bowler") or {}
+        line = f"{v['score']} after {v['overs']} overs"
+        if bw.get("name"):
+            line += f"  ·  {bw['name'].split()[-1]} {bw.get('wkts', 0)}/{bw.get('runs', 0)}"
+        d.text((30, 190), line, font=self.fit(line, IB, 24, 560), fill=MUTED)
+        return im
 
     # ---------- pop-ups ----------
     def popup(self, kind, ev, v):
