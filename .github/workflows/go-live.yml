@@ -37,8 +37,9 @@ jobs:
         env:
           YOUTUBE_STREAM_KEY: ${{ secrets.YOUTUBE_STREAM_KEY }}
           FACEBOOK_STREAM_KEY: ${{ secrets.FACEBOOK_STREAM_KEY }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: |
-          if [ -z "$YOUTUBE_STREAM_KEY$FACEBOOK_STREAM_KEY" ]; then
+          if [ -z "$YOUTUBE_STREAM_KEY$FACEBOOK_STREAM_KEY$FB_PAGE_TOKEN" ]; then
             echo "::error::Add a stream key as the secret YOUTUBE_STREAM_KEY or FACEBOOK_STREAM_KEY (Settings > Secrets and variables > Actions)"
             exit 1
           fi
@@ -47,6 +48,8 @@ jobs:
           YOUTUBE_STREAM_KEY: ${{ secrets.YOUTUBE_STREAM_KEY }}
           FACEBOOK_STREAM_KEY: ${{ secrets.FACEBOOK_STREAM_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           LIVE_HEIGHT: ${{ github.event.inputs.quality || '720' }}
         run: |
           python -m live.stream --team "${{ github.event.inputs.team || 'Pakistan' }}" --seconds 20700

@@ -182,6 +182,44 @@ class Output:
         self.p.wait()
 
 
+# ---------------- Facebook: start the live video with the page token (no key, no button) ----------------
+
+FB_GRAPH = "https://graph.facebook.com/" + os.environ.get("FB_GRAPH_VERSION", "v27.0")
+
+
+def fb_start(title, description):
+    """Creates a live video on the page that goes live as soon as our stream arrives. Returns (id, rtmps url)."""
+    import requests
+    page, token = os.environ.get("FB_PAGE_ID"), os.environ.get("FB_PAGE_TOKEN")
+    if not (page and token):
+        return None, None
+    try:
+        r = requests.post(f"{FB_GRAPH}/{page}/live_videos", timeout=30, data={
+            "status": "LIVE_NOW", "title": title[:250], "description": description, "access_token": token})
+        j = r.json()
+        if "error" in j:
+            log(f"Facebook live not started: {j['error'].get('message')}")
+            return None, None
+        url = j.get("secure_stream_url") or j.get("stream_url")
+        log(f"Facebook live video created ({j.get('id')})")
+        return j.get("id"), url
+    except Exception as e:
+        log(f"Facebook live not started: {e}")
+        return None, None
+
+
+def fb_end(video_id):
+    import requests
+    if not video_id:
+        return
+    try:
+        requests.post(f"{FB_GRAPH}/{video_id}", timeout=30,
+                      data={"end_live_video": "true", "access_token": os.environ.get("FB_PAGE_TOKEN")})
+        log("Facebook live video ended")
+    except Exception as e:
+        log(f"Facebook end failed: {e}")
+
+
 # ---------------- what happens on each ball ----------------
 
 class Update:
@@ -408,8 +446,16 @@ def run(args):
     fk = args.facebook_key or os.environ.get("FACEBOOK_STREAM_KEY")
     if yk:
         rtmp.append(YOUTUBE + yk)
+    fb_id = None
     if fk:
         rtmp.append(FACEBOOK + fk)
+    elif not args.replay and os.environ.get("FB_LIVE", "1") != "0":
+        t = match.info.get("title", "Live cricket")
+        fb_id, url = fb_start(f"LIVE: {t} | Urdu commentary",
+                              f"{t} live score with Urdu commentary. {match.info.get('venue', '')}\n"
+                              "Commentary is AI-generated from live score data.")
+        if url:
+            rtmp.append(url)
     if not rtmp and not args.out:
         log("Nothing to send to: give --out FILE or a stream key")
         return 1
@@ -556,6 +602,7 @@ def run(args):
     finally:
         stop.set()
         out.close()
+        fb_end(fb_id)
     log("Stream ended")
     return 0
 
