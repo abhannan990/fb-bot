@@ -1,0 +1,560 @@
+[
+ {
+  "id": "123030",
+  "clock": "00:00",
+  "date": "2026-12-03T10:00Z",
+  "playType": {
+   "id": "2",
+   "description": "no run"
+  },
+  "team": {
+   "id": "3566",
+   "name": "Police Sports Club",
+   "abbreviation": "PSC",
+   "displayName": "Police Sports Club"
+  },
+  "mediaId": 0,
+  "period": 1,
+  "periodText": "1st innings",
+  "preText": "",
+  "text": "",
+  "postText": "",
+  "shortText": "Dilshan to Mihiran, no run",
+  "homeScore": "68/2",
+  "awayScore": "0",
+  "scoreValue": 0,
+  "sequence": 102303,
+  "athletesInvolved": [
+   {
+    "id": "1135787",
+    "name": "Chanuka Dilshan",
+    "shortName": "Dilshan",
+    "displayName": "Chanuka Dilshan"
+   },
+   {
+    "id": "793309",
+    "name": "Dulash Udayanga",
+    "shortName": "Mihiran",
+    "displayName": "Dulash Udayanga"
+   }
+  ],
+  "bowler": {
+   "athlete": {
+    "id": "1135787",
+    "name": "Chanuka Dilshan",
+    "shortName": "Dilshan",
+    "fullName": " Hewa Rahinduge Chanuka Dilshan",
+    "displayName": "Chanuka Dilshan"
+   },
+   "team": {
+    "id": "3494",
+    "name": "Burgher Recreation Club",
+    "abbreviation": "BRC",
+    "displayName": "Burgher Recreation Club"
+   },
+   "maidens": 4,
+   "balls": 45,
+   "wickets": 0,
+   "overs": 7.3,
+   "conceded": 9
+  },
+  "otherBowler": {
+   "athlete": {
+    "id": "1194750",
+    "name": "Yasiru Rodrigo",
+    "shortName": "Rodrigo",
+    "fullName": "Yasiru Hasanjala Rodrigo",
+    "displayName": "Yasiru Rodrigo"
+   },
+   "team": {
+    "id": "3494",
+    "name": "Burgher Recreation Club",
+    "abbreviation": "BRC",
+    "displayName": "Burgher Recreation Club"
+   },
+   "maidens": 0,
+   "balls": 30,
+   "wickets": 1,
+   "overs": 5.0,
+   "conceded": 21
+  },
+  "batsman": {
+   "athlete": {
+    "id": "793309",
+    "name": "Dulash Udayanga",
+    "shortName": "Mihiran",
+    "fullName": "Suraweera Arachchige Dulash Udayanga Mihiran\u00a0\u00a0",
+    "displayName": "Dulash Udayanga"
+   },
+   "team": {
+    "id": "3566",
+    "name": "Police Sports Club",
+    "abbreviation": "PSC",
+    "displayName": "Police Sports Club"
+   },
+   "totalRuns": 24,
+   "faced": 74,
+   "fours": 3,
+   "runs": 0,
+   "sixes": 0
+  },
+  "otherBatsman": {
+   "athlete": {
+    "id": "721041",
+    "name": "Dushan Hemantha",
+    "shortName": "Hemantha",
+    "fullName": "Munasinghe Arachchige Dushan Ishara Hemantha",
+    "displayName": "Dushan Hemantha"
+   },
+   "team": {
+    "id": "3566",
+    "name": "Police Sports Club",
+    "abbreviation": "PSC",
+    "displayName": "Police Sports Club"
+   },
+   "totalRuns": 21,
+   "faced": 59,
+   "fours": 1,
+   "runs": 0,
+   "sixes": 0
+  },
+  "innings": {
+   "id": "298708",
+   "runRate": 2.89,
+   "remainingBalls": 0,
+   "byes": 0,
+   "number": 1,
+   "balls": 141,
+   "noBalls": 0,
+   "wickets": 2,
+   "legByes": 0,
+   "ballLimit": 0,
+   "target": 0,
+   "session": 0,
+   "day": 0,
+   "fallOfWickets": 0,
+   "trailBy": 0,
+   "leadBy": 0,
+   "remainingOvers": 0.0,
+   "totalRuns": 0,
+   "wides": 0,
+   "runs": 68
+  },
+  "over": {
+   "ball": 3,
+   "balls": 6,
+   "complete": false,
+   "limit": 0.0,
+   "maiden": 0,
+   "noBall": 0,
+   "wide": 0,
+   "legByes": 0,
+   "byes": 0,
+   "number": 24,
+   "runs": 1,
+   "wickets": 0,
+   "overs": 23.3,
+   "actual": 23.3,
+   "unique": 23.03
+  },
+  "dismissal": {
+   "dismissal": false,
+   "bowled": false,
+   "type": "",
+   "bowler": {
+    "athlete": {
+     "id": "1135787",
+     "name": "Chanuka Dilshan",
+     "shortName": "Dilshan",
+     "fullName": " Hewa Rahinduge Chanuka Dilshan",
+     "displayName": "Chanuka Dilshan"
+    }
+   },
+   "batsman": {
+    "athlete": {
+     "id": "793309",
+     "name": "Dulash Udayanga",
+     "shortName": "Mihiran",
+     "fullName": "Suraweera Arachchige Dulash Udayanga Mihiran\u00a0\u00a0",
+     "displayName": "Dulash Udayanga"
+    }
+   },
+   "text": "",
+   "minutes": 0,
+   "retiredText": ""
+  },
+  "bbbTimestamp": 0
+ },
+ {
+  "id": "123040",
+  "clock": "00:00",
+  "date": "2026-12-03T10:00Z",
+  "playType": {
+   "id": "2",
+   "description": "no run"
+  },
+  "team": {
+   "id": "3566",
+   "name": "Police Sports Club",
+   "abbreviation": "PSC",
+   "displayName": "Police Sports Club"
+  },
+  "mediaId": 0,
+  "period": 1,
+  "periodText": "1st innings",
+  "preText": "",
+  "text": "",
+  "postText": "",
+  "shortText": "Dilshan to Mihiran, no run",
+  "homeScore": "68/2",
+  "awayScore": "0",
+  "scoreValue": 0,
+  "sequence": 102304,
+  "athletesInvolved": [
+   {
+    "id": "1135787",
+    "name": "Chanuka Dilshan",
+    "shortName": "Dilshan",
+    "displayName": "Chanuka Dilshan"
+   },
+   {
+    "id": "793309",
+    "name": "Dulash Udayanga",
+    "shortName": "Mihiran",
+    "displayName": "Dulash Udayanga"
+   }
+  ],
+  "bowler": {
+   "athlete": {
+    "id": "1135787",
+    "name": "Chanuka Dilshan",
+    "shortName": "Dilshan",
+    "fullName": " Hewa Rahinduge Chanuka Dilshan",
+    "displayName": "Chanuka Dilshan"
+   },
+   "team": {
+    "id": "3494",
+    "name": "Burgher Recreation Club",
+    "abbreviation": "BRC",
+    "displayName": "Burgher Recreation Club"
+   },
+   "maidens": 4,
+   "balls": 46,
+   "wickets": 0,
+   "overs": 7.4,
+   "conceded": 9
+  },
+  "otherBowler": {
+   "athlete": {
+    "id": "1194750",
+    "name": "Yasiru Rodrigo",
+    "shortName": "Rodrigo",
+    "fullName": "Yasiru Hasanjala Rodrigo",
+    "displayName": "Yasiru Rodrigo"
+   },
+   "team": {
+    "id": "3494",
+    "name": "Burgher Recreation Club",
+    "abbreviation": "BRC",
+    "displayName": "Burgher Recreation Club"
+   },
+   "maidens": 0,
+   "balls": 30,
+   "wickets": 1,
+   "overs": 5.0,
+   "conceded": 21
+  },
+  "batsman": {
+   "athlete": {
+    "id": "793309",
+    "name": "Dulash Udayanga",
+    "shortName": "Mihiran",
+    "fullName": "Suraweera Arachchige Dulash Udayanga Mihiran\u00a0\u00a0",
+    "displayName": "Dulash Udayanga"
+   },
+   "team": {
+    "id": "3566",
+    "name": "Police Sports Club",
+    "abbreviation": "PSC",
+    "displayName": "Police Sports Club"
+   },
+   "totalRuns": 24,
+   "faced": 75,
+   "fours": 3,
+   "runs": 0,
+   "sixes": 0
+  },
+  "otherBatsman": {
+   "athlete": {
+    "id": "721041",
+    "name": "Dushan Hemantha",
+    "shortName": "Hemantha",
+    "fullName": "Munasinghe Arachchige Dushan Ishara Hemantha",
+    "displayName": "Dushan Hemantha"
+   },
+   "team": {
+    "id": "3566",
+    "name": "Police Sports Club",
+    "abbreviation": "PSC",
+    "displayName": "Police Sports Club"
+   },
+   "totalRuns": 21,
+   "faced": 59,
+   "fours": 1,
+   "runs": 0,
+   "sixes": 0
+  },
+  "innings": {
+   "id": "298708",
+   "runRate": 2.87,
+   "remainingBalls": 0,
+   "byes": 0,
+   "number": 1,
+   "balls": 142,
+   "noBalls": 0,
+   "wickets": 2,
+   "legByes": 0,
+   "ballLimit": 0,
+   "target": 0,
+   "session": 0,
+   "day": 0,
+   "fallOfWickets": 0,
+   "trailBy": 0,
+   "leadBy": 0,
+   "remainingOvers": 0.0,
+   "totalRuns": 0,
+   "wides": 0,
+   "runs": 68
+  },
+  "over": {
+   "ball": 4,
+   "balls": 6,
+   "complete": false,
+   "limit": 0.0,
+   "maiden": 0,
+   "noBall": 0,
+   "wide": 0,
+   "legByes": 0,
+   "byes": 0,
+   "number": 24,
+   "runs": 1,
+   "wickets": 0,
+   "overs": 23.4,
+   "actual": 23.4,
+   "unique": 23.04
+  },
+  "dismissal": {
+   "dismissal": false,
+   "bowled": false,
+   "type": "",
+   "bowler": {
+    "athlete": {
+     "id": "1135787",
+     "name": "Chanuka Dilshan",
+     "shortName": "Dilshan",
+     "fullName": " Hewa Rahinduge Chanuka Dilshan",
+     "displayName": "Chanuka Dilshan"
+    }
+   },
+   "batsman": {
+    "athlete": {
+     "id": "793309",
+     "name": "Dulash Udayanga",
+     "shortName": "Mihiran",
+     "fullName": "Suraweera Arachchige Dulash Udayanga Mihiran\u00a0\u00a0",
+     "displayName": "Dulash Udayanga"
+    }
+   },
+   "text": "",
+   "minutes": 0,
+   "retiredText": ""
+  },
+  "bbbTimestamp": 0
+ },
+ {
+  "id": "123050",
+  "clock": "00:00",
+  "date": "2026-12-03T10:00Z",
+  "playType": {
+   "id": "2",
+   "description": "no run"
+  },
+  "team": {
+   "id": "3566",
+   "name": "Police Sports Club",
+   "abbreviation": "PSC",
+   "displayName": "Police Sports Club"
+  },
+  "mediaId": 0,
+  "period": 1,
+  "periodText": "1st innings",
+  "preText": "",
+  "text": "",
+  "postText": "",
+  "shortText": "Dilshan to Mihiran, no run",
+  "homeScore": "68/2",
+  "awayScore": "0",
+  "scoreValue": 0,
+  "sequence": 102305,
+  "athletesInvolved": [
+   {
+    "id": "1135787",
+    "name": "Chanuka Dilshan",
+    "shortName": "Dilshan",
+    "displayName": "Chanuka Dilshan"
+   },
+   {
+    "id": "793309",
+    "name": "Dulash Udayanga",
+    "shortName": "Mihiran",
+    "displayName": "Dulash Udayanga"
+   }
+  ],
+  "bowler": {
+   "athlete": {
+    "id": "1135787",
+    "name": "Chanuka Dilshan",
+    "shortName": "Dilshan",
+    "fullName": " Hewa Rahinduge Chanuka Dilshan",
+    "displayName": "Chanuka Dilshan"
+   },
+   "team": {
+    "id": "3494",
+    "name": "Burgher Recreation Club",
+    "abbreviation": "BRC",
+    "displayName": "Burgher Recreation Club"
+   },
+   "maidens": 4,
+   "balls": 47,
+   "wickets": 0,
+   "overs": 7.5,
+   "conceded": 9
+  },
+  "otherBowler": {
+   "athlete": {
+    "id": "1194750",
+    "name": "Yasiru Rodrigo",
+    "shortName": "Rodrigo",
+    "fullName": "Yasiru Hasanjala Rodrigo",
+    "displayName": "Yasiru Rodrigo"
+   },
+   "team": {
+    "id": "3494",
+    "name": "Burgher Recreation Club",
+    "abbreviation": "BRC",
+    "displayName": "Burgher Recreation Club"
+   },
+   "maidens": 0,
+   "balls": 30,
+   "wickets": 1,
+   "overs": 5.0,
+   "conceded": 21
+  },
+  "batsman": {
+   "athlete": {
+    "id": "793309",
+    "name": "Dulash Udayanga",
+    "shortName": "Mihiran",
+    "fullName": "Suraweera Arachchige Dulash Udayanga Mihiran\u00a0\u00a0",
+    "displayName": "Dulash Udayanga"
+   },
+   "team": {
+    "id": "3566",
+    "name": "Police Sports Club",
+    "abbreviation": "PSC",
+    "displayName": "Police Sports Club"
+   },
+   "totalRuns": 24,
+   "faced": 76,
+   "fours": 3,
+   "runs": 0,
+   "sixes": 0
+  },
+  "otherBatsman": {
+   "athlete": {
+    "id": "721041",
+    "name": "Dushan Hemantha",
+    "shortName": "Hemantha",
+    "fullName": "Munasinghe Arachchige Dushan Ishara Hemantha",
+    "displayName": "Dushan Hemantha"
+   },
+   "team": {
+    "id": "3566",
+    "name": "Police Sports Club",
+    "abbreviation": "PSC",
+    "displayName": "Police Sports Club"
+   },
+   "totalRuns": 21,
+   "faced": 59,
+   "fours": 1,
+   "runs": 0,
+   "sixes": 0
+  },
+  "innings": {
+   "id": "298708",
+   "runRate": 2.85,
+   "remainingBalls": 0,
+   "byes": 0,
+   "number": 1,
+   "balls": 143,
+   "noBalls": 0,
+   "wickets": 2,
+   "legByes": 0,
+   "ballLimit": 0,
+   "target": 0,
+   "session": 0,
+   "day": 0,
+   "fallOfWickets": 0,
+   "trailBy": 0,
+   "leadBy": 0,
+   "remainingOvers": 0.0,
+   "totalRuns": 0,
+   "wides": 0,
+   "runs": 68
+  },
+  "over": {
+   "ball": 5,
+   "balls": 6,
+   "complete": false,
+   "limit": 0.0,
+   "maiden": 0,
+   "noBall": 0,
+   "wide": 0,
+   "legByes": 0,
+   "byes": 0,
+   "number": 24,
+   "runs": 1,
+   "wickets": 0,
+   "overs": 23.5,
+   "actual": 23.5,
+   "unique": 23.05
+  },
+  "dismissal": {
+   "dismissal": false,
+   "bowled": false,
+   "type": "",
+   "bowler": {
+    "athlete": {
+     "id": "1135787",
+     "name": "Chanuka Dilshan",
+     "shortName": "Dilshan",
+     "fullName": " Hewa Rahinduge Chanuka Dilshan",
+     "displayName": "Chanuka Dilshan"
+    }
+   },
+   "batsman": {
+    "athlete": {
+     "id": "793309",
+     "name": "Dulash Udayanga",
+     "shortName": "Mihiran",
+     "fullName": "Suraweera Arachchige Dulash Udayanga Mihiran\u00a0\u00a0",
+     "displayName": "Dulash Udayanga"
+    }
+   },
+   "text": "",
+   "minutes": 0,
+   "retiredText": ""
+  },
+  "bbbTimestamp": 0
+ }
+]
