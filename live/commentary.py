@@ -50,7 +50,10 @@ def _surname(n):
 
 class Writer:
     def __init__(self, model=None):
-        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+        first = model or os.environ.get("GEMINI_MODEL")
+        # lite first: it has the biggest free daily quota; the others are fallbacks if Google renames one
+        self.models = list(dict.fromkeys([m for m in (first, "gemini-flash-lite-latest", "gemini-flash-latest",
+                                                      "gemini-3.5-flash-lite", "gemini-3.5-flash") if m]))
         self.recent = []
         self.last_ai = 0.0
         self.client = None
@@ -58,7 +61,7 @@ class Writer:
         if key:
             try:
                 from google import genai
-                self.client = genai.Client(api_key=key)
+                self.client = genai.Client(api_key=key, http_options={"api_version": "v1beta", "timeout": 12000})
             except Exception as e:
                 log(f"Gemini not available ({e}), using built-in lines")
 
@@ -71,16 +74,7 @@ class Writer:
         # free tier has a per-minute limit: always use the AI for big moments, and for ordinary balls when there is room
         if self.client and (big or time.time() - self.last_ai > float(os.environ.get("LIVE_AI_GAP", "7"))):
             self.last_ai = time.time()
-            try:
-                prompt = (f"EVENT FACTS: {f}\nRECENT LINES: {self.recent[-6:]}\n"
-                          f"Write the line now.")
-                r = self.client.models.generate_content(model=self.model, contents=prompt,
-                                                        config={"system_instruction": SYSTEM, "temperature": 0.9,
-                                                                "max_output_tokens": 120,
-                                                                "thinking_config": {"thinking_budget": 0}})
-                text = (r.text or "").strip().strip('"').split("\n")[0]
-            except Exception as e:
-                log(f"Gemini line failed: {e}")
+            text = self._ask(f"EVENT FACTS: {f}\nRECENT LINES: {self.recent[-6:]}\nWrite the line now.")
         if not text or len(text) > 200:
             opts = TEMPLATES.get(ev.kind) or TEMPLATES["run"]
             text = random.choice(opts).format(b=_surname(f["batter"]), bw=_surname(f["bowler"]),
@@ -88,6 +82,27 @@ class Writer:
                                               score=f.get("batter_score", ""), total=f.get("score", view.get("score")))
         self.recent.append(text)
         return text
+
+    def _ask(self, prompt):
+        for model in list(self.models):
+            try:
+                r = self.client.models.generate_content(model=model, contents=prompt,
+                                                        config={"system_instruction": SYSTEM, "temperature": 0.9,
+                                                                "max_output_tokens": 120,
+                                                                "thinking_config": {"thinking_budget": 0}})
+                text = (r.text or "").strip().strip('"').split("\n")[0].strip()
+                if text:
+                    return text
+            except Exception as e:
+                msg = str(e)
+                log(f"Gemini {model} failed: {msg[:100]}")
+                if "404" in msg or "NOT_FOUND" in msg or "not supported" in msg:
+                    self.models.remove(model)  # retired name: don't try it again
+                    continue
+                if "429" in msg and model != self.models[-1]:
+                    continue  # this model's free quota is used up: try the next one
+                return None
+        return None
 
     def stat_line(self, view):
         """Expert voice in quiet moments: a stat from the live numbers."""
