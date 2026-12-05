@@ -47,6 +47,8 @@ Rules:
 - Energy follows the moment: calm and conversational for dots and singles, loud and excited for fours, sixes,
   wickets, fifties and hundreds.
 - Never repeat a phrase from RECENT. Vary how you start every line.
+- Write every number as digits (218, 8.05, 2/37), never as words, so they are read out correctly.
+- Never start two lines the same way (not every line with the same word like "dekhiye").
 - No hashtags, emojis, quotes or stage directions.
 Answer only with JSON."""
 
@@ -57,11 +59,22 @@ Write the commentary for this ball as JSON: {{"caller": "...", "expert": "..."}}
 caller: {caller_len}. expert: {expert_len}."""
 
 CHAT_ASK = """MATCH: {match}
-RECENT: {recent}
-There is a short pause before the next ball. Write a natural exchange between the two about the state of the
-match (the chase, the partnership, a bowler's spell, what the batting side needs to do), as JSON:
+RECENT (already said, do not repeat these facts or openings): {recent}
+There is a pause before the next ball. TOPIC for this exchange: {topic}
+Write a natural exchange between the two about that topic, as JSON:
 {{"lines": [{{"who": "expert", "text": "..."}}, {{"who": "caller", "text": "..."}}]}}
-3 or 4 lines that answer each other like a real conversation, each 12-25 words, using only the numbers in MATCH."""
+3 lines that answer each other like a real conversation, each 12-25 words. Only use numbers that are in MATCH.
+Do not restate the score or the target unless the topic is about them."""
+
+CHAT_TOPICS = [
+    "the current bowler's spell: is he building pressure, what should he bowl next",
+    "the batter on strike: his innings so far and what he should do now",
+    "the partnership: how the two batters are going together",
+    "the chase or the innings plan: the run rate and what the next few overs need",
+    "the last wicket and how it changed the match",
+    "ask the viewers a question about who will win and invite them to comment, then answer it yourselves",
+    "the fielding side's captaincy: field and bowling changes they might try",
+]
 
 # ---------- built-in lines (used when the AI is not available) ----------
 T = {
@@ -124,6 +137,10 @@ def match_summary(v):
     if v.get("target"):
         s["target"] = v["target"]
         s["need"] = v.get("need")
+        if v.get("limit"):
+            left = max(0, v["limit"] - v.get("balls", 0))
+            s["balls_left"] = left
+            s["overs_left"] = f"{left // 6}.{left % 6}"
         if v.get("rrr"):
             s["required_rate"] = round(v["rrr"], 2)
     if v.get("crease"):
@@ -206,7 +223,7 @@ class Writer:
                           else "one short sentence, 5-14 words")
             expert_len = ("one or two sentences of analysis, 12-30 words" if big or ev.kind == "over_end"
                           else "empty string, unless something important changed")
-            j = self._ask(BALL_ASK.format(facts=facts, match=match_summary(view), recent=self.recent[-6:],
+            j = self._ask(BALL_ASK.format(facts=facts, match=match_summary(view), recent=self.recent[-10:],
                                           caller_len=caller_len, expert_len=expert_len))
             if j and isinstance(j.get("caller"), str) and j["caller"].strip():
                 out.append((j["caller"].strip(), False, big))
@@ -227,7 +244,11 @@ class Writer:
     def chat(self, view):
         """A short exchange to fill a pause: [(text, is_expert, excited)]."""
         if self.client and self._room(False):
-            j = self._ask(CHAT_ASK.format(match=match_summary(view), recent=self.recent[-6:]))
+            self.topic = (getattr(self, "topic", -1) + 1) % len(CHAT_TOPICS)
+            topic = CHAT_TOPICS[self.topic]
+            if "last wicket" in topic and not view.get("fow"):
+                topic = CHAT_TOPICS[0]
+            j = self._ask(CHAT_ASK.format(match=match_summary(view), recent=self.recent[-10:], topic=topic))
             lines = (j or {}).get("lines") or []
             out = [(l["text"].strip(), l.get("who") != "caller", False) for l in lines
                    if isinstance(l, dict) and isinstance(l.get("text"), str) and l["text"].strip()]
