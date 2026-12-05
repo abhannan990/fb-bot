@@ -1,5 +1,19 @@
 # Step 7: Free live cricket stream (YouTube first)
 
+## Quickest way: automatic, from GitHub (no server needed)
+1. Get your YouTube stream key (part A below).
+2. GitHub repo → **Settings → Secrets and variables → Actions → New repository secret**:
+   name `YOUTUBE_STREAM_KEY`, paste the key.
+3. That's all. Every 10 minutes GitHub checks for a Pakistan match. It goes on air **10 minutes before the
+   start** with a "Starting soon" screen and countdown, then streams the whole match in Urdu and stops at the end.
+   - Pause it: **Settings → Secrets and variables → Actions → Variables** → `LIVE_ENABLED` = `false`.
+   - Other teams: variable `LIVE_TEAM` (e.g. `Pakistan,Lahore Qalandars`). Quality: `LIVE_HEIGHT` = `720` or `1080`.
+   - Test matches are skipped (a 5-day stream would sit on frozen screens at breaks).
+   - Start by hand any time: **Actions → Go live (YouTube) → Run workflow**.
+
+The server way below is for later, if you want it to run on your own free server instead.
+
+
 The stream waits for Pakistan's next live match and goes live by itself. Every ball comes from ESPN's free
 score feed. The bot writes its own commentary line with Gemini (free), reads it out with two free voices,
 and shows the live screen with photos, the score, the partnership, the bowler's figures and pop-ups for

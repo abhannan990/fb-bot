@@ -248,6 +248,28 @@ class Producer:
         pcm = speak_lines(lines) if lines else None
         return Update(cur.base, cur.view, "chat", None, None, pcm, None, cur.facts) if pcm else None
 
+    def prematch(self):
+        st = espn.start_time(self.m.info.get("start", "")) if self.m.info.get("start") else None
+        when = ""
+        if st:
+            import datetime as dt
+            pk = dt.datetime.fromtimestamp(st, dt.timezone(dt.timedelta(hours=5)))
+            when = "Match starts at " + pk.strftime("%I:%M %p").lstrip("0") + " Pakistan time"
+        info = self.m.info
+        base = self.screen.prematch(info, when).copy()
+        facts = [x for x in (info.get("title"), info.get("format"), info.get("venue"), info.get("description"),
+                             "Write your prediction in the comments") if x]
+        up = Update(base, {"prematch": True}, "prematch", None, "Starting soon. Stay with us!", None, None, facts)
+        up.start = st
+        return up
+
+    def prematch_chat(self):
+        st = espn.start_time(self.m.info.get("start", "")) if self.m.info.get("start") else None
+        mins = (st - time.time()) / 60 if st else None
+        lines = self.writer.prematch(self.m.info, mins)
+        pcm = speak_lines(lines) if lines else None
+        return Update(None, None, "chat", None, None, pcm, None, None) if pcm else None
+
     def goodbye(self, cur):
         return Update(cur.base, cur.view, "chat", None, "Thanks for watching!", speak_lines(self.writer.goodbye()),
                       None, cur.facts)
@@ -315,6 +337,15 @@ class Renderer:
         while d.textlength(self.line, font=f) > W - 70 - x0 - 210 and f.size > 18:
             f = IB(f.size - 2)
         d.text((x0, 950), shown, font=f, fill=WHITE)
+        # countdown before the first ball
+        st = getattr(self.cur, "start", None)
+        if self.cur.kind == "prematch" and st:
+            left = int(st - time.time())
+            txt = f"STARTS IN {left // 60:02d}:{left % 60:02d}" if left > 0 else "STARTING NOW"
+            f2 = IK(64)
+            w2 = d.textlength(txt, font=f2)
+            d.rounded_rectangle((W / 2 - w2 / 2 - 40, 735, W / 2 + w2 / 2 + 40, 820), radius=24, fill=(14, 52, 36))
+            d.text((W / 2 - w2 / 2, 743), txt, font=f2, fill=GOLD)
         # ticker
         if self.ticker is not None:
             vis = W - 60 - 280
@@ -398,7 +429,8 @@ def run(args):
 
         def brain():
             """Polls the score, writes and voices each ball, and fills pauses with chat. Never blocks the frames."""
-            inbox.put(prod.ball(items[-1]))
+            started = bool(items)
+            inbox.put(prod.ball(items[-1]) if started else [prod.prematch()])
             k, last_poll, last_ball = 0, 0.0, time.time()
             while not stop.is_set():
                 time.sleep(0.5)
@@ -407,6 +439,11 @@ def run(args):
                     k += 1
                     try:
                         new = match.poll()
+                        if new and not started:  # first ball: from the starting-soon screen to the match
+                            started = True
+                            prod.warm(new[:-1])
+                            new = new[-1:]
+                            log("First ball, the match is on")
                         for it in new:
                             inbox.put(prod.ball(it))
                         if new:
@@ -418,13 +455,17 @@ def run(args):
                             return
                     except Exception as e:
                         log(f"poll failed: {e}")
-                    if time.time() - last_ball > args.idle_end * 60:
+                    if started and time.time() - last_ball > args.idle_end * 60:
                         log(f"No ball for {args.idle_end} minutes (break, rain or stumps): ending this stream")
                         finished.set()
                         return
+                if not started and time.time() - last_ball > args.pre_max * 60:
+                    log(f"No ball after {args.pre_max} minutes on air: ending")
+                    finished.set()
+                    return
                 if want_chat.is_set() and ren.cur:
                     want_chat.clear()
-                    c = prod.chat(ren.cur)
+                    c = prod.chat(ren.cur) if started else prod.prematch_chat()
                     if c:
                         inbox.put([c])
         threading.Thread(target=brain, daemon=True).start()
@@ -473,6 +514,9 @@ def run(args):
                     mix.add_voice(chat_slot.pcm, chat=True)
                 chat_slot = None
             # ask for the next chat early, so it is ready the moment the voice stops (no silent gaps)
+            if ren.cur is not None and ren.cur.kind == "prematch" and chats >= args.chats and idle \
+                    and t - ball_voice_end > 10:
+                chats, ball_voice_end = 0, t     # before the match: a few lines, a short pause, a few more
             need_chat = chat_slot is None and chats < args.chats and ren.cur is not None
             if args.replay:
                 if not pending and todo and t >= next_due and inbox.empty():
@@ -552,6 +596,7 @@ def main():
     ap.add_argument("--wait", action="store_true", help="server mode: wait for each live match and stream it")
     ap.add_argument("--wait-every", type=int, default=300, help="seconds between checks while waiting")
     ap.add_argument("--chats", type=int, default=3, help="chat exchanges allowed between two balls")
+    ap.add_argument("--pre-max", type=int, default=90, help="minutes to wait on air for the first ball")
     ap.add_argument("--idle-end", type=int, default=25, help="minutes without a ball before the stream ends")
     ap.add_argument("--end-after", type=int, default=90, help="seconds to stay on air after the match ends")
     a = ap.parse_args()

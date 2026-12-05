@@ -26,12 +26,13 @@ def _get(url, **params):
 
 
 def matches():
-    """[(league_id, event_id, state, name)] for all current cricket matches. state: pre / in / post."""
+    """[(league_id, event_id, state, name, start_iso)] for all current cricket matches. state: pre / in / post."""
     out = []
     for sp in _get(HEADER, sport="cricket").get("sports", []):
         for lg in sp.get("leagues", []):
             for ev in lg.get("events", []):
-                out.append((lg.get("id"), ev.get("id"), ev.get("status"), ev.get("name") or ev.get("shortName", "")))
+                out.append((lg.get("id"), ev.get("id"), ev.get("status"), ev.get("name") or ev.get("shortName", ""),
+                            ev.get("date", "")))
     return out
 
 
@@ -43,6 +44,15 @@ def find(team_words=("Pakistan",), finished=False):
     found = [m for m in found if m[2] in order]
     found.sort(key=lambda m: order[m[2]])
     return found[0] if found else None
+
+
+def start_time(iso):
+    """ESPN time like 2026-12-03T04:30Z -> unix seconds (or None)."""
+    import datetime as dt
+    try:
+        return dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp()
+    except Exception:
+        return None
 
 
 class Match:
@@ -68,7 +78,7 @@ class Match:
         self.info = {"title": h.get("name", ""), "short": h.get("shortName", ""),
                      "description": h.get("description", ""), "format": comp.get("class", {}).get("eventType", ""),
                      "limited": comp.get("limitedOvers", True), "teams": teams, "venue": venue,
-                     "status": comp.get("status", {}).get("type", {})}
+                     "status": comp.get("status", {}).get("type", {}), "start": comp.get("date", "")}
         return self.info
 
     # ---- balls ----

@@ -1,0 +1,53 @@
+name: Live stream (automatic)
+
+# Checks every 10 minutes. When a Pakistan match is about to start (or already live), it goes on air
+# 10 minutes before the first ball with the "starting soon" screen, then streams the whole match.
+# Keys: YOUTUBE_STREAM_KEY (and later FACEBOOK_STREAM_KEY) in Settings > Secrets and variables > Actions.
+# To pause it: Settings > Secrets and variables > Actions > Variables > LIVE_ENABLED = false
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: go-live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    if: vars.LIVE_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is there a match?
+        id: check
+        env:
+          LIVE_TEAM: ${{ vars.LIVE_TEAM || 'Pakistan' }}
+          HAS_KEY: ${{ secrets.YOUTUBE_STREAM_KEY != '' || secrets.FACEBOOK_STREAM_KEY != '' }}
+        run: |
+          if [ "$HAS_KEY" != "true" ]; then echo "No stream key yet (add YOUTUBE_STREAM_KEY)"; exit 0; fi
+          pip install -q requests && python -m live.auto
+      - if: steps.check.outputs.go == '1'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        if: steps.check.outputs.go == '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Wait until 10 minutes before the start
+        if: steps.check.outputs.go == '1'
+        run: sleep ${{ steps.check.outputs.wait }}
+      - name: Stream
+        if: steps.check.outputs.go == '1'
+        env:
+          YOUTUBE_STREAM_KEY: ${{ secrets.YOUTUBE_STREAM_KEY }}
+          FACEBOOK_STREAM_KEY: ${{ secrets.FACEBOOK_STREAM_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LIVE_HEIGHT: ${{ vars.LIVE_HEIGHT || '720' }}
+        run: |
+          LEFT=$(( 20700 - ${{ steps.check.outputs.wait }} ))
+          python -m live.stream --league "${{ steps.check.outputs.league }}" --event "${{ steps.check.outputs.event }}" --seconds "$LEFT"

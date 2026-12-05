@@ -114,8 +114,7 @@ class Screen:
         img.paste(t, (int(x), int(y)), m)
         ImageDraw.Draw(img).rounded_rectangle((x, y, x + w, y + h), radius=16, outline=ring, width=4)
 
-    def badge(self, x, y, team, col):
-        r = 46
+    def badge(self, x, y, team, col, r=46):
         fl = PL.flag(country(team)) if country(team) else None
         if fl:
             fl = ImageOps.fit(fl, (2 * r, 2 * r), centering=(0.3 if country(team) == "pakistan" else 0.5, 0.5))
@@ -126,7 +125,45 @@ class Screen:
         else:
             self.d.ellipse((x - r, y - r, x + r, y + r), fill=col, outline=WHITE, width=4)
             ab = "".join(w[0] for w in team.split()[:3]).upper() or "?"
-            self.ct(x, y - 26, ab, A(38), WHITE)
+            self.ct(x, y - int(r * 0.57), ab, A(int(r * 0.83)), WHITE)
+
+    # ---------- before the first ball ----------
+    def prematch(self, info, start_text=""):
+        """'Starting soon' screen. The countdown itself is drawn on every frame by the stream."""
+        self._start()
+        d = self.d
+        self.rr((30, 24, W - 30, 96), 20, CARD)
+        d.text((56, 30), self.brand, font=A(48), fill=WHITE)
+        d.text((56 + self.tw(self.brand, A(48)) + 16, 52), self.sub, font=IB(20), fill=LIME)
+        self.rr((330, 42, 422, 78), 10, RED)
+        d.text((364, 47), "LIVE", font=IK(22), fill=WHITE)
+        teams = [t["name"] for t in info.get("teams", [])] or ["", ""]
+        a, b = (teams + [""])[:2]
+        self.card(160, 150, W - 160, 880)
+        self.ct(W / 2, 190, "STARTING SOON", IK(40), LIME)
+        title = info.get("title", "")
+        self.ct(W / 2, 250, title, self.fit(title, IB, 40, 1400), WHITE)
+        sub = " · ".join(x for x in (info.get("format", ""), info.get("venue", "")) if x)
+        self.ct(W / 2, 306, sub, self.fit(sub, IM, 26, 1400), MUTED)
+        self.badge(520, 500, a, GREEN, r=120)
+        self.badge(W - 520, 500, b, BLUE, r=120)
+        self.ct(520, 640, short(a, 22).upper(), self.fit(short(a, 22).upper(), IK, 34, 420), WHITE)
+        self.ct(W - 520, 640, short(b, 22).upper(), self.fit(short(b, 22).upper(), IK, 34, 420), WHITE)
+        self.ct(W / 2, 450, "VS", A(110), GOLD)
+        if start_text:
+            self.ct(W / 2, 684, start_text, IB(26), MUTED)
+        desc = (info.get("description") or "").split(" at ")[0]
+        self.ct(W / 2, 842, desc, self.fit(desc, IM, 22, 1400), MUTED)
+        # same commentary strip + ticker frames as the main screen
+        self.rr((30, 926, W - 30, 1012), 22, CARD, outline=LIME, w=3)
+        w = self.tw("LIVE COMMENTARY", IK(20)) + 56
+        self.rr((52, 938, 52 + w, 972), 17, LIME)
+        d.ellipse((62, 946, 80, 964), fill=WHITE)
+        d.text((90, 943), "LIVE COMMENTARY", font=IK(20), fill=BG)
+        self.rr((30, 1024, W - 30, 1070), 14, CARD)
+        self.rr((30, 1024, 260, 1070), 14, GREEN)
+        d.text((50, 1034), "MATCH FACTS", font=IK(22), fill=WHITE)
+        return self.img
 
     # ---------- the main screen ----------
     def base(self, v, watching=None):

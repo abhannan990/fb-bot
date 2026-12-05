@@ -66,6 +66,21 @@ Write a natural exchange between the two about that topic, as JSON:
 3 lines that answer each other like a real conversation, each 12-25 words. Only use numbers that are in MATCH.
 Do not restate the score or the target unless the topic is about them."""
 
+PRE_ASK = """MATCH COMING UP: {match}
+RECENT (already said): {recent}
+The stream is on air before the first ball. TOPIC: {topic}
+Write a natural exchange between the two as JSON:
+{{"lines": [{{"who": "caller", "text": "..."}}, {{"who": "expert", "text": "..."}}]}}
+3 lines, each 12-25 words. Do not invent players, records, the toss or the pitch report: talk only about what is given,
+the excitement, and the viewers."""
+
+PRE_TOPICS = [
+    "welcome the viewers to the stream and introduce the match, the teams, the format and the venue",
+    "ask viewers who will win and to write their prediction in the comments",
+    "what each team will want from this match, in general terms, and how long until the start",
+    "ask viewers to like the stream and subscribe so they never miss a live match",
+]
+
 CHAT_TOPICS = [
     "the current bowler's spell: is he building pressure, what should he bowl next",
     "the batter on strike: his innings so far and what he should do now",
@@ -104,6 +119,9 @@ T = {
         "rates": "مطلوبہ رن ریٹ {rrr} ہے، اور اس وقت رن ریٹ {crr} چل رہا ہے۔",
         "top_bat": "ٹاپ اسکورر {n}، {r} رنز {bl} گیندوں پر۔",
         "end": "میچ ختم ہو گیا۔ ہمارے ساتھ میچ دیکھنے کا بہت شکریہ، پھر ملیں گے!",
+        "pre": ["السلام علیکم اور خوش آمدید! میچ کچھ ہی دیر میں شروع ہونے والا ہے، ہمارے ساتھ رہیے۔",
+                "آپ کے خیال میں آج کون جیتے گا؟ کمنٹس میں اپنی پیشگوئی ضرور لکھیں۔",
+                "لائیو اسٹریم کو لائیک کریں اور چینل کو سبسکرائب کریں تاکہ کوئی میچ مس نہ ہو۔"],
     },
     "en": {
         "four": ["FOUR! {b} finds the gap and it races away!", "Cracking shot from {b}, four more!"],
@@ -118,6 +136,9 @@ T = {
         "rates": "The required rate is {rrr}, the current rate {crr}.",
         "top_bat": "Top scorer so far: {n} with {r} off {bl}.",
         "end": "That's the end of the match. Thanks for watching with us, see you next time!",
+        "pre": ["Welcome! The match starts very soon, stay with us.",
+                "Who do you think will win today? Write your prediction in the comments.",
+                "Like the stream and subscribe so you never miss a live match."],
     },
 }
 T["hi"] = T["en"]  # Hindi uses the AI; built-in fallback in English
@@ -279,6 +300,25 @@ class Writer:
                 return out[:4]
         s = self.stat(view)
         return [(s, True, False)] if s else []
+
+    def prematch(self, info, minutes_left=None):
+        """Talk before the first ball: [(text, is_expert, excited)]."""
+        self.pre_i = getattr(self, "pre_i", -1) + 1
+        if self.client and self._room(False):
+            m = {"title": info.get("title"), "teams": [t["name"] for t in info.get("teams", [])],
+                 "format": info.get("format"), "venue": info.get("venue"), "series": info.get("description")}
+            if minutes_left is not None:
+                m["minutes until the start"] = max(0, int(minutes_left))
+            j = self._ask(PRE_ASK.format(match=m, recent=self.recent[-8:], topic=PRE_TOPICS[self.pre_i % len(PRE_TOPICS)]))
+            lines = (j or {}).get("lines") or []
+            out = [(l["text"].strip(), l.get("who") == "expert", False) for l in lines
+                   if isinstance(l, dict) and isinstance(l.get("text"), str) and l["text"].strip()]
+            if out:
+                self.recent += [t for t, _, _ in out]
+                log("pre: " + " | ".join(t for t, _, _ in out[:3]))
+                return out[:3]
+        pre = _tl()["pre"]
+        return [(pre[self.pre_i % len(pre)], self.pre_i % 2 == 1, False)]
 
     def stat(self, view):
         t, opts = _tl(), []
