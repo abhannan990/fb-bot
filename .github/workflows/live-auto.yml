@@ -2,6 +2,8 @@ name: Live stream (automatic)
 
 # Checks every 10 minutes. When an international or top-league match is about to start (or already live), it goes on air
 # 10 minutes before the first ball with the "starting soon" screen, then streams the whole match.
+# Up to two matches at the same time (variable LIVE_MAX), each its own Facebook live video.
+# Tests go on air session by session: the stream ends at lunch, tea, stumps or rain, and a new one starts when play resumes.
 # Keys: YOUTUBE_STREAM_KEY (and later FACEBOOK_STREAM_KEY) in Settings > Secrets and variables > Actions.
 # To pause it: Settings > Secrets and variables > Actions > Variables > LIVE_ENABLED = false
 on:
@@ -9,25 +11,46 @@ on:
     - cron: "*/10 * * * *"
   workflow_dispatch:
 
-concurrency:
-  group: go-live
-  cancel-in-progress: false
-
 jobs:
-  live:
+  check:
     if: vars.LIVE_ENABLED != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 358
+    timeout-minutes: 10
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+      matches: ${{ steps.check.outputs.matches }}
     steps:
       - uses: actions/checkout@v4
-      - name: Is there a match?
+      - name: Which matches are on?
         id: check
         env:
           LIVE_TEAM: ${{ vars.LIVE_TEAM }}
+          LIVE_MAX: ${{ vars.LIVE_MAX || '2' }}
           HAS_KEY: ${{ secrets.YOUTUBE_STREAM_KEY != '' || secrets.FACEBOOK_STREAM_KEY != '' || secrets.FB_PAGE_TOKEN != '' }}
         run: |
           if [ "$HAS_KEY" != "true" ]; then echo "No stream key yet (add YOUTUBE_STREAM_KEY)"; exit 0; fi
           pip install -q requests && python -m live.auto
+
+  live:
+    needs: check
+    if: needs.check.outputs.go == '1'
+    strategy:
+      fail-fast: false
+      matrix:
+        match: ${{ fromJSON(needs.check.outputs.matches) }}
+    # One stream per match: while a match is on air, later checks for it wait here and then look again
+    # (so a stream that hits the 6-hour limit, or a Test after a break, carries on).
+    concurrency:
+      group: go-live-${{ matrix.match.event }}
+      cancel-in-progress: false
+    name: ${{ matrix.match.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - name: Still on?
+        id: check
+        run: pip install -q requests && python -m live.auto --one "${{ matrix.match.league }}" "${{ matrix.match.event }}"
       - if: steps.check.outputs.go == '1'
         uses: actions/setup-python@v5
         with:
@@ -44,8 +67,10 @@ jobs:
       - name: Stream
         if: steps.check.outputs.go == '1'
         env:
-          YOUTUBE_STREAM_KEY: ${{ secrets.YOUTUBE_STREAM_KEY }}
-          FACEBOOK_STREAM_KEY: ${{ secrets.FACEBOOK_STREAM_KEY }}
+          # A fixed stream key can carry one match only, so it goes to the most important match.
+          # Facebook through the page token makes a new live video for each match.
+          YOUTUBE_STREAM_KEY: ${{ strategy.job-index == 0 && secrets.YOUTUBE_STREAM_KEY || '' }}
+          FACEBOOK_STREAM_KEY: ${{ strategy.job-index == 0 && secrets.FACEBOOK_STREAM_KEY || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
@@ -55,4 +80,4 @@ jobs:
           LIVE_HEIGHT: ${{ vars.LIVE_HEIGHT || '720' }}
         run: |
           LEFT=$(( 20700 - ${{ steps.check.outputs.wait }} ))
-          python -m live.stream --league "${{ steps.check.outputs.league }}" --event "${{ steps.check.outputs.event }}" --seconds "$LEFT"
+          python -m live.stream --league "${{ matrix.match.league }}" --event "${{ matrix.match.event }}" --seconds "$LEFT"
