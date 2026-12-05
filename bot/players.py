@@ -40,7 +40,7 @@ LIST_FILE = os.path.join(ROOT, "data", "players.txt")
 FONTS = os.path.join(ROOT, "assets", "fonts")
 
 OUT_W, OUT_H = 800, 1000          # saved headshot size (4:5)
-MIN_SIDE = 900                    # photos smaller than this are not HD enough
+MIN_SIDE = 600                    # photos smaller than this are too small for a sharp headshot
 REFRESH_DAYS = 30                 # look for a newer photo once a month
 
 TEAM_COLOURS = {
@@ -133,11 +133,34 @@ def headshot(img, face):
 
 # ---------- sources ----------
 
+_OV_TOKEN = []
+
+
+def _openverse_token():
+    """Openverse now limits anonymous use. With OPENVERSE_CLIENT_ID/SECRET set, a free token is used."""
+    if _OV_TOKEN:
+        return _OV_TOKEN[0]
+    cid, sec = os.environ.get("OPENVERSE_CLIENT_ID"), os.environ.get("OPENVERSE_CLIENT_SECRET")
+    tok = None
+    if cid and sec:
+        try:
+            tok = requests.post("https://api.openverse.org/v1/auth_tokens/token/", timeout=20, data={
+                "grant_type": "client_credentials", "client_id": cid, "client_secret": sec}).json().get("access_token")
+        except Exception as e:
+            log(f"Openverse token failed: {e}")
+    _OV_TOKEN.append(tok)
+    return tok
+
+
 def _openverse(name, limit=4):
     """Openverse search, kept only when the photo title or tags name the player."""
     out = []
+    headers = {"User-Agent": photos.UA}
+    token = _openverse_token()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
     try:
-        j = photos._get("https://api.openverse.org/v1/images/", params={
+        j = photos._get("https://api.openverse.org/v1/images/", headers=headers, params={
             "q": f"{name} cricket", "license_type": "commercial,modification", "page_size": 30,
             "mature": "false"}).json()
     except Exception as e:
@@ -202,8 +225,10 @@ def candidates(name):
         found += photos.wikimedia_people(name, limit=5, hint="cricketer")
     except Exception as e:
         log(f"Wikimedia failed for {name}: {e}")
-    found += _openverse(name)
+    if not os.environ.get("OPENVERSE_OFF"):
+        found += _openverse(name)
     found += _google_cc(name)
+    log(f"  {name}: {len(found)} free-licence photos found")
     return found
 
 
