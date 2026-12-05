@@ -477,7 +477,12 @@ def run(args):
         log("Nothing to send to: give --out FILE or a stream key")
         return 1
     out = Output(args.out, rtmp, args.record, FPS)
-    mix, ren = Mixer(), Renderer()
+    mix = Mixer()
+    if os.environ.get("LIVE_STYLE", "tv") == "classic":
+        ren = Renderer()
+    else:
+        from live.tv import TV
+        ren = TV(screen, match.info)
 
     inbox = queue.Queue()             # lists of updates made by the brain thread (live) or inline (replay)
     want_chat = threading.Event()

@@ -39,10 +39,11 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          TEAM="${{ github.event.inputs.team || 'Pakistan' }}"
+          TEAM="${{ github.event.inputs.team || 'Gulf Giants' }}"
           BALLS="${{ github.event.inputs.balls || '14' }}"
           SECS="${{ github.event.inputs.seconds || '180' }}"
           python -m live.stream --replay --team "$TEAM" --from-ball "-$BALLS" --gap 16 --seconds "$SECS" --out replay.mp4 \
+          || python -m live.stream --replay --team "Pakistan" --from-ball "-$BALLS" --gap 16 --seconds "$SECS" --out replay.mp4 \
           || python -m live.stream --replay --team "Jersey,Canada,Nepal,Bhutan" --from-ball "-$BALLS" --gap 16 --seconds "$SECS" --out replay.mp4
           ls -la replay.mp4
       - name: Save a small preview in the repo (previews/)
