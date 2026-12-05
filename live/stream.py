@@ -187,12 +187,33 @@ class Output:
 FB_GRAPH = "https://graph.facebook.com/" + os.environ.get("FB_GRAPH_VERSION", "v27.0")
 
 
+_PAGE_TOKEN = {}
+
+
+def fb_page_token(page, token):
+    """The page's own token. FB_PAGE_TOKEN may be a system-user (or user) token: then ask Facebook for the
+    page token with it (it never expires when the system-user token doesn't)."""
+    import requests
+    if (page, token) in _PAGE_TOKEN:
+        return _PAGE_TOKEN[(page, token)]
+    out = token
+    try:
+        j = requests.get(f"{FB_GRAPH}/{page}", timeout=30, params={"fields": "access_token", "access_token": token}).json()
+        if j.get("access_token"):
+            out = j["access_token"]
+    except Exception as e:
+        log(f"page token lookup failed: {e}")
+    _PAGE_TOKEN[(page, token)] = out
+    return out
+
+
 def fb_start(title, description):
     """Creates a live video on the page that goes live as soon as our stream arrives. Returns (id, rtmps url)."""
     import requests
     page, token = os.environ.get("FB_PAGE_ID"), os.environ.get("FB_PAGE_TOKEN")
     if not (page and token):
         return None, None
+    token = fb_page_token(page, token)
     try:
         r = requests.post(f"{FB_GRAPH}/{page}/live_videos", timeout=30, data={
             "status": "LIVE_NOW", "title": title[:250], "description": description, "access_token": token})
@@ -214,7 +235,8 @@ def fb_end(video_id):
         return
     try:
         requests.post(f"{FB_GRAPH}/{video_id}", timeout=30,
-                      data={"end_live_video": "true", "access_token": os.environ.get("FB_PAGE_TOKEN")})
+                      data={"end_live_video": "true",
+                            "access_token": fb_page_token(os.environ.get("FB_PAGE_ID"), os.environ.get("FB_PAGE_TOKEN"))})
         log("Facebook live video ended")
     except Exception as e:
         log(f"Facebook end failed: {e}")

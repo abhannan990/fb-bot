@@ -5,7 +5,7 @@ import sys
 
 import requests
 
-from live.stream import FB_GRAPH
+from live.stream import FB_GRAPH, fb_page_token
 
 
 def main():
@@ -15,6 +15,9 @@ def main():
         return 1
     dbg = requests.get(f"{FB_GRAPH}/me", timeout=30, params={"access_token": token, "fields": "id,name"}).json()
     print("token belongs to:", dbg.get("name"), dbg.get("id"), dbg.get("error", {}).get("message", ""))
+    token = fb_page_token(page, token)
+    me2 = requests.get(f"{FB_GRAPH}/me", timeout=30, params={"access_token": token, "fields": "id,name"}).json()
+    print("using token of:", me2.get("name"), me2.get("id"))
     perms = requests.get(f"{FB_GRAPH}/{page}", timeout=30, params={"access_token": token, "fields": "name,followers_count"}).json()
     print("page:", perms.get("name"), "followers:", perms.get("followers_count"), perms.get("error", {}).get("message", ""))
     r = requests.post(f"{FB_GRAPH}/{page}/live_videos", timeout=30, data={
