@@ -1,62 +1,215 @@
 {
+ "abrar-ahmed": {
+  "checked": 1796474612,
+  "credit": "Press Information Department / Public domain / Wikimedia Commons",
+  "file": "abrar-ahmed.jpg",
+  "name": "Abrar Ahmed",
+  "score": 17.11,
+  "source": "wikimedia",
+  "team": "Pakistan"
+ },
+ "babar-azam": {
+  "checked": 1796474585,
+  "file": null,
+  "name": "Babar Azam",
+  "team": "Pakistan"
+ },
  "charith-asalanka": {
-  "checked": 1796474478,
+  "checked": 1796474626,
   "file": null,
   "name": "Charith Asalanka",
   "team": "Sri Lanka"
  },
+ "dasun-shanaka": {
+  "checked": 1796474628,
+  "file": null,
+  "name": "Dasun Shanaka",
+  "team": "Sri Lanka"
+ },
+ "fakhar-zaman": {
+  "checked": 1796474593,
+  "credit": "Harvinder Chandigarh / CC BY 4.0 / Wikimedia Commons",
+  "file": "fakhar-zaman.jpg",
+  "name": "Fakhar Zaman",
+  "score": 19.23,
+  "source": "wikimedia",
+  "team": "Pakistan"
+ },
  "hardik-pandya": {
-  "checked": 1796474488,
+  "checked": 1796474639,
   "file": null,
   "name": "Hardik Pandya",
   "team": "India"
  },
+ "haris-rauf": {
+  "checked": 1796474601,
+  "credit": "Dave Morton / Public domain / Wikimedia Commons",
+  "file": "haris-rauf.jpg",
+  "name": "Haris Rauf",
+  "score": 14.44,
+  "source": "wikimedia",
+  "team": "Pakistan"
+ },
+ "imam-ul-haq": {
+  "checked": 1796474614,
+  "file": null,
+  "name": "Imam-ul-Haq",
+  "team": "Pakistan"
+ },
  "jasprit-bumrah": {
-  "checked": 1796474486,
+  "checked": 1796474637,
   "file": null,
   "name": "Jasprit Bumrah",
   "team": "India"
  },
+ "joe-root": {
+  "checked": 1796474647,
+  "credit": "Dave Morton / Public domain / Wikimedia Commons",
+  "file": "joe-root.jpg",
+  "name": "Joe Root",
+  "score": 9.56,
+  "source": "wikimedia",
+  "team": "England"
+ },
+ "kane-williamson": {
+  "checked": 1796474644,
+  "file": null,
+  "name": "Kane Williamson",
+  "team": "New Zealand"
+ },
+ "kusal-mendis": {
+  "checked": 1796474620,
+  "file": null,
+  "name": "Kusal Mendis",
+  "team": "Sri Lanka"
+ },
+ "maheesh-theekshana": {
+  "checked": 1796474623,
+  "file": null,
+  "name": "Maheesh Theekshana",
+  "team": "Sri Lanka"
+ },
  "mohammad-rizwan": {
-  "checked": 1796474445,
+  "checked": 1796474587,
   "file": null,
   "name": "Mohammad Rizwan",
   "team": "Pakistan"
  },
+ "naseem-shah": {
+  "checked": 1796474598,
+  "credit": "Nazly Ahmed / CC BY-SA 4.0 / Wikimedia Commons",
+  "file": "naseem-shah.jpg",
+  "name": "Naseem Shah",
+  "score": 12.14,
+  "source": "wikimedia",
+  "team": "Pakistan"
+ },
+ "pat-cummins": {
+  "checked": 1796474654,
+  "credit": "Prime Video AU & NZ / CC BY 3.0 / Wikimedia Commons",
+  "file": "pat-cummins.jpg",
+  "name": "Pat Cummins",
+  "score": 19.61,
+  "source": "wikimedia",
+  "team": "Australia"
+ },
  "pathum-nissanka": {
-  "checked": 1796474476,
+  "checked": 1796474624,
   "file": null,
   "name": "Pathum Nissanka",
   "team": "Sri Lanka"
  },
+ "rashid-khan": {
+  "checked": 1796474657,
+  "credit": "Afghanistan Cricket Board / CC BY 3.0 / Wikimedia Commons",
+  "file": "rashid-khan.jpg",
+  "name": "Rashid Khan",
+  "score": 24.34,
+  "source": "wikimedia",
+  "team": "Afghanistan"
+ },
  "rohit-sharma": {
-  "checked": 1796474483,
+  "checked": 1796474632,
   "file": null,
   "name": "Rohit Sharma",
   "team": "India"
  },
  "saim-ayub": {
-  "checked": 1796474461,
+  "checked": 1796474608,
   "file": null,
   "name": "Saim Ayub",
   "team": "Pakistan"
  },
  "salman-ali-agha": {
-  "checked": 1796474451,
+  "checked": 1796474595,
   "file": null,
   "name": "Salman Ali Agha",
   "team": "Pakistan"
  },
+ "saud-shakeel": {
+  "checked": 1796474616,
+  "file": null,
+  "name": "Saud Shakeel",
+  "team": "Pakistan"
+ },
+ "shadab-khan": {
+  "checked": 1796474607,
+  "credit": "Bruiek / CC BY-SA 4.0 / Wikimedia Commons",
+  "file": "shadab-khan.jpg",
+  "name": "Shadab Khan",
+  "score": 19.34,
+  "source": "wikimedia",
+  "team": "Pakistan"
+ },
+ "shaheen-afridi": {
+  "checked": 1796474590,
+  "file": null,
+  "name": "Shaheen Afridi",
+  "team": "Pakistan"
+ },
+ "shakib-al-hasan": {
+  "checked": 1796474661,
+  "credit": "Nurunnaby Chowdhury (Hasive) / CC BY-SA 4.0 / Wikimedia Commons",
+  "file": "shakib-al-hasan.jpg",
+  "name": "Shakib Al Hasan",
+  "score": 31.77,
+  "source": "wikimedia",
+  "team": "Bangladesh"
+ },
+ "shubman-gill": {
+  "checked": 1796474635,
+  "file": null,
+  "name": "Shubman Gill",
+  "team": "India"
+ },
+ "steve-smith": {
+  "checked": 1796474650,
+  "credit": "NAPARAZZI / CC BY-SA 2.0 / Wikimedia Commons",
+  "file": "steve-smith.jpg",
+  "name": "Steve Smith",
+  "score": 11.79,
+  "source": "wikimedia",
+  "team": "Australia"
+ },
  "suryakumar-yadav": {
-  "checked": 1796474490,
+  "checked": 1796474641,
   "file": null,
   "name": "Suryakumar Yadav",
   "team": "India"
  },
  "virat-kohli": {
-  "checked": 1796474481,
+  "checked": 1796474630,
   "file": null,
   "name": "Virat Kohli",
   "team": "India"
+ },
+ "wanindu-hasaranga": {
+  "checked": 1796474619,
+  "credit": "04 ATM 04 / CC BY-SA 4.0 / Wikimedia Commons",
+  "file": "wanindu-hasaranga.jpg",
+  "name": "Wanindu Hasaranga",
+  "score": 13.87,
+  "source": "wikimedia",
+  "team": "Sri Lanka"
  }
 }
