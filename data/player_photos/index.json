@@ -1,33 +1,54 @@
 {
  "abrar-ahmed": {
-  "checked": 1796484515,
+  "checked": 1796484690,
   "file": null,
   "name": "Abrar Ahmed",
   "team": "Pakistan"
  },
  "andre-russell": {
-  "checked": 1796484589,
+  "checked": 1796484749,
   "file": null,
   "name": "Andre Russell",
   "team": "West Indies"
  },
+ "babar-azam": {
+  "checked": 1796484669,
+  "credit": "Free licence (Bing filter) / factly.in",
+  "file": "babar-azam.jpg",
+  "name": "Babar Azam",
+  "score": 7.3,
+  "source": "bing-free",
+  "team": "Pakistan"
+ },
  "charith-asalanka": {
-  "checked": 1796484532,
+  "checked": 1796484704,
   "file": null,
   "name": "Charith Asalanka",
   "team": "Sri Lanka"
  },
+ "dasun-shanaka": {
+  "checked": 1796484706,
+  "file": null,
+  "name": "Dasun Shanaka",
+  "team": "Sri Lanka"
+ },
  "fakhar-zaman": {
-  "checked": 1796484485,
+  "checked": 1796484676,
   "file": null,
   "name": "Fakhar Zaman",
   "team": "Pakistan"
  },
  "finn-allen": {
-  "checked": 1796484587,
+  "checked": 1796484746,
   "file": null,
   "name": "Finn Allen",
   "team": "New Zealand"
+ },
+ "hardik-pandya": {
+  "checked": 1796484729,
+  "file": null,
+  "name": "Hardik Pandya",
+  "team": "India"
  },
  "haris-rauf": {
   "checked": 1796475069,
@@ -48,7 +69,7 @@
   "team": "Pakistan"
  },
  "jasprit-bumrah": {
-  "checked": 1796484562,
+  "checked": 1796484726,
   "file": null,
   "name": "Jasprit Bumrah",
   "team": "India"
@@ -63,19 +84,25 @@
   "team": "England"
  },
  "kane-williamson": {
-  "checked": 1796484573,
+  "checked": 1796484735,
   "file": null,
   "name": "Kane Williamson",
   "team": "New Zealand"
  },
  "kusal-mendis": {
-  "checked": 1796484523,
+  "checked": 1796484696,
   "file": null,
   "name": "Kusal Mendis",
   "team": "Sri Lanka"
  },
+ "maheesh-theekshana": {
+  "checked": 1796484699,
+  "file": null,
+  "name": "Maheesh Theekshana",
+  "team": "Sri Lanka"
+ },
  "mohammad-rizwan": {
-  "checked": 1796484482,
+  "checked": 1796484672,
   "file": null,
   "name": "Mohammad Rizwan",
   "team": "Pakistan"
@@ -99,7 +126,7 @@
   "team": "Australia"
  },
  "pathum-nissanka": {
-  "checked": 1796484529,
+  "checked": 1796484701,
   "file": null,
   "name": "Pathum Nissanka",
   "team": "Sri Lanka"
@@ -114,19 +141,22 @@
   "team": "Afghanistan"
  },
  "rohit-sharma": {
-  "checked": 1796484552,
-  "file": null,
+  "checked": 1796484721,
+  "credit": "Free licence (Bing filter) / ",
+  "file": "rohit-sharma.jpg",
   "name": "Rohit Sharma",
+  "score": 10.47,
+  "source": "bing-free",
   "team": "India"
  },
  "saim-ayub": {
-  "checked": 1796484512,
+  "checked": 1796484687,
   "file": null,
   "name": "Saim Ayub",
   "team": "Pakistan"
  },
  "salman-ali-agha": {
-  "checked": 1796484489,
+  "checked": 1796484679,
   "file": null,
   "name": "Salman Ali Agha",
   "team": "Pakistan"
@@ -141,7 +171,7 @@
   "team": "Pakistan"
  },
  "shadab-khan": {
-  "checked": 1796484510,
+  "checked": 1796484684,
   "file": null,
   "name": "Shadab Khan",
   "team": "Pakistan"
@@ -155,8 +185,14 @@
   "source": "wikimedia-lead",
   "team": "Pakistan"
  },
+ "shakib-al-hasan": {
+  "checked": 1796484743,
+  "file": null,
+  "name": "Shakib Al Hasan",
+  "team": "Bangladesh"
+ },
  "shubman-gill": {
-  "checked": 1796484554,
+  "checked": 1796484724,
   "file": null,
   "name": "Shubman Gill",
   "team": "India"
@@ -171,15 +207,18 @@
   "team": "Australia"
  },
  "suryakumar-yadav": {
-  "checked": 1796484569,
+  "checked": 1796484732,
   "file": null,
   "name": "Suryakumar Yadav",
   "team": "India"
  },
  "virat-kohli": {
-  "checked": 1796484537,
-  "file": null,
+  "checked": 1796484714,
+  "credit": "Free licence (Bing filter) / ta.wikipedia.org",
+  "file": "virat-kohli.jpg",
   "name": "Virat Kohli",
+  "score": 25.17,
+  "source": "bing-free",
   "team": "India"
  },
  "wanindu-hasaranga": {
