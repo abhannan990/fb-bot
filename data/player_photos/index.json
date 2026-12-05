@@ -1,36 +1,42 @@
 {
  "abrar-ahmed": {
-  "checked": 1796477500,
+  "checked": 1796484222,
   "file": null,
   "name": "Abrar Ahmed",
   "team": "Pakistan"
  },
  "babar-azam": {
-  "checked": 1796477483,
+  "checked": 1796484206,
   "file": null,
   "name": "Babar Azam",
   "team": "Pakistan"
  },
  "charith-asalanka": {
-  "checked": 1796477511,
+  "checked": 1796484233,
   "file": null,
   "name": "Charith Asalanka",
   "team": "Sri Lanka"
  },
  "dasun-shanaka": {
-  "checked": 1796477512,
+  "checked": 1796484235,
   "file": null,
   "name": "Dasun Shanaka",
   "team": "Sri Lanka"
  },
  "fakhar-zaman": {
-  "checked": 1796477488,
+  "checked": 1796484211,
   "file": null,
   "name": "Fakhar Zaman",
   "team": "Pakistan"
  },
+ "finn-allen": {
+  "checked": 1796484260,
+  "file": null,
+  "name": "Finn Allen",
+  "team": "New Zealand"
+ },
  "hardik-pandya": {
-  "checked": 1796477524,
+  "checked": 1796484247,
   "file": null,
   "name": "Hardik Pandya",
   "team": "India"
@@ -54,7 +60,7 @@
   "team": "Pakistan"
  },
  "jasprit-bumrah": {
-  "checked": 1796477522,
+  "checked": 1796484245,
   "file": null,
   "name": "Jasprit Bumrah",
   "team": "India"
@@ -69,25 +75,25 @@
   "team": "England"
  },
  "kane-williamson": {
-  "checked": 1796477528,
+  "checked": 1796484251,
   "file": null,
   "name": "Kane Williamson",
   "team": "New Zealand"
  },
  "kusal-mendis": {
-  "checked": 1796477505,
+  "checked": 1796484227,
   "file": null,
   "name": "Kusal Mendis",
   "team": "Sri Lanka"
  },
  "maheesh-theekshana": {
-  "checked": 1796477507,
+  "checked": 1796484229,
   "file": null,
   "name": "Maheesh Theekshana",
   "team": "Sri Lanka"
  },
  "mohammad-rizwan": {
-  "checked": 1796477485,
+  "checked": 1796484208,
   "file": null,
   "name": "Mohammad Rizwan",
   "team": "Pakistan"
@@ -111,7 +117,7 @@
   "team": "Australia"
  },
  "pathum-nissanka": {
-  "checked": 1796477509,
+  "checked": 1796484231,
   "file": null,
   "name": "Pathum Nissanka",
   "team": "Sri Lanka"
@@ -126,19 +132,19 @@
   "team": "Afghanistan"
  },
  "rohit-sharma": {
-  "checked": 1796477518,
+  "checked": 1796484240,
   "file": null,
   "name": "Rohit Sharma",
   "team": "India"
  },
  "saim-ayub": {
-  "checked": 1796477496,
+  "checked": 1796484219,
   "file": null,
   "name": "Saim Ayub",
   "team": "Pakistan"
  },
  "salman-ali-agha": {
-  "checked": 1796477490,
+  "checked": 1796484213,
   "file": null,
   "name": "Salman Ali Agha",
   "team": "Pakistan"
@@ -153,7 +159,7 @@
   "team": "Pakistan"
  },
  "shadab-khan": {
-  "checked": 1796477494,
+  "checked": 1796484217,
   "file": null,
   "name": "Shadab Khan",
   "team": "Pakistan"
@@ -168,13 +174,13 @@
   "team": "Pakistan"
  },
  "shakib-al-hasan": {
-  "checked": 1796477535,
+  "checked": 1796484258,
   "file": null,
   "name": "Shakib Al Hasan",
   "team": "Bangladesh"
  },
  "shubman-gill": {
-  "checked": 1796477520,
+  "checked": 1796484243,
   "file": null,
   "name": "Shubman Gill",
   "team": "India"
@@ -189,13 +195,13 @@
   "team": "Australia"
  },
  "suryakumar-yadav": {
-  "checked": 1796477526,
+  "checked": 1796484249,
   "file": null,
   "name": "Suryakumar Yadav",
   "team": "India"
  },
  "virat-kohli": {
-  "checked": 1796477515,
+  "checked": 1796484238,
   "file": null,
   "name": "Virat Kohli",
   "team": "India"
