@@ -171,6 +171,7 @@ class TV:
         self.bug = None
         self.ev_sprites = None
         self._rays = {}
+        self._sil = {}
         self.top = self._top()
         rnd = random.Random(7)
         self.specks = [(rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(10, 30), rnd.randint(2, 5), rnd.random() * 6)
@@ -201,7 +202,44 @@ class TV:
         return im
 
     def photo(self, name, team, w, h):
-        return self.s.player_img(name, team, w, h)
+        """Real photo when we have one, otherwise a player silhouette in the team's colours."""
+        from bot import players as PL
+        from live.screen import country
+        k = (name, w, h)
+        if k in self.s._photo_cache:
+            return self.s._photo_cache[k]
+        c = country(team)
+        src, real = PL.photo_or_card(name, c and c.title(), fetch=False)
+        if real:
+            out = ImageOps.fit(src, (w, h), centering=(0.5, 0.3))
+            self.s._photo_cache[k] = out
+            return out
+        return self._silhouette(name, team, w, h)
+
+    def _silhouette(self, name, team, w, h):
+        k = ("sil", name, team, w, h)
+        if k in self._sil:
+            return self._sil[k]
+        col, dark = self.tc(team, 0), self.tc(team, 1)
+        S = 600
+        im = Image.new("RGB", (S, S), dark)
+        d = ImageDraw.Draw(im)
+        for y in range(S):   # soft light from the top
+            a = max(0, 1 - y / S)
+            d.line((0, y, S, y), fill=tuple(int(dk + (c - dk) * 0.35 * a) for dk, c in zip(dark, col)))
+        body = tuple(int(x * 0.55) for x in col)
+        d.ellipse((S * 0.12, S * 0.62, S * 0.88, S * 1.4), fill=body)            # shoulders
+        d.rectangle((S * 0.42, S * 0.5, S * 0.58, S * 0.7), fill=body)            # neck
+        d.ellipse((S * 0.3, S * 0.18, S * 0.7, S * 0.6), fill=body)              # head
+        d.chord((S * 0.27, S * 0.14, S * 0.73, S * 0.46), 180, 360, fill=tuple(int(x * 0.4) for x in col))  # cap
+        d.rectangle((S * 0.27, S * 0.29, S * 0.84, S * 0.33), fill=tuple(int(x * 0.4) for x in col))       # peak
+        if w <= 160:   # small circles: initials help tell players apart
+            ini = "".join(p[0] for p in name.split()[:2]).upper()
+            f = A(170)
+            d.text((S / 2 - d.textlength(ini, font=f) / 2, S * 0.66), ini, font=f, fill=WHITE)
+        out = ImageOps.fit(im, (w, h), centering=(0.5, 0.4))
+        self._sil[k] = out
+        return out
 
     # ---------- top bar (made once) ----------
     def _top(self):
@@ -218,8 +256,9 @@ class TV:
             x += l2.width + 18
         league = self.info.get("league") or ""
         m = re.search(r"\(([^)]+)\)", league)
-        big = m.group(1) if m else (league.split(",")[0] if len(league) <= 22 else "".join(
-            w[0] for w in league.split() if w[:1].isalpha()).upper())
+        words = [w for w in re.sub(r"\b(19|20)\d\d(/\d+)?\b", "", league).split() if w[:1].isalnum()]
+        big = m.group(1) if m else (league if len(league) <= 18 else
+                                    "".join(w if any(c.isdigit() for c in w) else w[0].upper() for w in words))
         big = big or "LIVE CRICKET"
         f = fit(d, big, A, 74, 1256 - x)
         d.text((x + (1256 - x - d.textlength(big, font=f)) / 2, 20), big, font=f, fill=GOLD)
@@ -466,7 +505,7 @@ class TV:
         d.line((560, 0, 500, 200), fill=bc, width=6)
         lg = self.logo(v["bat_team"], 62)
         im.paste(lg, (20, 30), lg)
-        d.text((175, 16), short(v["bat_team"], 18).upper(), font=fit(d, short(v["bat_team"], 18).upper(), IK, 34, 330), fill=WHITE)
+        d.text((175, 16), v["bat_team"].upper(), font=fit(d, v["bat_team"].upper(), IK, 34, 340), fill=WHITE)
         bx = 590
         for i, bt in enumerate(v["crease"][:2]):
             yy = 22 + i * 82
