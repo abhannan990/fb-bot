@@ -174,10 +174,12 @@ class Writer:
                 cfg["thinking_config"] = {"thinking_budget": 0}
             try:
                 r = self.client.models.generate_content(model=model, contents=prompt, config=cfg)
-                m = re.search(r"\{.*\}", r.text or "", re.S)
-                if m:
-                    return json.loads(m.group(0))
-                return None
+                txt = r.text or ""
+                i = txt.find("{")
+                if i < 0:
+                    return None
+                obj, _ = json.JSONDecoder().raw_decode(txt[i:])  # first JSON object only
+                return obj if isinstance(obj, dict) else None
             except Exception as e:
                 msg = str(e)
                 log(f"Gemini {model} failed: {msg[:100]}")
@@ -187,7 +189,7 @@ class Writer:
                 if "404" in msg or "NOT_FOUND" in msg or "not supported" in msg:
                     self.models.remove(model)
                     continue
-                if "429" in msg and model != self.models[-1]:
+                if any(c in msg for c in ("429", "503", "UNAVAILABLE", "Extra data", "Expecting")) and model != self.models[-1]:
                     continue
                 return None
         return None
@@ -218,6 +220,7 @@ class Writer:
                 if s:
                     out.append((s, True, False))
         self.recent += [t for t, _, _ in out]
+        log("ball: " + " | ".join(t for t, _, _ in out))
         return out
 
     # ---------- between balls ----------
@@ -230,6 +233,7 @@ class Writer:
                    if isinstance(l, dict) and isinstance(l.get("text"), str) and l["text"].strip()]
             if out:
                 self.recent += [t for t, _, _ in out]
+                log("chat: " + " | ".join(t for t, _, _ in out[:4]))
                 return out[:4]
         s = self.stat(view)
         return [(s, True, False)] if s else []
