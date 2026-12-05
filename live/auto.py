@@ -18,7 +18,8 @@ def pick(team_words):
     now = time.time()
     best = None
     for league, event, state, name, start in espn.matches():
-        if not any(w.lower() in name.lower() for w in team_words):
+        text = (name + " " + espn.LEAGUE_NAMES.get(league, "")).lower()   # team names or the tournament's name
+        if not any(w.lower() in text for w in team_words):
             continue
         if state not in ("pre", "in"):
             continue
