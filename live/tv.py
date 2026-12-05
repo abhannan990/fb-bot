@@ -21,6 +21,8 @@ SPOT_EVERY = 150.0   # a "player in focus" panel every few minutes when nothing 
 SPOT_FOR = 9.0
 CARD_Y0, CARD_Y1 = 170, 730
 SB_Y = 805           # score bar top
+FLY = 0.6            # seconds the ball takes to fly into 'this over'
+ASK_EVERY, ASK_FOR = 180.0, 8.0   # 'comment your prediction' pop-up
 FALLBACK = [((0, 120, 60), (0, 55, 30)), ((40, 90, 200), (14, 32, 80))]
 
 
@@ -172,6 +174,17 @@ class TV:
         self.ev_sprites = None
         self._rays = {}
         self._sil = {}
+        self.ball_t, self.gap = -99.0, 35.0
+        self.ask_t, self.ask_i = 60.0 - ASK_EVERY, 0
+        wm = Image.new("L", (320, 185), 0)
+        wd = ImageDraw.Draw(wm)
+        for i in range(320):
+            wd.line((i, 0, i, 185), fill=int(70 * math.sin(math.pi * i / 320) ** 2))
+        self.wave_mask = wm
+        rnd2 = random.Random(11)
+        names = list(self.col) or ["a", "b"]
+        self.flags = [(rnd2.uniform(30, W - 30), rnd2.uniform(355, 470), names[i % len(names)], rnd2.random() * 6)
+                      for i in range(14)]
         self.top = self._top()
         rnd = random.Random(7)
         self.specks = [(rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(10, 30), rnd.randint(2, 5), rnd.random() * 6)
@@ -358,39 +371,53 @@ class TV:
         return im, d
 
     def _panels(self, v):
+        """Centre panels: (background sprite, animate(draw, img, x, y, k)) - bars and numbers grow in as k goes 0 -> 1."""
         out = []
         bc, wc = self.tc(v["bat_team"]), self.tc(v["bowl_team"])
         if v.get("win") is not None:
             im, d = self._panel("WIN PREDICTOR")
-            for i, (tm, pct, c) in enumerate(((v["bat_team"], v["win"], bc), (v["bowl_team"], 100 - v["win"], wc))):
+            rows = ((v["bat_team"], v["win"], bc), (v["bowl_team"], 100 - v["win"], wc))
+            for i, (tm, pct, c) in enumerate(rows):
                 y = 110 + i * 170
-                im.paste(self.logo(tm, 44), (28, y), self.logo(tm, 44))
+                lg = self.logo(tm, 44)
+                im.paste(lg, (28, y), lg)
                 d.text((140, y + 4), short(tm, 16).upper(), font=IK(30), fill=WHITE)
                 d.rounded_rectangle((140, y + 54, 530, y + 86), 16, fill=(30, 36, 60))
-                d.rounded_rectangle((140, y + 54, 140 + max(32, int(390 * pct / 100)), y + 86), 16, fill=c)
-                d.text((530 - d.textlength(f"{pct}%", font=A(46)), y - 8), f"{pct}%", font=A(46), fill=c)
             d.text((28, 430), v["need"][:44], font=fit(d, v["need"], IB, 24, 500), fill=GOLD)
-            out.append(im)
+
+            def anim(dr, img, x, y, k, rows=rows):
+                for i, (tm, pct, c) in enumerate(rows):
+                    yy = y + 110 + i * 170
+                    dr.rounded_rectangle((x + 140, yy + 54, x + 140 + max(32, int(390 * pct / 100 * k)), yy + 86), 16, fill=c)
+                    s = f"{int(round(pct * k))}%"
+                    dr.text((x + 530 - dr.textlength(s, font=A(46)), yy - 8), s, font=A(46), fill=c)
+            out.append((im, anim))
         pr, pb, parts = v["partnership"]
         if pb:
             im, d = self._panel("PARTNERSHIP", LIME)
-            d.text((280 - d.textlength(str(pr), font=A(150)) / 2, 80), str(pr), font=A(150), fill=WHITE)
             s = f"runs from {pb} balls"
             d.text((280 - d.textlength(s, font=IB(30)) / 2, 270), s, font=IB(30), fill=MUTED)
             tot = sum(r for _, r in parts) or 1
-            x = 30
+            segs, x = [], 30
             for i, (nm, r) in enumerate(parts[:2]):
                 wdt = max(60, int(500 * r / tot)) if len(parts) > 1 else 500
                 wdt = min(wdt, 530 - x)
-                d.rounded_rectangle((x, 340, x + wdt, 380), 14, fill=LIME if i == 0 else (90, 160, 200))
+                segs.append((x, wdt, LIME if i == 0 else (90, 160, 200)))
                 lab = f"{nm.split()[-1]} {r}"
                 d.text((x if i == 0 else 530 - d.textlength(lab, font=IB(26)), 395), lab, font=IB(26), fill=WHITE)
                 x += wdt + 6
-            out.append(im)
+
+            def anim(dr, img, x, y, k, pr=pr, segs=segs):
+                s = str(int(round(pr * k)))
+                dr.text((x + 280 - dr.textlength(s, font=A(150)) / 2, y + 80), s, font=A(150), fill=WHITE)
+                for sx, wdt, c in segs:
+                    dr.rounded_rectangle((x + sx, y + 340, x + sx + max(20, int(wdt * k)), y + 380), 14, fill=c)
+            out.append((im, anim))
         n_this, this = v["this_over"]
         n_last, last = v["last_over"]
         if last or this:
             im, d = self._panel("OVER BY OVER", BLUE)
+            balls_xy = []
             for row, (n, balls) in enumerate(((n_last, last), (n_this, this))):
                 if not balls and row == 0:
                     continue
@@ -400,13 +427,21 @@ class TV:
                 rs = f"{runs} runs"
                 d.text((530 - d.textlength(rs, font=IB(26)), y), rs, font=IB(26), fill=WHITE)
                 for i, b in enumerate(balls[:8]):
-                    x = 28 + i * 64
+                    balls_xy.append((56 + i * 64, y + 72, b))
+
+            def anim(dr, img, x, y, k, balls_xy=balls_xy):
+                for j, (cx, cy, b) in enumerate(balls_xy):
+                    sc = back(k * len(balls_xy) * 0.35 - j * 0.3)
+                    if sc <= 0:
+                        continue
+                    r = int(28 * sc)
                     c = {"4": BLUE, "6": GOLD, "W": RED}.get(b, (40, 50, 80))
-                    d.ellipse((x, y + 44, x + 56, y + 100), fill=c)
-                    f = A(32) if len(b) <= 1 else IB(20)
-                    d.text((x + 28 - d.textlength(b, font=f) / 2, y + (50 if len(b) <= 1 else 60)), b, font=f,
-                           fill=NAVY if b == "6" else WHITE)
-            out.append(im)
+                    dr.ellipse((x + cx - r, y + cy - r, x + cx + r, y + cy + r), fill=c)
+                    if sc > 0.7:
+                        f = A(32) if len(b) <= 1 else IB(20)
+                        dr.text((x + cx - dr.textlength(b, font=f) / 2, y + cy - (22 if len(b) <= 1 else 12)), b, font=f,
+                                fill=NAVY if b == "6" else WHITE)
+            out.append((im, anim))
         if v.get("worm"):
             im, d = self._panel("RUN WORM", (90, 160, 200))
             worm = v["worm"]
@@ -419,21 +454,39 @@ class TV:
                 d.line((x0, yy, x1, yy), fill=(40, 50, 80), width=1)
                 d.text((10, yy - 10), str(int(top * i / 4)), font=IM(16), fill=MUTED)
             cols = {1: LIME, 2: GOLD, 3: BLUE, 4: RED}
+            lines = []
             for n, w in sorted(worm.items()):
                 pts = [(x0, y1)] + [(x0 + (x1 - x0) * (i + 1) / lim, y1 - (y1 - y0) * r / top) for i, r in enumerate(w[:lim])]
-                if len(pts) > 1:
-                    d.line(pts, fill=cols.get(n, WHITE), width=6, joint="curve")
-            out.append(im)
+                lines.append((pts, cols.get(n, WHITE)))
+
+            def anim(dr, img, x, y, k, lines=lines):
+                for pts, c in lines:   # the lines draw themselves from left to right
+                    m = max(2, int(len(pts) * k + 0.999))
+                    p = [(x + a, y + b) for a, b in pts[:m]]
+                    if len(p) > 1:
+                        dr.line(p, fill=c, width=6, joint="curve")
+                        ex, ey = p[-1]
+                        dr.ellipse((ex - 9, ey - 9, ex + 9, ey + 9), fill=c, outline=WHITE, width=2)
+            out.append((im, anim))
         if v.get("fow"):
             im, d = self._panel("FALL OF WICKETS", RED)
+            rows = []
             for i, (wk, runs, nm, sc) in enumerate(reversed(v["fow"][-4:])):
-                y = 96 + i * 92
-                d.rounded_rectangle((28, y, 140, y + 62), 14, fill=RED if i == 0 else (50, 56, 90))
+                row = Image.new("RGBA", (510, 70), (0, 0, 0, 0))
+                rd = ImageDraw.Draw(row)
+                rd.rounded_rectangle((0, 0, 112, 62), 14, fill=RED if i == 0 else (50, 56, 90))
                 s = f"{wk}-{runs}"
-                d.text((84 - d.textlength(s, font=A(36)) / 2, y + 6), s, font=A(36), fill=WHITE)
-                d.text((160, y + 4), nm, font=fit(d, nm, IK, 28, 370), fill=WHITE)
-                d.text((160, y + 38), sc, font=IB(20), fill=MUTED)
-            out.append(im)
+                rd.text((56 - rd.textlength(s, font=A(36)) / 2, 6), s, font=A(36), fill=WHITE)
+                rd.text((132, 4), nm, font=fit(rd, nm, IK, 28, 370), fill=WHITE)
+                rd.text((132, 38), sc, font=IB(20), fill=MUTED)
+                rows.append((96 + i * 92, row))
+
+            def anim(dr, img, x, y, k, rows=rows):
+                for j, (ry, row) in enumerate(rows):   # rows slide in one after another
+                    e = ease(k * 2.2 - j * 0.35)
+                    if e > 0:
+                        img.paste(row, (int(x + 28 - 300 * (1 - e)), y + ry), row.getchannel("A").point(lambda a, e=e: int(a * e)))
+            out.append((im, anim))
         if v["crease"]:
             bt = max(v["crease"], key=lambda b: b["runs"])
             nxt = 50 if bt["runs"] < 50 else 100 if bt["runs"] < 100 else 150 if bt["runs"] < 150 else 200
@@ -449,22 +502,32 @@ class TV:
             lines.append(cur)
             for i, ln in enumerate(lines[:3]):
                 d.text((280 - d.textlength(ln, font=A(64)) / 2, 100 + i * 82), ln, font=A(64), fill=WHITE)
-            d.rounded_rectangle((60, 360, 500, 430), 35, fill=LIME)
-            s = "COMMENT YES OR NO"
-            d.text((280 - d.textlength(s, font=IK(30)) / 2, 375), s, font=IK(30), fill=NAVY)
-            out.append(im)
+
+            def anim(dr, img, x, y, k):
+                s = 1 + 0.06 * math.sin(time.time() * 6)
+                w2, h2 = 220 * s, 35 * s
+                dr.rounded_rectangle((x + 280 - w2, y + 395 - h2, x + 280 + w2, y + 395 + h2), int(h2), fill=LIME)
+                t2 = "COMMENT YES OR NO"
+                dr.text((x + 280 - dr.textlength(t2, font=IK(30)) / 2, y + 378), t2, font=IK(30), fill=NAVY)
+            out.append((im, anim))
         if v.get("top_bat") or v.get("top_bowl"):
             im, d = self._panel("TOP PERFORMERS", (200, 120, 255))
+            nums = []
             for i, (who, team, a, b) in enumerate(
-                    [(x["name"], tm, f"{x['runs']}", f"off {x['balls']} balls") for x, tm in ((v.get("top_bat"), None),) if x] +
-                    [(x["name"], None, f"{x['wkts']}/{x['runs']}", f"in {x['overs']:g} overs") for x in (v.get("top_bowl"),) if x]):
+                    [(x["name"], None, x["runs"], f"off {x['balls']} balls") for x in (v.get("top_bat"),) if x] +
+                    [(x["name"], None, (x["wkts"], x["runs"]), f"in {x['overs']:g} overs") for x in (v.get("top_bowl"),) if x]):
                 y = 96 + i * 190
                 ph = circle(self.photo(who, team or "", 150, 150), 150, GOLD)
                 im.paste(ph, (28, y), ph)
                 d.text((200, y + 6), who, font=fit(d, who, IK, 32, 340), fill=WHITE)
-                d.text((200, y + 48), a, font=A(70), fill=GOLD)
-                d.text((200 + d.textlength(a, font=A(70)) + 14, y + 86), b, font=IB(24), fill=MUTED)
-            out.append(im)
+                nums.append((y, a, b))
+
+            def anim(dr, img, x, y, k, nums=nums):
+                for yy, a, b in nums:
+                    s = f"{int(round(a * k))}" if isinstance(a, int) else f"{int(round(a[0] * k))}/{int(round(a[1] * k))}"
+                    dr.text((x + 200, y + yy + 48), s, font=A(70), fill=GOLD)
+                    dr.text((x + 200 + dr.textlength(s, font=A(70)) + 14, y + yy + 86), b, font=IB(24), fill=MUTED)
+            out.append((im, anim))
         return out
 
     def _draw_panel(self, img, t):
@@ -475,9 +538,9 @@ class TV:
         i = int(el // PANEL_EVERY) % n
         k = (el % PANEL_EVERY)
         x0, y0 = 680, 200
-        cur = self.panels[i]
+        cur, anim = self.panels[i]
         if k < 0.6 and n > 1:   # wipe: the old panel slides out left, the new one reveals from the left
-            old = self.panels[(i - 1) % n]
+            old, _ = self.panels[(i - 1) % n]
             e = ease(k / 0.6)
             dx = int(-80 * e)
             om = old.getchannel("A").point(lambda a, f=1 - e: int(a * f))
@@ -487,8 +550,10 @@ class TV:
             img.paste(c, (x0, y0), c)
             ImageDraw.Draw(img).rectangle((x0 + wv - 6, y0, x0 + wv, y0 + 480), fill=GOLD)
         else:
-            img.paste(cur, (x0, y0 + int(3 * math.sin(t * 1.3))), cur)
-        # dots showing which panel is on
+            yy = y0 + int(3 * math.sin(t * 1.3))
+            img.paste(cur, (x0, yy), cur)
+            if anim:
+                anim(ImageDraw.Draw(img), img, x0, yy, ease((k - 0.6) / 1.4))
         d = ImageDraw.Draw(img)
         for j in range(n):
             cx = 960 - (n - 1) * 14 + j * 28
@@ -574,7 +639,10 @@ class TV:
                 break
             if i < len(balls):
                 b = balls[i]
-                sc = back((t - self.cur_t) / 0.45) if i == len(balls) - 1 else 1
+                sc = back((t - self.ball_t - FLY) / 0.45) if i == len(balls) - 1 else 1
+                if sc <= 0:
+                    d.ellipse((cx - 20, SB_Y + 104, cx + 20, SB_Y + 144), outline=(90, 100, 130), width=2)
+                    continue
                 r = max(1, int(20 * sc))
                 col = {"4": BLUE, "6": GOLD, "W": RED}.get(b, (40, 50, 80))
                 d.ellipse((cx - r, SB_Y + 124 - r, cx + r, SB_Y + 124 + r), fill=col)
@@ -647,6 +715,21 @@ class TV:
         for x, y, ph, sp in self.flashes:   # camera flashes in the crowd
             if (t * sp / 7 + ph) % 1 < 0.04:
                 d.ellipse((x - 5, y - 5, x + 5, y + 5), fill=WHITE)
+        # crowd wave rolling round the stands
+        wx = int((t * 260) % (W + 640)) - 320
+        img.paste((255, 255, 225), (wx, 333), self.wave_mask)
+        r = random.Random(int(t * 8))
+        for _ in range(30):
+            x = wx + r.randint(40, 280)
+            y = r.randint(345, 505)
+            d.line((x, y, x + r.randint(-4, 4), y - r.randint(8, 16)), fill=r.choice([WHITE, GOLD, (230, 230, 230)]), width=3)
+        # team flags waving in the crowd
+        for fx, fy, tm, ph in self.flags:
+            col = self.tc(tm, 0)
+            d.line((fx, fy, fx, fy + 60), fill=(200, 200, 200), width=3)
+            top = [(fx + j * 9, fy + 5 * math.sin(t * 6 + j * 0.9 + ph)) for j in range(6)]
+            bot = [(x, y + 30) for x, y in reversed(top)]
+            d.polygon(top + bot, fill=col)
         # LIVE pill with a breathing dot
         d.rounded_rectangle((40, 40, 190, 96), 12, fill=RED)
         a = 0.5 + 0.5 * math.sin(t * 5)
@@ -824,6 +907,10 @@ class TV:
             keep = (t - self.panel_t0) // PANEL_EVERY if self.panels else 0
             self.panels = self._panels(v)
             self.panel_t0 = t - keep * PANEL_EVERY - 0.61 if self.panels else t
+        if up.ev is not None:
+            if self.ball_t > 0 and 5 < t - self.ball_t < 120:
+                self.gap = self.gap * 0.7 + (t - self.ball_t) * 0.3
+            self.ball_t = t
         if up.kind in ("six", "four", "wicket", "fifty", "hundred") and up.ev is not None:
             frame_now = self._compose(t)
             self.ev_kind, self.ev, self.ev_t = up.kind, up.ev, t
@@ -843,6 +930,7 @@ class TV:
                 on, runs = (int(m.group(1)), int(m.group(2))) if m else (0, 0)
                 _, balls = v["last_over"] if v["last_over"][0] == on else v["this_over"]
                 self.card_kind, self.card_t = "over", t
+                self.card_over_no = on
                 self.card_v = self._over_sprite(on, balls, runs, v)
             self.last_busy = t
 
@@ -893,15 +981,132 @@ class TV:
                 self._draw_over(img, t)
             else:
                 self._draw_panel(img, t)
+            self._draw_milestone(img, t)
+        self._draw_ask(img, t)
+        self._draw_next(img, t)
+        if self.card_kind == "over" and 0 <= t - self.card_t < 1.3:
+            self._draw_stinger(img, t - self.card_t)
         self._draw_caption(img, t)
         self._draw_bug(img, t)
+        self._draw_ball(img, t)
         self._draw_ticker(img, t)
         return img
 
+    # ---------- extra motion ----------
+    def _draw_ball(self, img, t):
+        """A red ball flies from the bowler into the 'this over' slot."""
+        age = t - self.ball_t
+        _, balls = self.v["this_over"]
+        if not (0 <= age < FLY) or not balls or len(balls) > 6:
+            return
+        x0, y0 = 1560, 470
+        x1, y1 = 1205 + (len(balls) - 1) * 44, SB_Y + 124
+        cx, cy = (x0 + x1) / 2, 120
+        d = ImageDraw.Draw(img)
+        for g in range(6, -1, -1):
+            k = max(0.0, age / FLY - g * 0.035)
+            k = ease(k) if g == 0 else k
+            x = (1 - k) ** 2 * x0 + 2 * (1 - k) * k * cx + k * k * x1
+            y = (1 - k) ** 2 * y0 + 2 * (1 - k) * k * cy + k * k * y1
+            r = 22 - g * 2
+            if g:
+                d.ellipse((x - r, y - r, x + r, y + r), fill=(150 - g * 12, 30, 30))
+            else:
+                d.ellipse((x - 24, y - 24, x + 24, y + 24), fill=(200, 25, 35), outline=WHITE, width=2)
+                a = age * 25
+                d.arc((x - 16, y - 16, x + 16, y + 16), math.degrees(a), math.degrees(a) + 140, fill=WHITE, width=3)
+
+    def _draw_next(self, img, t):
+        """'NEXT BALL' ring that fills between balls."""
+        if self.ball_t < 0:
+            return
+        p = min(1.0, (t - self.ball_t - FLY) / max(8.0, self.gap))
+        if p <= 0:
+            return
+        d = ImageDraw.Draw(img)
+        cx, cy, r = 262, 68, 30
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(60, 70, 100), width=8)
+        col = GOLD if p < 1 else (RED if int(t * 3) % 2 else GOLD)
+        d.arc((cx - r, cy - r, cx + r, cy + r), -90, -90 + 360 * p, fill=col, width=8)
+        d.ellipse((cx - 9, cy - 9, cx + 9, cy + 9), fill=(200, 25, 35))
+        d.text((306, 42), "NEXT BALL", font=IK(26), fill=WHITE)
+        sub = "COMING UP..." if p >= 1 else "GET READY"
+        d.text((306, 74), sub, font=IB(20), fill=col if p >= 1 else MUTED)
+
+    def _draw_milestone(self, img, t):
+        """Pulsing banner when a batter is close to 50 / 100."""
+        best = None
+        for b in self.v["crease"]:
+            nxt = (b["runs"] // 50 + 1) * 50
+            need = nxt - b["runs"]
+            if 1 <= need <= 10 and (best is None or need < best[1]):
+                best = (b, need, nxt)
+        if not best or not self.left:
+            return
+        b, need, nxt = best
+        txt = f"{b['name'].split()[-1].upper()} NEEDS {need} FOR {nxt}"
+        d = ImageDraw.Draw(img)
+        f = fit(d, txt, IK, 30, 470)
+        w = d.textlength(txt, font=f) + 40
+        x, y = 66, CARD_Y0 + 86 + int(4 * math.sin(t * 1.1))
+        pulse = 0.5 + 0.5 * math.sin(t * 6)
+        g = int(4 + 6 * pulse)
+        d.rounded_rectangle((x - g, y - g, x + w + g, y + 48 + g), 24 + g, fill=(255, int(150 + 60 * pulse), 40))
+        d.rounded_rectangle((x, y, x + w, y + 48), 24, fill=GOLD)
+        d.text((x + 20, y + 8), txt, font=f, fill=NAVY)
+
+    def _draw_stinger(self, img, age):
+        """End-of-over swipe: team-colour bands with both logos sweep across."""
+        teams = [x["name"] for x in self.info.get("teams", [])][:2] or [self.v["bat_team"], self.v["bowl_team"]]
+        k = age / 1.3
+        if k < 0.3:
+            lead = -100 + (W + 500) * ease(k / 0.3)
+        elif k < 0.7:
+            lead = W + 400
+        else:
+            lead = W + 400 + 3400 * ((k - 0.7) / 0.3) ** 2
+        d = ImageDraw.Draw(img)
+        for i, (w, col) in enumerate(((3000, self.tc(teams[0], 0)), (2800, self.tc(teams[-1], 1)), (2600, NAVY))):
+            x = lead - i * 120
+            d.polygon([(x, 0), (x - w, 0), (x - w - 350, SB_Y), (x - 350, SB_Y)], fill=col)
+        if 0.3 <= k < 0.7:
+            for j, tm in enumerate(teams):
+                lg = self.logo(tm, 110)
+                img.paste(lg, (560 + j * 580, 250), lg)
+            s = f"END OF OVER {self.card_over_no}" if getattr(self, "card_over_no", None) else "END OF OVER"
+            f = A(110)
+            d.text((960 - d.textlength(s, font=f) / 2, 520), s, font=f, fill=WHITE, stroke_width=4, stroke_fill=NAVY)
+            d.text((960 - d.textlength("VS", font=A(80)) / 2, 300), "VS", font=A(80), fill=GOLD)
+
+    def _draw_ask(self, img, t):
+        """Every few minutes: ask viewers to comment (keeps them in the chat)."""
+        if t - self.ask_t >= ASK_EVERY and t - self.ev_t > POP + 1 and t - self.spot_t > SPOT_FOR + 1:
+            self.ask_t, self.ask_i = t, self.ask_i + 1
+        age = t - self.ask_t
+        if not (0 <= age < ASK_FOR):
+            return
+        teams = [x["name"] for x in self.info.get("teams", [])][:2]
+        ab = ["".join(w[0] for w in tm.split()[:3]).upper() for tm in teams] or ["A", "B"]
+        asks = [("WHO WINS TODAY?", f"COMMENT {ab[0]} OR {ab[-1]}"),
+                ("NEXT BALL: DOT, 4 OR 6?", "COMMENT YOUR GUESS"),
+                ("FINAL SCORE?", "COMMENT YOUR PREDICTION")]
+        q, a = asks[self.ask_i % len(asks)]
+        k = ease(age / 0.5) * (1 - ease((age - ASK_FOR + 0.5) / 0.5))
+        x = int(1310 + 620 * (1 - k))
+        y = 548
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle((x, y, x + 570, y + 160), 28, fill=WHITE, outline=GOLD, width=5)
+        d.polygon([(x + 60, y + 160), (x + 110, y + 160), (x + 50, y + 195)], fill=WHITE)
+        d.text((x + 28, y + 18), q, font=fit(d, q, A, 50, 440), fill=NAVY)
+        d.text((x + 28, y + 92), a, font=fit(d, a, IK, 32, 440), fill=RED)
+        by = y + 70 + 12 * math.sin(t * 8)   # bouncing arrow pointing down to the comments
+        d.polygon([(x + 500, by), (x + 548, by), (x + 548, by + 30), (x + 566, by + 30), (x + 524, by + 70),
+                   (x + 482, by + 30), (x + 500, by + 30)], fill=RED)
+
     def _draw_over(self, img, t):
         sp, balls = self.card_v
-        age = t - self.card_t
-        k = ease(age / 0.4) * (1 - ease((age - POP + 0.4) / 0.4))
+        age = t - self.card_t - 0.7
+        k = ease(age / 0.4) * (1 - ease((age - POP + 1.1) / 0.4))
         y = int(200 + 500 * (1 - k))
         img.paste(sp, (680, y), sp)
         d = ImageDraw.Draw(img)
