@@ -52,4 +52,6 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           LIVE_HEIGHT: ${{ github.event.inputs.quality || '720' }}
         run: |
-          python -m live.stream --team "${{ github.event.inputs.team || 'Pakistan' }}" --seconds 20700
+          TEAM="${{ github.event.inputs.team }}"
+          if [ -z "$TEAM" ] && [ -f live/GO ]; then TEAM="$(head -n1 live/GO)"; fi
+          python -m live.stream --team "${TEAM:-Pakistan}" --seconds 20700
