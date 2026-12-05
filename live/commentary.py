@@ -43,6 +43,7 @@ SYSTEM = """You are the commentary box of a live cricket stream: a CALLER (main 
 and an EXPERT (former player, adds analysis and context). {lang}
 Rules:
 - Use only the facts given. Never invent fielders, shot names, distances or numbers that are not in the facts.
+- Most balls get only a few words. Real commentators leave silences and never read out statistics on every ball.
 - Copy the score, wickets, overs and targets exactly as written in MATCH and the facts. Never work out a new
   score yourself, never change the number of wickets, and do not repeat the score in every line.
 - Sound like a senior, professional TV commentator: calm, composed, clear, short spoken phrases with a natural
@@ -67,8 +68,9 @@ RECENT (already said, do not repeat these facts or openings): {recent}
 There is a pause before the next ball. TOPIC for this exchange: {topic}
 Write a natural exchange between the two about that topic, as JSON:
 {{"lines": [{{"who": "expert", "text": "..."}}, {{"who": "caller", "text": "..."}}]}}
-3 lines that answer each other like a real conversation, each 12-25 words. Only use numbers that are in MATCH.
-Do not restate the score or the target unless the topic is about them."""
+1 or 2 lines, each 8-20 words, the way a real commentary box chats: relaxed, an opinion or an observation,
+not a list of numbers. Use at most one number in the whole exchange, and only if it is in MATCH.
+Never mention the run rate or the score unless the topic is about them."""
 
 PRE_ASK = """MATCH COMING UP: {match}
 RECENT (already said): {recent}
@@ -313,10 +315,10 @@ class Writer:
         out = []
         if self.client and self._room(big):
             facts = {k: v for k, v in f.items() if v not in (None, "")}
-            caller_len = ("1 or 2 clear, composed sentences, 10-24 words in all" if big
-                          else "one short sentence, 5-14 words")
-            expert_len = ("one or two sentences of analysis, 12-30 words" if big or ev.kind == "over_end"
-                          else "empty string, unless something important changed")
+            caller_len = ("1 or 2 short sentences, 6-20 words in all: call what happened first" if big
+                          else "a very short call, 3-10 words, like 'Pushed to cover, no run.'")
+            expert_len = ("one sentence of analysis, 8-20 words, about how or why, not the score" if big
+                          else "empty string")
             j = self._ask(BALL_ASK.format(facts=facts, match=match_summary(view), recent=self.recent[-10:],
                                           caller_len=caller_len, expert_len=expert_len))
             if j and isinstance(j.get("caller"), str) and j["caller"].strip():
@@ -426,8 +428,61 @@ TRIM = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,
         "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse")
 
 
+# Kokoro: a free, natural open voice that runs on this machine (no key, no daily limit). English only.
+TTS = os.environ.get("LIVE_TTS", "kokoro" if LANG == "en" else "edge").lower()
+K_CALLER = os.environ.get("KOKORO_CALLER", "bm_george")
+K_EXPERT = os.environ.get("KOKORO_EXPERT", "bm_lewis")
+_KOKORO = None
+
+
+def _kokoro():
+    global _KOKORO, TTS
+    if _KOKORO is None:
+        try:
+            import urllib.request
+            from kokoro_onnx import Kokoro
+            d = os.path.expanduser("~/.cache/kokoro")
+            os.makedirs(d, exist_ok=True)
+            base = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/"
+            for f in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
+                if not os.path.exists(os.path.join(d, f)):
+                    urllib.request.urlretrieve(base + f, os.path.join(d, f))
+            _KOKORO = Kokoro(os.path.join(d, "kokoro-v1.0.onnx"), os.path.join(d, "voices-v1.0.bin"))
+            log("Voice: Kokoro")
+        except Exception as e:
+            log(f"Kokoro not available ({e}), using the old voice")
+            TTS = "edge"
+    return _KOKORO
+
+
+def _say_kokoro(text, expert, excited, sample_rate):
+    k = _kokoro()
+    if k is None:
+        return None
+    import numpy as np
+    v = K_EXPERT if expert else K_CALLER
+    speed = 1.12 if excited else (1.0 if expert else 1.06)
+    try:
+        audio, sr = k.create(text, voice=v, speed=speed, lang="en-gb" if v.startswith("b") else "en-us")
+    except Exception as e:
+        log(f"Kokoro failed: {e}")
+        return None
+    pcm = (np.clip(np.asarray(audio, dtype=np.float32) * (1.15 if excited else 1.0), -1, 1) * 32767).astype("<i2")
+    try:
+        return subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "-",
+                               "-af", TRIM, "-f", "s16le", "-ac", "2", "-ar", str(sample_rate), "-"],
+                              input=pcm.tobytes(), capture_output=True, check=True).stdout
+    except Exception as e:
+        log(f"Voice decode failed: {e}")
+        return None
+
+
 def say(text, expert=False, excited=False, sample_rate=48000):
     """One line -> raw 16-bit stereo PCM, with the silence at both ends cut off (or None)."""
+    if TTS == "kokoro":
+        pcm = _say_kokoro(text, expert, excited, sample_rate)
+        if pcm:
+            return pcm
     voice = EXPERT if expert else CALLER
     rate, pitch, volume = ("+10%", "+3Hz", "+4%") if excited else (("+2%", "+0Hz", "+0%") if expert else ("+5%", "+0Hz", "+0%"))
     with tempfile.TemporaryDirectory() as d:
