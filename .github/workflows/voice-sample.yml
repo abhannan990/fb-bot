@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/**"]
-    paths: ["live/voice_sample.py"]
+    paths: ["live/voice_sample.py", "live/voice_kokoro.py"]
 
 concurrency:
   group: voice-sample
@@ -31,7 +31,9 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: python -m live.voice_sample
+        run: |
+          pip install -q kokoro-onnx soundfile
+          python -m live.voice_kokoro
       - name: Save
         run: |
           git config user.name "github-actions[bot]"
