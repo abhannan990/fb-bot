@@ -73,6 +73,7 @@ def photo(name, team):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--hours", type=float, default=48)
+    ap.add_argument("--minutes", type=float, default=45, help="stop searching after this long (the rest waits for the next run)")
     a = ap.parse_args(argv)
     now = time.time()
     squads = _load_squads()
@@ -96,7 +97,9 @@ def main(argv=None):
         if soon:
             todo.append((name, date, info))
     _save_squads(squads)
+    todo.sort(key=lambda x: (x[2].get("status", {}).get("state") != "in", x[1]))   # live first, then soonest
     log(f"{len(todo)} matches to prepare")
+    deadline = now + a.minutes * 60
 
     lines = ["# Photos and logos for upcoming matches", "",
              f"Checked {time.strftime('%Y-%m-%d %H:%M', time.gmtime(now))} UTC. "
@@ -120,6 +123,9 @@ def main(argv=None):
                 continue
             missing = []
             for n in names:
+                if n not in found and time.time() > deadline:
+                    missing.append(n + " (not searched yet)")
+                    continue
                 if n not in found:
                     log(f"Player: {n} ({team})")
                     found[n] = photo(n, team)
@@ -127,11 +133,16 @@ def main(argv=None):
                     missing.append(n)
             got = len(names) - len(missing)
             lines.append(f"- {team}: {got}/{len(names)} photos" + (f". Missing: {', '.join(missing)}" if missing else ""))
+            _write(lines)
         lines.append("")
+    _write(lines)
+    print("\n".join(lines))
+
+
+def _write(lines):
     os.makedirs(os.path.dirname(REPORT), exist_ok=True)
     with open(REPORT, "w") as f:
         f.write("\n".join(lines) + "\n")
-    print("\n".join(lines))
 
 
 if __name__ == "__main__":
