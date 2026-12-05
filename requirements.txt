@@ -10,3 +10,4 @@ gTTS>=2.5
 json-repair>=0.30
 opencv-python-headless>=4.8,<5
 numpy>=1.26
+ddgs>=9.0

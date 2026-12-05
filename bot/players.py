@@ -285,8 +285,43 @@ def _google_direct(name, limit=4):
         if len(out) >= limit:
             break
     log(f"  {name}: Google (free-to-use filter) gave {len(out)} photos ({len(urls)} results, status {r.status_code})")
-    if not out:  # Google often hides results from servers; Bing has the same licence filter
-        out = _bing_free(name, limit)
+    if not out:  # Google often hides results from servers; DuckDuckGo and Bing have the same licence filter
+        out = _ddg_free(name, limit) or _bing_free(name, limit)
+    return out
+
+
+OPEN_SITES = re.compile(r"wikipedia|wikimedia|flickr|staticflickr|pexels|unsplash|pixabay", re.I)
+
+
+def _ddg_free(name, limit=4):
+    """DuckDuckGo Images (ddgs library) with the 'free to share and use commercially' licence filter."""
+    try:
+        from ddgs import DDGS
+        res = DDGS().images(f"{name} cricketer", max_results=50, safesearch="moderate",
+                            license_image="ShareCommercially", backend="duckduckgo")
+    except Exception as e:
+        log(f"DuckDuckGo failed for {name}: {e}")
+        return []
+    parts = [p.lower() for p in name.split() if len(p) > 2]
+    out = []
+    for it in res or []:
+        url, page, title = it.get("image", ""), it.get("url", ""), it.get("title", "") or ""
+        if not url or photos.BAD_HOSTS.search(url) or photos.BAD_HOSTS.search(page):
+            continue
+        if not OPEN_SITES.search(url + " " + page):  # news pages slip through licence filters
+            continue
+        text = (title + " " + url + " " + page).lower().replace("-", " ").replace("_", " ")
+        if not all(p in text for p in parts[-2:]):
+            continue
+        try:
+            img = photos._load(url, min_side=MIN_SIDE)
+        except Exception:
+            continue
+        site = re.sub(r"^www\.", "", requests.utils.urlparse(page or url).netloc)
+        out.append(photos.Photo(img, f"Free licence (DuckDuckGo filter) / {site}", "ddg-free"))
+        if len(out) >= limit:
+            break
+    log(f"  {name}: DuckDuckGo (free licence filter) gave {len(out)} photos ({len(res or [])} results)")
     return out
 
 
