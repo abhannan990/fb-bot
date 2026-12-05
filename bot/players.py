@@ -300,28 +300,31 @@ def _bing_free(name, limit=4):
         log(f"Bing failed for {name}: {e}")
         return []
     import html as H
-    urls = re.findall(r'murl&quot;:&quot;(.*?)&quot;', html) or [m for m in re.findall(r'"murl":"(.*?)"', html)]
-    pages = re.findall(r'purl&quot;:&quot;(.*?)&quot;', html)
-    surname = name.split()[-1].lower()
+    import json as J
+    items = []
+    for raw in re.findall(r'\bm="(\{.*?\})"', html):
+        try:
+            items.append(J.loads(H.unescape(raw)))
+        except Exception:
+            pass
+    parts = [p.lower() for p in name.split() if len(p) > 2]
     out = []
-    for i, url in enumerate(urls[:25]):
-        url = H.unescape(url)
-        page = H.unescape(pages[i]) if i < len(pages) else url
-        if photos.BAD_HOSTS.search(url) or photos.BAD_HOSTS.search(page):
+    for it in items[:30]:
+        url, page, title = it.get("murl", ""), it.get("purl", ""), it.get("t", "") or ""
+        if not url or photos.BAD_HOSTS.search(url) or photos.BAD_HOSTS.search(page):
             continue
-        if i >= 8 and surname not in (url + " " + page).lower():
-            continue  # the top results are about the search; further down they must name the player
+        text = (title + " " + url + " " + page).lower().replace("-", " ").replace("_", " ")
+        if not all(p in text for p in parts[-2:]):  # the photo's title or page must name this player
+            continue
         try:
             img = photos._load(url, min_side=MIN_SIDE)
-        except Exception as e:
-            if i < 3:
-                log(f"    skip {url[:90]}: {e}")
+        except Exception:
             continue
         site = re.sub(r"^www\.", "", requests.utils.urlparse(page).netloc)
         out.append(photos.Photo(img, f"Free licence (Bing filter) / {site}", "bing-free"))
         if len(out) >= limit:
             break
-    log(f"  {name}: Bing (free licence filter) gave {len(out)} photos ({len(urls)} results)")
+    log(f"  {name}: Bing (free licence filter) gave {len(out)} photos ({len(items)} results)")
     return out
 
 

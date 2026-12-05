@@ -11,28 +11,10 @@
   "name": "Andre Russell",
   "team": "West Indies"
  },
- "babar-azam": {
-  "checked": 1796484477,
-  "credit": "Free licence (Bing filter) / etsy.com",
-  "file": "babar-azam.jpg",
-  "name": "Babar Azam",
-  "score": 20.49,
-  "source": "bing-free",
-  "team": "Pakistan"
- },
  "charith-asalanka": {
   "checked": 1796484532,
   "file": null,
   "name": "Charith Asalanka",
-  "team": "Sri Lanka"
- },
- "dasun-shanaka": {
-  "checked": 1796484535,
-  "credit": "Free licence (Bing filter) / rebelcheeranddance.squarespace.com",
-  "file": "dasun-shanaka.jpg",
-  "name": "Dasun Shanaka",
-  "score": 11.24,
-  "source": "bing-free",
   "team": "Sri Lanka"
  },
  "fakhar-zaman": {
@@ -46,15 +28,6 @@
   "file": null,
   "name": "Finn Allen",
   "team": "New Zealand"
- },
- "hardik-pandya": {
-  "checked": 1796484565,
-  "credit": "Free licence (Bing filter) / etsy.com",
-  "file": "hardik-pandya.jpg",
-  "name": "Hardik Pandya",
-  "score": 20.08,
-  "source": "bing-free",
-  "team": "India"
  },
  "haris-rauf": {
   "checked": 1796475069,
@@ -99,15 +72,6 @@
   "checked": 1796484523,
   "file": null,
   "name": "Kusal Mendis",
-  "team": "Sri Lanka"
- },
- "maheesh-theekshana": {
-  "checked": 1796484527,
-  "credit": "Free licence (Bing filter) / pod.wave.co",
-  "file": "maheesh-theekshana.jpg",
-  "name": "Maheesh Theekshana",
-  "score": 11.57,
-  "source": "bing-free",
   "team": "Sri Lanka"
  },
  "mohammad-rizwan": {
@@ -190,15 +154,6 @@
   "score": 24.13,
   "source": "wikimedia-lead",
   "team": "Pakistan"
- },
- "shakib-al-hasan": {
-  "checked": 1796484582,
-  "credit": "Free licence (Bing filter) / mojitomag.com",
-  "file": "shakib-al-hasan.jpg",
-  "name": "Shakib Al Hasan",
-  "score": 11.06,
-  "source": "bing-free",
-  "team": "Bangladesh"
  },
  "shubman-gill": {
   "checked": 1796484554,
