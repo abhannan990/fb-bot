@@ -72,6 +72,7 @@ jobs:
           YOUTUBE_STREAM_KEY: ${{ strategy.job-index == 0 && secrets.YOUTUBE_STREAM_KEY || '' }}
           FACEBOOK_STREAM_KEY: ${{ strategy.job-index == 0 && secrets.FACEBOOK_STREAM_KEY || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}

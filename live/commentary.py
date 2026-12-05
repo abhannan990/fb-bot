@@ -5,7 +5,7 @@ moments the expert jumps in. Between balls the two of them chat about the match,
 goes quiet. Lines are written by Gemini (free tier) from plain facts (bowler, batter, runs, wicket type,
 score), never copied from anyone's commentary. If the AI is not available, varied built-in lines are used.
 
-LIVE_LANG: ur (Urdu, default), hi (Hindi), en (English).
+LIVE_LANG: en (English, default), ur (Urdu), hi (Hindi).
 """
 import asyncio
 import json
@@ -18,11 +18,11 @@ import time
 
 from bot.util import log
 
-LANG = os.environ.get("LIVE_LANG", "ur").lower()
+LANG = os.environ.get("LIVE_LANG", "en").lower()
 VOICES = {
     "ur": ("ur-PK-AsadNeural", "ur-PK-UzmaNeural"),
     "hi": ("hi-IN-MadhurNeural", "hi-IN-SwaraNeural"),
-    "en": ("en-GB-RyanNeural", "en-IN-NeerjaNeural"),
+    "en": ("en-GB-RyanNeural", "en-IN-PrabhatNeural"),
 }
 CALLER = os.environ.get("LIVE_VOICE_1") or VOICES.get(LANG, VOICES["ur"])[0]
 EXPERT = os.environ.get("LIVE_VOICE_2") or VOICES.get(LANG, VOICES["ur"])[1]
@@ -30,22 +30,29 @@ BIG = ("four", "six", "wicket", "fifty", "hundred", "innings_break")
 
 LANG_RULES = {
     "ur": ("Write in natural spoken Urdu, in Urdu script, the way Pakistani TV commentators talk on PTV Sports "
-           "and Geo Super: warm, lively, flowing, mixing in the common English cricket words people really use "
+           "and Geo Super at their most professional: calm, composed, clear and measured, mixing in the common English cricket words people really use "
            "(shot, boundary, over, wicket, run rate, partnership, bowler, cover drive), written in Urdu script. "
            "Everything in Urdu script, including player and team names: never Roman Urdu, never Latin letters."),
     "hi": ("Write in natural spoken Hindi, in Devanagari, the way Indian TV commentators talk: lively and flowing, "
            "mixing in the common English cricket words people really use, written in Devanagari."),
-    "en": "Write in natural spoken English, like a TV commentator.",
+    "en": ("Write in natural spoken English, like a senior international TV cricket commentator: calm, composed, "
+           "clear and professional, the plain broadcast style of Sky Sports and the ICC world feed."),
 }
 
 SYSTEM = """You are the commentary box of a live cricket stream: a CALLER (main commentator, describes each ball)
 and an EXPERT (former player, adds analysis and context). {lang}
 Rules:
 - Use only the facts given. Never invent fielders, shot names, distances or numbers that are not in the facts.
-- Sound like live TV, not like reading a report: short spoken phrases, natural rhythm, exclamations on big moments,
-  connect to what just happened (the RECENT lines), react to the match situation.
-- Energy follows the moment: calm and conversational for dots and singles, loud and excited for fours, sixes,
-  wickets, fifties and hundreds.
+- For a wicket, say how he was out exactly as given in "dismissal" (bowled, caught, lbw, run out). If it is not
+  given, just say he is out. Never invent edges, catches or fielding positions.
+- Most balls get only a few words. Real commentators leave silences and never read out statistics on every ball.
+- Copy the score, wickets, overs and targets exactly as written in MATCH and the facts. Never work out a new
+  score yourself, never change the number of wickets, and do not repeat the score in every line.
+- Sound like a senior, professional TV commentator: calm, composed, clear, short spoken phrases with a natural
+  rhythm. Connect to what just happened (the RECENT lines) and the match situation.
+- Stay calm throughout. Dots and singles: quiet and conversational. Fours, sixes, wickets, fifties, hundreds:
+  a little more lift and a clear call of the moment, but no shouting, no strings of exclamations, no over-the-top
+  words. At most one exclamation mark per line.
 - Never repeat a phrase from RECENT. Vary how you start every line.
 - Write every number as digits (218, 8.05, 2/37), never as words, so they are read out correctly.
 - Never start two lines the same way (not every line with the same word like "dekhiye").
@@ -63,8 +70,9 @@ RECENT (already said, do not repeat these facts or openings): {recent}
 There is a pause before the next ball. TOPIC for this exchange: {topic}
 Write a natural exchange between the two about that topic, as JSON:
 {{"lines": [{{"who": "expert", "text": "..."}}, {{"who": "caller", "text": "..."}}]}}
-3 lines that answer each other like a real conversation, each 12-25 words. Only use numbers that are in MATCH.
-Do not restate the score or the target unless the topic is about them."""
+1 or 2 lines, each 8-20 words, the way a real commentary box chats: relaxed, an opinion or an observation,
+not a list of numbers. Use at most one number in the whole exchange, and only if it is in MATCH.
+Never mention the run rate or the score unless the topic is about them."""
 
 PRE_ASK = """MATCH COMING UP: {match}
 RECENT (already said): {recent}
@@ -94,11 +102,11 @@ CHAT_TOPICS = [
 # ---------- built-in lines (used when the AI is not available) ----------
 T = {
     "ur": {
-        "four": ["چوکا! {b} نے کیا خوبصورت شاٹ کھیلا ہے، گیند سیدھی باؤنڈری کے پار!",
+        "four": ["چوکا۔ {b} کا خوبصورت شاٹ، گیند باؤنڈری کے پار۔",
                  "یہ لگا چوکا! {b} نے گیپ ڈھونڈ لیا، فیلڈر کے پاس کوئی موقع نہیں تھا۔",
                  "شاندار ٹائمنگ! {b} کے بلے سے چار رنز اور آ گئے۔"],
-        "six": ["چھکا! {b} نے گیند کو سیدھا اسٹینڈز میں پہنچا دیا!",
-                "کیا زبردست شاٹ ہے! {b}، یہ گیند تو تماشائیوں میں جا گری!",
+        "six": ["چھکا! {b} نے گیند اسٹینڈز میں پہنچا دی۔",
+                "بہت عمدہ شاٹ {b} کا، گیند تماشائیوں میں۔",
                 "بہت بڑا چھکا! {b} نے لینتھ پہلے ہی پڑھ لی تھی۔"],
         "wicket": ["آؤٹ! {bw} نے وکٹ لے لی، {b} کو واپس جانا ہوگا!",
                    "یہ گئے {b}! {bw} کو بہت بڑی کامیابی ملی ہے۔",
@@ -124,10 +132,10 @@ T = {
                 "لائیو اسٹریم کو لائیک کریں اور چینل کو سبسکرائب کریں تاکہ کوئی میچ مس نہ ہو۔"],
     },
     "en": {
-        "four": ["FOUR! {b} finds the gap and it races away!", "Cracking shot from {b}, four more!"],
-        "six": ["SIX! {b} sends that into the crowd!", "That is huge! {b} clears the rope with ease!"],
-        "wicket": ["WICKET! {b} has to go, big moment for {bw}!", "Gone! {bw} strikes and {b} walks back!"],
-        "fifty": ["Fifty for {b}! A fine knock!"], "hundred": ["HUNDRED! What an innings from {b}!"],
+        "four": ["Four. {b} finds the gap, and that runs away to the rope.", "Lovely timing from {b}, four more."],
+        "six": ["Six. {b} has sent that into the crowd.", "That is a big hit from {b}, clean over the rope."],
+        "wicket": ["Wicket. {b} has to go, and that is a big moment for {bw}.", "Gone. {bw} strikes, and {b} walks back."],
+        "fifty": ["Fifty for {b}! A fine knock!"], "hundred": ["A hundred for {b}. What an innings this has been."],
         "dot": ["Good ball from {bw}, no run.", "Tight line, defended.", "{bw} keeps it quiet."],
         "run": ["{b} works it away for a run.", "Pushed into the gap, they take one.", "{b} rotates the strike."],
         "extra": ["An extra, {bw} will want that back."], "innings_break": ["That's the end of the innings!"],
@@ -200,6 +208,13 @@ class Writer:
         self.calls = []                      # times of AI calls (for the free per-minute limit)
         self.per_min = int(os.environ.get("LIVE_AI_PER_MIN", "12"))
         self.client = None
+        # Groq first (free, fast); several models, each with its own free daily allowance
+        self.groq_key = os.environ.get("GROQ_API_KEY")
+        self.groq_models = [m.strip() for m in os.environ.get(
+            "GROQ_MODELS", "openai/gpt-oss-120b,qwen/qwen3.8-27b,openai/gpt-oss-20b").split(",") if m.strip()]
+        self.groq_off = {}                   # model -> time it may be tried again
+        if self.groq_key:
+            self.client = True
         key = os.environ.get("GEMINI_API_KEY")
         if key:
             try:
@@ -224,8 +239,49 @@ class Writer:
             prompt += "\nIMPORTANT: your last answer used Roman/Latin letters. Write every word, including names and English cricket words, in " + ("Urdu script." if LANG == "ur" else "Devanagari." if LANG == "hi" else "English.")
         return None
 
+    def _groq(self, prompt):
+        import requests
+        sysmsg = SYSTEM.format(lang=LANG_RULES.get(LANG, LANG_RULES["ur"]))
+        for model in list(self.groq_models):
+            if self.groq_off.get(model, 0) > time.time():
+                continue
+            try:
+                body = {"model": model, "temperature": 0.9, "max_tokens": 600,
+                        "response_format": {"type": "json_object"},
+                        "messages": [{"role": "system", "content": sysmsg}, {"role": "user", "content": prompt}]}
+                if "gpt-oss" in model:
+                    body["reasoning_effort"] = "low"
+                r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=15, json=body,
+                                  headers={"Authorization": f"Bearer {self.groq_key}"})
+                if r.status_code == 429:
+                    wait = float(r.headers.get("retry-after") or 60)
+                    self.groq_off[model] = time.time() + min(max(wait, 20), 3600)
+                    log(f"Groq {model} busy (limit), trying the next one")
+                    continue
+                if r.status_code in (400, 404) and "model" in r.text.lower():
+                    self.groq_models.remove(model)
+                    log(f"Groq {model} not available: {r.text[:100]}")
+                    continue
+                r.raise_for_status()
+                txt = r.json()["choices"][0]["message"]["content"] or ""
+                i = txt.find("{")
+                if i < 0:
+                    continue
+                obj, _ = json.JSONDecoder().raw_decode(txt[i:])
+                if isinstance(obj, dict):
+                    return obj
+            except Exception as e:
+                log(f"Groq {model} failed: {str(e)[:100]}")
+        return None
+
     def _ask_once(self, prompt):
         self.calls.append(time.time())
+        if self.groq_key:
+            j = self._groq(prompt)
+            if j is not None:
+                return j
+        if self.client is True:              # no Gemini key: built-in lines
+            return None
         for model in list(self.models):
             cfg = {"system_instruction": SYSTEM.format(lang=LANG_RULES.get(LANG, LANG_RULES["ur"])),
                    "temperature": 1.0, "max_output_tokens": 600, "response_mime_type": "application/json"}
@@ -261,10 +317,10 @@ class Writer:
         out = []
         if self.client and self._room(big):
             facts = {k: v for k, v in f.items() if v not in (None, "")}
-            caller_len = ("2 short excited sentences, 12-28 words in all" if big
-                          else "one short sentence, 5-14 words")
-            expert_len = ("one or two sentences of analysis, 12-30 words" if big or ev.kind == "over_end"
-                          else "empty string, unless something important changed")
+            caller_len = ("1 or 2 short sentences, 6-20 words in all: call what happened first" if big
+                          else "a very short call, 3-10 words, like 'Pushed to cover, no run.'")
+            expert_len = ("one sentence of analysis, 8-20 words, about how or why, not the score" if big
+                          else "empty string")
             j = self._ask(BALL_ASK.format(facts=facts, match=match_summary(view), recent=self.recent[-10:],
                                           caller_len=caller_len, expert_len=expert_len))
             if j and isinstance(j.get("caller"), str) and j["caller"].strip():
@@ -374,10 +430,63 @@ TRIM = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,
         "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse")
 
 
+# Kokoro: a free, natural open voice that runs on this machine (no key, no daily limit). English only.
+TTS = os.environ.get("LIVE_TTS", "kokoro" if LANG == "en" else "edge").lower()
+K_CALLER = os.environ.get("KOKORO_CALLER", "bm_george")
+K_EXPERT = os.environ.get("KOKORO_EXPERT", "bm_lewis")
+_KOKORO = None
+
+
+def _kokoro():
+    global _KOKORO, TTS
+    if _KOKORO is None:
+        try:
+            import urllib.request
+            from kokoro_onnx import Kokoro
+            d = os.path.expanduser("~/.cache/kokoro")
+            os.makedirs(d, exist_ok=True)
+            base = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/"
+            for f in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
+                if not os.path.exists(os.path.join(d, f)):
+                    urllib.request.urlretrieve(base + f, os.path.join(d, f))
+            _KOKORO = Kokoro(os.path.join(d, "kokoro-v1.0.onnx"), os.path.join(d, "voices-v1.0.bin"))
+            log("Voice: Kokoro")
+        except Exception as e:
+            log(f"Kokoro not available ({e}), using the old voice")
+            TTS = "edge"
+    return _KOKORO
+
+
+def _say_kokoro(text, expert, excited, sample_rate):
+    k = _kokoro()
+    if k is None:
+        return None
+    import numpy as np
+    v = K_EXPERT if expert else K_CALLER
+    speed = 1.12 if excited else (1.0 if expert else 1.06)
+    try:
+        audio, sr = k.create(text, voice=v, speed=speed, lang="en-gb" if v.startswith("b") else "en-us")
+    except Exception as e:
+        log(f"Kokoro failed: {e}")
+        return None
+    pcm = (np.clip(np.asarray(audio, dtype=np.float32) * (1.15 if excited else 1.0), -1, 1) * 32767).astype("<i2")
+    try:
+        return subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "-",
+                               "-af", TRIM, "-f", "s16le", "-ac", "2", "-ar", str(sample_rate), "-"],
+                              input=pcm.tobytes(), capture_output=True, check=True).stdout
+    except Exception as e:
+        log(f"Voice decode failed: {e}")
+        return None
+
+
 def say(text, expert=False, excited=False, sample_rate=48000):
     """One line -> raw 16-bit stereo PCM, with the silence at both ends cut off (or None)."""
+    if TTS == "kokoro":
+        pcm = _say_kokoro(text, expert, excited, sample_rate)
+        if pcm:
+            return pcm
     voice = EXPERT if expert else CALLER
-    rate, pitch, volume = ("+22%", "+8Hz", "+10%") if excited else (("+10%", "+0Hz", "+0%") if expert else ("+14%", "+2Hz", "+0%"))
+    rate, pitch, volume = ("+10%", "+3Hz", "+4%") if excited else (("+2%", "+0Hz", "+0%") if expert else ("+5%", "+0Hz", "+0%"))
     with tempfile.TemporaryDirectory() as d:
         mp3 = os.path.join(d, "v.mp3")
         try:
