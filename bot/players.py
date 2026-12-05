@@ -124,6 +124,7 @@ def _sharpness(img, box):
     return float(cv2.Laplacian(np.array(crop), cv2.CV_64F).var())
 
 
+OTHERS = re.compile(r"\b(and|with|vs|versus|against|dismiss\w*|bowl(ed|ing|s)? to|caught|wicket of|team|squad)\b", re.I)
 NOT_PERSON = re.compile(r"\b(statue|bust|sculpture|bronze|mural|wax|painting|drawing|cartoon|poster)\b", re.I)
 
 
@@ -303,6 +304,8 @@ def _wikimedia(name, limit=6):
             continue
         if NOT_PERSON.search(text[:400]):
             continue
+        if f["title"] != lead and OTHERS.search(text[:300]):
+            continue  # "X bowling to Babar", "Babar and Rizwan": may show someone else
         try:
             out.append(photos.Photo(photos._load(f["url"], min_side=MIN_SIDE), f["credit"],
                                     "wikimedia-lead" if f["title"] == lead else "wikimedia"))
