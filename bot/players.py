@@ -309,11 +309,13 @@ def _bing_free(name, limit=4):
         page = H.unescape(pages[i]) if i < len(pages) else url
         if photos.BAD_HOSTS.search(url) or photos.BAD_HOSTS.search(page):
             continue
-        if surname not in (url + " " + page).lower():
-            continue
+        if i >= 8 and surname not in (url + " " + page).lower():
+            continue  # the top results are about the search; further down they must name the player
         try:
             img = photos._load(url, min_side=MIN_SIDE)
-        except Exception:
+        except Exception as e:
+            if i < 3:
+                log(f"    skip {url[:90]}: {e}")
             continue
         site = re.sub(r"^www\.", "", requests.utils.urlparse(page).netloc)
         out.append(photos.Photo(img, f"Free licence (Bing filter) / {site}", "bing-free"))
