@@ -1,0 +1,109 @@
+"""Free live cricket data from ESPN's public feed (no key needed).
+
+- matches(): every current match (live, upcoming, just finished)
+- Match(league, event): match info + every ball so far, then only the new balls on each poll
+"""
+import time
+
+import requests
+
+UA = {"User-Agent": "Mozilla/5.0 (AlfhaLive/1.0)"}
+HEADER = "https://site.api.espn.com/apis/v2/scoreboard/header"
+SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/summary"
+PBP = "https://site.web.api.espn.com/apis/site/v2/sports/cricket/{league}/playbyplay"
+
+
+def _get(url, **params):
+    for i in range(3):
+        try:
+            r = requests.get(url, params=params, headers=UA, timeout=20)
+            r.raise_for_status()
+            return r.json()
+        except Exception:
+            if i == 2:
+                raise
+            time.sleep(2 + 3 * i)
+
+
+def matches():
+    """[(league_id, event_id, state, name)] for all current cricket matches. state: pre / in / post."""
+    out = []
+    for sp in _get(HEADER, sport="cricket").get("sports", []):
+        for lg in sp.get("leagues", []):
+            for ev in lg.get("events", []):
+                out.append((lg.get("id"), ev.get("id"), ev.get("status"), ev.get("name") or ev.get("shortName", "")))
+    return out
+
+
+def find(team_words=("Pakistan",), finished=False):
+    """First match whose name has one of the words (e.g. 'Pakistan', 'Lahore Qalandars').
+    Live matches first; finished=True picks a finished one (for replay tests)."""
+    found = [m for m in matches() if any(w.lower() in m[3].lower() for w in team_words)]
+    order = {"post": 0, "in": 1} if finished else {"in": 0, "pre": 1, "post": 2}
+    found = [m for m in found if m[2] in order]
+    found.sort(key=lambda m: order[m[2]])
+    return found[0] if found else None
+
+
+class Match:
+    def __init__(self, league, event):
+        self.league, self.event = str(league), str(event)
+        self.info = {}
+        self.balls = []          # every ball item so far, oldest first
+        self._seen = set()
+        self._page_count = 1
+
+    # ---- match header ----
+    def load_info(self):
+        j = _get(SUMMARY.format(league=self.league), event=self.event)
+        h = j["header"]
+        comp = h["competitions"][0]
+        teams = []
+        for c in comp["competitors"]:
+            t = c["team"]
+            teams.append({"id": t["id"], "name": t.get("displayName") or t.get("name"),
+                          "abbr": t.get("abbreviation", ""), "location": t.get("location", ""),
+                          "score": c.get("score", ""), "home": c.get("homeAway") == "home"})
+        venue = ((j.get("gameInfo") or {}).get("venue") or {}).get("shortName", "")
+        self.info = {"title": h.get("name", ""), "short": h.get("shortName", ""),
+                     "description": h.get("description", ""), "format": comp.get("class", {}).get("eventType", ""),
+                     "limited": comp.get("limitedOvers", True), "teams": teams, "venue": venue,
+                     "status": comp.get("status", {}).get("type", {})}
+        return self.info
+
+    # ---- balls ----
+    def _page(self, n):
+        j = _get(PBP.format(league=self.league), event=self.event, page=n)
+        c = j.get("commentary", {})
+        self._page_count = max(1, c.get("pageCount") or 1)
+        return c.get("items", [])
+
+    def _add(self, items):
+        new = []
+        for it in items:
+            key = it.get("id") or it.get("sequence")
+            if key in self._seen:
+                continue
+            self._seen.add(key)
+            new.append(it)
+        new.sort(key=lambda it: it.get("sequence", 0))
+        self.balls += new
+        self.balls.sort(key=lambda it: it.get("sequence", 0))
+        return new
+
+    def load_all(self, max_pages=80):
+        """Every ball so far (for the run worm and figures). About one request per 25 balls."""
+        first = self._page(1)
+        self._add(first)
+        for n in range(2, min(self._page_count, max_pages) + 1):
+            self._add(self._page(n))
+        return self.balls
+
+    def poll(self):
+        """Only the balls bowled since the last call."""
+        last = self._page(self._page_count)
+        new = self._add(last)
+        if len(last) >= 25:  # page filled up: a new page may have started
+            more = self._page(self._page_count)
+            new += self._add(more)
+        return new

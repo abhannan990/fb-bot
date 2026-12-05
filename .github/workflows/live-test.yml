@@ -1,0 +1,49 @@
+name: Live stream test (replay)
+
+# Replays the last balls of a finished match through the live stream and saves the video,
+# so the screen, AI commentary and voices can be checked without going live.
+on:
+  workflow_dispatch:
+    inputs:
+      team:
+        description: "Words to find the match (comma separated)"
+        default: "Pakistan"
+      balls:
+        description: "How many of the last balls to replay"
+        default: "40"
+      seconds:
+        description: "Video length in seconds"
+        default: "150"
+  push:
+    branches: ["claude/**"]
+    paths: ["live/**", ".github/workflows/live-test.yml"]
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Replay a finished match
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          TEAM="${{ github.event.inputs.team || 'Pakistan' }}"
+          BALLS="${{ github.event.inputs.balls || '40' }}"
+          SECS="${{ github.event.inputs.seconds || '150' }}"
+          python -m live.stream --replay --team "$TEAM" --from-ball "-$BALLS" --gap 4 --seconds "$SECS" --out replay.mp4 \
+          || python -m live.stream --replay --team "Jersey,Canada,Nepal,Bhutan" --from-ball "-$BALLS" --gap 4 --seconds "$SECS" --out replay.mp4
+          ls -la replay.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-replay
+          path: replay.mp4
+          retention-days: 7

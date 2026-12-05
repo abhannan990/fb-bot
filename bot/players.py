@@ -361,8 +361,9 @@ def _own_photo(name):
     return None
 
 
-def get(name, team=None, refresh=False):
-    """Path to the best headshot for this player, and its credit. Never raises."""
+def get(name, team=None, refresh=False, fetch=True):
+    """Path to the best headshot for this player, and its credit. Never raises.
+    fetch=False: only look in the folder and the library, never search the web (for live rendering)."""
     own = _own_photo(name)
     if own:
         return own, ""
@@ -374,6 +375,8 @@ def get(name, team=None, refresh=False):
         return os.path.join(LIB_DIR, entry["file"]), entry.get("credit", "")
     if not refresh and entry and fresh and not entry.get("file"):
         return None, ""  # searched recently, nothing good: caller shows the player card
+    if not fetch:
+        return None, ""
     best = None
     for p in candidates(name):
         sc, face, why = score(p.img, lead=p.source == "wikimedia-lead")
@@ -396,15 +399,20 @@ def get(name, team=None, refresh=False):
     return (os.path.join(LIB_DIR, idx[s]["file"]), idx[s]["credit"]) if idx[s]["file"] else (None, "")
 
 
-def image_for(name, team=None):
+def image_for(name, team=None, fetch=True):
     """PIL image ready to place on screen: the headshot, or the player card."""
-    path, _ = get(name, team)
+    return photo_or_card(name, team, fetch)[0]
+
+
+def photo_or_card(name, team=None, fetch=True):
+    """(image, is_real_photo)."""
+    path, _ = get(name, team, fetch=fetch)
     if path:
         try:
-            return Image.open(path).convert("RGB")
+            return Image.open(path).convert("RGB"), True
         except Exception:
             pass
-    return player_card(name, team)
+    return player_card(name, team), False
 
 
 def _read_list():
