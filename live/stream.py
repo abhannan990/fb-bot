@@ -422,7 +422,7 @@ def run(args):
                         log(f"No ball for {args.idle_end} minutes (break, rain or stumps): ending this stream")
                         finished.set()
                         return
-                if want_chat.is_set() and inbox.empty() and ren.cur:
+                if want_chat.is_set() and ren.cur:
                     want_chat.clear()
                     c = prod.chat(ren.cur)
                     if c:
@@ -433,6 +433,7 @@ def run(args):
     ball_voice_end = 0.0              # a ball's call is never cut; chat is
     next_due = 0.0                    # replay: when the next ball is bowled
     chats = 0
+    chat_slot = None
     finished_at = None
     n = 0
     t0 = time.time()
@@ -446,10 +447,7 @@ def run(args):
                 while True:
                     for up in inbox.get_nowait():
                         if up.kind == "chat":
-                            if not mix.busy() and not pending:
-                                ren.set(up, t)
-                                mix.add_voice(up.pcm, chat=True)
-                                chats += 1
+                            chat_slot = up       # ready and waiting for the next quiet moment
                         else:
                             pending.append(up)
             except queue.Empty:
@@ -466,22 +464,29 @@ def run(args):
                 elif up.kind in ("four", "fifty"):
                     mix.cheer(0.6)
                 if up.ev is not None:
-                    chats = 0
+                    chats, chat_slot = 0, None   # a new ball: old chat is stale
                     if args.replay:
                         next_due = t + max(args.gap * (1.4 if up.kind in BIG else 1.0), dur + 1.0)
-            idle = not pending and not mix.busy() and t >= ball_voice_end + 0.5
+            idle = not pending and not mix.busy() and t >= ball_voice_end + 0.25
+            if chat_slot is not None and idle:
+                if chat_slot.pcm:
+                    mix.add_voice(chat_slot.pcm, chat=True)
+                chat_slot = None
+            # ask for the next chat early, so it is ready the moment the voice stops (no silent gaps)
+            need_chat = chat_slot is None and chats < args.chats and ren.cur is not None
             if args.replay:
                 if not pending and todo and t >= next_due and inbox.empty():
                     inbox.put(prod.ball(todo.pop(0)))
-                elif idle and chats < 2 and next_due - t > 6 and ren.cur:
-                    c = prod.chat(ren.cur)   # replay: inline is fine, the clock waits for us
+                elif need_chat and not pending:
                     chats += 1
+                    c = prod.chat(ren.cur)   # replay: inline is fine, the clock waits for us
                     if c:
                         inbox.put([c])
                 elif not todo and not pending and idle and t > next_due and not args.seconds:
                     break
             else:
-                if idle and chats < 2 and not want_chat.is_set():
+                if need_chat and not want_chat.is_set() and not pending:
+                    chats += 1
                     want_chat.set()
                 if finished.is_set():
                     finished_at = finished_at if finished_at is not None else t
@@ -546,6 +551,7 @@ def main():
     ap.add_argument("--youtube-key"); ap.add_argument("--facebook-key")
     ap.add_argument("--wait", action="store_true", help="server mode: wait for each live match and stream it")
     ap.add_argument("--wait-every", type=int, default=300, help="seconds between checks while waiting")
+    ap.add_argument("--chats", type=int, default=3, help="chat exchanges allowed between two balls")
     ap.add_argument("--idle-end", type=int, default=25, help="minutes without a ball before the stream ends")
     ap.add_argument("--end-after", type=int, default=90, help="seconds to stay on air after the match ends")
     a = ap.parse_args()

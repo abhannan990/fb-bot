@@ -61,7 +61,7 @@ RECENT: {recent}
 There is a short pause before the next ball. Write a natural exchange between the two about the state of the
 match (the chase, the partnership, a bowler's spell, what the batting side needs to do), as JSON:
 {{"lines": [{{"who": "expert", "text": "..."}}, {{"who": "caller", "text": "..."}}]}}
-2 or 3 lines, each 10-22 words, using only the numbers in MATCH."""
+3 or 4 lines that answer each other like a real conversation, each 12-25 words, using only the numbers in MATCH."""
 
 # ---------- built-in lines (used when the AI is not available) ----------
 T = {
@@ -230,7 +230,7 @@ class Writer:
                    if isinstance(l, dict) and isinstance(l.get("text"), str) and l["text"].strip()]
             if out:
                 self.recent += [t for t, _, _ in out]
-                return out[:3]
+                return out[:4]
         s = self.stat(view)
         return [(s, True, False)] if s else []
 
