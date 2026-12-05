@@ -486,15 +486,17 @@ def run(args):
     if yk:
         rtmp.append(YOUTUBE + yk)
     fb_id = None
-    if fk:
-        rtmp.append(FACEBOOK + fk)
-    elif not args.replay and os.environ.get("FB_LIVE", "1") != "0":
+    use_api = (not args.replay and os.environ.get("FB_LIVE", "1") != "0"
+               and os.environ.get("FB_PAGE_ID") and os.environ.get("FB_PAGE_TOKEN"))
+    if use_api:   # Facebook goes live by itself (no Go live button); the stream key is only the fallback
         t = match.info.get("title", "Live cricket")
         fb_id, url = fb_start(f"LIVE: {t} | Urdu commentary",
                               f"{t} live score with Urdu commentary. {match.info.get('venue', '')}\n"
                               "Commentary is AI-generated from live score data.")
         if url:
             rtmp.append(url)
+    if fk and not fb_id:
+        rtmp.append(FACEBOOK + fk)
     if not rtmp and not args.out:
         log("Nothing to send to: give --out FILE or a stream key")
         return 1
