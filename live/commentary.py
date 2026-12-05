@@ -56,6 +56,7 @@ class Writer:
                                                       "gemini-3.5-flash-lite", "gemini-3.5-flash") if m]))
         self.recent = []
         self.last_ai = 0.0
+        self.no_think = True
         self.client = None
         key = os.environ.get("GEMINI_API_KEY")
         if key:
@@ -85,17 +86,20 @@ class Writer:
 
     def _ask(self, prompt):
         for model in list(self.models):
+            cfg = {"system_instruction": SYSTEM, "temperature": 0.9, "max_output_tokens": 400}
+            if self.no_think:
+                cfg["thinking_config"] = {"thinking_budget": 0}
             try:
-                r = self.client.models.generate_content(model=model, contents=prompt,
-                                                        config={"system_instruction": SYSTEM, "temperature": 0.9,
-                                                                "max_output_tokens": 120,
-                                                                "thinking_config": {"thinking_budget": 0}})
+                r = self.client.models.generate_content(model=model, contents=prompt, config=cfg)
                 text = (r.text or "").strip().strip('"').split("\n")[0].strip()
                 if text:
                     return text
             except Exception as e:
                 msg = str(e)
                 log(f"Gemini {model} failed: {msg[:100]}")
+                if "400" in msg and self.no_think:
+                    self.no_think = False  # this model does not take the "no thinking" setting
+                    return self._ask(prompt)
                 if "404" in msg or "NOT_FOUND" in msg or "not supported" in msg:
                     self.models.remove(model)  # retired name: don't try it again
                     continue
