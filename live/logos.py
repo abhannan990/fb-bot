@@ -110,6 +110,7 @@ def _get(url, name=""):
             bb = im.getchannel("A").getbbox()
             if bb:
                 im = im.crop(bb)
+            im.thumbnail((600, 600))
     except Exception as e:
         log(f"logo failed for {name or url}: {e}")
     _mem[key] = im

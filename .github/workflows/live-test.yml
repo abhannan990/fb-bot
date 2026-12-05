@@ -53,7 +53,7 @@ jobs:
               im = LG.get(None, n)
               print(n, "->", "OK" if im is not None else "none")
               if im is not None and not os.path.exists(own):   # keep it in the repo, so streams never wait for Wikipedia
-                  im.save(own)
+                  im = im.copy(); im.thumbnail((600, 600)); im.save(own, optimize=True)
               if im is not None:
                   im.thumbnail((200, 200)); sheet.paste(im, (220 * i + 10, 10), im)
           sheet.convert("RGB").save("previews/logos.jpg")

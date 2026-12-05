@@ -45,7 +45,9 @@ def logo(url, name):
     if im is None:
         return False
     os.makedirs(OWN_LOGOS, exist_ok=True)
-    im.save(own)
+    im = im.copy()
+    im.thumbnail((600, 600))
+    im.save(own, optimize=True)
     log(f"logo saved: {name}")
     return True
 
