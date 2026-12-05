@@ -313,6 +313,9 @@ def _bing_free(name, limit=4):
         url, page, title = it.get("murl", ""), it.get("purl", ""), it.get("t", "") or ""
         if not url or photos.BAD_HOSTS.search(url) or photos.BAD_HOSTS.search(page):
             continue
+        # news sites often show up under the licence filter by mistake: only trust real open-licence sites
+        if not re.search(r"wikipedia|wikimedia|flickr|staticflickr|pexels|unsplash|pixabay", url + " " + page, re.I):
+            continue
         text = (title + " " + url + " " + page).lower().replace("-", " ").replace("_", " ")
         if not all(p in text for p in parts[-2:]):  # the photo's title or page must name this player
             continue

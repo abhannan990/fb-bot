@@ -11,15 +11,6 @@
   "name": "Andre Russell",
   "team": "West Indies"
  },
- "babar-azam": {
-  "checked": 1796484669,
-  "credit": "Free licence (Bing filter) / factly.in",
-  "file": "babar-azam.jpg",
-  "name": "Babar Azam",
-  "score": 7.3,
-  "source": "bing-free",
-  "team": "Pakistan"
- },
  "charith-asalanka": {
   "checked": 1796484704,
   "file": null,
@@ -139,15 +130,6 @@
   "score": 27.22,
   "source": "wikimedia-lead",
   "team": "Afghanistan"
- },
- "rohit-sharma": {
-  "checked": 1796484721,
-  "credit": "Free licence (Bing filter) / ",
-  "file": "rohit-sharma.jpg",
-  "name": "Rohit Sharma",
-  "score": 10.47,
-  "source": "bing-free",
-  "team": "India"
  },
  "saim-ayub": {
   "checked": 1796484687,
