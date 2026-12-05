@@ -50,6 +50,8 @@ def wiki_logo_url(name):
             files = _wapi(action="query", titles=p["title"], prop="images", imlimit=50)
             imgs = [i["title"] for pg in (files.get("query", {}).get("pages") or {}).values() for i in pg.get("images", [])]
             logos = [f for f in imgs if "logo" in f.lower() and not f.lower().startswith(("file:commons", "file:wikiquote"))]
+            # the file must name this team (not a combined 'X vs Y' image)
+            logos = [f for f in logos if sum(w in f.lower().replace("_", " ") for w in words) >= max(1, len(words) - 1)]
             logos.sort(key=lambda f: -sum(w in f.lower() for w in words))
             for f in logos[:3]:
                 ii = _wapi(action="query", titles=f, prop="imageinfo", iiprop="url", iiurlwidth=400)
@@ -59,9 +61,9 @@ def wiki_logo_url(name):
                     if u:
                         log(f"wiki logo for {name}: {f}")
                         return u
-        for p in good:
-            if p.get("original"):
-                src = p["original"]["source"]
+        for p in good:   # the article's main image, only when it is clearly a logo (not a stadium photo)
+            src = (p.get("original") or {}).get("source", "")
+            if "logo" in src.lower() or src.lower().endswith(".svg"):
                 if src.lower().endswith(".svg"):  # ask for a PNG rendering
                     fn = src.rsplit("/", 1)[-1]
                     src = f"https://commons.wikimedia.org/wiki/Special:FilePath/{fn}?width=400"
