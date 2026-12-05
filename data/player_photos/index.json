@@ -1,15 +1,201 @@
 {
+ "aaron-hardie": {
+  "checked": 1796504826,
+  "credit": "cricket.com.au",
+  "file": "aaron-hardie.jpg",
+  "name": "Aaron Hardie",
+  "score": 12.77,
+  "source": "web",
+  "team": "Western Australia"
+ },
+ "aasif-sheikh": {
+  "checked": 1796505751,
+  "credit": "cricnepal.com",
+  "file": "aasif-sheikh.jpg",
+  "name": "Aasif Sheikh",
+  "score": 4.13,
+  "source": "web",
+  "team": "Nepal"
+ },
+ "abhishesh-gautam": {
+  "checked": 1796505774,
+  "file": null,
+  "name": "Abhishesh Gautam",
+  "team": "Nepal"
+ },
+ "abisheak-liyanaarachchi": {
+  "checked": 1796505069,
+  "file": null,
+  "name": "Abisheak Liyanaarachchi",
+  "team": "Kurunegala Youth Cricket Club"
+ },
  "abrar-ahmed": {
   "checked": 1796501069,
   "file": null,
   "name": "Abrar Ahmed",
   "team": "Pakistan"
  },
+ "ahan-wickramasinghe": {
+  "checked": 1796505098,
+  "credit": "x.com",
+  "file": "ahan-wickramasinghe.jpg",
+  "name": "Ahan Wickramasinghe",
+  "score": 18.5,
+  "source": "web",
+  "team": "Nondescripts Cricket Club"
+ },
+ "akash-senaratna": {
+  "checked": 1796506376,
+  "file": null,
+  "name": "Akash Senaratna",
+  "team": "Italy"
+ },
+ "akhona-mnyaka": {
+  "checked": 1796505361,
+  "credit": "ipl.com",
+  "file": "akhona-mnyaka.jpg",
+  "name": "Akhona Mnyaka",
+  "score": 7.21,
+  "source": "web",
+  "team": "Boland"
+ },
+ "akmal-fazly": {
+  "checked": 1796505173,
+  "file": null,
+  "name": "Akmal Fazly",
+  "team": "Sinhalese Sports Club"
+ },
+ "alexander-busing-volschenk": {
+  "checked": 1796506600,
+  "file": null,
+  "name": "Alexander Busing-Volschenk",
+  "team": "Namibia"
+ },
+ "ali-hasan": {
+  "checked": 1796506148,
+  "credit": "the-sun.com",
+  "file": "ali-hasan.jpg",
+  "name": "Ali Hasan",
+  "score": 15.16,
+  "source": "web",
+  "team": "Italy"
+ },
+ "alish-mandal": {
+  "checked": 1796507456,
+  "file": null,
+  "name": "Alish Mandal",
+  "team": "Koshi Province Under-19s"
+ },
+ "alpesh-ramjani": {
+  "checked": 1796506113,
+  "file": null,
+  "name": "Alpesh Ramjani",
+  "team": "Uganda"
+ },
+ "andile-mokgakane": {
+  "checked": 1796505411,
+  "file": null,
+  "name": "Andile Mokgakane",
+  "team": "Warriors"
+ },
+ "andile-phehlukwayo": {
+  "checked": 1796505512,
+  "credit": "ab-tc.com",
+  "file": "andile-phehlukwayo.jpg",
+  "name": "Andile Phehlukwayo",
+  "score": 10.62,
+  "source": "web",
+  "team": "Titans"
+ },
  "andre-russell": {
   "checked": 1796501116,
   "file": null,
   "name": "Andre Russell",
   "team": "West Indies"
+ },
+ "aniket-gajurel": {
+  "checked": 1796506622,
+  "file": null,
+  "name": "Aniket Gajurel",
+  "team": "Gandaki Province Under-19s"
+ },
+ "anish-bhattarai": {
+  "checked": 1796506644,
+  "file": null,
+  "name": "Anish Bhattarai",
+  "team": "Gandaki Province Under-19s"
+ },
+ "anish-raut": {
+  "checked": 1796506666,
+  "file": null,
+  "name": "Anish Raut",
+  "team": "Gandaki Province Under-19s"
+ },
+ "anjala-bandara": {
+  "checked": 1796504987,
+  "credit": "srilankacricket.lk",
+  "file": "anjala-bandara.jpg",
+  "name": "Anjala Bandara",
+  "score": 12.74,
+  "source": "web",
+  "team": "Colombo Cricket Club"
+ },
+ "anthony-mosca": {
+  "checked": 1796506308,
+  "file": null,
+  "name": "Anthony Mosca",
+  "team": "Italy"
+ },
+ "arif-khan": {
+  "checked": 1796506888,
+  "file": null,
+  "name": "Arif Khan",
+  "team": "Lumbini Province Under-19s"
+ },
+ "arjun-kumal": {
+  "checked": 1796505832,
+  "file": null,
+  "name": "Arjun Kumal",
+  "team": "Nepal"
+ },
+ "armaan-manack": {
+  "checked": 1796505609,
+  "file": null,
+  "name": "Armaan Manack",
+  "team": "Lions"
+ },
+ "asanka-manoj": {
+  "checked": 1796505168,
+  "file": null,
+  "name": "Asanka Manoj",
+  "team": "Panadura Sports Club"
+ },
+ "ashen-bandara": {
+  "checked": 1796504992,
+  "credit": "srilankacricket.lk",
+  "file": "ashen-bandara.jpg",
+  "name": "Ashen Bandara",
+  "score": 5.23,
+  "source": "web",
+  "team": "Colombo Cricket Club"
+ },
+ "ashian-daniel": {
+  "checked": 1796505004,
+  "file": null,
+  "name": "Ashian Daniel",
+  "team": "Colombo Cricket Club"
+ },
+ "ashton-agar": {
+  "checked": 1796504833,
+  "file": null,
+  "name": "Ashton Agar",
+  "team": "Western Australia"
+ },
+ "asitha-wanninayake": {
+  "checked": 1796504928,
+  "file": null,
+  "name": "Asitha Wanninayake",
+  "team": "Bloomfield Cricket and Athletic Club"
  },
  "babar-azam": {
   "checked": 1796501048,
@@ -20,17 +206,449 @@
   "source": "web",
   "team": "Pakistan"
  },
- "charith-asalanka": {
-  "checked": 1796501083,
+ "bandile-mbatha": {
+  "checked": 1796505334,
+  "credit": "pageantvote.co",
+  "file": "bandile-mbatha.jpg",
+  "name": "Bandile Mbatha",
+  "score": 10.49,
+  "source": "web",
+  "team": "Dolphins"
+ },
+ "basir-ahamad": {
+  "checked": 1796505778,
+  "credit": "cricnepal.com",
+  "file": "basir-ahamad.jpg",
+  "name": "Basir Ahamad",
+  "score": 4.67,
+  "source": "web",
+  "team": "Nepal"
+ },
+ "beau-webster": {
+  "checked": 1796504899,
+  "credit": "crex.com",
+  "file": "beau-webster.jpg",
+  "name": "Beau Webster",
+  "score": 17.43,
+  "source": "web",
+  "team": "Tasmania"
+ },
+ "ben-manenti": {
+  "checked": 1796504873,
+  "credit": "cricxtasy.news",
+  "file": "ben-manenti.jpg",
+  "name": "Ben Manenti",
+  "score": 5.02,
+  "source": "web",
+  "team": "South Australia"
+ },
+ "bernard-scholtz": {
+  "checked": 1796506520,
+  "credit": "wisden.com",
+  "file": "bernard-scholtz.jpg",
+  "name": "Bernard Scholtz",
+  "score": 26.13,
+  "source": "web",
+  "team": "Namibia"
+ },
+ "beuran-hendricks": {
+  "checked": 1796505446,
+  "credit": "cricinfo.com",
+  "file": "beuran-hendricks.jpg",
+  "name": "Beuran Hendricks",
+  "score": 6.54,
+  "source": "web",
+  "team": "Warriors"
+ },
+ "bhupendra-pariyar": {
+  "checked": 1796507171,
   "file": null,
+  "name": "Bhupendra Pariyar",
+  "team": "Karnali Province Under-19s"
+ },
+ "bhupendra-shahi": {
+  "checked": 1796507193,
+  "file": null,
+  "name": "Bhupendra Shahi",
+  "team": "Karnali Province Under-19s"
+ },
+ "bijaya-bohora": {
+  "checked": 1796507214,
+  "file": null,
+  "name": "Bijaya Bohora",
+  "team": "Karnali Province Under-19s"
+ },
+ "bilal-hassan": {
+  "checked": 1796505951,
+  "file": null,
+  "name": "Bilal Hassan",
+  "team": "Uganda"
+ },
+ "bipin-sharma": {
+  "checked": 1796507391,
+  "file": null,
+  "name": "Bipin Sharma",
+  "team": "Karnali Province Under-19s"
+ },
+ "blayde-capell": {
+  "checked": 1796505340,
+  "file": null,
+  "name": "Blayde Capell",
+  "team": "Boland"
+ },
+ "bradley-hope": {
+  "checked": 1796504908,
+  "file": null,
+  "name": "Bradley Hope",
+  "team": "Tasmania"
+ },
+ "brendan-doggett": {
+  "checked": 1796504882,
+  "credit": "cricket.com.au",
+  "file": "brendan-doggett.jpg",
+  "name": "Brendan Doggett",
+  "score": 17.61,
+  "source": "web",
+  "team": "South Australia"
+ },
+ "caleb-jewell": {
+  "checked": 1796504885,
+  "credit": "cricket.com.au",
+  "file": "caleb-jewell.jpg",
+  "name": "Caleb Jewell",
+  "score": 20.77,
+  "source": "web",
+  "team": "Tasmania"
+ },
+ "cameron-bancroft": {
+  "checked": 1796504818,
+  "file": null,
+  "name": "Cameron Bancroft",
+  "team": "Western Australia"
+ },
+ "challenge-bhandari": {
+  "checked": 1796507236,
+  "file": null,
+  "name": "Challenge Bhandari",
+  "team": "Karnali Province Under-19s"
+ },
+ "chamika-heenatigala": {
+  "checked": 1796505239,
+  "credit": "thepapare.com",
+  "file": "chamika-heenatigala.jpg",
+  "name": "Chamika Heenatigala",
+  "score": 5.08,
+  "source": "web",
+  "team": "Ace Capital Cricket Club"
+ },
+ "chamika-karunaratne": {
+  "checked": 1796505107,
+  "credit": "gallegallants.com",
+  "file": "chamika-karunaratne.jpg",
+  "name": "Chamika Karunaratne",
+  "score": 14.52,
+  "source": "web",
+  "team": "Nondescripts Cricket Club"
+ },
+ "chamikara-edirisinghe": {
+  "checked": 1796505081,
+  "file": null,
+  "name": "Chamikara Edirisinghe",
+  "team": "Kurunegala Youth Cricket Club"
+ },
+ "chamod-battage": {
+  "checked": 1796505233,
+  "credit": "virakesari.lk",
+  "file": "chamod-battage.jpg",
+  "name": "Chamod Battage",
+  "score": 16.66,
+  "source": "web",
+  "team": "Ace Capital Cricket Club"
+ },
+ "chamod-sandaru": {
+  "checked": 1796505079,
+  "credit": "srilankacricket.lk",
+  "file": "chamod-sandaru.jpg",
+  "name": "Chamod Sandaru",
+  "score": 7.3,
+  "source": "web",
+  "team": "Kurunegala Youth Cricket Club"
+ },
+ "chanuka-dilshan": {
+  "checked": 1796505028,
+  "file": null,
+  "name": "Chanuka Dilshan",
+  "team": "Burgher Recreation Club"
+ },
+ "charith-asalanka": {
+  "checked": 1796505176,
+  "credit": "observervoice.com",
+  "file": "charith-asalanka.jpg",
   "name": "Charith Asalanka",
-  "team": "Sri Lanka"
+  "score": 11.32,
+  "source": "web",
+  "team": "Sinhalese Sports Club"
+ },
+ "charles-musemez": {
+  "checked": 1796505998,
+  "file": null,
+  "name": "Charles Musemez",
+  "team": "Uganda"
+ },
+ "charlie-stobo": {
+  "checked": 1796504803,
+  "credit": "manlycricket.com",
+  "file": "charlie-stobo.jpg",
+  "name": "Charlie Stobo",
+  "score": 8.35,
+  "source": "web",
+  "team": "New South Wales"
+ },
+ "charuka-pramod": {
+  "checked": 1796505050,
+  "file": null,
+  "name": "Charuka Pramod",
+  "team": "Police Sports Club"
+ },
+ "cole-abrahams": {
+  "checked": 1796505388,
+  "file": null,
+  "name": "Cole Abrahams",
+  "team": "Knights"
+ },
+ "cooper-connolly": {
+  "checked": 1796504823,
+  "credit": "news18.com",
+  "file": "cooper-connolly.jpg",
+  "name": "Cooper Connolly",
+  "score": 8.26,
+  "source": "web",
+  "team": "Western Australia"
+ },
+ "corey-wasley": {
+  "checked": 1796504828,
+  "file": null,
+  "name": "Corey Wasley",
+  "team": "Western Australia"
+ },
+ "cosmas-kyewuta": {
+  "checked": 1796505953,
+  "credit": "thetouchlinesports.com",
+  "file": "cosmas-kyewuta.jpg",
+  "name": "Cosmas Kyewuta",
+  "score": 4.65,
+  "source": "web",
+  "team": "Uganda"
+ },
+ "crishan-kalugamage": {
+  "checked": 1796506201,
+  "file": null,
+  "name": "Crishan Kalugamage",
+  "team": "Italy"
+ },
+ "danal-hemananda": {
+  "checked": 1796505242,
+  "file": null,
+  "name": "Danal Hemananda",
+  "team": "Ace Capital Cricket Club"
+ },
+ "dane-piedt": {
+  "checked": 1796505399,
+  "credit": "cricinfo.com",
+  "file": "dane-piedt.jpg",
+  "name": "Dane Piedt",
+  "score": 9.21,
+  "source": "web",
+  "team": "Knights"
  },
  "dasun-shanaka": {
   "checked": 1796501086,
   "file": null,
   "name": "Dasun Shanaka",
   "team": "Sri Lanka"
+ },
+ "dayyaan-galiem": {
+  "checked": 1796505508,
+  "credit": "x.com",
+  "file": "dayyaan-galiem.jpg",
+  "name": "Dayyaan Galiem",
+  "score": 5.57,
+  "source": "web",
+  "team": "Titans"
+ },
+ "delano-potgieter": {
+  "checked": 1796505659,
+  "file": null,
+  "name": "Delano Potgieter",
+  "team": "Lions"
+ },
+ "dev-khanal": {
+  "checked": 1796505810,
+  "file": null,
+  "name": "Dev Khanal",
+  "team": "Nepal"
+ },
+ "dhananjaya-de-silva": {
+  "checked": 1796504998,
+  "credit": "wisden.com",
+  "file": "dhananjaya-de-silva.jpg",
+  "name": "Dhananjaya de Silva",
+  "score": 19.7,
+  "source": "web",
+  "team": "Colombo Cricket Club"
+ },
+ "dhanuja-induwara": {
+  "checked": 1796505030,
+  "file": null,
+  "name": "Dhanuja Induwara",
+  "team": "Police Sports Club"
+ },
+ "dilum-sudeera": {
+  "checked": 1796505002,
+  "credit": "srilankacricket.lk",
+  "file": "dilum-sudeera.jpg",
+  "name": "Dilum Sudeera",
+  "score": 15.4,
+  "source": "web",
+  "team": "Colombo Cricket Club"
+ },
+ "dinesh-bohara": {
+  "checked": 1796506910,
+  "file": null,
+  "name": "Dinesh Bohara",
+  "team": "Lumbini Province Under-19s"
+ },
+ "dinesh-nakrani": {
+  "checked": 1796506042,
+  "file": null,
+  "name": "Dinesh Nakrani",
+  "team": "Uganda"
+ },
+ "dinura-kalupahana": {
+  "checked": 1796505216,
+  "credit": "cricinfo.com",
+  "file": "dinura-kalupahana.jpg",
+  "name": "Dinura Kalupahana",
+  "score": 19.54,
+  "source": "web",
+  "team": "Sinhalese Sports Club"
+ },
+ "dinushka-malan": {
+  "checked": 1796505085,
+  "file": null,
+  "name": "Dinushka Malan",
+  "team": "Kurunegala Youth Cricket Club"
+ },
+ "dipendra-jaiswal": {
+  "checked": 1796506931,
+  "file": null,
+  "name": "Dipendra Jaiswal",
+  "team": "Lumbini Province Under-19s"
+ },
+ "dipendra-singh-airee": {
+  "checked": 1796505777,
+  "credit": "bhaskarenglish.in",
+  "file": "dipendra-singh-airee.jpg",
+  "name": "Dipendra Singh Airee",
+  "score": 13.79,
+  "source": "web",
+  "team": "Nepal"
+ },
+ "dominic-hendricks": {
+  "checked": 1796505566,
+  "credit": "old.sacricketmag.com",
+  "file": "dominic-hendricks.jpg",
+  "name": "Dominic Hendricks",
+  "score": 9.54,
+  "source": "web",
+  "team": "Lions"
+ },
+ "duanne-olivier": {
+  "checked": 1796505439,
+  "credit": "bbc.co.uk",
+  "file": "duanne-olivier.jpg",
+  "name": "Duanne Olivier",
+  "score": 5.52,
+  "source": "web",
+  "team": "Warriors"
+ },
+ "dulaj-samuditha": {
+  "checked": 1796504968,
+  "credit": "cricinfo.com",
+  "file": "dulaj-samuditha.jpg",
+  "name": "Dulaj Samuditha",
+  "score": 6.04,
+  "source": "web",
+  "team": "Bloomfield Cricket and Athletic Club"
+ },
+ "dulash-udayanga": {
+  "checked": 1796505034,
+  "file": null,
+  "name": "Dulash Udayanga",
+  "team": "Police Sports Club"
+ },
+ "dulnith-sigera": {
+  "checked": 1796504978,
+  "credit": "thepapare.com",
+  "file": "dulnith-sigera.jpg",
+  "name": "Dulnith Sigera",
+  "score": 5.65,
+  "source": "web",
+  "team": "Colombo Cricket Club"
+ },
+ "dunith-jayatunga": {
+  "checked": 1796505071,
+  "file": null,
+  "name": "Dunith Jayatunga",
+  "team": "Kurunegala Youth Cricket Club"
+ },
+ "dushan-hemantha": {
+  "checked": 1796505037,
+  "credit": "news.abplive.com",
+  "file": "dushan-hemantha.jpg",
+  "name": "Dushan Hemantha",
+  "score": 16.7,
+  "source": "web",
+  "team": "Police Sports Club"
+ },
+ "dushan-vimukthi": {
+  "checked": 1796505159,
+  "file": null,
+  "name": "Dushan Vimukthi",
+  "team": "Panadura Sports Club"
+ },
+ "duvindu-ranatunga": {
+  "checked": 1796505006,
+  "file": null,
+  "name": "Duvindu Ranatunga",
+  "team": "Colombo Cricket Club"
+ },
+ "duvindu-tillakaratne": {
+  "checked": 1796505147,
+  "file": null,
+  "name": "Duvindu Tillakaratne",
+  "team": "Moors Sports Club"
+ },
+ "eathan-bosch": {
+  "checked": 1796505516,
+  "credit": "cricketinsiderhub.com",
+  "file": "eathan-bosch.jpg",
+  "name": "Eathan Bosch",
+  "score": 13.19,
+  "source": "web",
+  "team": "Titans"
+ },
+ "eduan-eksteen": {
+  "checked": 1796505537,
+  "file": null,
+  "name": "Eduan Eksteen",
+  "team": "Titans"
+ },
+ "ethan-john-cunningham": {
+  "checked": 1796505346,
+  "file": null,
+  "name": "Ethan-John Cunningham",
+  "team": "Boland"
  },
  "fakhar-zaman": {
   "checked": 1796501055,
@@ -43,6 +661,120 @@
   "file": null,
   "name": "Finn Allen",
   "team": "New Zealand"
+ },
+ "gabe-bell": {
+  "checked": 1796504916,
+  "credit": "x.com",
+  "file": "gabe-bell.jpg",
+  "name": "Gabe Bell",
+  "score": 16.31,
+  "source": "web",
+  "team": "Tasmania"
+ },
+ "gavin-kaplan": {
+  "checked": 1796505343,
+  "file": null,
+  "name": "Gavin Kaplan",
+  "team": "Boland"
+ },
+ "gaviru-senhas": {
+  "checked": 1796505092,
+  "file": null,
+  "name": "Gaviru Senhas",
+  "team": "Nondescripts Cricket Club"
+ },
+ "gayan-maneeshan": {
+  "checked": 1796505068,
+  "file": null,
+  "name": "Gayan Maneeshan",
+  "team": "Kurunegala Youth Cricket Club"
+ },
+ "gayana-weerasinghe": {
+  "checked": 1796505073,
+  "file": null,
+  "name": "Gayana Weerasinghe",
+  "team": "Kurunegala Youth Cricket Club"
+ },
+ "george-van-heerden": {
+  "checked": 1796505384,
+  "credit": "commons.wikimedia.org",
+  "file": "george-van-heerden.jpg",
+  "name": "George Van Heerden",
+  "score": 7.42,
+  "source": "web",
+  "team": "Knights"
+ },
+ "gerhard-erasmus": {
+  "checked": 1796506460,
+  "credit": "bernews.com",
+  "file": "gerhard-erasmus.jpg",
+  "name": "Gerhard Erasmus",
+  "score": 17.45,
+  "source": "web",
+  "team": "Namibia"
+ },
+ "ghanshyam-yadav": {
+  "checked": 1796506865,
+  "file": null,
+  "name": "Ghanshyam Yadav",
+  "team": "Gandaki Province Under-19s"
+ },
+ "gian-piero-meade": {
+  "checked": 1796506286,
+  "file": null,
+  "name": "Gian-Piero Meade",
+  "team": "Italy"
+ },
+ "gideon-peters": {
+  "checked": 1796505451,
+  "file": null,
+  "name": "Gideon Peters",
+  "team": "Warriors"
+ },
+ "gihahn-cloete": {
+  "checked": 1796505386,
+  "file": null,
+  "name": "Gihahn Cloete",
+  "team": "Knights"
+ },
+ "glenton-stuurman": {
+  "checked": 1796505359,
+  "credit": "kentonline.co.uk",
+  "file": "glenton-stuurman.jpg",
+  "name": "Glenton Stuurman",
+  "score": 22.49,
+  "source": "web",
+  "team": "Boland"
+ },
+ "gomolemo-phiri": {
+  "checked": 1796505322,
+  "file": null,
+  "name": "Gomolemo Phiri",
+  "team": "Dolphins"
+ },
+ "grant-stewart": {
+  "checked": 1796506383,
+  "credit": "maitlandmercury.com.au",
+  "file": "grant-stewart.jpg",
+  "name": "Grant Stewart",
+  "score": 16.73,
+  "source": "web",
+  "team": "Italy"
+ },
+ "greg-ford": {
+  "checked": 1796505702,
+  "file": null,
+  "name": "Greg Ford",
+  "team": "Lions"
+ },
+ "gulsan-jha": {
+  "checked": 1796505785,
+  "credit": "english.nepalnews.com",
+  "file": "gulsan-jha.jpg",
+  "name": "Gulsan Jha",
+  "score": 14.41,
+  "source": "web",
+  "team": "Nepal"
  },
  "hardik-pandya": {
   "checked": 1796501098,
@@ -59,6 +791,66 @@
   "source": "wikimedia-lead",
   "team": "Pakistan"
  },
+ "harry-manenti": {
+  "checked": 1796506263,
+  "credit": "mid-day.com",
+  "file": "harry-manenti.jpg",
+  "name": "Harry Manenti",
+  "score": 14.12,
+  "source": "web",
+  "team": "Italy"
+ },
+ "hashan-dumindu": {
+  "checked": 1796505013,
+  "credit": "x.com",
+  "file": "hashan-dumindu.jpg",
+  "name": "Hashan Dumindu",
+  "score": 7.86,
+  "source": "web",
+  "team": "Burgher Recreation Club"
+ },
+ "henry-hunt": {
+  "checked": 1796504849,
+  "file": null,
+  "name": "Henry Hunt",
+  "team": "South Australia"
+ },
+ "henry-thornton": {
+  "checked": 1796504879,
+  "credit": "DustyNail / CC BY-SA 4.0 / Wikimedia Commons",
+  "file": "henry-thornton.jpg",
+  "name": "Henry Thornton",
+  "score": 24.21,
+  "source": "wikimedia-lead",
+  "team": "South Australia"
+ },
+ "heshan-dhanushka-fernando": {
+  "checked": 1796505011,
+  "file": null,
+  "name": "Heshan Dhanushka Fernando",
+  "team": "Burgher Recreation Club"
+ },
+ "heshan-hettiarachchi": {
+  "checked": 1796505244,
+  "file": null,
+  "name": "Heshan Hettiarachchi",
+  "team": "Ace Capital Cricket Club"
+ },
+ "himasha-liyanage": {
+  "checked": 1796505250,
+  "file": null,
+  "name": "Himasha Liyanage",
+  "team": "Ace Capital Cricket Club"
+ },
+ "himesh-ramanayake": {
+  "checked": 1796505044,
+  "credit": "wikiindetail.com",
+  "file": "himesh-ramanayake.jpg",
+  "name": "Himesh Ramanayake",
+  "score": 16.75,
+  "source": "web",
+  "team": "Police Sports Club"
+ },
  "imam-ul-haq": {
   "checked": 1796475078,
   "credit": "Dave Morton / Public domain / Wikimedia Commons",
@@ -68,11 +860,203 @@
   "source": "wikimedia-lead",
   "team": "Pakistan"
  },
+ "imran-manack": {
+  "checked": 1796505350,
+  "credit": "EGilham / CC BY-SA 4.0 / Wikimedia Commons",
+  "file": "imran-manack.jpg",
+  "name": "Imran Manack",
+  "score": 9.78,
+  "source": "wikimedia",
+  "team": "Boland"
+ },
+ "inuka-karannagoda": {
+  "checked": 1796505163,
+  "file": null,
+  "name": "Inuka Karannagoda",
+  "team": "Panadura Sports Club"
+ },
+ "ishan-pandey": {
+  "checked": 1796505856,
+  "file": null,
+  "name": "Ishan Pandey",
+  "team": "Nepal"
+ },
+ "isitha-wijesundara": {
+  "checked": 1796505306,
+  "credit": "virakesari.lk",
+  "file": "isitha-wijesundara.jpg",
+  "name": "Isitha Wijesundara",
+  "score": 6.22,
+  "source": "web",
+  "team": "Ace Capital Cricket Club"
+ },
+ "jack-brassell": {
+  "checked": 1796506457,
+  "credit": "x.com",
+  "file": "jack-brassell.jpg",
+  "name": "Jack Brassell",
+  "score": 18.67,
+  "source": "web",
+  "team": "Namibia"
+ },
+ "jack-lees": {
+  "checked": 1796505313,
+  "file": null,
+  "name": "Jack Lees",
+  "team": "Dolphins"
+ },
+ "jack-montgomery": {
+  "checked": 1796504925,
+  "file": null,
+  "name": "Jack Montgomery",
+  "team": "Tasmania"
+ },
+ "jackson-bird": {
+  "checked": 1796504923,
+  "credit": "news.com.au",
+  "file": "jackson-bird.jpg",
+  "name": "Jackson Bird",
+  "score": 11.46,
+  "source": "web",
+  "team": "Tasmania"
+ },
+ "jade-smith": {
+  "checked": 1796505415,
+  "credit": "jadedaniellesmith.com",
+  "file": "jade-smith.jpg",
+  "name": "Jade Smith",
+  "score": 9.58,
+  "source": "web",
+  "team": "Warriors"
+ },
+ "jake-doran": {
+  "checked": 1796504906,
+  "credit": "news.com.au",
+  "file": "jake-doran.jpg",
+  "name": "Jake Doran",
+  "score": 6.32,
+  "source": "web",
+  "team": "Tasmania"
+ },
+ "jake-lehmann": {
+  "checked": 1796504862,
+  "credit": "helixpr.com.au",
+  "file": "jake-lehmann.jpg",
+  "name": "Jake Lehmann",
+  "score": 17.55,
+  "source": "web",
+  "team": "South Australia"
+ },
+ "jake-weatherald": {
+  "checked": 1796504852,
+  "credit": "theaustralian.com.au",
+  "file": "jake-weatherald.jpg",
+  "name": "Jake Weatherald",
+  "score": 14.38,
+  "source": "web",
+  "team": "South Australia"
+ },
+ "jan-balt": {
+  "checked": 1796506454,
+  "file": null,
+  "name": "Jan Balt",
+  "team": "Namibia"
+ },
+ "jan-frylinck": {
+  "checked": 1796506463,
+  "credit": "wegreenkw.com",
+  "file": "jan-frylinck.jpg",
+  "name": "Jan Frylinck",
+  "score": 12.67,
+  "source": "web",
+  "team": "Namibia"
+ },
+ "janco-smit": {
+  "checked": 1796505540,
+  "credit": "x.com",
+  "file": "janco-smit.jpg",
+  "name": "Janco Smit",
+  "score": 19.38,
+  "source": "web",
+  "team": "Titans"
+ },
+ "janishka-perera": {
+  "checked": 1796505120,
+  "file": null,
+  "name": "Janishka Perera",
+  "team": "Moors Sports Club"
+ },
+ "jason-sangha": {
+  "checked": 1796504856,
+  "credit": "x.com",
+  "file": "jason-sangha.jpg",
+  "name": "Jason Sangha",
+  "score": 16.5,
+  "source": "web",
+  "team": "South Australia"
+ },
+ "jaspreet-singh": {
+  "checked": 1796506179,
+  "credit": "tribuneindia.com",
+  "file": "jaspreet-singh.jpg",
+  "name": "Jaspreet Singh",
+  "score": 17.93,
+  "source": "web",
+  "team": "Italy"
+ },
  "jasprit-bumrah": {
   "checked": 1796501095,
   "file": null,
   "name": "Jasprit Bumrah",
   "team": "India"
+ },
+ "jayden-goodwin": {
+  "checked": 1796504821,
+  "file": null,
+  "name": "Jayden Goodwin",
+  "team": "Western Australia"
+ },
+ "jean-du-plessis": {
+  "checked": 1796505430,
+  "credit": "wikiindetail.com",
+  "file": "jean-du-plessis.jpg",
+  "name": "Jean du Plessis",
+  "score": 24.77,
+  "source": "web",
+  "team": "Warriors"
+ },
+ "jevano-baron": {
+  "checked": 1796505351,
+  "file": null,
+  "name": "Jevano Baron",
+  "team": "Boland"
+ },
+ "jhedli-van-briesies": {
+  "checked": 1796505368,
+  "credit": "EGilham / CC BY-SA 4.0 / Wikimedia Commons",
+  "file": "jhedli-van-briesies.jpg",
+  "name": "Jhedli van Briesies",
+  "score": 26.26,
+  "source": "wikimedia-lead",
+  "team": "Boland"
+ },
+ "jj-smit": {
+  "checked": 1796506545,
+  "credit": "skysports.com",
+  "file": "jj-smit.jpg",
+  "name": "JJ Smit",
+  "score": 6.35,
+  "source": "web",
+  "team": "Namibia"
+ },
+ "jj-smuts": {
+  "checked": 1796506380,
+  "credit": "bhaskarenglish.in",
+  "file": "jj-smuts.jpg",
+  "name": "JJ Smuts",
+  "score": 13.11,
+  "source": "web",
+  "team": "Italy"
  },
  "joe-root": {
   "checked": 1796475112,
@@ -83,11 +1067,224 @@
   "source": "wikimedia-lead",
   "team": "England"
  },
+ "joel-curtis": {
+  "checked": 1796504830,
+  "credit": "perthscorchers.com.au",
+  "file": "joel-curtis.jpg",
+  "name": "Joel Curtis",
+  "score": 16.24,
+  "source": "web",
+  "team": "Western Australia"
+ },
+ "jonathan-bird": {
+  "checked": 1796505374,
+  "file": null,
+  "name": "Jonathan Bird",
+  "team": "Knights"
+ },
+ "jonty-webb": {
+  "checked": 1796506428,
+  "file": null,
+  "name": "Jonty Webb",
+  "team": "Italy"
+ },
+ "jordan-silk": {
+  "checked": 1796504894,
+  "credit": "goldcoastbulletin.com.au",
+  "file": "jordan-silk.jpg",
+  "name": "Jordan Silk",
+  "score": 7.01,
+  "source": "web",
+  "team": "Tasmania"
+ },
+ "joseph-baguma": {
+  "checked": 1796505928,
+  "file": null,
+  "name": "Joseph Baguma",
+  "team": "Uganda"
+ },
+ "josh-philippe": {
+  "checked": 1796504786,
+  "credit": "bbc.co.uk",
+  "file": "josh-philippe.jpg",
+  "name": "Josh Philippe",
+  "score": 16.49,
+  "source": "web",
+  "team": "New South Wales"
+ },
+ "joshua-richards": {
+  "checked": 1796505309,
+  "credit": "sundayindependent.co.za",
+  "file": "joshua-richards.jpg",
+  "name": "Joshua Richards",
+  "score": 7.64,
+  "source": "web",
+  "team": "Dolphins"
+ },
+ "jp-king": {
+  "checked": 1796505425,
+  "credit": "khelnow.com",
+  "file": "jp-king.jpg",
+  "name": "JP King",
+  "score": 15.56,
+  "source": "web",
+  "team": "Warriors"
+ },
+ "juma-miyagi": {
+  "checked": 1796505976,
+  "file": null,
+  "name": "Juma Miyagi",
+  "team": "Uganda"
+ },
+ "justin-mosca": {
+  "checked": 1796506332,
+  "file": null,
+  "name": "Justin Mosca",
+  "team": "Italy"
+ },
+ "kailash-khadka": {
+  "checked": 1796507258,
+  "file": null,
+  "name": "Kailash Khadka",
+  "team": "Karnali Province Under-19s"
+ },
+ "kamil-mishara": {
+  "checked": 1796505095,
+  "credit": "srilankacricket.lk",
+  "file": "kamil-mishara.jpg",
+  "name": "Kamil Mishara",
+  "score": 15.4,
+  "source": "web",
+  "team": "Nondescripts Cricket Club"
+ },
  "kane-williamson": {
   "checked": 1796501104,
   "file": null,
   "name": "Kane Williamson",
   "team": "New Zealand"
+ },
+ "karan-kc": {
+  "checked": 1796505788,
+  "credit": "english.kalopati.com",
+  "file": "karan-kc.jpg",
+  "name": "Karan KC",
+  "score": 9.89,
+  "source": "web",
+  "team": "Nepal"
+ },
+ "karan-magar": {
+  "checked": 1796507018,
+  "file": null,
+  "name": "Karan Magar",
+  "team": "Lumbini Province Under-19s"
+ },
+ "kasun-abeyrathne": {
+  "checked": 1796504932,
+  "file": null,
+  "name": "Kasun Abeyrathne",
+  "team": "Bloomfield Cricket and Athletic Club"
+ },
+ "kasun-ekanayake": {
+  "checked": 1796505087,
+  "file": null,
+  "name": "Kasun Ekanayake",
+  "team": "Kurunegala Youth Cricket Club"
+ },
+ "kaveen-fernando": {
+  "checked": 1796505203,
+  "file": null,
+  "name": "Kaveen Fernando",
+  "team": "Sinhalese Sports Club"
+ },
+ "kavin-bandara": {
+  "checked": 1796505103,
+  "file": null,
+  "name": "Kavin  Bandara",
+  "team": "Nondescripts Cricket Club"
+ },
+ "kavindu-kulasekara": {
+  "checked": 1796505248,
+  "file": null,
+  "name": "Kavindu Kulasekara",
+  "team": "Ace Capital Cricket Club"
+ },
+ "kavindu-nadeeshan": {
+  "checked": 1796505218,
+  "file": null,
+  "name": "Kavindu Nadeeshan",
+  "team": "Sinhalese Sports Club"
+ },
+ "kavindu-pathiratne": {
+  "checked": 1796505110,
+  "file": null,
+  "name": "Kavindu Pathiratne",
+  "team": "Nondescripts Cricket Club"
+ },
+ "keagan-lion-cachet": {
+  "checked": 1796505506,
+  "file": null,
+  "name": "Keagan Lion-Cachet",
+  "team": "Titans"
+ },
+ "keegan-petersen": {
+  "checked": 1796505478,
+  "credit": "news18.com",
+  "file": "keegan-petersen.jpg",
+  "name": "Keegan Petersen",
+  "score": 4.5,
+  "source": "web",
+  "team": "Titans"
+ },
+ "keith-dudgeon": {
+  "checked": 1796505331,
+  "credit": "kentcricket.co.uk",
+  "file": "keith-dudgeon.jpg",
+  "name": "Keith Dudgeon",
+  "score": 15.39,
+  "source": "web",
+  "team": "Dolphins"
+ },
+ "kenneth-waiswa": {
+  "checked": 1796506144,
+  "credit": "wegreenkw.com",
+  "file": "kenneth-waiswa.jpg",
+  "name": "Kenneth Waiswa",
+  "score": 17.8,
+  "source": "web",
+  "team": "Uganda"
+ },
+ "kerwin-mungroo": {
+  "checked": 1796505448,
+  "file": null,
+  "name": "Kerwin Mungroo",
+  "team": "Warriors"
+ },
+ "keshav-bista": {
+  "checked": 1796506953,
+  "file": null,
+  "name": "Keshav Bista",
+  "team": "Lumbini Province Under-19s"
+ },
+ "kieran-elliott": {
+  "checked": 1796504841,
+  "file": null,
+  "name": "Kieran Elliott",
+  "team": "Western Australia"
+ },
+ "kshitiz-magar": {
+  "checked": 1796507040,
+  "file": null,
+  "name": "Kshitiz Magar",
+  "team": "Lumbini Province Under-19s"
+ },
+ "kurtis-patterson": {
+  "checked": 1796504789,
+  "credit": "news.ssbcrack.com",
+  "file": "kurtis-patterson.jpg",
+  "name": "Kurtis Patterson",
+  "score": 15.24,
+  "source": "web",
+  "team": "New South Wales"
  },
  "kusal-mendis": {
   "checked": 1796501075,
@@ -95,17 +1292,284 @@
   "name": "Kusal Mendis",
   "team": "Sri Lanka"
  },
+ "kushal-bhurtel": {
+  "checked": 1796505782,
+  "credit": "theinfohatch.com",
+  "file": "kushal-bhurtel.jpg",
+  "name": "Kushal Bhurtel",
+  "score": 13.39,
+  "source": "web",
+  "team": "Nepal"
+ },
+ "lahiru-madushanka": {
+  "checked": 1796504937,
+  "credit": "espn.com.sg",
+  "file": "lahiru-madushanka.jpg",
+  "name": "Lahiru Madushanka",
+  "score": 8.11,
+  "source": "web",
+  "team": "Bloomfield Cricket and Athletic Club"
+ },
+ "lalit-jung-shahi": {
+  "checked": 1796507280,
+  "file": null,
+  "name": "Lalit Jung Shahi",
+  "team": "Karnali Province Under-19s"
+ },
+ "lalit-rajbanshi": {
+  "checked": 1796505883,
+  "file": null,
+  "name": "Lalit Rajbanshi",
+  "team": "Nepal"
+ },
+ "lance-morris": {
+  "checked": 1796504846,
+  "credit": "cardsofchampions.com.au",
+  "file": "lance-morris.jpg",
+  "name": "Lance Morris",
+  "score": 14.93,
+  "source": "web",
+  "team": "Western Australia"
+ },
+ "lasith-croospulle": {
+  "checked": 1796504976,
+  "credit": "gallegallants.com",
+  "file": "lasith-croospulle.jpg",
+  "name": "Lasith Croospulle",
+  "score": 19.05,
+  "source": "web",
+  "team": "Colombo Cricket Club"
+ },
+ "laxman-kumhal": {
+  "checked": 1796506996,
+  "file": null,
+  "name": "Laxman Kumhal",
+  "team": "Lumbini Province Under-19s"
+ },
+ "lehan-botha": {
+  "checked": 1796505345,
+  "credit": "su.ac.za",
+  "file": "lehan-botha.jpg",
+  "name": "Lehan Botha",
+  "score": 16.28,
+  "source": "web",
+  "team": "Boland"
+ },
+ "lesego-senokwane": {
+  "checked": 1796505372,
+  "file": null,
+  "name": "Lesego Senokwane",
+  "team": "Knights"
+ },
+ "leus-du-plooy": {
+  "checked": 1796505484,
+  "credit": "cricinfo.com",
+  "file": "leus-du-plooy.jpg",
+  "name": "Leus du Plooy",
+  "score": 9.79,
+  "source": "web",
+  "team": "Titans"
+ },
+ "liam-hatcher": {
+  "checked": 1796504816,
+  "credit": "cricket.com.au",
+  "file": "liam-hatcher.jpg",
+  "name": "Liam Hatcher",
+  "score": 23.07,
+  "source": "web",
+  "team": "New South Wales"
+ },
+ "liam-scott": {
+  "checked": 1796504864,
+  "credit": "bbc.com",
+  "file": "liam-scott.jpg",
+  "name": "Liam Scott",
+  "score": 7.99,
+  "source": "web",
+  "team": "South Australia"
+ },
+ "louren-steenkamp": {
+  "checked": 1796506548,
+  "credit": "x.com",
+  "file": "louren-steenkamp.jpg",
+  "name": "Louren Steenkamp",
+  "score": 19.88,
+  "source": "web",
+  "team": "Namibia"
+ },
  "maheesh-theekshana": {
   "checked": 1796501078,
   "file": null,
   "name": "Maheesh Theekshana",
   "team": "Sri Lanka"
  },
+ "malan-kruger": {
+  "checked": 1796506494,
+  "credit": "Amuzujoe / CC BY-SA 4.0 / Wikimedia Commons",
+  "file": "malan-kruger.jpg",
+  "name": "Malan Kruger",
+  "score": 25.02,
+  "source": "wikimedia-lead",
+  "team": "Namibia"
+ },
+ "malsha-fernando": {
+  "checked": 1796505205,
+  "file": null,
+  "name": "Malsha Fernando",
+  "team": "Sinhalese Sports Club"
+ },
+ "malusi-siboto": {
+  "checked": 1796505394,
+  "file": null,
+  "name": "Malusi Siboto",
+  "team": "Knights"
+ },
+ "manoj-sarathchandra": {
+  "checked": 1796505075,
+  "file": null,
+  "name": "Manoj Sarathchandra",
+  "team": "Kurunegala Youth Cricket Club"
+ },
+ "marcus-campopiano": {
+  "checked": 1796506173,
+  "file": null,
+  "name": "Marcus Campopiano",
+  "team": "Italy"
+ },
+ "matthew-gilkes": {
+  "checked": 1796504867,
+  "credit": "saca.com.au",
+  "file": "matthew-gilkes.jpg",
+  "name": "Matthew Gilkes",
+  "score": 9.88,
+  "source": "web",
+  "team": "South Australia"
+ },
+ "matthew-kuhnemann": {
+  "checked": 1796504913,
+  "credit": "skysports.com",
+  "file": "matthew-kuhnemann.jpg",
+  "name": "Matthew Kuhnemann",
+  "score": 7.63,
+  "source": "web",
+  "team": "Tasmania"
+ },
+ "matthew-musinguzi": {
+  "checked": 1796506019,
+  "file": null,
+  "name": "Matthew Musinguzi",
+  "team": "Uganda"
+ },
+ "mausam-thapa": {
+  "checked": 1796507302,
+  "file": null,
+  "name": "Mausam Thapa",
+  "team": "Karnali Province Under-19s"
+ },
+ "max-heingo": {
+  "checked": 1796506471,
+  "credit": "x.com",
+  "file": "max-heingo.jpg",
+  "name": "Max Heingo",
+  "score": 18.71,
+  "source": "web",
+  "team": "Namibia"
+ },
+ "michael-dawson": {
+  "checked": 1796504843,
+  "credit": "bolavip.com",
+  "file": "michael-dawson.jpg",
+  "name": "Michael Dawson",
+  "score": 15.23,
+  "source": "web",
+  "team": "Western Australia"
+ },
+ "michael-van-lingen": {
+  "checked": 1796506576,
+  "file": null,
+  "name": "Michael van Lingen",
+  "team": "Namibia"
+ },
+ "mihiranga-silva": {
+  "checked": 1796505226,
+  "file": null,
+  "name": "Mihiranga Silva",
+  "team": "Sinhalese Sports Club"
+ },
+ "milan-rathnayaka": {
+  "checked": 1796505141,
+  "credit": "cricinfo.com",
+  "file": "milan-rathnayaka.jpg",
+  "name": "Milan Rathnayaka",
+  "score": 6.29,
+  "source": "web",
+  "team": "Moors Sports Club"
+ },
+ "mohamed-shiraz": {
+  "checked": 1796505027,
+  "credit": "cricketwinner.com",
+  "file": "mohamed-shiraz.jpg",
+  "name": "Mohamed Shiraz",
+  "score": 8.03,
+  "source": "web",
+  "team": "Burgher Recreation Club"
+ },
  "mohammad-rizwan": {
   "checked": 1796501051,
   "file": null,
   "name": "Mohammad Rizwan",
   "team": "Pakistan"
+ },
+ "movin-subasingha": {
+  "checked": 1796505021,
+  "file": null,
+  "name": "Movin Subasingha",
+  "team": "Burgher Recreation Club"
+ },
+ "murvin-abinash": {
+  "checked": 1796505114,
+  "credit": "jaffnastallion.com",
+  "file": "murvin-abinash.jpg",
+  "name": "Murvin Abinash",
+  "score": 9.5,
+  "source": "web",
+  "team": "Nondescripts Cricket Club"
+ },
+ "nabin-neupane": {
+  "checked": 1796507305,
+  "credit": "nepalifootballstories.com",
+  "file": "nabin-neupane.jpg",
+  "name": "Nabin Neupane",
+  "score": 7.26,
+  "source": "web",
+  "team": "Karnali Province Under-19s"
+ },
+ "nadeera-balasooriya": {
+  "checked": 1796505032,
+  "file": null,
+  "name": "Nadeera Balasooriya",
+  "team": "Police Sports Club"
+ },
+ "nalin-priyadarshana": {
+  "checked": 1796505046,
+  "credit": "auslankabusinessforum.org.au",
+  "file": "nalin-priyadarshana.jpg",
+  "name": "Nalin Priyadarshana",
+  "score": 25.28,
+  "source": "web",
+  "team": "Police Sports Club"
+ },
+ "naman-thapa": {
+  "checked": 1796507435,
+  "file": null,
+  "name": "Naman Thapa",
+  "team": "Karnali Province Under-19s"
+ },
+ "nandan-yadav": {
+  "checked": 1796505907,
+  "file": null,
+  "name": "Nandan Yadav",
+  "team": "Nepal"
  },
  "naseem-shah": {
   "checked": 1796475066,
@@ -116,6 +1580,213 @@
   "source": "wikimedia-lead",
   "team": "Pakistan"
  },
+ "nathan-lyon": {
+  "checked": 1796504812,
+  "credit": "codesports.com.au",
+  "file": "nathan-lyon.jpg",
+  "name": "Nathan Lyon",
+  "score": 18.09,
+  "source": "web",
+  "team": "New South Wales"
+ },
+ "nathan-mcandrew": {
+  "checked": 1796504876,
+  "credit": "saca.com.au",
+  "file": "nathan-mcandrew.jpg",
+  "name": "Nathan McAndrew",
+  "score": 17.19,
+  "source": "web",
+  "team": "South Australia"
+ },
+ "nathan-mcsweeney": {
+  "checked": 1796504859,
+  "credit": "cricinfo.com",
+  "file": "nathan-mcsweeney.jpg",
+  "name": "Nathan McSweeney",
+  "score": 9.9,
+  "source": "web",
+  "team": "South Australia"
+ },
+ "naveen-fernando": {
+  "checked": 1796505083,
+  "file": null,
+  "name": "Naveen Fernando",
+  "team": "Kurunegala Youth Cricket Club"
+ },
+ "navindu-vithanage": {
+  "checked": 1796505039,
+  "file": null,
+  "name": "Navindu Vithanage",
+  "team": "Police Sports Club"
+ },
+ "neil-brand": {
+  "checked": 1796505337,
+  "credit": "msn.com",
+  "file": "neil-brand.jpg",
+  "name": "Neil Brand",
+  "score": 14.75,
+  "source": "web",
+  "team": "Boland"
+ },
+ "nic-maddinson": {
+  "checked": 1796504794,
+  "credit": "cricket.com.au",
+  "file": "nic-maddinson.jpg",
+  "name": "Nic Maddinson",
+  "score": 20.36,
+  "source": "web",
+  "team": "New South Wales"
+ },
+ "nico-van-zyl": {
+  "checked": 1796505407,
+  "file": null,
+  "name": "Nico van Zyl",
+  "team": "Knights"
+ },
+ "nimesha-gunasinghe": {
+  "checked": 1796505237,
+  "file": null,
+  "name": "Nimesha Gunasinghe",
+  "team": "Ace Capital Cricket Club"
+ },
+ "nimsara-atharagalla": {
+  "checked": 1796505230,
+  "file": null,
+  "name": "Nimsara Atharagalla",
+  "team": "Ace Capital Cricket Club"
+ },
+ "nipun-dhananjaya": {
+  "checked": 1796505220,
+  "credit": "wegreenkw.com",
+  "file": "nipun-dhananjaya.jpg",
+  "name": "Nipun Dhananjaya",
+  "score": 20.06,
+  "source": "web",
+  "team": "Sinhalese Sports Club"
+ },
+ "nipun-karunanayake": {
+  "checked": 1796504934,
+  "file": null,
+  "name": "Nipun Karunanayake",
+  "team": "Bloomfield Cricket and Athletic Club"
+ },
+ "nipun-premaratne": {
+  "checked": 1796505042,
+  "file": null,
+  "name": "Nipun Premaratne",
+  "team": "Police Sports Club"
+ },
+ "nirajan-kathayat": {
+  "checked": 1796507326,
+  "file": null,
+  "name": "Nirajan Kathayat",
+  "team": "Karnali Province Under-19s"
+ },
+ "niroshan-dickwella": {
+  "checked": 1796505090,
+  "credit": "possible11.com",
+  "file": "niroshan-dickwella.jpg",
+  "name": "Niroshan Dickwella",
+  "score": 9.54,
+  "source": "web",
+  "team": "Nondescripts Cricket Club"
+ },
+ "nisala-abeyrathne": {
+  "checked": 1796504944,
+  "file": null,
+  "name": "Nisala Abeyrathne",
+  "team": "Bloomfield Cricket and Athletic Club"
+ },
+ "nishan-madushka": {
+  "checked": 1796504973,
+  "credit": "x.com",
+  "file": "nishan-madushka.jpg",
+  "name": "Nishan Madushka",
+  "score": 12.93,
+  "source": "web",
+  "team": "Colombo Cricket Club"
+ },
+ "nishan-peiris": {
+  "checked": 1796505024,
+  "credit": "cricinfo.com",
+  "file": "nishan-peiris.jpg",
+  "name": "Nishan Peiris",
+  "score": 4.89,
+  "source": "web",
+  "team": "Burgher Recreation Club"
+ },
+ "nitesh-budhathoki": {
+  "checked": 1796507348,
+  "file": null,
+  "name": "Nitesh Budhathoki",
+  "team": "Karnali Province Under-19s"
+ },
+ "ntando-zuma": {
+  "checked": 1796505315,
+  "file": null,
+  "name": "Ntando Zuma",
+  "team": "Dolphins"
+ },
+ "nuwanidu-fernando": {
+  "checked": 1796505211,
+  "file": null,
+  "name": "Nuwanidu Fernando",
+  "team": "Sinhalese Sports Club"
+ },
+ "olipa-gerald": {
+  "checked": 1796506067,
+  "credit": "kawowo.com",
+  "file": "olipa-gerald.jpg",
+  "name": "Olipa Gerald",
+  "score": 14.34,
+  "source": "web",
+  "team": "Uganda"
+ },
+ "oliver-davies": {
+  "checked": 1796504777,
+  "credit": "DustyNail / CC BY-SA 4.0 / Wikimedia Commons",
+  "file": "oliver-davies.jpg",
+  "name": "Oliver Davies",
+  "score": 18.93,
+  "source": "wikimedia-lead",
+  "team": "New South Wales"
+ },
+ "onkgomoditse-seletswane": {
+  "checked": 1796505614,
+  "credit": "cricinfo.com",
+  "file": "onkgomoditse-seletswane.jpg",
+  "name": "Onkgomoditse Seletswane",
+  "score": 9.39,
+  "source": "web",
+  "team": "Lions"
+ },
+ "oshada-fernando": {
+  "checked": 1796505150,
+  "credit": "codesports.com.au",
+  "file": "oshada-fernando.jpg",
+  "name": "Oshada Fernando",
+  "score": 15.06,
+  "source": "web",
+  "team": "Panadura Sports Club"
+ },
+ "pankaj-yadav": {
+  "checked": 1796506668,
+  "credit": "researchid.co",
+  "file": "pankaj-yadav.jpg",
+  "name": "Pankaj Yadav",
+  "score": 17.42,
+  "source": "web",
+  "team": "Gandaki Province Under-19s"
+ },
+ "pasindu-sooriyabandara": {
+  "checked": 1796505131,
+  "credit": "telanganatoday.com",
+  "file": "pasindu-sooriyabandara.jpg",
+  "name": "Pasindu Sooriyabandara",
+  "score": 8.88,
+  "source": "web",
+  "team": "Moors Sports Club"
+ },
  "pat-cummins": {
   "checked": 1796475122,
   "credit": "EGilham / CC BY-SA 4.0 / Wikimedia Commons",
@@ -125,11 +1796,149 @@
   "source": "wikimedia-lead",
   "team": "Australia"
  },
+ "pathum-kumara": {
+  "checked": 1796505161,
+  "file": null,
+  "name": "Pathum Kumara",
+  "team": "Panadura Sports Club"
+ },
  "pathum-nissanka": {
   "checked": 1796501080,
   "file": null,
   "name": "Pathum Nissanka",
   "team": "Sri Lanka"
+ },
+ "patrick-kruger": {
+  "checked": 1796505434,
+  "credit": "sundaytribune.co.za",
+  "file": "patrick-kruger.jpg",
+  "name": "Patrick Kruger",
+  "score": 7.85,
+  "source": "web",
+  "team": "Warriors"
+ },
+ "pawan-pathiraja": {
+  "checked": 1796505252,
+  "file": null,
+  "name": "Pawan Pathiraja",
+  "team": "Ace Capital Cricket Club"
+ },
+ "pawantha-weerasinghe": {
+  "checked": 1796505281,
+  "file": null,
+  "name": "Pawantha Weerasinghe",
+  "team": "Ace Capital Cricket Club"
+ },
+ "prakash-khanal": {
+  "checked": 1796506690,
+  "file": null,
+  "name": "Prakash Khanal",
+  "team": "Gandaki Province Under-19s"
+ },
+ "pramod-madushan": {
+  "checked": 1796505225,
+  "credit": "gallegallants.com",
+  "file": "pramod-madushan.jpg",
+  "name": "Pramod Madushan",
+  "score": 13.71,
+  "source": "web",
+  "team": "Sinhalese Sports Club"
+ },
+ "prashant-chaudhary": {
+  "checked": 1796506691,
+  "credit": "cricheroes.com",
+  "file": "prashant-chaudhary.jpg",
+  "name": "Prashant Chaudhary",
+  "score": 7.9,
+  "source": "web",
+  "team": "Gandaki Province Under-19s"
+ },
+ "praveen-jayawickrama": {
+  "checked": 1796505049,
+  "credit": "skysports.com",
+  "file": "praveen-jayawickrama.jpg",
+  "name": "Praveen Jayawickrama",
+  "score": 10.82,
+  "source": "web",
+  "team": "Police Sports Club"
+ },
+ "prince-pal": {
+  "checked": 1796507062,
+  "file": null,
+  "name": "Prince Pal",
+  "team": "Lumbini Province Under-19s"
+ },
+ "priyamal-perera": {
+  "checked": 1796505040,
+  "credit": "srilankacricket.lk",
+  "file": "priyamal-perera.jpg",
+  "name": "Priyamal Perera",
+  "score": 4.41,
+  "source": "web",
+  "team": "Police Sports Club"
+ },
+ "promod-maduwantha": {
+  "checked": 1796505019,
+  "file": null,
+  "name": "Promod Maduwantha",
+  "team": "Burgher Recreation Club"
+ },
+ "rafeeq-patel": {
+  "checked": 1796505724,
+  "file": null,
+  "name": "Rafeeq Patel",
+  "team": "Lions"
+ },
+ "raghav-dhawan": {
+  "checked": 1796506091,
+  "credit": "kalmatyns.com",
+  "file": "raghav-dhawan.jpg",
+  "name": "Raghav Dhawan",
+  "score": 4.34,
+  "source": "web",
+  "team": "Uganda"
+ },
+ "raj-pariyar": {
+  "checked": 1796506713,
+  "file": null,
+  "name": "Raj Pariyar",
+  "team": "Gandaki Province Under-19s"
+ },
+ "rakibul-hasan": {
+  "checked": 1796506354,
+  "file": null,
+  "name": "Rakibul Hasan",
+  "team": "Italy"
+ },
+ "ramesh-mendis": {
+  "checked": 1796505134,
+  "file": null,
+  "name": "Ramesh Mendis",
+  "team": "Moors Sports Club"
+ },
+ "raminda-wijesooriya": {
+  "checked": 1796505015,
+  "file": null,
+  "name": "Raminda Wijesooriya",
+  "team": "Burgher Recreation Club"
+ },
+ "ranesh-silva": {
+  "checked": 1796505277,
+  "file": null,
+  "name": "Ranesh Silva",
+  "team": "Ace Capital Cricket Club"
+ },
+ "ranuda-somarathne": {
+  "checked": 1796505228,
+  "file": null,
+  "name": "Ranuda Somarathne",
+  "team": "Sinhalese Sports Club"
+ },
+ "ranuka-malaviarachchi": {
+  "checked": 1796505116,
+  "file": null,
+  "name": "Ranuka Malaviarachchi",
+  "team": "Nondescripts Cricket Club"
  },
  "rashid-khan": {
   "checked": 1796475124,
@@ -140,6 +1949,96 @@
   "source": "wikimedia-lead",
   "team": "Afghanistan"
  },
+ "raunak-shrivastav": {
+  "checked": 1796507083,
+  "file": null,
+  "name": "Raunak Shrivastav",
+  "team": "Lumbini Province Under-19s"
+ },
+ "raveen-de-silva": {
+  "checked": 1796505235,
+  "file": null,
+  "name": "Raveen de Silva",
+  "team": "Ace Capital Cricket Club"
+ },
+ "raveen-yasas": {
+  "checked": 1796505157,
+  "file": null,
+  "name": "Raveen Yasas",
+  "team": "Panadura Sports Club"
+ },
+ "ravindu-fernando": {
+  "checked": 1796504936,
+  "credit": "wegreenkw.com",
+  "file": "ravindu-fernando.jpg",
+  "name": "Ravindu Fernando",
+  "score": 10.94,
+  "source": "web",
+  "team": "Bloomfield Cricket and Athletic Club"
+ },
+ "ravindu-rasantha": {
+  "checked": 1796504930,
+  "file": null,
+  "name": "Ravindu Rasantha",
+  "team": "Bloomfield Cricket and Athletic Club"
+ },
+ "riazat-ali-shah": {
+  "checked": 1796506120,
+  "credit": "kawowo.com",
+  "file": "riazat-ali-shah.jpg",
+  "name": "Riazat Ali Shah",
+  "score": 12.5,
+  "source": "web",
+  "team": "Uganda"
+ },
+ "riley-kingsell": {
+  "checked": 1796504799,
+  "file": null,
+  "name": "Riley Kingsell",
+  "team": "New South Wales"
+ },
+ "risith-upamal": {
+  "checked": 1796505017,
+  "file": null,
+  "name": "Risith Upamal",
+  "team": "Burgher Recreation Club"
+ },
+ "rivaldo-moonsamy": {
+  "checked": 1796505481,
+  "credit": "x.com",
+  "file": "rivaldo-moonsamy.jpg",
+  "name": "Rivaldo Moonsamy",
+  "score": 8.18,
+  "source": "web",
+  "team": "Titans"
+ },
+ "rivith-jayasuriya": {
+  "checked": 1796505213,
+  "file": null,
+  "name": "Rivith Jayasuriya",
+  "team": "Sinhalese Sports Club"
+ },
+ "robinson-obuya": {
+  "checked": 1796506064,
+  "file": null,
+  "name": "Robinson Obuya",
+  "team": "Uganda"
+ },
+ "rohit-kunwar": {
+  "checked": 1796506735,
+  "file": null,
+  "name": "Rohit Kunwar",
+  "team": "Gandaki Province Under-19s"
+ },
+ "rohit-paudel": {
+  "checked": 1796505859,
+  "credit": "timesofindia.indiatimes.com",
+  "file": "rohit-paudel.jpg",
+  "name": "Rohit Paudel",
+  "score": 12.46,
+  "source": "web",
+  "team": "Nepal"
+ },
  "rohit-sharma": {
   "checked": 1796501090,
   "credit": "factly.in",
@@ -148,6 +2047,99 @@
   "score": 10.47,
   "source": "web",
   "team": "India"
+ },
+ "romashan-pillay": {
+  "checked": 1796505319,
+  "file": null,
+  "name": "Romashan Pillay",
+  "team": "Dolphins"
+ },
+ "ron-chandraguptha": {
+  "checked": 1796505178,
+  "file": null,
+  "name": "Ron Chandraguptha",
+  "team": "Sinhalese Sports Club"
+ },
+ "roshan-jayatissa": {
+  "checked": 1796505246,
+  "file": null,
+  "name": "Roshan Jayatissa",
+  "team": "Ace Capital Cricket Club"
+ },
+ "roshan-shahi": {
+  "checked": 1796507370,
+  "file": null,
+  "name": "Roshan Shahi",
+  "team": "Karnali Province Under-19s"
+ },
+ "ruan-haasbroek": {
+  "checked": 1796505390,
+  "file": null,
+  "name": "Ruan Haasbroek",
+  "team": "Knights"
+ },
+ "ruben-maree": {
+  "checked": 1796505375,
+  "file": null,
+  "name": "Ruben Maree",
+  "team": "Knights"
+ },
+ "ruben-trumpelmann": {
+  "checked": 1796506550,
+  "credit": "namibian.com.na",
+  "file": "ruben-trumpelmann.jpg",
+  "name": "Ruben Trumpelmann",
+  "score": 10.16,
+  "source": "web",
+  "team": "Namibia"
+ },
+ "rudi-van-vuuren": {
+  "checked": 1796506578,
+  "credit": "ianslive.in",
+  "file": "rudi-van-vuuren.jpg",
+  "name": "Rudi van Vuuren",
+  "score": 12.55,
+  "source": "web",
+  "team": "Namibia"
+ },
+ "ryan-hicks": {
+  "checked": 1796504797,
+  "credit": "QWisps / CC BY-SA 4.0 / Wikimedia Commons",
+  "file": "ryan-hicks.jpg",
+  "name": "Ryan Hicks",
+  "score": 16.67,
+  "source": "wikimedia-lead",
+  "team": "New South Wales"
+ },
+ "sadeera-samarawickrama": {
+  "checked": 1796505124,
+  "credit": "worldcupdreamteam.org",
+  "file": "sadeera-samarawickrama.jpg",
+  "name": "Sadeera Samarawickrama",
+  "score": 18.53,
+  "source": "web",
+  "team": "Moors Sports Club"
+ },
+ "sahan-arachchige": {
+  "checked": 1796505101,
+  "credit": "cricinfo.com",
+  "file": "sahan-arachchige.jpg",
+  "name": "Sahan Arachchige",
+  "score": 7.01,
+  "source": "web",
+  "team": "Nondescripts Cricket Club"
+ },
+ "sahan-kosala": {
+  "checked": 1796504994,
+  "file": null,
+  "name": "Sahan Kosala",
+  "team": "Colombo Cricket Club"
+ },
+ "sahan-nanayakkara": {
+  "checked": 1796504946,
+  "file": null,
+  "name": "Sahan Nanayakkara",
+  "team": "Bloomfield Cricket and Athletic Club"
  },
  "saim-ayub": {
   "checked": 1796501066,
@@ -161,6 +2153,66 @@
   "name": "Salman Ali Agha",
   "team": "Pakistan"
  },
+ "sam-konstas": {
+  "checked": 1796504781,
+  "credit": "greekherald.com.au",
+  "file": "sam-konstas.jpg",
+  "name": "Sam Konstas",
+  "score": 9.7,
+  "source": "web",
+  "team": "New South Wales"
+ },
+ "sameer-ali-musalman": {
+  "checked": 1796507105,
+  "file": null,
+  "name": "Sameer Ali Musalman",
+  "team": "Lumbini Province Under-19s"
+ },
+ "sameera-sadamal": {
+  "checked": 1796505077,
+  "file": null,
+  "name": "Sameera Sadamal",
+  "team": "Kurunegala Youth Cricket Club"
+ },
+ "saminda-fernando": {
+  "checked": 1796505010,
+  "file": null,
+  "name": "Saminda Fernando",
+  "team": "Burgher Recreation Club"
+ },
+ "samir-rokka": {
+  "checked": 1796506757,
+  "file": null,
+  "name": "Samir Rokka",
+  "team": "Gandaki Province Under-19s"
+ },
+ "sandeep-lamichhane": {
+  "checked": 1796505834,
+  "credit": "english.kalopati.com",
+  "file": "sandeep-lamichhane.jpg",
+  "name": "Sandeep Lamichhane",
+  "score": 16.52,
+  "source": "web",
+  "team": "Nepal"
+ },
+ "santhush-gunatilake": {
+  "checked": 1796505142,
+  "file": null,
+  "name": "Santhush Gunatilake",
+  "team": "Moors Sports Club"
+ },
+ "sarik-ali-musalman": {
+  "checked": 1796507127,
+  "file": null,
+  "name": "Sarik Ali Musalman",
+  "team": "Lumbini Province Under-19s"
+ },
+ "sarvesh-patil": {
+  "checked": 1796506088,
+  "file": null,
+  "name": "Sarvesh Patil",
+  "team": "Uganda"
+ },
  "saud-shakeel": {
   "checked": 1796475081,
   "credit": "Dave Morton / Public domain / Wikimedia Commons",
@@ -169,6 +2221,27 @@
   "score": 23.5,
   "source": "wikimedia-lead",
   "team": "Pakistan"
+ },
+ "sean-abbott": {
+  "checked": 1796504808,
+  "credit": "x.com",
+  "file": "sean-abbott.jpg",
+  "name": "Sean Abbott",
+  "score": 21.14,
+  "source": "web",
+  "team": "New South Wales"
+ },
+ "sean-gilson": {
+  "checked": 1796505316,
+  "file": null,
+  "name": "Sean Gilson",
+  "team": "Dolphins"
+ },
+ "semal-pillay": {
+  "checked": 1796505311,
+  "file": null,
+  "name": "Semal Pillay",
+  "team": "Dolphins"
  },
  "shadab-khan": {
   "checked": 1796501063,
@@ -191,11 +2264,101 @@
   "name": "Shakib Al Hasan",
   "team": "Bangladesh"
  },
+ "shakthi-udara": {
+  "checked": 1796505112,
+  "file": null,
+  "name": "Shakthi Udara",
+  "team": "Nondescripts Cricket Club"
+ },
+ "shalith-fernando": {
+  "checked": 1796505155,
+  "file": null,
+  "name": "Shalith Fernando",
+  "team": "Panadura Sports Club"
+ },
+ "shanikya-deshapriya": {
+  "checked": 1796504940,
+  "file": null,
+  "name": "Shanikya Deshapriya",
+  "team": "Bloomfield Cricket and Athletic Club"
+ },
+ "shehan-fernando": {
+  "checked": 1796505139,
+  "credit": "ngntipkolamrenang.twstalker.com",
+  "file": "shehan-fernando.jpg",
+  "name": "Shehan Fernando",
+  "score": 17.38,
+  "source": "web",
+  "team": "Moors Sports Club"
+ },
+ "shevon-daniel": {
+  "checked": 1796505200,
+  "file": null,
+  "name": "Shevon Daniel",
+  "team": "Sinhalese Sports Club"
+ },
+ "shiran-fernando": {
+  "checked": 1796505145,
+  "file": null,
+  "name": "Shiran Fernando",
+  "team": "Moors Sports Club"
+ },
+ "shiwash-bajgain": {
+  "checked": 1796507478,
+  "file": null,
+  "name": "Shiwash Bajgain",
+  "team": "Koshi Province Under-19s"
+ },
  "shubman-gill": {
   "checked": 1796501093,
   "file": null,
   "name": "Shubman Gill",
   "team": "India"
+ },
+ "sibonelo-makhanya": {
+  "checked": 1796505418,
+  "file": null,
+  "name": "Sibonelo Makhanya",
+  "team": "Warriors"
+ },
+ "sithara-gimhan": {
+  "checked": 1796505119,
+  "file": null,
+  "name": "Sithara Gimhan",
+  "team": "Moors Sports Club"
+ },
+ "sithembile-langa": {
+  "checked": 1796505409,
+  "file": null,
+  "name": "Sithembile Langa",
+  "team": "Knights"
+ },
+ "siya-plaatjie": {
+  "checked": 1796505746,
+  "file": null,
+  "name": "Siya Plaatjie",
+  "team": "Lions"
+ },
+ "sohaib-hassan-musalman": {
+  "checked": 1796507149,
+  "file": null,
+  "name": "Sohaib Hassan Musalman",
+  "team": "Lumbini Province Under-19s"
+ },
+ "sohan-de-livera": {
+  "checked": 1796505125,
+  "credit": "srilankacricket.lk",
+  "file": "sohan-de-livera.jpg",
+  "name": "Sohan de Livera",
+  "score": 7.37,
+  "source": "web",
+  "team": "Moors Sports Club"
+ },
+ "sparsh-tamang": {
+  "checked": 1796506778,
+  "file": null,
+  "name": "Sparsh Tamang",
+  "team": "Gandaki Province Under-19s"
  },
  "steve-smith": {
   "checked": 1796475119,
@@ -206,11 +2369,128 @@
   "source": "wikimedia-lead",
   "team": "Australia"
  },
+ "subham-khanal": {
+  "checked": 1796506975,
+  "file": null,
+  "name": "Subham Khanal",
+  "team": "Lumbini Province Under-19s"
+ },
+ "sumeet-verma": {
+  "checked": 1796506142,
+  "file": null,
+  "name": "Sumeet Verma",
+  "team": "Uganda"
+ },
+ "suprim-sunar": {
+  "checked": 1796506800,
+  "file": null,
+  "name": "Suprim Sunar",
+  "team": "Gandaki Province Under-19s"
+ },
+ "supun-waduge": {
+  "checked": 1796505279,
+  "file": null,
+  "name": "Supun Waduge",
+  "team": "Ace Capital Cricket Club"
+ },
+ "suraj-adhikari": {
+  "checked": 1796506822,
+  "file": null,
+  "name": "Suraj Adhikari",
+  "team": "Gandaki Province Under-19s"
+ },
  "suryakumar-yadav": {
   "checked": 1796501100,
   "file": null,
   "name": "Suryakumar Yadav",
   "team": "India"
+ },
+ "sushant-nepali": {
+  "checked": 1796507413,
+  "file": null,
+  "name": "Sushant Nepali",
+  "team": "Karnali Province Under-19s"
+ },
+ "sushil-bhusal": {
+  "checked": 1796506844,
+  "file": null,
+  "name": "Sushil Bhusal",
+  "team": "Gandaki Province Under-19s"
+ },
+ "syed-naqvi": {
+  "checked": 1796506406,
+  "file": null,
+  "name": "Syed Naqvi",
+  "team": "Italy"
+ },
+ "thanuja-rajapakse": {
+  "checked": 1796505254,
+  "file": null,
+  "name": "Thanuja Rajapakse",
+  "team": "Ace Capital Cricket Club"
+ },
+ "tharinda-nirmal": {
+  "checked": 1796504942,
+  "file": null,
+  "name": "Tharinda Nirmal",
+  "team": "Bloomfield Cricket and Athletic Club"
+ },
+ "thaveesha-abhishek": {
+  "checked": 1796505153,
+  "file": null,
+  "name": "Thaveesha Abhishek",
+  "team": "Panadura Sports Club"
+ },
+ "thomas-kaber": {
+  "checked": 1796505436,
+  "credit": "ianslive.in",
+  "file": "thomas-kaber.jpg",
+  "name": "Thomas Kaber",
+  "score": 7.76,
+  "source": "web",
+  "team": "Warriors"
+ },
+ "tiaan-brits": {
+  "checked": 1796505587,
+  "file": null,
+  "name": "Tiaan Brits",
+  "team": "Lions"
+ },
+ "tim-short": {
+  "checked": 1796506542,
+  "file": null,
+  "name": "Tim Short",
+  "team": "Namibia"
+ },
+ "tim-ward": {
+  "checked": 1796504890,
+  "credit": "ipl.com",
+  "file": "tim-ward.jpg",
+  "name": "Tim Ward",
+  "score": 15.18,
+  "source": "web",
+  "team": "Tasmania"
+ },
+ "tristan-luus": {
+  "checked": 1796505332,
+  "credit": "daljoognews.com",
+  "file": "tristan-luus.jpg",
+  "name": "Tristan Luus",
+  "score": 10.52,
+  "source": "web",
+  "team": "Dolphins"
+ },
+ "tsepo-ndwandwa": {
+  "checked": 1796505563,
+  "file": null,
+  "name": "Tsepo Ndwandwa",
+  "team": "Titans"
+ },
+ "tshepang-dithole": {
+  "checked": 1796505474,
+  "file": null,
+  "name": "Tshepang Dithole",
+  "team": "Titans"
  },
  "virat-kohli": {
   "checked": 1796484714,
@@ -221,6 +2501,42 @@
   "source": "bing-free",
   "team": "India"
  },
+ "vishad-randika": {
+  "checked": 1796505202,
+  "file": null,
+  "name": "Vishad Randika",
+  "team": "Sinhalese Sports Club"
+ },
+ "vishva-chathuranga": {
+  "checked": 1796505152,
+  "file": null,
+  "name": "Vishva Chathuranga",
+  "team": "Panadura Sports Club"
+ },
+ "vishwa-fernando": {
+  "checked": 1796505001,
+  "credit": "Dave Morton / Public domain / Wikimedia Commons",
+  "file": "vishwa-fernando.jpg",
+  "name": "Vishwa Fernando",
+  "score": 18.59,
+  "source": "wikimedia-lead",
+  "team": "Colombo Cricket Club"
+ },
+ "vishwa-lahiru": {
+  "checked": 1796505167,
+  "credit": "cricinfo.com",
+  "file": "vishwa-lahiru.jpg",
+  "name": "Vishwa Lahiru",
+  "score": 5.47,
+  "source": "web",
+  "team": "Panadura Sports Club"
+ },
+ "wandile-makwetu": {
+  "checked": 1796505636,
+  "file": null,
+  "name": "Wandile Makwetu",
+  "team": "Lions"
+ },
  "wanindu-hasaranga": {
   "checked": 1796475084,
   "credit": "04 ATM 04 / CC BY-SA 4.0 / Wikimedia Commons",
@@ -229,5 +2545,107 @@
   "score": 19.6,
   "source": "wikimedia-lead",
   "team": "Sri Lanka"
+ },
+ "wanuja-sahan": {
+  "checked": 1796505276,
+  "credit": "wegreenkw.com",
+  "file": "wanuja-sahan.jpg",
+  "name": "Wanuja Sahan",
+  "score": 17.82,
+  "source": "web",
+  "team": "Ace Capital Cricket Club"
+ },
+ "wayne-madsen": {
+  "checked": 1796506258,
+  "credit": "x.com",
+  "file": "wayne-madsen.jpg",
+  "name": "Wayne Madsen",
+  "score": 12.03,
+  "source": "web",
+  "team": "Italy"
+ },
+ "wian-ruthven": {
+  "checked": 1796505392,
+  "file": null,
+  "name": "Wian Ruthven",
+  "team": "Knights"
+ },
+ "wilco-de-bruin": {
+  "checked": 1796505680,
+  "file": null,
+  "name": "Wilco de Bruin",
+  "team": "Lions"
+ },
+ "will-malajczuk": {
+  "checked": 1796504839,
+  "credit": "timesnowhindi.com",
+  "file": "will-malajczuk.jpg",
+  "name": "Will Malajczuk",
+  "score": 20.12,
+  "source": "web",
+  "team": "Western Australia"
+ },
+ "will-prestwidge": {
+  "checked": 1796504887,
+  "file": null,
+  "name": "Will Prestwidge",
+  "team": "Tasmania"
+ },
+ "willem-myburgh": {
+  "checked": 1796506517,
+  "file": null,
+  "name": "Willem Myburgh",
+  "team": "Namibia"
+ },
+ "yashan-avishka": {
+  "checked": 1796505165,
+  "file": null,
+  "name": "Yashan Avishka",
+  "team": "Panadura Sports Club"
+ },
+ "yasiru-rodrigo": {
+  "checked": 1796505022,
+  "file": null,
+  "name": "Yasiru Rodrigo",
+  "team": "Burgher Recreation Club"
+ },
+ "yves-kamanzi": {
+  "checked": 1796505363,
+  "file": null,
+  "name": "Yves Kamanzi",
+  "team": "Boland"
+ },
+ "zain-ali": {
+  "checked": 1796506433,
+  "credit": "msn.com",
+  "file": "zain-ali.jpg",
+  "name": "Zain Ali",
+  "score": 14.3,
+  "source": "web",
+  "team": "Italy"
+ },
+ "zane-green": {
+  "checked": 1796506465,
+  "credit": "x.com",
+  "file": "zane-green.jpg",
+  "name": "Zane Green",
+  "score": 3.92,
+  "source": "web",
+  "team": "Namibia"
+ },
+ "zedan-mahomed": {
+  "checked": 1796505335,
+  "file": null,
+  "name": "Zedan Mahomed",
+  "team": "Dolphins"
+ },
+ "zubayr-hamza": {
+  "checked": 1796505613,
+  "credit": "cricinfo.com",
+  "file": "zubayr-hamza.jpg",
+  "name": "Zubayr Hamza",
+  "score": 10.33,
+  "source": "web",
+  "team": "Lions"
  }
 }
