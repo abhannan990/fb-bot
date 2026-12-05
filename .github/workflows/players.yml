@@ -1,0 +1,42 @@
+name: Player photos
+
+on:
+  workflow_dispatch:          # press "Run workflow" to build or refresh the player photo library
+  schedule:
+    - cron: "0 3 1 * *"       # once a month: look for newer photos
+  push:
+    branches: ["claude/**"]
+    paths: ["bot/players.py", "data/players.txt", ".github/workflows/players.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: player-photos
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Build player photo library
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          OPENVERSE_CLIENT_ID: ${{ secrets.OPENVERSE_CLIENT_ID }}
+          OPENVERSE_CLIENT_SECRET: ${{ secrets.OPENVERSE_CLIENT_SECRET }}
+        run: python -m bot.players build && python -m bot.players flags
+      - name: Save photos
+        run: |
+          git config user.name "player-photo-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/player_photos assets/flags
+          git diff --cached --quiet || git commit -m "bot: update player photo library"
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

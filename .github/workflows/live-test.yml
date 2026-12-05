@@ -1,0 +1,85 @@
+name: Live stream test (replay)
+
+# Replays the last balls of a finished match through the live stream and saves the video,
+# so the screen, AI commentary and voices can be checked without going live.
+on:
+  workflow_dispatch:
+    inputs:
+      team:
+        description: "Words to find the match (comma separated)"
+        default: "Pakistan"
+      balls:
+        description: "How many of the last balls to replay"
+        default: "14"
+      seconds:
+        description: "Video length in seconds"
+        default: "180"
+  push:
+    branches: ["claude/**"]
+    paths: ["live/**", ".github/workflows/live-test.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Check team logos
+        run: |
+          mkdir -p previews
+          python - <<'PY'
+          from PIL import Image
+          from live import logos as LG
+          import os
+          names = ["Abu Dhabi Knight Riders", "Gulf Giants", "Dubai Capitals", "Desert Vipers", "MI Emirates",
+                   "Sharjah Warriors", "International League T20", "Pakistan Super League", "Big Bash League",
+                   "Karachi Kings", "Lahore Qalandars", "Islamabad United", "Peshawar Zalmi", "Quetta Gladiators",
+                   "Multan Sultans"]
+          os.makedirs("assets/logos", exist_ok=True)
+          sheet = Image.new("RGBA", (220 * len(names), 220), (255, 255, 255, 255))
+          for i, n in enumerate(names):
+              own = os.path.join("assets/logos", LG._slug(n) + ".png")
+              im = LG.get(None, n)
+              print(n, "->", "OK" if im is not None else "none")
+              if im is not None and not os.path.exists(own):   # keep it in the repo, so streams never wait for Wikipedia
+                  im = im.copy(); im.thumbnail((600, 600)); im.save(own, optimize=True)
+              if im is not None:
+                  im.thumbnail((200, 200)); sheet.paste(im, (220 * i + 10, 10), im)
+          sheet.convert("RGB").save("previews/logos.jpg")
+          PY
+      - name: Replay a finished match
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          TEAM="${{ github.event.inputs.team || 'Gulf Giants' }}"
+          BALLS="${{ github.event.inputs.balls || '14' }}"
+          SECS="${{ github.event.inputs.seconds || '180' }}"
+          python -m live.stream --replay --team "$TEAM" --from-ball "-$BALLS" --gap 16 --seconds "$SECS" --out replay.mp4 \
+          || python -m live.stream --replay --team "Pakistan" --from-ball "-$BALLS" --gap 16 --seconds "$SECS" --out replay.mp4 \
+          || python -m live.stream --replay --team "Jersey,Canada,Nepal,Bhutan" --from-ball "-$BALLS" --gap 16 --seconds "$SECS" --out replay.mp4
+          ls -la replay.mp4
+      - name: Save a small preview in the repo (previews/)
+        run: |
+          mkdir -p previews
+          ffmpeg -loglevel error -y -i replay.mp4 -vf scale=-2:720 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 96k previews/live-replay.mp4
+          for s in 20 60 100; do ffmpeg -loglevel error -y -ss $s -i replay.mp4 -frames:v 1 -q:v 3 previews/frame-$s.jpg; done
+          git config user.name "live-test-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add previews assets/logos
+          git commit -m "live test: replay preview" && git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-replay
+          path: replay.mp4
+          retention-days: 7

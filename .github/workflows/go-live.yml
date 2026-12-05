@@ -1,0 +1,60 @@
+name: Go live (YouTube / Facebook)
+
+# Press "Run workflow" when the match starts. It finds the live match, streams it to YouTube with
+# the Urdu commentary, and stops by itself when the match ends (GitHub allows up to about 6 hours per run).
+on:
+  push:                       # also starts when the file live/GO changes (lets us start it before the merge)
+    branches: ["claude/**"]
+    paths: ["live/GO"]
+  workflow_dispatch:
+    inputs:
+      team:
+        description: "Words to find the match (comma separated)"
+        default: "Pakistan"
+      quality:
+        description: "720 (smooth) or 1080"
+        default: "720"
+
+concurrency:
+  group: go-live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Check the stream key
+        env:
+          YOUTUBE_STREAM_KEY: ${{ secrets.YOUTUBE_STREAM_KEY }}
+          FACEBOOK_STREAM_KEY: ${{ secrets.FACEBOOK_STREAM_KEY }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          if [ -z "$YOUTUBE_STREAM_KEY$FACEBOOK_STREAM_KEY$FB_PAGE_TOKEN" ]; then
+            echo "::error::Add a stream key as the secret YOUTUBE_STREAM_KEY or FACEBOOK_STREAM_KEY (Settings > Secrets and variables > Actions)"
+            exit 1
+          fi
+      - name: Stream
+        env:
+          YOUTUBE_STREAM_KEY: ${{ secrets.YOUTUBE_STREAM_KEY }}
+          FACEBOOK_STREAM_KEY: ${{ secrets.FACEBOOK_STREAM_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          OPENVERSE_CLIENT_ID: ${{ secrets.OPENVERSE_CLIENT_ID }}
+          OPENVERSE_CLIENT_SECRET: ${{ secrets.OPENVERSE_CLIENT_SECRET }}
+          LIVE_HEIGHT: ${{ github.event.inputs.quality || '720' }}
+        run: |
+          TEAM="${{ github.event.inputs.team }}"
+          if [ -z "$TEAM" ] && [ -f live/GO ]; then TEAM="$(head -n1 live/GO)"; fi
+          python -m live.stream --team "${TEAM:-Pakistan}" --seconds 20700

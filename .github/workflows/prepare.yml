@@ -1,0 +1,50 @@
+name: Prepare matches (photos and logos)
+
+# Before every match: both teams' logos and every player's photo are found and saved in the repo,
+# and previews/photo-report.md lists anything still missing.
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Prepare matches starting within this many hours"
+        default: "48"
+  schedule:
+    - cron: "15 */6 * * *"     # every 6 hours (schedules run from the main branch)
+  push:
+    branches: ["claude/**"]
+    paths: ["live/prepare.py", ".github/workflows/prepare.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: player-photos
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Find photos and logos
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          OPENVERSE_CLIENT_ID: ${{ secrets.OPENVERSE_CLIENT_ID }}
+          OPENVERSE_CLIENT_SECRET: ${{ secrets.OPENVERSE_CLIENT_SECRET }}
+        run: python -m live.prepare --hours "${{ github.event.inputs.hours || '48' }}"
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "player-photo-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A data/player_photos assets/logos previews
+          git add data/squads.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "prepare: photos and logos for upcoming matches"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

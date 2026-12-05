@@ -1,0 +1,414 @@
+"""Our own live commentary, spoken like a TV commentary box (Urdu by default).
+
+Each ball becomes a short "segment": the caller describes the ball with the right energy, and on bigger
+moments the expert jumps in. Between balls the two of them chat about the match, so the stream never
+goes quiet. Lines are written by Gemini (free tier) from plain facts (bowler, batter, runs, wicket type,
+score), never copied from anyone's commentary. If the AI is not available, varied built-in lines are used.
+
+LIVE_LANG: ur (Urdu, default), hi (Hindi), en (English).
+"""
+import asyncio
+import json
+import os
+import random
+import re
+import subprocess
+import tempfile
+import time
+
+from bot.util import log
+
+LANG = os.environ.get("LIVE_LANG", "ur").lower()
+VOICES = {
+    "ur": ("ur-PK-AsadNeural", "ur-PK-UzmaNeural"),
+    "hi": ("hi-IN-MadhurNeural", "hi-IN-SwaraNeural"),
+    "en": ("en-GB-RyanNeural", "en-IN-NeerjaNeural"),
+}
+CALLER = os.environ.get("LIVE_VOICE_1") or VOICES.get(LANG, VOICES["ur"])[0]
+EXPERT = os.environ.get("LIVE_VOICE_2") or VOICES.get(LANG, VOICES["ur"])[1]
+BIG = ("four", "six", "wicket", "fifty", "hundred", "innings_break")
+
+LANG_RULES = {
+    "ur": ("Write in natural spoken Urdu, in Urdu script, the way Pakistani TV commentators talk on PTV Sports "
+           "and Geo Super: warm, lively, flowing, mixing in the common English cricket words people really use "
+           "(shot, boundary, over, wicket, run rate, partnership, bowler, cover drive), written in Urdu script. "
+           "Everything in Urdu script, including player and team names: never Roman Urdu, never Latin letters."),
+    "hi": ("Write in natural spoken Hindi, in Devanagari, the way Indian TV commentators talk: lively and flowing, "
+           "mixing in the common English cricket words people really use, written in Devanagari."),
+    "en": "Write in natural spoken English, like a TV commentator.",
+}
+
+SYSTEM = """You are the commentary box of a live cricket stream: a CALLER (main commentator, describes each ball)
+and an EXPERT (former player, adds analysis and context). {lang}
+Rules:
+- Use only the facts given. Never invent fielders, shot names, distances or numbers that are not in the facts.
+- Sound like live TV, not like reading a report: short spoken phrases, natural rhythm, exclamations on big moments,
+  connect to what just happened (the RECENT lines), react to the match situation.
+- Energy follows the moment: calm and conversational for dots and singles, loud and excited for fours, sixes,
+  wickets, fifties and hundreds.
+- Never repeat a phrase from RECENT. Vary how you start every line.
+- Write every number as digits (218, 8.05, 2/37), never as words, so they are read out correctly.
+- Never start two lines the same way (not every line with the same word like "dekhiye").
+- No hashtags, emojis, quotes or stage directions.
+Answer only with JSON."""
+
+BALL_ASK = """BALL FACTS: {facts}
+MATCH: {match}
+RECENT: {recent}
+Write the commentary for this ball as JSON: {{"caller": "...", "expert": "..."}}
+caller: {caller_len}. expert: {expert_len}."""
+
+CHAT_ASK = """MATCH: {match}
+RECENT (already said, do not repeat these facts or openings): {recent}
+There is a pause before the next ball. TOPIC for this exchange: {topic}
+Write a natural exchange between the two about that topic, as JSON:
+{{"lines": [{{"who": "expert", "text": "..."}}, {{"who": "caller", "text": "..."}}]}}
+3 lines that answer each other like a real conversation, each 12-25 words. Only use numbers that are in MATCH.
+Do not restate the score or the target unless the topic is about them."""
+
+PRE_ASK = """MATCH COMING UP: {match}
+RECENT (already said): {recent}
+The stream is on air before the first ball. TOPIC: {topic}
+Write a natural exchange between the two as JSON:
+{{"lines": [{{"who": "caller", "text": "..."}}, {{"who": "expert", "text": "..."}}]}}
+3 lines, each 12-25 words. Do not invent players, records, the toss or the pitch report: talk only about what is given,
+the excitement, and the viewers."""
+
+PRE_TOPICS = [
+    "welcome the viewers to the stream and introduce the match, the teams, the format and the venue",
+    "ask viewers who will win and to write their prediction in the comments",
+    "what each team will want from this match, in general terms, and how long until the start",
+    "ask viewers to like the stream and subscribe so they never miss a live match",
+]
+
+CHAT_TOPICS = [
+    "the current bowler's spell: is he building pressure, what should he bowl next",
+    "the batter on strike: his innings so far and what he should do now",
+    "the partnership: how the two batters are going together",
+    "the chase or the innings plan: the run rate and what the next few overs need",
+    "the last wicket and how it changed the match",
+    "ask the viewers a question about who will win and invite them to comment, then answer it yourselves",
+    "the fielding side's captaincy: field and bowling changes they might try",
+]
+
+# ---------- built-in lines (used when the AI is not available) ----------
+T = {
+    "ur": {
+        "four": ["چوکا! {b} نے کیا خوبصورت شاٹ کھیلا ہے، گیند سیدھی باؤنڈری کے پار!",
+                 "یہ لگا چوکا! {b} نے گیپ ڈھونڈ لیا، فیلڈر کے پاس کوئی موقع نہیں تھا۔",
+                 "شاندار ٹائمنگ! {b} کے بلے سے چار رنز اور آ گئے۔"],
+        "six": ["چھکا! {b} نے گیند کو سیدھا اسٹینڈز میں پہنچا دیا!",
+                "کیا زبردست شاٹ ہے! {b}، یہ گیند تو تماشائیوں میں جا گری!",
+                "بہت بڑا چھکا! {b} نے لینتھ پہلے ہی پڑھ لی تھی۔"],
+        "wicket": ["آؤٹ! {bw} نے وکٹ لے لی، {b} کو واپس جانا ہوگا!",
+                   "یہ گئے {b}! {bw} کو بہت بڑی کامیابی ملی ہے۔",
+                   "وکٹ! {b} پویلین لوٹ رہے ہیں، {bw} نے کمال کر دیا۔"],
+        "fifty": ["ففٹی مکمل! {b} نے بلا اٹھایا، بہت عمدہ اننگز ہے۔",
+                  "{b} کی نصف سنچری، کیا شاندار بیٹنگ ہو رہی ہے!"],
+        "hundred": ["سنچری! {b} نے سو رنز مکمل کر لیے، کیا اننگز ہے!",
+                    "سو رنز! {b}، پورا اسٹیڈیم کھڑا ہو کر داد دے رہا ہے!"],
+        "dot": ["اچھی گیند {bw} کی، کوئی رن نہیں۔", "ڈیفینڈ کر دیا {b} نے۔",
+                "{bw} دباؤ بڑھا رہے ہیں، ایک اور ڈاٹ بال۔", "سیدھی فیلڈر کے پاس، رن کا کوئی موقع نہیں۔",
+                "بیٹ کو چکمہ دے گئی گیند! بہت قریب سے نکلی۔"],
+        "run": ["{b} نے گیند کو پش کیا اور رن لے لیا۔", "آسانی سے رن، اسکور بورڈ چلتا رہے گا۔",
+                "ہلکے ہاتھوں سے کھیلا اور دوڑ کر رن مکمل۔", "{b} نے اسٹرائیک بدل دی۔"],
+        "extra": ["ایکسٹرا رن! {bw} اپنی لائن سے ہٹ گئے۔", "یہ ایکسٹرا ملا ہے بیٹنگ ٹیم کو، {bw} خوش نہیں ہوں گے۔"],
+        "innings_break": ["اننگز ختم! اب دوسری اننگز میں زبردست مقابلہ ہوگا۔"],
+        "partnership": "یہ شراکت اب {pr} رنز کی ہو چکی ہے، صرف {pb} گیندوں پر۔",
+        "best_bowler": "اب تک کے بہترین بولر {n}، {w} وکٹیں {r} رنز دے کر۔",
+        "rates": "مطلوبہ رن ریٹ {rrr} ہے، اور اس وقت رن ریٹ {crr} چل رہا ہے۔",
+        "top_bat": "ٹاپ اسکورر {n}، {r} رنز {bl} گیندوں پر۔",
+        "end": "میچ ختم ہو گیا۔ ہمارے ساتھ میچ دیکھنے کا بہت شکریہ، پھر ملیں گے!",
+        "pre": ["السلام علیکم اور خوش آمدید! میچ کچھ ہی دیر میں شروع ہونے والا ہے، ہمارے ساتھ رہیے۔",
+                "آپ کے خیال میں آج کون جیتے گا؟ کمنٹس میں اپنی پیشگوئی ضرور لکھیں۔",
+                "لائیو اسٹریم کو لائیک کریں اور چینل کو سبسکرائب کریں تاکہ کوئی میچ مس نہ ہو۔"],
+    },
+    "en": {
+        "four": ["FOUR! {b} finds the gap and it races away!", "Cracking shot from {b}, four more!"],
+        "six": ["SIX! {b} sends that into the crowd!", "That is huge! {b} clears the rope with ease!"],
+        "wicket": ["WICKET! {b} has to go, big moment for {bw}!", "Gone! {bw} strikes and {b} walks back!"],
+        "fifty": ["Fifty for {b}! A fine knock!"], "hundred": ["HUNDRED! What an innings from {b}!"],
+        "dot": ["Good ball from {bw}, no run.", "Tight line, defended.", "{bw} keeps it quiet."],
+        "run": ["{b} works it away for a run.", "Pushed into the gap, they take one.", "{b} rotates the strike."],
+        "extra": ["An extra, {bw} will want that back."], "innings_break": ["That's the end of the innings!"],
+        "partnership": "This partnership is now worth {pr} from {pb} balls.",
+        "best_bowler": "Best bowler so far: {n}, {w} for {r}.",
+        "rates": "The required rate is {rrr}, the current rate {crr}.",
+        "top_bat": "Top scorer so far: {n} with {r} off {bl}.",
+        "end": "That's the end of the match. Thanks for watching with us, see you next time!",
+        "pre": ["Welcome! The match starts very soon, stay with us.",
+                "Who do you think will win today? Write your prediction in the comments.",
+                "Like the stream and subscribe so you never miss a live match."],
+    },
+}
+T["hi"] = T["en"]  # Hindi uses the AI; built-in fallback in English
+
+
+def _script_ok(j):
+    """True when the text is mostly in the language's own script (digits and punctuation don't count)."""
+    if LANG == "en":
+        return True
+    text = json.dumps(j, ensure_ascii=False)
+    text = re.sub(r'"(caller|expert|lines|who|text)"|caller|expert', "", text)
+    latin = len(re.findall(r"[A-Za-z]", text))
+    own = len(re.findall(r"[\u0600-\u06FF]" if LANG == "ur" else r"[\u0900-\u097F]", text))
+    return own > 0 and latin <= 0.15 * (latin + own)
+
+
+def _surname(n):
+    return (n or "").split()[-1] if n else ""
+
+
+def _tl():
+    return T.get(LANG, T["ur"])
+
+
+def match_summary(v):
+    s = {"batting": v.get("bat_team"), "bowling": v.get("bowl_team"), "score": v.get("score"),
+         "overs": v.get("overs"), "run rate": round(v.get("crr") or 0, 2)}
+    if v.get("target"):
+        s["target"] = v["target"]
+        s["need"] = v.get("need")
+        if v.get("limit"):
+            left = max(0, v["limit"] - v.get("balls", 0))
+            s["balls left"] = left
+            s["overs left"] = f"{left // 6}.{left % 6}"
+        if v.get("rrr"):
+            s["required run rate"] = round(v["rrr"], 2)
+    if v.get("crease"):
+        s["at the crease"] = [f"{b['name']} {b['runs']} ({b['balls']})" for b in v["crease"]]
+    if v.get("bowler"):
+        b = v["bowler"]
+        s["bowler"] = f"{b.get('name')} {b.get('overs')}-{b.get('maidens')}-{b.get('runs')}-{b.get('wkts')}"
+    pr, pb, _ = v.get("partnership") or (0, 0, [])
+    if pb:
+        s["partnership"] = f"{pr} off {pb} balls"
+    if v.get("fow"):
+        w, r, nm, sc = v["fow"][-1]
+        s["last wicket"] = f"{nm} {sc} at {r}/{w}"
+    return s
+
+
+class Writer:
+    def __init__(self, model=None):
+        first = model or os.environ.get("GEMINI_MODEL")
+        # lite first: it has the biggest free daily quota; the others are fallbacks if Google renames one
+        self.models = list(dict.fromkeys([m for m in (first, "gemini-flash-lite-latest", "gemini-flash-latest",
+                                                      "gemini-3.5-flash-lite", "gemini-3.5-flash") if m]))
+        self.recent = []
+        self.no_think = True
+        self.calls = []                      # times of AI calls (for the free per-minute limit)
+        self.per_min = int(os.environ.get("LIVE_AI_PER_MIN", "12"))
+        self.client = None
+        key = os.environ.get("GEMINI_API_KEY")
+        if key:
+            try:
+                from google import genai
+                self.client = genai.Client(api_key=key, http_options={"api_version": "v1beta", "timeout": 15000})
+            except Exception as e:
+                log(f"Gemini not available ({e}), using built-in lines")
+
+    # ---------- AI ----------
+    def _room(self, big):
+        now = time.time()
+        self.calls = [t for t in self.calls if now - t < 60]
+        return len(self.calls) < (self.per_min if big else self.per_min - 3)
+
+    def _ask(self, prompt, tries=2):
+        """Ask, and make sure the answer is in the right script (Roman Urdu is read badly by the Urdu voice)."""
+        for _ in range(tries):
+            j = self._ask_once(prompt)
+            if j is None or _script_ok(j):
+                return j
+            log("AI answered in the wrong script, asking again")
+            prompt += "\nIMPORTANT: your last answer used Roman/Latin letters. Write every word, including names and English cricket words, in " + ("Urdu script." if LANG == "ur" else "Devanagari." if LANG == "hi" else "English.")
+        return None
+
+    def _ask_once(self, prompt):
+        self.calls.append(time.time())
+        for model in list(self.models):
+            cfg = {"system_instruction": SYSTEM.format(lang=LANG_RULES.get(LANG, LANG_RULES["ur"])),
+                   "temperature": 1.0, "max_output_tokens": 600, "response_mime_type": "application/json"}
+            if self.no_think:
+                cfg["thinking_config"] = {"thinking_budget": 0}
+            try:
+                r = self.client.models.generate_content(model=model, contents=prompt, config=cfg)
+                txt = r.text or ""
+                i = txt.find("{")
+                if i < 0:
+                    return None
+                obj, _ = json.JSONDecoder().raw_decode(txt[i:])  # first JSON object only
+                return obj if isinstance(obj, dict) else None
+            except Exception as e:
+                msg = str(e)
+                log(f"Gemini {model} failed: {msg[:100]}")
+                if "400" in msg and self.no_think:
+                    self.no_think = False  # this model does not take the "no thinking" setting
+                    return self._ask_once(prompt)
+                if "404" in msg or "NOT_FOUND" in msg or "not supported" in msg:
+                    self.models.remove(model)
+                    continue
+                if any(c in msg for c in ("429", "503", "UNAVAILABLE", "Extra data", "Expecting")) and model != self.models[-1]:
+                    continue
+                return None
+        return None
+
+    # ---------- per ball ----------
+    def ball(self, ev, view):
+        """[(text, is_expert, excited)] for this ball."""
+        f = ev.facts()
+        big = ev.kind in BIG
+        out = []
+        if self.client and self._room(big):
+            facts = {k: v for k, v in f.items() if v not in (None, "")}
+            caller_len = ("2 short excited sentences, 12-28 words in all" if big
+                          else "one short sentence, 5-14 words")
+            expert_len = ("one or two sentences of analysis, 12-30 words" if big or ev.kind == "over_end"
+                          else "empty string, unless something important changed")
+            j = self._ask(BALL_ASK.format(facts=facts, match=match_summary(view), recent=self.recent[-10:],
+                                          caller_len=caller_len, expert_len=expert_len))
+            if j and isinstance(j.get("caller"), str) and j["caller"].strip():
+                out.append((j["caller"].strip(), False, big))
+                if isinstance(j.get("expert"), str) and len(j["expert"].strip()) > 3:
+                    out.append((j["expert"].strip(), True, False))
+        if not out:
+            opts = _tl().get(ev.kind) or _tl()["run"]
+            out.append((random.choice(opts).format(b=_surname(f["batter"]), bw=_surname(f["bowler"])), False, big))
+            if big:
+                s = self.stat(view)
+                if s:
+                    out.append((s, True, False))
+        self.recent += [t for t, _, _ in out]
+        log("ball: " + " | ".join(t for t, _, _ in out))
+        return out
+
+    # ---------- between balls ----------
+    def chat(self, view):
+        """A short exchange to fill a pause: [(text, is_expert, excited)]."""
+        if self.client and self._room(False):
+            self.topic = (getattr(self, "topic", -1) + 1) % len(CHAT_TOPICS)
+            topic = CHAT_TOPICS[self.topic]
+            if "last wicket" in topic and not view.get("fow"):
+                topic = CHAT_TOPICS[0]
+            j = self._ask(CHAT_ASK.format(match=match_summary(view), recent=self.recent[-10:], topic=topic))
+            lines = (j or {}).get("lines") or []
+            out = [(l["text"].strip(), l.get("who") != "caller", False) for l in lines
+                   if isinstance(l, dict) and isinstance(l.get("text"), str) and l["text"].strip()]
+            if out:
+                self.recent += [t for t, _, _ in out]
+                log("chat: " + " | ".join(t for t, _, _ in out[:4]))
+                return out[:4]
+        s = self.stat(view)
+        return [(s, True, False)] if s else []
+
+    def prematch(self, info, minutes_left=None):
+        """Talk before the first ball: [(text, is_expert, excited)]."""
+        self.pre_i = getattr(self, "pre_i", -1) + 1
+        if self.client and self._room(False):
+            m = {"title": info.get("title"), "teams": [t["name"] for t in info.get("teams", [])],
+                 "format": info.get("format"), "venue": info.get("venue"), "series": info.get("description")}
+            if minutes_left is not None:
+                m["minutes until the start"] = max(0, int(minutes_left))
+            j = self._ask(PRE_ASK.format(match=m, recent=self.recent[-8:], topic=PRE_TOPICS[self.pre_i % len(PRE_TOPICS)]))
+            lines = (j or {}).get("lines") or []
+            out = [(l["text"].strip(), l.get("who") == "expert", False) for l in lines
+                   if isinstance(l, dict) and isinstance(l.get("text"), str) and l["text"].strip()]
+            if out:
+                self.recent += [t for t, _, _ in out]
+                log("pre: " + " | ".join(t for t, _, _ in out[:3]))
+                return out[:3]
+        pre = _tl()["pre"]
+        return [(pre[self.pre_i % len(pre)], self.pre_i % 2 == 1, False)]
+
+    def stat(self, view):
+        t, opts = _tl(), []
+        if view.get("partnership") and view["partnership"][0] >= 20:
+            pr, pb, _ = view["partnership"]
+            opts.append(t["partnership"].format(pr=pr, pb=pb))
+        if view.get("top_bowl"):
+            b = view["top_bowl"]
+            opts.append(t["best_bowler"].format(n=b["name"], w=b["wkts"], r=b["runs"]))
+        if view.get("rrr"):
+            opts.append(t["rates"].format(rrr=f"{view['rrr']:.2f}", crr=f"{view['crr']:.2f}"))
+        if view.get("top_bat"):
+            b = view["top_bat"]
+            opts.append(t["top_bat"].format(n=b["name"], r=b["runs"], bl=b["balls"]))
+        opts = [o for o in opts if o not in self.recent[-4:]]
+        s = random.choice(opts) if opts else None
+        if s:
+            self.recent.append(s)
+        return s
+
+    def goodbye(self):
+        return [(_tl()["end"], False, False)]
+
+
+def caption(ev, view):
+    """Short English text for the screen (the voice is in Urdu)."""
+    f = ev.facts()
+    b, bw = f.get("batter") or "", f.get("bowler") or ""
+    k = ev.kind
+    if k == "wicket":
+        how = ev.extra.get("how") or f.get("dismissal") or "out"
+        return f"WICKET! {ev.extra.get('player') or b} {how} · {view['bat_team']} {ev.extra.get('score', view['score'])}"
+    if k in ("fifty", "hundred"):
+        return f"{ev.extra.get('player') or b} reaches {ev.extra.get('runs')}! {f['batter_score']}"
+    if k == "six":
+        return f"SIX! {b} {f['batter_score']} off {bw}"
+    if k == "four":
+        return f"FOUR! {b} {f['batter_score']} off {bw}"
+    if k == "innings_break":
+        return f"End of the innings: {ev.extra.get('previous', '')}"
+    ball = f.get("ball") or ""
+    return f"{f.get('over')}  {ball}" if ball else f"{view['score']} after {view['overs']} overs"
+
+
+# ---------- voice ----------
+
+async def _tts(text, voice, path, rate, pitch, volume):
+    import edge_tts
+    await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, volume=volume).save(path)
+
+
+TRIM = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
+        "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse")
+
+
+def say(text, expert=False, excited=False, sample_rate=48000):
+    """One line -> raw 16-bit stereo PCM, with the silence at both ends cut off (or None)."""
+    voice = EXPERT if expert else CALLER
+    rate, pitch, volume = ("+22%", "+8Hz", "+10%") if excited else (("+10%", "+0Hz", "+0%") if expert else ("+14%", "+2Hz", "+0%"))
+    with tempfile.TemporaryDirectory() as d:
+        mp3 = os.path.join(d, "v.mp3")
+        try:
+            asyncio.run(_tts(text, voice, mp3, rate, pitch, volume))
+        except Exception as e:
+            log(f"Voice failed: {e}")
+            return None
+        try:
+            return subprocess.run(["ffmpeg", "-loglevel", "error", "-i", mp3, "-af", TRIM, "-f", "s16le", "-ac", "2",
+                                   "-ar", str(sample_rate), "-"], capture_output=True, check=True).stdout
+        except Exception as e:
+            log(f"Voice decode failed: {e}")
+            return None
+
+
+def speak_lines(lines, sample_rate=48000):
+    """[(text, is_expert, excited)] -> one PCM clip, the speakers following each other closely like a real box."""
+    out = b""
+    prev = None
+    for text, expert, excited in lines:
+        pcm = say(text, expert, excited, sample_rate)
+        if not pcm:
+            continue
+        if out:
+            gap = 0.22 if prev != expert else 0.12   # a breath between sentences, a beat when the speaker changes
+            out += b"\x00" * (int(sample_rate * gap) * 4)
+        out += pcm
+        prev = expert
+    return out or None
+
+
+def speak(text, expert=False, excited=False, sample_rate=48000):
+    """Kept for older callers."""
+    return say(text, expert, excited, sample_rate)
