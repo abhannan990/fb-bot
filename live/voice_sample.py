@@ -1,4 +1,4 @@
-"""Voice sample: the same 30 seconds of commentary in the old voice (edge-tts) and in Gemini's voice.
+"""Voice sample (v3): the same 30 seconds of commentary in the old voice (edge-tts) and in Gemini's voice.
 
 python -m live.voice_sample   -> previews/voice/old.mp3, new-urdu.mp3, new-hindi.mp3 (needs GEMINI_API_KEY)
 """
