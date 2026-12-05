@@ -141,7 +141,7 @@ class Screen:
         title = v["title"] + (f"  ·  {v['format']}" if v.get("format") else "")
         self.ct(W / 2 - 110, 42, title, self.fit(title, IB, 28, 860), WHITE)
         self.rr((W - 560, 40, W - 350, 80), 10, PANEL2)
-        d.text((W - 542, 48), "AI COMMENTARY", font=IB(20), fill=LIME)
+        d.text((W - 542, 48), "BALL BY BALL", font=IB(20), fill=LIME)
         if watching:
             d.text((W - 288, 46), f"{watching} watching", font=IB(22), fill=WHITE)
 
@@ -191,8 +191,11 @@ class Screen:
         self.badge(x0 + 80, y0 + 90, v["bat_team"], GREEN)
         self.badge(x1 - 80, y0 + 90, v["bowl_team"], BLUE)
         self.ct(x0 + 80, y0 + 146, short(v["bat_team"]).upper(), IB(16), WHITE)
-        other = (short(v["bowl_team"]).upper() + (f" {v['other_score']}" if v.get("other_score") else ""))
-        self.ct(x1 - 80, y0 + 146, other, self.fit(other, IB, 16, 190), WHITE)
+        self.ct(x1 - 80, y0 + 146, short(v["bowl_team"]).upper(), IB(16), WHITE)
+        if v.get("other_score"):  # e.g. "239/4 (40/40 ov)" -> "239/4 · 40 ov", on its own line
+            m = re.match(r"\s*([\d/]+)\s*(?:\(([\d.]+)(?:/[\d.]+)?\s*ov)?", v["other_score"])
+            os_ = (m.group(1) + (f" · {m.group(2)} ov" if m.group(2) else "")) if m and m.group(1) else v["other_score"][:14]
+            self.ct(x1 - 80, y0 + 168, os_, IB(16), MUTED)
         self.ct(cx, y0 + 18, f"{short(v['bat_team'], 22).upper()} BATTING", IB(20), MUTED)
         self.ct(cx, y0 + 44, v["score"], A(108), WHITE)
         ov = f"{v['overs']} OVERS" + (f"  ·  TARGET {v['target']}" if v.get("target") else "")

@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw
 from bot.util import log
 from bot import players as PL
 from live import espn
-from live.commentary import Writer, speak
+from live.commentary import Writer, speak_lines, caption
 from live.screen import Screen, W, H, IB, IK, IM, LIME, WHITE, MUTED, GOLD, CARD, country
 from live.state import MatchState, _name
 
@@ -68,12 +68,23 @@ class Mixer:
         self.clips = []          # [array float32 (n,2), offset]
         self.swell = 0.0
 
-    def add_voice(self, pcm):
+    def add_voice(self, pcm, chat=False):
         if pcm:
             a = np.frombuffer(pcm, dtype=np.int16).astype(np.float32).reshape(-1, 2)
-            self.clips.append([a, 0])
+            self.clips.append([a, 0, chat])
             return len(a) / SR
         return 0.0
+
+    def cut_chat(self):
+        """A new ball interrupts the chat: fade it out quickly."""
+        for c in self.clips:
+            if c[2]:
+                a, o = c[0], c[1]
+                n = min(len(a) - o, SR // 6)
+                if n > 0:
+                    a = a[:o + n].copy()
+                    a[o:o + n] *= np.linspace(1, 0, n)[:, None]
+                    c[0] = a
 
     def cheer(self, strength=1.0):
         self.swell = max(self.swell, strength)
@@ -91,7 +102,7 @@ class Mixer:
         voice = np.zeros((n, 2), np.float32)
         keep = []
         for c in self.clips:
-            a, o = c
+            a, o = c[0], c[1]
             part = a[o:o + n]
             voice[:len(part)] += part
             c[1] += n
@@ -198,7 +209,6 @@ def ticker_facts(v):
         w, r, nm, sc = v["fow"][-1]
         out.append(f"Last wicket: {nm} {sc}, fell at {r}/{w}")
     out.append(f"Run rate {v['crr']:.2f}" + (f"  ·  Required {v['rrr']:.2f}" if v.get("rrr") else ""))
-    out.append("Commentary is AI-generated from live score data")
     return out
 
 
@@ -222,20 +232,25 @@ class Producer:
         ups = []
         main = min(evs, key=lambda e: PRIORITY.index(e.kind) if e.kind in PRIORITY else 99) if evs else None
         if main:
-            line = self.writer.line(main, v)
-            excited = main.kind in BIG
+            if any(e.kind == "over_end" for e in evs):
+                main.extra["end_of_over"] = True
+            lines = self.writer.ball(main, v)
             pop = self.screen.popup(main.kind, main, v) if main.kind in BIG else None
-            ups.append(Update(base, v, main.kind, main, line, speak(line, excited=excited), pop, ticker_facts(v)))
-        if any(e.kind == "over_end" for e in evs):
-            self.overs_since_stat += 1
-            if self.overs_since_stat >= 2 and not (main and main.kind in BIG):
-                self.overs_since_stat = 0
-                s = self.writer.stat_line(v)
-                if s:
-                    ups.append(Update(base, v, "stat", None, s, speak(s, expert=True), None, ticker_facts(v)))
+            ups.append(Update(base, v, main.kind, main, caption(main, v), speak_lines(lines), pop, ticker_facts(v)))
         if not ups:
             ups.append(Update(base, v, facts=ticker_facts(v)))
         return ups
+
+
+    def chat(self, cur):
+        """Commentators talk between balls (same screen, no pop-up)."""
+        lines = self.writer.chat(cur.view)
+        pcm = speak_lines(lines) if lines else None
+        return Update(cur.base, cur.view, "chat", None, None, pcm, None, cur.facts) if pcm else None
+
+    def goodbye(self, cur):
+        return Update(cur.base, cur.view, "chat", None, "Thanks for watching!", speak_lines(self.writer.goodbye()),
+                      None, cur.facts)
 
 
 def prefetch_photos(items, stop=None):
@@ -300,7 +315,6 @@ class Renderer:
         while d.textlength(self.line, font=f) > W - 70 - x0 - 210 and f.size > 18:
             f = IB(f.size - 2)
         d.text((x0, 950), shown, font=f, fill=WHITE)
-        d.text((W - 230, 984), "AI commentary", font=IM(16), fill=MUTED)
         # ticker
         if self.ticker is not None:
             vis = W - 60 - 280
@@ -371,41 +385,55 @@ def run(args):
     out = Output(args.out, rtmp, args.record, FPS)
     mix, ren = Mixer(), Renderer()
 
+    inbox = queue.Queue()             # lists of updates made by the brain thread (live) or inline (replay)
+    want_chat = threading.Event()
+    finished = threading.Event()
     if args.replay:
         start = args.from_ball if args.from_ball >= 0 else max(0, len(items) + args.from_ball)
         prod.warm(items[:start])
         todo = items[start:]
-        source = None
+        inbox.put(prod.ball(todo.pop(0)))
     else:
         prod.warm(items[:-1])
-        todo = items[-1:]
-        source = queue.Queue()
-        finished = threading.Event()
 
-        def poller():
-            k = 0
+        def brain():
+            """Polls the score, writes and voices each ball, and fills pauses with chat. Never blocks the frames."""
+            inbox.put(prod.ball(items[-1]))
+            k, last_poll, last_ball = 0, 0.0, time.time()
             while not stop.is_set():
-                time.sleep(args.poll)
-                k += 1
-                try:
-                    for it in match.poll():
-                        source.put(it)
-                    if k % 8 == 0 and match.load_info()["status"].get("state") == "post":
-                        log("Match finished")
+                time.sleep(0.5)
+                if time.time() - last_poll >= args.poll:
+                    last_poll = time.time()
+                    k += 1
+                    try:
+                        new = match.poll()
+                        for it in new:
+                            inbox.put(prod.ball(it))
+                        if new:
+                            last_ball = time.time()
+                        if k % 8 == 0 and match.load_info()["status"].get("state") == "post":
+                            log("Match finished")
+                            inbox.put([prod.goodbye(ren.cur)] if ren.cur else [])
+                            finished.set()
+                            return
+                    except Exception as e:
+                        log(f"poll failed: {e}")
+                    if time.time() - last_ball > args.idle_end * 60:
+                        log(f"No ball for {args.idle_end} minutes (break, rain or stumps): ending this stream")
                         finished.set()
                         return
-                except Exception as e:
-                    log(f"poll failed: {e}")
-        threading.Thread(target=poller, daemon=True).start()
+                if want_chat.is_set() and inbox.empty() and ren.cur:
+                    want_chat.clear()
+                    c = prod.chat(ren.cur)
+                    if c:
+                        inbox.put([c])
+        threading.Thread(target=brain, daemon=True).start()
 
+    pending = []                      # ball updates waiting for the current ball's voice to finish
+    ball_voice_end = 0.0              # a ball's call is never cut; chat is
+    next_due = 0.0                    # replay: when the next ball is bowled
+    chats = 0
     finished_at = None
-    last_ball = 0.0
-    pending = []                      # updates waiting to go on screen
-    for it in todo[:1]:
-        pending += prod.ball(it)
-    todo = todo[1:]
-    next_due = 0.0
-    quiet_since = 0.0
     n = 0
     t0 = time.time()
     frame_bytes = None
@@ -413,47 +441,52 @@ def run(args):
     try:
         while total is None or n < total:
             t = n / FPS
-            # put the next update on screen when it's due and the voice has finished
-            if pending and t >= next_due and not mix.busy():
+            # collect what the brain made
+            try:
+                while True:
+                    for up in inbox.get_nowait():
+                        if up.kind == "chat":
+                            if not mix.busy() and not pending:
+                                ren.set(up, t)
+                                mix.add_voice(up.pcm, chat=True)
+                                chats += 1
+                        else:
+                            pending.append(up)
+            except queue.Empty:
+                pass
+            # a new ball goes on screen as soon as the last ball's call is done (chat is faded out for it)
+            if pending and t >= ball_voice_end:
                 up = pending.pop(0)
+                mix.cut_chat()
                 ren.set(up, t)
                 dur = mix.add_voice(up.pcm)
+                ball_voice_end = t + dur + 0.15
                 if up.kind in ("six", "wicket", "hundred"):
                     mix.cheer(1.0)
                 elif up.kind in ("four", "fifty"):
                     mix.cheer(0.6)
-                gap = args.gap * (1.6 if up.kind in BIG else 1.0)
-                next_due = t + max(gap, dur + 0.8)
-                quiet_since = t
-            # get more balls
-            if not pending:
-                if args.replay:
-                    if todo and t >= next_due - 1.0:
-                        pending += prod.ball(todo.pop(0))
-                    elif not todo and t >= next_due + 3 and not args.seconds:
+                if up.ev is not None:
+                    chats = 0
+                    if args.replay:
+                        next_due = t + max(args.gap * (1.4 if up.kind in BIG else 1.0), dur + 1.0)
+            idle = not pending and not mix.busy() and t >= ball_voice_end + 0.5
+            if args.replay:
+                if not pending and todo and t >= next_due and inbox.empty():
+                    inbox.put(prod.ball(todo.pop(0)))
+                elif idle and chats < 2 and next_due - t > 6 and ren.cur:
+                    c = prod.chat(ren.cur)   # replay: inline is fine, the clock waits for us
+                    chats += 1
+                    if c:
+                        inbox.put([c])
+                elif not todo and not pending and idle and t > next_due and not args.seconds:
+                    break
+            else:
+                if idle and chats < 2 and not want_chat.is_set():
+                    want_chat.set()
+                if finished.is_set():
+                    finished_at = finished_at if finished_at is not None else t
+                    if t - finished_at > args.end_after or (not pending and idle and t - finished_at > 15):
                         break
-                else:
-                    try:
-                        while True:
-                            pending += prod.ball(source.get_nowait())
-                            last_ball = t
-                    except queue.Empty:
-                        pass
-                    if t - last_ball > args.idle_end * 60 and not pending:
-                        log(f"No ball for {args.idle_end} minutes (break, rain or stumps): ending this stream")
-                        break
-                    if finished.is_set() and finished_at is None:
-                        finished_at = t
-                        s = f"That's the end of the match. Thanks for watching with us, see you next time!"
-                        pending.append(Update(ren.cur.base, ren.cur.view, "stat", None, s, speak(s), None, ren.cur.facts))
-                    if finished_at is not None and t - finished_at > args.end_after:
-                        break
-                    if not pending and t - quiet_since > 50 and not mix.busy() and ren.cur:
-                        s = writer.stat_line(ren.cur.view)
-                        if s:
-                            pending.append(Update(ren.cur.base, ren.cur.view, "stat", None, s, speak(s, expert=True),
-                                                  None, ren.cur.facts))
-                        quiet_since = t
             # draw (live: skip drawing when behind, to keep real time)
             behind = (not args.replay) and (time.time() - t0) > t + 0.2
             if frame_bytes is None or not behind:
