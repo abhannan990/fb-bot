@@ -78,10 +78,14 @@ def _faces(img):
     except Exception:
         return None, img.width
     small = img.copy()
-    small.thumbnail((900, 900))
+    small.thumbnail((1600, 1600))
     gray = cv2.cvtColor(np.array(small), cv2.COLOR_RGB2GRAY)
-    cas = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-    found = cas.detectMultiScale(gray, 1.1, 6, minSize=(small.width // 25, small.width // 25))
+    found = []
+    for xml in ("haarcascade_frontalface_default.xml", "haarcascade_frontalface_alt2.xml"):
+        cas = cv2.CascadeClassifier(cv2.data.haarcascades + xml)
+        found = list(cas.detectMultiScale(gray, 1.08, 5, minSize=(40, 40)))
+        if found:
+            break
     scale = img.width / small.width
     return [tuple(int(v * scale) for v in f) for f in found], img.width
 
@@ -104,11 +108,11 @@ def score(img):
     faces, _ = _faces(img)
     if faces is None:
         return 1, None, "no face check available"
-    big = [f for f in faces if f[2] >= img.width * 0.06]
+    big = [f for f in faces if f[2] >= max(60, img.width * 0.035)]
     if not big:
         return 0, None, "no clear face"
     big.sort(key=lambda f: -f[2] * f[3])
-    if len(big) > 1 and big[1][2] > big[0][2] * 0.6:
+    if len(big) > 1 and big[1][2] > big[0][2] * 0.85:
         return 0, None, "more than one person"
     face = big[0]
     sharp = _sharpness(img, face)
@@ -219,10 +223,67 @@ def _google_cc(name, limit=4):
     return out
 
 
+WIKI = "https://en.wikipedia.org/w/api.php"
+
+
+def _cricketer_page(name):
+    """The player's English Wikipedia page, only if Wikipedia describes them as a cricketer."""
+    j = photos._get(WIKI, params={"action": "query", "format": "json", "generator": "search",
+                                  "gsrsearch": f"{name} cricketer", "gsrlimit": 5, "prop": "description"}).json()
+    pages = sorted((j.get("query", {}).get("pages") or {}).values(), key=lambda p: p.get("index", 99))
+    surname = name.split()[-1].lower()
+    for p in pages:
+        if "cricket" in (p.get("description") or "").lower() and surname in p["title"].lower():
+            return p["title"]
+    return None
+
+
+def _wikimedia(name, limit=6):
+    """Photos from the player's own Wikipedia article (main photo + photos used in it) and Commons
+    photos that mention both the player and cricket. Same-name people are never mixed up."""
+    title = _cricketer_page(name)
+    if not title:
+        log(f"  {name}: no cricketer page on Wikipedia")
+        return []
+    if title != name:
+        log(f"  Wikipedia: '{name}' -> '{title}'")
+    files = []
+    j = photos._get(WIKI, params={"action": "query", "format": "json", "titles": title, "redirects": 1,
+                                  "prop": "pageimages|images", "piprop": "name", "imlimit": 50}).json()
+    surname = re.sub(r"\s*\(.*?\)", "", title).split()[-1].lower()
+    for p in (j.get("query", {}).get("pages") or {}).values():
+        if p.get("pageimage"):
+            files.append("File:" + p["pageimage"].replace("_", " "))
+        for im in p.get("images") or []:
+            if surname in im["title"].lower() and im["title"] not in files:
+                files.append(im["title"])
+    from_article = set(files)
+    clean = re.sub(r"\s*\(.*?\)", "", title)
+    try:
+        j = photos._get(photos.COMMONS, params={"action": "query", "format": "json", "list": "search", "srnamespace": 6,
+                                                "srsearch": f'"{clean}" cricket filetype:bitmap', "srlimit": 20}).json()
+        files += [r["title"] for r in j.get("query", {}).get("search", []) if r["title"] not in files]
+    except Exception as e:
+        log(f"  Commons search failed for {name}: {e}")
+    tokens = [t for t in re.sub(r"[^\w\s-]", " ", clean.lower()).split() if len(t) > 1]
+    out = []
+    for f in photos._commons_info(files):
+        text = (f["title"] + " " + re.sub(r"<[^>]+>", " ", f["desc"])).lower()
+        if f["title"] not in from_article and not all(t in text for t in tokens):
+            continue
+        try:
+            out.append(photos.Photo(photos._load(f["url"], min_side=MIN_SIDE), f["credit"], "wikimedia"))
+        except Exception:
+            continue
+        if len(out) >= limit:
+            break
+    return out
+
+
 def candidates(name):
     found = []
     try:
-        found += photos.wikimedia_people(name, limit=5, hint="cricketer")
+        found += _wikimedia(name)
     except Exception as e:
         log(f"Wikimedia failed for {name}: {e}")
     if not os.environ.get("OPENVERSE_OFF"):
