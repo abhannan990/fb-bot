@@ -70,24 +70,47 @@ def _save_index(idx):
 
 # ---------- checks ----------
 
+YUNET_URL = ("https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/"
+             "face_detection_yunet_2023mar.onnx")
+YUNET = os.path.join(os.path.expanduser("~"), ".cache", "yunet_2023mar.onnx")
+
+
+def _yunet():
+    """Modern face detector (sees real faces only, with eyes/nose/mouth). Downloaded once, 0.2 MB."""
+    if not os.path.exists(YUNET):
+        try:
+            os.makedirs(os.path.dirname(YUNET), exist_ok=True)
+            r = requests.get(YUNET_URL, timeout=60)
+            r.raise_for_status()
+            with open(YUNET, "wb") as f:
+                f.write(r.content)
+        except Exception as e:
+            log(f"Face model download failed: {e}")
+            return None
+    return YUNET
+
+
 def _faces(img):
-    """Faces found in the photo as (x, y, w, h) on a 900 px copy, plus that copy's width."""
+    """Real faces in the photo as (x, y, w, h, confidence), biggest first. None = cannot check."""
     try:
         import cv2
         import numpy as np
     except Exception:
-        return None, img.width
+        return None
+    model = _yunet()
     small = img.copy()
     small.thumbnail((1600, 1600))
-    gray = cv2.cvtColor(np.array(small), cv2.COLOR_RGB2GRAY)
-    found = []
-    for xml in ("haarcascade_frontalface_default.xml", "haarcascade_frontalface_alt2.xml"):
-        cas = cv2.CascadeClassifier(cv2.data.haarcascades + xml)
-        found = list(cas.detectMultiScale(gray, 1.08, 5, minSize=(40, 40)))
-        if found:
-            break
     scale = img.width / small.width
-    return [tuple(int(v * scale) for v in f) for f in found], img.width
+    bgr = cv2.cvtColor(np.array(small), cv2.COLOR_RGB2BGR)
+    if model and hasattr(cv2, "FaceDetectorYN"):
+        det = cv2.FaceDetectorYN.create(model, "", (small.width, small.height), 0.8, 0.3, 50)
+        _, rows = det.detect(bgr)
+        faces = [] if rows is None else [(*(int(v * scale) for v in r[:4]), float(r[-1])) for r in rows]
+    else:
+        cas = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+        faces = [(*(int(v * scale) for v in f), 0.8) for f in
+                 cas.detectMultiScale(cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY), 1.1, 7, minSize=(50, 50))]
+    return sorted(faces, key=lambda f: -f[2] * f[3])
 
 
 def _sharpness(img, box):
@@ -101,25 +124,30 @@ def _sharpness(img, box):
     return float(cv2.Laplacian(np.array(crop), cv2.CV_64F).var())
 
 
-def score(img):
-    """0 = unusable. Higher = better headshot. Needs one clear, big-enough, sharp face."""
+NOT_PERSON = re.compile(r"\b(statue|bust|sculpture|bronze|mural|wax|painting|drawing|cartoon|poster)\b", re.I)
+
+
+def score(img, lead=False):
+    """0 = unusable. Higher = better headshot. Needs exactly one clear, big-enough, sharp real face."""
     if min(img.size) < MIN_SIDE:
         return 0, None, "too small"
-    faces, _ = _faces(img)
+    faces = _faces(img)
     if faces is None:
         return 1, None, "no face check available"
-    big = [f for f in faces if f[2] >= max(60, img.width * 0.035)]
+    big = [f for f in faces if f[2] >= max(60, img.width * 0.035) and f[4] >= 0.85]
     if not big:
         return 0, None, "no clear face"
-    big.sort(key=lambda f: -f[2] * f[3])
-    if len(big) > 1 and big[1][2] > big[0][2] * 0.85:
+    if len(big) > 1 and big[1][2] > big[0][2] * (0.85 if lead else 0.5):
         return 0, None, "more than one person"
-    face = big[0]
+    face = big[0][:4]
+    if face[1] > img.height * 0.75:
+        return 0, None, "face too low in the photo"
     sharp = _sharpness(img, face)
-    if sharp < 40:
+    if sharp < 30:
         return 0, None, "blurry face"
     size = face[2] / img.width           # bigger face = better portrait
-    return round(min(sharp, 600) / 60 + size * 40 + min(img.width, 3000) / 1000, 2), face, "ok"
+    bonus = 8 if lead else 0             # the player's own Wikipedia main photo: surest it is really him
+    return round(min(sharp, 600) / 60 + size * 40 + min(img.width, 3000) / 1000 + bonus, 2), face, "ok"
 
 
 def headshot(img, face):
@@ -247,17 +275,19 @@ def _wikimedia(name, limit=6):
         return []
     if title != name:
         log(f"  Wikipedia: '{name}' -> '{title}'")
-    files = []
+    files, has_lead = [], False
     j = photos._get(WIKI, params={"action": "query", "format": "json", "titles": title, "redirects": 1,
                                   "prop": "pageimages|images", "piprop": "name", "imlimit": 50}).json()
     surname = re.sub(r"\s*\(.*?\)", "", title).split()[-1].lower()
     for p in (j.get("query", {}).get("pages") or {}).values():
         if p.get("pageimage"):
             files.append("File:" + p["pageimage"].replace("_", " "))
+            has_lead = True
         for im in p.get("images") or []:
             if surname in im["title"].lower() and im["title"] not in files:
                 files.append(im["title"])
     from_article = set(files)
+    lead = files[0] if has_lead else None
     clean = re.sub(r"\s*\(.*?\)", "", title)
     try:
         j = photos._get(photos.COMMONS, params={"action": "query", "format": "json", "list": "search", "srnamespace": 6,
@@ -271,8 +301,11 @@ def _wikimedia(name, limit=6):
         text = (f["title"] + " " + re.sub(r"<[^>]+>", " ", f["desc"])).lower()
         if f["title"] not in from_article and not all(t in text for t in tokens):
             continue
+        if NOT_PERSON.search(text[:400]):
+            continue
         try:
-            out.append(photos.Photo(photos._load(f["url"], min_side=MIN_SIDE), f["credit"], "wikimedia"))
+            out.append(photos.Photo(photos._load(f["url"], min_side=MIN_SIDE), f["credit"],
+                                    "wikimedia-lead" if f["title"] == lead else "wikimedia"))
         except Exception:
             continue
         if len(out) >= limit:
@@ -340,7 +373,7 @@ def get(name, team=None, refresh=False):
         return None, ""  # searched recently, nothing good: caller shows the player card
     best = None
     for p in candidates(name):
-        sc, face, why = score(p.img)
+        sc, face, why = score(p.img, lead=p.source == "wikimedia-lead")
         log(f"  {name}: {p.source} {p.img.size} -> {why} ({sc})")
         if sc and (best is None or sc > best[0]):
             best = (sc, face, p)
