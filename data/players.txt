@@ -1,0 +1,35 @@
+# One player per line: Name, Team. The photo bot builds the library from this list.
+# Pakistan
+Babar Azam, Pakistan
+Mohammad Rizwan, Pakistan
+Shaheen Afridi, Pakistan
+Fakhar Zaman, Pakistan
+Salman Ali Agha, Pakistan
+Naseem Shah, Pakistan
+Haris Rauf, Pakistan
+Shadab Khan, Pakistan
+Saim Ayub, Pakistan
+Abrar Ahmed, Pakistan
+Imam-ul-Haq, Pakistan
+Saud Shakeel, Pakistan
+# Sri Lanka
+Wanindu Hasaranga, Sri Lanka
+Kusal Mendis, Sri Lanka
+Maheesh Theekshana, Sri Lanka
+Pathum Nissanka, Sri Lanka
+Charith Asalanka, Sri Lanka
+Dasun Shanaka, Sri Lanka
+# India
+Virat Kohli, India
+Rohit Sharma, India
+Shubman Gill, India
+Jasprit Bumrah, India
+Hardik Pandya, India
+Suryakumar Yadav, India
+# Others
+Kane Williamson, New Zealand
+Joe Root, England
+Steve Smith, Australia
+Pat Cummins, Australia
+Rashid Khan, Afghanistan
+Shakib Al Hasan, Bangladesh

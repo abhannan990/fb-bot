@@ -1,0 +1,322 @@
+"""Player photo library: finds an HD, free-to-use photo for every player automatically.
+
+Order, for each player:
+  1. Your own photo in assets/players/<player-name>.jpg (or .png/.webp). Always used first.
+  2. The saved library (data/player_photos/), so a photo is found once and reused.
+  3. A search of free-licence photos only:
+       - Wikimedia Commons / Wikipedia (CC BY, CC BY-SA, CC0, public domain)
+       - Openverse (Flickr and other Creative Commons photos)
+       - Google Images with the "Creative Commons licences" filter, through SerpApi
+         (only if SERPAPI_KEY is set)
+     Agency and press photos (Getty, AFP, ICC...) are never used: they are copyrighted.
+  4. No good photo: a clean player card in team colours (never a bad or random photo).
+
+Each photo is checked: big enough for HD, exactly one clear face, sharp. The best one is cropped
+around the face (head and shoulders, 4:5) and saved with the photographer credit.
+
+Run by hand:
+  python -m bot.players build                      # every player in data/players.txt
+  python -m bot.players build "Babar Azam" "Shaheen Afridi"
+  python -m bot.players show "Babar Azam"          # where the photo comes from
+"""
+import io
+import json
+import os
+import re
+import sys
+import time
+
+import requests
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+from . import photos
+from .util import log
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OWN_DIR = os.path.join(ROOT, "assets", "players")
+LIB_DIR = os.path.join(ROOT, "data", "player_photos")
+INDEX = os.path.join(LIB_DIR, "index.json")
+LIST_FILE = os.path.join(ROOT, "data", "players.txt")
+FONTS = os.path.join(ROOT, "assets", "fonts")
+
+OUT_W, OUT_H = 800, 1000          # saved headshot size (4:5)
+MIN_SIDE = 900                    # photos smaller than this are not HD enough
+REFRESH_DAYS = 30                 # look for a newer photo once a month
+
+TEAM_COLOURS = {
+    "pakistan": (1, 102, 56), "india": (0, 83, 159), "sri lanka": (16, 44, 120), "australia": (0, 132, 61),
+    "england": (0, 36, 125), "south africa": (0, 122, 77), "new zealand": (20, 20, 20),
+    "bangladesh": (0, 106, 78), "afghanistan": (0, 56, 168), "west indies": (122, 0, 25),
+}
+
+
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def _index():
+    try:
+        with open(INDEX) as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def _save_index(idx):
+    os.makedirs(LIB_DIR, exist_ok=True)
+    with open(INDEX, "w") as f:
+        json.dump(idx, f, indent=1, sort_keys=True, ensure_ascii=False)
+
+
+# ---------- checks ----------
+
+def _faces(img):
+    """Faces found in the photo as (x, y, w, h) on a 900 px copy, plus that copy's width."""
+    try:
+        import cv2
+        import numpy as np
+    except Exception:
+        return None, img.width
+    small = img.copy()
+    small.thumbnail((900, 900))
+    gray = cv2.cvtColor(np.array(small), cv2.COLOR_RGB2GRAY)
+    cas = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+    found = cas.detectMultiScale(gray, 1.1, 6, minSize=(small.width // 25, small.width // 25))
+    scale = img.width / small.width
+    return [tuple(int(v * scale) for v in f) for f in found], img.width
+
+
+def _sharpness(img, box):
+    try:
+        import cv2
+        import numpy as np
+    except Exception:
+        return 100.0
+    x, y, w, h = box
+    crop = img.crop((x, y, x + w, y + h)).convert("L").resize((200, 200))
+    return float(cv2.Laplacian(np.array(crop), cv2.CV_64F).var())
+
+
+def score(img):
+    """0 = unusable. Higher = better headshot. Needs one clear, big-enough, sharp face."""
+    if min(img.size) < MIN_SIDE:
+        return 0, None, "too small"
+    faces, _ = _faces(img)
+    if faces is None:
+        return 1, None, "no face check available"
+    big = [f for f in faces if f[2] >= img.width * 0.06]
+    if not big:
+        return 0, None, "no clear face"
+    big.sort(key=lambda f: -f[2] * f[3])
+    if len(big) > 1 and big[1][2] > big[0][2] * 0.6:
+        return 0, None, "more than one person"
+    face = big[0]
+    sharp = _sharpness(img, face)
+    if sharp < 40:
+        return 0, None, "blurry face"
+    size = face[2] / img.width           # bigger face = better portrait
+    return round(min(sharp, 600) / 60 + size * 40 + min(img.width, 3000) / 1000, 2), face, "ok"
+
+
+def headshot(img, face):
+    """Crop head and shoulders around the face, 4:5, face in the upper third."""
+    x, y, w, h = face
+    cw = min(img.width, int(w * 2.8))
+    ch = min(img.height, int(cw * OUT_H / OUT_W))
+    cw = int(ch * OUT_W / OUT_H)
+    cx, cy = x + w / 2, y + h / 2
+    left = int(min(max(cx - cw / 2, 0), img.width - cw))
+    top = int(min(max(cy - ch * 0.36, 0), img.height - ch))
+    out = img.crop((left, top, left + cw, top + ch)).resize((OUT_W, OUT_H), Image.LANCZOS)
+    return photos.grade(out)
+
+
+# ---------- sources ----------
+
+def _openverse(name, limit=4):
+    """Openverse search, kept only when the photo title or tags name the player."""
+    out = []
+    try:
+        j = photos._get("https://api.openverse.org/v1/images/", params={
+            "q": f"{name} cricket", "license_type": "commercial,modification", "page_size": 30,
+            "mature": "false"}).json()
+    except Exception as e:
+        log(f"Openverse failed for {name}: {e}")
+        return out
+    surname = name.split()[-1].lower()
+    for r in j.get("results", []):
+        text = ((r.get("title") or "") + " " + " ".join(t.get("name", "") for t in r.get("tags") or [])).lower()
+        if surname not in text or photos.BAD.search(r.get("title") or ""):
+            continue
+        if (r.get("width") or 0) < MIN_SIDE:
+            continue
+        lic = "CC0" if r.get("license") == "cc0" else (
+            "Public domain" if r.get("license") == "pdm" else f"CC {r.get('license', '').upper()} {r.get('license_version') or ''}".strip())
+        try:
+            img = photos._load(r["url"], min_side=MIN_SIDE)
+        except Exception:
+            continue
+        credit = f"{photos._short(r.get('creator') or 'Unknown', 26)} / {lic} / {(r.get('source') or 'Openverse').title()}"
+        out.append(photos.Photo(img, credit, "openverse"))
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _google_cc(name, limit=4):
+    """Google Images, 'Creative Commons licences' filter only, through SerpApi (needs SERPAPI_KEY)."""
+    key = os.environ.get("SERPAPI_KEY")
+    if not key:
+        return []
+    try:
+        j = requests.get("https://serpapi.com/search.json", timeout=40, params={
+            "engine": "google_images", "q": f"{name} cricketer", "tbs": "il:cl", "api_key": key}).json()
+    except Exception as e:
+        log(f"Google (SerpApi) failed for {name}: {e}")
+        return []
+    surname = name.split()[-1].lower()
+    out = []
+    for r in j.get("images_results", []):
+        url, page = r.get("original", ""), r.get("link", "")
+        if not url or photos.BAD_HOSTS.search(url) or photos.BAD_HOSTS.search(page):
+            continue
+        if surname not in ((r.get("title") or "") + " " + page).lower():
+            continue
+        if min(r.get("original_width") or 0, r.get("original_height") or 0) and \
+                min(r.get("original_width") or 0, r.get("original_height") or 0) < MIN_SIDE:
+            continue
+        try:
+            img = photos._load(url, min_side=MIN_SIDE)
+        except Exception:
+            continue
+        site = re.sub(r"^www\.", "", requests.utils.urlparse(page or url).netloc)
+        out.append(photos.Photo(img, f"Creative Commons / {site}", "google-cc"))
+        if len(out) >= limit:
+            break
+    return out
+
+
+def candidates(name):
+    found = []
+    try:
+        found += photos.wikimedia_people(name, limit=5, hint="cricketer")
+    except Exception as e:
+        log(f"Wikimedia failed for {name}: {e}")
+    found += _openverse(name)
+    found += _google_cc(name)
+    return found
+
+
+# ---------- player card (no photo) ----------
+
+def player_card(name, team=None):
+    """Clean card in team colours with the player's initials. Used when no good free photo exists."""
+    col = TEAM_COLOURS.get((team or "").lower(), (30, 60, 50))
+    img = Image.new("RGB", (OUT_W, OUT_H), col)
+    d = ImageDraw.Draw(img)
+    for y in range(OUT_H):  # soft vertical gradient
+        t = y / OUT_H
+        d.line((0, y, OUT_W, y), fill=tuple(int(c * (1.15 - 0.6 * t)) for c in col))
+    initials = "".join(w[0] for w in name.split()[:2]).upper()
+    try:
+        big = ImageFont.truetype(os.path.join(FONTS, "Anton-Regular.ttf"), 360)
+        small = ImageFont.truetype(os.path.join(FONTS, "Inter-Bold.otf"), 54)
+    except Exception:
+        big = small = ImageFont.load_default()
+    d.text((OUT_W / 2 - d.textlength(initials, font=big) / 2, 220), initials, font=big, fill=(255, 255, 255))
+    label = name.upper()
+    d.text((OUT_W / 2 - d.textlength(label, font=small) / 2, 800), label, font=small, fill=(255, 255, 255))
+    return img
+
+
+# ---------- main entry ----------
+
+def _own_photo(name):
+    for ext in ("jpg", "jpeg", "png", "webp"):
+        p = os.path.join(OWN_DIR, f"{slug(name)}.{ext}")
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def get(name, team=None, refresh=False):
+    """Path to the best headshot for this player, and its credit. Never raises."""
+    own = _own_photo(name)
+    if own:
+        return own, ""
+    idx = _index()
+    s = slug(name)
+    entry = idx.get(s)
+    fresh = entry and time.time() - entry.get("checked", 0) < REFRESH_DAYS * 86400
+    if entry and entry.get("file") and os.path.exists(os.path.join(LIB_DIR, entry["file"])) and (fresh or not refresh):
+        return os.path.join(LIB_DIR, entry["file"]), entry.get("credit", "")
+    if not refresh and entry and fresh and not entry.get("file"):
+        return None, ""  # searched recently, nothing good: caller shows the player card
+    best = None
+    for p in candidates(name):
+        sc, face, why = score(p.img)
+        log(f"  {name}: {p.source} {p.img.size} -> {why} ({sc})")
+        if sc and (best is None or sc > best[0]):
+            best = (sc, face, p)
+    os.makedirs(LIB_DIR, exist_ok=True)
+    if best:
+        sc, face, p = best
+        out = headshot(p.img, face) if face else ImageOps.fit(p.img, (OUT_W, OUT_H), centering=(0.5, 0.3))
+        fn = f"{s}.jpg"
+        out.save(os.path.join(LIB_DIR, fn), quality=90)
+        idx[s] = {"name": name, "team": team, "file": fn, "credit": p.credit, "source": p.source,
+                  "score": sc, "checked": int(time.time())}
+        log(f"  {name}: saved ({p.source}, score {sc})")
+    else:
+        idx[s] = {"name": name, "team": team, "file": None, "checked": int(time.time())}
+        log(f"  {name}: no good free photo, the player card will be used")
+    _save_index(idx)
+    return (os.path.join(LIB_DIR, idx[s]["file"]), idx[s]["credit"]) if idx[s]["file"] else (None, "")
+
+
+def image_for(name, team=None):
+    """PIL image ready to place on screen: the headshot, or the player card."""
+    path, _ = get(name, team)
+    if path:
+        try:
+            return Image.open(path).convert("RGB")
+        except Exception:
+            pass
+    return player_card(name, team)
+
+
+def _read_list():
+    out = []
+    try:
+        with open(LIST_FILE) as f:
+            for line in f:
+                line = line.split("#")[0].strip()
+                if line:
+                    name, _, team = line.partition(",")
+                    out.append((name.strip(), team.strip() or None))
+    except FileNotFoundError:
+        pass
+    return out
+
+
+def main(argv):
+    if not argv or argv[0] not in ("build", "show"):
+        print(__doc__)
+        return
+    names = [(n, None) for n in argv[1:]] or _read_list()
+    teams = dict(_read_list())
+    for name, team in names:
+        team = team or teams.get(name)
+        if argv[0] == "show":
+            print(name, "->", get(name, team))
+        else:
+            log(f"Player: {name} ({team or '?'})")
+            try:
+                get(name, team, refresh=True)
+            except Exception as e:
+                log(f"  {name}: failed ({e})")
+            time.sleep(1)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
