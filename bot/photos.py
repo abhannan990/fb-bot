@@ -21,7 +21,7 @@ from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 from .util import log
 
 UA = f"SportsPageBot/1.0 (https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'sports-page-bot')})"
-OK_LICENSE = re.compile(r"^(cc[ -]by(-sa)?[ -]?[\d.]*|cc0|public domain|pd\b|pdm|by|by-sa)", re.I)
+OK_LICENSE = re.compile(r"^(cc[ -]by(-sa)?[ -]?[\d.]*|cc0|public domain|pd\b|pdm|by|by-sa|godl)", re.I)
 BAD = re.compile(r"\b(nc|nd|non-?commercial|no-?deriv|fair use|non-free|logo|crest|badge|emblem|kit|map|flag|signature|"
                  r"chart|diagram|programme|program|ticket|scan|document|poster|stamp|plaque|statue|card|cover|book|"
                  r"magazine|newspaper|autograph|shirt|jersey|military|air force|army|navy|volunteer|charity|"
