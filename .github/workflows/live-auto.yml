@@ -1,6 +1,6 @@
 name: Live stream (automatic)
 
-# Checks every 10 minutes. When a Pakistan match is about to start (or already live), it goes on air
+# Checks every 10 minutes. When an international or top-league match is about to start (or already live), it goes on air
 # 10 minutes before the first ball with the "starting soon" screen, then streams the whole match.
 # Keys: YOUTUBE_STREAM_KEY (and later FACEBOOK_STREAM_KEY) in Settings > Secrets and variables > Actions.
 # To pause it: Settings > Secrets and variables > Actions > Variables > LIVE_ENABLED = false
@@ -23,7 +23,7 @@ jobs:
       - name: Is there a match?
         id: check
         env:
-          LIVE_TEAM: ${{ vars.LIVE_TEAM || 'Pakistan' }}
+          LIVE_TEAM: ${{ vars.LIVE_TEAM }}
           HAS_KEY: ${{ secrets.YOUTUBE_STREAM_KEY != '' || secrets.FACEBOOK_STREAM_KEY != '' || secrets.FB_PAGE_TOKEN != '' }}
         run: |
           if [ "$HAS_KEY" != "true" ]; then echo "No stream key yet (add YOUTUBE_STREAM_KEY)"; exit 0; fi
