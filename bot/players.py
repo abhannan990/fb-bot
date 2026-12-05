@@ -285,6 +285,41 @@ def _google_direct(name, limit=4):
         if len(out) >= limit:
             break
     log(f"  {name}: Google (free-to-use filter) gave {len(out)} photos ({len(urls)} results, status {r.status_code})")
+    if not out:  # Google often hides results from servers; Bing has the same licence filter
+        out = _bing_free(name, limit)
+    return out
+
+
+def _bing_free(name, limit=4):
+    """Bing Images, 'free to share and use commercially' licence filter, read from the results page."""
+    try:
+        r = requests.get("https://www.bing.com/images/search", timeout=25, headers=GOOGLE_UA, params={
+            "q": f"{name} cricketer", "qft": "+filterui:license-L2_L3_L4+filterui:imagesize-large", "form": "IRFLTR"})
+        html = r.text
+    except Exception as e:
+        log(f"Bing failed for {name}: {e}")
+        return []
+    import html as H
+    urls = re.findall(r'murl&quot;:&quot;(.*?)&quot;', html) or [m for m in re.findall(r'"murl":"(.*?)"', html)]
+    pages = re.findall(r'purl&quot;:&quot;(.*?)&quot;', html)
+    surname = name.split()[-1].lower()
+    out = []
+    for i, url in enumerate(urls[:25]):
+        url = H.unescape(url)
+        page = H.unescape(pages[i]) if i < len(pages) else url
+        if photos.BAD_HOSTS.search(url) or photos.BAD_HOSTS.search(page):
+            continue
+        if surname not in (url + " " + page).lower():
+            continue
+        try:
+            img = photos._load(url, min_side=MIN_SIDE)
+        except Exception:
+            continue
+        site = re.sub(r"^www\.", "", requests.utils.urlparse(page).netloc)
+        out.append(photos.Photo(img, f"Free licence (Bing filter) / {site}", "bing-free"))
+        if len(out) >= limit:
+            break
+    log(f"  {name}: Bing (free licence filter) gave {len(out)} photos ({len(urls)} results)")
     return out
 
 
