@@ -32,7 +32,7 @@ LANG_RULES = {
     "ur": ("Write in natural spoken Urdu, in Urdu script, the way Pakistani TV commentators talk on PTV Sports "
            "and Geo Super: warm, lively, flowing, mixing in the common English cricket words people really use "
            "(shot, boundary, over, wicket, run rate, partnership, bowler, cover drive), written in Urdu script. "
-           "Player names in Urdu script."),
+           "Everything in Urdu script, including player and team names: never Roman Urdu, never Latin letters."),
     "hi": ("Write in natural spoken Hindi, in Devanagari, the way Indian TV commentators talk: lively and flowing, "
            "mixing in the common English cricket words people really use, written in Devanagari."),
     "en": "Write in natural spoken English, like a TV commentator.",
@@ -123,6 +123,17 @@ T = {
 T["hi"] = T["en"]  # Hindi uses the AI; built-in fallback in English
 
 
+def _script_ok(j):
+    """True when the text is mostly in the language's own script (digits and punctuation don't count)."""
+    if LANG == "en":
+        return True
+    text = json.dumps(j, ensure_ascii=False)
+    text = re.sub(r'"(caller|expert|lines|who|text)"|caller|expert', "", text)
+    latin = len(re.findall(r"[A-Za-z]", text))
+    own = len(re.findall(r"[\u0600-\u06FF]" if LANG == "ur" else r"[\u0900-\u097F]", text))
+    return own > 0 and latin <= 0.15 * (latin + own)
+
+
 def _surname(n):
     return (n or "").split()[-1] if n else ""
 
@@ -133,18 +144,18 @@ def _tl():
 
 def match_summary(v):
     s = {"batting": v.get("bat_team"), "bowling": v.get("bowl_team"), "score": v.get("score"),
-         "overs": v.get("overs"), "run_rate": round(v.get("crr") or 0, 2)}
+         "overs": v.get("overs"), "run rate": round(v.get("crr") or 0, 2)}
     if v.get("target"):
         s["target"] = v["target"]
         s["need"] = v.get("need")
         if v.get("limit"):
             left = max(0, v["limit"] - v.get("balls", 0))
-            s["balls_left"] = left
-            s["overs_left"] = f"{left // 6}.{left % 6}"
+            s["balls left"] = left
+            s["overs left"] = f"{left // 6}.{left % 6}"
         if v.get("rrr"):
-            s["required_rate"] = round(v["rrr"], 2)
+            s["required run rate"] = round(v["rrr"], 2)
     if v.get("crease"):
-        s["at_crease"] = [f"{b['name']} {b['runs']} ({b['balls']})" for b in v["crease"]]
+        s["at the crease"] = [f"{b['name']} {b['runs']} ({b['balls']})" for b in v["crease"]]
     if v.get("bowler"):
         b = v["bowler"]
         s["bowler"] = f"{b.get('name')} {b.get('overs')}-{b.get('maidens')}-{b.get('runs')}-{b.get('wkts')}"
@@ -153,7 +164,7 @@ def match_summary(v):
         s["partnership"] = f"{pr} off {pb} balls"
     if v.get("fow"):
         w, r, nm, sc = v["fow"][-1]
-        s["last_wicket"] = f"{nm} {sc} at {r}/{w}"
+        s["last wicket"] = f"{nm} {sc} at {r}/{w}"
     return s
 
 
@@ -182,7 +193,17 @@ class Writer:
         self.calls = [t for t in self.calls if now - t < 60]
         return len(self.calls) < (self.per_min if big else self.per_min - 3)
 
-    def _ask(self, prompt):
+    def _ask(self, prompt, tries=2):
+        """Ask, and make sure the answer is in the right script (Roman Urdu is read badly by the Urdu voice)."""
+        for _ in range(tries):
+            j = self._ask_once(prompt)
+            if j is None or _script_ok(j):
+                return j
+            log("AI answered in the wrong script, asking again")
+            prompt += "\nIMPORTANT: your last answer used Roman/Latin letters. Write every word, including names and English cricket words, in " + ("Urdu script." if LANG == "ur" else "Devanagari." if LANG == "hi" else "English.")
+        return None
+
+    def _ask_once(self, prompt):
         self.calls.append(time.time())
         for model in list(self.models):
             cfg = {"system_instruction": SYSTEM.format(lang=LANG_RULES.get(LANG, LANG_RULES["ur"])),
@@ -202,7 +223,7 @@ class Writer:
                 log(f"Gemini {model} failed: {msg[:100]}")
                 if "400" in msg and self.no_think:
                     self.no_think = False  # this model does not take the "no thinking" setting
-                    return self._ask(prompt)
+                    return self._ask_once(prompt)
                 if "404" in msg or "NOT_FOUND" in msg or "not supported" in msg:
                     self.models.remove(model)
                     continue
