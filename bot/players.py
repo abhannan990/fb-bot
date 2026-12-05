@@ -373,6 +373,63 @@ def _bing_free(name, limit=4):
     return out
 
 
+def _web_latest(name, limit=5):
+    """Normal image search (newest photos first): Google Images through SerpApi when SERPAPI_KEY is set,
+    otherwise Bing Images. Stock-photo sites (watermarks) and social sites are skipped, and the result's
+    title or page must name the player."""
+    parts = [p.lower() for p in re.sub(r"[^\w\s-]", " ", name).split() if len(p) > 2]
+    results = []   # (url, page, title)
+    key = os.environ.get("SERPAPI_KEY")
+    if key:
+        for tbs in ("qdr:y", None):   # past year first, then any time
+            try:
+                params = {"engine": "google_images", "q": f"{name} cricketer", "api_key": key}
+                if tbs:
+                    params["tbs"] = tbs
+                j = requests.get("https://serpapi.com/search.json", timeout=40, params=params).json()
+                results += [(r.get("original", ""), r.get("link", ""), r.get("title") or "") for r in j.get("images_results", [])]
+            except Exception as e:
+                log(f"Google (SerpApi) failed for {name}: {e}")
+            if len(results) >= 10:
+                break
+    if len(results) < 10:
+        import html as H
+        import json as J
+        for qft in ("+filterui:imagesize-large+filterui:age-lt525600", "+filterui:imagesize-large"):
+            try:
+                html = requests.get("https://www.bing.com/images/search", timeout=25, headers=GOOGLE_UA, params={
+                    "q": f"{name} cricketer", "qft": qft, "form": "IRFLTR"}).text
+            except Exception as e:
+                log(f"Bing failed for {name}: {e}")
+                continue
+            for raw in re.findall(r'\bm="(\{.*?\})"', html):
+                try:
+                    it = J.loads(H.unescape(raw))
+                    results.append((it.get("murl", ""), it.get("purl", ""), it.get("t", "") or ""))
+                except Exception:
+                    pass
+            if len(results) >= 10:
+                break
+    out, seen = [], set()
+    for url, page, title in results[:40]:
+        if not url or url in seen or photos.BAD_HOSTS.search(url) or photos.BAD_HOSTS.search(page):
+            continue
+        seen.add(url)
+        text = (title + " " + url + " " + page).lower().replace("-", " ").replace("_", " ")
+        if not all(p in text for p in parts[-2:]):
+            continue
+        try:
+            img = photos._load(url, min_side=MIN_SIDE)
+        except Exception:
+            continue
+        site = re.sub(r"^www\.", "", requests.utils.urlparse(page or url).netloc)
+        out.append(photos.Photo(img, site, "web"))
+        if len(out) >= limit:
+            break
+    log(f"  {name}: web image search gave {len(out)} photos ({len(results)} results)")
+    return out
+
+
 WIKI = "https://en.wikipedia.org/w/api.php"
 
 
@@ -499,11 +556,15 @@ def get(name, team=None, refresh=False, fetch=True):
     if not fetch:
         return None, ""
     best = None
-    for p in candidates(name):
-        sc, face, why = score(p.img, lead=p.source == "wikimedia-lead")
-        log(f"  {name}: {p.source} {p.img.size} -> {why} ({sc})")
-        if sc and (best is None or sc > best[0]):
-            best = (sc, face, p)
+    # normal web image search first (newest photos); free-licence sources only when it finds nothing usable
+    for group in ((lambda: [] if os.environ.get("PHOTO_FREE_ONLY") else _web_latest(name)), lambda: candidates(name)):
+        for p in group():
+            sc, face, why = score(p.img, lead=p.source == "wikimedia-lead")
+            log(f"  {name}: {p.source} {p.img.size} -> {why} ({sc})")
+            if sc and (best is None or sc > best[0]):
+                best = (sc, face, p)
+        if best:
+            break
     os.makedirs(LIB_DIR, exist_ok=True)
     if best:
         sc, face, p = best

@@ -1,0 +1,138 @@
+"""Get every upcoming match ready before it starts: both teams' logos and every player's photo, saved in the
+repo for good, plus a report of anything still missing.
+
+    python -m live.prepare            # matches live now or starting in the next 48 hours
+    python -m live.prepare --hours 72
+
+Squads: ESPN lists the players of a match once the teams are named. Every squad we see is remembered in
+data/squads.json, so later matches of the same team are covered even before the teams are named.
+"""
+import argparse
+import json
+import os
+import time
+
+from bot import players as PL
+from bot.util import log
+from live import espn, logos as LG
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SQUADS = os.path.join(ROOT, "data", "squads.json")
+REPORT = os.path.join(ROOT, "previews", "photo-report.md")
+OWN_LOGOS = os.path.join(ROOT, "assets", "logos")
+
+
+def _load_squads():
+    try:
+        with open(SQUADS) as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def _save_squads(sq):
+    os.makedirs(os.path.dirname(SQUADS), exist_ok=True)
+    with open(SQUADS, "w") as f:
+        json.dump(sq, f, indent=1, sort_keys=True, ensure_ascii=False)
+
+
+def logo(url, name):
+    """Find the logo and keep it in assets/logos (so streams never depend on a website being up)."""
+    own = os.path.join(OWN_LOGOS, LG._slug(name) + ".png")
+    if os.path.exists(own):
+        return True
+    im = LG.get(url, name)
+    if im is None:
+        return False
+    os.makedirs(OWN_LOGOS, exist_ok=True)
+    im.save(own)
+    log(f"logo saved: {name}")
+    return True
+
+
+def photo(name, team):
+    """Make sure this player has a photo. Old free-licence photos are upgraded once to a newer web photo."""
+    idx = PL._index()
+    e = idx.get(PL.slug(name)) or {}
+    has = e.get("file") and os.path.exists(os.path.join(PL.LIB_DIR, e["file"]))
+    if PL._own_photo(name):
+        return True
+    if has and e.get("source") == "web":
+        return True
+    try:
+        path, _ = PL.get(name, team, refresh=True)
+    except Exception as ex:
+        log(f"photo search failed for {name}: {ex}")
+        path = None
+    time.sleep(1)
+    if not path and has:   # keep the photo we had
+        return True
+    return bool(path)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--hours", type=float, default=48)
+    a = ap.parse_args(argv)
+    now = time.time()
+    squads = _load_squads()
+    todo, seen = [], set()
+    for lg, ev, state, name, date in espn.matches():
+        st = espn.start_time(date) if date else None
+        soon = state == "in" or (state == "pre" and st and st - now < a.hours * 3600)
+        learn = state == "post"   # finished matches: just learn the squads
+        if not (soon or learn) or (lg, ev) in seen:
+            continue
+        seen.add((lg, ev))
+        try:
+            m = espn.Match(lg, ev)
+            info = m.load_info()
+        except Exception as e:
+            log(f"could not load {name}: {e}")
+            continue
+        for team, names in (info.get("rosters") or {}).items():
+            if team and names:
+                squads[team] = sorted(set(squads.get(team, [])) | {n for n in names if n})
+        if soon:
+            todo.append((name, date, info))
+    _save_squads(squads)
+    log(f"{len(todo)} matches to prepare")
+
+    lines = ["# Photos and logos for upcoming matches", "",
+             f"Checked {time.strftime('%Y-%m-%d %H:%M', time.gmtime(now))} UTC. "
+             "To fix a missing photo, put a picture named after the player (e.g. `finn-allen.jpg`) in "
+             "`assets/players/`. To fix a missing logo, put `team-name.png` in `assets/logos/`.", ""]
+    found = {}
+    for name, date, info in todo:
+        lines += [f"## {name}", f"Starts {date}", ""]
+        miss_logo = []
+        for t in info.get("teams", []):
+            if not logo(t.get("logo"), t["name"]):
+                miss_logo.append(t["name"])
+        if info.get("league") and not logo(info.get("league_logo"), info["league"]):
+            miss_logo.append(info["league"] + " (tournament)")
+        lines.append("Logos: all found" if not miss_logo else "Missing logos: " + ", ".join(miss_logo))
+        for t in info.get("teams", []):
+            team = t["name"]
+            names = (info.get("rosters") or {}).get(team) or squads.get(team, [])
+            if not names:
+                lines.append(f"- {team}: squad not named yet")
+                continue
+            missing = []
+            for n in names:
+                if n not in found:
+                    log(f"Player: {n} ({team})")
+                    found[n] = photo(n, team)
+                if not found[n]:
+                    missing.append(n)
+            got = len(names) - len(missing)
+            lines.append(f"- {team}: {got}/{len(names)} photos" + (f". Missing: {', '.join(missing)}" if missing else ""))
+        lines.append("")
+    os.makedirs(os.path.dirname(REPORT), exist_ok=True)
+    with open(REPORT, "w") as f:
+        f.write("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()

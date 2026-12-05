@@ -247,6 +247,15 @@ class TV:
         for y in range(S):   # soft light from the top
             a = max(0, 1 - y / S)
             d.line((0, y, S, y), fill=tuple(int(dk + (c - dk) * 0.35 * a) for dk, c in zip(dark, col)))
+        lg = self.s.team_logo.get(team)
+        if lg is not None:   # no photo: the team's logo, big, on the team colour
+            x = lg.copy()
+            x.thumbnail((int(S * 0.62), int(S * 0.62)))
+            d.ellipse((S * 0.14, S * 0.14, S * 0.86, S * 0.86), fill=(245, 248, 246), outline=col, width=12)
+            im.paste(x, (S // 2 - x.width // 2, S // 2 - x.height // 2), x)
+            out = ImageOps.fit(im, (w, h), centering=(0.5, 0.5))
+            self._sil[k] = out
+            return out
         body = tuple(int(x * 0.55) for x in col)
         d.ellipse((S * 0.12, S * 0.62, S * 0.88, S * 1.4), fill=body)            # shoulders
         d.rectangle((S * 0.42, S * 0.5, S * 0.58, S * 0.7), fill=body)            # neck
