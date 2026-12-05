@@ -14,7 +14,7 @@ import time
 
 from bot import players as PL
 from bot.util import log
-from live import espn, logos as LG
+from live import auto, espn, logos as LG
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SQUADS = os.path.join(ROOT, "data", "squads.json")
@@ -85,6 +85,8 @@ def main(argv=None):
         soon = state == "in" or (state == "pre" and st and st - now < a.hours * 3600)
         learn = state == "post"   # finished matches: just learn the squads
         if not (soon or learn) or (lg, ev) in seen:
+            continue
+        if auto.priority(name, espn.LEAGUE_NAMES.get(lg, "")) is None:   # only matches we stream
             continue
         seen.add((lg, ev))
         try:

@@ -25,11 +25,15 @@ def _get(url, **params):
             time.sleep(2 + 3 * i)
 
 
+LEAGUE_NAMES = {}   # league id -> tournament name, filled by matches()
+
+
 def matches():
     """[(league_id, event_id, state, name, start_iso)] for all current cricket matches. state: pre / in / post."""
     out = []
     for sp in _get(HEADER, sport="cricket").get("sports", []):
         for lg in sp.get("leagues", []):
+            LEAGUE_NAMES[lg.get("id")] = " ".join(x for x in (lg.get("name"), lg.get("abbreviation"), lg.get("shortName")) if x)
             for ev in lg.get("events", []):
                 out.append((lg.get("id"), ev.get("id"), ev.get("status"), ev.get("name") or ev.get("shortName", ""),
                             ev.get("date", "")))

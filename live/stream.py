@@ -21,7 +21,7 @@ from PIL import Image, ImageDraw
 
 from bot.util import log
 from bot import players as PL
-from live import espn
+from live import auto, espn
 from live.commentary import Writer, speak_lines, caption
 from live.screen import Screen, W, H, IB, IK, IM, LIME, WHITE, MUTED, GOLD, CARD, country
 from live.state import MatchState, _name
@@ -540,8 +540,17 @@ def run(args):
                             inbox.put(prod.ball(it))
                         if new:
                             last_ball = time.time()
-                        if k % 8 == 0 and match.load_info()["status"].get("state") == "post":
+                        info = match.load_info() if k % 8 == 0 else None
+                        if info and info["status"].get("state") == "post":
                             log("Match finished")
+                            inbox.put([prod.goodbye(ren.cur)] if ren.cur else [])
+                            finished.set()
+                            return
+                        # Tests: one live video per session. At lunch, tea, stumps or rain this one ends,
+                        # and the 10-minute check starts a new one when play resumes.
+                        if (info and started and auto.multi_day(info) and auto.on_break(info)
+                                and time.time() - last_ball > 180):
+                            log(f"Session break ({info['status'].get('detail') or 'break'}): ending this stream")
                             inbox.put([prod.goodbye(ren.cur)] if ren.cur else [])
                             finished.set()
                             return

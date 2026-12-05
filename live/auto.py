@@ -1,9 +1,17 @@
 """Automatic start: is there a match to stream now (or within the next half hour)?
 
-python -m live.auto  -> prints league, event, seconds to wait, name (or nothing) and writes them to $GITHUB_OUTPUT.
+python -m live.auto                 -> picks up to LIVE_MAX matches (default 2) and writes them to $GITHUB_OUTPUT
+                                       as a JSON list, so two matches that overlap get two streams.
+python -m live.auto --one LEAGUE EVENT -> checks one match again right before its stream starts (wait, go).
 Only needs `requests`, so the check every 10 minutes is quick.
-Goes on air LIVE_LEAD minutes (default 10) before the start. Multi-day matches (Tests, first-class) are skipped.
+Picks every men's international between the top nations and the top T20 leagues by itself
+(or only LIVE_TEAM's teams/tournaments when that variable is set).
+Goes on air LIVE_LEAD minutes (default 10) before the start.
+Tests and other multi-day matches go on air session by session: only while play is on (not at stumps, lunch,
+tea, rain or bad light). The stream ends at each break and a new live video starts when play resumes.
 """
+import json
+import sys
 import os
 import time
 
@@ -11,47 +19,125 @@ from live import espn
 
 LEAD = int(os.environ.get("LIVE_LEAD", "10"))          # minutes before the start
 WINDOW = int(os.environ.get("LIVE_WINDOW", "40"))      # look this far ahead (the check runs every 10 minutes)
-SKIP = ("test", "first-class", "first class", "4-day", "5-day", "four-day", "multi-day")
+MAX = int(os.environ.get("LIVE_MAX", "2"))           # streams at the same time
+MULTI_DAY = ("test", "first-class", "first class", "4-day", "5-day", "four-day", "multi-day")
+BREAK = ("stumps", "lunch", "tea", "dinner", "innings break", "rain", "bad light", "delay", "interrupted",
+         "wet outfield", "abandoned", "no play", "end of day")
 
 
-def pick(team_words):
+def multi_day(info):
+    fmt = (info.get("format") or "").lower() + " " + (info.get("description") or "").lower()
+    return any(x in fmt for x in MULTI_DAY)
+
+
+def on_break(info):
+    st = info.get("status") or {}
+    text = " ".join(str(st.get(k) or "") for k in ("detail", "shortDetail", "description", "name")).lower()
+    return any(x in text for x in BREAK)
+
+# What goes on air by itself (no list needed): every men's international between the top cricket nations,
+# and the top T20 leagues. Lower number = more important when two matches clash.
+NATIONS = ["Pakistan", "India", "Australia", "England", "South Africa", "New Zealand", "Sri Lanka",
+           "Bangladesh", "Afghanistan", "West Indies", "Ireland", "Zimbabwe"]
+LEAGUES = [("Pakistan Super League", 2), ("Indian Premier League", 2), ("International League T20", 3),
+           ("ILT20", 3), ("Big Bash League", 3), ("SA20", 3), ("Caribbean Premier League", 3),
+           ("The Hundred", 3), ("Major League Cricket", 3), ("Bangladesh Premier League", 3),
+           ("Lanka Premier League", 3)]
+NOT_SENIOR = ("under-19", "under 19", "u19", "u-19", "women", " a ", " a)", "xi", "emerging", "academy", "legends")
+
+
+def priority(name, league_name):
+    """0 Pakistan international, 1 other international, 2 PSL/IPL, 3 other top leagues, None = not ours."""
+    text = f" {name} {league_name} ".lower()
+    if any(x in text for x in NOT_SENIOR):
+        return None
+    sides = [x.strip() for x in name.replace(" vs ", " v ").split(" v ")]
+    if len(sides) == 2 and all(any(sd.lower() == n.lower() for n in NATIONS) for sd in sides):
+        return 0 if any(sd.lower() == "pakistan" for sd in sides) else 1
+    for lg, pr in LEAGUES:
+        if lg.lower() in league_name.lower():
+            return pr
+    return None
+
+
+def check(league, event, state, start, now):
+    """Seconds to wait before going on air, or None when this match should not be on air now."""
+    st = espn.start_time(start)
+    if state == "pre":
+        if not st or st - now > WINDOW * 60:
+            return None
+    elif state != "in":
+        return None
+    try:
+        info = espn.Match(league, event).load_info()
+        state = (info.get("status") or {}).get("state") or state
+        if state == "post":
+            return None
+        if multi_day(info):
+            # Tests: one live video per session, only while the ball is being bowled
+            if state != "in" or on_break(info):
+                return None
+            return 0
+    except Exception:
+        pass
+    return 0 if state == "in" or not st else max(0, int(st - LEAD * 60 - now))
+
+
+def pick(team_words=None, limit=None):
+    """team_words: only matches naming one of these (teams or tournaments). None = automatic choice.
+    Returns up to `limit` (wait, league, event, name), most important first."""
     now = time.time()
-    best = None
+    found = []
     for league, event, state, name, start in espn.matches():
-        if not any(w.lower() in name.lower() for w in team_words):
-            continue
-        if state not in ("pre", "in"):
-            continue
-        st = espn.start_time(start)
-        if state == "pre" and (not st or st - now > WINDOW * 60):
-            continue
-        try:
-            info = espn.Match(league, event).load_info()
-            fmt = (info.get("format") or "").lower() + " " + (info.get("description") or "").lower()
-            if any(x in fmt for x in SKIP):
-                print(f"skip (multi-day): {name}")
+        lname = espn.LEAGUE_NAMES.get(league, "")
+        if team_words:
+            text = (name + " " + lname).lower()
+            if not any(w.lower() in text for w in team_words):
                 continue
-        except Exception:
-            pass
-        wait = 0 if state == "in" or not st else max(0, int(st - LEAD * 60 - now))
-        cand = (wait, league, event, name)
-        if best is None or cand < best:
-            best = cand
-    return best
+            prio = 0
+        else:
+            prio = priority(name, lname)
+            if prio is None:
+                continue
+        wait = check(league, event, state, start, now)
+        if wait is None:
+            continue
+        found.append((prio, wait, league, event, name))
+    found.sort()
+    return [c[1:] for c in found[:limit or MAX]]
+
+
+def one(league, event):
+    for lg, ev, state, name, start in espn.matches():
+        if str(lg) == str(league) and str(ev) == str(event):
+            return check(lg, ev, state, start, time.time()), name
+    return None, ""
 
 
 def main():
-    words = [w.strip() for w in os.environ.get("LIVE_TEAM", "Pakistan").split(",") if w.strip()]
-    m = pick(words)
     out = os.environ.get("GITHUB_OUTPUT")
-    if not m:
+    if len(sys.argv) == 4 and sys.argv[1] == "--one":
+        wait, name = one(sys.argv[2], sys.argv[3])
+        if wait is None:
+            print(f"Not on air now: {name or sys.argv[3]} (finished, at a break, or already over)")
+            return
+        print(f"Stream: {name}, going on air in {wait // 60} min")
+        if out:
+            with open(out, "a") as f:
+                f.write(f"go=1\nwait={wait}\n")
+        return
+    raw = os.environ.get("LIVE_TEAM", "").strip()
+    words = None if raw.lower() in ("", "auto", "all") else [w.strip() for w in raw.split(",") if w.strip()]
+    ms = pick(words)
+    if not ms:
         print("No match to stream right now")
         return
-    wait, league, event, name = m
-    print(f"Stream: {name} (league {league}, event {event}), going on air in {wait // 60} min")
+    for wait, league, event, name in ms:
+        print(f"Stream: {name} (league {league}, event {event}), going on air in {wait // 60} min")
     if out:
+        todo = [{"league": str(lg), "event": str(ev), "name": n} for _, lg, ev, n in ms]
         with open(out, "a") as f:
-            f.write(f"go=1\nleague={league}\nevent={event}\nwait={wait}\n")
+            f.write(f"go=1\nmatches={json.dumps(todo)}\n")
 
 
 if __name__ == "__main__":
