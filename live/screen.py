@@ -77,6 +77,24 @@ class Screen:
                 self.team_logo[t["name"]] = im
         self.league = info.get("league", "")
         self.league_logo = LG.get(info.get("league_logo"), self.league)
+        if self.league_logo is None:  # no logo anywhere: our own badge with the short name (e.g. ILT20)
+            self.league_logo = self.league_badge(self.league)
+
+    @staticmethod
+    def league_badge(league):
+        m = re.search(r"\(([^)]+)\)", league or "")
+        words = [w for w in re.sub(r"\b(19|20)\d\d(/\d+)?\b", "", league or "").split() if w[0].isalnum()]
+        ab = m.group(1) if m else "".join(w if any(c.isdigit() for c in w) else w[0].upper() for w in words)[:6]
+        if not ab:
+            return None
+        im = Image.new("RGBA", (300, 300), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.ellipse((6, 6, 294, 294), fill=(20, 24, 60, 255), outline=GOLD + (255,), width=12)
+        f = A(140)
+        while d.textlength(ab, font=f) > 230 and f.size > 40:
+            f = A(f.size - 6)
+        d.text((150 - d.textlength(ab, font=f) / 2, 150 - f.size * 0.62), ab, font=f, fill=GOLD + (255,))
+        return im
 
     def league_box(self, x0, y0, x1, y1):
         """Tournament logo + name, right side of the top bar."""
@@ -94,11 +112,12 @@ class Screen:
                     l1 = (l1 + " " + wd).strip()
                 else:
                     l2 = (l2 + " " + wd).strip()
+            mid = (y0 + y1) // 2
             if l2:
-                d.text((x, y0 + 2), l1, font=IK(22), fill=GOLD)
-                d.text((x, y0 + 30), l2, font=self.fit(l2, IB, 20, x1 - x), fill=WHITE)
+                d.text((x, mid - 28), l1, font=IK(24), fill=GOLD)
+                d.text((x, mid + 2), l2, font=self.fit(l2, IB, 22, x1 - x), fill=WHITE)
             else:
-                d.text((x, y0 + 14), l1, font=IK(24), fill=GOLD)
+                d.text((x, mid - 16), l1, font=IK(26), fill=GOLD)
 
     # ---------- helpers ----------
     def _start(self):
@@ -215,7 +234,7 @@ class Screen:
         d.text((364, 47), "LIVE", font=IK(22), fill=WHITE)
         title = v["title"] + (f"  ·  {v['format']}" if v.get("format") else "")
         self.ct(W / 2 - 40, 42, title, self.fit(title, IB, 28, 820), WHITE)
-        self.league_box(W - 480, 30, W - 50, 90)
+        self.league_box(W - 500, 16, W - 50, 104)
 
         # at the crease
         x0, y0, x1, y1 = 30, 112, 640, 520
