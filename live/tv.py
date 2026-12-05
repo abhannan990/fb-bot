@@ -198,6 +198,13 @@ class TV:
             return self.col[team][which]
         return FALLBACK[(names.index(team) if team in names else 0) % 2][which]
 
+    @staticmethod
+    def abbr(team):
+        w = [x for x in team.replace("-", " ").split() if x[:1].isalnum()]
+        if len(w) == 1:
+            return w[0][:3].upper()
+        return "".join(x[0] for x in w[:4]).upper()
+
     def logo(self, team, r):
         lg = self.s.team_logo.get(team)
         im = Image.new("RGBA", (2 * r + 8, 2 * r + 8), (0, 0, 0, 0))
@@ -278,14 +285,23 @@ class TV:
         title = (self.info.get("title") or "").upper()
         f2 = fit(d, title, IB, 24, 1256 - x)
         d.text((x + (1256 - x - d.textlength(title, font=f2)) / 2, 116), title, font=f2, fill=WHITE)
-        venue = (self.info.get("venue") or "").split(",")[0]
-        fmt = self.info.get("format") or ""
-        tr = " · ".join(p for p in (fmt, venue) if p).upper()
-        if tr:
-            f3 = fit(d, tr, IB, 24, 520)
-            tw = d.textlength(tr, font=f3)
-            d.rounded_rectangle((W - 40 - tw - 40, 40, W - 40, 96), 14, fill=(8, 12, 30, 200), outline=WHITE, width=2)
-            d.text((W - 40 - tw - 20, 54), tr, font=f3, fill=WHITE)
+        # the two teams playing, with their logos (top right)
+        teams = [x["name"] for x in self.info.get("teams", [])][:2]
+        if len(teams) == 2:
+            d.rounded_rectangle((1310, 14, 1890, 156), 26, fill=(10, 18, 60, 240), outline=WHITE, width=3)
+            for j, tm in enumerate(teams):
+                lg = self.logo(tm, 40)
+                x = 1340 if j == 0 else 1860 - lg.width
+                im.paste(lg, (x, 18), lg)
+                ab = self.abbr(tm)
+                f = fit(d, ab, A, 30, 120)
+                cx = x + lg.width / 2
+                d.text((cx - d.textlength(ab, font=f) / 2, 108), ab, font=f, fill=self.tc(tm, 0))
+            d.text((1600 - d.textlength("VS", font=A(64)) / 2, 22), "VS", font=A(64), fill=GOLD)
+            venue = (self.info.get("venue") or "").split(",")[0].upper()
+            if venue:
+                f = fit(d, venue, IB, 18, 300)
+                d.text((1600 - d.textlength(venue, font=f) / 2, 98), venue, font=f, fill=MUTED)
         return im
 
     # ---------- big player cards ----------
@@ -319,6 +335,8 @@ class TV:
         f = fit(d, last.upper(), A, 82, w - tx - 90)
         d.text((tx, 383), last.upper(), font=f, fill=WHITE, stroke_width=3, stroke_fill=NAVY)
         d.text((tx, 472), big, font=A(52), fill=col, stroke_width=2, stroke_fill=NAVY)
+        lgo = self.logo(team, 52)
+        txt.paste(lgo, (w - lgo.width - 22, 18), lgo)   # team logo in the corner
         d.text((tx + d.textlength(big, font=A(52)) + 18, 487), small, font=fit(d, small, IB, 28, w - tx - 140 - d.textlength(big, font=A(52))),
                fill=WHITE)
         return sp, ph, txt
@@ -764,6 +782,8 @@ class TV:
         team = v["bowl_team"] if kind == "wicket" else v["bat_team"]
         out_bat = ev.extra.get("player") or f["batter"]
         ph = circle(self.photo(who, team, 520, 520), 520, col, 12)
+        tl = self.logo(team, 70)
+        ph.paste(tl, (520 - tl.width, 520 - tl.height), tl)
         word = {"six": "SIX!", "four": "FOUR!", "wicket": "WICKET!", "fifty": "FIFTY!", "hundred": "HUNDRED!"}[kind]
         wd = Image.new("RGBA", (1100, 360), (0, 0, 0, 0))
         dd = ImageDraw.Draw(wd)
@@ -1048,7 +1068,7 @@ class TV:
         d = ImageDraw.Draw(img)
         f = fit(d, txt, IK, 30, 470)
         w = d.textlength(txt, font=f) + 40
-        x, y = 66, CARD_Y0 + 86 + int(4 * math.sin(t * 1.1))
+        x, y = 66, CARD_Y0 + 280 + int(4 * math.sin(t * 1.1))
         pulse = 0.5 + 0.5 * math.sin(t * 6)
         g = int(4 + 6 * pulse)
         d.rounded_rectangle((x - g, y - g, x + w + g, y + 48 + g), 24 + g, fill=(255, int(150 + 60 * pulse), 40))

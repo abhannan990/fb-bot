@@ -20,16 +20,36 @@ def _slug(s):
 UA = {"User-Agent": "AlfhaLiveBot/1.0 (cricket live score stream)"}
 
 
+def _wapi(**params):
+    params.setdefault("format", "json")
+    return requests.get("https://en.wikipedia.org/w/api.php", timeout=15, headers=UA, params=params).json()
+
+
 def wiki_logo_url(name):
-    """The main image of the team's / tournament's Wikipedia article (usually its logo)."""
+    """The logo from the team's / tournament's Wikipedia article.
+    Team logos are usually non-free files, which the 'page image' API leaves out, so we look through the
+    article's files for one with 'logo' in its name first."""
     try:
-        j = requests.get("https://en.wikipedia.org/w/api.php", timeout=15, headers=UA, params={
-            "action": "query", "format": "json", "generator": "search", "gsrsearch": f"{name} cricket",
-            "gsrlimit": 3, "prop": "pageimages", "piprop": "original"}).json()
+        j = _wapi(action="query", generator="search", gsrsearch=f"{name} cricket", gsrlimit=4,
+                  prop="pageimages", piprop="original")
         pages = sorted((j.get("query", {}).get("pages") or {}).values(), key=lambda p: p.get("index", 99))
-        words = [w.lower() for w in name.split() if len(w) > 2]
-        for p in pages:
-            if p.get("original") and sum(w in p["title"].lower() for w in words) >= max(1, len(words) - 1):
+        words = [w.lower() for w in name.replace("(", " ").replace(")", " ").split() if len(w) > 2]
+        good = [p for p in pages if sum(w in p["title"].lower() for w in words) >= max(1, len(words) - 1)]
+        for p in good[:2]:
+            files = _wapi(action="query", titles=p["title"], prop="images", imlimit=50)
+            imgs = [i["title"] for pg in (files.get("query", {}).get("pages") or {}).values() for i in pg.get("images", [])]
+            logos = [f for f in imgs if "logo" in f.lower() and not f.lower().startswith(("file:commons", "file:wikiquote"))]
+            logos.sort(key=lambda f: -sum(w in f.lower() for w in words))
+            for f in logos[:3]:
+                ii = _wapi(action="query", titles=f, prop="imageinfo", iiprop="url", iiurlwidth=400)
+                for pg in (ii.get("query", {}).get("pages") or {}).values():
+                    info = (pg.get("imageinfo") or [{}])[0]
+                    u = info.get("thumburl") or info.get("url")
+                    if u:
+                        log(f"wiki logo for {name}: {f}")
+                        return u
+        for p in good:
+            if p.get("original"):
                 src = p["original"]["source"]
                 if src.lower().endswith(".svg"):  # ask for a PNG rendering
                     fn = src.rsplit("/", 1)[-1]

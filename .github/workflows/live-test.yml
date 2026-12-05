@@ -35,6 +35,22 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -r requirements.txt
+      - name: Check team logos
+        run: |
+          mkdir -p previews
+          python - <<'PY'
+          from PIL import Image
+          from live import logos as LG
+          names = ["Abu Dhabi Knight Riders", "Gulf Giants", "Dubai Capitals", "Desert Vipers", "MI Emirates",
+                   "Sharjah Warriors", "International League T20", "Pakistan Super League", "Big Bash League"]
+          sheet = Image.new("RGBA", (220 * len(names), 220), (255, 255, 255, 255))
+          for i, n in enumerate(names):
+              im = LG.get(None, n)
+              print(n, "->", "OK" if im is not None else "none")
+              if im is not None:
+                  im.thumbnail((200, 200)); sheet.paste(im, (220 * i + 10, 10), im)
+          sheet.convert("RGB").save("previews/logos.jpg")
+          PY
       - name: Replay a finished match
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
