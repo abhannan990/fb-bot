@@ -90,17 +90,78 @@ def gemini(lang_index):
     return None
 
 
+def real_lines(n=7):
+    """Real ball-by-ball commentary lines (written by ESPNcricinfo's commentators) from a recent match."""
+    from live import espn
+    for lg, ev, state, name, start in espn.matches():
+        if state not in ("post", "in"):
+            continue
+        try:
+            balls = espn.Match(lg, ev).load_all(max_pages=6)
+        except Exception:
+            continue
+        picked, plain = [], []
+        for it in balls:
+            short, text = (it.get("shortText") or "").strip(), (it.get("text") or "").strip()
+            if not short:
+                continue
+            line = f"{short}. {text}" if text and text.lower() not in short.lower() else short
+            big = any(w in short.upper() for w in ("FOUR", "SIX", "OUT"))
+            (picked if big else plain).append(line)
+        if len(picked) >= 3:
+            print(f"Lines from: {name}")
+            mix = []
+            for b in picked[-4:]:
+                if plain:
+                    mix.append(plain.pop())
+                mix.append(b)
+            return mix[:n]
+    return []
+
+
+STYLE = ("an experienced, professional international TV cricket commentator. Calm and authoritative on ordinary "
+         "balls, natural lift in the voice on a four, six or wicket, never shouting, never theatrical")
+
+
+def gemini_en(lines, voice):
+    key = os.environ["GEMINI_API_KEY"]
+    body = {"contents": [{"role": "user", "parts": [{"text": " <short pause> ".join(lines),
+                                                     "speech_metadata": {"style": STYLE}}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    for model in MODELS:
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                          headers={"x-goog-api-key": key}, json=body, timeout=180)
+        if r.ok:
+            try:
+                pcm, _ = _audio(r.json())
+                if pcm:
+                    return pcm
+            except Exception as e:
+                print(f"{model}: no audio ({e})")
+        else:
+            print(f"{model}: {r.status_code} {r.text[:300]}")
+    return None
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    old = speak_lines([(ln[2], ln[0] == "Expert", "SHOUT" in ln[1] or "shout" in ln[1]) for ln in LINES])
-    if old:
-        save_pcm(old, 48000, 2, f"{OUT}/old.mp3")
-        print("old voice saved")
-    for idx, name in ((2, "urdu"), (3, "hindi")):
-        pcm = gemini(idx)
+    lines = real_lines()
+    print("\n".join(lines))
+    with open(f"{OUT}/english-lines.txt", "w") as f:
+        f.write("\n".join(lines) + "\n")
+    os.environ["LIVE_LANG"] = "en"
+    import edge_tts  # noqa: F401
+    from live import commentary as C
+    C.CALLER = "en-GB-RyanNeural"
+    pcm = C.speak_lines([(ln, False, False) for ln in lines])
+    if pcm:
+        save_pcm(pcm, 48000, 2, f"{OUT}/english-old-voice.mp3")
+    for voice in ("Charon", "Iapetus", "Algenib"):
+        pcm = gemini_en(lines, voice)
         if pcm:
-            save_pcm(pcm, 24000, 1, f"{OUT}/new-{name}.mp3")
-            print(f"new voice ({name}) saved")
+            save_pcm(pcm, 24000, 1, f"{OUT}/english-{voice.lower()}.mp3")
+            print(f"saved {voice}")
 
 
 if __name__ == "__main__":
