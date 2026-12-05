@@ -421,7 +421,36 @@ def _read_list():
     return out
 
 
+FLAGS_DIR = os.path.join(ROOT, "assets", "flags")
+FLAG_FILES = {"pakistan": "Flag of Pakistan.svg", "india": "Flag of India.svg", "sri lanka": "Flag of Sri Lanka.svg",
+              "australia": "Flag of Australia (converted).svg", "england": "Flag of England.svg",
+              "south africa": "Flag of South Africa.svg", "new zealand": "Flag of New Zealand.svg",
+              "bangladesh": "Flag of Bangladesh.svg", "afghanistan": "Flag of Afghanistan (2013–2021).svg",
+              "west indies": "WestIndiesCricketFlagPre1999.svg"}
+
+
+def build_flags():
+    """Country flags (public domain, Wikimedia Commons) as PNG, for the team badges."""
+    os.makedirs(FLAGS_DIR, exist_ok=True)
+    for team, file in FLAG_FILES.items():
+        try:
+            r = photos._get("https://commons.wikimedia.org/wiki/Special:FilePath/" + file.replace(" ", "_"),
+                            params={"width": 600}, timeout=40)
+            Image.open(io.BytesIO(r.content)).convert("RGB").save(os.path.join(FLAGS_DIR, f"{slug(team)}.png"))
+            log(f"Flag saved: {team}")
+        except Exception as e:
+            log(f"Flag failed: {team} ({e})")
+
+
+def flag(team):
+    p = os.path.join(FLAGS_DIR, f"{slug(team or '')}.png")
+    return Image.open(p).convert("RGB") if os.path.exists(p) else None
+
+
 def main(argv):
+    if argv and argv[0] == "flags":
+        build_flags()
+        return
     if not argv or argv[0] not in ("build", "show"):
         print(__doc__)
         return
