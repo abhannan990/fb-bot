@@ -21,8 +21,19 @@ UA = {"User-Agent": "AlfhaLiveBot/1.0 (cricket live score stream)"}
 
 
 def _wapi(**params):
+    """Wikipedia API call; waits and tries again when Wikipedia says 'too many requests'."""
+    import time
     params.setdefault("format", "json")
-    return requests.get("https://en.wikipedia.org/w/api.php", timeout=15, headers=UA, params=params).json()
+    for i in range(5):
+        try:
+            r = requests.get("https://en.wikipedia.org/w/api.php", timeout=15, headers=UA, params=params)
+            if r.status_code == 429 or not r.text.lstrip().startswith("{"):
+                raise ValueError(f"busy ({r.status_code})")
+            return r.json()
+        except Exception:
+            if i == 4:
+                raise
+            time.sleep(2 * 2 ** i)
 
 
 def wiki_logo_url(name):

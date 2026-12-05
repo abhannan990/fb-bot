@@ -41,12 +41,19 @@ jobs:
           python - <<'PY'
           from PIL import Image
           from live import logos as LG
+          import os
           names = ["Abu Dhabi Knight Riders", "Gulf Giants", "Dubai Capitals", "Desert Vipers", "MI Emirates",
-                   "Sharjah Warriors", "International League T20", "Pakistan Super League", "Big Bash League"]
+                   "Sharjah Warriors", "International League T20", "Pakistan Super League", "Big Bash League",
+                   "Karachi Kings", "Lahore Qalandars", "Islamabad United", "Peshawar Zalmi", "Quetta Gladiators",
+                   "Multan Sultans"]
+          os.makedirs("assets/logos", exist_ok=True)
           sheet = Image.new("RGBA", (220 * len(names), 220), (255, 255, 255, 255))
           for i, n in enumerate(names):
+              own = os.path.join("assets/logos", LG._slug(n) + ".png")
               im = LG.get(None, n)
               print(n, "->", "OK" if im is not None else "none")
+              if im is not None and not os.path.exists(own):   # keep it in the repo, so streams never wait for Wikipedia
+                  im.save(own)
               if im is not None:
                   im.thumbnail((200, 200)); sheet.paste(im, (220 * i + 10, 10), im)
           sheet.convert("RGB").save("previews/logos.jpg")
@@ -69,7 +76,7 @@ jobs:
           for s in 20 60 100; do ffmpeg -loglevel error -y -ss $s -i replay.mp4 -frames:v 1 -q:v 3 previews/frame-$s.jpg; done
           git config user.name "live-test-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add previews
+          git add previews assets/logos
           git commit -m "live test: replay preview" && git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" || true
       - uses: actions/upload-artifact@v4
         with:
