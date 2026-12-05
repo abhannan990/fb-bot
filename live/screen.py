@@ -279,14 +279,14 @@ class Screen:
         x0, y0, x1, y1 = 660, 112, 1260, 452
         self.card(x0, y0, x1, y1)
         cx = (x0 + x1) / 2
-        self.badge(x0 + 80, y0 + 90, v["bat_team"], GREEN)
-        self.badge(x1 - 80, y0 + 90, v["bowl_team"], BLUE)
-        self.ct(x0 + 80, y0 + 146, short(v["bat_team"]).upper(), IB(16), WHITE)
-        self.ct(x1 - 80, y0 + 146, short(v["bowl_team"]).upper(), IB(16), WHITE)
+        self.badge(x0 + 92, y0 + 104, v["bat_team"], GREEN, r=70)
+        self.badge(x1 - 92, y0 + 104, v["bowl_team"], BLUE, r=70)
+        self.ct(x0 + 92, y0 + 180, short(v["bat_team"]).upper(), IB(18), WHITE)
+        self.ct(x1 - 92, y0 + 180, short(v["bowl_team"]).upper(), IB(18), WHITE)
         if v.get("other_score"):  # e.g. "239/4 (40/40 ov)" -> "239/4 · 40 ov", on its own line
             m = re.match(r"\s*([\d/]+)\s*(?:\(([\d.]+)(?:/[\d.]+)?\s*ov)?", v["other_score"])
             os_ = (m.group(1) + (f" · {m.group(2)} ov" if m.group(2) else "")) if m and m.group(1) else v["other_score"][:14]
-            self.ct(x1 - 80, y0 + 168, os_, IB(16), MUTED)
+            self.ct(x1 - 92, y0 + 202, os_, IB(16), MUTED)
         self.ct(cx, y0 + 18, f"{short(v['bat_team'], 22).upper()} BATTING", IB(20), MUTED)
         self.ct(cx, y0 + 44, v["score"], A(108), WHITE)
         ov = f"{v['overs']} OVERS" + (f"  ·  TARGET {v['target']}" if v.get("target") else "")
