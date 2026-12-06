@@ -5,13 +5,16 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Check the key is there (never prints it)
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Send 25 seconds of a "going live shortly" card to YouTube and show what YouTube answers
         env:
           K: ${{ secrets.YOUTUBE_STREAM_KEY }}
         run: |
-          if [ -z "$K" ]; then echo "RESULT: YOUTUBE_STREAM_KEY is EMPTY or missing"; exit 0; fi
-          echo "RESULT: key present, length ${#K}"
-          case "$K" in rtmp*|*youtube.com*) echo "RESULT: key contains the rtmp address (should be the key only)";; esac
-          case "$K" in *" "*) echo "RESULT: key contains a space";; esac
-          if echo "$K" | grep -Eq '^[a-z0-9]{4}(-[a-z0-9]{4}){4}$'; then echo "RESULT: format looks like a YouTube key"; else echo "RESULT: format is unusual"; fi
+          ffmpeg -hide_banner -loglevel info -re -f lavfi -i "color=c=0x0a1226:s=1920x1080:r=25" \
+            -f lavfi -i "anullsrc=r=48000:cl=stereo" -t 25 \
+            -vf "drawtext=text='The Biker Guy  -  live cricket starting shortly':fontcolor=white:fontsize=56:x=(w-text_w)/2:y=(h-text_h)/2" \
+            -c:v libx264 -preset veryfast -b:v 3000k -g 50 -pix_fmt yuv420p -c:a aac -b:a 128k \
+            -f flv "rtmp://a.rtmp.youtube.com/live2/$K" 2>&1 | sed "s/$K/KEY/g" | grep -vE "^frame=|^size=" | tail -25
+          echo "EXIT ${PIPESTATUS[0]}"
