@@ -1,0 +1,17 @@
+name: YouTube key check
+on:
+  push:
+    branches: ["claude/yt-key-check-*"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the key is there (never prints it)
+        env:
+          K: ${{ secrets.YOUTUBE_STREAM_KEY }}
+        run: |
+          if [ -z "$K" ]; then echo "RESULT: YOUTUBE_STREAM_KEY is EMPTY or missing"; exit 0; fi
+          echo "RESULT: key present, length ${#K}"
+          case "$K" in rtmp*|*youtube.com*) echo "RESULT: key contains the rtmp address (should be the key only)";; esac
+          case "$K" in *" "*) echo "RESULT: key contains a space";; esac
+          if echo "$K" | grep -Eq '^[a-z0-9]{4}(-[a-z0-9]{4}){4}$'; then echo "RESULT: format looks like a YouTube key"; else echo "RESULT: format is unusual"; fi
