@@ -458,7 +458,16 @@ def _web_latest(name, limit=8):
             except Exception as e:
                 log(f"Bing failed for {name}: {e}")
                 continue
-            for raw in re.findall(r'\bm="(\{.*?\})"', html):
+            got = re.findall(r'\bm="(\{.*?\})"', html)
+            if sum(name.split()[-1].lower() in H.unescape(g).lower() for g in got) < 3:   # odd page: try once more
+                time.sleep(4)
+                try:
+                    html = requests.get("https://www.bing.com/images/search", timeout=25, headers=GOOGLE_UA, params={
+                        "q": q, "qft": qft, "form": "IRFLTR"}).text
+                    got = re.findall(r'\bm="(\{.*?\})"', html)
+                except Exception:
+                    pass
+            for raw in got:
                 try:
                     it = J.loads(H.unescape(raw))
                     results.append((it.get("murl", ""), it.get("purl", ""), it.get("t", "") or ""))
