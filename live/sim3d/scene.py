@@ -4,7 +4,7 @@ from mathutils import Vector
 
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else ["/tmp/out", "still"]
 OUT, MODE = args[0], (args[1] if len(args) > 1 else "still")
-GLB = os.environ.get("UAL_GLB", "/tmp/a/Animation Library[Standard]/Godot/AnimationLibrary_Godot_Standard.glb")
+GLB = os.environ.get("UAL_GLB") or ("assets/3d/ual_standard.glb" if os.path.exists("assets/3d/ual_standard.glb") else "/tmp/a/Animation Library[Standard]/Godot/AnimationLibrary_Godot_Standard.glb")
 os.makedirs(OUT, exist_ok=True)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -95,9 +95,7 @@ for i in range(10):
     o = bpy.context.object; o.data.materials.append(cm)
     bpy.ops.mesh.primitive_circle_add(vertices=160, radius=r + 3.2, fill_type="NOTHING", location=(0, 0, z + 0.9))
 # roof ring
-bpy.ops.mesh.primitive_cylinder_add(vertices=160, radius=118, depth=0.6, location=(0, 0, 22)); bpy.context.object.data.materials.append(dark)
-bpy.ops.mesh.primitive_cylinder_add(vertices=160, radius=104, depth=0.7, location=(0, 0, 21.8)); 
-bpy.context.object.data.materials.append(mat("roofhole", (0.02, 0.02, 0.03)))
+bpy.ops.mesh.primitive_cylinder_add(vertices=160, radius=112, depth=3, location=(0, 0, 21.5), end_fill_type="NOTHING"); bpy.context.object.data.materials.append(dark)
 
 # floodlights
 lamp = mat("lamp", (1, 1, 1), 0.2, (1, 0.97, 0.9), 40)

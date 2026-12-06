@@ -2,6 +2,7 @@
 mkdir -p /tmp/a && cd /tmp/a
 curl -sL -o ual.zip https://opengameart.org/sites/default/files/universal_animation_librarystandard.zip && unzip -q -o ual.zip
 cd "$GITHUB_WORKSPACE"
+mkdir -p assets/3d && [ -f assets/3d/ual_standard.glb ] || { cp "/tmp/a/Animation Library[Standard]/Godot/AnimationLibrary_Godot_Standard.glb" assets/3d/ual_standard.glb; printf "Universal Animation Library (Standard) by Quaternius, CC0. https://opengameart.org/content/universal-animation-library\n" > assets/3d/CREDITS.md; }
 MODE=${SIM_MODE:-still}
 time blender -b -P live/sim3d/scene.py -- /tmp/out $MODE 2>&1 | grep -vE "^Fra:|Sample|Denois|Synchron|Updating|Loading|Rendering" | tail -40
 mkdir -p previews/sim3d

@@ -26,6 +26,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A previews/sim3d
+          git add -A previews/sim3d assets/3d
           git diff --cached --quiet || git commit -m "3D proof preview"
           for i in 1 2 3 4; do git pull --rebase --autostash && git push && break; sleep 10; done
