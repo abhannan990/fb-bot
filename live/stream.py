@@ -538,6 +538,18 @@ def run(args):
     rtmp = []
     yk = args.youtube_key or os.environ.get("YOUTUBE_STREAM_KEY")
     fk = args.facebook_key or os.environ.get("FACEBOOK_STREAM_KEY")
+    yt_id = None
+    if not args.replay and os.environ.get("YT_LIVE", "1") != "0":
+        from live import youtube
+        if youtube.enabled():   # YouTube goes live by itself, with its own broadcast for this match
+            t = match.info.get("title", "Live cricket")
+            yt_id, yurl = youtube.start(f"{t} LIVE | Score & Commentary",
+                                        f"{t} live score with ball-by-ball English commentary. "
+                                        f"{match.info.get('venue', '')}\n"
+                                        "Commentary is AI-generated from live score data.")
+            if yurl:
+                rtmp.append(yurl)
+                yk = None
     if yk:
         rtmp.append(YOUTUBE + yk)
     fb_id = None
@@ -545,8 +557,8 @@ def run(args):
                and os.environ.get("FB_PAGE_ID") and os.environ.get("FB_PAGE_TOKEN"))
     if use_api:   # Facebook goes live by itself (no Go live button); the stream key is only the fallback
         t = match.info.get("title", "Live cricket")
-        fb_id, url = fb_start(f"LIVE: {t} | Urdu commentary",
-                              f"{t} live score with Urdu commentary. {match.info.get('venue', '')}\n"
+        fb_id, url = fb_start(f"LIVE: {t} | Score & Commentary",
+                              f"{t} live score with ball-by-ball English commentary. {match.info.get('venue', '')}\n"
                               "Commentary is AI-generated from live score data.")
         if url:
             rtmp.append(url)
@@ -723,6 +735,9 @@ def run(args):
         stop.set()
         out.close()
         fb_end(fb_id)
+        if yt_id:
+            from live import youtube
+            youtube.end(yt_id)
     log("Stream ended")
     return 0
 

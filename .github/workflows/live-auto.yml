@@ -26,7 +26,7 @@ jobs:
         env:
           LIVE_TEAM: ${{ vars.LIVE_TEAM }}
           LIVE_MAX: ${{ vars.LIVE_MAX || '2' }}
-          HAS_KEY: ${{ secrets.YOUTUBE_STREAM_KEY != '' || secrets.FACEBOOK_STREAM_KEY != '' || secrets.FB_PAGE_TOKEN != '' }}
+          HAS_KEY: ${{ secrets.YOUTUBE_STREAM_KEY != '' || secrets.YT_REFRESH_TOKEN != '' || secrets.FACEBOOK_STREAM_KEY != '' || secrets.FB_PAGE_TOKEN != '' }}
         run: |
           if [ "$HAS_KEY" != "true" ]; then echo "No stream key yet (add YOUTUBE_STREAM_KEY)"; exit 0; fi
           pip install -q requests && python -m live.auto
@@ -71,6 +71,10 @@ jobs:
           # Facebook through the page token makes a new live video for each match.
           YOUTUBE_STREAM_KEY: ${{ strategy.job-index == 0 && secrets.YOUTUBE_STREAM_KEY || '' }}
           FACEBOOK_STREAM_KEY: ${{ strategy.job-index == 0 && secrets.FACEBOOK_STREAM_KEY || '' }}
+          # YouTube API (optional): the bot creates, starts and ends a YouTube live for the match by itself
+          YT_CLIENT_ID: ${{ strategy.job-index == 0 && secrets.YT_CLIENT_ID || '' }}
+          YT_CLIENT_SECRET: ${{ strategy.job-index == 0 && secrets.YT_CLIENT_SECRET || '' }}
+          YT_REFRESH_TOKEN: ${{ strategy.job-index == 0 && secrets.YT_REFRESH_TOKEN || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}

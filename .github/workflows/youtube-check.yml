@@ -1,0 +1,18 @@
+name: YouTube connection check
+# Run it after adding YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN: it signs in and prints the channel name.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/youtube-auto-*"]
+    paths: ["live/youtube.py"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python -m live.youtube
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YOUTUBE_STREAM_KEY: ${{ secrets.YOUTUBE_STREAM_KEY }}
