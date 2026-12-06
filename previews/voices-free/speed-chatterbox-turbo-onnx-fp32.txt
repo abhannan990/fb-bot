@@ -1,0 +1,1 @@
+chatterbox-turbo-onnx-fp32-george: 26.3s of speech in 57.1s of computing, speed 0.46x real time

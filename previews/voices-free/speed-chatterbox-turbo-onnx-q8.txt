@@ -1,0 +1,1 @@
+chatterbox-turbo-onnx-q8-george: 28.1s of speech in 266.0s of computing, speed 0.11x real time
