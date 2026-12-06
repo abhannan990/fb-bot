@@ -1,0 +1,1 @@
+kokoro-current: 24.8s of speech in 6.7s of computing, speed 3.71x real time
