@@ -373,9 +373,9 @@ def _bing_free(name, limit=4):
     return out
 
 
-NOT_KIT = re.compile(r"shalwar|kameez|kurta|sherwani|wedding|nikah|marriage|eid\b|family|wife|daughter|son\b|award|ceremony|"
-                     r"event|launch|meets?\b|meeting|suit\b|tuxedo|interview|press conference|airport|birthday|"
-                     r"brand|shoot|ambassador|fashion|movie|film|actor|actress|instagram|selfie|party|dinner|umrah|hajj", re.I)
+NOT_KIT = re.compile(r"\b(shalwar|kameez|kurta|sherwani|wedding|nikah|marriage|marries|married|eid|wife|daughter|award|awards|"
+                     r"ceremony|launch|meets|meeting|tuxedo|press conference|airport|birthday|brand ambassador|photoshoot|"
+                     r"fashion|movie|actress|selfie|umrah|hajj)\b", re.I)
 IN_KIT = re.compile(r"batting|bowling|\bbats\b|\bbowls\b|celebrat|during|match|innings|century|fifty|wicket|"
                     r"\bshot\b|\bodi\b|\bt20|test\b|psl|ipl|bbl|world cup|nets|practice|training|fielding|jersey|kit", re.I)
 
@@ -421,18 +421,22 @@ def _web_latest(name, limit=8):
                 break
     out, seen = [], set()
     ranked = sorted(results[:80], key=lambda r: 0 if IN_KIT.search(r[2] + " " + r[1]) else 1)
+    why = {}
     for url, page, title in ranked:
         if not url or url in seen or photos.BAD_HOSTS.search(url) or photos.BAD_HOSTS.search(page):
             continue
         seen.add(url)
         text = (title + " " + url + " " + page).lower().replace("-", " ").replace("_", " ")
         if not all(p in text for p in parts[-2:]):
+            why["name missing"] = why.get("name missing", 0) + 1
             continue
-        if NOT_KIT.search(text):   # not in cricket kit (shalwar kameez, events, ads...)
+        if NOT_KIT.search(title + " " + page):   # not in cricket kit (shalwar kameez, events, ads...)
+            why["not in kit"] = why.get("not in kit", 0) + 1
             continue
         try:
             img = photos._load(url, min_side=MIN_SIDE)
         except Exception:
+            why["load failed or small"] = why.get("load failed or small", 0) + 1
             continue
         site = re.sub(r"^www\.", "", requests.utils.urlparse(page or url).netloc)
         ph = photos.Photo(img, site, "web")
@@ -440,7 +444,7 @@ def _web_latest(name, limit=8):
         out.append(ph)
         if len(out) >= limit:
             break
-    log(f"  {name}: web image search gave {len(out)} photos ({len(results)} results)")
+    log(f"  {name}: web image search gave {len(out)} photos ({len(results)} results, skipped {why})")
     return out
 
 
@@ -591,6 +595,9 @@ def get(name, team=None, refresh=False, fetch=True):
         idx[s] = {"name": name, "team": team, "file": fn, "credit": p.credit, "source": p.source,
                   "score": sc, "checked": int(time.time())}
         log(f"  {name}: saved ({p.source}, score {sc})")
+    elif entry and entry.get("file") and os.path.exists(os.path.join(LIB_DIR, entry["file"])):
+        entry["checked"] = int(time.time())   # nothing better found: keep the photo we have
+        log(f"  {name}: nothing better found, keeping the saved photo")
     else:
         idx[s] = {"name": name, "team": team, "file": None, "checked": int(time.time())}
         log(f"  {name}: no good free photo, the player card will be used")
