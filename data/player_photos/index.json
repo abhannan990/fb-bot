@@ -20,11 +20,13 @@
  "andries-gous": {
   "checked": 1796576586,
   "credit": "skysports.com",
+  "espn_tried": true,
   "file": "andries-gous.jpg",
   "name": "Andries Gous",
   "score": 10.57,
   "source": "web",
-  "team": "Desert Vipers"
+  "team": "Desert Vipers",
+  "verified": true
  },
  "babar-azam": {
   "checked": 1796576588,
@@ -57,29 +59,35 @@
  "david-payne": {
   "checked": 1796576657,
   "credit": "gloucestershirelive.co.uk",
+  "espn_tried": true,
   "file": "david-payne.jpg",
   "name": "David Payne",
   "score": 16.92,
   "source": "web",
-  "team": "Desert Vipers"
+  "team": "Desert Vipers",
+  "verified": true
  },
  "dushmantha-chameera": {
   "checked": 1796576557,
   "credit": "thepapare.com",
+  "espn_tried": true,
   "file": "dushmantha-chameera.jpg",
   "name": "Dushmantha Chameera",
   "score": 13.6,
   "source": "web",
-  "team": "Dubai Capitals"
+  "team": "Dubai Capitals",
+  "verified": true
  },
  "ethan-d-souza": {
   "checked": 1796576676,
   "credit": "sportsdp.com",
+  "espn_tried": true,
   "file": "ethan-d-souza.jpg",
   "name": "Ethan D'Souza",
   "score": 5.68,
   "source": "web",
-  "team": "Desert Vipers"
+  "team": "Desert Vipers",
+  "verified": true
  },
  "faf-du-plessis": {
   "checked": 1796576430,
@@ -130,20 +138,24 @@
  "hasan-nawaz": {
   "checked": 1796576613,
   "credit": "x.com",
+  "espn_tried": true,
   "file": "hasan-nawaz.jpg",
   "name": "Hasan Nawaz",
   "score": 16.02,
   "source": "web",
-  "team": "Desert Vipers"
+  "team": "Desert Vipers",
+  "verified": true
  },
  "hassan-khan": {
   "checked": 1796576476,
   "credit": "cricbuzz.com",
+  "espn_tried": true,
   "file": "hassan-khan.jpg",
   "name": "Hassan Khan",
   "score": 18.66,
   "source": "web",
-  "team": "Dubai Capitals"
+  "team": "Dubai Capitals",
+  "verified": true
  },
  "imam-ul-haq": {
   "checked": 1796566047,
@@ -166,11 +178,13 @@
  "joe-clarke": {
   "checked": 1796576599,
   "credit": "melbournerenegades.com.au",
+  "espn_tried": true,
   "file": "joe-clarke.jpg",
   "name": "Joe Clarke",
   "score": 21.27,
   "source": "web",
-  "team": "Desert Vipers"
+  "team": "Desert Vipers",
+  "verified": true
  },
  "joe-root": {
   "checked": 1796566256,
@@ -261,11 +275,13 @@
  "nangeyalia-khan": {
   "checked": 1796576644,
   "credit": "news18.com",
+  "espn_tried": true,
   "file": "nangeyalia-khan.jpg",
   "name": "Nangeyalia Khan",
   "score": 21.78,
   "source": "web",
-  "team": "Desert Vipers"
+  "team": "Desert Vipers",
+  "verified": true
  },
  "naseem-shah": {
   "checked": 1796565929,
@@ -279,11 +295,13 @@
  "noor-ahmad": {
   "checked": 1796576524,
   "credit": "insidesport.in",
+  "espn_tried": true,
   "file": "noor-ahmad.jpg",
   "name": "Noor Ahmad",
   "score": 11.559999999999999,
   "source": "web",
-  "team": "Dubai Capitals"
+  "team": "Dubai Capitals",
+  "verified": true
  },
  "pat-cummins": {
   "checked": 1796566289,
@@ -306,11 +324,13 @@
  "phil-salt": {
   "checked": 1796576429,
   "credit": "independent.co.uk",
+  "espn_tried": true,
   "file": "phil-salt.jpg",
   "name": "Phil Salt",
   "score": 21.15,
   "source": "web",
-  "team": "Dubai Capitals"
+  "team": "Dubai Capitals",
+  "verified": true
  },
  "rashid-khan": {
   "checked": 1796566300,
@@ -333,11 +353,13 @@
  "rovman-powell": {
   "checked": 1796576459,
   "credit": "sentinelassam.com",
+  "espn_tried": true,
   "file": "rovman-powell.jpg",
   "name": "Rovman Powell",
   "score": 14.59,
   "source": "web",
-  "team": "Dubai Capitals"
+  "team": "Dubai Capitals",
+  "verified": true
  },
  "saim-ayub": {
   "checked": 1796566866,
@@ -386,11 +408,13 @@
  "sediqullah-atal": {
   "checked": 1796576441,
   "credit": "hindi.cricketaddictor.com",
+  "espn_tried": true,
   "file": "sediqullah-atal.jpg",
   "name": "Sediqullah Atal",
   "score": 14.28,
   "source": "web",
-  "team": "Dubai Capitals"
+  "team": "Dubai Capitals",
+  "verified": true
  },
  "shadab-khan": {
   "checked": 1796576614,
@@ -423,11 +447,13 @@
  "shimron-hetmyer": {
   "checked": 1796576626,
   "credit": "dbcradio.net",
+  "espn_tried": true,
   "file": "shimron-hetmyer.jpg",
   "name": "Shimron Hetmyer",
   "score": 13.059999999999999,
   "source": "web",
-  "team": "Desert Vipers"
+  "team": "Desert Vipers",
+  "verified": true
  },
  "shubman-gill": {
   "checked": 1796566191,
