@@ -638,9 +638,24 @@ def get(name, team=None, refresh=False, fetch=True):
         ref = _face_feature(lead.img) if lead else None
     except Exception as e:
         log(f"  {name}: no reference face ({e})")
+    # photos a person marked as the wrong man: data/player_photos/not-him/<slug>-<n>.jpg
+    not_him = []
+    nd = os.path.join(LIB_DIR, "not-him")
+    for f in sorted(os.listdir(nd)) if os.path.isdir(nd) else []:
+        if f.startswith(s + "-"):
+            try:
+                ft = _face_feature(Image.open(os.path.join(nd, f)).convert("RGB"))
+                if ft:
+                    not_him.append(ft)
+            except Exception:
+                pass
     for group in ((lambda: [] if os.environ.get("PHOTO_FREE_ONLY") else _web_latest(name)), lambda: candidates(name)):
         for p in group():
             if p.source == "web":
+                wrong = [w for w in not_him if (same_person(w, p.img) or 0) >= SAME_PERSON]
+                if wrong:
+                    log(f"  {name}: web photo shows a man marked as not him, skipped")
+                    continue
                 sim = same_person(ref, p.img)
                 if sim is not None and sim < SAME_PERSON:
                     log(f"  {name}: web photo shows someone else (face match {sim:.2f}), skipped")

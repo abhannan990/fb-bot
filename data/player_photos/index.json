@@ -45,12 +45,9 @@
   "team": "Sri Lanka"
  },
  "fakhar-zaman": {
-  "checked": 1796566848,
-  "credit": "wisden.com",
-  "file": "fakhar-zaman.jpg",
+  "checked": 0,
+  "file": null,
   "name": "Fakhar Zaman",
-  "score": 13.54,
-  "source": "web",
   "team": "Pakistan"
  },
  "finn-allen": {
