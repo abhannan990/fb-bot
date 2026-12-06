@@ -1,6 +1,6 @@
 """Real crowd recordings for the stream's background sound, from Wikimedia Commons (free licences).
 
-python -m live.crowd -> assets/crowd/<slug>.ogg (48 kHz stereo) + assets/crowd/CREDITS.md
+python -m live.crowd -> assets/crowd/<slug>.ogg (48 kHz stereo, vorbis) + assets/crowd/CREDITS.md
 """
 import os
 import re
