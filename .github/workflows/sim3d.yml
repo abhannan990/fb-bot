@@ -1,0 +1,18 @@
+name: 3D clip (proof)
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["live/sim3d/**", ".github/workflows/sim3d.yml"]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq blender ffmpeg unzip file > /dev/null
+      - name: Probe
+        run: bash live/sim3d/probe.sh
