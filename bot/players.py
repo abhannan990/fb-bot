@@ -113,6 +113,53 @@ def _faces(img):
     return sorted(faces, key=lambda f: -f[2] * f[3])
 
 
+SFACE_URL = ("https://github.com/opencv/opencv_zoo/raw/main/models/face_recognition_sface/"
+             "face_recognition_sface_2021dec.onnx")
+SFACE = os.path.join(os.path.expanduser("~"), ".cache", "face_recognition_sface_2021dec.onnx")
+SAME_PERSON = 0.30   # SFace cosine similarity; below this the photo shows someone else
+
+
+def _face_feature(img):
+    """Face fingerprint of the biggest face (to check a web photo shows the same man as his Wikipedia photo)."""
+    try:
+        import cv2
+        import numpy as np
+    except Exception:
+        return None
+    model = _yunet()
+    if not model or not hasattr(cv2, "FaceRecognizerSF"):
+        return None
+    if not os.path.exists(SFACE):
+        try:
+            r = requests.get(SFACE_URL, timeout=120)
+            r.raise_for_status()
+            open(SFACE, "wb").write(r.content)
+        except Exception as e:
+            log(f"Face recognition model download failed: {e}")
+            return None
+    small = img.copy()
+    small.thumbnail((1600, 1600))
+    bgr = cv2.cvtColor(np.array(small.convert("RGB")), cv2.COLOR_RGB2BGR)
+    det = cv2.FaceDetectorYN.create(model, "", (small.width, small.height), 0.8, 0.3, 50)
+    _, rows = det.detect(bgr)
+    if rows is None or not len(rows):
+        return None
+    row = max(rows, key=lambda r: r[2] * r[3])
+    rec = cv2.FaceRecognizerSF.create(SFACE, "")
+    return rec, rec.feature(rec.alignCrop(bgr, row))
+
+
+def same_person(ref, img):
+    """Cosine similarity between a reference fingerprint and the photo's face (None = cannot tell)."""
+    if not ref:
+        return None
+    got = _face_feature(img)
+    if not got:
+        return None
+    import cv2
+    return float(ref[0].match(ref[1], got[1], cv2.FaceRecognizerSF_FR_COSINE))
+
+
 def _sharpness(img, box):
     try:
         import cv2
@@ -373,7 +420,14 @@ def _bing_free(name, limit=4):
     return out
 
 
-def _web_latest(name, limit=5):
+NOT_KIT = re.compile(r"\b(shalwar|kameez|kurta|sherwani|wedding|nikah|marriage|marries|married|eid|wife|daughter|award|awards|"
+                     r"ceremony|launch|meets|meeting|tuxedo|press conference|airport|birthday|brand ambassador|photoshoot|"
+                     r"fashion|movie|actress|selfie|umrah|hajj)\b", re.I)
+IN_KIT = re.compile(r"batting|bowling|\bbats\b|\bbowls\b|celebrat|during|match|innings|century|fifty|wicket|"
+                    r"\bshot\b|\bodi\b|\bt20|test\b|psl|ipl|bbl|world cup|nets|practice|training|fielding|jersey|kit", re.I)
+
+
+def _web_latest(name, limit=8):
     """Normal image search (newest photos first): Google Images through SerpApi when SERPAPI_KEY is set,
     otherwise Bing Images. Stock-photo sites (watermarks) and social sites are skipped, and the result's
     title or page must name the player."""
@@ -381,52 +435,72 @@ def _web_latest(name, limit=5):
     results = []   # (url, page, title)
     key = os.environ.get("SERPAPI_KEY")
     if key:
-        for tbs in ("qdr:y", None):   # past year first, then any time
+        for q, tbs in ((f"{name} batting", None), (f"{name} bowling", None), (f"{name} cricket match", "qdr:y"),
+                       (f"{name} cricketer", None)):   # photos in cricket kit first
             try:
-                params = {"engine": "google_images", "q": f"{name} cricketer", "api_key": key}
+                params = {"engine": "google_images", "q": q, "api_key": key}
                 if tbs:
                     params["tbs"] = tbs
                 j = requests.get("https://serpapi.com/search.json", timeout=40, params=params).json()
                 results += [(r.get("original", ""), r.get("link", ""), r.get("title") or "") for r in j.get("images_results", [])]
             except Exception as e:
                 log(f"Google (SerpApi) failed for {name}: {e}")
-            if len(results) >= 10:
+            if len(results) >= 60:
                 break
     if len(results) < 10:
         import html as H
         import json as J
-        for qft in ("+filterui:imagesize-large+filterui:age-lt525600", "+filterui:imagesize-large"):
+        for q in (f"{name} batting", f"{name} bowling", f"{name} cricketer"):
+            qft = "+filterui:imagesize-large"
             try:
                 html = requests.get("https://www.bing.com/images/search", timeout=25, headers=GOOGLE_UA, params={
-                    "q": f"{name} cricketer", "qft": qft, "form": "IRFLTR"}).text
+                    "q": q, "qft": qft, "form": "IRFLTR"}).text
             except Exception as e:
                 log(f"Bing failed for {name}: {e}")
                 continue
-            for raw in re.findall(r'\bm="(\{.*?\})"', html):
+            got = re.findall(r'\bm="(\{.*?\})"', html)
+            if sum(name.split()[-1].lower() in H.unescape(g).lower() for g in got) < 3:   # odd page: try once more
+                time.sleep(4)
+                try:
+                    html = requests.get("https://www.bing.com/images/search", timeout=25, headers=GOOGLE_UA, params={
+                        "q": q, "qft": qft, "form": "IRFLTR"}).text
+                    got = re.findall(r'\bm="(\{.*?\})"', html)
+                except Exception:
+                    pass
+            for raw in got:
                 try:
                     it = J.loads(H.unescape(raw))
                     results.append((it.get("murl", ""), it.get("purl", ""), it.get("t", "") or ""))
                 except Exception:
                     pass
-            if len(results) >= 10:
+            if len(results) >= 60:
                 break
     out, seen = [], set()
-    for url, page, title in results[:40]:
+    ranked = sorted(results[:80], key=lambda r: 0 if IN_KIT.search(r[2] + " " + r[1]) else 1)
+    why = {}
+    for url, page, title in ranked:
         if not url or url in seen or photos.BAD_HOSTS.search(url) or photos.BAD_HOSTS.search(page):
             continue
         seen.add(url)
         text = (title + " " + url + " " + page).lower().replace("-", " ").replace("_", " ")
         if not all(p in text for p in parts[-2:]):
+            why["name missing"] = why.get("name missing", 0) + 1
+            continue
+        if NOT_KIT.search(title + " " + page):   # not in cricket kit (shalwar kameez, events, ads...)
+            why["not in kit"] = why.get("not in kit", 0) + 1
             continue
         try:
             img = photos._load(url, min_side=MIN_SIDE)
         except Exception:
+            why["load failed or small"] = why.get("load failed or small", 0) + 1
             continue
         site = re.sub(r"^www\.", "", requests.utils.urlparse(page or url).netloc)
-        out.append(photos.Photo(img, site, "web"))
+        ph = photos.Photo(img, site, "web")
+        ph.kit = 6 if IN_KIT.search(text) else 0   # the page says it is a match / batting / bowling photo
+        out.append(ph)
         if len(out) >= limit:
             break
-    log(f"  {name}: web image search gave {len(out)} photos ({len(results)} results)")
+    log(f"  {name}: web image search gave {len(out)} photos ({len(results)} results, skipped {why})")
     return out
 
 
@@ -549,7 +623,8 @@ def get(name, team=None, refresh=False, fetch=True):
     s = slug(name)
     entry = idx.get(s)
     fresh = entry and time.time() - entry.get("checked", 0) < REFRESH_DAYS * 86400
-    if entry and entry.get("file") and os.path.exists(os.path.join(LIB_DIR, entry["file"])) and (fresh or not refresh):
+    rebuild = os.environ.get("PHOTO_REBUILD")   # search again even if a recent photo exists
+    if entry and entry.get("file") and os.path.exists(os.path.join(LIB_DIR, entry["file"])) and (fresh or not refresh) and not rebuild:
         return os.path.join(LIB_DIR, entry["file"]), entry.get("credit", "")
     if not refresh and entry and fresh and not entry.get("file"):
         return None, ""  # searched recently, nothing good: caller shows the player card
@@ -557,9 +632,37 @@ def get(name, team=None, refresh=False, fetch=True):
         return None, ""
     best = None
     # normal web image search first (newest photos); free-licence sources only when it finds nothing usable
+    ref = None   # his Wikipedia main photo: web photos must show the same face
+    try:
+        lead = next((p for p in _wikimedia(name, limit=2) if p.source == "wikimedia-lead"), None)
+        ref = _face_feature(lead.img) if lead else None
+    except Exception as e:
+        log(f"  {name}: no reference face ({e})")
+    # photos a person marked as the wrong man: data/player_photos/not-him/<slug>-<n>.jpg
+    not_him = []
+    nd = os.path.join(LIB_DIR, "not-him")
+    for f in sorted(os.listdir(nd)) if os.path.isdir(nd) else []:
+        if f.startswith(s + "-"):
+            try:
+                ft = _face_feature(Image.open(os.path.join(nd, f)).convert("RGB"))
+                if ft:
+                    not_him.append(ft)
+            except Exception:
+                pass
     for group in ((lambda: [] if os.environ.get("PHOTO_FREE_ONLY") else _web_latest(name)), lambda: candidates(name)):
         for p in group():
+            if p.source == "web":
+                wrong = [w for w in not_him if (same_person(w, p.img) or 0) >= SAME_PERSON]
+                if wrong:
+                    log(f"  {name}: web photo shows a man marked as not him, skipped")
+                    continue
+                sim = same_person(ref, p.img)
+                if sim is not None and sim < SAME_PERSON:
+                    log(f"  {name}: web photo shows someone else (face match {sim:.2f}), skipped")
+                    continue
             sc, face, why = score(p.img, lead=p.source == "wikimedia-lead")
+            if sc:
+                sc += getattr(p, "kit", 0)
             log(f"  {name}: {p.source} {p.img.size} -> {why} ({sc})")
             if sc and (best is None or sc > best[0]):
                 best = (sc, face, p)
@@ -574,6 +677,9 @@ def get(name, team=None, refresh=False, fetch=True):
         idx[s] = {"name": name, "team": team, "file": fn, "credit": p.credit, "source": p.source,
                   "score": sc, "checked": int(time.time())}
         log(f"  {name}: saved ({p.source}, score {sc})")
+    elif entry and entry.get("file") and os.path.exists(os.path.join(LIB_DIR, entry["file"])):
+        entry["checked"] = int(time.time())   # nothing better found: keep the photo we have
+        log(f"  {name}: nothing better found, keeping the saved photo")
     else:
         idx[s] = {"name": name, "team": team, "file": None, "checked": int(time.time())}
         log(f"  {name}: no good free photo, the player card will be used")
