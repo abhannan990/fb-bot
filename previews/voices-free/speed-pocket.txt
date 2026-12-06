@@ -1,0 +1,5 @@
+pocket-stuart_bell: 28.6s of speech in 10.0s of computing, speed 2.86x real time
+pocket-peter_yearsley: 23.9s of speech in 8.3s of computing, speed 2.89x real time
+pocket-bill_boerst: 27.6s of speech in 9.6s of computing, speed 2.89x real time
+pocket-george: 23.8s of speech in 8.1s of computing, speed 2.93x real time
+pocket-michael: 27.4s of speech in 9.3s of computing, speed 2.95x real time
