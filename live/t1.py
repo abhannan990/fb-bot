@@ -355,6 +355,12 @@ class T1(TV):
         if f.get("distance"):
             rows.append(("DISTANCE", f"{f['distance']} m", True))
         rows.append(("RESULT", res, True))
+        if len(rows) < 3 and bt:          # little detail in the feed: fill with the batter's and bowler's real figures
+            b_ = it.get("batsman") or {}
+            rows.append(("BATTER", f"{bt.upper()}  {b_.get('totalRuns', 0)} ({b_.get('faced', 0)})", False))
+        if len(rows) < 3 and bw:
+            w_ = it.get("bowler") or {}
+            rows.append(("BOWLER", f"{bw.upper()}  {w_.get('wickets', 0)}-{w_.get('conceded', 0)} ({w_.get('overs', 0):g})", False))
         rows = rows[:5]
         gap = min(110, 400 / max(1, len(rows)))
         tight = gap < 95
