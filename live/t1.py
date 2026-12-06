@@ -31,8 +31,14 @@ BAR_Y = 780                                  # score bar
 NEED_Y = 960                                 # gold bar
 TICK_Y = 1028
 SCENE_EVERY = 10.0
-CARD_BAT, CARD_BOWL = 16.0, 8.0              # seconds the striker / bowler card stays
+CARD_BAT, CARD_BOWL = 16.0, 8.0
+BALL_FOR = 9.0                               # seconds 'this ball' stays after each ball              # seconds the striker / bowler card stays
 BALL_COL = {"4": (0, 150, 255), "6": (240, 130, 0), "W": RED}
+
+
+def _nm(part):
+    a = (part or {}).get("athlete") or {}
+    return a.get("displayName") or a.get("name") or ""
 
 
 def runs_of(b):
@@ -41,6 +47,57 @@ def runs_of(b):
 
 def ball_col(b):
     return BALL_COL.get(b, GREY)
+
+
+# ---------- 'this ball': facts read from the ball's feed text (only what it actually says) ----------
+LENGTHS = [("full toss", "FULL TOSS"), ("yorker", "YORKER"), ("half-volley", "HALF-VOLLEY"), ("half volley", "HALF-VOLLEY"),
+           ("bouncer", "BOUNCER"), ("back of a length", "BACK OF A LENGTH"), ("short of a length", "SHORT OF A LENGTH"),
+           ("good length", "GOOD LENGTH"), ("short", "SHORT"), ("full", "FULL"), ("length", "GOOD LENGTH")]
+LINES = [("outside off", "OUTSIDE OFF"), ("off stump", "OFF STUMP"), ("middle stump", "MIDDLE"), ("on middle", "MIDDLE"),
+         ("leg stump", "LEG STUMP"), ("down leg", "DOWN LEG"), ("on the pads", "ON THE PADS"), ("wide", "WIDE")]
+SHOTS = [("reverse sweep", "REVERSE SWEEP"), ("reverse-sweep", "REVERSE SWEEP"), ("cover drive", "COVER DRIVE"),
+         ("straight drive", "STRAIGHT DRIVE"), ("sweep", "SWEEP"), ("scoop", "SCOOP"), ("ramp", "RAMP"), ("pull", "PULL"),
+         ("hook", "HOOK"), ("upper cut", "UPPER CUT"), ("cut", "CUT"), ("slog", "SLOG"), ("heave", "SLOG"),
+         ("flick", "FLICK"), ("glance", "GLANCE"), ("clip", "CLIP"), ("punch", "PUNCH"), ("drive", "DRIVE"),
+         ("loft", "LOFTED SHOT"), ("defend", "DEFENDED"), ("block", "BLOCKED"), ("leave", "LEFT ALONE"),
+         ("edge", "EDGE"), ("dab", "DAB"), ("nudge", "NUDGE"), ("swing", "SWING"), ("swat", "SWAT")]
+FIELD = [("third man", -150), ("fine leg", 155), ("long leg", 150), ("short fine", 160), ("backward point", -110),
+         ("backward square", 115), ("square leg", 95), ("deep midwicket", 60), ("midwicket", 60), ("mid-wicket", 60),
+         ("cow corner", 45), ("long-on", 22), ("long on", 22), ("mid-on", 25), ("mid on", 25), ("long-off", -22),
+         ("long off", -22), ("mid-off", -25), ("mid off", -25), ("extra cover", -50), ("cover", -68), ("point", -95),
+         ("gully", -125), ("slip", -160), ("keeper", 180), ("straight", 0), ("down the ground", 0), ("bowler", 0)]
+DEEP = ("deep", "long", "boundary", "rope", "fence", "stands", "third man", "fine leg", "cow corner", "six", "four")
+
+
+def _first(text, table):
+    for k, lab in table:
+        if re.search(r"\b" + re.escape(k), text):
+            return lab
+    return None
+
+
+def ball_facts(it):
+    """What this ball's feed text says: length, line, shot, where it went, speed and distance if mentioned."""
+    raw = " ".join(str((it or {}).get(k) or "") for k in ("text", "shortText"))
+    text = re.sub(r"<[^>]+>", " ", raw).lower()
+    out = {}
+    m = re.search(r"(\d{2,3}(?:\.\d)?)\s?(?:kph|km/h|kmph|kmh)", text)
+    if m and 60 <= float(m.group(1)) <= 165:
+        out["speed"] = m.group(1)
+    m = re.search(r"(\d{2,3})\s?(?:m|metres|meters)\b", text)
+    if m and 40 <= int(m.group(1)) <= 130:
+        out["distance"] = m.group(1)
+    ln, li = _first(text, LENGTHS), _first(text, LINES)
+    if ln or li:
+        out["length"] = " · ".join(x for x in (ln, li) if x)
+    sh = _first(text, SHOTS)
+    if sh:
+        out["shot"] = sh
+    for k, ang in FIELD:
+        if re.search(r"\b" + re.escape(k), text):
+            out["to"] = (k.replace("-", " ").upper(), ang, any(w in text for w in DEEP))
+            break
+    return out
 
 
 def night_bg():
@@ -94,6 +151,7 @@ class T1(TV):
         self.this_prev = 0
         self.tick = None
         self._spot_small = {}
+        self.ball_scene, self.ball_scene_t = None, -99.0
 
     # ---------- background ----------
     def _bg(self, t):
@@ -194,6 +252,10 @@ class T1(TV):
             if self.ball_t > 0 and 5 < t - self.ball_t < 120:
                 self.gap = self.gap * 0.7 + (t - self.ball_t) * 0.3
             self.ball_t = t
+            try:
+                self.ball_scene, self.ball_scene_t = self._scene_ball(up.ev, v), t
+            except Exception:
+                self.ball_scene = None
         if up.kind in ("six", "four", "wicket", "fifty", "hundred") and up.ev is not None:
             frame_now = self._compose(t)
             self.ev_kind, self.ev, self.ev_t = up.kind, up.ev, t
@@ -245,6 +307,83 @@ class T1(TV):
         if v.get("fow"):
             out.append(self._scene_fow(v))
         return [s for s in out if s]
+
+    def _scene_ball(self, ev, v):
+        it = ev.item or {}
+        f = ball_facts(it)
+        bw = _nm(it.get("bowler")) or (v.get("bowler") or {}).get("name", "")
+        bt = _nm(it.get("batsman"))
+        duel = f"{bw.split()[-1]}  ›  {bt.split()[-1]}" if bw and bt else ""
+        im, d = self._shell("THIS BALL", duel)
+        # field map: batter at the centre, bowler's end straight down
+        cx, cy, R = 330, 262, 188
+        d.ellipse((cx - R - 22, cy - R - 22, cx + R + 22, cy + R + 22), fill=(20, 40, 30, 255))
+        for i in range(8):
+            c = (28, 110, 50) if i % 2 else (34, 126, 58)
+            y0 = cy - R + i * 2 * R / 8
+            band = Image.new("L", im.size, 0)
+            ImageDraw.Draw(band).rectangle((cx - R, y0, cx + R, y0 + 2 * R / 8), fill=255)
+            circ = Image.new("L", im.size, 0)
+            ImageDraw.Draw(circ).ellipse((cx - R, cy - R, cx + R, cy + R), fill=255)
+            im.paste(c + (255,), (0, 0), ImageChops.multiply(band, circ))
+        d = ImageDraw.Draw(im)
+        d.ellipse((cx - R, cy - R, cx + R, cy + R), outline=WHITE, width=3)
+        for a in range(0, 360, 12):   # inner ring, dashed
+            r2 = R * 0.55
+            a0, a1 = math.radians(a), math.radians(a + 6)
+            d.line((cx + r2 * math.cos(a0), cy + r2 * math.sin(a0), cx + r2 * math.cos(a1), cy + r2 * math.sin(a1)),
+                   fill=(255, 255, 255, 120), width=2)
+        d.rectangle((cx - 9, cy - 4, cx + 9, cy + 60), fill=(205, 180, 125))
+        d.text((cx - R + 10, cy + R + 4), "OFF", font=IK(16), fill=MUTED)
+        d.text((cx + R - 10, cy + R + 4), "LEG", font=IK(16), fill=MUTED, anchor="ra")
+        runs = int(((it.get("scoreValue") if it.get("scoreValue") is not None else 0)) or 0)
+        out = ev.kind == "wicket"
+        res = "OUT" if out else ("SIX" if ev.kind == "six" else "FOUR" if ev.kind == "four" else
+                                 ("NO RUN" if runs == 0 else f"{runs} RUN{'S' if runs != 1 else ''}"))
+        if out:
+            how = (it.get("dismissal") or {}).get("type") or ""
+            res = f"OUT · {how.upper()}" if how else "OUT"
+        rows = []
+        if f.get("speed"):
+            rows.append(("SPEED", f"{f['speed']} km/h", True))
+        if f.get("length"):
+            rows.append(("LENGTH", f["length"], False))
+        if f.get("shot"):
+            rows.append(("SHOT", f["shot"], False))
+        if f.get("to"):
+            rows.append(("WENT TO", f["to"][0], False))
+        if f.get("distance"):
+            rows.append(("DISTANCE", f"{f['distance']} m", True))
+        rows.append(("RESULT", res, True))
+        rows = rows[:5]
+        gap = min(110, 400 / max(1, len(rows)))
+        tight = gap < 95
+        for i, (k_, s_, big) in enumerate(rows):
+            y = 76 + i * gap
+            d.text((720, y), k_, font=IK(18 if tight else 20), fill=CYAN)
+            col = RED if k_ == "RESULT" and out else (GOLD if k_ in ("RESULT", "DISTANCE") else WHITE)
+            size = (40 if tight else 50) if big else (28 if tight else 32)
+            d.text((720, y + (22 if tight else 26)), s_, font=fit(d, s_, A if big else IK, size, 450), fill=col)
+        to = f.get("to")
+        kind = ev.kind
+
+        def anim(dr, img, x, y, k, t, to=to, kind=kind):
+            if not to:
+                pr = 0.5 + 0.5 * math.sin(t * 4)
+                dr.ellipse((x + cx - 8 - 6 * pr, y + cy - 8 - 6 * pr, x + cx + 8 + 6 * pr, y + cy + 8 + 6 * pr),
+                           outline=GOLD, width=3)
+                return
+            _, ang, deep = to
+            a = math.radians(90 - ang)        # 0 = straight down the ground, off side on the left
+            L = R * (0.97 if deep or kind in ("four", "six") else 0.6) * ease(k * 1.3)
+            ex, ey = x + cx + L * math.cos(a), y + cy + L * math.sin(a)
+            col = GOLD if kind in ("four", "six") else (RED if kind == "wicket" else WHITE)
+            dr.line((x + cx, y + cy, ex, ey), fill=col, width=6)
+            pr = 0.5 + 0.5 * math.sin(t * 6)
+            r = 10 + 5 * pr
+            dr.ellipse((ex - r - 6, ey - r - 6, ex + r + 6, ey + r + 6), outline=col, width=2)
+            dr.ellipse((ex - 9, ey - 9, ex + 9, ey + 9), fill=(200, 25, 35), outline=WHITE, width=2)
+        return im, anim
 
     def _scene_manhattan(self, v, duel):
         im, d = self._shell("RUNS PER OVER", duel)
@@ -520,6 +659,14 @@ class T1(TV):
             age = t - t0
             img.paste(sp, (PX0, PY0), sp)
             anim(ImageDraw.Draw(img), img, PX0, PY0, ease(age / 1.6), t)
+            return
+        if self.ball_scene and 0 <= t - self.ball_scene_t < BALL_FOR and t - self.ball_scene_t < self.gap - 2:
+            sp, anim = self.ball_scene
+            age = t - self.ball_scene_t
+            e = ease(age / 0.5)
+            img.paste(sp, (PX0, PY0 + int(30 * (1 - e))), sp)
+            anim(ImageDraw.Draw(img), img, PX0, PY0 + int(30 * (1 - e)), ease((age - 0.4) / 1.2), t)
+            self.scene_t0 = t - 0.8              # the rotation starts fresh after it
             return
         if not self.scenes:
             return
