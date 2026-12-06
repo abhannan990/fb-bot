@@ -557,11 +557,15 @@ def run(args):
         return 1
     out = Output(args.out, rtmp, args.record, FPS)
     mix = Mixer()
-    if os.environ.get("LIVE_STYLE", "tv") == "classic":
+    style = os.environ.get("LIVE_STYLE", "t1")
+    if style == "classic":
         ren = Renderer()
-    else:
+    elif style == "tv":
         from live.tv import TV
         ren = TV(screen, match.info)
+    else:                             # template 1: night broadcast with real-data motion graphics
+        from live.t1 import T1
+        ren = T1(screen, match.info)
 
     inbox = queue.Queue()             # lists of updates made by the brain thread (live) or inline (replay)
     want_chat = threading.Event()
