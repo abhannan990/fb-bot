@@ -1,0 +1,22 @@
+name: Crowd sounds
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["live/crowd.py"]
+permissions:
+  contents: write
+jobs:
+  crowd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python -m live.crowd
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A assets/crowd
+          git diff --cached --quiet || git commit -m "crowd sounds"
+          for i in 1 2 3 4; do git pull --rebase --autostash && git push && break; sleep 10; done
