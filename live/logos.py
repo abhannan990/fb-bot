@@ -101,23 +101,27 @@ def web_logo(name):
             if key:
                 j = requests.get("https://serpapi.com/search.json", timeout=40, params={
                     "engine": "google_images", "q": q, "api_key": key}).json()
-                urls += [r.get("original", "") for r in j.get("images_results", [])[:15]]
+                urls += [(r.get("original", ""), (r.get("title") or "") + " " + (r.get("link") or ""))
+                         for r in j.get("images_results", [])[:30]]
             else:
                 html = requests.get("https://www.bing.com/images/search", timeout=25, params={"q": q, "form": "IRFLTR"},
                                     headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                                              "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"}).text
-                for raw in re.findall(r'\bm="(\{.*?\})"', html)[:15]:
+                for raw in re.findall(r'\bm="(\{.*?\})"', html)[:30]:
                     try:
-                        urls.append(J.loads(H.unescape(raw)).get("murl", ""))
+                        it = J.loads(H.unescape(raw))
+                        urls.append((it.get("murl", ""), (it.get("t") or "") + " " + (it.get("purl") or "")))
                     except Exception:
                         pass
         except Exception as e:
             log(f"logo search failed for {name}: {e}")
-        if len(urls) >= 10:
-            break
     words = [w for w in re.sub(r"[^a-z0-9 ]", " ", name.lower()).split() if len(w) > 2]
     best, why = None, {}
-    for u in dict.fromkeys(x for x in urls if x):
+    for u, title in dict.fromkeys(x for x in urls if x[0]):
+        text = (u + " " + title).lower().replace("-", " ").replace("_", " ")
+        if "logo" not in text or sum(w in text for w in words) < max(1, len(words) - 1):
+            why["not named as this team's logo"] = why.get("not named as this team's logo", 0) + 1
+            continue
         if re.search(r"shutterstock|alamy|gettyimages|istockphoto|dreamstime|123rf|depositphotos|vecteezy|freepik", u):
             continue
         try:
@@ -136,10 +140,7 @@ def web_logo(name):
         transparent = a.getextrema()[0] < 20 and sum(1 for x in a.resize((64, 64)).getdata() if x < 20) > 400
         small = im.convert("RGB").resize((96, 96))
         flat = len(set(small.getdata())) < 2600   # few colours: artwork, not a photo
-        named = any(x in u.lower() for x in words)
-        if not (transparent or flat):
-            why["photo, not artwork"] = why.get("photo, not artwork", 0) + 1
-            continue                   # a photo (city skyline, stadium...), not a logo
+        named = all(x in u.lower() for x in words)
         sc = (3 if transparent else 0) + (2 if flat else 0) + (1 if named else 0)
         if best is None or sc > best[0]:
             best = (sc, im, u)
