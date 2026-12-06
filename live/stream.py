@@ -11,6 +11,7 @@ import argparse
 import os
 import queue
 import random
+import re
 import subprocess
 import tempfile
 import threading
@@ -260,6 +261,49 @@ def fb_page_token(page, token):
         log(f"page token lookup failed: {e}")
     _PAGE_TOKEN[(page, token)] = out
     return out
+
+
+# ---------------- live video title and description (search keywords) ----------------
+ALIASES = {"ILT20": ["International League T20 Live", "DP World ILT20 Live", "UAE T20 League Live", "Emirates D20"],
+           "PSL": ["Pakistan Super League Live", "HBL PSL Live"], "BBL": ["Big Bash League Live", "Big Bash Live"],
+           "IPL": ["Indian Premier League Live", "TATA IPL Live"]}
+
+
+def live_text(info):
+    """Title and description for the live video, packed with the words people search for."""
+    import datetime
+    t = info.get("title") or "Live cricket"
+    league = info.get("league") or ""
+    m = re.search(r"\(([^)]+)\)", league)
+    words = [w for w in re.sub(r"\b(19|20)\d\d(/\d+)?\b", "", league).split() if w[:1].isalnum()]
+    short_ = m.group(1) if m else ("".join(w[0] for w in words).upper() if len(words) > 2 else " ".join(words)) or "Cricket"
+    full = re.sub(r"\s*\([^)]*\)", "", re.sub(r"\b(19|20)\d\d(/\d+)?\b", "", league)).strip(" -,") or short_
+    year = datetime.date.today().year
+    fmt = (info.get("format") or "T20").split()[0]
+    teams = [x["name"] for x in info.get("teams", [])][:2]
+    vs = " vs ".join(teams) if len(teams) == 2 else t
+    S = short_
+    kw = [f"{S} Live", f"{S} Live Cricket", f"{full} Live", f"{S} {year} Live", f"{S} Today Match Live",
+          f"{S} Live Streaming", f"{S} Cricket Live Today", f"{S} Match Today", f"{S} Score Live", f"{S} Live Score",
+          f"{S} Commentary", f"{vs} Live", f"{vs} Live Score", f"{vs} Live Streaming", f"{fmt} Cricket Live",
+          "Cricket Live Today", "Live Cricket Match", *ALIASES.get(S.upper(), []), f"{S} Highlights", f"{S} Match Updates",
+          "Cricket Match Live Streaming", "Today Cricket Match", "Live Cricket Score", "Ball by Ball Commentary"]
+    seen, out = set(), []
+    for k in kw:
+        if k.lower() not in seen:
+            seen.add(k.lower())
+            out.append(k)
+    tag = lambda x: "#" + re.sub(r"[^A-Za-z0-9]", "", x)
+    abbr = lambda n: "".join(w[0] for w in n.split() if w[:1].isalnum()).upper()
+    tags = [tag(S), tag(f"{S}{year}"), tag("".join(abbr(x) for x in teams) and "v".join(abbr(x) for x in teams)),
+            "#CricketLive", "#LiveCricket", tag(f"{S}Live")]
+    title = f"{vs} LIVE | {S} {year} Live Score & Commentary"
+    desc = (f"{vs} live: {full} {year}" + (f", {info.get('description')}" if info.get("description") else "") +
+            (f" at {info['venue']}" if info.get("venue") else "") + ".\n"
+            "Live score, ball-by-ball commentary, run rate, partnership and win chance, every ball as it happens.\n\n"
+            + ", ".join(out) + "\n\n" + " ".join(dict.fromkeys(x for x in tags if len(x) > 1)) +
+            "\n\nCommentary is AI-generated from live score data.")
+    return title, desc
 
 
 def fb_start(title, description):
@@ -544,10 +588,8 @@ def run(args):
     use_api = (not args.replay and os.environ.get("FB_LIVE", "1") != "0"
                and os.environ.get("FB_PAGE_ID") and os.environ.get("FB_PAGE_TOKEN"))
     if use_api:   # Facebook goes live by itself (no Go live button); the stream key is only the fallback
-        t = match.info.get("title", "Live cricket")
-        fb_id, url = fb_start(f"LIVE: {t} | Urdu commentary",
-                              f"{t} live score with Urdu commentary. {match.info.get('venue', '')}\n"
-                              "Commentary is AI-generated from live score data.")
+        title, desc = live_text(match.info)
+        fb_id, url = fb_start(title, desc)
         if url:
             rtmp.append(url)
     if fk and not fb_id:
