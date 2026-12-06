@@ -1,0 +1,1 @@
+chatterbox-turbo-george: 24.7s of speech in 79.5s of computing, speed 0.31x real time

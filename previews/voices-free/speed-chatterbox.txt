@@ -1,0 +1,2 @@
+chatterbox-george: 21.1s of speech in 204.1s of computing, speed 0.10x real time
+chatterbox-charles: 21.8s of speech in 197.5s of computing, speed 0.11x real time
