@@ -1,0 +1,35 @@
+name: Free voice samples
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["live/voice_free.py"]
+permissions:
+  contents: write
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chatterbox, pocket]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Install
+        run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          if [ "${{ matrix.engine }}" = chatterbox ]; then pip install -q chatterbox-tts; else pip install -q pocket-tts; fi
+      - run: python -m live.voice_free ${{ matrix.engine }}
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A previews/voices-free
+          git diff --cached --quiet || git commit -m "free voice samples: ${{ matrix.engine }}"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash && git push && break; sleep $((RANDOM % 10 + 5)); done
