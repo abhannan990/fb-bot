@@ -1,0 +1,24 @@
+name: Ball data probe (temporary)
+on:
+  push:
+    branches: ["claude/ball-data-probe-*"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          def get(u):
+              return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})))
+          for lg, ev in (("20921", "1557463"),):
+              u = f"https://site.web.api.espn.com/apis/site/v2/sports/cricket/{lg}/playbyplay?event={ev}&page=1"
+              c = get(u)["commentary"]
+              n = c.get("pageCount", 1)
+              items = get(u.replace("page=1", f"page={n}"))["commentary"]["items"]
+              it = items[-1]
+              print("KEYS", sorted(it.keys()))
+              print(json.dumps(it, indent=1)[:6000])
+              for it in items[-6:]:
+                  print("TEXT", it.get("shortText"), "|", it.get("text"))
+          PY
