@@ -17,14 +17,24 @@
   "source": "web",
   "team": "West Indies"
  },
+ "andries-gous": {
+  "checked": 1796576586,
+  "credit": "skysports.com",
+  "file": "andries-gous.jpg",
+  "name": "Andries Gous",
+  "score": 10.57,
+  "source": "web",
+  "team": "Desert Vipers"
+ },
  "babar-azam": {
-  "checked": 1796565849,
-  "credit": "sportscafe.in",
+  "checked": 1796576588,
+  "credit": "ESPN",
+  "espn_id": "348144",
   "file": "babar-azam.jpg",
   "name": "Babar Azam",
-  "score": 13.79,
-  "source": "web",
-  "team": "Pakistan"
+  "source": "espn",
+  "team": "Desert Vipers",
+  "verified": true
  },
  "charith-asalanka": {
   "checked": 1796566147,
@@ -43,6 +53,43 @@
   "score": 24.29,
   "source": "web",
   "team": "Sri Lanka"
+ },
+ "david-payne": {
+  "checked": 1796576657,
+  "credit": "gloucestershirelive.co.uk",
+  "file": "david-payne.jpg",
+  "name": "David Payne",
+  "score": 16.92,
+  "source": "web",
+  "team": "Desert Vipers"
+ },
+ "dushmantha-chameera": {
+  "checked": 1796576557,
+  "credit": "thepapare.com",
+  "file": "dushmantha-chameera.jpg",
+  "name": "Dushmantha Chameera",
+  "score": 13.6,
+  "source": "web",
+  "team": "Dubai Capitals"
+ },
+ "ethan-d-souza": {
+  "checked": 1796576676,
+  "credit": "sportsdp.com",
+  "file": "ethan-d-souza.jpg",
+  "name": "Ethan D'Souza",
+  "score": 5.68,
+  "source": "web",
+  "team": "Desert Vipers"
+ },
+ "faf-du-plessis": {
+  "checked": 1796576430,
+  "credit": "ESPN",
+  "espn_id": "44828",
+  "file": "faf-du-plessis.jpg",
+  "name": "Faf du Plessis",
+  "source": "espn",
+  "team": "Dubai Capitals",
+  "verified": true
  },
  "fakhar-zaman": {
   "checked": 1796567053,
@@ -80,6 +127,24 @@
   "source": "web",
   "team": "Pakistan"
  },
+ "hasan-nawaz": {
+  "checked": 1796576613,
+  "credit": "x.com",
+  "file": "hasan-nawaz.jpg",
+  "name": "Hasan Nawaz",
+  "score": 16.02,
+  "source": "web",
+  "team": "Desert Vipers"
+ },
+ "hassan-khan": {
+  "checked": 1796576476,
+  "credit": "cricbuzz.com",
+  "file": "hassan-khan.jpg",
+  "name": "Hassan Khan",
+  "score": 18.66,
+  "source": "web",
+  "team": "Dubai Capitals"
+ },
  "imam-ul-haq": {
   "checked": 1796566047,
   "credit": "Dave Morton / Public domain / Wikimedia Commons",
@@ -97,6 +162,15 @@
   "score": 18.060000000000002,
   "source": "web",
   "team": "India"
+ },
+ "joe-clarke": {
+  "checked": 1796576599,
+  "credit": "melbournerenegades.com.au",
+  "file": "joe-clarke.jpg",
+  "name": "Joe Clarke",
+  "score": 21.27,
+  "source": "web",
+  "team": "Desert Vipers"
  },
  "joe-root": {
   "checked": 1796566256,
@@ -134,6 +208,23 @@
   "source": "web",
   "team": "Sri Lanka"
  },
+ "marcus-stoinis": {
+  "checked": 1796576442,
+  "credit": "ESPN",
+  "espn_id": "325012",
+  "file": "marcus-stoinis.jpg",
+  "name": "Marcus Stoinis",
+  "source": "espn",
+  "team": "Dubai Capitals",
+  "verified": true
+ },
+ "mark-adair": {
+  "checked": 1796576499,
+  "espn_tried": true,
+  "file": null,
+  "name": "Mark Adair",
+  "team": "Dubai Capitals"
+ },
  "mohammad-rizwan": {
   "checked": 1796565860,
   "credit": "battingwithbimal.com",
@@ -143,6 +234,39 @@
   "source": "web",
   "team": "Pakistan"
  },
+ "muhammad-arfan": {
+  "checked": 1796576511,
+  "espn_tried": true,
+  "file": null,
+  "name": "Muhammad Arfan",
+  "team": "Dubai Capitals"
+ },
+ "muhammad-zuhaib": {
+  "checked": 1796576537,
+  "espn_tried": true,
+  "file": null,
+  "name": "Muhammad Zuhaib",
+  "team": "Dubai Capitals"
+ },
+ "mujeeb-ur-rahman": {
+  "checked": 1796576678,
+  "credit": "ESPN",
+  "espn_id": "974109",
+  "file": "mujeeb-ur-rahman.jpg",
+  "name": "Mujeeb Ur Rahman",
+  "source": "espn",
+  "team": "Desert Vipers",
+  "verified": true
+ },
+ "nangeyalia-khan": {
+  "checked": 1796576644,
+  "credit": "news18.com",
+  "file": "nangeyalia-khan.jpg",
+  "name": "Nangeyalia Khan",
+  "score": 21.78,
+  "source": "web",
+  "team": "Desert Vipers"
+ },
  "naseem-shah": {
   "checked": 1796565929,
   "credit": "foxsports.com.au",
@@ -151,6 +275,15 @@
   "score": 11.86,
   "source": "web",
   "team": "Pakistan"
+ },
+ "noor-ahmad": {
+  "checked": 1796576524,
+  "credit": "insidesport.in",
+  "file": "noor-ahmad.jpg",
+  "name": "Noor Ahmad",
+  "score": 11.559999999999999,
+  "source": "web",
+  "team": "Dubai Capitals"
  },
  "pat-cummins": {
   "checked": 1796566289,
@@ -170,6 +303,15 @@
   "source": "web",
   "team": "Sri Lanka"
  },
+ "phil-salt": {
+  "checked": 1796576429,
+  "credit": "independent.co.uk",
+  "file": "phil-salt.jpg",
+  "name": "Phil Salt",
+  "score": 21.15,
+  "source": "web",
+  "team": "Dubai Capitals"
+ },
  "rashid-khan": {
   "checked": 1796566300,
   "credit": "mid-day.com",
@@ -187,6 +329,15 @@
   "score": 25.6,
   "source": "web",
   "team": "India"
+ },
+ "rovman-powell": {
+  "checked": 1796576459,
+  "credit": "sentinelassam.com",
+  "file": "rovman-powell.jpg",
+  "name": "Rovman Powell",
+  "score": 14.59,
+  "source": "web",
+  "team": "Dubai Capitals"
  },
  "saim-ayub": {
   "checked": 1796566866,
@@ -206,6 +357,23 @@
   "source": "web",
   "team": "Pakistan"
  },
+ "sam-billings": {
+  "checked": 1796576444,
+  "credit": "ESPN",
+  "espn_id": "297628",
+  "file": "sam-billings.jpg",
+  "name": "Sam Billings",
+  "source": "espn",
+  "team": "Dubai Capitals",
+  "verified": true
+ },
+ "sanjay-pahal": {
+  "checked": 1796576636,
+  "espn_tried": true,
+  "file": null,
+  "name": "Sanjay Pahal",
+  "team": "Desert Vipers"
+ },
  "saud-shakeel": {
   "checked": 1796566066,
   "credit": "bbc.co.uk",
@@ -215,14 +383,24 @@
   "source": "web",
   "team": "Pakistan"
  },
+ "sediqullah-atal": {
+  "checked": 1796576441,
+  "credit": "hindi.cricketaddictor.com",
+  "file": "sediqullah-atal.jpg",
+  "name": "Sediqullah Atal",
+  "score": 14.28,
+  "source": "web",
+  "team": "Dubai Capitals"
+ },
  "shadab-khan": {
-  "checked": 1796566011,
-  "credit": "hindi.sportskeeda.com",
+  "checked": 1796576614,
+  "credit": "ESPN",
+  "espn_id": "922943",
   "file": "shadab-khan.jpg",
   "name": "Shadab Khan",
-  "score": 13.98,
-  "source": "web",
-  "team": "Pakistan"
+  "source": "espn",
+  "team": "Desert Vipers",
+  "verified": true
  },
  "shaheen-afridi": {
   "checked": 1796565881,
@@ -241,6 +419,15 @@
   "score": 21.97,
   "source": "web",
   "team": "Bangladesh"
+ },
+ "shimron-hetmyer": {
+  "checked": 1796576626,
+  "credit": "dbcradio.net",
+  "file": "shimron-hetmyer.jpg",
+  "name": "Shimron Hetmyer",
+  "score": 13.059999999999999,
+  "source": "web",
+  "team": "Desert Vipers"
  },
  "shubman-gill": {
   "checked": 1796566191,
@@ -268,6 +455,16 @@
   "score": 18.27,
   "source": "web",
   "team": "India"
+ },
+ "tom-curran": {
+  "checked": 1796576627,
+  "credit": "ESPN",
+  "espn_id": "550235",
+  "file": "tom-curran.jpg",
+  "name": "Tom Curran",
+  "source": "espn",
+  "team": "Desert Vipers",
+  "verified": true
  },
  "virat-kohli": {
   "checked": 1796566169,
