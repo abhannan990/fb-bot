@@ -115,6 +115,62 @@ def pocket():
         run("pocket", v, say)
 
 
+def cbonnx():
+    """Chatterbox Turbo as ONNX on CPU, at several precisions (speed vs quality)."""
+    import numpy as np
+    import onnxruntime as ort
+    import librosa
+    from transformers import AutoTokenizer
+    from huggingface_hub import hf_hub_download
+    MID, CSR = "ResembleAI/chatterbox-turbo-ONNX", 24000
+    tok = AutoTokenizer.from_pretrained(MID)
+    so = ort.SessionOptions(); so.intra_op_num_threads = os.cpu_count()
+    def dl(name, dtype):
+        suf = "" if dtype == "fp32" else "_quantized" if dtype == "q8" else f"_{dtype}"
+        f = f"{name}{suf}.onnx"; g = hf_hub_download(MID, subfolder="onnx", filename=f)
+        try:
+            hf_hub_download(MID, subfolder="onnx", filename=f + "_data")
+        except Exception:
+            pass
+        return ort.InferenceSession(g, so, providers=["CPUExecutionProvider"])
+    audio = librosa.load(ref("p315"), sr=CSR)[0][None, :].astype(np.float32)
+    for dtype in ["q4", "q8", "fp32"]:
+        try:
+            S = {k: dl(n, dtype) for k, n in [("sp", "speech_encoder"), ("em", "embed_tokens"), ("lm", "language_model"), ("de", "conditional_decoder")]}
+        except Exception as e:
+            print("skip", dtype, e); continue
+        cond = S["sp"].run(None, {"audio_values": audio})
+        def say(text, mood, S=S, cond=cond):
+            cond_emb, prompt_tok, spk_emb, spk_feat = cond
+            ids = tok(text, return_tensors="np")["input_ids"].astype(np.int64)
+            gen = np.array([[6561]], np.int64)
+            for step in range(700):
+                te = S["em"].run(None, {"input_ids": ids})[0]
+                if step == 0:
+                    emb = np.concatenate((cond_emb, te), axis=1); b, L, _ = emb.shape
+                    past = {i.name: np.zeros([b, 16, 0, 64], np.float16 if i.type == "tensor(float16)" else np.float32)
+                            for i in S["lm"].get_inputs() if "past_key_values" in i.name}
+                    mask = np.ones((b, L), np.int64); pos = np.arange(L, dtype=np.int64)[None, :]
+                else:
+                    emb = te
+                logits, *pres = S["lm"].run(None, dict(inputs_embeds=emb, attention_mask=mask, position_ids=pos, **past))
+                lg = logits[:, -1, :].astype(np.float32)
+                pk = np.take_along_axis(lg, gen, axis=1)
+                np.put_along_axis(lg, gen, np.where(pk < 0, pk * 1.2, pk / 1.2), axis=1)
+                nid = np.argmax(lg, axis=-1, keepdims=True).astype(np.int64)
+                gen = np.concatenate((gen, nid), axis=-1)
+                if nid[0, 0] == 6562:
+                    break
+                mask = np.concatenate([mask, np.ones((b, 1), np.int64)], axis=1); pos = pos[:, -1:] + 1
+                for j, k in enumerate(past):
+                    past[k] = pres[j]
+                ids = nid
+            sp = np.concatenate([prompt_tok, gen[:, 1:-1], np.full((1, 3), 4299, np.int64)], axis=1)
+            wav = S["de"].run(None, dict(speech_tokens=sp, speaker_embeddings=spk_emb, speaker_features=spk_feat))[0].squeeze(0)
+            return wav, CSR
+        run("chatterbox-turbo-onnx-" + dtype, "george", say)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    {"chatterbox": chatterbox, "pocket": pocket}[sys.argv[1]]()
+    {"chatterbox": chatterbox, "pocket": pocket, "cbonnx": cbonnx}[sys.argv[1]]()

@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chatterbox, pocket]
+        engine: [cbonnx]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,7 +23,7 @@ jobs:
       - name: Install
         run: |
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          if [ "${{ matrix.engine }}" = chatterbox ]; then pip install -q chatterbox-tts; else pip install -q pocket-tts; fi
+          if [ "${{ matrix.engine }}" = chatterbox ]; then pip install -q chatterbox-tts; elif [ "${{ matrix.engine }}" = cbonnx ]; then pip install -q onnxruntime librosa transformers huggingface_hub soundfile; else pip install -q pocket-tts; fi
       - run: python -m live.voice_free ${{ matrix.engine }}
       - name: Save
         if: always()
