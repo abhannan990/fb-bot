@@ -80,13 +80,14 @@ bpy.context.object.data.materials.append(adboard())
 # stands with crowd (voronoi random colour per cell)
 def crowd():
     m = bpy.data.materials.new("crowd"); m.use_nodes = True; n = m.node_tree.nodes; b = n["Principled BSDF"]
-    v = n.new("ShaderNodeTexVoronoi"); v.inputs["Scale"].default_value = 900
+    v = n.new("ShaderNodeTexVoronoi"); v.inputs["Scale"].default_value = 260
     tc = n.new("ShaderNodeTexCoord"); link(m, tc.outputs["Object"], v.inputs[0])
     hsv = n.new("ShaderNodeHueSaturation"); hsv.inputs["Value"].default_value = 0.8; hsv.inputs["Saturation"].default_value = 0.8
     link(m, v.outputs["Color"], hsv.inputs["Color"])
     g = n.new("ShaderNodeMix"); g.data_type = "RGBA"; g.inputs["Factor"].default_value = 0.35
     g.inputs[7].default_value = (0.0, 0.35, 0.12, 1)
     link(m, hsv.outputs[0], g.inputs[6]); link(m, g.outputs[2], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 1
+    link(m, g.outputs[2], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 0.6
     return m
 cm = crowd(); dark = mat("concrete", (0.12, 0.12, 0.14), 0.8)
 for i in range(10):
@@ -105,7 +106,7 @@ for a in (45, 135, 225, 315):
     bpy.ops.mesh.primitive_plane_add(size=9, location=(x * 0.97, y * 0.97, 56))
     pl = bpy.context.object; pl.rotation_euler = (math.radians(60), 0, math.radians(a + 90)); pl.data.materials.append(lamp)
     bpy.ops.object.light_add(type="SPOT", location=(x * 0.95, y * 0.95, 55))
-    L = bpy.context.object; L.data.energy = 9e6; L.data.spot_size = math.radians(70); L.data.shadow_soft_size = 3
+    L = bpy.context.object; L.data.energy = float(os.environ.get("FLOOD", "4e5")); L.data.spot_size = math.radians(70); L.data.shadow_soft_size = 3
     L.rotation_euler = (Vector((0, 0, 0)) - L.location).to_track_quat("-Z", "Y").to_euler()
 
 # night sky
@@ -119,10 +120,11 @@ imported = [o for o in bpy.data.objects if o not in before]
 arm = next(o for o in imported if o.type == "ARMATURE")
 
 mesh = next(o for o in imported if o.type == "MESH" and o.name.startswith("Mannequin"))
+arm.hide_render = True; mesh.hide_render = True; arm.location = (0, 300, -50)
 for o in imported:
     if o.type == "MESH" and o is not mesh:
         bpy.data.objects.remove(o)
-A = {a.name: a for a in bpy.data.actions}
+A = {a.name[:-4] if a.name.endswith("_Rig") else a.name: a for a in bpy.data.actions}
 FPS = 25; sc.render.fps = FPS
 
 def kit(color, name):
@@ -132,6 +134,7 @@ def kit(color, name):
 def player(name, loc, face_deg, color, helmet=False, bat=False, pads=False):
     r = arm.copy(); r.data = arm.data; r.name = name + "_rig"; bpy.context.collection.objects.link(r)
     m = mesh.copy(); m.data = mesh.data.copy(); m.name = name; bpy.context.collection.objects.link(m)
+    m.hide_render = False; r.hide_render = False
     m.parent = r
     for md in m.modifiers:
         if md.type == "ARMATURE": md.object = r
@@ -154,6 +157,7 @@ def nla(rig, steps):
     for act, f0, f1, speed in steps:
         a = A[act]
         st = tr.strips.new(act, int(f0), a)
+        if act.endswith("Loop"): pass
         alen = a.frame_range[1] - a.frame_range[0]
         st.scale = 1 / speed
         want = f1 - f0; one = alen * st.scale
@@ -216,25 +220,27 @@ for fc in ball.animation_data.action.fcurves if hasattr(ball.animation_data.acti
 def cam(name, loc, lens):
     c = bpy.data.cameras.new(name); c.lens = lens; o = bpy.data.objects.new(name, c)
     bpy.context.collection.objects.link(o); o.location = loc; return o
-tv = cam("tv_main", (0, -48, 10.5), 150)
-tgt = bpy.data.objects.new("tv_target", None); bpy.context.collection.objects.link(tgt); tgt.location = (0, 6, 1.0)
+tv = cam("tv_main", (0.6, -62, 13), 115)
+tgt = bpy.data.objects.new("tv_target", None); bpy.context.collection.objects.link(tgt); tgt.location = (0, 1.5, 0.6)
 con = tv.constraints.new("TRACK_TO"); con.target = tgt; con.track_axis = "TRACK_NEGATIVE_Z"; con.up_axis = "UP_Y"
-wide = cam("wide", (-18, 34, 16), 45)
+wide = cam("wide", (-6, 22, 5), 55)
 con = wide.constraints.new("TRACK_TO"); con.target = ball; con.track_axis = "TRACK_NEGATIVE_Z"; con.up_axis = "UP_Y"
-wide.keyframe_insert("location", frame=106); wide.location = (-30, 22, 13); wide.keyframe_insert("location", frame=200)
+wide.keyframe_insert("location", frame=106); wide.location = (-34, 12, 4.5); wide.keyframe_insert("location", frame=200)
 m1 = sc.timeline_markers.new("tv", frame=1); m1.camera = tv
 m2 = sc.timeline_markers.new("wide", frame=108); m2.camera = wide
 sc.camera = tv
 
 # ---------- render ----------
 sc.render.engine = "CYCLES"
-sc.cycles.device = "CPU"; sc.cycles.samples = int(os.environ.get("SAMPLES", "24")); sc.cycles.use_denoising = True
+sc.cycles.device = "CPU"; sc.cycles.samples = int(os.environ.get("SAMPLES", "16")); sc.cycles.use_denoising = True
 try: sc.cycles.denoiser = "OPENIMAGEDENOISE"
 except Exception: pass
-sc.render.resolution_x, sc.render.resolution_y = 1280, 720
+sc.render.resolution_x, sc.render.resolution_y = 960, 540
 sc.render.use_motion_blur = True
 sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Punchy" if "AgX - Punchy" in [l for l in ["AgX - Punchy"]] else "None"
 sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 90
+if os.environ.get("QUICK"):
+    sc.cycles.samples = 16; sc.render.resolution_x, sc.render.resolution_y = 640, 360; sc.render.use_motion_blur = False; sc.cycles.use_denoising = False
 if MODE == "still":
     for f in (60, 104, 150):
         sc.frame_set(f); sc.render.filepath = f"{OUT}/still_{f}.jpg"; bpy.ops.render.render(write_still=True)

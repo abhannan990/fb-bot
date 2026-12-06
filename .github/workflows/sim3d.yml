@@ -21,7 +21,7 @@ jobs:
       - name: Probe
         run: bash live/sim3d/probe.sh
         env:
-          SIM_MODE: ${{ github.event.inputs.mode || 'still' }}
+          SIM_MODE: ${{ github.event.inputs.mode || 'clip' }}
       - name: Save
         run: |
           git config user.name "github-actions[bot]"
