@@ -116,18 +116,21 @@ def web_logo(name):
         if len(urls) >= 10:
             break
     words = [w for w in re.sub(r"[^a-z0-9 ]", " ", name.lower()).split() if len(w) > 2]
-    best = None
+    best, why = None, {}
     for u in dict.fromkeys(x for x in urls if x):
         if re.search(r"shutterstock|alamy|gettyimages|istockphoto|dreamstime|123rf|depositphotos|vecteezy|freepik", u):
             continue
         try:
-            r = requests.get(u, timeout=15, headers=UA)
+            r = requests.get(u, timeout=15, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                             "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"})
             r.raise_for_status()
             im = Image.open(io.BytesIO(r.content)).convert("RGBA")
         except Exception:
+            why["download failed"] = why.get("download failed", 0) + 1
             continue
         w, h = im.size
         if min(w, h) < 120 or not 0.5 <= w / h <= 2.0:
+            why["size or shape"] = why.get("size or shape", 0) + 1
             continue
         a = im.getchannel("A")
         transparent = a.getextrema()[0] < 20 and sum(1 for x in a.resize((64, 64)).getdata() if x < 20) > 400
@@ -135,12 +138,14 @@ def web_logo(name):
         flat = len(set(small.getdata())) < 2600   # few colours: artwork, not a photo
         named = any(x in u.lower() for x in words)
         if not (transparent or flat):
+            why["photo, not artwork"] = why.get("photo, not artwork", 0) + 1
             continue                   # a photo (city skyline, stadium...), not a logo
         sc = (3 if transparent else 0) + (2 if flat else 0) + (1 if named else 0)
         if best is None or sc > best[0]:
             best = (sc, im, u)
         if sc >= 5:
             break
+    log(f"logo search for {name}: {len(urls)} results, skipped {why}, {'found one' if best else 'none usable'}")
     im = None
     if best:
         im = best[1]
