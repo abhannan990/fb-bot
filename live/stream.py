@@ -59,13 +59,56 @@ def _crowd_bed(seconds=12):
     return (st * 2200).astype(np.float32)
 
 
+CROWD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "crowd")
+CROWD_BED = ["360703-eguobyte-large-crowd-medium-distance-stereo.ogg", "211146-unfa-another-crowd.ogg"]
+CROWD_FX = {   # big moment -> [(file, start s, length s, level dBFS)]
+    "six": [("arrowhead-stadium-crowd-noise.ogg", 0, 6, -15), ("f1-race-crowd-applause-air-horns.ogg", 8.5, 6.5, -19)],
+    "wicket": [("arrowhead-stadium-crowd-noise.ogg", 4, 6, -15), ("applause-at-a12-sep-9-2023-12-56-51.ogg", 0, 6, -24)],
+    "four": [("arrowhead-stadium-crowd-noise.ogg", 7, 4.5, -18), ("thomas-bresson-applaudissements.ogg", 0, 6, -23)],
+    "fifty": [("thomas-bresson-applaudissements.ogg", 10, 9, -19), ("in-the-crowd.ogg", 0, 9, -24)],
+    "hundred": [("thomas-bresson-applaudissements.ogg", 20, 12, -17), ("f1-race-crowd-applause-air-horns.ogg", 8.5, 7, -19)],
+}
+
+
+def _load_crowd(name, start=0.0, length=None, db=-26.0):
+    """A free-licensed crowd recording (assets/crowd, see CREDITS.md) -> float32 (n,2) at SR, scaled to a set loudness."""
+    cmd = ["ffmpeg", "-v", "error", "-ss", str(start)] + (["-t", str(length)] if length else []) + \
+          ["-i", os.path.join(CROWD, name), "-ar", str(SR), "-ac", "2", "-f", "f32le", "-"]
+    a = np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
+    if not len(a):
+        raise ValueError(f"empty {name}")
+    a *= (10 ** (db / 20)) / (np.sqrt(np.mean(a ** 2)) + 1e-9) * 32767
+    f = min(len(a) // 4, int(SR * 0.4))
+    a[:f] *= np.linspace(0, 1, f)[:, None]
+    a[-f * 3:] *= np.linspace(1, 0, f * 3)[:, None]
+    return a
+
+
+def _real_bed():
+    """Two long crowd recordings looped at different lengths, so the mix never repeats exactly."""
+    beds = []
+    for name, db in zip(CROWD_BED, (-27, -29)):
+        a = _load_crowd(name, db=db)
+        x = SR * 2   # crossfade the loop seam
+        a[:x] = a[:x] * np.linspace(0, 1, x)[:, None] + a[-x:] * np.linspace(1, 0, x)[:, None]
+        beds.append(a[:-x])
+    return beds
+
+
 class Mixer:
-    """Voice clips over a crowd bed, with a crowd swell for big moments. Produces one frame of audio at a time."""
+    """Voice clips over a nonstop crowd, with real crowd roars for big moments. Produces one frame of audio at a time."""
 
     def __init__(self):
-        self.bed = _crowd_bed()
-        self.pos = 0
-        self.clips = []          # [array float32 (n,2), offset]
+        try:
+            self.beds = _real_bed()
+            self.fx = {k: [_load_crowd(f, s, l, db) for f, s, l, db in v] for k, v in CROWD_FX.items()}
+            log("Crowd: real recordings")
+        except Exception as e:
+            log(f"Crowd recordings not available ({e}), using the made-up murmur")
+            self.beds, self.fx = [_crowd_bed()], {}
+        self.bpos = [0] * len(self.beds)
+        self.clips = []          # [array float32 (n,2), offset, is_chat]
+        self.crowd = []          # crowd reaction clips [array, offset]
         self.swell = 0.0
 
     def add_voice(self, pcm, chat=False):
@@ -86,19 +129,31 @@ class Mixer:
                     a[o:o + n] *= np.linspace(1, 0, n)[:, None]
                     c[0] = a
 
-    def cheer(self, strength=1.0):
+    def cheer(self, strength=1.0, kind=None):
         self.swell = max(self.swell, strength)
+        for a in self.fx.get(kind, []):
+            self.crowd.append([a, 0])
 
     def busy(self):
         return bool(self.clips)
 
     def frame(self):
         n = SPF
-        idx = (np.arange(n) + self.pos) % len(self.bed)
-        self.pos = (self.pos + n) % len(self.bed)
-        lvl = 0.35 + 2.2 * self.swell
-        out = self.bed[idx] * lvl
-        self.swell *= 0.965
+        out = np.zeros((n, 2), np.float32)
+        for k, bed in enumerate(self.beds):
+            idx = (np.arange(n) + self.bpos[k]) % len(bed)
+            self.bpos[k] = (self.bpos[k] + n) % len(bed)
+            out += bed[idx]
+        out *= (1.0 + 0.6 * self.swell) if self.fx else (0.35 + 2.2 * self.swell)
+        self.swell *= 0.985 if self.fx else 0.965
+        keepc = []
+        for c in self.crowd:
+            part = c[0][c[1]:c[1] + n]
+            out[:len(part)] += part
+            c[1] += n
+            if c[1] < len(c[0]):
+                keepc.append(c)
+        self.crowd = keepc
         voice = np.zeros((n, 2), np.float32)
         keep = []
         for c in self.clips:
@@ -605,9 +660,9 @@ def run(args):
                 if up.popup is not None:   # let every graphic stay on screen long enough to read
                     ball_voice_end = max(ball_voice_end, t + POP_SECONDS - 0.2)
                 if up.kind in ("six", "wicket", "hundred"):
-                    mix.cheer(1.0)
+                    mix.cheer(1.0, up.kind)
                 elif up.kind in ("four", "fifty"):
-                    mix.cheer(0.6)
+                    mix.cheer(0.6, up.kind)
                 if up.ev is not None:
                     chats, chat_slot = 0, None   # a new ball: old chat is stale
                     if args.replay:
