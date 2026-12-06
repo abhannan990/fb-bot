@@ -11,7 +11,7 @@ import requests
 API = "https://commons.wikimedia.org/w/api.php"
 H = {"User-Agent": "fb-bot-crowd/1.0 (cricket stream ambience)"}
 OUT = "assets/crowd"
-QUERIES = ["cricket crowd", "cricket stadium crowd", "stadium crowd ambience", "crowd cheering stadium",
+QUERIES = ["crowd", "audience", "applause", "cheering", "stadium", "match atmosphere", "spectators", "cricket crowd", "cricket stadium crowd", "stadium crowd ambience", "crowd cheering stadium",
            "football crowd", "crowd applause", "stadium atmosphere", "crowd roar", "fans cheering", "crowd noise"]
 OK_LIC = ("cc0", "public domain", "pd", "cc by", "cc-by")
 EXT = (".ogg", ".oga", ".wav", ".flac", ".mp3", ".opus")
@@ -34,8 +34,8 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     seen, credits = set(), []
     for q in QUERIES:
-        j = api(action="query", generator="search", gsrsearch=f"{q} filetype:audio", gsrnamespace=6, gsrlimit=30,
-                prop="imageinfo", iiprop="url|size|extmetadata|mediatype")
+        j = api(action="query", generator="search", gsrsearch=f"{q} filemime:audio", gsrnamespace=6, gsrlimit=50,
+                prop="imageinfo|videoinfo", iiprop="url|size|extmetadata|mediatype", viprop="size")
         for p in (j.get("query") or {}).get("pages", {}).values():
             t = p.get("title", ""); ii = (p.get("imageinfo") or [{}])[0]
             if t in seen or not t.lower().endswith(EXT):
@@ -44,9 +44,10 @@ def main():
             meta = ii.get("extmetadata", {})
             lic = (meta.get("LicenseShortName") or {}).get("value", "")
             dur = float(ii.get("duration") or 0)
-            if not lic.lower().startswith(OK_LIC) or "nc" in lic.lower() or "nd" in lic.lower():
+            print("cand", t, round(dur), lic, ii.get("size"))
+            if not lic.lower().startswith(OK_LIC) or "-nc" in lic.lower() or "-nd" in lic.lower():
                 continue
-            if dur < 8 or ii.get("size", 0) > 40e6:
+            if (dur and dur < 8) or ii.get("size", 0) > 40e6:
                 continue
             name = slug(t.split(":", 1)[1].rsplit(".", 1)[0]) + "." + t.rsplit(".", 1)[1].lower()
             r = requests.get(ii["url"], headers=H, timeout=120)
