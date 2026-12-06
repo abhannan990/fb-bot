@@ -13,6 +13,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Blender
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq blender ffmpeg unzip file > /dev/null
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq blender python3-numpy ffmpeg unzip file > /dev/null
       - name: Probe
         run: bash live/sim3d/probe.sh
