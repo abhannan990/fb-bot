@@ -1,0 +1,22 @@
+name: Venue photos
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["live/venues.py"]
+permissions:
+  contents: write
+jobs:
+  venues:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python -m live.venues
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A assets/venues
+          git diff --cached --quiet || git commit -m "venue photos"
+          for i in 1 2 3 4; do git pull --rebase --autostash && git push && break; sleep 10; done
