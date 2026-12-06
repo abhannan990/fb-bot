@@ -96,7 +96,7 @@ def web_logo(name):
         return _mem[k]
     urls = []
     key = os.environ.get("SERPAPI_KEY")
-    for q in (f"{name} logo png", f"{name} cricket logo"):
+    for q in (f"{name} cricket team logo transparent png", f"{name} logo png"):
         try:
             if key:
                 j = requests.get("https://serpapi.com/search.json", timeout=40, params={
@@ -130,12 +130,16 @@ def web_logo(name):
         if min(w, h) < 120 or not 0.5 <= w / h <= 2.0:
             continue
         a = im.getchannel("A")
-        transparent = a.getextrema()[0] < 20
+        transparent = a.getextrema()[0] < 20 and sum(1 for x in a.resize((64, 64)).getdata() if x < 20) > 400
+        small = im.convert("RGB").resize((96, 96))
+        flat = len(set(small.getdata())) < 2600   # few colours: artwork, not a photo
         named = any(x in u.lower() for x in words)
-        sc = (2 if transparent else 0) + (1 if named else 0)
+        if not (transparent or flat):
+            continue                   # a photo (city skyline, stadium...), not a logo
+        sc = (3 if transparent else 0) + (2 if flat else 0) + (1 if named else 0)
         if best is None or sc > best[0]:
             best = (sc, im, u)
-        if sc >= 3:
+        if sc >= 5:
             break
     im = None
     if best:
