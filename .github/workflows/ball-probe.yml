@@ -1,0 +1,29 @@
+name: Headshot probe (temporary)
+on:
+  push:
+    branches: ["claude/ball-data-probe-*"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          H={"User-Agent": "Mozilla/5.0"}
+          def get(u):
+              return urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=20)
+          j = json.load(get("https://site.api.espn.com/apis/site/v2/sports/cricket/20921/summary?event=1557463"))
+          ros = j.get("rosters") or []
+          for r in ros[:1]:
+              p = (r.get("roster") or [])[0]
+              print("ROSTER ENTRY", json.dumps(p)[:1500])
+          ids = [((p.get("athlete") or {}).get("id"), (p.get("athlete") or {}).get("displayName")) for r in ros for p in (r.get("roster") or [])]
+          print(len(ids), ids[:30])
+          for i, n in ids[:22]:
+              for u in (f"https://a.espncdn.com/i/headshots/cricket/players/full/{i}.png",
+                        f"https://a.espncdn.com/combiner/i?img=/i/headshots/cricket/players/full/{i}.png"):
+                  try:
+                      r = get(u); b = r.read(); print("OK", n, u, len(b), r.headers.get("Content-Type"))
+                  except Exception as e:
+                      print("NO", n, u, e)
+          PY
