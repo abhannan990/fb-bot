@@ -183,7 +183,7 @@ class T1(TV):
         d.text((112, 75), "LIVE", font=IK(30), fill=WHITE, anchor="lm")
 
     def _header(self):
-        im = Image.new("RGBA", (W, 120), (0, 0, 0, 0))
+        im = Image.new("RGBA", (W, 150), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
         info = self.info
         teams = [x["name"] for x in info.get("teams", [])][:2]
@@ -192,12 +192,12 @@ class T1(TV):
         venue = (info.get("venue") or "").split(",")[0]
         parts = [p.upper() for p in (title, league, venue) if p]
         txt = "  ·  ".join(parts)
-        d.text((240, 75), txt, font=fit(d, txt, IB, 26, 1380), fill=(230, 235, 245), anchor="lm")
+        d.text((240, 75), txt, font=fit(d, txt, IB, 26, 1440), fill=(230, 235, 245), anchor="lm")
         lg = self.s.league_logo
         if lg is not None:
             l2 = lg.copy()
-            l2.thumbnail((84, 84))
-            im.paste(l2, (W - 60 - l2.width, 75 - l2.height // 2), l2)
+            l2.thumbnail((140, 140))          # tournament logo, big
+            im.paste(l2, (W - 50 - l2.width, 75 - l2.height // 2), l2)
         return im
 
     # ---------- ticker (slim, under the gold bar) ----------
@@ -241,6 +241,7 @@ class T1(TV):
             if v.get("win") is not None and old.get("win") is not None and v["win"] != old["win"]:
                 self.win_from, self.win_t = old["win"], t
         if v is not old:
+            self.s.refresh_logos(self.info)   # logos found by the background search show from the next ball
             self.v = v
             keep = (t - self.scene_t0) // SCENE_EVERY if self.scenes else 0
             self.scenes = self._scenes(v)
@@ -563,17 +564,17 @@ class T1(TV):
         rows = ((v["bat_team"], v["win"], self.tc(v["bat_team"], 0)), (v["bowl_team"], 100 - v["win"], self.tc(v["bowl_team"], 0)))
         for i, (tm, pct, c) in enumerate(rows):
             y = 100 + i * 170
-            lg = self.logo(tm, 56)
-            im.paste(lg, (40, y), lg)
-            d.text((180, y + 30), tm.upper(), font=fit(d, tm.upper(), IK, 36, 700), fill=WHITE, anchor="lm")
-            d.rounded_rectangle((180, y + 76, 980, y + 112), 18, fill=(30, 36, 60))
+            lg = self.logo(tm, 72)
+            im.paste(lg, (30, y - 14), lg)
+            d.text((210, y + 30), tm.upper(), font=fit(d, tm.upper(), IK, 36, 700), fill=WHITE, anchor="lm")
+            d.rounded_rectangle((210, y + 76, 980, y + 112), 18, fill=(30, 36, 60))
         d.text((40, 450), "Based on runs needed, balls left and wickets in hand", font=IM(20), fill=MUTED, anchor="lm")
 
         def anim(dr, img, x, y, k, t, rows=rows):
             for i, (tm, pct, c) in enumerate(rows):
                 yy = y + 100 + i * 170
                 e = ease(k)
-                dr.rounded_rectangle((x + 180, yy + 76, x + 180 + max(36, int(800 * pct / 100 * e)), yy + 112), 18, fill=c)
+                dr.rounded_rectangle((x + 210, yy + 76, x + 210 + max(36, int(770 * pct / 100 * e)), yy + 112), 18, fill=c)
                 s = f"{int(round(pct * e))}%"
                 dr.text((x + 1160, yy + 60), s, font=A(80), fill=c, anchor="rm")
         return im, anim
@@ -711,13 +712,13 @@ class T1(TV):
             xx = 30 + i * 118
             d.text((xx, 398), str(s), font=fit(d, str(s), A, 52, 112), fill=GOLD, anchor="lm")
             d.text((xx, 444), k, font=IK(17), fill=(170, 180, 210), anchor="lm")
-        lab = Image.new("RGBA", (CW, 60), (0, 0, 0, 0))
+        lab = Image.new("RGBA", (CW, 110), (0, 0, 0, 0))
         ld = ImageDraw.Draw(lab)
         lw = ld.textlength(label, font=IK(20)) + 28
         ld.rounded_rectangle((16, 14, 16 + lw, 50), 10, fill=accent)
         ld.text((30, 32), label, font=IK(20), fill=text_on(accent), anchor="lm")
-        lg = self.logo(team, 30)
-        lab.paste(lg, (CW - lg.width - 14, 8), lg)
+        lg = self.logo(team, 44)
+        lab.paste(lg, (CW - lg.width - 10, 8), lg)
         return im, ph, lab
 
     def _cards_t1(self, v, t):
@@ -838,10 +839,8 @@ class T1(TV):
         d.rounded_rectangle((0, 0, 500, 169), 26, fill=bd)
         d.rectangle((480, 0, 500, 169), fill=bd)
         d.rectangle((496, 0, 502, 169), fill=bc)
-        lg = self.logo(v["bat_team"], 42)
-        im.paste(lg, (24, 18), lg)
-        ab = self.abbr(v["bat_team"])
-        d.text((30, 140), ab, font=fit(d, ab, IK, 30, 110), fill=WHITE, anchor="lm")
+        lg = self.logo(v["bat_team"], 70)       # batting team's logo fills the team block
+        im.paste(lg, (12, (170 - lg.height) // 2), lg)
         x = 540
         for b in v["crease"][:2]:
             on = b.get("striker")
@@ -864,13 +863,13 @@ class T1(TV):
             d.text((x + 130, 62), last, font=fit(d, last, IK, 32, 230), fill=WHITE, anchor="lm")
             s = f"{bw['wkts']}-{bw['runs']} ({bw.get('overs', 0):g})"
             d.text((x + 130, 118), s, font=fit(d, s, A, 54, 260), fill=(120, 230, 160), anchor="lm")
-        lg2 = self.logo(v["bowl_team"], 34)
-        rx = W - 120 - 40 - lg2.width
-        im.paste(lg2, (rx, 20), lg2)
+        lg2 = self.logo(v["bowl_team"], 58)
+        rx = W - 120 - 24 - lg2.width
+        im.paste(lg2, (rx, 6), lg2)
         if v.get("target"):
-            d.text((rx + lg2.width // 2, 128), f"TARGET {v['target']}", font=IK(22), fill=WHITE, anchor="mm")
+            d.text((rx + lg2.width // 2, 152), f"TARGET {v['target']}", font=IK(20), fill=WHITE, anchor="mm")
         elif v.get("other_score"):
-            d.text((rx + lg2.width // 2, 128), v["other_score"], font=IK(22), fill=WHITE, anchor="mm")
+            d.text((rx + lg2.width // 2, 152), v["other_score"], font=IK(20), fill=WHITE, anchor="mm")
         return im
 
     def _need(self, v):
@@ -902,8 +901,8 @@ class T1(TV):
             runs = int(round(self.score_from + (v["runs"] - self.score_from) * k))
         s = f"{runs}/{v['wkts']}"
         pulse = 1 + 0.12 * max(0.0, 1 - (t - self.score_t) / 0.6)
-        d.text((360, BAR_Y + 66), s, font=fit(d, s, A, int(96 * pulse), 340), fill=WHITE, anchor="mm")
-        d.text((360, BAR_Y + 136), f"{v['overs']} OVERS", font=A(38), fill=GOLD, anchor="mm")
+        d.text((395, BAR_Y + 66), s, font=fit(d, s, A, int(96 * pulse), 280), fill=WHITE, anchor="mm")
+        d.text((395, BAR_Y + 136), f"{v['overs']} OVERS", font=A(38), fill=GOLD, anchor="mm")
         i = next((j for j, b in enumerate(v["crease"][:2]) if b.get("striker")), None)
         if i is not None:                                   # striker: a ring that pulses round the photo
             g = int(6 + 5 * (0.5 + 0.5 * math.sin(t * 5)))

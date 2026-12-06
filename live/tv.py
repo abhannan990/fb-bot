@@ -213,7 +213,7 @@ class TV:
         d.ellipse((4, 4, 2 * r + 3, 2 * r + 3), fill=(245, 248, 246) if lg is not None else self.tc(team, 1))
         if lg is not None:
             x = lg.copy()
-            x.thumbnail((int(r * 1.45), int(r * 1.45)))
+            x.thumbnail((int(r * 1.6), int(r * 1.6)))
             im.paste(x, (r + 4 - x.width // 2, r + 4 - x.height // 2), x)
         else:
             ab = "".join(w[0] for w in team.split()[:3]).upper() or "?"

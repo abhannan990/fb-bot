@@ -457,8 +457,9 @@ def prefetch_photos(items, stop=None):
             seen.add(nm)
             team = ((part or {}).get("team") or {}).get("displayName") or ((it.get("team") or {}).get("displayName"))
             c = country(team)
+            pid = ((part or {}).get("athlete") or {}).get("id")
             try:
-                path, _ = PL.get(nm, c.title() if c else None)
+                path, _ = PL.get(nm, c.title() if c else None, espn_id=pid)
                 log(f"photo {'ready' if path else 'not found'}: {nm}")
             except Exception as e:
                 log(f"photo search failed for {nm}: {e}")
@@ -570,7 +571,8 @@ def run(args):
         log("No balls to replay")
         return 1
     stop = threading.Event()
-    roster_items = [{"batsman": {"athlete": {"displayName": nm}, "team": {"displayName": team}}}
+    ids = match.info.get("ids") or {}
+    roster_items = [{"batsman": {"athlete": {"displayName": nm, "id": ids.get(nm)}, "team": {"displayName": team}}}
                     for team, names in (match.info.get("rosters") or {}).items() for nm in names if nm]
     # players on the field now first, then everyone who has played, then the full squads
     threading.Thread(target=prefetch_photos, args=(list(reversed(items)) + roster_items, stop), daemon=True).start()
@@ -808,9 +810,9 @@ def main():
     ap.add_argument("--youtube-key"); ap.add_argument("--facebook-key")
     ap.add_argument("--wait", action="store_true", help="server mode: wait for each live match and stream it")
     ap.add_argument("--wait-every", type=int, default=300, help="seconds between checks while waiting")
-    ap.add_argument("--chats", type=int, default=1, help="chat exchanges allowed between two balls")
-    ap.add_argument("--quiet", type=float, default=12.0, help="seconds of silence before the box talks between balls")
-    ap.add_argument("--chat-every", type=float, default=75.0, help="at most one between-ball exchange this often (seconds)")
+    ap.add_argument("--chats", type=int, default=4, help="chat exchanges allowed between two balls")
+    ap.add_argument("--quiet", type=float, default=2.5, help="seconds of silence before the box talks between balls")
+    ap.add_argument("--chat-every", type=float, default=6.0, help="at most one between-ball exchange this often (seconds)")
     ap.add_argument("--pre-max", type=int, default=90, help="minutes to wait on air for the first ball")
     ap.add_argument("--idle-end", type=int, default=25, help="minutes without a ball before the stream ends")
     ap.add_argument("--end-after", type=int, default=90, help="seconds to stay on air after the match ends")

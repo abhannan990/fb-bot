@@ -80,7 +80,78 @@ def get(url, name=""):
         im = _get(u, name)
         if im is not None:
             return im
+    if name:
+        return web_logo(name)
     return None
+
+
+def web_logo(name):
+    """Last try: Google Images (SerpApi, when SERPAPI_KEY is set) or Bing for '<team> logo'. Picks a clean,
+    roughly square picture, transparent PNGs first. The result is kept in data/logos."""
+    import html as H
+    import json as J
+    import re
+    k = ("web", name)
+    if k in _mem:
+        return _mem[k]
+    urls = []
+    key = os.environ.get("SERPAPI_KEY")
+    for q in (f"{name} logo png", f"{name} cricket logo"):
+        try:
+            if key:
+                j = requests.get("https://serpapi.com/search.json", timeout=40, params={
+                    "engine": "google_images", "q": q, "api_key": key}).json()
+                urls += [r.get("original", "") for r in j.get("images_results", [])[:15]]
+            else:
+                html = requests.get("https://www.bing.com/images/search", timeout=25, params={"q": q, "form": "IRFLTR"},
+                                    headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                                             "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"}).text
+                for raw in re.findall(r'\bm="(\{.*?\})"', html)[:15]:
+                    try:
+                        urls.append(J.loads(H.unescape(raw)).get("murl", ""))
+                    except Exception:
+                        pass
+        except Exception as e:
+            log(f"logo search failed for {name}: {e}")
+        if len(urls) >= 10:
+            break
+    words = [w for w in re.sub(r"[^a-z0-9 ]", " ", name.lower()).split() if len(w) > 2]
+    best = None
+    for u in dict.fromkeys(x for x in urls if x):
+        if re.search(r"shutterstock|alamy|gettyimages|istockphoto|dreamstime|123rf|depositphotos|vecteezy|freepik", u):
+            continue
+        try:
+            r = requests.get(u, timeout=15, headers=UA)
+            r.raise_for_status()
+            im = Image.open(io.BytesIO(r.content)).convert("RGBA")
+        except Exception:
+            continue
+        w, h = im.size
+        if min(w, h) < 120 or not 0.5 <= w / h <= 2.0:
+            continue
+        a = im.getchannel("A")
+        transparent = a.getextrema()[0] < 20
+        named = any(x in u.lower() for x in words)
+        sc = (2 if transparent else 0) + (1 if named else 0)
+        if best is None or sc > best[0]:
+            best = (sc, im, u)
+        if sc >= 3:
+            break
+    im = None
+    if best:
+        im = best[1]
+        bb = im.getchannel("A").getbbox()
+        if bb:
+            im = im.crop(bb)
+        im.thumbnail((600, 600))
+        try:
+            os.makedirs(DIR, exist_ok=True)
+            im.save(os.path.join(DIR, hashlib.md5(best[2].encode()).hexdigest() + ".png"))
+        except Exception:
+            pass
+        log(f"logo found on the web for {name}: {best[2]}")
+    _mem[k] = im
+    return im
 
 
 def _get(url, name=""):

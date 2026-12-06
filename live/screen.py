@@ -80,6 +80,15 @@ class Screen:
         if self.league_logo is None:  # no logo anywhere: our own badge with the short name (e.g. ILT20)
             self.league_logo = self.league_badge(self.league)
 
+    def refresh_logos(self, info):
+        """Pick up logos saved to assets/logos while the stream runs (by the background search)."""
+        for t in info.get("teams", []):
+            if t["name"] not in self.team_logo and os.path.exists(os.path.join(LG.OWN, LG._slug(t["name"]) + ".png")):
+                LG._mem.pop(os.path.join(LG.OWN, LG._slug(t["name"]) + ".png"), None)
+                im = LG._get(None, t["name"])
+                if im is not None:
+                    self.team_logo[t["name"]] = im
+
     @staticmethod
     def league_badge(league):
         m = re.search(r"\(([^)]+)\)", league or "")

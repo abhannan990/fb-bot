@@ -613,7 +613,49 @@ def _own_photo(name):
     return None
 
 
-def get(name, team=None, refresh=False, fetch=True):
+ESPN_HEADSHOT = "https://a.espncdn.com/i/headshots/cricket/players/full/{id}.png"
+
+
+def espn_headshot(espn_id):
+    """The player's official headshot from the score feed (matched by player ID, so it is surely him), or None."""
+    if not espn_id:
+        return None
+    try:
+        r = requests.get(ESPN_HEADSHOT.format(id=espn_id), timeout=20, headers={"User-Agent": "Mozilla/5.0"})
+        if r.status_code != 200:
+            return None
+        im = Image.open(io.BytesIO(r.content)).convert("RGBA")
+        bg = Image.new("RGBA", im.size, (28, 38, 70, 255))   # transparent cut-out: put it on a dark backdrop
+        bg.alpha_composite(im)
+        return bg.convert("RGB")
+    except Exception as e:
+        log(f"  ESPN headshot failed for {espn_id}: {e}")
+        return None
+
+
+def _consensus_face(cands):
+    """No reference photo: the face that appears in at least 2 different web photos is most likely him."""
+    feats = []
+    for p in cands[:8]:
+        try:
+            f = _face_feature(p.img)
+        except Exception:
+            f = None
+        if f:
+            feats.append(f)
+    if len(feats) < 2:
+        return None
+    import cv2
+    best, votes = None, 0
+    for i, a in enumerate(feats):
+        n = sum(1 for k, b in enumerate(feats)
+                if i != k and float(a[0].match(a[1], b[1], cv2.FaceRecognizerSF_FR_COSINE)) >= 0.36)
+        if n > votes:
+            best, votes = a, n
+    return best if votes >= 1 else None
+
+
+def get(name, team=None, refresh=False, fetch=True, espn_id=None):
     """Path to the best headshot for this player, and its credit. Never raises.
     fetch=False: only look in the folder and the library, never search the web (for live rendering)."""
     own = _own_photo(name)
@@ -625,11 +667,31 @@ def get(name, team=None, refresh=False, fetch=True):
     fresh = entry and time.time() - entry.get("checked", 0) < REFRESH_DAYS * 86400
     rebuild = os.environ.get("PHOTO_REBUILD")   # search again even if a recent photo exists
     if entry and entry.get("file") and os.path.exists(os.path.join(LIB_DIR, entry["file"])) and (fresh or not refresh) and not rebuild:
-        return os.path.join(LIB_DIR, entry["file"]), entry.get("credit", "")
-    if not refresh and entry and fresh and not entry.get("file"):
+        if not (fetch and espn_id and entry.get("source") not in ("espn", "own") and not entry.get("verified")):
+            return os.path.join(LIB_DIR, entry["file"]), entry.get("credit", "")
+    if not refresh and entry and fresh and not entry.get("file") and not (fetch and espn_id and not entry.get("espn_tried")):
         return None, ""  # searched recently, nothing good: caller shows the player card
     if not fetch:
         return None, ""
+    # 1) the official headshot by player ID: surely the right man
+    official = espn_headshot(espn_id)
+    if official is not None:
+        faces = _faces(official)
+        face = faces[0][:4] if faces else None
+        out = headshot(official, face) if face else ImageOps.fit(official, (OUT_W, OUT_H), centering=(0.5, 0.3))
+        fn = f"{s}.jpg"
+        os.makedirs(LIB_DIR, exist_ok=True)
+        out.save(os.path.join(LIB_DIR, fn), quality=92)
+        idx[s] = {"name": name, "team": team, "file": fn, "credit": "ESPN", "source": "espn", "espn_id": espn_id,
+                  "verified": True, "checked": int(time.time())}
+        _save_index(idx)
+        log(f"  {name}: official headshot saved")
+        return os.path.join(LIB_DIR, fn), "ESPN"
+    if entry and entry.get("file") and os.path.exists(os.path.join(LIB_DIR, entry["file"])) and espn_id and not refresh:
+        entry["verified"] = True   # no official photo to check against: keep what we have
+        entry["espn_tried"] = True
+        _save_index(idx)
+        return os.path.join(LIB_DIR, entry["file"]), entry.get("credit", "")
     best = None
     # normal web image search first (newest photos); free-licence sources only when it finds nothing usable
     ref = None   # his Wikipedia main photo: web photos must show the same face
@@ -650,7 +712,13 @@ def get(name, team=None, refresh=False, fetch=True):
             except Exception:
                 pass
     for group in ((lambda: [] if os.environ.get("PHOTO_FREE_ONLY") else _web_latest(name)), lambda: candidates(name)):
-        for p in group():
+        found = group()
+        if ref is None and any(p.source == "web" for p in found):
+            ref = _consensus_face([p for p in found if p.source == "web"])
+            if ref is None:
+                log(f"  {name}: no reference face and the web photos don't agree on one face, skipping web photos")
+                found = [p for p in found if p.source != "web"]
+        for p in found:
             if p.source == "web":
                 wrong = [w for w in not_him if (same_person(w, p.img) or 0) >= SAME_PERSON]
                 if wrong:
@@ -681,7 +749,7 @@ def get(name, team=None, refresh=False, fetch=True):
         entry["checked"] = int(time.time())   # nothing better found: keep the photo we have
         log(f"  {name}: nothing better found, keeping the saved photo")
     else:
-        idx[s] = {"name": name, "team": team, "file": None, "checked": int(time.time())}
+        idx[s] = {"name": name, "team": team, "file": None, "checked": int(time.time()), "espn_tried": bool(espn_id)}
         log(f"  {name}: no good free photo, the player card will be used")
     _save_index(idx)
     return (os.path.join(LIB_DIR, idx[s]["file"]), idx[s]["credit"]) if idx[s]["file"] else (None, "")

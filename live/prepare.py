@@ -52,17 +52,17 @@ def logo(url, name):
     return True
 
 
-def photo(name, team):
+def photo(name, team, espn_id=None):
     """Make sure this player has a photo. Old free-licence photos are upgraded once to a newer web photo."""
     idx = PL._index()
     e = idx.get(PL.slug(name)) or {}
     has = e.get("file") and os.path.exists(os.path.join(PL.LIB_DIR, e["file"]))
     if PL._own_photo(name):
         return True
-    if has and e.get("source") == "web":
+    if has and (e.get("source") == "espn" or (e.get("source") == "web" and (e.get("verified") or not espn_id))):
         return True
     try:
-        path, _ = PL.get(name, team, refresh=True)
+        path, _ = PL.get(name, team, refresh=not espn_id, espn_id=espn_id)
     except Exception as ex:
         log(f"photo search failed for {name}: {ex}")
         path = None
@@ -132,7 +132,7 @@ def main(argv=None):
                     continue
                 if n not in found:
                     log(f"Player: {n} ({team})")
-                    found[n] = photo(n, team)
+                    found[n] = photo(n, team, (info.get("ids") or {}).get(n))
                 if not found[n]:
                     missing.append(n)
             got = len(names) - len(missing)

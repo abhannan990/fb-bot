@@ -70,8 +70,10 @@ RECENT (already said, do not repeat these facts or openings): {recent}
 There is a pause before the next ball. TOPIC for this exchange: {topic}
 Write a natural exchange between the two about that topic, as JSON:
 {{"lines": [{{"who": "expert", "text": "..."}}, {{"who": "caller", "text": "..."}}]}}
-1 or 2 lines, each 8-20 words, the way a real commentary box chats: relaxed, an opinion or an observation,
-not a list of numbers. Use at most one number in the whole exchange, and only if it is in MATCH.
+2 to 4 lines, each 10-25 words, the way a real commentary box analyses the game between balls: an opinion,
+a reason, a plan, what to watch for next (field changes, the bowler's lines, the batter's scoring areas, the pressure
+of the asking rate, momentum). Talk to each other, agree or disagree. Not a list of numbers: use at most two
+numbers in the whole exchange, and only numbers that are in MATCH.
 Never mention the run rate or the score unless the topic is about them."""
 
 PRE_ASK = """MATCH COMING UP: {match}
@@ -97,6 +99,11 @@ CHAT_TOPICS = [
     "the last wicket and how it changed the match",
     "ask the viewers a question about who will win and invite them to comment, then answer it yourselves",
     "the fielding side's captaincy: field and bowling changes they might try",
+    "momentum: which side is on top right now and why",
+    "the bowler against the batter on strike: the matchup, and what each is trying to do",
+    "the next 2 or 3 overs: the plan for the batting side and for the bowling side",
+    "what a winning total or a winning chase looks like from here",
+    "the best bowler of the innings and what he did well",
 ]
 
 # ---------- built-in lines (used when the AI is not available) ----------

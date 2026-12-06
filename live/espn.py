@@ -89,7 +89,10 @@ class Match:
                      "league_logo": next((l.get("href") for l in (h.get("league") or {}).get("logos") or [] if l.get("href")), ""),
                      "rosters": {(r.get("team") or {}).get("displayName", ""): [
                          ((p.get("athlete") or {}).get("displayName") or "") for p in r.get("roster") or []]
-                         for r in j.get("rosters") or []}}
+                         for r in j.get("rosters") or []},
+                     "ids": {(p.get("athlete") or {}).get("displayName"): (p.get("athlete") or {}).get("id")
+                             for r in j.get("rosters") or [] for p in r.get("roster") or []
+                             if (p.get("athlete") or {}).get("displayName")}}
         return self.info
 
     # ---- balls ----
