@@ -113,6 +113,53 @@ def _faces(img):
     return sorted(faces, key=lambda f: -f[2] * f[3])
 
 
+SFACE_URL = ("https://github.com/opencv/opencv_zoo/raw/main/models/face_recognition_sface/"
+             "face_recognition_sface_2021dec.onnx")
+SFACE = os.path.join(os.path.expanduser("~"), ".cache", "face_recognition_sface_2021dec.onnx")
+SAME_PERSON = 0.30   # SFace cosine similarity; below this the photo shows someone else
+
+
+def _face_feature(img):
+    """Face fingerprint of the biggest face (to check a web photo shows the same man as his Wikipedia photo)."""
+    try:
+        import cv2
+        import numpy as np
+    except Exception:
+        return None
+    model = _yunet()
+    if not model or not hasattr(cv2, "FaceRecognizerSF"):
+        return None
+    if not os.path.exists(SFACE):
+        try:
+            r = requests.get(SFACE_URL, timeout=120)
+            r.raise_for_status()
+            open(SFACE, "wb").write(r.content)
+        except Exception as e:
+            log(f"Face recognition model download failed: {e}")
+            return None
+    small = img.copy()
+    small.thumbnail((1600, 1600))
+    bgr = cv2.cvtColor(np.array(small.convert("RGB")), cv2.COLOR_RGB2BGR)
+    det = cv2.FaceDetectorYN.create(model, "", (small.width, small.height), 0.8, 0.3, 50)
+    _, rows = det.detect(bgr)
+    if rows is None or not len(rows):
+        return None
+    row = max(rows, key=lambda r: r[2] * r[3])
+    rec = cv2.FaceRecognizerSF.create(SFACE, "")
+    return rec, rec.feature(rec.alignCrop(bgr, row))
+
+
+def same_person(ref, img):
+    """Cosine similarity between a reference fingerprint and the photo's face (None = cannot tell)."""
+    if not ref:
+        return None
+    got = _face_feature(img)
+    if not got:
+        return None
+    import cv2
+    return float(ref[0].match(ref[1], got[1], cv2.FaceRecognizerSF_FR_COSINE))
+
+
 def _sharpness(img, box):
     try:
         import cv2
@@ -576,8 +623,19 @@ def get(name, team=None, refresh=False, fetch=True):
         return None, ""
     best = None
     # normal web image search first (newest photos); free-licence sources only when it finds nothing usable
+    ref = None   # his Wikipedia main photo: web photos must show the same face
+    try:
+        lead = next((p for p in _wikimedia(name, limit=2) if p.source == "wikimedia-lead"), None)
+        ref = _face_feature(lead.img) if lead else None
+    except Exception as e:
+        log(f"  {name}: no reference face ({e})")
     for group in ((lambda: [] if os.environ.get("PHOTO_FREE_ONLY") else _web_latest(name)), lambda: candidates(name)):
         for p in group():
+            if p.source == "web":
+                sim = same_person(ref, p.img)
+                if sim is not None and sim < SAME_PERSON:
+                    log(f"  {name}: web photo shows someone else (face match {sim:.2f}), skipped")
+                    continue
             sc, face, why = score(p.img, lead=p.source == "wikimedia-lead")
             if sc:
                 sc += getattr(p, "kit", 0)
