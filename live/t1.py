@@ -318,8 +318,8 @@ class T1(TV):
         right = f"{short(v['bowl_team'], 18)} {v['other_score']}" if v.get("other_score") else ""
         im, d = self._shell("RUN WORM", right)
         lim = (v["limit"] // 6) if v.get("limit") else max([len(w) for w in worm.values()] + [20])
-        top = max([max(w) for w in worm.values() if w] + [v["runs"], v.get("target") or 0, 60])
-        top = int(math.ceil(top / 50.0) * 50)
+        top = max([max(w) for w in worm.values() if w] + [v["runs"], v.get("target") or 0, 40])
+        top = int(math.ceil(top / 40.0) * 40)          # 4 grid steps, each a round 10s number
         x0, y0, x1, y1 = 90, 90, 1150, 440
         for i in range(5):
             yy = y1 - (y1 - y0) * i / 4
