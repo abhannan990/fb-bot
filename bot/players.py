@@ -373,7 +373,14 @@ def _bing_free(name, limit=4):
     return out
 
 
-def _web_latest(name, limit=5):
+NOT_KIT = re.compile(r"shalwar|kameez|kurta|sherwani|wedding|nikah|marriage|eid\b|family|wife|daughter|son\b|award|ceremony|"
+                     r"event|launch|meets?\b|meeting|suit\b|tuxedo|interview|press conference|airport|birthday|"
+                     r"brand|shoot|ambassador|fashion|movie|film|actor|actress|instagram|selfie|party|dinner|umrah|hajj", re.I)
+IN_KIT = re.compile(r"batting|bowling|\bbats\b|\bbowls\b|celebrat|during|match|innings|century|fifty|wicket|"
+                    r"\bshot\b|\bodi\b|\bt20|test\b|psl|ipl|bbl|world cup|nets|practice|training|fielding|jersey|kit", re.I)
+
+
+def _web_latest(name, limit=8):
     """Normal image search (newest photos first): Google Images through SerpApi when SERPAPI_KEY is set,
     otherwise Bing Images. Stock-photo sites (watermarks) and social sites are skipped, and the result's
     title or page must name the player."""
@@ -381,24 +388,26 @@ def _web_latest(name, limit=5):
     results = []   # (url, page, title)
     key = os.environ.get("SERPAPI_KEY")
     if key:
-        for tbs in ("qdr:y", None):   # past year first, then any time
+        for q, tbs in ((f"{name} batting", None), (f"{name} bowling", None), (f"{name} cricket match", "qdr:y"),
+                       (f"{name} cricketer", None)):   # photos in cricket kit first
             try:
-                params = {"engine": "google_images", "q": f"{name} cricketer", "api_key": key}
+                params = {"engine": "google_images", "q": q, "api_key": key}
                 if tbs:
                     params["tbs"] = tbs
                 j = requests.get("https://serpapi.com/search.json", timeout=40, params=params).json()
                 results += [(r.get("original", ""), r.get("link", ""), r.get("title") or "") for r in j.get("images_results", [])]
             except Exception as e:
                 log(f"Google (SerpApi) failed for {name}: {e}")
-            if len(results) >= 10:
+            if len(results) >= 60:
                 break
     if len(results) < 10:
         import html as H
         import json as J
-        for qft in ("+filterui:imagesize-large+filterui:age-lt525600", "+filterui:imagesize-large"):
+        for q in (f"{name} batting", f"{name} bowling", f"{name} cricketer"):
+            qft = "+filterui:imagesize-large"
             try:
                 html = requests.get("https://www.bing.com/images/search", timeout=25, headers=GOOGLE_UA, params={
-                    "q": f"{name} cricketer", "qft": qft, "form": "IRFLTR"}).text
+                    "q": q, "qft": qft, "form": "IRFLTR"}).text
             except Exception as e:
                 log(f"Bing failed for {name}: {e}")
                 continue
@@ -408,22 +417,27 @@ def _web_latest(name, limit=5):
                     results.append((it.get("murl", ""), it.get("purl", ""), it.get("t", "") or ""))
                 except Exception:
                     pass
-            if len(results) >= 10:
+            if len(results) >= 60:
                 break
     out, seen = [], set()
-    for url, page, title in results[:40]:
+    ranked = sorted(results[:80], key=lambda r: 0 if IN_KIT.search(r[2] + " " + r[1]) else 1)
+    for url, page, title in ranked:
         if not url or url in seen or photos.BAD_HOSTS.search(url) or photos.BAD_HOSTS.search(page):
             continue
         seen.add(url)
         text = (title + " " + url + " " + page).lower().replace("-", " ").replace("_", " ")
         if not all(p in text for p in parts[-2:]):
             continue
+        if NOT_KIT.search(text):   # not in cricket kit (shalwar kameez, events, ads...)
+            continue
         try:
             img = photos._load(url, min_side=MIN_SIDE)
         except Exception:
             continue
         site = re.sub(r"^www\.", "", requests.utils.urlparse(page or url).netloc)
-        out.append(photos.Photo(img, site, "web"))
+        ph = photos.Photo(img, site, "web")
+        ph.kit = 6 if IN_KIT.search(text) else 0   # the page says it is a match / batting / bowling photo
+        out.append(ph)
         if len(out) >= limit:
             break
     log(f"  {name}: web image search gave {len(out)} photos ({len(results)} results)")
@@ -549,7 +563,8 @@ def get(name, team=None, refresh=False, fetch=True):
     s = slug(name)
     entry = idx.get(s)
     fresh = entry and time.time() - entry.get("checked", 0) < REFRESH_DAYS * 86400
-    if entry and entry.get("file") and os.path.exists(os.path.join(LIB_DIR, entry["file"])) and (fresh or not refresh):
+    rebuild = os.environ.get("PHOTO_REBUILD")   # search again even if a recent photo exists
+    if entry and entry.get("file") and os.path.exists(os.path.join(LIB_DIR, entry["file"])) and (fresh or not refresh) and not rebuild:
         return os.path.join(LIB_DIR, entry["file"]), entry.get("credit", "")
     if not refresh and entry and fresh and not entry.get("file"):
         return None, ""  # searched recently, nothing good: caller shows the player card
@@ -560,6 +575,8 @@ def get(name, team=None, refresh=False, fetch=True):
     for group in ((lambda: [] if os.environ.get("PHOTO_FREE_ONLY") else _web_latest(name)), lambda: candidates(name)):
         for p in group():
             sc, face, why = score(p.img, lead=p.source == "wikimedia-lead")
+            if sc:
+                sc += getattr(p, "kit", 0)
             log(f"  {name}: {p.source} {p.img.size} -> {why} ({sc})")
             if sc and (best is None or sc > best[0]):
                 best = (sc, face, p)

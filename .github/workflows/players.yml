@@ -32,6 +32,7 @@ jobs:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           OPENVERSE_CLIENT_ID: ${{ secrets.OPENVERSE_CLIENT_ID }}
           OPENVERSE_CLIENT_SECRET: ${{ secrets.OPENVERSE_CLIENT_SECRET }}
+          PHOTO_REBUILD: ${{ github.ref_name != 'main' && '1' || '' }}
         run: python -m bot.players build && python -m bot.players flags
       - name: Save photos
         run: |
