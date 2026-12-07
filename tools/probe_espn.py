@@ -1,29 +1,31 @@
-"""One-off probe (sample build): can we get each player's current Cricinfo headshot by player id?"""
-import json, os, re, sys
+"""Probe: where does ESPN list upcoming matches of a tournament (the all-sports header misses some)?"""
+import datetime as dt, json, sys
 import requests
-out = "previews/probe"
-os.makedirs(out, exist_ok=True)
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
-      "Accept": "text/html,application/json", "Accept-Language": "en-US,en;q=0.9"}
-lines = []
-for pid, slug in [("629058", "najmul-hossain-shanto"), ("536936", "litton-das"), ("1255248", "jordan-hermann")]:
-    for url in [f"https://www.espncricinfo.com/cricketers/{slug}-{pid}",
-                f"https://www.cricinfo.com/ci/content/player/{pid}.html",
-                f"https://hs-consumer-api.espncricinfo.com/v1/pages/player/home?playerId={pid}"]:
-        try:
-            r = requests.get(url, headers=UA, timeout=25, allow_redirects=True)
-            imgs = re.findall(r'https://img1\.hscicdn\.com/image/upload/[^"\'\s<>]+?\.(?:png|jpg|jpeg)', r.text)
-            og = re.search(r'property="og:image"\s+content="([^"]+)"', r.text)
-            lines.append(f"{pid} {url} -> {r.status_code} final={r.url} og={og.group(1) if og else None} imgs={list(dict.fromkeys(imgs))[:4]}")
-            if "consumer" in url and r.status_code == 200:
-                j = r.json(); p = j.get("player", {})
-                lines.append(f"   consumer: image={p.get('imageUrl')} headshot={p.get('headshotImageUrl')}")
-        except Exception as e:
-            lines.append(f"{pid} {url} -> {e}")
-for u in ["https://img1.hscicdn.com/image/upload/f_auto,t_ds_square_w_320/lsci/db/PICTURES/CMS/316600/316605.png"]:
+UA = {"User-Agent": "Mozilla/5.0"}
+def get(u, **p):
     try:
-        r = requests.get(u, headers=UA, timeout=20); lines.append(f"img test {r.status_code} {r.headers.get('content-type')} {len(r.content)}")
+        r = requests.get(u, params=p, headers=UA, timeout=20); return r.status_code, (r.json() if r.ok else r.text[:200])
     except Exception as e:
-        lines.append(f"img test {e}")
-open(f"{out}/notes2.txt", "w").write("\n".join(lines))
-print("\n".join(lines))
+        return 0, str(e)
+code, h = get("https://site.api.espn.com/apis/v2/scoreboard/header", sport="cricket")
+lgs = {}
+for sp in h.get("sports", []):
+    for lg in sp.get("leagues", []):
+        lgs[lg.get("id")] = lg.get("name"); print("league", lg.get("id"), lg.get("name"), len(lg.get("events", [])))
+ilt = [k for k, v in lgs.items() if "International League" in (v or "")]
+today = dt.datetime.utcnow().date()
+for lg in ilt + ["1557442"]:
+    for base in ("https://site.api.espn.com/apis/site/v2/sports/cricket/{}/scoreboard",
+                 "https://site.web.api.espn.com/apis/site/v2/sports/cricket/{}/scoreboard",
+                 "https://site.api.espn.com/apis/site/v2/sports/cricket/{}/schedule"):
+        for p in ({}, {"dates": f"{today:%Y%m%d}"}, {"dates": f"{today:%Y%m%d}-{today + dt.timedelta(days=2):%Y%m%d}"},
+                  {"dates": f"{today + dt.timedelta(days=1):%Y%m%d}"}):
+            c, j = get(base.format(lg), **p)
+            evs = j.get("events", []) if isinstance(j, dict) else []
+            print(lg, base.split("/")[2], base.split("/")[-1], p, c, len(evs), [(e.get("id"), e.get("date"), e.get("shortName") or e.get("name")) for e in evs[:6]],
+                  (list(j.keys())[:8] if isinstance(j, dict) else j)[:8])
+for lg in ilt + ["1557442"]:
+    c, j = get(f"https://site.api.espn.com/apis/site/v2/sports/cricket/{lg}/summary", event="1557465")
+    hd = (j.get("header") or {}) if isinstance(j, dict) else {}
+    comp = (hd.get("competitions") or [{}])[0]
+    print("summary", lg, c, comp.get("date"), (comp.get("status") or {}).get("type", {}).get("state"), hd.get("league", {}).get("id") if hd else None)
