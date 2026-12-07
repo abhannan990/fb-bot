@@ -14,6 +14,7 @@ from live import auto, espn, thumb, ytlive
 
 HOURS = int(os.environ.get("SCHEDULE_HOURS", "24"))
 MAX_NEW = int(os.environ.get("SCHEDULE_MAX", "8"))
+RETHUMB = os.environ.get("RETHUMB") == "1"     # also redo the thumbnail of videos already scheduled
 
 
 def main():
@@ -52,11 +53,12 @@ def main():
             bid, new = ytlive.schedule(title, desc, iso, event, seo.tags(info))
             if bid and not new:
                 log(f"Already scheduled: {name}")
-            elif bid:
+            if bid and (new or RETHUMB):
                 PL.register_ids(info.get("roster_ids"))
                 tp = os.path.join(tempfile.gettempdir(), f"thumb-{event}.jpg")
-                ytlive.set_thumbnail(bid, thumb.for_match(league, event, info, tp))
-                log(f"Scheduled: {name} at {iso}")
+                ytlive.set_thumbnail(bid, thumb.for_match(league, event, info, tp, fetch=True))
+                if new:
+                    log(f"Scheduled: {name} at {iso}")
         except Exception as e:
             log(f"Could not schedule {name}: {e}")
 
