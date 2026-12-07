@@ -563,6 +563,7 @@ def run(args):
         log(f"Match: {m[3]} ({m[2]})")
     match = espn.Match(league, event)
     match.load_info()
+    PL.register_ids(match.info.get("roster_ids"))   # find each player's photo by his Cricinfo id, not only his name
     log(f"{match.info['title']} · {match.info['venue']}")
     items = match.load_all()
     log(f"{len(items)} balls so far")

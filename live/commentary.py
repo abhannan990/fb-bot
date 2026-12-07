@@ -317,10 +317,17 @@ class Writer:
         out = []
         if self.client and self._room(big):
             facts = {k: v for k, v in f.items() if v not in (None, "")}
+            full = os.environ.get("LIVE_TALK", "full") == "full"   # full = the box never goes quiet
             caller_len = ("1 or 2 short sentences, 6-20 words in all: call what happened first" if big
-                          else "a very short call, 3-10 words, like 'Pushed to cover, no run.'")
-            expert_len = ("one sentence of analysis, 8-20 words, about how or why, not the score" if big
-                          else "empty string")
+                          else "a short call, 4-12 words, like 'Pushed to cover, no run.'")
+            if big:
+                expert_len = "one or two sentences of analysis, 10-28 words: how and why it happened and what it means for the match"
+            elif full:
+                expert_len = ("one sentence of real analysis, 8-20 words, a new angle each time: the pressure, the required "
+                              "rate, the batter's innings, the bowler's spell or plan, the partnership, or who is on top now. "
+                              "Use only facts from MATCH and BALL FACTS")
+            else:
+                expert_len = "empty string"
             j = self._ask(BALL_ASK.format(facts=facts, match=match_summary(view), recent=self.recent[-10:],
                                           caller_len=caller_len, expert_len=expert_len))
             if j and isinstance(j.get("caller"), str) and j["caller"].strip():

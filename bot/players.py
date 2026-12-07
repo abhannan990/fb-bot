@@ -450,8 +450,8 @@ def _web_latest(name, limit=8):
     if len(results) < 10:
         import html as H
         import json as J
-        for q in (f"{name} batting", f"{name} bowling", f"{name} cricketer"):
-            qft = "+filterui:imagesize-large"
+        for i, q in enumerate((f"{name} batting", f"{name} bowling", f"{name} cricketer")):
+            qft = "+filterui:imagesize-large" + ("+filterui:age-lt525600" if i < 2 else "")   # past year first
             try:
                 html = requests.get("https://www.bing.com/images/search", timeout=25, headers=GOOGLE_UA, params={
                     "q": q, "qft": qft, "form": "IRFLTR"}).text
@@ -507,8 +507,41 @@ def _web_latest(name, limit=8):
 WIKI = "https://en.wikipedia.org/w/api.php"
 
 
+# Cricinfo player ids from the match feed (name -> id), so the right person is found even when names are alike
+CRICINFO_IDS = {}
+
+
+def register_ids(mapping):
+    for nm, pid in (mapping or {}).items():
+        if nm and pid:
+            CRICINFO_IDS[slug(nm)] = str(pid)
+
+
+def _page_by_cricinfo_id(name):
+    """The exact Wikipedia article for this Cricinfo player id (Wikidata property P2697), or None."""
+    pid = CRICINFO_IDS.get(slug(name))
+    if not pid or not pid.isdigit():
+        return None
+    q = ('SELECT ?t WHERE { ?p wdt:P2697 "%s" . ?a schema:about ?p ; schema:isPartOf <https://en.wikipedia.org/> ;'
+         ' schema:name ?t . }' % pid)
+    try:
+        j = requests.get("https://query.wikidata.org/sparql", params={"query": q, "format": "json"}, timeout=25,
+                         headers={"User-Agent": "AlfhaCricketBot/1.0 (player photos)"}).json()
+        rows = j.get("results", {}).get("bindings", [])
+        if rows:
+            t = rows[0]["t"]["value"]
+            log(f"  {name}: Wikipedia page found by Cricinfo id {pid}: {t}")
+            return t
+    except Exception as e:
+        log(f"  {name}: Wikidata lookup failed ({e})")
+    return None
+
+
 def _cricketer_page(name):
     """The player's English Wikipedia page, only if Wikipedia describes them as a cricketer."""
+    exact = _page_by_cricinfo_id(name)
+    if exact:
+        return exact
     j = photos._get(WIKI, params={"action": "query", "format": "json", "generator": "search",
                                   "gsrsearch": f"{name} cricketer", "gsrlimit": 5, "prop": "description"}).json()
     pages = sorted((j.get("query", {}).get("pages") or {}).values(), key=lambda p: p.get("index", 99))

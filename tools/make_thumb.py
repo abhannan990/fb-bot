@@ -7,6 +7,8 @@ lg, ev, out = sys.argv[1], sys.argv[2], sys.argv[3]
 j = espn._get(espn.SUMMARY.format(league=lg), event=ev)
 m = espn.Match(lg, ev)
 info = m.load_info()
+from bot import players as PL
+PL.register_ids(info.get('roster_ids'))
 stars = []
 for r in j.get("rosters") or []:
     team = (r.get("team") or {}).get("displayName", "")
@@ -17,10 +19,7 @@ for r in j.get("rosters") or []:
 names = [t["name"] for t in info["teams"]]
 stars.sort(key=lambda s: names.index(s[1]) if s[1] in names else 9)
 bat = next((t for t in info["teams"] if t.get("score")), None)
-score = ""
-for t in info["teams"]:
-    if t.get("score"):
-        score = f"{t['abbr']} {t['score']}"
-label = info.get("description") or info.get("format")
+score = "  ".join(f"{t['abbr']} {t['score']}" for t in info["teams"] if t.get("score"))
+label = (info.get("description") or info.get("format") or "").split(",")[0].split("(")[0].strip()
 print("stars", stars, "score", score, "label", label)
 thumb.make(info, score, stars, out, label=label)
