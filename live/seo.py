@@ -101,7 +101,7 @@ def keywords(info):
     if _bilateral(info):
         kw += [f"{aa} vs {bb} {fmt} series", f"{a} vs {b} {fmt} series {year}", f"{full} live" if full else ""]
     kw += [f"{fmt} live", f"{fmt} cricket live", f"{fmt} match today", "cricket live", "live cricket", "cricket live today",
-           "live cricket score", "cricket score", "ball by ball commentary", "cricket commentary", "today cricket match",
+           "live cricket score", "cricket score", "cricket live match", "cricket match today", "ball by ball commentary", "cricket commentary", "today cricket match",
            f"{a} cricket", f"{b} cricket", a, b, aa, bb, f"cricket {city}" if city else ""]
     seen, out = set(), []
     for k in kw:
@@ -120,8 +120,9 @@ def tags(info, limit=480):
     fmt, no, year = _fmt(info), _match_no(info), season[:4]
     S = "" if _bilateral(info) else (short or full)
     core = [f"{aa} vs {bb}", f"{bb} vs {aa}", f"{a} vs {b}", f"{b} vs {a}", S, *ALIASES.get(S, [])[:2], fmt,
-            f"{S} {year}" if S else f"{aa} vs {bb} {fmt}", f"{aa} vs {bb} live", f"{a} vs {b} live", "cricket live",
-            "live cricket", "live score", f"{fmt} cricket", a, b, f"{aa} vs {bb} {no}" if no else "",
+            f"{S} {year}" if S else f"{aa} vs {bb} {fmt}", f"{aa} vs {bb} live", f"{a} vs {b} live", "cricket",
+            "cricket live", "live cricket", "cricket live today", "live cricket match", "cricket match",
+            "live cricket score", "cricket score", "live score", f"{fmt} cricket", f"{fmt} cricket live", a, b, f"{aa} vs {bb} {no}" if no else "",
             "ball by ball commentary", "today match"]
     out, n, seen = [], 0, set()
     for k in [c for c in core if c and c.strip()] + keywords(info):
