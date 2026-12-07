@@ -68,30 +68,23 @@ def ImageChopsMul(a, b):
     return ImageChops.multiply(a, b)
 
 
-def _logo(url, size):
-    """A team / tournament logo from ESPN (PNG with transparency), fitted in a size x size box. None if missing."""
-    if not url:
-        return None
-    import hashlib, tempfile, requests
-    from io import BytesIO
-    path = os.path.join(tempfile.gettempdir(), "logo-" + hashlib.md5(url.encode()).hexdigest() + ".png")
+def _logo(url, size, name=""):
+    """Team / tournament logo (own file in assets/logos, the score feed's, or Wikipedia's), fitted in size x size."""
+    import re
+    from live import logos as LG
+    name = re.sub(r"\s*\b(19|20)\d\d(/\d+)?\b.*$", "", name or "").strip()
     try:
-        if not os.path.exists(path):
-            r = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
-            r.raise_for_status()
-            Image.open(BytesIO(r.content)).save(path)
-        im = Image.open(path).convert("RGBA")
-        if "default" in url or im.getbbox() is None:
-            from bot.util import log
-            log(f"Logo empty: {url}")
-            return None
-        im = im.crop(im.getbbox())
-        im.thumbnail((size, size), Image.LANCZOS)
-        return im
-    except Exception as e:
-        from bot.util import log
-        log(f"Logo failed ({url}): {e}")
+        im = LG.get(url or None, name) if (url or name) else None
+    except Exception:
+        im = None
+    if im is None:
         return None
+    im = im.copy()
+    im.thumbnail((size, size), Image.LANCZOS)
+    if im.width < size and im.height < size:        # small file: scale up to the box
+        k = size / max(im.width, im.height)
+        im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+    return im
 
 
 def _glow(im, color=(255, 255, 255), r=14):
@@ -160,7 +153,7 @@ def make(info, score_line, players, out_path, label=None, channel="AH CRICKET", 
     ImageDraw.Draw(panel).rounded_rectangle((W / 2 - 430, 180, W / 2 + 430, 860), 44, fill=(0, 0, 0, 165))
     canvas = Image.alpha_composite(canvas, panel)
     d = ImageDraw.Draw(canvas)
-    lg = _logo(info.get("league_logo"), 150)
+    lg = _logo(info.get("league_logo"), 150, info.get("league", ""))
     if lg is not None:
         g = _glow(lg)
         canvas.alpha_composite(g, (int(W / 2 - g.width / 2), int(205 - (g.height - lg.height) / 2)))
@@ -169,15 +162,13 @@ def make(info, score_line, players, out_path, label=None, channel="AH CRICKET", 
     a2 = (teams[1].get("abbr") or teams[1]["name"][:3]).upper()
     for i, t in enumerate(teams):
         cx = W / 2 + (-215 if i == 0 else 215)
-        im = _logo(t.get("logo"), 250)
+        im = _logo(t.get("logo"), 250, t.get("name", ""))
         if im is None:
             fl = PL.flag(t.get("name"))
             im = ImageOps.fit(fl, (240, 160)).convert("RGBA") if fl is not None else None
         if im is not None:
             g = _glow(im, r=12)
             canvas.alpha_composite(g, (int(cx - g.width / 2), int(y_logo + 125 - g.height / 2)))
-        else:
-            _text(d, (cx, y_logo + 125), a1 if i == 0 else a2, font("anton", 150), WHITE, 8, (0, 0, 0), "mm")
     d = ImageDraw.Draw(canvas)
     _text(d, (W / 2, y_logo + 125), "VS", font("anton", 96), YELLOW, 7, (0, 0, 0), "mm")
     codes = f"{a1}  vs  {a2}"
