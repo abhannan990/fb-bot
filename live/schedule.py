@@ -25,7 +25,7 @@ def main():
     words = None if raw.lower() in ("", "auto", "all") else [w.strip() for w in raw.split(",") if w.strip()]
     now = time.time()
     todo = []
-    allm = espn.matches()
+    allm = espn.matches(extra=True, keep=lambda name, lname: words is not None or auto.priority(name, lname) is not None)
     log(f"ESPN lists {len(allm)} matches")
     for league, event, state, name, start in allm:
         lname = espn.LEAGUE_NAMES.get(league, "")
@@ -48,7 +48,8 @@ def main():
                 continue
             title, desc = live_text(info)
             iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(st))
-            bid, new = ytlive.schedule(title, desc, iso, event)
+            from live import seo
+            bid, new = ytlive.schedule(title, desc, iso, event, seo.tags(info))
             if bid and not new:
                 log(f"Already scheduled: {name}")
             elif bid:

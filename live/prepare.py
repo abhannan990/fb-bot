@@ -80,7 +80,7 @@ def main(argv=None):
     now = time.time()
     squads = _load_squads()
     todo, seen = [], set()
-    for lg, ev, state, name, date in espn.matches():
+    for lg, ev, state, name, date in espn.matches(extra=True, keep=lambda n, ln: auto.priority(n, ln) is not None):
         st = espn.start_time(date) if date else None
         soon = state == "in" or (state == "pre" and st and st - now < a.hours * 3600)
         learn = state == "post"   # finished matches: just learn the squads

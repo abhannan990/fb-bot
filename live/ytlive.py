@@ -84,7 +84,20 @@ def _url(s):
     return f"{ing['ingestionAddress'].rstrip('/')}/{ing['streamName']}"
 
 
-def schedule(title, description, start_iso, event):
+def set_meta(tok, video_id, title, description, tags):
+    """Tags (the keyword box in YouTube Studio) and the Sports category. A failure never stops the stream."""
+    if not tags:
+        return
+    try:
+        _call("PUT", "videos?part=snippet", tok, json={"id": video_id, "snippet": {
+            "title": _clean(title, 100), "description": _clean(description, 4900), "categoryId": "17",
+            "tags": [_clean(t, 100) for t in tags]}})
+        log(f"YouTube tags set ({len(tags)})")
+    except Exception as e:
+        log(f"(could not set the tags: {str(e)[:150]})")
+
+
+def schedule(title, description, start_iso, event, tags=None):
     """Makes the live video ahead of time, so it shows on the channel as 'Upcoming' (viewers can set a reminder).
     Returns (broadcast id, made now?) or (None, False)."""
     if not enabled():
@@ -102,6 +115,7 @@ def schedule(title, description, start_iso, event):
                                "recordFromStart": True, "monitorStream": {"enableMonitorStream": False}}})
         _new_stream(tok, title, b["id"])
         _label_ai(tok, b["id"])
+        set_meta(tok, b["id"], title, desc, tags)
         log(f"YouTube upcoming live video made: https://youtu.be/{b['id']} ({start_iso})")
         return b["id"], True
     except Exception as e:
@@ -109,7 +123,7 @@ def schedule(title, description, start_iso, event):
         return None, False
 
 
-def start(title, description, event=None):
+def start(title, description, event=None, tags=None):
     """Makes a live video that starts by itself when our stream arrives and ends when it stops.
     Uses the match's scheduled video when there is one. Returns (broadcast id, rtmp url) or (None, None)."""
     if not enabled():
@@ -138,6 +152,7 @@ def start(title, description, event=None):
         s = _new_stream(tok, title, b["id"])
         url = _url(s)
         _label_ai(tok, b["id"])
+        set_meta(tok, b["id"], title, description, tags)
         log(f"YouTube live video made: https://youtu.be/{b['id']}")
         return b["id"], url
     except Exception as e:

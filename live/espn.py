@@ -44,7 +44,7 @@ def _get(url, **params):
 LEAGUE_NAMES = {}   # league id -> tournament name, filled by matches()
 
 
-def matches():
+def matches(extra=False, keep=None):
     """[(league_id, event_id, state, name, start_iso)] for all current cricket matches. state: pre / in / post."""
     out = []
     for sp in _get(HEADER, sport="cricket").get("sports", []):
@@ -53,6 +53,33 @@ def matches():
             for ev in lg.get("events", []):
                 out.append((lg.get("id"), ev.get("id"), ev.get("status"), ev.get("name") or ev.get("shortName", ""),
                             ev.get("date", "")))
+    if extra:   # each tournament's own fixture list too: the header can miss a match later today or tomorrow
+        seen = {str(m[1]) for m in out}
+        for lg in sorted({str(m[0]) for m in out if m[0] and (keep is None or keep(m[3], LEAGUE_NAMES.get(m[0], "")))}):
+            for m in league_events(lg):
+                if m[1] not in seen and m[1] != "None":
+                    seen.add(m[1])
+                    out.append(m)
+    return out
+
+
+SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/scoreboard"
+
+
+def league_events(league, days=2):
+    """[(league, event, state, name, start)] from one tournament's own fixture list, today and the next days.
+    The all-sports header sometimes leaves out a match that is on later today or tomorrow."""
+    import datetime as _dt
+    today = _dt.datetime.now(_dt.timezone.utc).date()
+    rng = f"{today:%Y%m%d}-{today + _dt.timedelta(days=days):%Y%m%d}"
+    out = []
+    try:
+        j = _get(SCOREBOARD.format(league=league), dates=rng)
+    except Exception:
+        return out
+    for ev in j.get("events") or []:
+        st = ((ev.get("status") or {}).get("type") or {}).get("state") or ""
+        out.append((str(league), str(ev.get("id")), st, ev.get("name") or ev.get("shortName") or "", ev.get("date", "")))
     return out
 
 

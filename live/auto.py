@@ -88,7 +88,8 @@ def pick(team_words=None, limit=None):
     Returns up to `limit` (wait, league, event, name), most important first."""
     now = time.time()
     found = []
-    for league, event, state, name, start in espn.matches():
+    keep = (lambda n, ln: True) if team_words else (lambda n, ln: priority(n, ln) is not None)
+    for league, event, state, name, start in espn.matches(extra=True, keep=keep):
         lname = espn.LEAGUE_NAMES.get(league, "")
         if team_words:
             text = (name + " " + lname).lower()
@@ -108,7 +109,7 @@ def pick(team_words=None, limit=None):
 
 
 def one(league, event):
-    for lg, ev, state, name, start in espn.matches():
+    for lg, ev, state, name, start in espn.matches() + espn.league_events(league):
         if str(lg) == str(league) and str(ev) == str(event):
             return check(lg, ev, state, start, time.time()), name
     return None, ""
