@@ -22,7 +22,7 @@ LANG = os.environ.get("LIVE_LANG", "en").lower()
 VOICES = {
     "ur": ("ur-PK-AsadNeural", "ur-PK-UzmaNeural"),
     "hi": ("hi-IN-MadhurNeural", "hi-IN-SwaraNeural"),
-    "en": ("en-GB-RyanNeural", "en-IN-PrabhatNeural"),
+    "en": ("en-IN-PrabhatNeural", "en-GB-RyanNeural"),   # caller: Indian-English broadcast voice
 }
 CALLER = os.environ.get("LIVE_VOICE_1") or VOICES.get(LANG, VOICES["ur"])[0]
 EXPERT = os.environ.get("LIVE_VOICE_2") or VOICES.get(LANG, VOICES["ur"])[1]
@@ -30,13 +30,13 @@ BIG = ("four", "six", "wicket", "fifty", "hundred", "innings_break")
 
 LANG_RULES = {
     "ur": ("Write in natural spoken Urdu, in Urdu script, the way Pakistani TV commentators talk on PTV Sports "
-           "and Geo Super at their most professional: calm, composed, clear and measured, mixing in the common English cricket words people really use "
+           "and Geo Super at their most exciting: energetic, punchy and passionate, mixing in the common English cricket words people really use "
            "(shot, boundary, over, wicket, run rate, partnership, bowler, cover drive), written in Urdu script. "
            "Everything in Urdu script, including player and team names: never Roman Urdu, never Latin letters."),
     "hi": ("Write in natural spoken Hindi, in Devanagari, the way Indian TV commentators talk: lively and flowing, "
            "mixing in the common English cricket words people really use, written in Devanagari."),
-    "en": ("Write in natural spoken English, like a senior international TV cricket commentator: calm, composed, "
-           "clear and professional, the plain broadcast style of Sky Sports and the ICC world feed."),
+    "en": ("Write in natural spoken English, like a top Indian-English TV cricket commentator: big voice, high energy, "
+           "punchy and colourful phrases, vivid but accurate, the style of the most exciting subcontinent broadcasts."),
 }
 
 SYSTEM = """You are the commentary box of a live cricket stream: a CALLER (main commentator, describes each ball)
@@ -48,11 +48,10 @@ Rules:
 - Most balls get only a few words. Real commentators leave silences and never read out statistics on every ball.
 - Copy the score, wickets, overs and targets exactly as written in MATCH and the facts. Never work out a new
   score yourself, never change the number of wickets, and do not repeat the score in every line.
-- Sound like a senior, professional TV commentator: calm, composed, clear, short spoken phrases with a natural
-  rhythm. Connect to what just happened (the RECENT lines) and the match situation.
-- Stay calm throughout. Dots and singles: quiet and conversational. Fours, sixes, wickets, fifties, hundreds:
-  a little more lift and a clear call of the moment, but no shouting, no strings of exclamations, no over-the-top
-  words. At most one exclamation mark per line.
+- Sound like an energetic, top TV commentator: lively, punchy spoken phrases with rhythm and colour, building
+  tension ball by ball. Connect to what just happened (the RECENT lines) and the match situation.
+- Keep the energy up. Dots and singles: still lively and engaged, building pressure. Fours, sixes, wickets, fifties,
+  hundreds: big, loud, memorable calls of the moment that lift the viewer. At most two exclamation marks per line.
 - Never repeat a phrase from RECENT. Vary how you start every line.
 - Write every number as digits (218, 8.05, 2/37), never as words, so they are read out correctly.
 - Never start two lines the same way (not every line with the same word like "dekhiye").
@@ -433,8 +432,10 @@ async def _tts(text, voice, path, rate, pitch, volume):
     await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, volume=volume).save(path)
 
 
+TEMPO = float(os.environ.get("LIVE_TEMPO", "1.1"))   # every voice a bit faster, same pitch (energy)
 TRIM = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
-        "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse")
+        "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse"
+        + (f",atempo={TEMPO}" if abs(TEMPO - 1) > 0.01 else "") + ",loudnorm=I=-14:TP=-1.5:LRA=7")
 
 
 # Kokoro: a free, natural open voice that runs on this machine (no key, no daily limit). English only.
@@ -488,8 +489,8 @@ def _say_kokoro(text, expert, excited, sample_rate):
 
 # Gemini TTS: the most human-sounding voice we have (LIVE_TTS=gemini). Kokoro / edge are the fallbacks.
 G_MODELS = [m.strip() for m in os.environ.get("GEMINI_TTS_MODELS", "gemini-3.8-flash-tts,gemini-2.5-flash-preview-tts").split(",") if m.strip()]
-G_CALLER = os.environ.get("GEMINI_VOICE_CALLER", "Charon")
-G_EXPERT = os.environ.get("GEMINI_VOICE_EXPERT", "Algenib")
+G_CALLER = os.environ.get("GEMINI_VOICE_CALLER", "Fenrir")     # 'excitable'
+G_EXPERT = os.environ.get("GEMINI_VOICE_EXPERT", "Sadachbia")   # 'lively'
 _G_OFF = {"until": 0.0}
 
 
@@ -499,12 +500,15 @@ def _say_gemini(text, expert, excited, sample_rate):
     key = os.environ.get("GEMINI_API_KEY")
     if not key or time.time() < _G_OFF["until"]:
         return None
+    base = ("You are a famous Indian-English TV cricket commentator: booming, confident, fast-paced, full of energy and "
+            "punch, never flat or sleepy. ")
     if expert:
-        style = "Say this like a former international cricketer in the TV commentary box, relaxed, warm and thoughtful"
+        style = base + "You are the expert in the box: quick, sharp and animated, with strong emphasis on key words. Say"
     elif excited:
-        style = "Say this like a live TV cricket commentator calling a big moment, with real excitement and energy rising through the line"
+        style = base + ("This is a HUGE moment: explode with excitement, loud and rising, like the whole stadium is on its "
+                        "feet. Shout")
     else:
-        style = "Say this like a live TV cricket commentator, natural, calm and conversational"
+        style = base + "Call this ball live with urgency and energy, quick delivery, lively tone. Say"
     lang = {"ur": " in Urdu", "hi": " in Hindi"}.get(LANG, "")
     body = {"contents": [{"parts": [{"text": f"{style}{lang}: {text}"}]}],
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {
@@ -538,12 +542,12 @@ def say(text, expert=False, excited=False, sample_rate=48000):
         pcm = _say_gemini(text, expert, excited, sample_rate)
         if pcm:
             return pcm
-    if TTS in ("kokoro", "gemini") and LANG == "en":
+    if TTS == "kokoro" and LANG == "en":   # with Gemini, the backup is the Indian-English edge voice (more energy)
         pcm = _say_kokoro(text, expert, excited, sample_rate)
         if pcm:
             return pcm
     voice = EXPERT if expert else CALLER
-    rate, pitch, volume = ("+10%", "+3Hz", "+4%") if excited else (("+2%", "+0Hz", "+0%") if expert else ("+5%", "+0Hz", "+0%"))
+    rate, pitch, volume = ("+14%", "+8Hz", "+10%") if excited else (("+6%", "+2Hz", "+4%") if expert else ("+10%", "+5Hz", "+6%"))
     with tempfile.TemporaryDirectory() as d:
         mp3 = os.path.join(d, "v.mp3")
         try:

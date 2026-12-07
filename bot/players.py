@@ -198,6 +198,62 @@ def score(img, lead=False):
     return round(min(sharp, 600) / 60 + size * 40 + min(img.width, 3000) / 1000 + bonus, 2), face, "ok"
 
 
+TEST_KIT = re.compile(r"\btest (match|cricket|series|debut|century|hundred|ton|day)|\bday (one|two|three|four|five|[1-5])\b|"
+                      r"\bwhites\b|ranji|county|first.class|sheffield shield|quaid.e.azam|\bwtc\b", re.I)
+KIT = os.environ.get("PHOTO_KIT", "colour")   # colour: ODI / T20 kit wanted, photos in Test whites lose
+
+
+def whites(img, face):
+    """Share of the shirt area (under the face) that is white cloth: high = Test whites, low = coloured kit."""
+    try:
+        import numpy as np
+    except Exception:
+        return 0.0
+    x, y, w, h = face
+    x0, x1 = int(max(0, x - w * 1.2)), int(min(img.width, x + w * 2.2))
+    y0, y1 = int(min(img.height - 2, y + h * 1.35)), int(min(img.height, y + h * 3.6))
+    if y1 - y0 < 20 or x1 - x0 < 20:
+        return 0.0
+    a = np.asarray(img.crop((x0, y0, x1, y1)).convert("RGB").resize((120, 120)), dtype=np.int16)
+    lo, hi = a.min(axis=2), a.max(axis=2)
+    return float(((lo > 165) & (hi - lo < 38)).mean())
+
+
+# national ODI / T20 shirt colours as hue ranges (degrees): a photo in another team's or a franchise shirt loses
+KIT_HUES = {
+    "pakistan": [(85, 185)], "south africa": [(85, 185), (45, 65)], "bangladesh": [(85, 185), (340, 360), (0, 10)],
+    "india": [(190, 235)], "sri lanka": [(200, 245), (40, 60)], "australia": [(45, 65), (85, 185)],
+    "england": [(195, 245), (345, 360), (0, 15)], "afghanistan": [(195, 245), (345, 360), (0, 15)],
+    "west indies": [(330, 360), (0, 12)], "zimbabwe": [(345, 360), (0, 15), (40, 60)], "ireland": [(85, 185)],
+}
+
+
+def kit_match(img, face, team):
+    """(share of the shirt in strong colour, share of that colour that is this team's) or None if unknown team."""
+    hues = KIT_HUES.get((team or "").lower())
+    if not hues or not face:
+        return None
+    try:
+        import numpy as np
+    except Exception:
+        return None
+    x, y, w, h = face
+    x0, x1 = int(max(0, x - w * 1.2)), int(min(img.width, x + w * 2.2))
+    y0, y1 = int(min(img.height - 2, y + h * 1.35)), int(min(img.height, y + h * 3.6))
+    if y1 - y0 < 20 or x1 - x0 < 20:
+        return None
+    hsv = np.asarray(img.crop((x0, y0, x1, y1)).convert("HSV").resize((120, 120)), dtype=np.float32)
+    hue, sat, val = hsv[..., 0] * 360 / 255, hsv[..., 1] / 255, hsv[..., 2] / 255
+    strong = (sat > 0.4) & (val > 0.22) & ~((hue > 10) & (hue < 42))   # skin tones are not shirt colour
+    share = float(strong.mean())
+    if share < 0.08:
+        return share, 0.0
+    ok = np.zeros_like(strong)
+    for a, b in hues:
+        ok |= (hue >= a) & (hue <= b)
+    return share, float((ok & strong).sum() / strong.sum())
+
+
 def headshot(img, face):
     """Crop head and shoulders around the face, 4:5, face in the upper third."""
     x, y, w, h = face
@@ -435,8 +491,8 @@ def _web_latest(name, limit=8):
     results = []   # (url, page, title)
     key = os.environ.get("SERPAPI_KEY")
     if key:
-        for q, tbs in ((f"{name} batting", None), (f"{name} bowling", None), (f"{name} cricket match", "qdr:y"),
-                       (f"{name} cricketer", None)):   # photos in cricket kit first
+        for q, tbs in ((f"{name} ODI", "qdr:y"), (f"{name} T20", "qdr:y"), (f"{name} batting", None),
+                       (f"{name} bowling", None), (f"{name} cricketer", None)):   # photos in cricket kit first
             try:
                 params = {"engine": "google_images", "q": q, "api_key": key}
                 if tbs:
@@ -450,7 +506,8 @@ def _web_latest(name, limit=8):
     if len(results) < 10:
         import html as H
         import json as J
-        for q in (f"{name} batting", f"{name} bowling", f"{name} cricketer"):
+        for q in ((f"{name} ODI", f"{name} T20", f"{name} batting", f"{name} cricketer") if KIT == "colour"
+                  else (f"{name} batting", f"{name} bowling", f"{name} cricketer")):
             qft = "+filterui:imagesize-large"
             try:
                 html = requests.get("https://www.bing.com/images/search", timeout=25, headers=GOOGLE_UA, params={
@@ -497,6 +554,11 @@ def _web_latest(name, limit=8):
         site = re.sub(r"^www\.", "", requests.utils.urlparse(page or url).netloc)
         ph = photos.Photo(img, site, "web")
         ph.kit = 6 if IN_KIT.search(text) else 0   # the page says it is a match / batting / bowling photo
+        if KIT == "colour":
+            if re.search(r"\bodi\b|t20|one.day|world cup|champions trophy", text):
+                ph.kit += 5
+            if TEST_KIT.search(text):
+                ph.kit -= 8
         out.append(ph)
         if len(out) >= limit:
             break
@@ -696,19 +758,32 @@ def get(name, team=None, refresh=False, fetch=True):
             sc, face, why = score(p.img, lead=p.source == "wikimedia-lead")
             if sc:
                 sc += getattr(p, "kit", 0)
+                if KIT == "colour" and face:
+                    wh = whites(p.img, face)
+                    if wh > 0.3:                      # Test whites: only if nothing in coloured kit is found
+                        sc = max(0.5, sc - 25)
+                        why += f", white kit {wh:.0%}"
+                    km = kit_match(p.img, face, team)
+                    if km and km[0] >= 0.15:
+                        if km[1] >= 0.5:              # his country's shirt colours
+                            sc += 10
+                            why += f", team kit {km[1]:.0%}"
+                        elif km[1] < 0.2:             # another team's or a franchise shirt (or someone else)
+                            sc = max(0.3, sc - 30)
+                            why += f", other kit {km[1]:.0%}"
             log(f"  {name}: {p.source} {p.img.size} -> {why} ({sc})")
             if sc and (best is None or sc > best[0]):
-                best = (sc, face, p)
+                best = (sc, face, p, why)
         if best:
             break
     os.makedirs(LIB_DIR, exist_ok=True)
     if best:
-        sc, face, p = best
+        sc, face, p, why = best
         out = headshot(p.img, face) if face else ImageOps.fit(p.img, (OUT_W, OUT_H), centering=(0.5, 0.3))
         fn = f"{s}.jpg"
         out.save(os.path.join(LIB_DIR, fn), quality=90)
         idx[s] = {"name": name, "team": team, "file": fn, "credit": p.credit, "source": p.source,
-                  "score": sc, "checked": int(time.time())}
+                  "score": sc, "checked": int(time.time()), "check": why}
         log(f"  {name}: saved ({p.source}, score {sc})")
     elif entry and entry.get("file") and os.path.exists(os.path.join(LIB_DIR, entry["file"])):
         entry["checked"] = int(time.time())   # nothing better found: keep the photo we have

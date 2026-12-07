@@ -3,7 +3,7 @@
     make(info, score_line, players, out_path)
 info: the match info from espn.Match.load_info()
 score_line: e.g. "BAN 245/6 (45 ov)" or "" before the start
-players: [(name, team), (name, team)], one star per side (left = first team)
+players: [(name, team[, tag]), ...], one star per side (left = first team); tag e.g. "102 RUNS" or "3 WKTS"
 """
 import os
 
@@ -68,7 +68,7 @@ def ImageChopsMul(a, b):
     return ImageChops.multiply(a, b)
 
 
-def make(info, score_line, players, out_path, label=None, channel="ALFHA CRICKET", fetch=True):
+def make(info, score_line, players, out_path, label=None, channel="AH CRICKET", fetch=True):
     teams = info.get("teams", [])[:2]
     c1, c2 = _rgb(teams[0]), _rgb(teams[1])
     if sum(abs(a - b) for a, b in zip(c1, c2)) < 120:   # two green teams: use the second team's other colour
@@ -91,12 +91,16 @@ def make(info, score_line, players, out_path, label=None, channel="ALFHA CRICKET
 
     # the two stars, big, facing each other
     pw, ph = 520, 650
-    for i, (name, team) in enumerate(players[:2]):
+    tags = []
+    for i, pl in enumerate(players[:2]):
+        name, team = pl[0], pl[1]
         img, mask = _player(name, team, pw, ph, flip=(i == 1), fetch=fetch)
         if img is None:
             continue
         x = -20 if i == 0 else W - pw + 20
         canvas.paste(img, (x, H - ph), mask)
+        if len(pl) > 2 and pl[2]:
+            tags.append((i, name.split()[-1].upper(), pl[2].upper()))
     d = ImageDraw.Draw(canvas)
 
     # dark band behind the centre text
@@ -135,11 +139,20 @@ def make(info, score_line, players, out_path, label=None, channel="ALFHA CRICKET
 
     # live score bar
     if score_line:
-        f = _fit(d, score_line, "anton", 96, 880)
+        f = _fit(d, score_line, "anton", 96, 600 if tags else 880)
         tw = d.textlength(score_line, font=f)
         x0 = W / 2 - tw / 2 - 40
-        d.rounded_rectangle((x0, H - 190, W / 2 + tw / 2 + 40, H - 60), 26, fill=YELLOW, outline=(0, 0, 0), width=6)
+        d.rounded_rectangle((x0, H - 196, W / 2 + tw / 2 + 40, H - 60), 26, fill=YELLOW, outline=(0, 0, 0), width=6)
         _text(d, (W / 2, H - 125), score_line, f, (10, 10, 10), anchor="mm")
-    _text(d, (W - 24, H - 30), channel, font("bold", 26), WHITE, 3, (0, 0, 0), "rs")
+    # the star's number of the match, on his side: e.g. NAIM / 102 RUNS
+    for i, nm, tag in tags:
+        fn, ft = font("anton", 38), _fit(d, tag, "anton", 58, 250)
+        w = max(d.textlength(nm, font=fn), d.textlength(tag, font=ft)) + 40
+        x0 = 20 if i == 0 else W - 20 - w
+        y0 = H - 196
+        d.rounded_rectangle((x0, y0, x0 + w, y0 + 136), 18, fill=(0, 0, 0), outline=YELLOW, width=5)
+        _text(d, (x0 + w / 2, y0 + 36), nm, fn, WHITE, anchor="mm")
+        _text(d, (x0 + w / 2, y0 + 94), tag, ft, YELLOW, anchor="mm")
+    _text(d, (W / 2, H - 22), channel, font("bold", 26), WHITE, 3, (0, 0, 0), "ms")
     canvas.convert("RGB").save(out_path, quality=92)
     return out_path

@@ -62,6 +62,7 @@ def _crowd_bed(seconds=12):
 
 CROWD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "crowd")
 CROWD_BED = ["360703-eguobyte-large-crowd-medium-distance-stereo.ogg", "211146-unfa-another-crowd.ogg"]
+CROWD_GAIN = 10 ** (float(os.environ.get("LIVE_CROWD_DB", "-7")) / 20)   # crowd level vs before (dB); voice stays the same
 CROWD_FX = {   # big moment -> [(file, start s, length s, level dBFS)]
     "six": [("arrowhead-stadium-crowd-noise.ogg", 0, 6, -15), ("f1-race-crowd-applause-air-horns.ogg", 8.5, 6.5, -19)],
     "wicket": [("arrowhead-stadium-crowd-noise.ogg", 4, 6, -15), ("applause-at-a12-sep-9-2023-12-56-51.ogg", 0, 6, -24)],
@@ -145,12 +146,12 @@ class Mixer:
             idx = (np.arange(n) + self.bpos[k]) % len(bed)
             self.bpos[k] = (self.bpos[k] + n) % len(bed)
             out += bed[idx]
-        out *= (1.0 + 0.6 * self.swell) if self.fx else (0.35 + 2.2 * self.swell)
+        out *= ((1.0 + 0.6 * self.swell) if self.fx else (0.35 + 2.2 * self.swell)) * CROWD_GAIN
         self.swell *= 0.985 if self.fx else 0.965
         keepc = []
         for c in self.crowd:
             part = c[0][c[1]:c[1] + n]
-            out[:len(part)] += part
+            out[:len(part)] += part * CROWD_GAIN
             c[1] += n
             if c[1] < len(c[0]):
                 keepc.append(c)
@@ -166,7 +167,7 @@ class Mixer:
                 keep.append(c)
         self.clips = keep
         if keep:
-            out *= 0.55  # duck the crowd under the voice
+            out *= 0.4   # duck the crowd under the voice
         out += voice
         return np.clip(out, -32767, 32767).astype(np.int16).tobytes()
 
@@ -611,6 +612,9 @@ def run(args):
     elif style == "tv":
         from live.tv import TV
         ren = TV(screen, match.info)
+    elif style == "t2":               # template 2: player hero + broadcast score bug
+        from live.t2 import T2
+        ren = T2(screen, match.info)
     else:                             # template 1: night broadcast with real-data motion graphics
         from live.t1 import T1
         ren = T1(screen, match.info)

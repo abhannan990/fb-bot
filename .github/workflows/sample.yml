@@ -22,7 +22,7 @@ jobs:
       - name: Probe
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python tools/probe_espn.py "South Africa,Bangladesh" || true
+        run: echo skip
       - name: Sample
         if: hashFiles('tools/sample.sh') != ''
         env:
