@@ -579,12 +579,12 @@ def _web_latest(name, limit=8, ctx=None, team=None):
                     results.append((it.get("murl", ""), it.get("purl", ""), it.get("t", "") or ""))
                 except Exception:
                     pass
-            if len(results) >= 160:
+            if len(results) >= 400:
                 break
     out, seen = [], set()
     cw = [w.lower() for w in re.findall(r"\w+", f"{ctx or ''} {team or ''}") if len(w) > 2]
     here = lambda t: bool(cw) and any(w in t.lower().replace("-", " ") for w in cw)
-    ranked = sorted(results[:200], key=lambda r: (0 if here(r[2] + " " + r[1] + " " + r[0]) else 1,
+    ranked = sorted(results[:400], key=lambda r: (0 if here(r[2] + " " + r[1] + " " + r[0]) else 1,
                                                   0 if IN_KIT.search(r[2] + " " + r[1]) else 1))
     why = {}
     for url, page, title in ranked:
