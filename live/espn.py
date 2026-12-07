@@ -3,6 +3,9 @@
 - matches(): every current match (live, upcoming, just finished)
 - Match(league, event): match info + every ball so far, then only the new balls on each poll
 """
+import hashlib
+import json
+import os
 import time
 
 import requests
@@ -14,11 +17,24 @@ PBP = "https://site.web.api.espn.com/apis/site/v2/sports/cricket/{league}/playby
 
 
 def _get(url, **params):
+    fx = os.environ.get("ESPN_FIXTURE")   # folder: answers are saved there, and read back when offline (tests)
+    path = None
+    if fx:
+        key = hashlib.md5((url + json.dumps(params, sort_keys=True, default=str)).encode()).hexdigest()
+        path = os.path.join(fx, key + ".json")
+        if os.environ.get("ESPN_OFFLINE") and os.path.exists(path):
+            with open(path) as f:
+                return json.load(f)
     for i in range(3):
         try:
             r = requests.get(url, params=params, headers=UA, timeout=20)
             r.raise_for_status()
-            return r.json()
+            j = r.json()
+            if path:
+                os.makedirs(fx, exist_ok=True)
+                with open(path, "w") as f:
+                    json.dump(j, f)
+            return j
         except Exception:
             if i == 2:
                 raise
@@ -89,7 +105,9 @@ class Match:
                      "league_logo": next((l.get("href") for l in (h.get("league") or {}).get("logos") or [] if l.get("href")), ""),
                      "rosters": {(r.get("team") or {}).get("displayName", ""): [
                          ((p.get("athlete") or {}).get("displayName") or "") for p in r.get("roster") or []]
-                         for r in j.get("rosters") or []}}
+                         for r in j.get("rosters") or []},
+                     "roster_ids": {(p.get("athlete") or {}).get("displayName", ""): (p.get("athlete") or {}).get("id")
+                                    for r in j.get("rosters") or [] for p in r.get("roster") or []}}
         return self.info
 
     # ---- balls ----

@@ -22,7 +22,7 @@ LANG = os.environ.get("LIVE_LANG", "en").lower()
 VOICES = {
     "ur": ("ur-PK-AsadNeural", "ur-PK-UzmaNeural"),
     "hi": ("hi-IN-MadhurNeural", "hi-IN-SwaraNeural"),
-    "en": ("en-GB-RyanNeural", "en-IN-PrabhatNeural"),
+    "en": ("en-GB-RyanNeural", "en-AU-WilliamNeural"),
 }
 CALLER = os.environ.get("LIVE_VOICE_1") or VOICES.get(LANG, VOICES["ur"])[0]
 EXPERT = os.environ.get("LIVE_VOICE_2") or VOICES.get(LANG, VOICES["ur"])[1]
@@ -30,13 +30,13 @@ BIG = ("four", "six", "wicket", "fifty", "hundred", "innings_break")
 
 LANG_RULES = {
     "ur": ("Write in natural spoken Urdu, in Urdu script, the way Pakistani TV commentators talk on PTV Sports "
-           "and Geo Super at their most professional: calm, composed, clear and measured, mixing in the common English cricket words people really use "
+           "and Geo Super at their most exciting: energetic, punchy and passionate, mixing in the common English cricket words people really use "
            "(shot, boundary, over, wicket, run rate, partnership, bowler, cover drive), written in Urdu script. "
            "Everything in Urdu script, including player and team names: never Roman Urdu, never Latin letters."),
     "hi": ("Write in natural spoken Hindi, in Devanagari, the way Indian TV commentators talk: lively and flowing, "
            "mixing in the common English cricket words people really use, written in Devanagari."),
-    "en": ("Write in natural spoken English, like a senior international TV cricket commentator: calm, composed, "
-           "clear and professional, the plain broadcast style of Sky Sports and the ICC world feed."),
+    "en": ("Write in natural spoken English, like a top international TV cricket commentator: big voice, high energy, "
+           "punchy and colourful phrases, vivid but accurate, the style of the most exciting world-feed broadcasts."),
 }
 
 SYSTEM = """You are the commentary box of a live cricket stream: a CALLER (main commentator, describes each ball)
@@ -48,11 +48,10 @@ Rules:
 - Most balls get only a few words. Real commentators leave silences and never read out statistics on every ball.
 - Copy the score, wickets, overs and targets exactly as written in MATCH and the facts. Never work out a new
   score yourself, never change the number of wickets, and do not repeat the score in every line.
-- Sound like a senior, professional TV commentator: calm, composed, clear, short spoken phrases with a natural
-  rhythm. Connect to what just happened (the RECENT lines) and the match situation.
-- Stay calm throughout. Dots and singles: quiet and conversational. Fours, sixes, wickets, fifties, hundreds:
-  a little more lift and a clear call of the moment, but no shouting, no strings of exclamations, no over-the-top
-  words. At most one exclamation mark per line.
+- Sound like an energetic, top TV commentator: lively, punchy spoken phrases with rhythm and colour, building
+  tension ball by ball. Connect to what just happened (the RECENT lines) and the match situation.
+- Keep the energy up. Dots and singles: still lively and engaged, building pressure. Fours, sixes, wickets, fifties,
+  hundreds: big, loud, memorable calls of the moment that lift the viewer. At most two exclamation marks per line.
 - Never repeat a phrase from RECENT. Vary how you start every line.
 - Write every number as digits (218, 8.05, 2/37), never as words, so they are read out correctly.
 - Never start two lines the same way (not every line with the same word like "dekhiye").
@@ -280,6 +279,12 @@ class Writer:
             j = self._groq(prompt)
             if j is not None:
                 return j
+            wait = float(os.environ.get("LLM_WAIT", "0"))   # replays / samples: wait for the free limit to reset
+            if wait and self.groq_off:
+                time.sleep(min(wait, max(1.0, min(self.groq_off.values()) - time.time())))
+                j = self._groq(prompt)
+                if j is not None:
+                    return j
         if self.client is True:              # no Gemini key: built-in lines
             return None
         for model in list(self.models):
@@ -317,10 +322,17 @@ class Writer:
         out = []
         if self.client and self._room(big):
             facts = {k: v for k, v in f.items() if v not in (None, "")}
+            full = os.environ.get("LIVE_TALK", "full") == "full"   # full = the box never goes quiet
             caller_len = ("1 or 2 short sentences, 6-20 words in all: call what happened first" if big
-                          else "a very short call, 3-10 words, like 'Pushed to cover, no run.'")
-            expert_len = ("one sentence of analysis, 8-20 words, about how or why, not the score" if big
-                          else "empty string")
+                          else "a short call, 4-12 words, like 'Pushed to cover, no run.'")
+            if big:
+                expert_len = "one or two sentences of analysis, 10-28 words: how and why it happened and what it means for the match"
+            elif full:
+                expert_len = ("one sentence of real analysis, 8-20 words, a new angle each time: the pressure, the required "
+                              "rate, the batter's innings, the bowler's spell or plan, the partnership, or who is on top now. "
+                              "Use only facts from MATCH and BALL FACTS")
+            else:
+                expert_len = "empty string"
             j = self._ask(BALL_ASK.format(facts=facts, match=match_summary(view), recent=self.recent[-10:],
                                           caller_len=caller_len, expert_len=expert_len))
             if j and isinstance(j.get("caller"), str) and j["caller"].strip():
@@ -426,12 +438,15 @@ async def _tts(text, voice, path, rate, pitch, volume):
     await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, volume=volume).save(path)
 
 
+TEMPO = float(os.environ.get("LIVE_TEMPO", "1.1"))   # every voice a bit faster, same pitch (energy)
 TRIM = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
-        "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse")
+        "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse"
+        + (f",atempo={TEMPO}" if abs(TEMPO - 1) > 0.01 else "") + ",loudnorm=I=-14:TP=-1.5:LRA=7")
 
 
 # Kokoro: a free, natural open voice that runs on this machine (no key, no daily limit). English only.
-TTS = os.environ.get("LIVE_TTS", "kokoro" if LANG == "en" else "edge").lower()
+TTS = (os.environ.get("LIVE_TTS") or ("gemini" if os.environ.get("GEMINI_API_KEY") else "kokoro" if LANG == "en"
+                                      else "edge")).lower()
 K_CALLER = os.environ.get("KOKORO_CALLER", "bm_george")
 K_EXPERT = os.environ.get("KOKORO_EXPERT", "bm_lewis")
 _KOKORO = None
@@ -479,14 +494,69 @@ def _say_kokoro(text, expert, excited, sample_rate):
         return None
 
 
+# Gemini TTS: the most human-sounding voice we have (LIVE_TTS=gemini). Kokoro / edge are the fallbacks.
+G_MODELS = [m.strip() for m in os.environ.get("GEMINI_TTS_MODELS", "gemini-3.8-flash-tts,gemini-2.5-flash-preview-tts").split(",") if m.strip()]
+G_CALLER = os.environ.get("GEMINI_VOICE_CALLER", "Fenrir")     # 'excitable'
+G_EXPERT = os.environ.get("GEMINI_VOICE_EXPERT", "Sadachbia")   # 'lively'
+_G_OFF = {"until": 0.0}
+
+
+def _say_gemini(text, expert, excited, sample_rate):
+    import base64
+    import requests
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key or time.time() < _G_OFF["until"]:
+        return None
+    # keep the style short: a long instruction gets read out loud
+    if expert:
+        style = "Say quickly, with energy and punch, like an animated cricket expert on TV"
+    elif excited:
+        style = "Shout with huge excitement, like a TV cricket commentator calling a big moment"
+    else:
+        style = "Say fast and lively, like an energetic TV cricket commentator"
+    lang = {"ur": " in Urdu", "hi": " in Hindi"}.get(LANG, "")
+    body = {"contents": [{"parts": [{"text": f"{style}{lang}: {text}"}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {
+                "prebuiltVoiceConfig": {"voiceName": G_EXPERT if expert else G_CALLER}}}}}
+    for model in list(G_MODELS):
+        try:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                              params={"key": key}, json=body, timeout=25)
+            if r.status_code == 404:
+                G_MODELS.remove(model)
+                continue
+            if r.status_code == 429:
+                log(f"Gemini voice {model}: limit reached, using the backup voice for a minute")
+                _G_OFF["until"] = time.time() + 60
+                return None
+            r.raise_for_status()
+            part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+            pcm = base64.b64decode(part["data"])
+            rate = int(re.search(r"rate=(\d+)", part.get("mimeType", "")).group(1)) if "rate=" in part.get("mimeType", "") else 24000
+            secs = len(pcm) / 2 / rate
+            if secs > len(text.split()) * 0.8 + 4:   # it read more than the line (e.g. the instruction): not used
+                log(f"Gemini voice {model}: clip too long ({secs:.0f}s for {len(text.split())} words), using the backup voice")
+                return None
+            return subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", "-",
+                                   "-af", TRIM, "-f", "s16le", "-ac", "2", "-ar", str(sample_rate), "-"],
+                                  input=pcm, capture_output=True, check=True).stdout
+        except Exception as e:
+            log(f"Gemini voice {model} failed: {str(e)[:120]}")
+    return None
+
+
 def say(text, expert=False, excited=False, sample_rate=48000):
     """One line -> raw 16-bit stereo PCM, with the silence at both ends cut off (or None)."""
-    if TTS == "kokoro":
+    if TTS == "gemini":
+        pcm = _say_gemini(text, expert, excited, sample_rate)
+        if pcm:
+            return pcm
+    if TTS == "kokoro" and LANG == "en":   # with Gemini, the backup is the edge voice (more energy than Kokoro)
         pcm = _say_kokoro(text, expert, excited, sample_rate)
         if pcm:
             return pcm
     voice = EXPERT if expert else CALLER
-    rate, pitch, volume = ("+10%", "+3Hz", "+4%") if excited else (("+2%", "+0Hz", "+0%") if expert else ("+5%", "+0Hz", "+0%"))
+    rate, pitch, volume = ("+14%", "+8Hz", "+10%") if excited else (("+6%", "+2Hz", "+4%") if expert else ("+10%", "+5Hz", "+6%"))
     with tempfile.TemporaryDirectory() as d:
         mp3 = os.path.join(d, "v.mp3")
         try:

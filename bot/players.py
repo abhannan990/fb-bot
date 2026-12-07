@@ -198,6 +198,104 @@ def score(img, lead=False):
     return round(min(sharp, 600) / 60 + size * 40 + min(img.width, 3000) / 1000 + bonus, 2), face, "ok"
 
 
+TEST_KIT = re.compile(r"\btest (match|cricket|series|debut|century|hundred|ton|day)|\bday (one|two|three|four|five|[1-5])\b|"
+                      r"\bwhites\b|ranji|county|first.class|sheffield shield|quaid.e.azam|\bwtc\b", re.I)
+KIT = os.environ.get("PHOTO_KIT", "colour")   # colour: ODI / T20 kit wanted, photos in Test whites lose
+
+
+def whites(img, face):
+    """Share of the shirt area (under the face) that is white cloth: high = Test whites, low = coloured kit."""
+    try:
+        import numpy as np
+    except Exception:
+        return 0.0
+    x, y, w, h = face
+    x0, x1 = int(max(0, x - w * 1.2)), int(min(img.width, x + w * 2.2))
+    y0, y1 = int(min(img.height - 2, y + h * 1.35)), int(min(img.height, y + h * 3.6))
+    if y1 - y0 < 20 or x1 - x0 < 20:
+        return 0.0
+    a = np.asarray(img.crop((x0, y0, x1, y1)).convert("RGB").resize((120, 120)), dtype=np.int16)
+    lo, hi = a.min(axis=2), a.max(axis=2)
+    return float(((lo > 165) & (hi - lo < 38)).mean())
+
+
+# national ODI / T20 shirt colours as hue ranges (degrees): a photo in another team's or a franchise shirt loses
+KIT_HUES = {
+    "pakistan": [(85, 185)], "south africa": [(85, 185), (45, 65)], "bangladesh": [(85, 185), (340, 360), (0, 10)],
+    "india": [(190, 235)], "sri lanka": [(200, 245), (40, 60)], "australia": [(45, 65), (85, 185)],
+    "england": [(195, 245), (345, 360), (0, 15)], "afghanistan": [(195, 245), (345, 360), (0, 15)],
+    "west indies": [(330, 360), (0, 12)], "zimbabwe": [(345, 360), (0, 15), (40, 60)], "ireland": [(85, 185)],
+}
+
+
+def kit_match(img, face, team):
+    """(share of the shirt in strong colour, share of that colour that is this team's) or None if unknown team."""
+    hues = KIT_HUES.get((team or "").lower())
+    if not hues or not face:
+        return None
+    try:
+        import numpy as np
+    except Exception:
+        return None
+    x, y, w, h = face
+    x0, x1 = int(max(0, x - w * 1.2)), int(min(img.width, x + w * 2.2))
+    y0, y1 = int(min(img.height - 2, y + h * 1.35)), int(min(img.height, y + h * 3.6))
+    if y1 - y0 < 20 or x1 - x0 < 20:
+        return None
+    hsv = np.asarray(img.crop((x0, y0, x1, y1)).convert("HSV").resize((120, 120)), dtype=np.float32)
+    hue, sat, val = hsv[..., 0] * 360 / 255, hsv[..., 1] / 255, hsv[..., 2] / 255
+    strong = (sat > 0.4) & (val > 0.22) & ~((hue > 10) & (hue < 42))   # skin tones are not shirt colour
+    share = float(strong.mean())
+    if share < 0.08:
+        return share, 0.0
+    ok = np.zeros_like(strong)
+    for a, b in hues:
+        ok |= (hue >= a) & (hue <= b)
+    return share, float((ok & strong).sum() / strong.sum())
+
+
+HEAD_FACE = (257, 217, 286, 286)   # where headshot() puts the face in a saved photo
+
+
+def saved_check(path, team):
+    """Kit check of a saved headshot: (white share, (colour share, own-team share) or None)."""
+    try:
+        im = Image.open(path).convert("RGB").resize((OUT_W, OUT_H))
+    except Exception:
+        return 0.0, None
+    return whites(im, HEAD_FACE), kit_match(im, HEAD_FACE, team)
+
+
+def _saved_wrong_kit(path, team):
+    """The saved photo shows another team's or a franchise shirt: better the player card than maybe the wrong man."""
+    if KIT != "colour":
+        return False
+    _, km = saved_check(path, team)
+    if km and km[0] >= 0.3 and km[1] < 0.2:
+        log(f"  saved photo is in another team's colours ({km[1]:.0%} own colours): dropped")
+        return True
+    return False
+
+
+def _crowd_check(name, found):
+    """When there is no reference photo: for each web photo, how many of the other results show the same face.
+    The real player is the face that keeps coming back; a one-off face is usually someone else."""
+    web = [p for p in found if p.source == "web"]
+    if len(web) < 3:
+        return {}
+    feats = {id(p): _face_feature(p.img) for p in web}
+    have = {k: f for k, f in feats.items() if f}
+    if len(have) < 3:
+        return {}
+    import cv2
+    out = {}
+    for k, f in have.items():
+        out[k] = sum(1 for k2, f2 in have.items() if k2 != k and
+                     f[0].match(f[1], f2[1], cv2.FaceRecognizerSF_FR_COSINE) >= SAME_PERSON + 0.05)
+    log(f"  {name}: no reference face, faces agreeing across results: {sorted(out.values(), reverse=True)}")
+    return out
+
+
 def headshot(img, face):
     """Crop head and shoulders around the face, 4:5, face in the upper third."""
     x, y, w, h = face
@@ -435,7 +533,7 @@ def _web_latest(name, limit=8):
     results = []   # (url, page, title)
     key = os.environ.get("SERPAPI_KEY")
     if key:
-        for q, tbs in ((f"{name} batting", None), (f"{name} bowling", None), (f"{name} cricket match", "qdr:y"),
+        for q, tbs in ((f"{name} batting", None), (f"{name} ODI", "qdr:y"), (f"{name} bowling", None),
                        (f"{name} cricketer", None)):   # photos in cricket kit first
             try:
                 params = {"engine": "google_images", "q": q, "api_key": key}
@@ -450,7 +548,8 @@ def _web_latest(name, limit=8):
     if len(results) < 10:
         import html as H
         import json as J
-        for q in (f"{name} batting", f"{name} bowling", f"{name} cricketer"):
+        for q in ((f"{name} batting", f"{name} bowling", f"{name} ODI cricket", f"{name} cricketer") if KIT == "colour"
+                  else (f"{name} batting", f"{name} bowling", f"{name} cricketer")):
             qft = "+filterui:imagesize-large"
             try:
                 html = requests.get("https://www.bing.com/images/search", timeout=25, headers=GOOGLE_UA, params={
@@ -473,10 +572,10 @@ def _web_latest(name, limit=8):
                     results.append((it.get("murl", ""), it.get("purl", ""), it.get("t", "") or ""))
                 except Exception:
                     pass
-            if len(results) >= 60:
+            if len(results) >= 120:
                 break
     out, seen = [], set()
-    ranked = sorted(results[:80], key=lambda r: 0 if IN_KIT.search(r[2] + " " + r[1]) else 1)
+    ranked = sorted(results[:160], key=lambda r: 0 if IN_KIT.search(r[2] + " " + r[1]) else 1)
     why = {}
     for url, page, title in ranked:
         if not url or url in seen or photos.BAD_HOSTS.search(url) or photos.BAD_HOSTS.search(page):
@@ -497,6 +596,11 @@ def _web_latest(name, limit=8):
         site = re.sub(r"^www\.", "", requests.utils.urlparse(page or url).netloc)
         ph = photos.Photo(img, site, "web")
         ph.kit = 6 if IN_KIT.search(text) else 0   # the page says it is a match / batting / bowling photo
+        if KIT == "colour":
+            if re.search(r"\bodi\b|t20|one.day|world cup|champions trophy", text):
+                ph.kit += 5
+            if TEST_KIT.search(text):
+                ph.kit -= 8
         out.append(ph)
         if len(out) >= limit:
             break
@@ -507,8 +611,41 @@ def _web_latest(name, limit=8):
 WIKI = "https://en.wikipedia.org/w/api.php"
 
 
+# Cricinfo player ids from the match feed (name -> id), so the right person is found even when names are alike
+CRICINFO_IDS = {}
+
+
+def register_ids(mapping):
+    for nm, pid in (mapping or {}).items():
+        if nm and pid:
+            CRICINFO_IDS[slug(nm)] = str(pid)
+
+
+def _page_by_cricinfo_id(name):
+    """The exact Wikipedia article for this Cricinfo player id (Wikidata property P2697), or None."""
+    pid = CRICINFO_IDS.get(slug(name))
+    if not pid or not pid.isdigit():
+        return None
+    q = ('SELECT ?t WHERE { ?p wdt:P2697 "%s" . ?a schema:about ?p ; schema:isPartOf <https://en.wikipedia.org/> ;'
+         ' schema:name ?t . }' % pid)
+    try:
+        j = requests.get("https://query.wikidata.org/sparql", params={"query": q, "format": "json"}, timeout=25,
+                         headers={"User-Agent": "AlfhaCricketBot/1.0 (player photos)"}).json()
+        rows = j.get("results", {}).get("bindings", [])
+        if rows:
+            t = rows[0]["t"]["value"]
+            log(f"  {name}: Wikipedia page found by Cricinfo id {pid}: {t}")
+            return t
+    except Exception as e:
+        log(f"  {name}: Wikidata lookup failed ({e})")
+    return None
+
+
 def _cricketer_page(name):
     """The player's English Wikipedia page, only if Wikipedia describes them as a cricketer."""
+    exact = _page_by_cricinfo_id(name)
+    if exact:
+        return exact
     j = photos._get(WIKI, params={"action": "query", "format": "json", "generator": "search",
                                   "gsrsearch": f"{name} cricketer", "gsrlimit": 5, "prop": "description"}).json()
     pages = sorted((j.get("query", {}).get("pages") or {}).values(), key=lambda p: p.get("index", 99))
@@ -650,7 +787,15 @@ def get(name, team=None, refresh=False, fetch=True):
             except Exception:
                 pass
     for group in ((lambda: [] if os.environ.get("PHOTO_FREE_ONLY") else _web_latest(name)), lambda: candidates(name)):
-        for p in group():
+        found = group()
+        agree = _crowd_check(name, found) if ref is None else {}
+        for p in found:
+            if id(p) in agree:   # no Wikipedia face to compare with: the face must show up in other results too
+                n = agree[id(p)]
+                if n == 0:
+                    log(f"  {name}: web photo's face is in no other result (maybe someone else), skipped")
+                    continue
+                p.kit = getattr(p, "kit", 0) + 4 * min(n, 3)
             if p.source == "web":
                 wrong = [w for w in not_him if (same_person(w, p.img) or 0) >= SAME_PERSON]
                 if wrong:
@@ -663,21 +808,46 @@ def get(name, team=None, refresh=False, fetch=True):
             sc, face, why = score(p.img, lead=p.source == "wikimedia-lead")
             if sc:
                 sc += getattr(p, "kit", 0)
+                if KIT == "colour" and face:
+                    wh = whites(p.img, face)
+                    if wh > 0.3:                      # Test whites: only if nothing in coloured kit is found
+                        sc = max(0.5, sc - 25)
+                        why += f", white kit {wh:.0%}"
+                    km = kit_match(p.img, face, team)
+                    if km and km[0] >= 0.15:
+                        if km[1] >= 0.5:              # his country's shirt colours
+                            sc += 10
+                            why += f", team kit {km[1]:.0%}"
+                        elif km[1] < 0.2:             # another team's or a franchise shirt (or someone else)
+                            sc = max(0.3, sc - 30)
+                            why += f", other kit {km[1]:.0%}"
             log(f"  {name}: {p.source} {p.img.size} -> {why} ({sc})")
             if sc and (best is None or sc > best[0]):
-                best = (sc, face, p)
+                best = (sc, face, p, why)
         if best:
             break
     os.makedirs(LIB_DIR, exist_ok=True)
-    if best:
-        sc, face, p = best
+    if best and KIT == "colour" and re.search(r"white kit|other kit", best[3]):
+        have = entry and entry.get("file") and os.path.join(LIB_DIR, entry["file"])
+        if "other kit" in best[3] and not have:
+            log(f"  {name}: best photo is in another team's colours (maybe someone else): not used")
+            best = None
+        elif have and os.path.exists(have):
+            wh, km = saved_check(have, team)
+            if wh <= 0.3 and not (km and km[0] >= 0.15 and km[1] < 0.2):
+                log(f"  {name}: the saved photo (coloured kit) beats the new one ({best[3]}): kept")
+                best = None
+            elif "other kit" in best[3]:
+                best = None
+        sc, face, p, why = best
         out = headshot(p.img, face) if face else ImageOps.fit(p.img, (OUT_W, OUT_H), centering=(0.5, 0.3))
         fn = f"{s}.jpg"
         out.save(os.path.join(LIB_DIR, fn), quality=90)
         idx[s] = {"name": name, "team": team, "file": fn, "credit": p.credit, "source": p.source,
-                  "score": sc, "checked": int(time.time())}
+                  "score": sc, "checked": int(time.time()), "check": why}
         log(f"  {name}: saved ({p.source}, score {sc})")
-    elif entry and entry.get("file") and os.path.exists(os.path.join(LIB_DIR, entry["file"])):
+    elif entry and entry.get("file") and os.path.exists(os.path.join(LIB_DIR, entry["file"])) \
+            and not _saved_wrong_kit(os.path.join(LIB_DIR, entry["file"]), team):
         entry["checked"] = int(time.time())   # nothing better found: keep the photo we have
         log(f"  {name}: nothing better found, keeping the saved photo")
     else:
