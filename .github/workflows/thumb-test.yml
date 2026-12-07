@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt playwright
       - run: python -m tools.thumb_test
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
