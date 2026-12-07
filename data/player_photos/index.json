@@ -26,6 +26,15 @@
   "source": "web",
   "team": "Pakistan"
  },
+ "bjorn-fortuin": {
+  "checked": 1796665984,
+  "credit": "bbc.co.uk",
+  "file": "bjorn-fortuin.jpg",
+  "name": "Bjorn Fortuin",
+  "score": 12.51,
+  "source": "web",
+  "team": "South Africa"
+ },
  "charith-asalanka": {
   "checked": 1796566147,
   "credit": "mid-day.com",
@@ -43,6 +52,21 @@
   "score": 24.29,
   "source": "web",
   "team": "Sri Lanka"
+ },
+ "dewald-brevis": {
+  "checked": 1796665962,
+  "credit": "cricgram.com",
+  "file": "dewald-brevis.jpg",
+  "name": "Dewald Brevis",
+  "score": 18.619999999999997,
+  "source": "web",
+  "team": "South Africa"
+ },
+ "duan-jansen": {
+  "checked": 1796666027,
+  "file": null,
+  "name": "Duan Jansen",
+  "team": "South Africa"
  },
  "fakhar-zaman": {
   "checked": 1796567053,
@@ -89,6 +113,12 @@
   "source": "wikimedia-lead",
   "team": "Pakistan"
  },
+ "jaker-ali": {
+  "checked": 1796666211,
+  "file": null,
+  "name": "Jaker Ali",
+  "team": "Bangladesh"
+ },
  "jasprit-bumrah": {
   "checked": 1796566206,
   "credit": "sportingnews.com",
@@ -107,6 +137,12 @@
   "source": "web",
   "team": "England"
  },
+ "jordan-hermann": {
+  "checked": 1796665907,
+  "file": null,
+  "name": "Jordan Hermann",
+  "team": "South Africa"
+ },
  "kane-williamson": {
   "checked": 1796566244,
   "credit": "cricketaddictor.com",
@@ -115,6 +151,21 @@
   "score": 20.53,
   "source": "web",
   "team": "New Zealand"
+ },
+ "keshav-maharaj": {
+  "checked": 1796666053,
+  "credit": "Dave Morton / Public domain / Wikimedia Commons",
+  "file": "keshav-maharaj.jpg",
+  "name": "Keshav Maharaj",
+  "score": 12.69,
+  "source": "wikimedia-lead",
+  "team": "South Africa"
+ },
+ "khaled-ahmed": {
+  "checked": 1796666250,
+  "file": null,
+  "name": "Khaled Ahmed",
+  "team": "Bangladesh"
  },
  "kusal-mendis": {
   "checked": 1796566091,
@@ -125,6 +176,21 @@
   "source": "web",
   "team": "Sri Lanka"
  },
+ "litton-das": {
+  "checked": 1796666112,
+  "file": null,
+  "name": "Litton Das",
+  "team": "Bangladesh"
+ },
+ "lungi-ngidi": {
+  "checked": 1796666070,
+  "credit": "insidesport.in",
+  "file": "lungi-ngidi.jpg",
+  "name": "Lungi Ngidi",
+  "score": 10.68,
+  "source": "web",
+  "team": "South Africa"
+ },
  "maheesh-theekshana": {
   "checked": 1796566104,
   "credit": "khelnow.com",
@@ -133,6 +199,21 @@
   "score": 14.05,
   "source": "web",
   "team": "Sri Lanka"
+ },
+ "mehidy-hasan-miraz": {
+  "checked": 1796666224,
+  "credit": "Nurunnaby Chowdhury (Hasive) / CC BY-SA 4.0 / Wikimedia Commons",
+  "file": "mehidy-hasan-miraz.jpg",
+  "name": "Mehidy Hasan Miraz",
+  "score": 15.85,
+  "source": "wikimedia",
+  "team": "Bangladesh"
+ },
+ "mohammad-naim": {
+  "checked": 1796666096,
+  "file": null,
+  "name": "Mohammad Naim",
+  "team": "Bangladesh"
  },
  "mohammad-rizwan": {
   "checked": 1796565860,
@@ -143,6 +224,12 @@
   "source": "web",
   "team": "Pakistan"
  },
+ "najmul-hossain-shanto": {
+  "checked": 1796666085,
+  "file": null,
+  "name": "Najmul Hossain Shanto",
+  "team": "Bangladesh"
+ },
  "naseem-shah": {
   "checked": 1796565929,
   "credit": "foxsports.com.au",
@@ -151,6 +238,15 @@
   "score": 11.86,
   "source": "web",
   "team": "Pakistan"
+ },
+ "parvez-hossain-emon": {
+  "checked": 1796666200,
+  "credit": "crictracker.com",
+  "file": "parvez-hossain-emon.jpg",
+  "name": "Parvez Hossain Emon",
+  "score": 13.85,
+  "source": "web",
+  "team": "Bangladesh"
  },
  "pat-cummins": {
   "checked": 1796566289,
@@ -170,6 +266,15 @@
   "source": "web",
   "team": "Sri Lanka"
  },
+ "quinton-de-kock": {
+  "checked": 1796666013,
+  "credit": "sportphotogallery.com",
+  "file": "quinton-de-kock.jpg",
+  "name": "Quinton de Kock",
+  "score": 14.36,
+  "source": "web",
+  "team": "South Africa"
+ },
  "rashid-khan": {
   "checked": 1796566300,
   "credit": "mid-day.com",
@@ -178,6 +283,12 @@
   "score": 21.439999999999998,
   "source": "web",
   "team": "Afghanistan"
+ },
+ "ripon-mondol": {
+  "checked": 1796666274,
+  "file": null,
+  "name": "Ripon Mondol",
+  "team": "Bangladesh"
  },
  "rohit-sharma": {
   "checked": 1796566179,
@@ -251,6 +362,15 @@
   "source": "web",
   "team": "India"
  },
+ "sinethemba-qeshile": {
+  "checked": 1796665929,
+  "credit": "sacricketmag.com",
+  "file": "sinethemba-qeshile.jpg",
+  "name": "Sinethemba Qeshile",
+  "score": 14.76,
+  "source": "web",
+  "team": "South Africa"
+ },
  "steve-smith": {
   "checked": 1796566279,
   "credit": "NAPARAZZI / CC BY-SA 2.0 / Wikimedia Commons",
@@ -268,6 +388,48 @@
   "score": 18.27,
   "source": "web",
   "team": "India"
+ },
+ "tanvir-islam": {
+  "checked": 1796666260,
+  "file": null,
+  "name": "Tanvir Islam",
+  "team": "Bangladesh"
+ },
+ "taskin-ahmed": {
+  "checked": 1796666235,
+  "credit": "cricketaddictor.com",
+  "file": "taskin-ahmed.jpg",
+  "name": "Taskin Ahmed",
+  "score": 12.440000000000001,
+  "source": "web",
+  "team": "Bangladesh"
+ },
+ "tiaan-van-vuuren": {
+  "checked": 1796666038,
+  "file": null,
+  "name": "Tiaan van Vuuren",
+  "team": "South Africa"
+ },
+ "tony-de-zorzi": {
+  "checked": 1796665944,
+  "file": null,
+  "name": "Tony de Zorzi",
+  "team": "South Africa"
+ },
+ "towhid-hridoy": {
+  "checked": 1796666128,
+  "credit": "Niriho khoka / CC BY 4.0 / Wikimedia Commons",
+  "file": "towhid-hridoy.jpg",
+  "name": "Towhid Hridoy",
+  "score": 21.28,
+  "source": "wikimedia-lead",
+  "team": "Bangladesh"
+ },
+ "tristan-stubbs": {
+  "checked": 1796665995,
+  "file": null,
+  "name": "Tristan Stubbs",
+  "team": "South Africa"
  },
  "virat-kohli": {
   "checked": 1796566169,
