@@ -1,0 +1,98 @@
+"""YouTube goes live by itself: a new live video for every match, with its own title, made through the YouTube API.
+
+No stream key to copy. It uses the same 3 secrets as the Shorts upload (guides/6-youtube.md):
+YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. The refresh token must be made with the scope
+https://www.googleapis.com/auth/youtube (the upload-only scope cannot make live videos).
+If anything here fails, the stream falls back to the YOUTUBE_STREAM_KEY secret (when it is set).
+
+YT_LIVE=0 turns this off. YT_LIVE_PRIVACY = public (default) / unlisted / private.
+"""
+import datetime as dt
+import os
+
+import requests
+
+from bot.util import log
+
+API = "https://www.googleapis.com/youtube/v3"
+KEYS = ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")
+
+
+def enabled():
+    return os.environ.get("YT_LIVE", "1") != "0" and all(os.environ.get(k) for k in KEYS)
+
+
+def _token():
+    from bot.youtube import _token as tok
+    return tok()
+
+
+def _call(method, path, tok, **kw):
+    r = requests.request(method, f"{API}/{path}", headers={"Authorization": f"Bearer {tok}"}, timeout=30, **kw)
+    if r.status_code >= 300:
+        try:
+            err = r.json().get("error", {})
+            msg = err.get("message") or r.text[:200]
+            reason = ",".join(e.get("reason", "") for e in err.get("errors", []))
+        except ValueError:
+            msg, reason = r.text[:200], ""
+        hint = ""
+        if r.status_code == 403 and "insufficient" in (msg + reason).lower():
+            hint = " -> make a new YT_REFRESH_TOKEN with the scope https://www.googleapis.com/auth/youtube (guide 6)"
+        elif "liveStreamingNotEnabled" in reason:
+            hint = " -> switch on live streaming for the channel in YouTube Studio (takes 24 hours the first time)"
+        raise RuntimeError(f"YouTube {path.split('?')[0]} failed ({r.status_code} {reason}): {msg}{hint}")
+    return r.json() if r.text else {}
+
+
+def _clean(text, limit):
+    return (text or "").replace("<", "").replace(">", "")[:limit]   # YouTube refuses < and > in titles
+
+
+def start(title, description):
+    """Makes a live video that starts by itself when our stream arrives and ends when it stops.
+    Returns (broadcast id, rtmp url) or (None, None)."""
+    if not enabled():
+        return None, None
+    try:
+        tok = _token()
+        now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        b = _call("POST", "liveBroadcasts?part=snippet,status,contentDetails", tok, json={
+            "snippet": {"title": _clean(title, 100), "description": _clean(description, 4900), "scheduledStartTime": now},
+            "status": {"privacyStatus": (os.environ.get("YT_LIVE_PRIVACY") or "public"), "selfDeclaredMadeForKids": False},
+            "contentDetails": {"enableAutoStart": True, "enableAutoStop": True, "enableDvr": True,
+                               "recordFromStart": True, "monitorStream": {"enableMonitorStream": False}}})
+        s = _call("POST", "liveStreams?part=snippet,cdn,contentDetails", tok, json={
+            "snippet": {"title": _clean(title, 100)},
+            "cdn": {"ingestionType": "rtmp", "resolution": "variable", "frameRate": "variable"},
+            "contentDetails": {"isReusable": False}})
+        _call("POST", f"liveBroadcasts/bind?id={b['id']}&part=id,contentDetails&streamId={s['id']}", tok)
+        ing = s["cdn"]["ingestionInfo"]
+        url = f"{ing['ingestionAddress'].rstrip('/')}/{ing['streamName']}"
+        _label_ai(tok, b["id"])
+        log(f"YouTube live video made: https://youtu.be/{b['id']}")
+        return b["id"], url
+    except Exception as e:
+        log(f"YouTube live not made by the API: {str(e)[:400]}")
+        return None, None
+
+
+def _label_ai(tok, video_id):
+    """Ticks 'altered or synthetic content' (the commentary is AI). A failure here never stops the stream."""
+    try:
+        _call("PUT", "videos?part=status", tok, json={"id": video_id, "status": {
+            "privacyStatus": (os.environ.get("YT_LIVE_PRIVACY") or "public"), "selfDeclaredMadeForKids": False,
+            "containsSyntheticMedia": True}})
+    except Exception as e:
+        log(f"(could not set the AI label: {str(e)[:150]})")
+
+
+def end(broadcast_id):
+    """Auto-stop ends it anyway when the stream stops; this just makes it quicker."""
+    if not broadcast_id:
+        return
+    try:
+        _call("POST", f"liveBroadcasts/transition?broadcastStatus=complete&id={broadcast_id}&part=status", _token())
+        log("YouTube live video ended")
+    except Exception as e:
+        log(f"(YouTube end: {str(e)[:150]})")

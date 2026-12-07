@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw
 
 from bot.util import log
 from bot import players as PL
-from live import auto, espn
+from live import auto, espn, ytlive
 from live.commentary import Writer, speak_lines, caption
 from live.screen import Screen, W, H, IB, IK, IM, LIME, WHITE, MUTED, GOLD, CARD, country
 from live.state import MatchState, _name
@@ -582,13 +582,18 @@ def run(args):
     rtmp = []
     yk = args.youtube_key or os.environ.get("YOUTUBE_STREAM_KEY")
     fk = args.facebook_key or os.environ.get("FACEBOOK_STREAM_KEY")
-    if yk:
+    title, desc = live_text(match.info)
+    yt_id = None
+    if not args.replay and ytlive.enabled():   # YouTube goes live by itself, a new live video per match
+        yt_id, url = ytlive.start(title, desc)
+        if url:
+            rtmp.append(url)
+    if yk and not yt_id:                        # fallback: the fixed stream key
         rtmp.append(YOUTUBE + yk)
     fb_id = None
     use_api = (not args.replay and os.environ.get("FB_LIVE", "1") != "0"
                and os.environ.get("FB_PAGE_ID") and os.environ.get("FB_PAGE_TOKEN"))
     if use_api:   # Facebook goes live by itself (no Go live button); the stream key is only the fallback
-        title, desc = live_text(match.info)
         fb_id, url = fb_start(title, desc)
         if url:
             rtmp.append(url)
@@ -769,6 +774,7 @@ def run(args):
         stop.set()
         out.close()
         fb_end(fb_id)
+        ytlive.end(yt_id)
     log("Stream ended")
     return 0
 
