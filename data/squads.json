@@ -1,4 +1,17 @@
 {
+ "Bangladesh": [
+  "Jaker Ali",
+  "Khaled Ahmed",
+  "Litton Das",
+  "Mehidy Hasan Miraz",
+  "Mohammad Naim",
+  "Najmul Hossain Shanto",
+  "Parvez Hossain Emon",
+  "Ripon Mondol",
+  "Tanvir Islam",
+  "Taskin Ahmed",
+  "Towhid Hridoy"
+ ],
  "Desert Vipers": [
   "Andries Gous",
   "Babar Azam",
@@ -26,5 +39,46 @@
   "Rovman Powell",
   "Sam Billings",
   "Sediqullah Atal"
+ ],
+ "Gulf Giants": [
+  "Alzarri Joseph",
+  "Azmatullah Omarzai",
+  "David Miller",
+  "Haider Razzaq",
+  "Heinrich Klaasen",
+  "Ibrahim Zadran",
+  "Imran Mir",
+  "Liam Livingstone",
+  "Sagar Kalyan",
+  "Shubham Ranjane",
+  "Tabraiz Shamsi",
+  "Wahidullah Zadran"
+ ],
+ "MI Emirates": [
+  "Fazalhaq Farooqi",
+  "Gudakesh Motie",
+  "Jordan Thompson",
+  "Kieron Pollard",
+  "Kusal Perera",
+  "Muhammad Waseem",
+  "Nicholas Pooran",
+  "Rashid Khan",
+  "Romario Shepherd",
+  "Sherfane Rutherford",
+  "Tajinder Singh",
+  "Wasim Akram"
+ ],
+ "South Africa": [
+  "Bjorn Fortuin",
+  "Dewald Brevis",
+  "Duan Jansen",
+  "Jordan Hermann",
+  "Keshav Maharaj",
+  "Lungi Ngidi",
+  "Quinton de Kock",
+  "Sinethemba Qeshile",
+  "Tiaan van Vuuren",
+  "Tony de Zorzi",
+  "Tristan Stubbs"
  ]
 }
