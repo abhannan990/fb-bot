@@ -87,6 +87,21 @@ def _logo(url, size, name=""):
     return im
 
 
+def _crest(code, color, size=250):
+    """A shield in the team colour with the team code, for a team whose logo we do not have."""
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    w = size * 0.82
+    x0, x1 = (size - w) / 2, (size + w) / 2
+    shield = [(x0, 8), (x1, 8), (x1, size * 0.55), (size / 2, size - 8), (x0, size * 0.55)]
+    d.polygon(shield, fill=YELLOW)
+    inner = [(x0 + 14, 22), (x1 - 14, 22), (x1 - 14, size * 0.53), (size / 2, size - 30), (x0 + 14, size * 0.53)]
+    d.polygon(inner, fill=tuple(color))
+    f = _fit(d, code, "anton", 110, w - 50)
+    _text(d, (size / 2, size * 0.42), code, f, WHITE, 5, (0, 0, 0), "mm")
+    return im
+
+
 def _glow(im, color=(255, 255, 255), r=14):
     """The logo on a soft light halo so dark logos still show on a dark background."""
     pad = r * 3
@@ -168,7 +183,8 @@ def make(info, score_line, players, out_path, label=None, channel="AH CRICKET", 
         im = _logo(t.get("logo"), 250, t.get("name", ""))
         if im is None:
             fl = PL.flag(t.get("name"))
-            im = ImageOps.fit(fl, (240, 160)).convert("RGBA") if fl is not None else None
+            im = ImageOps.fit(fl, (240, 160)).convert("RGBA") if fl is not None else \
+                _crest(a1 if i == 0 else a2, c1 if i == 0 else c2)
         if im is not None:
             g = _glow(im, r=12)
             canvas.alpha_composite(g, (int(cx - g.width / 2), int(y_logo + 125 - g.height / 2)))
