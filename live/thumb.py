@@ -82,11 +82,15 @@ def _logo(url, size):
             Image.open(BytesIO(r.content)).save(path)
         im = Image.open(path).convert("RGBA")
         if "default" in url or im.getbbox() is None:
+            from bot.util import log
+            log(f"Logo empty: {url}")
             return None
         im = im.crop(im.getbbox())
         im.thumbnail((size, size), Image.LANCZOS)
         return im
-    except Exception:
+    except Exception as e:
+        from bot.util import log
+        log(f"Logo failed ({url}): {e}")
         return None
 
 
