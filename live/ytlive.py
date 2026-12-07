@@ -96,3 +96,22 @@ def end(broadcast_id):
         log("YouTube live video ended")
     except Exception as e:
         log(f"(YouTube end: {str(e)[:150]})")
+
+
+def set_thumbnail(video_id, path):
+    """Upload the match thumbnail to the live video (needs a verified channel; failures are only logged)."""
+    if not (video_id and path and os.path.exists(path)):
+        return False
+    try:
+        with open(path, "rb") as f:
+            r = requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}",
+                              headers={"Authorization": f"Bearer {_token()}", "Content-Type": "image/jpeg"},
+                              data=f.read(), timeout=60)
+        if r.status_code >= 300:
+            log(f"YouTube thumbnail not set ({r.status_code}): {r.text[:200]}")
+            return False
+        log("YouTube thumbnail set")
+        return True
+    except Exception as e:
+        log(f"YouTube thumbnail failed: {e}")
+        return False
