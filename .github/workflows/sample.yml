@@ -1,0 +1,39 @@
+name: Sample build (template, commentary, thumbnail)
+on:
+  push:
+    branches: ["claude/sample-**"]
+    paths: ["tools/**", "live/**", ".github/workflows/sample.yml"]
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Probe
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python tools/probe_espn.py "South Africa,Bangladesh" || true
+      - name: Sample
+        if: hashFiles('tools/sample.sh') != ''
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: bash tools/sample.sh
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "sample-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A previews
+          git diff --cached --quiet || git commit -m "sample: outputs"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
