@@ -125,7 +125,9 @@ class MatchState:
         else:
             sym = symbol(it)
             ev.append(Event({"4": "four", "6": "six", "0": "dot"}.get(sym, "extra" if sym in ("wd", "nb") else "run"), it))
-        if ov.get("complete") or int(ov.get("ball") or 0) >= 6 and "wide" not in self.kind(it) and "no ball" not in self.kind(it):
+        done = ov.get("complete") if "complete" in ov else \
+            (int(ov.get("ball") or 0) >= 6 and "wide" not in self.kind(it) and "no ball" not in self.kind(it))
+        if done:   # the feed marks the over's last legal ball (an over with extras has 7+ entries)
             self.worm.setdefault(n, []).append(runs)
             ev.append(Event("over_end", it, over=key[1], over_runs=int(ov.get("runs") or 0), score=self.score_text(it)))
         return ev
