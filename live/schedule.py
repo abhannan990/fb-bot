@@ -25,8 +25,11 @@ def main():
     words = None if raw.lower() in ("", "auto", "all") else [w.strip() for w in raw.split(",") if w.strip()]
     now = time.time()
     todo = []
-    for league, event, state, name, start in espn.matches():
+    allm = espn.matches()
+    log(f"ESPN lists {len(allm)} matches")
+    for league, event, state, name, start in allm:
         lname = espn.LEAGUE_NAMES.get(league, "")
+        log(f"  {state:4} {start:22} {name} [{lname[:40]}] priority={auto.priority(name, lname)}")
         if words:
             if not any(w.lower() in (name + " " + lname).lower() for w in words):
                 continue
