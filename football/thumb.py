@@ -1,11 +1,10 @@
 """YouTube thumbnail for a football live video (1280x720): both club badges big on their team colours, a red LIVE
 badge, the competition and the kick-off time in Pakistan time. Made only from our own graphics and the badges."""
 import datetime as dt
-import os
 
 from PIL import Image, ImageDraw, ImageFilter
 
-from football.screen import A, BB, IK, IB, WHITE, RED, GOLD, CYAN, BRAND, crest, fit, team_colours, mix, lum
+from football.screen import A, IK, IB, WHITE, RED, GOLD, CYAN, BRAND, crest, fit, team_colours, mix, lum
 
 TW, TH = 1280, 720
 PKT = dt.timezone(dt.timedelta(hours=5))

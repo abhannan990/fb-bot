@@ -129,7 +129,9 @@ class Box:
                 r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=15, json=body,
                                   headers={"Authorization": f"Bearer {self.groq_key}"})
                 if r.status_code == 429:
-                    self.groq_off[model] = time.time() + min(max(float(r.headers.get("retry-after") or 60), 20), 3600)
+                    wait = float(r.headers.get("retry-after") or 60)
+                    self.groq_off[model] = time.time() + min(max(wait, 5), 3600)
+                    log(f"Groq {model} busy for {wait:.0f}s")
                     continue
                 r.raise_for_status()
                 txt = r.json()["choices"][0]["message"]["content"] or ""
@@ -156,6 +158,10 @@ class Box:
     def ask(self, prompt):
         self.calls.append(time.time())
         j = self._groq(prompt) if self.groq_key else None
+        wait = float(os.environ.get("LLM_WAIT", "0"))   # samples / replays: wait for the free limit to reset
+        if j is None and wait and self.groq_key and self.groq_off:
+            time.sleep(min(wait, max(1.0, min(self.groq_off.values()) - time.time())))
+            j = self._groq(prompt)
         if j is None and self.gemini is not None:
             j = self._gem(prompt)
         return j

@@ -7,10 +7,8 @@
 - bottom: the attack-momentum graph over the 90 minutes, and a caption bar for what just happened
 - pop-ups: GOAL (full screen, scoring team's colours), red card, substitution, yellow card, half-time / full-time
 """
-import io
 import math
 import os
-import random
 
 import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -445,6 +443,8 @@ class Screen:
         if p:
             self.anim = (ev, t)
             self.trail = (self.trail + [(p, si, k)])[-7:]
+        else:
+            self.anim = None
         cap = caption or _caption(ev, self)
         self.caption = (cap, t, self.acc[si] if side else CYAN)
         if k in GOALS:
@@ -636,7 +636,7 @@ class Screen:
             x = int(W * ease((k - dur + 0.45) / 0.45))
         img.paste(card, (x, 270), card)
         # confetti in the scoring team's colours
-        rnd = random.Random(int(k * 25))
+
         g = ImageDraw.Draw(img)
         if 0.3 < k < dur - 0.4:
             for i in range(46):
