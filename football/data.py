@@ -229,8 +229,9 @@ def parse_events(j, info):
             ev["on"], ev["off"] = ev["player"], ev["player2"]
         if kind in ("goal", "penalty_goal") and ev["player2"]:
             ev["assist"] = ev["player2"]
-        if kind == "offside" and ev["player2"]:   # the second name is the player caught offside
-            ev["player"], ev["player2"] = ev["player2"], ev["player"]
+        if kind == "offside":   # the feed lists the passer; the player caught offside is named in the line
+            om = re.search(r"([^.]+?) is caught offside", text)
+            ev["player"] = om.group(1).strip() if om else ""
         if kind == "foul":   # the player fouled is the second name
             ev["fouled"] = ev["player2"]
         out.append(ev)

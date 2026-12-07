@@ -451,8 +451,10 @@ class Screen:
             self.popup = ("goal", self._goal_card(ev), t, 6.0)
         elif k == "red":
             self.popup = ("red", self._card_card(ev, RED, "RED CARD"), t, 4.5)
-        elif k in ("half_time", "full_time", "end_regular"):
-            self.popup = ("break", None, t, 1e9 if k != "end_regular" else 6.0)
+        elif k in ("half_time", "full_time"):
+            self.popup = ("break", None, t, 1e9)
+        elif k == "end_regular":
+            self.lower = (self._chip("END OF 90 MINUTES", "", CYAN, None), t, 4.0)
         elif k in ("kickoff", "second_half"):
             self.popup = None
             self.lower = (self._chip(ICON[k], "", CYAN, None), t, 4.0)
