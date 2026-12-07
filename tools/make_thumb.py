@@ -52,7 +52,7 @@ def stars(summary):
               for p in r.get("roster") or []]
         ro = [x for x in ro if x[1]]
         ro.sort(key=lambda x: -x[0])
-        pick = next((x for x in ro[:3] if photo_ok(x[1], team)), None) \
+        pick = next((x for x in ro[:3] if x[0] >= 25 and photo_ok(x[1], team)), None) \
             or next((x for x in ro if PL.get(x[1], team, fetch=False)[0]), None)
         if pick:
             out.append((pick[1], team, tag(pick[2])))

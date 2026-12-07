@@ -827,7 +827,18 @@ def get(name, team=None, refresh=False, fetch=True):
         if best:
             break
     os.makedirs(LIB_DIR, exist_ok=True)
-    if best:
+    if best and KIT == "colour" and re.search(r"white kit|other kit", best[3]):
+        have = entry and entry.get("file") and os.path.join(LIB_DIR, entry["file"])
+        if "other kit" in best[3] and not have:
+            log(f"  {name}: best photo is in another team's colours (maybe someone else): not used")
+            best = None
+        elif have and os.path.exists(have):
+            wh, km = saved_check(have, team)
+            if wh <= 0.3 and not (km and km[0] >= 0.15 and km[1] < 0.2):
+                log(f"  {name}: the saved photo (coloured kit) beats the new one ({best[3]}): kept")
+                best = None
+            elif "other kit" in best[3]:
+                best = None
         sc, face, p, why = best
         out = headshot(p.img, face) if face else ImageOps.fit(p.img, (OUT_W, OUT_H), centering=(0.5, 0.3))
         fn = f"{s}.jpg"
