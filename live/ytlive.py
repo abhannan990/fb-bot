@@ -49,26 +49,94 @@ def _clean(text, limit):
     return (text or "").replace("<", "").replace(">", "")[:limit]   # YouTube refuses < and > in titles
 
 
-def start(title, description):
+def marker(event):
+    """A line in the description that tells our own scheduled live videos apart (one per match)."""
+    return f"Match ID: {event}"
+
+
+def find_upcoming(event, tok=None):
+    """Our scheduled (not yet live) video for this match: (broadcast id, bound stream id) or (None, None)."""
+    tok = tok or _token()
+    page = ""
+    for _ in range(5):
+        j = _call("GET", "liveBroadcasts?part=snippet,contentDetails&broadcastStatus=upcoming&maxResults=50"
+                  + (f"&pageToken={page}" if page else ""), tok)
+        for b in j.get("items", []):
+            if marker(event) in (b.get("snippet") or {}).get("description", ""):
+                return b["id"], (b.get("contentDetails") or {}).get("boundStreamId")
+        page = j.get("nextPageToken")
+        if not page:
+            break
+    return None, None
+
+
+def _new_stream(tok, title, broadcast_id):
+    s = _call("POST", "liveStreams?part=snippet,cdn,contentDetails", tok, json={
+        "snippet": {"title": _clean(title, 100)},
+        "cdn": {"ingestionType": "rtmp", "resolution": "variable", "frameRate": "variable"},
+        "contentDetails": {"isReusable": False}})
+    _call("POST", f"liveBroadcasts/bind?id={broadcast_id}&part=id,contentDetails&streamId={s['id']}", tok)
+    return s
+
+
+def _url(s):
+    ing = s["cdn"]["ingestionInfo"]
+    return f"{ing['ingestionAddress'].rstrip('/')}/{ing['streamName']}"
+
+
+def schedule(title, description, start_iso, event):
+    """Makes the live video ahead of time, so it shows on the channel as 'Upcoming' (viewers can set a reminder).
+    Returns (broadcast id, made now?) or (None, False)."""
+    if not enabled():
+        return None, False
+    try:
+        tok = _token()
+        bid, _ = find_upcoming(event, tok)
+        if bid:
+            return bid, False
+        desc = _clean(description, 4800) + "\n\n" + marker(event)
+        b = _call("POST", "liveBroadcasts?part=snippet,status,contentDetails", tok, json={
+            "snippet": {"title": _clean(title, 100), "description": desc, "scheduledStartTime": start_iso},
+            "status": {"privacyStatus": (os.environ.get("YT_LIVE_PRIVACY") or "public"), "selfDeclaredMadeForKids": False},
+            "contentDetails": {"enableAutoStart": True, "enableAutoStop": True, "enableDvr": True,
+                               "recordFromStart": True, "monitorStream": {"enableMonitorStream": False}}})
+        _new_stream(tok, title, b["id"])
+        _label_ai(tok, b["id"])
+        log(f"YouTube upcoming live video made: https://youtu.be/{b['id']} ({start_iso})")
+        return b["id"], True
+    except Exception as e:
+        log(f"YouTube upcoming video not made: {str(e)[:400]}")
+        return None, False
+
+
+def start(title, description, event=None):
     """Makes a live video that starts by itself when our stream arrives and ends when it stops.
-    Returns (broadcast id, rtmp url) or (None, None)."""
+    Uses the match's scheduled video when there is one. Returns (broadcast id, rtmp url) or (None, None)."""
     if not enabled():
         return None, None
+    if event:
+        try:
+            tok = _token()
+            bid, sid = find_upcoming(event, tok)
+            if bid:
+                items = _call("GET", f"liveStreams?part=cdn&id={sid}", tok).get("items", []) if sid else []
+                s = items[0] if items else _new_stream(tok, title, bid)
+                log(f"YouTube: using the scheduled live video https://youtu.be/{bid}")
+                return bid, _url(s)
+        except Exception as e:
+            log(f"(scheduled video not usable, making a new one: {str(e)[:200]})")
     try:
         tok = _token()
         now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if event:
+            description = _clean(description, 4800) + "\n\n" + marker(event)
         b = _call("POST", "liveBroadcasts?part=snippet,status,contentDetails", tok, json={
             "snippet": {"title": _clean(title, 100), "description": _clean(description, 4900), "scheduledStartTime": now},
             "status": {"privacyStatus": (os.environ.get("YT_LIVE_PRIVACY") or "public"), "selfDeclaredMadeForKids": False},
             "contentDetails": {"enableAutoStart": True, "enableAutoStop": True, "enableDvr": True,
                                "recordFromStart": True, "monitorStream": {"enableMonitorStream": False}}})
-        s = _call("POST", "liveStreams?part=snippet,cdn,contentDetails", tok, json={
-            "snippet": {"title": _clean(title, 100)},
-            "cdn": {"ingestionType": "rtmp", "resolution": "variable", "frameRate": "variable"},
-            "contentDetails": {"isReusable": False}})
-        _call("POST", f"liveBroadcasts/bind?id={b['id']}&part=id,contentDetails&streamId={s['id']}", tok)
-        ing = s["cdn"]["ingestionInfo"]
-        url = f"{ing['ingestionAddress'].rstrip('/')}/{ing['streamName']}"
+        s = _new_stream(tok, title, b["id"])
+        url = _url(s)
         _label_ai(tok, b["id"])
         log(f"YouTube live video made: https://youtu.be/{b['id']}")
         return b["id"], url

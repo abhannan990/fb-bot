@@ -1,0 +1,35 @@
+name: YouTube upcoming live videos
+
+# Every hour: makes the YouTube live video for each match in the next 24 hours ahead of time, so it shows on the
+# channel as "Upcoming" with its thumbnail (viewers can set a reminder; search finds it before the start).
+# The live stream later goes into that same video. Pause with the variable LIVE_ENABLED = false.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: yt-schedule
+  cancel-in-progress: false
+
+jobs:
+  schedule:
+    if: vars.LIVE_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Schedule the next matches
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_LIVE: ${{ vars.YT_LIVE }}
+          YT_LIVE_PRIVACY: ${{ vars.YT_LIVE_PRIVACY }}
+          LIVE_TEAM: ${{ vars.LIVE_TEAM }}
+        run: python -m live.schedule
