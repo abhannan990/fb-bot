@@ -1,0 +1,6483 @@
+{
+ "gameInfo": {
+  "venue": {
+   "id": "59068",
+   "fullName": "Newlands, Cape Town",
+   "shortName": "Newlands, Cape Town",
+   "address": {
+    "city": "Cape Town",
+    "zipCode": "",
+    "country": "South Africa",
+    "summary": ""
+   },
+   "capacity": 25000,
+   "grass": false,
+   "images": [
+    {
+     "$ref": "http://www.cricinfo.com/db/PICTURES/CMS/50600/50681.jpg"
+    }
+   ],
+   "links": [
+    {
+     "language": "en",
+     "rel": [
+      "ground",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/content/ground/59068.html",
+     "text": "Ground",
+     "shortText": "Ground",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ]
+  },
+  "weather": {
+   "temperature": "",
+   "skyCode": "",
+   "highTemperature": "",
+   "lowTemperature": "",
+   "city": "",
+   "country": "",
+   "source": "",
+   "sourceLogo": {
+    "href": "",
+    "width": "",
+    "height": "",
+    "alt": ""
+   },
+   "skyImage": {
+    "href": "",
+    "width": "",
+    "height": "",
+    "alt": ""
+   }
+  },
+  "officials": [
+   {
+    "displayName": "Ahsan Raza",
+    "flag": {
+     "alt": "Pakistan",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/pak.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/39146.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 1,
+    "position": {
+     "displayName": "umpire",
+     "name": "umpire"
+    }
+   },
+   {
+    "displayName": "Bongani Jele",
+    "flag": {
+     "alt": "South Africa",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/rsa.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/432064.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 2,
+    "position": {
+     "displayName": "umpire",
+     "name": "umpire"
+    }
+   },
+   {
+    "displayName": "Alex Wharf",
+    "flag": {
+     "alt": "England",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/eng.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/22380.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 3,
+    "position": {
+     "displayName": "tv umpire",
+     "name": "tv umpire"
+    }
+   },
+   {
+    "displayName": "Andy Pycroft",
+    "flag": {
+     "alt": "Zimbabwe",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/zim.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/55700.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 4,
+    "position": {
+     "displayName": "referee",
+     "name": "referee"
+    }
+   },
+   {
+    "displayName": "Stephen Harris",
+    "flag": {
+     "alt": "South Africa",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/rsa.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/553972.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 5,
+    "position": {
+     "displayName": "reserve umpire",
+     "name": "reserve umpire"
+    }
+   },
+   {
+    "displayName": "Corbin Bosch",
+    "flag": {
+     "alt": "South Africa",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/rsa.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/594322.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 6,
+    "position": {
+     "displayName": "sub fielder",
+     "name": "sub fielder"
+    }
+   }
+  ]
+ },
+ "header": {
+  "id": "1525666",
+  "uid": "s:200~e:1525666",
+  "name": "South Africa v Bangladesh",
+  "shortName": "SA v BAN",
+  "description": "3rd ODI (D/N), Bangladesh tour of South Africa at Cape Town, Dec 7 2026",
+  "season": {
+   "year": 2026,
+   "current": true,
+   "type": 24484
+  },
+  "timeValid": true,
+  "competitions": [
+   {
+    "id": "1525666",
+    "uid": "s:200~e:1525666~c:1525666",
+    "description": "3rd ODI",
+    "date": "2026-12-07T11:30Z",
+    "endDate": "2026-12-09T23:59Z",
+    "neutralSite": true,
+    "conferenceCompetition": false,
+    "boxscoreAvailable": false,
+    "liveAvailable": true,
+    "fastcastAvailable": true,
+    "preCommentaryAvailable": false,
+    "updatesOnly": false,
+    "limitedOvers": true,
+    "recent": true,
+    "reducedOvers": false,
+    "class": {
+     "internationalClassId": "2",
+     "generalClassId": "5",
+     "generalClassCard": "ODI",
+     "name": "One-Day Internationals",
+     "eventType": "ODI"
+    },
+    "onWatchESPN": false,
+    "competitors": [
+     {
+      "id": "3",
+      "uid": "s:200~e:1525666~c:1525666~t:3",
+      "order": 2,
+      "homeAway": "home",
+      "winner": false,
+      "score": "131/3 (27.2/50 ov, target 272)",
+      "team": {
+       "id": "3",
+       "uid": "s:200~t:3",
+       "location": "South Africa",
+       "name": "South Africa",
+       "nickname": "South Africa",
+       "abbreviation": "SA",
+       "displayName": "South Africa",
+       "color": "#ace411",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/cricket/500/3.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        }
+       ],
+       "links": [
+        {
+         "rel": [
+          "clubhouse",
+          "desktop"
+         ],
+         "href": "https://www.espn.in/cricket/team/_/id/3/south-africa",
+         "text": "Clubhouse"
+        }
+       ]
+      },
+      "linescores": [
+       {
+        "period": 1,
+        "source": {
+         "description": "Feedback",
+         "id": 1
+        },
+        "wickets": 0,
+        "runs": 0,
+        "overs": 50.0,
+        "isBatting": false,
+        "description": "complete",
+        "isCurrent": 0,
+        "target": 0,
+        "followOn": 0,
+        "statistics": {}
+       },
+       {
+        "period": 2,
+        "source": {
+         "description": "Feedback",
+         "id": 1
+        },
+        "wickets": 3,
+        "runs": 131,
+        "overs": 27.2,
+        "isBatting": true,
+        "fours": 15,
+        "sixes": 0,
+        "score": "131/3 (27.2/50 ov, target 272)",
+        "description": "",
+        "isCurrent": 1,
+        "target": 272,
+        "followOn": 0,
+        "statistics": {
+         "id": "0",
+         "name": "Total",
+         "abbreviation": "Total",
+         "categories": [
+          {
+           "name": "general",
+           "displayName": "General",
+           "shortDisplayName": "General",
+           "abbreviation": "gen",
+           "stats": [
+            {
+             "name": "ballLimit",
+             "displayName": "Ball Limit",
+             "shortDisplayName": "BL",
+             "description": "Ball Limit",
+             "abbreviation": "BL",
+             "type": "balllimit",
+             "value": "300",
+             "displayValue": "300"
+            },
+            {
+             "name": "balls",
+             "displayName": "Balls",
+             "shortDisplayName": "B",
+             "description": "Balls",
+             "abbreviation": "B",
+             "type": "balls",
+             "value": "165",
+             "displayValue": "165"
+            },
+            {
+             "name": "bpo",
+             "displayName": "Bpo",
+             "shortDisplayName": "B",
+             "description": "Bpo",
+             "abbreviation": "B",
+             "type": "bpo",
+             "value": "6",
+             "displayValue": "6"
+            },
+            {
+             "name": "byes",
+             "displayName": "Byes",
+             "shortDisplayName": "B",
+             "description": "Byes",
+             "abbreviation": "B",
+             "type": "byes",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "extras",
+             "displayName": "Extras",
+             "shortDisplayName": "E",
+             "description": "Extras",
+             "abbreviation": "E",
+             "type": "extras",
+             "value": "8",
+             "displayValue": "8"
+            },
+            {
+             "name": "lead",
+             "displayName": "Lead",
+             "shortDisplayName": "L",
+             "description": "Lead",
+             "abbreviation": "L",
+             "type": "lead",
+             "value": "-139",
+             "displayValue": "-139"
+            },
+            {
+             "name": "legbyes",
+             "displayName": "Legbyes",
+             "shortDisplayName": "L",
+             "description": "Legbyes",
+             "abbreviation": "L",
+             "type": "legbyes",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "liveCurrent",
+             "displayName": "Live Current",
+             "shortDisplayName": "LC",
+             "description": "Live Current",
+             "abbreviation": "LC",
+             "type": "livecurrent",
+             "value": "1",
+             "displayValue": "1"
+            },
+            {
+             "name": "minutes",
+             "displayName": "Minutes",
+             "shortDisplayName": "M",
+             "description": "Minutes",
+             "abbreviation": "M",
+             "type": "minutes",
+             "value": "",
+             "displayValue": ""
+            },
+            {
+             "name": "miscounted",
+             "displayName": "Miscounted",
+             "shortDisplayName": "M",
+             "description": "Miscounted",
+             "abbreviation": "M",
+             "type": "miscounted",
+             "value": "",
+             "displayValue": ""
+            },
+            {
+             "name": "noballs",
+             "displayName": "Noballs",
+             "shortDisplayName": "N",
+             "description": "Noballs",
+             "abbreviation": "N",
+             "type": "noballs",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "oldPenaltyOrBonus",
+             "displayName": "Old Penalty Or Bonus",
+             "shortDisplayName": "OPOB",
+             "description": "Old Penalty Or Bonus",
+             "abbreviation": "OPOB",
+             "type": "oldpenaltyorbonus",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "overLimit",
+             "displayName": "Over Limit",
+             "shortDisplayName": "OL",
+             "description": "Over Limit",
+             "abbreviation": "OL",
+             "type": "overlimit",
+             "value": "50.0",
+             "displayValue": "50.0"
+            },
+            {
+             "name": "overLimitRunRate",
+             "displayName": "Over Limit Run Rate",
+             "shortDisplayName": "OLRR",
+             "description": "Over Limit Run Rate",
+             "abbreviation": "OLRR",
+             "type": "overlimitrunrate",
+             "value": "2.64",
+             "displayValue": "2.64"
+            },
+            {
+             "name": "overSplitLimit",
+             "displayName": "Over Split Limit",
+             "shortDisplayName": "OSL",
+             "description": "Over Split Limit",
+             "abbreviation": "OSL",
+             "type": "oversplitlimit",
+             "value": "0.0",
+             "displayValue": "0.0"
+            },
+            {
+             "name": "overs",
+             "displayName": "Overs",
+             "shortDisplayName": "O",
+             "description": "Overs",
+             "abbreviation": "O",
+             "type": "overs",
+             "value": "27.3",
+             "displayValue": "27.3"
+            },
+            {
+             "name": "oversDocked",
+             "displayName": "Overs Docked",
+             "shortDisplayName": "OD",
+             "description": "Overs Docked",
+             "abbreviation": "OD",
+             "type": "oversdocked",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "penalties",
+             "displayName": "Penalties",
+             "shortDisplayName": "P",
+             "description": "Penalties",
+             "abbreviation": "P",
+             "type": "penalties",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "penaltiesFieldEnd",
+             "displayName": "Penalties Field End",
+             "shortDisplayName": "PFE",
+             "description": "Penalties Field End",
+             "abbreviation": "PFE",
+             "type": "penaltiesfieldend",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "penaltiesFieldStart",
+             "displayName": "Penalties Field Start",
+             "shortDisplayName": "PFS",
+             "description": "Penalties Field Start",
+             "abbreviation": "PFS",
+             "type": "penaltiesfieldstart",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "recentOvers",
+             "displayName": "Recent Overs",
+             "shortDisplayName": "RO",
+             "description": "Recent Overs",
+             "abbreviation": "RO",
+             "type": "recentovers",
+             "value": "5",
+             "displayValue": "5"
+            },
+            {
+             "name": "requiredRunRate",
+             "displayName": "Required Run Rate",
+             "shortDisplayName": "RRR",
+             "description": "Required Run Rate",
+             "abbreviation": "RRR",
+             "type": "requiredrunrate",
+             "value": "6.22",
+             "displayValue": "6.22"
+            },
+            {
+             "name": "runInRecentOvers",
+             "displayName": "Run In Recent Overs",
+             "shortDisplayName": "RIRO",
+             "description": "Run In Recent Overs",
+             "abbreviation": "RIRO",
+             "type": "runinrecentovers",
+             "value": "21",
+             "displayValue": "21"
+            },
+            {
+             "name": "runRate",
+             "displayName": "Run Rate",
+             "shortDisplayName": "RR",
+             "description": "Run Rate",
+             "abbreviation": "RR",
+             "type": "runrate",
+             "value": "4.8",
+             "displayValue": "4.8"
+            },
+            {
+             "name": "runRateInRecentOvers",
+             "displayName": "Run Rate In Recent Overs",
+             "shortDisplayName": "RRIRO",
+             "description": "Run Rate In Recent Overs",
+             "abbreviation": "RRIRO",
+             "type": "runrateinrecentovers",
+             "value": "4.2",
+             "displayValue": "4.2"
+            },
+            {
+             "name": "runs",
+             "displayName": "Runs",
+             "shortDisplayName": "R",
+             "description": "Runs",
+             "abbreviation": "R",
+             "type": "runs",
+             "value": "132",
+             "displayValue": "132"
+            },
+            {
+             "name": "target",
+             "displayName": "Target",
+             "shortDisplayName": "T",
+             "description": "Target",
+             "abbreviation": "T",
+             "type": "target",
+             "value": "272",
+             "displayValue": "272"
+            },
+            {
+             "name": "targetachievedMinutes",
+             "displayName": "Targetachieved Minutes",
+             "shortDisplayName": "TM",
+             "description": "Targetachieved Minutes",
+             "abbreviation": "TM",
+             "type": "targetachievedminutes",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "targetachievedOvers",
+             "displayName": "Targetachieved Overs",
+             "shortDisplayName": "TO",
+             "description": "Targetachieved Overs",
+             "abbreviation": "TO",
+             "type": "targetachievedovers",
+             "value": "0.0",
+             "displayValue": "0.0"
+            },
+            {
+             "name": "targetachievedRuns",
+             "displayName": "Targetachieved Runs",
+             "shortDisplayName": "TR",
+             "description": "Targetachieved Runs",
+             "abbreviation": "TR",
+             "type": "targetachievedruns",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "targetachievedWickets",
+             "displayName": "Targetachieved Wickets",
+             "shortDisplayName": "TW",
+             "description": "Targetachieved Wickets",
+             "abbreviation": "TW",
+             "type": "targetachievedwickets",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "wicketInRecentOvers",
+             "displayName": "Wicket In Recent Overs",
+             "shortDisplayName": "WIRO",
+             "description": "Wicket In Recent Overs",
+             "abbreviation": "WIRO",
+             "type": "wicketinrecentovers",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "wickets",
+             "displayName": "Wickets",
+             "shortDisplayName": "W",
+             "description": "Wickets",
+             "abbreviation": "W",
+             "type": "wickets",
+             "value": "3",
+             "displayValue": "3"
+            },
+            {
+             "name": "wides",
+             "displayName": "Wides",
+             "shortDisplayName": "W",
+             "description": "Wides",
+             "abbreviation": "W",
+             "type": "wides",
+             "value": "8",
+             "displayValue": "8"
+            }
+           ]
+          }
+         ],
+         "overs": [
+          [
+           {
+            "number": "1",
+            "runs": "17",
+            "wicket": []
+           },
+           {
+            "number": "2",
+            "runs": "3",
+            "wicket": []
+           },
+           {
+            "number": "3",
+            "runs": "2",
+            "wicket": [
+             {
+              "ballsFaced": "7",
+              "details": {
+               "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/details/55321405",
+               "shortText": "Taskin Ahmed to Qeshile, OUT",
+               "text": "<b>Direct hit and that should be gone!</b> Qeshile works this wide of mid-on. Hermann took off for the single but he was sent back after crossing half-way through the pitch. <b>And he is well short of the crease at the non-striker's end thanks to some quick fielding and a great throw by Towhid Hridoy!</b> Was a big mix-up, and Hermann, who started off so well, has to depart"
+              },
+              "dismissalCard": "run out",
+              "fours": "4",
+              "fow": "20/1",
+              "minutes": "",
+              "number": 1,
+              "over": "2.1",
+              "runs": 16,
+              "shortText": "run out (Towhid Hridoy)",
+              "sixes": 0,
+              "strikeRate": "228.57"
+             }
+            ]
+           },
+           {
+            "number": "4",
+            "runs": "3",
+            "wicket": []
+           },
+           {
+            "number": "5",
+            "runs": "2",
+            "wicket": []
+           },
+           {
+            "number": "6",
+            "runs": "6",
+            "wicket": []
+           },
+           {
+            "number": "7",
+            "runs": "5",
+            "wicket": [
+             {
+              "ballsFaced": "12",
+              "details": {
+               "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/details/55321480",
+               "shortText": "Taskin Ahmed to de Zorzi, OUT",
+               "text": "<b>Oh, de Zorzi picks out the cover fielder!</b> Taskin goes for a length ball outside off and TdZ drives it crisply, but straight to cover, where Shanto holds on. De Zorzi never looked fully settled, and was beaten on a few drives already, and this plan has worked nicely for Bangladesh, to try and get him to drive, with the cover fielder slightly closer to him"
+              },
+              "dismissalCard": "c",
+              "fours": 0,
+              "fow": "33/2",
+              "minutes": "",
+              "number": 2,
+              "over": "6.4",
+              "runs": 2,
+              "shortText": "c Najmul Hossain Shanto b Taskin Ahmed",
+              "sixes": 0,
+              "strikeRate": "16.66"
+             }
+            ]
+           },
+           {
+            "number": "8",
+            "runs": "2",
+            "wicket": [
+             {
+              "ballsFaced": "5",
+              "details": {
+               "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/details/55321503",
+               "shortText": "Mondol to Brevis, OUT",
+               "text": "<b>Mondol has his first ODI wicket!</b> Brevis pushes with hard hands at this 133kph length ball outside off and gets a thick edge. Litton Das does the rest and Brevis' poor form continues"
+              },
+              "dismissalCard": "c",
+              "fours": 0,
+              "fow": "40/3",
+              "minutes": "",
+              "number": 3,
+              "over": "7.6",
+              "runs": 2,
+              "shortText": "c &dagger;Litton Das b Mondol",
+              "sixes": 0,
+              "strikeRate": "40"
+             }
+            ]
+           },
+           {
+            "number": "9",
+            "runs": "1",
+            "wicket": []
+           },
+           {
+            "number": "10",
+            "runs": "1",
+            "wicket": []
+           },
+           {
+            "number": "11",
+            "runs": "7",
+            "wicket": []
+           },
+           {
+            "number": "12",
+            "runs": "3",
+            "wicket": []
+           },
+           {
+            "number": "13",
+            "runs": "8",
+            "wicket": []
+           },
+           {
+            "number": "14",
+            "runs": "6",
+            "wicket": []
+           },
+           {
+            "number": "15",
+            "runs": "2",
+            "wicket": []
+           },
+           {
+            "number": "16",
+            "runs": "6",
+            "wicket": []
+           },
+           {
+            "number": "17",
+            "runs": "7",
+            "wicket": []
+           },
+           {
+            "number": "18",
+            "runs": "4",
+            "wicket": []
+           },
+           {
+            "number": "19",
+            "runs": "6",
+            "wicket": []
+           },
+           {
+            "number": "20",
+            "runs": "2",
+            "wicket": []
+           },
+           {
+            "number": "21",
+            "runs": "7",
+            "wicket": []
+           },
+           {
+            "number": "22",
+            "runs": "8",
+            "wicket": []
+           },
+           {
+            "number": "23",
+            "runs": "7",
+            "wicket": []
+           },
+           {
+            "number": "24",
+            "runs": "6",
+            "wicket": []
+           },
+           {
+            "number": "25",
+            "runs": "2",
+            "wicket": []
+           },
+           {
+            "number": "26",
+            "runs": "1",
+            "wicket": []
+           },
+           {
+            "number": "27",
+            "runs": "6",
+            "wicket": []
+           },
+           {
+            "number": "28",
+            "runs": "2",
+            "wicket": []
+           }
+          ]
+         ]
+        },
+        "partnerships": [
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/3/linescores/1/2/partnerships/1",
+          "wicketNumber": 1,
+          "wicketName": "1st",
+          "fowType": "out",
+          "overs": 2.1,
+          "runs": 20,
+          "runRate": 9.23,
+          "start": {
+           "overs": "0",
+           "runs": "0",
+           "wickets": "0"
+          },
+          "end": {
+           "overs": "2.1",
+           "runs": 20,
+           "wickets": 1
+          },
+          "batsmen": [
+           {
+            "athlete": {
+             "id": "952207",
+             "guid": "13218d99-942f-49eb-49fd-67f500538b52",
+             "uid": "s:200~a:952207",
+             "name": "Sinethemba Qeshile",
+             "lastName": "Qeshile",
+             "shortName": "Qeshile",
+             "fullName": "Sinethemba Qeshile",
+             "displayName": "Sinethemba Qeshile",
+             "position": {
+              "abbreviation": "TBT"
+             },
+             "battingName": "S Qeshile",
+             "fieldingName": "Qeshile",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/952207.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "6",
+            "runs": 3
+           },
+           {
+            "athlete": {
+             "id": "1255248",
+             "guid": "a003e898-efdd-3f4a-9936-bfd4e64cb92a",
+             "uid": "s:200~a:1255248",
+             "name": "Jordan Hermann",
+             "lastName": "Hermann",
+             "shortName": "Jordan",
+             "fullName": "Jordan Hermann",
+             "displayName": "Jordan Hermann",
+             "position": {
+              "abbreviation": "MBT"
+             },
+             "battingName": "J Hermann",
+             "fieldingName": "Hermann",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/1255248.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "7",
+            "runs": 16
+           }
+          ]
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/3/linescores/1/2/partnerships/2",
+          "wicketNumber": 2,
+          "wicketName": "2nd",
+          "fowType": "out",
+          "overs": 4.3,
+          "runs": 13,
+          "runRate": 2.88,
+          "start": {
+           "overs": "2.1",
+           "runs": 20,
+           "wickets": 1
+          },
+          "end": {
+           "overs": "6.4",
+           "runs": 33,
+           "wickets": 2
+          },
+          "batsmen": [
+           {
+            "athlete": {
+             "id": "697183",
+             "guid": "98dc5a7c-7c1f-df62-dc57-087fcba5e347",
+             "uid": "s:200~a:697183",
+             "name": "Tony de Zorzi",
+             "lastName": "Zorzi",
+             "shortName": "de Zorzi",
+             "fullName": "Tony de Zorzi",
+             "displayName": "Tony de Zorzi",
+             "position": {
+              "abbreviation": "TBT"
+             },
+             "battingName": "T de Zorzi",
+             "fieldingName": "de Zorzi",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/697183.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "12",
+            "runs": 2
+           },
+           {
+            "athlete": {
+             "id": "952207",
+             "guid": "13218d99-942f-49eb-49fd-67f500538b52",
+             "uid": "s:200~a:952207",
+             "name": "Sinethemba Qeshile",
+             "lastName": "Qeshile",
+             "shortName": "Qeshile",
+             "fullName": "Sinethemba Qeshile",
+             "displayName": "Sinethemba Qeshile",
+             "position": {
+              "abbreviation": "TBT"
+             },
+             "battingName": "S Qeshile",
+             "fieldingName": "Qeshile",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/952207.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "15",
+            "runs": 9
+           }
+          ]
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/3/linescores/1/2/partnerships/3",
+          "wicketNumber": 3,
+          "wicketName": "3rd",
+          "fowType": "out",
+          "overs": 1.2,
+          "runs": 7,
+          "runRate": 5.25,
+          "start": {
+           "overs": "6.4",
+           "runs": 33,
+           "wickets": 2
+          },
+          "end": {
+           "overs": "7.6",
+           "runs": 40,
+           "wickets": 3
+          },
+          "batsmen": [
+           {
+            "athlete": {
+             "id": "952207",
+             "guid": "13218d99-942f-49eb-49fd-67f500538b52",
+             "uid": "s:200~a:952207",
+             "name": "Sinethemba Qeshile",
+             "lastName": "Qeshile",
+             "shortName": "Qeshile",
+             "fullName": "Sinethemba Qeshile",
+             "displayName": "Sinethemba Qeshile",
+             "position": {
+              "abbreviation": "TBT"
+             },
+             "battingName": "S Qeshile",
+             "fieldingName": "Qeshile",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/952207.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "3",
+            "runs": 5
+           },
+           {
+            "athlete": {
+             "id": "1070665",
+             "guid": "ba63c891-0fb5-af6e-cc6a-d35e49d6c35f",
+             "uid": "s:200~a:1070665",
+             "name": "Dewald Brevis",
+             "lastName": "Brevis",
+             "shortName": "Brevis",
+             "fullName": "Dewald Brevis",
+             "displayName": "Dewald Brevis",
+             "position": {
+              "abbreviation": "MBT"
+             },
+             "battingName": "D Brevis",
+             "fieldingName": "Brevis",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/1070665.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/1070665.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "5",
+            "runs": 2
+           }
+          ]
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/3/linescores/1/2/partnerships/4",
+          "wicketNumber": 4,
+          "wicketName": "4th",
+          "fowType": "end of innings",
+          "overs": 19.3,
+          "runs": 92,
+          "runRate": 4.71,
+          "start": {
+           "overs": "7.6",
+           "runs": 40,
+           "wickets": 3
+          },
+          "end": {
+           "overs": "27.3",
+           "runs": 132,
+           "wickets": 3
+          },
+          "batsmen": [
+           {
+            "athlete": {
+             "id": "553249",
+             "guid": "dfdecd6b-8344-44c9-88dd-9218c170d03a",
+             "uid": "s:200~a:553249",
+             "name": "Bjorn Fortuin",
+             "lastName": "Fortuin",
+             "shortName": "Fortuin",
+             "fullName": "Bjorn Carl Fortuin",
+             "displayName": "Bjorn Fortuin",
+             "position": {
+              "abbreviation": "BL"
+             },
+             "battingName": "BC Fortuin",
+             "fieldingName": "Fortuin",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/553249.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/553249.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "59",
+            "runs": 40
+           },
+           {
+            "athlete": {
+             "id": "952207",
+             "guid": "13218d99-942f-49eb-49fd-67f500538b52",
+             "uid": "s:200~a:952207",
+             "name": "Sinethemba Qeshile",
+             "lastName": "Qeshile",
+             "shortName": "Qeshile",
+             "fullName": "Sinethemba Qeshile",
+             "displayName": "Sinethemba Qeshile",
+             "position": {
+              "abbreviation": "TBT"
+             },
+             "battingName": "S Qeshile",
+             "fieldingName": "Qeshile",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/952207.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "58",
+            "runs": 47
+           }
+          ]
+         }
+        ],
+        "fow": [
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/3/linescores/1/2/fow/1",
+          "wicketNumber": 1,
+          "wicketOver": 2.1,
+          "fowType": "out",
+          "runs": 20,
+          "runsScored": 16,
+          "ballsFaced": 7,
+          "athlete": {
+           "id": "1255248",
+           "guid": "a003e898-efdd-3f4a-9936-bfd4e64cb92a",
+           "uid": "s:200~a:1255248",
+           "name": "Jordan Hermann",
+           "lastName": "Hermann",
+           "shortName": "Jordan",
+           "fullName": "Jordan Hermann",
+           "displayName": "Jordan Hermann",
+           "position": {
+            "abbreviation": "MBT"
+           },
+           "battingName": "J Hermann",
+           "fieldingName": "Hermann",
+           "headshot": {
+            "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+            "rel": [
+             "full",
+             "default"
+            ]
+           },
+           "links": [
+            {
+             "rel": [
+              "playercard",
+              "desktop"
+             ],
+             "href": "https://www.cricinfo.com/ci/content/player/1255248.html",
+             "text": "Player Card"
+            }
+           ]
+          }
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/3/linescores/1/2/fow/2",
+          "wicketNumber": 2,
+          "wicketOver": 6.4,
+          "fowType": "out",
+          "runs": 33,
+          "runsScored": 2,
+          "ballsFaced": 12,
+          "athlete": {
+           "id": "697183",
+           "guid": "98dc5a7c-7c1f-df62-dc57-087fcba5e347",
+           "uid": "s:200~a:697183",
+           "name": "Tony de Zorzi",
+           "lastName": "Zorzi",
+           "shortName": "de Zorzi",
+           "fullName": "Tony de Zorzi",
+           "displayName": "Tony de Zorzi",
+           "position": {
+            "abbreviation": "TBT"
+           },
+           "battingName": "T de Zorzi",
+           "fieldingName": "de Zorzi",
+           "headshot": {
+            "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+            "rel": [
+             "full",
+             "default"
+            ]
+           },
+           "links": [
+            {
+             "rel": [
+              "playercard",
+              "desktop"
+             ],
+             "href": "https://www.cricinfo.com/ci/content/player/697183.html",
+             "text": "Player Card"
+            }
+           ]
+          }
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/3/linescores/1/2/fow/3",
+          "wicketNumber": 3,
+          "wicketOver": 7.6,
+          "fowType": "out",
+          "runs": 40,
+          "runsScored": 2,
+          "ballsFaced": 5,
+          "athlete": {
+           "id": "1070665",
+           "guid": "ba63c891-0fb5-af6e-cc6a-d35e49d6c35f",
+           "uid": "s:200~a:1070665",
+           "name": "Dewald Brevis",
+           "lastName": "Brevis",
+           "shortName": "Brevis",
+           "fullName": "Dewald Brevis",
+           "displayName": "Dewald Brevis",
+           "position": {
+            "abbreviation": "MBT"
+           },
+           "battingName": "D Brevis",
+           "fieldingName": "Brevis",
+           "headshot": {
+            "href": "https://a.espncdn.com/i/headshots/cricket/players/full/1070665.png",
+            "rel": [
+             "full",
+             "default"
+            ]
+           },
+           "links": [
+            {
+             "rel": [
+              "playercard",
+              "desktop"
+             ],
+             "href": "https://www.cricinfo.com/ci/content/player/1070665.html",
+             "text": "Player Card"
+            }
+           ]
+          }
+         }
+        ],
+        "reviews": {
+         "remaining": 2,
+         "reviewsPermitted": 2,
+         "successful": 0,
+         "unsuccessful": 0
+        }
+       }
+      ],
+      "record": [],
+      "possession": false
+     },
+     {
+      "id": "25",
+      "uid": "s:200~e:1525666~c:1525666~t:25",
+      "order": 1,
+      "homeAway": "away",
+      "winner": false,
+      "score": "271/9",
+      "team": {
+       "id": "25",
+       "uid": "s:200~t:25",
+       "location": "Bangladesh",
+       "name": "Bangladesh",
+       "nickname": "Bangladesh",
+       "abbreviation": "BAN",
+       "displayName": "Bangladesh",
+       "color": "#ed3507",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/cricket/500/25.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        }
+       ],
+       "links": [
+        {
+         "rel": [
+          "clubhouse",
+          "desktop"
+         ],
+         "href": "https://www.espn.in/cricket/team/_/id/25/bangladesh",
+         "text": "Clubhouse"
+        }
+       ]
+      },
+      "linescores": [
+       {
+        "period": 1,
+        "source": {
+         "description": "Feedback",
+         "id": 1
+        },
+        "wickets": 9,
+        "runs": 271,
+        "overs": 50.0,
+        "isBatting": true,
+        "fours": 17,
+        "sixes": 8,
+        "score": "271/9",
+        "description": "complete",
+        "isCurrent": 0,
+        "target": 0,
+        "followOn": 0,
+        "statistics": {
+         "id": "0",
+         "name": "Total",
+         "abbreviation": "Total",
+         "categories": [
+          {
+           "name": "general",
+           "displayName": "General",
+           "shortDisplayName": "General",
+           "abbreviation": "gen",
+           "stats": [
+            {
+             "name": "ballLimit",
+             "displayName": "Ball Limit",
+             "shortDisplayName": "BL",
+             "description": "Ball Limit",
+             "abbreviation": "BL",
+             "type": "balllimit",
+             "value": "300",
+             "displayValue": "300"
+            },
+            {
+             "name": "balls",
+             "displayName": "Balls",
+             "shortDisplayName": "B",
+             "description": "Balls",
+             "abbreviation": "B",
+             "type": "balls",
+             "value": "300",
+             "displayValue": "300"
+            },
+            {
+             "name": "bpo",
+             "displayName": "Bpo",
+             "shortDisplayName": "B",
+             "description": "Bpo",
+             "abbreviation": "B",
+             "type": "bpo",
+             "value": "6",
+             "displayValue": "6"
+            },
+            {
+             "name": "byes",
+             "displayName": "Byes",
+             "shortDisplayName": "B",
+             "description": "Byes",
+             "abbreviation": "B",
+             "type": "byes",
+             "value": "1",
+             "displayValue": "1"
+            },
+            {
+             "name": "extras",
+             "displayName": "Extras",
+             "shortDisplayName": "E",
+             "description": "Extras",
+             "abbreviation": "E",
+             "type": "extras",
+             "value": "11",
+             "displayValue": "11"
+            },
+            {
+             "name": "lead",
+             "displayName": "Lead",
+             "shortDisplayName": "L",
+             "description": "Lead",
+             "abbreviation": "L",
+             "type": "lead",
+             "value": "271",
+             "displayValue": "271"
+            },
+            {
+             "name": "legbyes",
+             "displayName": "Legbyes",
+             "shortDisplayName": "L",
+             "description": "Legbyes",
+             "abbreviation": "L",
+             "type": "legbyes",
+             "value": "2",
+             "displayValue": "2"
+            },
+            {
+             "name": "liveCurrent",
+             "displayName": "Live Current",
+             "shortDisplayName": "LC",
+             "description": "Live Current",
+             "abbreviation": "LC",
+             "type": "livecurrent",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "minutes",
+             "displayName": "Minutes",
+             "shortDisplayName": "M",
+             "description": "Minutes",
+             "abbreviation": "M",
+             "type": "minutes",
+             "value": "",
+             "displayValue": ""
+            },
+            {
+             "name": "miscounted",
+             "displayName": "Miscounted",
+             "shortDisplayName": "M",
+             "description": "Miscounted",
+             "abbreviation": "M",
+             "type": "miscounted",
+             "value": "",
+             "displayValue": ""
+            },
+            {
+             "name": "noballs",
+             "displayName": "Noballs",
+             "shortDisplayName": "N",
+             "description": "Noballs",
+             "abbreviation": "N",
+             "type": "noballs",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "oldPenaltyOrBonus",
+             "displayName": "Old Penalty Or Bonus",
+             "shortDisplayName": "OPOB",
+             "description": "Old Penalty Or Bonus",
+             "abbreviation": "OPOB",
+             "type": "oldpenaltyorbonus",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "overLimit",
+             "displayName": "Over Limit",
+             "shortDisplayName": "OL",
+             "description": "Over Limit",
+             "abbreviation": "OL",
+             "type": "overlimit",
+             "value": "50.0",
+             "displayValue": "50.0"
+            },
+            {
+             "name": "overLimitRunRate",
+             "displayName": "Over Limit Run Rate",
+             "shortDisplayName": "OLRR",
+             "description": "Over Limit Run Rate",
+             "abbreviation": "OLRR",
+             "type": "overlimitrunrate",
+             "value": "5.42",
+             "displayValue": "5.42"
+            },
+            {
+             "name": "overSplitLimit",
+             "displayName": "Over Split Limit",
+             "shortDisplayName": "OSL",
+             "description": "Over Split Limit",
+             "abbreviation": "OSL",
+             "type": "oversplitlimit",
+             "value": "0.0",
+             "displayValue": "0.0"
+            },
+            {
+             "name": "overs",
+             "displayName": "Overs",
+             "shortDisplayName": "O",
+             "description": "Overs",
+             "abbreviation": "O",
+             "type": "overs",
+             "value": "50.0",
+             "displayValue": "50.0"
+            },
+            {
+             "name": "oversDocked",
+             "displayName": "Overs Docked",
+             "shortDisplayName": "OD",
+             "description": "Overs Docked",
+             "abbreviation": "OD",
+             "type": "oversdocked",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "penalties",
+             "displayName": "Penalties",
+             "shortDisplayName": "P",
+             "description": "Penalties",
+             "abbreviation": "P",
+             "type": "penalties",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "penaltiesFieldEnd",
+             "displayName": "Penalties Field End",
+             "shortDisplayName": "PFE",
+             "description": "Penalties Field End",
+             "abbreviation": "PFE",
+             "type": "penaltiesfieldend",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "penaltiesFieldStart",
+             "displayName": "Penalties Field Start",
+             "shortDisplayName": "PFS",
+             "description": "Penalties Field Start",
+             "abbreviation": "PFS",
+             "type": "penaltiesfieldstart",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "recentOvers",
+             "displayName": "Recent Overs",
+             "shortDisplayName": "RO",
+             "description": "Recent Overs",
+             "abbreviation": "RO",
+             "type": "recentovers",
+             "value": "5",
+             "displayValue": "5"
+            },
+            {
+             "name": "requiredRunRate",
+             "displayName": "Required Run Rate",
+             "shortDisplayName": "RRR",
+             "description": "Required Run Rate",
+             "abbreviation": "RRR",
+             "type": "requiredrunrate",
+             "value": "6.2",
+             "displayValue": "6.2"
+            },
+            {
+             "name": "runInRecentOvers",
+             "displayName": "Run In Recent Overs",
+             "shortDisplayName": "RIRO",
+             "description": "Run In Recent Overs",
+             "abbreviation": "RIRO",
+             "type": "runinrecentovers",
+             "value": "24",
+             "displayValue": "24"
+            },
+            {
+             "name": "runRate",
+             "displayName": "Run Rate",
+             "shortDisplayName": "RR",
+             "description": "Run Rate",
+             "abbreviation": "RR",
+             "type": "runrate",
+             "value": "5.42",
+             "displayValue": "5.42"
+            },
+            {
+             "name": "runRateInRecentOvers",
+             "displayName": "Run Rate In Recent Overs",
+             "shortDisplayName": "RRIRO",
+             "description": "Run Rate In Recent Overs",
+             "abbreviation": "RRIRO",
+             "type": "runrateinrecentovers",
+             "value": "4.8",
+             "displayValue": "4.8"
+            },
+            {
+             "name": "runs",
+             "displayName": "Runs",
+             "shortDisplayName": "R",
+             "description": "Runs",
+             "abbreviation": "R",
+             "type": "runs",
+             "value": "271",
+             "displayValue": "271"
+            },
+            {
+             "name": "target",
+             "displayName": "Target",
+             "shortDisplayName": "T",
+             "description": "Target",
+             "abbreviation": "T",
+             "type": "target",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "targetachievedMinutes",
+             "displayName": "Targetachieved Minutes",
+             "shortDisplayName": "TM",
+             "description": "Targetachieved Minutes",
+             "abbreviation": "TM",
+             "type": "targetachievedminutes",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "targetachievedOvers",
+             "displayName": "Targetachieved Overs",
+             "shortDisplayName": "TO",
+             "description": "Targetachieved Overs",
+             "abbreviation": "TO",
+             "type": "targetachievedovers",
+             "value": "0.0",
+             "displayValue": "0.0"
+            },
+            {
+             "name": "targetachievedRuns",
+             "displayName": "Targetachieved Runs",
+             "shortDisplayName": "TR",
+             "description": "Targetachieved Runs",
+             "abbreviation": "TR",
+             "type": "targetachievedruns",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "targetachievedWickets",
+             "displayName": "Targetachieved Wickets",
+             "shortDisplayName": "TW",
+             "description": "Targetachieved Wickets",
+             "abbreviation": "TW",
+             "type": "targetachievedwickets",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "wicketInRecentOvers",
+             "displayName": "Wicket In Recent Overs",
+             "shortDisplayName": "WIRO",
+             "description": "Wicket In Recent Overs",
+             "abbreviation": "WIRO",
+             "type": "wicketinrecentovers",
+             "value": "0",
+             "displayValue": "0"
+            },
+            {
+             "name": "wickets",
+             "displayName": "Wickets",
+             "shortDisplayName": "W",
+             "description": "Wickets",
+             "abbreviation": "W",
+             "type": "wickets",
+             "value": "9",
+             "displayValue": "9"
+            },
+            {
+             "name": "wides",
+             "displayName": "Wides",
+             "shortDisplayName": "W",
+             "description": "Wides",
+             "abbreviation": "W",
+             "type": "wides",
+             "value": "8",
+             "displayValue": "8"
+            }
+           ]
+          }
+         ],
+         "overs": [
+          [
+           {
+            "number": "1",
+            "runs": "0",
+            "wicket": []
+           },
+           {
+            "number": "2",
+            "runs": "3",
+            "wicket": []
+           },
+           {
+            "number": "3",
+            "runs": "6",
+            "wicket": []
+           },
+           {
+            "number": "4",
+            "runs": "7",
+            "wicket": []
+           },
+           {
+            "number": "5",
+            "runs": "1",
+            "wicket": []
+           },
+           {
+            "number": "6",
+            "runs": "0",
+            "wicket": []
+           },
+           {
+            "number": "7",
+            "runs": "11",
+            "wicket": []
+           },
+           {
+            "number": "8",
+            "runs": "1",
+            "wicket": []
+           },
+           {
+            "number": "9",
+            "runs": "3",
+            "wicket": []
+           },
+           {
+            "number": "10",
+            "runs": "6",
+            "wicket": []
+           },
+           {
+            "number": "11",
+            "runs": "4",
+            "wicket": []
+           },
+           {
+            "number": "12",
+            "runs": "2",
+            "wicket": []
+           },
+           {
+            "number": "13",
+            "runs": "8",
+            "wicket": [
+             {
+              "ballsFaced": "42",
+              "details": {
+               "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/details/55320990",
+               "shortText": "Stubbs to Najmul Hossain Shanto, OUT",
+               "text": "<strong>shanked to short mid wicket, and Stubbs has broken this opening stand!</strong> Fired in on a length on middle and off. Quite flat and Shanto plays the trajectory. He stays back and tries to manufacture a pull. Too rushed on the stroke and all he manages is a miscue to Maharaj, who tumbles low to his right and snares a sharp chance. SA on the board!"
+              },
+              "dismissalCard": "c",
+              "fours": "2",
+              "fow": "51/1",
+              "minutes": "56",
+              "number": 1,
+              "over": "12.5",
+              "runs": 31,
+              "shortText": "c Maharaj b Stubbs",
+              "sixes": "1",
+              "strikeRate": "73.8"
+             }
+            ]
+           },
+           {
+            "number": "14",
+            "runs": "6",
+            "wicket": []
+           },
+           {
+            "number": "15",
+            "runs": "6",
+            "wicket": [
+             {
+              "ballsFaced": "7",
+              "details": {
+               "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/details/55321003",
+               "shortText": "Stubbs to Litton Das, OUT",
+               "text": "<strong>oh goodness - looks like this was a strategy all along!</strong> Back of a length on leg, and this spins a little more than the previous ball. Litton wants to tickle it fine and in the end, he tickles it too fine. Almost off the face of the bat and QDK, prowling to his left, snaffles it up. SA have two, Stubbs has two, and the Bangladesh skipper has to walk back, having been strangled down leg!"
+              },
+              "dismissalCard": "c",
+              "fours": 0,
+              "fow": "61/2",
+              "minutes": "9",
+              "number": 2,
+              "over": "14.4",
+              "runs": 5,
+              "shortText": "c &dagger;de Kock b Stubbs",
+              "sixes": 0,
+              "strikeRate": "71.42"
+             }
+            ]
+           },
+           {
+            "number": "16",
+            "runs": "2",
+            "wicket": []
+           },
+           {
+            "number": "17",
+            "runs": "3",
+            "wicket": [
+             {
+              "ballsFaced": "10",
+              "details": {
+               "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/details/55321017",
+               "shortText": "Stubbs to Towhid Hridoy, OUT",
+               "text": "<strong>holes out to long on, and Stubbs has three! They cannot play him!</strong> Floated up on middle and off, and floated up enough to entice the big shot. Hridoy advances but seems to get too close to the ball (more evidence of Stubbs beating the batter in flight). Hits it well and flat, but also straight to the sweeper. Bangladesh three down all of a sudden, with their score yet to trickle past the 70-run mark!"
+              },
+              "dismissalCard": "c",
+              "fours": 0,
+              "fow": "69/3",
+              "minutes": "9",
+              "number": 3,
+              "over": "16.6",
+              "runs": 5,
+              "shortText": "c Brevis b Stubbs",
+              "sixes": 0,
+              "strikeRate": "50"
+             }
+            ]
+           },
+           {
+            "number": "18",
+            "runs": "3",
+            "wicket": []
+           },
+           {
+            "number": "19",
+            "runs": "2",
+            "wicket": []
+           },
+           {
+            "number": "20",
+            "runs": "9",
+            "wicket": []
+           },
+           {
+            "number": "21",
+            "runs": "5",
+            "wicket": []
+           },
+           {
+            "number": "22",
+            "runs": "6",
+            "wicket": [
+             {
+              "ballsFaced": "14",
+              "details": {
+               "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/details/55321044",
+               "shortText": "Maharaj to Parvez Hossain Emon, OUT",
+               "text": "<b>Maharaj gets among the wickets!</b> Emon has waited around enough and takes on this full and wide delivery with a slog sweep but doesn't quite middle it. Brevis at deep midwicket has to block out the sun, gets behind the ball and takes it falling back. Does well not to roll back onto the ropes!"
+              },
+              "dismissalCard": "c",
+              "fours": 0,
+              "fow": "88/4",
+              "minutes": "13",
+              "number": 4,
+              "over": "21.2",
+              "runs": 6,
+              "shortText": "c Brevis b Maharaj",
+              "sixes": 0,
+              "strikeRate": "42.85"
+             }
+            ]
+           },
+           {
+            "number": "23",
+            "runs": "3",
+            "wicket": []
+           },
+           {
+            "number": "24",
+            "runs": "3",
+            "wicket": []
+           },
+           {
+            "number": "25",
+            "runs": "2",
+            "wicket": []
+           },
+           {
+            "number": "26",
+            "runs": "1",
+            "wicket": []
+           },
+           {
+            "number": "27",
+            "runs": "3",
+            "wicket": []
+           },
+           {
+            "number": "28",
+            "runs": "0",
+            "wicket": []
+           },
+           {
+            "number": "29",
+            "runs": "4",
+            "wicket": []
+           },
+           {
+            "number": "30",
+            "runs": "4",
+            "wicket": []
+           },
+           {
+            "number": "31",
+            "runs": "5",
+            "wicket": []
+           },
+           {
+            "number": "32",
+            "runs": "1",
+            "wicket": []
+           },
+           {
+            "number": "33",
+            "runs": "9",
+            "wicket": []
+           },
+           {
+            "number": "34",
+            "runs": "10",
+            "wicket": []
+           },
+           {
+            "number": "35",
+            "runs": "21",
+            "wicket": []
+           },
+           {
+            "number": "36",
+            "runs": "12",
+            "wicket": []
+           },
+           {
+            "number": "37",
+            "runs": "2",
+            "wicket": []
+           },
+           {
+            "number": "38",
+            "runs": "5",
+            "wicket": []
+           },
+           {
+            "number": "39",
+            "runs": "10",
+            "wicket": []
+           },
+           {
+            "number": "40",
+            "runs": "5",
+            "wicket": []
+           },
+           {
+            "number": "41",
+            "runs": "4",
+            "wicket": []
+           },
+           {
+            "number": "42",
+            "runs": "5",
+            "wicket": [
+             {
+              "ballsFaced": "111",
+              "details": {
+               "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/details/55321173",
+               "shortText": "Fortuin to Mohammad Naim, OUT",
+               "text": "<strong>holes out to deep mid wicket, and Naim's resistance ends!</strong> Brave bowling, it must be said. GIven a hint of air and this seems to drop on Naim as he looks for the slog. Clinks it off the toe-end and Brevis gobbles up the chance well inside the fence. A brilliant knock by Naim, despite starting off slowly, and he walks back to the applause of his dressing room and Newlands!"
+              },
+              "dismissalCard": "c",
+              "fours": "8",
+              "fow": "203/5",
+              "minutes": "176",
+              "number": 5,
+              "over": "41.6",
+              "runs": 102,
+              "shortText": "c Brevis b Fortuin",
+              "sixes": "3",
+              "strikeRate": "91.89"
+             }
+            ]
+           },
+           {
+            "number": "43",
+            "runs": "7",
+            "wicket": []
+           },
+           {
+            "number": "44",
+            "runs": "6",
+            "wicket": []
+           },
+           {
+            "number": "45",
+            "runs": "7",
+            "wicket": []
+           },
+           {
+            "number": "46",
+            "runs": "9",
+            "wicket": []
+           },
+           {
+            "number": "47",
+            "runs": "9",
+            "wicket": []
+           },
+           {
+            "number": "48",
+            "runs": "14",
+            "wicket": [
+             {
+              "ballsFaced": "82",
+              "details": {
+               "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/details/55321247",
+               "shortText": "Maharaj to Mehidy Hasan Miraz, OUT",
+               "text": "<strong>shout for a run-out, and Jaker may be in trouble!</strong> Played into the off side behind point. The batters decide to go for the run, but that always seemed risky. The throw was not great but Qeshile did his best MS Dhoni impression to gather the ball and then flick it onto the stumps. Jaker stretched to regain his ground, but was caught well short. Timely breakthrough for the hosts!"
+              },
+              "dismissalCard": "run out",
+              "fours": "4",
+              "fow": "241/6",
+              "minutes": "104",
+              "number": 6,
+              "over": "47.1",
+              "runs": 67,
+              "shortText": "run out (sub [C Bosch]/Qeshile)",
+              "sixes": "2",
+              "strikeRate": "81.7"
+             }
+            ]
+           },
+           {
+            "number": "49",
+            "runs": "6",
+            "wicket": [
+             {
+              "ballsFaced": "19",
+              "details": {
+               "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/details/55321275",
+               "shortText": "Jansen to Mehidy Hasan Miraz, OUT",
+               "text": "<strong>oh dear - how has Mehidy even managed to pull that off!</strong> Full and well outside off. Mehidy shuffles across further to try to access the fine leg region. He gets so far across, though, that he ultimately scoops the ball into his stumps. Not sure if he will be able to replicate that even if he tried, and Bangladesh lose another set batter!"
+              },
+              "dismissalCard": "",
+              "fours": "1",
+              "fow": "255/7",
+              "minutes": "26",
+              "number": 7,
+              "over": "48.2",
+              "runs": 18,
+              "shortText": " b Jansen",
+              "sixes": 0,
+              "strikeRate": "94.73"
+             }
+            ]
+           },
+           {
+            "number": "50",
+            "runs": "10",
+            "wicket": [
+             {
+              "ballsFaced": "9",
+              "details": {
+               "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/details/55321305",
+               "shortText": "Maharaj to Taskin Ahmed, OUT",
+               "text": "<strong>high into the Newlands sky, but not long enough!</strong> Maharaj sticks to his guns and hangs it outside off. Gives Taskin barely any pace too, and that leads to his undoing. Slices across it completely and long off, running in, does the rest!"
+              },
+              "dismissalCard": "c",
+              "fours": "2",
+              "fow": "264/8",
+              "minutes": "12",
+              "number": 8,
+              "over": "49.3",
+              "runs": 17,
+              "shortText": "c sub (C Bosch) b Maharaj",
+              "sixes": "1",
+              "strikeRate": "188.88"
+             },
+             {
+              "ballsFaced": "1",
+              "details": {
+               "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/details/55321306",
+               "shortText": "Maharaj to Tanvir Islam, OUT",
+               "text": "<strong>holes out to long on, and Maharaj is now on a hat-trick!</strong> Speared in full at the stumps. Tanvir thinks this is there for the taking, but the ball is full enough to induce a mishit. Off the bottom half of the blade and Stubbs makes no mistake!"
+              },
+              "dismissalCard": "c",
+              "fours": 0,
+              "fow": "264/9",
+              "minutes": "1",
+              "number": 9,
+              "over": "49.4",
+              "runs": 0,
+              "shortText": "c Stubbs b Maharaj",
+              "sixes": 0,
+              "strikeRate": "0"
+             }
+            ]
+           }
+          ]
+         ]
+        },
+        "partnerships": [
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/partnerships/1",
+          "wicketNumber": 1,
+          "wicketName": "1st",
+          "fowType": "out",
+          "overs": 12.5,
+          "runs": 51,
+          "runRate": 3.97,
+          "start": {
+           "overs": "0",
+           "runs": "0",
+           "wickets": "0"
+          },
+          "end": {
+           "overs": "12.5",
+           "runs": 51,
+           "wickets": 1
+          },
+          "batsmen": [
+           {
+            "athlete": {
+             "id": "629058",
+             "guid": "20b4c533-da9c-874d-4149-d3e2b7c8c9ce",
+             "uid": "s:200~a:629058",
+             "name": "Najmul Hossain Shanto",
+             "lastName": "Shanto",
+             "shortName": "Shanto",
+             "fullName": "Najmul Hossain Shanto",
+             "displayName": "Najmul Hossain Shanto",
+             "position": {
+              "abbreviation": "TBT"
+             },
+             "battingName": "Najmul Hossain Shanto",
+             "fieldingName": "Najmul Hossain Shanto",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/629058.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/629058.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "42",
+            "runs": 31
+           },
+           {
+            "athlete": {
+             "id": "990081",
+             "guid": "d86ddc99-87db-58dd-da95-87a56cdd2685",
+             "uid": "s:200~a:990081",
+             "name": "Mohammad Naim",
+             "lastName": "Naim",
+             "shortName": "",
+             "fullName": "Mohammad Naim Sheikh",
+             "displayName": "Mohammad Naim",
+             "position": {
+              "abbreviation": "OBT"
+             },
+             "battingName": "Mohammad Naim",
+             "fieldingName": "Mohammad Naim",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/990081.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/990081.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "35",
+            "runs": 19
+           }
+          ]
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/partnerships/2",
+          "wicketNumber": 2,
+          "wicketName": "2nd",
+          "fowType": "out",
+          "overs": 1.5,
+          "runs": 10,
+          "runRate": 5.45,
+          "start": {
+           "overs": "12.5",
+           "runs": 51,
+           "wickets": 1
+          },
+          "end": {
+           "overs": "14.4",
+           "runs": 61,
+           "wickets": 2
+          },
+          "batsmen": [
+           {
+            "athlete": {
+             "id": "536936",
+             "guid": "3a0ed05a-bcae-3ddc-5ff1-84a75ae70ad4",
+             "uid": "s:200~a:536936",
+             "name": "Litton Das",
+             "lastName": "Das",
+             "shortName": "Litton Das",
+             "fullName": "Litton Kumer Das",
+             "displayName": "Litton Das",
+             "position": {
+              "abbreviation": "WBT"
+             },
+             "battingName": "Liton Das",
+             "fieldingName": "Liton Das",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/536936.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/536936.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "7",
+            "runs": 5
+           },
+           {
+            "athlete": {
+             "id": "990081",
+             "guid": "d86ddc99-87db-58dd-da95-87a56cdd2685",
+             "uid": "s:200~a:990081",
+             "name": "Mohammad Naim",
+             "lastName": "Naim",
+             "shortName": "",
+             "fullName": "Mohammad Naim Sheikh",
+             "displayName": "Mohammad Naim",
+             "position": {
+              "abbreviation": "OBT"
+             },
+             "battingName": "Mohammad Naim",
+             "fieldingName": "Mohammad Naim",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/990081.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/990081.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "4",
+            "runs": 3
+           }
+          ]
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/partnerships/3",
+          "wicketNumber": 3,
+          "wicketName": "3rd",
+          "fowType": "out",
+          "overs": 2.2,
+          "runs": 8,
+          "runRate": 3.42,
+          "start": {
+           "overs": "14.4",
+           "runs": 61,
+           "wickets": 2
+          },
+          "end": {
+           "overs": "16.6",
+           "runs": 69,
+           "wickets": 3
+          },
+          "batsmen": [
+           {
+            "athlete": {
+             "id": "990031",
+             "guid": "dd86cba6-40cc-826a-617e-69e3309079dd",
+             "uid": "s:200~a:990031",
+             "name": "Towhid Hridoy",
+             "lastName": "Hridoy",
+             "shortName": "",
+             "fullName": "Md Towhid Hridoy",
+             "displayName": "Towhid Hridoy",
+             "position": {
+              "abbreviation": "TBT"
+             },
+             "battingName": "Towhid Hridoy",
+             "fieldingName": "Towhid Hridoy",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/990031.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/990031.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "10",
+            "runs": 5
+           },
+           {
+            "athlete": {
+             "id": "990081",
+             "guid": "d86ddc99-87db-58dd-da95-87a56cdd2685",
+             "uid": "s:200~a:990081",
+             "name": "Mohammad Naim",
+             "lastName": "Naim",
+             "shortName": "",
+             "fullName": "Mohammad Naim Sheikh",
+             "displayName": "Mohammad Naim",
+             "position": {
+              "abbreviation": "OBT"
+             },
+             "battingName": "Mohammad Naim",
+             "fieldingName": "Mohammad Naim",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/990081.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/990081.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "4",
+            "runs": 3
+           }
+          ]
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/partnerships/4",
+          "wicketNumber": 4,
+          "wicketName": "4th",
+          "fowType": "out",
+          "overs": 4.2,
+          "runs": 19,
+          "runRate": 4.38,
+          "start": {
+           "overs": "16.6",
+           "runs": 69,
+           "wickets": 3
+          },
+          "end": {
+           "overs": "21.2",
+           "runs": 88,
+           "wickets": 4
+          },
+          "batsmen": [
+           {
+            "athlete": {
+             "id": "990081",
+             "guid": "d86ddc99-87db-58dd-da95-87a56cdd2685",
+             "uid": "s:200~a:990081",
+             "name": "Mohammad Naim",
+             "lastName": "Naim",
+             "shortName": "",
+             "fullName": "Mohammad Naim Sheikh",
+             "displayName": "Mohammad Naim",
+             "position": {
+              "abbreviation": "OBT"
+             },
+             "battingName": "Mohammad Naim",
+             "fieldingName": "Mohammad Naim",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/990081.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/990081.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "12",
+            "runs": 11
+           },
+           {
+            "athlete": {
+             "id": "1139511",
+             "guid": "c4642ff3-3502-2710-5b0f-2aebb6fe21ef",
+             "uid": "s:200~a:1139511",
+             "name": "Parvez Hossain Emon",
+             "lastName": "Emon",
+             "shortName": "",
+             "fullName": "Mohammad Parvez Hossain Emon",
+             "displayName": "Parvez Hossain Emon",
+             "position": {
+              "abbreviation": "WBT"
+             },
+             "battingName": "Parvez Hossain Emon",
+             "fieldingName": "Parvez Hossain Emon",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/1139511.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "14",
+            "runs": 6
+           }
+          ]
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/partnerships/5",
+          "wicketNumber": 5,
+          "wicketName": "5th",
+          "fowType": "out",
+          "overs": 20.4,
+          "runs": 115,
+          "runRate": 5.56,
+          "start": {
+           "overs": "21.2",
+           "runs": 88,
+           "wickets": 4
+          },
+          "end": {
+           "overs": "41.6",
+           "runs": 203,
+           "wickets": 5
+          },
+          "batsmen": [
+           {
+            "athlete": {
+             "id": "824541",
+             "guid": "998e1d04-5a10-8a51-86ed-8536cca31eb2",
+             "uid": "s:200~a:824541",
+             "name": "Jaker Ali",
+             "lastName": "Ali",
+             "shortName": "Jaker Ali",
+             "fullName": "Jaker Ali Anik",
+             "displayName": "Jaker Ali",
+             "position": {
+              "abbreviation": "WBT"
+             },
+             "battingName": "Jaker Ali",
+             "fieldingName": "Jaker Ali",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/824541.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/824541.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "68",
+            "runs": 47
+           },
+           {
+            "athlete": {
+             "id": "990081",
+             "guid": "d86ddc99-87db-58dd-da95-87a56cdd2685",
+             "uid": "s:200~a:990081",
+             "name": "Mohammad Naim",
+             "lastName": "Naim",
+             "shortName": "",
+             "fullName": "Mohammad Naim Sheikh",
+             "displayName": "Mohammad Naim",
+             "position": {
+              "abbreviation": "OBT"
+             },
+             "battingName": "Mohammad Naim",
+             "fieldingName": "Mohammad Naim",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/990081.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/990081.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "56",
+            "runs": 66
+           }
+          ]
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/partnerships/6",
+          "wicketNumber": 6,
+          "wicketName": "6th",
+          "fowType": "out",
+          "overs": 5.1,
+          "runs": 38,
+          "runRate": 7.35,
+          "start": {
+           "overs": "41.6",
+           "runs": 203,
+           "wickets": 5
+          },
+          "end": {
+           "overs": "47.1",
+           "runs": 241,
+           "wickets": 6
+          },
+          "batsmen": [
+           {
+            "athlete": {
+             "id": "629063",
+             "guid": "5ce63e11-ac9f-911c-b191-0ac9cfb7f0a7",
+             "uid": "s:200~a:629063",
+             "name": "Mehidy Hasan Miraz",
+             "lastName": "Miraz",
+             "shortName": "Mehidy Hasan Miraz",
+             "fullName": "Mehidy Hasan Miraz",
+             "displayName": "Mehidy Hasan Miraz",
+             "position": {
+              "abbreviation": "AR"
+             },
+             "battingName": "Mehidy Hasan Miraz",
+             "fieldingName": "Mehidy Hasan Miraz",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/629063.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/629063.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "17",
+            "runs": 18
+           },
+           {
+            "athlete": {
+             "id": "824541",
+             "guid": "998e1d04-5a10-8a51-86ed-8536cca31eb2",
+             "uid": "s:200~a:824541",
+             "name": "Jaker Ali",
+             "lastName": "Ali",
+             "shortName": "Jaker Ali",
+             "fullName": "Jaker Ali Anik",
+             "displayName": "Jaker Ali",
+             "position": {
+              "abbreviation": "WBT"
+             },
+             "battingName": "Jaker Ali",
+             "fieldingName": "Jaker Ali",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/824541.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/824541.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "14",
+            "runs": 20
+           }
+          ]
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/partnerships/7",
+          "wicketNumber": 7,
+          "wicketName": "7th",
+          "fowType": "out",
+          "overs": 1.1,
+          "runs": 14,
+          "runRate": 12,
+          "start": {
+           "overs": "47.1",
+           "runs": 241,
+           "wickets": 6
+          },
+          "end": {
+           "overs": "48.2",
+           "runs": 255,
+           "wickets": 7
+          },
+          "batsmen": [
+           {
+            "athlete": {
+             "id": "538506",
+             "guid": "2ef48137-782c-8ee4-11f2-93f6a8eca088",
+             "uid": "s:200~a:538506",
+             "name": "Taskin Ahmed",
+             "lastName": "Ahmed",
+             "shortName": "Taskin",
+             "fullName": "Taskin Ahmed",
+             "displayName": "Taskin Ahmed",
+             "position": {
+              "abbreviation": "BL"
+             },
+             "battingName": "Taskin Ahmed",
+             "fieldingName": "Taskin Ahmed",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/538506.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/538506.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "5",
+            "runs": 14
+           },
+           {
+            "athlete": {
+             "id": "629063",
+             "guid": "5ce63e11-ac9f-911c-b191-0ac9cfb7f0a7",
+             "uid": "s:200~a:629063",
+             "name": "Mehidy Hasan Miraz",
+             "lastName": "Miraz",
+             "shortName": "Mehidy Hasan Miraz",
+             "fullName": "Mehidy Hasan Miraz",
+             "displayName": "Mehidy Hasan Miraz",
+             "position": {
+              "abbreviation": "AR"
+             },
+             "battingName": "Mehidy Hasan Miraz",
+             "fieldingName": "Mehidy Hasan Miraz",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/629063.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/629063.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "2",
+            "runs": "0"
+           }
+          ]
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/partnerships/8",
+          "wicketNumber": 8,
+          "wicketName": "8th",
+          "fowType": "out",
+          "overs": 1.1,
+          "runs": 9,
+          "runRate": 7.71,
+          "start": {
+           "overs": "48.2",
+           "runs": 255,
+           "wickets": 7
+          },
+          "end": {
+           "overs": "49.3",
+           "runs": 264,
+           "wickets": 8
+          },
+          "batsmen": [
+           {
+            "athlete": {
+             "id": "538506",
+             "guid": "2ef48137-782c-8ee4-11f2-93f6a8eca088",
+             "uid": "s:200~a:538506",
+             "name": "Taskin Ahmed",
+             "lastName": "Ahmed",
+             "shortName": "Taskin",
+             "fullName": "Taskin Ahmed",
+             "displayName": "Taskin Ahmed",
+             "position": {
+              "abbreviation": "BL"
+             },
+             "battingName": "Taskin Ahmed",
+             "fieldingName": "Taskin Ahmed",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/538506.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/538506.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "4",
+            "runs": 3
+           },
+           {
+            "athlete": {
+             "id": "927619",
+             "guid": "fafe4e03-9d35-064c-d3a9-ed7af78e7728",
+             "uid": "s:200~a:927619",
+             "name": "Khaled Ahmed",
+             "lastName": "Ahmed",
+             "shortName": "Khaled",
+             "fullName": "Syed Khaled Ahmed",
+             "displayName": "Khaled Ahmed",
+             "position": {
+              "abbreviation": "BL"
+             },
+             "battingName": "Khaled Ahmed",
+             "fieldingName": "Khaled Ahmed",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/927619.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/927619.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "3",
+            "runs": 2
+           }
+          ]
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/partnerships/9",
+          "wicketNumber": 9,
+          "wicketName": "9th",
+          "fowType": "out",
+          "overs": 0.1,
+          "runs": 0,
+          "runRate": 0.0,
+          "start": {
+           "overs": "49.3",
+           "runs": 264,
+           "wickets": 8
+          },
+          "end": {
+           "overs": "49.4",
+           "runs": 264,
+           "wickets": 9
+          },
+          "batsmen": [
+           {
+            "athlete": {
+             "id": "927619",
+             "guid": "fafe4e03-9d35-064c-d3a9-ed7af78e7728",
+             "uid": "s:200~a:927619",
+             "name": "Khaled Ahmed",
+             "lastName": "Ahmed",
+             "shortName": "Khaled",
+             "fullName": "Syed Khaled Ahmed",
+             "displayName": "Khaled Ahmed",
+             "position": {
+              "abbreviation": "BL"
+             },
+             "battingName": "Khaled Ahmed",
+             "fieldingName": "Khaled Ahmed",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/927619.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/927619.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "0",
+            "runs": "0"
+           },
+           {
+            "athlete": {
+             "id": "932665",
+             "guid": "54797e4b-17b7-0512-5471-c63d91152291",
+             "uid": "s:200~a:932665",
+             "name": "Tanvir Islam",
+             "lastName": "Islam",
+             "shortName": "",
+             "fullName": "Tanvir Islam",
+             "displayName": "Tanvir Islam",
+             "position": {
+              "abbreviation": "BL"
+             },
+             "battingName": "Tanvir Islam",
+             "fieldingName": "Tanvir Islam",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/932665.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "1",
+            "runs": "0"
+           }
+          ]
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/partnerships/10",
+          "wicketNumber": 10,
+          "wicketName": "10th",
+          "fowType": "end of innings",
+          "overs": 0.2,
+          "runs": 7,
+          "runRate": 21,
+          "start": {
+           "overs": "49.4",
+           "runs": 264,
+           "wickets": 9
+          },
+          "end": {
+           "overs": "50.0",
+           "runs": 271,
+           "wickets": 9
+          },
+          "batsmen": [
+           {
+            "athlete": {
+             "id": "927619",
+             "guid": "fafe4e03-9d35-064c-d3a9-ed7af78e7728",
+             "uid": "s:200~a:927619",
+             "name": "Khaled Ahmed",
+             "lastName": "Ahmed",
+             "shortName": "Khaled",
+             "fullName": "Syed Khaled Ahmed",
+             "displayName": "Khaled Ahmed",
+             "position": {
+              "abbreviation": "BL"
+             },
+             "battingName": "Khaled Ahmed",
+             "fieldingName": "Khaled Ahmed",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/full/927619.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/927619.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "1",
+            "runs": 6
+           },
+           {
+            "athlete": {
+             "id": "1276980",
+             "guid": "a78f32a5-c7fa-35c5-9342-e7860dcbef76",
+             "uid": "s:200~a:1276980",
+             "name": "Ripon Mondol",
+             "lastName": "Mondol",
+             "shortName": "Mondol",
+             "fullName": "Ripon Mondol",
+             "displayName": "Ripon Mondol",
+             "position": {
+              "abbreviation": "BL"
+             },
+             "battingName": "R Mondol",
+             "fieldingName": "Mondol",
+             "headshot": {
+              "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+              "rel": [
+               "full",
+               "default"
+              ]
+             },
+             "links": [
+              {
+               "rel": [
+                "playercard",
+                "desktop"
+               ],
+               "href": "https://www.cricinfo.com/ci/content/player/1276980.html",
+               "text": "Player Card"
+              }
+             ]
+            },
+            "balls": "1",
+            "runs": 1
+           }
+          ]
+         }
+        ],
+        "fow": [
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/fow/1",
+          "wicketNumber": 1,
+          "wicketOver": 12.5,
+          "fowType": "out",
+          "runs": 51,
+          "runsScored": 31,
+          "ballsFaced": 42,
+          "athlete": {
+           "id": "629058",
+           "guid": "20b4c533-da9c-874d-4149-d3e2b7c8c9ce",
+           "uid": "s:200~a:629058",
+           "name": "Najmul Hossain Shanto",
+           "lastName": "Shanto",
+           "shortName": "Shanto",
+           "fullName": "Najmul Hossain Shanto",
+           "displayName": "Najmul Hossain Shanto",
+           "position": {
+            "abbreviation": "TBT"
+           },
+           "battingName": "Najmul Hossain Shanto",
+           "fieldingName": "Najmul Hossain Shanto",
+           "headshot": {
+            "href": "https://a.espncdn.com/i/headshots/cricket/players/full/629058.png",
+            "rel": [
+             "full",
+             "default"
+            ]
+           },
+           "links": [
+            {
+             "rel": [
+              "playercard",
+              "desktop"
+             ],
+             "href": "https://www.cricinfo.com/ci/content/player/629058.html",
+             "text": "Player Card"
+            }
+           ]
+          }
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/fow/2",
+          "wicketNumber": 2,
+          "wicketOver": 14.4,
+          "fowType": "out",
+          "runs": 61,
+          "runsScored": 5,
+          "ballsFaced": 7,
+          "athlete": {
+           "id": "536936",
+           "guid": "3a0ed05a-bcae-3ddc-5ff1-84a75ae70ad4",
+           "uid": "s:200~a:536936",
+           "name": "Litton Das",
+           "lastName": "Das",
+           "shortName": "Litton Das",
+           "fullName": "Litton Kumer Das",
+           "displayName": "Litton Das",
+           "position": {
+            "abbreviation": "WBT"
+           },
+           "battingName": "Liton Das",
+           "fieldingName": "Liton Das",
+           "headshot": {
+            "href": "https://a.espncdn.com/i/headshots/cricket/players/full/536936.png",
+            "rel": [
+             "full",
+             "default"
+            ]
+           },
+           "links": [
+            {
+             "rel": [
+              "playercard",
+              "desktop"
+             ],
+             "href": "https://www.cricinfo.com/ci/content/player/536936.html",
+             "text": "Player Card"
+            }
+           ]
+          }
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/fow/3",
+          "wicketNumber": 3,
+          "wicketOver": 16.6,
+          "fowType": "out",
+          "runs": 69,
+          "runsScored": 5,
+          "ballsFaced": 10,
+          "athlete": {
+           "id": "990031",
+           "guid": "dd86cba6-40cc-826a-617e-69e3309079dd",
+           "uid": "s:200~a:990031",
+           "name": "Towhid Hridoy",
+           "lastName": "Hridoy",
+           "shortName": "",
+           "fullName": "Md Towhid Hridoy",
+           "displayName": "Towhid Hridoy",
+           "position": {
+            "abbreviation": "TBT"
+           },
+           "battingName": "Towhid Hridoy",
+           "fieldingName": "Towhid Hridoy",
+           "headshot": {
+            "href": "https://a.espncdn.com/i/headshots/cricket/players/full/990031.png",
+            "rel": [
+             "full",
+             "default"
+            ]
+           },
+           "links": [
+            {
+             "rel": [
+              "playercard",
+              "desktop"
+             ],
+             "href": "https://www.cricinfo.com/ci/content/player/990031.html",
+             "text": "Player Card"
+            }
+           ]
+          }
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/fow/4",
+          "wicketNumber": 4,
+          "wicketOver": 21.2,
+          "fowType": "out",
+          "runs": 88,
+          "runsScored": 6,
+          "ballsFaced": 14,
+          "athlete": {
+           "id": "1139511",
+           "guid": "c4642ff3-3502-2710-5b0f-2aebb6fe21ef",
+           "uid": "s:200~a:1139511",
+           "name": "Parvez Hossain Emon",
+           "lastName": "Emon",
+           "shortName": "",
+           "fullName": "Mohammad Parvez Hossain Emon",
+           "displayName": "Parvez Hossain Emon",
+           "position": {
+            "abbreviation": "WBT"
+           },
+           "battingName": "Parvez Hossain Emon",
+           "fieldingName": "Parvez Hossain Emon",
+           "headshot": {
+            "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+            "rel": [
+             "full",
+             "default"
+            ]
+           },
+           "links": [
+            {
+             "rel": [
+              "playercard",
+              "desktop"
+             ],
+             "href": "https://www.cricinfo.com/ci/content/player/1139511.html",
+             "text": "Player Card"
+            }
+           ]
+          }
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/fow/5",
+          "wicketNumber": 5,
+          "wicketOver": 41.6,
+          "fowType": "out",
+          "runs": 203,
+          "runsScored": 102,
+          "ballsFaced": 111,
+          "athlete": {
+           "id": "990081",
+           "guid": "d86ddc99-87db-58dd-da95-87a56cdd2685",
+           "uid": "s:200~a:990081",
+           "name": "Mohammad Naim",
+           "lastName": "Naim",
+           "shortName": "",
+           "fullName": "Mohammad Naim Sheikh",
+           "displayName": "Mohammad Naim",
+           "position": {
+            "abbreviation": "OBT"
+           },
+           "battingName": "Mohammad Naim",
+           "fieldingName": "Mohammad Naim",
+           "headshot": {
+            "href": "https://a.espncdn.com/i/headshots/cricket/players/full/990081.png",
+            "rel": [
+             "full",
+             "default"
+            ]
+           },
+           "links": [
+            {
+             "rel": [
+              "playercard",
+              "desktop"
+             ],
+             "href": "https://www.cricinfo.com/ci/content/player/990081.html",
+             "text": "Player Card"
+            }
+           ]
+          }
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/fow/6",
+          "wicketNumber": 6,
+          "wicketOver": 47.1,
+          "fowType": "out",
+          "runs": 241,
+          "runsScored": 67,
+          "ballsFaced": 82,
+          "athlete": {
+           "id": "824541",
+           "guid": "998e1d04-5a10-8a51-86ed-8536cca31eb2",
+           "uid": "s:200~a:824541",
+           "name": "Jaker Ali",
+           "lastName": "Ali",
+           "shortName": "Jaker Ali",
+           "fullName": "Jaker Ali Anik",
+           "displayName": "Jaker Ali",
+           "position": {
+            "abbreviation": "WBT"
+           },
+           "battingName": "Jaker Ali",
+           "fieldingName": "Jaker Ali",
+           "headshot": {
+            "href": "https://a.espncdn.com/i/headshots/cricket/players/full/824541.png",
+            "rel": [
+             "full",
+             "default"
+            ]
+           },
+           "links": [
+            {
+             "rel": [
+              "playercard",
+              "desktop"
+             ],
+             "href": "https://www.cricinfo.com/ci/content/player/824541.html",
+             "text": "Player Card"
+            }
+           ]
+          }
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/fow/7",
+          "wicketNumber": 7,
+          "wicketOver": 48.2,
+          "fowType": "out",
+          "runs": 255,
+          "runsScored": 18,
+          "ballsFaced": 19,
+          "athlete": {
+           "id": "629063",
+           "guid": "5ce63e11-ac9f-911c-b191-0ac9cfb7f0a7",
+           "uid": "s:200~a:629063",
+           "name": "Mehidy Hasan Miraz",
+           "lastName": "Miraz",
+           "shortName": "Mehidy Hasan Miraz",
+           "fullName": "Mehidy Hasan Miraz",
+           "displayName": "Mehidy Hasan Miraz",
+           "position": {
+            "abbreviation": "AR"
+           },
+           "battingName": "Mehidy Hasan Miraz",
+           "fieldingName": "Mehidy Hasan Miraz",
+           "headshot": {
+            "href": "https://a.espncdn.com/i/headshots/cricket/players/full/629063.png",
+            "rel": [
+             "full",
+             "default"
+            ]
+           },
+           "links": [
+            {
+             "rel": [
+              "playercard",
+              "desktop"
+             ],
+             "href": "https://www.cricinfo.com/ci/content/player/629063.html",
+             "text": "Player Card"
+            }
+           ]
+          }
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/fow/8",
+          "wicketNumber": 8,
+          "wicketOver": 49.3,
+          "fowType": "out",
+          "runs": 264,
+          "runsScored": 17,
+          "ballsFaced": 9,
+          "athlete": {
+           "id": "538506",
+           "guid": "2ef48137-782c-8ee4-11f2-93f6a8eca088",
+           "uid": "s:200~a:538506",
+           "name": "Taskin Ahmed",
+           "lastName": "Ahmed",
+           "shortName": "Taskin",
+           "fullName": "Taskin Ahmed",
+           "displayName": "Taskin Ahmed",
+           "position": {
+            "abbreviation": "BL"
+           },
+           "battingName": "Taskin Ahmed",
+           "fieldingName": "Taskin Ahmed",
+           "headshot": {
+            "href": "https://a.espncdn.com/i/headshots/cricket/players/full/538506.png",
+            "rel": [
+             "full",
+             "default"
+            ]
+           },
+           "links": [
+            {
+             "rel": [
+              "playercard",
+              "desktop"
+             ],
+             "href": "https://www.cricinfo.com/ci/content/player/538506.html",
+             "text": "Player Card"
+            }
+           ]
+          }
+         },
+         {
+          "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1525637/events/1525666/competitions/1525666/competitors/25/linescores/1/1/fow/9",
+          "wicketNumber": 9,
+          "wicketOver": 49.4,
+          "fowType": "out",
+          "runs": 264,
+          "runsScored": 0,
+          "ballsFaced": 1,
+          "athlete": {
+           "id": "932665",
+           "guid": "54797e4b-17b7-0512-5471-c63d91152291",
+           "uid": "s:200~a:932665",
+           "name": "Tanvir Islam",
+           "lastName": "Islam",
+           "shortName": "",
+           "fullName": "Tanvir Islam",
+           "displayName": "Tanvir Islam",
+           "position": {
+            "abbreviation": "BL"
+           },
+           "battingName": "Tanvir Islam",
+           "fieldingName": "Tanvir Islam",
+           "headshot": {
+            "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+            "rel": [
+             "full",
+             "default"
+            ]
+           },
+           "links": [
+            {
+             "rel": [
+              "playercard",
+              "desktop"
+             ],
+             "href": "https://www.cricinfo.com/ci/content/player/932665.html",
+             "text": "Player Card"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "period": 2,
+        "source": {
+         "description": "Feedback",
+         "id": 1
+        },
+        "wickets": 0,
+        "runs": 0,
+        "overs": 27.2,
+        "isBatting": false,
+        "description": "",
+        "isCurrent": 1,
+        "target": 272,
+        "followOn": 0,
+        "statistics": {},
+        "reviews": {
+         "remaining": 2,
+         "reviewsPermitted": 2,
+         "successful": 0,
+         "unsuccessful": 0
+        }
+       }
+      ],
+      "record": [],
+      "possession": false
+     }
+    ],
+    "status": {
+     "displayClock": "0'",
+     "presentLocalTime": "19:39",
+     "period": 2,
+     "session": "",
+     "battingTeamId": 3,
+     "summary": "South Africa require 140 runs",
+     "type": {
+      "id": "0",
+      "description": "Live",
+      "detail": "Live",
+      "shortDetail": "Live",
+      "state": "in",
+      "statusPrimary": "Live"
+     },
+     "displayPeriod": "2nd"
+    },
+    "tiebreaker": [],
+    "boxscoreMinutes": false,
+    "commentaryCount": 479,
+    "commentaries": {
+     "227030": {
+      "id": "227030",
+      "team": {
+       "id": "3",
+       "name": "South Africa",
+       "abbreviation": "SA"
+      },
+      "mediaId": 0,
+      "period": 2,
+      "preText": "",
+      "text": "",
+      "postText": "",
+      "shortText": "Mehidy Hasan Miraz to Fortuin, 1 run",
+      "homeScore": "0",
+      "awayScore": "132/3",
+      "scoreValue": 1,
+      "sequence": 202703,
+      "boundary": false,
+      "bowler": {
+       "athlete": {
+        "id": "629063",
+        "name": "Mehidy Hasan Miraz",
+        "firstName": "Mehidy",
+        "lastName": "Miraz",
+        "fullName": "Mehidy Hasan Miraz",
+        "displayName": "Mehidy Hasan Miraz"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 21,
+       "wickets": 0,
+       "overs": 3.3,
+       "conceded": 22
+      },
+      "otherBowler": {
+       "athlete": {
+        "id": "927619",
+        "name": "Khaled Ahmed",
+        "firstName": "Khaled",
+        "lastName": "Ahmed",
+        "fullName": "Syed Khaled Ahmed",
+        "displayName": "Khaled Ahmed"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 30,
+       "wickets": 0,
+       "overs": 5.0,
+       "conceded": 22
+      },
+      "batsman": {
+       "athlete": {
+        "id": "553249",
+        "name": "Bjorn Fortuin",
+        "firstName": "Bjorn",
+        "lastName": "Fortuin",
+        "fullName": "Bjorn Carl Fortuin",
+        "displayName": "Bjorn Fortuin"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 40,
+       "faced": 59,
+       "fours": 4,
+       "runs": 1,
+       "sixes": 0
+      },
+      "otherBatsman": {
+       "athlete": {
+        "id": "952207",
+        "name": "Sinethemba Qeshile",
+        "firstName": "Sinethemba",
+        "lastName": "Qeshile",
+        "fullName": "Sinethemba Qeshile",
+        "displayName": "Sinethemba Qeshile"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 64,
+       "faced": 82,
+       "fours": 7,
+       "runs": 0,
+       "sixes": 0
+      },
+      "innings": {
+       "id": "298868",
+       "runRate": 4.8,
+       "remainingBalls": 135,
+       "byes": 0,
+       "number": 2,
+       "balls": 165,
+       "noBalls": 0,
+       "requiredRunRate": 6.22,
+       "wickets": 3,
+       "legByes": 0,
+       "ballLimit": 300,
+       "target": 272,
+       "session": 1,
+       "day": 1,
+       "fallOfWickets": 0,
+       "trailBy": 0,
+       "leadBy": 0,
+       "remainingRuns": 140,
+       "remainingOvers": 22.3,
+       "totalRuns": 1,
+       "wides": 0,
+       "runs": 132
+      },
+      "over": {
+       "ball": 3,
+       "balls": 3,
+       "complete": false,
+       "limit": 50.0,
+       "maiden": 0,
+       "noBall": 0,
+       "wide": 0,
+       "legByes": 0,
+       "byes": 0,
+       "number": 28,
+       "runs": 2,
+       "wickets": 0,
+       "overs": 27.3,
+       "actual": 27.3,
+       "unique": 27.03
+      },
+      "dismissal": {
+       "dismissal": false,
+       "batsman": {
+        "athlete": {
+         "id": "553249",
+         "name": "Bjorn Fortuin",
+         "shortName": "Fortuin"
+        }
+       },
+       "text": ""
+      },
+      "bbbTimestamp": 1796665163000,
+      "sortOrder": 2027.03
+     },
+     "227020": {
+      "id": "227020",
+      "team": {
+       "id": "3",
+       "name": "South Africa",
+       "abbreviation": "SA"
+      },
+      "mediaId": 0,
+      "period": 2,
+      "preText": "Around the wicket to Fortuin too",
+      "text": "fired in again, and denying the batter room by bowling on the pads. Fortuin pokes it to mid wicket",
+      "postText": "",
+      "shortText": "Mehidy Hasan Miraz to Fortuin, no run",
+      "homeScore": "0",
+      "awayScore": "131/3",
+      "scoreValue": 0,
+      "sequence": 202702,
+      "boundary": false,
+      "bowler": {
+       "athlete": {
+        "id": "629063",
+        "name": "Mehidy Hasan Miraz",
+        "firstName": "Mehidy",
+        "lastName": "Miraz",
+        "fullName": "Mehidy Hasan Miraz",
+        "displayName": "Mehidy Hasan Miraz"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 20,
+       "wickets": 0,
+       "overs": 3.2,
+       "conceded": 21
+      },
+      "otherBowler": {
+       "athlete": {
+        "id": "927619",
+        "name": "Khaled Ahmed",
+        "firstName": "Khaled",
+        "lastName": "Ahmed",
+        "fullName": "Syed Khaled Ahmed",
+        "displayName": "Khaled Ahmed"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 30,
+       "wickets": 0,
+       "overs": 5.0,
+       "conceded": 22
+      },
+      "batsman": {
+       "athlete": {
+        "id": "553249",
+        "name": "Bjorn Fortuin",
+        "firstName": "Bjorn",
+        "lastName": "Fortuin",
+        "fullName": "Bjorn Carl Fortuin",
+        "displayName": "Bjorn Fortuin"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 39,
+       "faced": 58,
+       "fours": 4,
+       "runs": 0,
+       "sixes": 0
+      },
+      "otherBatsman": {
+       "athlete": {
+        "id": "952207",
+        "name": "Sinethemba Qeshile",
+        "firstName": "Sinethemba",
+        "lastName": "Qeshile",
+        "fullName": "Sinethemba Qeshile",
+        "displayName": "Sinethemba Qeshile"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 64,
+       "faced": 82,
+       "fours": 7,
+       "runs": 0,
+       "sixes": 0
+      },
+      "innings": {
+       "id": "298868",
+       "runRate": 4.79,
+       "remainingBalls": 136,
+       "byes": 0,
+       "number": 2,
+       "balls": 164,
+       "noBalls": 0,
+       "requiredRunRate": 6.22,
+       "wickets": 3,
+       "legByes": 0,
+       "ballLimit": 300,
+       "target": 272,
+       "session": 1,
+       "day": 1,
+       "fallOfWickets": 0,
+       "trailBy": 0,
+       "leadBy": 0,
+       "remainingRuns": 141,
+       "remainingOvers": 22.4,
+       "totalRuns": 0,
+       "wides": 0,
+       "runs": 131
+      },
+      "over": {
+       "ball": 2,
+       "balls": 3,
+       "complete": false,
+       "limit": 50.0,
+       "maiden": 0,
+       "noBall": 0,
+       "wide": 0,
+       "legByes": 0,
+       "byes": 0,
+       "number": 28,
+       "runs": 2,
+       "wickets": 0,
+       "overs": 27.2,
+       "actual": 27.2,
+       "unique": 27.02
+      },
+      "dismissal": {
+       "dismissal": false,
+       "batsman": {
+        "athlete": {
+         "id": "553249",
+         "name": "Bjorn Fortuin",
+         "shortName": "Fortuin"
+        }
+       },
+       "text": ""
+      },
+      "bbbTimestamp": 1796665145000,
+      "sortOrder": 2027.02
+     },
+     "227010": {
+      "id": "227010",
+      "team": {
+       "id": "3",
+       "name": "South Africa",
+       "abbreviation": "SA"
+      },
+      "mediaId": 0,
+      "period": 2,
+      "preText": "Mehidy from around the wicket now. SA need more than run-a-ball",
+      "text": "fired in full on middle and leg. Qeshile helps it round the corner",
+      "postText": "",
+      "shortText": "Mehidy Hasan Miraz to Qeshile, 1 run",
+      "homeScore": "0",
+      "awayScore": "131/3",
+      "scoreValue": 1,
+      "sequence": 202701,
+      "boundary": false,
+      "bowler": {
+       "athlete": {
+        "id": "629063",
+        "name": "Mehidy Hasan Miraz",
+        "firstName": "Mehidy",
+        "lastName": "Miraz",
+        "fullName": "Mehidy Hasan Miraz",
+        "displayName": "Mehidy Hasan Miraz"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 19,
+       "wickets": 0,
+       "overs": 3.1,
+       "conceded": 21
+      },
+      "otherBowler": {
+       "athlete": {
+        "id": "927619",
+        "name": "Khaled Ahmed",
+        "firstName": "Khaled",
+        "lastName": "Ahmed",
+        "fullName": "Syed Khaled Ahmed",
+        "displayName": "Khaled Ahmed"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 30,
+       "wickets": 0,
+       "overs": 5.0,
+       "conceded": 22
+      },
+      "batsman": {
+       "athlete": {
+        "id": "952207",
+        "name": "Sinethemba Qeshile",
+        "firstName": "Sinethemba",
+        "lastName": "Qeshile",
+        "fullName": "Sinethemba Qeshile",
+        "displayName": "Sinethemba Qeshile"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 64,
+       "faced": 82,
+       "fours": 7,
+       "runs": 1,
+       "sixes": 0
+      },
+      "otherBatsman": {
+       "athlete": {
+        "id": "553249",
+        "name": "Bjorn Fortuin",
+        "firstName": "Bjorn",
+        "lastName": "Fortuin",
+        "fullName": "Bjorn Carl Fortuin",
+        "displayName": "Bjorn Fortuin"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 39,
+       "faced": 57,
+       "fours": 4,
+       "runs": 0,
+       "sixes": 0
+      },
+      "innings": {
+       "id": "298868",
+       "runRate": 4.82,
+       "remainingBalls": 137,
+       "byes": 0,
+       "number": 2,
+       "balls": 163,
+       "noBalls": 0,
+       "requiredRunRate": 6.17,
+       "wickets": 3,
+       "legByes": 0,
+       "ballLimit": 300,
+       "target": 272,
+       "session": 1,
+       "day": 1,
+       "fallOfWickets": 0,
+       "trailBy": 0,
+       "leadBy": 0,
+       "remainingRuns": 141,
+       "remainingOvers": 22.5,
+       "totalRuns": 1,
+       "wides": 0,
+       "runs": 131
+      },
+      "over": {
+       "ball": 1,
+       "balls": 3,
+       "complete": false,
+       "limit": 50.0,
+       "maiden": 0,
+       "noBall": 0,
+       "wide": 0,
+       "legByes": 0,
+       "byes": 0,
+       "number": 28,
+       "runs": 2,
+       "wickets": 0,
+       "overs": 27.1,
+       "actual": 27.1,
+       "unique": 27.01
+      },
+      "dismissal": {
+       "dismissal": false,
+       "batsman": {
+        "athlete": {
+         "id": "952207",
+         "name": "Sinethemba Qeshile",
+         "shortName": "Qeshile"
+        }
+       },
+       "text": ""
+      },
+      "bbbTimestamp": 1796665134000,
+      "sortOrder": 2027.01
+     },
+     "226060": {
+      "id": "226060",
+      "team": {
+       "id": "3",
+       "name": "South Africa",
+       "abbreviation": "SA"
+      },
+      "mediaId": 0,
+      "period": 2,
+      "preText": "",
+      "text": "back of a length outside off. Qeshile uses the pace on offer and runs it down to deep third",
+      "postText": "",
+      "shortText": "Khaled Ahmed to Qeshile, 1 run",
+      "homeScore": "0",
+      "awayScore": "130/3",
+      "scoreValue": 1,
+      "sequence": 202606,
+      "boundary": false,
+      "bowler": {
+       "athlete": {
+        "id": "927619",
+        "name": "Khaled Ahmed",
+        "firstName": "Khaled",
+        "lastName": "Ahmed",
+        "fullName": "Syed Khaled Ahmed",
+        "displayName": "Khaled Ahmed"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 30,
+       "wickets": 0,
+       "overs": 5.0,
+       "conceded": 22
+      },
+      "otherBowler": {
+       "athlete": {
+        "id": "932665",
+        "name": "Tanvir Islam",
+        "firstName": "Tanvir",
+        "lastName": "Islam",
+        "fullName": "Tanvir Islam",
+        "displayName": "Tanvir Islam"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 42,
+       "wickets": 0,
+       "overs": 7.0,
+       "conceded": 31
+      },
+      "batsman": {
+       "athlete": {
+        "id": "952207",
+        "name": "Sinethemba Qeshile",
+        "firstName": "Sinethemba",
+        "lastName": "Qeshile",
+        "fullName": "Sinethemba Qeshile",
+        "displayName": "Sinethemba Qeshile"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 63,
+       "faced": 81,
+       "fours": 7,
+       "runs": 1,
+       "sixes": 0
+      },
+      "otherBatsman": {
+       "athlete": {
+        "id": "553249",
+        "name": "Bjorn Fortuin",
+        "firstName": "Bjorn",
+        "lastName": "Fortuin",
+        "fullName": "Bjorn Carl Fortuin",
+        "displayName": "Bjorn Fortuin"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 39,
+       "faced": 57,
+       "fours": 4,
+       "runs": 0,
+       "sixes": 0
+      },
+      "innings": {
+       "id": "298868",
+       "runRate": 4.81,
+       "remainingBalls": 138,
+       "byes": 0,
+       "number": 2,
+       "balls": 162,
+       "noBalls": 0,
+       "requiredRunRate": 6.17,
+       "wickets": 3,
+       "legByes": 0,
+       "ballLimit": 300,
+       "target": 272,
+       "session": 1,
+       "day": 1,
+       "fallOfWickets": 0,
+       "trailBy": 0,
+       "leadBy": 0,
+       "remainingRuns": 142,
+       "remainingOvers": 23.0,
+       "totalRuns": 1,
+       "wides": 0,
+       "runs": 130
+      },
+      "over": {
+       "ball": 6,
+       "balls": 6,
+       "complete": true,
+       "limit": 50.0,
+       "maiden": 0,
+       "noBall": 0,
+       "wide": 0,
+       "legByes": 0,
+       "byes": 0,
+       "number": 27,
+       "runs": 6,
+       "wickets": 0,
+       "overs": 26.6,
+       "actual": 26.6,
+       "unique": 26.06
+      },
+      "dismissal": {
+       "dismissal": false,
+       "batsman": {
+        "athlete": {
+         "id": "952207",
+         "name": "Sinethemba Qeshile",
+         "shortName": "Qeshile"
+        }
+       },
+       "text": ""
+      },
+      "bbbTimestamp": 1796665069000,
+      "sortOrder": 2026.06
+     },
+     "226050": {
+      "id": "226050",
+      "team": {
+       "id": "3",
+       "name": "South Africa",
+       "abbreviation": "SA"
+      },
+      "mediaId": 0,
+      "period": 2,
+      "preText": "",
+      "text": "back of a length on off. Fortuin looks to repeat the dose but chalks it right off the toe-end this time. A bit of hesitation in the running too but no damage done because mid on fumbled",
+      "postText": "",
+      "shortText": "Khaled Ahmed to Fortuin, 1 run",
+      "homeScore": "0",
+      "awayScore": "129/3",
+      "scoreValue": 1,
+      "sequence": 202605,
+      "boundary": false,
+      "bowler": {
+       "athlete": {
+        "id": "927619",
+        "name": "Khaled Ahmed",
+        "firstName": "Khaled",
+        "lastName": "Ahmed",
+        "fullName": "Syed Khaled Ahmed",
+        "displayName": "Khaled Ahmed"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 29,
+       "wickets": 0,
+       "overs": 4.5,
+       "conceded": 21
+      },
+      "otherBowler": {
+       "athlete": {
+        "id": "932665",
+        "name": "Tanvir Islam",
+        "firstName": "Tanvir",
+        "lastName": "Islam",
+        "fullName": "Tanvir Islam",
+        "displayName": "Tanvir Islam"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 42,
+       "wickets": 0,
+       "overs": 7.0,
+       "conceded": 31
+      },
+      "batsman": {
+       "athlete": {
+        "id": "553249",
+        "name": "Bjorn Fortuin",
+        "firstName": "Bjorn",
+        "lastName": "Fortuin",
+        "fullName": "Bjorn Carl Fortuin",
+        "displayName": "Bjorn Fortuin"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 39,
+       "faced": 57,
+       "fours": 4,
+       "runs": 1,
+       "sixes": 0
+      },
+      "otherBatsman": {
+       "athlete": {
+        "id": "952207",
+        "name": "Sinethemba Qeshile",
+        "firstName": "Sinethemba",
+        "lastName": "Qeshile",
+        "fullName": "Sinethemba Qeshile",
+        "displayName": "Sinethemba Qeshile"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 62,
+       "faced": 80,
+       "fours": 7,
+       "runs": 0,
+       "sixes": 0
+      },
+      "innings": {
+       "id": "298868",
+       "runRate": 4.8,
+       "remainingBalls": 139,
+       "byes": 0,
+       "number": 2,
+       "balls": 161,
+       "noBalls": 0,
+       "requiredRunRate": 6.17,
+       "wickets": 3,
+       "legByes": 0,
+       "ballLimit": 300,
+       "target": 272,
+       "session": 1,
+       "day": 1,
+       "fallOfWickets": 0,
+       "trailBy": 0,
+       "leadBy": 0,
+       "remainingRuns": 143,
+       "remainingOvers": 23.1,
+       "totalRuns": 1,
+       "wides": 0,
+       "runs": 129
+      },
+      "over": {
+       "ball": 5,
+       "balls": 6,
+       "complete": false,
+       "limit": 50.0,
+       "maiden": 0,
+       "noBall": 0,
+       "wide": 0,
+       "legByes": 0,
+       "byes": 0,
+       "number": 27,
+       "runs": 6,
+       "wickets": 0,
+       "overs": 26.5,
+       "actual": 26.5,
+       "unique": 26.05
+      },
+      "dismissal": {
+       "dismissal": false,
+       "batsman": {
+        "athlete": {
+         "id": "553249",
+         "name": "Bjorn Fortuin",
+         "shortName": "Fortuin"
+        }
+       },
+       "text": ""
+      },
+      "bbbTimestamp": 1796665061000,
+      "sortOrder": 2026.05
+     },
+     "226040": {
+      "id": "226040",
+      "team": {
+       "id": "3",
+       "name": "South Africa",
+       "abbreviation": "SA"
+      },
+      "mediaId": 0,
+      "period": 2,
+      "preText": "",
+      "text": "hrad length on middle and off. Fortuin gets behind the line and blocks",
+      "postText": "",
+      "shortText": "Khaled Ahmed to Fortuin, no run",
+      "homeScore": "0",
+      "awayScore": "128/3",
+      "scoreValue": 0,
+      "sequence": 202604,
+      "boundary": false,
+      "bowler": {
+       "athlete": {
+        "id": "927619",
+        "name": "Khaled Ahmed",
+        "firstName": "Khaled",
+        "lastName": "Ahmed",
+        "fullName": "Syed Khaled Ahmed",
+        "displayName": "Khaled Ahmed"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 28,
+       "wickets": 0,
+       "overs": 4.4,
+       "conceded": 20
+      },
+      "otherBowler": {
+       "athlete": {
+        "id": "932665",
+        "name": "Tanvir Islam",
+        "firstName": "Tanvir",
+        "lastName": "Islam",
+        "fullName": "Tanvir Islam",
+        "displayName": "Tanvir Islam"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 42,
+       "wickets": 0,
+       "overs": 7.0,
+       "conceded": 31
+      },
+      "batsman": {
+       "athlete": {
+        "id": "553249",
+        "name": "Bjorn Fortuin",
+        "firstName": "Bjorn",
+        "lastName": "Fortuin",
+        "fullName": "Bjorn Carl Fortuin",
+        "displayName": "Bjorn Fortuin"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 38,
+       "faced": 56,
+       "fours": 4,
+       "runs": 0,
+       "sixes": 0
+      },
+      "otherBatsman": {
+       "athlete": {
+        "id": "952207",
+        "name": "Sinethemba Qeshile",
+        "firstName": "Sinethemba",
+        "lastName": "Qeshile",
+        "fullName": "Sinethemba Qeshile",
+        "displayName": "Sinethemba Qeshile"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 62,
+       "faced": 80,
+       "fours": 7,
+       "runs": 0,
+       "sixes": 0
+      },
+      "innings": {
+       "id": "298868",
+       "runRate": 4.8,
+       "remainingBalls": 140,
+       "byes": 0,
+       "number": 2,
+       "balls": 160,
+       "noBalls": 0,
+       "requiredRunRate": 6.17,
+       "wickets": 3,
+       "legByes": 0,
+       "ballLimit": 300,
+       "target": 272,
+       "session": 1,
+       "day": 1,
+       "fallOfWickets": 0,
+       "trailBy": 0,
+       "leadBy": 0,
+       "remainingRuns": 144,
+       "remainingOvers": 23.2,
+       "totalRuns": 0,
+       "wides": 0,
+       "runs": 128
+      },
+      "over": {
+       "ball": 4,
+       "balls": 6,
+       "complete": false,
+       "limit": 50.0,
+       "maiden": 0,
+       "noBall": 0,
+       "wide": 0,
+       "legByes": 0,
+       "byes": 0,
+       "number": 27,
+       "runs": 6,
+       "wickets": 0,
+       "overs": 26.4,
+       "actual": 26.4,
+       "unique": 26.04
+      },
+      "dismissal": {
+       "dismissal": false,
+       "batsman": {
+        "athlete": {
+         "id": "553249",
+         "name": "Bjorn Fortuin",
+         "shortName": "Fortuin"
+        }
+       },
+       "text": ""
+      },
+      "bbbTimestamp": 1796664999000,
+      "sortOrder": 2026.04
+     },
+     "226030": {
+      "id": "226030",
+      "team": {
+       "id": "3",
+       "name": "South Africa",
+       "abbreviation": "SA"
+      },
+      "mediaId": 0,
+      "period": 2,
+      "preText": "",
+      "text": "<strong>much-needed boundary!</strong> On the shorter side again and this time, Fortuin is ready for it. Does not bounce as high as Khaled wants either, and Fortuin stands tall to swat it over mid on!",
+      "postText": "",
+      "shortText": "Khaled Ahmed to Fortuin, FOUR",
+      "homeScore": "0",
+      "awayScore": "128/3",
+      "scoreValue": 4,
+      "sequence": 202603,
+      "boundary": true,
+      "bowler": {
+       "athlete": {
+        "id": "927619",
+        "name": "Khaled Ahmed",
+        "firstName": "Khaled",
+        "lastName": "Ahmed",
+        "fullName": "Syed Khaled Ahmed",
+        "displayName": "Khaled Ahmed"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 27,
+       "wickets": 0,
+       "overs": 4.3,
+       "conceded": 20
+      },
+      "otherBowler": {
+       "athlete": {
+        "id": "932665",
+        "name": "Tanvir Islam",
+        "firstName": "Tanvir",
+        "lastName": "Islam",
+        "fullName": "Tanvir Islam",
+        "displayName": "Tanvir Islam"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 42,
+       "wickets": 0,
+       "overs": 7.0,
+       "conceded": 31
+      },
+      "batsman": {
+       "athlete": {
+        "id": "553249",
+        "name": "Bjorn Fortuin",
+        "firstName": "Bjorn",
+        "lastName": "Fortuin",
+        "fullName": "Bjorn Carl Fortuin",
+        "displayName": "Bjorn Fortuin"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 38,
+       "faced": 55,
+       "fours": 4,
+       "runs": 4,
+       "sixes": 0
+      },
+      "otherBatsman": {
+       "athlete": {
+        "id": "952207",
+        "name": "Sinethemba Qeshile",
+        "firstName": "Sinethemba",
+        "lastName": "Qeshile",
+        "fullName": "Sinethemba Qeshile",
+        "displayName": "Sinethemba Qeshile"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 62,
+       "faced": 80,
+       "fours": 7,
+       "runs": 0,
+       "sixes": 0
+      },
+      "innings": {
+       "id": "298868",
+       "runRate": 4.83,
+       "remainingBalls": 141,
+       "byes": 0,
+       "number": 2,
+       "balls": 159,
+       "noBalls": 0,
+       "requiredRunRate": 6.12,
+       "wickets": 3,
+       "legByes": 0,
+       "ballLimit": 300,
+       "target": 272,
+       "session": 1,
+       "day": 1,
+       "fallOfWickets": 0,
+       "trailBy": 0,
+       "leadBy": 0,
+       "remainingRuns": 144,
+       "remainingOvers": 23.3,
+       "totalRuns": 4,
+       "wides": 0,
+       "runs": 128
+      },
+      "over": {
+       "ball": 3,
+       "balls": 6,
+       "complete": false,
+       "limit": 50.0,
+       "maiden": 0,
+       "noBall": 0,
+       "wide": 0,
+       "legByes": 0,
+       "byes": 0,
+       "number": 27,
+       "runs": 6,
+       "wickets": 0,
+       "overs": 26.3,
+       "actual": 26.3,
+       "unique": 26.03
+      },
+      "dismissal": {
+       "dismissal": false,
+       "batsman": {
+        "athlete": {
+         "id": "553249",
+         "name": "Bjorn Fortuin",
+         "shortName": "Fortuin"
+        }
+       },
+       "text": ""
+      },
+      "bbbTimestamp": 1796664981000,
+      "sortOrder": 2026.03
+     },
+     "226020": {
+      "id": "226020",
+      "team": {
+       "id": "3",
+       "name": "South Africa",
+       "abbreviation": "SA"
+      },
+      "mediaId": 0,
+      "period": 2,
+      "preText": "",
+      "text": "banged half-way down again. Fortuin is happy to duck under it",
+      "postText": "",
+      "shortText": "Khaled Ahmed to Fortuin, no run",
+      "homeScore": "0",
+      "awayScore": "124/3",
+      "scoreValue": 0,
+      "sequence": 202602,
+      "boundary": false,
+      "bowler": {
+       "athlete": {
+        "id": "927619",
+        "name": "Khaled Ahmed",
+        "firstName": "Khaled",
+        "lastName": "Ahmed",
+        "fullName": "Syed Khaled Ahmed",
+        "displayName": "Khaled Ahmed"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 26,
+       "wickets": 0,
+       "overs": 4.2,
+       "conceded": 16
+      },
+      "otherBowler": {
+       "athlete": {
+        "id": "932665",
+        "name": "Tanvir Islam",
+        "firstName": "Tanvir",
+        "lastName": "Islam",
+        "fullName": "Tanvir Islam",
+        "displayName": "Tanvir Islam"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 42,
+       "wickets": 0,
+       "overs": 7.0,
+       "conceded": 31
+      },
+      "batsman": {
+       "athlete": {
+        "id": "553249",
+        "name": "Bjorn Fortuin",
+        "firstName": "Bjorn",
+        "lastName": "Fortuin",
+        "fullName": "Bjorn Carl Fortuin",
+        "displayName": "Bjorn Fortuin"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 34,
+       "faced": 54,
+       "fours": 3,
+       "runs": 0,
+       "sixes": 0
+      },
+      "otherBatsman": {
+       "athlete": {
+        "id": "952207",
+        "name": "Sinethemba Qeshile",
+        "firstName": "Sinethemba",
+        "lastName": "Qeshile",
+        "fullName": "Sinethemba Qeshile",
+        "displayName": "Sinethemba Qeshile"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 62,
+       "faced": 80,
+       "fours": 7,
+       "runs": 0,
+       "sixes": 0
+      },
+      "innings": {
+       "id": "298868",
+       "runRate": 4.7,
+       "remainingBalls": 142,
+       "byes": 0,
+       "number": 2,
+       "balls": 158,
+       "noBalls": 0,
+       "requiredRunRate": 6.25,
+       "wickets": 3,
+       "legByes": 0,
+       "ballLimit": 300,
+       "target": 272,
+       "session": 1,
+       "day": 1,
+       "fallOfWickets": 0,
+       "trailBy": 0,
+       "leadBy": 0,
+       "remainingRuns": 148,
+       "remainingOvers": 23.4,
+       "totalRuns": 0,
+       "wides": 0,
+       "runs": 124
+      },
+      "over": {
+       "ball": 2,
+       "balls": 6,
+       "complete": false,
+       "limit": 50.0,
+       "maiden": 0,
+       "noBall": 0,
+       "wide": 0,
+       "legByes": 0,
+       "byes": 0,
+       "number": 27,
+       "runs": 6,
+       "wickets": 0,
+       "overs": 26.2,
+       "actual": 26.2,
+       "unique": 26.02
+      },
+      "dismissal": {
+       "dismissal": false,
+       "batsman": {
+        "athlete": {
+         "id": "553249",
+         "name": "Bjorn Fortuin",
+         "shortName": "Fortuin"
+        }
+       },
+       "text": ""
+      },
+      "bbbTimestamp": 1796664875000,
+      "sortOrder": 2026.02
+     },
+     "226010": {
+      "id": "226010",
+      "team": {
+       "id": "3",
+       "name": "South Africa",
+       "abbreviation": "SA"
+      },
+      "mediaId": 0,
+      "period": 2,
+      "preText": "Boago: \"who's happier right now between the two teams?\" -- Right in the balance, in my opinion. Another wicket here, and Bangladesh are favourites. But SA, despite their recent slowdown, will still be confident of chasing down this total.",
+      "text": "full just outside off. Driven meekly towards extra cover",
+      "postText": "",
+      "shortText": "Khaled Ahmed to Fortuin, no run",
+      "homeScore": "0",
+      "awayScore": "124/3",
+      "scoreValue": 0,
+      "sequence": 202601,
+      "boundary": false,
+      "bowler": {
+       "athlete": {
+        "id": "927619",
+        "name": "Khaled Ahmed",
+        "firstName": "Khaled",
+        "lastName": "Ahmed",
+        "fullName": "Syed Khaled Ahmed",
+        "displayName": "Khaled Ahmed"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 25,
+       "wickets": 0,
+       "overs": 4.1,
+       "conceded": 16
+      },
+      "otherBowler": {
+       "athlete": {
+        "id": "932665",
+        "name": "Tanvir Islam",
+        "firstName": "Tanvir",
+        "lastName": "Islam",
+        "fullName": "Tanvir Islam",
+        "displayName": "Tanvir Islam"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 42,
+       "wickets": 0,
+       "overs": 7.0,
+       "conceded": 31
+      },
+      "batsman": {
+       "athlete": {
+        "id": "553249",
+        "name": "Bjorn Fortuin",
+        "firstName": "Bjorn",
+        "lastName": "Fortuin",
+        "fullName": "Bjorn Carl Fortuin",
+        "displayName": "Bjorn Fortuin"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 34,
+       "faced": 53,
+       "fours": 3,
+       "runs": 0,
+       "sixes": 0
+      },
+      "otherBatsman": {
+       "athlete": {
+        "id": "952207",
+        "name": "Sinethemba Qeshile",
+        "firstName": "Sinethemba",
+        "lastName": "Qeshile",
+        "fullName": "Sinethemba Qeshile",
+        "displayName": "Sinethemba Qeshile"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 62,
+       "faced": 80,
+       "fours": 7,
+       "runs": 0,
+       "sixes": 0
+      },
+      "innings": {
+       "id": "298868",
+       "runRate": 4.73,
+       "remainingBalls": 143,
+       "byes": 0,
+       "number": 2,
+       "balls": 157,
+       "noBalls": 0,
+       "requiredRunRate": 6.2,
+       "wickets": 3,
+       "legByes": 0,
+       "ballLimit": 300,
+       "target": 272,
+       "session": 1,
+       "day": 1,
+       "fallOfWickets": 0,
+       "trailBy": 0,
+       "leadBy": 0,
+       "remainingRuns": 148,
+       "remainingOvers": 23.5,
+       "totalRuns": 0,
+       "wides": 0,
+       "runs": 124
+      },
+      "over": {
+       "ball": 1,
+       "balls": 6,
+       "complete": false,
+       "limit": 50.0,
+       "maiden": 0,
+       "noBall": 0,
+       "wide": 0,
+       "legByes": 0,
+       "byes": 0,
+       "number": 27,
+       "runs": 6,
+       "wickets": 0,
+       "overs": 26.1,
+       "actual": 26.1,
+       "unique": 26.01
+      },
+      "dismissal": {
+       "dismissal": false,
+       "batsman": {
+        "athlete": {
+         "id": "553249",
+         "name": "Bjorn Fortuin",
+         "shortName": "Fortuin"
+        }
+       },
+       "text": ""
+      },
+      "bbbTimestamp": 1796664847000,
+      "sortOrder": 2026.01
+     },
+     "225060": {
+      "id": "225060",
+      "team": {
+       "id": "3",
+       "name": "South Africa",
+       "abbreviation": "SA"
+      },
+      "mediaId": 0,
+      "period": 2,
+      "preText": "",
+      "text": "fuller on middle and off. Qeshile gets forward and taps it gently to extra cover",
+      "postText": "",
+      "shortText": "Tanvir Islam to Qeshile, no run",
+      "homeScore": "0",
+      "awayScore": "124/3",
+      "scoreValue": 0,
+      "sequence": 202506,
+      "boundary": false,
+      "bowler": {
+       "athlete": {
+        "id": "932665",
+        "name": "Tanvir Islam",
+        "firstName": "Tanvir",
+        "lastName": "Islam",
+        "fullName": "Tanvir Islam",
+        "displayName": "Tanvir Islam"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 42,
+       "wickets": 0,
+       "overs": 7.0,
+       "conceded": 31
+      },
+      "otherBowler": {
+       "athlete": {
+        "id": "1276980",
+        "name": "Ripon Mondol",
+        "firstName": "Ripon",
+        "lastName": "Mondol",
+        "fullName": "Ripon Mondol",
+        "displayName": "Ripon Mondol"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 36,
+       "wickets": 1,
+       "overs": 6.0,
+       "conceded": 21
+      },
+      "batsman": {
+       "athlete": {
+        "id": "952207",
+        "name": "Sinethemba Qeshile",
+        "firstName": "Sinethemba",
+        "lastName": "Qeshile",
+        "fullName": "Sinethemba Qeshile",
+        "displayName": "Sinethemba Qeshile"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 62,
+       "faced": 80,
+       "fours": 7,
+       "runs": 0,
+       "sixes": 0
+      },
+      "otherBatsman": {
+       "athlete": {
+        "id": "553249",
+        "name": "Bjorn Fortuin",
+        "firstName": "Bjorn",
+        "lastName": "Fortuin",
+        "fullName": "Bjorn Carl Fortuin",
+        "displayName": "Bjorn Fortuin"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 34,
+       "faced": 52,
+       "fours": 3,
+       "runs": 0,
+       "sixes": 0
+      },
+      "innings": {
+       "id": "298868",
+       "runRate": 4.76,
+       "remainingBalls": 144,
+       "byes": 0,
+       "number": 2,
+       "balls": 156,
+       "noBalls": 0,
+       "requiredRunRate": 6.16,
+       "wickets": 3,
+       "legByes": 0,
+       "ballLimit": 300,
+       "target": 272,
+       "session": 1,
+       "day": 1,
+       "fallOfWickets": 0,
+       "trailBy": 0,
+       "leadBy": 0,
+       "remainingRuns": 148,
+       "remainingOvers": 24.0,
+       "totalRuns": 0,
+       "wides": 0,
+       "runs": 124
+      },
+      "over": {
+       "ball": 6,
+       "balls": 6,
+       "complete": true,
+       "limit": 50.0,
+       "maiden": 0,
+       "noBall": 0,
+       "wide": 0,
+       "legByes": 0,
+       "byes": 0,
+       "number": 26,
+       "runs": 1,
+       "wickets": 0,
+       "overs": 25.6,
+       "actual": 25.6,
+       "unique": 25.06
+      },
+      "dismissal": {
+       "dismissal": false,
+       "batsman": {
+        "athlete": {
+         "id": "952207",
+         "name": "Sinethemba Qeshile",
+         "shortName": "Qeshile"
+        }
+       },
+       "text": ""
+      },
+      "bbbTimestamp": 1796664781000,
+      "sortOrder": 2025.06
+     },
+     "225050": {
+      "id": "225050",
+      "team": {
+       "id": "3",
+       "name": "South Africa",
+       "abbreviation": "SA"
+      },
+      "mediaId": 0,
+      "period": 2,
+      "preText": "",
+      "text": "pushed through on a length on off. Qeshile opts to stay back again and jabs it hurriedly towards backward point",
+      "postText": "",
+      "shortText": "Tanvir Islam to Qeshile, no run",
+      "homeScore": "0",
+      "awayScore": "124/3",
+      "scoreValue": 0,
+      "sequence": 202505,
+      "boundary": false,
+      "bowler": {
+       "athlete": {
+        "id": "932665",
+        "name": "Tanvir Islam",
+        "firstName": "Tanvir",
+        "lastName": "Islam",
+        "fullName": "Tanvir Islam",
+        "displayName": "Tanvir Islam"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 41,
+       "wickets": 0,
+       "overs": 6.5,
+       "conceded": 31
+      },
+      "otherBowler": {
+       "athlete": {
+        "id": "1276980",
+        "name": "Ripon Mondol",
+        "firstName": "Ripon",
+        "lastName": "Mondol",
+        "fullName": "Ripon Mondol",
+        "displayName": "Ripon Mondol"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 36,
+       "wickets": 1,
+       "overs": 6.0,
+       "conceded": 21
+      },
+      "batsman": {
+       "athlete": {
+        "id": "952207",
+        "name": "Sinethemba Qeshile",
+        "firstName": "Sinethemba",
+        "lastName": "Qeshile",
+        "fullName": "Sinethemba Qeshile",
+        "displayName": "Sinethemba Qeshile"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 62,
+       "faced": 79,
+       "fours": 7,
+       "runs": 0,
+       "sixes": 0
+      },
+      "otherBatsman": {
+       "athlete": {
+        "id": "553249",
+        "name": "Bjorn Fortuin",
+        "firstName": "Bjorn",
+        "lastName": "Fortuin",
+        "fullName": "Bjorn Carl Fortuin",
+        "displayName": "Bjorn Fortuin"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 34,
+       "faced": 52,
+       "fours": 3,
+       "runs": 0,
+       "sixes": 0
+      },
+      "innings": {
+       "id": "298868",
+       "runRate": 4.8,
+       "remainingBalls": 145,
+       "byes": 0,
+       "number": 2,
+       "balls": 155,
+       "noBalls": 0,
+       "requiredRunRate": 6.12,
+       "wickets": 3,
+       "legByes": 0,
+       "ballLimit": 300,
+       "target": 272,
+       "session": 1,
+       "day": 1,
+       "fallOfWickets": 0,
+       "trailBy": 0,
+       "leadBy": 0,
+       "remainingRuns": 148,
+       "remainingOvers": 24.1,
+       "totalRuns": 0,
+       "wides": 0,
+       "runs": 124
+      },
+      "over": {
+       "ball": 5,
+       "balls": 6,
+       "complete": false,
+       "limit": 50.0,
+       "maiden": 0,
+       "noBall": 0,
+       "wide": 0,
+       "legByes": 0,
+       "byes": 0,
+       "number": 26,
+       "runs": 1,
+       "wickets": 0,
+       "overs": 25.5,
+       "actual": 25.5,
+       "unique": 25.05
+      },
+      "dismissal": {
+       "dismissal": false,
+       "batsman": {
+        "athlete": {
+         "id": "952207",
+         "name": "Sinethemba Qeshile",
+         "shortName": "Qeshile"
+        }
+       },
+       "text": ""
+      },
+      "bbbTimestamp": 1796664769000,
+      "sortOrder": 2025.05
+     },
+     "225040": {
+      "id": "225040",
+      "team": {
+       "id": "3",
+       "name": "South Africa",
+       "abbreviation": "SA"
+      },
+      "mediaId": 0,
+      "period": 2,
+      "preText": "",
+      "text": "back of a length on off, and this skids through. Qeshile gets his bat down in the nick of time",
+      "postText": "",
+      "shortText": "Tanvir Islam to Qeshile, no run",
+      "homeScore": "0",
+      "awayScore": "124/3",
+      "scoreValue": 0,
+      "sequence": 202504,
+      "boundary": false,
+      "bowler": {
+       "athlete": {
+        "id": "932665",
+        "name": "Tanvir Islam",
+        "firstName": "Tanvir",
+        "lastName": "Islam",
+        "fullName": "Tanvir Islam",
+        "displayName": "Tanvir Islam"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 40,
+       "wickets": 0,
+       "overs": 6.4,
+       "conceded": 31
+      },
+      "otherBowler": {
+       "athlete": {
+        "id": "1276980",
+        "name": "Ripon Mondol",
+        "firstName": "Ripon",
+        "lastName": "Mondol",
+        "fullName": "Ripon Mondol",
+        "displayName": "Ripon Mondol"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 36,
+       "wickets": 1,
+       "overs": 6.0,
+       "conceded": 21
+      },
+      "batsman": {
+       "athlete": {
+        "id": "952207",
+        "name": "Sinethemba Qeshile",
+        "firstName": "Sinethemba",
+        "lastName": "Qeshile",
+        "fullName": "Sinethemba Qeshile",
+        "displayName": "Sinethemba Qeshile"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 62,
+       "faced": 78,
+       "fours": 7,
+       "runs": 0,
+       "sixes": 0
+      },
+      "otherBatsman": {
+       "athlete": {
+        "id": "553249",
+        "name": "Bjorn Fortuin",
+        "firstName": "Bjorn",
+        "lastName": "Fortuin",
+        "fullName": "Bjorn Carl Fortuin",
+        "displayName": "Bjorn Fortuin"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 34,
+       "faced": 52,
+       "fours": 3,
+       "runs": 0,
+       "sixes": 0
+      },
+      "innings": {
+       "id": "298868",
+       "runRate": 4.83,
+       "remainingBalls": 146,
+       "byes": 0,
+       "number": 2,
+       "balls": 154,
+       "noBalls": 0,
+       "requiredRunRate": 6.08,
+       "wickets": 3,
+       "legByes": 0,
+       "ballLimit": 300,
+       "target": 272,
+       "session": 1,
+       "day": 1,
+       "fallOfWickets": 0,
+       "trailBy": 0,
+       "leadBy": 0,
+       "remainingRuns": 148,
+       "remainingOvers": 24.2,
+       "totalRuns": 0,
+       "wides": 0,
+       "runs": 124
+      },
+      "over": {
+       "ball": 4,
+       "balls": 6,
+       "complete": false,
+       "limit": 50.0,
+       "maiden": 0,
+       "noBall": 0,
+       "wide": 0,
+       "legByes": 0,
+       "byes": 0,
+       "number": 26,
+       "runs": 1,
+       "wickets": 0,
+       "overs": 25.4,
+       "actual": 25.4,
+       "unique": 25.04
+      },
+      "dismissal": {
+       "dismissal": false,
+       "batsman": {
+        "athlete": {
+         "id": "952207",
+         "name": "Sinethemba Qeshile",
+         "shortName": "Qeshile"
+        }
+       },
+       "text": ""
+      },
+      "bbbTimestamp": 1796664760000,
+      "sortOrder": 2025.04
+     },
+     "225030": {
+      "id": "225030",
+      "team": {
+       "id": "3",
+       "name": "South Africa",
+       "abbreviation": "SA"
+      },
+      "mediaId": 0,
+      "period": 2,
+      "preText": "",
+      "text": "another dart, aimed full on middle and off. Qeshile pushes it towards extra cover",
+      "postText": "",
+      "shortText": "Tanvir Islam to Qeshile, no run",
+      "homeScore": "0",
+      "awayScore": "124/3",
+      "scoreValue": 0,
+      "sequence": 202503,
+      "boundary": false,
+      "bowler": {
+       "athlete": {
+        "id": "932665",
+        "name": "Tanvir Islam",
+        "firstName": "Tanvir",
+        "lastName": "Islam",
+        "fullName": "Tanvir Islam",
+        "displayName": "Tanvir Islam"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 39,
+       "wickets": 0,
+       "overs": 6.3,
+       "conceded": 31
+      },
+      "otherBowler": {
+       "athlete": {
+        "id": "1276980",
+        "name": "Ripon Mondol",
+        "firstName": "Ripon",
+        "lastName": "Mondol",
+        "fullName": "Ripon Mondol",
+        "displayName": "Ripon Mondol"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 36,
+       "wickets": 1,
+       "overs": 6.0,
+       "conceded": 21
+      },
+      "batsman": {
+       "athlete": {
+        "id": "952207",
+        "name": "Sinethemba Qeshile",
+        "firstName": "Sinethemba",
+        "lastName": "Qeshile",
+        "fullName": "Sinethemba Qeshile",
+        "displayName": "Sinethemba Qeshile"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 62,
+       "faced": 77,
+       "fours": 7,
+       "runs": 0,
+       "sixes": 0
+      },
+      "otherBatsman": {
+       "athlete": {
+        "id": "553249",
+        "name": "Bjorn Fortuin",
+        "firstName": "Bjorn",
+        "lastName": "Fortuin",
+        "fullName": "Bjorn Carl Fortuin",
+        "displayName": "Bjorn Fortuin"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 34,
+       "faced": 52,
+       "fours": 3,
+       "runs": 0,
+       "sixes": 0
+      },
+      "innings": {
+       "id": "298868",
+       "runRate": 4.86,
+       "remainingBalls": 147,
+       "byes": 0,
+       "number": 2,
+       "balls": 153,
+       "noBalls": 0,
+       "requiredRunRate": 6.04,
+       "wickets": 3,
+       "legByes": 0,
+       "ballLimit": 300,
+       "target": 272,
+       "session": 1,
+       "day": 1,
+       "fallOfWickets": 0,
+       "trailBy": 0,
+       "leadBy": 0,
+       "remainingRuns": 148,
+       "remainingOvers": 24.3,
+       "totalRuns": 0,
+       "wides": 0,
+       "runs": 124
+      },
+      "over": {
+       "ball": 3,
+       "balls": 6,
+       "complete": false,
+       "limit": 50.0,
+       "maiden": 0,
+       "noBall": 0,
+       "wide": 0,
+       "legByes": 0,
+       "byes": 0,
+       "number": 26,
+       "runs": 1,
+       "wickets": 0,
+       "overs": 25.3,
+       "actual": 25.3,
+       "unique": 25.03
+      },
+      "dismissal": {
+       "dismissal": false,
+       "batsman": {
+        "athlete": {
+         "id": "952207",
+         "name": "Sinethemba Qeshile",
+         "shortName": "Qeshile"
+        }
+       },
+       "text": ""
+      },
+      "bbbTimestamp": 1796664721000,
+      "sortOrder": 2025.03
+     },
+     "225020": {
+      "id": "225020",
+      "team": {
+       "id": "3",
+       "name": "South Africa",
+       "abbreviation": "SA"
+      },
+      "mediaId": 0,
+      "period": 2,
+      "preText": "",
+      "text": "fired in full on middle and leg. Qeshile backs away but is unable to squeeze it past the bowler",
+      "postText": "",
+      "shortText": "Tanvir Islam to Qeshile, no run",
+      "homeScore": "0",
+      "awayScore": "124/3",
+      "scoreValue": 0,
+      "sequence": 202502,
+      "boundary": false,
+      "bowler": {
+       "athlete": {
+        "id": "932665",
+        "name": "Tanvir Islam",
+        "firstName": "Tanvir",
+        "lastName": "Islam",
+        "fullName": "Tanvir Islam",
+        "displayName": "Tanvir Islam"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 38,
+       "wickets": 0,
+       "overs": 6.2,
+       "conceded": 31
+      },
+      "otherBowler": {
+       "athlete": {
+        "id": "1276980",
+        "name": "Ripon Mondol",
+        "firstName": "Ripon",
+        "lastName": "Mondol",
+        "fullName": "Ripon Mondol",
+        "displayName": "Ripon Mondol"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 36,
+       "wickets": 1,
+       "overs": 6.0,
+       "conceded": 21
+      },
+      "batsman": {
+       "athlete": {
+        "id": "952207",
+        "name": "Sinethemba Qeshile",
+        "firstName": "Sinethemba",
+        "lastName": "Qeshile",
+        "fullName": "Sinethemba Qeshile",
+        "displayName": "Sinethemba Qeshile"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 62,
+       "faced": 76,
+       "fours": 7,
+       "runs": 0,
+       "sixes": 0
+      },
+      "otherBatsman": {
+       "athlete": {
+        "id": "553249",
+        "name": "Bjorn Fortuin",
+        "firstName": "Bjorn",
+        "lastName": "Fortuin",
+        "fullName": "Bjorn Carl Fortuin",
+        "displayName": "Bjorn Fortuin"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 34,
+       "faced": 52,
+       "fours": 3,
+       "runs": 0,
+       "sixes": 0
+      },
+      "innings": {
+       "id": "298868",
+       "runRate": 4.89,
+       "remainingBalls": 148,
+       "byes": 0,
+       "number": 2,
+       "balls": 152,
+       "noBalls": 0,
+       "requiredRunRate": 6,
+       "wickets": 3,
+       "legByes": 0,
+       "ballLimit": 300,
+       "target": 272,
+       "session": 1,
+       "day": 1,
+       "fallOfWickets": 0,
+       "trailBy": 0,
+       "leadBy": 0,
+       "remainingRuns": 148,
+       "remainingOvers": 24.4,
+       "totalRuns": 0,
+       "wides": 0,
+       "runs": 124
+      },
+      "over": {
+       "ball": 2,
+       "balls": 6,
+       "complete": false,
+       "limit": 50.0,
+       "maiden": 0,
+       "noBall": 0,
+       "wide": 0,
+       "legByes": 0,
+       "byes": 0,
+       "number": 26,
+       "runs": 1,
+       "wickets": 0,
+       "overs": 25.2,
+       "actual": 25.2,
+       "unique": 25.02
+      },
+      "dismissal": {
+       "dismissal": false,
+       "batsman": {
+        "athlete": {
+         "id": "952207",
+         "name": "Sinethemba Qeshile",
+         "shortName": "Qeshile"
+        }
+       },
+       "text": ""
+      },
+      "bbbTimestamp": 1796664697000,
+      "sortOrder": 2025.02
+     },
+     "225010": {
+      "id": "225010",
+      "team": {
+       "id": "3",
+       "name": "South Africa",
+       "abbreviation": "SA"
+      },
+      "mediaId": 0,
+      "period": 2,
+      "preText": "",
+      "text": "flighted up full just outside off. Fortuin gets close enough to the pitch of the ball and punches it towards sweeper cover",
+      "postText": "",
+      "shortText": "Tanvir Islam to Fortuin, 1 run",
+      "homeScore": "0",
+      "awayScore": "124/3",
+      "scoreValue": 1,
+      "sequence": 202501,
+      "boundary": false,
+      "bowler": {
+       "athlete": {
+        "id": "932665",
+        "name": "Tanvir Islam",
+        "firstName": "Tanvir",
+        "lastName": "Islam",
+        "fullName": "Tanvir Islam",
+        "displayName": "Tanvir Islam"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 37,
+       "wickets": 0,
+       "overs": 6.1,
+       "conceded": 31
+      },
+      "otherBowler": {
+       "athlete": {
+        "id": "1276980",
+        "name": "Ripon Mondol",
+        "firstName": "Ripon",
+        "lastName": "Mondol",
+        "fullName": "Ripon Mondol",
+        "displayName": "Ripon Mondol"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 36,
+       "wickets": 1,
+       "overs": 6.0,
+       "conceded": 21
+      },
+      "batsman": {
+       "athlete": {
+        "id": "553249",
+        "name": "Bjorn Fortuin",
+        "firstName": "Bjorn",
+        "lastName": "Fortuin",
+        "fullName": "Bjorn Carl Fortuin",
+        "displayName": "Bjorn Fortuin"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 34,
+       "faced": 52,
+       "fours": 3,
+       "runs": 1,
+       "sixes": 0
+      },
+      "otherBatsman": {
+       "athlete": {
+        "id": "952207",
+        "name": "Sinethemba Qeshile",
+        "firstName": "Sinethemba",
+        "lastName": "Qeshile",
+        "fullName": "Sinethemba Qeshile",
+        "displayName": "Sinethemba Qeshile"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 62,
+       "faced": 75,
+       "fours": 7,
+       "runs": 0,
+       "sixes": 0
+      },
+      "innings": {
+       "id": "298868",
+       "runRate": 4.92,
+       "remainingBalls": 149,
+       "byes": 0,
+       "number": 2,
+       "balls": 151,
+       "noBalls": 0,
+       "requiredRunRate": 5.95,
+       "wickets": 3,
+       "legByes": 0,
+       "ballLimit": 300,
+       "target": 272,
+       "session": 1,
+       "day": 1,
+       "fallOfWickets": 0,
+       "trailBy": 0,
+       "leadBy": 0,
+       "remainingRuns": 148,
+       "remainingOvers": 24.5,
+       "totalRuns": 1,
+       "wides": 0,
+       "runs": 124
+      },
+      "over": {
+       "ball": 1,
+       "balls": 6,
+       "complete": false,
+       "limit": 50.0,
+       "maiden": 0,
+       "noBall": 0,
+       "wide": 0,
+       "legByes": 0,
+       "byes": 0,
+       "number": 26,
+       "runs": 1,
+       "wickets": 0,
+       "overs": 25.1,
+       "actual": 25.1,
+       "unique": 25.01
+      },
+      "dismissal": {
+       "dismissal": false,
+       "batsman": {
+        "athlete": {
+         "id": "553249",
+         "name": "Bjorn Fortuin",
+         "shortName": "Fortuin"
+        }
+       },
+       "text": ""
+      },
+      "bbbTimestamp": 1796664678000,
+      "sortOrder": 2025.01
+     },
+     "224070": {
+      "id": "224070",
+      "team": {
+       "id": "3",
+       "name": "South Africa",
+       "abbreviation": "SA"
+      },
+      "mediaId": 0,
+      "period": 2,
+      "preText": "",
+      "text": "angled in full on middle and leg. Qeshile stabs it to mid wicket",
+      "postText": "",
+      "shortText": "Mondol to Qeshile, no run",
+      "homeScore": "0",
+      "awayScore": "123/3",
+      "scoreValue": 0,
+      "sequence": 202407,
+      "boundary": false,
+      "bowler": {
+       "athlete": {
+        "id": "1276980",
+        "name": "Ripon Mondol",
+        "firstName": "Ripon",
+        "lastName": "Mondol",
+        "fullName": "Ripon Mondol",
+        "displayName": "Ripon Mondol"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 36,
+       "wickets": 1,
+       "overs": 6.0,
+       "conceded": 21
+      },
+      "otherBowler": {
+       "athlete": {
+        "id": "932665",
+        "name": "Tanvir Islam",
+        "firstName": "Tanvir",
+        "lastName": "Islam",
+        "fullName": "Tanvir Islam",
+        "displayName": "Tanvir Islam"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 36,
+       "wickets": 0,
+       "overs": 6.0,
+       "conceded": 30
+      },
+      "batsman": {
+       "athlete": {
+        "id": "952207",
+        "name": "Sinethemba Qeshile",
+        "firstName": "Sinethemba",
+        "lastName": "Qeshile",
+        "fullName": "Sinethemba Qeshile",
+        "displayName": "Sinethemba Qeshile"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 62,
+       "faced": 75,
+       "fours": 7,
+       "runs": 0,
+       "sixes": 0
+      },
+      "otherBatsman": {
+       "athlete": {
+        "id": "553249",
+        "name": "Bjorn Fortuin",
+        "firstName": "Bjorn",
+        "lastName": "Fortuin",
+        "fullName": "Bjorn Carl Fortuin",
+        "displayName": "Bjorn Fortuin"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 33,
+       "faced": 51,
+       "fours": 3,
+       "runs": 0,
+       "sixes": 0
+      },
+      "innings": {
+       "id": "298868",
+       "runRate": 4.92,
+       "remainingBalls": 150,
+       "byes": 0,
+       "number": 2,
+       "balls": 150,
+       "noBalls": 0,
+       "requiredRunRate": 5.96,
+       "wickets": 3,
+       "legByes": 0,
+       "ballLimit": 300,
+       "target": 272,
+       "session": 1,
+       "day": 1,
+       "fallOfWickets": 0,
+       "trailBy": 0,
+       "leadBy": 0,
+       "remainingRuns": 149,
+       "remainingOvers": 25.0,
+       "totalRuns": 0,
+       "wides": 0,
+       "runs": 123
+      },
+      "over": {
+       "ball": 7,
+       "balls": 6,
+       "complete": true,
+       "limit": 50.0,
+       "maiden": 0,
+       "noBall": 0,
+       "wide": 0,
+       "legByes": 0,
+       "byes": 0,
+       "number": 25,
+       "runs": 2,
+       "wickets": 0,
+       "overs": 24.6,
+       "actual": 24.6,
+       "unique": 24.07
+      },
+      "dismissal": {
+       "dismissal": false,
+       "batsman": {
+        "athlete": {
+         "id": "952207",
+         "name": "Sinethemba Qeshile",
+         "shortName": "Qeshile"
+        }
+       },
+       "text": ""
+      },
+      "bbbTimestamp": 1796664622000,
+      "sortOrder": 2024.07
+     },
+     "224060": {
+      "id": "224060",
+      "team": {
+       "id": "3",
+       "name": "South Africa",
+       "abbreviation": "SA"
+      },
+      "mediaId": 0,
+      "period": 2,
+      "preText": "",
+      "text": "another short ball but this sails harmlessly past Qeshile. Called a wide on height",
+      "postText": "",
+      "shortText": "Mondol to Qeshile, 1 wide",
+      "homeScore": "0",
+      "awayScore": "123/3",
+      "scoreValue": 1,
+      "sequence": 202406,
+      "boundary": false,
+      "bowler": {
+       "athlete": {
+        "id": "1276980",
+        "name": "Ripon Mondol",
+        "firstName": "Ripon",
+        "lastName": "Mondol",
+        "fullName": "Ripon Mondol",
+        "displayName": "Ripon Mondol"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 35,
+       "wickets": 1,
+       "overs": 5.5,
+       "conceded": 21
+      },
+      "otherBowler": {
+       "athlete": {
+        "id": "932665",
+        "name": "Tanvir Islam",
+        "firstName": "Tanvir",
+        "lastName": "Islam",
+        "fullName": "Tanvir Islam",
+        "displayName": "Tanvir Islam"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 36,
+       "wickets": 0,
+       "overs": 6.0,
+       "conceded": 30
+      },
+      "batsman": {
+       "athlete": {
+        "id": "952207",
+        "name": "Sinethemba Qeshile",
+        "firstName": "Sinethemba",
+        "lastName": "Qeshile",
+        "fullName": "Sinethemba Qeshile",
+        "displayName": "Sinethemba Qeshile"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 62,
+       "faced": 74,
+       "fours": 7,
+       "runs": 0,
+       "sixes": 0
+      },
+      "otherBatsman": {
+       "athlete": {
+        "id": "553249",
+        "name": "Bjorn Fortuin",
+        "firstName": "Bjorn",
+        "lastName": "Fortuin",
+        "fullName": "Bjorn Carl Fortuin",
+        "displayName": "Bjorn Fortuin"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 33,
+       "faced": 51,
+       "fours": 3,
+       "runs": 0,
+       "sixes": 0
+      },
+      "innings": {
+       "id": "298868",
+       "runRate": 4.95,
+       "remainingBalls": 151,
+       "byes": 0,
+       "number": 2,
+       "balls": 149,
+       "noBalls": 0,
+       "requiredRunRate": 5.92,
+       "wickets": 3,
+       "legByes": 0,
+       "ballLimit": 300,
+       "target": 272,
+       "session": 1,
+       "day": 1,
+       "fallOfWickets": 0,
+       "trailBy": 0,
+       "leadBy": 0,
+       "remainingRuns": 149,
+       "remainingOvers": 25.1,
+       "totalRuns": 1,
+       "wides": 1,
+       "runs": 123
+      },
+      "over": {
+       "ball": 6,
+       "balls": 6,
+       "complete": false,
+       "limit": 50.0,
+       "maiden": 0,
+       "noBall": 0,
+       "wide": 1,
+       "legByes": 0,
+       "byes": 0,
+       "number": 25,
+       "runs": 2,
+       "wickets": 0,
+       "overs": 24.5,
+       "actual": 24.6,
+       "unique": 24.06
+      },
+      "dismissal": {
+       "dismissal": false,
+       "batsman": {
+        "athlete": {
+         "id": "952207",
+         "name": "Sinethemba Qeshile",
+         "shortName": "Qeshile"
+        }
+       },
+       "text": ""
+      },
+      "bbbTimestamp": 1796664558000,
+      "sortOrder": 2024.06
+     },
+     "224050": {
+      "id": "224050",
+      "team": {
+       "id": "3",
+       "name": "South Africa",
+       "abbreviation": "SA"
+      },
+      "mediaId": 0,
+      "period": 2,
+      "preText": "",
+      "text": "shortish outside off. Qeshile hangs back and pokes it towards mid on",
+      "postText": "",
+      "shortText": "Mondol to Qeshile, no run",
+      "homeScore": "0",
+      "awayScore": "122/3",
+      "scoreValue": 0,
+      "sequence": 202405,
+      "boundary": false,
+      "bowler": {
+       "athlete": {
+        "id": "1276980",
+        "name": "Ripon Mondol",
+        "firstName": "Ripon",
+        "lastName": "Mondol",
+        "fullName": "Ripon Mondol",
+        "displayName": "Ripon Mondol"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 35,
+       "wickets": 1,
+       "overs": 5.5,
+       "conceded": 20
+      },
+      "otherBowler": {
+       "athlete": {
+        "id": "932665",
+        "name": "Tanvir Islam",
+        "firstName": "Tanvir",
+        "lastName": "Islam",
+        "fullName": "Tanvir Islam",
+        "displayName": "Tanvir Islam"
+       },
+       "team": {
+        "id": "25",
+        "name": "Bangladesh",
+        "abbreviation": "BAN"
+       },
+       "maidens": 0,
+       "balls": 36,
+       "wickets": 0,
+       "overs": 6.0,
+       "conceded": 30
+      },
+      "batsman": {
+       "athlete": {
+        "id": "952207",
+        "name": "Sinethemba Qeshile",
+        "firstName": "Sinethemba",
+        "lastName": "Qeshile",
+        "fullName": "Sinethemba Qeshile",
+        "displayName": "Sinethemba Qeshile"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 62,
+       "faced": 74,
+       "fours": 7,
+       "runs": 0,
+       "sixes": 0
+      },
+      "otherBatsman": {
+       "athlete": {
+        "id": "553249",
+        "name": "Bjorn Fortuin",
+        "firstName": "Bjorn",
+        "lastName": "Fortuin",
+        "fullName": "Bjorn Carl Fortuin",
+        "displayName": "Bjorn Fortuin"
+       },
+       "team": {
+        "id": "3",
+        "name": "South Africa",
+        "abbreviation": "SA"
+       },
+       "totalRuns": 33,
+       "faced": 51,
+       "fours": 3,
+       "runs": 0,
+       "sixes": 0
+      },
+      "innings": {
+       "id": "298868",
+       "runRate": 4.91,
+       "remainingBalls": 151,
+       "byes": 0,
+       "number": 2,
+       "balls": 149,
+       "noBalls": 0,
+       "requiredRunRate": 5.96,
+       "wickets": 3,
+       "legByes": 0,
+       "ballLimit": 300,
+       "target": 272,
+       "session": 1,
+       "day": 1,
+       "fallOfWickets": 0,
+       "trailBy": 0,
+       "leadBy": 0,
+       "remainingRuns": 150,
+       "remainingOvers": 25.1,
+       "totalRuns": 0,
+       "wides": 0,
+       "runs": 122
+      },
+      "over": {
+       "ball": 5,
+       "balls": 6,
+       "complete": false,
+       "limit": 50.0,
+       "maiden": 0,
+       "noBall": 0,
+       "wide": 0,
+       "legByes": 0,
+       "byes": 0,
+       "number": 25,
+       "runs": 2,
+       "wickets": 0,
+       "overs": 24.5,
+       "actual": 24.5,
+       "unique": 24.05
+      },
+      "dismissal": {
+       "dismissal": false,
+       "batsman": {
+        "athlete": {
+         "id": "952207",
+         "name": "Sinethemba Qeshile",
+         "shortName": "Qeshile"
+        }
+       },
+       "text": ""
+      },
+      "bbbTimestamp": 1796664551000,
+      "sortOrder": 2024.05
+     }
+    }
+   }
+  ],
+  "links": [
+   {
+    "rel": [
+     "event",
+     "boxscore",
+     "match",
+     "live",
+     "summary",
+     "desktop"
+    ],
+    "href": "https://www.espn.in/cricket/series/24484/game/1525666/south-africa-vs-bangladesh-3rd-odi-24484",
+    "text": "Summary",
+    "shortText": "Summary",
+    "isExternal": false,
+    "isPremium": false
+   }
+  ],
+  "leagues": [
+   {
+    "id": "24484",
+    "name": "Bangladesh tour of South Africa",
+    "shortName": "Bangladesh in South Africa",
+    "leagueType": "Primary",
+    "isTournament": false,
+    "abbreviation": "Bangladesh in South Africa 2026-27",
+    "link": {
+     "rel": [
+      "event",
+      "league",
+      "serieshome",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/series/_/id/24484/24484",
+     "text": "Series Home",
+     "shortText": "Series Home",
+     "isExternal": false,
+     "isPremium": false
+    },
+    "links": [
+     {
+      "rel": [
+       "event",
+       "boxscore",
+       "match",
+       "live",
+       "summary",
+       "desktop"
+      ],
+      "href": "https://www.espn.in/cricket/series/24484/game/1525666/south-africa-vs-bangladesh-3rd-odi-24484",
+      "text": "Summary",
+      "shortText": "Summary",
+      "isExternal": false,
+      "isPremium": false
+     },
+     {
+      "rel": [
+       "event",
+       "recap",
+       "report",
+       "desktop"
+      ],
+      "href": "https://www.espn.in/cricket/series/24484/report/1525666/south-africa-vs-bangladesh-3rd-odi-24484",
+      "text": "Report",
+      "shortText": "Report",
+      "isExternal": false,
+      "isPremium": false
+     },
+     {
+      "rel": [
+       "event",
+       "league",
+       "serieshome",
+       "desktop"
+      ],
+      "href": "https://www.espn.in/cricket/series/_/id/24484/24484",
+      "text": "Series Home",
+      "shortText": "Series Home",
+      "isExternal": false,
+      "isPremium": false
+     }
+    ]
+   }
+  ],
+  "title": "SA 131/3  (27.2 ov, Bjorn Fortuin 40*, Sinethemba Qeshile 64*, Mehidy Hasan Miraz 0/22) - Live",
+  "league": {
+   "id": "24484",
+   "uid": "s:200~l:24484",
+   "name": "Bangladesh tour of South Africa 2026/27",
+   "shortName": "Bangladesh in South Africa 2026/27",
+   "abbreviation": "Bangladesh in South Africa 2026-27",
+   "slug": "24484",
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/leaguelogos/cricket/500/24484.png",
+     "rel": [
+      "full",
+      "default"
+     ]
+    }
+   ],
+   "isTournament": false,
+   "links": [
+    {
+     "rel": [
+      "serieshome",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/series/_/id/24484/24484",
+     "text": "Series Home"
+    },
+    {
+     "rel": [
+      "squads",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/content/squad/index.html?object=1525637",
+     "text": "Squads"
+    },
+    {
+     "rel": [
+      "fixtures",
+      "desktop"
+     ],
+     "href": "https://www.espn.in/cricket/scores/series/24484/24484",
+     "text": "Fixtures"
+    },
+    {
+     "rel": [
+      "statistics",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/engine/series/1525637.html?view=records",
+     "text": "Statistics"
+    },
+    {
+     "rel": [
+      "videos",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/content/video_audio/index.html?class=series;object=1525637",
+     "text": "Videos"
+    }
+   ],
+   "link": {
+    "rel": [
+     "event",
+     "league",
+     "serieshome",
+     "desktop"
+    ],
+    "href": "https://www.espn.in/cricket/series/_/id/24484/24484",
+    "text": "Series Home",
+    "shortText": "Series Home",
+    "isExternal": false,
+    "isPremium": false
+   }
+  }
+ }
+}

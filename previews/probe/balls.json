@@ -1,0 +1,542 @@
+[
+ {
+  "id": "110",
+  "clock": "00:00",
+  "date": "2026-12-08T13:30Z",
+  "playType": {
+   "id": "2",
+   "description": "no run"
+  },
+  "team": {
+   "id": "25",
+   "name": "Bangladesh",
+   "abbreviation": "BAN",
+   "displayName": "Bangladesh"
+  },
+  "mediaId": 0,
+  "period": 1,
+  "periodText": "1st innings",
+  "preText": "<strong>1:28pm</strong> Thanks, Abhimanyu. Hello, everyone. If we end up with a tied score in seven hours' time, well, we would have enjoyed our time. Anyway, the players are now out on the field. Beautiful day in Cape Town, with the ground bathed in sunshine. Naim and Shanto to open. Ngidi has the new ball - let's play!\n\n<b>1.25pm</b> Time for the anthems. And on the other side, Shashwat will join you to kick off the match. We are both currently hurting from Arsenal's draw last night in the North London Derby, but we have to soldier on...\n\nJason: \"Anyone brave enough to gaze into their crystal ball to give a prediction? My prediction is a large Bangladesh win with a middle order collapse from SA. de Zorzi and Brevis to stick around for a while trying to see out their demons but ultimately falling cheaply, Qeshile and de Zorzi to offer little resistance, tail to provide some entertainment, but ultimately fall short.\"\n\nIt is a bat first surface, according to the pitch report, and while not a lot of turn is expected for the spinners, they could get some extra bounce off the pitch.\n\nMinar: \"Did BD team rest Tanzid Tamim for this match or is it a performance issue?\" -- He's been rested.\n\n<b>1pm</b> <b>Bangladesh bat first after winning the toss.</b> <b>Debut for fast bowler Ripon Mondol</b>. Taskin Ahmed also comes in for Bangladesh. Four changes overall for Bangladesh, with two players injured. Four changes for South Africa as well, including a debut for Tiaan van Vuuren.<br><br><b>South Africa</b>: 1 Jordan Hermann, 2 Quinton de Kock (wk), 3 Tony de Zorzi, 4 Sinethemba Qeshile, 5 Dewald Brevis, 6 Tristan Stubbs, 7 Duan Jansen, 8 Tiaan van Vuuren, 9 Bjorn Fortuin, 10 Keshav Maharaj (capt), 11 Lungi Ngidi<br><br><b>Bangladesh</b>: 1 Mohammad Naim, 2 Najmul Hossain Shanto, 3 Litton Das (capt & wk), 4 Towhid Hridoy, 5 Parvez Hossain Emon, 6 Jaker Ali, 7 Mehidy Hasan Miraz, 8 Tanvir Islam, 9 Taskin Ahmed, 10 Khaled Ahmed, 11 Ripon Mondol\n\n<b>12.40pm</b> For all essential queries about this game -- from team news to what to expect from the pitch -- head over to Mohammad Isam's <a href=\"/series/bangladesh-in-south-africa-2026-27-1525637/south-africa-vs-bangladesh-3rd-odi-1525666/match-preview\">preview</a>.\n\n<b>12.30pm</b> Hello and welcome, it's the 3rd ODI between <b>South Africa</b> and <b>Bangladesh</b>. The series is already decided in South Africa's favour, but they won't mind a whitewash, while Bangladesh will be desperate to end a cross-format winless streak. Welcome to Cricinfo's live coverage of today's game, with me - Abhimanyu - and Shashwat Kumar.",
+  "text": "<strong>huge lbw shout first up, but the umpire is unmoved!</strong> And SA decide to take it upstairs. Full ball on leg, and shaping in nicely. Shanto's balance is all over the place and he fails to make contact. Gets pinged on the pad, and this could be really close. Was it doing too much? Impact and pitching seems to be in line with leg stump. Well, what do we know. Ball Tracking says the ball pitched outside leg, and Shanto stays!",
+  "postText": "",
+  "shortText": "Ngidi to Najmul Hossain Shanto, no run",
+  "homeScore": "0/0",
+  "awayScore": "0",
+  "scoreValue": 0,
+  "sequence": 100001,
+  "athletesInvolved": [
+   {
+    "id": "542023",
+    "name": "Lungi Ngidi",
+    "shortName": "Ngidi",
+    "displayName": "Lungi Ngidi"
+   },
+   {
+    "id": "629058",
+    "name": "Najmul Hossain Shanto",
+    "shortName": "Shanto",
+    "displayName": "Najmul Hossain Shanto"
+   }
+  ],
+  "bowler": {
+   "athlete": {
+    "id": "542023",
+    "name": "Lungi Ngidi",
+    "shortName": "Ngidi",
+    "fullName": "Lungisani True-man Ngidi",
+    "displayName": "Lungi Ngidi"
+   },
+   "team": {
+    "id": "3",
+    "name": "South Africa",
+    "abbreviation": "SA",
+    "displayName": "South Africa"
+   },
+   "maidens": 0,
+   "balls": 1,
+   "wickets": 0,
+   "overs": 0.1,
+   "conceded": 0
+  },
+  "otherBowler": {
+   "athlete": {},
+   "team": {
+    "id": "3",
+    "name": "South Africa",
+    "abbreviation": "SA",
+    "displayName": "South Africa"
+   },
+   "maidens": 0,
+   "balls": 0,
+   "wickets": 0,
+   "overs": 0,
+   "conceded": 0
+  },
+  "batsman": {
+   "athlete": {
+    "id": "629058",
+    "name": "Najmul Hossain Shanto",
+    "shortName": "Shanto",
+    "fullName": "Najmul Hossain Shanto",
+    "displayName": "Najmul Hossain Shanto"
+   },
+   "team": {
+    "id": "25",
+    "name": "Bangladesh",
+    "abbreviation": "BAN",
+    "displayName": "Bangladesh"
+   },
+   "totalRuns": 0,
+   "faced": 1,
+   "fours": 0,
+   "runs": 0,
+   "sixes": 0
+  },
+  "otherBatsman": {
+   "athlete": {
+    "id": "990081",
+    "name": "Mohammad Naim",
+    "shortName": "",
+    "fullName": "Mohammad Naim Sheikh",
+    "displayName": "Mohammad Naim"
+   },
+   "team": {
+    "id": "25",
+    "name": "Bangladesh",
+    "abbreviation": "BAN",
+    "displayName": "Bangladesh"
+   },
+   "totalRuns": 0,
+   "faced": 0,
+   "fours": 0,
+   "runs": 0,
+   "sixes": 0
+  },
+  "innings": {
+   "id": "298867",
+   "runRate": 0,
+   "remainingBalls": 299,
+   "byes": 0,
+   "number": 1,
+   "balls": 1,
+   "noBalls": 0,
+   "wickets": 0,
+   "legByes": 0,
+   "ballLimit": 300,
+   "target": 0,
+   "session": 1,
+   "day": 1,
+   "fallOfWickets": 0,
+   "trailBy": 0,
+   "leadBy": 0,
+   "remainingOvers": 49.5,
+   "totalRuns": 0,
+   "wides": 0,
+   "runs": 0
+  },
+  "over": {
+   "ball": 1,
+   "balls": 6,
+   "complete": false,
+   "limit": 50.0,
+   "maiden": 1,
+   "noBall": 0,
+   "wide": 0,
+   "legByes": 0,
+   "byes": 0,
+   "number": 1,
+   "runs": 0,
+   "wickets": 0,
+   "overs": 0.1,
+   "actual": 0.1,
+   "unique": 0.01
+  },
+  "dismissal": {
+   "dismissal": false,
+   "bowled": false,
+   "type": "",
+   "bowler": {
+    "athlete": {
+     "id": "542023",
+     "name": "Lungi Ngidi",
+     "shortName": "Ngidi",
+     "fullName": "Lungisani True-man Ngidi",
+     "displayName": "Lungi Ngidi"
+    }
+   },
+   "batsman": {
+    "athlete": {
+     "id": "629058",
+     "name": "Najmul Hossain Shanto",
+     "shortName": "Shanto",
+     "fullName": "Najmul Hossain Shanto",
+     "displayName": "Najmul Hossain Shanto"
+    }
+   },
+   "text": "",
+   "minutes": 0,
+   "retiredText": ""
+  },
+  "bbbTimestamp": 1796643256000
+ },
+ {
+  "id": "120",
+  "clock": "00:00",
+  "date": "2026-12-08T13:30Z",
+  "playType": {
+   "id": "2",
+   "description": "no run"
+  },
+  "team": {
+   "id": "25",
+   "name": "Bangladesh",
+   "abbreviation": "BAN",
+   "displayName": "Bangladesh"
+  },
+  "mediaId": 0,
+  "period": 1,
+  "periodText": "1st innings",
+  "preText": "",
+  "text": "fullish on middle and leg, and curving in. Shanto tucks it to mid wicket's left and sets off, only to be sent back by his partner",
+  "postText": "",
+  "shortText": "Ngidi to Najmul Hossain Shanto, no run",
+  "homeScore": "0/0",
+  "awayScore": "0",
+  "scoreValue": 0,
+  "sequence": 100002,
+  "athletesInvolved": [
+   {
+    "id": "542023",
+    "name": "Lungi Ngidi",
+    "shortName": "Ngidi",
+    "displayName": "Lungi Ngidi"
+   },
+   {
+    "id": "629058",
+    "name": "Najmul Hossain Shanto",
+    "shortName": "Shanto",
+    "displayName": "Najmul Hossain Shanto"
+   }
+  ],
+  "bowler": {
+   "athlete": {
+    "id": "542023",
+    "name": "Lungi Ngidi",
+    "shortName": "Ngidi",
+    "fullName": "Lungisani True-man Ngidi",
+    "displayName": "Lungi Ngidi"
+   },
+   "team": {
+    "id": "3",
+    "name": "South Africa",
+    "abbreviation": "SA",
+    "displayName": "South Africa"
+   },
+   "maidens": 0,
+   "balls": 2,
+   "wickets": 0,
+   "overs": 0.2,
+   "conceded": 0
+  },
+  "otherBowler": {
+   "athlete": {},
+   "team": {
+    "id": "3",
+    "name": "South Africa",
+    "abbreviation": "SA",
+    "displayName": "South Africa"
+   },
+   "maidens": 0,
+   "balls": 0,
+   "wickets": 0,
+   "overs": 0,
+   "conceded": 0
+  },
+  "batsman": {
+   "athlete": {
+    "id": "629058",
+    "name": "Najmul Hossain Shanto",
+    "shortName": "Shanto",
+    "fullName": "Najmul Hossain Shanto",
+    "displayName": "Najmul Hossain Shanto"
+   },
+   "team": {
+    "id": "25",
+    "name": "Bangladesh",
+    "abbreviation": "BAN",
+    "displayName": "Bangladesh"
+   },
+   "totalRuns": 0,
+   "faced": 2,
+   "fours": 0,
+   "runs": 0,
+   "sixes": 0
+  },
+  "otherBatsman": {
+   "athlete": {
+    "id": "990081",
+    "name": "Mohammad Naim",
+    "shortName": "",
+    "fullName": "Mohammad Naim Sheikh",
+    "displayName": "Mohammad Naim"
+   },
+   "team": {
+    "id": "25",
+    "name": "Bangladesh",
+    "abbreviation": "BAN",
+    "displayName": "Bangladesh"
+   },
+   "totalRuns": 0,
+   "faced": 0,
+   "fours": 0,
+   "runs": 0,
+   "sixes": 0
+  },
+  "innings": {
+   "id": "298867",
+   "runRate": 0,
+   "remainingBalls": 298,
+   "byes": 0,
+   "number": 1,
+   "balls": 2,
+   "noBalls": 0,
+   "wickets": 0,
+   "legByes": 0,
+   "ballLimit": 300,
+   "target": 0,
+   "session": 1,
+   "day": 1,
+   "fallOfWickets": 0,
+   "trailBy": 0,
+   "leadBy": 0,
+   "remainingOvers": 49.4,
+   "totalRuns": 0,
+   "wides": 0,
+   "runs": 0
+  },
+  "over": {
+   "ball": 2,
+   "balls": 6,
+   "complete": false,
+   "limit": 50.0,
+   "maiden": 1,
+   "noBall": 0,
+   "wide": 0,
+   "legByes": 0,
+   "byes": 0,
+   "number": 1,
+   "runs": 0,
+   "wickets": 0,
+   "overs": 0.2,
+   "actual": 0.2,
+   "unique": 0.02
+  },
+  "dismissal": {
+   "dismissal": false,
+   "bowled": false,
+   "type": "",
+   "bowler": {
+    "athlete": {
+     "id": "542023",
+     "name": "Lungi Ngidi",
+     "shortName": "Ngidi",
+     "fullName": "Lungisani True-man Ngidi",
+     "displayName": "Lungi Ngidi"
+    }
+   },
+   "batsman": {
+    "athlete": {
+     "id": "629058",
+     "name": "Najmul Hossain Shanto",
+     "shortName": "Shanto",
+     "fullName": "Najmul Hossain Shanto",
+     "displayName": "Najmul Hossain Shanto"
+    }
+   },
+   "text": "",
+   "minutes": 0,
+   "retiredText": ""
+  },
+  "bbbTimestamp": 1796643306000
+ },
+ {
+  "id": "130",
+  "clock": "00:00",
+  "date": "2026-12-08T13:30Z",
+  "playType": {
+   "id": "2",
+   "description": "no run"
+  },
+  "team": {
+   "id": "25",
+   "name": "Bangladesh",
+   "abbreviation": "BAN",
+   "displayName": "Bangladesh"
+  },
+  "mediaId": 0,
+  "period": 1,
+  "periodText": "1st innings",
+  "preText": "Slightly nervy start by Shanto",
+  "text": "length just outside off. Shanto gets a decent stride in and prods it down the ground",
+  "postText": "",
+  "shortText": "Ngidi to Najmul Hossain Shanto, no run",
+  "homeScore": "0/0",
+  "awayScore": "0",
+  "scoreValue": 0,
+  "sequence": 100003,
+  "athletesInvolved": [
+   {
+    "id": "542023",
+    "name": "Lungi Ngidi",
+    "shortName": "Ngidi",
+    "displayName": "Lungi Ngidi"
+   },
+   {
+    "id": "629058",
+    "name": "Najmul Hossain Shanto",
+    "shortName": "Shanto",
+    "displayName": "Najmul Hossain Shanto"
+   }
+  ],
+  "bowler": {
+   "athlete": {
+    "id": "542023",
+    "name": "Lungi Ngidi",
+    "shortName": "Ngidi",
+    "fullName": "Lungisani True-man Ngidi",
+    "displayName": "Lungi Ngidi"
+   },
+   "team": {
+    "id": "3",
+    "name": "South Africa",
+    "abbreviation": "SA",
+    "displayName": "South Africa"
+   },
+   "maidens": 0,
+   "balls": 3,
+   "wickets": 0,
+   "overs": 0.3,
+   "conceded": 0
+  },
+  "otherBowler": {
+   "athlete": {},
+   "team": {
+    "id": "3",
+    "name": "South Africa",
+    "abbreviation": "SA",
+    "displayName": "South Africa"
+   },
+   "maidens": 0,
+   "balls": 0,
+   "wickets": 0,
+   "overs": 0,
+   "conceded": 0
+  },
+  "batsman": {
+   "athlete": {
+    "id": "629058",
+    "name": "Najmul Hossain Shanto",
+    "shortName": "Shanto",
+    "fullName": "Najmul Hossain Shanto",
+    "displayName": "Najmul Hossain Shanto"
+   },
+   "team": {
+    "id": "25",
+    "name": "Bangladesh",
+    "abbreviation": "BAN",
+    "displayName": "Bangladesh"
+   },
+   "totalRuns": 0,
+   "faced": 3,
+   "fours": 0,
+   "runs": 0,
+   "sixes": 0
+  },
+  "otherBatsman": {
+   "athlete": {
+    "id": "990081",
+    "name": "Mohammad Naim",
+    "shortName": "",
+    "fullName": "Mohammad Naim Sheikh",
+    "displayName": "Mohammad Naim"
+   },
+   "team": {
+    "id": "25",
+    "name": "Bangladesh",
+    "abbreviation": "BAN",
+    "displayName": "Bangladesh"
+   },
+   "totalRuns": 0,
+   "faced": 0,
+   "fours": 0,
+   "runs": 0,
+   "sixes": 0
+  },
+  "innings": {
+   "id": "298867",
+   "runRate": 0,
+   "remainingBalls": 297,
+   "byes": 0,
+   "number": 1,
+   "balls": 3,
+   "noBalls": 0,
+   "wickets": 0,
+   "legByes": 0,
+   "ballLimit": 300,
+   "target": 0,
+   "session": 1,
+   "day": 1,
+   "fallOfWickets": 0,
+   "trailBy": 0,
+   "leadBy": 0,
+   "remainingOvers": 49.3,
+   "totalRuns": 0,
+   "wides": 0,
+   "runs": 0
+  },
+  "over": {
+   "ball": 3,
+   "balls": 6,
+   "complete": false,
+   "limit": 50.0,
+   "maiden": 1,
+   "noBall": 0,
+   "wide": 0,
+   "legByes": 0,
+   "byes": 0,
+   "number": 1,
+   "runs": 0,
+   "wickets": 0,
+   "overs": 0.3,
+   "actual": 0.3,
+   "unique": 0.03
+  },
+  "dismissal": {
+   "dismissal": false,
+   "bowled": false,
+   "type": "",
+   "bowler": {
+    "athlete": {
+     "id": "542023",
+     "name": "Lungi Ngidi",
+     "shortName": "Ngidi",
+     "fullName": "Lungisani True-man Ngidi",
+     "displayName": "Lungi Ngidi"
+    }
+   },
+   "batsman": {
+    "athlete": {
+     "id": "629058",
+     "name": "Najmul Hossain Shanto",
+     "shortName": "Shanto",
+     "fullName": "Najmul Hossain Shanto",
+     "displayName": "Najmul Hossain Shanto"
+    }
+   },
+   "text": "",
+   "minutes": 0,
+   "retiredText": ""
+  },
+  "bbbTimestamp": 1796643331000
+ }
+]

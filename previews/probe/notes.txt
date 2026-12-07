@@ -1,0 +1,20 @@
+Jordan Hermann 1255248 https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png -> 200 image/png 20441
+Jordan Hermann 1255248 https://a.espncdn.com/i/headshots/cricket/players/full/1255248.png -> 404 text/html 1
+Jordan Hermann 1255248 https://a.espncdn.com/combiner/i?img=/i/headshots/cricket/players/full/1255248.png&w=350&h=254 -> 404 text/html 1
+Sinethemba Qeshile 952207 https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png -> 200 image/png 20441
+Sinethemba Qeshile 952207 https://a.espncdn.com/i/headshots/cricket/players/full/952207.png -> 404 text/html 1
+Sinethemba Qeshile 952207 https://a.espncdn.com/combiner/i?img=/i/headshots/cricket/players/full/952207.png&w=350&h=254 -> 404 text/html 1
+Tony de Zorzi 697183 https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png -> 200 image/png 20441
+Tony de Zorzi 697183 https://a.espncdn.com/i/headshots/cricket/players/full/697183.png -> 404 text/html 1
+Tony de Zorzi 697183 https://a.espncdn.com/combiner/i?img=/i/headshots/cricket/players/full/697183.png&w=350&h=254 -> 404 text/html 1
+Najmul Hossain Shanto 629058 https://a.espncdn.com/i/headshots/cricket/players/full/629058.png -> 404 text/html 1
+Najmul Hossain Shanto 629058 https://a.espncdn.com/i/headshots/cricket/players/full/629058.png -> 404 text/html 1
+Najmul Hossain Shanto 629058 https://a.espncdn.com/combiner/i?img=/i/headshots/cricket/players/full/629058.png&w=350&h=254 -> 404 text/html 1
+Mohammad Naim 990081 https://a.espncdn.com/i/headshots/cricket/players/full/990081.png -> 404 text/html 1
+Mohammad Naim 990081 https://a.espncdn.com/i/headshots/cricket/players/full/990081.png -> 404 text/html 1
+Mohammad Naim 990081 https://a.espncdn.com/combiner/i?img=/i/headshots/cricket/players/full/990081.png&w=350&h=254 -> 404 text/html 1
+Litton Das 536936 https://a.espncdn.com/i/headshots/cricket/players/full/536936.png -> 404 text/html 1
+Litton Das 536936 https://a.espncdn.com/i/headshots/cricket/players/full/536936.png -> 404 text/html 1
+Litton Das 536936 https://a.espncdn.com/combiner/i?img=/i/headshots/cricket/players/full/536936.png&w=350&h=254 -> 404 text/html 1
+athlete api -> 200 {"athlete":{"id":"1255248","uid":"s:200~a:1255248","guid":"a003e898-efdd-3f4a-9936-bfd4e64cb92a","type":"cricket","firstName":"Jordan","lastName":"Hermann","displayName":"Jordan Hermann","fullName":"Jordan Hermann","shortName":"Jordan Hermann","links":[{"language":"en","rel":["playercard","desktop"],"href":"https://www.cricinfo.com/ci/content/player/1255248.html","text":"Player Card","shortText":"Player Card","isExternal":false,"isPremium":false}],"headshot":{"href":"https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png","rel":["full","default"]},"position":{"id":"MBT","name":"Middle-order batter","abbreviation":"MBT","leaf":true,"parent":{"leaf":false},"slug":"middle-order-batter"},"team":{"id":"3","uid":"s:200~t:3","slug":"south-africa","location":"South Africa","name":"South Africa","nickname":"South Africa","abbreviation":"SA","displayName":"South Africa","shortDisplayName":"SA","color":"#ace411","isActive":true,"logos":[{"href":"https://a.espncdn.com/i/teamlogos/cricket/500/3.png","rel":["full","default"]}],"links":[{"language":"en","rel":["clubhouse","desktop"],"href":"https://www.espn.in/cricket/team/_/id/3/south-africa","text":"Clubhouse","shortText":"Clubhouse","isExternal":false,"isPremium":false},{"language":"en","rel":["fixtures","desktop"],"href":"https://www.espn.in/cricket/scores/team/3/south-africa","text":"Fixtures","shortText":"Fixtures","isExternal":false,"isPremium":false},{"language":"en","rel":["statistics","desktop"],"href":"http
+gemini models: models/gemini-2.5-flash-preview-tts, models/gemini-2.5-pro-preview-tts, models/gemini-3.1-flash-tts-preview, models/gemini-3.8-flash-tts, models/gemini-3.8-flash-lite-tts, models/gemini-2.5-flash-native-audio-latest, models/gemini-2.5-flash-native-audio-preview-09-2025, models/gemini-2.5-flash-native-audio-preview-12-2025
