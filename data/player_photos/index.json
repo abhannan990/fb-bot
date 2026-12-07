@@ -27,7 +27,7 @@
   "team": "Pakistan"
  },
  "bjorn-fortuin": {
-  "checked": 1796665984,
+  "checked": 1796668559,
   "credit": "bbc.co.uk",
   "file": "bjorn-fortuin.jpg",
   "name": "Bjorn Fortuin",
@@ -54,7 +54,7 @@
   "team": "Sri Lanka"
  },
  "dewald-brevis": {
-  "checked": 1796665962,
+  "checked": 1796668549,
   "credit": "cricgram.com",
   "file": "dewald-brevis.jpg",
   "name": "Dewald Brevis",
@@ -63,11 +63,12 @@
   "team": "South Africa"
  },
  "duan-jansen": {
-  "checked": 1796666507,
-  "credit": "firstsportz.com",
+  "check": "ok, team kit 94%",
+  "checked": 1796668602,
+  "credit": "gloscricket.co.uk",
   "file": "duan-jansen.jpg",
   "name": "Duan Jansen",
-  "score": 16.310000000000002,
+  "score": 25.45,
   "source": "web",
   "team": "South Africa"
  },
@@ -117,11 +118,12 @@
   "team": "Pakistan"
  },
  "jaker-ali": {
-  "checked": 1796666571,
-  "credit": "daily-sun.com",
+  "check": "ok, team kit 90%",
+  "checked": 1796668780,
+  "credit": "mykhel.com",
   "file": "jaker-ali.jpg",
   "name": "Jaker Ali",
-  "score": 17.15,
+  "score": 26.17,
   "source": "web",
   "team": "Bangladesh"
  },
@@ -144,7 +146,7 @@
   "team": "England"
  },
  "jordan-hermann": {
-  "checked": 1796666468,
+  "checked": 1796668512,
   "credit": "bbc.com",
   "file": "jordan-hermann.jpg",
   "name": "Jordan Hermann",
@@ -162,20 +164,22 @@
   "team": "New Zealand"
  },
  "keshav-maharaj": {
-  "checked": 1796666053,
+  "check": "ok, other kit 17%",
+  "checked": 1796668652,
   "credit": "Dave Morton / Public domain / Wikimedia Commons",
   "file": "keshav-maharaj.jpg",
   "name": "Keshav Maharaj",
-  "score": 12.69,
+  "score": 0.3,
   "source": "wikimedia-lead",
   "team": "South Africa"
  },
  "khaled-ahmed": {
-  "checked": 1796666587,
-  "credit": "probatsman.com",
+  "check": "ok, team kit 72%",
+  "checked": 1796668837,
+  "credit": "ipl.com",
   "file": "khaled-ahmed.jpg",
   "name": "Khaled Ahmed",
-  "score": 21.2,
+  "score": 21.18,
   "source": "web",
   "team": "Bangladesh"
  },
@@ -189,16 +193,17 @@
   "team": "Sri Lanka"
  },
  "litton-das": {
-  "checked": 1796666558,
-  "credit": "hindustantimes.com",
+  "check": "ok, team kit 64%",
+  "checked": 1796668721,
+  "credit": "crictracker.com",
   "file": "litton-das.jpg",
   "name": "Litton Das",
-  "score": 21.0,
+  "score": 29.04,
   "source": "web",
   "team": "Bangladesh"
  },
  "lungi-ngidi": {
-  "checked": 1796666070,
+  "checked": 1796668667,
   "credit": "insidesport.in",
   "file": "lungi-ngidi.jpg",
   "name": "Lungi Ngidi",
@@ -216,7 +221,8 @@
   "team": "Sri Lanka"
  },
  "mehidy-hasan-miraz": {
-  "checked": 1796666224,
+  "check": "ok",
+  "checked": 1796668797,
   "credit": "Nurunnaby Chowdhury (Hasive) / CC BY-SA 4.0 / Wikimedia Commons",
   "file": "mehidy-hasan-miraz.jpg",
   "name": "Mehidy Hasan Miraz",
@@ -225,11 +231,12 @@
   "team": "Bangladesh"
  },
  "mohammad-naim": {
-  "checked": 1796666549,
-  "credit": "espncricinfo.com",
+  "check": "ok, team kit 87%",
+  "checked": 1796668703,
+  "credit": "livehindustan.com",
   "file": "mohammad-naim.jpg",
   "name": "Mohammad Naim",
-  "score": 5.89,
+  "score": 31.43,
   "source": "web",
   "team": "Bangladesh"
  },
@@ -243,7 +250,8 @@
   "team": "Pakistan"
  },
  "najmul-hossain-shanto": {
-  "checked": 1796666538,
+  "check": "ok",
+  "checked": 1796668682,
   "credit": "tob.news",
   "file": "najmul-hossain-shanto.jpg",
   "name": "Najmul Hossain Shanto",
@@ -261,7 +269,7 @@
   "team": "Pakistan"
  },
  "parvez-hossain-emon": {
-  "checked": 1796666200,
+  "checked": 1796668760,
   "credit": "crictracker.com",
   "file": "parvez-hossain-emon.jpg",
   "name": "Parvez Hossain Emon",
@@ -288,12 +296,13 @@
   "team": "Sri Lanka"
  },
  "quinton-de-kock": {
-  "checked": 1796666013,
-  "credit": "sportphotogallery.com",
+  "check": "ok",
+  "checked": 1796668636,
+  "credit": "NAPARAZZI / CC BY-SA 2.0 / Wikimedia Commons",
   "file": "quinton-de-kock.jpg",
   "name": "Quinton de Kock",
-  "score": 14.36,
-  "source": "web",
+  "score": 14.78,
+  "source": "wikimedia",
   "team": "South Africa"
  },
  "rashid-khan": {
@@ -306,11 +315,12 @@
   "team": "Afghanistan"
  },
  "ripon-mondol": {
-  "checked": 1796666608,
-  "credit": "tob.news",
+  "check": "ok, team kit 73%",
+  "checked": 1796668861,
+  "credit": "khelnow.com",
   "file": "ripon-mondol.jpg",
   "name": "Ripon Mondol",
-  "score": 14.02,
+  "score": 15.530000000000001,
   "source": "web",
   "team": "Bangladesh"
  },
@@ -387,7 +397,7 @@
   "team": "India"
  },
  "sinethemba-qeshile": {
-  "checked": 1796665929,
+  "checked": 1796668523,
   "credit": "sacricketmag.com",
   "file": "sinethemba-qeshile.jpg",
   "name": "Sinethemba Qeshile",
@@ -414,7 +424,7 @@
   "team": "India"
  },
  "tanvir-islam": {
-  "checked": 1796666596,
+  "checked": 1796668847,
   "credit": "worldcupdreamteam.org",
   "file": "tanvir-islam.jpg",
   "name": "Tanvir Islam",
@@ -423,7 +433,7 @@
   "team": "Bangladesh"
  },
  "taskin-ahmed": {
-  "checked": 1796666235,
+  "checked": 1796668816,
   "credit": "cricketaddictor.com",
   "file": "taskin-ahmed.jpg",
   "name": "Taskin Ahmed",
@@ -432,16 +442,17 @@
   "team": "Bangladesh"
  },
  "tiaan-van-vuuren": {
-  "checked": 1796666529,
-  "credit": "sacricketmag.com",
+  "check": "ok, team kit 85%",
+  "checked": 1796668623,
+  "credit": "za.headtopics.com",
   "file": "tiaan-van-vuuren.jpg",
   "name": "Tiaan van Vuuren",
-  "score": 14.07,
+  "score": 28.86,
   "source": "web",
   "team": "South Africa"
  },
  "tony-de-zorzi": {
-  "checked": 1796666483,
+  "checked": 1796668534,
   "credit": "wisden.com",
   "file": "tony-de-zorzi.jpg",
   "name": "Tony de Zorzi",
@@ -450,7 +461,8 @@
   "team": "South Africa"
  },
  "towhid-hridoy": {
-  "checked": 1796666128,
+  "check": "ok",
+  "checked": 1796668741,
   "credit": "Niriho khoka / CC BY 4.0 / Wikimedia Commons",
   "file": "towhid-hridoy.jpg",
   "name": "Towhid Hridoy",
@@ -459,11 +471,12 @@
   "team": "Bangladesh"
  },
  "tristan-stubbs": {
-  "checked": 1796666494,
+  "check": "ok, team kit 95%",
+  "checked": 1796668582,
   "credit": "cricxtasy.news",
   "file": "tristan-stubbs.jpg",
   "name": "Tristan Stubbs",
-  "score": 16.65,
+  "score": 26.65,
   "source": "web",
   "team": "South Africa"
  },
