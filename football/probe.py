@@ -13,12 +13,16 @@ rng = f"{today - dt.timedelta(days=8):%Y%m%d}-{today + dt.timedelta(days=2):%Y%m
 B = "https://site.api.espn.com/apis/site/v2/sports/soccer/{}/"
 lst = []
 for lg in ("eng.1", "uefa.champions", "esp.1", "ita.1", "ger.1", "ksa.1", "fra.1"):
-    try:
-        j = _get(B.format(lg) + "scoreboard", dates=rng)
-    except Exception as e:
-        print(lg, "failed", e)
-        continue
-    for ev in j.get("events", []):
+    evs = []
+    for k in range(-8, 2):
+        d = today + dt.timedelta(days=k)
+        try:
+            j = _get(B.format(lg) + "scoreboard", dates=f"{d:%Y%m%d}")
+        except Exception as e:
+            print(lg, d, "failed", e)
+            continue
+        evs += j.get("events", [])
+    for ev in evs:
         c = ev["competitions"][0]
         sc = [x.get("score") for x in c["competitors"]]
         lst.append([lg, ev["id"], ev["date"], ev["name"], ev["status"]["type"]["state"], sc])

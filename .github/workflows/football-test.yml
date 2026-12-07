@@ -29,12 +29,13 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+      - name: Raw data check
+        run: pip install -q requests && python -m football.probe previews/football/probe
       - name: Install
+        if: false
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -r requirements.txt
-      - name: Raw data check
-        run: python -m football.probe previews/football/probe
       - name: Save
         if: always()
         run: |
