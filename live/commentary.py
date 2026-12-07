@@ -533,7 +533,7 @@ def _say_gemini(text, expert, excited, sample_rate):
             pcm = base64.b64decode(part["data"])
             rate = int(re.search(r"rate=(\d+)", part.get("mimeType", "")).group(1)) if "rate=" in part.get("mimeType", "") else 24000
             secs = len(pcm) / 2 / rate
-            if secs > len(text.split()) * 0.6 + 3:   # it read more than the line (e.g. the instruction): not used
+            if secs > len(text.split()) * 0.8 + 4:   # it read more than the line (e.g. the instruction): not used
                 log(f"Gemini voice {model}: clip too long ({secs:.0f}s for {len(text.split())} words), using the backup voice")
                 return None
             return subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", "-",
