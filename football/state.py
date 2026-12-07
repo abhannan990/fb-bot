@@ -1,0 +1,133 @@
+"""Running match state built from the events (score, counted stats, key moments, attack momentum), so a replay of a
+finished match shows the numbers as they were at that minute. Possession comes from the live team stats."""
+GOALS = ("goal", "own_goal", "penalty_goal")
+KEY = GOALS + ("yellow", "red", "sub", "penalty_miss")
+WEIGHT = {"goal": 6, "own_goal": 4, "penalty_goal": 6, "save": 3, "chance": 2, "blocked": 2, "post": 4,
+          "corner": 1.5, "penalty_won": 4, "penalty_miss": 3, "offside": 0.5}
+PERIOD = {1: "1ST HALF", 2: "2ND HALF", 3: "EXTRA TIME", 4: "EXTRA TIME", 5: "PENALTIES"}
+
+
+class Game:
+    def __init__(self, info):
+        self.info = info
+        self.teams = info["teams"]
+        self.score = [0, 0]
+        self.count = {k: [0, 0] for k in ("shots", "on_target", "corners", "fouls", "yellow", "red", "offsides")}
+        self.key = []
+        self.momentum = {}
+        self.minute = None
+        self.minute_text = ""
+        self.period = 0
+        self.mode = "pre"          # pre / live / half_time / full_time
+        self.possession = None
+
+    def side_i(self, ev):
+        return 0 if ev.get("side") == "home" else 1
+
+    def apply(self, ev):
+        k = ev["kind"]
+        i = self.side_i(ev)
+        if ev.get("period"):
+            self.period = ev["period"]
+        if ev.get("min") is not None:
+            # first-half added time stays on the 45th minute of the graph (the second half starts at 45 again)
+            self.minute = min(ev["min"], 45) if self.period == 1 else ev["min"]
+            self.minute_text = ev.get("minute") or ""
+        if k in GOALS:
+            if ev.get("score") and None not in ev["score"]:
+                self.score = list(ev["score"])
+            else:
+                self.score[i] += 1
+        elif ev.get("score") and None not in ev["score"]:
+            self.score = list(ev["score"])
+        if k in GOALS + ("save", "chance", "blocked", "post", "penalty_miss") and k != "own_goal":
+            self.count["shots"][i] += 1
+            if k in ("goal", "penalty_goal", "save"):
+                self.count["on_target"][i] += 1
+        if k == "corner":
+            self.count["corners"][i] += 1
+        if k == "foul":
+            self.count["fouls"][i] += 1
+        if k == "offside":
+            self.count["offsides"][i] += 1
+        if k == "yellow":
+            self.count["yellow"][i] += 1
+        if k == "red":
+            self.count["red"][i] += 1
+        if k in KEY:
+            self.key.append(ev)
+        if k in WEIGHT and ev.get("side") and self.minute is not None:
+            b = min(self.minute, 120) // 3 * 3
+            h, a = self.momentum.get(b, (0, 0))
+            w = WEIGHT[k]
+            self.momentum[b] = (h + w, a) if i == 0 else (h, a + w)
+        if k in ("kickoff", "second_half") or (self.mode == "pre" and ev.get("min") is not None):
+            self.mode = "live"
+        if k == "second_half":
+            self.period = 2
+        if k == "half_time":
+            self.mode = "half_time"
+        if k == "full_time":
+            self.mode = "full_time"
+
+    def set_live(self, info):
+        """Live team stats from the feed: possession."""
+        st = info.get("stats") or {}
+        try:
+            h = float(st["home"]["possessionPct"])
+            a = float(st["away"]["possessionPct"])
+            if h + a > 0:
+                self.possession = [round(h * 100 / (h + a)), 100 - round(h * 100 / (h + a))]
+        except Exception:
+            pass
+
+    def view(self):
+        stats = dict(self.count)
+        if self.possession:
+            stats["possession"] = self.possession
+        return {"score": self.score, "stats": stats, "key": self.key, "momentum": self.momentum,
+                "minute": self.minute, "mode": self.mode}
+
+    def period_text(self):
+        if self.mode == "half_time":
+            return "HT"
+        if self.mode == "full_time":
+            return "FT"
+        return PERIOD.get(self.period, "")
+
+    def facts(self):
+        """The match situation for the commentators (only facts)."""
+        a, b = self.teams[0]["name"], self.teams[1]["name"]
+        st = self.view()["stats"]
+        f = {"home": a, "away": b, "score": f"{a} {self.score[0]}-{self.score[1]} {b}",
+             "minute": self.minute_text or "before kick-off", "competition": self.info.get("league"),
+             "shots": f"{st['shots'][0]}-{st['shots'][1]}", "on target": f"{st['on_target'][0]}-{st['on_target'][1]}",
+             "corners": f"{st['corners'][0]}-{st['corners'][1]}"}
+        if st.get("possession"):
+            f["possession"] = f"{st['possession'][0]}%-{st['possession'][1]}%"
+        goals = [f"{e.get('player')} {e.get('minute')} ({e.get('team')})" + (" own goal" if e['kind'] == 'own_goal' else "")
+                 for e in self.key if e["kind"] in GOALS]
+        if goals:
+            f["goals"] = goals
+        cards = [f"{e.get('player')} {e['kind']} {e.get('minute')}" for e in self.key if e["kind"] in ("yellow", "red")]
+        if cards:
+            f["cards"] = cards[-4:]
+        if self.info.get("standings"):
+            f["table"] = {k: f"position {v.get('pos')}, {v.get('pts')} points" for k, v in self.info["standings"].items()}
+        return f
+
+    def match_brief(self):
+        """For the pre-match talk."""
+        out = {"home": self.teams[0]["name"], "away": self.teams[1]["name"], "competition": self.info.get("league"),
+               "venue": self.info.get("venue"), "city": self.info.get("city")}
+        for side in ("home", "away"):
+            L = (self.info.get("lineups") or {}).get(side) or {}
+            xi = [p["name"] for p in L.get("players", []) if p.get("starter")]
+            if xi:
+                out[f"{side} line-up ({L.get('formation') or ''})"] = xi
+        for t in self.teams:
+            if t.get("form"):
+                out[f"{t['name']} recent form"] = t["form"]
+        if self.info.get("standings"):
+            out["table"] = {k: f"position {v.get('pos')}, {v.get('pts')} points" for k, v in self.info["standings"].items()}
+        return out

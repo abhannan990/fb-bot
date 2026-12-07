@@ -1,0 +1,792 @@
+"""The football live screen (1920x1080), all our own graphics drawn from match data:
+
+- top: score bug with both crests, the match clock and the competition
+- left: a live tactical pitch: both starting line-ups in their formations, and every event drawn where it
+  happened (shots fly to goal, corners from the flag, fouls and offsides marked), the player involved lit up
+- right: live team stats (possession, shots, on target, corners, fouls, cards) and the key events so far
+- bottom: the attack-momentum graph over the 90 minutes, and a caption bar for what just happened
+- pop-ups: GOAL (full screen, scoring team's colours), red card, substitution, yellow card, half-time / full-time
+"""
+import io
+import math
+import os
+import random
+
+import requests
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+from bot.util import log
+from football.data import shape
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONTS = os.path.join(ROOT, "assets", "fonts")
+W, H = 1920, 1080
+BG = (7, 11, 26)
+PANEL = (14, 20, 42)
+PANEL2 = (22, 30, 60)
+LINE = (44, 56, 98)
+WHITE = (255, 255, 255)
+MUTED = (150, 160, 195)
+CYAN = (0, 224, 255)
+GOLD = (255, 200, 40)
+RED = (235, 40, 55)
+YELLOW = (255, 214, 0)
+GREEN = (60, 230, 120)
+BRAND = os.environ.get("FOOTBALL_BRAND", "AH FOOTBALL")
+
+PX0, PY0, PW, PH = 56, 196, 1110, 700      # the pitch
+RX0, RX1 = 1200, 1866                      # right panel
+
+_fonts = {}
+
+
+def font(name, size):
+    k = (name, size)
+    if k not in _fonts:
+        _fonts[k] = ImageFont.truetype(os.path.join(FONTS, name), size)
+    return _fonts[k]
+
+
+A = lambda s: font("Anton-Regular.ttf", s)
+BB = lambda s: font("BebasNeue-Regular.ttf", s)
+IK = lambda s: font("Inter-Black.otf", s)
+IB = lambda s: font("Inter-Bold.otf", s)
+IM = lambda s: font("Inter-Medium.otf", s)
+
+
+def lum(c):
+    return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
+
+
+def mix(a, b, k):
+    return tuple(int(a[i] + (b[i] - a[i]) * k) for i in range(3))
+
+
+def bright(c, min_l=95):
+    """A version of the colour that reads on the dark screen."""
+    c = tuple(c)
+    k = 0
+    while lum(c) < min_l and k < 8:
+        c = mix(c, WHITE, 0.22)
+        k += 1
+    return c
+
+
+def ink(c):
+    return (10, 12, 20) if lum(c) > 150 else WHITE
+
+
+def dist(a, b):
+    return sum((a[i] - b[i]) ** 2 for i in range(3)) ** 0.5
+
+
+def team_colours(info, kit=True):
+    """(home, away) colours: the kit of the day when known (kit=True), else the club colour; kept apart."""
+    out = []
+    for t in info["teams"][:2]:
+        k = ((info.get("lineups") or {}).get(t["side"]) or {}).get("kit") if kit else None
+        out.append(tuple(k or t["color"]))
+    if len(out) < 2:
+        out += [(200, 30, 40), (30, 90, 220)][len(out):]
+    if dist(out[0], out[1]) < 90:
+        t = info["teams"][1]
+        alt = t.get("alt") or WHITE
+        out[1] = tuple(alt) if dist(out[0], alt) >= 90 else (WHITE if lum(out[0]) < 150 else (20, 30, 60))
+    return out
+
+
+_CREST = {}
+_MASTER = {}
+
+
+def _master(team):
+    """The club badge from the feed, downloaded once per team (None when not available)."""
+    tid = team.get("id")
+    if tid in _MASTER:
+        return _MASTER[tid]
+    img = None
+    d = os.path.expanduser("~/.cache/football/crests")
+    os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, f"{tid}.png")
+    try:
+        if not os.path.exists(path) and team.get("logo"):
+            r = requests.get(team["logo"], timeout=15)
+            r.raise_for_status()
+            with open(path, "wb") as f:
+                f.write(r.content)
+        if os.path.exists(path):
+            img = Image.open(path).convert("RGBA")
+            bb = img.getbbox()
+            if bb:
+                img = img.crop(bb)
+    except Exception as e:
+        log(f"crest {team.get('name')}: {str(e)[:120]}")
+    _MASTER[tid] = img
+    return img
+
+
+def crest(team, size):
+    """The club badge (or a round badge with the short name), fitted in size x size."""
+    key = (team.get("id"), size)
+    if key in _CREST:
+        return _CREST[key]
+    m = _master(team)
+    if m is not None:
+        img = m.copy()
+        img.thumbnail((size, size), Image.LANCZOS)
+    else:
+        img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        g = ImageDraw.Draw(img)
+        c = tuple(team.get("color") or (120, 120, 120))
+        g.ellipse((2, 2, size - 2, size - 2), fill=c + (255,), outline=WHITE + (255,), width=max(2, size // 30))
+        g.text((size / 2, size / 2), (team.get("abbr") or "?")[:3], font=IK(int(size * 0.32)), fill=ink(c), anchor="mm")
+    _CREST[key] = img
+    return img
+
+
+def paste_c(base, im, cx, cy):
+    base.paste(im, (int(cx - im.width / 2), int(cy - im.height / 2)), im)
+
+
+def fit(text, maker, size, maxw, minsize=14):
+    f = maker(size)
+    while size > minsize and f.getlength(text) > maxw:
+        size -= 2
+        f = maker(size)
+    return f
+
+
+def ease(x):
+    x = max(0.0, min(1.0, x))
+    return 1 - (1 - x) ** 3
+
+
+def short_name(n):
+    parts = (n or "").split()
+    if len(parts) <= 1:
+        return n or ""
+    return parts[-1] if len(parts[-1]) > 3 else " ".join(parts[-2:])
+
+
+ICON = {"goal": "GOAL", "own_goal": "OWN GOAL", "penalty_goal": "PENALTY GOAL", "yellow": "YELLOW CARD",
+        "red": "RED CARD", "sub": "SUBSTITUTION", "save": "SHOT SAVED", "chance": "SHOT OFF TARGET",
+        "blocked": "SHOT BLOCKED", "post": "OFF THE WOODWORK", "corner": "CORNER", "foul": "FOUL",
+        "offside": "OFFSIDE", "penalty_won": "PENALTY!", "penalty_miss": "PENALTY MISSED", "var": "VAR CHECK",
+        "kickoff": "KICK-OFF", "half_time": "HALF-TIME", "second_half": "SECOND HALF", "full_time": "FULL-TIME",
+        "end_regular": "END OF 90 MINUTES", "added_time": "ADDED TIME"}
+GOALS = ("goal", "own_goal", "penalty_goal")
+SHOTS = ("save", "chance", "blocked", "post", "penalty_miss") + GOALS
+
+
+class Screen:
+    def __init__(self, info):
+        self.info = info
+        self.teams = info["teams"]
+        self.cols = team_colours(info)
+        self.dot = [bright(c, 70) if lum(c) < 70 else c for c in self.cols]
+        self.acc = [bright(c, 110) for c in self.cols]     # team colour for text / bars on the dark screen
+        self.state = {}
+        self.base = None
+        self.dirty = True
+        self.anim = None            # current event on the pitch: (ev, start time)
+        self.trail = []             # recent event spots [(x, y, side, kind)]
+        self.popup = None           # (kind, image, start, duration, mode)
+        self.lower = None           # lower-third chip (image, start, duration)
+        self.caption = ("", 0.0, WHITE)
+        self.field = None
+        self.on_pitch = {}          # side -> {slot index: player}
+        self._pitch_layer()
+        self._setup_lineups()
+
+    # ---------- state ----------
+    def set_state(self, st):
+        """st: score [h, a], clock text, period text, stats {name: [h, a]}, key events, momentum buckets, mode."""
+        self.state = st
+        self.dirty = True
+
+    def _setup_lineups(self):
+        self.slots = {}
+        for i, side in enumerate(("home", "away")):
+            L = (self.info.get("lineups") or {}).get(side) or {}
+            starters = [p for p in L.get("players", []) if p.get("starter")]
+            self.slots[side] = [[p, d, w] for p, d, w in shape(starters, L.get("formation"))]
+
+    def substitute(self, side, on, off):
+        for s in self.slots.get(side, []):
+            if s[0]["name"] == off:
+                bench = next((p for p in (self.info["lineups"][side]["players"]) if p["name"] == on), None)
+                s[0] = bench or {"name": on, "last": short_name(on), "no": "", "pos": ""}
+                self.dirty = True
+                return
+
+    def slot_xy(self, side, d, w):
+        cy = PY0 + PH / 2
+        if side == "home":
+            return PX0 + 28 + d * 0.47 * PW, cy + w * 0.43 * PH
+        return PX0 + PW - 28 - d * 0.47 * PW, cy - w * 0.43 * PH
+
+    def spot(self, side, x, y):
+        """ESPN spot (0-100, towards the team's attack) -> screen. Home attacks to the right."""
+        if x is None or y is None:
+            return None
+        x, y = float(x) / 100, float(y) / 100
+        if side != "home":
+            x, y = 1 - x, 1 - y
+        return PX0 + x * PW, PY0 + y * PH
+
+    # ---------- static parts ----------
+    def _pitch_layer(self):
+        img = Image.new("RGB", (PW, PH), (18, 92, 58))
+        g = ImageDraw.Draw(img)
+        n = 14
+        for i in range(n):
+            if i % 2:
+                g.rectangle((i * PW / n, 0, (i + 1) * PW / n, PH), fill=(21, 102, 64))
+        # soft light from the top and darker edges
+        sh = Image.new("L", (PW, PH), 0)
+        sg = ImageDraw.Draw(sh)
+        sg.ellipse((-PW * 0.2, -PH * 0.6, PW * 1.2, PH * 1.1), fill=90)
+        sh = sh.filter(ImageFilter.GaussianBlur(120))
+        img = Image.composite(Image.blend(img, Image.new("RGB", (PW, PH), (60, 170, 110)), 0.25), img, sh)
+        dark = Image.new("RGB", (PW, PH), (6, 30, 22))
+        edge = Image.new("L", (PW, PH), 0)
+        ImageDraw.Draw(edge).rectangle((0, 0, PW, PH), outline=150, width=60)
+        img = Image.composite(dark, img, edge.filter(ImageFilter.GaussianBlur(50)))
+        g = ImageDraw.Draw(img, "RGBA")
+        lc = (235, 255, 240, 170)
+        m = 16
+        sx, sy = (PW - 2 * m) / 105.0, (PH - 2 * m) / 68.0
+        X = lambda v: m + v * sx
+        Y = lambda v: m + v * sy
+        g.rectangle((X(0), Y(0), X(105), Y(68)), outline=lc, width=3)
+        g.line((X(52.5), Y(0), X(52.5), Y(68)), fill=lc, width=3)
+        r = 9.15 * sx
+        g.ellipse((X(52.5) - r, Y(34) - r, X(52.5) + r, Y(34) + r), outline=lc, width=3)
+        g.ellipse((X(52.5) - 5, Y(34) - 5, X(52.5) + 5, Y(34) + 5), fill=lc)
+        def rect(xa, xb, ya, yb, colr=lc):
+            g.rectangle((min(X(xa), X(xb)), Y(ya), max(X(xa), X(xb)), Y(yb)), outline=colr, width=3)
+
+        for left in (True, False):
+            x0 = 0 if left else 105
+            s = 1 if left else -1
+            rect(x0, x0 + s * 16.5, 13.85, 54.15)
+            rect(x0, x0 + s * 5.5, 24.85, 43.15)
+            px = X(x0 + s * 11)
+            g.ellipse((px - 4, Y(34) - 4, px + 4, Y(34) + 4), fill=lc)
+            box = (px - r, Y(34) - r, px + r, Y(34) + r)
+            g.arc(box, -53 if left else 127, 53 if left else 233, fill=lc, width=3)
+            gx = X(x0) - (10 if left else -10)
+            g.rectangle((min(X(x0), gx), Y(30.34), max(X(x0), gx), Y(37.66)), outline=(255, 255, 255, 220), width=3)
+        self.field = img
+        self.goal_y = PY0 + Y(34)
+        self.goal_x = (PX0 + X(0), PX0 + X(105))
+
+    def _scorebug(self, img, g):
+        st = self.state
+        sc = st.get("score") or [t["score"] for t in self.teams]
+        cx = 612
+        # score box
+        g.rounded_rectangle((cx - 556, 26, cx + 556, 150), 26, fill=PANEL, outline=LINE, width=2)
+        for i, t in enumerate(self.teams[:2]):
+            col = self.cols[i]
+            x0, x1 = (cx - 556, cx - 115) if i == 0 else (cx + 115, cx + 556)
+            g.rounded_rectangle((x0 + 8, 34, x1 - 8, 142), 20, fill=PANEL2)
+            bar = (x0 + 8, 34, x0 + 22, 142) if i == 0 else (x1 - 22, 34, x1 - 8, 142)
+            g.rounded_rectangle(bar, 6, fill=col if lum(col) > 40 else self.acc[i])
+            c = crest(t, 92)
+            ccx = x0 + 80 if i == 0 else x1 - 80
+            paste_c(img, c, ccx, 88)
+            name = t["name"].upper()
+            f = fit(name, BB, 66, 270, 40)
+            if f.getlength(name) > 270:
+                name = (t.get("short") or t["name"]).upper()
+                f = fit(name, BB, 66, 270, 30)
+            if i == 0:
+                g.text((x0 + 140, 90), name, font=f, fill=WHITE, anchor="lm")
+            else:
+                g.text((x1 - 140, 90), name, font=f, fill=WHITE, anchor="rm")
+        g.rounded_rectangle((cx - 108, 30, cx + 108, 146), 18, fill=(255, 255, 255))
+        g.text((cx - 50, 90), str(sc[0] if sc[0] is not None else 0), font=A(92), fill=(10, 14, 30), anchor="mm")
+        g.text((cx, 86), "-", font=A(70), fill=(120, 130, 150), anchor="mm")
+        g.text((cx + 50, 90), str(sc[1] if sc[1] is not None else 0), font=A(92), fill=(10, 14, 30), anchor="mm")
+        # competition + brand
+        comp = (self.info.get("league") or "").upper()
+        g.rounded_rectangle((RX0 + 20, 34, RX1, 90), 14, fill=PANEL)
+        g.text((RX0 + 44, 62), comp, font=fit(comp, IK, 26, 430), fill=WHITE, anchor="lm")
+        g.rounded_rectangle((RX0 + 20, 98, RX1, 146), 14, fill=PANEL)
+        g.text((RX0 + 44, 122), BRAND, font=IK(24), fill=CYAN, anchor="lm")
+        venue = self.info.get("venue") or ""
+        g.text((RX1 - 20, 122), venue, font=fit(venue, IM, 20, 330), fill=MUTED, anchor="rm")
+
+    def _stats(self, img, g):
+        st = self.state.get("stats") or {}
+        y0, y1 = 166, 600
+        g.rounded_rectangle((RX0, y0, RX1, y1), 22, fill=PANEL)
+        g.text((RX0 + 28, y0 + 34), "MATCH STATS", font=IK(26), fill=WHITE, anchor="lm")
+        for i, t in enumerate(self.teams[:2]):
+            c = crest(t, 40)
+            paste_c(img, c, RX1 - 110 + i * 60, y0 + 34)
+        rows = [("possession", "Possession"), ("shots", "Shots"), ("on_target", "Shots on target"),
+                ("corners", "Corners"), ("fouls", "Fouls"), ("yellow", "Yellow cards")]
+        y = y0 + 88
+        for key, label in rows:
+            a, b = (st.get(key) or [0, 0])[:2]
+            fa, fb = _num(a), _num(b)
+            tot = fa + fb
+            ka = 0.5 if tot == 0 else fa / tot
+            sa = f"{a}%" if key == "possession" else str(a)
+            sb = f"{b}%" if key == "possession" else str(b)
+            g.text((RX0 + 30, y), sa, font=IK(30), fill=WHITE, anchor="lm")
+            g.text((RX1 - 30, y), sb, font=IK(30), fill=WHITE, anchor="rm")
+            g.text(((RX0 + RX1) / 2, y), label.upper(), font=IB(19), fill=MUTED, anchor="mm")
+            bx0, bx1, by = RX0 + 30, RX1 - 30, y + 26
+            mid = bx0 + (bx1 - bx0) * ka
+            g.rounded_rectangle((bx0, by, bx1, by + 10), 5, fill=(32, 40, 74))
+            if tot:
+                g.rounded_rectangle((bx0, by, max(bx0 + 10, mid - 3), by + 10), 5, fill=self.acc[0])
+                g.rounded_rectangle((min(bx1 - 10, mid + 3), by, bx1, by + 10), 5, fill=self.acc[1])
+            y += 64
+
+    def _events(self, img, g):
+        y0, y1 = 616, 896
+        g.rounded_rectangle((RX0, y0, RX1, y1), 22, fill=PANEL)
+        g.text((RX0 + 28, y0 + 32), "KEY MOMENTS", font=IK(26), fill=WHITE, anchor="lm")
+        evs = (self.state.get("key") or [])[-5:]
+        y = y0 + 76
+        if not evs:
+            g.text((RX0 + 28, y + 6), "Goals, cards and changes appear here", font=IM(22), fill=MUTED, anchor="lm")
+        for ev in reversed(evs):
+            side = 0 if ev.get("side") == "home" else 1
+            g.text((RX0 + 30, y), ev.get("minute") or "", font=IK(24), fill=CYAN, anchor="lm")
+            ix = RX0 + 128
+            _icon(g, ev["kind"], ix, y)
+            txt = _event_line(ev)
+            g.text((ix + 30, y), txt, font=fit(txt, IB, 25, RX1 - ix - 110), fill=WHITE, anchor="lm")
+            c = crest(self.teams[side], 34)
+            paste_c(img, c, RX1 - 36, y)
+            y += 46
+
+    def _momentum(self, img, g):
+        x0, x1, y0, y1 = PX0, RX1, 912, 992
+        g.rounded_rectangle((x0, y0, x1, y1), 16, fill=PANEL)
+        g.text((x0 + 18, (y0 + y1) / 2), "MOMENTUM", font=IK(18), fill=MUTED, anchor="lm")
+        gx0, gx1 = x0 + 150, x1 - 20
+        cy = (y0 + y1) / 2
+        g.line((gx0, cy, gx1, cy), fill=LINE, width=2)
+        mom = self.state.get("momentum") or {}
+        span = max(95, int(self.state.get("minute") or 0) + 3)
+        bw = (gx1 - gx0) / (span / 3.0)
+        for b, (h, a) in mom.items():
+            bx = gx0 + (b / 3.0) * bw
+            if h:
+                g.rectangle((bx + 1, cy - min(34, h * 6), bx + bw - 2, cy - 1), fill=self.acc[0])
+            if a:
+                g.rectangle((bx + 1, cy + 1, bx + bw - 2, cy + min(34, a * 6)), fill=self.acc[1])
+        for m in (0, 15, 30, 45, 60, 75, 90):
+            mx = gx0 + (m / 3.0) * bw
+            g.line((mx, y1 - 10, mx, y1 - 4), fill=MUTED, width=2)
+            g.text((mx, y1 - 14), f"{m}'" if m else "", font=IM(14), fill=MUTED, anchor="mb")
+        for ev in self.state.get("key") or []:
+            if ev["kind"] in GOALS and ev.get("min") is not None:
+                mx = gx0 + (min(ev["min"], span) / 3.0) * bw
+                yy = cy - 26 if ev.get("side") == "home" else cy + 26
+                _ball(g, mx, yy, 10)
+        mn = self.state.get("minute")
+        if mn is not None:
+            mx = gx0 + (min(mn, span) / 3.0) * bw
+            g.line((mx, y0 + 6, mx, y1 - 6), fill=CYAN, width=3)
+
+    def _lineup_dots(self, img, g):
+        for i, side in enumerate(("home", "away")):
+            col = self.dot[i]
+            for p, d, w in self.slots.get(side, []):
+                x, y = self.slot_xy(side, d, w)
+                g.ellipse((x - 21, y - 21, x + 21, y + 21), fill=col, outline=WHITE if lum(col) < 200 else (30, 30, 40), width=3)
+                g.text((x, y + 1), str(p.get("no") or ""), font=IK(20), fill=ink(col), anchor="mm")
+                nm = p.get("last") or short_name(p.get("name"))
+                g.text((x, y + 36), nm, font=IB(17), fill=WHITE, anchor="mm", stroke_width=3, stroke_fill=(4, 30, 18))
+        # formations
+        for i, side in enumerate(("home", "away")):
+            L = (self.info.get("lineups") or {}).get(side) or {}
+            if L.get("formation"):
+                txt = L["formation"]
+                x = PX0 + 24 if i == 0 else PX0 + PW - 24
+                g.text((x, PY0 + PH - 22), txt, font=IK(22), fill=(230, 255, 235), anchor="lb" if i == 0 else "rb")
+
+    def _build(self):
+        img = Image.new("RGB", (W, H), BG)
+        g = ImageDraw.Draw(img)
+        # subtle background glow
+        glow = Image.new("RGB", (W, H), BG)
+        gg = ImageDraw.Draw(glow)
+        gg.ellipse((-300, -400, 1100, 500), fill=mix(BG, self.cols[0], 0.25))
+        gg.ellipse((900, -400, 2300, 500), fill=mix(BG, self.cols[1], 0.25))
+        img = glow.filter(ImageFilter.GaussianBlur(180))
+        g = ImageDraw.Draw(img)
+        self._scorebug(img, g)
+        g.rounded_rectangle((PX0 - 8, PY0 - 8, PX0 + PW + 8, PY0 + PH + 8), 18, fill=PANEL)
+        img.paste(self.field, (PX0, PY0))
+        gl = ImageDraw.Draw(img, "RGBA")
+        self._lineup_dots(img, gl)
+        self._stats(img, g)
+        self._events(img, g)
+        self._momentum(img, g)
+        g.rounded_rectangle((PX0, 1004, RX1, 1066), 16, fill=PANEL)
+        self.base = img
+        self.dirty = False
+
+    # ---------- moments ----------
+    def show(self, ev, t, caption=None):
+        """A new event: animate it on the pitch, and pop up the big ones."""
+        k = ev["kind"]
+        side = ev.get("side")
+        si = 0 if side == "home" else 1
+        p = self.spot(side, ev.get("x"), ev.get("y")) if side else None
+        if p:
+            self.anim = (ev, t)
+            self.trail = (self.trail + [(p, si, k)])[-7:]
+        cap = caption or _caption(ev, self)
+        self.caption = (cap, t, self.acc[si] if side else CYAN)
+        if k in GOALS:
+            self.popup = ("goal", self._goal_card(ev), t, 6.0)
+        elif k == "red":
+            self.popup = ("red", self._card_card(ev, RED, "RED CARD"), t, 4.5)
+        elif k in ("half_time", "full_time", "end_regular"):
+            self.popup = ("break", None, t, 1e9 if k != "end_regular" else 6.0)
+        elif k in ("kickoff", "second_half"):
+            self.popup = None
+            self.lower = (self._chip(ICON[k], "", CYAN, None), t, 4.0)
+        elif k == "yellow":
+            self.lower = (self._chip("YELLOW CARD", ev.get("player") or "", YELLOW, si), t, 4.5)
+        elif k == "sub":
+            self.lower = (self._sub_chip(ev, si), t, 5.0)
+            self.substitute(side, ev.get("on"), ev.get("off"))
+        elif k in ("penalty_won", "var", "penalty_miss", "post"):
+            self.lower = (self._chip(ICON[k], ev.get("player") or ev.get("team") or "", GOLD, si), t, 4.5)
+
+    def clear_break(self):
+        if self.popup and self.popup[0] == "break":
+            self.popup = None
+
+    def _goal_card(self, ev):
+        si = 0 if ev.get("side") == "home" else 1
+        col = self.cols[si]
+        im = Image.new("RGBA", (W, 520), (0, 0, 0, 0))
+        g = ImageDraw.Draw(im)
+        band = Image.new("RGBA", (W, 520), (0, 0, 0, 0))
+        bg = ImageDraw.Draw(band)
+        bg.polygon([(0, 60), (W, 0), (W, 460), (0, 520)], fill=col + (245,))
+        bg.polygon([(0, 60), (W, 0), (W, 26), (0, 86)], fill=GOLD + (255,))
+        bg.polygon([(0, 494), (W, 434), (W, 460), (0, 520)], fill=GOLD + (255,))
+        im.alpha_composite(band)
+        txt_c = ink(col)
+        word = "OWN GOAL!" if ev["kind"] == "own_goal" else ("PENALTY GOAL!" if ev["kind"] == "penalty_goal" else "GOAL!")
+        g.text((W / 2 + 6, 206), word, font=A(230), fill=(0, 0, 0, 90), anchor="mm")
+        g.text((W / 2, 200), word, font=A(230), fill=txt_c, anchor="mm")
+        who = (ev.get("player") or "").upper()
+        line2 = f"{who}  {ev.get('minute') or ''}"
+        g.text((W / 2, 352), line2, font=fit(line2, IK, 64, 1400), fill=txt_c, anchor="mm")
+        sc = ev.get("score") or self.state.get("score") or [0, 0]
+        a = self.teams[0].get("abbr") or "HOME"
+        b = self.teams[1].get("abbr") or "AWAY"
+        sub = f"{a} {sc[0]} - {sc[1]} {b}"
+        if ev.get("assist"):
+            sub += f"   ·   ASSIST: {ev['assist']}"
+        g.text((W / 2, 428), sub, font=fit(sub, IB, 40, 1500), fill=txt_c, anchor="mm")
+        c = crest(self.teams[si], 250)
+        im.alpha_composite(c, (150, 260 - c.height // 2))
+        im.alpha_composite(c, (W - 150 - c.width, 230 - c.height // 2))
+        return im
+
+    def _card_card(self, ev, colr, word):
+        im = Image.new("RGBA", (1100, 300), (0, 0, 0, 0))
+        g = ImageDraw.Draw(im)
+        g.rounded_rectangle((0, 0, 1100, 300), 30, fill=(10, 12, 26, 240), outline=colr + (255,), width=6)
+        g.rounded_rectangle((60, 50, 200, 250), 14, fill=colr)
+        g.text((260, 100), word, font=A(110), fill=colr, anchor="lm")
+        nm = (ev.get("player") or "").upper()
+        g.text((262, 200), f"{nm}  {ev.get('minute') or ''}", font=fit(nm, IK, 54, 780), fill=WHITE, anchor="lm")
+        g.text((262, 252), ev.get("team") or "", font=IB(32), fill=MUTED, anchor="lm")
+        return im
+
+    def _chip(self, title, text, colr, si):
+        w = 860
+        im = Image.new("RGBA", (w, 120), (0, 0, 0, 0))
+        g = ImageDraw.Draw(im)
+        g.rounded_rectangle((0, 0, w, 120), 20, fill=(10, 14, 30, 240), outline=colr + (255,), width=4)
+        if title in ("YELLOW CARD", "RED CARD"):
+            g.rounded_rectangle((26, 22, 76, 98), 8, fill=colr)
+            tx = 100
+        else:
+            tx = 30
+        g.text((tx, 40), title, font=IK(36), fill=colr, anchor="lm")
+        if text:
+            g.text((tx, 86), text, font=fit(text, IB, 34, w - tx - 120), fill=WHITE, anchor="lm")
+        if si is not None:
+            c = crest(self.teams[si], 84)
+            im.alpha_composite(c, (w - 24 - c.width, 60 - c.height // 2))
+        return im
+
+    def _sub_chip(self, ev, si):
+        w = 860
+        im = Image.new("RGBA", (w, 150), (0, 0, 0, 0))
+        g = ImageDraw.Draw(im)
+        g.rounded_rectangle((0, 0, w, 150), 20, fill=(10, 14, 30, 240), outline=self.acc[si] + (255,), width=4)
+        g.text((30, 34), f"SUBSTITUTION  {ev.get('minute') or ''}", font=IK(32), fill=self.acc[si], anchor="lm")
+        g.polygon([(34, 88), (54, 66), (74, 88)], fill=GREEN)
+        g.text((90, 78), ev.get("on") or "", font=fit(ev.get("on") or "", IB, 32, 560), fill=WHITE, anchor="lm")
+        g.polygon([(34, 112), (54, 134), (74, 112)], fill=RED)
+        g.text((90, 124), ev.get("off") or "", font=fit(ev.get("off") or "", IM, 28, 560), fill=MUTED, anchor="lm")
+        c = crest(self.teams[si], 96)
+        im.alpha_composite(c, (w - 24 - c.width, 75 - c.height // 2))
+        return im
+
+    def _break_panel(self, img, t):
+        """Half-time / full-time: a big panel with the score, the scorers and the key stats."""
+        st = self.state
+        ft = st.get("mode") == "full_time"
+        ov = Image.new("RGBA", (PW + 16, PH + 16), (6, 9, 22, 236))
+        g = ImageDraw.Draw(ov)
+        cx = ov.width / 2
+        g.text((cx, 70), "FULL-TIME" if ft else "HALF-TIME", font=A(84), fill=GOLD, anchor="mm")
+        sc = st.get("score") or [0, 0]
+        for i, tm in enumerate(self.teams[:2]):
+            c = crest(tm, 170)
+            x = cx - 330 if i == 0 else cx + 330
+            ov.alpha_composite(c, (int(x - c.width / 2), int(230 - c.height / 2)))
+            nm = tm["name"].upper()
+            g.text((x, 345), nm, font=fit(nm, BB, 54, 380, 34), fill=WHITE, anchor="mm")
+        g.text((cx, 235), f"{sc[0]} - {sc[1]}", font=A(170), fill=WHITE, anchor="mm")
+        # scorers under each team
+        for i, side in enumerate(("home", "away")):
+            x = cx - 330 if i == 0 else cx + 330
+            y = 395
+            for ev in st.get("key") or []:
+                if ev["kind"] in GOALS and ev.get("side") == side:
+                    s = f"{short_name(ev.get('player'))} {ev.get('minute')}" + (" (OG)" if ev["kind"] == "own_goal" else "")
+                    g.text((x, y), s, font=IM(26), fill=(220, 225, 240), anchor="mm")
+                    y += 34
+        stt = st.get("stats") or {}
+        y = 560
+        for key, label in (("possession", "POSSESSION"), ("shots", "SHOTS"), ("on_target", "ON TARGET"), ("corners", "CORNERS")):
+            a, b = (stt.get(key) or [0, 0])[:2]
+            suf = "%" if key == "possession" else ""
+            g.text((cx - 200, y), f"{a}{suf}", font=IK(34), fill=self.acc[0], anchor="mm")
+            g.text((cx, y), label, font=IB(22), fill=MUTED, anchor="mm")
+            g.text((cx + 200, y), f"{b}{suf}", font=IK(34), fill=self.acc[1], anchor="mm")
+            y += 44
+        img.paste(ov, (PX0 - 8, PY0 - 8), ov)
+
+    # ---------- per frame ----------
+    def frame(self, t, clock_text="", period_text=""):
+        if self.base is None or self.dirty:
+            self._build()
+        img = self.base.copy()
+        g = ImageDraw.Draw(img, "RGBA")
+        # clock under the score
+        cx = 612
+        g.rounded_rectangle((cx - 120, 150, cx + 120, 190), 12, fill=(255, 255, 255))
+        g.text((cx - 12, 170), clock_text, font=IK(28), fill=(10, 14, 30), anchor="rm")
+        g.text((cx + 2, 170), period_text, font=IB(18), fill=(70, 80, 110), anchor="lm")
+        # LIVE pill
+        a = 0.55 + 0.45 * math.sin(t * 5)
+        g.rounded_rectangle((RX1 - 128, 44, RX1 - 14, 80), 10, fill=RED)
+        g.ellipse((RX1 - 116, 54, RX1 - 100, 70), fill=(255, 255, 255, int(255 * a)))
+        g.text((RX1 - 54, 62), "LIVE", font=IK(22), fill=WHITE, anchor="mm")
+        self._draw_pitch_fx(img, g, t)
+        self._draw_caption(img, g, t)
+        if self.lower:
+            chip, t0, dur = self.lower
+            k = t - t0
+            if k > dur:
+                self.lower = None
+            else:
+                x = PX0 + 20 + int((1 - ease(k / 0.35)) * -900) if k < 0.35 else PX0 + 20
+                if k > dur - 0.35:
+                    x = PX0 + 20 - int(ease((k - dur + 0.35) / 0.35) * 900)
+                img.paste(chip, (x, PY0 + PH - chip.height - 20), chip)
+        if self.popup:
+            kind, card, t0, dur = self.popup
+            k = t - t0
+            if k > dur:
+                self.popup = None
+            elif kind == "break":
+                self._break_panel(img, t)
+            elif kind == "goal":
+                self._draw_goal(img, card, k, dur)
+            else:
+                y = 380
+                x = int((W - card.width) / 2)
+                s = ease(k / 0.3)
+                if k > dur - 0.3:
+                    s = 1 - ease((k - dur + 0.3) / 0.3)
+                yy = int(y + (1 - s) * 80)
+                img.paste(card, (x, yy), card)
+        return img.tobytes()
+
+    def _draw_goal(self, img, card, k, dur):
+        # a flash, then the band slides in, holds, and slides out
+        if k < 0.25:
+            fl = Image.new("RGB", (W, H), (255, 255, 255))
+            img.paste(Image.blend(img, fl, 0.6 * (1 - k / 0.25)))
+        x = 0
+        if k < 0.45:
+            x = int(-W * (1 - ease(k / 0.45)))
+        elif k > dur - 0.45:
+            x = int(W * ease((k - dur + 0.45) / 0.45))
+        img.paste(card, (x, 270), card)
+        # confetti in the scoring team's colours
+        rnd = random.Random(int(k * 25))
+        g = ImageDraw.Draw(img)
+        if 0.3 < k < dur - 0.4:
+            for i in range(46):
+                rx = (i * 97 + int(k * 300) * (1 + i % 3)) % W
+                ry = 250 + (i * 53 + int(k * 420) * (1 + i % 2)) % 560
+                c = (GOLD, WHITE, self.acc[0], self.acc[1])[i % 4]
+                g.rectangle((rx, ry, rx + 8, ry + 14), fill=c)
+
+    def _draw_pitch_fx(self, img, g, t):
+        # earlier spots, fading
+        for i, (p, si, k) in enumerate(self.trail[:-1]):
+            al = int(40 + 120 * (i + 1) / len(self.trail))
+            c = self.acc[si]
+            g.ellipse((p[0] - 9, p[1] - 9, p[0] + 9, p[1] + 9), fill=c + (al,), outline=(255, 255, 255, al), width=2)
+        if not self.anim:
+            return
+        ev, t0 = self.anim
+        k = t - t0
+        side = ev.get("side")
+        si = 0 if side == "home" else 1
+        p = self.spot(side, ev.get("x"), ev.get("y"))
+        if not p:
+            return
+        c = self.acc[si]
+        # player lit up
+        for pl, d, w in self.slots.get(side, []):
+            if pl["name"] and pl["name"] == ev.get("player"):
+                x, y = self.slot_xy(side, d, w)
+                r = 28 + 6 * math.sin(t * 6)
+                g.ellipse((x - r, y - r, x + r, y + r), outline=CYAN + (255,), width=4)
+        # pulse at the spot
+        for j in range(2):
+            ph = ((k * 1.2) + j * 0.5) % 1.0
+            r = 12 + 46 * ph
+            g.ellipse((p[0] - r, p[1] - r, p[0] + r, p[1] + r), outline=c + (int(255 * (1 - ph)),), width=4)
+        kind = ev["kind"]
+        if kind in SHOTS and ev.get("x2") is not None:
+            q = self.spot(side, ev.get("x2"), ev.get("y2"))
+            if kind in GOALS:
+                gx = self.goal_x[1] if side == "home" else self.goal_x[0]
+                q = (gx, min(max(q[1], self.goal_y - 22), self.goal_y + 22))
+            f = ease(min(1.0, k / 0.7))
+            bx, by = p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f
+            g.line((p[0], p[1], bx, by), fill=(255, 255, 255, 200), width=4)
+            _ball(g, bx, by, 11)
+            if kind in GOALS and k > 0.7:
+                fl = int(200 * max(0.0, 1 - (k - 0.7) / 1.5))
+                g.ellipse((q[0] - 60, q[1] - 60, q[0] + 60, q[1] + 60), fill=GOLD + (fl // 2,))
+        else:
+            _ball(g, p[0], p[1], 11)
+        # label next to the spot
+        lab = ICON.get(kind, kind.upper())
+        nm = short_name(ev.get("player") or "")
+        txt = f"{lab}" + (f" · {nm}" if nm and kind not in ("corner",) else "")
+        f = IK(22)
+        tw = f.getlength(txt) + 28
+        lx = min(max(p[0] - tw / 2, PX0 + 6), PX0 + PW - tw - 6)
+        ly = p[1] - 76 if p[1] > PY0 + 110 else p[1] + 40
+        g.rounded_rectangle((lx, ly, lx + tw, ly + 38), 10, fill=(8, 12, 26, 225), outline=c + (255,), width=2)
+        g.text((lx + tw / 2, ly + 19), txt, font=f, fill=WHITE, anchor="mm")
+
+    def _draw_caption(self, img, g, t):
+        text, t0, col = self.caption
+        y0, y1 = 1004, 1066
+        g.rounded_rectangle((PX0, y0, PX0 + 16, y1), 8, fill=col)
+        if not text:
+            text = "Live score, stats and commentary for every moment"
+        n = max(0, int((t - t0) * 70))
+        shown = text[:n] if n < len(text) else text
+        g.text((PX0 + 36, (y0 + y1) / 2), shown, font=fit(text, IB, 32, RX1 - PX0 - 60), fill=WHITE, anchor="lm")
+
+
+def _num(v):
+    try:
+        return float(str(v).strip("%"))
+    except Exception:
+        return 0.0
+
+
+def _ball(g, x, y, r):
+    g.ellipse((x - r, y - r, x + r, y + r), fill=WHITE, outline=(20, 20, 20), width=2)
+    g.regular_polygon((x, y, r * 0.45), 5, fill=(20, 20, 20))
+
+
+def _icon(g, kind, x, y):
+    if kind in GOALS:
+        _ball(g, x, y, 12)
+    elif kind in ("yellow", "red"):
+        g.rounded_rectangle((x - 9, y - 13, x + 9, y + 13), 3, fill=YELLOW if kind == "yellow" else RED)
+    elif kind == "sub":
+        g.polygon([(x - 12, y - 2), (x - 5, y - 12), (x + 2, y - 2)], fill=GREEN)
+        g.polygon([(x - 2, y + 2), (x + 5, y + 12), (x + 12, y + 2)], fill=RED)
+    else:
+        g.ellipse((x - 8, y - 8, x + 8, y + 8), fill=CYAN)
+
+
+def _event_line(ev):
+    k = ev["kind"]
+    if k in GOALS:
+        s = short_name(ev.get("player"))
+        if k == "own_goal":
+            s += " (OG)"
+        elif k == "penalty_goal":
+            s += " (pen)"
+        elif ev.get("assist"):
+            s += f"  (assist {short_name(ev['assist'])})"
+        return s
+    if k == "sub":
+        return f"{short_name(ev.get('on'))} on, {short_name(ev.get('off'))} off"
+    if k in ("yellow", "red"):
+        return short_name(ev.get("player"))
+    return ICON.get(k, k).title()
+
+
+def _caption(ev, scr):
+    k = ev["kind"]
+    p = ev.get("player") or ""
+    m = ev.get("minute") or ""
+    sc = scr.state.get("score") or [0, 0]
+    a = scr.teams[0].get("short") or scr.teams[0]["name"]
+    b = scr.teams[1].get("short") or scr.teams[1]["name"]
+    if k in GOALS:
+        s = ev.get("score") or sc
+        return f"GOAL! {p} {m}  ·  {a} {s[0]}-{s[1]} {b}"
+    if k == "sub":
+        return f"{m}  Substitution, {ev.get('team')}: {ev.get('on')} on for {ev.get('off')}"
+    if k in ("yellow", "red"):
+        return f"{m}  {'Yellow' if k == 'yellow' else 'RED'} card for {p} ({ev.get('team')})"
+    if k == "save":
+        return f"{m}  Shot on target from {p}, saved"
+    if k == "chance":
+        return f"{m}  {p} shoots, off target"
+    if k == "blocked":
+        return f"{m}  {p}'s shot is blocked"
+    if k == "post":
+        return f"{m}  {p} hits the woodwork!"
+    if k == "corner":
+        return f"{m}  Corner to {ev.get('team')}"
+    if k == "foul":
+        return f"{m}  Foul by {p}" + (f" on {ev['fouled']}" if ev.get("fouled") else "")
+    if k == "offside":
+        return f"{m}  Offside, {p}"
+    if k == "half_time":
+        return f"Half-time: {a} {sc[0]}-{sc[1]} {b}"
+    if k == "full_time":
+        return f"Full-time: {a} {sc[0]}-{sc[1]} {b}"
+    if k == "kickoff":
+        return f"Kick-off! {a} vs {b} is under way"
+    if k == "second_half":
+        return "The second half is under way"
+    if k == "added_time":
+        return f"{m}  Added time"
+    return f"{m}  {ICON.get(k, k).title()}"
