@@ -156,3 +156,84 @@ def make(info, score_line, players, out_path, label=None, channel="AH CRICKET", 
     _text(d, (W / 2, H - 22), channel, font("bold", 26), WHITE, 3, (0, 0, 0), "ms")
     canvas.convert("RGB").save(out_path, quality=92)
     return out_path
+
+
+# ---------- for a live match: in-form player of each side, current score ----------
+_STATS = ("runs", "wickets", "ballsFaced", "batted", "notouts", "conceded")
+
+
+def match_stats(p):
+    tot = {}
+    for per in p.get("linescores") or []:
+        for ls in per.get("linescores") or []:
+            for c in ((ls.get("statistics") or {}).get("categories") or []):
+                for s in c.get("stats") or []:
+                    if s.get("name") in _STATS:
+                        tot[s["name"]] = tot.get(s["name"], 0) + (s.get("value") or 0)
+    return tot
+
+
+def impact(st):
+    """How much a player has done in this match: runs, wickets worth 20 each, a bonus for still batting."""
+    return st.get("runs", 0) + 20 * st.get("wickets", 0) + (8 if st.get("batted") and st.get("notouts") else 0)
+
+
+def tag(st):
+    r, w = int(st.get("runs", 0)), int(st.get("wickets", 0))
+    if w >= 2 and 20 * w >= r:
+        return f"{w} WICKETS"
+    if st.get("batted"):
+        return f"{r}{'*' if st.get('notouts') else ''} RUNS"
+    return ""
+
+
+def photo_ok(name, team):
+    """A real photo, in coloured (ODI / T20) kit of his own team, as far as the photo check can tell."""
+    import re
+    path, _ = PL.get(name, team, fetch=False)
+    if not path:
+        return False
+    e = PL._index().get(PL.slug(name)) or {}
+    if re.search(r"white kit|other kit", e.get("check", "")):
+        return False
+    wh, km = PL.saved_check(path, team)
+    return wh <= 0.3 and not (km and km[0] >= 0.15 and km[1] < 0.2)
+
+
+def stars(summary, info):
+    out = []
+    for r in summary.get("rosters") or []:
+        team = (r.get("team") or {}).get("displayName", "")
+        ro = [(impact(match_stats(p)), (p.get("athlete") or {}).get("displayName", ""), match_stats(p))
+              for p in r.get("roster") or []]
+        ro = [x for x in ro if x[1]]
+        ro.sort(key=lambda x: -x[0])
+        pick = next((x for x in ro[:3] if x[0] >= 25 and photo_ok(x[1], team)), None) \
+            or next((x for x in ro if PL.get(x[1], team, fetch=False)[0]), None)
+        if pick:
+            out.append((pick[1], team, tag(pick[2]) if pick[0] else ""))
+    names = [t["name"] for t in info.get("teams", [])]
+    out.sort(key=lambda s: names.index(s[1]) if s[1] in names else 9)
+    return out
+
+
+def short_score(t):
+    import re
+    sc = t.get("score") or ""
+    ov = re.search(r"\((\d+(?:\.\d)?)/\d+ ov", sc)
+    sc = re.sub(r"\s*\(.*?\)", "", sc).strip()
+    return f"{t.get('abbr') or t['name'][:3].upper()} {sc}" + (f" ({ov.group(1)} OV)" if ov else "")
+
+
+def for_match(league, event, info, out_path):
+    """Thumbnail for this match now (used when the live video starts). Returns the path, or None."""
+    from live import espn
+    try:
+        summary = espn._get(espn.SUMMARY.format(league=league), event=event)
+        score = "  |  ".join(short_score(t) for t in info.get("teams", []) if t.get("score"))
+        label = (info.get("description") or info.get("format") or "").split(",")[0].split("(")[0].strip()
+        return make(info, score, stars(summary, info), out_path, label=label, fetch=False)
+    except Exception as e:
+        from bot.util import log
+        log(f"Thumbnail failed: {e}")
+        return None

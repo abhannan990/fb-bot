@@ -588,6 +588,10 @@ def run(args):
     yt_id = None
     if not args.replay and ytlive.enabled():   # YouTube goes live by itself, a new live video per match
         yt_id, url = ytlive.start(title, desc)
+        if yt_id:   # a clickable thumbnail: in-form players, flags, live score
+            from live import thumb
+            tp = os.path.join(tempfile.gettempdir(), f"thumb-{event}.jpg")
+            ytlive.set_thumbnail(yt_id, thumb.for_match(league, event, match.info, tp))
         if url:
             rtmp.append(url)
     if yk and not yt_id:                        # fallback: the fixed stream key
@@ -606,7 +610,7 @@ def run(args):
         return 1
     out = Output(args.out, rtmp, args.record, FPS)
     mix = Mixer()
-    style = os.environ.get("LIVE_STYLE", "t1")
+    style = os.environ.get("LIVE_STYLE") or "t2"
     if style == "classic":
         ren = Renderer()
     elif style == "tv":

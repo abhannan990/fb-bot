@@ -22,7 +22,7 @@ LANG = os.environ.get("LIVE_LANG", "en").lower()
 VOICES = {
     "ur": ("ur-PK-AsadNeural", "ur-PK-UzmaNeural"),
     "hi": ("hi-IN-MadhurNeural", "hi-IN-SwaraNeural"),
-    "en": ("en-IN-PrabhatNeural", "en-GB-RyanNeural"),   # caller: Indian-English broadcast voice
+    "en": ("en-GB-RyanNeural", "en-AU-WilliamNeural"),
 }
 CALLER = os.environ.get("LIVE_VOICE_1") or VOICES.get(LANG, VOICES["ur"])[0]
 EXPERT = os.environ.get("LIVE_VOICE_2") or VOICES.get(LANG, VOICES["ur"])[1]
@@ -35,8 +35,8 @@ LANG_RULES = {
            "Everything in Urdu script, including player and team names: never Roman Urdu, never Latin letters."),
     "hi": ("Write in natural spoken Hindi, in Devanagari, the way Indian TV commentators talk: lively and flowing, "
            "mixing in the common English cricket words people really use, written in Devanagari."),
-    "en": ("Write in natural spoken English, like a top Indian-English TV cricket commentator: big voice, high energy, "
-           "punchy and colourful phrases, vivid but accurate, the style of the most exciting subcontinent broadcasts."),
+    "en": ("Write in natural spoken English, like a top international TV cricket commentator: big voice, high energy, "
+           "punchy and colourful phrases, vivid but accurate, the style of the most exciting world-feed broadcasts."),
 }
 
 SYSTEM = """You are the commentary box of a live cricket stream: a CALLER (main commentator, describes each ball)
@@ -445,7 +445,8 @@ TRIM = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,
 
 
 # Kokoro: a free, natural open voice that runs on this machine (no key, no daily limit). English only.
-TTS = os.environ.get("LIVE_TTS", "kokoro" if LANG == "en" else "edge").lower()
+TTS = (os.environ.get("LIVE_TTS") or ("gemini" if os.environ.get("GEMINI_API_KEY") else "kokoro" if LANG == "en"
+                                      else "edge")).lower()
 K_CALLER = os.environ.get("KOKORO_CALLER", "bm_george")
 K_EXPERT = os.environ.get("KOKORO_EXPERT", "bm_lewis")
 _KOKORO = None
@@ -508,11 +509,11 @@ def _say_gemini(text, expert, excited, sample_rate):
         return None
     # keep the style short: a long instruction gets read out loud
     if expert:
-        style = "Say quickly, with energy and punch, like an animated Indian-English cricket expert on TV"
+        style = "Say quickly, with energy and punch, like an animated cricket expert on TV"
     elif excited:
-        style = "Shout with huge excitement, like an Indian-English TV cricket commentator calling a big moment"
+        style = "Shout with huge excitement, like a TV cricket commentator calling a big moment"
     else:
-        style = "Say fast and lively, like an energetic Indian-English TV cricket commentator"
+        style = "Say fast and lively, like an energetic TV cricket commentator"
     lang = {"ur": " in Urdu", "hi": " in Hindi"}.get(LANG, "")
     body = {"contents": [{"parts": [{"text": f"{style}{lang}: {text}"}]}],
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {
@@ -550,7 +551,7 @@ def say(text, expert=False, excited=False, sample_rate=48000):
         pcm = _say_gemini(text, expert, excited, sample_rate)
         if pcm:
             return pcm
-    if TTS == "kokoro" and LANG == "en":   # with Gemini, the backup is the Indian-English edge voice (more energy)
+    if TTS == "kokoro" and LANG == "en":   # with Gemini, the backup is the edge voice (more energy than Kokoro)
         pcm = _say_kokoro(text, expert, excited, sample_rate)
         if pcm:
             return pcm
