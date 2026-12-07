@@ -1,0 +1,44 @@
+name: Football test (sample)
+
+# Makes a sample football stream clip + thumbnail from a recent real match (no going live), and saves them
+# in previews/football/ on the branch, so they can be checked before anything goes live.
+on:
+  workflow_dispatch:
+    inputs:
+      match:
+        description: "League and event, e.g. eng.1 740000 (empty = the best recent big match)"
+        default: ""
+  push:
+    branches: ["claude/football**"]
+    paths: ["football/**", ".github/workflows/football-test.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: football-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Raw data check
+        run: python -m football.probe previews/football/probe
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "football-test-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add previews/football
+          git commit -m "football test: sample" && git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" || true
