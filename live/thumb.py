@@ -153,10 +153,13 @@ def make(info, score_line, players, out_path, label=None, channel="AH CRICKET", 
     ImageDraw.Draw(panel).rounded_rectangle((W / 2 - 430, 180, W / 2 + 430, 860), 44, fill=(0, 0, 0, 165))
     canvas = Image.alpha_composite(canvas, panel)
     d = ImageDraw.Draw(canvas)
-    lg = _logo(info.get("league_logo"), 150, info.get("league", ""))
-    if lg is not None:
-        g = _glow(lg)
-        canvas.alpha_composite(g, (int(W / 2 - g.width / 2), int(205 - (g.height - lg.height) / 2)))
+    lg = _logo(info.get("league_logo"), 140, info.get("league", ""))
+    if lg is not None:            # tournament logo on a white badge, top centre
+        bw, bh = lg.width + 60, lg.height + 30
+        badge = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+        ImageDraw.Draw(badge).rounded_rectangle((0, 0, bw - 1, bh - 1), 28, fill=(255, 255, 255, 245))
+        badge.alpha_composite(lg, (30, 15))
+        canvas.alpha_composite(badge, (int(W / 2 - bw / 2), 205))
     y_logo = 400
     a1 = (teams[0].get("abbr") or teams[0]["name"][:3]).upper()
     a2 = (teams[1].get("abbr") or teams[1]["name"][:3]).upper()
