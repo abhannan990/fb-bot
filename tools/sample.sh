@@ -2,7 +2,7 @@
 # Sample build: 30 seconds of the SA v BAN 3rd ODI through the new voice and commentary, plus the thumbnail.
 set -x
 mkdir -p previews/sample
-export LIVE_LANG=en LIVE_TTS=gemini
+export LIVE_LANG=en LIVE_TTS=gemini ESPN_FIXTURE=previews/fixture
 timeout 900 python tools/prep_photos.py 24484 1525666 || true
 python tools/make_thumb.py 24484 1525666 previews/sample/thumbnail.jpg || true
 python -m live.stream --replay --league 24484 --event 1525666 --from-ball -6 --gap 9 --seconds 32 --out sample.mp4 --quiet 3 --chat-every 10
