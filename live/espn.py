@@ -71,15 +71,18 @@ def league_events(league, days=2):
     The all-sports header sometimes leaves out a match that is on later today or tomorrow."""
     import datetime as _dt
     today = _dt.datetime.now(_dt.timezone.utc).date()
-    rng = f"{today:%Y%m%d}-{today + _dt.timedelta(days=days):%Y%m%d}"
-    out = []
-    try:
-        j = _get(SCOREBOARD.format(league=league), dates=rng)
-    except Exception:
-        return out
-    for ev in j.get("events") or []:
-        st = ((ev.get("status") or {}).get("type") or {}).get("state") or ""
-        out.append((str(league), str(ev.get("id")), st, ev.get("name") or ev.get("shortName") or "", ev.get("date", "")))
+    out, seen = [], set()
+    for k in range(days + 1):           # one day per call: ESPN refuses a date range for cricket
+        try:
+            j = _get(SCOREBOARD.format(league=league), dates=f"{today + _dt.timedelta(days=k):%Y%m%d}")
+        except Exception:
+            continue
+        for ev in j.get("events") or []:
+            if str(ev.get("id")) in seen:
+                continue
+            seen.add(str(ev.get("id")))
+            st = ((ev.get("status") or {}).get("type") or {}).get("state") or ""
+            out.append((str(league), str(ev.get("id")), st, ev.get("name") or ev.get("shortName") or "", ev.get("date", "")))
     return out
 
 
