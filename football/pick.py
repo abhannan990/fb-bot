@@ -4,7 +4,7 @@ python -m football.pick                -> up to FOOTBALL_MAX matches (default 3)
 python -m football.pick --one LEAGUE EVENT -> checks one match again right before its stream starts
 
 Premier League and Champions League: every match. La Liga, Serie A, Bundesliga, Ligue 1, Europa League, the
-cups and the Saudi Pro League: only when a big club plays (the clubs people in Pakistan follow).
+cups and the Saudi Pro League: only when a big club plays (the clubs the world follows).
 FOOTBALL_TEAMS (comma separated words) narrows it to those teams / competitions.
 """
 import datetime as dt

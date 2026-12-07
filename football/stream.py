@@ -78,14 +78,20 @@ def clock(info, game):
         return "FT"
     if info.get("state") != "in":
         return game.minute_text or ""
-    secs = (info.get("clock") or 0) + (time.time() - (info.get("_polled") or time.time()))
-    m = int(secs // 60) + 1
+    if "+" in (info.get("clock_text") or ""):      # added time: the feed's clock stops at 45:00 / 90:00
+        return info["clock_text"]
+    secs = int((info.get("clock") or 0) + (time.time() - (info.get("_polled") or time.time())))
     per = info.get("period") or 1
-    if per == 1 and m > 45:
-        return f"45'+{m - 45}'"
-    if per == 2 and m > 90:
-        return f"90'+{m - 90}'"
-    return f"{m}'"
+    secs = min(secs, 45 * 60 if per == 1 else 90 * 60 if per == 2 else secs)
+    return f"{secs // 60:02d}:{secs % 60:02d}"
+
+
+def replay_clock(base, since):
+    """Replay: the clock runs on from the last moment's minute, second by second."""
+    if base is None:
+        return ""
+    secs = base + min(59, int(since))
+    return f"{secs // 60:02d}:{secs % 60:02d}"
 
 
 def run(args):
@@ -108,7 +114,7 @@ def run(args):
         from live import ytlive
         from football import thumb
         title = seo.title(info)
-        desc = seo.description(info, thumb.kickoff_pkt(info.get("date"), "%a %d %b, %I:%M %p"))
+        desc = seo.description(info, thumb.kickoff_utc(info.get("date")))
         if ytlive.enabled():
             yt_id, url = ytlive.start(title, desc, args.event, seo.tags(info))
             if yt_id:
@@ -182,6 +188,7 @@ def run(args):
             inbox.put(brain.prematch())
 
     pending, chat_slot = [], None
+    clock_base, clock_t = None, 0.0
     voice_end, last_talk, next_due, n = 0.0, 0.0, 1.0, 0
     finished_at = None
     total = int(args.seconds * FPS) if args.seconds else None
@@ -212,6 +219,8 @@ def run(args):
                     screen.clear_break()
                 screen.set_state(game.view())
                 screen.show(ev, t)
+                if ev.get("min"):
+                    clock_base, clock_t = (ev["min"] - 1) * 60, t
                 dur = mix.add_voice(it.pcm)
                 big = ev["kind"] in BIG
                 voice_end = t + dur + 0.2
@@ -258,7 +267,7 @@ def run(args):
                         break
             behind = (not args.replay) and (time.time() - t0) > t + 0.2
             if frame_bytes is None or not behind:
-                ck = game.minute_text if args.replay else clock(info, game)
+                ck = replay_clock(clock_base, t - clock_t) if args.replay else clock(info, game)
                 if args.replay and game.mode in ("half_time", "full_time"):
                     ck = "HT" if game.mode == "half_time" else "FT"
                 if not args.replay and info.get("state") == "pre":

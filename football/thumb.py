@@ -1,5 +1,5 @@
 """YouTube thumbnail for a football live video (1280x720): both club badges big on their team colours, a red LIVE
-badge, the competition and the kick-off time in Pakistan time. Made only from our own graphics and the badges."""
+badge, the competition (no local time: the audience is worldwide). Made only from our own graphics and the badges."""
 import datetime as dt
 
 from PIL import Image, ImageDraw, ImageFilter
@@ -7,13 +7,13 @@ from PIL import Image, ImageDraw, ImageFilter
 from football.screen import A, IK, IB, WHITE, RED, GOLD, CYAN, BRAND, crest, fit, team_colours, mix, lum
 
 TW, TH = 1280, 720
-PKT = dt.timezone(dt.timedelta(hours=5))
 
 
-def kickoff_pkt(iso, fmt="%a %d %b · %I:%M %p PKT"):
+def kickoff_utc(iso):
+    """'Sat 5 Dec, 15:00 GMT' for descriptions (one time zone everyone can convert)."""
     try:
-        t = dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(PKT)
-        return t.strftime(fmt).replace(" 0", " ").upper()
+        t = dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(dt.timezone.utc)
+        return t.strftime("%a %d %b, %H:%M GMT").replace(" 0", " ")
     except Exception:
         return ""
 
@@ -68,7 +68,7 @@ def make(info, out_path, label=None):
     if fit(names, A, 96, 1200, 40).size < 64:
         names = f"{teams[0].get('short') or teams[0]['name']} vs {teams[1].get('short') or teams[1]['name']}".upper()
     g.text((TW / 2, 618), names, font=fit(names, A, 96, 1220, 40), fill=WHITE, anchor="mm")
-    sub = label or ("LIVE SCORE & COMMENTARY" + (f"  ·  {kickoff_pkt(info.get('date'))}" if info.get("date") else ""))
+    sub = label or "LIVE SCORE  ·  STATS  ·  COMMENTARY"
     g.text((TW / 2, 686), sub, font=fit(sub, IB, 34, 1200), fill=GOLD, anchor="mm")
     img.save(out_path, "JPEG", quality=90)
     return out_path

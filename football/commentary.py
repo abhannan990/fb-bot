@@ -40,7 +40,7 @@ Write a natural exchange as JSON: {{"lines": [{{"who": "caller", "text": "..."}}
 2 or 3 lines, 12-25 words each. Use only what is given (teams, competition, venue, line-ups, form): invent nothing."""
 
 PRE_TOPICS = [
-    "welcome the viewers from Pakistan and around the world, and introduce the match, the competition and the venue",
+    "welcome the viewers watching from around the world, and introduce the match, the competition and the venue",
     "the line-ups and formations, and one or two players to watch, only from the given line-ups",
     "ask viewers to predict the score in the comments, then give your own predictions",
     "the recent form of both teams, only from what is given",

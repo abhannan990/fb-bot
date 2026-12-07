@@ -14,6 +14,7 @@ class Game:
         self.score = [0, 0]
         self.count = {k: [0, 0] for k in ("shots", "on_target", "corners", "fouls", "yellow", "red", "offsides")}
         self.key = []
+        self.shots = []
         self.momentum = {}
         self.minute = None
         self.minute_text = ""
@@ -44,6 +45,8 @@ class Game:
             self.count["shots"][i] += 1
             if k in ("goal", "penalty_goal", "save"):
                 self.count["on_target"][i] += 1
+        if k in GOALS + ("save", "chance", "blocked", "post", "penalty_miss") and ev.get("x") is not None:
+            self.shots.append(ev)
         if k == "corner":
             self.count["corners"][i] += 1
         if k == "foul":
@@ -86,7 +89,21 @@ class Game:
         if self.possession:
             stats["possession"] = self.possession
         return {"score": self.score, "stats": stats, "key": self.key, "momentum": self.momentum,
-                "minute": self.minute, "mode": self.mode}
+                "minute": self.minute, "mode": self.mode, "shots": self.shots, "control": self.control()}
+
+    def control(self):
+        """(side index or None, strength 0..1): who has been on top in the last 10 minutes, from the momentum."""
+        if self.minute is None:
+            return None, 0.0
+        h = a = 0.0
+        for b, (x, y) in self.momentum.items():
+            if self.minute - 10 <= b <= self.minute:
+                h += x
+                a += y
+        if h + a < 1.5:
+            return None, 0.0
+        side = 0 if h >= a else 1
+        return side, min(1.0, abs(h - a) / 8 + 0.35)
 
     def period_text(self):
         if self.mode == "half_time":

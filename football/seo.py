@@ -84,12 +84,12 @@ def tags(info, limit=480):
     return out
 
 
-def description(info, kickoff_pkt=""):
+def description(info, kickoff=""):
     (a, aa, af), (b, bb, bf) = _t(info)
     comp = info.get("league") or ""
     tag = lambda x: "#" + re.sub(r"[^A-Za-z0-9]", "", x)
     where = f" at {info['venue']}" if info.get("venue") else ""
-    when = f"Kick-off: {kickoff_pkt} (Pakistan time).\n" if kickoff_pkt else ""
+    when = f"Kick-off: {kickoff}.\n" if kickoff else ""
     hs = [tag(f"{a}vs{b}"), tag(comp), tag(a), tag(b), "#FootballLive", "#LiveScore"] + [tag(x) for x in ALIASES.get(comp, [])[:1]]
     return (f"{af} vs {bf} live, {comp} {season(info)}{where}.\n{when}"
             "Live score, goals, cards, substitutions, possession and shots, with live commentary for the whole match.\n\n"

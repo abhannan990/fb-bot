@@ -144,7 +144,7 @@ class Match:
                 "clock_text": st.get("displayClock") or "", "period": int(st.get("period") or 0),
                 "lineups": lineups, "stats": stats, "title": " vs ".join(t["name"] for t in teams),
                 "season": (h.get("season") or {}).get("name") or "",
-                "standings": _standings(j, [t["name"] for t in teams])}
+                "standings": _standings(j, [t["name"] for t in teams]), "table": _table(j)}
 
     def poll(self):
         """Loads again; returns only the new events."""
@@ -168,6 +168,21 @@ def _standings(j, names):
                     st = {s.get("name") or s.get("abbreviation"): s.get("displayValue") for s in e.get("stats") or []}
                     out[e["team"]] = {"pos": st.get("rank") or str(i + 1), "pts": st.get("points"),
                                       "played": st.get("gamesPlayed")}
+    except Exception:
+        pass
+    return out
+
+
+def _table(j):
+    """The full league table (first group): [{pos, team, id, p, w, d, l, gd, pts}]."""
+    out = []
+    try:
+        g = ((j.get("standings") or {}).get("groups") or [])[0]
+        for i, e in enumerate((g.get("standings") or {}).get("entries") or []):
+            st = {s.get("name"): s.get("displayValue") for s in e.get("stats") or []}
+            out.append({"pos": int(st.get("rank") or i + 1), "team": e.get("team"), "id": str(e.get("id") or ""),
+                        "p": st.get("gamesPlayed"), "w": st.get("wins"), "d": st.get("ties"), "l": st.get("losses"),
+                        "gd": st.get("pointDifferential"), "pts": st.get("points")})
     except Exception:
         pass
     return out

@@ -50,7 +50,7 @@ def main():
             m.load()
             info = m.info
             title = seo.title(info)
-            desc = seo.description(info, thumb.kickoff_pkt(start, "%a %d %b, %I:%M %p"))
+            desc = seo.description(info, thumb.kickoff_utc(start))
             iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(st))
             bid, new = ytlive.schedule(title, desc, iso, ev, seo.tags(info))
             if bid and new:

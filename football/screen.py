@@ -34,6 +34,8 @@ BRAND = os.environ.get("FOOTBALL_BRAND", "AH FOOTBALL")
 
 PX0, PY0, PW, PH = 56, 196, 1110, 700      # the pitch
 RX0, RX1 = 1200, 1866                      # right panel
+CY0, CY1 = 166, 600                        # the rotating card in it
+CARD_SECS = 9.0
 
 _fonts = {}
 
@@ -192,7 +194,12 @@ class Screen:
         self.lower = None           # lower-third chip (image, start, duration)
         self.caption = ("", 0.0, WHITE)
         self.field = None
-        self.on_pitch = {}          # side -> {slot index: player}
+        self.shift = [0.0, 0.0]     # team shapes pushed up / dropped back (eased)
+        self.sprites = {}           # player dot sprites
+        self.cards = []             # rotating cards in the top-right panel
+        self.goal_t = -99.0         # when the last goal went in (score pop)
+        self.key_t = -99.0          # when the last key moment was added (row flash)
+        self.ticker = None
         self._pitch_layer()
         self._setup_lineups()
 
@@ -318,9 +325,8 @@ class Screen:
 
     def _stats(self, img, g):
         st = self.state.get("stats") or {}
-        y0, y1 = 166, 600
-        g.rounded_rectangle((RX0, y0, RX1, y1), 22, fill=PANEL)
-        g.text((RX0 + 28, y0 + 34), "MATCH STATS", font=IK(26), fill=WHITE, anchor="lm")
+        y0 = CY0
+        self._panel(g, "MATCH STATS")
         for i, t in enumerate(self.teams[:2]):
             c = crest(t, 40)
             paste_c(img, c, RX1 - 110 + i * 60, y0 + 34)
@@ -344,6 +350,128 @@ class Screen:
                 g.rounded_rectangle((bx0, by, max(bx0 + 10, mid - 3), by + 10), 5, fill=self.acc[0])
                 g.rounded_rectangle((min(bx1 - 10, mid + 3), by, bx1, by + 10), 5, fill=self.acc[1])
             y += 64
+
+    def _card(self, draw):
+        canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        draw(canvas, ImageDraw.Draw(canvas))
+        return canvas.crop((RX0, CY0, RX1, CY1))
+
+    def _build_cards(self):
+        cards = [self._card(self._stats)]
+        if len(self.state.get("shots") or []) >= 2:
+            cards.append(self._card(self._shotmap))
+        if self.info.get("table"):
+            cards.append(self._card(self._table))
+        cards.append(self._card(self._lineups_card))
+        self.cards = cards
+
+    def _panel(self, g, title):
+        g.rounded_rectangle((RX0, CY0, RX1, CY1), 22, fill=PANEL + (255,))
+        g.text((RX0 + 28, CY0 + 34), title, font=IK(26), fill=WHITE, anchor="lm")
+
+    def _shotmap(self, img, g):
+        self._panel(g, "SHOT MAP")
+        x0, y0, x1, y1 = RX0 + 24, CY0 + 70, RX1 - 24, CY1 - 50
+        g.rounded_rectangle((x0, y0, x1, y1), 12, fill=(18, 92, 58))
+        g.rectangle((x0 + 8, y0 + 8, x1 - 8, y1 - 8), outline=(235, 255, 240), width=2)
+        mx = (x0 + x1) / 2
+        g.line((mx, y0 + 8, mx, y1 - 8), fill=(235, 255, 240), width=2)
+        my = (y0 + y1) / 2
+        bh = (y1 - y0) * 0.6
+        bw = (x1 - x0) * 0.16
+        g.rectangle((x0 + 8, my - bh / 2, x0 + 8 + bw, my + bh / 2), outline=(235, 255, 240), width=2)
+        g.rectangle((x1 - 8 - bw, my - bh / 2, x1 - 8, my + bh / 2), outline=(235, 255, 240), width=2)
+        for ev in self.state.get("shots") or []:
+            side = ev.get("side")
+            fx, fy = float(ev["x"]) / 100, float(ev["y"]) / 100
+            if side != "home":
+                fx, fy = 1 - fx, 1 - fy
+            px, py = x0 + 8 + fx * (x1 - x0 - 16), y0 + 8 + fy * (y1 - y0 - 16)
+            c = self.acc[0 if side == "home" else 1]
+            if ev["kind"] in GOALS:
+                _ball(g, px, py, 12)
+                g.ellipse((px - 17, py - 17, px + 17, py + 17), outline=GOLD, width=3)
+            elif ev["kind"] == "save":
+                g.ellipse((px - 9, py - 9, px + 9, py + 9), fill=c, outline=WHITE, width=2)
+            else:
+                g.ellipse((px - 8, py - 8, px + 8, py + 8), outline=c, width=3)
+        yy = CY1 - 26
+        _ball(g, RX0 + 40, yy, 9)
+        g.text((RX0 + 56, yy), "Goal", font=IB(18), fill=MUTED, anchor="lm")
+        g.ellipse((RX0 + 140, yy - 8, RX0 + 156, yy + 8), fill=WHITE)
+        g.text((RX0 + 166, yy), "On target", font=IB(18), fill=MUTED, anchor="lm")
+        g.ellipse((RX0 + 290, yy - 8, RX0 + 306, yy + 8), outline=WHITE, width=3)
+        g.text((RX0 + 316, yy), "Off target / blocked", font=IB(18), fill=MUTED, anchor="lm")
+
+    def _table(self, img, g):
+        comp = (self.info.get("league") or "").upper()
+        self._panel(g, f"{comp} TABLE")
+        rows = self.info.get("table") or []
+        ours = {t["name"] for t in self.teams}
+        keep = [r for r in rows if r["pos"] <= 4 or r["team"] in ours]
+        keep = sorted({r["pos"]: r for r in keep}.values(), key=lambda r: r["pos"])[:7]
+        y = CY0 + 80
+        cols = [("P", 380), ("W", 430), ("D", 476), ("L", 522), ("GD", 576), ("PTS", 636)]
+        for lab, x in cols:
+            g.text((RX0 + x, y), lab, font=IB(18), fill=MUTED, anchor="mm")
+        y += 44
+        prev = None
+        for r in keep:
+            if prev is not None and r["pos"] - prev > 1:
+                g.text((RX0 + 40, y - 14), "...", font=IB(20), fill=MUTED, anchor="lm")
+                y += 14
+            hi = r["team"] in ours
+            if hi:
+                i = 0 if r["team"] == self.teams[0]["name"] else 1
+                g.rounded_rectangle((RX0 + 16, y - 22, RX1 - 16, y + 22), 10, fill=mix(PANEL, self.acc[i], 0.35))
+            g.text((RX0 + 44, y), str(r["pos"]), font=IK(22), fill=WHITE, anchor="mm")
+            g.text((RX0 + 76, y), r["team"], font=fit(r["team"], IB if not hi else IK, 22, 270), fill=WHITE, anchor="lm")
+            for (lab, x), key in zip(cols, ("p", "w", "d", "l", "gd", "pts")):
+                g.text((RX0 + x, y), str(r.get(key) or ""), font=IK(22) if key == "pts" else IB(21), fill=WHITE, anchor="mm")
+            prev = r["pos"]
+            y += 46
+
+    def _lineups_card(self, img, g):
+        self._panel(g, "STARTING LINE-UPS")
+        for i, side in enumerate(("home", "away")):
+            L = (self.info.get("lineups") or {}).get(side) or {}
+            x = RX0 + 28 if i == 0 else (RX0 + RX1) / 2 + 12
+            c = crest(self.teams[i], 36)
+            img.paste(c, (int(x), CY0 + 66), c)
+            g.text((x + 46, CY0 + 84), L.get("formation") or "", font=IK(22), fill=self.acc[i], anchor="lm")
+            y = CY0 + 124
+            for p in [p for p in L.get("players", []) if p.get("starter")][:11]:
+                g.text((x, y), str(p.get("no") or ""), font=IK(19), fill=self.acc[i], anchor="lm")
+                g.text((x + 38, y), p.get("name") or "", font=fit(p.get("name") or "", IM, 19, 250, 13), fill=WHITE, anchor="lm")
+                y += 27
+
+    def _build_ticker(self):
+        """One long line of facts that scrolls along the bottom between moments."""
+        a, b = self.teams[0], self.teams[1]
+        sc = self.state.get("score") or [0, 0]
+        st = self.state.get("stats") or {}
+        items = [f"{(self.info.get('league') or '').upper()}", f"{a['name']} {sc[0]}-{sc[1]} {b['name']}"]
+        if self.info.get("venue"):
+            items.append(f"{self.info['venue']}" + (f", {self.info['city']}" if self.info.get("city") else ""))
+        goals = [f"{short_name(e.get('player'))} {e.get('minute')}" for e in self.state.get("key") or [] if e["kind"] in GOALS]
+        if goals:
+            items.append("Goals: " + ", ".join(goals))
+        if st.get("shots"):
+            items.append(f"Shots {st['shots'][0]}-{st['shots'][1]}  ·  On target {st['on_target'][0]}-{st['on_target'][1]}")
+        for t in self.teams:
+            sd = (self.info.get("standings") or {}).get(t["name"])
+            if sd:
+                items.append(f"{t['name']}: {_ordinal(sd.get('pos'))} in the table, {sd.get('pts')} pts")
+        items.append(f"Subscribe to {BRAND} for every big match live")
+        f = IB(28)
+        sep = "     ●     "
+        text = sep.join(items) + sep
+        w = int(f.getlength(text)) + 4
+        strip = Image.new("RGB", (w * 2, 62), PANEL)
+        g = ImageDraw.Draw(strip)
+        for k in range(2):
+            g.text((k * w, 31), text, font=f, fill=(225, 230, 245), anchor="lm")
+        self.ticker = (strip, w)
 
     def _events(self, img, g):
         y0, y1 = 616, 896
@@ -394,16 +522,71 @@ class Screen:
             mx = gx0 + (min(mn, span) / 3.0) * bw
             g.line((mx, y0 + 6, mx, y1 - 6), fill=CYAN, width=3)
 
-    def _lineup_dots(self, img, g):
-        for i, side in enumerate(("home", "away")):
+    def _sprite(self, i, p):
+        key = (i, p.get("name"), p.get("no"))
+        if key not in self.sprites:
             col = self.dot[i]
-            for p, d, w in self.slots.get(side, []):
+            im = Image.new("RGBA", (160, 84), (0, 0, 0, 0))
+            g = ImageDraw.Draw(im)
+            g.ellipse((80 - 25, 2, 80 + 25, 52), fill=(0, 0, 0, 90))
+            g.ellipse((80 - 22, 0, 80 + 22, 44), fill=col, outline=WHITE if lum(col) < 200 else (30, 30, 40), width=3)
+            g.text((80, 23), str(p.get("no") or ""), font=IK(20), fill=ink(col), anchor="mm")
+            nm = p.get("last") or short_name(p.get("name"))
+            g.text((80, 64), nm, font=fit(nm, IB, 17, 150, 12), fill=WHITE, anchor="mm", stroke_width=3, stroke_fill=(4, 30, 18))
+            self.sprites[key] = im
+        return self.sprites[key]
+
+    def _draw_players(self, img, t):
+        """Both shapes breathe and move: the team on top pushes up, the other drops back."""
+        ci, strength = (self.state.get("control") or (None, 0.0))
+        for i in range(2):
+            target = 0.0 if ci is None else (46 * strength if i == ci else -30 * strength)
+            self.shift[i] += (target - self.shift[i]) * 0.03
+        self.pos_now = {}
+        for i, side in enumerate(("home", "away")):
+            sign = 1 if side == "home" else -1
+            for j, (p, d, w) in enumerate(self.slots.get(side, [])):
                 x, y = self.slot_xy(side, d, w)
-                g.ellipse((x - 21, y - 21, x + 21, y + 21), fill=col, outline=WHITE if lum(col) < 200 else (30, 30, 40), width=3)
-                g.text((x, y + 1), str(p.get("no") or ""), font=IK(20), fill=ink(col), anchor="mm")
-                nm = p.get("last") or short_name(p.get("name"))
-                g.text((x, y + 36), nm, font=IB(17), fill=WHITE, anchor="mm", stroke_width=3, stroke_fill=(4, 30, 18))
-        # formations
+                ph = j * 1.7 + i * 3.1
+                push = self.shift[i] * (0.25 + d)          # forwards move more than the defence, the keeper least
+                x += sign * push + 7 * math.sin(t * 0.9 + ph) + 3 * math.sin(t * 2.3 + ph * 2)
+                y += 6 * math.sin(t * 0.7 + ph * 1.3)
+                self.pos_now[p.get("name")] = (x, y)
+                sp = self._sprite(i, p)
+                img.paste(sp, (int(x - 80), int(y - 22)), sp)
+
+    def _draw_zone(self, img, g, t):
+        """The attacking third of the team on top glows and pulses, with arrows running at goal."""
+        ci, strength = (self.state.get("control") or (None, 0.0))
+        if ci is None or self.state.get("mode") in ("half_time", "full_time"):
+            return
+        c = self.acc[ci]
+        pulse = 0.65 + 0.35 * math.sin(t * 3.2)
+        n = 10
+        x_from, x_to = (PX0 + PW * 0.6, PX0 + PW) if ci == 0 else (PX0 + PW * 0.4, PX0)
+        for k in range(n):
+            a = int((30 + 120 * (k + 1) / n) * strength * pulse)
+            xa = x_from + (x_to - x_from) * k / n
+            xb = x_from + (x_to - x_from) * (k + 1) / n
+            g.rectangle((min(xa, xb), PY0 + 6, max(xa, xb), PY0 + PH - 6), fill=c + (a,))
+        sign = 1 if ci == 0 else -1
+        cy = PY0 + PH / 2
+        for row in (-0.28, 0, 0.28):
+            for m in range(3):
+                ph = (t * 0.6 + m / 3.0) % 1.0
+                x = x_from + (x_to - x_from) * ph
+                y = cy + row * PH
+                al = int(200 * math.sin(ph * math.pi))
+                g.line([(x - sign * 20, y - 22), (x, y), (x - sign * 20, y + 22)], fill=(255, 255, 255, al), width=6)
+        name = (self.teams[ci].get("short") or self.teams[ci]["name"]).upper()
+        txt = f"{name} ON THE ATTACK"
+        f = IK(22)
+        tw = f.getlength(txt) + 36
+        lx = (x_from + x_to) / 2 - tw / 2
+        g.rounded_rectangle((lx, PY0 + 18, lx + tw, PY0 + 56), 12, fill=(8, 12, 26, 210), outline=c + (255,), width=2)
+        g.text((lx + tw / 2, PY0 + 37), txt, font=f, fill=WHITE, anchor="mm")
+
+    def _formations(self, g):
         for i, side in enumerate(("home", "away")):
             L = (self.info.get("lineups") or {}).get(side) or {}
             if L.get("formation"):
@@ -425,9 +608,10 @@ class Screen:
         g.rounded_rectangle((PX0 - 8, PY0 - 8, PX0 + PW + 8, PY0 + PH + 8), 18, fill=PANEL)
         img.paste(self.field, (PX0, PY0))
         gl = ImageDraw.Draw(img, "RGBA")
-        self._lineup_dots(img, gl)
-        self._stats(img, g)
+        self._formations(gl)
         self._events(img, g)
+        self._build_cards()
+        self._build_ticker()
         self._momentum(img, g)
         g.rounded_rectangle((PX0, 1004, RX1, 1066), 16, fill=PANEL)
         self.base = img
@@ -447,7 +631,10 @@ class Screen:
             self.anim = None
         cap = caption or _caption(ev, self)
         self.caption = (cap, t, self.acc[si] if side else CYAN)
+        if k in ("goal", "own_goal", "penalty_goal", "yellow", "red", "sub", "penalty_miss"):
+            self.key_t = t
         if k in GOALS:
+            self.goal_t = t + 5.5          # the score jumps as the GOAL band leaves
             self.popup = ("goal", self._goal_card(ev), t, 6.0)
         elif k == "red":
             self.popup = ("red", self._card_card(ev, RED, "RED CARD"), t, 4.5)
@@ -585,6 +772,13 @@ class Screen:
             self._build()
         img = self.base.copy()
         g = ImageDraw.Draw(img, "RGBA")
+        self._draw_zone(img, g, t)
+        self._draw_players(img, t)
+        self._draw_card(img, t)
+        self._draw_score_fx(img, g, t)
+        self._draw_momentum_fx(g, t)
+        if t - self.key_t < 4 and int((t - self.key_t) * 4) % 2 == 0:
+            g.rounded_rectangle((RX0 + 12, 668, RX1 - 12, 716), 10, outline=CYAN, width=3)
         # clock under the score
         cx = 612
         g.rounded_rectangle((cx - 120, 150, cx + 120, 190), 12, fill=(255, 255, 255))
@@ -626,6 +820,63 @@ class Screen:
                 img.paste(card, (x, yy), card)
         return img.tobytes()
 
+    def _draw_card(self, img, t):
+        """The top-right panel turns over to the next card every few seconds (stats, shot map, table, line-ups)."""
+        if not self.cards:
+            return
+        n = len(self.cards)
+        i = int(t // CARD_SECS) % n
+        k = t % CARD_SECS
+        card = self.cards[i]
+        if n > 1 and k < 0.5:                       # flip: the old card folds away, the new one opens
+            if k < 0.25:
+                card = self.cards[(i - 1) % n]
+                h = int(card.height * (1 - ease(k / 0.25)))
+            else:
+                h = int(card.height * ease((k - 0.25) / 0.25))
+            if h < 4:
+                return
+            sq = card.resize((card.width, h))
+            img.paste(sq, (RX0, CY0 + (card.height - h) // 2), sq)
+            return
+        img.paste(card, (RX0, CY0), card)
+        # progress line: when the next card comes
+        g = ImageDraw.Draw(img)
+        g.rectangle((RX0 + 22, CY1 - 8, RX0 + 22 + (RX1 - RX0 - 44) * (k / CARD_SECS), CY1 - 5), fill=CYAN)
+
+    def _draw_score_fx(self, img, g, t):
+        cx = 612
+        # a shine sweeping across the score bar every few seconds
+        ph = (t % 7.0) / 1.2
+        if ph < 1.0:
+            x = cx - 640 + 1280 * ph
+            g.polygon([(x, 26), (x + 70, 26), (x + 10, 150), (x - 60, 150)], fill=(255, 255, 255, 38))
+        # the score jumps when a goal goes in
+        k = t - self.goal_t
+        if 0 <= k < 1.6:
+            s = 1 + 0.22 * math.sin(min(1.0, k / 0.9) * math.pi) if k < 0.9 else 1.0
+            glow = int(255 * max(0.0, 1 - k / 1.6))
+            w2, h2 = 108 * s, 58 * s
+            g.rounded_rectangle((cx - w2, 88 - h2, cx + w2, 88 + h2), 18, fill=(255, 255, 255), outline=GOLD + (glow,), width=6)
+            sc = self.state.get("score") or [0, 0]
+            f = A(int(92 * s))
+            g.text((cx - 50 * s, 90), str(sc[0]), font=f, fill=(10, 14, 30), anchor="mm")
+            g.text((cx, 86), "-", font=A(int(70 * s)), fill=(120, 130, 150), anchor="mm")
+            g.text((cx + 50 * s, 90), str(sc[1]), font=f, fill=(10, 14, 30), anchor="mm")
+
+    def _draw_momentum_fx(self, g, t):
+        mn = self.state.get("minute")
+        if mn is None:
+            return
+        x0, x1, y0, y1 = PX0, RX1, 912, 992
+        gx0, gx1 = x0 + 150, x1 - 20
+        span = max(95, int(mn) + 3)
+        mx = gx0 + (min(mn, span) / span) * (gx1 - gx0)
+        cy = (y0 + y1) / 2
+        r = 8 + 5 * math.sin(t * 4)
+        g.ellipse((mx - r - 6, cy - r - 6, mx + r + 6, cy + r + 6), fill=CYAN + (60,))
+        g.ellipse((mx - r, cy - r, mx + r, cy + r), fill=CYAN)
+
     def _draw_goal(self, img, card, k, dur):
         # a flash, then the band slides in, holds, and slides out
         if k < 0.25:
@@ -666,7 +917,7 @@ class Screen:
         # player lit up
         for pl, d, w in self.slots.get(side, []):
             if pl["name"] and pl["name"] == ev.get("player"):
-                x, y = self.slot_xy(side, d, w)
+                x, y = (getattr(self, "pos_now", {}) or {}).get(pl["name"]) or self.slot_xy(side, d, w)
                 r = 28 + 6 * math.sin(t * 6)
                 g.ellipse((x - r, y - r, x + r, y + r), outline=CYAN + (255,), width=4)
         # pulse at the spot
@@ -703,9 +954,14 @@ class Screen:
     def _draw_caption(self, img, g, t):
         text, t0, col = self.caption
         y0, y1 = 1004, 1066
+        if (not text or t - t0 > 9) and self.ticker:
+            strip, w = self.ticker
+            off = int((t * 110) % w)
+            img.paste(strip.crop((off, 0, off + (RX1 - PX0 - 200), 62)), (PX0 + 190, y0))
+            g.rounded_rectangle((PX0, y0, PX0 + 180, y1), 12, fill=RED)
+            g.text((PX0 + 90, (y0 + y1) / 2), "LATEST", font=IK(26), fill=WHITE, anchor="mm")
+            return
         g.rounded_rectangle((PX0, y0, PX0 + 16, y1), 8, fill=col)
-        if not text:
-            text = "Live score, stats and commentary for every moment"
         n = max(0, int((t - t0) * 70))
         shown = text[:n] if n < len(text) else text
         g.text((PX0 + 36, (y0 + y1) / 2), shown, font=fit(text, IB, 32, RX1 - PX0 - 60), fill=WHITE, anchor="lm")
@@ -792,3 +1048,11 @@ def _caption(ev, scr):
     if k == "added_time":
         return f"{m}  Added time"
     return f"{m}  {ICON.get(k, k).title()}"
+
+
+def _ordinal(n):
+    try:
+        n = int(n)
+    except Exception:
+        return str(n)
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
