@@ -506,15 +506,13 @@ def _say_gemini(text, expert, excited, sample_rate):
     key = os.environ.get("GEMINI_API_KEY")
     if not key or time.time() < _G_OFF["until"]:
         return None
-    base = ("You are a famous Indian-English TV cricket commentator: booming, confident, fast-paced, full of energy and "
-            "punch, never flat or sleepy. ")
+    # keep the style short: a long instruction gets read out loud
     if expert:
-        style = base + "You are the expert in the box: quick, sharp and animated, with strong emphasis on key words. Say"
+        style = "Say quickly, with energy and punch, like an animated Indian-English cricket expert on TV"
     elif excited:
-        style = base + ("This is a HUGE moment: explode with excitement, loud and rising, like the whole stadium is on its "
-                        "feet. Shout")
+        style = "Shout with huge excitement, like an Indian-English TV cricket commentator calling a big moment"
     else:
-        style = base + "Call this ball live with urgency and energy, quick delivery, lively tone. Say"
+        style = "Say fast and lively, like an energetic Indian-English TV cricket commentator"
     lang = {"ur": " in Urdu", "hi": " in Hindi"}.get(LANG, "")
     body = {"contents": [{"parts": [{"text": f"{style}{lang}: {text}"}]}],
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {
@@ -534,6 +532,10 @@ def _say_gemini(text, expert, excited, sample_rate):
             part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
             pcm = base64.b64decode(part["data"])
             rate = int(re.search(r"rate=(\d+)", part.get("mimeType", "")).group(1)) if "rate=" in part.get("mimeType", "") else 24000
+            secs = len(pcm) / 2 / rate
+            if secs > len(text.split()) * 0.6 + 3:   # it read more than the line (e.g. the instruction): not used
+                log(f"Gemini voice {model}: clip too long ({secs:.0f}s for {len(text.split())} words), using the backup voice")
+                return None
             return subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", "-",
                                    "-af", TRIM, "-f", "s16le", "-ac", "2", "-ar", str(sample_rate), "-"],
                                   input=pcm, capture_output=True, check=True).stdout
