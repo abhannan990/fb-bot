@@ -18,5 +18,5 @@ jobs:
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git checkout -b thumb-previews-out
-          git add -f previews/*.jpg previews/*.png; git commit -qm previews
+          git add -f previews/*.jpg; git commit -qm previews
           git push -f origin thumb-previews-out
