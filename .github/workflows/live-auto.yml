@@ -75,6 +75,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_LIVE: ${{ vars.YT_LIVE }}
+          FB_LIVE: ${{ vars.FB_LIVE }}
           YT_LIVE_PRIVACY: ${{ vars.YT_LIVE_PRIVACY }}
           YOUTUBE_STREAM_KEY: ${{ strategy.job-index == 0 && secrets.YOUTUBE_STREAM_KEY || '' }}
           FACEBOOK_STREAM_KEY: ${{ strategy.job-index == 0 && secrets.FACEBOOK_STREAM_KEY || '' }}

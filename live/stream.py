@@ -591,7 +591,10 @@ def run(args):
     if yk and not yt_id:                        # fallback: the fixed stream key
         rtmp.append(YOUTUBE + yk)
     fb_id = None
-    use_api = (not args.replay and os.environ.get("FB_LIVE", "1") != "0"
+    fb_on = os.environ.get("FB_LIVE", "0") == "1"   # Facebook live is off until FB_LIVE=1 (YouTube first)
+    if not fb_on:
+        fk = None
+    use_api = (not args.replay and fb_on
                and os.environ.get("FB_PAGE_ID") and os.environ.get("FB_PAGE_TOKEN"))
     if use_api:   # Facebook goes live by itself (no Go live button); the stream key is only the fallback
         fb_id, url = fb_start(title, desc)
