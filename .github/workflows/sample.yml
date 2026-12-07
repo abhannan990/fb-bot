@@ -1,5 +1,6 @@
 name: Sample build (template, commentary, thumbnail)
 on:
+  workflow_dispatch:
   push:
     branches: ["claude/sample-**"]
     paths: ["tools/**", "live/**", ".github/workflows/sample.yml"]
