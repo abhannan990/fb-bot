@@ -27,12 +27,12 @@
   "team": "Pakistan"
  },
  "bjorn-fortuin": {
-  "check": "ok, white kit 66%",
-  "checked": 1796669538,
-  "credit": "reddit.com",
+  "check": "ok, white kit 55%",
+  "checked": 1796670383,
+  "credit": "sacricketmag.com",
   "file": "bjorn-fortuin.jpg",
   "name": "Bjorn Fortuin",
-  "score": 0.5,
+  "score": 3.59,
   "source": "web",
   "team": "South Africa"
  },
@@ -55,7 +55,7 @@
   "team": "Sri Lanka"
  },
  "dewald-brevis": {
-  "checked": 1796668549,
+  "checked": 1796670373,
   "credit": "cricgram.com",
   "file": "dewald-brevis.jpg",
   "name": "Dewald Brevis",
@@ -65,7 +65,7 @@
  },
  "duan-jansen": {
   "check": "ok, team kit 94%",
-  "checked": 1796669574,
+  "checked": 1796670401,
   "credit": "gloscricket.co.uk",
   "file": "duan-jansen.jpg",
   "name": "Duan Jansen",
@@ -120,7 +120,7 @@
  },
  "jaker-ali": {
   "check": "ok, team kit 77%",
-  "checked": 1796669749,
+  "checked": 1796670528,
   "credit": "indiatvnews.com",
   "file": "jaker-ali.jpg",
   "name": "Jaker Ali",
@@ -148,7 +148,7 @@
  },
  "jordan-hermann": {
   "check": "ok, team kit 93%",
-  "checked": 1796669459,
+  "checked": 1796670299,
   "credit": "sacricketmag.com",
   "file": "jordan-hermann.jpg",
   "name": "Jordan Hermann",
@@ -177,7 +177,7 @@
  },
  "khaled-ahmed": {
   "check": "ok, team kit 72%",
-  "checked": 1796669803,
+  "checked": 1796670588,
   "credit": "ipl.com",
   "file": "khaled-ahmed.jpg",
   "name": "Khaled Ahmed",
@@ -196,7 +196,7 @@
  },
  "litton-das": {
   "check": "ok, team kit 64%",
-  "checked": 1796669692,
+  "checked": 1796670482,
   "credit": "crictracker.com",
   "file": "litton-das.jpg",
   "name": "Litton Das",
@@ -205,13 +205,9 @@
   "team": "Bangladesh"
  },
  "lungi-ngidi": {
-  "check": "ok, other kit 1%",
-  "checked": 1796669644,
-  "credit": "insidesport.in",
-  "file": "lungi-ngidi.jpg",
+  "checked": 1796670449,
+  "file": null,
   "name": "Lungi Ngidi",
-  "score": 0.3,
-  "source": "web",
   "team": "South Africa"
  },
  "maheesh-theekshana": {
@@ -225,7 +221,7 @@
  },
  "mehidy-hasan-miraz": {
   "check": "ok, team kit 97%",
-  "checked": 1796669767,
+  "checked": 1796670554,
   "credit": "sportskeeda.com",
   "file": "mehidy-hasan-miraz.jpg",
   "name": "Mehidy Hasan Miraz",
@@ -235,7 +231,7 @@
  },
  "mohammad-naim": {
   "check": "ok",
-  "checked": 1796669676,
+  "checked": 1796670472,
   "credit": "espncricinfo.com",
   "file": "mohammad-naim.jpg",
   "name": "Mohammad Naim",
@@ -254,7 +250,7 @@
  },
  "najmul-hossain-shanto": {
   "check": "ok, team kit 95%",
-  "checked": 1796669660,
+  "checked": 1796670460,
   "credit": "skysports.com",
   "file": "najmul-hossain-shanto.jpg",
   "name": "Najmul Hossain Shanto",
@@ -273,7 +269,7 @@
  },
  "parvez-hossain-emon": {
   "check": "ok, team kit 83%",
-  "checked": 1796669730,
+  "checked": 1796670507,
   "credit": "cricinfo.com",
   "file": "parvez-hossain-emon.jpg",
   "name": "Parvez Hossain Emon",
@@ -320,7 +316,7 @@
  },
  "ripon-mondol": {
   "check": "ok, team kit 73%",
-  "checked": 1796669842,
+  "checked": 1796670630,
   "credit": "khelnow.com",
   "file": "ripon-mondol.jpg",
   "name": "Ripon Mondol",
@@ -402,7 +398,7 @@
  },
  "sinethemba-qeshile": {
   "check": "ok, white kit 60%",
-  "checked": 1796669475,
+  "checked": 1796670318,
   "credit": "sacricketmag.com",
   "file": "sinethemba-qeshile.jpg",
   "name": "Sinethemba Qeshile",
@@ -429,7 +425,7 @@
   "team": "India"
  },
  "tanvir-islam": {
-  "checked": 1796669822,
+  "checked": 1796670600,
   "credit": "worldcupdreamteam.org",
   "file": "tanvir-islam.jpg",
   "name": "Tanvir Islam",
@@ -439,7 +435,7 @@
  },
  "taskin-ahmed": {
   "check": "ok, team kit 80%",
-  "checked": 1796669787,
+  "checked": 1796670571,
   "credit": "sangritoday.com",
   "file": "taskin-ahmed.jpg",
   "name": "Taskin Ahmed",
@@ -449,7 +445,7 @@
  },
  "tiaan-van-vuuren": {
   "check": "ok, team kit 60%",
-  "checked": 1796669591,
+  "checked": 1796670411,
   "credit": "ofm.co.za",
   "file": "tiaan-van-vuuren.jpg",
   "name": "Tiaan van Vuuren",
@@ -459,7 +455,7 @@
  },
  "tony-de-zorzi": {
   "check": "ok, team kit 91%",
-  "checked": 1796669493,
+  "checked": 1796670354,
   "credit": "wisden.com",
   "file": "tony-de-zorzi.jpg",
   "name": "Tony de Zorzi",
@@ -469,7 +465,7 @@
  },
  "towhid-hridoy": {
   "check": "ok, team kit 91%",
-  "checked": 1796669712,
+  "checked": 1796670496,
   "credit": "skysports.com",
   "file": "towhid-hridoy.jpg",
   "name": "Towhid Hridoy",
@@ -479,7 +475,7 @@
  },
  "tristan-stubbs": {
   "check": "ok, team kit 95%",
-  "checked": 1796668582,
+  "checked": 1796670391,
   "credit": "cricxtasy.news",
   "file": "tristan-stubbs.jpg",
   "name": "Tristan Stubbs",
