@@ -587,7 +587,7 @@ def run(args):
     title, desc = live_text(match.info)
     yt_id = None
     if not args.replay and ytlive.enabled():   # YouTube goes live by itself, a new live video per match
-        yt_id, url = ytlive.start(title, desc)
+        yt_id, url = ytlive.start(title, desc, event)
         if yt_id:   # a clickable thumbnail: in-form players, flags, live score
             from live import thumb
             tp = os.path.join(tempfile.gettempdir(), f"thumb-{event}.jpg")
