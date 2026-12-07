@@ -479,9 +479,59 @@ def _say_kokoro(text, expert, excited, sample_rate):
         return None
 
 
+# Gemini TTS: the most human-sounding voice we have (LIVE_TTS=gemini). Kokoro / edge are the fallbacks.
+G_MODELS = [m.strip() for m in os.environ.get("GEMINI_TTS_MODELS", "gemini-3.8-flash-tts,gemini-2.5-flash-preview-tts").split(",") if m.strip()]
+G_CALLER = os.environ.get("GEMINI_VOICE_CALLER", "Charon")
+G_EXPERT = os.environ.get("GEMINI_VOICE_EXPERT", "Algenib")
+_G_OFF = {"until": 0.0}
+
+
+def _say_gemini(text, expert, excited, sample_rate):
+    import base64
+    import requests
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key or time.time() < _G_OFF["until"]:
+        return None
+    if expert:
+        style = "Say this like a former international cricketer in the TV commentary box, relaxed, warm and thoughtful"
+    elif excited:
+        style = "Say this like a live TV cricket commentator calling a big moment, with real excitement and energy rising through the line"
+    else:
+        style = "Say this like a live TV cricket commentator, natural, calm and conversational"
+    lang = {"ur": " in Urdu", "hi": " in Hindi"}.get(LANG, "")
+    body = {"contents": [{"parts": [{"text": f"{style}{lang}: {text}"}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {
+                "prebuiltVoiceConfig": {"voiceName": G_EXPERT if expert else G_CALLER}}}}}
+    for model in list(G_MODELS):
+        try:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                              params={"key": key}, json=body, timeout=25)
+            if r.status_code == 404:
+                G_MODELS.remove(model)
+                continue
+            if r.status_code == 429:
+                log(f"Gemini voice {model}: limit reached, using the backup voice for a minute")
+                _G_OFF["until"] = time.time() + 60
+                return None
+            r.raise_for_status()
+            part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+            pcm = base64.b64decode(part["data"])
+            rate = int(re.search(r"rate=(\d+)", part.get("mimeType", "")).group(1)) if "rate=" in part.get("mimeType", "") else 24000
+            return subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", "-",
+                                   "-af", TRIM, "-f", "s16le", "-ac", "2", "-ar", str(sample_rate), "-"],
+                                  input=pcm, capture_output=True, check=True).stdout
+        except Exception as e:
+            log(f"Gemini voice {model} failed: {str(e)[:120]}")
+    return None
+
+
 def say(text, expert=False, excited=False, sample_rate=48000):
     """One line -> raw 16-bit stereo PCM, with the silence at both ends cut off (or None)."""
-    if TTS == "kokoro":
+    if TTS == "gemini":
+        pcm = _say_gemini(text, expert, excited, sample_rate)
+        if pcm:
+            return pcm
+    if TTS in ("kokoro", "gemini") and LANG == "en":
         pcm = _say_kokoro(text, expert, excited, sample_rate)
         if pcm:
             return pcm
