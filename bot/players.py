@@ -450,8 +450,8 @@ def _web_latest(name, limit=8):
     if len(results) < 10:
         import html as H
         import json as J
-        for i, q in enumerate((f"{name} batting", f"{name} bowling", f"{name} cricketer")):
-            qft = "+filterui:imagesize-large" + ("+filterui:age-lt525600" if i < 2 else "")   # past year first
+        for q in (f"{name} batting", f"{name} bowling", f"{name} cricketer"):
+            qft = "+filterui:imagesize-large"
             try:
                 html = requests.get("https://www.bing.com/images/search", timeout=25, headers=GOOGLE_UA, params={
                     "q": q, "qft": qft, "form": "IRFLTR"}).text
