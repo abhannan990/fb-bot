@@ -839,6 +839,7 @@ def get(name, team=None, refresh=False, fetch=True):
                 best = None
             elif "other kit" in best[3]:
                 best = None
+    if best:
         sc, face, p, why = best
         out = headshot(p.img, face) if face else ImageOps.fit(p.img, (OUT_W, OUT_H), centering=(0.5, 0.3))
         fn = f"{s}.jpg"
