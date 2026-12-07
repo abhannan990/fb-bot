@@ -26,7 +26,7 @@ def impact(st):
 def tag(st):
     r, w = int(st.get("runs", 0)), int(st.get("wickets", 0))
     if w >= 2 and 20 * w >= r:
-        return f"{w}/{int(st.get('conceded', 0))}"
+        return f"{w} WICKETS"
     if st.get("batted"):
         return f"{r}{'*' if st.get('notouts') else ''} RUNS"
     return ""
@@ -38,7 +38,10 @@ def photo_ok(name, team):
     if not path:
         return False
     e = PL._index().get(PL.slug(name)) or {}
-    return not re.search(r"white kit|other kit", e.get("check", ""))
+    if re.search(r"white kit|other kit", e.get("check", "")):
+        return False
+    wh, km = PL.saved_check(path, team)             # the photo itself: white shirt or someone else's colours?
+    return wh <= 0.3 and not (km and km[0] >= 0.15 and km[1] < 0.2)
 
 
 def stars(summary):

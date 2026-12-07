@@ -279,6 +279,12 @@ class Writer:
             j = self._groq(prompt)
             if j is not None:
                 return j
+            wait = float(os.environ.get("LLM_WAIT", "0"))   # replays / samples: wait for the free limit to reset
+            if wait and self.groq_off:
+                time.sleep(min(wait, max(1.0, min(self.groq_off.values()) - time.time())))
+                j = self._groq(prompt)
+                if j is not None:
+                    return j
         if self.client is True:              # no Gemini key: built-in lines
             return None
         for model in list(self.models):

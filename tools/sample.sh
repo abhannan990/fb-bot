@@ -2,7 +2,7 @@
 # Sample build: 30 seconds of the SA v BAN 3rd ODI with template 2, the energetic voice and the new thumbnail.
 set -x
 mkdir -p previews/sample
-export LIVE_LANG=en LIVE_TTS=gemini LIVE_STYLE=t2 ESPN_FIXTURE=previews/fixture
+export LIVE_LANG=en LIVE_TTS=gemini LIVE_STYLE=t2 ESPN_FIXTURE=previews/fixture LLM_WAIT=70
 PHOTO_REBUILD=1 timeout 1200 python tools/prep_photos.py 24484 1525666 || true
 python tools/photo_sheet.py 24484 1525666 previews/sample/photos.jpg || true
 python tools/make_thumb.py 24484 1525666 previews/sample/thumbnail.jpg || true

@@ -254,6 +254,48 @@ def kit_match(img, face, team):
     return share, float((ok & strong).sum() / strong.sum())
 
 
+HEAD_FACE = (257, 217, 286, 286)   # where headshot() puts the face in a saved photo
+
+
+def saved_check(path, team):
+    """Kit check of a saved headshot: (white share, (colour share, own-team share) or None)."""
+    try:
+        im = Image.open(path).convert("RGB").resize((OUT_W, OUT_H))
+    except Exception:
+        return 0.0, None
+    return whites(im, HEAD_FACE), kit_match(im, HEAD_FACE, team)
+
+
+def _saved_wrong_kit(path, team):
+    """The saved photo shows another team's or a franchise shirt: better the player card than maybe the wrong man."""
+    if KIT != "colour":
+        return False
+    _, km = saved_check(path, team)
+    if km and km[0] >= 0.3 and km[1] < 0.2:
+        log(f"  saved photo is in another team's colours ({km[1]:.0%} own colours): dropped")
+        return True
+    return False
+
+
+def _crowd_check(name, found):
+    """When there is no reference photo: for each web photo, how many of the other results show the same face.
+    The real player is the face that keeps coming back; a one-off face is usually someone else."""
+    web = [p for p in found if p.source == "web"]
+    if len(web) < 3:
+        return {}
+    feats = {id(p): _face_feature(p.img) for p in web}
+    have = {k: f for k, f in feats.items() if f}
+    if len(have) < 3:
+        return {}
+    import cv2
+    out = {}
+    for k, f in have.items():
+        out[k] = sum(1 for k2, f2 in have.items() if k2 != k and
+                     f[0].match(f[1], f2[1], cv2.FaceRecognizerSF_FR_COSINE) >= SAME_PERSON + 0.05)
+    log(f"  {name}: no reference face, faces agreeing across results: {sorted(out.values(), reverse=True)}")
+    return out
+
+
 def headshot(img, face):
     """Crop head and shoulders around the face, 4:5, face in the upper third."""
     x, y, w, h = face
@@ -491,8 +533,8 @@ def _web_latest(name, limit=8):
     results = []   # (url, page, title)
     key = os.environ.get("SERPAPI_KEY")
     if key:
-        for q, tbs in ((f"{name} ODI", "qdr:y"), (f"{name} T20", "qdr:y"), (f"{name} batting", None),
-                       (f"{name} bowling", None), (f"{name} cricketer", None)):   # photos in cricket kit first
+        for q, tbs in ((f"{name} batting", None), (f"{name} ODI", "qdr:y"), (f"{name} bowling", None),
+                       (f"{name} cricketer", None)):   # photos in cricket kit first
             try:
                 params = {"engine": "google_images", "q": q, "api_key": key}
                 if tbs:
@@ -506,7 +548,7 @@ def _web_latest(name, limit=8):
     if len(results) < 10:
         import html as H
         import json as J
-        for q in ((f"{name} ODI", f"{name} T20", f"{name} batting", f"{name} cricketer") if KIT == "colour"
+        for q in ((f"{name} batting", f"{name} bowling", f"{name} ODI cricket", f"{name} cricketer") if KIT == "colour"
                   else (f"{name} batting", f"{name} bowling", f"{name} cricketer")):
             qft = "+filterui:imagesize-large"
             try:
@@ -530,10 +572,10 @@ def _web_latest(name, limit=8):
                     results.append((it.get("murl", ""), it.get("purl", ""), it.get("t", "") or ""))
                 except Exception:
                     pass
-            if len(results) >= 60:
+            if len(results) >= 120:
                 break
     out, seen = [], set()
-    ranked = sorted(results[:80], key=lambda r: 0 if IN_KIT.search(r[2] + " " + r[1]) else 1)
+    ranked = sorted(results[:160], key=lambda r: 0 if IN_KIT.search(r[2] + " " + r[1]) else 1)
     why = {}
     for url, page, title in ranked:
         if not url or url in seen or photos.BAD_HOSTS.search(url) or photos.BAD_HOSTS.search(page):
@@ -745,7 +787,15 @@ def get(name, team=None, refresh=False, fetch=True):
             except Exception:
                 pass
     for group in ((lambda: [] if os.environ.get("PHOTO_FREE_ONLY") else _web_latest(name)), lambda: candidates(name)):
-        for p in group():
+        found = group()
+        agree = _crowd_check(name, found) if ref is None else {}
+        for p in found:
+            if id(p) in agree:   # no Wikipedia face to compare with: the face must show up in other results too
+                n = agree[id(p)]
+                if n == 0:
+                    log(f"  {name}: web photo's face is in no other result (maybe someone else), skipped")
+                    continue
+                p.kit = getattr(p, "kit", 0) + 4 * min(n, 3)
             if p.source == "web":
                 wrong = [w for w in not_him if (same_person(w, p.img) or 0) >= SAME_PERSON]
                 if wrong:
@@ -785,7 +835,8 @@ def get(name, team=None, refresh=False, fetch=True):
         idx[s] = {"name": name, "team": team, "file": fn, "credit": p.credit, "source": p.source,
                   "score": sc, "checked": int(time.time()), "check": why}
         log(f"  {name}: saved ({p.source}, score {sc})")
-    elif entry and entry.get("file") and os.path.exists(os.path.join(LIB_DIR, entry["file"])):
+    elif entry and entry.get("file") and os.path.exists(os.path.join(LIB_DIR, entry["file"])) \
+            and not _saved_wrong_kit(os.path.join(LIB_DIR, entry["file"]), team):
         entry["checked"] = int(time.time())   # nothing better found: keep the photo we have
         log(f"  {name}: nothing better found, keeping the saved photo")
     else:
