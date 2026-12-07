@@ -352,11 +352,14 @@ def for_match(league, event, info, out_path, fetch=False):
         summary = espn._get(espn.SUMMARY.format(league=league), event=event)
         score = "  |  ".join(short_score(t) for t in info.get("teams", []) if t.get("score"))
         label = (info.get("description") or info.get("format") or "").split(",")[0].split("(")[0].strip()
+        from live import seo
+        full, short, _ = seo._league(info)
+        ctx = seo._fmt(info) if seo._bilateral(info) else (short or full)   # e.g. ILT20, or ODI for a series
         pl = stars(summary, info) if score else []
         if len(pl) < 2:
             have = {p[1] for p in pl}
             for team, nm in captains(league, event, summary, info).items():
-                if team not in have and (PL.get(nm, team, fetch=fetch)[0]):
+                if team not in have and (PL.get(nm, team, fetch=fetch, ctx=ctx if fetch else None)[0]):
                     pl.append((nm, team, "CAPTAIN"))
             names = [t["name"] for t in info.get("teams", [])]
             pl.sort(key=lambda s: names.index(s[1]) if s[1] in names else 9)
