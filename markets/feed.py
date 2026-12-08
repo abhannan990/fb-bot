@@ -24,7 +24,8 @@ CB = "https://api.exchange.coinbase.com"
 CG = "https://api.coingecko.com/api/v3"
 UA = {"User-Agent": "markets-stream/1.0"}
 STABLE = {"usdt", "usdc", "usde", "dai", "fdusd", "usds", "pyusd", "tusd", "usd1", "busd", "usdd", "frax", "rlusd",
-          "bsc-usd", "usdt0", "susde", "buidl", "usdtb", "usdf", "usdg", "eurc", "gho", "lusd", "crvusd", "usdy"}
+          "bsc-usd", "usdt0", "susde", "buidl", "usdtb", "usdf", "usdg", "eurc", "gho", "lusd", "crvusd", "usdy",
+          "usyc", "ousg", "syrupusdc", "usd0", "usdx", "bfusd", "usdai", "susds", "sfrxusd", "ustb"}
 SKIP_IDS = {"pax-gold", "tether-gold", "wrapped-bitcoin", "staked-ether", "wrapped-steth", "weth", "wrapped-eeth",
             "coinbase-wrapped-btc", "binance-bridged-usdt-bnb-smart-chain", "lido-staked-ether", "wrapped-beacon-eth",
             "jito-staked-sol", "rocket-pool-eth", "mantle-staked-ether", "kelp-dao-restaked-eth", "solv-btc",

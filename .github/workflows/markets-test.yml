@@ -38,7 +38,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           COINGECKO_KEY: ${{ secrets.COINGECKO_KEY }}
-          LLM_WAIT: "45"
+          LLM_WAIT: "8"
         run: |
           S="${{ github.event.inputs.seconds }}"; S="${S:-70}"
           rm -rf previews/markets && mkdir -p previews/markets

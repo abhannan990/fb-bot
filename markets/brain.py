@@ -52,8 +52,10 @@ class Brain:
     def __init__(self):
         self.recent = []
         self.groq_key = os.environ.get("GROQ_API_KEY")
+        # models the cricket and football streams do not lean on, so the shared free limits last longer
         self.groq_models = [m.strip() for m in os.environ.get(
-            "GROQ_MODELS", "openai/gpt-oss-120b,qwen/qwen3.8-27b,openai/gpt-oss-20b").split(",") if m.strip()]
+            "MARKETS_GROQ_MODELS", "llama-3.3-70b-versatile,openai/gpt-oss-20b,llama-3.1-8b-instant,openai/gpt-oss-120b"
+        ).split(",") if m.strip()]
         self.groq_off = {}
         self.gemini = None
         key = os.environ.get("GEMINI_API_KEY")
@@ -77,6 +79,9 @@ class Brain:
                     body["reasoning_effort"] = "low"
                 r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=20, json=body,
                                   headers={"Authorization": f"Bearer {self.groq_key}"})
+                if r.status_code in (400, 404) and "model" in r.text.lower():
+                    self.groq_models.remove(model)       # retired model: stop asking it
+                    continue
                 if r.status_code == 429:
                     wait = float(r.headers.get("retry-after") or 60)
                     self.groq_off[model] = time.time() + min(max(wait, 5), 3600)

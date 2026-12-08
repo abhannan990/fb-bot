@@ -455,8 +455,12 @@ class Screen:
             d.ellipse((ex - r, ey - r, ex + r, ey + r), fill=col + (90,))
             d.ellipse((ex - 7, ey - 7, ex + 7, ey + 7), fill=col)
         if upto >= n:
-            for vals, col, name in ((gs, GOLD, "GOLD"), (bs, BTC_LINE, "BTC")):
-                ey = Y(vals[-1])
+            ys = [Y(gs[-1]), Y(bs[-1])]
+            if abs(ys[0] - ys[1]) < 50:                  # keep the two end labels apart
+                mid = (ys[0] + ys[1]) / 2
+                sgn = 1 if ys[0] >= ys[1] else -1
+                ys = [mid + 25 * sgn, mid - 25 * sgn]
+            for (vals, col, name), ey in zip(((gs, GOLD, "GOLD"), (bs, BTC_LINE, "BTC")), ys):
                 d.rounded_rectangle((x1 + 22, ey - 22, PW - 30, ey + 22), 10, fill=col)
                 text(d, (x1 + 34, ey), f"{name} {pct(vals[-1])}", F("K", 20), (10, 10, 20), "lm", True)
         # cards

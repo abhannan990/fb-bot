@@ -126,7 +126,7 @@ def run(args):
     def summaries():
         done = set()
         while True:
-            for h in list(feed.headlines[:8]):
+            for h in list(feed.headlines[:2 if args.sample else 8]):
                 if h["title"] in done:
                     continue
                 done.add(h["title"])
@@ -178,8 +178,8 @@ def run(args):
     last_btc_k = None
     sample_alert = args.sample
     held = []
-    t0 = time.time()
     frame = None
+    t0 = time.time()
     try:
         while total is None or n < total:
             t = n / FPS
@@ -227,12 +227,12 @@ def run(args):
                     scr.set_alert(a, t)
                     mix.add_fx(sting(a["pct"] >= 0))
                     talk.ask("alert", a, tag="alert")
-            behind = (not args.out) and (time.time() - t0) > t + 0.2
+            behind = (rtmp or args.sample) and (time.time() - t0) > t + 0.2
             if frame is None or not behind:
                 frame = scr.frame(t).tobytes()
             out.write(frame, mix.frame())
             n += 1
-            if rtmp:
+            if rtmp or args.sample:          # live pace (the sample too, so the voice keeps up like it will live)
                 wait = t0 + n / FPS - time.time()
                 if wait > 0:
                     time.sleep(wait)
