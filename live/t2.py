@@ -82,14 +82,92 @@ class T2(T.T1):
             tw = d.textlength(right, font=f)
             d.text((x1, 58), right, font=f, fill=GOLD, anchor="rm")
             x1 -= tw + 30
-        f = fit(d, title, A, 40, x1 - 700)
-        d.text((x1, 56), title, font=f, fill=WHITE, anchor="rm")
+        tl = [self.s.team_logo.get(n) for n in teams]
+        lgw = 76 if len(teams) == 2 and all(x is not None for x in tl) else 0
+        lb = self.s.league_logo
+        if lb is not None:            # tournament logo, white badge, right of the brand chip
+            x = lb.copy()
+            x.thumbnail((150, 74))
+            bx0 = 214 + d.textlength(BRAND, font=A(40)) + 70
+            d.rounded_rectangle((bx0, 12, bx0 + x.width + 24, 88), 14, fill=(255, 255, 255, 245))
+            im.paste(x, (int(bx0 + 12), int(50 - x.height / 2)), x)
+        if lgw:
+            names = [x.upper() for x in teams]
+            f = fit(d, names[0] + " V " + names[1], A, 40, x1 - 900)
+            w2 = d.textlength(names[1], font=f)
+            vw = d.textlength("  V  ", font=f)
+            w1 = d.textlength(names[0], font=f)
+            x = x1 - w2
+            d.text((x, 56), names[1], font=f, fill=WHITE, anchor="lm")
+            self._paste_fit(im, tl[1], x - lgw - 12, 12, lgw)
+            x -= lgw + 12 + vw
+            d.text((x + vw / 2, 56), "V", font=f, fill=GOLD, anchor="mm")
+            x -= w1 + lgw + 24
+            self._paste_fit(im, tl[0], x, 12, lgw)
+            d.text((x + lgw + 12, 56), names[0], font=f, fill=WHITE, anchor="lm")
+        else:
+            f = fit(d, title, A, 40, x1 - 700)
+            d.text((x1, 56), title, font=f, fill=WHITE, anchor="rm")
         # brand: LIVE chip + channel name on a dark chip
         bw = d.textlength(BRAND, font=A(40))
         d.polygon([(196, 30), (226 + bw + 24, 30), (212 + bw + 24, 86), (182, 86)], fill=INK + (240,))
         d.text((214, 57), BRAND, font=A(40), fill=WHITE, anchor="lm")
         d.rectangle((214, 78, 214 + bw, 82), fill=GOLD)
         return im
+
+    @staticmethod
+    def _paste_fit(im, lg, x, y, size):
+        if lg is None:
+            return
+        lg = lg.copy()
+        lg.thumbnail((size, size))
+        im.paste(lg, (int(x + (size - lg.width) / 2), int(y + (size - lg.height) / 2)), lg)
+
+    # ---------- every few minutes: a big "team v team" slide over the data panel ----------
+    MATCHUP_EVERY, MATCHUP_FOR = 150.0, 8.0
+
+    def _matchup_card(self):
+        if getattr(self, "_mcard", None) is not None:
+            return self._mcard
+        teams = self.info.get("teams", [])[:2]
+        w, h = W - SX - 30, BUG_Y - 120 - 12
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        s = SLANT
+        d.polygon([(s, 0), (w, 0), (w - s, h), (0, h)], fill=(6, 10, 26, 240))
+        d.polygon([(s, 0), (w, 0), (w - 2, 10), (s - 2, 10)], fill=GOLD)
+        for i, t in enumerate(teams):       # each half in the team's colour
+            col = self.tc(t["name"], 0)
+            x0 = s + 10 if i == 0 else w / 2 + 10
+            d.polygon([(x0 + 20, 40), (x0 + w / 2 - 60, 40), (x0 + w / 2 - 80, h - 150), (x0, h - 150)], fill=col + (90,))
+        lb = self.s.league_logo
+        if lb is not None:
+            x = lb.copy()
+            x.thumbnail((190, 150))
+            bw, bh = x.width + 40, x.height + 30
+            d.rounded_rectangle((w / 2 - bw / 2, 26, w / 2 + bw / 2, 26 + bh), 22, fill=(255, 255, 255, 250))
+            im.paste(x, (int(w / 2 - x.width / 2), 41), x)
+        for i, t in enumerate(teams):
+            cx = w * (0.26 if i == 0 else 0.74)
+            self._paste_fit(im, self.s.team_logo.get(t["name"]), cx - 150, 190, 300)
+            nm = t["name"].upper()
+            d.text((cx, 540), nm, font=fit(d, nm, A, 54, w / 2 - 80), fill=WHITE, anchor="mm")
+            sc = (t.get("score") or "").split("(")[0].strip()
+        d.text((w / 2, 340), "VS", font=A(110), fill=GOLD, anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
+        fmt = (self.info.get("description") or self.info.get("format") or "").split(",")[0].split("(")[0].strip().upper()
+        if fmt:
+            d.text((w / 2, h - 90), fmt, font=fit(d, fmt, A, 60, w - 200), fill=GOLD, anchor="mm")
+        self._mcard = im
+        return im
+
+    def _draw_matchup(self, img, t):
+        k = t % self.MATCHUP_EVERY
+        if t < 30 or k > self.MATCHUP_FOR:
+            return
+        card = self._matchup_card()
+        a = min(1.0, k / 0.45, (self.MATCHUP_FOR - k) / 0.45)
+        x = int(SX + (1 - ease(max(0.0, min(1.0, a)))) * (W - SX))
+        img.paste(card, (x, 112), card)
 
     def _draw_live(self, img, t):
         d = ImageDraw.Draw(img)
@@ -185,7 +263,7 @@ class T2(T.T1):
         wm = Image.new("L", (HW, HH), 0)
         ImageDraw.Draw(wm).text((30, HH - 40), ab, font=A(470), fill=46, anchor="ls")
         base.paste(WHITE, (0, 0), ImageChops.multiply(wm, base.getchannel("A")))
-        ph = self.photo(name, team, PHW + 60, PHH + 40).convert("RGB")
+        ph = self._hero_photo(name, team, PHW + 60, PHH + 40).convert("RGB")
         ph = ImageEnhance.Contrast(ImageEnhance.Color(ph).enhance(1.12)).enhance(1.06)
         m = Image.new("L", (PHW, PHH), 255)
         md = ImageDraw.Draw(m)
@@ -224,6 +302,26 @@ class T2(T.T1):
             p.text((x, 258), str(s), font=A(44), fill=WHITE, anchor="lm")
             p.text((x, 298), k, font=IK(16), fill=(160, 170, 200), anchor="lm")
         return dict(base=base, ph=ph, mask=m, plate=pl)
+
+    def _hero_photo(self, name, team, w, h):
+        """The player's photo; without one, his team's logo big on the team colours (never an empty shape)."""
+        from bot import players as PL
+        from live.screen import country
+        c = country(team)
+        if PL.get(name, c and c.title(), fetch=False)[0] or PL.get(name, team, fetch=False)[0]:
+            return self.photo(name, team, w, h)
+        col, dark = self.tc(team, 0), self.tc(team, 1)
+        im = Image.new("RGB", (w, h), dark)
+        d = ImageDraw.Draw(im)
+        for y in range(h):
+            a = max(0.0, 1 - y / h)
+            d.line((0, y, w, y), fill=tuple(int(dk + (cc - dk) * 0.45 * a) for dk, cc in zip(dark, col)))
+        lg = self.s.team_logo.get(team)
+        if lg is not None:
+            x = lg.copy()
+            x.thumbnail((int(w * 0.62), int(h * 0.42)))
+            im.paste(x, (int(w * 0.42 - x.width / 2), int(h * 0.3 - x.height / 2)), x)
+        return im
 
     def _cards_t1(self, v, t):
         out = {}
@@ -443,6 +541,7 @@ class T2(T.T1):
         self._draw_caption(img, t)
         self._draw_bars(img, t)
         self._draw_ticker(img, t)
+        self._draw_matchup(img, t)
         self._draw_ask(img, t)
         if self.card_kind == "over" and 0 <= t - self.card_t < 1.3:
             self._draw_stinger(img, t - self.card_t)

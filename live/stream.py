@@ -411,8 +411,9 @@ class Producer:
                       None, cur.facts)
 
 
-def prefetch_photos(items, stop=None):
-    """Find real photos for everyone in the match, in the background (never blocks the stream)."""
+def prefetch_photos(items, stop=None, ctx=None):
+    """Find real photos for everyone in the match, in the background (never blocks the stream).
+    ctx: the tournament (e.g. ILT20) or format, so the search finds photos in this season's kit first."""
     seen = set()
     for it in items:
         for part in (it.get("batsman"), it.get("otherBatsman"), it.get("bowler")):
@@ -423,7 +424,7 @@ def prefetch_photos(items, stop=None):
             team = ((part or {}).get("team") or {}).get("displayName") or ((it.get("team") or {}).get("displayName"))
             c = country(team)
             try:
-                path, _ = PL.get(nm, c.title() if c else None)
+                path, _ = PL.get(nm, c.title() if c else team, ctx=ctx)
                 log(f"photo {'ready' if path else 'not found'}: {nm}")
             except Exception as e:
                 log(f"photo search failed for {nm}: {e}")
@@ -539,7 +540,10 @@ def run(args):
     roster_items = [{"batsman": {"athlete": {"displayName": nm}, "team": {"displayName": team}}}
                     for team, names in (match.info.get("rosters") or {}).items() for nm in names if nm]
     # players on the field now first, then everyone who has played, then the full squads
-    threading.Thread(target=prefetch_photos, args=(list(reversed(items)) + roster_items, stop), daemon=True).start()
+    from live import seo
+    full, short_lg, _ = seo._league(match.info)
+    ctx = seo._fmt(match.info) if seo._bilateral(match.info) else (short_lg or full)
+    threading.Thread(target=prefetch_photos, args=(list(reversed(items)) + roster_items, stop, ctx), daemon=True).start()
 
     screen = Screen(fetch_photos=False)
     screen.set_match(match.info)

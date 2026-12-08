@@ -361,6 +361,21 @@ def for_match(league, event, info, out_path, fetch=False):
             for team, nm in captains(league, event, summary, info).items():
                 if team not in have and (PL.get(nm, team, fetch=fetch, ctx=ctx if fetch else None)[0]):
                     pl.append((nm, team, "CAPTAIN"))
+            have = {p[1] for p in pl}
+            squads = {}
+            try:
+                import json
+                with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "squads.json")) as f:
+                    squads = json.load(f)
+            except Exception:
+                pass
+            for t in info.get("teams", []):       # no captain known yet: a player of the squad we have a photo of
+                if t["name"] in have:
+                    continue
+                for nm in (info.get("rosters") or {}).get(t["name"]) or squads.get(t["name"], []):
+                    if PL.get(nm, t["name"], fetch=False)[0]:
+                        pl.append((nm, t["name"], "STAR PLAYER"))
+                        break
             names = [t["name"] for t in info.get("teams", [])]
             pl.sort(key=lambda s: names.index(s[1]) if s[1] in names else 9)
         log(f"Thumbnail players: {pl}")

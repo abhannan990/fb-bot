@@ -74,7 +74,7 @@ jobs:
         run: |
           mkdir -p previews
           ffmpeg -loglevel error -y -i replay.mp4 -vf scale=-2:720 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 96k previews/live-replay.mp4
-          for s in 20 60 100; do ffmpeg -loglevel error -y -ss $s -i replay.mp4 -frames:v 1 -q:v 3 previews/frame-$s.jpg; done
+          for s in 20 60 100 154; do ffmpeg -loglevel error -y -ss $s -i replay.mp4 -frames:v 1 -q:v 3 previews/frame-$s.jpg; done
           git config user.name "live-test-bot"
           git config user.email "actions@users.noreply.github.com"
           git add previews assets/logos
