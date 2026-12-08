@@ -13,7 +13,7 @@ from bot.util import log
 from live import auto, espn, thumb, ytlive
 
 HOURS = int(os.environ.get("SCHEDULE_HOURS", "24"))
-MAX_NEW = int(os.environ.get("SCHEDULE_MAX", "8"))
+MAX_NEW = int(os.environ.get("SCHEDULE_MAX", "20"))
 RETHUMB = os.environ.get("RETHUMB") == "1"     # also redo the thumbnail of videos already scheduled
 
 
