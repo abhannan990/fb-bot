@@ -278,6 +278,7 @@ class Screen:
         self.var_t = -99.0          # VAR check graphic
         self.moment = None          # the last real moment for the big scene: (event, start, line)
         self.chat_lines = []        # viewers' live chat messages [(name, text)]
+        self._pins = {}             # player photo pins for the shots on the pitch
         self.feat = {}              # big feature scenes over the pitch: kind -> (image, built at)
         self.feat_order = ["stats", "spotlight", "grounds", "table"]
         self.tracker = Tracker()    # the ball, always moving (real moments + animated passing in between)
@@ -703,19 +704,50 @@ class Screen:
         if changed:
             self.dirty = True
 
+    def _pin(self, name, si, kind):
+        """A round photo of the player (or the club badge) with a ring: gold for a goal, team colour otherwise."""
+        key = (name, si, kind in GOALS, kind == "save")
+        if key in self._pins:
+            return self._pins[key]
+        size = 54 if kind in GOALS else 44
+        ring = GOLD if kind in GOALS else (WHITE if kind == "save" else self.acc[si])
+        im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        ph = photos.get(name) if name else None
+        if ph is not None:
+            face = ph.crop((40, 20, 360, 340)).resize((size, size), Image.LANCZOS).convert("RGBA")
+        else:
+            face = Image.new("RGBA", (size, size), (14, 20, 42, 255))
+            c = crest(self.teams[si], int(size * 0.7))
+            face.alpha_composite(c, ((size - c.width) // 2, (size - c.height) // 2))
+        m = Image.new("L", (size, size), 0)
+        ImageDraw.Draw(m).ellipse((2, 2, size - 3, size - 3), fill=255)
+        im.paste(face, (0, 0), m)
+        ImageDraw.Draw(im).ellipse((1, 1, size - 2, size - 2), outline=ring, width=4 if kind in GOALS else 3)
+        if ph is not None:                         # only cache once the photo has arrived
+            self._pins[key] = im
+        return im
+
     def _draw_real(self, img, g, t):
-        """Only real data on the pitch: every shot of the match where it was taken, and the last action pulsing."""
-        for ev in self.state.get("shots") or []:
+        """Only real data on the pitch: every shot of the match where it was taken, as the shooter's photo."""
+        shots = self.state.get("shots") or []
+        for i, ev in enumerate(shots):
             p = self.spot(ev.get("side"), ev.get("x"), ev.get("y"))
             if not p:
                 continue
-            c = self.acc[0 if ev.get("side") == "home" else 1]
-            if ev["kind"] in GOALS:
-                g.ellipse((p[0] - 11, p[1] - 6, p[0] + 11, p[1] + 6), fill=GOLD + (230,), outline=WHITE, width=2)
-            elif ev["kind"] == "save":
-                g.ellipse((p[0] - 8, p[1] - 4, p[0] + 8, p[1] + 4), fill=c + (190,), outline=WHITE + (160,), width=1)
-            else:
-                g.ellipse((p[0] - 8, p[1] - 4, p[0] + 8, p[1] + 4), outline=c + (200,), width=2)
+            si = 0 if ev.get("side") == "home" else 1
+            pin = self._pin(ev.get("player"), si, ev["kind"])
+            x, y = int(p[0] - pin.width / 2), int(p[1] - pin.height + 6)
+            g.ellipse((p[0] - 10, p[1] - 4, p[0] + 10, p[1] + 4), fill=(0, 0, 0, 120))      # shadow on the grass
+            g.line((p[0], p[1], p[0], y + pin.height - 4), fill=WHITE + (200,), width=2)
+            img.paste(pin, (x, y - 10), pin)
+            if ev["kind"] in GOALS or i >= len(shots) - 3:      # goals and the latest shots get the minute
+                tag = ev.get("minute") or ""
+                if tag:
+                    f = IK(18)
+                    w = f.getlength(tag) + 14
+                    g.rounded_rectangle((p[0] - w / 2, y - 36, p[0] + w / 2, y - 14), 7,
+                                        fill=(GOLD if ev["kind"] in GOALS else (8, 12, 26)) + (230,))
+                    g.text((p[0], y - 25), tag, font=f, fill=(10, 14, 30) if ev["kind"] in GOALS else WHITE, anchor="mm")
 
     def _draw_zone(self, img, g, t):
         """The team on the ball: their colour flows towards the goal they attack, stronger the closer they get."""
