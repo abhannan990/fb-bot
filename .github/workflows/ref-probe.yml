@@ -1,0 +1,24 @@
+name: ref probe
+on:
+  push:
+    branches: [claude/ref-probe]
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y -qq ffmpeg && pip install -q requests yt-dlp
+      - run: python -m tools.ref_probe
+        env:
+          VID: q07vxCGRPR8
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add -f previews/ref; git commit -qm ref; git push origin HEAD:claude/ref-probe
