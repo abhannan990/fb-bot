@@ -46,13 +46,28 @@ LEAGUE_NAMES = {}   # league id -> tournament name, filled by matches()
 
 def matches(extra=False, keep=None):
     """[(league_id, event_id, state, name, start_iso)] for all current cricket matches. state: pre / in / post."""
-    out = []
-    for sp in _get(HEADER, sport="cricket").get("sports", []):
-        for lg in sp.get("leagues", []):
-            LEAGUE_NAMES[lg.get("id")] = " ".join(x for x in (lg.get("name"), lg.get("abbreviation"), lg.get("shortName")) if x)
-            for ev in lg.get("events", []):
-                out.append((lg.get("id"), ev.get("id"), ev.get("status"), ev.get("name") or ev.get("shortName", ""),
-                            ev.get("date", "")))
+    out, seen = [], set()
+    pages = [{}]
+    if extra:   # the plain header leaves out some matches of the next days (e.g. a Test tomorrow): ask per day too
+        import datetime as _dt
+        today = _dt.datetime.now(_dt.timezone.utc).date()
+        pages += [{"dates": f"{today + _dt.timedelta(days=k):%Y%m%d}"} for k in range(3)]
+    for i, extra_params in enumerate(pages):
+        try:
+            j = _get(HEADER, sport="cricket", **extra_params)
+        except Exception:
+            if i == 0:
+                raise
+            continue
+        for sp in j.get("sports", []):
+            for lg in sp.get("leagues", []):
+                LEAGUE_NAMES[lg.get("id")] = " ".join(x for x in (lg.get("name"), lg.get("abbreviation"), lg.get("shortName")) if x)
+                for ev in lg.get("events", []):
+                    if str(ev.get("id")) in seen:
+                        continue
+                    seen.add(str(ev.get("id")))
+                    out.append((lg.get("id"), ev.get("id"), ev.get("status"), ev.get("name") or ev.get("shortName", ""),
+                                ev.get("date", "")))
     if extra:   # each tournament's own fixture list too: the header can miss a match later today or tomorrow
         seen = {str(m[1]) for m in out}
         for lg in sorted({str(m[0]) for m in out if m[0] and (keep is None or keep(m[3], LEAGUE_NAMES.get(m[0], "")))}):
