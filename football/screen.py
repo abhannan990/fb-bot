@@ -1195,7 +1195,7 @@ class Screen:
         f1, f2 = IK(24), IK(30)
         w1, w2 = f1.getlength(name) + 34, f2.getlength(ph) + 40
         x0 = PX0 + PW / 2 - (w1 + w2) / 2
-        y0, y1 = PY0 + PH - 66, PY0 + PH - 18
+        y0, y1 = PY0 + 12, PY0 + 58                 # top of the pitch: the player cards use the bottom
         flash = ph == "DANGEROUS ATTACK" and int(t * 3) % 2 == 0
         g.rounded_rectangle((x0, y0, x0 + w1 + w2, y1), 14, fill=(8, 12, 26, 225), outline=c + (255,), width=3)
         g.rounded_rectangle((x0, y0, x0 + w1, y1), 14, fill=c + (255,))
