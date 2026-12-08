@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [svara]
+        engine: [indicf5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
