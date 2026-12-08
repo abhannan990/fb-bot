@@ -426,7 +426,7 @@ def prefetch_photos(items, stop=None, ctx=None):
             try:
                 path, _ = PL.get(nm, c.title() if c else team, ctx=ctx)
                 log(f"photo {'ready' if path else 'not found'}: {nm}")
-                if path and os.environ.get("LIVE_STYLE", "t2") == "t3":
+                if path and os.environ.get("LIVE_STYLE", "t2") in ("t3", "t4"):
                     from bot import cutout
                     cutout.get(nm, path, make_now=True)       # the player without the photo background
             except Exception as e:
@@ -569,6 +569,9 @@ def run(args):
             ytlive.set_thumbnail(yt_id, thumb.for_match(league, event, match.info, tp))
         if url:
             rtmp.append(url)
+        if yt_id:   # viewer comments for the screen (template 4)
+            from live import ytstats
+            ytstats.Stats(yt_id).start()
     if yk and not yt_id:                        # fallback: the fixed stream key
         rtmp.append(YOUTUBE + yk)
     fb_id = None
@@ -594,6 +597,9 @@ def run(args):
     elif style == "tv":
         from live.tv import TV
         ren = TV(screen, match.info)
+    elif style == "t4":               # template 4: bright data wall, everything on screen, viewer comments
+        from live.t4 import T4
+        ren = T4(screen, match.info)
     elif style == "t3":               # template 3: TV-style, player cut-outs, light score bar, more motion
         from live.t3 import T3
         ren = T3(screen, match.info)

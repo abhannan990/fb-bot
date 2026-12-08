@@ -2,7 +2,7 @@
 
 One per stream process (module-level LIVE). Costs YouTube API quota, so it reads slowly:
   stats (video + channel, 2 units) every LIVE_STATS_SECS (120 s), chat (about 5 units) every LIVE_POLL_SECS (120 s).
-LIVE_POLL=0 turns the chat poll off.
+LIVE_CHAT=0 turns the chat reading off. Comments are filtered (links, abuse) before they reach the screen.
 """
 import os
 import re
@@ -12,6 +12,15 @@ import time
 from bot.util import log
 
 LIVE = None          # the running Stats, read by the renderer
+
+
+BAD = re.compile(r"(https?://|www\.|\.com|@\w+\.|fuck|shit|bitch|sex|porn|nigg|cunt|whatsapp|telegram|"
+                 r"subscribe to my|sub4sub|madarchod|behenchod|bhenchod|chutiya|gandu|randi)", re.I)
+
+
+def _clean(text):
+    text = re.sub(r"\s+", " ", re.sub(r"[^\w\s!?.,'’@-]", "", text or "")).strip()
+    return text if 2 <= len(text) <= 140 and not BAD.search(text) else ""
 
 
 class Stats:
@@ -26,13 +35,14 @@ class Stats:
         self.votes = {}
         self.voted = {}                   # author -> option (one vote each, latest wins)
         self.lock = threading.Lock()
+        self.comments = []                # [(name, text)] newest last: real viewer comments for the screen
 
     def start(self):
         global LIVE
         LIVE = self
         if self.bid:
             threading.Thread(target=self._stats_loop, daemon=True).start()
-            if os.environ.get("LIVE_POLL", "1") != "0":
+            if os.environ.get("LIVE_CHAT", "1") != "0":
                 threading.Thread(target=self._chat_loop, daemon=True).start()
         return self
 
@@ -67,6 +77,10 @@ class Stats:
             self.votes = {o: 0 for o in options}
             self.voted = {}
 
+    def recent(self, n=6):
+        with self.lock:
+            return list(self.comments[-n:])
+
     def result(self):
         with self.lock:
             if not self.q:
@@ -100,7 +114,7 @@ class Stats:
 
     def _chat_loop(self):
         from live import ytlive
-        every = float(os.environ.get("LIVE_POLL_SECS", "120"))
+        every = float(os.environ.get("LIVE_CHAT_SECS", "90"))
         try:
             tok = ytlive._token()
             j = ytlive._call("GET", f"liveBroadcasts?part=snippet&id={self.bid}", tok)
@@ -121,6 +135,11 @@ class Stats:
                     who = (m.get("authorDetails") or {}).get("channelId") or ""
                     if txt and who:
                         self._vote(who, txt)
+                    name = (m.get("authorDetails") or {}).get("displayName") or ""
+                    c = _clean(txt)
+                    if c and _clean(name):
+                        with self.lock:
+                            self.comments = (self.comments + [(_clean(name).lstrip("@")[:22], c)])[-12:]
             except Exception as e:
                 log(f"poll read: {str(e)[:150]}")
             time.sleep(every)
