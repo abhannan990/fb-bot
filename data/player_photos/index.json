@@ -9,9 +9,14 @@
   "team": "Pakistan"
  },
  "adil-rashid": {
-  "checked": 1796743348,
-  "file": null,
+  "check": "ok",
+  "checked": 1796753541,
+  "credit": "skysports.com",
+  "ctx": null,
+  "file": "adil-rashid.jpg",
   "name": "Adil Rashid",
+  "score": 23.060000000000002,
+  "source": "web",
   "team": "Sharjah Warriorz"
  },
  "andre-russell": {
@@ -80,16 +85,20 @@
   "team": "South Africa"
  },
  "dushmantha-chameera": {
-  "checked": 1796743481,
-  "file": null,
+  "check": "ok",
+  "checked": 1796753757,
+  "credit": "timesofindia.indiatimes.com",
+  "ctx": null,
+  "file": "dushmantha-chameera.jpg",
   "name": "Dushmantha Chameera",
+  "score": 37.66,
+  "source": "web",
   "team": "Dubai Capitals"
  },
  "faf-du-plessis": {
   "check": "ok, white kit 38%",
-  "checked": 1796742807,
+  "checked": 1796694960,
   "credit": "Dave Morton / Public domain / Wikimedia Commons",
-  "ctx": "ILT20",
   "file": "faf-du-plessis.jpg",
   "name": "Faf du Plessis",
   "score": 0.5,
@@ -106,7 +115,7 @@
   "team": "Pakistan"
  },
  "farhan-khan": {
-  "checked": 1796743414,
+  "checked": 1796753551,
   "file": null,
   "name": "Farhan Khan",
   "team": "Sharjah Warriorz"
@@ -121,9 +130,14 @@
   "team": "New Zealand"
  },
  "george-linde": {
-  "checked": 1796743381,
-  "file": null,
+  "check": "ok",
+  "checked": 1796753569,
+  "credit": "insidesport.in",
+  "ctx": null,
+  "file": "george-linde.jpg",
   "name": "George Linde",
+  "score": 27.55,
+  "source": "web",
   "team": "Sharjah Warriorz"
  },
  "hardik-pandya": {
@@ -145,9 +159,14 @@
   "team": "Pakistan"
  },
  "hassan-khan": {
-  "checked": 1796742979,
-  "file": null,
+  "check": "ok",
+  "checked": 1796753775,
+  "credit": "cricbuzz.com",
+  "ctx": null,
+  "file": "hassan-khan.jpg",
   "name": "Hassan Khan",
+  "score": 31.66,
+  "source": "web",
   "team": "Dubai Capitals"
  },
  "imam-ul-haq": {
@@ -168,6 +187,12 @@
   "score": 37.72,
   "source": "web",
   "team": "Bangladesh"
+ },
+ "james-vince": {
+  "checked": 1796753585,
+  "file": null,
+  "name": "James Vince",
+  "team": "Sharjah Warriorz"
  },
  "jasprit-bumrah": {
   "checked": 1796566206,
@@ -246,7 +271,7 @@
   "team": "Bangladesh"
  },
  "logan-van-beek": {
-  "checked": 1796743315,
+  "checked": 1796753629,
   "file": null,
   "name": "Logan van Beek",
   "team": "Sharjah Warriorz"
@@ -258,7 +283,7 @@
   "team": "South Africa"
  },
  "luqman-faisal": {
-  "checked": 1796743243,
+  "checked": 1796753636,
   "file": null,
   "name": "Luqman Faisal",
   "team": "Sharjah Warriorz"
@@ -274,9 +299,9 @@
  },
  "marcus-stoinis": {
   "check": "ok",
-  "checked": 1796742873,
+  "checked": 1796753794,
   "credit": "www.davidmolloyphotography.co… / CC BY 2.0 / Wikimedia Commons",
-  "ctx": "ILT20",
+  "ctx": null,
   "file": "marcus-stoinis.jpg",
   "name": "Marcus Stoinis",
   "score": 23.1,
@@ -284,7 +309,7 @@
   "team": "Dubai Capitals"
  },
  "mark-adair": {
-  "checked": 1796743012,
+  "checked": 1796753811,
   "file": null,
   "name": "Mark Adair",
   "team": "Dubai Capitals"
@@ -300,9 +325,14 @@
   "team": "Bangladesh"
  },
  "mohammad-nabi": {
-  "checked": 1796743282,
-  "file": null,
+  "check": "ok",
+  "checked": 1796753649,
+  "credit": "thecricbuzz.com",
+  "ctx": null,
+  "file": "mohammad-nabi.jpg",
   "name": "Mohammad Nabi",
+  "score": 38.31,
+  "source": "web",
   "team": "Sharjah Warriorz"
  },
  "mohammad-naim": {
@@ -325,15 +355,20 @@
   "team": "Pakistan"
  },
  "muhammad-arfan": {
-  "checked": 1796743045,
+  "checked": 1796753823,
   "file": null,
   "name": "Muhammad Arfan",
   "team": "Dubai Capitals"
  },
  "muhammad-zuhaib": {
-  "checked": 1796743110,
-  "file": null,
+  "check": "ok, white kit 69%",
+  "checked": 1796753832,
+  "credit": "highbrow.edu.pk",
+  "ctx": null,
+  "file": "muhammad-zuhaib.jpg",
   "name": "Muhammad Zuhaib",
+  "score": 0.5,
+  "source": "web",
   "team": "Dubai Capitals"
  },
  "najmul-hossain-shanto": {
@@ -356,9 +391,14 @@
   "team": "Pakistan"
  },
  "noor-ahmad": {
-  "checked": 1796743078,
-  "file": null,
+  "check": "ok",
+  "checked": 1796753851,
+  "credit": "espncricinfo.com",
+  "ctx": null,
+  "file": "noor-ahmad.jpg",
   "name": "Noor Ahmad",
+  "score": 33.980000000000004,
+  "source": "web",
   "team": "Dubai Capitals"
  },
  "parvez-hossain-emon": {
@@ -390,13 +430,18 @@
   "team": "Sri Lanka"
  },
  "paul-walter": {
-  "checked": 1796743177,
-  "file": null,
+  "check": "ok",
+  "checked": 1796753667,
+  "credit": "geelongadvertiser.com.au",
+  "ctx": null,
+  "file": "paul-walter.jpg",
   "name": "Paul Walter",
+  "score": 43.14,
+  "source": "web",
   "team": "Sharjah Warriorz"
  },
  "phil-salt": {
-  "checked": 1796742774,
+  "checked": 1796753866,
   "file": null,
   "name": "Phil Salt",
   "team": "Dubai Capitals"
@@ -440,7 +485,7 @@
   "team": "India"
  },
  "rovman-powell": {
-  "checked": 1796742946,
+  "checked": 1796753884,
   "file": null,
   "name": "Rovman Powell",
   "team": "Dubai Capitals"
@@ -465,12 +510,12 @@
  },
  "sam-billings": {
   "check": "ok",
-  "checked": 1796742913,
+  "checked": 1796753897,
   "credit": "skysports.com",
-  "ctx": "ILT20",
+  "ctx": null,
   "file": "sam-billings.jpg",
   "name": "Sam Billings",
-  "score": 36.43,
+  "score": 37.18,
   "source": "web",
   "team": "Dubai Capitals"
  },
@@ -484,9 +529,14 @@
   "team": "Pakistan"
  },
  "sediqullah-atal": {
-  "checked": 1796742840,
-  "file": null,
+  "check": "ok",
+  "checked": 1796753909,
+  "credit": "cricketaddictor.com",
+  "ctx": null,
+  "file": "sediqullah-atal.jpg",
   "name": "Sediqullah Atal",
+  "score": 51.75,
+  "source": "web",
   "team": "Dubai Capitals"
  },
  "shadab-khan": {
@@ -527,13 +577,13 @@
  },
  "sikandar-raza": {
   "check": "ok",
-  "checked": 1796743249,
-  "credit": "cricbuzz.com",
-  "ctx": "ILT20",
+  "checked": 1796753678,
+  "credit": "Hey majoe / CC BY-SA 4.0 / Wikimedia Commons",
+  "ctx": null,
   "file": "sikandar-raza.jpg",
   "name": "Sikandar Raza",
-  "score": 38.33,
-  "source": "web",
+  "score": 11.81,
+  "source": "wikimedia",
   "team": "Sharjah Warriorz"
  },
  "sinethemba-qeshile": {
@@ -594,16 +644,32 @@
   "team": "South Africa"
  },
  "tim-seifert": {
-  "checked": 1796743144,
-  "file": null,
+  "check": "ok",
+  "checked": 1796753695,
+  "credit": "observervoice.com",
+  "ctx": null,
+  "file": "tim-seifert.jpg",
   "name": "Tim Seifert",
+  "score": 25.72,
+  "source": "web",
   "team": "Sharjah Warriorz"
  },
  "tom-banton": {
-  "checked": 1796743211,
-  "file": null,
+  "check": "ok",
+  "checked": 1796753715,
+  "credit": "hindi.cricketnmore.com",
+  "ctx": null,
+  "file": "tom-banton.jpg",
   "name": "Tom Banton",
+  "score": 34.230000000000004,
+  "source": "web",
   "team": "Sharjah Warriorz"
+ },
+ "tom-moores": {
+  "checked": 1796753920,
+  "file": null,
+  "name": "Tom Moores",
+  "team": "Dubai Capitals"
  },
  "tony-de-zorzi": {
   "check": "ok, team kit 91%",
@@ -654,9 +720,14 @@
   "team": "Sri Lanka"
  },
  "waqar-salamkheil": {
-  "checked": 1796743447,
-  "file": null,
+  "check": "ok",
+  "checked": 1796753728,
+  "credit": "themercury.com.au",
+  "ctx": null,
+  "file": "waqar-salamkheil.jpg",
   "name": "Waqar Salamkheil",
+  "score": 30.990000000000002,
+  "source": "web",
   "team": "Sharjah Warriorz"
  }
 }

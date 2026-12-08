@@ -1,0 +1,44 @@
+name: Football - upcoming live videos
+
+# Every hour: makes the football channel's "Upcoming" live video for each match we will stream in the next 24 hours
+# (thumbnail, title, tags), so people can set a reminder. Runs only once the football channel's YouTube secret
+# YT_FOOTBALL_REFRESH_TOKEN is added. Pause with the variable FOOTBALL_ENABLED = false.
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: football-schedule
+  cancel-in-progress: false
+
+jobs:
+  schedule:
+    if: vars.FOOTBALL_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Football channel connected?
+        id: keys
+        env:
+          HAS: ${{ secrets.YT_FOOTBALL_REFRESH_TOKEN != '' }}
+        run: echo "ok=$HAS" >> "$GITHUB_OUTPUT"
+      - if: steps.keys.outputs.ok == 'true'
+        uses: actions/checkout@v4
+      - if: steps.keys.outputs.ok == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - if: steps.keys.outputs.ok == 'true'
+        run: pip install -q requests pillow
+      - name: Schedule the next matches
+        if: steps.keys.outputs.ok == 'true'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_FOOTBALL_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_FOOTBALL_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_FOOTBALL_REFRESH_TOKEN }}
+          YT_LIVE_PRIVACY: ${{ vars.FOOTBALL_PRIVACY }}
+          FOOTBALL_TEAMS: ${{ vars.FOOTBALL_TEAMS }}
+          FOOTBALL_MAX: ${{ vars.FOOTBALL_MAX || '10' }}
+        run: python -m football.schedule
