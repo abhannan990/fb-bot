@@ -73,6 +73,22 @@
   "source": "web",
   "team": "South Africa"
  },
+ "dushmantha-chameera": {
+  "checked": 1796694935,
+  "file": null,
+  "name": "Dushmantha Chameera",
+  "team": "Dubai Capitals"
+ },
+ "faf-du-plessis": {
+  "check": "ok, white kit 38%",
+  "checked": 1796694960,
+  "credit": "Dave Morton / Public domain / Wikimedia Commons",
+  "file": "faf-du-plessis.jpg",
+  "name": "Faf du Plessis",
+  "score": 0.5,
+  "source": "wikimedia-lead",
+  "team": "Dubai Capitals"
+ },
  "fakhar-zaman": {
   "checked": 1796567053,
   "credit": "watchlivepslhd.com",
@@ -108,6 +124,12 @@
   "score": 13.05,
   "source": "web",
   "team": "Pakistan"
+ },
+ "hassan-khan": {
+  "checked": 1796694981,
+  "file": null,
+  "name": "Hassan Khan",
+  "team": "Dubai Capitals"
  },
  "imam-ul-haq": {
   "checked": 1796566047,
@@ -219,6 +241,18 @@
   "source": "web",
   "team": "Sri Lanka"
  },
+ "marcus-stoinis": {
+  "checked": 1796695003,
+  "file": null,
+  "name": "Marcus Stoinis",
+  "team": "Dubai Capitals"
+ },
+ "mark-adair": {
+  "checked": 1796695025,
+  "file": null,
+  "name": "Mark Adair",
+  "team": "Dubai Capitals"
+ },
  "mehidy-hasan-miraz": {
   "check": "ok, team kit 97%",
   "checked": 1796670554,
@@ -248,6 +282,18 @@
   "source": "web",
   "team": "Pakistan"
  },
+ "muhammad-arfan": {
+  "checked": 1796695045,
+  "file": null,
+  "name": "Muhammad Arfan",
+  "team": "Dubai Capitals"
+ },
+ "muhammad-zuhaib": {
+  "checked": 1796695064,
+  "file": null,
+  "name": "Muhammad Zuhaib",
+  "team": "Dubai Capitals"
+ },
  "najmul-hossain-shanto": {
   "check": "ok, team kit 95%",
   "checked": 1796670460,
@@ -266,6 +312,12 @@
   "score": 11.86,
   "source": "web",
   "team": "Pakistan"
+ },
+ "noor-ahmad": {
+  "checked": 1796695085,
+  "file": null,
+  "name": "Noor Ahmad",
+  "team": "Dubai Capitals"
  },
  "parvez-hossain-emon": {
   "check": "ok, team kit 83%",
@@ -294,6 +346,12 @@
   "score": 16.54,
   "source": "web",
   "team": "Sri Lanka"
+ },
+ "phil-salt": {
+  "checked": 1796695107,
+  "file": null,
+  "name": "Phil Salt",
+  "team": "Dubai Capitals"
  },
  "quinton-de-kock": {
   "check": "ok, white kit 33%, team kit 97%",
@@ -333,6 +391,12 @@
   "source": "web",
   "team": "India"
  },
+ "rovman-powell": {
+  "checked": 1796695128,
+  "file": null,
+  "name": "Rovman Powell",
+  "team": "Dubai Capitals"
+ },
  "saim-ayub": {
   "checked": 1796566866,
   "credit": "cricketnmore.com",
@@ -351,6 +415,12 @@
   "source": "web",
   "team": "Pakistan"
  },
+ "sam-billings": {
+  "checked": 1796695150,
+  "file": null,
+  "name": "Sam Billings",
+  "team": "Dubai Capitals"
+ },
  "saud-shakeel": {
   "checked": 1796566066,
   "credit": "bbc.co.uk",
@@ -359,6 +429,12 @@
   "score": 15.15,
   "source": "web",
   "team": "Pakistan"
+ },
+ "sediqullah-atal": {
+  "checked": 1796695171,
+  "file": null,
+  "name": "Sediqullah Atal",
+  "team": "Dubai Capitals"
  },
  "shadab-khan": {
   "checked": 1796566011,
