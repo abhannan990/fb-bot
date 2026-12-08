@@ -24,7 +24,7 @@ from football.state import Game, GOALS
 
 FPS = 25
 QUIET = {"foul": 0, "offside": 0, "corner": 0}     # minor moments: short call only
-SPEAK = {"goal", "own_goal", "penalty_goal", "penalty_miss", "penalty_won", "red", "yellow", "sub", "save",
+SPEAK = {"info", "other", "goal", "own_goal", "penalty_goal", "penalty_miss", "penalty_won", "red", "yellow", "sub", "save",
          "chance", "blocked", "post", "corner", "offside", "foul", "kickoff", "half_time", "second_half",
          "full_time", "var", "added_time"}
 
@@ -51,7 +51,7 @@ class Brain:
             return Item("event", ev, None)
         f = self.game.facts()
         facts_ev = {k: ev.get(k) for k in ("kind", "minute", "team", "player", "assist", "on", "off", "fouled",
-                                           "detail", "added") if ev.get(k)}
+                                           "detail", "added", "text") if ev.get(k)}
         facts_ev["what"] = facts_ev.pop("kind").replace("_", " ")
         if ev["kind"] == "save":
             facts_ev["what"] = "shot on target, saved by the goalkeeper"
@@ -409,7 +409,7 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--record")
     ap.add_argument("--poll", type=float, default=15)
-    ap.add_argument("--quiet", type=float, default=float(os.environ.get("FOOTBALL_QUIET", "9")),
+    ap.add_argument("--quiet", type=float, default=float(os.environ.get("FOOTBALL_QUIET", "4")),
                     help="seconds of silence before the commentators chat")
     ap.add_argument("--end-after", dest="end_after", type=float, default=90)
     args = ap.parse_args()
