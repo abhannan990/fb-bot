@@ -13,15 +13,10 @@ jobs:
         with:
           python-version: "3.12"
       - timeout-minutes: 8
-        run: pip install -q -r requirements.txt yt-dlp
-      - run: python -m tools.ref_probe
+        run: pip install -q -r requirements.txt
+      - run: python -m tools.headshot_probe
         timeout-minutes: 10
-        env:
-          VID: q07vxCGRPR8
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       - if: always()
         run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add -f previews/ref; git commit -qm ref; git push origin HEAD:claude/ref-probe
+          git add -f previews/headshots; git commit -qm headshots; git push origin HEAD:claude/ref-probe
