@@ -8,6 +8,7 @@ A sample from a finished match, written to a video file (no YouTube):
 import argparse
 import os
 import queue
+import re
 import tempfile
 import threading
 import time
@@ -76,6 +77,9 @@ class Brain:
         return Item("chat", None, self.say(lines) if lines else None)
 
 
+_CLK = {}
+
+
 def clock(info, game):
     """Live clock text from the feed's clock, moving on between polls."""
     if game.mode == "half_time":
@@ -86,7 +90,17 @@ def clock(info, game):
         return game.minute_text or ""
     if "+" in (info.get("clock_text") or ""):      # added time: the feed's clock stops at 45:00 / 90:00
         return info["clock_text"]
-    secs = int((info.get("clock") or 0) + (time.time() - (info.get("_polled") or time.time())))
+    # ESPN's live clock field is not always seconds played; the displayed minute ("29'") always is right
+    m = re.match(r"\s*(\d+)", info.get("clock_text") or "")
+    shown = (int(m.group(1)) - 1) * 60 if m else 0
+    disp = info.get("clock_text") or ""
+    if _CLK.get("disp") != disp:
+        _CLK["disp"], _CLK["t"] = disp, time.time()
+    secs = int(info.get("clock") or 0)
+    if abs(secs - shown) > 90:
+        secs = shown + min(59, int(time.time() - _CLK["t"]))
+    else:
+        secs = int(secs + (time.time() - (info.get("_polled") or time.time())))
     per = info.get("period") or 1
     secs = min(secs, 45 * 60 if per == 1 else 90 * 60 if per == 2 else secs)
     return f"{secs // 60:02d}:{secs % 60:02d}"
@@ -301,6 +315,8 @@ def run(args):
                     finished_at = finished_at if finished_at is not None else t
                     if t - finished_at > args.end_after and idle:
                         break
+            if n % FPS == 0 and viewers:
+                screen.set_chat(viewers.shown())
             if n % FPS == 0:
                 try:
                     secs = None

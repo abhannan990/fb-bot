@@ -22,6 +22,7 @@ class LiveChat:
         self.chat_id = None
         self.page = None
         self.new = []
+        self.recent = []          # everything said lately, for the screen
         self.lock = threading.Lock()
         self.every = float(os.environ.get("FOOTBALL_CHAT_SECS", "90"))
 
@@ -58,10 +59,15 @@ class LiveChat:
                             got.append((who.split()[0][:20], txt))
                     with self.lock:
                         self.new = (self.new + got)[-20:]
+                        self.recent = (self.recent + got)[-30:]
                 first = False                      # the messages from before we joined are skipped
             except Exception as e:
                 log(f"chat read: {str(e)[:150]}")
             time.sleep(self.every)
+
+    def shown(self):
+        with self.lock:
+            return list(self.recent)
 
     def take(self, n=2):
         """The newest viewer comments not answered yet."""

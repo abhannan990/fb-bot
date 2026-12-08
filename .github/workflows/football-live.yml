@@ -9,6 +9,10 @@ on:
   schedule:
     - cron: "4-59/10 * * * *"
   workflow_dispatch:
+    inputs:
+      teams:
+        description: "Only these teams / competitions (comma separated), empty = the normal pick"
+        default: ""
 
 jobs:
   check:
@@ -24,7 +28,7 @@ jobs:
         id: check
         env:
           HAS_KEY: ${{ secrets.YT_FOOTBALL_REFRESH_TOKEN != '' }}
-          FOOTBALL_TEAMS: ${{ vars.FOOTBALL_TEAMS }}
+          FOOTBALL_TEAMS: ${{ inputs.teams || vars.FOOTBALL_TEAMS }}
           FOOTBALL_MAX: ${{ vars.FOOTBALL_MAX || '10' }}
         run: |
           if [ "$HAS_KEY" != "true" ]; then echo "Football channel not connected yet (secret YT_FOOTBALL_REFRESH_TOKEN)"; exit 0; fi
