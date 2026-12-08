@@ -70,7 +70,21 @@ elif which == "indicf5":
     pr = [f for f in files if f.startswith("prompts/")]
     print("PROMPTS", pr[:80])
     from transformers import AutoModel
-    m = AutoModel.from_pretrained("ai4bharat/IndicF5", trust_remote_code=True)
+    try:
+        m = AutoModel.from_pretrained("ai4bharat/IndicF5", trust_remote_code=True, low_cpu_mem_usage=False, device_map=None)
+    except Exception as e:
+        print("AUTO FAIL", e)
+        # build the remote class directly, outside the meta-device init
+        from transformers import AutoConfig
+        from transformers.dynamic_module_utils import get_class_from_dynamic_module
+        from safetensors.torch import load_file
+        cfg = AutoConfig.from_pretrained("ai4bharat/IndicF5", trust_remote_code=True)
+        ref = cfg.auto_map["AutoModel"]
+        cls = get_class_from_dynamic_module(ref, "ai4bharat/IndicF5")
+        m = cls(cfg)
+        sd = load_file(hf_hub_download("ai4bharat/IndicF5", "model.safetensors"))
+        print("LOAD", m.load_state_dict(sd, strict=False))
+        m.eval()
     wavs = [f for f in pr if f.endswith(".wav") and ("HIN" in f.upper() or "HINDI" in f.upper())] or [f for f in pr if f.endswith(".wav")]
     for w in wavs[:2]:
         base = w.rsplit(".", 1)[0]
