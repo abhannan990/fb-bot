@@ -106,7 +106,9 @@ def clock(info, game):
         est = shown
     secs = int(min(est, shown + 150))
     per = info.get("period") or 1
-    secs = min(secs, 45 * 60 if per == 1 else 90 * 60 if per == 2 else secs)
+    end = 45 * 60 if per == 1 else 90 * 60 if per == 2 else None
+    if end and secs >= end:                         # stoppage time: 45+2', 90+4'
+        return f"{end // 60}+{(secs - end) // 60 + 1}'"
     return f"{secs // 60:02d}:{secs % 60:02d}"
 
 

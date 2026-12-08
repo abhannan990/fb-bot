@@ -705,26 +705,19 @@ class Screen:
             self.dirty = True
 
     def _pin(self, name, si, kind):
-        """A round photo of the player (or the club badge) with a ring: gold for a goal, team colour otherwise."""
+        """The shooter's shirt number in a circle of the team's colour: gold ring for a goal."""
         key = (name, si, kind in GOALS, kind == "save")
         if key in self._pins:
             return self._pins[key]
-        size = 54 if kind in GOALS else 44
-        ring = GOLD if kind in GOALS else (WHITE if kind == "save" else self.acc[si])
+        size = 50 if kind in GOALS else 42
+        ring = GOLD if kind in GOALS else WHITE
+        fill = self.cols[si] if lum(self.cols[si]) > 40 else self.acc[si]
         im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-        ph = photos.get(name) if name else None
-        if ph is not None:
-            face = ph.crop((40, 20, 360, 340)).resize((size, size), Image.LANCZOS).convert("RGBA")
-        else:
-            face = Image.new("RGBA", (size, size), (14, 20, 42, 255))
-            c = crest(self.teams[si], int(size * 0.7))
-            face.alpha_composite(c, ((size - c.width) // 2, (size - c.height) // 2))
-        m = Image.new("L", (size, size), 0)
-        ImageDraw.Draw(m).ellipse((2, 2, size - 3, size - 3), fill=255)
-        im.paste(face, (0, 0), m)
-        ImageDraw.Draw(im).ellipse((1, 1, size - 2, size - 2), outline=ring, width=4 if kind in GOALS else 3)
-        if ph is not None:                         # only cache once the photo has arrived
-            self._pins[key] = im
+        d = ImageDraw.Draw(im)
+        d.ellipse((1, 1, size - 2, size - 2), fill=fill, outline=ring, width=4 if kind in GOALS else 3)
+        no = self._shirt("home" if si == 0 else "away", name) or "?"
+        d.text((size / 2, size / 2 + 1), no, font=IK(int(size * 0.48)), fill=ink(fill), anchor="mm")
+        self._pins[key] = im
         return im
 
     def _draw_real(self, img, g, t):
