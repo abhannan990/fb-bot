@@ -88,21 +88,27 @@ def clock(info, game):
         return "FT"
     if info.get("state") != "in":
         return game.minute_text or ""
-    if "+" in (info.get("clock_text") or ""):      # added time: the feed's clock stops at 45:00 / 90:00
-        return info["clock_text"]
-    # ESPN's live clock field is not always seconds played; the displayed minute ("29'") always is right
-    m = re.match(r"\s*(\d+)", info.get("clock_text") or "")
-    shown = (int(m.group(1)) - 1) * 60 if m else 0
-    disp = info.get("clock_text") or ""
-    if _CLK.get("disp") != disp:
-        _CLK["disp"], _CLK["t"] = disp, time.time()
-    secs = int(info.get("clock") or 0)
-    if abs(secs - shown) > 90:
-        secs = shown + min(59, int(time.time() - _CLK["t"]))
-    else:
-        secs = int(secs + (time.time() - (info.get("_polled") or time.time())))
+    ct = info.get("clock_text") or ""
+    if (info.get("status") or "").lower().replace("-", "").replace(" ", "") == "halftime" or ct.upper().startswith("HT"):
+        return "HT"
+    if "+" in ct:                                   # added time: show the feed's "45'+2'"
+        return ct
+    # Our own running clock: anchored to the feed's displayed minute ("29'"), counting every second in between.
+    # It never jumps back for small differences, so it never looks stuck or reset.
+    m = re.match(r"\s*(\d+)", ct)
+    shown = (int(m.group(1)) - 1) * 60 if m else int(info.get("clock") or 0)
+    now = time.time()
+    if "base" not in _CLK:
+        _CLK["base"], _CLK["t"] = shown, now
+    est = _CLK["base"] + (now - _CLK["t"])
+    if abs(shown + 30 - est) > 75:                  # far off (start, new half, long feed delay): jump to the feed
+        _CLK["base"], _CLK["t"] = shown, now
+        est = shown
+    secs = int(min(est, shown + 150))
     per = info.get("period") or 1
-    secs = min(secs, 45 * 60 if per == 1 else 90 * 60 if per == 2 else secs)
+    end = 45 * 60 if per == 1 else 90 * 60 if per == 2 else None
+    if end and secs >= end:                         # stoppage time: 45+2', 90+4'
+        return f"{end // 60}+{(secs - end) // 60 + 1}'"
     return f"{secs // 60:02d}:{secs % 60:02d}"
 
 

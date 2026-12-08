@@ -278,6 +278,7 @@ class Screen:
         self.var_t = -99.0          # VAR check graphic
         self.moment = None          # the last real moment for the big scene: (event, start, line)
         self.chat_lines = []        # viewers' live chat messages [(name, text)]
+        self._pins = {}             # player photo pins for the shots on the pitch
         self.feat = {}              # big feature scenes over the pitch: kind -> (image, built at)
         self.feat_order = ["stats", "spotlight", "grounds", "table"]
         self.tracker = Tracker()    # the ball, always moving (real moments + animated passing in between)
@@ -703,19 +704,43 @@ class Screen:
         if changed:
             self.dirty = True
 
+    def _pin(self, name, si, kind):
+        """The shooter's shirt number in a circle of the team's colour: gold ring for a goal."""
+        key = (name, si, kind in GOALS, kind == "save")
+        if key in self._pins:
+            return self._pins[key]
+        size = 50 if kind in GOALS else 42
+        ring = GOLD if kind in GOALS else WHITE
+        fill = self.cols[si] if lum(self.cols[si]) > 40 else self.acc[si]
+        im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.ellipse((1, 1, size - 2, size - 2), fill=fill, outline=ring, width=4 if kind in GOALS else 3)
+        no = self._shirt("home" if si == 0 else "away", name) or "?"
+        d.text((size / 2, size / 2 + 1), no, font=IK(int(size * 0.48)), fill=ink(fill), anchor="mm")
+        self._pins[key] = im
+        return im
+
     def _draw_real(self, img, g, t):
-        """Only real data on the pitch: every shot of the match where it was taken, and the last action pulsing."""
-        for ev in self.state.get("shots") or []:
+        """Only real data on the pitch: every shot of the match where it was taken, as the shooter's photo."""
+        shots = self.state.get("shots") or []
+        for i, ev in enumerate(shots):
             p = self.spot(ev.get("side"), ev.get("x"), ev.get("y"))
             if not p:
                 continue
-            c = self.acc[0 if ev.get("side") == "home" else 1]
-            if ev["kind"] in GOALS:
-                g.ellipse((p[0] - 11, p[1] - 6, p[0] + 11, p[1] + 6), fill=GOLD + (230,), outline=WHITE, width=2)
-            elif ev["kind"] == "save":
-                g.ellipse((p[0] - 8, p[1] - 4, p[0] + 8, p[1] + 4), fill=c + (190,), outline=WHITE + (160,), width=1)
-            else:
-                g.ellipse((p[0] - 8, p[1] - 4, p[0] + 8, p[1] + 4), outline=c + (200,), width=2)
+            si = 0 if ev.get("side") == "home" else 1
+            pin = self._pin(ev.get("player"), si, ev["kind"])
+            x, y = int(p[0] - pin.width / 2), int(p[1] - pin.height + 6)
+            g.ellipse((p[0] - 10, p[1] - 4, p[0] + 10, p[1] + 4), fill=(0, 0, 0, 120))      # shadow on the grass
+            g.line((p[0], p[1], p[0], y + pin.height - 4), fill=WHITE + (200,), width=2)
+            img.paste(pin, (x, y - 10), pin)
+            if ev["kind"] in GOALS or i >= len(shots) - 3:      # goals and the latest shots get the minute
+                tag = ev.get("minute") or ""
+                if tag:
+                    f = IK(18)
+                    w = f.getlength(tag) + 14
+                    g.rounded_rectangle((p[0] - w / 2, y - 36, p[0] + w / 2, y - 14), 7,
+                                        fill=(GOLD if ev["kind"] in GOALS else (8, 12, 26)) + (230,))
+                    g.text((p[0], y - 25), tag, font=f, fill=(10, 14, 30) if ev["kind"] in GOALS else WHITE, anchor="mm")
 
     def _draw_zone(self, img, g, t):
         """The team on the ball: their colour flows towards the goal they attack, stronger the closer they get."""
