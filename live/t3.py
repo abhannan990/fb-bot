@@ -97,6 +97,29 @@ class T3(T2):
         if which == "bat":
             self._milestone_t2(img, t)
 
+    # ---------- big moments: the player cut out, big, instead of a round photo ----------
+    def _event_sprites(self, kind, ev, v, frame_now):
+        e = super()._event_sprites(kind, ev, v, frame_now)
+        try:
+            f = ev.facts()
+            who = f["bowler"] if kind == "wicket" else (ev.extra.get("player") or f["batter"])
+            team = v["bowl_team"] if kind == "wicket" else v["bat_team"]
+            c = self._cut(who, team)
+            if c is not None:
+                im, glow, _ = c
+                h = 820
+                w = int(im.width * h / im.height)
+                if w > 640:
+                    w, h = 640, int(im.height * 640 / im.width)
+                big = Image.new("RGBA", (w + 120, h + 60), (0, 0, 0, 0))
+                gl = glow.resize((w + 120, h + 120))
+                big.paste(gl, (0, 0), gl)
+                big.paste(im.resize((w, h), Image.LANCZOS), (60, 60), im.resize((w, h), Image.LANCZOS))
+                e["ph"] = big
+        except Exception:
+            pass
+        return e
+
     # ---------- a light sweep over hero and panel every few seconds ----------
     @staticmethod
     def _make_sweep():
