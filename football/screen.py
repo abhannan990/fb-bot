@@ -266,6 +266,9 @@ class Screen:
         self.board = []             # other scores [(home, away, score, label)]
         self.table_now = None       # league table as it stands
         self.pending_card = None    # scorer card shown after the GOAL band
+        self.ledboard = None        # 4th official's board: (image, start, duration)
+        self.callout = None         # set-piece banner on the pitch: (text, colour, team index, start)
+        self.var_t = -99.0          # VAR check graphic
         self.feat = {}              # big feature scenes over the pitch: kind -> (image, built at)
         self.feat_order = ["stats", "spotlight", "grounds", "table"]
         self.tracker = Tracker()    # the ball, always moving (real moments + animated passing in between)
@@ -946,7 +949,8 @@ class Screen:
         elif k == "yellow":
             self.pcard = (self.player_card(ev.get("player"), si, "YELLOW CARD", YELLOW, line), t, 5.0)
         elif k == "sub":
-            self.pcard = (self._sub_card(ev, si), t, 5.5)
+            self.pcard = (self._sub_card(ev, si), t + 3.6, 5.5)
+            self.ledboard = (self._led(self._shirt(side, ev.get("on")), self._shirt(side, ev.get("off")), si), t, 3.8)
             self.substitute(side, ev.get("on"), ev.get("off"))
         elif k in ("save", "chance", "blocked", "post", "penalty_miss", "penalty_won", "offside") and ev.get("player"):
             title = {"save": "SHOT ON TARGET", "chance": "SHOT OFF TARGET", "blocked": "SHOT BLOCKED",
@@ -955,12 +959,129 @@ class Screen:
             colr = GOLD if k in ("post", "penalty_won", "penalty_miss") else (MUTED if k == "offside" else CYAN)
             self.pcard = (self.player_card(ev.get("player"), si, title, colr, line), t + 0.6, 4.6)
         elif k == "var":
-            self.lower = (self._chip(ICON[k], ev.get("team") or "", GOLD, si), t, 4.5)
+            self.var_t = t
+        elif k == "added_time" and ev.get("added"):
+            self.ledboard = (self._led(f"+{ev['added']}", None, None), t, 5.0)
+        call = {"corner": "CORNER", "foul": "FREE KICK", "offside": "OFFSIDE", "penalty_won": "PENALTY!",
+                "post": "WOODWORK!", "save": "BIG SAVE"}.get(k)
+        if call and side:
+            # the foul's team is the one who fouled: the free kick goes to the other side
+            ti = 1 - si if k in ("foul", "offside") else si
+            self.callout = (call, GOLD if k in ("penalty_won", "post") else self.acc[ti], ti, t)
         if k in GOALS:
             self.pcard = (self.player_card(ev.get("player"), si, "GOAL!" if k != "own_goal" else "OWN GOAL",
                                            GOLD, line), t + 6.0, 6.0)
         if k == "red":
             self.pcard = (self.player_card(ev.get("player"), si, "SENT OFF", RED, line), t + 4.5, 5.0)
+
+    def _shirt(self, side, name):
+        for p in ((self.info.get("lineups") or {}).get(side) or {}).get("players", []):
+            if p.get("name") == name:
+                return str(p.get("no") or "")
+        return ""
+
+    def _led(self, top, bottom, si):
+        """The fourth official's electronic board: green number on, red number off (or the added minutes)."""
+        w, h = 300, 330 if bottom is not None else 200
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        g = ImageDraw.Draw(im)
+        g.rounded_rectangle((0, 0, w, h), 22, fill=(18, 18, 22), outline=(70, 74, 84), width=6)
+        g.rounded_rectangle((14, 14, w - 14, h - 14), 14, fill=(4, 4, 6))
+        rows = [(top, GREEN)] + ([(bottom, RED)] if bottom is not None else [])
+        for i, (txt, col) in enumerate(rows):
+            cy = 100 + i * 140 if bottom is not None else h / 2
+            lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            ImageDraw.Draw(lay).text((w / 2, cy), txt or "?", font=A(130), fill=col + (255,), anchor="mm")
+            im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(7)))
+            im.alpha_composite(lay)
+            if bottom is not None:
+                ImageDraw.Draw(im).polygon([(34, cy + (14 if i == 0 else -14)), (52, cy + (-12 if i == 0 else 12)),
+                                            (70, cy + (14 if i == 0 else -14))], fill=col)
+        dots = ImageDraw.Draw(im, "RGBA")                 # LED dot grid
+        for y in range(16, h - 16, 7):
+            dots.line((16, y, w - 16, y), fill=(0, 0, 0, 120), width=2)
+        for x in range(16, w - 16, 7):
+            dots.line((x, 16, x, h - 16), fill=(0, 0, 0, 120), width=2)
+        if si is not None:
+            c = crest(self.teams[si], 46)
+            im.alpha_composite(c, (w - 64, 18))
+        mask = Image.new("L", (w, h), 0)                 # a solid board, nothing shows through
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, w, h), 22, fill=255)
+        im.putalpha(mask)
+        return im
+
+    def _draw_led(self, img, t):
+        if not self.ledboard:
+            return
+        im, t0, dur = self.ledboard
+        k = t - t0
+        if k > dur:
+            self.ledboard = None
+            return
+        # raised from below the pitch, like the real board
+        up = ease(k / 0.45)
+        down = ease((k - dur + 0.4) / 0.4) if k > dur - 0.4 else 0.0
+        y = int(PY0 + PH - im.height - 40 + (1 - up) * (im.height + 60) + down * (im.height + 60))
+        x = PX0 + PW - im.width - 60
+        vis = min(im.height, PY0 + PH - y)
+        if vis <= 4:
+            return
+        part = im.crop((0, 0, im.width, vis))
+        img.paste(part, (x, y), part)
+
+    def _draw_callout(self, img, g, t):
+        if not self.callout:
+            return False
+        txt, col, ti, t0 = self.callout
+        k = t - t0
+        if k > 3.2:
+            self.callout = None
+            return False
+        f = A(64)
+        name = (self.teams[ti].get("short") or self.teams[ti]["name"]).upper()
+        tw = max(f.getlength(txt), IK(24).getlength(name)) + 120
+        cx = PX0 + PW / 2
+        s_in = ease(k / 0.3)
+        s_out = ease((k - 2.8) / 0.4) if k > 2.8 else 0.0
+        w = tw * s_in * (1 - s_out)
+        if w < 20:
+            return True
+        y0 = PY0 + 14
+        g.polygon([(cx - w / 2 + 24, y0), (cx + w / 2 + 24, y0), (cx + w / 2 - 24, y0 + 104), (cx - w / 2 - 24, y0 + 104)],
+                  fill=(8, 12, 26, 235))
+        g.polygon([(cx - w / 2 + 24, y0), (cx + w / 2 + 24, y0), (cx + w / 2 + 20, y0 + 8), (cx - w / 2 + 20, y0 + 8)], fill=col)
+        if s_in > 0.9 and s_out < 0.2:
+            g.text((cx, y0 + 50), txt, font=f, fill=WHITE, anchor="mm")
+            g.text((cx, y0 + 90), name, font=IK(22), fill=col, anchor="mm")
+        return True
+
+    def _draw_var(self, img, g, t):
+        k = t - self.var_t
+        if not 0 <= k < 5.5:
+            return
+        y0, y1 = PY0 + PH / 2 - 90, PY0 + PH / 2 + 90
+        a = ease(k / 0.3) * (1 - (ease((k - 5.1) / 0.4) if k > 5.1 else 0))
+        g.rectangle((PX0, y0, PX0 + PW, y1), fill=(10, 8, 30, int(225 * a)))
+        g.rectangle((PX0, y0, PX0 + PW, y0 + 6), fill=(140, 90, 255, int(255 * a)))
+        g.rectangle((PX0, y1 - 6, PX0 + PW, y1), fill=(140, 90, 255, int(255 * a)))
+        sx = PX0 + (k * 520) % PW                      # the scan line
+        g.rectangle((sx, y0 + 6, sx + 6, y1 - 6), fill=(180, 140, 255, int(200 * a)))
+        g.text((PX0 + PW / 2, y0 + 70), "VAR CHECK", font=A(96), fill=(255, 255, 255, int(255 * a)), anchor="mm")
+        dots = "." * (1 + int(k * 2) % 3)
+        g.text((PX0 + PW / 2, y0 + 140), "CHECKING" + dots, font=IK(28), fill=(190, 170, 255, int(255 * a)), anchor="mm")
+
+    def _stinger(self, g, q, length):
+        """The channel's wipe between the pitch and a data scene."""
+        for k0 in (0.0, length - 0.6):
+            k = q - k0
+            if not 0 <= k < 0.6:
+                continue
+            f = k / 0.6
+            x = PX0 - 500 + (PW + 1000) * f
+            for dx, col, wd in ((0, CYAN, 160), (180, GOLD, 60), (-120, (12, 18, 40), 120)):
+                g.polygon([(x + dx, PY0), (x + dx + wd, PY0), (x + dx + wd - 260, PY0 + PH), (x + dx - 260, PY0 + PH)],
+                          fill=col + (235,))
+            g.text((x + 40, PY0 + PH / 2), BRAND, font=A(56), fill=(10, 14, 30), anchor="mm")
 
     def clear_break(self):
         if self.popup and self.popup[0] == "break":
@@ -1101,7 +1222,10 @@ class Screen:
         g = ImageDraw.Draw(img, "RGBA")
         if not self._feature(img, g, t):
             self._formations(g)
-            self._phase_tag(img, g, t)
+            if not self._draw_callout(img, g, t):
+                self._phase_tag(img, g, t)
+        self._draw_var(img, g, t)
+        self._draw_led(img, t)
         self._draw_card(img, t)
         self._draw_score_fx(img, g, t)
         self._draw_momentum_fx(g, t)
@@ -1197,6 +1321,7 @@ class Screen:
         img.paste(im, (x, PY0), im)
         if kind == "stats":
             self._feat_bars(g, x, q)
+        self._stinger(g, q, self.FEAT_LEN)
         return s_in > 0.6 and s_out < 0.4
 
     dirty_feat = False
