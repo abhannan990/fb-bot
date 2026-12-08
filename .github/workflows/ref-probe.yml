@@ -23,7 +23,7 @@ jobs:
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           case "${{ matrix.engine }}" in
             veena|svara) pip install -q transformers accelerate snac ;;
-            indicf5) pip install -q git+https://github.com/ai4bharat/IndicF5.git && pip install -q --force-reinstall --no-deps torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu ;;
+            indicf5) pip install -q git+https://github.com/ai4bharat/IndicF5.git && pip install -q --force-reinstall --no-deps torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu ;;
           esac
       - run: python tools/voice_bench2.py ${{ matrix.engine }}
         timeout-minutes: 45
