@@ -14,6 +14,9 @@ on:
       seconds:
         description: "Video length in seconds"
         default: "180"
+      lang:
+        description: "Commentary language: en, hi or ur"
+        default: "en"
   push:
     branches: ["claude/**"]
     paths: ["live/**", ".github/workflows/live-test.yml"]
@@ -62,6 +65,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          LIVE_LANG: ${{ github.event.inputs.lang || 'en' }}
         run: |
           TEAM="${{ github.event.inputs.team || 'Gulf Giants' }}"
           BALLS="${{ github.event.inputs.balls || '14' }}"

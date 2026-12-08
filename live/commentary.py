@@ -220,7 +220,7 @@ def _shout(short, kind):
     """'Starc to Smith, FOUR runs' -> 'Starc to Smith... FOUR!'"""
     s = _clean(short).rstrip(".")
     if kind in ("four", "six"):
-        s = re.sub(r",\s*(FOUR|SIX)\s+runs?$", lambda m: "... " + m.group(1) + "!", s, flags=re.I)
+        s = re.sub(r",\s*(FOUR|SIX)(\s+runs?)?$", lambda m: "... " + m.group(1) + "!", s, flags=re.I)
     elif kind == "wicket":
         s = re.sub(r",\s*OUT\b", "... OUT!", s, flags=re.I)
     return s if s.endswith(("!", "?")) else s + "."
