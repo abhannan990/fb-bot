@@ -446,7 +446,7 @@ class T4(T3):
             facts = self.facts_list or ["Like the stream if you're watching live"]
             i = int(t // 6) % len(facts)
             k = ease((t % 6) / 0.5)
-            lines = self._wrap(d, facts[i].upper(), A(46), w - 80)[:5]
+            lines = self._wrap(d, facts[i].upper(), A(46), w - 130)[:5]
             for j, ln in enumerate(lines):
                 d.text((30 + int(60 * (1 - k)), 110 + j * 62), ln, font=A(46), fill=INK, anchor="la")
             for j in range(len(facts[:8])):
