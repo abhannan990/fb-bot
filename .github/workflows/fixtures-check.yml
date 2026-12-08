@@ -1,0 +1,28 @@
+name: Fixtures check (temporary)
+on:
+  push:
+    branches: ["claude/fixtures-check"]
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests
+      - run: |
+          python - <<'PY'
+          import time, datetime as dt
+          from football import pick
+          now = time.time()
+          rows = []
+          for lg, ev, st, name, start in pick.matches(days_back=0, days_ahead=2):
+              t = pick.start_time(start)
+              if not t or not (now - 3*3600 < t <= now + 24*3600):
+                  continue
+              pr = pick.priority(lg, name)
+              rows.append((t, lg, name, st, pr))
+          rows.sort()
+          for t, lg, name, st, pr in rows:
+              print("FIX|%s|%s|%s|%s|%s" % (dt.datetime.utcfromtimestamp(t).strftime("%Y-%m-%d %H:%M"), pick.LEAGUES[lg][0], name, st, "STREAM" if pr is not None else "skip"))
+          PY
