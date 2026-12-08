@@ -315,6 +315,8 @@ def run(args):
                     finished_at = finished_at if finished_at is not None else t
                     if t - finished_at > args.end_after and idle:
                         break
+            if n % FPS == 0 and viewers:
+                screen.set_chat(viewers.shown())
             if n % FPS == 0:
                 try:
                     secs = None

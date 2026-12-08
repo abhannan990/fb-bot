@@ -10,6 +10,7 @@
 import math
 import os
 import random
+import re
 
 import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -51,6 +52,9 @@ PX0, PY0, PW, PH = 56, 196, 1110, 700      # the pitch
 RX0, RX1 = 1200, 1866                      # right panel
 CY0, CY1 = 166, 600                        # the rotating card in it
 CARD_SECS = 9.0
+LAYOUT = os.environ.get("FOOTBALL_LAYOUT", "scenes")   # scenes: big data scenes + small tracker; pitch: big tracker
+TW, TH = RX1 - RX0, 420                                # the small tracker box (top right)
+SCENE_LEN = 11.0
 Y_TOP, Y_BOT = PY0 + 92, PY0 + PH - 26          # the pitch seen from a high broadcast camera
 WT, WB = PW * 0.66, PW - 30
 
@@ -234,6 +238,9 @@ ICON = {"goal": "GOAL", "own_goal": "OWN GOAL", "penalty_goal": "PENALTY GOAL", 
         "kickoff": "KICK-OFF", "half_time": "HALF-TIME", "second_half": "SECOND HALF", "full_time": "FULL-TIME",
         "end_regular": "END OF 90 MINUTES", "added_time": "ADDED TIME"}
 GOALS = ("goal", "own_goal", "penalty_goal")
+MOMENT_TITLE = {"goal": "GOAL!", "own_goal": "OWN GOAL", "penalty_goal": "PENALTY GOAL!", "yellow": "YELLOW CARD",
+                "red": "RED CARD", "sub": "SUBSTITUTION", "save": "BIG SAVE", "chance": "CHANCE!", "post": "OFF THE WOODWORK!",
+                "penalty_miss": "PENALTY MISSED", "penalty_won": "PENALTY!", "blocked": "SHOT BLOCKED", "var": "VAR CHECK"}
 SHOTS = ("save", "chance", "blocked", "post", "penalty_miss") + GOALS
 
 
@@ -269,6 +276,8 @@ class Screen:
         self.ledboard = None        # 4th official's board: (image, start, duration)
         self.callout = None         # set-piece banner on the pitch: (text, colour, team index, start)
         self.var_t = -99.0          # VAR check graphic
+        self.moment = None          # the last real moment for the big scene: (event, start, line)
+        self.chat_lines = []        # viewers' live chat messages [(name, text)]
         self.feat = {}              # big feature scenes over the pitch: kind -> (image, built at)
         self.feat_order = ["stats", "spotlight", "grounds", "table"]
         self.tracker = Tracker()    # the ball, always moving (real moments + animated passing in between)
@@ -932,6 +941,9 @@ class Screen:
             self.anim = None
         cap = caption or _caption(ev, self)
         self.caption = (cap, t, self.acc[si] if side else CYAN)
+        if side and k in MOMENT_TITLE:
+            self.moment = (ev, t, line)
+            self.feat.pop("moment", None)
         if k in ("goal", "own_goal", "penalty_goal", "yellow", "red", "sub", "penalty_miss"):
             self.key_t = t
         if k in GOALS:
@@ -1218,15 +1230,28 @@ class Screen:
         self._draw_real(stage, sg, t)
         self._draw_ball(stage, sg, t)
         self._draw_pitch_fx(stage, sg, t)
-        self._camera(img, stage, t)
-        g = ImageDraw.Draw(img, "RGBA")
-        if not self._feature(img, g, t):
-            self._formations(g)
+        if LAYOUT == "scenes":
+            self._camera(img, stage, t, box=(RX0, CY0, TW, TH))
+            g = ImageDraw.Draw(img, "RGBA")
+            self._mini_tag(g, t)
+            self._scenes(img, g, t)
             if not self._draw_callout(img, g, t):
-                self._phase_tag(img, g, t)
-        self._draw_var(img, g, t)
-        self._draw_led(img, t)
-        self._draw_card(img, t)
+                pass
+        else:
+            self._camera(img, stage, t)
+            g = ImageDraw.Draw(img, "RGBA")
+        if LAYOUT == "scenes":
+            self._draw_var(img, g, t)
+            self._draw_led(img, t)
+        else:
+            if not self._feature(img, g, t):
+                self._formations(g)
+                if not self._draw_callout(img, g, t):
+                    self._phase_tag(img, g, t)
+            self._draw_var(img, g, t)
+            self._draw_led(img, t)
+        if LAYOUT != "scenes":
+            self._draw_card(img, t)
         self._draw_score_fx(img, g, t)
         self._draw_momentum_fx(g, t)
         if t - self.key_t < 4 and int((t - self.key_t) * 4) % 2 == 0:
@@ -1241,7 +1266,7 @@ class Screen:
         g.rounded_rectangle((RX1 - 128, 44, RX1 - 14, 80), 10, fill=RED)
         g.ellipse((RX1 - 116, 54, RX1 - 100, 70), fill=(255, 255, 255, int(255 * a)))
         g.text((RX1 - 54, 62), "LIVE", font=IK(22), fill=WHITE, anchor="mm")
-        self._runner(g, (RX0, CY0, RX1, CY1), t, 7.0, CYAN)
+        self._runner(g, (RX0, CY0, RX1, CY0 + TH if LAYOUT == "scenes" else CY1), t, 7.0, CYAN)
         self._runner(g, (PX0 - 8, PY0 - 8, PX0 + PW + 8, PY0 + PH + 8), t + 3, 11.0, self.acc[tr.side])
         self._draw_caption(img, g, t)
         if self.lower:
@@ -1254,6 +1279,8 @@ class Screen:
                 if k > dur - 0.35:
                     x = PX0 + 20 - int(ease((k - dur + 0.35) / 0.35) * 900)
                 img.paste(chip, (x, PY0 + PH - chip.height - 20), chip)
+        if LAYOUT == "scenes":
+            self.pcard = None              # the big moment scene shows the player instead
         for attr, pos in (("pcard", "card"), ("banner", "banner")):
             item = getattr(self, attr)
             if not item:
@@ -1327,6 +1354,14 @@ class Screen:
     dirty_feat = False
 
     def _feat_ok(self, kind):
+        if kind == "chat":
+            return len(self.chat_lines) >= 2
+        if kind == "predict":
+            return sum(self._votes().values()) >= 3
+        if kind == "lineups":
+            return bool((self.info.get("lineups") or {}).get("home"))
+        if kind == "form":
+            return bool(self.info.get("last5"))
         if kind == "spotlight":
             return bool(self._spot_player())
         if kind == "grounds":
@@ -1362,7 +1397,129 @@ class Screen:
         g.text((PW - 40, 52), BRAND, font=IK(22), fill=CYAN, anchor="rm")
         return im, g
 
+    def _votes(self):
+        """Score predictions in the live chat: home win / draw / away win."""
+        v = {0: 0, 1: 0, 2: 0}
+        names = [{(t.get("abbr") or "").lower(), (t.get("short") or "").lower(), t["name"].lower().split()[0]} - {""}
+                 for t in self.teams]
+        for _, text in self.chat_lines:
+            low = text.lower()
+            m = re.search(r"(\d+)\s*[-:]\s*(\d+)", low)
+            if m:
+                a, b = int(m.group(1)), int(m.group(2))
+                if a == b:
+                    v[1] += 1
+                elif any(n in low for n in names[1]) and not any(n in low for n in names[0]):
+                    v[2] += 1                            # "Palace win 3-1": the team named wins
+                elif any(n in low for n in names[0]) and not any(n in low for n in names[1]):
+                    v[0] += 1
+                else:
+                    v[0 if a > b else 2] += 1
+            elif "draw" in low:
+                v[1] += 1
+            elif any(n in low for n in names[0]):
+                v[0] += 1
+            elif any(n in low for n in names[1]):
+                v[2] += 1
+        return v
+
     def _feat_build(self, kind):
+        if kind == "moment":
+            ev, _, line = self.moment
+            si = 0 if ev.get("side") == "home" else 1
+            k = ev["kind"]
+            c = GOLD if k in GOALS else self.acc[si]
+            im, g = self._feat_frame(MOMENT_TITLE.get(k, "LIVE"), c)
+            glow = Image.new("RGBA", (PW, PH), (0, 0, 0, 0))
+            ImageDraw.Draw(glow).ellipse((30, 150, 510, 630), fill=self.cols[si] + (200,))
+            im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(40)))
+            ph = photos.get(ev.get("player")) if ev.get("player") else None
+            if ph is not None:
+                p = ph.resize((360, 450))
+                m = Image.new("L", p.size, 0)
+                ImageDraw.Draw(m).ellipse((0, 45, 360, 405), fill=255)
+                im.paste(p, (90, 165), m)
+            else:
+                paste_c(im, crest(self.teams[si], 300), 270, 390)
+            g = ImageDraw.Draw(im, "RGBA")
+            nm = (ev.get("player") or self.teams[si]["name"]).upper()
+            g.text((540, 200), ev.get("minute") or "", font=A(70), fill=c, anchor="lm")
+            g.text((540, 300), nm, font=fit(nm, A, 96, PW - 580, 40), fill=WHITE, anchor="lm")
+            paste_c(im, crest(self.teams[si], 54), 570, 380)
+            g.text((610, 380), self.teams[si]["name"], font=IB(36), fill=self.acc[si], anchor="lm")
+            sub = _event_line(ev) if k in ("sub",) else (f"Assist: {ev['assist']}" if ev.get("assist") else "")
+            if sub:
+                g.text((540, 450), sub, font=fit(sub, IB, 32, PW - 580), fill=WHITE, anchor="lm")
+            if line:
+                g.text((540, 520), "This match: " + line, font=fit("This match: " + line, IM, 30, PW - 580), fill=MUTED, anchor="lm")
+            sc = self.state.get("score") or [0, 0]
+            a_, b_ = self.teams[0].get("abbr") or "HOME", self.teams[1].get("abbr") or "AWAY"
+            g.text((540, 610), f"{a_} {sc[0]} - {sc[1]} {b_}", font=A(54), fill=WHITE, anchor="lm")
+            return im
+        if kind == "lineups":
+            im, g = self._feat_frame("STARTING LINE-UPS")
+            for i, side in enumerate(("home", "away")):
+                L = (self.info.get("lineups") or {}).get(side) or {}
+                x = 50 if i == 0 else PW / 2 + 20
+                paste_c(im, crest(self.teams[i], 56), x + 28, 135)
+                g.text((x + 70, 135), f"{(self.teams[i].get('short') or self.teams[i]['name']).upper()}  {L.get('formation') or ''}",
+                       font=IK(26), fill=self.acc[i], anchor="lm")
+                y = 195
+                for p in [p for p in L.get("players", []) if p.get("starter")][:11]:
+                    ph = photos.get(p.get("name"))
+                    if ph is not None:
+                        im.paste(ph.resize((36, 45)), (int(x), int(y - 22)))
+                    g.rounded_rectangle((x + 44, y - 16, x + 84, y + 16), 8, fill=self.acc[i])
+                    g.text((x + 64, y), str(p.get("no") or ""), font=IK(20), fill=ink(self.acc[i]), anchor="mm")
+                    g.text((x + 96, y), p.get("name") or "", font=fit(p.get("name") or "", IB, 26, PW / 2 - 170, 14), fill=WHITE, anchor="lm")
+                    y += 45
+            return im
+        if kind == "form":
+            im, g = self._feat_frame("FORM GUIDE  ·  LAST 5", GOLD)
+            y = 170
+            for i, t in enumerate(self.teams[:2]):
+                rows = (self.info.get("last5") or {}).get(t["name"]) or []
+                paste_c(im, crest(t, 90), 110, y + 60)
+                g.text((190, y), t["name"].upper(), font=fit(t["name"].upper(), A, 52, 700), fill=WHITE, anchor="lm")
+                x = 190
+                for res, opp, score, at in rows:
+                    colr = GREEN if res == "W" else (RED if res == "L" else (150, 160, 190))
+                    g.rounded_rectangle((x, y + 40, x + 165, y + 150), 14, fill=mix(PANEL, colr, 0.3) + (255,), outline=colr, width=3)
+                    g.text((x + 82, y + 72), res, font=A(44), fill=colr, anchor="mm")
+                    g.text((x + 82, y + 112), score, font=IK(26), fill=WHITE, anchor="mm")
+                    g.text((x + 82, y + 138), ("@ " if at == "@" else "v ") + (opp or "")[:12], font=IM(16), fill=MUTED, anchor="mm")
+                    x += 178
+                y += 250
+            return im
+        if kind == "chat":
+            im, g = self._feat_frame("LIVE CHAT", RED)
+            y = 130
+            for i, (n, text) in enumerate(self.chat_lines[-6:]):
+                col = (CYAN, GOLD, GREEN, (255, 120, 180))[i % 4]
+                w = min(PW - 120, IB(30).getlength(text) + 60)
+                g.text((60, y), n, font=IK(24), fill=col, anchor="lm")
+                g.rounded_rectangle((60, y + 18, 60 + w, y + 74), 18, fill=mix(PANEL, col, 0.18) + (255,))
+                g.text((90, y + 46), text, font=fit(text, IB, 30, PW - 180), fill=WHITE, anchor="lm")
+                y += 92
+            g.text((PW - 40, PH - 34), "Comment to be on screen!", font=IK(24), fill=GOLD, anchor="rm")
+            return im
+        if kind == "predict":
+            im, g = self._feat_frame("FAN PREDICTIONS · FROM YOUR CHAT", GOLD)
+            v = self._votes()
+            tot = max(1, sum(v.values()))
+            labels = [f"{self.teams[0].get('short') or self.teams[0]['name']} WIN", "DRAW",
+                      f"{self.teams[1].get('short') or self.teams[1]['name']} WIN"]
+            cols = [self.acc[0], MUTED, self.acc[1]]
+            y = 200
+            for i in range(3):
+                pct = round(100 * v[i] / tot)
+                g.text((60, y), labels[i].upper(), font=IK(36), fill=WHITE, anchor="lm")
+                g.text((PW - 60, y), f"{pct}%", font=A(64), fill=cols[i], anchor="rm")
+                g.rounded_rectangle((60, y + 36, PW - 60, y + 66), 14, fill=(40, 50, 90))
+                g.rounded_rectangle((60, y + 36, 60 + max(30, (PW - 120) * pct / 100), y + 66), 14, fill=cols[i])
+                y += 150
+            g.text((60, PH - 40), f"{sum(v.values())} predictions so far. Type your score in the chat!", font=IB(26), fill=MUTED, anchor="lm")
+            return im
         if kind == "stats":
             im, g = self._feat_frame("LIVE STATS BATTLE")
             for i, t in enumerate(self.teams[:2]):
@@ -1460,7 +1617,7 @@ class Screen:
                 g.rounded_rectangle((cx, by, cx + half * (fb / tot) * grow, by + 12), 6, fill=self.acc[1] + (255,))
             y += 62
 
-    def _camera(self, img, stage, t):
+    def _camera(self, img, stage, t, box=None):
         """Follows the ball: drifts with play and moves in when an attack gets dangerous."""
         tr = self.tracker
         ph, _ = tr.phase(t)
@@ -1476,9 +1633,81 @@ class Screen:
         ww, wh = PW / cam[2], PH / cam[2]
         cx = min(max(cam[0], PX0 + ww / 2), PX0 + PW - ww / 2)
         cy = min(max(cam[1], PY0 + wh / 2), PY0 + PH - wh / 2)
-        box = (cx - ww / 2, cy - wh / 2, cx + ww / 2, cy + wh / 2)
-        view = stage.resize((PW, PH), Image.BILINEAR, box=box)
+        crop = (cx - ww / 2, cy - wh / 2, cx + ww / 2, cy + wh / 2)
+        if box:                                   # the small tracker box
+            bx, by, bw, bh = box
+            img.paste(stage.resize((bw, bh), Image.BILINEAR, box=crop), (bx, by))
+            ImageDraw.Draw(img).rectangle((bx, by, bx + bw - 1, by + bh - 1), outline=(70, 86, 140), width=2)
+            return
+        view = stage.resize((PW, PH), Image.BILINEAR, box=crop)
         img.paste(view, (PX0, PY0))
+
+    def _mini_tag(self, g, t):
+        """Over the small tracker: LIVE TRACKER title and what is happening now."""
+        g.rounded_rectangle((RX0 + 12, CY0 + 10, RX0 + 210, CY0 + 44), 10, fill=(8, 12, 26, 220))
+        g.ellipse((RX0 + 24, CY0 + 21, RX0 + 36, CY0 + 33), fill=RED + (int(150 + 100 * math.sin(t * 5)),))
+        g.text((RX0 + 46, CY0 + 27), "LIVE TRACKER", font=IK(20), fill=WHITE, anchor="lm")
+        ph, si = self.tracker.phase(t)
+        if ph is None:
+            return
+        c = self.acc[si]
+        name = (self.teams[si].get("abbr") or self.teams[si]["name"][:3]).upper()
+        txt = f"{name}  {ph}"
+        f = IK(22)
+        w = f.getlength(txt) + 30
+        x0, y0 = RX0 + TW / 2 - w / 2, CY0 + TH - 50
+        flash = ph == "DANGEROUS ATTACK" and int(t * 3) % 2 == 0
+        g.rounded_rectangle((x0, y0, x0 + w, y0 + 38), 10, fill=(GOLD if flash else c) + (240,))
+        g.text((x0 + w / 2, y0 + 19), txt, font=f, fill=ink(GOLD if flash else c), anchor="mm")
+        g.text((RX1 - 10, CY0 + TH - 4), "ball movement animated from live data", font=IM(12), fill=(220, 225, 240, 150),
+               anchor="rd")
+
+    # ---------- the big area: nonstop scenes ----------
+    SCENES = ["stats", "lineups", "spotlight", "form", "grounds", "chat", "table", "predict"]
+
+    def set_chat(self, lines):
+        if lines != self.chat_lines:
+            self.chat_lines = list(lines)[-30:]
+            self.feat.pop("chat", None)
+            self.feat.pop("predict", None)
+
+    def _scenes(self, img, g, t):
+        if self.state.get("mode") in ("half_time", "full_time"):
+            return
+        if self.moment and t - self.moment[1] < 8.5:
+            kind, q = "moment", t - self.moment[1]
+        else:
+            kinds = [x for x in self.SCENES if self._feat_ok(x)] or ["stats"]
+            n = int(t // SCENE_LEN)
+            kind, q = kinds[n % len(kinds)], t % SCENE_LEN
+        im, built = self.feat.get(kind, (None, -99))
+        if im is None or (kind != "moment" and (t - built > 5 or self.dirty_feat)):
+            im = self._feat_build(kind)
+            self.feat[kind] = (im, t)
+            self.dirty_feat = False
+        s_in = ease(q / 0.45)
+        x = int(PX0 + (1 - s_in) * 120)
+        if s_in < 1:
+            im2 = im.copy()
+            im2.putalpha(im.getchannel("A").point(lambda v: int(v * s_in)))
+            img.paste(im2, (x, PY0), im2)
+        else:
+            img.paste(im, (PX0, PY0), im)
+        if kind == "stats":
+            self._feat_bars(g, x, q)
+        if kind == "moment":
+            self._moment_fx(g, t, q)
+        self._stinger(g, q, 1e9)
+
+    def _moment_fx(self, g, t, q):
+        ev = self.moment[0]
+        si = 0 if ev.get("side") == "home" else 1
+        c = GOLD if ev["kind"] in GOALS else self.acc[si]
+        for j in range(3):                                   # rings pulsing out from the photo
+            ph = ((q * 0.9) + j / 3) % 1.0
+            r = 230 + 160 * ph
+            cx, cy = PX0 + 270, PY0 + 390
+            g.ellipse((cx - r, cy - r, cx + r, cy + r), outline=c + (int(180 * (1 - ph)),), width=4)
 
     def _phase_tag(self, img, g, t):
         """What is happening now, like a match tracker: BALL SAFE / ATTACK / DANGEROUS ATTACK, in team colours."""
