@@ -2,7 +2,7 @@ name: Live stream (automatic)
 
 # Checks every 10 minutes. When an international or top-league match is about to start (or already live), it goes on air
 # 10 minutes before the first ball with the "starting soon" screen, then streams the whole match.
-# Up to two matches at the same time (variable LIVE_MAX), each its own Facebook live video.
+# Up to 10 matches at the same time (YouTube's limit; variable LIVE_MAX), each its own live video.
 # Tests go on air session by session: the stream ends at lunch, tea, stumps or rain, and a new one starts when play resumes.
 # YouTube: the YT_ secrets (guide 6) make a new live video per match by themselves, no stream key needed.
 # Facebook: FB_PAGE_ID + FB_PAGE_TOKEN do the same. YOUTUBE_STREAM_KEY / FACEBOOK_STREAM_KEY are only fallbacks.
@@ -26,7 +26,7 @@ jobs:
         id: check
         env:
           LIVE_TEAM: ${{ vars.LIVE_TEAM }}
-          LIVE_MAX: ${{ vars.LIVE_MAX || '2' }}
+          LIVE_MAX: ${{ vars.LIVE_MAX || '10' }}
           HAS_KEY: ${{ secrets.YT_REFRESH_TOKEN != '' || secrets.YOUTUBE_STREAM_KEY != '' || secrets.FACEBOOK_STREAM_KEY != '' || secrets.FB_PAGE_TOKEN != '' }}
         run: |
           if [ "$HAS_KEY" != "true" ]; then echo "No way to go live yet (add the YT_ secrets, guide 6)"; exit 0; fi

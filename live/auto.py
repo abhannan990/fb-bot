@@ -1,6 +1,6 @@
 """Automatic start: is there a match to stream now (or within the next half hour)?
 
-python -m live.auto                 -> picks up to LIVE_MAX matches (default 2) and writes them to $GITHUB_OUTPUT
+python -m live.auto                 -> picks up to LIVE_MAX matches (default 10) and writes them to $GITHUB_OUTPUT
                                        as a JSON list, so two matches that overlap get two streams.
 python -m live.auto --one LEAGUE EVENT -> checks one match again right before its stream starts (wait, go).
 Only needs `requests`, so the check every 10 minutes is quick.
@@ -19,7 +19,7 @@ from live import espn
 
 LEAD = int(os.environ.get("LIVE_LEAD", "10"))          # minutes before the start
 WINDOW = int(os.environ.get("LIVE_WINDOW", "40"))      # look this far ahead (the check runs every 10 minutes)
-MAX = int(os.environ.get("LIVE_MAX", "2"))           # streams at the same time
+MAX = int(os.environ.get("LIVE_MAX", "10"))           # streams at the same time
 MULTI_DAY = ("test", "first-class", "first class", "4-day", "5-day", "four-day", "multi-day")
 BREAK = ("stumps", "lunch", "tea", "dinner", "innings break", "rain", "bad light", "delay", "interrupted",
          "wet outfield", "abandoned", "no play", "end of day")
