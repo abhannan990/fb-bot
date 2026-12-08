@@ -1,7 +1,7 @@
 name: Live watcher
 
 # GitHub's own timer (cron) is not reliable: some days it fires only a few times. This watcher runs all the time
-# instead: it starts the automatic live check every 5 minutes for almost 6 hours, then starts a new copy of itself.
+# instead: it starts the automatic live check every 5 minutes (football every 10) for almost 6 hours, then starts a new copy of itself.
 # The cron below only restarts it if the chain ever breaks. To stop everything: variable LIVE_ENABLED = false.
 on:
   workflow_dispatch:
@@ -28,9 +28,18 @@ jobs:
       - name: Start the live check every 5 minutes
         run: |
           end=$(( $(date +%s) + 345*60 ))
+          n=0
           while [ "$(date +%s)" -lt "$end" ]; do
             gh api -X POST "repos/$REPO/actions/workflows/live-auto.yml/dispatches" -f ref=main \
               && echo "$(date -u +%H:%M) live check started" || echo "$(date -u +%H:%M) could not start the live check"
+            n=$((n + 1))
+            if [ $((n % 2)) -eq 1 ]; then      # football: live check every 10 minutes, Upcoming videos every hour
+              gh api -X POST "repos/$REPO/actions/workflows/football-live.yml/dispatches" -f ref=main \
+                && echo "$(date -u +%H:%M) football check started" || echo "$(date -u +%H:%M) could not start football"
+            fi
+            if [ $((n % 12)) -eq 1 ]; then
+              gh api -X POST "repos/$REPO/actions/workflows/football-schedule.yml/dispatches" -f ref=main || true
+            fi
             sleep 300
           done
       - name: Hand over to a new watcher
