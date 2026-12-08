@@ -43,14 +43,14 @@ def _gemini(prompt):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         return {}
-    for model in ("gemini-2.5-flash", "gemini-2.0-flash"):
+    for model in ("gemini-flash-latest", "gemini-3.5-flash", "gemini-flash-lite-latest"):
         try:
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                               params={"key": key}, timeout=60, json={
                                   "contents": [{"parts": [{"text": prompt}]}],
                                   "tools": [{"google_search": {}}]})
             if r.status_code != 200:
-                log(f"captain: Gemini {model} {r.status_code}")
+                log(f"captain: Gemini {model} {r.status_code} {r.text[:120]}")
                 continue
             parts = ((r.json().get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
             j = _json(" ".join(p.get("text", "") for p in parts))
@@ -65,17 +65,23 @@ def _groq(prompt):
     key = os.environ.get("GROQ_API_KEY")
     if not key:
         return {}
-    for model in ("llama-3.3-70b-versatile", "openai/gpt-oss-120b"):
+    for model, tools in (("openai/gpt-oss-120b", [{"type": "browser_search"}]), ("openai/gpt-oss-120b", None),
+                         ("openai/gpt-oss-20b", None)):
         try:
-            r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=30,
-                              headers={"Authorization": f"Bearer {key}"},
-                              json={"model": model, "temperature": 0, "max_tokens": 200,
-                                    "response_format": {"type": "json_object"},
-                                    "messages": [{"role": "user", "content": prompt}]})
-            if r.status_code == 200:
-                j = _json(r.json()["choices"][0]["message"]["content"])
-                if j:
-                    return j
+            body = {"model": model, "temperature": 0, "max_tokens": 2000,
+                    "messages": [{"role": "user", "content": prompt}]}
+            if tools:
+                body["tools"] = tools          # Groq's built-in web search for gpt-oss
+            r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=60,
+                              headers={"Authorization": f"Bearer {key}"}, json=body)
+            if r.status_code != 200:
+                log(f"captain: Groq {model} {r.status_code} {r.text[:120]}")
+                continue
+            txt = r.json()["choices"][0]["message"].get("content") or ""
+            j = _json(txt)
+            log(f"captain: Groq {model}{' + search' if tools else ''}: {txt[:150]!r}")
+            if j:
+                return j
         except Exception as e:
             log(f"captain: Groq {model} failed: {str(e)[:80]}")
     return {}
