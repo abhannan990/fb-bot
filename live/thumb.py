@@ -1,4 +1,4 @@
-"""YouTube thumbnail for a live match (1280x720): two star players, BIG team codes, LIVE badge and the live score.
+"""YouTube thumbnail for a live match (1920x1080): two star players, BIG team codes, LIVE badge and the live score.
 
     make(info, score_line, players, out_path)
 info: the match info from espn.Match.load_info()
@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 from bot import players as PL
 from bot.util import ASSETS, font
 
-W, H = 1280, 720
+W, H = 1920, 1080
 RED = (230, 30, 45)
 YELLOW = (255, 210, 0)
 WHITE = (255, 255, 255)
@@ -68,93 +68,165 @@ def ImageChopsMul(a, b):
     return ImageChops.multiply(a, b)
 
 
+def _logo(url, size, name=""):
+    """Team / tournament logo (own file in assets/logos, the score feed's, or Wikipedia's), fitted in size x size."""
+    import re
+    from live import logos as LG
+    name = re.sub(r"\s*\b(19|20)\d\d(/\d+)?\b.*$", "", name or "").strip()
+    try:
+        im = LG.get(url or None, name) if (url or name) else None
+    except Exception:
+        im = None
+    if im is None:
+        return None
+    im = im.copy()
+    im.thumbnail((size, size), Image.LANCZOS)
+    if im.width < size and im.height < size:        # small file: scale up to the box
+        k = size / max(im.width, im.height)
+        im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+    return im
+
+
+def _crest(code, color, size=250):
+    """A shield in the team colour with the team code, for a team whose logo we do not have."""
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    w = size * 0.82
+    x0, x1 = (size - w) / 2, (size + w) / 2
+    shield = [(x0, 8), (x1, 8), (x1, size * 0.55), (size / 2, size - 8), (x0, size * 0.55)]
+    d.polygon(shield, fill=YELLOW)
+    inner = [(x0 + 14, 22), (x1 - 14, 22), (x1 - 14, size * 0.53), (size / 2, size - 30), (x0 + 14, size * 0.53)]
+    d.polygon(inner, fill=tuple(color))
+    f = _fit(d, code, "anton", 110, w - 50)
+    _text(d, (size / 2, size * 0.42), code, f, WHITE, 5, (0, 0, 0), "mm")
+    return im
+
+
+def _glow(im, color=(255, 255, 255), r=14):
+    """The logo on a soft light halo so dark logos still show on a dark background."""
+    pad = r * 3
+    out = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0))
+    a = Image.new("L", out.size, 0)
+    a.paste(im.split()[3], (pad, pad))
+    a = a.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(r))
+    out.paste(Image.new("RGBA", out.size, color + (255,)), (0, 0), a.point(lambda v: int(v * 0.85)))
+    out.alpha_composite(im, (pad, pad))
+    return out
+
+
+def _pkt(iso):
+    """'TODAY 7:30 PM PKT' style start time for the Pakistani audience."""
+    import datetime as dt
+    try:
+        t = dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(dt.timezone(dt.timedelta(hours=5)))
+    except Exception:
+        return ""
+    return t.strftime("%a %d %b  %I:%M %p PKT").upper().replace(" 0", " ")
+
+
 def make(info, score_line, players, out_path, label=None, channel="AH CRICKET", fetch=True):
+    """1920x1080 thumbnail: both team logos, the tournament logo, one player per side (captain before the match,
+    the in-form player once it is on), team codes, LIVE badge, match number, start time or live score."""
     teams = info.get("teams", [])[:2]
     c1, c2 = _rgb(teams[0]), _rgb(teams[1])
-    if sum(abs(a - b) for a, b in zip(c1, c2)) < 120:   # two green teams: use the second team's other colour
+    if sum(abs(a - b) for a, b in zip(c1, c2)) < 120:
         c2 = SECOND.get((teams[1].get("name") or "").lower(), (200, 30, 50))
-    # background: stadium at night, darkened, with a diagonal split in the two team colours
     try:
         bg = Image.open(os.path.join(ASSETS, "venues", "night-crowd.jpg")).convert("RGB")
-        bg = ImageOps.fit(bg, (W, H)).filter(ImageFilter.GaussianBlur(6))
-        bg = ImageEnhance.Brightness(bg).enhance(0.45)
+        bg = ImageOps.fit(bg, (W, H)).filter(ImageFilter.GaussianBlur(5))
+        bg = ImageEnhance.Brightness(bg).enhance(0.5)
     except Exception:
         bg = Image.new("RGB", (W, H), (10, 15, 30))
     tint = Image.new("RGB", (W, H), c1)
-    t2 = Image.new("RGB", (W, H), c2)
     split = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(split).polygon([(W * 0.56, 0), (W, 0), (W, H), (W * 0.44, H)], fill=255)
-    tint = Image.composite(t2, tint, split)
-    canvas = Image.blend(bg, tint, 0.55)
+    ImageDraw.Draw(split).polygon([(W * 0.55, 0), (W, 0), (W, H), (W * 0.45, H)], fill=255)
+    tint = Image.composite(Image.new("RGB", (W, H), c2), tint, split)
+    canvas = Image.blend(bg, tint, 0.6).convert("RGBA")
+    # vignette: darker edges and bottom, so the text pops
+    vig = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(vig).ellipse((-W * 0.15, -H * 0.35, W * 1.15, H * 1.15), fill=255)
+    vig = vig.filter(ImageFilter.GaussianBlur(160))
+    canvas = Image.composite(canvas, Image.new("RGBA", (W, H), (0, 0, 0, 255)), vig)
     d = ImageDraw.Draw(canvas)
-    d.line([(W * 0.56, 0), (W * 0.44, H)], fill=WHITE, width=10)
+    d.line([(W * 0.55, 0), (W * 0.45, H)], fill=YELLOW, width=12)
 
-    # the two stars, big, facing each other
-    pw, ph = 520, 650
-    tags = []
+    # players, big, at the two edges, facing the centre
+    pw, ph = 760, 1000
+    plates = []
     for i, pl in enumerate(players[:2]):
         name, team = pl[0], pl[1]
         img, mask = _player(name, team, pw, ph, flip=(i == 1), fetch=fetch)
         if img is None:
             continue
-        x = -20 if i == 0 else W - pw + 20
-        canvas.paste(img, (x, H - ph), mask)
-        if len(pl) > 2 and pl[2]:
-            tags.append((i, name.split()[-1].upper(), pl[2].upper()))
+        side = 0 if team == teams[0].get("name") else 1 if team == teams[1].get("name") else i
+        canvas.paste(img, (-40 if side == 0 else W - pw + 40, H - ph), mask)
+        plates.append((side, name.split()[-1].upper(), (pl[2] if len(pl) > 2 else "") or ""))
     d = ImageDraw.Draw(canvas)
 
-    # dark band behind the centre text
-    band = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(band).rounded_rectangle((W / 2 - 310, 120, W / 2 + 310, 500), 30, fill=(0, 0, 0, 150))
-    canvas = Image.alpha_composite(canvas.convert("RGBA"), band)
+    # centre panel
+    panel = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(panel).rounded_rectangle((W / 2 - 430, 180, W / 2 + 430, 860), 44, fill=(0, 0, 0, 165))
+    canvas = Image.alpha_composite(canvas, panel)
     d = ImageDraw.Draw(canvas)
-
+    lg = _logo(info.get("league_logo"), 140, info.get("league", ""))
+    if lg is not None:            # tournament logo on a white badge, top centre
+        bw, bh = lg.width + 60, lg.height + 30
+        badge = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+        ImageDraw.Draw(badge).rounded_rectangle((0, 0, bw - 1, bh - 1), 28, fill=(255, 255, 255, 245))
+        badge.alpha_composite(lg, (30, 15))
+        canvas.alpha_composite(badge, (int(W / 2 - bw / 2), 205))
+    y_logo = 400
     a1 = (teams[0].get("abbr") or teams[0]["name"][:3]).upper()
     a2 = (teams[1].get("abbr") or teams[1]["name"][:3]).upper()
-    big = font("anton", 128)
-    _text(d, (W / 2 + 50, 205), a1, big, WHITE, 8, (0, 0, 0), "mm")
-    _text(d, (W / 2 + 50, 312), "VS", font("anton", 56), YELLOW, 5, (0, 0, 0), "mm")
-    _text(d, (W / 2 + 50, 418), a2, big, WHITE, 8, (0, 0, 0), "mm")
-    # flags beside the codes
     for i, t in enumerate(teams):
-        fl = PL.flag(t.get("name"))
-        if fl is not None:
-            fl = ImageOps.fit(fl, (110, 74))
-            y = 168 if i == 0 else 381
-            canvas.paste(fl, (int(W / 2 - 290), y))
-            ImageDraw.Draw(canvas).rectangle((W / 2 - 290, y, W / 2 - 180, y + 74), outline=WHITE, width=4)
+        cx = W / 2 + (-215 if i == 0 else 215)
+        im = _logo(t.get("logo"), 250, t.get("name", ""))
+        if im is None:
+            fl = PL.flag(t.get("name"))
+            im = ImageOps.fit(fl, (240, 160)).convert("RGBA") if fl is not None else \
+                _crest(a1 if i == 0 else a2, c1 if i == 0 else c2)
+        if im is not None:
+            g = _glow(im, r=12)
+            canvas.alpha_composite(g, (int(cx - g.width / 2), int(y_logo + 125 - g.height / 2)))
     d = ImageDraw.Draw(canvas)
+    _text(d, (W / 2, y_logo + 125), "VS", font("anton", 96), YELLOW, 7, (0, 0, 0), "mm")
+    codes = f"{a1}  vs  {a2}"
+    _text(d, (W / 2, 745), codes, _fit(d, codes, "anton", 130, 800), WHITE, 8, (0, 0, 0), "mm")
 
-    # LIVE badge
-    d.rounded_rectangle((36, 30, 266, 118), 22, fill=RED, outline=WHITE, width=5)
-    d.ellipse((60, 56, 96, 92), fill=WHITE)
-    _text(d, (112, 76), "LIVE", font("anton", 66), anchor="lm")
-    # format label top right
+    # LIVE badge, top left
+    d.rounded_rectangle((50, 44, 400, 176), 30, fill=RED, outline=WHITE, width=7)
+    d.ellipse((86, 82, 142, 138), fill=WHITE)
+    _text(d, (166, 112), "LIVE", font("anton", 100), anchor="lm")
+    # match label, top right
     label = (label or info.get("description") or info.get("format") or "").upper()
     if label:
-        f = _fit(d, label, "anton", 64, 520)
+        f = _fit(d, label, "anton", 92, 700)
         tw = d.textlength(label, font=f)
-        d.rounded_rectangle((W - 60 - tw, 34, W - 30, 114), 18, fill=(0, 0, 0, 200))
-        _text(d, (W - 45 - tw, 74), label, f, YELLOW, anchor="lm")
+        d.rounded_rectangle((W - 100 - tw, 50, W - 46, 170), 26, fill=YELLOW, outline=(0, 0, 0), width=6)
+        _text(d, (W - 73 - tw, 110), label, f, (10, 10, 10), anchor="lm")
 
-    # live score bar
-    if score_line:
-        f = _fit(d, score_line, "anton", 96, 600 if tags else 880)
-        tw = d.textlength(score_line, font=f)
-        x0 = W / 2 - tw / 2 - 40
-        d.rounded_rectangle((x0, H - 196, W / 2 + tw / 2 + 40, H - 60), 26, fill=YELLOW, outline=(0, 0, 0), width=6)
-        _text(d, (W / 2, H - 125), score_line, f, (10, 10, 10), anchor="mm")
-    # the star's number of the match, on his side: e.g. NAIM / 102 RUNS
-    for i, nm, tag in tags:
-        fn, ft = font("anton", 38), _fit(d, tag, "anton", 58, 250)
-        w = max(d.textlength(nm, font=fn), d.textlength(tag, font=ft)) + 40
-        x0 = 20 if i == 0 else W - 20 - w
-        y0 = H - 196
-        d.rounded_rectangle((x0, y0, x0 + w, y0 + 136), 18, fill=(0, 0, 0), outline=YELLOW, width=5)
-        _text(d, (x0 + w / 2, y0 + 36), nm, fn, WHITE, anchor="mm")
-        _text(d, (x0 + w / 2, y0 + 94), tag, ft, YELLOW, anchor="mm")
-    _text(d, (W / 2, H - 22), channel, font("bold", 26), WHITE, 3, (0, 0, 0), "ms")
-    canvas.convert("RGB").save(out_path, quality=92)
+    # bottom: live score, or the start time before the match
+    line = score_line or _pkt(info.get("start", ""))
+    if line:
+        f = _fit(d, line, "anton", 120 if score_line else 84, 1100)
+        tw = d.textlength(line, font=f)
+        d.rounded_rectangle((W / 2 - tw / 2 - 56, H - 200, W / 2 + tw / 2 + 56, H - 60), 34,
+                            fill=YELLOW if score_line else (255, 255, 255), outline=(0, 0, 0), width=7)
+        _text(d, (W / 2, H - 130), line, f, (10, 10, 10), anchor="mm")
+    # name plate under each player: CAPTAIN / BABAR, or NAIM / 102 RUNS
+    for side, nm, tg in plates:
+        top = tg.upper() or "KEY PLAYER"
+        fn, ft = _fit(d, nm, "anton", 84, 380), font("anton", 46)
+        w = max(d.textlength(nm, font=fn), d.textlength(top, font=ft)) + 70
+        x0 = 40 if side == 0 else W - 40 - w
+        y0 = H - 250
+        d.rounded_rectangle((x0, y0, x0 + w, y0 + 200), 26, fill=(0, 0, 0), outline=YELLOW, width=7)
+        _text(d, (x0 + w / 2, y0 + 52), top, ft, YELLOW, anchor="mm")
+        _text(d, (x0 + w / 2, y0 + 136), nm, fn, WHITE, anchor="mm")
+    _text(d, (W / 2, H - 18), channel, font("bold", 34), WHITE, 4, (0, 0, 0), "ms")
+    canvas.convert("RGB").save(out_path, quality=90, subsampling=0)
+    if os.path.getsize(out_path) > 1_900_000:        # YouTube's limit is 2 MB
+        canvas.convert("RGB").save(out_path, quality=80)
     return out_path
 
 
@@ -225,15 +297,74 @@ def short_score(t):
     return f"{t.get('abbr') or t['name'][:3].upper()} {sc}" + (f" ({ov.group(1)} OV)" if ov else "")
 
 
-def for_match(league, event, info, out_path):
-    """Thumbnail for this match now (used when the live video starts). Returns the path, or None."""
+def _captain(roster_entries, team):
+    caps = [p for p in roster_entries if p.get("captain")]
+    return ((caps or [None])[0] or {}).get("athlete", {}).get("displayName", "")
+
+
+def captains(league, event, summary, info, look_back=14):
+    """{team name: captain} from this match's squad, or else from each team's last match in the same tournament."""
+    import datetime as dt
     from live import espn
+    out = {}
+    for r in summary.get("rosters") or []:
+        team = (r.get("team") or {}).get("displayName", "")
+        nm = _captain(r.get("roster") or [], team)
+        if nm:
+            out[team] = nm
+    need = [t["name"] for t in info.get("teams", []) if t["name"] not in out]
+    today = dt.datetime.now(dt.timezone.utc).date()
+    for k in range(1, look_back + 1):
+        if not need:
+            break
+        try:
+            j = espn._get(espn.SCOREBOARD.format(league=league), dates=f"{today - dt.timedelta(days=k):%Y%m%d}")
+        except Exception:
+            continue
+        for ev in j.get("events") or []:
+            names = [((c.get("team") or {}).get("displayName") or "") for comp in ev.get("competitions") or []
+                     for c in comp.get("competitors") or []]
+            hit = [t for t in need if t in names]
+            if not hit or str(ev.get("id")) == str(event):
+                continue
+            try:
+                sm = espn._get(espn.SUMMARY.format(league=league), event=ev["id"])
+            except Exception:
+                continue
+            for r in sm.get("rosters") or []:
+                team = (r.get("team") or {}).get("displayName", "")
+                if team in hit:
+                    PL.register_ids({(p.get("athlete") or {}).get("displayName", ""): (p.get("athlete") or {}).get("id")
+                                     for p in r.get("roster") or []})
+                    nm = _captain(r.get("roster") or [], team)
+                    if nm:
+                        out[team] = nm
+                        need.remove(team)
+    return out
+
+
+def for_match(league, event, info, out_path, fetch=False):
+    """Thumbnail for this match now. Before the start: the two captains; once on: the in-form player of each side.
+    fetch=True may search the web for a missing photo (fine when scheduling, too slow during a stream)."""
+    from live import espn
+    from bot.util import log
     try:
         summary = espn._get(espn.SUMMARY.format(league=league), event=event)
         score = "  |  ".join(short_score(t) for t in info.get("teams", []) if t.get("score"))
         label = (info.get("description") or info.get("format") or "").split(",")[0].split("(")[0].strip()
-        return make(info, score, stars(summary, info), out_path, label=label, fetch=False)
+        from live import seo
+        full, short, _ = seo._league(info)
+        ctx = seo._fmt(info) if seo._bilateral(info) else (short or full)   # e.g. ILT20, or ODI for a series
+        pl = stars(summary, info) if score else []
+        if len(pl) < 2:
+            have = {p[1] for p in pl}
+            for team, nm in captains(league, event, summary, info).items():
+                if team not in have and (PL.get(nm, team, fetch=fetch, ctx=ctx if fetch else None)[0]):
+                    pl.append((nm, team, "CAPTAIN"))
+            names = [t["name"] for t in info.get("teams", [])]
+            pl.sort(key=lambda s: names.index(s[1]) if s[1] in names else 9)
+        log(f"Thumbnail players: {pl}")
+        return make(info, score, pl, out_path, label=label, fetch=False)
     except Exception as e:
-        from bot.util import log
         log(f"Thumbnail failed: {e}")
         return None
