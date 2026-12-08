@@ -1188,7 +1188,7 @@ class Screen:
     def _phase_tag(self, img, g, t):
         """What is happening now, like a match tracker: BALL SAFE / ATTACK / DANGEROUS ATTACK, in team colours."""
         ph, si = self.tracker.phase(t)
-        if ph is None:
+        if ph is None or (self.banner and self.banner[1] <= t):     # GOAL ELSEWHERE uses that spot
             return
         c = self.acc[si]
         name = (self.teams[si].get("short") or self.teams[si]["name"]).upper()
