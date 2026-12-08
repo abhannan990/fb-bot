@@ -233,7 +233,9 @@ def parse_events(j, info):
             low = text.lower()
             kind = next((k for w, k in NO_TYPE if w in low), None)
         if not kind:
-            continue
+            if not text.strip():
+                continue
+            kind = "info"             # every other line of the feed's commentary (read out too)
         team = (p.get("team") or {}).get("displayName") or ""
         names = [((x.get("athlete") or {}).get("displayName") or "") for x in p.get("participants") or []]
         disp = (c.get("time") or {}).get("displayValue") or (p.get("clock") or {}).get("displayValue") or ""
@@ -242,7 +244,7 @@ def parse_events(j, info):
               "team": team, "side": side_of.get(team), "player": names[0] if names else "",
               "player2": names[1] if len(names) > 1 else "",
               "x": p.get("fieldPositionX"), "y": p.get("fieldPositionY"),
-              "x2": p.get("fieldPosition2X"), "y2": p.get("fieldPosition2Y"), "detail": ""}
+              "x2": p.get("fieldPosition2X"), "y2": p.get("fieldPosition2Y"), "detail": "", "text": text}
         am = re.search(r"announced (\d+) minutes? of added time", text)
         if am:
             ev["added"] = int(am.group(1))
