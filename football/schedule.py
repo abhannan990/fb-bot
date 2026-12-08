@@ -12,7 +12,7 @@ from football import pick, seo, thumb
 from football.data import Match
 
 HOURS = int(os.environ.get("FOOTBALL_SCHEDULE_HOURS", "24"))
-MAX_NEW = int(os.environ.get("FOOTBALL_SCHEDULE_MAX", "6"))
+MAX_NEW = int(os.environ.get("FOOTBALL_SCHEDULE_MAX", "10"))
 
 
 def plan(now=None):

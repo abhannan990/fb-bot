@@ -144,7 +144,8 @@ class Match:
                 "clock_text": st.get("displayClock") or "", "period": int(st.get("period") or 0),
                 "lineups": lineups, "stats": stats, "title": " vs ".join(t["name"] for t in teams),
                 "season": (h.get("season") or {}).get("name") or "",
-                "standings": _standings(j, [t["name"] for t in teams]), "table": _table(j)}
+                "standings": _standings(j, [t["name"] for t in teams]), "table": _table(j),
+                "last5": _last5(j, comp.get("date") or "")}
 
     def poll(self):
         """Loads again; returns only the new events."""
@@ -170,6 +171,23 @@ def _standings(j, names):
                                       "played": st.get("gamesPlayed")}
     except Exception:
         pass
+    return out
+
+
+def _last5(j, before):
+    """{team: [(W/D/L, opponent, score, 'vs' or '@')]}, oldest first, only games before this match."""
+    out = {}
+    for blk in j.get("lastFiveGames") or []:
+        name = (blk.get("team") or {}).get("displayName")
+        rows = []
+        for e in blk.get("events") or []:
+            if before and (e.get("gameDate") or "") >= before:
+                continue
+            rows.append((e.get("gameResult") or "", (e.get("opponent") or {}).get("displayName") or "",
+                         e.get("score") or "", e.get("atVs") or ""))
+        rows.sort(key=lambda r: 0)
+        if name:
+            out[name] = rows[-5:]
     return out
 
 

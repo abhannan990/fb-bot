@@ -33,6 +33,16 @@ Write a natural exchange as JSON: {{"lines": [{{"who": "expert", "text": "..."}}
 1 or 2 lines, 8-22 words each, relaxed like a real commentary box: an opinion, an observation, not a list of numbers.
 Use at most one number, and only one that is in MATCH."""
 
+ELSE_ASK = """MATCH WE ARE COMMENTATING: {match}
+NEWS FROM ANOTHER GROUND (real, just happened): {news}
+RECENT (already said, do not repeat): {recent}
+Write as JSON: {{"caller": "...", "expert": "..."}}
+caller: one lively sentence, 8-18 words, giving viewers the news. expert: empty string, or one sentence on what it
+means for the table or for the teams in our match, using only the facts given."""
+
+VIEWER_TOPIC = ("read out and answer these comments from viewers in the live chat, greeting each by first name, "
+                "warmly and briefly; ignore anything rude or off-topic: {comments}")
+
 PRE_ASK = """MATCH COMING UP: {match}
 RECENT (already said): {recent}
 We are on air before kick-off. TOPIC: {topic}
@@ -54,6 +64,9 @@ CHAT_TOPICS = [
     "ask the viewers for their score prediction or man of the match in the comments, then give your own",
     "the discipline: fouls and cards so far",
     "how the next goal would change this match",
+    "the league table as it stands right now (if given) and what this result would mean for both clubs",
+    "the scores in the other matches right now (if given) and how they affect our two teams",
+    "the recent form of both teams (last results, if given) compared with today",
 ]
 
 BIG = {"goal", "own_goal", "penalty_goal", "penalty_miss", "red", "half_time", "full_time", "kickoff", "var"}
@@ -85,6 +98,9 @@ BUILT_IN = {
     "pre": ["Welcome to the live stream! Kick-off is very soon, stay with us.",
             "Who wins today? Write your score prediction in the comments!",
             "Like the stream and subscribe so you never miss a live match."],
+    "viewer": ["Great to have you with us, {n}! Keep the comments coming.", "Thanks for the message, {n}, enjoy the match!",
+               "A big hello to {n} in the live chat!"],
+    "elsewhere": ["News from elsewhere: {news}!", "Goal elsewhere! {news}."],
     "chat": ["{a} {sa}, {b} {sb}, and the minutes are ticking away.", "Possession {pa} to {pb}. Who takes control now?",
              "Tell us your man of the match so far in the comments!"],
 }
@@ -203,20 +219,39 @@ class Box:
             out.append((line, False, big))
         return self._keep(out, ev["kind"])
 
-    def chat(self, match):
+    def chat(self, match, comments=None):
+        """A quiet spell: the two talk about the match, the table, other grounds, or answer viewers (comments)."""
         if self.ai_on() and self._room(False):
-            self.ti = (self.ti + 1) % len(CHAT_TOPICS)
-            j = self.ask(CHAT_ASK.format(match=match, recent=self.recent[-10:], topic=CHAT_TOPICS[self.ti]))
+            if comments:
+                topic = VIEWER_TOPIC.format(comments=[f"{n}: {t}" for n, t in comments])
+            else:
+                self.ti = (self.ti + 1) % len(CHAT_TOPICS)
+                topic = CHAT_TOPICS[self.ti]
+            j = self.ask(CHAT_ASK.format(match=match, recent=self.recent[-10:], topic=topic))
             out = [(l["text"].strip(), l.get("who") != "caller", False) for l in (j or {}).get("lines") or []
                    if isinstance(l, dict) and isinstance(l.get("text"), str) and l["text"].strip()]
             if out:
                 return self._keep(out[:3], "chat")
+        if comments:
+            n = comments[-1][0]
+            return self._keep([(random.choice(BUILT_IN["viewer"]).format(n=n), False, False)], "chat")
         st = match.get("stats") or {}
         a, b = (match.get("teams") or ["Home", "Away"])[:2]
         sa, sb = (match.get("score_ab") or ["0", "0"])[:2]
         pa, pb = (st.get("possession") or ["50%", "50%"])[:2]
         line = random.choice(BUILT_IN["chat"]).format(a=a, b=b, sa=sa, sb=sb, pa=pa, pb=pb)
         return self._keep([(line, True, False)], "chat")
+
+    def elsewhere(self, news, match):
+        """A goal in another match: tell the viewers."""
+        if self.ai_on() and self._room(False):
+            j = self.ask(ELSE_ASK.format(match=match, news=news, recent=self.recent[-10:]))
+            if j and isinstance(j.get("caller"), str) and j["caller"].strip():
+                out = [(j["caller"].strip(), False, False)]
+                if isinstance(j.get("expert"), str) and len(j["expert"].strip()) > 3:
+                    out.append((j["expert"].strip(), True, False))
+                return self._keep(out, "elsewhere")
+        return self._keep([(random.choice(BUILT_IN["elsewhere"]).format(news=news), False, False)], "elsewhere")
 
     def prematch(self, match):
         self.pi += 1

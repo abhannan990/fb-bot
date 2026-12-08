@@ -3,7 +3,7 @@ name: Football - live streams (automatic)
 # Every 10 minutes: when a top match (Champions League, Premier League, or a big club in La Liga, Serie A,
 # Bundesliga, Ligue 1, Saudi Pro League, the cups) kicks off within 40 minutes or is already on, it goes on air
 # 10 minutes before kick-off on the football YouTube channel and streams the whole match: our own graphics and
-# AI commentary from live data (no match footage). Up to FOOTBALL_MAX (3) matches at once.
+# AI commentary from live data (no match footage). Up to FOOTBALL_MAX (10) matches at once.
 # Runs only once the secret YT_FOOTBALL_REFRESH_TOKEN is added. Pause: variable FOOTBALL_ENABLED = false.
 on:
   schedule:
@@ -25,7 +25,7 @@ jobs:
         env:
           HAS_KEY: ${{ secrets.YT_FOOTBALL_REFRESH_TOKEN != '' }}
           FOOTBALL_TEAMS: ${{ vars.FOOTBALL_TEAMS }}
-          FOOTBALL_MAX: ${{ vars.FOOTBALL_MAX || '3' }}
+          FOOTBALL_MAX: ${{ vars.FOOTBALL_MAX || '10' }}
         run: |
           if [ "$HAS_KEY" != "true" ]; then echo "Football channel not connected yet (secret YT_FOOTBALL_REFRESH_TOKEN)"; exit 0; fi
           pip install -q requests && python -m football.pick

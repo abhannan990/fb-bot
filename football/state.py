@@ -15,6 +15,8 @@ class Game:
         self.count = {k: [0, 0] for k in ("shots", "on_target", "corners", "fouls", "yellow", "red", "offsides")}
         self.key = []
         self.shots = []
+        self.pstats = {}           # player -> this match: shots, on target, goals, assists, fouls, cards
+        self.extra = {}            # other scores, table as it stands (set by the stream)
         self.momentum = {}
         self.minute = None
         self.minute_text = ""
@@ -45,6 +47,24 @@ class Game:
             self.count["shots"][i] += 1
             if k in ("goal", "penalty_goal", "save"):
                 self.count["on_target"][i] += 1
+        who = ev.get("player")
+        if who and k != "sub":
+            ps = self.pstats.setdefault(who, {"team": ev.get("team"), "shots": 0, "on target": 0, "goals": 0,
+                                              "assists": 0, "fouls": 0, "yellow": 0, "red": 0})
+            if k in ("goal", "penalty_goal", "save", "chance", "blocked", "post", "penalty_miss"):
+                ps["shots"] += 1
+            if k in ("goal", "penalty_goal", "save"):
+                ps["on target"] += 1
+            if k in ("goal", "penalty_goal"):
+                ps["goals"] += 1
+            if k == "foul":
+                ps["fouls"] += 1
+            if k in ("yellow", "red"):
+                ps[k] += 1
+        if ev.get("assist"):
+            ps = self.pstats.setdefault(ev["assist"], {"team": ev.get("team"), "shots": 0, "on target": 0, "goals": 0,
+                                                       "assists": 0, "fouls": 0, "yellow": 0, "red": 0})
+            ps["assists"] += 1
         if k in GOALS + ("save", "chance", "blocked", "post", "penalty_miss") and ev.get("x") is not None:
             self.shots.append(ev)
         if k == "corner":
@@ -129,9 +149,27 @@ class Game:
         cards = [f"{e.get('player')} {e['kind']} {e.get('minute')}" for e in self.key if e["kind"] in ("yellow", "red")]
         if cards:
             f["cards"] = cards[-4:]
-        if self.info.get("standings"):
+        if self.extra.get("table_now"):
+            f["league table as it stands"] = self.extra["table_now"]
+        elif self.info.get("standings"):
             f["table"] = {k: f"position {v.get('pos')}, {v.get('pts')} points" for k, v in self.info["standings"].items()}
+        if self.extra.get("elsewhere"):
+            f["other matches now"] = self.extra["elsewhere"][:6]
+        for t in self.teams:
+            form = (self.info.get("last5") or {}).get(t["name"])
+            if form:
+                f[f"{t['name']} last results"] = " ".join(r[0] for r in form)
         return f
+
+    def player_line(self, name):
+        """'2 shots, 1 on target' for this player in this match (only what happened)."""
+        ps = self.pstats.get(name) or {}
+        parts = []
+        for k in ("goals", "assists", "shots", "on target", "fouls"):
+            v = ps.get(k)
+            if v:
+                parts.append(f"{v} {k if v != 1 else k.rstrip('s') if k in ('goals', 'assists', 'shots', 'fouls') else k}")
+        return ", ".join(parts)
 
     def match_brief(self):
         """For the pre-match talk."""
@@ -143,8 +181,9 @@ class Game:
             if xi:
                 out[f"{side} line-up ({L.get('formation') or ''})"] = xi
         for t in self.teams:
-            if t.get("form"):
-                out[f"{t['name']} recent form"] = t["form"]
+            form = (self.info.get("last5") or {}).get(t["name"])
+            if form:
+                out[f"{t['name']} last 5 results"] = [f"{r[0]} {r[2]} {'at' if r[3] == '@' else 'vs'} {r[1]}" for r in form]
         if self.info.get("standings"):
             out["table"] = {k: f"position {v.get('pos')}, {v.get('pts')} points" for k, v in self.info["standings"].items()}
         return out

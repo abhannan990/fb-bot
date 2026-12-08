@@ -1,10 +1,11 @@
 """Which football matches go on air: top competitions and big clubs only, the most important first.
 
-python -m football.pick                -> up to FOOTBALL_MAX matches (default 3) for the next stream job ($GITHUB_OUTPUT)
+python -m football.pick                -> up to FOOTBALL_MAX matches (default 10) for the next stream job ($GITHUB_OUTPUT)
 python -m football.pick --one LEAGUE EVENT -> checks one match again right before its stream starts
 
-Premier League and Champions League: every match. La Liga, Serie A, Bundesliga, Ligue 1, Europa League, the
-cups and the Saudi Pro League: only when a big club plays (the clubs the world follows).
+Every match of the top leagues and European cups (YouTube allows several live streams at once). The domestic cups
+and the Club World Cup: only when a big club plays. When more matches than FOOTBALL_MAX overlap, the most
+important go on air (competition first, then big clubs).
 FOOTBALL_TEAMS (comma separated words) narrows it to those teams / competitions.
 """
 import datetime as dt
@@ -20,12 +21,12 @@ BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer/{}/"
 LEAGUES = {
     "uefa.champions": ("UEFA Champions League", 0, True),
     "eng.1": ("Premier League", 1, True),
-    "esp.1": ("La Liga", 2, False),
-    "ita.1": ("Serie A", 3, False),
-    "ger.1": ("Bundesliga", 3, False),
-    "ksa.1": ("Saudi Pro League", 3, False),
-    "fra.1": ("Ligue 1", 4, False),
-    "uefa.europa": ("UEFA Europa League", 4, False),
+    "esp.1": ("La Liga", 2, True),
+    "ita.1": ("Serie A", 3, True),
+    "ger.1": ("Bundesliga", 3, True),
+    "ksa.1": ("Saudi Pro League", 3, True),
+    "fra.1": ("Ligue 1", 4, True),
+    "uefa.europa": ("UEFA Europa League", 4, True),
     "eng.fa": ("FA Cup", 3, False),
     "eng.league_cup": ("Carabao Cup", 4, False),
     "esp.copa_del_rey": ("Copa del Rey", 4, False),
@@ -39,7 +40,7 @@ BIG = ["Real Madrid", "Barcelona", "Atlético Madrid", "Atletico Madrid", "Manch
        "Al-Hilal", "Al Ittihad", "Al-Ittihad", "Inter Miami"]
 LEAD = int(os.environ.get("FOOTBALL_LEAD", "10"))     # on air this many minutes before kick-off
 WINDOW = int(os.environ.get("FOOTBALL_WINDOW", "40"))
-MAX = int(os.environ.get("FOOTBALL_MAX", "3"))
+MAX = int(os.environ.get("FOOTBALL_MAX", "10"))
 
 
 def big_count(name):
@@ -68,14 +69,19 @@ def start_time(iso):
 def matches(days_back=0, days_ahead=1, leagues=None):
     """[(league, event, state, name, start iso)] for our competitions."""
     today = dt.datetime.now(dt.timezone.utc).date()
-    rng = f"{today - dt.timedelta(days=days_back):%Y%m%d}-{today + dt.timedelta(days=days_ahead):%Y%m%d}"
-    out = []
+    days = [f"{today + dt.timedelta(days=d):%Y%m%d}" for d in range(-days_back, days_ahead + 1)]
+    out, seen = [], set()
     for lg in leagues or LEAGUES:
-        try:
-            j = _get(BASE.format(lg) + "scoreboard", dates=rng)
-        except Exception:
-            continue
-        for ev in j.get("events") or []:
+        evs = []
+        for day in days:            # one date per call: ESPN answers a date range with 400
+            try:
+                evs += _get(BASE.format(lg) + "scoreboard", dates=day).get("events") or []
+            except Exception:
+                continue
+        for ev in evs:
+            if (lg, str(ev.get("id"))) in seen:
+                continue
+            seen.add((lg, str(ev.get("id"))))
             st = ((ev.get("status") or {}).get("type") or {}).get("state") or ""
             out.append((lg, str(ev.get("id")), st, ev.get("name") or ev.get("shortName") or "", ev.get("date", "")))
     return out
