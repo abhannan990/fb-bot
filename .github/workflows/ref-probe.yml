@@ -10,29 +10,28 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [parler]
+        engine: [veena, svara, indicf5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.10"
       - timeout-minutes: 15
         run: |
-          pip install -q numpy requests
+          pip install -q numpy requests soundfile
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           case "${{ matrix.engine }}" in
-            kokoro) pip install -q kokoro-onnx ;;
-            parler) pip install -q git+https://github.com/huggingface/parler-tts.git && pip install -q --force-reinstall --no-deps torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q -U "protobuf>=5.29" sentencepiece ;;
-            chatterbox) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts ;;
+            veena|svara) pip install -q transformers accelerate snac ;;
+            indicf5) pip install -q git+https://github.com/ai4bharat/IndicF5.git && pip install -q --force-reinstall --no-deps torch torchaudio --index-url https://download.pytorch.org/whl/cpu ;;
           esac
-      - run: python tools/voice_bench.py ${{ matrix.engine }}
-        timeout-minutes: 30
+      - run: python tools/voice_bench2.py ${{ matrix.engine }}
+        timeout-minutes: 45
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_HUB_DISABLE_PROGRESS_BARS: "1"
       - if: always()
         run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add -f previews/voices2 || true
+          git add -f previews/voices3 || true
           git commit -qm "voices ${{ matrix.engine }}" || exit 0
-          for i in 1 2 3 4; do git pull -q --rebase origin claude/ref-probe && git push -q origin HEAD:claude/ref-probe && break; sleep 5; done
+          for i in 1 2 3 4; do git pull -q --rebase origin claude/ref-probe && git push -q origin HEAD:claude/ref-probe && break; sleep 7; done
