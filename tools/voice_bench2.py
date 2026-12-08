@@ -86,7 +86,18 @@ elif which == "indicf5":
         print("LOAD", m.load_state_dict(sd, strict=False))
         m.eval()
     wavs = [f for f in pr if f.endswith(".wav") and ("HIN" in f.upper() or "HINDI" in f.upper())] or [f for f in pr if f.endswith(".wav")]
-    for w in wavs[:2]:
+    refs = [("tools/ref/gemini-hindi.wav", "gemini-hindi"), ("tools/ref/parler-hindi-rohit.wav", "rohit")]
+    for w in wavs[:1]:
+        refs.append((hf_hub_download("ai4bharat/IndicF5", w), os.path.basename(w).rsplit(".", 1)[0]))
+    for p, tag in refs:
+        def g(p=p):
+            a = m(HI, ref_audio_path=p, ref_text="")
+            a = np.asarray(a)
+            if a.dtype == np.int16:
+                a = a.astype(np.float32) / 32768
+            return a, 24000
+        run("indicf5-" + tag, g)
+    for w in []:
         base = w.rsplit(".", 1)[0]
         txt = next((f for f in pr if f.rsplit(".", 1)[0] == base and f.endswith((".txt", ".lab"))), None)
         ref_text = open(hf_hub_download("ai4bharat/IndicF5", txt)).read().strip() if txt else ""

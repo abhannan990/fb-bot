@@ -18,7 +18,8 @@ jobs:
           python-version: "3.10"
       - timeout-minutes: 15
         run: |
-          pip install -q numpy requests soundfile
+          pip install -q numpy requests soundfile imageio-ffmpeg
+          sudo ln -sf "$(python -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")" /usr/local/bin/ffmpeg
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           case "${{ matrix.engine }}" in
             veena|svara) pip install -q transformers accelerate snac ;;
