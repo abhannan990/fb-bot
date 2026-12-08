@@ -30,7 +30,7 @@ def run(name, fn):
         print(f"FAIL {name}: {str(e)[:300]}", flush=True)
 
 
-def orpheus_like(repo, prompts, tag):
+def orpheus_like(repo, prompts, tag, svara=False):
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from snac import SNAC
     tok = AutoTokenizer.from_pretrained(repo)
@@ -40,7 +40,7 @@ def orpheus_like(repo, prompts, tag):
     for pname, prompt in prompts:
         def gen(prompt=prompt):
             ids = tok.encode(prompt, add_special_tokens=False)
-            inp = torch.tensor([[SOH] + ids + [EOH, SOA, SOS]])
+            inp = torch.tensor([[SOH, 156939] + ids + [EOH, 128009, SOA, SOS]] if svara else [[SOH] + ids + [EOH, SOA, SOS]])
             out = m.generate(inp, max_new_tokens=min(int(len(HI) * 1.3) * 7 + 21, 1400), do_sample=True, temperature=0.4,
                              top_p=0.9, repetition_penalty=1.05, eos_token_id=[EOS, EOA], pad_token_id=tok.eos_token_id or 0)
             gen_ = out[0, inp.shape[1]:].tolist()
@@ -62,7 +62,8 @@ which = sys.argv[1]
 if which == "veena":
     orpheus_like("maya-research/veena-tts", [("agastya-male", f"<spk_agastya> {HI}"), ("kavya-female", f"<spk_kavya> {HI}")], "veena")
 elif which == "svara":
-    orpheus_like("kenpath/svara-tts-v1", [("hindi-male-happy", f"Hindi (Male): {HI} <happy>")], "svara")
+    orpheus_like("kenpath/svara-tts-v1", [("hindi-male-happy", f"Hindi (Male): {HI} <happy>"),
+                                          ("hindi-female-happy", f"Hindi (Female): {HI} <happy>")], "svara", svara=True)
 elif which == "indicf5":
     from huggingface_hub import list_repo_files, hf_hub_download
     files = list_repo_files("ai4bharat/IndicF5")
