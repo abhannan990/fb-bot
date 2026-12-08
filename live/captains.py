@@ -87,6 +87,58 @@ def _groq(prompt):
     return {}
 
 
+WIKI = "https://en.wikipedia.org/w/api.php"
+UA = {"User-Agent": "AHCricketBot/1.0 (live score stream)"}
+
+
+def _wiki(info, teams):
+    """Bilateral series: the captains from the tour's Wikipedia infobox (team1_tests_captain = [[Pat Cummins]])."""
+    fmt = (info.get("format") or "") + " " + (info.get("description") or "")
+    kind = "test" if re.search(r"test", fmt, re.I) else "odi" if re.search(r"odi|one.day", fmt, re.I) else "t20"
+    season = re.search(r"(19|20)\d\d", info.get("league", "") + " " + info.get("start", ""))
+    q = f"{teams[1]} cricket team in {teams[0]} {season.group(0) if season else ''}"
+    try:
+        j = requests.get(WIKI, headers=UA, timeout=20, params={"action": "query", "list": "search", "srsearch": q,
+                                                              "srlimit": 4, "format": "json"}).json()
+        titles = [x["title"] for x in j.get("query", {}).get("search", [])]
+    except Exception as e:
+        log(f"captain: Wikipedia search failed: {e}")
+        return {}
+    for title in titles:
+        if not all(t.split()[0].lower() in title.lower() for t in teams):
+            continue
+        try:
+            j = requests.get(WIKI, headers=UA, timeout=20, params={"action": "parse", "page": title, "prop": "wikitext",
+                                                                  "format": "json", "section": 0}).json()
+            wt = j["parse"]["wikitext"]["*"]
+        except Exception:
+            continue
+        fields = dict((k.strip().lower(), v.strip()) for k, v in re.findall(r"\n\s*\|\s*([\w ]+?)\s*=\s*([^\n]*)", wt))
+        names = {}
+        for n in (1, 2):
+            side = fields.get(f"team{n}_name") or fields.get(f"team{n}") or ""
+            cap = ""
+            for k, v in fields.items():
+                if k.startswith(f"team{n}") and "captain" in k and kind in k.replace("twenty20", "t20").replace("t20is", "t20"):
+                    cap = v
+            cap = cap or next((v for k, v in fields.items() if k.startswith(f"team{n}") and "captain" in k), "")
+            m = re.search(r"\[\[(?:[^|\]]*\|)?([^\]]+)\]\]", cap)
+            cap = (m.group(1) if m else re.sub(r"<[^>]+>|\{\{[^}]*\}\}", "", cap)).strip()
+            team = next((t for t in teams if t.lower() in side.lower() or
+                         (seo_code(t) and re.search(rf"\b{seo_code(t)}\b", side))), None)
+            if team and cap:
+                names[team] = cap
+        log(f"captain: Wikipedia '{title}': {names}")
+        if names:
+            return names
+    return {}
+
+
+def seo_code(team):
+    from live.seo import COUNTRY
+    return COUNTRY.get((team or "").lower())
+
+
 def ask(info):
     """{team name: captain} for both teams of this match ({} for a team the AI does not know)."""
     teams = [t["name"] for t in info.get("teams", [])][:2]
@@ -102,9 +154,10 @@ def ask(info):
               "Search the web for the latest news. Who captains each team in THIS match / series (the current "
               "captain, not a former one)? Answer only JSON: "
               f'{{"{teams[0]}": "full name", "{teams[1]}": "full name"}}. Use "" when you are not sure.')
-    j = _gemini(prompt)
-    src = "Gemini + Google Search"
+    j, src = _wiki(info, teams), "Wikipedia"
     if not j:
+        j, src = _gemini(prompt), "Gemini + Google Search"
+    if not any(str(v).strip() for v in (j or {}).values()):
         j, src = _groq(prompt.replace("Search the web for the latest news. ", "")), "Groq"
     out = {t: str(j.get(t) or "").strip() for t in teams if str(j.get(t) or "").strip()}
     # a name we can check against the squad must be in it (no made-up captains)
