@@ -226,6 +226,19 @@ def _shout(short, kind):
     return s if s.endswith(("!", "?")) else s + "."
 
 
+def translate(text, lang):
+    """Free Google Translate (no key) for when the AI is out of its free limit."""
+    try:
+        import requests
+        r = requests.get("https://translate.googleapis.com/translate_a/single",
+                         params={"client": "gtx", "sl": "en", "tl": lang, "dt": "t", "q": text}, timeout=8)
+        r.raise_for_status()
+        return "".join(p[0] for p in r.json()[0] if p and p[0]).strip()
+    except Exception as e:
+        log(f"translate failed: {str(e)[:80]}")
+        return ""
+
+
 def feed_lines(ev):
     """The ball as the live feed calls it: [(text, is_expert, excited)], in English."""
     it = ev.item or {}
@@ -402,14 +415,20 @@ class Writer:
         out = feed_lines(ev)
         if not out or LANG == "en":
             return out
-        if not (self.client and self._room(ev.kind in BIG)):
-            return []                         # no AI left for the translation: built-in lines in our language
-        j = self._ask(FEED_ASK.format(lines=[t for t, _, _ in out], match=match_summary(view)))
         res = []
-        if j and isinstance(j.get("caller"), str) and j["caller"].strip():
-            res.append((j["caller"].strip(), False, out[0][2]))
-            if isinstance(j.get("expert"), str) and len(j["expert"].strip()) > 3:
-                res.append((j["expert"].strip(), True, False))
+        if self.client and self._room(ev.kind in BIG) and time.time() > getattr(self, "ai_rest", 0):
+            j = self._ask(FEED_ASK.format(lines=[t for t, _, _ in out], match=match_summary(view)))
+            if j and isinstance(j.get("caller"), str) and j["caller"].strip():
+                res.append((j["caller"].strip(), False, out[0][2]))
+                if isinstance(j.get("expert"), str) and len(j["expert"].strip()) > 3:
+                    res.append((j["expert"].strip(), True, False))
+            else:
+                self.ai_rest = time.time() + 120   # AI limit reached: Google Translate for a while
+        if not res:
+            for t, ex, big in out:
+                tr = translate(t, LANG)
+                if tr:
+                    res.append((tr, ex, big))
         return res
 
     # ---------- between balls ----------
