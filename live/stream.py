@@ -546,7 +546,10 @@ def run(args):
     from live import seo
     full, short_lg, _ = seo._league(match.info)
     ctx = seo._fmt(match.info) if seo._bilateral(match.info) else (short_lg or full)
-    threading.Thread(target=prefetch_photos, args=(list(reversed(items)) + roster_items, stop, ctx), daemon=True).start()
+    if args.replay and os.environ.get("LIVE_PREFETCH_WAIT"):   # samples: every photo / cut-out ready before rendering
+        prefetch_photos(list(reversed(items)) + roster_items, None, ctx)
+    else:
+        threading.Thread(target=prefetch_photos, args=(list(reversed(items)) + roster_items, stop, ctx), daemon=True).start()
 
     screen = Screen(fetch_photos=False)
     screen.set_match(match.info)
