@@ -1029,8 +1029,9 @@ class Screen:
                 x = int(PX0 + 18 - (1 - s_in) * 700 - s_out * 700)
                 img.paste(im, (x, PY0 + PH - im.height - 18), im)
             else:
-                y = int(PY0 + 14 - (1 - s_in) * 160 - s_out * 160)
-                img.paste(im, (int(PX0 + (PW - im.width) / 2), y), im)
+                y = PY0 + 40                      # drops onto the pitch (never over the score)
+                x = int(PX0 + (PW - im.width) / 2 + (1 - s_in) * 1300 - s_out * 1300)
+                img.paste(im, (x, y), im)
         if self.popup:
             kind, card, t0, dur = self.popup
             k = t - t0

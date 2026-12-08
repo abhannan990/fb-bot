@@ -5,6 +5,7 @@ import threading
 import time
 
 from bot.util import log
+from football import pick
 from live.espn import _get
 
 BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer/{}/scoreboard"
@@ -75,6 +76,9 @@ class Elsewhere:
                 except Exception:
                     continue
                 if {t["name"] for t in g.teams} == self.me:
+                    continue
+                # our league in full; elsewhere only the matches we would stream (no lower-league cup ties)
+                if lg != self.info.get("league_slug") and pick.priority(lg, f"{g.teams[0]['name']} {g.teams[1]['name']}") is None:
                     continue
                 out.append(g)
         with self.lock:

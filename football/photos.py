@@ -5,19 +5,22 @@ import io
 import os
 import re
 import threading
+import time
 
 import requests
 from PIL import Image
 
 from bot.util import log
 
-UA = {"User-Agent": "AHFootballLive/1.0 (github.com/abhannan990/fb-bot)"}
+UA = {"User-Agent": f"AHFootballLive/1.0 (https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'abhannan990/fb-bot')})",
+      "Accept": "application/json"}
 WD = "https://www.wikidata.org/w/api.php"
 FOOTBALLER = {"Q937857"}            # association football player
 DIR = os.path.expanduser("~/.cache/football/photos")
 _MEM = {}
 _LOCK = threading.Lock()
 _BUSY = set()
+_FAILS = [0]
 
 
 def _slug(name):
@@ -27,6 +30,8 @@ def _slug(name):
 def _wikidata_image(name):
     r = requests.get(WD, params={"action": "wbsearchentities", "search": name, "language": "en", "type": "item",
                                  "limit": 6, "format": "json"}, headers=UA, timeout=15)
+    if r.status_code != 200 or "json" not in r.headers.get("content-type", ""):
+        raise RuntimeError(f"Wikidata answered {r.status_code}: {r.text[:120]!r}")
     ids = [x["id"] for x in r.json().get("search", [])]
     if not ids:
         return None
@@ -53,6 +58,8 @@ def _crop(img):
         faces = BP._faces(img)
     except Exception:
         faces = None
+    if faces == []:
+        return None                   # no face: a crowd, a back view or a badge, so no photo
     if faces:
         x, y, w, h = faces[0][:4]
         cw = min(img.width, int(w * 3.0))
@@ -78,15 +85,29 @@ def fetch(name):
         return Image.open(path).convert("RGB")
     if os.path.exists(miss):
         return None
+    f = None
+    if _FAILS[0] >= 4:                # Wikidata keeps refusing us this run: badges instead, no more waiting
+        return None
+    for attempt in range(3):          # Wikimedia slows down quick callers: wait and try again
+        try:
+            f = _wikidata_image(name)
+            _FAILS[0] = 0
+            break
+        except Exception as e:
+            if attempt == 2:
+                _FAILS[0] += 1
+                log(f"photo {name}: {str(e)[:120]}")
+                return None
+            time.sleep(2 + 4 * attempt)
     try:
-        f = _wikidata_image(name)
         if f:
             r = requests.get("https://commons.wikimedia.org/wiki/Special:FilePath/" + f.replace(" ", "_"),
                              params={"width": 900}, headers=UA, timeout=25)
             r.raise_for_status()
             img = _crop(Image.open(io.BytesIO(r.content)).convert("RGB"))
-            img.save(path, quality=90)
-            return img
+            if img is not None:
+                img.save(path, quality=90)
+                return img
     except Exception as e:
         log(f"photo {name}: {str(e)[:120]}")
     open(miss, "w").close()
@@ -106,6 +127,7 @@ def warm(names):
             if not n or n in _MEM:
                 continue
             img = fetch(n)
+            time.sleep(0.4)
             with _LOCK:
                 _MEM[n] = img
     threading.Thread(target=run, daemon=True).start()
@@ -115,3 +137,4 @@ def warm_now(names):
     for n in names:
         if n and n not in _MEM:
             _MEM[n] = fetch(n)
+            time.sleep(0.4)
