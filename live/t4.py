@@ -239,6 +239,9 @@ class T4(T3):
         cut = self._cut(name, team)
         if cut is not None:
             ph = cut[0].copy()
+            if ph.width > ph.height * 0.95:                 # wide studio crop: keep the head and shoulders centre
+                cw = int(ph.height * 0.95)
+                ph = ph.crop(((ph.width - cw) // 2, 0, (ph.width + cw) // 2, ph.height))
             ph.thumbnail((196, 206), Image.LANCZOS)
             im.paste(ph, (100 - ph.width // 2, h - ph.height), ph)
         else:
@@ -443,9 +446,9 @@ class T4(T3):
             facts = self.facts_list or ["Like the stream if you're watching live"]
             i = int(t // 6) % len(facts)
             k = ease((t % 6) / 0.5)
-            lines = self._wrap(d, facts[i].upper(), A(46), w - 60)[:5]
+            lines = self._wrap(d, facts[i].upper(), A(46), w - 80)[:5]
             for j, ln in enumerate(lines):
-                d.text((30 - int(40 * (1 - k)), 110 + j * 62), ln, font=A(46), fill=INK, anchor="la")
+                d.text((30 + int(60 * (1 - k)), 110 + j * 62), ln, font=A(46), fill=INK, anchor="la")
             for j in range(len(facts[:8])):
                 cx = w // 2 - (len(facts[:8]) - 1) * 14 + j * 28
                 d.ellipse((cx - 6, h - 34, cx + 6, h - 22), fill=(90, 30, 200) if j == i % 8 else (200, 200, 220))

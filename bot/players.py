@@ -106,10 +106,10 @@ def _faces(img):
     if model and hasattr(cv2, "FaceDetectorYN"):
         det = cv2.FaceDetectorYN.create(model, "", (small.width, small.height), 0.8, 0.3, 50)
         _, rows = det.detect(bgr)
-        faces = [] if rows is None else [(*(int(v * scale) for v in r[:4]), float(r[-1])) for r in rows]
+        faces = [] if rows is None else [(*(int(v * scale) for v in r[:4]), float(r[-1]), _turn(r)) for r in rows]
     else:
         cas = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-        faces = [(*(int(v * scale) for v in f), 0.8) for f in
+        faces = [(*(int(v * scale) for v in f), 0.8, 0.0) for f in
                  cas.detectMultiScale(cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY), 1.1, 7, minSize=(50, 50))]
     return sorted(faces, key=lambda f: -f[2] * f[3])
 
@@ -176,6 +176,23 @@ OTHERS = re.compile(r"\b(and|with|vs|versus|against|dismiss\w*|bowl(ed|ing|s)? t
 NOT_PERSON = re.compile(r"\b(statue|bust|sculpture|bronze|mural|wax|painting|drawing|cartoon|poster)\b", re.I)
 
 
+FRONTAL = float(os.environ.get("PHOTO_MAX_TURN", "0.28"))   # how far the head may be turned (0 = straight on)
+
+
+def _turn(r):
+    """How much the face is turned or tilted, from YuNet's eye / nose / mouth points: 0 straight on, 1 profile."""
+    try:
+        rex, rey, lex, ley, nx, ny, rmx, rmy, lmx, lmy = (float(v) for v in r[4:14])
+        eye_w = abs(lex - rex) or 1.0
+        mid = (rex + lex) / 2
+        yaw = abs(nx - mid) / eye_w * 2              # nose off the centre between the eyes
+        mouth = abs(nx - (rmx + lmx) / 2) / eye_w * 2
+        roll = abs(ley - rey) / eye_w                # head tilted sideways
+        return round(max(yaw, mouth) * 0.8 + roll * 0.5, 3)
+    except Exception:
+        return 0.0
+
+
 def score(img, lead=False):
     """0 = unusable. Higher = better headshot. Needs exactly one clear, big-enough, sharp real face."""
     if min(img.size) < MIN_SIDE:
@@ -189,6 +206,9 @@ def score(img, lead=False):
     if len(big) > 1 and big[1][2] > big[0][2] * (0.85 if lead else 0.5):
         return 0, None, "more than one person"
     face = big[0][:4]
+    turn = big[0][5] if len(big[0]) > 5 else 0.0
+    if turn > FRONTAL:
+        return 0, None, f"face turned ({turn:.2f})"
     if face[2] < MIN_FACE:
         return 0, None, f"face too small ({int(face[2])}px)"
     if face[1] > img.height * 0.75:
@@ -198,7 +218,9 @@ def score(img, lead=False):
         return 0, None, "blurry face"
     size = face[2] / img.width           # bigger face = better portrait
     bonus = 8 if lead else 0             # the player's own Wikipedia main photo: surest it is really him
-    return round(min(sharp, 600) / 60 + size * 40 + min(img.width, 3000) / 1000 + bonus, 2), face, "ok"
+    straight = 10 * (1 - turn / max(FRONTAL, 0.01))   # straight-on faces win
+    return round(min(sharp, 600) / 60 + size * 40 + min(img.width, 3000) / 1000 + bonus + straight, 2), face, \
+        f"ok, turn {turn:.2f}"
 
 
 TEST_KIT = re.compile(r"\btest (match|cricket|series|debut|century|hundred|ton|day)|\bday (one|two|three|four|five|[1-5])\b|"
@@ -630,6 +652,43 @@ WIKI = "https://en.wikipedia.org/w/api.php"
 CRICINFO_IDS = {}
 
 
+def _espn_headshot(name):
+    """ESPN's studio headshot for this player (face straight to camera, plain background), by his Cricinfo id.
+    RGBA (the background is already transparent) or None when ESPN has only its grey placeholder."""
+    pid = CRICINFO_IDS.get(slug(name))
+    if not pid:
+        return None
+    try:
+        r = requests.get(f"https://a.espncdn.com/i/headshots/cricket/players/full/{pid}.png", timeout=20)
+        if r.status_code != 200 or not r.headers.get("content-type", "").startswith("image") or len(r.content) < 40000:
+            return None
+        return Image.open(io.BytesIO(r.content)).convert("RGBA")
+    except Exception as e:
+        log(f"  {name}: ESPN headshot failed ({e})")
+        return None
+
+
+def _save_espn(name, team, im):
+    """Saves ESPN's headshot: the library photo (4:5, on a soft studio background) and its ready cut-out."""
+    s = slug(name)
+    a = im.getchannel("A")
+    box = a.point(lambda v: 255 if v > 30 else 0).getbbox() or (0, 0, im.width, im.height)
+    person = im.crop(box)
+    cut_dir = os.path.join(ROOT, "data", "cutouts")
+    os.makedirs(cut_dir, exist_ok=True)
+    big = person.resize((int(person.width * 900 / person.height), 900), Image.LANCZOS) if person.height < 900 else person
+    bg = Image.new("RGB", (OUT_W, OUT_H), (232, 236, 242))
+    g = Image.linear_gradient("L").resize((OUT_W, OUT_H))
+    bg = Image.composite(Image.new("RGB", (OUT_W, OUT_H), (200, 208, 220)), bg, g)
+    k = OUT_W * 1.05 / big.width
+    sc = big.resize((int(big.width * k), int(big.height * k)), Image.LANCZOS)
+    bg.paste(sc, ((OUT_W - sc.width) // 2, OUT_H - sc.height), sc)
+    fn = f"{s}.jpg"
+    bg.save(os.path.join(LIB_DIR, fn), quality=92)
+    big.save(os.path.join(cut_dir, f"{s}.png"), optimize=True)   # written after the photo: the cut-out stays newer
+    return fn
+
+
 def register_ids(mapping):
     for nm, pid in (mapping or {}).items():
         if nm and pid:
@@ -775,6 +834,23 @@ def get(name, team=None, refresh=False, fetch=True, ctx=None):
     s = slug(name)
     entry = idx.get(s)
     fresh = entry and time.time() - entry.get("checked", 0) < REFRESH_DAYS * 86400
+    # ESPN's studio headshot first: clear, face straight to the camera, same style for every player
+    if fetch and os.environ.get("PHOTO_ESPN", "1") != "0" and not (entry and entry.get("source") == "espn" and fresh) \
+            and not (entry and entry.get("espn_none", 0) > time.time() - 7 * 86400):
+        im = _espn_headshot(name)
+        if im is not None:
+            os.makedirs(LIB_DIR, exist_ok=True)
+            fn = _save_espn(name, team, im)
+            idx[s] = {"name": name, "team": team, "file": fn, "credit": "ESPN", "source": "espn", "score": 99,
+                      "checked": int(time.time()), "check": "espn studio headshot", "ctx": ctx}
+            _save_index(idx)
+            log(f"  {name}: ESPN studio headshot saved")
+            return os.path.join(LIB_DIR, fn), "ESPN"
+        if CRICINFO_IDS.get(s):
+            entry = idx.setdefault(s, {"name": name, "team": team, "file": None, "checked": 0})
+            entry["espn_none"] = int(time.time())
+    if entry and entry.get("source") == "espn" and entry.get("file") and os.path.exists(os.path.join(LIB_DIR, entry["file"])):
+        return os.path.join(LIB_DIR, entry["file"]), entry.get("credit", "")
     rebuild = os.environ.get("PHOTO_REBUILD")   # search again even if a recent photo exists
     if ctx and fetch and entry and entry.get("ctx") != ctx:   # new tournament / team: look for a photo in that kit
         rebuild = True
