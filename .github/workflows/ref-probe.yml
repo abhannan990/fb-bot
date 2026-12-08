@@ -12,8 +12,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: sudo apt-get install -y -qq ffmpeg && pip install -q -r requirements.txt yt-dlp
+      - timeout-minutes: 8
+        run: pip install -q -r requirements.txt yt-dlp
       - run: python -m tools.ref_probe
+        timeout-minutes: 10
         env:
           VID: q07vxCGRPR8
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}

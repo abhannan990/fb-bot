@@ -19,7 +19,7 @@ try:
     url = subprocess.check_output(["yt-dlp", "-g", "-f", "best[height<=1080]", f"https://www.youtube.com/watch?v={VID}"],
                                   text=True, timeout=120).strip().splitlines()[0]
     for i in range(6):
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", url, "-ss", str(i * 15), "-frames:v", "1",
+        subprocess.run([__import__("imageio_ffmpeg").get_ffmpeg_exe(), "-loglevel", "error", "-y", "-i", url, "-ss", str(i * 15), "-frames:v", "1",
                         f"previews/ref/frame-{i}.jpg"], timeout=120)
     print("FRAMES ok")
 except Exception as e:
