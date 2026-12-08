@@ -14,9 +14,9 @@ jobs:
           python-version: "3.12"
       - timeout-minutes: 8
         run: pip install -q -r requirements.txt
-      - run: python -m tools.headshot_probe
+      - run: python -m tools.voice_samples
         timeout-minutes: 10
       - if: always()
         run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add -f previews/headshots; git commit -qm headshots; git push origin HEAD:claude/ref-probe
+          git add -f previews/voices; git commit -qm voices; git push origin HEAD:claude/ref-probe
