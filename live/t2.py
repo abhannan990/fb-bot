@@ -134,12 +134,16 @@ class T2(T.T1):
         im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
         s = SLANT
-        d.polygon([(s, 0), (w, 0), (w - s, h), (0, h)], fill=(6, 10, 26, 240))
+        d.polygon([(s, 0), (w, 0), (w - s, h), (0, h)], fill=(6, 10, 26, 255))
         d.polygon([(s, 0), (w, 0), (w - 2, 10), (s - 2, 10)], fill=GOLD)
-        for i, t in enumerate(teams):       # each half in the team's colour
+        for i, t in enumerate(teams):       # each half in the team's colour (blended, the card stays solid)
             col = self.tc(t["name"], 0)
             x0 = s + 10 if i == 0 else w / 2 + 10
-            d.polygon([(x0 + 20, 40), (x0 + w / 2 - 60, 40), (x0 + w / 2 - 80, h - 150), (x0, h - 150)], fill=col + (90,))
+            lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            ImageDraw.Draw(lay).polygon([(x0 + 20, 40), (x0 + w / 2 - 60, 40), (x0 + w / 2 - 80, h - 150), (x0, h - 150)],
+                                        fill=col + (110,))
+            im = Image.alpha_composite(im, lay)
+        d = ImageDraw.Draw(im)
         lb = self.s.league_logo
         if lb is not None:
             x = lb.copy()
