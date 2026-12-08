@@ -59,6 +59,8 @@ elif which == "parler":
         a = m.generate(input_ids=d.input_ids, attention_mask=d.attention_mask, prompt_input_ids=p.input_ids,
                        prompt_attention_mask=p.attention_mask)
         return a.cpu().numpy().squeeze(), m.config.sampling_rate
+    run("parler-hindi-divya", lambda: gen(HI, "Divya speaks with a very excited, energetic and fast-paced tone, like a live cricket "
+                                              "commentator. The recording is very clear, close to the microphone, with no background noise."))
     run("parler-hindi-rohit", lambda: gen(HI, "Rohit speaks with a very excited, energetic and fast-paced tone, like a live cricket "
                                               "commentator. The recording is very clear, close to the microphone, with no background noise."))
     run("parler-urdu-male", lambda: gen(UR, "A male speaker speaks Urdu with a very excited, energetic and fast-paced tone, like a live "
