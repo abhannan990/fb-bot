@@ -250,6 +250,11 @@ def run(args):
             quiet = t - max(voice_end, last_talk)
             need_chat = chat_slot is None and idle and quiet >= args.quiet
             if args.replay:
+                if todo and todo[0].get("side"):     # the animation builds towards the next real moment
+                    from football.engine import field
+                    nx = todo[0]
+                    screen.engine.hint(0 if nx["side"] == "home" else 1, field(nx["side"], nx.get("x"), nx.get("y")),
+                                       next_due - t)
                 if not pending and todo and t >= next_due:
                     pending.append(brain.event(todo.pop(0)))
                 elif need_chat and (not todo or next_due - t > 6):

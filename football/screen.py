@@ -9,12 +9,14 @@
 """
 import math
 import os
+import random
 
 import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from bot.util import log
 from football.data import shape
+from football.engine import Engine, field as to_field, FL, FW
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, "assets", "fonts")
@@ -36,6 +38,18 @@ PX0, PY0, PW, PH = 56, 196, 1110, 700      # the pitch
 RX0, RX1 = 1200, 1866                      # right panel
 CY0, CY1 = 166, 600                        # the rotating card in it
 CARD_SECS = 9.0
+Y_TOP, Y_BOT = PY0 + 92, PY0 + PH - 26          # the pitch seen from a high broadcast camera
+WT, WB = PW * 0.66, PW - 30
+
+
+def proj(fx, fy, z=0.0):
+    """Field metres -> screen (x, y, scale), with the far touchline smaller (perspective)."""
+    v = fy / FW
+    vp = v * 1.4 / (1 + 0.4 * v)
+    w = WT + (WB - WT) * vp
+    sy = Y_TOP + (Y_BOT - Y_TOP) * vp
+    sx = PX0 + PW / 2 + (fx / FL - 0.5) * w
+    return sx, sy - z * w / FL * 1.6, 0.74 + 0.36 * vp
 
 _fonts = {}
 
@@ -202,6 +216,8 @@ class Screen:
         self.ticker = None
         self._pitch_layer()
         self._setup_lineups()
+        self.engine = Engine(self.slots)
+        self.last_t = None
 
     # ---------- state ----------
     def set_state(self, st):
@@ -222,6 +238,8 @@ class Screen:
                 bench = next((p for p in (self.info["lineups"][side]["players"]) if p["name"] == on), None)
                 s[0] = bench or {"name": on, "last": short_name(on), "no": "", "pos": ""}
                 self.dirty = True
+                if getattr(self, "engine", None):
+                    self.engine.substitute(0 if side == "home" else 1, s[0], off)
                 return
 
     def slot_xy(self, side, d, w):
@@ -232,59 +250,95 @@ class Screen:
 
     def spot(self, side, x, y):
         """ESPN spot (0-100, towards the team's attack) -> screen. Home attacks to the right."""
-        if x is None or y is None:
+        f = to_field(side, x, y)
+        if not f:
             return None
-        x, y = float(x) / 100, float(y) / 100
-        if side != "home":
-            x, y = 1 - x, 1 - y
-        return PX0 + x * PW, PY0 + y * PH
+        sx, sy, _ = proj(*f)
+        return sx, sy
 
     # ---------- static parts ----------
     def _pitch_layer(self):
-        img = Image.new("RGB", (PW, PH), (18, 92, 58))
-        g = ImageDraw.Draw(img)
-        n = 14
+        """The stadium from a high camera: stands at the back, mown stripes, lines and goals in perspective."""
+        img = Image.new("RGB", (PW, PH), (10, 36, 26))
+        g = ImageDraw.Draw(img, "RGBA")
+        # stands behind the far touchline: a dark crowd of small coloured dots, blurred
+        stand = Image.new("RGB", (PW, Y_TOP - PY0 + 30), (16, 20, 34))
+        sg = ImageDraw.Draw(stand)
+        rnd = random.Random(3)
+        cols = [self.cols[0], self.cols[1], (200, 200, 210), (60, 70, 90), (230, 230, 235)]
+        for _ in range(5200):
+            x, y = rnd.randint(0, PW), rnd.randint(0, stand.height)
+            c = cols[rnd.randint(0, 4)] if rnd.random() < 0.55 else (40, 46, 66)
+            sg.ellipse((x - 2, y - 2, x + 2, y + 2), fill=tuple(int(v * (0.45 + 0.4 * y / stand.height)) for v in c))
+        for k in range(1, 4):
+            yy = int(stand.height * k / 4)
+            sg.line((0, yy, PW, yy), fill=(8, 10, 18), width=3)
+        stand = stand.filter(ImageFilter.GaussianBlur(1.2))
+        img.paste(stand, (0, 0))
+        g.rectangle((0, Y_TOP - PY0 - 34, PW, Y_TOP - PY0 - 6), fill=(12, 16, 30))     # advertising boards
+        for i in range(8):
+            x0 = i * PW / 8
+            g.rectangle((x0 + 4, Y_TOP - PY0 - 30, x0 + PW / 8 - 4, Y_TOP - PY0 - 10), fill=(0, 224, 255, 70) if i % 2 else (255, 255, 255, 40))
+            g.text((x0 + PW / 16, Y_TOP - PY0 - 20), BRAND, font=IK(13), fill=(255, 255, 255, 170), anchor="mm")
+
+        def P(fx, fy):
+            x, y, _ = proj(fx, fy)
+            return x - PX0, y - PY0
+
+        def quad(x0, x1, y0, y1, fill):
+            g.polygon([P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)], fill=fill)
+
+        quad(-4, FL + 4, -3, FW + 3, (22, 104, 62))
+        n = 18
         for i in range(n):
             if i % 2:
-                g.rectangle((i * PW / n, 0, (i + 1) * PW / n, PH), fill=(21, 102, 64))
-        # soft light from the top and darker edges
-        sh = Image.new("L", (PW, PH), 0)
-        sg = ImageDraw.Draw(sh)
-        sg.ellipse((-PW * 0.2, -PH * 0.6, PW * 1.2, PH * 1.1), fill=90)
-        sh = sh.filter(ImageFilter.GaussianBlur(120))
-        img = Image.composite(Image.blend(img, Image.new("RGB", (PW, PH), (60, 170, 110)), 0.25), img, sh)
-        dark = Image.new("RGB", (PW, PH), (6, 30, 22))
-        edge = Image.new("L", (PW, PH), 0)
-        ImageDraw.Draw(edge).rectangle((0, 0, PW, PH), outline=150, width=60)
-        img = Image.composite(dark, img, edge.filter(ImageFilter.GaussianBlur(50)))
-        g = ImageDraw.Draw(img, "RGBA")
-        lc = (235, 255, 240, 170)
-        m = 16
-        sx, sy = (PW - 2 * m) / 105.0, (PH - 2 * m) / 68.0
-        X = lambda v: m + v * sx
-        Y = lambda v: m + v * sy
-        g.rectangle((X(0), Y(0), X(105), Y(68)), outline=lc, width=3)
-        g.line((X(52.5), Y(0), X(52.5), Y(68)), fill=lc, width=3)
-        r = 9.15 * sx
-        g.ellipse((X(52.5) - r, Y(34) - r, X(52.5) + r, Y(34) + r), outline=lc, width=3)
-        g.ellipse((X(52.5) - 5, Y(34) - 5, X(52.5) + 5, Y(34) + 5), fill=lc)
-        def rect(xa, xb, ya, yb, colr=lc):
-            g.rectangle((min(X(xa), X(xb)), Y(ya), max(X(xa), X(xb)), Y(yb)), outline=colr, width=3)
+                quad(-4 + i * (FL + 8) / n, -4 + (i + 1) * (FL + 8) / n, -3, FW + 3, (26, 116, 70))
+        lc = (235, 255, 240, 210)
 
+        def line(pts, w=3):
+            g.line([P(*q) for q in pts], fill=lc, width=w)
+
+        def rect(x0, x1, y0, y1):
+            line([(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)])
+
+        def circle(cx, cy, r, a0=0, a1=360):
+            pts = [(cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))) for a in range(a0, a1 + 1, 6)]
+            line(pts)
+
+        rect(0, FL, 0, FW)
+        line([(FL / 2, 0), (FL / 2, FW)])
+        circle(FL / 2, FW / 2, 9.15)
         for left in (True, False):
-            x0 = 0 if left else 105
-            s = 1 if left else -1
-            rect(x0, x0 + s * 16.5, 13.85, 54.15)
-            rect(x0, x0 + s * 5.5, 24.85, 43.15)
-            px = X(x0 + s * 11)
-            g.ellipse((px - 4, Y(34) - 4, px + 4, Y(34) + 4), fill=lc)
-            box = (px - r, Y(34) - r, px + r, Y(34) + r)
-            g.arc(box, -53 if left else 127, 53 if left else 233, fill=lc, width=3)
-            gx = X(x0) - (10 if left else -10)
-            g.rectangle((min(X(x0), gx), Y(30.34), max(X(x0), gx), Y(37.66)), outline=(255, 255, 255, 220), width=3)
+            x0 = 0 if left else FL
+            sgn = 1 if left else -1
+            rect(min(x0, x0 + sgn * 16.5), max(x0, x0 + sgn * 16.5), FW / 2 - 20.16, FW / 2 + 20.16)
+            rect(min(x0, x0 + sgn * 5.5), max(x0, x0 + sgn * 5.5), FW / 2 - 9.16, FW / 2 + 9.16)
+            circle(x0 + sgn * 11, FW / 2, 9.15, -53 if left else 127, 53 if left else 233)
+            px, py = P(x0 + sgn * 11, FW / 2)
+            g.ellipse((px - 3, py - 3, px + 3, py + 3), fill=lc)
+        px, py = P(FL / 2, FW / 2)
+        g.ellipse((px - 4, py - 3, px + 4, py + 3), fill=lc)
+        # goals with a net
+        for gx, back in ((0, -2.0), (FL, 2.0)):
+            y0, y1 = FW / 2 - 3.66, FW / 2 + 3.66
+            a0, a1 = P(gx, y0), P(gx, y1)
+            _, _, sc = proj(gx, FW / 2)
+            hgt = 2.44 * (WT + (WB - WT) * 0.5) / FL * 1.6
+            b0, b1 = P(gx + back, y0), P(gx + back, y1)
+            for k in range(7):
+                f = k / 6
+                g.line((a0[0] + (b0[0] - a0[0]) * f, a0[1] - hgt, a1[0] + (b1[0] - a1[0]) * f, a1[1] - hgt), fill=(255, 255, 255, 60), width=1)
+                ya = a0[1] + (a1[1] - a0[1]) * f
+                xa = a0[0] + (a1[0] - a0[0]) * f
+                xb = b0[0] + (b1[0] - b0[0]) * f
+                g.line((xa, ya - hgt, xb, ya), fill=(255, 255, 255, 60), width=1)
+            g.line((a0[0], a0[1], a0[0], a0[1] - hgt, a1[0], a1[1] - hgt, a1[0], a1[1]), fill=(255, 255, 255, 255), width=4)
+        # light from the floodlights
+        sh = Image.new("L", (PW, PH), 0)
+        ImageDraw.Draw(sh).ellipse((PW * 0.1, PH * 0.05, PW * 0.9, PH * 1.1), fill=60)
+        sh = sh.filter(ImageFilter.GaussianBlur(110))
+        img = Image.composite(Image.new("RGB", (PW, PH), (120, 200, 150)), img, sh.point(lambda v: v // 3))
         self.field = img
-        self.goal_y = PY0 + Y(34)
-        self.goal_x = (PX0 + X(0), PX0 + X(105))
 
     def _scorebug(self, img, g):
         st = self.state
@@ -522,77 +576,99 @@ class Screen:
             mx = gx0 + (min(mn, span) / 3.0) * bw
             g.line((mx, y0 + 6, mx, y1 - 6), fill=CYAN, width=3)
 
-    def _sprite(self, i, p):
-        key = (i, p.get("name"), p.get("no"))
+    def _sprite(self, i, p, gk, size):
+        key = (i, p.get("name"), p.get("no"), gk, size)
         if key not in self.sprites:
-            col = self.dot[i]
-            im = Image.new("RGBA", (160, 84), (0, 0, 0, 0))
+            col = ((60, 220, 130) if i == 0 else (255, 170, 40)) if gk else self.dot[i]
+            dark = mix(col, (0, 0, 0), 0.45)
+            s = size / 10.0
+            w, h = int(46 * s), int(70 * s)
+            im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
             g = ImageDraw.Draw(im)
-            g.ellipse((80 - 25, 2, 80 + 25, 52), fill=(0, 0, 0, 90))
-            g.ellipse((80 - 22, 0, 80 + 22, 44), fill=col, outline=WHITE if lum(col) < 200 else (30, 30, 40), width=3)
-            g.text((80, 23), str(p.get("no") or ""), font=IK(20), fill=ink(col), anchor="mm")
-            nm = p.get("last") or short_name(p.get("name"))
-            g.text((80, 64), nm, font=fit(nm, IB, 17, 150, 12), fill=WHITE, anchor="mm", stroke_width=3, stroke_fill=(4, 30, 18))
+            cx = w / 2
+            g.ellipse((cx - 15 * s, h - 9 * s, cx + 15 * s, h - 1 * s), fill=(0, 0, 0, 110))           # shadow
+            g.rounded_rectangle((cx - 9 * s, h - 24 * s, cx - 2 * s, h - 4 * s), int(3 * s), fill=dark)   # legs
+            g.rounded_rectangle((cx + 2 * s, h - 24 * s, cx + 9 * s, h - 4 * s), int(3 * s), fill=dark)
+            g.rounded_rectangle((cx - 13 * s, h - 50 * s, cx + 13 * s, h - 22 * s), int(6 * s), fill=col,
+                                outline=WHITE if lum(col) < 200 else (40, 40, 50), width=max(1, int(2 * s)))
+            g.ellipse((cx - 8 * s, h - 66 * s, cx + 8 * s, h - 50 * s), fill=mix(col, (30, 30, 40), 0.6))
+            g.text((cx, h - 36 * s), str(p.get("no") or ""), font=IK(max(9, int(15 * s))), fill=ink(col), anchor="mm")
             self.sprites[key] = im
         return self.sprites[key]
 
     def _draw_players(self, img, t):
-        """Both shapes breathe and move: the team on top pushes up, the other drops back."""
-        ci, strength = (self.state.get("control") or (None, 0.0))
-        for i in range(2):
-            target = 0.0 if ci is None else (46 * strength if i == ci else -30 * strength)
-            self.shift[i] += (target - self.shift[i]) * 0.03
+        """The animated match: every player and the ball, drawn back to front."""
+        eng = self.engine
+        dt = 0.04 if self.last_t is None else max(0.0, min(0.2, t - self.last_t))
+        self.last_t = t
+        eng.bias = self.state.get("control") or (None, 0.0)
+        eng.step(dt, t)
+        g = ImageDraw.Draw(img, "RGBA")
+        items = []
         self.pos_now = {}
-        for i, side in enumerate(("home", "away")):
-            sign = 1 if side == "home" else -1
-            for j, (p, d, w) in enumerate(self.slots.get(side, [])):
-                x, y = self.slot_xy(side, d, w)
-                ph = j * 1.7 + i * 3.1
-                push = self.shift[i] * (0.25 + d)          # forwards move more than the defence, the keeper least
-                x += sign * push + 7 * math.sin(t * 0.9 + ph) + 3 * math.sin(t * 2.3 + ph * 2)
-                y += 6 * math.sin(t * 0.7 + ph * 1.3)
-                self.pos_now[p.get("name")] = (x, y)
-                sp = self._sprite(i, p)
-                img.paste(sp, (int(x - 80), int(y - 22)), sp)
+        for p in eng.players:
+            if p.off:
+                continue
+            sx, sy, sc = proj(p.x, p.y)
+            self.pos_now[p.p.get("name")] = (sx, sy - 40 * sc)
+            items.append((sy, "p", p, sx, sc))
+        bx, by, bs = proj(eng.bx, eng.by)
+        items.append((by + 0.1, "b", None, bx, bs))
+        items.sort(key=lambda it: it[0])
+        carrier = eng.carrier
+        for sy, kind, p, sx, sc in items:
+            if kind == "p":
+                size = max(9, min(15, int(round(sc * 12.5))))
+                sp = self._sprite(p.team, p.p, p.gk, size)
+                img.paste(sp, (int(sx - sp.width / 2), int(sy - sp.height + 4)), sp)
+            else:
+                r = 6.5 * sc
+                g.ellipse((sx - r, sy - r * 0.45, sx + r, sy + r * 0.45), fill=(0, 0, 0, 120))
+                _, by2, _ = proj(eng.bx, eng.by, eng.bz)
+                g.ellipse((sx - r, by2 - r - 2, sx + r, by2 + r - 2), fill=WHITE, outline=(30, 30, 30), width=2)
+        if carrier is not None and not carrier.off and eng.mode in ("play", "corner"):
+            sx, sy, sc = proj(carrier.x, carrier.y)
+            nm = carrier.p.get("last") or short_name(carrier.p.get("name"))
+            f = IB(18)
+            tw = f.getlength(nm) + 18
+            y = sy - 76 * sc
+            g.rounded_rectangle((sx - tw / 2, y - 14, sx + tw / 2, y + 14), 8, fill=(8, 12, 26, 200),
+                                outline=self.acc[carrier.team] + (255,), width=2)
+            g.text((sx, y), nm, font=f, fill=WHITE, anchor="mm")
+        g.text((PX0 + PW - 16, PY0 + PH - 8), "ANIMATION FROM LIVE MATCH DATA", font=IB(15), fill=(220, 235, 225, 150), anchor="rb")
 
     def _draw_zone(self, img, g, t):
-        """The attacking third of the team on top glows and pulses, with arrows running at goal."""
+        """The attacking third of the team on top glows and pulses."""
         ci, strength = (self.state.get("control") or (None, 0.0))
         if ci is None or self.state.get("mode") in ("half_time", "full_time"):
             return
         c = self.acc[ci]
-        pulse = 0.65 + 0.35 * math.sin(t * 3.2)
-        n = 10
-        x_from, x_to = (PX0 + PW * 0.6, PX0 + PW) if ci == 0 else (PX0 + PW * 0.4, PX0)
+        pulse = 0.6 + 0.4 * math.sin(t * 3.2)
+        n = 8
+        x_from, x_to = (FL * 0.62, FL) if ci == 0 else (FL * 0.38, 0.0)
         for k in range(n):
-            a = int((30 + 120 * (k + 1) / n) * strength * pulse)
+            a = int((14 + 70 * (k + 1) / n) * strength * pulse)
             xa = x_from + (x_to - x_from) * k / n
             xb = x_from + (x_to - x_from) * (k + 1) / n
-            g.rectangle((min(xa, xb), PY0 + 6, max(xa, xb), PY0 + PH - 6), fill=c + (a,))
-        sign = 1 if ci == 0 else -1
-        cy = PY0 + PH / 2
-        for row in (-0.28, 0, 0.28):
-            for m in range(3):
-                ph = (t * 0.6 + m / 3.0) % 1.0
-                x = x_from + (x_to - x_from) * ph
-                y = cy + row * PH
-                al = int(200 * math.sin(ph * math.pi))
-                g.line([(x - sign * 20, y - 22), (x, y), (x - sign * 20, y + 22)], fill=(255, 255, 255, al), width=6)
+            g.polygon([proj(xa, 0)[:2], proj(xb, 0)[:2], proj(xb, FW)[:2], proj(xa, FW)[:2]], fill=c + (a,))
         name = (self.teams[ci].get("short") or self.teams[ci]["name"]).upper()
         txt = f"{name} ON THE ATTACK"
-        f = IK(22)
-        tw = f.getlength(txt) + 36
-        lx = (x_from + x_to) / 2 - tw / 2
-        g.rounded_rectangle((lx, PY0 + 18, lx + tw, PY0 + 56), 12, fill=(8, 12, 26, 210), outline=c + (255,), width=2)
-        g.text((lx + tw / 2, PY0 + 37), txt, font=f, fill=WHITE, anchor="mm")
+        f = IK(20)
+        tw = f.getlength(txt) + 30
+        lx = PX0 + (24 if ci == 1 else PW - 24 - tw)
+        g.rounded_rectangle((lx, PY0 + PH - 60, lx + tw, PY0 + PH - 26), 10, fill=(8, 12, 26, 210), outline=c + (255,), width=2)
+        g.text((lx + tw / 2, PY0 + PH - 43), txt, font=f, fill=WHITE, anchor="mm")
 
     def _formations(self, g):
         for i, side in enumerate(("home", "away")):
             L = (self.info.get("lineups") or {}).get(side) or {}
             if L.get("formation"):
                 txt = L["formation"]
-                x = PX0 + 24 if i == 0 else PX0 + PW - 24
-                g.text((x, PY0 + PH - 22), txt, font=IK(22), fill=(230, 255, 235), anchor="lb" if i == 0 else "rb")
+                txt = f"{self.teams[i].get('abbr') or ''}  {txt}"
+                x = PX0 + 20 if i == 0 else PX0 + PW - 20
+                g.rounded_rectangle((x - 8 if i == 0 else x - IK(20).getlength(txt) - 12, PY0 + 12,
+                                     x + IK(20).getlength(txt) + 12 if i == 0 else x + 8, PY0 + 46), 10, fill=(8, 12, 26, 200))
+                g.text((x + 2 if i == 0 else x - 2, PY0 + 29), txt, font=IK(20), fill=self.acc[i], anchor="lm" if i == 0 else "rm")
 
     def _build(self):
         img = Image.new("RGB", (W, H), BG)
@@ -629,6 +705,10 @@ class Screen:
             self.trail = (self.trail + [(p, si, k)])[-7:]
         else:
             self.anim = None
+        try:
+            self.engine.event(ev, si if side else None)
+        except Exception as e:
+            log(f"animation: {e}")
         cap = caption or _caption(ev, self)
         self.caption = (cap, t, self.acc[si] if side else CYAN)
         if k in ("goal", "own_goal", "penalty_goal", "yellow", "red", "sub", "penalty_miss"):
@@ -903,11 +983,13 @@ class Screen:
         for i, (p, si, k) in enumerate(self.trail[:-1]):
             al = int(40 + 120 * (i + 1) / len(self.trail))
             c = self.acc[si]
-            g.ellipse((p[0] - 9, p[1] - 9, p[0] + 9, p[1] + 9), fill=c + (al,), outline=(255, 255, 255, al), width=2)
+            g.ellipse((p[0] - 9, p[1] - 4, p[0] + 9, p[1] + 4), fill=c + (al,), outline=(255, 255, 255, al), width=2)
         if not self.anim:
             return
         ev, t0 = self.anim
         k = t - t0
+        if k > 7:
+            return
         side = ev.get("side")
         si = 0 if side == "home" else 1
         p = self.spot(side, ev.get("x"), ev.get("y"))
@@ -920,26 +1002,12 @@ class Screen:
                 x, y = (getattr(self, "pos_now", {}) or {}).get(pl["name"]) or self.slot_xy(side, d, w)
                 r = 28 + 6 * math.sin(t * 6)
                 g.ellipse((x - r, y - r, x + r, y + r), outline=CYAN + (255,), width=4)
-        # pulse at the spot
+        # pulse at the spot (flat, on the grass)
         for j in range(2):
             ph = ((k * 1.2) + j * 0.5) % 1.0
             r = 12 + 46 * ph
-            g.ellipse((p[0] - r, p[1] - r, p[0] + r, p[1] + r), outline=c + (int(255 * (1 - ph)),), width=4)
+            g.ellipse((p[0] - r, p[1] - r * 0.42, p[0] + r, p[1] + r * 0.42), outline=c + (int(255 * (1 - ph)),), width=4)
         kind = ev["kind"]
-        if kind in SHOTS and ev.get("x2") is not None:
-            q = self.spot(side, ev.get("x2"), ev.get("y2"))
-            if kind in GOALS:
-                gx = self.goal_x[1] if side == "home" else self.goal_x[0]
-                q = (gx, min(max(q[1], self.goal_y - 22), self.goal_y + 22))
-            f = ease(min(1.0, k / 0.7))
-            bx, by = p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f
-            g.line((p[0], p[1], bx, by), fill=(255, 255, 255, 200), width=4)
-            _ball(g, bx, by, 11)
-            if kind in GOALS and k > 0.7:
-                fl = int(200 * max(0.0, 1 - (k - 0.7) / 1.5))
-                g.ellipse((q[0] - 60, q[1] - 60, q[0] + 60, q[1] + 60), fill=GOLD + (fl // 2,))
-        else:
-            _ball(g, p[0], p[1], 11)
         # label next to the spot
         lab = ICON.get(kind, kind.upper())
         nm = short_name(ev.get("player") or "")
@@ -947,7 +1015,7 @@ class Screen:
         f = IK(22)
         tw = f.getlength(txt) + 28
         lx = min(max(p[0] - tw / 2, PX0 + 6), PX0 + PW - tw - 6)
-        ly = p[1] - 76 if p[1] > PY0 + 110 else p[1] + 40
+        ly = p[1] - 110 if p[1] > PY0 + 180 else p[1] + 30
         g.rounded_rectangle((lx, ly, lx + tw, ly + 38), 10, fill=(8, 12, 26, 225), outline=c + (255,), width=2)
         g.text((lx + tw / 2, ly + 19), txt, font=f, fill=WHITE, anchor="mm")
 
