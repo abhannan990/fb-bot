@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from bot.util import log
 from football.data import shape
 from football import photos
+from football.tracker import Tracker
 
 FL, FW = 105.0, 68.0
 
@@ -265,6 +266,9 @@ class Screen:
         self.board = []             # other scores [(home, away, score, label)]
         self.table_now = None       # league table as it stands
         self.pending_card = None    # scorer card shown after the GOAL band
+        self.tracker = Tracker()    # the ball, always moving (real moments + animated passing in between)
+        self.cam = [PX0 + PW / 2, PY0 + PH / 2, 1.06]     # camera: centre x, y and zoom (eased)
+        self._boards()
 
     # ---------- state ----------
     def set_state(self, st):
@@ -384,6 +388,23 @@ class Screen:
         sh = sh.filter(ImageFilter.GaussianBlur(110))
         img = Image.composite(Image.new("RGB", (PW, PH), (120, 200, 150)), img, sh.point(lambda v: v // 3))
         self.field = img
+        self.stage = Image.new("RGB", (PX0 + PW, PY0 + PH), BG)
+        self.stage.paste(img, (PX0, PY0))
+
+    def _boards(self):
+        """LED advertising boards: a strip that scrolls along the far touchline."""
+        items = [(BRAND, CYAN), ("LIVE", RED), (self.teams[0]["name"].upper(), self.acc[0]), ("SUBSCRIBE", GOLD),
+                 (self.teams[1]["name"].upper(), self.acc[1]), ((self.info.get("league") or "").upper(), WHITE)]
+        f = IK(15)
+        w = int(sum(f.getlength(t) + 70 for t, _ in items))
+        strip = Image.new("RGB", (w * 2, 20), (6, 10, 22))
+        g = ImageDraw.Draw(strip)
+        for k in range(2):
+            x = k * w + 20
+            for t, c in items:
+                g.text((x, 10), t, font=f, fill=c, anchor="lm")
+                x += f.getlength(t) + 70
+        self.board_strip = (strip, w)
 
     def _scorebug(self, img, g):
         st = self.state
@@ -682,26 +703,97 @@ class Screen:
                 g.ellipse((p[0] - 8, p[1] - 4, p[0] + 8, p[1] + 4), outline=c + (200,), width=2)
 
     def _draw_zone(self, img, g, t):
-        """The attacking third of the team on top glows and pulses."""
-        ci, strength = (self.state.get("control") or (None, 0.0))
-        if ci is None or self.state.get("mode") in ("half_time", "full_time"):
+        """The team on the ball: their colour flows towards the goal they attack, stronger the closer they get."""
+        tr = self.tracker
+        ph, si = tr.phase(t)
+        if ph is None:
             return
-        c = self.acc[ci]
-        pulse = 0.6 + 0.4 * math.sin(t * 3.2)
-        n = 8
-        x_from, x_to = (FL * 0.62, FL) if ci == 0 else (FL * 0.38, 0.0)
+        c = self.acc[si]
+        bx, _ = tr.ball(t)
+        goal = FL if si == 0 else 0.0
+        dirn = 1 if si == 0 else -1
+        power = {"BALL SAFE": 0.35, "ATTACK": 0.7, "DANGEROUS ATTACK": 1.0}[ph]
+        # wash of colour from the ball to the goal
+        n = 6
         for k in range(n):
-            a = int((14 + 70 * (k + 1) / n) * strength * pulse)
-            xa = x_from + (x_to - x_from) * k / n
-            xb = x_from + (x_to - x_from) * (k + 1) / n
+            xa = bx + (goal - bx) * k / n
+            xb = bx + (goal - bx) * (k + 1) / n
+            a = int((10 + 34 * (k + 1) / n) * power)
             g.polygon([proj(xa, 0)[:2], proj(xb, 0)[:2], proj(xb, FW)[:2], proj(xa, FW)[:2]], fill=c + (a,))
-        name = (self.teams[ci].get("short") or self.teams[ci]["name"]).upper()
-        txt = f"{name} ON THE ATTACK"
-        f = IK(20)
-        tw = f.getlength(txt) + 30
-        lx = PX0 + (24 if ci == 1 else PW - 24 - tw)
-        g.rounded_rectangle((lx, PY0 + PH - 60, lx + tw, PY0 + PH - 26), 10, fill=(8, 12, 26, 210), outline=c + (255,), width=2)
-        g.text((lx + tw / 2, PY0 + PH - 43), txt, font=f, fill=WHITE, anchor="mm")
+        # chevrons sliding towards goal
+        gap = 7.0
+        reach = 16 + 18 * power
+        off = (t * (8 + 10 * power)) % gap
+        x = bx + dirn * (3 + off)
+        _, by = tr.ball(t)
+        cy = min(max(by * 0.5 + FW / 4, 16), FW - 16)
+        while (goal - x) * dirn > 2 and abs(x - bx) < reach:
+            dist_left = abs(goal - x)
+            fade = min(1.0, abs(x - bx) / 6) * max(0.0, 1 - abs(x - bx) / reach)
+            a = int(fade * (90 + 140 * power) * min(1.0, dist_left / 8))
+            tip, back = x + dirn * 4.5, x
+            for y0, y1 in ((cy - 11, cy), (cy + 11, cy)):
+                pts = [proj(back, y0)[:2], proj(tip, y1)[:2], proj(tip - dirn * 2.0, y1)[:2],
+                       proj(back - dirn * 2.0, y0)[:2]]
+                g.polygon(pts, fill=c + (max(0, a),))
+            x += dirn * gap
+        if ph == "DANGEROUS ATTACK":            # the box glows
+            pul = 0.5 + 0.5 * math.sin(t * 7)
+            x0, x1 = (FL - 16.5, FL) if si == 0 else (0, 16.5)
+            g.polygon([proj(x0, FW / 2 - 20.16)[:2], proj(x1, FW / 2 - 20.16)[:2], proj(x1, FW / 2 + 20.16)[:2],
+                       proj(x0, FW / 2 + 20.16)[:2]], fill=c + (int(30 + 50 * pul),))
+
+    def _draw_ball(self, img, g, t):
+        """The tracked ball with its passing trail."""
+        tr = self.tracker
+        if self.anim and t - self.anim[1] < 3.2 and self.spot(self.anim[0].get("side"), self.anim[0].get("x"),
+                                                             self.anim[0].get("y")):
+            return                               # a real moment is on screen: its own ball is shown
+        bx, by = tr.ball(t)
+        h = tr.height(t)
+        pts = [(x, y, side) for x, y, _, side in tr.touches[-6:]] + [(bx, by, tr.side)]
+        for i in range(len(pts) - 1):
+            a, b = proj(pts[i][0], pts[i][1]), proj(pts[i + 1][0], pts[i + 1][1])
+            al = int(50 + 160 * (i + 1) / len(pts))
+            col = self.acc[pts[i + 1][2]]
+            g.line((a[0], a[1], b[0], b[1]), fill=col + (al,), width=3)
+            g.ellipse((a[0] - 5, a[1] - 3, a[0] + 5, a[1] + 3), fill=col + (al,))
+        sx, sy, sc = proj(bx, by)
+        r = 7 * sc + 2
+        # shadow on the grass, the ball above it when lofted
+        g.ellipse((sx - r * 1.2, sy - r * 0.45, sx + r * 1.2, sy + r * 0.45), fill=(0, 0, 0, 110))
+        lx, ly, _ = proj(bx, by, h)
+        pul = (t * 1.4) % 1.0
+        rr = r + 26 * pul
+        g.ellipse((sx - rr, sy - rr * 0.42, sx + rr, sy + rr * 0.42), outline=self.acc[tr.side] + (int(230 * (1 - pul)),),
+                  width=3)
+        _ball(g, lx, ly - r, r)
+
+    def _draw_stands(self, img, g, t):
+        """The crowd is alive: camera flashes, flags waving, LED boards scrolling."""
+        top = PY0
+        hgt = Y_TOP - PY0 - 34
+        rnd = random.Random(int(t * 8))
+        for _ in range(16):
+            x, y = PX0 + rnd.random() * PW, top + rnd.random() * hgt
+            r = rnd.choice((1.5, 2, 3))
+            g.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, rnd.randint(120, 255)))
+        for i in range(9):
+            fx = PX0 + 60 + i * (PW - 120) / 8
+            fy = top + 16 + (i % 3) * 14
+            col = self.cols[i % 2] if lum(self.cols[i % 2]) > 40 else self.acc[i % 2]
+            pts_top, pts_bot = [], []
+            for k in range(7):
+                xx = fx + k * 7
+                dy = 5 * math.sin(t * 6 + i * 1.7 - k * 0.8) * (k / 6)
+                pts_top.append((xx, fy + dy))
+                pts_bot.append((xx, fy + 18 + dy))
+            g.line((fx, fy - 4, fx, fy + 34), fill=(200, 200, 210, 200), width=2)
+            g.polygon(pts_top + pts_bot[::-1], fill=col + (235,))
+        strip, w = self.board_strip
+        off = int((t * 60) % w)
+        by = PY0 + Y_TOP - PY0 - 30
+        img.paste(strip.crop((off, 0, off + PW, 20)), (PX0, by))
 
     def _formations(self, g):
         for i, side in enumerate(("home", "away")):
@@ -736,8 +828,6 @@ class Screen:
         self._scorebug(img, g)
         put_glass(img, (PX0 - 8, PY0 - 8, PX0 + PW + 8, PY0 + PH + 8), 18)
         img.paste(self.field, (PX0, PY0))
-        gl = ImageDraw.Draw(img, "RGBA")
-        self._formations(gl)
         self._events(img, g)
         self._build_cards()
         self._build_ticker()
@@ -824,6 +914,11 @@ class Screen:
         side = ev.get("side")
         si = 0 if side == "home" else 1
         p = self.spot(side, ev.get("x"), ev.get("y")) if side else None
+        if k in ("half_time", "full_time"):
+            self.tracker.freeze(True)
+        else:
+            self.tracker.real(k, si if side else None, to_field(side, ev.get("x"), ev.get("y")) if side else None, t,
+                              to_field(side, ev.get("x2"), ev.get("y2")) if side else None)
         if p:
             self.anim = (ev, t)
             self.trail = (self.trail + [(p, si, k)])[-7:]
@@ -982,9 +1077,27 @@ class Screen:
         if self.base is None or self.dirty:
             self._build()
         img = self.base.copy()
+        tr = self.tracker
+        st = self.state
+        if st.get("mode") in ("half_time", "full_time", "pre"):
+            tr.freeze(True)
+        elif tr.frozen and st.get("mode") == "live":
+            tr.freeze(False)
+        ci, strength = st.get("control") or (None, 0.5)
+        tr.control(ci, strength)
+        tr.update(t)
+        # the pitch, drawn on its own stage, then filmed by a slowly moving camera
+        stage = self.stage.copy()
+        sg = ImageDraw.Draw(stage, "RGBA")
+        self._draw_stands(stage, sg, t)
+        self._draw_zone(stage, sg, t)
+        self._draw_real(stage, sg, t)
+        self._draw_ball(stage, sg, t)
+        self._draw_pitch_fx(stage, sg, t)
+        self._camera(img, stage, t)
         g = ImageDraw.Draw(img, "RGBA")
-        self._draw_zone(img, g, t)
-        self._draw_real(img, g, t)
+        self._formations(g)
+        self._phase_tag(img, g, t)
         self._draw_card(img, t)
         self._draw_score_fx(img, g, t)
         self._draw_momentum_fx(g, t)
@@ -1000,7 +1113,8 @@ class Screen:
         g.rounded_rectangle((RX1 - 128, 44, RX1 - 14, 80), 10, fill=RED)
         g.ellipse((RX1 - 116, 54, RX1 - 100, 70), fill=(255, 255, 255, int(255 * a)))
         g.text((RX1 - 54, 62), "LIVE", font=IK(22), fill=WHITE, anchor="mm")
-        self._draw_pitch_fx(img, g, t)
+        self._runner(g, (RX0, CY0, RX1, CY1), t, 7.0, CYAN)
+        self._runner(g, (PX0 - 8, PY0 - 8, PX0 + PW + 8, PY0 + PH + 8), t + 3, 11.0, self.acc[tr.side])
         self._draw_caption(img, g, t)
         if self.lower:
             chip, t0, dur = self.lower
@@ -1051,6 +1165,63 @@ class Screen:
                 img.paste(card, (x, yy), card)
         return img.tobytes()
 
+    def _camera(self, img, stage, t):
+        """Follows the ball: drifts with play and moves in when an attack gets dangerous."""
+        tr = self.tracker
+        ph, _ = tr.phase(t)
+        bx, by = tr.ball(t)
+        sx, sy, _ = proj(bx, by)
+        zoom = {"DANGEROUS ATTACK": 1.13, "ATTACK": 1.08}.get(ph, 1.04) + 0.01 * math.sin(t * 0.3)
+        if self.anim and t - self.anim[1] < 4 and self.anim[0]["kind"] in GOALS:
+            zoom = 1.18
+        cam = self.cam
+        cam[0] += (sx - cam[0]) * 0.04
+        cam[1] += (PY0 + PH * 0.5 + (sy - PY0 - PH * 0.5) * 0.6 - cam[1]) * 0.04
+        cam[2] += (zoom - cam[2]) * 0.03
+        ww, wh = PW / cam[2], PH / cam[2]
+        cx = min(max(cam[0], PX0 + ww / 2), PX0 + PW - ww / 2)
+        cy = min(max(cam[1], PY0 + wh / 2), PY0 + PH - wh / 2)
+        box = (cx - ww / 2, cy - wh / 2, cx + ww / 2, cy + wh / 2)
+        view = stage.resize((PW, PH), Image.BILINEAR, box=box)
+        img.paste(view, (PX0, PY0))
+
+    def _phase_tag(self, img, g, t):
+        """What is happening now, like a match tracker: BALL SAFE / ATTACK / DANGEROUS ATTACK, in team colours."""
+        ph, si = self.tracker.phase(t)
+        if ph is None:
+            return
+        c = self.acc[si]
+        name = (self.teams[si].get("short") or self.teams[si]["name"]).upper()
+        f1, f2 = IK(24), IK(30)
+        w1, w2 = f1.getlength(name) + 34, f2.getlength(ph) + 40
+        x0 = PX0 + PW / 2 - (w1 + w2) / 2
+        y0, y1 = PY0 + PH - 66, PY0 + PH - 18
+        flash = ph == "DANGEROUS ATTACK" and int(t * 3) % 2 == 0
+        g.rounded_rectangle((x0, y0, x0 + w1 + w2, y1), 14, fill=(8, 12, 26, 225), outline=c + (255,), width=3)
+        g.rounded_rectangle((x0, y0, x0 + w1, y1), 14, fill=c + (255,))
+        g.text((x0 + w1 / 2, (y0 + y1) / 2), name, font=f1, fill=ink(c), anchor="mm")
+        g.text((x0 + w1 + w2 / 2, (y0 + y1) / 2), ph, font=f2, fill=(GOLD if flash else WHITE), anchor="mm")
+        g.text((PX0 + PW - 14, PY0 + PH - 8), "LIVE TRACKER · ball movement animated from live data",
+               font=IM(14), fill=(200, 210, 230, 150), anchor="rd")
+
+    def _runner(self, g, box, t, period, col):
+        """A light running round a panel's edge."""
+        x0, y0, x1, y1 = box
+        w, h = x1 - x0, y1 - y0
+        per = 2 * (w + h)
+        for k in range(14):
+            d = ((t / period) * per - k * 9) % per
+            if d < w:
+                x, y = x0 + d, y0
+            elif d < w + h:
+                x, y = x1, y0 + d - w
+            elif d < 2 * w + h:
+                x, y = x1 - (d - w - h), y1
+            else:
+                x, y = x0, y1 - (d - 2 * w - h)
+            r = 5 - k * 0.3
+            g.ellipse((x - r, y - r, x + r, y + r), fill=col + (int(255 * (1 - k / 14)),))
+
     def _draw_card(self, img, t):
         """The top-right panel turns over to the next card every few seconds (stats, shot map, table, line-ups)."""
         if not self.cards:
@@ -1071,8 +1242,12 @@ class Screen:
             img.paste(sq, (RX0, CY0 + (card.height - h) // 2), sq)
             return
         img.paste(card, (RX0, CY0), card)
+        g = ImageDraw.Draw(img, "RGBA")
+        if 0.5 <= k < 1.4:                          # a light sweeps over the new card
+            f = (k - 0.5) / 0.9
+            x = RX0 - 200 + (RX1 - RX0 + 400) * f
+            g.polygon([(x, CY0), (x + 120, CY0), (x - 40, CY1), (x - 160, CY1)], fill=(255, 255, 255, 34))
         # progress line: when the next card comes
-        g = ImageDraw.Draw(img)
         g.rectangle((RX0 + 22, CY1 - 8, RX0 + 22 + (RX1 - RX0 - 44) * (k / CARD_SECS), CY1 - 5), fill=CYAN)
 
     def _draw_score_fx(self, img, g, t):
@@ -1139,7 +1314,7 @@ class Screen:
             return
         ev, t0 = self.anim
         k = t - t0
-        if k > 7:
+        if k > 5:
             return
         side = ev.get("side")
         si = 0 if side == "home" else 1
@@ -1147,12 +1322,18 @@ class Screen:
         if not p:
             return
         c = self.acc[si]
-        # player lit up
-        for pl, d, w in self.slots.get(side, []):
-            if pl["name"] and pl["name"] == ev.get("player"):
-                x, y = (getattr(self, "pos_now", {}) or {}).get(pl["name"]) or self.slot_xy(side, d, w)
-                r = 28 + 6 * math.sin(t * 6)
-                g.ellipse((x - r, y - r, x + r, y + r), outline=CYAN + (255,), width=4)
+        if k > 3.2:                       # play goes on: only the label stays a moment
+            lab = ICON.get(ev["kind"], ev["kind"].upper())
+            nm = short_name(ev.get("player") or "")
+            txt = f"{lab}" + (f" · {nm}" if nm and ev["kind"] != "corner" else "")
+            f = IK(22)
+            tw = f.getlength(txt) + 28
+            lx = min(max(p[0] - tw / 2, PX0 + 6), PX0 + PW - tw - 6)
+            ly = p[1] - 110 if p[1] > PY0 + 180 else p[1] + 30
+            al = int(225 * (1 - (k - 3.2) / 1.8))
+            g.rounded_rectangle((lx, ly, lx + tw, ly + 38), 10, fill=(8, 12, 26, al), outline=c + (al,), width=2)
+            g.text((lx + tw / 2, ly + 19), txt, font=f, fill=(255, 255, 255, al), anchor="mm")
+            return
         # pulse at the spot (flat, on the grass)
         for j in range(2):
             ph = ((k * 1.2) + j * 0.5) % 1.0
