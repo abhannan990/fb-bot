@@ -21,7 +21,7 @@ jobs:
           pip install -q numpy requests
           case "${{ matrix.engine }}" in
             kokoro) pip install -q kokoro-onnx ;;
-            parler) pip install -q git+https://github.com/huggingface/parler-tts.git && pip install -q --force-reinstall --no-deps torch torchaudio --index-url https://download.pytorch.org/whl/cpu ;;
+            parler) pip install -q git+https://github.com/huggingface/parler-tts.git && pip install -q --force-reinstall --no-deps torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q -U "protobuf>=5.29" sentencepiece ;;
             chatterbox) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts ;;
           esac
       - run: python tools/voice_bench.py ${{ matrix.engine }}
