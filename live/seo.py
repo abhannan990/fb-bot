@@ -151,6 +151,4 @@ def description(info):
     return (f"{a} vs {b} live ({aa} vs {bb}){', ' + no if no else ''}{', ' + full if full and not _bilateral(info) else ''}"
             f" {season}{where}.\n"
             f"Live score, ball-by-ball commentary, run rate, partnership and win chance for every ball of this {fmt} match.\n\n"
-            "Watch: live scorecard graphics with AI commentary (no match footage).\n\n"
-            + " | ".join(keywords(info)[:30]) + "\n\n" + " ".join(dict.fromkeys(h for h in hs if len(h) > 1)) +
-            "\n\nCommentary is AI-generated from live score data.")
+            + " | ".join(keywords(info)[:30]) + "\n\n" + " ".join(dict.fromkeys(h for h in hs if len(h) > 1)))

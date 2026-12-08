@@ -7,6 +7,10 @@ on:
   schedule:
     - cron: "23 * * * *"
   workflow_dispatch:
+    inputs:
+      rethumb:
+        description: "Also redo thumbnails of videos already scheduled (1 = yes)"
+        default: "0"
 
 concurrency:
   group: yt-schedule
@@ -32,4 +36,6 @@ jobs:
           YT_LIVE: ${{ vars.YT_LIVE }}
           YT_LIVE_PRIVACY: ${{ vars.YT_LIVE_PRIVACY }}
           LIVE_TEAM: ${{ vars.LIVE_TEAM }}
+          RETHUMB: ${{ inputs.rethumb }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: python -m live.schedule

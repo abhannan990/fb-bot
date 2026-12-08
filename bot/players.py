@@ -40,6 +40,7 @@ LIST_FILE = os.path.join(ROOT, "data", "players.txt")
 FONTS = os.path.join(ROOT, "assets", "fonts")
 
 OUT_W, OUT_H = 800, 1000          # saved headshot size (4:5)
+MIN_FACE = int(os.environ.get("PHOTO_MIN_FACE", "170"))   # face width in px: smaller crops look blurry when enlarged
 MIN_SIDE = 600                    # photos smaller than this are too small for a sharp headshot
 REFRESH_DAYS = 30                 # look for a newer photo once a month
 
@@ -188,6 +189,8 @@ def score(img, lead=False):
     if len(big) > 1 and big[1][2] > big[0][2] * (0.85 if lead else 0.5):
         return 0, None, "more than one person"
     face = big[0][:4]
+    if face[2] < MIN_FACE:
+        return 0, None, f"face too small ({int(face[2])}px)"
     if face[1] > img.height * 0.75:
         return 0, None, "face too low in the photo"
     sharp = _sharpness(img, face)
@@ -525,7 +528,7 @@ IN_KIT = re.compile(r"batting|bowling|\bbats\b|\bbowls\b|celebrat|during|match|i
                     r"\bshot\b|\bodi\b|\bt20|test\b|psl|ipl|bbl|world cup|nets|practice|training|fielding|jersey|kit", re.I)
 
 
-def _web_latest(name, limit=8):
+def _web_latest(name, limit=8, ctx=None, team=None):
     """Normal image search (newest photos first): Google Images through SerpApi when SERPAPI_KEY is set,
     otherwise Bing Images. Stock-photo sites (watermarks) and social sites are skipped, and the result's
     title or page must name the player."""
@@ -533,8 +536,11 @@ def _web_latest(name, limit=8):
     results = []   # (url, page, title)
     key = os.environ.get("SERPAPI_KEY")
     if key:
-        for q, tbs in ((f"{name} batting", None), (f"{name} ODI", "qdr:y"), (f"{name} bowling", None),
-                       (f"{name} cricketer", None)):   # photos in cricket kit first
+        first = [(f"{name} {ctx}", "qdr:y"), (f"{name} {ctx}", None)] if ctx else []
+        if team and ctx:
+            first.append((f"{name} {team}", None))
+        for q, tbs in first + [(f"{name} batting", None), (f"{name} ODI", "qdr:y"), (f"{name} bowling", None),
+                       (f"{name} cricketer", None)]:   # this tournament's photos first, then cricket kit
             try:
                 params = {"engine": "google_images", "q": q, "api_key": key}
                 if tbs:
@@ -548,8 +554,9 @@ def _web_latest(name, limit=8):
     if len(results) < 10:
         import html as H
         import json as J
-        for q in ((f"{name} batting", f"{name} bowling", f"{name} ODI cricket", f"{name} cricketer") if KIT == "colour"
-                  else (f"{name} batting", f"{name} bowling", f"{name} cricketer")):
+        first = ([f"{name} {ctx}", f"{name} {ctx} {time.strftime('%Y')}"] + ([f"{name} {team}"] if team else [])) if ctx else []
+        for q in first + ([f"{name} batting", f"{name} bowling", f"{name} ODI cricket", f"{name} cricketer"] if KIT == "colour"
+                          else [f"{name} batting", f"{name} bowling", f"{name} cricketer"]):
             qft = "+filterui:imagesize-large"
             try:
                 html = requests.get("https://www.bing.com/images/search", timeout=25, headers=GOOGLE_UA, params={
@@ -572,10 +579,13 @@ def _web_latest(name, limit=8):
                     results.append((it.get("murl", ""), it.get("purl", ""), it.get("t", "") or ""))
                 except Exception:
                     pass
-            if len(results) >= 120:
+            if len(results) >= 400:
                 break
     out, seen = [], set()
-    ranked = sorted(results[:160], key=lambda r: 0 if IN_KIT.search(r[2] + " " + r[1]) else 1)
+    cw = [w.lower() for w in re.findall(r"\w+", f"{ctx or ''} {team or ''}") if len(w) > 2]
+    here = lambda t: bool(cw) and any(w in t.lower().replace("-", " ") for w in cw)
+    ranked = sorted(results[:400], key=lambda r: (0 if here(r[2] + " " + r[1] + " " + r[0]) else 1,
+                                                  0 if IN_KIT.search(r[2] + " " + r[1]) else 1))
     why = {}
     for url, page, title in ranked:
         if not url or url in seen or photos.BAD_HOSTS.search(url) or photos.BAD_HOSTS.search(page):
@@ -601,6 +611,8 @@ def _web_latest(name, limit=8):
                 ph.kit += 5
             if TEST_KIT.search(text):
                 ph.kit -= 8
+        if here(text):           # a photo from this tournament / for this team: latest kit
+            ph.kit += 15
         out.append(ph)
         if len(out) >= limit:
             break
@@ -750,7 +762,7 @@ def _own_photo(name):
     return None
 
 
-def get(name, team=None, refresh=False, fetch=True):
+def get(name, team=None, refresh=False, fetch=True, ctx=None):
     """Path to the best headshot for this player, and its credit. Never raises.
     fetch=False: only look in the folder and the library, never search the web (for live rendering)."""
     own = _own_photo(name)
@@ -761,9 +773,11 @@ def get(name, team=None, refresh=False, fetch=True):
     entry = idx.get(s)
     fresh = entry and time.time() - entry.get("checked", 0) < REFRESH_DAYS * 86400
     rebuild = os.environ.get("PHOTO_REBUILD")   # search again even if a recent photo exists
+    if ctx and fetch and entry and entry.get("ctx") != ctx:   # new tournament / team: look for a photo in that kit
+        rebuild = True
     if entry and entry.get("file") and os.path.exists(os.path.join(LIB_DIR, entry["file"])) and (fresh or not refresh) and not rebuild:
         return os.path.join(LIB_DIR, entry["file"]), entry.get("credit", "")
-    if not refresh and entry and fresh and not entry.get("file"):
+    if not refresh and entry and fresh and not entry.get("file") and not rebuild:
         return None, ""  # searched recently, nothing good: caller shows the player card
     if not fetch:
         return None, ""
@@ -786,7 +800,7 @@ def get(name, team=None, refresh=False, fetch=True):
                     not_him.append(ft)
             except Exception:
                 pass
-    for group in ((lambda: [] if os.environ.get("PHOTO_FREE_ONLY") else _web_latest(name)), lambda: candidates(name)):
+    for group in ((lambda: [] if os.environ.get("PHOTO_FREE_ONLY") else _web_latest(name, ctx=ctx, team=team)), lambda: candidates(name)):
         found = group()
         agree = _crowd_check(name, found) if ref is None else {}
         for p in found:
@@ -839,16 +853,18 @@ def get(name, team=None, refresh=False, fetch=True):
                 best = None
             elif "other kit" in best[3]:
                 best = None
+    if best:
         sc, face, p, why = best
         out = headshot(p.img, face) if face else ImageOps.fit(p.img, (OUT_W, OUT_H), centering=(0.5, 0.3))
         fn = f"{s}.jpg"
         out.save(os.path.join(LIB_DIR, fn), quality=90)
         idx[s] = {"name": name, "team": team, "file": fn, "credit": p.credit, "source": p.source,
-                  "score": sc, "checked": int(time.time()), "check": why}
+                  "score": sc, "checked": int(time.time()), "check": why, "ctx": ctx}
         log(f"  {name}: saved ({p.source}, score {sc})")
     elif entry and entry.get("file") and os.path.exists(os.path.join(LIB_DIR, entry["file"])) \
             and not _saved_wrong_kit(os.path.join(LIB_DIR, entry["file"]), team):
         entry["checked"] = int(time.time())   # nothing better found: keep the photo we have
+        entry["ctx"] = ctx
         log(f"  {name}: nothing better found, keeping the saved photo")
     else:
         idx[s] = {"name": name, "team": team, "file": None, "checked": int(time.time())}
