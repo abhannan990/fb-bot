@@ -324,8 +324,8 @@ class T2(T.T1):
         lg = self.s.team_logo.get(team)
         if lg is not None:
             x = lg.copy()
-            x.thumbnail((int(w * 0.62), int(h * 0.42)))
-            im.paste(x, (int(w * 0.42 - x.width / 2), int(h * 0.3 - x.height / 2)), x)
+            x.thumbnail((int(w * 0.5), int(h * 0.36)))
+            im.paste(x, (int(w * 0.4 - x.width / 2), int(h * 0.36 - x.height / 2)), x)
         return im
 
     def _cards_t1(self, v, t):
