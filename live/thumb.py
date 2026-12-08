@@ -306,6 +306,7 @@ def captains(league, event, summary, info, look_back=14):
     """{team name: captain} from this match's squad, or else from each team's last match in the same tournament."""
     import datetime as dt
     from live import espn
+    from bot.util import log
     out = {}
     for r in summary.get("rosters") or []:
         team = (r.get("team") or {}).get("displayName", "")
@@ -340,6 +341,15 @@ def captains(league, event, summary, info, look_back=14):
                     if nm:
                         out[team] = nm
                         need.remove(team)
+    if need:          # not named by ESPN yet: ask an AI model with web search (kept for a week)
+        try:
+            from live import captains as CP
+            for team, nm in CP.ask(info).items():
+                if team in need:
+                    out[team] = nm
+                    need.remove(team)
+        except Exception as e:
+            log(f"captain lookup failed: {e}")
     return out
 
 

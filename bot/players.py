@@ -536,7 +536,7 @@ def _web_latest(name, limit=8, ctx=None, team=None):
     results = []   # (url, page, title)
     key = os.environ.get("SERPAPI_KEY")
     if key:
-        first = [(f"{name} {ctx}", "qdr:y"), (f"{name} {ctx}", None)] if ctx else []
+        first = ([(f"{name} cricket {ctx}", "qdr:y"), (f"{name} cricket {ctx}", None)] if ctx else []) + [(f"{name} cricket", None)]
         if team and ctx:
             first.append((f"{name} {team}", None))
         for q, tbs in first + [(f"{name} batting", None), (f"{name} ODI", "qdr:y"), (f"{name} bowling", None),
@@ -554,7 +554,8 @@ def _web_latest(name, limit=8, ctx=None, team=None):
     if len(results) < 10:
         import html as H
         import json as J
-        first = ([f"{name} {ctx}", f"{name} {ctx} {time.strftime('%Y')}"] + ([f"{name} {team}"] if team else [])) if ctx else []
+        first = ([f"{name} cricket {ctx}", f"{name} cricket {ctx} {time.strftime('%Y')}"] + ([f"{name} {team} cricket"] if team else [])
+                 if ctx else []) + [f"{name} cricket"]
         for q in first + ([f"{name} batting", f"{name} bowling", f"{name} ODI cricket", f"{name} cricketer"] if KIT == "colour"
                           else [f"{name} batting", f"{name} bowling", f"{name} cricketer"]):
             qft = "+filterui:imagesize-large"
@@ -613,6 +614,8 @@ def _web_latest(name, limit=8, ctx=None, team=None):
                 ph.kit -= 8
         if here(text):           # a photo from this tournament / for this team: latest kit
             ph.kit += 15
+        if not re.search(r"cricket|batting|bowling|wicket|\bt20|\bodi\b|\btest\b|ipl|psl|bbl", text):
+            ph.kit -= 12         # nothing says cricket: maybe another man with the same name
         out.append(ph)
         if len(out) >= limit:
             break

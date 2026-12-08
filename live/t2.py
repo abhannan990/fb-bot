@@ -75,7 +75,8 @@ class T2(T.T1):
         title = " v ".join(teams).upper() if len(teams) == 2 else (self.info.get("title") or "").upper()
         fmt = (self.info.get("description") or self.info.get("format") or "").split(",")[0].split("(")[0].strip().upper()
         venue = (self.info.get("venue") or "").split(",")[0].upper()
-        right = "  ·  ".join(x for x in (fmt, venue) if x)
+        two = len(teams) == 2 and all(self.s.team_logo.get(n) is not None for n in teams)
+        right = fmt if two else "  ·  ".join(x for x in (fmt, venue) if x)   # big team names need the room
         x1 = W - 40
         if right:
             f = IK(24)
@@ -83,7 +84,7 @@ class T2(T.T1):
             d.text((x1, 58), right, font=f, fill=GOLD, anchor="rm")
             x1 -= tw + 30
         tl = [self.s.team_logo.get(n) for n in teams]
-        lgw = 76 if len(teams) == 2 and all(x is not None for x in tl) else 0
+        lgw = 92 if two else 0
         lb = self.s.league_logo
         if lb is not None:            # tournament logo, white badge, right of the brand chip
             x = lb.copy()
@@ -93,17 +94,17 @@ class T2(T.T1):
             im.paste(x, (int(bx0 + 12), int(50 - x.height / 2)), x)
         if lgw:
             names = [x.upper() for x in teams]
-            f = fit(d, names[0] + " V " + names[1], A, 40, x1 - 900)
+            f = fit(d, names[0] + " V " + names[1], A, 60, x1 - 560 - 2 * lgw)
             w2 = d.textlength(names[1], font=f)
             vw = d.textlength("  V  ", font=f)
             w1 = d.textlength(names[0], font=f)
             x = x1 - w2
             d.text((x, 56), names[1], font=f, fill=WHITE, anchor="lm")
-            self._paste_fit(im, tl[1], x - lgw - 12, 12, lgw)
+            self._paste_fit(im, tl[1], x - lgw - 12, 2, lgw)
             x -= lgw + 12 + vw
             d.text((x + vw / 2, 56), "V", font=f, fill=GOLD, anchor="mm")
             x -= w1 + lgw + 24
-            self._paste_fit(im, tl[0], x, 12, lgw)
+            self._paste_fit(im, tl[0], x, 2, lgw)
             d.text((x + lgw + 12, 56), names[0], font=f, fill=WHITE, anchor="lm")
         else:
             f = fit(d, title, A, 40, x1 - 700)
