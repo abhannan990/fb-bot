@@ -215,7 +215,7 @@ def parse_events(j, info):
     """ESPN commentary -> our events, oldest first (one per play: the 'wins a free kick' twin of a foul is dropped)."""
     teams = info.get("teams") or []
     side_of = {t["name"]: t["side"] for t in teams}
-    out, plays = [], set()
+    out, plays, sigs = [], set(), set()
     for c in j.get("commentary") or []:
         p = c.get("play") or {}
         typ = ((p.get("type") or {}).get("text") or "").lower()
@@ -267,6 +267,12 @@ def parse_events(j, info):
             ev["player"] = om.group(1).strip() if om else ""
         if kind == "foul":   # the player fouled is the second name
             ev["fouled"] = ev["player2"]
+        if kind in ("goal", "own_goal", "penalty_goal", "yellow", "red", "sub", "penalty_miss", "var"):
+            sig = (kind, ev["player"], ev.get("player2") if kind == "sub" else "", ev["min"])
+            if sig in sigs:            # ESPN sometimes posts the same card / goal twice
+                continue
+            sigs.add(sig)
+            ev["key"] = "|".join(str(x) for x in sig)    # stable even when ESPN renumbers its commentary
         out.append(ev)
     return out
 

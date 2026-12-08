@@ -266,6 +266,8 @@ class Screen:
         self.board = []             # other scores [(home, away, score, label)]
         self.table_now = None       # league table as it stands
         self.pending_card = None    # scorer card shown after the GOAL band
+        self.feat = {}              # big feature scenes over the pitch: kind -> (image, built at)
+        self.feat_order = ["stats", "spotlight", "grounds", "table"]
         self.tracker = Tracker()    # the ball, always moving (real moments + animated passing in between)
         self.cam = [PX0 + PW / 2, PY0 + PH / 2, 1.06]     # camera: centre x, y and zoom (eased)
         self._boards()
@@ -275,6 +277,7 @@ class Screen:
         """st: score [h, a], clock text, period text, stats {name: [h, a]}, key events, momentum buckets, mode."""
         self.state = st
         self.dirty = True
+        self.dirty_feat = True
 
     def _setup_lineups(self):
         self.slots = {}
@@ -1096,8 +1099,9 @@ class Screen:
         self._draw_pitch_fx(stage, sg, t)
         self._camera(img, stage, t)
         g = ImageDraw.Draw(img, "RGBA")
-        self._formations(g)
-        self._phase_tag(img, g, t)
+        if not self._feature(img, g, t):
+            self._formations(g)
+            self._phase_tag(img, g, t)
         self._draw_card(img, t)
         self._draw_score_fx(img, g, t)
         self._draw_momentum_fx(g, t)
@@ -1164,6 +1168,172 @@ class Screen:
                 yy = int(y + (1 - s) * 80)
                 img.paste(card, (x, yy), card)
         return img.tobytes()
+
+    # ---------- feature scenes: every FEAT_EVERY seconds the pitch makes way for a big data scene ----------
+    FEAT_EVERY, FEAT_LEN = 42.0, 13.0
+
+    def _feature(self, img, g, t):
+        if self.state.get("mode") in ("half_time", "full_time"):
+            return False
+        if self.anim and t - self.anim[1] < 9:           # a real moment always gets the pitch
+            return False
+        k = t % self.FEAT_EVERY
+        start = self.FEAT_EVERY - self.FEAT_LEN
+        if k < start:
+            return False
+        kinds = [x for x in self.feat_order if self._feat_ok(x)]
+        if not kinds:
+            return False
+        kind = kinds[int(t // self.FEAT_EVERY) % len(kinds)]
+        im, built = self.feat.get(kind, (None, -99))
+        if im is None or t - built > 5 or self.dirty_feat:
+            im = self._feat_build(kind)
+            self.feat[kind] = (im, t)
+            self.dirty_feat = False
+        q = k - start
+        s_in = ease(q / 0.5)
+        s_out = ease((q - self.FEAT_LEN + 0.5) / 0.5) if q > self.FEAT_LEN - 0.5 else 0.0
+        x = int(PX0 + (1 - s_in) * PW - s_out * PW)
+        img.paste(im, (x, PY0), im)
+        if kind == "stats":
+            self._feat_bars(g, x, q)
+        return s_in > 0.6 and s_out < 0.4
+
+    dirty_feat = False
+
+    def _feat_ok(self, kind):
+        if kind == "spotlight":
+            return bool(self._spot_player())
+        if kind == "grounds":
+            return len([r for r in self.board if r[2]]) >= 2
+        if kind == "table":
+            return bool(self.table_now or self.info.get("table"))
+        return True
+
+    def _spot_player(self):
+        """The player most involved in attack so far (real shots, goals)."""
+        tally = {}
+        for ev in self.state.get("shots") or []:
+            n = ev.get("player")
+            if not n:
+                continue
+            d = tally.setdefault(n, {"goals": 0, "shots": 0, "on": 0, "side": ev.get("side")})
+            d["shots"] += 1
+            if ev["kind"] in GOALS:
+                d["goals"] += 1
+            if ev["kind"] in GOALS or ev["kind"] == "save":
+                d["on"] += 1
+        if not tally:
+            return None
+        n, d = max(tally.items(), key=lambda x: (x[1]["goals"], x[1]["on"], x[1]["shots"]))
+        return n, d
+
+    def _feat_frame(self, title, accent=CYAN):
+        im = Image.new("RGBA", (PW, PH), (0, 0, 0, 0))
+        im.alpha_composite(glass(PW, PH, 18, top=(22, 32, 66), bottom=(6, 9, 22), border=accent))
+        g = ImageDraw.Draw(im, "RGBA")
+        g.rectangle((0, 0, 14, PH), fill=accent)
+        g.text((48, 52), title, font=A(54), fill=WHITE, anchor="lm")
+        g.text((PW - 40, 52), BRAND, font=IK(22), fill=CYAN, anchor="rm")
+        return im, g
+
+    def _feat_build(self, kind):
+        if kind == "stats":
+            im, g = self._feat_frame("LIVE STATS BATTLE")
+            for i, t in enumerate(self.teams[:2]):
+                c = crest(t, 120)
+                x = 120 if i == 0 else PW - 120
+                paste_c(im, c, x, 170)
+                g.text((x, 250), (t.get("short") or t["name"]).upper(), font=fit(t["name"], BB, 44, 300), fill=self.acc[i], anchor="mm")
+            sc = self.state.get("score") or [0, 0]
+            g.text((PW / 2, 175), f"{sc[0]} - {sc[1]}", font=A(110), fill=WHITE, anchor="mm")
+            return im
+        if kind == "spotlight":
+            n, d = self._spot_player()
+            si = 0 if d["side"] == "home" else 1
+            im, g = self._feat_frame("PLAYER SPOTLIGHT", self.acc[si])
+            ph = photos.get(n)
+            if ph is not None:
+                p = ph.resize((400, 500))
+                im.paste(p, (70, 130))
+            else:
+                paste_c(im, crest(self.teams[si], 300), 270, 380)
+            g.text((540, 200), n.upper(), font=fit(n.upper(), A, 84, PW - 580, 40), fill=WHITE, anchor="lm")
+            paste_c(im, crest(self.teams[si], 46), 565, 278)
+            g.text((600, 278), self.teams[si]["name"], font=IB(32), fill=self.acc[si], anchor="lm")
+            y = 380
+            for lab, v in (("GOALS", d["goals"]), ("SHOTS", d["shots"]), ("ON TARGET", d["on"])):
+                g.rounded_rectangle((540, y - 44, PW - 60, y + 44), 16, fill=mix((14, 20, 42), WHITE, 0.07) + (255,), outline=self.acc[si] + (255,), width=2)
+                g.text((580, y), lab, font=IK(32), fill=MUTED, anchor="lm")
+                g.text((PW - 100, y), str(v), font=A(64), fill=GOLD if lab == "GOALS" and v else WHITE, anchor="rm")
+                y += 110
+            g.text((540, PH - 40), "This match so far, from live data", font=IM(22), fill=MUTED, anchor="lm")
+            return im
+        if kind == "grounds":
+            im, g = self._feat_frame("AROUND THE GROUNDS", GOLD)
+            rows = [r for r in self.board if r[2]][:9]
+            y = 140
+            for a_, b_, sc_, lab in rows:
+                g.rounded_rectangle((40, y - 26, PW - 40, y + 26), 12, fill=mix((14, 20, 42), WHITE, 0.06) + (255,))
+                g.text((PW / 2 - 90, y), a_, font=fit(a_, IK, 30, 380), fill=WHITE, anchor="rm")
+                g.rounded_rectangle((PW / 2 - 70, y - 22, PW / 2 + 70, y + 22), 10, fill=(255, 255, 255, 235))
+                g.text((PW / 2, y), f"{sc_[0]} - {sc_[1]}", font=IK(30), fill=(10, 14, 30), anchor="mm")
+                g.text((PW / 2 + 90, y), b_, font=fit(b_, IK, 30, 300), fill=WHITE, anchor="lm")
+                live = lab not in ("FT", "LATER")
+                g.text((PW - 60, y), lab, font=IK(24), fill=RED if live else MUTED, anchor="rm")
+                y += 60
+            return im
+        im, g = self._feat_frame("TABLE AS IT STANDS" if self.table_now else "LEAGUE TABLE", GREEN)
+        rows = self.table_now or self.info.get("table") or []
+        ours = {t["name"] for t in self.teams}
+        keep = [r for r in rows if r["pos"] <= 6 or r["team"] in ours]
+        keep = sorted({r["pos"]: r for r in keep}.values(), key=lambda r: r["pos"])[:9]
+        cols = [("P", 640), ("W", 720), ("D", 790), ("L", 860), ("GD", 950), ("PTS", 1050)]
+        y = 125
+        for lab, x in cols:
+            g.text((x, y), lab, font=IB(24), fill=MUTED, anchor="mm")
+        y += 55
+        for r in keep:
+            hi = r["team"] in ours
+            if hi:
+                i = 0 if r["team"] == self.teams[0]["name"] else 1
+                g.rounded_rectangle((30, y - 27, PW - 30, y + 27), 12, fill=mix((14, 20, 42), self.acc[i], 0.4) + (255,))
+            g.text((70, y), str(r["pos"]), font=IK(30), fill=WHITE, anchor="mm")
+            mv = r.get("move") or 0
+            if mv:
+                ax = 108
+                g.polygon([(ax - 8, y + 5), (ax, y - 7), (ax + 8, y + 5)] if mv > 0 else
+                          [(ax - 8, y - 5), (ax, y + 7), (ax + 8, y - 5)], fill=GREEN if mv > 0 else RED)
+            g.text((130, y), r["team"], font=fit(r["team"], IK if hi else IB, 30, 440), fill=WHITE, anchor="lm")
+            for (lab, x), key in zip(cols, ("p", "w", "d", "l", "gd", "pts")):
+                g.text((x, y), str(r.get(key) or ""), font=IK(30) if key == "pts" else IB(28), fill=WHITE, anchor="mm")
+            y += 58
+        return im
+
+    def _feat_bars(self, g, x0, q):
+        """Stat bars that grow as the scene comes in."""
+        st = self.state.get("stats") or {}
+        grow = ease((q - 0.3) / 1.2)
+        rows = [("possession", "POSSESSION"), ("shots", "SHOTS"), ("on_target", "ON TARGET"), ("corners", "CORNERS"),
+                ("fouls", "FOULS"), ("yellow", "YELLOW CARDS")]
+        y = PY0 + 318
+        for key, label in rows:
+            a, b = (st.get(key) or [0, 0])[:2]
+            fa, fb = _num(a), _num(b)
+            tot = fa + fb
+            sa = f"{a}%" if key == "possession" else str(a)
+            sb = f"{b}%" if key == "possession" else str(b)
+            g.text((x0 + 60, y), sa, font=A(40), fill=WHITE, anchor="lm")
+            g.text((x0 + PW - 60, y), sb, font=A(40), fill=WHITE, anchor="rm")
+            g.text((x0 + PW / 2, y - 8), label, font=IK(22), fill=MUTED, anchor="mm")
+            cx = x0 + PW / 2
+            half = PW / 2 - 200
+            by = y + 18
+            g.rounded_rectangle((cx - half, by, cx + half, by + 12), 6, fill=(40, 50, 90, 255))
+            if tot:
+                g.rounded_rectangle((cx - half * (fa / tot) * grow, by, cx, by + 12), 6, fill=self.acc[0] + (255,))
+                g.rounded_rectangle((cx, by, cx + half * (fb / tot) * grow, by + 12), 6, fill=self.acc[1] + (255,))
+            y += 62
 
     def _camera(self, img, stage, t):
         """Follows the ball: drifts with play and moves in when an attack gets dangerous."""
