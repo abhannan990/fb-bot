@@ -162,13 +162,16 @@ def check(script, facts, A, B):
         if s["type"] in ("compare", "fact"):
             m = s.get("metric")
             if s["type"] == "compare" and not (A.get(m) and B.get(m)):
+                log(f"Script: dropped a compare scene with metric {m!r}")
                 continue
             if s["type"] == "fact":
                 c = names.get(s.get("country"))
                 if not c or not c.get(m):
+                    log(f"Script: dropped a fact scene ({s.get('country')!r}, {m!r})")
                     continue
         out.append(s)
     if len(out) < 4 or out[0]["type"] != "title" or not any(s["type"] == "overlay" for s in out):
+        log(f"Script: not usable ({len(out)} good scenes, types {[s.get('type') for s in script['scenes']]})")
         return None
     words = sum(len(s["say"].split()) for s in out)
     if not 85 <= words <= 150:

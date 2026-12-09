@@ -47,6 +47,14 @@ jobs:
             ~/.cache/explainer
             ~/.cache/kokoro
           key: explainer-assets-v1
+      - name: List the free Cloudflare text models
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          [ -n "$CF_ACCOUNT_ID" ] || exit 0
+          curl -s -H "Authorization: Bearer $CF_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/ai/models/search?task=Text%20Generation&per_page=100" \
+            | python -c "import sys,json; [print('CFMODEL', m['name'], '|', (m.get('description') or '')[:60].replace(chr(10),' '), '|', [p.get('property_id') for p in m.get('properties',[])][:6]) for m in json.load(sys.stdin).get('result',[])]" || true
       - name: Make the Short
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
