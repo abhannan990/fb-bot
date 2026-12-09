@@ -1,56 +1,56 @@
 {
- "title": "Indonesia vs United Kingdom: Which Surprises You More? #shorts",
- "description": "Can you guess which of these two massive nations spans a greater distance?\n\nIndonesia vs United Kingdom compared at true scale (equal-area projection), with real numbers.\nData: Wikidata, Natural Earth. Imagery: NASA Blue Marble. Flags: flag-icons (MIT).\nNarration voice is AI-generated.\n\n#Indonesia #UnitedKingdom #geography #comparison #shorts #geography #maps",
+ "title": "Indonesia vs United Kingdom: The True Scale #shorts",
+ "description": "Did you know Indonesia is vastly bigger than the entire United Kingdom?\n\nIndonesia vs United Kingdom compared at true scale (equal-area projection), with real numbers.\nData: Wikidata, Natural Earth. Imagery: NASA Blue Marble. Flags: flag-icons (MIT).\nNarration voice is AI-generated.\n\n#geography #indonesia #unitedkingdom #mapcomparison #shorts #geography #maps",
  "tags": [
-  "Indonesia",
-  "United Kingdom",
   "geography",
-  "comparison",
-  "countries",
-  "population",
-  "gdp",
+  "indonesia",
+  "united kingdom",
+  "map comparison",
+  "truesize",
+  "geopolitics",
+  "economy",
   "globe",
-  "facts",
-  "UK",
+  "education",
+  "world facts",
   "shorts",
   "geography",
   "country comparison",
   "true size map"
  ],
  "writer": "gemini",
- "seconds": 42.5,
+ "seconds": 55.3,
  "script": [
   {
    "type": "title",
-   "say": "Can you guess which of these two massive nations spans a greater distance?"
-  },
-  {
-   "type": "locate",
-   "say": "Traveling 12,000 kilometres brings us from the United Kingdom across the globe to Indonesia.",
-   "distance_km": "12,000 kilometres"
+   "say": "Did you know Indonesia is vastly bigger than the entire United Kingdom?"
   },
   {
    "type": "overlay",
-   "say": "When you drop the United Kingdom onto Indonesia, the sheer scale becomes immediately clear."
+   "say": "When you drop the UK directly over Indonesia, the true scale is staggering, spanning 1.9 million square kilometres compared to just 242,000 square kilometres."
   },
   {
    "type": "fit",
-   "say": "In fact, you can fit the United Kingdom inside Indonesia 7.9 times over.",
-   "times_bigger": "7.9"
+   "say": "In fact, you can fit the United Kingdom inside Indonesia 7.9 times."
+  },
+  {
+   "type": "locate",
+   "say": "Separated by 12,000 kilometres, Indonesia also dwarfs the UK in population, boasting 275 million people against 67.3 million people."
   },
   {
    "type": "compare",
-   "say": "Indonesia holds a massive population of 275 million people, dwarfing the United Kingdom at 67.3 million.",
-   "metric": "population"
+   "metric": "gdp",
+   "say": "Now, here is the twist. The UK generates a GDP of 3.1 trillion US dollars, compared to Indonesia's 1.3 trillion US dollars."
   },
   {
-   "type": "compare",
-   "say": "Yet the United Kingdom reaches a higher gdp of 3.1 trillion US dollars.",
-   "metric": "gdp"
+   "type": "fact",
+   "country": "United Kingdom",
+   "metric": "gdp_per_person",
+   "headline": "INCOME GAP",
+   "say": "That means the UK reaches a GDP per person of 45,600 US dollars, while Indonesia sits at 4,800 US dollars."
   },
   {
    "type": "outro",
-   "say": "Which of these two surprising countries would you rather explore next? Follow for more."
+   "say": "Tell us which difference surprised you most, and follow for more."
   }
  ],
  "facts": {
