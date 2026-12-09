@@ -300,7 +300,7 @@ export function character({ skin = '#e9b48c', shirt = '#2f5fd0', pants = '#262b3
     const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.025, 32, 1, false, -Math.PI / 2, Math.PI), capM);
     brim.position.set(0, 0.42, 0.2); brim.rotation.x = 0.12; head.add(brim);
     const badge = new THREE.Mesh(new THREE.CircleGeometry(0.04, 20), std('#f2c94c', 0.3, 0.8)); badge.position.set(0, 0.47, 0.245); badge.rotation.x = -0.45; head.add(badge);
-  } else {
+  } else if (hat !== 'none') {
     const hr = new THREE.Mesh(new THREE.SphereGeometry(0.285, 40, 16, 0, Math.PI * 2, 0, Math.PI * 0.38), H); hr.position.set(0, 0.28, -0.02); hr.rotation.x = -0.25; head.add(hr);
   }
   const face = { eyes: [], pupils: [], lids: [], brows: [] };
@@ -319,13 +319,13 @@ export function character({ skin = '#e9b48c', shirt = '#2f5fd0', pants = '#262b3
   const smile = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.011, 8, 20, Math.PI), dark); smile.rotation.z = Math.PI; mouth.add(smile);
 
   const limb = (r, len, mat) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 6, 14), mat); m.position.y = -len / 2 - r * 0.3; return m; };
-  const arms = [], legs = [];
+  const arms = [], legs = [], parts = { torso, skull, upper: [], fore: [], cuffs: [], mouth, nose };
   for (const s of [-1, 1]) {
     const sh = new THREE.Group(); sh.position.set(0.29 * s, 0.5, 0); spine.add(sh);
-    sh.add(limb(0.065, 0.24, SH));
+    const ua = limb(0.065, 0.24, SH); sh.add(ua); parts.upper.push(ua);
     const el = new THREE.Group(); el.position.y = -0.33; sh.add(el);
-    el.add(limb(0.058, 0.2, S === null ? SH : SH));
-    const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 0.03, 16), SH); cuff.position.y = -0.27; el.add(cuff);
+    const fa = limb(0.058, 0.2, SH); el.add(fa); parts.fore.push(fa);
+    const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 0.03, 16), SH); cuff.position.y = -0.27; el.add(cuff); parts.cuffs.push(cuff);
     const hand = new THREE.Mesh(new THREE.SphereGeometry(0.072, 20, 14), S); hand.scale.set(0.9, 1.1, 0.75); hand.position.y = -0.34; el.add(hand);
     const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.022, 0.04, 4, 8), S); thumb.position.set(-0.05 * s, -0.31, 0.04); thumb.rotation.z = 0.6 * s; el.add(thumb);
     arms.push({ sh, el, hand });
@@ -338,7 +338,7 @@ export function character({ skin = '#e9b48c', shirt = '#2f5fd0', pants = '#262b3
   }
   root.traverse(o => { if (o.isMesh) o.castShadow = true; });
 
-  const c = { root, hips, spine, head, arms, legs, face, mouth: { inner, smile, teeth } };
+  const c = { root, hips, spine, head, arms, legs, face, parts, mouth: { inner, smile, teeth } };
   // ---- pose controls (call every frame; each one sets the joints it owns)
   c.rest = () => {
     arms.forEach(({ sh, el }, i) => { const s = i ? 1 : -1; sh.rotation.set(0.05, 0, 0.12 * s); el.rotation.set(-0.25, 0, 0); });
