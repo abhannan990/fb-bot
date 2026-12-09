@@ -34,10 +34,11 @@ SCENES = {
     "orbit": "Earth and the Moon's orbit to scale with the asteroid's path at its true distance. Compare with the Moon.",
     "size": "the asteroid next to everyday things of similar size. Say how big it is.",
     "countdown": "a launch clock counting down to lift-off. Say when it launches (UTC).",
+    "flyby": "a big Earth with the asteroid streaking past. Any extra fact about the asteroid.",
     "outro": "the globe turns slowly; one question for the comments, then 'Follow for daily Earth and space updates.' Last scene only.",
 }
 KIND_SCENES = {"storm": ["hook", "where", "swirl", "stat", "gauge", "outro"],
-               "asteroid": ["hook", "orbit", "stat", "size", "outro"],
+               "asteroid": ["hook", "orbit", "stat", "size", "flyby", "outro"],
                "launch": ["hook", "where", "countdown", "stat", "outro"],
                "quake": ["hook", "where", "gauge", "stat", "outro"],
                "aurora": ["hook", "where", "gauge", "outro"]}
@@ -51,6 +52,7 @@ Rules:
 - 85 to 125 words in total. Flowing speech: link ideas with "and", "so", "which means", "now", "here's the thing".
   Mix sentence lengths; never two short choppy sentences in a row.
 - Explain why it matters or why it is amazing in everyday terms (compare with things people know), using only facts.
+- Describe sizes honestly (never call a small rock "massive"); use "size_word" when it is given.
 - Never describe the pictures ("watch the globe", "here on the map"): talk about the event itself.
 - Get the timing right from "timing": future tense for what has not happened yet, present for what is happening.
 - Only use comparisons that are in the facts (never invent "that's like X football pitches"). Write numbers in
@@ -85,6 +87,14 @@ def _nearest_land(lon, lat):
     return best
 
 
+def _the(name):
+    plural = ("Maldives", "Philippines", "Bahamas", "Seychelles", "Comoros", "Netherlands", "Solomon Is.", "Marshall Is.",
+              "United States of America", "United Kingdom", "United Arab Emirates", "Dominican Rep.", "Central African Rep.")
+    name = {"Solomon Is.": "Solomon Islands", "Marshall Is.": "Marshall Islands", "United States of America": "United States",
+            "Dominican Rep.": "Dominican Republic", "Central African Rep.": "Central African Republic"}.get(name, name)
+    return f"the {name}" if any(name.startswith(p.split(" Is.")[0].split(" Rep.")[0]) for p in plural) else name
+
+
 def _ocean(lon, lat):
     lon = (lon + 180) % 360 - 180
     if 20 <= lon <= 147 and lat < 25:
@@ -112,8 +122,14 @@ def facts(st):
         kmh, mph = _round(kts * 1.852, 5), _round(kts * 1.151, 5)
         cat = 5 if kts >= 137 else 4 if kts >= 113 else 3 if kts >= 96 else 2 if kts >= 83 else 1 if kts >= 64 else 0
         d, land, (llon, llat) = _nearest_land(st["lon"], st["lat"])
-        f.update(name=st["name"], winds=f"{kmh} kilometres per hour ({mph} miles per hour)",
+        land = _the(land)
+        f.update(name=st["name"], winds=f"{kmh} kilometres per hour, that's {mph} miles per hour",
                  strength=f"as strong as a Category {cat} hurricane" if cat else "below hurricane strength",
+                 scale_meaning={1: "very dangerous winds that will produce some damage",
+                                2: "extremely dangerous winds that will cause extensive damage",
+                                3: "devastating damage will occur", 4: "catastrophic damage will occur",
+                                5: "catastrophic damage will occur"}.get(cat),
+                 scale_note=f"Category {cat} out of 5 on the hurricane wind scale" if cat else None,
                  where=f"over {_ocean(st['lon'], st['lat'])}", nearest_land=land,
                  position=f"about {_round(d, 50):,} kilometres {_compass(llon, llat, st['lon'], st['lat'])} of {land}",
                  latest_position_observed=f"{f['timing']} ({f['time_utc']})")
@@ -139,13 +155,14 @@ def facts(st):
                                      if dist < 384400 else f"about {dist / 384400:.1f} times the distance to the Moon"),
                  speed=f"{st['speed_kms']} kilometres per second, about {_round(st['speed_kms'] * 3600, 1000):,} kilometres per hour",
                  size_estimate=f"about {size} metres across (estimated from its brightness)" if size else None,
-                 danger=("too small to be dangerous: a rock this size would break up high in the atmosphere"
+                 size_word="small" if size and size < 30 else "large" if size and size > 140 else "medium-sized",
+                 danger=("too small to be dangerous, because a rock this size would break up high in the atmosphere"
                          if size and size < 20 else "no chance of hitting Earth on this pass"))
         if m:
             idx = ord(m.group(2)) - ord("A") - (1 if m.group(2) > "I" else 0)     # half-month letter, I unused
             mon = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
                    "November", "December"][min(11, idx // 2)]
-            f["discovered"] = f"in the {'first' if idx % 2 == 0 else 'second'} half of {mon} {m.group(1)} (its name says so)"
+            f["discovered"] = f"in the {'first' if idx % 2 == 0 else 'second'} half of {mon} {m.group(1)}"
         things = [("a person", 1.8), ("a car", 4.5), ("a bus", 12), ("a house", 10), ("a blue whale", 30),
                   ("a jumbo jet", 70), ("a football pitch", 105), ("the Eiffel Tower", 330)]
         if size:
@@ -253,30 +270,65 @@ def write(f):
                 drafts.append(j)
         if len(drafts) >= 2 or (drafts and attempt):
             break
-    if drafts:
-        return max(drafts, key=lambda d: d["score"])
-    return builtin(f)
+    base = builtin(f)
+    base["score"] = S.score(base) + float(os.environ.get("TODAY_BUILTIN_BONUS", "4"))
+    log(f"Built-in script: score {base['score']} (with bonus)")
+    return max(drafts + [base], key=lambda d: d["score"])
 
 
 def builtin(f):
+    """Hand-written, fact-only scripts with a few ways to say each line: always correct and flowing."""
+    import random
+    rnd = random.Random(f.get("event", "") + dt.date.today().isoformat())
+    pick = lambda *xs: rnd.choice([x for x in xs if x])
     k = f["kind"]
+    follow = "and follow for daily Earth and space updates."
     if k == "storm":
-        sc = [{"type": "hook", "say": f"Right now a monster storm is spinning {f['where']}, and it's called {f['name']}."},
-              {"type": "where", "say": f"It's heading {f.get('heading', 'across the ocean')}, and right now it sits {f['position']}."},
-              {"type": "stat", "stat": "wind_kmh", "say": f"Its winds are blowing at {f['winds']}, which makes it {f['strength']}."},
-              {"type": "outro", "say": "Have you ever been through a storm like this? Tell me in the comments, and follow for daily Earth and space updates."}]
+        short = f["name"].split()[-1]
+        cat = (f.get("gauge") or {}).get("value", 0)
+        big = cat >= 4
+        sc = [{"type": "hook", "say": pick(
+                   f"Right now, one of the strongest storms on the planet is spinning {f['where']}." if big else None,
+                   f"A {'monster' if big else 'powerful'} storm called {f['name']} is spinning {f['where']} right now.",
+                   f"Something huge is spinning {f['where']} right now, and it has a name: {short}.")},
+              {"type": "where", "say": pick(
+                   f"This is {f['name']}, and its latest position puts it {f['position']}, moving {f.get('heading', 'slowly')}.",
+                   f"{short} was last fixed {f['position']}, and it's heading {f.get('heading', 'across the ocean')}.")},
+              {"type": "swirl", "say": pick(
+                   "Storms like this feed on warm ocean water, pulling bands of cloud into a tight spiral around a calm eye.",
+                   "It draws its energy from warm sea water, and the faster that air spirals in, the stronger the winds get.")},
+              {"type": "stat", "stat": "wind_kmh", "say": f"Its sustained winds are around {f['winds']}, which makes it {f['strength']}."}]
+        if cat:
+            sc.append({"type": "gauge", "say": f"That's {f['scale_note']}, a level where forecasters warn that {f['scale_meaning']} if it reaches land."})
+        sc.append({"type": "outro", "say": pick(f"Should we keep tracking {short} tomorrow? Tell me in the comments, {follow}",
+                                                f"Have you ever lived through a storm like this? Tell me in the comments, {follow}")})
     elif k == "asteroid":
-        sc = [{"type": "hook", "say": f"An asteroid called {f['name']} is about to fly past Earth, closer than the Moon."},
-              {"type": "orbit", "say": f"At its closest, {f['closest_approach']}, it passes {f['distance']} away, which is {f['compared_with_moon']}."},
-              {"type": "stat", "stat": "speed_kmh", "say": f"And it's moving fast, at {f['speed']}, {f['speed_compared']}."},
-              {"type": "size", "say": f"But don't worry, it's {f.get('size_estimate', 'small')}, so it's {f['danger']}."},
-              {"type": "outro", "say": "Would you want to watch it through a telescope? Tell me in the comments, and follow for daily Earth and space updates."}]
+        when = f.get("timing", "")
+        hrs = re.match(r"in about (\d+) hours", when)
+        close = "between Earth and the Moon" if "percent" in f["compared_with_moon"] else "past Earth"
+        sc = [{"type": "hook", "say": pick(
+                   f"In about {hrs.group(1)} hours, a {f.get('size_word', 'small')} asteroid will slip {close}." if hrs else None,
+                   f"A {f.get('size_word', 'small')} asteroid is about to fly {close}, and you won't feel a thing." if hrs else None,
+                   f"A {f.get('size_word', 'small')} asteroid has just flown {close}.")},
+              {"type": "orbit", "say": f"It's called {f['name']}, and at its closest, at {f['closest_approach'].split(', ')[-1]}, it will be {f['distance']} away, only {f['compared_with_moon']}."},
+              {"type": "stat", "stat": "speed_kmh", "say": f"It's flying at {f['speed']}, {f['speed_compared']}."}]
+        if f.get("size_estimate"):
+            sc.append({"type": "size", "say": f"But it's only {f['size_estimate'].split(' (')[0]}, {f.get('size_compared', '')}, so it's {f['danger']}."})
+        if f.get("discovered"):
+            sc.append({"type": "flyby", "say": f"And here's the wild part: astronomers only spotted it {f['discovered']}."})
+        sc.append({"type": "outro", "say": pick(f"Would you want to see a rock like this up close? Tell me in the comments, {follow}",
+                                                f"How many of these do you think pass us every year? Tell me in the comments, {follow}")})
     else:
         sc = [{"type": "hook", "say": f"Here's what is happening right now: {f['event']}."},
               {"type": "where" if k != "aurora" else "gauge", "say": "And this is exactly where it is happening, drawn from live data."},
-              {"type": "outro", "say": "What should we track tomorrow? Tell me in the comments, and follow for daily Earth and space updates."}]
-    return {"title": f"{f['event']}: live data explained", "headline": today_render.KIND_LABEL.get(k, "TODAY"),
-            "tags": [f["event"], k, "space news", "earth today", "shorts"], "scenes": sc, "writer": "built-in"}
+              {"type": "outro", "say": f"What should we track tomorrow? Tell me in the comments, {follow}"}]
+    head = {"storm": f"{(f.get('name') or '').split()[-1].upper()} IS SPINNING", "asteroid": "ASTEROID PASSES CLOSE"}.get(k)
+    kmh = ((f.get("stats") or {}).get("wind_kmh") or ("", ""))[0].lower()
+    title = {"storm": f"{f.get('name')}: {kmh} winds right now",
+             "asteroid": f"Asteroid {f.get('name')} passes closer than the Moon"}.get(k, f"{f['event']}: live data explained")
+    return {"title": title[:80], "headline": head or today_render.KIND_LABEL.get(k, "TODAY"),
+            "tags": [f["event"], k, f"{k} today", "space news", "earth today", "science news", "live data", "shorts"],
+            "scenes": sc, "writer": "built-in"}
 
 
 # ---------------------------------------------------------------- beats
@@ -302,9 +354,10 @@ def _same(a, b):
     return a["type"] == b["type"] and a.get("stat") == b.get("stat") and bool(a.get("zoom")) == bool(b.get("zoom"))
 
 
-def _beat(kind, x, words, prev, f):
+def _beat(kind, x, words, prev, f, after=None):
     text = " ".join(w for w, _, _ in words).lower()
-    ok = lambda b: (not _same(b, x) and not _same(b, prev) and (b["type"] != "stat" or b["stat"] in f.get("stats", {}))
+    after = after or {"type": ""}
+    ok = lambda b: (not _same(b, x) and not _same(b, prev) and not _same(b, after) and (b["type"] != "stat" or b["stat"] in f.get("stats", {}))
                     and (b["type"] != "gauge" or "gauge" in f))
     for pat, b in CUES.get(kind, []):
         if re.search(pat, text) and ok(b):
@@ -318,7 +371,7 @@ def split_beats(timeline, kind, f):
     out = list(timeline)
     for _ in range(3):
         nxt, changed = [], False
-        for x in out:
+        for j, x in enumerate(out):
             ws = x["words"]
             if x["type"] in ("hook", "outro") or x["dur"] < SPLIT_AT or len(ws) < 6:
                 nxt.append(x)
@@ -332,7 +385,7 @@ def split_beats(timeline, kind, f):
                 continue
             mid = x["start"] + x["dur"] / 2
             k = min(cands, key=lambda i: abs(ws[i][1] - mid))
-            beat = _beat(kind, x, ws[k:], nxt[-1] if nxt else {"type": ""}, f)
+            beat = _beat(kind, x, ws[k:], nxt[-1] if nxt else {"type": ""}, f, out[j + 1] if j + 1 < len(out) else None)
             if not beat:
                 nxt.append(x)
                 continue

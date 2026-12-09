@@ -164,8 +164,8 @@ NUM = re.compile(r"\d[\d,.]*")
 
 
 def _near(n, ok):
-    """A number is fine when it is in the facts, or is a fact rounded (24,800 for 24,817; 57 for 57,000 said as
-    "57 thousand"), within 3%."""
+    """A number is fine when it is in the facts, or is a fact ROUNDED the way people speak (24,800 or 25,000 for
+    24,817; 57 for 57,000 said as "57 thousand"). Never a different number (240 for 230)."""
     if n in ok:
         return True
     try:
@@ -177,8 +177,17 @@ def _near(n, ok):
             f = float(o)
         except ValueError:
             continue
+        if not f:
+            continue
         for k in (1, 1e3, 1e6, 1e9, 1e12):
-            if f and abs(v * k - f) / f <= 0.03:
+            x = v * k
+            if abs(x - f) / f > 0.04:
+                continue
+            for d in range(0, 13):                      # x must be f rounded to some power of ten
+                step = 10 ** d
+                if abs(round(f / step) * step - x) < 1e-6 * max(1, x):
+                    return True
+            if abs(round(f, 1) - x) < 1e-9 or abs(round(f) - x) < 1e-9:
                 return True
     return False
 
