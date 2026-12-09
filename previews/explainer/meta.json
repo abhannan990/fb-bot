@@ -1,10 +1,10 @@
 {
- "title": "How Big Is People's Republic of China Compared to Greenland? (True Size) #shorts",
- "description": "Everyone thinks they know how big People's Republic of China is, but have you ever seen it next to Greenland?\n\nPeople's Republic of China vs Greenland compared at true scale (equal-area projection), with real numbers.\nData: Wikidata, Natural Earth. Imagery: NASA Blue Marble. Flags: flag-icons (MIT).\nNarration voice is AI-generated.\n\n#PeoplesRepublicofChina #Greenland #PeoplesRepublicofChinavsGreenland #truesize #shorts #geography #maps\n\nMap ID: CHN-GRL",
+ "title": "How Big Is China Compared to Greenland? (True Size) #shorts",
+ "description": "Everyone thinks they know how big China is, but have you ever seen it next to Greenland?\n\nGreenland vs China compared at true scale (equal-area projection), with real numbers.\nData: Wikidata, Natural Earth. Imagery: NASA Blue Marble. Flags: flag-icons (MIT).\nNarration voice is AI-generated.\n\n#China #Greenland #ChinavsGreenland #truesize #shorts #geography #maps\n\nMap ID: GRL-CHN",
  "tags": [
-  "People's Republic of China",
+  "China",
   "Greenland",
-  "People's Republic of China vs Greenland",
+  "China vs Greenland",
   "true size",
   "country comparison",
   "geography",
@@ -16,29 +16,29 @@
   "true size map"
  ],
  "writer": "built-in",
- "seconds": 45.5,
+ "seconds": 41.1,
  "script": [
   {
    "type": "title",
-   "say": "Everyone thinks they know how big People's Republic of China is, but have you ever seen it next to Greenland?"
+   "say": "Everyone thinks they know how big China is, but have you ever seen it next to Greenland?"
   },
   {
    "type": "overlay",
-   "say": "So let's pick up Greenland and drop it right on top of People's Republic of China, at true scale, and watch how much ground is left uncovered."
+   "say": "So let's pick up Greenland and drop it right on top of China, at true scale, and watch how much ground is left uncovered."
   },
   {
    "type": "fit",
-   "say": "In fact People's Republic of China is 4.4 times bigger, which means you could fit Greenland inside it more than 4 times over."
+   "say": "In fact China is 4.4 times bigger, which means you could fit Greenland inside it more than 4 times over."
   },
   {
    "type": "compare",
    "metric": "population",
-   "say": "And the people follow the land, with 1.4 billion people in People's Republic of China against 57,000 people in Greenland."
+   "say": "And the people follow the land, with 1.4 billion people in China against 57,000 people in Greenland."
   },
   {
    "type": "compare",
    "metric": "gdp",
-   "say": "But here's the twist, because the economy tells the opposite story: 18 trillion US dollars for People's Republic of China, and 3.2 billion US dollars for Greenland."
+   "say": "But here's the twist, because the economy tells the opposite story: 3.2 billion US dollars for Greenland, and 18 trillion US dollars for China."
   },
   {
    "type": "outro",
@@ -46,24 +46,13 @@
   }
  ],
  "facts": {
-  "A": "People's Republic of China",
-  "B": "Greenland",
-  "bigger": "People's Republic of China",
+  "A": "Greenland",
+  "B": "China",
+  "bigger": "China",
   "smaller": "Greenland",
   "times_bigger": "4.4",
   "distance_km": "7,681 kilometres",
   "numbers": {
-   "People's Republic of China": {
-    "area": "9.6 million square kilometres",
-    "population": "1.4 billion people",
-    "density": "147 people per square kilometre",
-    "gdp": "18 trillion US dollars",
-    "gdp_per_person": "12,800 US dollars",
-    "life_expectancy": "79 years",
-    "highest_m": "8,849 metres",
-    "capital": "Beijing",
-    "highest_point": "Mount Everest"
-   },
    "Greenland": {
     "area": "2.2 million square kilometres",
     "population": "57,000 people",
@@ -74,14 +63,25 @@
     "highest_m": "3,694 metres",
     "capital": "Nuuk",
     "highest_point": "Gunnbjørn Fjeld"
+   },
+   "China": {
+    "area": "9.6 million square kilometres",
+    "population": "1.4 billion people",
+    "density": "147 people per square kilometre",
+    "gdp": "18 trillion US dollars",
+    "gdp_per_person": "12,800 US dollars",
+    "life_expectancy": "79 years",
+    "highest_m": "8,849 metres",
+    "capital": "Beijing",
+    "highest_point": "Mount Everest"
    }
   },
   "ratios": {
-   "population": "People's Republic of China has 24817.4x the population of Greenland",
-   "density": "People's Republic of China has 5621.4x the density of Greenland",
-   "gdp": "People's Republic of China has 5551.4x the gdp of Greenland",
-   "gdp_per_person": "Greenland has 4.5x the gdp per person of People's Republic of China",
-   "life_expectancy": "People's Republic of China has 1.1x the life expectancy of Greenland"
+   "population": "China has 24817.4x the population of Greenland",
+   "density": "China has 5621.4x the density of Greenland",
+   "gdp": "China has 5551.4x the gdp of Greenland",
+   "gdp_per_person": "Greenland has 4.5x the gdp per person of China",
+   "life_expectancy": "China has 1.1x the life expectancy of Greenland"
   }
  }
 }
