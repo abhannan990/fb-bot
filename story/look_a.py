@@ -1233,33 +1233,30 @@ def sc_flow_round(S, dur):
 
 
 def render_part(timeline, part, parts, out_dir, samples=16):
+    """Every part renders every parts-th frame of the whole reel, so all machines finish at about the same time
+    (scenes differ a lot in render cost)."""
+    import time
     tl = json.load(open(timeline))
-    beats = tl["beats"]
-    # balance parts by duration
-    order = sorted(range(len(beats)), key=lambda i: -beats[i]["dur"])
-    load = [0.0] * parts
-    mine = []
-    for i in order:
-        k = min(range(parts), key=lambda j: load[j])
-        load[k] += beats[i]["dur"]
-        if k == part:
-            mine.append(i)
     os.makedirs(out_dir, exist_ok=True)
-    for i in sorted(mine):
-        b = beats[i]
+    g = 0
+    for b in tl["beats"]:
+        i = b["i"]
         name = (b.get("a") or {}).get("scene", "comet_fly")
         dur = b["dur"]
+        n = max(1, int(math.ceil(dur * RFPS)))
+        mine = [f for f in range(n) if (g + f) % parts == part]
+        g += n
+        todo = [f for f in mine if not os.path.exists(os.path.join(out_dir, f"b{i:02d}_{f:04d}.jpg"))]
+        if not todo:
+            continue
         S = Scene(samples)
         upd = globals()[f"sc_{name}"](S, dur)
-        n = max(1, int(math.ceil(dur * RFPS)))
-        print(f"beat {i} {name}: {n} frames", flush=True)
-        for f in range(n):
-            path = os.path.join(out_dir, f"b{i:02d}_{f:04d}.jpg")
-            if os.path.exists(path):
-                continue
+        t0 = time.time()
+        for f in todo:
             upd(f / RFPS)
             S.bpy.context.view_layer.update()
-            S.render(path)
+            S.render(os.path.join(out_dir, f"b{i:02d}_{f:04d}.jpg"))
+        print(f"beat {i} {name}: {len(todo)} frames, {(time.time() - t0) / len(todo):.1f} s each", flush=True)
 
 
 # ======================================================================= compose side
