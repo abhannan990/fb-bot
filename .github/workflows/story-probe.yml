@@ -1,0 +1,64 @@
+name: Story reels - tool check
+
+# Checks the free tools for the story reels on GitHub's machines: Blender (3D look) render speed, and Cloudflare's free
+# image models (illustrated look). Saves the test pictures in previews/story/ on the branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["story/probe*", ".github/workflows/story-probe.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender
+        run: |
+          mkdir -p previews/story
+          wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz -O /tmp/b.tar.xz && tar -xf /tmp/b.tar.xz -C /tmp && echo "BLENDER $(/tmp/blender-4.2.3-linux-x64/blender --version | head -1)"
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libegl1 libgl1 libxi6 libxkbcommon0 libsm6 > /dev/null
+          xvfb-run -a /tmp/blender-4.2.3-linux-x64/blender -b --python story/probe_blender.py 2>&1 | grep -E "SECONDS|FAILED|Error" || true
+          cp /tmp/probe*.png previews/story/ || true
+          nproc
+      - name: Cloudflare image models
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          curl -s -H "Authorization: Bearer $CF_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/ai/models/search?task=Text-to-Image&per_page=50" \
+            | python3 -c "import sys,json; [print('IMGMODEL', m['name'], '|', (m.get('description') or '')[:70].replace(chr(10),' ')) for m in json.load(sys.stdin).get('result',[])]"
+          python3 - <<'PY'
+          import os, json, base64, time, urllib.request
+          acct, tok = os.environ["CF_ACCOUNT_ID"], os.environ["CF_API_TOKEN"]
+          prompt = ("1950s jet airliner flying above clouds at sunset, editorial illustration, flat colours, bold shapes, "
+                    "grainy texture, warm orange and teal palette, vertical poster composition")
+          for model, body in (("@cf/black-forest-labs/flux-1-schnell", {"prompt": prompt, "steps": 6}),
+                              ("@cf/leonardo/lucid-origin", {"prompt": prompt, "width": 768, "height": 1344}),
+                              ("@cf/black-forest-labs/flux-2-klein-4b", {"prompt": prompt, "width": 768, "height": 1344})):
+              t = time.time()
+              try:
+                  req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/{model}",
+                        data=json.dumps(body).encode(), headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
+                  raw = urllib.request.urlopen(req, timeout=120).read()
+                  try:
+                      j = json.loads(raw); img = base64.b64decode(j["result"]["image"])
+                  except Exception:
+                      img = raw
+                  name = model.split("/")[-1]
+                  open(f"previews/story/cf-{name}.jpg", "wb").write(img)
+                  print("IMGOK", model, len(img), round(time.time() - t, 1), "s")
+              except Exception as e:
+                  print("IMGFAIL", model, str(e)[:200], getattr(e, "read", lambda: b"")()[:300])
+          PY
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "explainer-test-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add previews/story
+          git commit -m "story: probe [skip ci]" && git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" || true
