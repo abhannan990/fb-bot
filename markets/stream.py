@@ -170,8 +170,21 @@ def run(args):
         from live import ytlive
         title, desc, tags = meta(feed)
         if ytlive.enabled():
-            yt_id, url = ytlive.start(title, desc, None, tags)
-            if yt_id and not os.environ.get("LIVE_RESUME"):
+            reused, event = False, None
+            if VIDEO_HOURS > 6 and not os.environ.get("LIVE_RESUME"):
+                event = f"{VIDEO_ID}-{int(time.time())}"         # a new video gets its own id under VIDEO_ID
+                try:
+                    bid = ytlive.find_active(VIDEO_ID)[0]           # the last block left its video open
+                    if bid and keep_open(bid, args.seconds, quiet=True):
+                        reused, event = True, VIDEO_ID
+                    elif bid:
+                        ytlive.end(bid)                             # too old to fit another block: close it
+                except Exception as e:
+                    log(f"(open video check: {str(e)[:120]})")
+            yt_id, url = ytlive.start(title, desc, event, tags)
+            if reused:
+                log(f"Carrying on in the open live video https://youtu.be/{yt_id}")
+            if yt_id and not os.environ.get("LIVE_RESUME") and not reused:
                 try:
                     from markets import thumb
                     import tempfile
@@ -263,11 +276,36 @@ def run(args):
         out.close()
         if handover:                 # new code on main: restart into the same YouTube video (it stays live)
             hand_over(yt_id, handover, time.time() - t0)
-        if yt_id:
+        if yt_id and not keep_open(yt_id, 20700):
             from live import ytlive
             ytlive.end(yt_id)
     log("Stream ended")
     return 0
+
+
+# One live video for up to ~11.75 hours (YouTube saves a live as a video only if it is under 12 hours): a block
+# that ends early enough leaves the video open, and the next block (queued by the workflow) carries on in it.
+VIDEO_HOURS = float(os.environ.get("MARKETS_VIDEO_HOURS", "11.75"))
+VIDEO_ID = os.environ.get("MARKETS_VIDEO_ID", "ah-markets-24-7")
+
+
+def keep_open(yt_id, block_seconds, quiet=False):
+    if VIDEO_HOURS <= 6 or not block_seconds or os.environ.get("MARKETS_KEEP_OPEN", "1") == "0":
+        return False
+    try:
+        import datetime as dt
+        from live import ytlive
+        b = ytlive._call("GET", f"liveBroadcasts?part=snippet&id={yt_id}", ytlive._token())["items"][0]["snippet"]
+        started = dt.datetime.fromisoformat(b["actualStartTime"].replace("Z", "+00:00"))
+        age = (dt.datetime.now(dt.timezone.utc) - started).total_seconds() / 3600
+        nxt = float(block_seconds or 20700) / 3600
+        if age + nxt + 0.25 < VIDEO_HOURS:
+            log(f"Live video is {age:.1f} h old: {'carrying on in it' if quiet else 'left open for the next block'}")
+            return True
+        log(f"Live video is {age:.1f} h old: {'closing it, starting a new one' if quiet else 'closing it'}")
+    except Exception as e:
+        log(f"(keep-open check failed, closing the video: {str(e)[:120]})")
+    return False
 
 
 UPDATE_EVERY = int(os.environ.get("LIVE_UPDATE_EVERY", "300"))

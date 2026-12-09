@@ -1,0 +1,56 @@
+name: Money Shorts test (sample)
+
+# Makes sample money-by-country Shorts for AH MARKETS from official data (World Bank, ILOSTAT) with the free
+# Microsoft voice. Nothing is uploaded: videos + titles/descriptions are saved in previews/moneyshorts/ on the branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/markets-shorts**"]
+    paths: ["moneyshorts/**", ".github/workflows/moneyshorts-*.yml", "markets/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: moneyshorts-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Make sample Shorts
+        if: "!contains(github.event.head_commit.message, '[upload-test]')"
+        run: |
+          rm -rf previews/moneyshorts && mkdir -p previews/moneyshorts
+          python -m moneyshorts.make --count 3 --out-dir previews/moneyshorts || true
+          python -m moneyshorts.make --topic vs --a PAK --b GBR --out-dir previews/moneyshorts/vs || true
+          python -m moneyshorts.make --topic salary --out-dir previews/moneyshorts/salary || true
+          python -m moneyshorts.make --topic minwage --out-dir previews/moneyshorts/minwage || true
+          cp data/moneyshorts.json previews/moneyshorts/data.json || true
+          for f in $(find previews/moneyshorts -name '*.mp4'); do ffmpeg -loglevel error -y -ss 12 -i "$f" -frames:v 1 -q:v 3 "${f%.mp4}-12s.jpg" || true; done
+      - name: Private test upload to AH MARKETS (only when the commit message says [upload-test])
+        if: contains(github.event.head_commit.message, '[upload-test]')
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_MARKETS_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_MARKETS_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_MARKETS_REFRESH_TOKEN }}
+          MONEY_PRIVACY: private
+        run: python -m moneyshorts.make --upload 1 --out-dir out
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "moneyshorts-test-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add previews/moneyshorts
+          git commit -m "money shorts test: sample" && git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" || true

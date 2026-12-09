@@ -14,6 +14,10 @@ concurrency:
   group: markets-live
   cancel-in-progress: false
 
+permissions:
+  contents: read
+  actions: write
+
 jobs:
   live:
     if: vars.MARKETS_ENABLED != 'false'
@@ -26,6 +30,16 @@ jobs:
           HAS_KEY: ${{ secrets.YT_MARKETS_REFRESH_TOKEN != '' }}
         run: |
           if [ "$HAS_KEY" = "true" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Markets channel not connected yet (secret YT_MARKETS_REFRESH_TOKEN)"; fi
+      - name: Queue the next block
+        # GitHub's 15-minute schedule rarely fires, so each block queues the next one itself: it waits in the
+        # markets-live queue and starts as soon as this block ends.
+        if: steps.key.outputs.go == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run markets-live.yml --repo "${{ github.repository }}" --ref main || echo "could not queue the next block"
+          # one new money Short per block (about 4 a day, spread out)
+          gh workflow run moneyshorts-upload.yml --repo "${{ github.repository }}" --ref main || echo "could not start the Short upload"
       - if: steps.key.outputs.go == '1'
         uses: actions/checkout@v4
       - if: steps.key.outputs.go == '1'
