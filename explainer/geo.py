@@ -88,6 +88,8 @@ class Shape:
         cx = sum(_centroid(p) * abs(_area(p)) for p in keep) / self.area_km2
         self.rings = [p - cx for p in keep]
         self.center_ll = (float(lon0), float(lat0))
+        self.lon0, self.lat0, self.offset = float(lon0), float(lat0), cx
+        self.iso2 = (feature["properties"].get("ISO_A2_EH") or feature["properties"].get("ISO_A2") or "").lower()
         allp = np.vstack(self.rings)
         self.min, self.max = allp.min(0), allp.max(0)
         self.size = self.max - self.min   # km wide, km tall
@@ -101,6 +103,17 @@ class Shape:
             y = r[:, 0] * s + r[:, 1] * c
             out.append(np.stack([cx + x * scale, cy - y * scale], axis=1))
         return out
+
+
+def laea_inv(x, y, lon0, lat0):
+    """Inverse of laea(): km -> lon, lat (degrees)."""
+    p0 = math.radians(lat0)
+    rho = np.hypot(x, y)
+    rho = np.where(rho < 1e-9, 1e-9, rho)
+    c = 2 * np.arcsin(np.clip(rho / (2 * R), -1, 1))
+    lat = np.arcsin(np.clip(np.cos(c) * math.sin(p0) + y * np.sin(c) * math.cos(p0) / rho, -1, 1))
+    lon = math.radians(lon0) + np.arctan2(x * np.sin(c), rho * math.cos(p0) * np.cos(c) - y * math.sin(p0) * np.sin(c))
+    return np.degrees(lon), np.degrees(lat)
 
 
 def distance_km(a, b):

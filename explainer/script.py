@@ -13,31 +13,33 @@ import requests
 from bot.util import log
 
 SCENES = {
-    "title": "both country shapes side by side with VS. Use for the opening hook only.",
-    "overlay": "the smaller country slides on top of the bigger one at TRUE scale. The key visual: use it once, early.",
-    "fit": "the smaller country's shape repeated to show how many fit inside the bigger one (uses times_bigger).",
+    "title": "HOOK. A spinning 3D Earth flies to the two countries. Use for the opening line only: the most surprising question or claim.",
+    "overlay": "the smaller country is lifted and dropped on top of the bigger one at TRUE scale, real satellite terrain. The key visual: use it once, early.",
+    "fit": "copies of the smaller country pop up one by one to show how many fit inside the bigger one (uses times_bigger).",
     "compare": "two growing columns for one metric. Needs \"metric\": one of area, population, density, gdp, gdp_per_person, life_expectancy, highest_m (only metrics that have numbers for BOTH countries).",
-    "fact": "one country's shape with one big number. Needs \"country\" (exact name), \"metric\" (as above) and a 1-3 word \"headline\".",
-    "outro": "a question for the comments. Use for the last scene only.",
+    "fact": "one country's satellite shape with one big counting number. Needs \"country\" (exact name), \"metric\" (as above) and a 1-3 word \"headline\".",
+    "locate": "the globe turns from one country to the other with an arc between them (uses distance_km).",
+    "outro": "the globe spins slowly with both countries lit; one question for the comments. Last scene only.",
 }
 
-SYSTEM = f"""You write narration for YouTube Shorts / Facebook Reels that compare two countries with maps and charts.
-Audience: international, curious, scrolling fast. Tone: punchy, surprising, friendly, like a top geography Shorts creator.
+SYSTEM = f"""You write the voice-over for a YouTube Short / Facebook Reel that compares two countries with a 3D globe,
+satellite maps and animated charts. Audience: international, curious, scrolling fast. Style: a top geography Shorts
+narrator: confident, warm, surprising, ONE continuous story that flows from line to line.
 Rules:
 - Use ONLY the facts given. Say numbers exactly as written in the facts (you may drop the word "about" or "people").
   Never invent a number, date, ranking or claim. No politics, no borders or disputes, no religion, no insults.
-- 80 to 100 words in total (the Short must stay under 60 seconds). Short spoken sentences (4 to 16 words). Plain English, no emojis or hashtags.
-- Scene 1 is "title": a hook that makes people stay, under 12 words, often a question.
+- 105 to 135 words in total (it must stay under 55 seconds when read).
+- FLOW: this is read in one take, so it must sound like natural speech, not a list. Link ideas with words like
+  "and", "but", "so", "which means", "now", "here's the thing". Mix sentence lengths (6 to 24 words). Never two
+  short choppy sentences in a row. No sentence fragments like "Pakistan. Huge." Each scene's text continues from the
+  previous one.
+- Scene 1 is "title": a hook that makes people stay, under 14 words (a bold question or a surprising claim).
+- Build to a twist that flips the first impression (for example, the economy or density tells the opposite story).
 - The last scene is "outro": one question that gets comments, then "Follow for more."
-- 5 or 6 scenes. Each scene type from this list, each with "say" (1 to 3 sentences that match the visual):
+- 5 to 7 scenes, no scene type more than twice. Each scene has "say" (1 to 3 sentences matching its visual):
 {json.dumps(SCENES, indent=1)}
-Make it feel like a story, not a list: hook, the big visual surprise, then a twist that flips the first impression
-(for example "but the economy tells the opposite story"), then the comment question. Talk to the viewer ("you").
-Example of the style (different countries, made-up numbers, do NOT reuse): "Japan looks tiny on the map. But is it?
-Drop Japan onto Germany, at true scale. It stretches way past Germany's borders. Japan is 1 point 1 times bigger.
-And it packs in 125 million people. Germany? 84 million. But here's the twist..."
 Also return "title" (a YouTube title under 70 characters, curiosity-driven, no clickbait lies), "headline" (on-screen
-title, 2 to 6 words, CAPITALS allowed) and "tags" (8 to 12 search keywords).
+hook, 2 to 6 words, CAPITALS ok) and "tags" (8 to 12 search keywords).
 Answer only with JSON: {{"title": "...", "headline": "...", "tags": [...], "scenes": [{{"type": "...", "say": "...", ...}}]}}"""
 
 
@@ -123,7 +125,7 @@ def check(script, facts, A, B):
     if len(out) < 4 or out[0]["type"] != "title" or not any(s["type"] == "overlay" for s in out):
         return None
     words = sum(len(s["say"].split()) for s in out)
-    if not 65 <= words <= 112:
+    if not 85 <= words <= 150:
         log(f"Script: {words} words, not used")
         return None
     script["scenes"] = out
@@ -133,18 +135,19 @@ def check(script, facts, A, B):
 def builtin(facts, A, B):
     big, small, x = facts["bigger"], facts["smaller"], facts["times_bigger"]
     nb, ns = facts["numbers"][big], facts["numbers"][small]
+    na, nbm = facts["numbers"][A["name"]], facts["numbers"][B["name"]]
     scenes = [
-        {"type": "title", "say": f"How big is {big} really, next to {small}?"},
-        {"type": "overlay", "say": f"Drop {small} on top of {big}, at true scale. It covers only a small part."},
-        {"type": "fit", "say": f"{big} is {x} times bigger. That many {small}s fit inside it."},
+        {"type": "title", "say": f"Everyone thinks they know how big {big} is, but have you ever seen it next to {small}?"},
+        {"type": "overlay", "say": f"So let's pick up {small} and drop it right on top of {big}, at true scale, and watch how much ground is left uncovered."},
+        {"type": "fit", "say": f"In fact {big} is {x} times bigger, which means you could fit {small} inside it more than {int(float(x))} times over."},
     ]
     if A.get("population") and B.get("population"):
         scenes.append({"type": "compare", "metric": "population",
-                       "say": f"{big} has {nb.get('population', '')}. {small} has {ns.get('population', '')}."})
+                       "say": f"And the people follow the land, with {nb.get('population', '')} in {big} against {ns.get('population', '')} in {small}."})
     if A.get("gdp") and B.get("gdp"):
         scenes.append({"type": "compare", "metric": "gdp",
-                       "say": f"But the economy tells a different story. {facts['numbers'][A['name']]['gdp']} against {facts['numbers'][B['name']]['gdp']}."})
-    scenes.append({"type": "outro", "say": f"Which two countries should we compare next? Follow for more."})
+                       "say": f"But here's the twist, because the economy tells the opposite story: {na['gdp']} for {A['name']}, and {nbm['gdp']} for {B['name']}."})
+    scenes.append({"type": "outro", "say": "So which two countries should we compare next? Tell me in the comments, and follow for more."})
     return {"title": f"How Big Is {big} Compared to {small}? (True Size)", "headline": f"{big.upper()} vs {small.upper()}",
             "tags": [big, small, f"{big} vs {small}", "true size", "country comparison", "geography", "maps", "shorts"],
             "scenes": scenes, "writer": "built-in"}
@@ -154,7 +157,7 @@ def write(facts, A, B):
     prompt = "FACTS:\n" + json.dumps(facts, indent=1) + f"\nWrite the Short comparing {A['name']} and {B['name']}."
     for attempt in range(2):
         for fn in (_gemini, _groq):
-            txt = fn(prompt if attempt == 0 else prompt + "\nKeep strictly to the rules: only numbers from FACTS, 80-100 words.")
+            txt = fn(prompt if attempt == 0 else prompt + "\nKeep strictly to the rules: only numbers from FACTS, 105-135 words, flowing speech.")
             if not txt:
                 continue
             try:

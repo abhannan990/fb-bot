@@ -12,3 +12,4 @@ opencv-python-headless>=4.8,<5
 numpy>=1.26
 kokoro-onnx
 websocket-client>=1.7
+cairosvg>=2.7

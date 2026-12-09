@@ -1,54 +1,70 @@
-"""Draws the vertical Short (1080x1920, 30 fps): every scene keeps moving (sliding shapes, counting numbers, growing
-columns, drifting background, caption pops), because static screens lose viewers in the first seconds."""
+"""Draws the vertical Short (1080x1920, 30 fps). Something moves in every frame: a spinning, lit 3D globe, real
+satellite terrain inside the country shapes, a camera that punches in on every cut and keeps drifting, light
+sweeps, waving flags, counting numbers, popping shapes with particles, and word-by-word captions."""
 import math
 import os
-import random
 from functools import lru_cache
 
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from bot.util import FONTS
+from explainer import earth as E
 from explainer import facts as F
+from explainer import flags as FL
+from explainer import geo
 
 W, H, FPS = 1080, 1920, 30
-BG = (9, 14, 30)
 COL = {"A": (255, 184, 0), "B": (0, 200, 255)}
 WHITE = (255, 255, 255)
-YELLOW = (255, 214, 0)
-VIS_Y = 860          # centre of the picture area
-CAP_Y = 1470         # captions (kept above the Shorts buttons and description)
+YELLOW = (255, 221, 0)
+HEAD_Y = 190
+BADGE_Y = 300
+VIS_Y = 810            # centre of the picture area (360..1260)
+LABEL_Y = 1300
+CAP_Y = 1440           # captions: above the Shorts / Reels buttons and description
 
 
-# ---------- helpers ----------
+# ---------- easing ----------
+
+def clamp(x):
+    return min(max(x, 0.0), 1.0)
+
 
 def ease_out(x):
-    x = min(max(x, 0.0), 1.0)
-    return 1 - (1 - x) ** 3
+    return 1 - (1 - clamp(x)) ** 3
 
 
 def ease_io(x):
-    x = min(max(x, 0.0), 1.0)
+    x = clamp(x)
     return x * x * (3 - 2 * x)
 
 
 def back(x, s=1.7):
-    x = min(max(x, 0.0), 1.0)
+    x = clamp(x)
     return 1 + (s + 1) * (x - 1) ** 3 + s * (x - 1) ** 2
 
+
+# ---------- text ----------
 
 @lru_cache(64)
 def font(name, size):
     return ImageFont.truetype(os.path.join(FONTS, name), size)
 
 
-@lru_cache(512)
-def text_img(text, name, size, fill=WHITE, stroke=0, stroke_fill=(0, 0, 0)):
+@lru_cache(1024)
+def text_img(text, name, size, fill=WHITE, stroke=0, stroke_fill=(0, 0, 0), shadow=True):
     f = font(name, size)
     l, t, r, b = f.getbbox(text, stroke_width=stroke)
-    im = Image.new("RGBA", (r - l + 4, b - t + 4), (0, 0, 0, 0))
-    ImageDraw.Draw(im).text((2 - l, 2 - t), text, font=f, fill=fill, stroke_width=stroke, stroke_fill=stroke_fill)
+    pad = 14 if shadow else 2
+    im = Image.new("RGBA", (r - l + pad * 2, b - t + pad * 2), (0, 0, 0, 0))
+    if shadow:
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        ImageDraw.Draw(sh).text((pad - l + 4, pad - t + 7), text, font=f, fill=(0, 0, 0, 150), stroke_width=stroke,
+                                stroke_fill=(0, 0, 0, 150))
+        im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(5)))
+    ImageDraw.Draw(im).text((pad - l, pad - t), text, font=f, fill=fill, stroke_width=stroke, stroke_fill=stroke_fill)
     return im
 
 
@@ -68,76 +84,72 @@ def put(img, layer, cx, cy, alpha=1.0, scale=1.0):
         layer = layer.resize((max(1, int(layer.width * scale)), max(1, int(layer.height * scale))), Image.BILINEAR)
     if alpha < 0.99:
         layer = layer.copy()
-        a = layer.getchannel("A").point(lambda v: int(v * alpha))
-        layer.putalpha(a)
+        layer.putalpha(layer.getchannel("A").point(lambda v: int(v * alpha)))
     img.alpha_composite(layer, (int(cx - layer.width / 2), int(cy - layer.height / 2)))
 
 
-def poly(arr, rings, color, alpha=1.0, outline=None, thick=4):
-    pts = [np.round(r * 16).astype(np.int32) for r in rings if len(r) > 2]
-    if not pts:
-        return
-    if alpha >= 0.99:
-        cv2.fillPoly(arr, pts, color, cv2.LINE_AA, shift=4)
-    elif alpha > 0.01:
-        allp = np.vstack(pts) // 16
-        x0, y0 = np.clip(allp.min(0) - 2, 0, [W, H])
-        x1, y1 = np.clip(allp.max(0) + 3, 0, [W, H])
-        if x1 > x0 and y1 > y0:
-            sub = arr[y0:y1, x0:x1]
-            ov = sub.copy()
-            cv2.fillPoly(ov, [p - np.array([x0 * 16, y0 * 16]) for p in pts], color, cv2.LINE_AA, shift=4)
-            cv2.addWeighted(ov, alpha, sub, 1 - alpha, 0, dst=sub)
-    if outline is not None:
-        cv2.polylines(arr, pts, True, outline, thick, cv2.LINE_AA, shift=4)
+def put_np(img, rgba, cx, cy, alpha=1.0):
+    put(img, Image.fromarray(rgba, "RGBA"), cx, cy, alpha)
 
 
-def glow_poly(arr, rings, color, fill_alpha, t):
-    dim = tuple(int(c * 0.35) for c in color)
-    poly(arr, rings, color, fill_alpha)
-    cv2.polylines(arr, [np.round(r * 16).astype(np.int32) for r in rings if len(r) > 2], True, dim, 14, cv2.LINE_AA, shift=4)
-    poly(arr, rings, color, 0, outline=tuple(min(255, int(c * 0.6 + 110)) for c in color), thick=4)
+def wrap(text, n):
+    lines, cur = [], ""
+    for w in text.split():
+        if cur and len(cur + " " + w) > n:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    if cur:
+        lines.append(cur)
+    return lines
 
 
-def norm_rings(shape, box_w, box_h, cx, cy, rot=0.0, k=1.0):
-    s = min(box_w / shape.size[0], box_h / shape.size[1]) * k
-    return shape.px(s, cx, cy, rot), s
+# ---------- backgrounds ----------
+
+def _stars(seed, n, w, h, size, bright):
+    rnd = np.random.default_rng(seed)
+    im = np.zeros((h, w, 3), np.uint8)
+    for _ in range(n):
+        x, y = int(rnd.random() * w), int(rnd.random() * h)
+        b = int(bright * (0.4 + 0.6 * rnd.random()))
+        cv2.circle(im, (x, y), size, (b, b, min(255, int(b * 1.1))), -1, cv2.LINE_AA)
+    return im
 
 
-# ---------- background ----------
+class Space:
+    """Deep-space background: a soft nebula and three star layers drifting at different speeds (parallax)."""
 
-def _base():
-    y = np.linspace(0, 1, H)[:, None]
-    top, bot = np.array([14, 22, 48]), np.array([5, 8, 18])
-    g = (top * (1 - y) + bot * y)[:, None, :].repeat(W, 1)
-    yy, xx = np.mgrid[0:H, 0:W]
-    v = 1 - 0.35 * (((xx - W / 2) / W) ** 2 + ((yy - H / 2) / H) ** 2) * 2
-    return np.clip(g * v[..., None], 0, 255).astype(np.uint8)
+    def __init__(self):
+        y = np.linspace(0, 1, H)[:, None, None]
+        x = np.linspace(0, 1, W)[None, :, None]
+        base = (np.array([6, 9, 22], np.float32)
+                + np.array([20, 18, 50], np.float32) * np.exp(-((x - 0.2) ** 2 + (y - 0.25) ** 2) * 6)
+                + np.array([0, 30, 45], np.float32) * np.exp(-((x - 0.85) ** 2 + (y - 0.8) ** 2) * 5))
+        self.base = np.clip(base, 0, 255).astype(np.uint8)
+        self.layers = [(_stars(1, 260, W, H * 2, 1, 120), 10), (_stars(2, 90, W, H * 2, 1, 200), 22),
+                       (_stars(3, 30, W, H * 2, 2, 255), 40)]
+
+    def frame(self, t):
+        arr = self.base.copy()
+        for im, speed in self.layers:
+            off = int(t * speed) % H
+            arr = np.maximum(arr, im[off:off + H])
+        return arr
 
 
-_BASE = None
-_DOTS = [(random.Random(i).random(), random.Random(i * 7 + 1).random(), random.Random(i * 13 + 2).random()) for i in range(70)]
+class Backdrop:
+    """A dark, blurred satellite view that pans slowly (Ken Burns)."""
 
+    def __init__(self, earth, lon, lat, dark=0.32):
+        self.img = earth.backdrop(lon, lat, W, H, dark=dark)
+        self.bh, self.bw = self.img.shape[:2]
 
-def background(t):
-    global _BASE
-    if _BASE is None:
-        _BASE = _base()
-    arr = _BASE.copy()
-    # slowly turning globe lines
-    off = (t * 28) % 120
-    for i in range(-2, 12):
-        x = int(i * 120 + off)
-        cv2.line(arr, (x, 0), (x - 300, H), (22, 34, 66), 1, cv2.LINE_AA)
-    for j in range(0, 18):
-        y = int(j * 120 + (t * 12) % 120)
-        cv2.line(arr, (0, y), (W, y - 90), (20, 30, 60), 1, cv2.LINE_AA)
-    for (a, b, c) in _DOTS:
-        x = int((a * W + t * (8 + c * 25)) % W)
-        y = int((b * H - t * (14 + c * 30)) % H)
-        r = 1 + int(c * 2.5)
-        cv2.circle(arr, (x, y), r, (60 + int(c * 80), 90 + int(c * 90), 140 + int(c * 100)), -1, cv2.LINE_AA)
-    return arr
+    def frame(self, t, d):
+        p = t / max(d, 1)
+        x = int((self.bw - W) * (0.3 + 0.4 * p))
+        y = int((self.bh - H) * (0.4 + 0.2 * math.sin(p * 2)))
+        return self.img[y:y + H, x:x + W].copy()
 
 
 # ---------- the video ----------
@@ -146,235 +158,401 @@ class Video:
     def __init__(self, A, B, script, timeline, total):
         self.A, self.B, self.s = A, B, script
         self.tl, self.total = timeline, total
-        self.big, self.small = ("A", "B") if A["area"] >= B["area"] else ("B", "A")
         self.c = {"A": A, "B": B}
         self.name = {k: v["name"] for k, v in self.c.items()}
-        self.cover = False
+        self.big, self.small = ("A", "B") if A["area"] >= B["area"] else ("B", "A")
+        self.earth = E.Earth()
+        self.space = Space()
+        sh = {k: v["shape"] for k, v in self.c.items()}
+        self.sh = sh
+        # the big country fills the picture; the small one at the SAME scale (true size)
+        big = sh[self.big]
+        self.scale = min(900 / big.size[0], 820 / big.size[1])
+        self.sp = {k: self.earth.sprite(sh[k], self.scale, COL[k], 0.2 if k == self.big else 0.34) for k in "AB"}
+        # the fit scene: the big one smaller, with small copies
+        self.sp_fit = self.earth.sprite(big, min(600 / big.size[0], 400 / big.size[1]), COL[self.big], 0.2, margin=30)
+        self.ratio = self.c[self.big]["area"] / self.c[self.small]["area"]
+        n = min(12, int(self.ratio) + (1 if self.ratio - int(self.ratio) > 0.05 else 0))
+        cols = n if n <= 4 else (4 if n <= 8 else 6)
+        self.fit_n, self.fit_cols = n, cols
+        cw = 980 / cols
+        ms = min(cw * 0.86 / sh[self.small].size[0], (240 if n <= 4 else 170) / sh[self.small].size[1])
+        self.sp_mini = self.earth.sprite(sh[self.small], ms, COL[self.small], 0.34, margin=16)
+        self.sp_fact = {}
+        for sc in timeline:
+            if sc["type"] == "fact":
+                k = "A" if sc.get("country") == self.name["A"] else "B"
+                if k not in self.sp_fact:
+                    s = min(820 / sh[k].size[0], 600 / sh[k].size[1])
+                    self.sp_fact[k] = self.earth.sprite(sh[k], s, COL[k], 0.22)
+        self.back = {k: Backdrop(self.earth, sh[k].lon0, sh[k].lat0) for k in "AB"}
+        self.back_dark = Backdrop(self.earth, sh[self.big].lon0, sh[self.big].lat0, dark=0.16)
+        self.flag = {k: FL.flag(sh[k].iso2, 360) for k in "AB"}
+        self.flag_small = {k: FL.flag(sh[k].iso2, 96) for k in "AB"}
+        self.hl = [(sh["A"].rings_ll, COL["A"], 0.55), (sh["B"].rings_ll, COL["B"], 0.55)]
+        a, b = sh["A"].center_ll, sh["B"].center_ll
+        mid_lon = (a[0] + b[0]) / 2 + (180 if abs(a[0] - b[0]) > 180 else 0)
+        self.mid = (mid_lon, (a[1] + b[1]) / 2)
+        self.particles = np.random.default_rng(4).random((60, 4))
+        self._chunks = self._make_chunks()
 
-    # ---- pieces used in many scenes ----
+    # ---------- shared pieces ----------
     def header(self, img, t):
-        a = fit_text(self.name["A"].upper(), "Anton-Regular.ttf", 66, 430, fill=COL["A"], stroke=3)
-        b = fit_text(self.name["B"].upper(), "Anton-Regular.ttf", 66, 430, fill=COL["B"], stroke=3)
-        vs = text_img("VS", "BebasNeue-Regular.ttf", 54, fill=WHITE)
-        y = 250 + 4 * math.sin(t * 2)
-        put(img, a, 540 - 60 - a.width / 2, y)
+        a = fit_text(self.name["A"].upper(), "Anton-Regular.ttf", 58, 340, fill=COL["A"], stroke=3)
+        b = fit_text(self.name["B"].upper(), "Anton-Regular.ttf", 58, 340, fill=COL["B"], stroke=3)
+        vs = text_img("VS", "BebasNeue-Regular.ttf", 50, fill=WHITE)
+        y = HEAD_Y + 3 * math.sin(t * 2)
+        xa = 540 - 48 - a.width / 2
+        xb = 540 + 48 + b.width / 2
+        put(img, a, xa, y)
         put(img, vs, 540, y + 2)
-        put(img, b, 540 + 60 + b.width / 2, y)
+        put(img, b, xb, y)
+        for k, x in (("A", xa - a.width / 2 - 42), ("B", xb + b.width / 2 + 42)):
+            f = self.flag_small.get(k)
+            if f is not None:
+                put_np(img, FL.wave(f, t + (0 if k == "A" else 1.3), amp=4), x, y)
 
-    def captions(self, img, t, items):
-        for (t0, t1, text) in items:
-            if not t0 <= t < t1:
-                continue
-            for nm in self.name.values():
-                text = text.replace(nm, nm.replace(" ", "\u00a0"))
-            words = text.split(" ")
-            chunks, cur = [], []
-            for w in words:
-                if cur and (len(cur) >= 3 or len(" ".join(cur + [w])) > 18):
-                    chunks.append(cur)
+    def badge(self, img, text, lt, color=WHITE):
+        im = fit_text(text, "Anton-Regular.ttf", 70, 900, fill=color, stroke=4)
+        put(img, im, 540, BADGE_Y, scale=max(0.01, back(lt / 0.35)))
+
+    def chip(self, img, text, color, cx, cy, alpha):
+        put(img, fit_text(text, "Anton-Regular.ttf", 56, 980, fill=color, stroke=4), cx, cy, alpha=alpha)
+
+    def _make_chunks(self):
+        out = []
+        for sc in self.tl:
+            cur = []
+            for (w, s, e) in sc["words"]:
+                cur.append((w, s, e))
+                txt = " ".join(x[0] for x in cur)
+                if len(cur) >= 3 or len(txt) >= 15 or w[-1:] in ".,!?;:":
+                    out.append(cur)
                     cur = []
-                cur.append(w)
             if cur:
-                chunks.append(cur)
-            lens = np.cumsum([len(" ".join(c)) + 2 for c in chunks])
-            pos = (t - t0) / max(0.01, t1 - t0) * lens[-1]
-            i = int(np.searchsorted(lens, pos, side="right"))
-            i = min(i, len(chunks) - 1)
-            start = (lens[i - 1] if i else 0) / lens[-1] * (t1 - t0) + t0
-            txt = " ".join(chunks[i]).upper().replace("\u00a0", " ")
-            col = YELLOW if any(ch.isdigit() for ch in txt) else WHITE
-            im = fit_text(txt, "Anton-Regular.ttf", 104, 960, fill=col, stroke=9)
-            k = 1 + 0.16 * (1 - ease_out((t - start) / 0.12))
-            put(img, im, 540, CAP_Y, scale=k)
+                out.append(cur)
+        return out
+
+    def captions(self, img, t):
+        """Word-by-word captions: 1-3 words at a time, the word being spoken lights up."""
+        chunks = self._chunks
+        cur = None
+        for i, ch in enumerate(chunks):
+            end = chunks[i + 1][0][1] if i + 1 < len(chunks) else ch[-1][2] + 0.6
+            if ch[0][1] - 0.02 <= t < end:
+                cur = ch
+                break
+        if not cur:
+            return
+        size, space = 100, 26
+        f = font("Anton-Regular.ttf", size)
+        words = [w.upper() for w, _, _ in cur]
+        widths = [f.getlength(w) for w in words]
+        total = sum(widths) + space * (len(words) - 1)
+        if total > 960:
+            size = int(size * 960 / total)
+            f = font("Anton-Regular.ttf", size)
+            widths = [f.getlength(w) for w in words]
+            space = 26 * size / 100
+            total = sum(widths) + space * (len(words) - 1)
+        layer = Image.new("RGBA", (int(total) + 60, size + 80), (0, 0, 0, 0))
+        d = ImageDraw.Draw(layer)
+        x = 30
+        for (w, s, e), word, wd in zip(cur, words, widths):
+            active = s <= t < max(e, s + 0.12)
+            col = YELLOW if active else (WHITE if t >= s else (205, 212, 230))
+            d.text((x + 3, 23), word, font=f, fill=(0, 0, 0, 150), stroke_width=10, stroke_fill=(0, 0, 0, 150))
+            d.text((x, 16), word, font=f, fill=col, stroke_width=9, stroke_fill=(0, 0, 0))
+            x += wd + space
+        k = 1 + 0.18 * (1 - ease_out((t - cur[0][1]) / 0.12))
+        put(img, layer, 540, CAP_Y, scale=k)
 
     def progress(self, arr, t):
-        x = int(W * min(1, t / self.total))
-        arr[0:10, :x] = (255, 255, 255)
-        arr[0:10, x:] = (40, 50, 80)
+        x = int(W * clamp(t / self.total))
+        arr[0:8, :x] = YELLOW
+        arr[0:8, x:] = (30, 40, 70)
 
-    def wipe(self, arr, t, starts):
-        for st in starts:
-            p = (t - st) / 0.32
-            if 0 <= p <= 1:
-                x = -700 + p * (W + 1400)
-                pts = np.array([[x, 0], [x + 260, 0], [x - 340, H], [x - 600, H]], np.float32)
-                band = arr.copy()
-                cv2.fillPoly(band, [np.round(pts).astype(np.int32)], (255, 184, 0) if int(st * 10) % 2 else (0, 170, 255), cv2.LINE_AA)
-                cv2.addWeighted(band, 0.85, arr, 0.15, 0, dst=arr)
-
-    # ---- scenes ----
-    def sc_title(self, arr, s, t, d):
-        for i, key in enumerate(("A", "B")):
-            sh = self.c[key]["shape"]
-            p = ease_out((t - 0.05 - i * 0.15) / 0.6)
-            cx = (290 if key == "A" else 790) + (1 - p) * (-700 if key == "A" else 700)
-            cy = VIS_Y - 30 + 14 * math.sin(t * 2.2 + i * 2)
-            rings, _ = norm_rings(sh, 420, 500, cx, cy, rot=0.05 * math.sin(t * 1.3 + i))
-            glow_poly(arr, rings, COL[key], 0.85, t)
-        return lambda img: self._title_text(img, s, t)
-
-    def _title_text(self, img, s, t):
-        p = back((t - 0.35) / 0.4)
-        put(img, text_img("VS", "Anton-Regular.ttf", 150, fill=WHITE, stroke=8), 540, VIS_Y - 30, scale=max(0.01, p))
-        for key, x in (("A", 290), ("B", 790)):
-            put(img, fit_text(self.name[key].upper(), "Anton-Regular.ttf", 70, 470, fill=COL[key], stroke=4), x, VIS_Y + 300,
-                alpha=ease_out((t - 0.4) / 0.4))
-        head = s.get("headline") or self.s.get("headline") or f"{self.name['A']} vs {self.name['B']}"
-        im = fit_text(head.upper(), "Anton-Regular.ttf", 112, 980, fill=WHITE, stroke=6)
-        put(img, im, 540, 300, scale=max(0.01, back((t - 0.1) / 0.45)))
-
-    def sc_overlay(self, arr, s, t, d):
-        big, small = self.c[self.big]["shape"], self.c[self.small]["shape"]
-        k = 0.94 + 0.06 * ease_out(t / 0.5) + 0.015 * t / max(d, 1)       # slow push-in
-        sc = min(930 / big.size[0], 860 / big.size[1]) * k
-        glow_poly(arr, big.px(sc, 540, VIS_Y), COL[self.big], 0.8, t)
-        p = back((t - 0.35) / 1.1, 1.2)
-        tx = 540 + 60 * math.sin(t * 0.9) * ease_io((t - 1.6) / 0.8)
-        ty = VIS_Y + 40 * math.sin(t * 0.7) * ease_io((t - 1.6) / 0.8)
-        cy = -600 + (ty + 600) * p
-        rings = small.px(sc, tx, cy, rot=0.25 * (1 - ease_out((t - 0.35) / 1.1)))
-        poly(arr, rings, COL[self.small], 0.72, outline=WHITE, thick=4)
-
-        def text(img):
-            pa = ease_out((t - 0.2) / 0.4)
-            dot = "●" if int(t * 2) % 2 == 0 else " "
-            put(img, text_img(f"TRUE SCALE", "BebasNeue-Regular.ttf", 60, fill=WHITE), 540, 400, alpha=pa)
-            put(img, text_img(dot, "Inter-Black.otf", 30, fill=(255, 70, 70)),
-                540 - text_img("TRUE SCALE", "BebasNeue-Regular.ttf", 60, fill=WHITE).width / 2 - 28, 400, alpha=pa)
-            for i, key in enumerate(() if self.cover else (self.big, self.small)):
-                lab = f"{self.name[key].upper()}  {F.screen_value('area', self.c[key]['area'] * ease_out((t - 1.2 - i * 0.25) / 0.9))}"
-                put(img, fit_text(lab, "Anton-Regular.ttf", 54, 960, fill=COL[key], stroke=4), 540, 1300 + i * 70,
-                    alpha=ease_out((t - 1.2 - i * 0.25) / 0.4))
-        return text
-
-    def sc_fit(self, arr, s, t, d):
-        big, small = self.c[self.big]["shape"], self.c[self.small]["shape"]
-        ratio = self.c[self.big]["area"] / self.c[self.small]["area"]
-        rings, sc = norm_rings(big, 620, 440, 540, 620 + 8 * math.sin(t * 2))
-        glow_poly(arr, rings, COL[self.big], 0.8, t)
-        n_full = int(ratio)
-        frac = ratio - n_full
-        n = min(12, n_full + (1 if frac > 0.05 else 0))
-        cols = min(n, 4 if n > 4 else n)
-        rows = math.ceil(n / cols)
-        cw, ch = 980 / cols, min(260, 300 / rows)
+    def burst(self, arr, x, y, lt, color, n=14, r=120):
+        if not 0 <= lt <= 0.6:
+            return
+        p = ease_out(lt / 0.6)
         for i in range(n):
-            r, c = divmod(i, cols)
-            x = 540 + (c - (min(cols, n - r * cols) - 1) / 2) * cw
-            y = 1150 + (r - (rows - 1) / 2) * ch
-            p = back((t - 0.5 - i * min(0.35, 1.6 / n)) / 0.35)
-            if p <= 0.01:
-                continue
-            mr, _ = norm_rings(small, cw * 0.8, ch * 0.85, x, y, k=p)
-            last = i == n - 1 and frac > 0.05 and n_full < 12
-            poly(arr, mr, COL[self.small], 0.35 if last else 0.85, outline=WHITE if not last else (120, 140, 170), thick=2)
+            a = i / n * 2 * math.pi + self.particles[i, 0]
+            dd = r * p * (0.6 + 0.6 * self.particles[i, 1])
+            cv2.circle(arr, (int(x + math.cos(a) * dd), int(y + math.sin(a) * dd)), max(1, int(7 * (1 - p))),
+                       color, -1, cv2.LINE_AA)
+
+    # ---------- scenes: each draws on arr and returns a text drawer ----------
+    def sc_title(self, arr, sc, lt, d, t):
+        target = self.sh[self.big]
+        p = ease_io(lt / 1.8)
+        lon = target.lon0 - 150 * (1 - p) ** 1.5 + 6 * clamp((lt - 1.8) / max(1, d - 1.8))
+        lat = target.lat0 * p + 10 * (1 - p)
+        R = 360 + 160 * ease_out(lt / 2.0) + 8 * lt
+        self.earth.globe(arr, 540, VIS_Y + 60, R, lon, lat, highlights=self.hl if lt > 0.9 else (), border_alpha=0.18)
 
         def text(img):
-            v = 1 + (ratio - 1) * ease_out((t - 0.5) / 1.4)
-            put(img, text_img(f"{v:.1f}×", "Anton-Regular.ttf", 170, fill=WHITE, stroke=8), 540, 940,
-                scale=max(0.01, back((t - 0.4) / 0.4)))
-            if ratio > 12:
-                put(img, text_img("+ MORE", "BebasNeue-Regular.ttf", 50, fill=WHITE), 540, 1360, alpha=ease_out((t - 2.2) / 0.4))
+            head = (sc.get("headline") or self.s.get("headline") or f"{self.name['A']} vs {self.name['B']}").upper()
+            for i, ln in enumerate(wrap(head, 16)[:2]):
+                im = fit_text(ln, "Anton-Regular.ttf", 120, 1000, fill=WHITE if i == 0 else YELLOW, stroke=7)
+                put(img, im, 540, 230 + i * 130, scale=max(0.01, back((lt - 0.1 - i * 0.12) / 0.4)))
+            for k, x in (("A", 150), ("B", 930)):
+                f = self.flag.get(k)
+                if f is not None and lt > 0.9:
+                    fl = cv2.resize(FL.wave(f, t + (0 if k == "A" else 1.1), amp=10), (180, 150))
+                    put_np(img, fl, x, 1250 + 6 * math.sin(t * 2), alpha=ease_out((lt - 0.9) / 0.4))
         return text
 
-    def sc_compare(self, arr, s, t, d):
-        m = s["metric"]
+    LAND = 1.25
+
+    def sc_overlay(self, arr, sc, lt, d, t):
+        big, small = self.big, self.small
+        k = 0.86 + 0.14 * back(lt / 0.5, 1.2)
+        E.draw_sprite(arr, self.sp[big], 540, VIS_Y, k=k, glow=1.0, sweep=clamp((lt - 0.4) / 1.0) if lt < 1.4 else None)
+        land = self.LAND
+        fall = clamp((lt - 0.25) / (land - 0.25)) ** 2          # accelerates like it is dropped
+        drift = ease_io((lt - land - 0.4) / 1.5)
+        tx = 540 + 70 * math.sin((lt - land) * 0.8) * drift
+        ty = VIS_Y - 20 + 50 * math.sin((lt - land) * 0.6) * drift
+        cy = -650 + (ty + 650) * fall
+        lift = 1 + 0.25 * (1 - fall)                             # bigger while "in the air", nearer the camera
+        if lt > 0.25:
+            sm = self.sp[small]
+            if fall < 1:   # its shadow on the ground while it falls
+                shd = np.zeros_like(sm.rgba)
+                shd[..., 3] = (sm.rgba[..., 3] * 0.55).astype(np.uint8)
+                E.blit(arr, shd, tx - sm.origin[0] + 40 * (1 - fall), ty - sm.origin[1] + 60 * (1 - fall), alpha=fall * 0.8)
+            E.draw_sprite(arr, sm, tx, cy, k=lift, alpha=0.9, rot=0.35 * (1 - fall), glow=1.0, outline=WHITE,
+                          sweep=clamp((lt - 2.2) / 1.0) if 2.2 < lt < 3.2 else None)
+        if lt > land:
+            self.burst(arr, tx, ty, lt - land, COL[small], n=18, r=260)
+
+        def text(img):
+            im = text_img("TRUE SCALE", "Anton-Regular.ttf", 64, fill=WHITE, stroke=4)
+            put(img, im, 540, BADGE_Y, alpha=ease_out(lt / 0.3))
+            if int(t * 2) % 2 == 0:
+                put(img, text_img("●", "Inter-Black.otf", 34, fill=(255, 60, 60), shadow=False), 540 - im.width / 2 - 8,
+                    BADGE_Y + 2, alpha=ease_out(lt / 0.3))
+            for i, key in enumerate((big, small)):
+                v = self.c[key]["area"] * ease_out((lt - land - i * 0.2) / 1.0)
+                self.chip(img, f"{self.name[key].upper()}  {F.screen_value('area', v)}", COL[key], 540,
+                          LABEL_Y - 10 + i * 66, ease_out((lt - land - i * 0.2) / 0.35))
+        return text
+
+    def fit_times(self):
+        step = min(0.3, 1.8 / max(1, self.fit_n))
+        return [0.6 + i * step for i in range(self.fit_n)]
+
+    def sc_fit(self, arr, sc, lt, d, t):
+        E.draw_sprite(arr, self.sp_fit, 540, 600 + 8 * math.sin(t * 2), k=0.9 + 0.1 * back(lt / 0.4), glow=1.0,
+                      sweep=clamp((lt - 0.3) / 1.2) if lt < 1.5 else None)
+        n, cols = self.fit_n, self.fit_cols
+        rows = math.ceil(n / cols)
+        cw = 980 / cols
+        chh = min(250, 330 / rows)
+        frac = self.ratio - int(self.ratio)
+        for i, ti in enumerate(self.fit_times()):
+            r, c = divmod(i, cols)
+            in_row = min(cols, n - r * cols)
+            x = 540 + (c - (in_row - 1) / 2) * cw
+            y = 1090 + (r - (rows - 1) / 2) * chh
+            lt_i = lt - ti
+            if lt_i <= 0:
+                continue
+            last = i == n - 1 and frac > 0.05 and int(self.ratio) < 12
+            E.draw_sprite(arr, self.sp_mini, x, y + 4 * math.sin(t * 3 + i), k=max(0.05, back(lt_i / 0.3)),
+                          alpha=0.4 if last else 1.0, glow=0.7, rot=0.04 * math.sin(t * 2 + i))
+            self.burst(arr, x, y, lt_i, COL[self.small], n=10, r=90)
+
+        def text(img):
+            span = self.fit_times()[-1] - 0.6 + 0.3
+            v = 1 + (self.ratio - 1) * ease_out((lt - 0.6) / max(0.5, span))
+            put(img, text_img(f"{v:.1f}×", "Anton-Regular.ttf", 150, fill=YELLOW, stroke=8), 540, 860,
+                scale=max(0.01, back((lt - 0.4) / 0.4)))
+            self.badge(img, f"{self.name[self.small].upper()} FITS INSIDE", lt, COL[self.small])
+            if self.ratio > 12:
+                put(img, text_img("+ MORE", "Anton-Regular.ttf", 54, fill=WHITE, stroke=4), 540, LABEL_Y,
+                    alpha=ease_out((lt - 2.4) / 0.4))
+        return text
+
+    def sc_compare(self, arr, sc, lt, d, t):
+        m = sc["metric"]
         va, vb = self.A.get(m) or 0, self.B.get(m) or 0
         top = max(va, vb) or 1
-        base, hmax = 1300, 700
-        out = []
+        base, hmax = 1230, 620
+        bars = []
         for i, (key, v) in enumerate((("A", va), ("B", vb))):
-            x = 330 if key == "A" else 750
-            p = ease_out((t - 0.25 - i * 0.12) / 1.1)
-            h = max(16, hmax * v / top) * p
-            col = COL[key]
+            x = 320 if key == "A" else 760
+            p = back((lt - 0.2 - i * 0.15) / 1.0, 1.1)
+            h = max(14, hmax * v / top) * p * (1 + 0.008 * math.sin(t * 3 + i))
+            col = np.array(COL[key], np.float32)
             y0 = int(base - h)
-            cv2.rectangle(arr, (x - 130, y0), (x + 130, base), tuple(int(c * 0.45) for c in col), -1, cv2.LINE_AA)
-            cv2.rectangle(arr, (x - 130, y0), (x + 130, min(base, y0 + 14)), col, -1, cv2.LINE_AA)
-            sh = self.c[key]["shape"]
-            if h > 170:
-                mr, _ = norm_rings(sh, 170, 130, x, base - 90)
-                poly(arr, mr, col, 0.9)
-            out.append((key, x, y0, v * p))
-        if va and vb and t > 1.6 and max(va, vb) == top:
-            win = "A" if va >= vb else "B"
-            x = 330 if win == "A" else 750
-            a = 0.5 + 0.5 * math.sin(t * 6)
-            cv2.rectangle(arr, (x - 136, int(base - hmax) - 6), (x + 136, base + 4), COL[win], 3, cv2.LINE_AA) if a > 0.5 else None
+            hh = base - y0
+            if hh > 2:
+                g = np.linspace(1.0, 0.45, hh)[:, None, None] * col
+                bar = np.clip(np.repeat(g, 240, axis=1) * np.linspace(0.75, 1.15, 240)[None, :, None], 0, 255).astype(np.uint8)
+                gy0 = max(0, y0 - 20)
+                glow = arr[gy0:base + 10, x - 140:x + 140].astype(np.float32)
+                arr[gy0:base + 10, x - 140:x + 140] = np.clip(glow + col * 0.12, 0, 255).astype(np.uint8)
+                arr[y0:base, x - 120:x + 120] = bar
+                arr[y0:min(base, y0 + 10), x - 120:x + 120] = np.clip(col * 1.25 + 40, 0, 255).astype(np.uint8)
+                for j in range(10):     # sparkles rising inside the bar
+                    q = self.particles[j + i * 10]
+                    yy = base - ((t * (40 + q[2] * 60) + q[3] * hh) % hh)
+                    cv2.circle(arr, (int(x - 100 + q[0] * 200), int(yy)), 2 + int(q[1] * 3), WHITE, -1, cv2.LINE_AA)
+                sw = (lt * 0.7) % 1.6 - 0.3        # light sweep up the bar
+                ys = int(base - sw * hh)
+                if y0 < ys < base:
+                    a0, a1 = max(y0, ys - 18), min(base, ys + 18)
+                    arr[a0:a1, x - 120:x + 120] = np.clip(arr[a0:a1, x - 120:x + 120].astype(np.float32) + 45, 0, 255).astype(np.uint8)
+            bars.append((key, x, y0, v * clamp(p)))
 
         def text(img):
-            label = F.METRICS[m][0]
-            put(img, fit_text(label, "Anton-Regular.ttf", 92, 980, fill=WHITE, stroke=5), 540, 410,
-                scale=max(0.01, back(t / 0.4)))
-            for key, x, y0, v in out:
-                put(img, fit_text(F.screen_value(m, v), "Anton-Regular.ttf", 76, 300, fill=COL[key], stroke=5), x, y0 - 55)
-                put(img, fit_text(self.name[key].upper(), "BebasNeue-Regular.ttf", 54, 300, fill=WHITE), x, 1340)
-            if va and vb and t > 1.5:
+            self.badge(img, F.METRICS[m][0], lt)
+            for key, x, y0, v in bars:
+                f = self.flag.get(key)
+                fy = y0 - 72
+                if f is not None:
+                    put_np(img, cv2.resize(FL.wave(f, t + (0 if key == "A" else 1.2), amp=7), (150, 125)), x, fy)
+                put(img, fit_text(F.screen_value(m, v), "Anton-Regular.ttf", 84, 420, fill=COL[key], stroke=5), x, fy - 108)
+                put(img, fit_text(self.name[key].upper(), "Anton-Regular.ttf", 46, 400, fill=WHITE, stroke=3), x, 1275)
+            if va and vb and lt > 1.4:
                 r = max(va, vb) / max(1e-9, min(va, vb))
                 if r >= 1.15:
-                    put(img, text_img(f"{r:.1f}×", "Anton-Regular.ttf", 84, fill=YELLOW, stroke=6), 540, 1150,
-                        scale=max(0.01, back((t - 1.5) / 0.35)))
+                    put(img, text_img(f"{r:.1f}×", "Anton-Regular.ttf", 92, fill=YELLOW, stroke=6), 540, 1080,
+                        scale=max(0.01, back((lt - 1.4) / 0.35)))
         return text
 
-    def sc_fact(self, arr, s, t, d):
-        key = "A" if s.get("country") == self.name["A"] else "B"
-        m = s.get("metric")
-        sh = self.c[key]["shape"]
-        rings, _ = norm_rings(sh, 820, 600, 540, 760, rot=0.06 * math.sin(t * 0.8), k=0.9 + 0.1 * ease_out(t / 0.6) + 0.01 * t)
-        glow_poly(arr, rings, COL[key], 0.3, t)
+    def sc_fact(self, arr, sc, lt, d, t):
+        key = "A" if sc.get("country") == self.name["A"] else "B"
+        m = sc.get("metric")
+        sp = self.sp_fact.get(key)
+        if sp is not None:
+            E.draw_sprite(arr, sp, 540, 720, k=0.88 + 0.12 * back(lt / 0.5) + 0.012 * lt, rot=0.035 * math.sin(t * 0.8),
+                          glow=1.0, sweep=(lt * 0.5) % 1.3 - 0.15)
 
         def text(img):
-            put(img, fit_text((s.get("headline") or F.METRICS[m][0]).upper(), "BebasNeue-Regular.ttf", 84, 980, fill=WHITE),
-                540, 1110, alpha=ease_out((t - 0.2) / 0.4))
+            head = (sc.get("headline") or F.METRICS.get(m, ("",))[0]).upper()
+            put(img, fit_text(head, "Anton-Regular.ttf", 76, 980, fill=WHITE, stroke=5), 540, 1120,
+                alpha=ease_out((lt - 0.2) / 0.3))
             v = self.c[key].get(m) or 0
-            put(img, fit_text(F.screen_value(m, v * ease_out((t - 0.3) / 1.2)), "Anton-Regular.ttf", 170, 980, fill=COL[key], stroke=8),
-                540, 1250, scale=max(0.01, back((t - 0.3) / 0.4)))
-            put(img, fit_text(self.name[key].upper(), "Anton-Regular.ttf", 64, 900, fill=COL[key], stroke=4), 540, 420)
+            put(img, fit_text(F.screen_value(m, v * ease_out((lt - 0.3) / 1.3)), "Anton-Regular.ttf", 150, 1000,
+                              fill=COL[key], stroke=8), 540, 1255, scale=max(0.01, back((lt - 0.3) / 0.4)))
         return text
 
-    def sc_outro(self, arr, s, t, d):
-        for i, key in enumerate(("A", "B")):
-            rings, _ = norm_rings(self.c[key]["shape"], 300, 300, 330 + i * 420, 560 + 18 * math.sin(t * 2 + i * 2),
-                                  rot=0.1 * math.sin(t + i))
-            glow_poly(arr, rings, COL[key], 0.8, t)
-        q = s["say"].split("?")[0] + "?" if "?" in s["say"] else "WHICH SHOULD WE COMPARE NEXT?"
+    @staticmethod
+    def _arc(a, b, n=90):
+        def vec(lon, lat):
+            lo, la = math.radians(lon), math.radians(lat)
+            return np.array([math.cos(la) * math.cos(lo), math.cos(la) * math.sin(lo), math.sin(la)])
+        va, vb = vec(*a), vec(*b)
+        om = math.acos(float(np.clip(va @ vb, -1, 1)))
+        pts = []
+        for i in range(n + 1):
+            s = i / n
+            v = (math.sin((1 - s) * om) * va + math.sin(s * om) * vb) / max(math.sin(om), 1e-9)
+            pts.append(v / np.linalg.norm(v) * (1 + 0.08 * math.sin(math.pi * s)))   # the arc rises above the ground
+        return np.array(pts)
+
+    def sc_locate(self, arr, sc, lt, d, t):
+        A, B = self.sh["A"], self.sh["B"]
+        p = ease_io((lt - 0.2) / max(1.5, d - 0.8))
+        dlon = (B.lon0 - A.lon0 + 180) % 360 - 180
+        lon, lat = A.lon0 + dlon * p, A.lat0 + (B.lat0 - A.lat0) * p
+        R, cx, cy = 470, 540, VIS_Y + 30
+        self.earth.globe(arr, cx, cy, R, lon, lat, highlights=self.hl, border_alpha=0.16)
+        arc = self._arc(A.center_ll, B.center_ll)
+        q = ease_out((lt - 0.2) / max(1.2, d - 1.0))
+        upto = max(2, int(len(arc) * q))
+        p0, l0 = math.radians(lat), math.radians(lon)
+        rad = np.linalg.norm(arc, axis=1)
+        lo = np.arctan2(arc[:, 1], arc[:, 0])
+        la = np.arcsin(arc[:, 2] / rad)
+        x = np.cos(la) * np.sin(lo - l0) * rad
+        y = (math.cos(p0) * np.sin(la) - math.sin(p0) * np.cos(la) * np.cos(lo - l0)) * rad
+        cc = math.sin(p0) * np.sin(la) + math.cos(p0) * np.cos(la) * np.cos(lo - l0)
+        pts = np.stack([cx + x * R, cy - y * R], 1)[:upto]
+        vis = cc[:upto] > -0.05
+        for i in range(len(pts) - 1):
+            if vis[i] and vis[i + 1]:
+                cv2.line(arr, tuple(int(v) for v in pts[i]), tuple(int(v) for v in pts[i + 1]), YELLOW, 5, cv2.LINE_AA)
+        if vis[-1]:
+            hx, hy = (int(v) for v in pts[-1])
+            cv2.circle(arr, (hx, hy), 14 + int(4 * math.sin(t * 8)), WHITE, -1, cv2.LINE_AA)
+            cv2.circle(arr, (hx, hy), 26 + int(6 * math.sin(t * 8)), YELLOW, 3, cv2.LINE_AA)
 
         def text(img):
-            lines, cur = [], ""
-            for w in q.upper().split():
-                if len(cur + " " + w) > 18 and cur:
-                    lines.append(cur)
-                    cur = w
-                else:
-                    cur = (cur + " " + w).strip()
-            lines.append(cur)
-            for i, ln in enumerate(lines[:4]):
-                put(img, fit_text(ln, "Anton-Regular.ttf", 92, 980, fill=WHITE, stroke=6), 540, 860 + i * 105,
-                    alpha=ease_out((t - 0.15 - i * 0.1) / 0.35))
-            yb = 1290 + 16 * abs(math.sin(t * 4))
-            put(img, text_img("COMMENT BELOW  ▼", "Inter-Black.otf", 58, fill=YELLOW), 540, yb, alpha=ease_out((t - 0.6) / 0.3))
+            dist = geo.distance_km(A.center_ll, B.center_ll) * q
+            self.badge(img, "DISTANCE", lt)
+            put(img, text_img(f"{dist:,.0f} KM", "Anton-Regular.ttf", 120, fill=YELLOW, stroke=7), 540, LABEL_Y - 20,
+                scale=max(0.01, back((lt - 0.3) / 0.4)))
         return text
 
-    # ---- one frame ----
-    def render(self, t, cover_text=None):
-        self.cover = cover_text is not None
-        arr = background(t)
+    def sc_outro(self, arr, sc, lt, d, t):
+        lon, lat = self.mid
+        R = 400 + 20 * ease_out(lt / 1.0)
+        self.earth.globe(arr, 540, 660, R, lon + lt * 18 - 10, lat * 0.6, highlights=self.hl, border_alpha=0.16)
+        q = sc["say"].split("?")[0] + "?" if "?" in sc["say"] else "Which should we compare next?"
+
+        def text(img):
+            lines = wrap(q.upper(), 24)[:2]
+            for i, ln in enumerate(lines):
+                put(img, fit_text(ln, "Anton-Regular.ttf", 80, 1000, fill=WHITE, stroke=6), 540, 1150 + i * 88,
+                    alpha=ease_out((lt - 0.1 - i * 0.1) / 0.3))
+            put(img, text_img("COMMENT BELOW  ▼", "Inter-Black.otf", 50, fill=YELLOW, stroke=3), 540,
+                1160 + len(lines) * 88 + 10 * abs(math.sin(t * 4)), alpha=ease_out((lt - 0.5) / 0.3))
+            put(img, text_img("FOLLOW FOR MORE", "Anton-Regular.ttf", 66, fill=WHITE, stroke=4), 540, BADGE_Y,
+                alpha=ease_out((lt - 0.3) / 0.3), scale=1 + 0.06 * math.sin(t * 6))
+        return text
+
+    # ---------- camera ----------
+    def camera(self, arr, sc, lt, t):
+        k = 1 + 0.11 * (1 - ease_out(lt / 0.4)) + 0.035 * clamp(lt / max(sc["dur"], 1))
+        dx = 7 * math.sin(t * 0.7)
+        dy = 6 * math.sin(t * 0.9 + 1)
+        if sc["type"] == "overlay" and self.LAND <= lt < self.LAND + 0.4:     # the landing shakes the camera
+            a = 16 * math.exp(-(lt - self.LAND) * 10)
+            dx += a * math.sin(lt * 90)
+            dy += a * math.cos(lt * 77)
+        M = cv2.getRotationMatrix2D((W / 2, H / 2), 0.25 * math.sin(t * 0.5), k)
+        M[:, 2] += (dx, dy)
+        return cv2.warpAffine(arr, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+    # ---------- one frame ----------
+    def scene_at(self, t):
         sc = self.tl[0]
         for x in self.tl:
             if x["start"] <= t:
                 sc = x
+        return sc
+
+    def render(self, t, cover=None):
+        sc = self.scene_at(t)
         lt, d = t - sc["start"], sc["dur"]
-        text = getattr(self, "sc_" + sc["type"])(arr, sc, lt, d)
-        if cover_text is None:
-            self.wipe(arr, t, [x["start"] for x in self.tl[1:]])
+        typ = sc["type"]
+        if typ in ("title", "locate", "outro"):
+            arr = self.space.frame(t)
+        elif typ == "compare":
+            arr = self.back_dark.frame(t, self.total)
+        elif typ == "fact":
+            arr = self.back["A" if sc.get("country") == self.name["A"] else "B"].frame(t, self.total)
+        else:
+            arr = self.back[self.big].frame(t, self.total)
+        text = getattr(self, "sc_" + typ)(arr, sc, lt, d, t)
+        arr = self.camera(arr, sc, lt, t)
+        if lt < 0.12 and sc is not self.tl[0] and cover is None:      # a quick flash on every cut
+            a = 0.4 * (1 - lt / 0.12)
+            arr = np.clip(arr.astype(np.float32) * (1 - a) + 255 * a, 0, 255).astype(np.uint8)
+        if cover is None:
             self.progress(arr, t)
         img = Image.fromarray(arr).convert("RGBA")
-        if sc["type"] != "title":
+        if typ != "title":
             self.header(img, t)
         text(img)
-        if cover_text:
-            for i, ln in enumerate(cover_text):
-                put(img, fit_text(ln, "Anton-Regular.ttf", 140, 1000, fill=YELLOW if i else WHITE, stroke=10), 540, 1380 + i * 150)
+        if cover:
+            for i, ln in enumerate(cover):
+                put(img, fit_text(ln, "Anton-Regular.ttf", 150, 1010, fill=YELLOW if i else WHITE, stroke=10), 540,
+                    1390 + i * 160)
         else:
-            self.captions(img, t, sc["caps"])
+            self.captions(img, t)
         return img.convert("RGB")

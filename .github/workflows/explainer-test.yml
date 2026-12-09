@@ -37,6 +37,13 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -r requirements.txt
+      - name: Cache NASA imagery, flags and voice model
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/explainer
+            ~/.cache/kokoro
+          key: explainer-assets-v1
       - name: Make the Short
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -46,6 +53,19 @@ jobs:
           rm -rf previews/explainer && mkdir -p previews/explainer
           python -m explainer.make "${A:-PAK}" "${B:-GBR}" --out previews/explainer/short.mp4 \
             --cover previews/explainer/cover.jpg --meta previews/explainer/meta.json --script previews/explainer/script.json
+          python - <<'PY'
+          # the same flowing lines in several free voices, to choose from
+          import asyncio, os, edge_tts
+          txt = ("Everyone thinks they know how big Pakistan is, but have you ever seen it next to the United Kingdom? "
+                 "So let's pick up the UK and drop it right on top, at true scale, and watch how much ground is left uncovered.")
+          os.makedirs("previews/explainer/voices", exist_ok=True)
+          for v in ["en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural", "en-US-AvaMultilingualNeural",
+                    "en-US-EmmaMultilingualNeural", "en-GB-OllieMultilingualNeural", "en-US-ChristopherNeural"]:
+              try:
+                  asyncio.run(edge_tts.Communicate(txt, v, rate="+8%").save(f"previews/explainer/voices/{v}.mp3"))
+              except Exception as e:
+                  print(v, e)
+          PY
           for s in 2 6 10 15 20 26 32; do ffmpeg -loglevel error -y -ss $s -i previews/explainer/short.mp4 -frames:v 1 -q:v 3 previews/explainer/frame-$s.jpg || true; done
       - name: Save
         if: always()
