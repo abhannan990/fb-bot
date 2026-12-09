@@ -1,77 +1,68 @@
 {
- "title": "Could the UK Fit Inside Pakistan? True Size Comparison #shorts",
- "description": "Could the entire United Kingdom actually fit inside Pakistan with room to spare?\n\nPakistan vs United Kingdom compared at true scale (equal-area projection), with real numbers.\nData: Wikidata, Natural Earth. Imagery: NASA Blue Marble. Flags: flag-icons (MIT).\nNarration voice is AI-generated.\n\n#pakistan #unitedkingdom #pakistanvsuk #truesize #shorts #geography #maps",
+ "title": "How Big Is Indonesia Compared to United Kingdom? (True Size) #shorts",
+ "description": "Everyone thinks they know how big Indonesia is, but have you ever seen it next to United Kingdom?\n\nIndonesia vs United Kingdom compared at true scale (equal-area projection), with real numbers.\nData: Wikidata, Natural Earth. Imagery: NASA Blue Marble. Flags: flag-icons (MIT).\nNarration voice is AI-generated.\n\n#Indonesia #UnitedKingdom #IndonesiavsUnitedKingdom #truesize #shorts #geography #maps",
  "tags": [
-  "pakistan",
-  "united kingdom",
-  "pakistan vs uk",
+  "Indonesia",
+  "United Kingdom",
+  "Indonesia vs United Kingdom",
   "true size",
-  "size comparison",
   "country comparison",
   "geography",
-  "map",
-  "gdp",
-  "population",
+  "maps",
+  "shorts",
   "shorts",
   "geography",
   "country comparison",
   "true size map"
  ],
- "writer": "gemini-flash-latest (saved from an earlier run)",
- "seconds": 51.5,
+ "writer": "built-in",
+ "seconds": 46.2,
  "script": [
   {
    "type": "title",
-   "say": "Could the entire United Kingdom actually fit inside Pakistan with room to spare?"
+   "say": "Everyone thinks they know how big Indonesia is, but have you ever seen it next to United Kingdom?"
   },
   {
    "type": "overlay",
-   "say": "When we drop the UK directly over Pakistan at true scale, the British Isles look tiny."
+   "say": "So let's pick up United Kingdom and drop it right on top of Indonesia, at true scale, and watch how much ground is left uncovered."
   },
   {
    "type": "fit",
-   "say": "In fact, you can fit the UK inside Pakistan 3.6 times, filling up its massive 882,000 square kilometres."
+   "say": "In fact Indonesia is 7.9 times bigger, which means you could fit United Kingdom inside it more than 7 times over."
   },
   {
    "type": "compare",
    "metric": "population",
-   "say": "And that size difference extends to population, where Pakistan counts 224 million people against the UK's 67.3 million."
+   "say": "And the people follow the land, with 275 million people in Indonesia against 67.3 million people in United Kingdom."
   },
   {
    "type": "compare",
    "metric": "gdp",
-   "say": "Now here is the shocking twist, because looking at total economic power flips everything around."
-  },
-  {
-   "type": "fact",
-   "country": "United Kingdom",
-   "metric": "gdp",
-   "headline": "ECONOMIC POWER",
-   "say": "The United Kingdom generates a massive 3.1 trillion US dollars in GDP, while Pakistan sits at 377 billion US dollars."
+   "say": "But here's the twist, because the economy tells the opposite story: 1.3 trillion US dollars for Indonesia, and 3.1 trillion US dollars for United Kingdom."
   },
   {
    "type": "outro",
-   "say": "Did you expect such a massive contrast between these two countries? Follow for more."
+   "say": "So which two countries should we compare next? Tell me in the comments, and follow for more."
   }
  ],
  "facts": {
-  "A": "Pakistan",
+  "A": "Indonesia",
   "B": "United Kingdom",
-  "bigger": "Pakistan",
+  "bigger": "Indonesia",
   "smaller": "United Kingdom",
-  "times_bigger": "3.6",
-  "distance_km": "6,256 kilometres",
+  "times_bigger": "7.9",
+  "distance_km": "12,000 kilometres",
   "numbers": {
-   "Pakistan": {
-    "area": "882,000 square kilometres",
-    "population": "224 million people",
-    "density": "254 people per square kilometre",
-    "gdp": "377 billion US dollars",
-    "gdp_per_person": "1,700 US dollars",
-    "life_expectancy": "66 years",
-    "highest_m": "8,611 metres",
-    "capital": "Islamabad",
-    "highest_point": "K2"
+   "Indonesia": {
+    "area": "1.9 million square kilometres",
+    "population": "275 million people",
+    "density": "144 people per square kilometre",
+    "gdp": "1.3 trillion US dollars",
+    "gdp_per_person": "4,800 US dollars",
+    "life_expectancy": "69 years",
+    "highest_m": "4,884 metres",
+    "capital": "Jakarta",
+    "highest_point": "Puncak Jaya"
    },
    "United Kingdom": {
     "area": "242,000 square kilometres",
@@ -86,11 +77,11 @@
    }
   },
   "ratios": {
-   "population": "Pakistan has 3.3x the population of United Kingdom",
-   "density": "United Kingdom has 1.1x the density of Pakistan",
-   "gdp": "United Kingdom has 8.2x the gdp of Pakistan",
-   "gdp_per_person": "United Kingdom has 27.1x the gdp per person of Pakistan",
-   "life_expectancy": "United Kingdom has 1.2x the life expectancy of Pakistan"
+   "population": "Indonesia has 4.1x the population of United Kingdom",
+   "density": "United Kingdom has 1.9x the density of Indonesia",
+   "gdp": "United Kingdom has 2.3x the gdp of Indonesia",
+   "gdp_per_person": "United Kingdom has 9.5x the gdp per person of Indonesia",
+   "life_expectancy": "United Kingdom has 1.2x the life expectancy of Indonesia"
   }
  }
 }
