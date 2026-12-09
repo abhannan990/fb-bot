@@ -3,6 +3,7 @@ spoken with the same voices as the cricket streams (live.commentary.say). Built-
 import json
 import os
 import random
+import re
 import time
 
 from bot.util import log
@@ -112,6 +113,18 @@ BUILT_IN = {
 }
 
 
+FEED_TEXT = os.environ.get("FOOTBALL_FEED_TEXT", "1") != "0"
+
+
+def spoken(text):
+    """The feed's written line, smoothed for reading aloud: no '(Team)' brackets or 'Attempt saved.' labels."""
+    t = re.sub(r"\s*\([^)]*\)", "", text or "")
+    t = re.sub(r"^Attempt (saved|missed|blocked)\.\s*", "", t, flags=re.I)
+    t = t.replace("right footed", "right-footed").replace("left footed", "left-footed")
+    t = re.sub(r"\s+", " ", t).strip()
+    return t[:400]
+
+
 class Box:
     def __init__(self):
         self.recent = []
@@ -203,6 +216,10 @@ class Box:
         """[(text, is_expert, excited)] for one match event."""
         big, mid = ev["kind"] in BIG, ev["kind"] in MID
         out = []
+        if FEED_TEXT and ev.get("text"):           # the live feed's own commentary line, read out
+            line = spoken(ev["text"])
+            if line:
+                return self._keep([(line, False, big)], ev["kind"])
         if self.ai_on() and (big or mid or self._room(False)) and self._room(big):
             facts = {k: v for k, v in ev.items() if k not in ("seq", "id") and v not in (None, "", [])}
             caller_len = ("1 or 2 big sentences, 8-22 words" if big else

@@ -71,12 +71,17 @@ class Screen:
 
     def set_match(self, info):
         """Load the team and tournament logos once, before the stream starts."""
-        for t in info.get("teams", []):
+        teams = info.get("teams", [])
+        for i, t in enumerate(teams):
             im = LG.get(t.get("logo"), t["name"])
-            if im is not None:
-                self.team_logo[t["name"]] = im
+            if im is None:      # no logo anywhere: a crest in the team colour with its code (never a bare "DC" dot)
+                from live.thumb import _crest, _rgb
+                ab = (t.get("abbr") or "".join(w[0] for w in t["name"].split()[:3])).upper()
+                im = _crest(ab, _rgb(t), 400)
+            self.team_logo[t["name"]] = im
         self.league = info.get("league", "")
-        self.league_logo = LG.get(info.get("league_logo"), self.league)
+        plain = re.sub(r"\s*\b(19|20)\d\d(/\d+)?\b.*$", "", self.league).strip()
+        self.league_logo = LG.get(info.get("league_logo"), plain or self.league)
         if self.league_logo is None:  # no logo anywhere: our own badge with the short name (e.g. ILT20)
             self.league_logo = self.league_badge(self.league)
 

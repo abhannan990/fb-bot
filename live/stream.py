@@ -411,8 +411,9 @@ class Producer:
                       None, cur.facts)
 
 
-def prefetch_photos(items, stop=None):
-    """Find real photos for everyone in the match, in the background (never blocks the stream)."""
+def prefetch_photos(items, stop=None, ctx=None):
+    """Find real photos for everyone in the match, in the background (never blocks the stream).
+    ctx: the tournament (e.g. ILT20) or format, so the search finds photos in this season's kit first."""
     seen = set()
     for it in items:
         for part in (it.get("batsman"), it.get("otherBatsman"), it.get("bowler")):
@@ -423,8 +424,11 @@ def prefetch_photos(items, stop=None):
             team = ((part or {}).get("team") or {}).get("displayName") or ((it.get("team") or {}).get("displayName"))
             c = country(team)
             try:
-                path, _ = PL.get(nm, c.title() if c else None)
+                path, _ = PL.get(nm, c.title() if c else team, ctx=ctx)
                 log(f"photo {'ready' if path else 'not found'}: {nm}")
+                if path and os.environ.get("LIVE_STYLE", "t4") in ("t3", "t4"):
+                    from bot import cutout
+                    cutout.get(nm, path, make_now=True)       # the player without the photo background
             except Exception as e:
                 log(f"photo search failed for {nm}: {e}")
             if stop and stop.is_set():
@@ -539,7 +543,13 @@ def run(args):
     roster_items = [{"batsman": {"athlete": {"displayName": nm}, "team": {"displayName": team}}}
                     for team, names in (match.info.get("rosters") or {}).items() for nm in names if nm]
     # players on the field now first, then everyone who has played, then the full squads
-    threading.Thread(target=prefetch_photos, args=(list(reversed(items)) + roster_items, stop), daemon=True).start()
+    from live import seo
+    full, short_lg, _ = seo._league(match.info)
+    ctx = seo._fmt(match.info) if seo._bilateral(match.info) else (short_lg or full)
+    if args.replay and os.environ.get("LIVE_PREFETCH_WAIT"):   # samples: every photo / cut-out ready before rendering
+        prefetch_photos(list(reversed(items)) + roster_items, None, ctx)
+    else:
+        threading.Thread(target=prefetch_photos, args=(list(reversed(items)) + roster_items, stop, ctx), daemon=True).start()
 
     screen = Screen(fetch_photos=False)
     screen.set_match(match.info)
@@ -559,6 +569,9 @@ def run(args):
             ytlive.set_thumbnail(yt_id, thumb.for_match(league, event, match.info, tp))
         if url:
             rtmp.append(url)
+        if yt_id:   # viewer comments for the screen (template 4)
+            from live import ytstats
+            ytstats.Stats(yt_id).start()
     if yk and not yt_id:                        # fallback: the fixed stream key
         rtmp.append(YOUTUBE + yk)
     fb_id = None
@@ -578,12 +591,18 @@ def run(args):
         return 1
     out = Output(args.out, rtmp, args.record, FPS)
     mix = Mixer()
-    style = os.environ.get("LIVE_STYLE") or "t2"
+    style = os.environ.get("LIVE_STYLE") or "t4"
     if style == "classic":
         ren = Renderer()
     elif style == "tv":
         from live.tv import TV
         ren = TV(screen, match.info)
+    elif style == "t4":               # template 4: bright data wall, everything on screen, viewer comments
+        from live.t4 import T4
+        ren = T4(screen, match.info)
+    elif style == "t3":               # template 3: TV-style, player cut-outs, light score bar, more motion
+        from live.t3 import T3
+        ren = T3(screen, match.info)
     elif style == "t2":               # template 2: player hero + broadcast score bug
         from live.t2 import T2
         ren = T2(screen, match.info)

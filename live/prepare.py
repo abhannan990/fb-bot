@@ -52,6 +52,9 @@ def logo(url, name):
     return True
 
 
+CTX = {}   # team -> tournament short name or format (photo search: "name ILT20" finds this season's kit)
+
+
 def photo(name, team):
     """Make sure this player has a photo. Old free-licence photos are upgraded once to a newer web photo."""
     idx = PL._index()
@@ -62,7 +65,7 @@ def photo(name, team):
     if has and e.get("source") == "web":
         return True
     try:
-        path, _ = PL.get(name, team, refresh=True)
+        path, _ = PL.get(name, team, refresh=True, ctx=CTX.get(team))
     except Exception as ex:
         log(f"photo search failed for {name}: {ex}")
         path = None
@@ -100,6 +103,10 @@ def main(argv=None):
                 squads[team] = sorted(set(squads.get(team, [])) | {n for n in names if n})
         if soon:
             todo.append((name, date, info))
+            from live import seo
+            full, short, _ = seo._league(info)
+            for t in info.get("teams", []):
+                CTX[t["name"]] = seo._fmt(info) if seo._bilateral(info) else (short or full)
     _save_squads(squads)
     todo.sort(key=lambda x: (x[2].get("status", {}).get("state") != "in", x[1]))   # live first, then soonest
     log(f"{len(todo)} matches to prepare")
