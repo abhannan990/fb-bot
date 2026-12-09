@@ -117,33 +117,64 @@ def build_audio(total, vo, timeline, video):
     return out
 
 
-SECOND_BEAT = {"fit": "fit_tile", "compare": "compare_focus", "fact": "fact"}
 SPLIT_AT = 5.6
+KEYS = [("gdp_per_person", r"per person|income"), ("population", r"people|population"), ("gdp", r"gdp|econom|dollars"),
+        ("area", r"square kilomet"), ("life_expectancy", r"live to|years old|life expectancy"), ("density", r"per square")]
 
 
-def split_long(timeline):
-    """A long scene gets a second visual halfway (at a word), so the picture changes every few seconds."""
+def _beat(x, words, names):
+    """The second visual for a long scene, chosen from what its second half says."""
+    text = " ".join(w for w, _, _ in words).lower()
+    if x["type"] == "fact" and x.get("_names"):
+        other = [c for c in x["_names"] if c != x.get("country")]
+        if other:
+            return {"type": "fact", "country": other[0], "metric": x.get("metric"), "headline": x.get("headline")}
+    for metric, pat in KEYS:
+        if re.search(pat, text) and names.get(metric):
+            if x["type"] == "compare" and x.get("metric") == metric:
+                return {"type": "compare_focus", "metric": metric}
+            if x["type"] in ("compare_focus", "fact") and x.get("metric") == metric:
+                break
+            return {"type": "compare", "metric": metric}
+    if x["type"] == "fit":
+        return {"type": "fit_tile"}
+    if x["type"] == "compare":
+        return {"type": "compare_focus", "metric": x["metric"]}
+    if x["type"] == "fact" and x.get("_names"):
+        other = [c for c in x["_names"] if c != x.get("country")]
+        if other:
+            return {"type": "fact", "country": other[0], "metric": x.get("metric"), "headline": x.get("headline")}
+    if x["type"] == "overlay":
+        return {"type": "fit_tile"}
+    return None
+
+
+def split_long(timeline, both):
+    """A long scene gets a second visual (at a clause that starts a new idea, or halfway), so the picture changes
+    every few seconds and matches what is being said."""
     out = []
     for j, x in enumerate(timeline):
-        nxt = SECOND_BEAT.get(x["type"])
-        after = timeline[j + 1] if j + 1 < len(timeline) else {}
-        if x["type"] == "compare" and after.get("type") == "fact" and after.get("metric") == x.get("metric"):
-            nxt = None            # the next scene already shows this number big: no repeat
-        if not nxt or x["dur"] < SPLIT_AT or len(x["words"]) < 6:
+        ws = x["words"]
+        if x["type"] in ("title", "outro") or x["dur"] < SPLIT_AT or len(ws) < 6:
             out.append(x)
             continue
-        mid = x["start"] + x["dur"] * 0.5
-        k = min(range(2, len(x["words"]) - 1), key=lambda i: abs(x["words"][i][1] - mid))
-        cut = x["words"][k][1] - 0.1
-        a = dict(x, dur=cut - x["start"], words=x["words"][:k])
-        b = dict(x, type=nxt, start=cut, dur=x["start"] + x["dur"] - cut, words=x["words"][k:])
-        if x["type"] == "fact":   # second half: the other country's number
-            other = [c for c in x.get("_names", []) if c != x.get("country")]
-            if not other:
-                out.append(x)
-                continue
-            b["country"] = other[0]
-            b["headline"] = x.get("headline")
+        # candidate cuts: word after a comma / full stop, not too near either end
+        lo, hi = x["start"] + 1.8, x["start"] + x["dur"] - 1.8
+        cands = [i for i in range(2, len(ws) - 2) if ws[i - 1][0][-1:] in ",.;:!?" and lo <= ws[i][1] <= hi]
+        mid = x["start"] + x["dur"] / 2
+        k = min(cands, key=lambda i: abs(ws[i][1] - mid)) if cands else \
+            min(range(2, len(ws) - 2), key=lambda i: abs(ws[i][1] - mid))
+        beat = _beat(x, ws[k:], both)
+        after = timeline[j + 1] if j + 1 < len(timeline) else {}
+        if beat and beat.get("type") == "compare_focus" and after.get("type") == "fact" and after.get("metric") == beat.get("metric"):
+            beat = None           # the next scene shows this number big already
+        if not beat:
+            out.append(x)
+            continue
+        cut = ws[k][1] - 0.1
+        a = dict(x, dur=cut - x["start"], words=ws[:k])
+        b = dict(x, start=cut, dur=x["start"] + x["dur"] - cut, words=ws[k:])
+        b.update(beat)
         out += [a, b]
     return out
 
@@ -182,7 +213,8 @@ def build(a, b, out, cover=None, meta=None, script_path=None, script_in=None):
         x["dur"] = (timeline[i + 1]["start"] if i + 1 < len(timeline) else total) - x["start"]
     for x in timeline:
         x["_names"] = [A["name"], B["name"]] if (x.get("metric") and A.get(x["metric"]) and B.get(x["metric"])) else []
-    timeline = split_long(timeline)
+    both = {m: bool(A.get(m) and B.get(m)) for m, _ in KEYS}
+    timeline = split_long(timeline, both)
     v = render.Video(A, B, sc, timeline, total)
     log(f"Length {total:.1f} s: " + ", ".join(f"{x['type']} {x['dur']:.1f}s" for x in v.tl))
     mix = build_audio(total, vo, timeline, v)

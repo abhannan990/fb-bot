@@ -64,6 +64,7 @@ def _gemini(prompt):
             r.raise_for_status()
             txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
             log(f"Script written by {model}")
+            _gemini.last_model = model
             return txt
         except Exception as e:
             log(f"Gemini {model} failed: {str(e)[:120]}")
@@ -76,7 +77,7 @@ def _cloudflare(prompt):
     acct, tok = os.environ.get("CF_ACCOUNT_ID"), os.environ.get("CF_API_TOKEN")
     if not (acct and tok):
         return None
-    for model in [m.strip() for m in os.environ.get("EXPLAINER_CF_MODELS", "@cf/moonshotai/kimi-k2.5,@cf/openai/gpt-oss-120b").split(",") if m.strip()]:
+    for model in [m.strip() for m in os.environ.get("EXPLAINER_CF_MODELS", "@cf/openai/gpt-oss-120b,@cf/qwen/qwen3.8-27b,@cf/zai-org/glm-4.7-flash").split(",") if m.strip()]:
         try:
             r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/v1/chat/completions",
                               headers={"Authorization": f"Bearer {tok}"}, timeout=180,
@@ -88,6 +89,7 @@ def _cloudflare(prompt):
             r.raise_for_status()
             txt = r.json()["choices"][0]["message"]["content"] or ""
             log(f"Script written by Cloudflare {model}")
+            _cloudflare.last_model = model
             return txt
         except Exception as e:
             log(f"Cloudflare {model} failed: {str(e)[:120]}")
@@ -110,6 +112,7 @@ def _openrouter(prompt):
                 continue
             r.raise_for_status()
             log(f"Script written by OpenRouter {model}")
+            _openrouter.last_model = model
             return r.json()["choices"][0]["message"]["content"]
         except Exception as e:
             log(f"OpenRouter {model} failed: {str(e)[:120]}")
@@ -131,6 +134,7 @@ def _groq(prompt):
                 continue
             r.raise_for_status()
             log(f"Script written by Groq {model}")
+            _groq.last_model = model
             return r.json()["choices"][0]["message"]["content"]
         except Exception as e:
             log(f"Groq {model} failed: {str(e)[:120]}")
@@ -148,6 +152,7 @@ def _allowed_numbers(facts):
 def check(script, facts, A, B):
     """Keep only a script the renderer can draw and whose numbers all come from the facts."""
     if not isinstance(script, dict) or not isinstance(script.get("scenes"), list):
+        log(f"Script: wrong shape: {str(script)[:300]}")
         return None
     ok_nums = _allowed_numbers(facts) | {"1", "2", "3", "4", "5", "10", "100"}
     names = {A["name"]: A, B["name"]: B}
@@ -202,22 +207,72 @@ def builtin(facts, A, B):
             "scenes": scenes, "writer": "built-in"}
 
 
+LINK = re.compile(r"\b(and|but|so|which|now|here's|because|while|yet|that means|in fact|meanwhile)\b", re.I)
+TWIST = re.compile(r"\b(but|twist|yet|opposite|flips?|however|surpris)", re.I)
+FITS = {"compare": None, "fit": re.compile(r"fit|times", re.I), "locate": re.compile(r"kilomet|away|distance|apart", re.I),
+        "overlay": re.compile(r"drop|top|scale|over|cover", re.I)}
+METRIC_WORDS = {"population": r"people|population", "gdp": r"gdp|econom|dollars", "gdp_per_person": r"per person|income",
+                "density": r"per square|dens|crowd", "life_expectancy": r"live|years|life", "area": r"square kilomet|area|size",
+                "highest_m": r"metres|peak|mountain|highest"}
+
+
+def score(sc):
+    """How good a script is likely to sound: right length, flowing sentences, a hook, a twist, and words that match
+    what is on screen in each scene."""
+    text = " ".join(x["say"] for x in sc["scenes"])
+    words = len(text.split())
+    sents = [x for x in re.split(r"(?<=[.!?])\s+", text) if x.strip()]
+    lens = [len(x.split()) for x in sents]
+    pts = 10 - abs(words - 120) / 8
+    pts += min(6, len(LINK.findall(text)) * 0.6)
+    pts -= sum(1 for n in lens if n < 6) * 1.2
+    pts -= sum(1 for n in lens if n > 28) * 1.0
+    avg = sum(lens) / max(1, len(lens))
+    pts -= abs(avg - 15) / 3
+    first = sc["scenes"][0]["say"]
+    pts += 2 if first.strip().endswith("?") or re.search(r"\byou\b", first, re.I) else 0
+    pts += 2 if TWIST.search(text) else -2
+    for x in sc["scenes"]:
+        pat = FITS.get(x["type"])
+        if x["type"] in ("compare", "fact") and x.get("metric") in METRIC_WORDS:
+            pat = re.compile(METRIC_WORDS[x["metric"]], re.I)
+        if pat is not None and not pat.search(x["say"]):
+            pts -= 1.5          # the words do not match the picture
+    types = {x["type"] for x in sc["scenes"]}
+    pts += 0.5 * len(types)
+    return round(pts, 2)
+
+
 def write(facts, A, B):
+    """Ask every free model that has room today for a draft, keep the drafts that pass the fact check, and use the
+    one that scores best."""
     prompt = "FACTS:\n" + json.dumps(facts, indent=1) + f"\nWrite the Short comparing {A['name']} and {B['name']}."
+    drafts = []
+    want = int(os.environ.get("EXPLAINER_DRAFTS", "3"))
     for attempt in range(2):
-        for fn in (_cloudflare, _openrouter, _gemini, _groq):
+        for fn in (_cloudflare, _gemini, _openrouter, _groq):
+            if len(drafts) >= want:
+                break
             txt = fn(prompt if attempt == 0 else prompt + "\nKeep strictly to the rules: only numbers from FACTS, 105-135 words, flowing speech.")
             if not txt:
                 continue
             try:
                 j = json.loads(txt[txt.find("{"):txt.rfind("}") + 1])
             except Exception:
-                log("Script: the model did not return JSON")
+                log(f"Script: the model did not return JSON: {txt[:200]!r}")
                 continue
             j = check(j, facts, A, B)
             if j:
-                j["writer"] = fn.__name__.strip("_")
-                return j
+                j["writer"] = getattr(fn, "last_model", fn.__name__.strip("_"))
+                j["score"] = score(j)
+                log(f"Draft by {j['writer']}: score {j['score']}")
+                drafts.append(j)
+        if drafts:
+            break
         time.sleep(2)
+    if drafts:
+        best = max(drafts, key=lambda d: d["score"])
+        log(f"Using the draft by {best['writer']} (score {best['score']} of {[d['score'] for d in drafts]})")
+        return best
     log("Script: using the built-in script")
     return builtin(facts, A, B)

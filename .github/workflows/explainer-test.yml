@@ -63,9 +63,9 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          EXPLAINER_SAMPLE_SCRIPT: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.script || 'pak-gbr.json' }}
+          EXPLAINER_SAMPLE_SCRIPT: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.script || 'idn-gbr.json' }}
         run: |
-          A="${{ github.event.inputs.a }}"; B="${{ github.event.inputs.b }}"
+          A="${{ github.event.inputs.a }}"; B="${{ github.event.inputs.b }}"; [ -z "$A" ] && A=IDN && B=GBR
           rm -rf previews/explainer && mkdir -p previews/explainer
           USE=""; [ -f "explainer/samples/${EXPLAINER_SAMPLE_SCRIPT}" ] && USE="--use-script explainer/samples/${EXPLAINER_SAMPLE_SCRIPT}"
           python -m explainer.make "${A:-PAK}" "${B:-GBR}" $USE --out previews/explainer/short.mp4 \

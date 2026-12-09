@@ -548,7 +548,9 @@ class Video:
             cv2.circle(arr, (hx, hy), 26 + int(6 * math.sin(t * 8)), YELLOW, 3, cv2.LINE_AA)
 
         def text(img):
-            dist = geo.distance_km(A.center_ll, B.center_ll) * q
+            full = geo.distance_km(A.center_ll, B.center_ll)
+            full = round(full, -3 if full >= 10000 else -2)     # the same rounding the narration uses
+            dist = full * q
             self.badge(img, "DISTANCE", lt)
             put(img, text_img(f"{dist:,.0f} KM", "Anton-Regular.ttf", 120, fill=YELLOW, stroke=7), 540, LABEL_Y - 20,
                 scale=max(0.01, back((lt - 0.3) / 0.4)))
