@@ -37,8 +37,9 @@ jobs:
                    "https://sdmx.ilo.org/rest/dataflow/ILO" ; do
             echo "== $u"; curl -sL -m 60 -o /tmp/x -w "%{http_code} %{size_download}\n" "$u"; head -c 300 /tmp/x | tr -d '\0' | head -5; echo
           done
-          curl -sL -m 60 "https://rplumber.ilo.org/metadata/toc/indicator/?lang=en&format=.csv" | grep -i "EAR_4M" | head -20 || true
-          curl -sL -m 90 "https://sdmx.ilo.org/rest/dataflow/ILO" | grep -o 'DF_EAR_4M[A-Z_]*' | sort -u | head -20 || true
+          curl -sL -m 60 "https://rplumber.ilo.org/metadata/toc/indicator/?lang=en&format=.csv" -o /tmp/toc.csv; head -3 /tmp/toc.csv | cut -c1-400
+          grep -iE "earnings|minimum wage" /tmp/toc.csv | cut -c1-300 | head -40 || true
+          curl -sL -m 90 "https://sdmx.ilo.org/rest/dataflow/ILO" | grep -oE 'DF_EAR_[A-Z0-9_]*' | sort -u | head -40 || true
       - name: Make sample Shorts
         run: |
           rm -rf previews/moneyshorts && mkdir -p previews/moneyshorts
