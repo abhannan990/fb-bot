@@ -1,0 +1,96 @@
+{
+ "title": "Pakistan vs United Kingdom: Which is Bigger? #shorts",
+ "description": "How do Pakistan and the United Kingdom truly compare?\n\nPakistan vs United Kingdom compared at true scale (equal-area map projection), with real numbers.\nData: Wikidata and Natural Earth. Narration voice is AI-generated.\n\n#Pakistan #UnitedKingdom #geography #comparison #shorts #geography #maps",
+ "tags": [
+  "Pakistan",
+  "United Kingdom",
+  "geography",
+  "comparison",
+  "population",
+  "area",
+  "gdp",
+  "stats",
+  "countries",
+  "world",
+  "shorts",
+  "geography",
+  "country comparison",
+  "true size map"
+ ],
+ "writer": "gemini",
+ "seconds": 43.2,
+ "script": [
+  {
+   "type": "title",
+   "say": "How do Pakistan and the United Kingdom truly compare?"
+  },
+  {
+   "type": "overlay",
+   "say": "Let us slide the United Kingdom right over Pakistan at true scale."
+  },
+  {
+   "type": "fit",
+   "say": "The United Kingdom fits inside Pakistan 3.6 times."
+  },
+  {
+   "type": "compare",
+   "metric": "population",
+   "say": "Pakistan has a population of 224 million people. The United Kingdom has 67.3 million."
+  },
+  {
+   "type": "fact",
+   "country": "Pakistan",
+   "metric": "highest_m",
+   "headline": "PEAK K2",
+   "say": "Pakistan reaches a massive height of 8,611 metres at K2."
+  },
+  {
+   "type": "compare",
+   "metric": "gdp_per_person",
+   "say": "The United Kingdom reaches 45,600 US dollars per person, while Pakistan is 1,700."
+  },
+  {
+   "type": "outro",
+   "say": "Which country should we compare next? Follow for more."
+  }
+ ],
+ "facts": {
+  "A": "Pakistan",
+  "B": "United Kingdom",
+  "bigger": "Pakistan",
+  "smaller": "United Kingdom",
+  "times_bigger": "3.6",
+  "distance_km": "6,256 kilometres",
+  "numbers": {
+   "Pakistan": {
+    "area": "882,000 square kilometres",
+    "population": "224 million people",
+    "density": "254 people per square kilometre",
+    "gdp": "377 billion US dollars",
+    "gdp_per_person": "1,700 US dollars",
+    "life_expectancy": "66 years",
+    "highest_m": "8,611 metres",
+    "capital": "Islamabad",
+    "highest_point": "K2"
+   },
+   "United Kingdom": {
+    "area": "242,000 square kilometres",
+    "population": "67.3 million people",
+    "density": "278 people per square kilometre",
+    "gdp": "3.1 trillion US dollars",
+    "gdp_per_person": "45,600 US dollars",
+    "life_expectancy": "82 years",
+    "highest_m": "1,345 metres",
+    "capital": "London",
+    "highest_point": "Ben Nevis"
+   }
+  },
+  "ratios": {
+   "population": "Pakistan has 3.3x the population of United Kingdom",
+   "density": "United Kingdom has 1.1x the density of Pakistan",
+   "gdp": "United Kingdom has 8.2x the gdp of Pakistan",
+   "gdp_per_person": "United Kingdom has 27.1x the gdp per person of Pakistan",
+   "life_expectancy": "United Kingdom has 1.2x the life expectancy of Pakistan"
+  }
+ }
+}

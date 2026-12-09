@@ -1,0 +1,52 @@
+{
+ "title": "Pakistan vs United Kingdom: Which is Bigger?",
+ "headline": "PAKISTAN VS UNITED KINGDOM",
+ "tags": [
+  "Pakistan",
+  "United Kingdom",
+  "geography",
+  "comparison",
+  "population",
+  "area",
+  "gdp",
+  "stats",
+  "countries",
+  "world"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "say": "How do Pakistan and the United Kingdom truly compare?"
+  },
+  {
+   "type": "overlay",
+   "say": "Let us slide the United Kingdom right over Pakistan at true scale."
+  },
+  {
+   "type": "fit",
+   "say": "The United Kingdom fits inside Pakistan 3.6 times."
+  },
+  {
+   "type": "compare",
+   "metric": "population",
+   "say": "Pakistan has a population of 224 million people. The United Kingdom has 67.3 million."
+  },
+  {
+   "type": "fact",
+   "country": "Pakistan",
+   "metric": "highest_m",
+   "headline": "PEAK K2",
+   "say": "Pakistan reaches a massive height of 8,611 metres at K2."
+  },
+  {
+   "type": "compare",
+   "metric": "gdp_per_person",
+   "say": "The United Kingdom reaches 45,600 US dollars per person, while Pakistan is 1,700."
+  },
+  {
+   "type": "outro",
+   "say": "Which country should we compare next? Follow for more."
+  }
+ ],
+ "writer": "gemini"
+}
