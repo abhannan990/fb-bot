@@ -1,54 +1,49 @@
 {
- "title": "Pakistan vs United Kingdom: True Size Comparison #shorts",
- "description": "How does Pakistan really compare to the United Kingdom?\n\nPakistan vs United Kingdom compared at true scale (equal-area map projection), with real numbers.\nData: Wikidata and Natural Earth. Narration voice is AI-generated.\n\n#pakistan #unitedkingdom #geography #truesize #shorts #geography #maps",
+ "title": "Pakistan vs United Kingdom: Size and Wealth Compared #shorts",
+ "description": "Pakistan and the United Kingdom look totally different. But how do they actually compare?\n\nPakistan vs United Kingdom compared at true scale (equal-area map projection), with real numbers.\nData: Wikidata and Natural Earth. Narration voice is AI-generated.\n\n#Pakistan #UnitedKingdom #PakistanvsUK #geography #shorts #geography #maps",
  "tags": [
-  "pakistan",
-  "united kingdom",
+  "Pakistan",
+  "United Kingdom",
+  "Pakistan vs UK",
   "geography",
-  "true size",
-  "maps",
   "comparison",
-  "uk vs pakistan",
-  "pakistan vs uk",
-  "world geography",
+  "map",
+  "population",
+  "economy",
+  "size comparison",
   "shorts",
   "geography",
   "country comparison",
   "true size map"
  ],
  "writer": "gemini",
- "seconds": 65.5,
+ "seconds": 30.6,
  "script": [
   {
    "type": "title",
-   "say": "How does Pakistan really compare to the United Kingdom?"
+   "say": "Pakistan and the United Kingdom look totally different. But how do they actually compare?"
   },
   {
    "type": "overlay",
-   "say": "Drop the United Kingdom onto Pakistan at true scale. Pakistan completely dwarfs it."
+   "say": "Drop the United Kingdom onto Pakistan at true scale. Pakistan stretches much further."
   },
   {
    "type": "fit",
-   "say": "Pakistan spans 882,000 square kilometres. The UK covers 242,000 square kilometres. You can fit the United Kingdom inside Pakistan 3.6 times."
+   "say": "You can fit the United Kingdom inside Pakistan 3.6 times."
   },
   {
    "type": "compare",
    "metric": "population",
-   "say": "The population gap is just as huge. Pakistan is home to 224 million people. The United Kingdom has 67.3 million people."
+   "say": "Pakistan packs in 224 million people. The United Kingdom has 67.3 million."
   },
   {
    "type": "compare",
    "metric": "gdp",
-   "say": "But the economy flips the entire story. The UK produces 3.1 trillion US dollars. Pakistan generates 377 billion US dollars."
-  },
-  {
-   "type": "compare",
-   "metric": "gdp_per_person",
-   "say": "That leaves a massive gap per person. The UK reaches 45,600 US dollars per person. Pakistan sits at 1,700 US dollars."
+   "say": "But the economy tells a different story. The United Kingdom reaches 3.1 trillion US dollars while Pakistan sits at 377 billion."
   },
   {
    "type": "outro",
-   "say": "Which of these stats surprised you the most? Follow for more."
+   "say": "Which country should we compare next? Follow for more."
   }
  ],
  "facts": {
