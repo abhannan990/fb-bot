@@ -815,7 +815,7 @@ def main():
     ap.add_argument("--youtube-key"); ap.add_argument("--facebook-key")
     ap.add_argument("--wait", action="store_true", help="server mode: wait for each live match and stream it")
     ap.add_argument("--wait-every", type=int, default=300, help="seconds between checks while waiting")
-    ap.add_argument("--chats", type=int, default=int(os.environ.get("LIVE_CHATS", "6")), help="chat exchanges allowed between two balls")
+    ap.add_argument("--chats", type=int, default=int(os.environ.get("LIVE_CHATS", "30")), help="chat exchanges allowed between two balls")
     ap.add_argument("--quiet", type=float, default=float(os.environ.get("LIVE_QUIET", "1.5")), help="seconds of silence before the box talks between balls")
     ap.add_argument("--chat-every", type=float, default=float(os.environ.get("LIVE_CHAT_EVERY", "0")), help="at most one between-ball exchange this often (seconds)")
     ap.add_argument("--pre-max", type=int, default=90, help="minutes to wait on air for the first ball")
