@@ -26,10 +26,10 @@ Audience: international, curious, scrolling fast. Tone: punchy, surprising, frie
 Rules:
 - Use ONLY the facts given. Say numbers exactly as written in the facts (you may drop the word "about" or "people").
   Never invent a number, date, ranking or claim. No politics, no borders or disputes, no religion, no insults.
-- 95 to 125 words in total. Short spoken sentences (4 to 16 words). Plain English, no emojis or hashtags.
+- 80 to 100 words in total (the Short must stay under 60 seconds). Short spoken sentences (4 to 16 words). Plain English, no emojis or hashtags.
 - Scene 1 is "title": a hook that makes people stay, under 12 words, often a question.
 - The last scene is "outro": one question that gets comments, then "Follow for more."
-- 5 to 7 scenes. Each scene type from this list, each with "say" (1 to 3 sentences that match the visual):
+- 5 or 6 scenes. Each scene type from this list, each with "say" (1 to 3 sentences that match the visual):
 {json.dumps(SCENES, indent=1)}
 Make it feel like a story, not a list: hook, the big visual surprise, then a twist that flips the first impression
 (for example "but the economy tells the opposite story"), then the comment question. Talk to the viewer ("you").
@@ -120,7 +120,7 @@ def check(script, facts, A, B):
     if len(out) < 4 or out[0]["type"] != "title" or not any(s["type"] == "overlay" for s in out):
         return None
     words = sum(len(s["say"].split()) for s in out)
-    if not 80 <= words <= 170:
+    if not 65 <= words <= 112:
         log(f"Script: {words} words, not used")
         return None
     script["scenes"] = out
@@ -151,7 +151,7 @@ def write(facts, A, B):
     prompt = "FACTS:\n" + json.dumps(facts, indent=1) + f"\nWrite the Short comparing {A['name']} and {B['name']}."
     for attempt in range(2):
         for fn in (_gemini, _groq):
-            txt = fn(prompt if attempt == 0 else prompt + "\nKeep strictly to the rules: only numbers from FACTS, 95-125 words.")
+            txt = fn(prompt if attempt == 0 else prompt + "\nKeep strictly to the rules: only numbers from FACTS, 80-100 words.")
             if not txt:
                 continue
             try:

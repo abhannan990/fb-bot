@@ -10,8 +10,8 @@ import numpy as np
 from bot.util import log
 
 SR = 48000
-VOICE = os.environ.get("EXPLAINER_VOICE", "bm_george")
-SPEED = float(os.environ.get("EXPLAINER_SPEED", "1.08"))
+VOICE = os.environ.get("EXPLAINER_VOICE", "am_puck")          # lively US male (free Kokoro voice)
+SPEED = float(os.environ.get("EXPLAINER_SPEED", "1.18"))
 EDGE = os.environ.get("EXPLAINER_EDGE_VOICE", "en-GB-RyanNeural")
 AF = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02,areverse,"
       "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,loudnorm=I=-15:TP=-1.5:LRA=7")
@@ -48,10 +48,10 @@ def _say_edge(text):
         return _decode(["-i", mp3])
 
 
-def say(text):
+def say(text, speed=None):
     try:
         k = _kokoro()
-        audio, sr = k.create(text, voice=VOICE, speed=SPEED, lang="en-gb" if VOICE.startswith("b") else "en-us")
+        audio, sr = k.create(text, voice=VOICE, speed=speed or SPEED, lang="en-gb" if VOICE.startswith("b") else "en-us")
         return _decode(["-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-"], np.asarray(audio, dtype=np.float32).tobytes())
     except Exception as e:
         log(f"Kokoro failed ({str(e)[:80]}), using the Microsoft voice")

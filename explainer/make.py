@@ -46,6 +46,29 @@ def thump(n=int(SR * 0.35)):
     return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 11) * 0.5).astype(np.float32)
 
 
+MAX_S = float(os.environ.get("EXPLAINER_MAX_SECONDS", "58"))
+MIN_DUR = {"overlay": 3.2, "fit": 2.9, "compare": 2.6, "fact": 2.6}
+
+
+def timing(sc, speed):
+    t = 0.25
+    voice_parts, timeline = [], []
+    for s in sc["scenes"]:
+        start, caps = t, []
+        for sent in sentences(s["say"]):
+            pcm = voice.say(sent, speed)
+            dur = len(pcm) / SR
+            voice_parts.append((t, pcm))
+            caps.append((t, t + dur + 0.06, sent))
+            t += dur + 0.08
+        t += 0.25
+        t = max(t, start + MIN_DUR.get(s["type"], 0))   # let the motion finish
+        if s["type"] == "outro":
+            t += 0.7
+        timeline.append(dict(s, start=start, dur=t - start, caps=caps))
+    return t, voice_parts, timeline
+
+
 def build(a, b, out, cover=None, meta=None, script_path=None, script_in=None):
     t0 = time.time()
     A, B, facts = F.pair(a, b)
@@ -53,22 +76,15 @@ def build(a, b, out, cover=None, meta=None, script_path=None, script_in=None):
     sc = json.load(open(script_in)) if script_in else S.write(facts, A, B)
     log(f"Script ({sc.get('writer')}): " + " | ".join(s["say"] for s in sc["scenes"]))
 
-    # voice first: the voice sets the timing of every scene and caption
-    t = 0.3
-    voice_parts, timeline = [], []
-    for s in sc["scenes"]:
-        start, caps = t, []
-        for sent in sentences(s["say"]):
-            pcm = voice.say(sent)
-            dur = len(pcm) / SR
-            voice_parts.append((t, pcm))
-            caps.append((t, t + dur + 0.08, sent))
-            t += dur + 0.14
-        t += 0.45 if s["type"] in ("overlay", "fit", "compare") else 0.25
-        t = max(t, start + {"overlay": 3.6, "fit": 3.4, "compare": 3.0, "fact": 3.0}.get(s["type"], 0))  # let the motion finish
-        if s["type"] == "outro":
-            t += 1.0
-        timeline.append(dict(s, start=start, dur=t - start, caps=caps))
+    # voice first: the voice sets the timing of every scene and caption. Kept under 60 s: if it runs long, the
+    # voice is made a little faster.
+    speed = voice.SPEED
+    for _ in range(4):
+        t, voice_parts, timeline = timing(sc, speed)
+        if t <= MAX_S:
+            break
+        speed = round(min(1.45, speed * max(1.04, t / MAX_S)), 3)
+        log(f"{t:.1f} s is too long: voice speed {speed}")
     total = t
     log(f"Length {total:.1f} s")
 
