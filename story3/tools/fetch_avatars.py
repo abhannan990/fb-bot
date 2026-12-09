@@ -20,7 +20,15 @@ for n in names:
         print("missing", n); continue
     dst = os.path.join(out, f"{n}.vrm")
     if not os.path.exists(dst):
-        data = urllib.request.urlopen(urllib.request.Request(a["model_file_url"], headers={"User-Agent": "story3"}), timeout=120).read()
+        data = None
+        for attempt in range(4):
+            try:
+                data = urllib.request.urlopen(urllib.request.Request(a["model_file_url"], headers={"User-Agent": "story3"}), timeout=180).read()
+                break
+            except Exception as e:
+                print("retry", n, e)
+        if data is None:
+            continue
         open(dst, "wb").write(data)
     try:
         g = urllib.request.urlopen(urllib.request.Request(a["thumbnail_url"], headers={"User-Agent": "story3"}), timeout=60).read()
