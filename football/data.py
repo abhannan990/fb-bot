@@ -215,7 +215,7 @@ def parse_events(j, info):
     """ESPN commentary -> our events, oldest first (one per play: the 'wins a free kick' twin of a foul is dropped)."""
     teams = info.get("teams") or []
     side_of = {t["name"]: t["side"] for t in teams}
-    out, plays = [], set()
+    out, plays, sigs = [], set(), set()
     for c in j.get("commentary") or []:
         p = c.get("play") or {}
         typ = ((p.get("type") or {}).get("text") or "").lower()
@@ -233,7 +233,9 @@ def parse_events(j, info):
             low = text.lower()
             kind = next((k for w, k in NO_TYPE if w in low), None)
         if not kind:
-            continue
+            if not text.strip():
+                continue
+            kind = "info"             # every other line of the feed's commentary (read out too)
         team = (p.get("team") or {}).get("displayName") or ""
         names = [((x.get("athlete") or {}).get("displayName") or "") for x in p.get("participants") or []]
         disp = (c.get("time") or {}).get("displayValue") or (p.get("clock") or {}).get("displayValue") or ""
@@ -242,7 +244,7 @@ def parse_events(j, info):
               "team": team, "side": side_of.get(team), "player": names[0] if names else "",
               "player2": names[1] if len(names) > 1 else "",
               "x": p.get("fieldPositionX"), "y": p.get("fieldPositionY"),
-              "x2": p.get("fieldPosition2X"), "y2": p.get("fieldPosition2Y"), "detail": ""}
+              "x2": p.get("fieldPosition2X"), "y2": p.get("fieldPosition2Y"), "detail": "", "text": text}
         am = re.search(r"announced (\d+) minutes? of added time", text)
         if am:
             ev["added"] = int(am.group(1))
@@ -267,6 +269,12 @@ def parse_events(j, info):
             ev["player"] = om.group(1).strip() if om else ""
         if kind == "foul":   # the player fouled is the second name
             ev["fouled"] = ev["player2"]
+        if kind in ("goal", "own_goal", "penalty_goal", "yellow", "red", "sub", "penalty_miss", "var"):
+            sig = (kind, ev["player"], ev.get("player2") if kind == "sub" else "", ev["min"])
+            if sig in sigs:            # ESPN sometimes posts the same card / goal twice
+                continue
+            sigs.add(sig)
+            ev["key"] = "|".join(str(x) for x in sig)    # stable even when ESPN renumbers its commentary
         out.append(ev)
     return out
 

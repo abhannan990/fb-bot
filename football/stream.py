@@ -8,6 +8,7 @@ A sample from a finished match, written to a video file (no YouTube):
 import argparse
 import os
 import queue
+import re
 import tempfile
 import threading
 import time
@@ -23,7 +24,7 @@ from football.state import Game, GOALS
 
 FPS = 25
 QUIET = {"foul": 0, "offside": 0, "corner": 0}     # minor moments: short call only
-SPEAK = {"goal", "own_goal", "penalty_goal", "penalty_miss", "penalty_won", "red", "yellow", "sub", "save",
+SPEAK = {"info", "other", "goal", "own_goal", "penalty_goal", "penalty_miss", "penalty_won", "red", "yellow", "sub", "save",
          "chance", "blocked", "post", "corner", "offside", "foul", "kickoff", "half_time", "second_half",
          "full_time", "var", "added_time"}
 
@@ -50,7 +51,7 @@ class Brain:
             return Item("event", ev, None)
         f = self.game.facts()
         facts_ev = {k: ev.get(k) for k in ("kind", "minute", "team", "player", "assist", "on", "off", "fouled",
-                                           "detail", "added") if ev.get(k)}
+                                           "detail", "added", "text") if ev.get(k)}
         facts_ev["what"] = facts_ev.pop("kind").replace("_", " ")
         if ev["kind"] == "save":
             facts_ev["what"] = "shot on target, saved by the goalkeeper"
@@ -76,6 +77,9 @@ class Brain:
         return Item("chat", None, self.say(lines) if lines else None)
 
 
+_CLK = {}
+
+
 def clock(info, game):
     """Live clock text from the feed's clock, moving on between polls."""
     if game.mode == "half_time":
@@ -84,11 +88,27 @@ def clock(info, game):
         return "FT"
     if info.get("state") != "in":
         return game.minute_text or ""
-    if "+" in (info.get("clock_text") or ""):      # added time: the feed's clock stops at 45:00 / 90:00
-        return info["clock_text"]
-    secs = int((info.get("clock") or 0) + (time.time() - (info.get("_polled") or time.time())))
+    ct = info.get("clock_text") or ""
+    if (info.get("status") or "").lower().replace("-", "").replace(" ", "") == "halftime" or ct.upper().startswith("HT"):
+        return "HT"
+    if "+" in ct:                                   # added time: show the feed's "45'+2'"
+        return ct
+    # Our own running clock: anchored to the feed's displayed minute ("29'"), counting every second in between.
+    # It never jumps back for small differences, so it never looks stuck or reset.
+    m = re.match(r"\s*(\d+)", ct)
+    shown = (int(m.group(1)) - 1) * 60 if m else int(info.get("clock") or 0)
+    now = time.time()
+    if "base" not in _CLK:
+        _CLK["base"], _CLK["t"] = shown, now
+    est = _CLK["base"] + (now - _CLK["t"])
+    if abs(shown + 30 - est) > 75:                  # far off (start, new half, long feed delay): jump to the feed
+        _CLK["base"], _CLK["t"] = shown, now
+        est = shown
+    secs = int(min(est, shown + 150))
     per = info.get("period") or 1
-    secs = min(secs, 45 * 60 if per == 1 else 90 * 60 if per == 2 else secs)
+    end = 45 * 60 if per == 1 else 90 * 60 if per == 2 else None
+    if end and secs >= end:                         # stoppage time: 45+2', 90+4'
+        return f"{end // 60}+{(secs - end) // 60 + 1}'"
     return f"{secs // 60:02d}:{secs % 60:02d}"
 
 
@@ -301,6 +321,8 @@ def run(args):
                     finished_at = finished_at if finished_at is not None else t
                     if t - finished_at > args.end_after and idle:
                         break
+            if n % FPS == 0 and viewers:
+                screen.set_chat(viewers.shown())
             if n % FPS == 0:
                 try:
                     secs = None
@@ -387,7 +409,7 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--record")
     ap.add_argument("--poll", type=float, default=15)
-    ap.add_argument("--quiet", type=float, default=float(os.environ.get("FOOTBALL_QUIET", "9")),
+    ap.add_argument("--quiet", type=float, default=float(os.environ.get("FOOTBALL_QUIET", "4")),
                     help="seconds of silence before the commentators chat")
     ap.add_argument("--end-after", dest="end_after", type=float, default=90)
     args = ap.parse_args()

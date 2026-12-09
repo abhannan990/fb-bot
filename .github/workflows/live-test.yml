@@ -62,8 +62,10 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          LIVE_STYLE: t4
+          LIVE_PREFETCH_WAIT: "1"
         run: |
-          TEAM="${{ github.event.inputs.team || 'Gulf Giants' }}"
+          TEAM="${{ github.event.inputs.team || 'Dubai Capitals' }}"
           BALLS="${{ github.event.inputs.balls || '14' }}"
           SECS="${{ github.event.inputs.seconds || '180' }}"
           python -m live.stream --replay --team "$TEAM" --from-ball "-$BALLS" --gap 16 --seconds "$SECS" --out replay.mp4 \
@@ -74,7 +76,7 @@ jobs:
         run: |
           mkdir -p previews
           ffmpeg -loglevel error -y -i replay.mp4 -vf scale=-2:720 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 96k previews/live-replay.mp4
-          for s in 20 60 100; do ffmpeg -loglevel error -y -ss $s -i replay.mp4 -frames:v 1 -q:v 3 previews/frame-$s.jpg; done
+          for s in 20 60 100 154; do ffmpeg -loglevel error -y -ss $s -i replay.mp4 -frames:v 1 -q:v 3 previews/frame-$s.jpg; done
           git config user.name "live-test-bot"
           git config user.email "actions@users.noreply.github.com"
           git add previews assets/logos

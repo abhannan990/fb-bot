@@ -3,6 +3,7 @@ spoken with the same voices as the cricket streams (live.commentary.say). Built-
 import json
 import os
 import random
+import re
 import time
 
 from bot.util import log
@@ -81,20 +82,26 @@ BUILT_IN = {
     "penalty_won": ["Penalty! {t} have a huge chance here!"],
     "red": ["Red card! {p} is off, {t} down to ten men!"],
     "yellow": ["A yellow card for {p}.", "{p} goes into the book."],
-    "save": ["Good save! {t} denied.", "Stopped! The keeper keeps it out."],
-    "chance": ["Chance for {t}! {p} goes close.", "{p} tries his luck, not far away!", "Shot from {p}, but it's off target."],
+    "save": ["Good save! {t} denied.", "Stopped! The keeper keeps it out.", "{p} forces a save!",
+             "On target from {p}, but the keeper is equal to it.", "Big hands from the goalkeeper, {p} can't believe it."],
+    "chance": ["Chance for {t}! {p} goes close.", "{p} tries his luck, not far away!", "Shot from {p}, but it's off target.",
+               "{p} lets fly, wide of the post!", "Over the bar from {p}!", "{t} so close! {p} can't keep it down."],
     "post": ["Off the woodwork! So close for {t}!"],
-    "corner": ["Corner to {t}.", "{t} win a corner."],
-    "foul": ["Free kick, {p} brought down.", "Foul, the referee stops play."],
-    "offside": ["The flag is up, offside."],
-    "sub": ["A change for {t}: {p} comes on."],
+    "corner": ["Corner to {t}.", "{t} win a corner.", "Another set piece for {t}, bodies forward.",
+               "It's behind for a corner, {t} to deliver.", "Corner kick, {t} can cause problems here."],
+    "foul": ["Free kick, {p} brought down.", "Foul, the referee stops play.", "{p} goes in a bit late there, free kick.",
+             "The whistle goes, a foul by {p}.", "That's a free kick, {t} will be annoyed with that one.",
+             "Referee blows up, {p} penalised."],
+    "offside": ["The flag is up, offside.", "Offside! {p} timed that run a fraction early.",
+                "The assistant's flag goes up, {t} caught offside.", "Offside, and the move breaks down."],
+    "sub": ["A change for {t}: {p} comes on.", "Fresh legs for {t}, {p} on.", "{t} make a switch, {p} enters the game."],
     "half_time": ["Half-time! {score}. A big 45 minutes to come."],
     "full_time": ["Full-time! It finishes {score}. Thank you for watching, see you at the next match!"],
     "kickoff": ["And we're under way! {score_names}."],
     "second_half": ["The second half is under way!"],
     "var": ["VAR is checking this one."],
     "added_time": ["The board goes up: {n} minutes of added time.", "{n} more minutes to play here."],
-    "other": ["Play goes on.", "Here we go again."],
+    "other": ["Play goes on.", "Here we go again.", "{t} keep it moving.", "Back underway."],
     "pre": ["Welcome to the live stream! Kick-off is very soon, stay with us.",
             "Who wins today? Write your score prediction in the comments!",
             "Like the stream and subscribe so you never miss a live match."],
@@ -104,6 +111,18 @@ BUILT_IN = {
     "chat": ["{a} {sa}, {b} {sb}, and the minutes are ticking away.", "Possession {pa} to {pb}. Who takes control now?",
              "Tell us your man of the match so far in the comments!"],
 }
+
+
+FEED_TEXT = os.environ.get("FOOTBALL_FEED_TEXT", "1") != "0"
+
+
+def spoken(text):
+    """The feed's written line, smoothed for reading aloud: no '(Team)' brackets or 'Attempt saved.' labels."""
+    t = re.sub(r"\s*\([^)]*\)", "", text or "")
+    t = re.sub(r"^Attempt (saved|missed|blocked)\.\s*", "", t, flags=re.I)
+    t = t.replace("right footed", "right-footed").replace("left footed", "left-footed")
+    t = re.sub(r"\s+", " ", t).strip()
+    return t[:400]
 
 
 class Box:
@@ -125,6 +144,7 @@ class Box:
                 log(f"Gemini not available ({e})")
         self.ti = -1
         self.pi = -1
+        self.used = []
 
     # ----- AI -----
     def _room(self, big):
@@ -196,6 +216,10 @@ class Box:
         """[(text, is_expert, excited)] for one match event."""
         big, mid = ev["kind"] in BIG, ev["kind"] in MID
         out = []
+        if FEED_TEXT and ev.get("text"):           # the live feed's own commentary line, read out
+            line = spoken(ev["text"])
+            if line:
+                return self._keep([(line, False, big)], ev["kind"])
         if self.ai_on() and (big or mid or self._room(False)) and self._room(big):
             facts = {k: v for k, v in ev.items() if k not in ("seq", "id") and v not in (None, "", [])}
             caller_len = ("1 or 2 big sentences, 8-22 words" if big else
@@ -213,7 +237,10 @@ class Box:
             k = ev["kind"] if ev["kind"] in BUILT_IN else "other"
             if k == "added_time" and not ev.get("added"):
                 k = "other"
-            line = random.choice(BUILT_IN[k]).format(p=ev.get("player") or "the player", t=ev.get("team") or "the team",
+            opts = [x for x in BUILT_IN[k] if x not in self.used[-12:]] or BUILT_IN[k]
+            pick = random.choice(opts)
+            self.used = (self.used + [pick])[-24:]
+            line = pick.format(p=ev.get("player") or "the player", t=ev.get("team") or "the team",
                                                      score=match.get("score", ""), score_names=match.get("score", ""),
                                                      n=ev.get("added") or "")
             out.append((line, False, big))
@@ -235,12 +262,57 @@ class Box:
         if comments:
             n = comments[-1][0]
             return self._keep([(random.choice(BUILT_IN["viewer"]).format(n=n), False, False)], "chat")
-        st = match.get("stats") or {}
-        a, b = (match.get("teams") or ["Home", "Away"])[:2]
-        sa, sb = (match.get("score_ab") or ["0", "0"])[:2]
-        pa, pb = (st.get("possession") or ["50%", "50%"])[:2]
-        line = random.choice(BUILT_IN["chat"]).format(a=a, b=b, sa=sa, sb=sb, pa=pa, pb=pb)
-        return self._keep([(line, True, False)], "chat")
+        return self._keep(self._fallback(match), "chat")
+
+    def _fallback(self, f):
+        """No AI right now: a line built from the real facts, never one said in the last few minutes."""
+        a, b = f.get("home") or "the home side", f.get("away") or "the visitors"
+        sc, mn = f.get("score") or f"{a} v {b}", f.get("minute") or ""
+
+        def pair(k):
+            v = str(f.get(k) or "")
+            return v.split("-") if "-" in v else None
+        cand = []
+        sh, ot, co, po = pair("shots"), pair("on target"), pair("corners"), pair("possession")
+        cand.append((f"{mn} on the clock here, and it's {sc}.", False))
+        cand.append((f"It's {sc}. Who has the next goal in them? Tell us in the chat!", False))
+        if po:
+            top = a if int(po[0].rstrip("%")) >= int(po[1].rstrip("%")) else b
+            cand.append((f"{top} are seeing more of the ball, {po[0]} to {po[1]} in possession.", True))
+            cand.append((f"Possession {po[0]} to {po[1]}, but having the ball is one thing, hurting you with it is another.", True))
+        if sh:
+            cand.append((f"Shots so far: {a} {sh[0]}, {b} {sh[1]}.", True))
+            if int(sh[0]) != int(sh[1]):
+                more = a if int(sh[0]) > int(sh[1]) else b
+                cand.append((f"{more} are the ones asking the questions in front of goal so far.", True))
+        if ot:
+            cand.append((f"On target it's {ot[0]} for {a} and {ot[1]} for {b}. The keepers have been kept honest.", True))
+        if co and (int(co[0]) + int(co[1])):
+            cand.append((f"Corners: {co[0]} to {a}, {co[1]} to {b}. Set pieces could decide this one.", True))
+        for g in f.get("goals") or []:
+            cand.append((f"Remember the goal: {g}.", False))
+        for c in (f.get("cards") or [])[-2:]:
+            cand.append((f"Discipline note: {c}. He has to be careful now.", True))
+        for k, v in f.items():
+            if k.endswith("last results") and v:
+                cand.append((f"Form guide: {k.replace(' last results', '')} come in with {v.replace(' ', ', ')} from their last games.", True))
+        for line in (f.get("other matches now") or [])[:4]:
+            cand.append((f"Around the grounds: {line}.", False))
+        tab = f.get("league table as it stands")
+        if isinstance(tab, list) and tab:
+            cand.append((f"The table as it stands: {tab[0]}.", True))
+            for r in tab:
+                if a in r or b in r:
+                    cand.append((f"As it stands: {r}.", True))
+        elif isinstance(f.get("table"), dict):
+            for k, v in f["table"].items():
+                cand.append((f"{k} start the day {v}.", True))
+        cand += [("Like the stream and subscribe so you never miss a big match live!", False),
+                 ("Drop your score prediction in the live chat, we'll read some out!", False),
+                 ("Who's your player of the match so far? Let us know in the comments.", False)]
+        fresh = [c for c in cand if c[0] not in self.recent[-24:]] or cand
+        text, expert = random.choice(fresh)
+        return [(text, expert, False)]
 
     def elsewhere(self, news, match):
         """A goal in another match: tell the viewers."""

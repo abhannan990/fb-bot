@@ -103,6 +103,15 @@ class Game:
                 self.possession = [round(h * 100 / (h + a)), 100 - round(h * 100 / (h + a))]
         except Exception:
             pass
+        # the feed's own status wins when it says half-time / full-time (events can arrive late)
+        desc = (info.get("status") or "").lower()
+        ht = desc.replace("-", "").replace(" ", "") == "halftime"
+        if ht and info.get("state") == "in":
+            self.mode = "half_time"
+        elif info.get("state") == "post":
+            self.mode = "full_time"
+        elif info.get("state") == "in" and self.mode in ("pre", "half_time") and not ht:
+            self.mode = "live"
 
     def view(self):
         stats = dict(self.count)

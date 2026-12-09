@@ -44,6 +44,34 @@ def _fit(d, text, weight, size, max_w):
     return font(weight, size)
 
 
+def _cutout(name, team, h, fetch=True):
+    """The player cut out of his photo's background, scaled to height h (head and shoulders), or None."""
+    try:
+        from bot import cutout
+        path, _ = PL.get(name, team, fetch=fetch)
+        if not path:
+            return None
+        im = cutout.get(name, path, make_now=True)
+        if im is None:
+            return None
+        box = im.getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox()
+        if not box or (box[3] - box[1]) < 200:
+            return None
+        x0, y0, x1, y1 = box
+        y1 = min(y1, y0 + int((x1 - x0) * 1.15))   # head and upper body only (drops desk / TV captions below)
+        im = im.crop((x0, y0, x1, y1))
+        im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.15)).enhance(1.08)
+        im = im.resize((int(im.width * h / im.height), h), Image.LANCZOS)
+        fade = int(h * 0.22)                       # melt the bottom away (hides captions and crop edges)
+        g = Image.linear_gradient("L").resize((im.width, fade)).transpose(Image.FLIP_TOP_BOTTOM)
+        a = im.getchannel("A")
+        a.paste(ImageChopsMul(a.crop((0, h - fade, im.width, h)), g), (0, h - fade))
+        im.putalpha(a)
+        return im
+    except Exception:
+        return None
+
+
 def _player(name, team, w, h, flip=False, fetch=True):
     img, real = PL.photo_or_card(name, team, fetch=fetch)
     if not real:
@@ -124,7 +152,155 @@ def _pkt(iso):
     return t.strftime("%a %d %b  %I:%M %p PKT").upper().replace(" 0", " ")
 
 
-def make(info, score_line, players, out_path, label=None, channel="AH CRICKET", fetch=True):
+def make(info, score_line, players, out_path, label=None, channel="AH CRICKET", fetch=True, sub=None):
+    """Thumbnail in the style set by THUMB_STYLE (v4 default: big cut-out faces, giant LIVE; v3: the old one)."""
+    if os.environ.get("THUMB_STYLE", "v4") == "v4":
+        try:
+            return make_v4(info, score_line, players, out_path, label, channel, fetch, sub)
+        except Exception as e:
+            print(f"thumb v4 failed ({e}), using v3")
+    return make_v3(info, score_line, players, out_path, label, channel, fetch)
+
+
+def _bg(c1, c2):
+    try:
+        bg = Image.open(os.path.join(ASSETS, "venues", "night-crowd.jpg")).convert("RGB")
+        bg = ImageOps.fit(bg, (W, H)).filter(ImageFilter.GaussianBlur(4))
+        bg = ImageEnhance.Brightness(bg).enhance(0.6)
+    except Exception:
+        bg = Image.new("RGB", (W, H), (10, 15, 30))
+    left = Image.new("RGB", (W, H), c1)
+    right = Image.new("RGB", (W, H), c2)
+    m = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(m).polygon([(W * 0.56, 0), (W, 0), (W, H), (W * 0.44, H)], fill=255)
+    tint = Image.composite(right, left, m)
+    canvas = Image.blend(bg, tint, 0.55)
+    # light in the middle, darker at the edges
+    vig = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(vig).ellipse((-W * 0.1, -H * 0.3, W * 1.1, H * 1.2), fill=255)
+    vig = vig.filter(ImageFilter.GaussianBlur(150))
+    return Image.composite(canvas, Image.new("RGB", (W, H), (0, 0, 0)), vig).convert("RGBA")
+
+
+def _rim(im, color=(255, 255, 255), r=7):
+    """White outline + soft glow round a cut-out so it pops off the background."""
+    a = im.getchannel("A")
+    big = a.filter(ImageFilter.MaxFilter(r * 2 + 1))
+    out = Image.new("RGBA", (im.width, im.height), (0, 0, 0, 0))
+    glow = Image.new("RGBA", im.size, color + (0,))
+    glow.putalpha(big.filter(ImageFilter.GaussianBlur(r * 2)).point(lambda v: int(v * 0.7)))
+    out.alpha_composite(glow)
+    rim = Image.new("RGBA", im.size, color + (0,))
+    rim.putalpha(big)
+    out.alpha_composite(rim)
+    out.alpha_composite(im)
+    return out
+
+
+def make_v4(info, score_line, players, out_path, label=None, channel="AH CRICKET", fetch=True, sub=None):
+    """1920x1080: two huge cut-out players on their team colours, giant LIVE, team codes and logos in the centre,
+    match label, start time or score, a team-colour name bar under each player. Reads at phone size."""
+    teams = info.get("teams", [])[:2]
+    c1, c2 = _rgb(teams[0]), _rgb(teams[1])
+    if sum(abs(a - b) for a, b in zip(c1, c2)) < 120:
+        c2 = SECOND.get((teams[1].get("name") or "").lower(), (200, 30, 50))
+    canvas = _bg(c1, c2)
+    d = ImageDraw.Draw(canvas)
+    a1 = (teams[0].get("abbr") or teams[0]["name"][:3]).upper()
+    a2 = (teams[1].get("abbr") or teams[1]["name"][:3]).upper()
+
+    plates = []
+    for i, pl in enumerate(players[:2]):
+        name, team = pl[0], pl[1]
+        side = 0 if team == teams[0].get("name") else 1 if team == teams[1].get("name") else i
+        cut = _cutout(name, team, 900, fetch=fetch)
+        if cut is not None:
+            if cut.width > 820:
+                cut = cut.crop(((cut.width - 820) // 2, 0, (cut.width + 820) // 2, cut.height))
+            cut = _rim(cut)          # never mirrored: shirt sponsors and logos would read backwards
+            x = 10 if side == 0 else W - cut.width - 10
+            canvas.alpha_composite(cut, (x + (-30 if side == 0 else 30), H - cut.height - 70))
+        else:
+            img, mask = _player(name, team, 700, 930, flip=(side == 1), fetch=fetch)
+            if img is not None:
+                canvas.paste(img, (-20 if side == 0 else W - 680, H - 930 - 150), mask)
+            else:
+                continue
+        plates.append((side, name.split()[-1].upper(), (pl[2] if len(pl) > 2 else "") or ""))
+    d = ImageDraw.Draw(canvas)
+
+    cx = W // 2
+    # giant LIVE
+    f = font("anton", 230)
+    _text(d, (cx + 40, 150), "LIVE", f, RED, 14, WHITE, "mm")
+    tw = d.textlength("LIVE", font=f)
+    r = 34
+    d.ellipse((cx + 40 - tw / 2 - 30 - 2 * r, 150 - r, cx + 40 - tw / 2 - 30, 150 + r), fill=RED, outline=WHITE, width=8)
+
+    # codes band in the two team colours
+    y0, y1 = 290, 420
+    d.rectangle((cx - 380, y0, cx, y1), fill=c1)
+    d.rectangle((cx, y0, cx + 380, y1), fill=c2)
+    d.rectangle((cx - 380, y0, cx + 380, y1), outline=WHITE, width=6)
+    fc = _fit(d, a1 if len(a1) > len(a2) else a2, "anton", 120, 280)
+    _text(d, (cx - 190 - 20, (y0 + y1) // 2), a1, fc, WHITE, 6, (0, 0, 0), "mm")
+    _text(d, (cx + 190 + 20, (y0 + y1) // 2), a2, fc, WHITE, 6, (0, 0, 0), "mm")
+    _text(d, (cx, (y0 + y1) // 2), "V", font("anton", 110), YELLOW, 7, (0, 0, 0), "mm")
+
+    # logos row on a dark panel
+    y0, y1 = 430, 640
+    d.rectangle((cx - 380, y0, cx + 380, y1), fill=(8, 14, 40))
+    for i, t in enumerate(teams):
+        lx = cx + (-250 if i == 0 else 250)
+        im = _logo(t.get("logo"), 190, t.get("name", ""))
+        if im is None:
+            fl = PL.flag(t.get("name"))
+            im = ImageOps.fit(fl, (200, 134)).convert("RGBA") if fl is not None else \
+                _crest(a1 if i == 0 else a2, c1 if i == 0 else c2, 190)
+        if im is not None:
+            canvas.alpha_composite(im, (int(lx - im.width / 2), int((y0 + y1) / 2 - im.height / 2)))
+    lg = _logo(info.get("league_logo"), 150, info.get("league", ""))
+    d = ImageDraw.Draw(canvas)
+    if lg is not None:
+        bw, bh = lg.width + 30, lg.height + 30
+        d.rounded_rectangle((cx - bw / 2, (y0 + y1) / 2 - bh / 2, cx + bw / 2, (y0 + y1) / 2 + bh / 2), 22, fill=WHITE)
+        canvas.alpha_composite(lg, (int(cx - lg.width / 2), int((y0 + y1) / 2 - lg.height / 2)))
+    else:
+        _text(d, (cx, (y0 + y1) // 2), "VS", font("anton", 110), WHITE, 6, (0, 0, 0), "mm")
+    d = ImageDraw.Draw(canvas)
+
+    # match label (23RD MATCH / 1ST TEST DAY 2)
+    label = (label or info.get("description") or info.get("format") or "").upper()
+    y = 650
+    if label:
+        f = _fit(d, label, "anton", 100, 740)
+        d.rectangle((cx - 380, y, cx + 380, y + 130), fill=WHITE)
+        _text(d, (cx, y + 65), label, f, (10, 10, 10), anchor="mm")
+        y += 145
+    # big yellow line: innings / live score / start time
+    line = (sub or "").upper() or score_line or _pkt(info.get("start", ""))
+    if line:
+        f = _fit(d, line, "anton", 120, 900)
+        _text(d, (cx, y + 70), line, f, YELLOW, 9, (0, 0, 0), "mm")
+
+    # team-colour name bars under the players
+    for side, nm, tg in plates:
+        top = tg.upper() or "KEY PLAYER"
+        col = c1 if side == 0 else c2
+        bw = 560
+        x0 = 20 if side == 0 else W - 20 - bw
+        yb = H - 175
+        d.rectangle((x0, yb, x0 + bw, yb + 150), fill=col, outline=WHITE, width=6)
+        _text(d, (x0 + bw / 2, yb + 30), top, font("anton", 42), YELLOW, 4, (0, 0, 0), "mm")
+        _text(d, (x0 + bw / 2, yb + 95), nm, _fit(d, nm, "anton", 96, bw - 40), WHITE, 6, (0, 0, 0), "mm")
+    _text(d, (cx, H - 16), channel, font("bold", 34), WHITE, 4, (0, 0, 0), "ms")
+    canvas.convert("RGB").save(out_path, quality=90, subsampling=0)
+    if os.path.getsize(out_path) > 1_900_000:
+        canvas.convert("RGB").save(out_path, quality=80)
+    return out_path
+
+
+def make_v3(info, score_line, players, out_path, label=None, channel="AH CRICKET", fetch=True):
     """1920x1080 thumbnail: both team logos, the tournament logo, one player per side (captain before the match,
     the in-form player once it is on), team codes, LIVE badge, match number, start time or live score."""
     teams = info.get("teams", [])[:2]
@@ -306,6 +482,7 @@ def captains(league, event, summary, info, look_back=14):
     """{team name: captain} from this match's squad, or else from each team's last match in the same tournament."""
     import datetime as dt
     from live import espn
+    from bot.util import log
     out = {}
     for r in summary.get("rosters") or []:
         team = (r.get("team") or {}).get("displayName", "")
@@ -340,6 +517,15 @@ def captains(league, event, summary, info, look_back=14):
                     if nm:
                         out[team] = nm
                         need.remove(team)
+    if need:          # not named by ESPN yet: ask an AI model with web search (kept for a week)
+        try:
+            from live import captains as CP
+            for team, nm in CP.ask(info).items():
+                if team in need:
+                    out[team] = nm
+                    need.remove(team)
+        except Exception as e:
+            log(f"captain lookup failed: {e}")
     return out
 
 
@@ -361,6 +547,21 @@ def for_match(league, event, info, out_path, fetch=False):
             for team, nm in captains(league, event, summary, info).items():
                 if team not in have and (PL.get(nm, team, fetch=fetch, ctx=ctx if fetch else None)[0]):
                     pl.append((nm, team, "CAPTAIN"))
+            have = {p[1] for p in pl}
+            squads = {}
+            try:
+                import json
+                with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "squads.json")) as f:
+                    squads = json.load(f)
+            except Exception:
+                pass
+            for t in info.get("teams", []):       # no captain known yet: a player of the squad we have a photo of
+                if t["name"] in have:
+                    continue
+                for nm in (info.get("rosters") or {}).get(t["name"]) or squads.get(t["name"], []):
+                    if PL.get(nm, t["name"], fetch=False)[0]:
+                        pl.append((nm, t["name"], "STAR PLAYER"))
+                        break
             names = [t["name"] for t in info.get("teams", [])]
             pl.sort(key=lambda s: names.index(s[1]) if s[1] in names else 9)
         log(f"Thumbnail players: {pl}")
