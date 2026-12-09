@@ -52,7 +52,7 @@ hook, 2 to 6 words, CAPITALS ok) and "tags" (8 to 12 search keywords).
 Answer only with JSON: {{"title": "...", "headline": "...", "tags": [...], "scenes": [{{"type": "...", "say": "...", ...}}]}}"""
 
 
-def _gemini(prompt):
+def _gemini(prompt, system=None):
     key = os.environ.get("GEMINI_EXPLAINER_KEY") or os.environ.get("GEMINI_API_KEY")
     if not key:
         return None
@@ -61,7 +61,7 @@ def _gemini(prompt):
         try:
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                               params={"key": key}, timeout=200, json={
-                                  "systemInstruction": {"parts": [{"text": SYSTEM}]},
+                                  "systemInstruction": {"parts": [{"text": system or SYSTEM}]},
                                   "contents": [{"parts": [{"text": prompt}]}],
                                   "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"}})
             if r.status_code >= 500:      # busy: one more try after a pause
@@ -80,7 +80,7 @@ def _gemini(prompt):
     return None
 
 
-def _cloudflare(prompt):
+def _cloudflare(prompt, system=None):
     """Kimi K2.5 (open weights, among the best open models for writing) on Cloudflare Workers AI's free daily
     allowance: about 30 scripts a day at no cost."""
     acct, tok = os.environ.get("CF_ACCOUNT_ID"), os.environ.get("CF_API_TOKEN")
@@ -94,7 +94,7 @@ def _cloudflare(prompt):
             r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/v1/chat/completions",
                               headers={"Authorization": f"Bearer {tok}"}, timeout=240,
                               json={"model": model, "temperature": 0.9, "max_tokens": 6000,
-                                    "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]})
+                                    "messages": [{"role": "system", "content": system or SYSTEM}, {"role": "user", "content": prompt}]})
             if r.status_code == 429 or "daily free allocation" in r.text.lower():
                 log(f"Cloudflare {model}: free limit reached")
                 continue
@@ -115,7 +115,7 @@ def _cloudflare(prompt):
 _cloudflare.turn = 0
 
 
-def _openrouter(prompt):
+def _openrouter(prompt, system=None):
     """OpenRouter's free models (50 requests a day on a free key)."""
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
@@ -125,7 +125,7 @@ def _openrouter(prompt):
             r = requests.post("https://openrouter.ai/api/v1/chat/completions", timeout=180,
                               headers={"Authorization": f"Bearer {key}"},
                               json={"model": model, "temperature": 0.9,
-                                    "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]})
+                                    "messages": [{"role": "system", "content": system or SYSTEM}, {"role": "user", "content": prompt}]})
             if r.status_code == 429:
                 log(f"OpenRouter {model}: free limit reached")
                 continue
@@ -138,14 +138,14 @@ def _openrouter(prompt):
     return None
 
 
-def _groq(prompt):
+def _groq(prompt, system=None):
     key = os.environ.get("GROQ_API_KEY")
     if not key:
         return None
     for model in ("openai/gpt-oss-120b", "openai/gpt-oss-20b"):
         try:
             body = {"model": model, "temperature": 0.9, "response_format": {"type": "json_object"},
-                    "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]}
+                    "messages": [{"role": "system", "content": system or SYSTEM}, {"role": "user", "content": prompt}]}
             r = requests.post("https://api.groq.com/openai/v1/chat/completions", json=body, timeout=60,
                               headers={"Authorization": f"Bearer {key}"})
             if r.status_code == 429:

@@ -1,35 +1,71 @@
-name: Earth & Space Today - data check
+name: Earth & Space Today - sample
 
-# Fetches today's stories (asteroids, launches, earthquakes, aurora, storms) from the free public sources and saves
-# the ranked list in previews/today/ on the branch. Nothing is uploaded.
+# Fetches today's stories (asteroids, launches, earthquakes, aurora, storms) from the free public sources, then makes
+# sample Shorts of the top stories. Everything is saved in previews/today/ on the branch. Nothing is uploaded.
 on:
   workflow_dispatch:
+    inputs:
+      kinds:
+        description: "Story kinds to make, e.g. storm,asteroid (empty = the two best of different kinds)"
+        default: ""
   push:
     branches: ["claude/explainer-shorts"]
-    paths: ["explainer/today.py", ".github/workflows/today-probe.yml"]
+    paths: ["explainer/today*.py", ".github/workflows/today-probe.yml"]
 
 permissions:
   contents: write
 
+concurrency:
+  group: today-sample
+  cancel-in-progress: true
+
 jobs:
-  probe:
+  sample:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install requests pyyaml
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Cache imagery and voice model
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/explainer
+            ~/.cache/kokoro
+          key: explainer-assets-v1
       - name: Today's stories
         run: |
-          mkdir -p previews/today
+          rm -rf previews/today && mkdir -p previews/today
           python -m explainer.today --json previews/today/stories.json | tee previews/today/ranked.txt
+      - name: Make the Shorts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_EXPLAINER_KEY: ${{ secrets.GEMINI_EXPLAINER_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          K="${{ github.event.inputs.kinds }}"
+          if [ -z "$K" ]; then
+            K=$(python -c "import json; s=[x for x in json.load(open('previews/today/stories.json')) if x['score']>0]; ks=[]; [ks.append(x['kind']) for x in s if x['kind'] not in ks]; print(','.join(ks[:2]))")
+          fi
+          for k in ${K//,/ }; do
+            python -m explainer.today_make --stories previews/today/stories.json --kind "$k" --out "previews/today/$k.mp4" \
+              --cover "previews/today/$k-cover.jpg" --meta "previews/today/$k.json" || echo "$k failed"
+            for s in 2 7 13 20 28; do ffmpeg -loglevel error -y -ss $s -i "previews/today/$k.mp4" -frames:v 1 -q:v 3 "previews/today/$k-frame-$s.jpg" || true; done
+          done
       - name: Save
         if: always()
         run: |
           git config user.name "explainer-test-bot"
           git config user.email "actions@users.noreply.github.com"
           git add previews/today
-          git commit -m "today: stories [skip ci]" && git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" || true
+          git commit -m "today: sample [skip ci]" && git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" || true
