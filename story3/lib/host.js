@@ -71,6 +71,7 @@ export function host(kit, { outfit = 'jacket', scale = 1 } = {}) {
     for (const s of [-1, 1]) { const col = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.08, 0.015), sm); col.position.set(0.065 * s, 0.6, 0.15); col.rotation.set(-0.5, 0, 0.6 * s); c.spine.add(col); }
     for (const y of [0.2, 0.32, 0.44]) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.01, 8, 6), std('#eef3f8', 0.3)); b.position.set(0, y, 0.188); c.spine.add(b); }
   }
+  c.hostParts = { cap, beard, chin, quiff: H.children.filter(o => o.geometry && o.geometry.type === 'LatheGeometry') };
   c.root.traverse(o => { if (o.isMesh) o.castShadow = true; });
   return c;
 }
