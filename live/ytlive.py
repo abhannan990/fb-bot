@@ -70,6 +70,41 @@ def find_upcoming(event, tok=None):
     return None, None
 
 
+def find_active(event, tok=None):
+    """Our video for this match that is live right now (a stream handing over): (broadcast id, stream id)."""
+    tok = tok or _token()
+    j = _call("GET", "liveBroadcasts?part=snippet,contentDetails&broadcastStatus=active&maxResults=50", tok)
+    for b in j.get("items", []):
+        if marker(event) in (b.get("snippet") or {}).get("description", ""):
+            return b["id"], (b.get("contentDetails") or {}).get("boundStreamId")
+    return None, None
+
+
+def _keep_open(tok, bid):
+    """No auto-stop: a short gap (new code, the 6-hour limit) must not end the video. end() closes it."""
+    try:
+        b = _call("GET", f"liveBroadcasts?part=contentDetails&id={bid}", tok)["items"][0]["contentDetails"]
+        cd = {"enableAutoStart": True, "enableAutoStop": False, "enableDvr": b.get("enableDvr", True),
+              "recordFromStart": b.get("recordFromStart", True),
+              "monitorStream": {"enableMonitorStream": False}}
+        if b.get("enableAutoStop"):
+            _call("PUT", "liveBroadcasts?part=contentDetails", tok, json={"id": bid, "contentDetails": cd})
+    except Exception as e:
+        log(f"(could not turn off auto-stop: {str(e)[:150]})")
+
+
+def end_active(event):
+    """Close this match's live video if one is still open (the match ended while streams were handing over)."""
+    if not enabled():
+        return
+    try:
+        bid, _ = find_active(event)
+        if bid:
+            end(bid)
+    except Exception as e:
+        log(f"(end_active: {str(e)[:150]})")
+
+
 def _new_stream(tok, title, broadcast_id):
     s = _call("POST", "liveStreams?part=snippet,cdn,contentDetails", tok, json={
         "snippet": {"title": _clean(title, 100)},
@@ -111,7 +146,7 @@ def schedule(title, description, start_iso, event, tags=None):
         b = _call("POST", "liveBroadcasts?part=snippet,status,contentDetails", tok, json={
             "snippet": {"title": _clean(title, 100), "description": desc, "scheduledStartTime": start_iso},
             "status": {"privacyStatus": (os.environ.get("YT_LIVE_PRIVACY") or "public"), "selfDeclaredMadeForKids": False},
-            "contentDetails": {"enableAutoStart": True, "enableAutoStop": True, "enableDvr": True,
+            "contentDetails": {"enableAutoStart": True, "enableAutoStop": False, "enableDvr": True,
                                "recordFromStart": True, "monitorStream": {"enableMonitorStream": False}}})
         _new_stream(tok, title, b["id"])
         _label_ai(tok, b["id"])
@@ -128,15 +163,22 @@ def start(title, description, event=None, tags=None):
     Uses the match's scheduled video when there is one. Returns (broadcast id, rtmp url) or (None, None)."""
     if not enabled():
         return None, None
+    resume = os.environ.get("LIVE_RESUME", "")
+    if "|" in resume:                       # the same job after a code update: carry on in the same video
+        bid, url = resume.split("|", 1)
+        log(f"YouTube: carrying on in https://youtu.be/{bid}")
+        return bid, url
     if event:
         try:
             tok = _token()
-            bid, sid = find_upcoming(event, tok)
-            if bid:
-                items = _call("GET", f"liveStreams?part=cdn&id={sid}", tok).get("items", []) if sid else []
-                s = items[0] if items else _new_stream(tok, title, bid)
-                log(f"YouTube: using the scheduled live video https://youtu.be/{bid}")
-                return bid, _url(s)
+            for kind, find in (("live", find_active), ("scheduled", find_upcoming)):
+                bid, sid = find(event, tok)
+                if bid:
+                    items = _call("GET", f"liveStreams?part=cdn&id={sid}", tok).get("items", []) if sid else []
+                    s = items[0] if items else _new_stream(tok, title, bid)
+                    _keep_open(tok, bid)
+                    log(f"YouTube: using the {kind} video https://youtu.be/{bid}")
+                    return bid, _url(s)
         except Exception as e:
             log(f"(scheduled video not usable, making a new one: {str(e)[:200]})")
     try:
@@ -147,7 +189,7 @@ def start(title, description, event=None, tags=None):
         b = _call("POST", "liveBroadcasts?part=snippet,status,contentDetails", tok, json={
             "snippet": {"title": _clean(title, 100), "description": _clean(description, 4900), "scheduledStartTime": now},
             "status": {"privacyStatus": (os.environ.get("YT_LIVE_PRIVACY") or "public"), "selfDeclaredMadeForKids": False},
-            "contentDetails": {"enableAutoStart": True, "enableAutoStop": True, "enableDvr": True,
+            "contentDetails": {"enableAutoStart": True, "enableAutoStop": False, "enableDvr": True,
                                "recordFromStart": True, "monitorStream": {"enableMonitorStream": False}}})
         s = _new_stream(tok, title, b["id"])
         url = _url(s)
