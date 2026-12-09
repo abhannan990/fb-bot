@@ -16,13 +16,16 @@ from PIL import Image, ImageDraw, ImageFilter
 from markets.look import (W, H, BG, TEXT, MUTED, DIM, LINE, UP, DOWN, GOLD, CYAN, BTC_C, NEUTRAL, BRAND, F, text,
                           width, fit, mix, ease, back, price, short_price, pct, big_money, tone, coin_colour, arrow,
                           chip, coin_badge, glass, wrap)
+from markets.world import WorldScenes, GLOBAL, TITLES as WORLD_TITLES
 
 BTC_LINE = (90, 170, 255)
 SCENE = float(os.environ.get("MARKETS_SCENE", "14"))
 SLIDE = 0.55
 PX, PY, PW, PH = 36, 112, 1352, 792          # main panel
 RX, RW = 1412, 472                           # side rail
-ORDER = ["btc", "heat", "movers", "news", "gold", "spot", "btc", "mood", "news", "movers", "heat", "gold"]
+ORDER = ["btc", "sessions", "heat", "forex", "movers", "news", "energy", "gold", "rates", "spot", "metals", "mood",
+         "news", "economy", "btc", "commod", "movers", "world", "news", "calendar", "heat", "forex", "gold", "sessions"]
+FILL = ["btc", "heat", "movers", "gold", "spot", "mood"]     # stands in for a global scene whose data is missing
 TITLES = {
     "btc": ("BITCOIN LIVE", "BTC / USD · 1-MINUTE CANDLES · COINBASE"),
     "heat": ("MARKET HEAT MAP", "TOP 30 COINS · SIZE = MARKET CAP · COLOUR = 24H MOVE"),
@@ -32,6 +35,7 @@ TITLES = {
     "spot": ("COIN OF THE HOUR", "BIGGEST MOVE IN THE LAST HOUR · TOP 30"),
     "mood": ("MARKET MOOD", "FEAR & GREED INDEX · HOW MANY COINS ARE UP"),
 }
+TITLES.update(WORLD_TITLES)
 
 
 class Tween:
@@ -93,9 +97,10 @@ def squarify(items, x, y, w, h):
     return out
 
 
-class Screen:
-    def __init__(self, feed):
+class Screen(WorldScenes):
+    def __init__(self, feed, macro=None):
         self.feed = feed
+        self.macro = macro
         self.tw = Tween()
         self.bg = self._background()
         self.panel = glass(PW, PH)
@@ -105,13 +110,19 @@ class Screen:
         self.news_i = 0
         self._ticker, self._ticker_t = None, -99
         self._heat_cache = None
-        self.order = list(ORDER)
+        self.order = [x.strip() for x in os.environ.get("MARKETS_ORDER", "").split(",") if x.strip() in TITLES] or list(ORDER)
         self.t0 = None
 
     # ---------- timing ----------
     def scene_at(self, t):
         k = int(t // SCENE)
-        return k, self.order[k % len(self.order)], t - k * SCENE
+        return k, self.name_at(k), t - k * SCENE
+
+    def name_at(self, k):
+        name = self.order[k % len(self.order)]
+        if name in GLOBAL and not self.global_ok(name):
+            name = FILL[k % len(FILL)]
+        return name
 
     def headline(self, k):
         hs = self.feed.headlines
@@ -155,7 +166,8 @@ class Screen:
         off = int(t * 14) % W
         img = self.bg.crop((off, 0, off + W, H))
         d = ImageDraw.Draw(img, "RGBA")
-        with f.lock:
+        import contextlib
+        with f.lock, (self.macro.lock if self.macro else contextlib.nullcontext()):
             self._top(img, d, t)
             self._main(img, t)
             self._rail(img, d, t)
@@ -226,7 +238,7 @@ class Screen:
         if st < SLIDE and k > 0:
             q = ease(st / SLIDE)
             pk = k - 1
-            prev = self._render_scene(img, pk, self.order[pk % len(self.order)], SCENE + st, t)
+            prev = self._render_scene(img, pk, self.name_at(pk), SCENE + st, t)
             pane = Image.new("RGB", (PW, PH))
             dx = int(PW * q)
             pane.paste(prev, (-dx, 0))
@@ -584,6 +596,9 @@ class Screen:
     def _rail(self, img, d, t):
         img.paste(self.rail, (RX, PY), self.rail)
         f = self.feed
+        wr = self.world_rows()
+        if len(wr) >= 5 and int(t // 30) % 2 == 1:
+            return self._rail_world(img, d, t, wr, t % 30)
         text(d, (RX + 26, PY + 40), "LIVE PRICES", F("A", 32), TEXT, "lm")
         dot = int(150 + 105 * math.sin(t * 5))
         d.ellipse((RX + 194, PY + 33, RX + 208, PY + 47), fill=UP + (dot,))
@@ -621,6 +636,22 @@ class Screen:
                 d.line(pts, fill=col, width=2)
         text(d, (RX + RW / 2, PY + PH - 18), "Sparklines: last 7 days · Gold: last 24 h", F("M", 13), DIM, "mm")
 
+    def _rail_world(self, img, d, t, rows, st):
+        text(d, (RX + 26, PY + 40), "WORLD MARKETS", F("A", 32), TEXT, "lm")
+        text(d, (RX + RW - 24, PY + 42), "DAY", F("B", 16), MUTED, "rm")
+        for i, (lab, sub, val, ch, col) in enumerate(rows[:10]):
+            q = ease((st - i * 0.06) / 0.4)
+            y = PY + 72 + i * 68
+            x = RX + 40 * (1 - q)
+            d.rounded_rectangle((x + 12, y, RX + RW - 12, y + 64), 12, fill=(255, 255, 255, 8 if i % 2 == 0 else 0))
+            d.rounded_rectangle((x + 22, y + 14, x + 28, y + 50), 3, fill=col)
+            text(d, (x + 42, y + 22), lab, F("A", 26), TEXT + (int(255 * q),), "lm")
+            text(d, (x + 42, y + 47), sub, F("M", 14), MUTED + (int(255 * q),), "lm")
+            text(d, (RX + RW - 26, y + 24), val, F("K", 24), TEXT + (int(255 * q),), "rm", True)
+            if ch is not None:
+                text(d, (RX + RW - 26, y + 48), pct(ch), F("B", 16), (UP if ch >= 0 else DOWN) + (int(255 * q),), "rm", True)
+        text(d, (RX + RW / 2, PY + PH - 18), "FX: ECB reference · oil: daily close · silver: indicative", F("M", 13), DIM, "mm")
+
     # ---------- bottom ----------
     def _bottom(self, img, d, t):
         f = self.feed
@@ -649,8 +680,9 @@ class Screen:
         strip.paste(tk, (tk.width - off, 0))
         img.paste(strip, (0, ty))
         d.line((0, ty, W, ty), fill=LINE, width=1)
-        text(d, (W / 2, H - 16), "AI news reader  ·  Not financial advice  ·  Prices: Coinbase  ·  Data by CoinGecko  ·  "
-             "Gold = PAX Gold token (1 oz)  ·  Fear & Greed: alternative.me", F("M", 16), DIM, "mm")
+        m = self.macro
+        credits = [CREDITS[0]] + ([CREDITS[1]] if m and m.series else []) + ([CREDITS[2]] if m and (m.fx or m.world) else [])
+        text(d, (W / 2, H - 16), credits[int(t // 12) % len(credits)], F("M", 16), DIM, "mm")
 
     def _build_ticker(self):
         f = self.feed
@@ -659,6 +691,9 @@ class Screen:
         for s in items:
             p, ch = f.px(s), f.ch24(s)
             parts.append((("GOLD" if s == "PAXG" else s), short_price(p), ch))
+        world = self.world_rows()
+        for i, (lab, _, val, ch, _) in enumerate(world):      # spread FX / oil / yields through the crypto list
+            parts.insert(min(len(parts), 3 + i * 4), (lab, val, ch))
         wtot = sum(int(width(a, F("K", 22)) + width(b, F("B", 22), True) + width(pct(c), F("B", 20), True) + 110)
                    for a, b, c in parts)
         im = Image.new("RGB", (wtot + 400, 40), (8, 12, 28))
@@ -717,6 +752,16 @@ class Screen:
         text(d, (bx + 200, by + 160), line, fit(line, "A", 70, bw - 240), TEXT, "lm")
         text(d, (bx + 200, by + 232), f"NOW {price(a.get('price'))}", F("K", 40), col, "lm", True)
         arrow(d, bx + bw - 90, by + 190, a["pct"] >= 0, 90 + 12 * math.sin(st * 8), col)
+
+
+CREDITS = [
+    "AI news reader  ·  Not financial advice  ·  Prices: Coinbase  ·  Data by CoinGecko  ·  Gold = PAX Gold token (1 oz)  ·  "
+    "Fear & Greed: alternative.me",
+    "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis  ·  "
+    "FRED terms: fred.stlouisfed.org/legal",
+    "FX: ECB reference rates via Frankfurter  ·  World Bank data (CC BY 4.0)  ·  Bank Rate: Bank of England  ·  "
+    "Silver: xaus.com  ·  Not financial advice",
+]
 
 
 def _fg_col(v):

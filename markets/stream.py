@@ -31,9 +31,12 @@ COIN_ALERT = float(os.environ.get("MARKETS_COIN_ALERT", "4.0"))   # % in 15 minu
 COOLDOWN = 1200
 
 
-def facts(feed, name):
+def facts(feed, name, macro=None):
     """Plain facts for the AI about what a scene shows."""
     f = feed
+    if name in S.GLOBAL:
+        from markets.facts import world_facts
+        return world_facts(feed, macro, name)
     cs = f.coins
     if name == "btc":
         hi = max((c[2] for c in f.btc_5m[-288:]), default=None)
@@ -113,11 +116,27 @@ def run(args):
         feed = Feed()
     feed.load()
     feed.start()
+    if args.fake:
+        from markets.fake import FakeMacro
+        macro = FakeMacro()
+    else:
+        from markets.macro import Macro
+        macro = Macro()
+    if os.environ.get("MARKETS_GLOBAL", "1") != "0":
+        def _go():
+            macro.load()            # in the background: the picture starts at once, global scenes join when loaded
+            macro.start()
+        if args.fake:
+            _go()
+        else:
+            threading.Thread(target=_go, daemon=True).start()
+    else:
+        macro = None
     if args.sample:
         S.SCENE = args.scene or 11
     elif args.scene:
         S.SCENE = args.scene
-    scr = S.Screen(feed)
+    scr = S.Screen(feed, macro)
     brain = Brain()
     talk = Talker(brain)
     mix = Mixer()
@@ -152,7 +171,7 @@ def run(args):
         title, desc, tags = meta(feed)
         if ytlive.enabled():
             yt_id, url = ytlive.start(title, desc, None, tags)
-            if yt_id:
+            if yt_id and not os.environ.get("LIVE_RESUME"):
                 try:
                     from markets import thumb
                     import tempfile
@@ -170,7 +189,8 @@ def run(args):
     from live.stream import Output
     out = Output(args.out, rtmp, None, FPS)
 
-    talk.ask("welcome", {"channel": BRAND, "btc": round(feed.px("BTC") or 0), "btc_24h": _r(feed.ch24("BTC"))}, tag="welcome")
+    if not os.environ.get("LIVE_RESUME"):
+        talk.ask("welcome", {"channel": BRAND, "btc": round(feed.px("BTC") or 0), "btc_24h": _r(feed.ch24("BTC"))}, tag="welcome")
     total = int(args.seconds * FPS) if args.seconds else None
     n, last_k, voice_end = 0, -1, 0.0
     cooldown = {}
@@ -180,14 +200,19 @@ def run(args):
     held = []
     frame = None
     t0 = time.time()
+    upd = Updater() if (rtmp and yt_id) else None
+    handover = None
     try:
         while total is None or n < total:
+            if upd and upd.ready.is_set():
+                handover = rtmp[0]
+                break
             t = n / FPS
             k, name, st = scr.scene_at(t)
             if k != last_k:
                 last_k = k
                 try:
-                    _scene_talk(scr, talk, feed, k, name)
+                    _scene_talk(scr, talk, feed, k, name, macro)
                 except Exception as e:
                     log(f"scene talk: {str(e)[:160]}")
             # voiced lines ready
@@ -233,7 +258,11 @@ def run(args):
         pass
     finally:
         feed.stop.set()
+        if macro:
+            macro.stop.set()
         out.close()
+        if handover:                 # new code on main: restart into the same YouTube video (it stays live)
+            hand_over(yt_id, handover, time.time() - t0)
         if yt_id:
             from live import ytlive
             ytlive.end(yt_id)
@@ -241,7 +270,50 @@ def run(args):
     return 0
 
 
-def _scene_talk(scr, talk, feed, k, name):
+UPDATE_EVERY = int(os.environ.get("LIVE_UPDATE_EVERY", "300"))
+CODE_PATHS = ("markets/", "live/", "bot/", "assets/", "requirements.txt")
+
+
+class Updater:
+    """On GitHub Actions: checks main for new markets code every 5 minutes (off with LIVE_SELF_UPDATE=0)."""
+
+    def __init__(self):
+        self.ready = threading.Event()
+        if os.environ.get("GITHUB_ACTIONS") and os.environ.get("LIVE_SELF_UPDATE", "1") != "0":
+            threading.Thread(target=self._run, daemon=True).start()
+
+    def _run(self):
+        import subprocess
+        git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True, timeout=60)
+        while not self.ready.is_set():
+            time.sleep(UPDATE_EVERY)
+            try:
+                if git("fetch", "-q", "origin", "main").returncode:
+                    continue
+                changed = git("diff", "--name-only", "HEAD", "origin/main").stdout.split()
+                if any(f.startswith(CODE_PATHS) for f in changed):
+                    log("New code on main: handing over")
+                    self.ready.set()
+            except Exception as e:
+                log(f"(update check: {e})")
+
+
+def hand_over(yt_id, url, used):
+    """Switch this job to main's code and restart into the same YouTube video (auto-stop is off, so it stays live)."""
+    import subprocess
+    import sys
+    subprocess.run(["git", "reset", "-q", "--hard", "origin/main"], timeout=60)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements.txt"], timeout=600)
+    argv = list(sys.argv)
+    if "--seconds" in argv:
+        i = argv.index("--seconds")
+        argv[i + 1] = str(max(60, int(float(argv[i + 1]) - used)))
+    os.environ["LIVE_RESUME"] = f"{yt_id}|{url}"
+    log("Restarting on the new code, same YouTube video")
+    os.execv(sys.executable, [sys.executable, "-m", "markets.stream", *argv[1:]])
+
+
+def _scene_talk(scr, talk, feed, k, name, macro):
     if name == "news":
         h = scr.news_for_scene(k)
         if h:
@@ -251,7 +323,7 @@ def _scene_talk(scr, talk, feed, k, name):
             else:
                 talk.ask("news", h, tag=k)
     else:
-        talk.ask("scene", name, facts(feed, name), tag=k)
+        talk.ask("scene", name, facts(feed, name, macro), tag=k)
 
 
 def _alerts(args, feed, scr, mix, talk, cooldown, t, last_check, sample_alert, last_btc_k):

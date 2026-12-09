@@ -37,6 +37,10 @@ NEWS_FEEDS = [
     ("Decrypt", "https://decrypt.co/feed"),
     ("The Block", "https://www.theblock.co/rss.xml"),
     ("Bitcoin Magazine", "https://bitcoinmagazine.com/.rss/full/"),
+    # central banks' own press releases (official sources)
+    ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_monetary.xml"),
+    ("ECB", "https://www.ecb.europa.eu/rss/press.html"),
+    ("Bank of England", "https://www.bankofengland.co.uk/rss/news"),
 ]
 
 
@@ -243,7 +247,7 @@ class Feed:
                     self.fng = fear_greed()
                 except Exception:
                     pass
-            if k % 8 == 0:
+            if k % 4 == 0:
                 try:
                     h = news()
                     if h:
