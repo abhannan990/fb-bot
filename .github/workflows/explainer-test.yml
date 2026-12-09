@@ -17,7 +17,7 @@ on:
         default: "none"
   push:
     branches: ["claude/explainer-shorts", "claude/explainer-test**"]
-    paths: ["explainer/**", ".github/workflows/explainer-test.yml"]
+    paths: ["explainer/**", ".github/workflows/explainer-test.yml", "!explainer/today.py", "!explainer/today_*.py"]
 
 permissions:
   contents: write
