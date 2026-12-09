@@ -1,41 +1,50 @@
 {
- "title": "Why Greenland Actually Looks Smaller Than China",
- "headline": "MAP LIES",
+ "title": "Greenland vs China: The Map Illusion",
+ "headline": "IS GREENLAND BIGGER THAN CHINA?",
  "tags": [
   "Greenland",
   "China",
-  "Geography",
-  "Map Comparison",
-  "Mercator",
-  "World Map",
-  "Globe",
-  "Compare",
-  "Demographics",
-  "Shorts"
+  "map comparison",
+  "geography facts",
+  "world size",
+  "true scale",
+  "Mercator projection",
+  "population density"
  ],
  "scenes": [
   {
    "type": "title",
-   "say": "On the usual Mercator world map, Greenland looks 1.6 times bigger than China, because that map stretches places far from the equator."
+   "say": "Greenland looks massive on every map, but is it really bigger than China?"
   },
   {
    "type": "overlay",
-   "say": "At true size it is the other way round, and China is actually much larger."
+   "say": "Now let's lay Greenland on top of China at true scale, and suddenly the giant looks tiny."
   },
   {
    "type": "fit",
-   "say": "In fact, you can fit Greenland 4.4 times inside China, which spans 9.6 million square kilometres across 7,681 kilometres of distance from the smaller island."
+   "say": "You could stack Greenland inside China over 4.4 times, but that leaves heaps of empty space."
   },
   {
    "type": "compare",
-   "metric": "population",
-   "say": "So China has 1.4 billion people while Greenland has 57,000 people, but Greenland has 57,200 US dollars of gdp per person which is higher than China."
+   "say": "But density flips the script, because China crams nearly 1.4 billion people into its massive borders.",
+   "metric": "density"
+  },
+  {
+   "type": "fact",
+   "say": "Surprisingly, the average income in Greenland is about 57,200 dollars, which dwarfs the 12,800 in China.",
+   "metric": "gdp_per_person",
+   "country": "Greenland",
+   "headline": "gdp per person"
+  },
+  {
+   "type": "locate",
+   "say": "Flying between them covers a distance of 7,681 kilometres, proving they are truly separated by a vast ocean."
   },
   {
    "type": "outro",
-   "say": "Would you rather explore the wide landscapes of China or the quiet shores of Greenland? Follow for more."
+   "say": "So which life would you pick, the empty sparsely populated giant or the crowded economic powerhouse? Tell me in the comments, follow for more."
   }
  ],
- "writer": "gemini-flash-lite-latest",
- "score": 13.96
+ "writer": "@cf/zai-org/glm-4.7-flash",
+ "score": 22.9
 }
