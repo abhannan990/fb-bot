@@ -1,0 +1,53 @@
+name: Markets - 24/7 live stream
+
+# AH MARKETS: live crypto and gold prices, charts, news and BIG MOVE alerts, read by an AI news reader,
+# on the markets YouTube channel around the clock. Each run is one live video of about 5 h 45 min (so YouTube
+# saves every block as a video and its watch hours count). Runs queue up one behind the other: when one block
+# ends, the next one starts a minute later.
+# Runs only once the secret YT_MARKETS_REFRESH_TOKEN exists. Pause: variable MARKETS_ENABLED = false.
+on:
+  schedule:
+    - cron: "7-59/15 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: markets-live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    if: vars.MARKETS_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - name: Channel connected?
+        id: key
+        env:
+          HAS_KEY: ${{ secrets.YT_MARKETS_REFRESH_TOKEN != '' }}
+        run: |
+          if [ "$HAS_KEY" = "true" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Markets channel not connected yet (secret YT_MARKETS_REFRESH_TOKEN)"; fi
+      - if: steps.key.outputs.go == '1'
+        uses: actions/checkout@v4
+      - if: steps.key.outputs.go == '1'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        if: steps.key.outputs.go == '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Stream
+        if: steps.key.outputs.go == '1'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_MARKETS_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_MARKETS_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_MARKETS_REFRESH_TOKEN }}
+          YT_LIVE_PRIVACY: ${{ vars.MARKETS_PRIVACY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          COINGECKO_KEY: ${{ secrets.COINGECKO_KEY }}
+          LIVE_HEIGHT: ${{ vars.LIVE_HEIGHT || '720' }}
+          MARKETS_SCENE: ${{ vars.MARKETS_SCENE || '14' }}
+        run: python -m markets.stream --seconds "${{ vars.MARKETS_SECONDS || '20700' }}"
