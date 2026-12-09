@@ -7,6 +7,7 @@
 Everything is cached in data/moneyshorts.json for a day, so a run of several Shorts asks each source once.
 """
 import csv
+import re
 import io
 import json
 import os
@@ -26,10 +27,18 @@ WB = {
     "infl": ("FP.CPI.TOTL.ZG", "Inflation, consumer prices (annual %)"),
     "gdp_pc": ("NY.GDP.PCAP.CD", "GDP per capita (current US$)"),
 }
-ILO = {
-    "salary": ("EAR_4MTH_SEX_CUR_NB_A", "Average monthly earnings of employees, US dollars"),
-    "minwage": ("EAR_4MMN_CUR_NB_A", "Statutory nominal gross monthly minimum wage, US dollars"),
+ILO = {   # found in ILOSTAT's index by label (ILO renames its dataset ids from time to time)
+    "salary": (r"^average monthly earnings of employees by sex and currency", "Average monthly earnings of employees"),
+    "minwage": (r"minimum wage.*currency|minimum wage.*u\.?s\.? dollars", "Monthly minimum wage"),
 }
+TOC = "https://rplumber.ilo.org/metadata/toc/indicator/?lang=en&format=.csv"
+
+
+def ilo_id(pattern, toc):
+    for row in toc:
+        if row.get("freq") in ("A", "") and re.search(pattern, (row.get("indicator.label") or "").lower()):
+            return row["id"]
+    return None
 # countries an international audience knows; Shorts pick from these
 POPULAR = ["USA", "GBR", "CAN", "AUS", "DEU", "FRA", "ITA", "ESP", "NLD", "CHE", "NOR", "SWE", "IRL", "POL", "TUR",
            "JPN", "KOR", "CHN", "IND", "PAK", "BGD", "IDN", "PHL", "VNM", "THA", "MYS", "SGP", "ARE", "SAU", "QAT",
@@ -102,13 +111,10 @@ def world_bank(ind):
 
 def ilostat(ind):
     """iso3 -> (value in US$, year), total for both sexes, latest year."""
-    tries = [(f"https://rplumber.ilo.org/files/website/bulk/indicator/{ind}.csv.gz", None),
-             (f"https://sdmx.ilo.org/rest/data/ILO,DF_{ind[:-2]},1.0/", {"format": "csvfilewithlabels",
-                                                                         "startPeriod": "2015"}),
+    tries = [("https://rplumber.ilo.org/data/indicator/", {"id": ind, "type": "code", "format": ".csv"}),
              ("https://rplumber.ilo.org/data/indicator/", {"id": ind, "format": ".csv"}),
-             ("https://rplumber.ilo.org/data/indicator/", {"id": ind, "type": "code", "format": ".csv"}),
-             ("https://rplumber.ilo.org/data/indicator/", {"id": ind, "lang": "en", "type": "code", "format": ".csv.gz"}),
-             (f"https://www.ilo.org/ilostat-files/WEB_bulk_download/indicator/{ind}.csv.gz", None)]
+             (f"https://sdmx.ilo.org/rest/data/ILO,DF_{ind[:-2]},1.0/", {"format": "csvfilewithlabels",
+                                                                         "startPeriod": "2015"})]
     r, err = None, None
     for url, params in tries:
         try:
@@ -161,9 +167,21 @@ def load(max_age=86400):
                                   if c in fx and fx[c][0] and abs(ppp[c][1] - fx[c][1]) <= 1}
         except Exception as e:
             log(f"World Bank PPP/FX: {str(e)[:120]}")
-    for k, (ind, _) in ILO.items():
+    try:
+        toc = list(csv.DictReader(io.StringIO(_get(TOC, timeout=90).content.decode("utf-8-sig", "replace"))))
+    except Exception as e:
+        toc = []
+        log(f"ILOSTAT index: {str(e)[:120]}")
+    for k, (pat, _) in ILO.items():
+        ind = ilo_id(pat, toc)
+        if not ind:
+            log(f"ILOSTAT: no dataset for {k}; earnings ids: " +
+                ", ".join(r["id"] + "=" + r.get("indicator.label", "")[:60] for r in toc
+                          if r["id"].startswith("EAR_") and r["id"].endswith("_A") and "CUR" in r["id"])[:900])
+            continue
         try:
             d["series"][k] = ilostat(ind)
+            log(f"ILOSTAT {k}: {ind}, {len(d['series'][k])} countries")
         except Exception as e:
             log(f"ILOSTAT {ind}: {str(e)[:120]}")
     log("money data: " + ", ".join(f"{k} {len(v)}" for k, v in d["series"].items()))

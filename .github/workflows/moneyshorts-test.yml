@@ -29,23 +29,13 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -r requirements.txt
-      - name: Check ILOSTAT download addresses
-        run: |
-          for u in "https://rplumber.ilo.org/files/website/bulk/indicator/EAR_4MTH_SEX_CUR_NB_A.csv.gz" \
-                   "https://rplumber.ilo.org/data/indicator/?id=EAR_4MTH_SEX_CUR_NB_A&format=.csv" \
-                   "https://rplumber.ilo.org/metadata/toc/indicator/?lang=en&format=.csv" \
-                   "https://sdmx.ilo.org/rest/dataflow/ILO" ; do
-            echo "== $u"; curl -sL -m 60 -o /tmp/x -w "%{http_code} %{size_download}\n" "$u"; head -c 300 /tmp/x | tr -d '\0' | head -5; echo
-          done
-          curl -sL -m 60 "https://rplumber.ilo.org/metadata/toc/indicator/?lang=en&format=.csv" -o /tmp/toc.csv; head -3 /tmp/toc.csv | cut -c1-400
-          grep -iE "earnings|minimum wage" /tmp/toc.csv | cut -c1-300 | head -40 || true
-          curl -sL -m 90 "https://sdmx.ilo.org/rest/dataflow/ILO" | grep -oE 'DF_EAR_[A-Z0-9_]*' | sort -u | head -40 || true
       - name: Make sample Shorts
         run: |
           rm -rf previews/moneyshorts && mkdir -p previews/moneyshorts
           python -m moneyshorts.make --count 3 --out-dir previews/moneyshorts || true
           python -m moneyshorts.make --topic vs --a PAK --b GBR --out-dir previews/moneyshorts/vs || true
-          python -m moneyshorts.make --topic hundred_far --out-dir previews/moneyshorts/far || true
+          python -m moneyshorts.make --topic salary --out-dir previews/moneyshorts/salary || true
+          python -m moneyshorts.make --topic minwage --out-dir previews/moneyshorts/minwage || true
           cp data/moneyshorts.json previews/moneyshorts/data.json || true
           for f in $(find previews/moneyshorts -name '*.mp4'); do ffmpeg -loglevel error -y -ss 12 -i "$f" -frames:v 1 -q:v 3 "${f%.mp4}-12s.jpg" || true; done
       - name: Save
