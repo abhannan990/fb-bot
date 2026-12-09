@@ -247,7 +247,7 @@ class Feed:
                     self.fng = fear_greed()
                 except Exception:
                     pass
-            if k % 8 == 0:
+            if k % 4 == 0:
                 try:
                     h = news()
                     if h:

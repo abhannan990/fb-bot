@@ -127,12 +127,20 @@ class Macro:
 
     def start(self):
         threading.Thread(target=self._loop, daemon=True).start()
+        threading.Thread(target=self._silver_loop, daemon=True).start()
+
+    def _silver_loop(self):
+        while not self.stop.wait(15):
+            try:
+                self._silver()
+            except Exception as e:
+                log(f"macro silver: {str(e)[:120]}")
 
     def _loop(self):
         k = 0
         while not self.stop.wait(60):
             k += 1
-            jobs = [self._silver]
+            jobs = []
             if k % 30 == 0:
                 jobs += [self._fx, self._fred, self._boe]
             if k % 180 == 0:
