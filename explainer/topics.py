@@ -102,8 +102,9 @@ def pick(done_pairs, recent, seed=None, top=12):
     pool = pool[:top]
     rnd = random.Random(seed)
     s, a, b = rnd.choices(pool, weights=[max(x[0], 0.01) ** 2 for x in pool])[0]
-    # Lead with the lesser-known country (the surprise), measured against the one viewers know.
-    if KNOWN.get(b, 0) < KNOWN.get(a, 0):
+    # Lead with the country the usual map makes look too big (furthest from the equator): "how big is X really?"
+    cs = countries()
+    if abs(cs[b]["lat"]) > abs(cs[a]["lat"]):
         a, b = b, a
     return a, b
 

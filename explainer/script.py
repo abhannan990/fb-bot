@@ -77,23 +77,33 @@ def _cloudflare(prompt):
     acct, tok = os.environ.get("CF_ACCOUNT_ID"), os.environ.get("CF_API_TOKEN")
     if not (acct and tok):
         return None
-    for model in [m.strip() for m in os.environ.get("EXPLAINER_CF_MODELS", "@cf/openai/gpt-oss-120b,@cf/qwen/qwen3.8-27b,@cf/zai-org/glm-4.7-flash").split(",") if m.strip()]:
+    models = [m.strip() for m in os.environ.get("EXPLAINER_CF_MODELS", "@cf/openai/gpt-oss-120b,@cf/qwen/qwen3.8-27b,@cf/zai-org/glm-4.7-flash").split(",") if m.strip()]
+    start = _cloudflare.turn % len(models)        # each call starts at the next model, so drafts differ
+    _cloudflare.turn += 1
+    for model in models[start:] + models[:start]:
         try:
             r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/v1/chat/completions",
-                              headers={"Authorization": f"Bearer {tok}"}, timeout=180,
-                              json={"model": model, "temperature": 0.9, "max_tokens": 1500,
+                              headers={"Authorization": f"Bearer {tok}"}, timeout=240,
+                              json={"model": model, "temperature": 0.9, "max_tokens": 6000,
                                     "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]})
             if r.status_code == 429 or "daily free allocation" in r.text.lower():
                 log(f"Cloudflare {model}: free limit reached")
                 continue
             r.raise_for_status()
-            txt = r.json()["choices"][0]["message"]["content"] or ""
+            ch = r.json()["choices"][0]
+            txt = (ch.get("message") or {}).get("content") or ""
+            if "{" not in txt:      # thinking models can spend every token on thinking and return no answer
+                log(f"Cloudflare {model}: no script in the answer (finish {ch.get('finish_reason')}, {len(txt)} chars)")
+                continue
             log(f"Script written by Cloudflare {model}")
             _cloudflare.last_model = model
             return txt
         except Exception as e:
-            log(f"Cloudflare {model} failed: {str(e)[:120]}")
+            log(f"Cloudflare {model} failed: {str(e)[:160]}")
     return None
+
+
+_cloudflare.turn = 0
 
 
 def _openrouter(prompt):
@@ -249,7 +259,7 @@ def write(facts, A, B):
     prompt = "FACTS:\n" + json.dumps(facts, indent=1) + f"\nWrite the Short comparing {A['name']} and {B['name']}."
     drafts = []
     want = int(os.environ.get("EXPLAINER_DRAFTS", "3"))
-    for attempt in range(2):
+    for attempt in range(3):
         for fn in (_cloudflare, _gemini, _openrouter, _groq):
             if len(drafts) >= want:
                 break
@@ -267,7 +277,7 @@ def write(facts, A, B):
                 j["score"] = score(j)
                 log(f"Draft by {j['writer']}: score {j['score']}")
                 drafts.append(j)
-        if drafts:
+        if len(drafts) >= want or (drafts and attempt >= 1):
             break
         time.sleep(2)
     if drafts:

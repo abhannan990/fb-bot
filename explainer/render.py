@@ -159,7 +159,7 @@ class Video:
         self.A, self.B, self.s = A, B, script
         self.tl, self.total = timeline, total
         self.c = {"A": A, "B": B}
-        self.name = {k: v["name"] for k, v in self.c.items()}
+        self.name = {k: v["name"].removeprefix("the ") for k, v in self.c.items()}
         self.big, self.small = ("A", "B") if A["area"] >= B["area"] else ("B", "A")
         self.earth = E.Earth()
         self.space = Space()

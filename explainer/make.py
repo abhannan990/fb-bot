@@ -243,8 +243,8 @@ def build(a, b, out, cover=None, meta=None, script_path=None, script_in=None):
 
     if cover:
         ov = next((x for x in timeline if x["type"] == "overlay"), timeline[0])
-        big = A["name"] if A["area"] >= B["area"] else B["name"]
-        v.render(ov["start"] + ov["dur"] - 0.3, cover=["HOW BIG IS", f"{big.upper()} REALLY?"]).save(cover, quality=92)
+        lead = A["name"].removeprefix("the ")      # the planner puts the country the usual map exaggerates first
+        v.render(ov["start"] + ov["dur"] - 0.3, cover=["HOW BIG IS", f"{lead.upper()} REALLY?"]).save(cover, quality=92)
     title = sc.get("title") or f"{A['name']} vs {B['name']}"
     tags = [x for x in (sc.get("tags") or []) if isinstance(x, str)][:12]
     m = {"title": (title[:88] + " #shorts").strip(),

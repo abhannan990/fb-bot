@@ -82,18 +82,29 @@ def short(n):
     return f"{n:.0f}"
 
 
+# The names people say out loud (Wikidata's labels are formal: "People's Republic of China").
+SPOKEN = {"USA": "the United States", "CIV": "Ivory Coast", "COD": "DR Congo", "COG": "Republic of the Congo",
+          "SWZ": "Eswatini", "GMB": "The Gambia", "BIH": "Bosnia and Herzegovina", "CAF": "Central African Republic"}
+
+
+def spoken_name(p):
+    n = p.get("NAME") or p.get("ADMIN")
+    if "." in n:
+        n = p.get("NAME_EN") or n
+    return SPOKEN.get(p.get("ADM0_A3"), n)
+
+
 def country(code):
     f = geo.find(code)
     p = f["properties"]
     shape = geo.Shape(f)
-    c = {"code": p["ADM0_A3"], "name": p.get("NAME") or p.get("ADMIN"), "shape": shape,
+    c = {"code": p["ADM0_A3"], "name": spoken_name(p), "shape": shape,
          "area": shape.area_km2, "population": float(p.get("POP_EST") or 0) or None,
          "gdp": float(p.get("GDP_MD") or 0) * 1e6 or None, "source": "Natural Earth"}
     qid = p.get("WIKIDATAID")
     if qid:
         try:
             ent = _claims(qid)
-            c["name"] = ent.get("labels", {}).get("en", {}).get("value") or c["name"]
             area, _, unit = _best(ent, "P2046")
             if area and unit.endswith("Q712226"):      # square kilometre
                 c["area"] = area
