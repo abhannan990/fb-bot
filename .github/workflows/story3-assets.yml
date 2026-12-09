@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/explainer-shorts"]
-    paths: ["story3/assets/avatars.txt", ".github/workflows/story3-assets.yml"]
+    paths: ["story3/assets/avatars.txt", "story3/tools/fetch_avatars.py", ".github/workflows/story3-assets.yml"]
 
 permissions:
   contents: write
