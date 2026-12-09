@@ -1,5 +1,6 @@
 """Dump what ESPN gives per ball and in the summary, to find extra text for commentary."""
-import json, os
+import json, os, sys
+sys.path.insert(0, os.getcwd())
 from live import espn
 os.makedirs("previews/probe", exist_ok=True)
 for lg, ev, state, name, start in espn.matches():
