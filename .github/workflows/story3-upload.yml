@@ -1,0 +1,43 @@
+name: Story reels - upload to AH MARKETS
+
+# Uploads the reel named in story3/upload.json to the AH MARKETS channel (only when that file changes).
+# Skips the upload if a video with the same title is already on the channel.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["story3/upload.json"]
+
+concurrency:
+  group: story3-upload
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          git fetch -q origin main && mkdir -p moneyshorts && git show origin/main:moneyshorts/upload.py > moneyshorts/upload.py && touch moneyshorts/__init__.py
+      - name: Upload
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_MARKETS_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_MARKETS_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_MARKETS_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json
+          from moneyshorts import upload as U
+          m = json.load(open("story3/upload.json"))
+          if U.norm(m["title"]) in U.posted_titles():
+              print("Already on the channel, not uploading again:", m["title"])
+          else:
+              vid = U.upload(m["file"], m, privacy=m.get("privacy", "public"))
+              print("VIDEO_URL https://youtube.com/shorts/" + vid)
+          PY
