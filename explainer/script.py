@@ -35,10 +35,18 @@ Rules:
   previous one.
 - Scene 1 is "title": a hook that makes people stay, under 14 words (a bold question or a surprising claim).
   When the facts include "on_usual_map", that illusion IS the hook: open with how the usual map fools people.
+- Retell the facts in your own spoken words; never copy a fact sentence. Say "the average income" or "the
+  economy", never "GDP". Round big numbers the way people speak ("about 57 thousand people").
 - Build to a twist that flips the first impression (for example, the economy or density tells the opposite story).
 - The last scene is "outro": one question that gets comments, then "Follow for more."
 - 5 to 7 scenes, no scene type more than twice. Each scene has "say" (1 to 3 sentences matching its visual):
 {json.dumps(SCENES, indent=1)}
+STYLE EXAMPLE (a different pair; never copy its numbers or sentences, only the rhythm and the way it flows):
+title: "Canada looks like a giant on every map you've seen, but is it really that big?"
+overlay: "So let's take India and lay it right on top of Canada at true scale, and suddenly the giant doesn't look so lonely."
+fit: "Canada is still about three times bigger, which means you could squeeze India inside it three times over."
+compare: "But here's where it flips, because India packs in about 1.4 billion people while Canada has around 40 million, so the bigger country is almost empty."
+outro: "So which one would you rather live in, the giant or the crowd? Tell me in the comments, and follow for more."
 Also return "title" (a YouTube title under 70 characters, curiosity-driven, no clickbait lies), "headline" (on-screen
 hook, 2 to 6 words, CAPITALS ok) and "tags" (8 to 12 search keywords).
 Answer only with JSON: {{"title": "...", "headline": "...", "tags": [...], "scenes": [{{"type": "...", "say": "...", ...}}]}}"""
@@ -155,6 +163,26 @@ def _groq(prompt):
 NUM = re.compile(r"\d[\d,.]*")
 
 
+def _near(n, ok):
+    """A number is fine when it is in the facts, or is a fact rounded (24,800 for 24,817; 57 for 57,000 said as
+    "57 thousand"), within 3%."""
+    if n in ok:
+        return True
+    try:
+        v = float(n)
+    except ValueError:
+        return False
+    for o in ok:
+        try:
+            f = float(o)
+        except ValueError:
+            continue
+        for k in (1, 1e3, 1e6, 1e9, 1e12):
+            if f and abs(v * k - f) / f <= 0.03:
+                return True
+    return False
+
+
 def _allowed_numbers(facts):
     blob = json.dumps(facts)
     return {n.replace(",", "").rstrip(".") for n in NUM.findall(blob)}
@@ -198,7 +226,7 @@ def check(script, facts, A, B):
     for s in script["scenes"]:
         if not isinstance(s, dict) or s.get("type") not in SCENES or not str(s.get("say", "")).strip():
             continue
-        bad = [n for n in NUM.findall(s["say"]) if n.replace(",", "").rstrip(".") not in ok_nums]
+        bad = [n for n in NUM.findall(s["say"]) if not _near(n.replace(",", "").rstrip("."), ok_nums)]
         if bad:
             log(f"Script: dropped a scene with numbers not in the facts {bad}: {s['say']}")
             continue

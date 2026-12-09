@@ -214,5 +214,8 @@ def pair(a, b):
         va, vb = A.get(k), B.get(k)
         if va and vb:
             hi, lo = (A, B) if va >= vb else (B, A)
-            facts.setdefault("ratios", {})[k] = f"{hi['name']} has {max(va, vb) / min(va, vb):.1f}x the {k.replace('_', ' ')} of {lo['name']}"
+            r = max(va, vb) / min(va, vb)
+            r = f"{r:,.0f}" if r >= 100 else f"{r:.1f}"
+            label = {"gdp": "economy", "gdp_per_person": "average income per person"}.get(k, k.replace("_", " "))
+            facts.setdefault("ratios", {})[k] = f"{hi['name']} has {r} times the {label} of {lo['name']}"
     return A, B, facts
