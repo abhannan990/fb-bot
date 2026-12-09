@@ -1,0 +1,136 @@
+name: Story reel samples (3D look + illustrated look)
+
+# Makes one story reel in two looks with free tools only, and saves both in previews/story/ on the branch:
+#   look-b.mp4  illustrated story: free Cloudflare image model pictures, camera moves, diagrams, captions
+#   look-a.mp4  3D world: every scene built and rendered in Blender (Cycles, CPU) across 6 machines at once
+# Same narration (free edge voice), music and captions in both. Nothing is uploaded anywhere.
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: "Story file in story/samples"
+        default: "plane-windows.json"
+      samples:
+        description: "Blender samples per pixel (more = cleaner, slower)"
+        default: "16"
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["story/common.py", "story/look_a.py", "story/look_b.py", "story/samples/**", ".github/workflows/story-sample.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: story-sample-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  STORY: story/samples/${{ github.event.inputs.story || 'plane-windows.json' }}
+
+jobs:
+  narrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/story
+            ~/.cache/explainer
+            ~/.cache/kokoro
+          key: story-assets-v1-${{ hashFiles(env.STORY) }}
+          restore-keys: story-assets-v1-
+      - name: Voice, timeline and the illustrated look
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          mkdir -p /tmp/story
+          python -m story.look_b "$STORY" --out /tmp/story/look-b.mp4 --timeline /tmp/story/tl.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narration
+          path: /tmp/story/
+          retention-days: 2
+
+  render:
+    needs: narrate
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Blender (as a Python module)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxkbcommon0 libsm6 libxi6 libxxf86vm1 libgl1 libegl1 > /dev/null
+          pip install -q bpy==5.3.1 numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: narration
+          path: /tmp/story
+      - name: Render my share of the 3D scenes
+        run: |
+          nproc
+          st=0
+          python -m story.look_a render /tmp/story/tl.json --part ${{ matrix.part }} --parts 6 --frames /tmp/frames \
+            --samples ${{ github.event.inputs.samples || '16' }} > /tmp/render.log 2>&1 || st=$?
+          grep -E "^beat|Error|Traceback|line [0-9]" /tmp/render.log | head -50 || true
+          [ $st -eq 0 ] || { tail -40 /tmp/render.log; exit $st; }
+          ls /tmp/frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.part }}
+          path: /tmp/frames/
+          retention-days: 2
+
+  compose:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: narration
+          path: /tmp/story
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: /tmp/frames
+          merge-multiple: true
+      - name: Captions, titles, sound
+        run: |
+          ls /tmp/frames | wc -l
+          mkdir -p previews/story
+          python -m story.look_a compose /tmp/story/tl.json --frames /tmp/frames --out previews/story/look-a.mp4 --story "$STORY"
+          cp /tmp/story/look-b.mp4 previews/story/look-b.mp4
+          for v in a b; do ffmpeg -loglevel error -y -ss 3 -i previews/story/look-$v.mp4 -frames:v 1 -q:v 3 previews/story/look-$v.jpg; done
+      - name: Save
+        run: |
+          git config user.name "explainer-test-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add previews/story
+          git commit -m "story: samples [skip ci]" && git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" || true
