@@ -1,0 +1,39 @@
+name: Story reels - Sketchfab characters
+
+# queries.txt changed -> search free commercial-use characters, save numbered picture sheets to previews/story3/chars/.
+# pick.txt changed    -> download those models (needs secret SKETCHFAB_TOKEN) into story3/assets/sketchfab/ + credits.json.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["story3/chars/queries.txt", "story3/chars/pick.txt", "story3/tools/sketchfab.py", ".github/workflows/story3-sketchfab.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Search
+        if: ${{ !contains(github.event.head_commit.message, '[fetch]') }}
+        run: |
+          pip install -q pillow
+          python story3/tools/sketchfab.py search story3/chars/queries.txt previews/story3/chars
+      - name: Fetch picked models
+        if: ${{ contains(github.event.head_commit.message, '[fetch]') }}
+        env:
+          SKETCHFAB_TOKEN: ${{ secrets.SKETCHFAB_TOKEN }}
+        run: |
+          python story3/tools/sketchfab.py fetch story3/chars/pick.txt story3/assets/sketchfab
+          find story3/assets/sketchfab -size +90M -print -delete
+          du -sh story3/assets/sketchfab/* || true
+      - name: Save
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/story3/chars story3/assets/sketchfab 2>/dev/null || true
+          git commit -qm "story3: sketchfab characters [skip ci]" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
