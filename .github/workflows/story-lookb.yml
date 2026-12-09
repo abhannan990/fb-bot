@@ -12,6 +12,15 @@ on:
       story:
         description: "Story file in story/samples"
         default: "plane-windows.json"
+  push:
+    # workflow_dispatch only works once a workflow is on the default branch, so on this branch it starts by writing
+    # the run id into story/lookb-run.txt
+    branches: ["claude/explainer-shorts"]
+    paths: ["story/lookb-run.txt"]
+
+env:
+  RUN_ID: ${{ github.event.inputs.run }}
+  STORY_FILE: ${{ github.event.inputs.story || 'plane-windows.json' }}
 
 permissions:
   contents: write
@@ -31,11 +40,15 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -r requirements.txt
+      - name: Which run
+        run: |
+          [ -n "$RUN_ID" ] || RUN_ID=$(head -1 story/lookb-run.txt | tr -dc 0-9)
+          echo "RUN_ID=$RUN_ID" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v4
         with:
           name: narration
           path: /tmp/story
-          run-id: ${{ github.event.inputs.run }}
+          run-id: ${{ env.RUN_ID }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: The illustrated look, in rounds
         env:
@@ -44,7 +57,7 @@ jobs:
         run: |
           mkdir -p previews/story
           for i in $(seq 1 15); do
-            python -m story.look_b "story/samples/${{ github.event.inputs.story }}" --use-timeline /tmp/story/tl.json \
+            python -m story.look_b "story/samples/$STORY_FILE" --use-timeline /tmp/story/tl.json \
               --out previews/story/look-b.mp4 2>&1 | grep -E "Picture .*: |No picture|Look B" && [ -f previews/story/look-b.mp4 ] && break
             echo "round $i: $(ls ~/.cache/story 2>/dev/null | wc -l) pictures so far"; sleep 45
           done
