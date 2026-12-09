@@ -19,6 +19,8 @@ Image.MAX_IMAGE_PIXELS = None
 CACHE = os.path.expanduser("~/.cache/explainer")
 # NASA Blue Marble Next Generation, July, with topography (public domain). The big one is decoded at half size.
 SOURCES = [
+    # NASA Blue Marble (land and oceans, no clouds), public domain, mirrored on Wikimedia Commons
+    ("https://commons.wikimedia.org/wiki/Special:FilePath/Whole_world_-_land_and_oceans_12000.jpg", (12000, 6000), "NASA Blue Marble"),
     ("https://eoimages.gsfc.nasa.gov/images/imagerecords/74000/74004/world.topo.200407.3x21600x10800.jpg", (10800, 5400), "NASA Blue Marble"),
     ("https://eoimages.gsfc.nasa.gov/images/imagerecords/74000/74004/world.topo.200407.3x5400x2700.jpg", (5400, 2700), "NASA Blue Marble"),
     # development backup only (sandbox without NASA access): Solar System Scope texture, CC BY 4.0
@@ -28,11 +30,11 @@ SOURCES = [
 
 def _download(url):
     os.makedirs(CACHE, exist_ok=True)
-    path = os.path.join(CACHE, url.rsplit("/", 1)[-1])
+    path = os.path.join(CACHE, url.rsplit("/", 1)[-1].replace(":", "_"))
     if not os.path.exists(path):
         log(f"Downloading {url.rsplit('/', 1)[-1]}")
         req = urllib.request.Request(url, headers={"User-Agent": "explainer-shorts/1.0"})
-        with urllib.request.urlopen(req, timeout=120) as r, open(path + ".part", "wb") as f:
+        with urllib.request.urlopen(req, timeout=40) as r, open(path + ".part", "wb") as f:
             while True:
                 b = r.read(1 << 20)
                 if not b:

@@ -100,7 +100,10 @@ def build_audio(total, vo, timeline, video):
         if sc["type"] == "fit":
             for ti in video.fit_times():
                 add(sound.pop(), sc["start"] + ti, 0.8)
-        if sc["type"] in ("compare", "fact"):
+        if sc["type"] == "fit_tile":
+            for ti in video.tile_times():
+                add(sound.pop(), sc["start"] + ti, 0.9)
+        if sc["type"] in ("compare", "fact", "compare_focus"):
             add(sound.impact(0.6), sc["start"] + 0.3, 0.35)
         if sc["type"] == "title":
             add(sound.riser(0.9), 0.0, 0.5)
@@ -111,6 +114,27 @@ def build_audio(total, vo, timeline, video):
     peak = np.abs(out).max()
     if peak > 0.98:
         out *= 0.98 / peak
+    return out
+
+
+SECOND_BEAT = {"fit": "fit_tile", "compare": "compare_focus"}
+SPLIT_AT = 5.6
+
+
+def split_long(timeline):
+    """A long scene gets a second visual halfway (at a word), so the picture changes every few seconds."""
+    out = []
+    for x in timeline:
+        nxt = SECOND_BEAT.get(x["type"])
+        if not nxt or x["dur"] < SPLIT_AT or len(x["words"]) < 6:
+            out.append(x)
+            continue
+        mid = x["start"] + x["dur"] * 0.5
+        k = min(range(2, len(x["words"]) - 1), key=lambda i: abs(x["words"][i][1] - mid))
+        cut = x["words"][k][1] - 0.1
+        a = dict(x, dur=cut - x["start"], words=x["words"][:k])
+        b = dict(x, type=nxt, start=cut, dur=x["start"] + x["dur"] - cut, words=x["words"][k:])
+        out += [a, b]
     return out
 
 
@@ -146,9 +170,9 @@ def build(a, b, out, cover=None, meta=None, script_path=None, script_in=None):
         timeline.append(dict(s, start=st, words=[(w, ws + LEAD, we + LEAD) for w, ws, we in scene_words[i]]))
     for i, x in enumerate(timeline):
         x["dur"] = (timeline[i + 1]["start"] if i + 1 < len(timeline) else total) - x["start"]
-    log(f"Length {total:.1f} s: " + ", ".join(f"{x['type']} {x['dur']:.1f}s" for x in timeline))
-
+    timeline = split_long(timeline)
     v = render.Video(A, B, sc, timeline, total)
+    log(f"Length {total:.1f} s: " + ", ".join(f"{x['type']} {x['dur']:.1f}s" for x in v.tl))
     mix = build_audio(total, vo, timeline, v)
     _V = v
     frames = int(total * render.FPS)

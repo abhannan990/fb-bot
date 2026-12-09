@@ -179,12 +179,10 @@ class Video:
         ms = min(cw * 0.86 / sh[self.small].size[0], (240 if n <= 4 else 170) / sh[self.small].size[1])
         self.sp_mini = self.earth.sprite(sh[self.small], ms, COL[self.small], 0.34, margin=16)
         self.sp_fact = {}
-        for sc in timeline:
-            if sc["type"] == "fact":
-                k = "A" if sc.get("country") == self.name["A"] else "B"
-                if k not in self.sp_fact:
-                    s = min(820 / sh[k].size[0], 600 / sh[k].size[1])
-                    self.sp_fact[k] = self.earth.sprite(sh[k], s, COL[k], 0.22)
+        for k in "AB":
+            s = min(820 / sh[k].size[0], 600 / sh[k].size[1])
+            self.sp_fact[k] = self.earth.sprite(sh[k], s, COL[k], 0.22)
+        self.tiles = self._tile_spots()
         self.back = {k: Backdrop(self.earth, sh[k].lon0, sh[k].lat0) for k in "AB"}
         self.back_dark = Backdrop(self.earth, sh[self.big].lon0, sh[self.big].lat0, dark=0.16)
         self.flag = {k: FL.flag(sh[k].iso2, 360) for k in "AB"}
@@ -339,6 +337,73 @@ class Video:
                           LABEL_Y - 10 + i * 66, ease_out((lt - land - i * 0.2) / 0.35))
         return text
 
+    def _tile_spots(self):
+        """Where the small-country copies go inside the big country (spread out, farthest-point sampling)."""
+        sp = self.sp[self.big]
+        m = sp.rgba[..., 3] > 200
+        er = cv2.erode(m.astype(np.uint8), np.ones((25, 25), np.uint8)) > 0
+        ys, xs = np.nonzero(er if er.sum() > 100 else m)
+        if not len(xs):
+            return []
+        pts = np.stack([xs, ys], 1).astype(np.float32)[:: max(1, len(xs) // 4000)]
+        n = min(12, math.ceil(self.ratio - 0.05))
+        c = pts.mean(0)
+        chosen = [pts[np.argmin(((pts - c) ** 2).sum(1))]]
+        d = ((pts - chosen[0]) ** 2).sum(1)
+        for _ in range(n - 1):
+            i = int(np.argmax(d))
+            chosen.append(pts[i])
+            d = np.minimum(d, ((pts - pts[i]) ** 2).sum(1))
+        return [(float(x - sp.origin[0]), float(y - sp.origin[1])) for x, y in chosen]
+
+    def tile_times(self):
+        return [0.35 + i * min(0.4, 2.0 / max(1, len(self.tiles))) for i in range(len(self.tiles))]
+
+    def sc_fit_tile(self, arr, sc, lt, d, t):
+        """Second beat of 'fit': copies of the small country, at true scale, dropped all over the big one."""
+        big, small = self.big, self.small
+        k = 1.0 + 0.03 * clamp(lt / max(d, 1))
+        E.draw_sprite(arr, self.sp[big], 540, VIS_Y, k=k, glow=1.0)
+        frac = self.ratio - int(self.ratio)
+        shown = 0
+        for i, ((dx, dy), ti) in enumerate(zip(self.tiles, self.tile_times())):
+            lt_i = lt - ti
+            if lt_i <= 0:
+                continue
+            shown = i + 1
+            last = i == len(self.tiles) - 1 and frac > 0.05 and self.ratio < 12
+            E.draw_sprite(arr, self.sp[small], 540 + dx * k, VIS_Y + dy * k, k=max(0.05, back(lt_i / 0.3)) * k,
+                          alpha=0.35 if last else 0.72, glow=0.5, outline=WHITE, rot=0.03 * math.sin(t * 2 + i))
+            self.burst(arr, 540 + dx * k, VIS_Y + dy * k, lt_i, COL[small], n=12, r=140)
+
+        def text(img):
+            self.badge(img, "TRUE SCALE", lt)
+            if shown:
+                v = min(self.ratio, shown if shown < len(self.tiles) or self.ratio >= 12 else self.ratio)
+                put(img, text_img(f"{v:.1f}×" if v != int(v) else f"{int(v)}×", "Anton-Regular.ttf", 130, fill=YELLOW,
+                                  stroke=8), 540, LABEL_Y - 10, scale=1 + 0.15 * (1 - ease_out((lt - self.tile_times()[shown - 1]) / 0.2)))
+        return text
+
+    def sc_compare_focus(self, arr, sc, lt, d, t):
+        """Second beat of 'compare': the winner's satellite shape and its number, with how many times more."""
+        m = sc["metric"]
+        va, vb = self.A.get(m) or 0, self.B.get(m) or 0
+        win = "A" if va >= vb else "B"
+        lose = "B" if win == "A" else "A"
+        sp = self.sp_fact[win]
+        E.draw_sprite(arr, sp, 540, 720, k=0.88 + 0.12 * back(lt / 0.5) + 0.012 * lt, rot=0.035 * math.sin(t * 0.8),
+                      glow=1.0, sweep=(lt * 0.5) % 1.3 - 0.15)
+        r = max(va, vb) / max(1e-9, min(va, vb))
+
+        def text(img):
+            self.badge(img, F.METRICS[m][0], lt)
+            put(img, fit_text(F.screen_value(m, self.c[win].get(m, 0) * ease_out((lt - 0.2) / 1.0)), "Anton-Regular.ttf",
+                              150, 1000, fill=COL[win], stroke=8), 540, 1130, scale=max(0.01, back((lt - 0.2) / 0.4)))
+            if r >= 1.15:
+                put(img, fit_text(f"{r:.1f}× {self.name[lose].upper()}", "Anton-Regular.ttf", 76, 1000, fill=WHITE,
+                                  stroke=5), 540, 1270, alpha=ease_out((lt - 0.8) / 0.3))
+        return text
+
     def fit_times(self):
         step = min(0.3, 1.8 / max(1, self.fit_n))
         return [0.6 + i * step for i in range(self.fit_n)]
@@ -419,7 +484,7 @@ class Video:
             if va and vb and lt > 1.4:
                 r = max(va, vb) / max(1e-9, min(va, vb))
                 if r >= 1.15:
-                    put(img, text_img(f"{r:.1f}×", "Anton-Regular.ttf", 92, fill=YELLOW, stroke=6), 540, 1080,
+                    put(img, text_img(f"{r:.1f}×", "Anton-Regular.ttf", 92, fill=YELLOW, stroke=6), 540, 760,
                         scale=max(0.01, back((lt - 1.4) / 0.35)))
         return text
 
@@ -534,6 +599,9 @@ class Video:
             arr = self.space.frame(t)
         elif typ == "compare":
             arr = self.back_dark.frame(t, self.total)
+        elif typ == "compare_focus":
+            va, vb = self.A.get(sc["metric"]) or 0, self.B.get(sc["metric"]) or 0
+            arr = self.back["A" if va >= vb else "B"].frame(t, self.total)
         elif typ == "fact":
             arr = self.back["A" if sc.get("country") == self.name["A"] else "B"].frame(t, self.total)
         else:
