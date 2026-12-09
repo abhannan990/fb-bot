@@ -39,6 +39,7 @@ jobs:
             fi
             if [ $((n % 12)) -eq 1 ]; then
               gh api -X POST "repos/$REPO/actions/workflows/football-schedule.yml/dispatches" -f ref=main || true
+              gh api -X POST "repos/$REPO/actions/workflows/explainer-daily.yml/dispatches" -f ref=main || true
             fi
             sleep 300
           done

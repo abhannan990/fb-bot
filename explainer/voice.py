@@ -14,7 +14,7 @@ import numpy as np
 from bot.util import log
 
 SR = 48000
-EDGE_VOICE = os.environ.get("EXPLAINER_VOICE", "en-US-AndrewMultilingualNeural")
+EDGE_VOICE = os.environ.get("EXPLAINER_VOICE") or "en-US-AndrewMultilingualNeural"
 EDGE_RATE = os.environ.get("EXPLAINER_RATE", "+8%")
 KOKORO_VOICE = os.environ.get("EXPLAINER_KOKORO_VOICE", "am_puck")
 KOKORO_SPEED = float(os.environ.get("EXPLAINER_KOKORO_SPEED", "1.12"))
