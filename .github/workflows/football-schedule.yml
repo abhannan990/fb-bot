@@ -40,5 +40,5 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_FOOTBALL_REFRESH_TOKEN }}
           YT_LIVE_PRIVACY: ${{ vars.FOOTBALL_PRIVACY }}
           FOOTBALL_TEAMS: ${{ vars.FOOTBALL_TEAMS }}
-          FOOTBALL_MAX: ${{ vars.FOOTBALL_MAX || '10' }}
+          FOOTBALL_MAX: ${{ '1' }}
         run: python -m football.schedule
