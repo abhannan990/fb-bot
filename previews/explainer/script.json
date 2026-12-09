@@ -1,52 +1,41 @@
 {
- "title": "Greenland vs China: Size, Wealth and Population Compared",
- "headline": "GREENLAND VS CHINA",
+ "title": "Why Greenland Actually Looks Smaller Than China",
+ "headline": "MAP LIES",
  "tags": [
   "Greenland",
   "China",
-  "comparison",
-  "geography",
-  "population",
-  "economy",
-  "gdp per person",
-  "area",
-  "world stats",
-  "globe"
+  "Geography",
+  "Map Comparison",
+  "Mercator",
+  "World Map",
+  "Globe",
+  "Compare",
+  "Demographics",
+  "Shorts"
  ],
  "scenes": [
   {
    "type": "title",
-   "say": "Can you guess how Greenland compares to the giant nation of China?"
+   "say": "On the usual Mercator world map, Greenland looks 1.6 times bigger than China, because that map stretches places far from the equator."
   },
   {
    "type": "overlay",
-   "say": "At true scale, Greenland looks massive, but here's the twist when you see it next to China."
+   "say": "At true size it is the other way round, and China is actually much larger."
   },
   {
    "type": "fit",
-   "say": "In fact, you can fit Greenland into China 4.4 times."
+   "say": "In fact, you can fit Greenland 4.4 times inside China, which spans 9.6 million square kilometres across 7,681 kilometres of distance from the smaller island."
   },
   {
    "type": "compare",
    "metric": "population",
-   "say": "China holds 1.4 billion people, while Greenland is home to just 57,000."
-  },
-  {
-   "type": "fact",
-   "country": "Greenland",
-   "metric": "gdp_per_person",
-   "headline": "WEALTH SURPRISE",
-   "say": "Yet Greenland reaches a gdp per person of 57,200 US dollars, which beats China's 12,800 US dollars."
-  },
-  {
-   "type": "locate",
-   "say": "These two lands sit 7,681 kilometres apart across our globe, connecting two very different worlds."
+   "say": "So China has 1.4 billion people while Greenland has 57,000 people, but Greenland has 57,200 US dollars of gdp per person which is higher than China."
   },
   {
    "type": "outro",
-   "say": "Which of these two places would you rather explore first? Follow for more."
+   "say": "Would you rather explore the wide landscapes of China or the quiet shores of Greenland? Follow for more."
   }
  ],
  "writer": "gemini-flash-lite-latest",
- "score": 16.5
+ "score": 13.96
 }
