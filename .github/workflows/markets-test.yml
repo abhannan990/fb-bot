@@ -1,0 +1,59 @@
+name: Markets test (sample)
+
+# Makes a sample of the 24/7 markets stream from real live prices and headlines (nothing goes live), and saves
+# the clip, still frames and thumbnail in previews/markets/ on the branch, so they can be checked first.
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: "Length of the sample in seconds"
+        default: "70"
+  push:
+    branches: ["claude/markets**"]
+    paths: ["markets/**", ".github/workflows/markets-test.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: markets-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Make the sample clip, stills and thumbnail
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          COINGECKO_KEY: ${{ secrets.COINGECKO_KEY }}
+          LLM_WAIT: "8"
+        run: |
+          S="${{ github.event.inputs.seconds }}"; S="${S:-70}"
+          rm -rf previews/markets && mkdir -p previews/markets
+          python -m markets.stream --sample --seconds "$S" --alert-at 27 --out sample.mp4
+          ffmpeg -loglevel error -y -i sample.mp4 -vf scale=-2:720 -c:v libx264 -preset veryfast -crf 26 -c:a aac -b:a 128k previews/markets/sample.mp4
+          for s in 6 17 28 39 50 61; do ffmpeg -loglevel error -y -ss $s -i sample.mp4 -frames:v 1 -q:v 3 previews/markets/frame-$s.jpg || true; done
+          python - <<'PY'
+          from markets.feed import Feed
+          from markets import thumb
+          f = Feed(); f.load(); thumb.make(f, "previews/markets/thumbnail.jpg")
+          PY
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "markets-test-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add previews/markets
+          git commit -m "markets test: sample" && git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" || true
