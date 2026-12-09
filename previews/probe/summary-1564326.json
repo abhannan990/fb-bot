@@ -1,0 +1,714 @@
+{
+ "situation": {
+  "odds": []
+ },
+ "notes": [
+  {
+   "href": "https://www.cricinfo.com/ci/engine/records/index.html?class=21",
+   "text": "Youth ODI no. 1694",
+   "type": "matchnumber"
+  },
+  {
+   "href": "https://www.cricinfo.com/ci/engine/series/index.html?season=2026/27",
+   "text": "2026/27",
+   "type": "season"
+  },
+  {
+   "text": "9 December 2026 (50-over match)",
+   "type": "matchdays"
+  },
+  {
+   "text": "England Under-19s , elected to field first",
+   "type": "toss"
+  }
+ ],
+ "gameInfo": {
+  "venue": {
+   "id": "59006",
+   "fullName": "Rawalpindi Cricket Stadium",
+   "shortName": "Rawalpindi Cricket Stadium",
+   "address": {
+    "city": "Rawalpindi",
+    "zipCode": "",
+    "country": "Pakistan",
+    "summary": "Rawalpindi Cricket Stadium Rawalpindi, Pakistan. (+92-51-724717)"
+   },
+   "capacity": 15000,
+   "grass": true,
+   "images": [
+    {
+     "$ref": "http://www.cricinfo.com/db/PICTURES/DB/102000/017579.jpg"
+    }
+   ],
+   "links": [
+    {
+     "language": "en",
+     "rel": [
+      "ground",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/content/ground/59006.html",
+     "text": "Ground",
+     "shortText": "Ground",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ]
+  },
+  "weather": {
+   "temperature": "",
+   "skyCode": "",
+   "highTemperature": "",
+   "lowTemperature": "",
+   "city": "",
+   "country": "",
+   "source": "",
+   "sourceLogo": {
+    "href": "",
+    "width": "",
+    "height": "",
+    "alt": ""
+   },
+   "skyImage": {
+    "href": "",
+    "width": "",
+    "height": "",
+    "alt": ""
+   }
+  },
+  "officials": []
+ },
+ "debuts": [
+  {
+   "team": {
+    "id": "2964",
+    "name": "Pakistan Under-19s",
+    "nickname": "Pakistan Under-19s",
+    "abbreviation": "PAK19",
+    "displayName": "Pakistan Under-19s",
+    "shortDisplayName": "PAK19",
+    "color": "",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2964.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "roster": [
+    {
+     "athlete": {
+      "id": "1566177",
+      "guid": "",
+      "uid": "s:200~a:1566177",
+      "name": "Hammad Asif",
+      "firstName": "Hammad",
+      "lastName": "Asif",
+      "fullName": "Hammad Asif",
+      "displayName": "Hammad Asif",
+      "battingName": "Hammad Asif",
+      "fieldingName": "Hammad Asif",
+      "flag": {
+       "href": "https://a.espncdn.com/i/teamlogos/cricket/500/7.png",
+       "width": 500,
+       "height": 500,
+       "alt": "PAK",
+       "rel": [
+        "full",
+        "default"
+       ]
+      },
+      "debuts": [
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1564320/events/1564326"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1564321/events/1564326"
+       }
+      ],
+      "links": [
+       {
+        "language": "en",
+        "rel": [
+         "playercard",
+         "desktop"
+        ],
+        "href": "https://www.cricinfo.com/ci/content/player/1566177.html",
+        "text": "Player Card",
+        "shortText": "Player Card",
+        "isExternal": false,
+        "isPremium": false
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "matchcards": [
+  {
+   "extras": "(b 1, lb 7, w 9)",
+   "total": "(5 wkts; 27.5 ovs)",
+   "runs": "182",
+   "typeID": "11",
+   "inningsNumber": "1",
+   "teamName": "PAK Under-19",
+   "headline": "Batting",
+   "playerDetails": [
+    {
+     "playerID": "1462480",
+     "playerName": "Usman Khan",
+     "dismissal": "bowled",
+     "runs": "7",
+     "ballsFaced": "17",
+     "fours": "0",
+     "sixes": "0",
+     "href": "http://www.cricinfo.com/ci/content/player/1462480.html"
+    },
+    {
+     "playerID": "1566177",
+     "playerName": "Hammad Asif",
+     "dismissal": "caught",
+     "runs": "82",
+     "ballsFaced": "66",
+     "fours": "11",
+     "sixes": "2",
+     "href": "http://www.cricinfo.com/ci/content/player/1566177.html"
+    },
+    {
+     "playerID": "1521726",
+     "playerName": "Abdul Qadir (1)",
+     "dismissal": "bowled",
+     "runs": "24",
+     "ballsFaced": "12",
+     "fours": "5",
+     "sixes": "0",
+     "href": "http://www.cricinfo.com/ci/content/player/1521726.html"
+    },
+    {
+     "playerID": "1339086",
+     "playerName": "Farhan Yousaf",
+     "dismissal": "caught wk",
+     "runs": "46",
+     "ballsFaced": "47",
+     "fours": "3",
+     "sixes": "2",
+     "href": "http://www.cricinfo.com/ci/content/player/1339086.html"
+    },
+    {
+     "playerID": "1552507",
+     "playerName": "HA Dar",
+     "dismissal": "caught",
+     "runs": "1",
+     "ballsFaced": "3",
+     "fours": "0",
+     "sixes": "0",
+     "href": "http://www.cricinfo.com/ci/content/player/1552507.html"
+    },
+    {
+     "playerID": "1515075",
+     "playerName": "Huzaifa Ahsan",
+     "dismissal": "not out",
+     "runs": "5",
+     "ballsFaced": "18",
+     "fours": "1",
+     "sixes": "0",
+     "href": "http://www.cricinfo.com/ci/content/player/1515075.html"
+    },
+    {
+     "playerID": "1515073",
+     "playerName": "Hamza Zahoor",
+     "dismissal": "not out",
+     "runs": "0",
+     "ballsFaced": "4",
+     "fours": "0",
+     "sixes": "0",
+     "href": "http://www.cricinfo.com/ci/content/player/1515073.html"
+    },
+    {
+     "playerID": "1527292",
+     "playerName": "Rizwanullah",
+     "dismissal": "",
+     "runs": "",
+     "ballsFaced": "",
+     "fours": "",
+     "sixes": "",
+     "href": "http://www.cricinfo.com/ci/content/player/1527292.html"
+    },
+    {
+     "playerID": "1515067",
+     "playerName": "Niqab Shafiq",
+     "dismissal": "",
+     "runs": "",
+     "ballsFaced": "",
+     "fours": "",
+     "sixes": "",
+     "href": "http://www.cricinfo.com/ci/content/player/1515067.html"
+    },
+    {
+     "playerID": "1515077",
+     "playerName": "Mohammad Sayyam",
+     "dismissal": "",
+     "runs": "",
+     "ballsFaced": "",
+     "fours": "",
+     "sixes": "",
+     "href": "http://www.cricinfo.com/ci/content/player/1515077.html"
+    },
+    {
+     "playerID": "1561303",
+     "playerName": "Hammad Aziz",
+     "dismissal": "",
+     "runs": "",
+     "ballsFaced": "",
+     "fours": "",
+     "sixes": "",
+     "href": "http://www.cricinfo.com/ci/content/player/1561303.html"
+    }
+   ]
+  },
+  {
+   "headline": "Bowling",
+   "typeID": "12",
+   "inningsNumber": "1",
+   "teamName": "ENG Under-19",
+   "playerDetails": [
+    {
+     "playerID": "1497932",
+     "playerName": "TR Edwards",
+     "overs": "6.0",
+     "maidens": "0",
+     "conceded": "25",
+     "wickets": "1",
+     "economyRate": "4.16",
+     "href": "http://www.cricinfo.com/ci/content/player/1497932.html",
+     "nbw": "(2w)"
+    },
+    {
+     "playerID": "1491377",
+     "playerName": "C Taylor",
+     "overs": "4.5",
+     "maidens": "1",
+     "conceded": "28",
+     "wickets": "1",
+     "economyRate": "5.79",
+     "href": "http://www.cricinfo.com/ci/content/player/1491377.html",
+     "nbw": "(1w)"
+    },
+    {
+     "playerID": "1502031",
+     "playerName": "Subhaan Ali",
+     "overs": "4.0",
+     "maidens": "0",
+     "conceded": "35",
+     "wickets": "1",
+     "economyRate": "8.75",
+     "href": "http://www.cricinfo.com/ci/content/player/1502031.html",
+     "nbw": "(2w)"
+    },
+    {
+     "playerID": "1318270",
+     "playerName": "Farhan Ahmed",
+     "overs": "4.0",
+     "maidens": "0",
+     "conceded": "30",
+     "wickets": "0",
+     "economyRate": "7.5",
+     "href": "http://www.cricinfo.com/ci/content/player/1318270.html",
+     "nbw": ""
+    },
+    {
+     "playerID": "1452315",
+     "playerName": "RB Albert",
+     "overs": "5.0",
+     "maidens": "0",
+     "conceded": "31",
+     "wickets": "1",
+     "economyRate": "6.2",
+     "href": "http://www.cricinfo.com/ci/content/player/1452315.html",
+     "nbw": ""
+    },
+    {
+     "playerID": "1389613",
+     "playerName": "JA Nelson",
+     "overs": "4.0",
+     "maidens": "0",
+     "conceded": "25",
+     "wickets": "1",
+     "economyRate": "6.25",
+     "href": "http://www.cricinfo.com/ci/content/player/1389613.html",
+     "nbw": ""
+    }
+   ]
+  }
+ ],
+ "pickcenter": [],
+ "odds": [],
+ "againstTheSpread": [],
+ "rosters": "[{'homeAway': 'home', 'winner': False, 'team': {'id': '2964', 'abbreviation': 'PAK19', 'displayName': 'Pakistan Under-19s', 'color': '', 'logos': [{'href': 'https://a.espncdn.com/i/teamlogos/cricket/500/2964.png', 'rel': ['full', 'default']}]}, 'roster': [{'captain': False, 'active': False, 'activeName': 'player', 'starter': True, 'athlete': {'id': '1462480', 'guid': 'b5c2a74d-9062-3dc7-9fcb-87f6c36ca8b8', 'uid': 's:200~a:1462480', 'name': 'Usman Khan', 'lastName': 'Khan', 'shortName': 'Usman Khan', 'fullName': 'Usman Khan', 'displayName': 'Usman Khan', 'style': [{'description': 'Left-hand bat', 'shortDescription': 'Lhb', 'type': 'batting'}, {'description': 'Legbreak', 'shortDescription': 'Lb', 'type': 'bowling'}], 'position': {'$ref': 'http://new.core.espnuk.org/v2/sports/cricket/positions/TBT', 'id': 'TBT', 'name': 'Top-order batter', 'abbreviation': 'TBT', 'leaf': True, 'parent': {'$ref': 'http://new.core.espnuk.org/v2/sports/cricket/positions/TBT'}}, 'battingName': 'Usman Khan', 'fieldingName': 'Usman Khan', 'headshot': {'href': 'https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png', 'rel': ['full', 'default']}, 'links': [{'language': 'en', 'rel': ['playercard', 'desktop'], 'href': 'https://www.cricinfo.com/ci/content/player/1462480.html', 'text': 'Player Card', 'shortText': 'Player Card', 'isExternal': False, 'isPremium': False}]}, 'position': {'id': 'UKN', 'name': 'Unknown', 'abbreviation': 'UKN'}, 'linescores': [{'period': 1, 'mediaId': 0, 'linescores': [{'order': 1, 'mediaId': 0, 'statistics': {'id': '0', 'name': 'Total', 'abbreviation': 'Total', 'categories': [{'name': 'general', 'stats': [{'name': 'ballsFaced', 'value': 17, 'displayValue': '17'}, {'name': 'batted', 'value': 1, 'displayValue': '1'}, {'name': 'battingPosition', 'value': 1, 'displayValue': '1'}, {'name': 'dismissal', 'value': 2, 'displayValue': '2'}, {'name': 'dismissalCard', 'value': 0, 'displayValue': ''}, {'name': 'ducks', 'value': 0, 'displayValue': '0'}, {'name': 'fielderKeeper', 'value': 0, 'displayValue': '0'}, {'name': 'fielderSub', 'value': 0, 'displayValue': '0'}, {'name': 'fiftyPlus', 'value': 0, 'displayValue': '0'}, {'name': 'fours', 'value': 0, 'displayValue': '0'}, {'name': 'hundreds', 'value': 0, 'displayValue': '0'}, {'name': 'innings', 'value': 1, 'displayValue': '1'}, {'name': 'inningsNumber', 'value': 1, 'displayValue': '1'}, {'name': 'minutes', 'value': 0, 'displayValue': ''}, {'name': 'notouts', 'value': 0, 'displayValue': '0'}, {'name': 'outs', 'value': 1, 'displayValue': '1'}, {'name': 'retiredDescription', 'value': 0, 'displayValue': ''}, {'name': 'runs', 'value': 7, 'displayValue': '7'}, {'name': 'sixes', 'value': 0, 'displayValue': '0'}, {'name': 'strikeRate', 'value': 41.17, 'displayValue': '41.17'}]}], 'batting': {'active': False, 'activeName': '', 'order': 1, 'outDetails': {'bowler': {'$ref': 'http://new.core.espnuk.org/v2/sports/cricket/athletes/1502031', 'displayName': 'Subhaan Ali', 'firstName': 'Subhaan', 'fullName",
+ "videos": [],
+ "squads": [
+  {
+   "team": {
+    "id": "2964",
+    "name": "Pakistan Under-19s",
+    "nickname": "Pakistan Under-19s",
+    "abbreviation": "PAK19",
+    "displayName": "Pakistan Under-19s",
+    "shortDisplayName": "PAK19",
+    "color": "",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2964.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "athletes": []
+  },
+  {
+   "team": {
+    "id": "971",
+    "name": "England Under-19s",
+    "nickname": "England Under-19s",
+    "abbreviation": "ENG19",
+    "displayName": "England Under-19s",
+    "shortDisplayName": "ENG19",
+    "color": "",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/971.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "athletes": []
+  }
+ ],
+ "leaders": [
+  {
+   "team": {
+    "id": "2964",
+    "uid": "s:200~t:2964",
+    "displayName": "Pakistan Under-19s",
+    "abbreviation": "PAK19",
+    "links": [
+     {
+      "href": "https://www.espn.in/cricket/team/_/id/2964/pakistan-under-19s",
+      "text": "Clubhouse"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/2964.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2964.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "linescores": [
+    {
+     "period": 1,
+     "isBatting": true,
+     "leaders": [
+      {
+       "name": "runs",
+       "displayName": "Runs",
+       "leaders": [
+        {
+         "displayValue": "82",
+         "value": "82",
+         "athlete": {
+          "id": "1566177",
+          "guid": "",
+          "uid": "s:200~a:1566177",
+          "name": "Hammad Asif",
+          "lastName": "Asif",
+          "shortName": "",
+          "fullName": "Hammad Asif",
+          "displayName": "Hammad Asif",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "Hammad Asif",
+          "fieldingName": "Hammad Asif",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1566177.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "1"
+        },
+        {
+         "displayValue": "46",
+         "value": "46",
+         "athlete": {
+          "id": "1515073",
+          "guid": "be8166d0-cc72-39ce-84cc-0f908901ca67",
+          "uid": "s:200~a:1515073",
+          "name": "Hamza Zahoor",
+          "lastName": "Zahoor",
+          "shortName": "",
+          "fullName": "Hamza Zahoor",
+          "displayName": "Hamza Zahoor",
+          "position": {
+           "name": "Wicketkeeper",
+           "abbreviation": "WK"
+          },
+          "battingName": "Hamza Zahoor",
+          "fieldingName": "Hamza Zahoor",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1515073.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "2"
+        },
+        {
+         "displayValue": "46",
+         "value": "46",
+         "athlete": {
+          "id": "1339086",
+          "guid": "a81635c3-ce26-32c1-ad28-80857032f96a",
+          "uid": "s:200~a:1339086",
+          "name": "Farhan Yousaf",
+          "lastName": "Yousaf",
+          "shortName": "",
+          "fullName": "Farhan Yousaf",
+          "displayName": "Farhan Yousaf",
+          "position": {
+           "name": "Middle-order batter",
+           "abbreviation": "MBT"
+          },
+          "battingName": "Farhan Yousaf",
+          "fieldingName": "Farhan Yousaf",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1339086.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "3"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "971",
+    "uid": "s:200~t:971",
+    "displayName": "England Under-19s",
+    "abbreviation": "ENG19",
+    "links": [
+     {
+      "href": "https://www.espn.in/cricket/team/_/id/971/england-under-19s",
+      "text": "Clubhouse"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/971.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/971.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "linescores": [
+    {
+     "period": 1,
+     "isBatting": false,
+     "leaders": [
+      {
+       "name": "wickets",
+       "displayName": "Wickets",
+       "leaders": [
+        {
+         "displayValue": "2",
+         "value": "2",
+         "athlete": {
+          "id": "1502031",
+          "guid": "",
+          "uid": "s:200~a:1502031",
+          "name": "Subhaan Ali",
+          "lastName": "Ali",
+          "shortName": "",
+          "fullName": "Subhaan Ali",
+          "displayName": "Subhaan Ali",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "Subhaan Ali",
+          "fieldingName": "Subhaan Ali",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1502031.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "1"
+        },
+        {
+         "displayValue": "1",
+         "value": "1",
+         "athlete": {
+          "id": "1497932",
+          "guid": "f79ae954-830a-3623-92a4-5467f73c512e",
+          "uid": "s:200~a:1497932",
+          "name": "Tom Edwards",
+          "lastName": "Edwards",
+          "shortName": "Edwards",
+          "fullName": "Thomas Rhys Edwards",
+          "displayName": "Tom Edwards",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "TR Edwards",
+          "fieldingName": "Edwards",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1497932.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "2"
+        },
+        {
+         "displayValue": "1",
+         "value": "1",
+         "athlete": {
+          "id": "1491377",
+          "guid": "dcf23da8-0ed3-3cac-8c76-f707c357e426",
+          "uid": "s:200~a:1491377",
+          "name": "Charlie Taylor",
+          "lastName": "Taylor",
+          "shortName": "Taylor",
+          "fullName": "Charlie Taylor",
+          "displayName": "Charlie Taylor",
+          "position": {
+           "name": "Bowler",
+           "abbreviation": "BL"
+          },
+          "battingName": "C Taylor",
+          "fieldingName": "Taylor",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1491377.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "3"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "news": {
+  "header": "England Under-19s in Pakistan 2026-27 News",
+  "articles": [],
+  "type": "series"
+ },
+ "header": "{'id': '1564326', 'uid': 's:200~e:1564326', 'name': 'Pakistan Under-19s v England Under-19s', 'shortName': 'PAK19 v ENG19', 'description': '3rd Youth ODI, England Under-19s tour of Pakistan at Rawalpindi, Dec 9 2026', 'season': {'year': 2026, 'current': True, 'type': 24895}, 'timeValid': True, 'competitions': [{'id': '1564326', 'uid': 's:200~e:1564326~c:1564326', 'description': '3rd Youth ODI', 'date': '2026-12-09T04:30Z', 'endDate': '2026-12-10T23:59Z', 'neutralSite': True, 'conferenceCompetition': False, 'boxscoreAvailable': False, 'liveAvailable': True, 'fastcastAvailable': True, 'preCommentaryAvailable': False, 'updatesOnly': False, 'limitedOvers': True, 'recent': True, 'reducedOvers': True, 'class': {'internationalClassId': '15', 'generalClassId': '12', 'generalClassCard': 'Youth ODI', 'name': 'Youth One-Day Internationals', 'eventType': 'ODI'}, 'onWatchESPN': False, 'competitors': [{'id': '2964', 'uid': 's:200~e:1564326~c:1564326~t:2964', 'order': 1, 'homeAway': 'home', 'winner': False, 'score': '247/7 (40.3/45 ov)', 'team': {'id': '2964', 'uid': 's:200~t:2964', 'location': 'Pakistan', 'name': 'Pakistan Under-19s', 'nickname': 'Pakistan Under-19s', 'abbreviation': 'PAK19', 'displayName': 'Pakistan Under-19s', 'color': '', 'logos': [{'href': 'https://a.espncdn.com/i/teamlogos/cricket/500/2964.png', 'rel': ['full', 'default']}], 'links': [{'rel': ['clubhouse', 'desktop'], 'href': 'https://www.espn.in/cricket/team/_/id/2964/pakistan-under-19s', 'text': 'Clubhouse'}]}, 'linescores': [{'period': 1, 'source': {'description': 'Dougie', 'id': 1}, 'wickets': 7, 'runs': 247, 'overs': 40.3, 'isBatting': True, 'fours': 24, 'sixes': 7, 'score': '247/7 (40.3/45 ov)', 'description': '', 'isCurrent': 1, 'target': 0, 'followOn': 0, 'statistics': {'id': '0', 'name': 'Total', 'abbreviation': 'Total', 'categories': [{'name': 'general', 'displayName': 'General', 'shortDisplayName': 'General', 'abbreviation': 'gen', 'stats': [{'name': 'ballLimit', 'displayName': 'Ball Limit', 'shortDisplayName': 'BL', 'description': 'Ball Limit', 'abbreviation': 'BL', 'type': 'balllimit', 'value': '270', 'displayValue': '270'}, {'name': 'balls', 'displayName': 'Balls', 'shortDisplayName': 'B', 'description': 'Balls', 'abbreviation': 'B', 'type': 'balls', 'value': '243', 'displayValue': '243'}, {'name': 'bpo', 'displayName': 'Bpo', 'shortDisplayName': 'B', 'description': 'Bpo', 'abbreviation': 'B', 'type': 'bpo', 'value': '6', 'displayValue': '6'}, {'name': 'byes', 'displayName': 'Byes', 'shortDisplayName': 'B', 'description': 'Byes', 'abbreviation': 'B', 'type': 'byes', 'value': '1', 'displayValue': '1'}, {'name': 'extras', 'displayName': 'Extras', 'shortDisplayName': 'E', 'description': 'Extras', 'abbreviation': 'E', 'type': 'extras', 'value': '18', 'displayValue': '18'}, {'name': 'lead', 'displayName': 'Lead', 'shortDisplayName': 'L', 'description': 'Lead', 'abbreviation': 'L', 'type': 'lead', 'value': '247', 'displayValue': '247'}, {'name': 'legbyes', 'displayName': 'Legbyes'",
+ "wallclockAvailable": false,
+ "meta": {
+  "gameSwitcherEnabled": false,
+  "gameState": "in"
+ }
+}

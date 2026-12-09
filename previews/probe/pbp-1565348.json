@@ -1,0 +1,1159 @@
+{
+ "keys": [
+  "id",
+  "clock",
+  "date",
+  "playType",
+  "team",
+  "mediaId",
+  "period",
+  "periodText",
+  "preText",
+  "text",
+  "postText",
+  "shortText",
+  "homeScore",
+  "awayScore",
+  "scoreValue",
+  "sequence",
+  "athletesInvolved",
+  "bowler",
+  "otherBowler",
+  "batsman",
+  "otherBatsman",
+  "innings",
+  "over",
+  "dismissal",
+  "bbbTimestamp"
+ ],
+ "last": [
+  {
+   "id": "21050",
+   "clock": "00:00",
+   "date": "2026-12-09T09:30Z",
+   "playType": {
+    "id": "3",
+    "description": "four"
+   },
+   "team": {
+    "id": "1244942",
+    "name": "Bagmati Province Women",
+    "abbreviation": "BP-W",
+    "displayName": "Bagmati Province Women"
+   },
+   "mediaId": 0,
+   "period": 2,
+   "periodText": "2nd innings",
+   "preText": "",
+   "text": "",
+   "postText": "",
+   "shortText": "Rana to H Gurung, FOUR",
+   "homeScore": "0",
+   "awayScore": "13/0",
+   "scoreValue": 4,
+   "sequence": 200105,
+   "athletesInvolved": [
+    {
+     "id": "1203430",
+     "name": "Maneesha Rana",
+     "shortName": "Rana",
+     "displayName": "Maneesha Rana"
+    },
+    {
+     "id": "1245643",
+     "name": "Helisha Gurung",
+     "shortName": "",
+     "displayName": "Helisha Gurung"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "1203430",
+     "name": "Maneesha Rana",
+     "shortName": "Rana",
+     "fullName": "Maneesha Rana",
+     "displayName": "Maneesha Rana"
+    },
+    "team": {
+     "id": "1244936",
+     "name": "Lumbini Province Women",
+     "abbreviation": "LP-W",
+     "displayName": "Lumbini Province Women"
+    },
+    "maidens": 0,
+    "balls": 5,
+    "wickets": 0,
+    "overs": 0.5,
+    "conceded": 10
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "1245146",
+     "name": "Sushmita Bhusal",
+     "shortName": "Bhusal",
+     "fullName": "Sushmita Bhusal",
+     "displayName": "Sushmita Bhusal"
+    },
+    "team": {
+     "id": "1244936",
+     "name": "Lumbini Province Women",
+     "abbreviation": "LP-W",
+     "displayName": "Lumbini Province Women"
+    },
+    "maidens": 0,
+    "balls": 6,
+    "wickets": 0,
+    "overs": 1.0,
+    "conceded": 3
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1245643",
+     "name": "Helisha Gurung",
+     "shortName": "",
+     "fullName": "Helisha Gurung",
+     "displayName": "Helisha Gurung"
+    },
+    "team": {
+     "id": "1244942",
+     "name": "Bagmati Province Women",
+     "abbreviation": "BP-W",
+     "displayName": "Bagmati Province Women"
+    },
+    "totalRuns": 12,
+    "faced": 9,
+    "fours": 2,
+    "runs": 4,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "1418477",
+     "name": "Laxmi Rumba",
+     "shortName": "Rumba",
+     "fullName": "Laxmi Rumba",
+     "displayName": "Laxmi Rumba"
+    },
+    "team": {
+     "id": "1244942",
+     "name": "Bagmati Province Women",
+     "abbreviation": "BP-W",
+     "displayName": "Bagmati Province Women"
+    },
+    "totalRuns": 1,
+    "faced": 2,
+    "fours": 0,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298913",
+    "runRate": 7.09,
+    "remainingBalls": 43,
+    "byes": 0,
+    "number": 2,
+    "balls": 11,
+    "noBalls": 0,
+    "requiredRunRate": 6.69,
+    "wickets": 0,
+    "legByes": 0,
+    "ballLimit": 54,
+    "target": 61,
+    "session": 0,
+    "day": 0,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingRuns": 48,
+    "remainingOvers": 7.1,
+    "totalRuns": 4,
+    "wides": 0,
+    "runs": 13
+   },
+   "over": {
+    "ball": 5,
+    "balls": 6,
+    "complete": false,
+    "limit": 9.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 2,
+    "runs": 10,
+    "wickets": 0,
+    "overs": 1.5,
+    "actual": 1.5,
+    "unique": 1.05
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "1203430",
+      "name": "Maneesha Rana",
+      "shortName": "Rana",
+      "fullName": "Maneesha Rana",
+      "displayName": "Maneesha Rana"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1245643",
+      "name": "Helisha Gurung",
+      "shortName": "",
+      "fullName": "Helisha Gurung",
+      "displayName": "Helisha Gurung"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 0
+  },
+  {
+   "id": "21060",
+   "clock": "00:00",
+   "date": "2026-12-09T09:30Z",
+   "playType": {
+    "id": "2",
+    "description": "no run"
+   },
+   "team": {
+    "id": "1244942",
+    "name": "Bagmati Province Women",
+    "abbreviation": "BP-W",
+    "displayName": "Bagmati Province Women"
+   },
+   "mediaId": 0,
+   "period": 2,
+   "periodText": "2nd innings",
+   "preText": "",
+   "text": "",
+   "postText": "",
+   "shortText": "Rana to H Gurung, no run",
+   "homeScore": "0",
+   "awayScore": "13/0",
+   "scoreValue": 0,
+   "sequence": 200106,
+   "athletesInvolved": [
+    {
+     "id": "1203430",
+     "name": "Maneesha Rana",
+     "shortName": "Rana",
+     "displayName": "Maneesha Rana"
+    },
+    {
+     "id": "1245643",
+     "name": "Helisha Gurung",
+     "shortName": "",
+     "displayName": "Helisha Gurung"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "1203430",
+     "name": "Maneesha Rana",
+     "shortName": "Rana",
+     "fullName": "Maneesha Rana",
+     "displayName": "Maneesha Rana"
+    },
+    "team": {
+     "id": "1244936",
+     "name": "Lumbini Province Women",
+     "abbreviation": "LP-W",
+     "displayName": "Lumbini Province Women"
+    },
+    "maidens": 0,
+    "balls": 6,
+    "wickets": 0,
+    "overs": 1.0,
+    "conceded": 10
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "1245146",
+     "name": "Sushmita Bhusal",
+     "shortName": "Bhusal",
+     "fullName": "Sushmita Bhusal",
+     "displayName": "Sushmita Bhusal"
+    },
+    "team": {
+     "id": "1244936",
+     "name": "Lumbini Province Women",
+     "abbreviation": "LP-W",
+     "displayName": "Lumbini Province Women"
+    },
+    "maidens": 0,
+    "balls": 6,
+    "wickets": 0,
+    "overs": 1.0,
+    "conceded": 3
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1245643",
+     "name": "Helisha Gurung",
+     "shortName": "",
+     "fullName": "Helisha Gurung",
+     "displayName": "Helisha Gurung"
+    },
+    "team": {
+     "id": "1244942",
+     "name": "Bagmati Province Women",
+     "abbreviation": "BP-W",
+     "displayName": "Bagmati Province Women"
+    },
+    "totalRuns": 12,
+    "faced": 10,
+    "fours": 2,
+    "runs": 0,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "1418477",
+     "name": "Laxmi Rumba",
+     "shortName": "Rumba",
+     "fullName": "Laxmi Rumba",
+     "displayName": "Laxmi Rumba"
+    },
+    "team": {
+     "id": "1244942",
+     "name": "Bagmati Province Women",
+     "abbreviation": "BP-W",
+     "displayName": "Bagmati Province Women"
+    },
+    "totalRuns": 1,
+    "faced": 2,
+    "fours": 0,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298913",
+    "runRate": 6.5,
+    "remainingBalls": 42,
+    "byes": 0,
+    "number": 2,
+    "balls": 12,
+    "noBalls": 0,
+    "requiredRunRate": 6.85,
+    "wickets": 0,
+    "legByes": 0,
+    "ballLimit": 54,
+    "target": 61,
+    "session": 0,
+    "day": 0,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingRuns": 48,
+    "remainingOvers": 7.0,
+    "totalRuns": 0,
+    "wides": 0,
+    "runs": 13
+   },
+   "over": {
+    "ball": 6,
+    "balls": 6,
+    "complete": true,
+    "limit": 9.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 2,
+    "runs": 10,
+    "wickets": 0,
+    "overs": 2.0,
+    "actual": 1.6,
+    "unique": 1.06
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "1203430",
+      "name": "Maneesha Rana",
+      "shortName": "Rana",
+      "fullName": "Maneesha Rana",
+      "displayName": "Maneesha Rana"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1245643",
+      "name": "Helisha Gurung",
+      "shortName": "",
+      "fullName": "Helisha Gurung",
+      "displayName": "Helisha Gurung"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 0
+  },
+  {
+   "id": "22010",
+   "clock": "00:00",
+   "date": "2026-12-09T09:30Z",
+   "playType": {
+    "id": "1",
+    "description": "run"
+   },
+   "team": {
+    "id": "1244942",
+    "name": "Bagmati Province Women",
+    "abbreviation": "BP-W",
+    "displayName": "Bagmati Province Women"
+   },
+   "mediaId": 0,
+   "period": 2,
+   "periodText": "2nd innings",
+   "preText": "",
+   "text": "",
+   "postText": "",
+   "shortText": "Bhusal to Rumba, 1 run",
+   "homeScore": "0",
+   "awayScore": "14/0",
+   "scoreValue": 1,
+   "sequence": 200201,
+   "athletesInvolved": [
+    {
+     "id": "1245146",
+     "name": "Sushmita Bhusal",
+     "shortName": "Bhusal",
+     "displayName": "Sushmita Bhusal"
+    },
+    {
+     "id": "1418477",
+     "name": "Laxmi Rumba",
+     "shortName": "Rumba",
+     "displayName": "Laxmi Rumba"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "1245146",
+     "name": "Sushmita Bhusal",
+     "shortName": "Bhusal",
+     "fullName": "Sushmita Bhusal",
+     "displayName": "Sushmita Bhusal"
+    },
+    "team": {
+     "id": "1244936",
+     "name": "Lumbini Province Women",
+     "abbreviation": "LP-W",
+     "displayName": "Lumbini Province Women"
+    },
+    "maidens": 0,
+    "balls": 7,
+    "wickets": 0,
+    "overs": 1.1,
+    "conceded": 4
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "1203430",
+     "name": "Maneesha Rana",
+     "shortName": "Rana",
+     "fullName": "Maneesha Rana",
+     "displayName": "Maneesha Rana"
+    },
+    "team": {
+     "id": "1244936",
+     "name": "Lumbini Province Women",
+     "abbreviation": "LP-W",
+     "displayName": "Lumbini Province Women"
+    },
+    "maidens": 0,
+    "balls": 6,
+    "wickets": 0,
+    "overs": 1.0,
+    "conceded": 10
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1418477",
+     "name": "Laxmi Rumba",
+     "shortName": "Rumba",
+     "fullName": "Laxmi Rumba",
+     "displayName": "Laxmi Rumba"
+    },
+    "team": {
+     "id": "1244942",
+     "name": "Bagmati Province Women",
+     "abbreviation": "BP-W",
+     "displayName": "Bagmati Province Women"
+    },
+    "totalRuns": 2,
+    "faced": 3,
+    "fours": 0,
+    "runs": 1,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "1245643",
+     "name": "Helisha Gurung",
+     "shortName": "",
+     "fullName": "Helisha Gurung",
+     "displayName": "Helisha Gurung"
+    },
+    "team": {
+     "id": "1244942",
+     "name": "Bagmati Province Women",
+     "abbreviation": "BP-W",
+     "displayName": "Bagmati Province Women"
+    },
+    "totalRuns": 12,
+    "faced": 10,
+    "fours": 2,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298913",
+    "runRate": 6.46,
+    "remainingBalls": 41,
+    "byes": 0,
+    "number": 2,
+    "balls": 13,
+    "noBalls": 0,
+    "requiredRunRate": 6.87,
+    "wickets": 0,
+    "legByes": 0,
+    "ballLimit": 54,
+    "target": 61,
+    "session": 0,
+    "day": 0,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingRuns": 47,
+    "remainingOvers": 6.5,
+    "totalRuns": 1,
+    "wides": 0,
+    "runs": 14
+   },
+   "over": {
+    "ball": 1,
+    "balls": 6,
+    "complete": false,
+    "limit": 9.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 3,
+    "runs": 11,
+    "wickets": 0,
+    "overs": 2.1,
+    "actual": 2.1,
+    "unique": 2.01
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "1245146",
+      "name": "Sushmita Bhusal",
+      "shortName": "Bhusal",
+      "fullName": "Sushmita Bhusal",
+      "displayName": "Sushmita Bhusal"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1418477",
+      "name": "Laxmi Rumba",
+      "shortName": "Rumba",
+      "fullName": "Laxmi Rumba",
+      "displayName": "Laxmi Rumba"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 0
+  },
+  {
+   "id": "22020",
+   "clock": "00:00",
+   "date": "2026-12-09T09:30Z",
+   "playType": {
+    "id": "1",
+    "description": "run"
+   },
+   "team": {
+    "id": "1244942",
+    "name": "Bagmati Province Women",
+    "abbreviation": "BP-W",
+    "displayName": "Bagmati Province Women"
+   },
+   "mediaId": 0,
+   "period": 2,
+   "periodText": "2nd innings",
+   "preText": "",
+   "text": "",
+   "postText": "",
+   "shortText": "Bhusal to H Gurung, 2 runs",
+   "homeScore": "0",
+   "awayScore": "16/0",
+   "scoreValue": 2,
+   "sequence": 200202,
+   "athletesInvolved": [
+    {
+     "id": "1245146",
+     "name": "Sushmita Bhusal",
+     "shortName": "Bhusal",
+     "displayName": "Sushmita Bhusal"
+    },
+    {
+     "id": "1245643",
+     "name": "Helisha Gurung",
+     "shortName": "",
+     "displayName": "Helisha Gurung"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "1245146",
+     "name": "Sushmita Bhusal",
+     "shortName": "Bhusal",
+     "fullName": "Sushmita Bhusal",
+     "displayName": "Sushmita Bhusal"
+    },
+    "team": {
+     "id": "1244936",
+     "name": "Lumbini Province Women",
+     "abbreviation": "LP-W",
+     "displayName": "Lumbini Province Women"
+    },
+    "maidens": 0,
+    "balls": 8,
+    "wickets": 0,
+    "overs": 1.2,
+    "conceded": 6
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "1203430",
+     "name": "Maneesha Rana",
+     "shortName": "Rana",
+     "fullName": "Maneesha Rana",
+     "displayName": "Maneesha Rana"
+    },
+    "team": {
+     "id": "1244936",
+     "name": "Lumbini Province Women",
+     "abbreviation": "LP-W",
+     "displayName": "Lumbini Province Women"
+    },
+    "maidens": 0,
+    "balls": 6,
+    "wickets": 0,
+    "overs": 1.0,
+    "conceded": 10
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1245643",
+     "name": "Helisha Gurung",
+     "shortName": "",
+     "fullName": "Helisha Gurung",
+     "displayName": "Helisha Gurung"
+    },
+    "team": {
+     "id": "1244942",
+     "name": "Bagmati Province Women",
+     "abbreviation": "BP-W",
+     "displayName": "Bagmati Province Women"
+    },
+    "totalRuns": 14,
+    "faced": 11,
+    "fours": 2,
+    "runs": 2,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "1418477",
+     "name": "Laxmi Rumba",
+     "shortName": "Rumba",
+     "fullName": "Laxmi Rumba",
+     "displayName": "Laxmi Rumba"
+    },
+    "team": {
+     "id": "1244942",
+     "name": "Bagmati Province Women",
+     "abbreviation": "BP-W",
+     "displayName": "Bagmati Province Women"
+    },
+    "totalRuns": 2,
+    "faced": 3,
+    "fours": 0,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298913",
+    "runRate": 6.85,
+    "remainingBalls": 40,
+    "byes": 0,
+    "number": 2,
+    "balls": 14,
+    "noBalls": 0,
+    "requiredRunRate": 6.75,
+    "wickets": 0,
+    "legByes": 0,
+    "ballLimit": 54,
+    "target": 61,
+    "session": 0,
+    "day": 0,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingRuns": 45,
+    "remainingOvers": 6.4,
+    "totalRuns": 2,
+    "wides": 0,
+    "runs": 16
+   },
+   "over": {
+    "ball": 2,
+    "balls": 6,
+    "complete": false,
+    "limit": 9.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 3,
+    "runs": 11,
+    "wickets": 0,
+    "overs": 2.2,
+    "actual": 2.2,
+    "unique": 2.02
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "1245146",
+      "name": "Sushmita Bhusal",
+      "shortName": "Bhusal",
+      "fullName": "Sushmita Bhusal",
+      "displayName": "Sushmita Bhusal"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1245643",
+      "name": "Helisha Gurung",
+      "shortName": "",
+      "fullName": "Helisha Gurung",
+      "displayName": "Helisha Gurung"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 0
+  },
+  {
+   "id": "22030",
+   "clock": "00:00",
+   "date": "2026-12-09T09:30Z",
+   "playType": {
+    "id": "1",
+    "description": "run"
+   },
+   "team": {
+    "id": "1244942",
+    "name": "Bagmati Province Women",
+    "abbreviation": "BP-W",
+    "displayName": "Bagmati Province Women"
+   },
+   "mediaId": 0,
+   "period": 2,
+   "periodText": "2nd innings",
+   "preText": "",
+   "text": "",
+   "postText": "",
+   "shortText": "Bhusal to H Gurung, 1 run",
+   "homeScore": "0",
+   "awayScore": "17/0",
+   "scoreValue": 1,
+   "sequence": 200203,
+   "athletesInvolved": [
+    {
+     "id": "1245146",
+     "name": "Sushmita Bhusal",
+     "shortName": "Bhusal",
+     "displayName": "Sushmita Bhusal"
+    },
+    {
+     "id": "1245643",
+     "name": "Helisha Gurung",
+     "shortName": "",
+     "displayName": "Helisha Gurung"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "1245146",
+     "name": "Sushmita Bhusal",
+     "shortName": "Bhusal",
+     "fullName": "Sushmita Bhusal",
+     "displayName": "Sushmita Bhusal"
+    },
+    "team": {
+     "id": "1244936",
+     "name": "Lumbini Province Women",
+     "abbreviation": "LP-W",
+     "displayName": "Lumbini Province Women"
+    },
+    "maidens": 0,
+    "balls": 9,
+    "wickets": 0,
+    "overs": 1.3,
+    "conceded": 7
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "1203430",
+     "name": "Maneesha Rana",
+     "shortName": "Rana",
+     "fullName": "Maneesha Rana",
+     "displayName": "Maneesha Rana"
+    },
+    "team": {
+     "id": "1244936",
+     "name": "Lumbini Province Women",
+     "abbreviation": "LP-W",
+     "displayName": "Lumbini Province Women"
+    },
+    "maidens": 0,
+    "balls": 6,
+    "wickets": 0,
+    "overs": 1.0,
+    "conceded": 10
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1245643",
+     "name": "Helisha Gurung",
+     "shortName": "",
+     "fullName": "Helisha Gurung",
+     "displayName": "Helisha Gurung"
+    },
+    "team": {
+     "id": "1244942",
+     "name": "Bagmati Province Women",
+     "abbreviation": "BP-W",
+     "displayName": "Bagmati Province Women"
+    },
+    "totalRuns": 15,
+    "faced": 12,
+    "fours": 2,
+    "runs": 1,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "1418477",
+     "name": "Laxmi Rumba",
+     "shortName": "Rumba",
+     "fullName": "Laxmi Rumba",
+     "displayName": "Laxmi Rumba"
+    },
+    "team": {
+     "id": "1244942",
+     "name": "Bagmati Province Women",
+     "abbreviation": "BP-W",
+     "displayName": "Bagmati Province Women"
+    },
+    "totalRuns": 2,
+    "faced": 3,
+    "fours": 0,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298913",
+    "runRate": 6.8,
+    "remainingBalls": 39,
+    "byes": 0,
+    "number": 2,
+    "balls": 15,
+    "noBalls": 0,
+    "requiredRunRate": 6.76,
+    "wickets": 0,
+    "legByes": 0,
+    "ballLimit": 54,
+    "target": 61,
+    "session": 0,
+    "day": 0,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingRuns": 44,
+    "remainingOvers": 6.3,
+    "totalRuns": 1,
+    "wides": 0,
+    "runs": 17
+   },
+   "over": {
+    "ball": 3,
+    "balls": 6,
+    "complete": false,
+    "limit": 9.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 3,
+    "runs": 11,
+    "wickets": 0,
+    "overs": 2.3,
+    "actual": 2.3,
+    "unique": 2.03
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "1245146",
+      "name": "Sushmita Bhusal",
+      "shortName": "Bhusal",
+      "fullName": "Sushmita Bhusal",
+      "displayName": "Sushmita Bhusal"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1245643",
+      "name": "Helisha Gurung",
+      "shortName": "",
+      "fullName": "Helisha Gurung",
+      "displayName": "Helisha Gurung"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 0
+  },
+  {
+   "id": "22040",
+   "clock": "00:00",
+   "date": "2026-12-09T09:30Z",
+   "playType": {
+    "id": "6",
+    "description": "wide"
+   },
+   "team": {
+    "id": "1244942",
+    "name": "Bagmati Province Women",
+    "abbreviation": "BP-W",
+    "displayName": "Bagmati Province Women"
+   },
+   "mediaId": 0,
+   "period": 2,
+   "periodText": "2nd innings",
+   "preText": "",
+   "text": "",
+   "postText": "",
+   "shortText": "Bhusal to Rumba, 1 wide",
+   "homeScore": "0",
+   "awayScore": "18/0",
+   "scoreValue": 1,
+   "sequence": 200204,
+   "athletesInvolved": [
+    {
+     "id": "1245146",
+     "name": "Sushmita Bhusal",
+     "shortName": "Bhusal",
+     "displayName": "Sushmita Bhusal"
+    },
+    {
+     "id": "1418477",
+     "name": "Laxmi Rumba",
+     "shortName": "Rumba",
+     "displayName": "Laxmi Rumba"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "1245146",
+     "name": "Sushmita Bhusal",
+     "shortName": "Bhusal",
+     "fullName": "Sushmita Bhusal",
+     "displayName": "Sushmita Bhusal"
+    },
+    "team": {
+     "id": "1244936",
+     "name": "Lumbini Province Women",
+     "abbreviation": "LP-W",
+     "displayName": "Lumbini Province Women"
+    },
+    "maidens": 0,
+    "balls": 9,
+    "wickets": 0,
+    "overs": 1.3,
+    "conceded": 8
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "1203430",
+     "name": "Maneesha Rana",
+     "shortName": "Rana",
+     "fullName": "Maneesha Rana",
+     "displayName": "Maneesha Rana"
+    },
+    "team": {
+     "id": "1244936",
+     "name": "Lumbini Province Women",
+     "abbreviation": "LP-W",
+     "displayName": "Lumbini Province Women"
+    },
+    "maidens": 0,
+    "balls": 6,
+    "wickets": 0,
+    "overs": 1.0,
+    "conceded": 10
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1418477",
+     "name": "Laxmi Rumba",
+     "shortName": "Rumba",
+     "fullName": "Laxmi Rumba",
+     "displayName": "Laxmi Rumba"
+    },
+    "team": {
+     "id": "1244942",
+     "name": "Bagmati Province Women",
+     "abbreviation": "BP-W",
+     "displayName": "Bagmati Province Women"
+    },
+    "totalRuns": 2,
+    "faced": 3,
+    "fours": 0,
+    "runs": 0,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "1245643",
+     "name": "Helisha Gurung",
+     "shortName": "",
+     "fullName": "Helisha Gurung",
+     "displayName": "Helisha Gurung"
+    },
+    "team": {
+     "id": "1244942",
+     "name": "Bagmati Province Women",
+     "abbreviation": "BP-W",
+     "displayName": "Bagmati Province Women"
+    },
+    "totalRuns": 15,
+    "faced": 12,
+    "fours": 2,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298913",
+    "runRate": 7.2,
+    "remainingBalls": 39,
+    "byes": 0,
+    "number": 2,
+    "balls": 15,
+    "noBalls": 0,
+    "requiredRunRate": 6.61,
+    "wickets": 0,
+    "legByes": 0,
+    "ballLimit": 54,
+    "target": 61,
+    "session": 0,
+    "day": 0,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingRuns": 43,
+    "remainingOvers": 6.3,
+    "totalRuns": 1,
+    "wides": 1,
+    "runs": 18
+   },
+   "over": {
+    "ball": 4,
+    "balls": 6,
+    "complete": false,
+    "limit": 9.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 1,
+    "legByes": 0,
+    "byes": 0,
+    "number": 3,
+    "runs": 11,
+    "wickets": 0,
+    "overs": 2.3,
+    "actual": 2.4,
+    "unique": 2.04
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "1245146",
+      "name": "Sushmita Bhusal",
+      "shortName": "Bhusal",
+      "fullName": "Sushmita Bhusal",
+      "displayName": "Sushmita Bhusal"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1418477",
+      "name": "Laxmi Rumba",
+      "shortName": "Rumba",
+      "fullName": "Laxmi Rumba",
+      "displayName": "Laxmi Rumba"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 0
+  }
+ ]
+}

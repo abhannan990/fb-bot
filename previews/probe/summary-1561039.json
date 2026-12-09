@@ -1,0 +1,2115 @@
+{
+ "situation": {
+  "odds": []
+ },
+ "notes": [
+  {
+   "text": "Sialkot Region Blues 0*, Multan Region 0*",
+   "type": "points"
+  },
+  {
+   "href": "https://www.cricinfo.com/ci/engine/series/index.html?season=2026/27",
+   "text": "2026/27",
+   "type": "season"
+  },
+  {
+   "text": "6,7,8,9 December 2026 (4-day match)",
+   "type": "matchdays"
+  },
+  {
+   "text": "Multan Region , elected to bat first",
+   "type": "toss"
+  },
+  {
+   "date": "Sun, 6 Dec",
+   "dayNumber": "1",
+   "id": 220911,
+   "text": "day 1 - Multan Region 1st innings 81/4 (Imran Rafiq 30*, Sharoon Siraj 3*, 25 ov)",
+   "type": "closeofplay"
+  },
+  {
+   "date": "Mon, 7 Dec",
+   "dayNumber": "2",
+   "id": 220912,
+   "text": "day 2 - Sialkot Region Blues 1st innings 257/4 (Abdullah Shafique 68*, Mohsin Riaz 12*, 63 ov)",
+   "type": "closeofplay"
+  },
+  {
+   "date": "Tue, 8 Dec",
+   "dayNumber": "3",
+   "id": 220913,
+   "text": "day 3 - Multan Region 2nd innings 230/6 (Imran Rafiq 40*, Faisal Akram 16*, 68 ov)",
+   "type": "closeofplay"
+  },
+  {
+   "date": "Wed, 9 Dec",
+   "dayNumber": "4",
+   "id": 220914,
+   "text": "day 4",
+   "type": "closeofplay"
+  }
+ ],
+ "gameInfo": {
+  "venue": {
+   "id": "59003",
+   "fullName": "Shoaib Akhtar Cricket Stadium, Rawalpindi",
+   "shortName": "Shoaib Akhtar Cricket Stadium, Rawalpindi",
+   "address": {
+    "city": "Rawalpindi",
+    "zipCode": "",
+    "country": "Pakistan",
+    "summary": ""
+   },
+   "capacity": 0,
+   "grass": false,
+   "images": [],
+   "links": [
+    {
+     "language": "en",
+     "rel": [
+      "ground",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/content/ground/59003.html",
+     "text": "Ground",
+     "shortText": "Ground",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ]
+  },
+  "weather": {
+   "temperature": "",
+   "skyCode": "",
+   "highTemperature": "",
+   "lowTemperature": "",
+   "city": "",
+   "country": "",
+   "source": "",
+   "sourceLogo": {
+    "href": "",
+    "width": "",
+    "height": "",
+    "alt": ""
+   },
+   "skyImage": {
+    "href": "",
+    "width": "",
+    "height": "",
+    "alt": ""
+   }
+  },
+  "officials": [
+   {
+    "displayName": "Imranullah Aslam",
+    "flag": {
+     "alt": "Pakistan",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/pak.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/40669.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 1,
+    "position": {
+     "displayName": "umpire",
+     "name": "umpire"
+    }
+   },
+   {
+    "displayName": "Mohammad Sajid",
+    "flag": {
+     "alt": "Pakistan",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/pak.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/41987.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 2,
+    "position": {
+     "displayName": "umpire",
+     "name": "umpire"
+    }
+   },
+   {
+    "displayName": "Iftikhar Ahmed",
+    "flag": {
+     "alt": "Pakistan",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/pak.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/40588.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 3,
+    "position": {
+     "displayName": "referee",
+     "name": "referee"
+    }
+   }
+  ]
+ },
+ "debuts": [],
+ "pickcenter": [],
+ "odds": [],
+ "againstTheSpread": [],
+ "rosters": "[{'homeAway': 'home', 'winner': False, 'team': {'id': '1561012', 'abbreviation': 'SRB', 'displayName': 'Sialkot Region Blues', 'color': '', 'logos': [{'href': 'https://a.espncdn.com/i/teamlogos/cricket/500/1561012.png', 'rel': ['full', 'default']}]}, 'roster': [{'captain': False, 'active': False, 'activeName': 'player', 'starter': True, 'athlete': {'id': '1339355', 'guid': 'ccbf5e4c-a462-3d3b-acda-e054ee1426bb', 'uid': 's:200~a:1339355', 'name': 'Azan Awais', 'lastName': 'Awais', 'shortName': 'Azan Awais', 'fullName': 'Azan Awais', 'displayName': 'Azan Awais', 'style': [{'description': 'Left-hand bat', 'shortDescription': 'Lhb', 'type': 'batting'}], 'position': {'$ref': 'http://new.core.espnuk.org/v2/sports/cricket/positions/OBT', 'id': 'OBT', 'name': 'Opening batter', 'abbreviation': 'OBT', 'leaf': True, 'parent': {'$ref': 'http://new.core.espnuk.org/v2/sports/cricket/positions/OBT'}}, 'battingName': 'Azan Awais', 'fieldingName': 'Azan Awais', 'headshot': {'href': 'https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png', 'rel': ['full', 'default']}, 'links': [{'language': 'en', 'rel': ['playercard', 'desktop'], 'href': 'https://www.cricinfo.com/ci/content/player/1339355.html', 'text': 'Player Card', 'shortText': 'Player Card', 'isExternal': False, 'isPremium': False}]}, 'position': {'id': 'UKN', 'name': 'Unknown', 'abbreviation': 'UKN'}, 'linescores': [{'period': 1, 'mediaId': 0, 'linescores': [{'order': 0, 'mediaId': 0, 'statistics': {'id': '0', 'name': 'Total', 'abbreviation': 'Total', 'categories': [{'name': 'general', 'stats': [{'name': 'balls', 'value': 0, 'displayValue': '0'}, {'name': 'bowled', 'value': 0, 'displayValue': '0'}, {'name': 'bowlingPosition', 'value': 0, 'displayValue': '0'}, {'name': 'bpo', 'value': 6, 'displayValue': '6'}, {'name': 'caught', 'value': 0, 'displayValue': '0'}, {'name': 'caughtFielder', 'value': 0, 'displayValue': '0'}, {'name': 'caughtKeeper', 'value': 0, 'displayValue': '0'}, {'name': 'conceded', 'value': 0, 'displayValue': '0'}, {'name': 'dismissals', 'value': 0, 'displayValue': '0'}, {'name': 'dots', 'value': 0, 'displayValue': '0'}, {'name': 'economyRate', 'value': 0, 'displayValue': '-'}, {'name': 'fielded', 'value': 1, 'displayValue': '1'}, {'name': 'fiveWickets', 'value': 0, 'displayValue': '0'}, {'name': 'fourPlusWickets', 'value': 0, 'displayValue': '0'}, {'name': 'foursConceded', 'value': 0, 'displayValue': '0'}, {'name': 'illegalOverLimit', 'value': 0, 'displayValue': '0'}, {'name': 'inningsBowled', 'value': 0, 'displayValue': '0'}, {'name': 'inningsFielded', 'value': 1, 'displayValue': '1'}, {'name': 'inningsNumber', 'value': 1, 'displayValue': '1'}, {'name': 'maidens', 'value': 0, 'displayValue': '0'}, {'name': 'noballs', 'value': 0, 'displayValue': '0'}, {'name': 'overs', 'value': 0, 'displayValue': '0'}, {'name': 'sixesConceded', 'value': 0, 'displayValue': '0'}, {'name': 'stumped', 'value': 0, 'displayValue': '0'}, {'name': 'tenWickets', 'value': 0, 'displayValue': ''}, ",
+ "squads": [
+  {
+   "team": {
+    "id": "1561012",
+    "name": "Sialkot Region Blues",
+    "nickname": "Sialkot Region Blues",
+    "abbreviation": "SRB",
+    "displayName": "Sialkot Region Blues",
+    "shortDisplayName": "SRB",
+    "color": "",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/1561012.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "athletes": []
+  },
+  {
+   "team": {
+    "id": "2905",
+    "name": "Multan Region",
+    "nickname": "Multan Region",
+    "abbreviation": "MUL",
+    "displayName": "Multan Region",
+    "shortDisplayName": "MUL",
+    "color": "",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2905.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "athletes": []
+  }
+ ],
+ "matchcards": [],
+ "leaders": [
+  {
+   "team": {
+    "id": "1561012",
+    "uid": "s:200~t:1561012",
+    "displayName": "Sialkot Region Blues",
+    "abbreviation": "SRB",
+    "links": [
+     {
+      "href": "https://www.espn.in/cricket/team/_/id/1561012/sialkot-region-blues",
+      "text": "Clubhouse"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/1561012.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/1561012.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "linescores": [
+    {
+     "period": 1,
+     "isBatting": false,
+     "leaders": [
+      {
+       "name": "wickets",
+       "displayName": "Wickets",
+       "leaders": [
+        {
+         "displayValue": "5",
+         "value": "5",
+         "athlete": {
+          "id": "1290178",
+          "guid": "5f03cae7-f226-33dc-a258-b1176046577e",
+          "uid": "s:200~a:1290178",
+          "name": "Shahzaib Bhatti",
+          "lastName": "Bhatti",
+          "shortName": "",
+          "fullName": "Shahzaib Bhatti",
+          "displayName": "Shahzaib Bhatti",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "Shahzaib Bhatti",
+          "fieldingName": "Shahzaib Bhatti",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1290178.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "1"
+        },
+        {
+         "displayValue": "2",
+         "value": "2",
+         "athlete": {
+          "id": "681305",
+          "guid": "f9095463-f721-15e9-cfe2-0c089f19e124",
+          "uid": "s:200~a:681305",
+          "name": "Hasan Ali",
+          "lastName": "Ali",
+          "shortName": "Hasan Ali",
+          "fullName": "Hasan Ali",
+          "displayName": "Hasan Ali",
+          "position": {
+           "name": "Bowler",
+           "abbreviation": "BL"
+          },
+          "battingName": "Hasan Ali",
+          "fieldingName": "Hasan Ali",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/full/681305.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/681305.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "5"
+        },
+        {
+         "displayValue": "1",
+         "value": "1",
+         "athlete": {
+          "id": "717373",
+          "guid": "b07b6531-ca42-d9f9-9050-14d484c728a0",
+          "uid": "s:200~a:717373",
+          "name": "Amad Butt",
+          "lastName": "Butt",
+          "shortName": "Amad Butt",
+          "fullName": "Amad Butt",
+          "displayName": "Amad Butt",
+          "position": {
+           "name": "Bowling allrounder",
+           "abbreviation": "BLA"
+          },
+          "battingName": "Amad Butt",
+          "fieldingName": "Amad Butt",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/full/717373.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/717373.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "7"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "period": 2,
+     "isBatting": true,
+     "leaders": [
+      {
+       "name": "runs",
+       "displayName": "Runs",
+       "leaders": [
+        {
+         "displayValue": "91",
+         "value": "91",
+         "athlete": {
+          "id": "922941",
+          "guid": "2b22aef2-9678-e8f5-bb90-84b40900aac1",
+          "uid": "s:200~a:922941",
+          "name": "Abdullah Shafique",
+          "lastName": "Shafique",
+          "shortName": "Shafique",
+          "fullName": "Abdullah Shafique",
+          "displayName": "Abdullah Shafique",
+          "position": {
+           "name": "Top-order batter",
+           "abbreviation": "TBT"
+          },
+          "battingName": "Abdullah Shafique",
+          "fieldingName": "Abdullah Shafique",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/full/922941.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/922941.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "1"
+        },
+        {
+         "displayValue": "82",
+         "value": "82",
+         "athlete": {
+          "id": "1339087",
+          "guid": "1669ff08-69cc-3bc0-a9fc-2d884e7f72d9",
+          "uid": "s:200~a:1339087",
+          "name": "Tayyab Arif",
+          "lastName": "Arif",
+          "shortName": "",
+          "fullName": "Mohammad Tayyab Arif",
+          "displayName": "Tayyab Arif",
+          "position": {
+           "name": "Batter",
+           "abbreviation": "BT"
+          },
+          "battingName": "Tayyab Arif",
+          "fieldingName": "Tayyab Arif",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1339087.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "2"
+        },
+        {
+         "displayValue": "47",
+         "value": "47",
+         "athlete": {
+          "id": "1339355",
+          "guid": "ccbf5e4c-a462-3d3b-acda-e054ee1426bb",
+          "uid": "s:200~a:1339355",
+          "name": "Azan Awais",
+          "lastName": "Awais",
+          "shortName": "Azan Awais",
+          "fullName": "Azan Awais",
+          "displayName": "Azan Awais",
+          "position": {
+           "name": "Opening batter",
+           "abbreviation": "OBT"
+          },
+          "battingName": "Azan Awais",
+          "fieldingName": "Azan Awais",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1339355.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "6"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "period": 3,
+     "isBatting": false,
+     "leaders": [
+      {
+       "name": "wickets",
+       "displayName": "Wickets",
+       "leaders": [
+        {
+         "displayValue": "4",
+         "value": "4",
+         "athlete": {
+          "id": "1290178",
+          "guid": "5f03cae7-f226-33dc-a258-b1176046577e",
+          "uid": "s:200~a:1290178",
+          "name": "Shahzaib Bhatti",
+          "lastName": "Bhatti",
+          "shortName": "",
+          "fullName": "Shahzaib Bhatti",
+          "displayName": "Shahzaib Bhatti",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "Shahzaib Bhatti",
+          "fieldingName": "Shahzaib Bhatti",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1290178.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "4"
+        },
+        {
+         "displayValue": "2",
+         "value": "2",
+         "athlete": {
+          "id": "681305",
+          "guid": "f9095463-f721-15e9-cfe2-0c089f19e124",
+          "uid": "s:200~a:681305",
+          "name": "Hasan Ali",
+          "lastName": "Ali",
+          "shortName": "Hasan Ali",
+          "fullName": "Hasan Ali",
+          "displayName": "Hasan Ali",
+          "position": {
+           "name": "Bowler",
+           "abbreviation": "BL"
+          },
+          "battingName": "Hasan Ali",
+          "fieldingName": "Hasan Ali",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/full/681305.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/681305.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "6"
+        },
+        {
+         "displayValue": "0",
+         "value": "0",
+         "athlete": {
+          "id": "717373",
+          "guid": "b07b6531-ca42-d9f9-9050-14d484c728a0",
+          "uid": "s:200~a:717373",
+          "name": "Amad Butt",
+          "lastName": "Butt",
+          "shortName": "Amad Butt",
+          "fullName": "Amad Butt",
+          "displayName": "Amad Butt",
+          "position": {
+           "name": "Bowling allrounder",
+           "abbreviation": "BLA"
+          },
+          "battingName": "Amad Butt",
+          "fieldingName": "Amad Butt",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/full/717373.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/717373.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "27"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "2905",
+    "uid": "s:200~t:2905",
+    "displayName": "Multan Region",
+    "abbreviation": "MUL",
+    "links": [
+     {
+      "href": "https://www.espn.in/cricket/team/_/id/2905/multan-region",
+      "text": "Clubhouse"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/2905.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2905.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "linescores": [
+    {
+     "period": 1,
+     "isBatting": true,
+     "leaders": [
+      {
+       "name": "runs",
+       "displayName": "Runs",
+       "leaders": [
+        {
+         "displayValue": "49",
+         "value": "49",
+         "athlete": {
+          "id": "711737",
+          "guid": "c0aef84c-fc81-03fa-8dc7-675788e09a92",
+          "uid": "s:200~a:711737",
+          "name": "Imran Rafiq",
+          "lastName": "Rafiq",
+          "shortName": "",
+          "fullName": "Mohammad Imran Rafiq",
+          "displayName": "Imran Rafiq",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "Imran Rafiq",
+          "fieldingName": "Imran Rafiq",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/711737.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "5"
+        },
+        {
+         "displayValue": "42",
+         "value": "42",
+         "athlete": {
+          "id": "681095",
+          "guid": "6bd27153-cd1b-b527-4a20-462b51b4db63",
+          "uid": "s:200~a:681095",
+          "name": "Waqar Hussain",
+          "lastName": "Hussain",
+          "shortName": "Waqar",
+          "fullName": "Waqar Hussain",
+          "displayName": "Waqar Hussain",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "Waqar Hussain",
+          "fieldingName": "Waqar Hussain",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/681095.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "7"
+        },
+        {
+         "displayValue": "38",
+         "value": "38",
+         "athlete": {
+          "id": "1527457",
+          "guid": "e3687a28-bcd5-344f-bc4a-b021d728ac34",
+          "uid": "s:200~a:1527457",
+          "name": "Moheer Saeed",
+          "lastName": "Saeed",
+          "shortName": "",
+          "fullName": "Moheer Saeed",
+          "displayName": "Moheer Saeed",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "Moheer Saeed",
+          "fieldingName": "Moheer Saeed",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1527457.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "period": 2,
+     "isBatting": false,
+     "leaders": [
+      {
+       "name": "wickets",
+       "displayName": "Wickets",
+       "leaders": [
+        {
+         "displayValue": "5",
+         "value": "5",
+         "athlete": {
+          "id": "681099",
+          "guid": "1ca1ffd1-8f4a-71f6-f7f5-7d96a119348a",
+          "uid": "s:200~a:681099",
+          "name": "Ali Usman",
+          "lastName": "Usman",
+          "shortName": "Ali Usman",
+          "fullName": "Ali Usman",
+          "displayName": "Ali Usman",
+          "position": {
+           "name": "Bowler",
+           "abbreviation": "BL"
+          },
+          "battingName": "Ali Usman",
+          "fieldingName": "Ali Usman",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/681099.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "2"
+        },
+        {
+         "displayValue": "5",
+         "value": "5",
+         "athlete": {
+          "id": "1171134",
+          "guid": "8c3e6479-eade-81e2-3bb6-a24ad8ad9888",
+          "uid": "s:200~a:1171134",
+          "name": "Faisal Akram",
+          "lastName": "Akram",
+          "shortName": "",
+          "fullName": "Faisal Akram",
+          "displayName": "Faisal Akram",
+          "position": {
+           "name": "Bowler",
+           "abbreviation": "BL"
+          },
+          "battingName": "Faisal Akram",
+          "fieldingName": "Faisal Akram",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/full/1171134.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1171134.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "3"
+        },
+        {
+         "displayValue": "0",
+         "value": "0",
+         "athlete": {
+          "id": "1339102",
+          "guid": "592baa86-0d6b-3164-809b-c6cf777378b3",
+          "uid": "s:200~a:1339102",
+          "name": "Muhammad Ismail",
+          "lastName": "Ismail",
+          "shortName": "",
+          "fullName": "Muhammad Ismail",
+          "displayName": "Muhammad Ismail",
+          "position": {
+           "name": "Bowler",
+           "abbreviation": "BL"
+          },
+          "battingName": "Muhammad Ismail",
+          "fieldingName": "Muhammad Ismail",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1339102.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "28"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "period": 3,
+     "isBatting": true,
+     "leaders": [
+      {
+       "name": "runs",
+       "displayName": "Runs",
+       "leaders": [
+        {
+         "displayValue": "71",
+         "value": "71",
+         "athlete": {
+          "id": "1565282",
+          "guid": "3dac6e4c-3867-386f-9224-79a04c43edd2",
+          "uid": "s:200~a:1565282",
+          "name": "Adeel Mushtaq",
+          "lastName": "Mushtaq",
+          "shortName": "",
+          "fullName": "Adeel Mushtaq",
+          "displayName": "Adeel Mushtaq",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "Adeel Mushtaq",
+          "fieldingName": "Adeel Mushtaq",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1565282.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "3"
+        },
+        {
+         "displayValue": "57",
+         "value": "57",
+         "athlete": {
+          "id": "1515069",
+          "guid": "0c9a8c85-2cf8-3dbe-b21f-d99a104657a6",
+          "uid": "s:200~a:1515069",
+          "name": "Sameer Minhas",
+          "lastName": "Minhas",
+          "shortName": "",
+          "fullName": "Sameer Minhas",
+          "displayName": "Sameer Minhas",
+          "position": {
+           "name": "Opening batter",
+           "abbreviation": "OBT"
+          },
+          "battingName": "Sameer Minhas",
+          "fieldingName": "Sameer Minhas",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1515069.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "4"
+        },
+        {
+         "displayValue": "40",
+         "value": "40",
+         "athlete": {
+          "id": "711737",
+          "guid": "c0aef84c-fc81-03fa-8dc7-675788e09a92",
+          "uid": "s:200~a:711737",
+          "name": "Imran Rafiq",
+          "lastName": "Rafiq",
+          "shortName": "",
+          "fullName": "Mohammad Imran Rafiq",
+          "displayName": "Imran Rafiq",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "Imran Rafiq",
+          "fieldingName": "Imran Rafiq",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/711737.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "9"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "videos": [],
+ "news": {
+  "header": " News",
+  "articles": [],
+  "type": "series"
+ },
+ "header": "{'id': '1561039', 'uid': 's:200~e:1561039', 'name': 'Sialkot Region Blues v Multan Region', 'shortName': 'SRB v MUL', 'description': '26th Match, Quaid-e-Azam Trophy Gold at Rawalpindi, Dec 6-9 2026', 'season': {'year': 2026, 'current': True, 'type': 1561011}, 'timeValid': True, 'competitions': [{'id': '1561039', 'uid': 's:200~e:1561039~c:1561039', 'description': '26th Match', 'date': '2026-12-06T05:00Z', 'endDate': '2026-12-10T23:59Z', 'neutralSite': True, 'conferenceCompetition': False, 'boxscoreAvailable': False, 'liveAvailable': False, 'fastcastAvailable': False, 'preCommentaryAvailable': False, 'updatesOnly': False, 'limitedOvers': False, 'recent': True, 'reducedOvers': False, 'class': {'internationalClassId': '0', 'generalClassId': '4', 'generalClassCard': 'First-class', 'name': 'First-class matches', 'eventType': 'Test'}, 'onWatchESPN': False, 'competitors': [{'id': '1561012', 'uid': 's:200~e:1561039~c:1561039~t:1561012', 'order': 2, 'homeAway': 'home', 'winner': False, 'score': '326', 'team': {'id': '1561012', 'uid': 's:200~t:1561012', 'location': 'Pakistan', 'name': 'Sialkot Region Blues', 'nickname': 'Sialkot Region Blues', 'abbreviation': 'SRB', 'displayName': 'Sialkot Region Blues', 'color': '', 'logos': [{'href': 'https://a.espncdn.com/i/teamlogos/cricket/500/1561012.png', 'rel': ['full', 'default']}], 'links': [{'rel': ['clubhouse', 'desktop'], 'href': 'https://www.espn.in/cricket/team/_/id/1561012/sialkot-region-blues', 'text': 'Clubhouse'}]}, 'linescores': [{'period': 1, 'source': {'description': 'Emma', 'id': 1}, 'wickets': 0, 'runs': 0, 'overs': 56.3, 'isBatting': False, 'description': 'all out', 'isCurrent': 0, 'target': 0, 'followOn': 0, 'statistics': {}}, {'period': 2, 'source': {'description': 'Emma', 'id': 1}, 'wickets': 10, 'runs': 326, 'overs': 85.1, 'isBatting': True, 'fours': 0, 'sixes': 0, 'score': '326', 'description': 'all out', 'isCurrent': 0, 'target': 0, 'followOn': 0, 'statistics': {'id': '0', 'name': 'Total', 'abbreviation': 'Total', 'categories': [{'name': 'general', 'displayName': 'General', 'shortDisplayName': 'General', 'abbreviation': 'gen', 'stats': [{'name': 'ballLimit', 'displayName': 'Ball Limit', 'shortDisplayName': 'BL', 'description': 'Ball Limit', 'abbreviation': 'BL', 'type': 'balllimit', 'value': '0', 'displayValue': '0'}, {'name': 'balls', 'displayName': 'Balls', 'shortDisplayName': 'B', 'description': 'Balls', 'abbreviation': 'B', 'type': 'balls', 'value': '511', 'displayValue': '511'}, {'name': 'bpo', 'displayName': 'Bpo', 'shortDisplayName': 'B', 'description': 'Bpo', 'abbreviation': 'B', 'type': 'bpo', 'value': '6', 'displayValue': '6'}, {'name': 'byes', 'displayName': 'Byes', 'shortDisplayName': 'B', 'description': 'Byes', 'abbreviation': 'B', 'type': 'byes', 'value': '5', 'displayValue': '5'}, {'name': 'extras', 'displayName': 'Extras', 'shortDisplayName': 'E', 'description': 'Extras', 'abbreviation': 'E', 'type': 'extras', 'value': '11', 'displayValue': '11'}, {'name': 'lead', 'displayName",
+ "wallclockAvailable": false,
+ "meta": {
+  "gameSwitcherEnabled": false,
+  "gameState": "in"
+ },
+ "standings": {
+  "uid": "s:200~l:1561011~g:0",
+  "id": "0",
+  "name": "Quaid-e-Azam Trophy Gold 2026/27",
+  "abbreviation": "",
+  "children": [
+   {
+    "uid": "s:200~l:1561011~g:1",
+    "id": "1",
+    "name": "",
+    "abbreviation": "",
+    "standings": {
+     "id": "1",
+     "name": "overall",
+     "displayName": "Overall Standings",
+     "season": 2026,
+     "seasonType": 1,
+     "entries": [
+      {
+       "team": {
+        "id": "1561013",
+        "uid": "s:200~t:1561013",
+        "location": "Pakistan",
+        "name": "Peshawar Region Blues",
+        "abbreviation": "PRB",
+        "displayName": "Peshawar Region Blues",
+        "shortDisplayName": "PRB",
+        "isNational": false,
+        "isActive": true,
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/cricket/500/1561013.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ],
+        "links": [
+         {
+          "language": "en",
+          "rel": [
+           "clubhouse",
+           "desktop"
+          ],
+          "href": "https://www.espn.in/cricket/team/_/id/1561013/peshawar-region-blues",
+          "text": "Clubhouse",
+          "shortText": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ]
+       },
+       "stats": [
+        {
+         "name": "rank",
+         "displayName": "rank",
+         "shortDisplayName": "R",
+         "description": "Rank",
+         "abbreviation": "R",
+         "type": "rank",
+         "value": 1,
+         "displayValue": "1"
+        },
+        {
+         "name": "matchesPlayed",
+         "displayName": "Matches Played",
+         "shortDisplayName": "Mat",
+         "description": "The number of matches played.",
+         "abbreviation": "M",
+         "type": "matchesplayed",
+         "value": 7,
+         "displayValue": "7*"
+        },
+        {
+         "name": "matchesWon",
+         "displayName": "Matches Won",
+         "shortDisplayName": "Won",
+         "description": "The number of matches won.",
+         "abbreviation": "W",
+         "type": "matcheswon",
+         "value": 5,
+         "displayValue": "5"
+        },
+        {
+         "name": "matchesLost",
+         "displayName": "Matches Lost",
+         "shortDisplayName": "Lost",
+         "description": "The number of matches lost.",
+         "abbreviation": "L",
+         "type": "matcheslost",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "name": "matchesDraw",
+         "displayName": "Matches Draw",
+         "shortDisplayName": "Draw",
+         "description": "The number of matches Draw.",
+         "abbreviation": "D",
+         "type": "matchesdraw",
+         "value": 1,
+         "displayValue": "1"
+        },
+        {
+         "name": "noresult",
+         "displayName": "No Result",
+         "shortDisplayName": "N/R",
+         "description": "The number of matches abandoned.",
+         "abbreviation": "N/R",
+         "type": "noresult",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "name": "matchPoints",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "description": "Number of points awarded.",
+         "abbreviation": "PT",
+         "type": "matchpoints",
+         "value": 139,
+         "displayValue": "139"
+        },
+        {
+         "name": "matchesTied",
+         "displayName": "Matches Tied",
+         "shortDisplayName": "Tied",
+         "description": "The number of matches tied.",
+         "abbreviation": "T",
+         "type": "matchestied",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "id": "1",
+         "name": "Total",
+         "abbreviation": "Total",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "",
+         "displayValue": ""
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "3001",
+        "uid": "s:200~t:3001",
+        "location": "Pakistan",
+        "name": "Federal Areas",
+        "abbreviation": "FATA",
+        "displayName": "Federal Areas",
+        "shortDisplayName": "FATA",
+        "isNational": false,
+        "isActive": true,
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/cricket/500/3001.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ],
+        "links": [
+         {
+          "language": "en",
+          "rel": [
+           "clubhouse",
+           "desktop"
+          ],
+          "href": "https://www.espn.in/cricket/team/_/id/3001/federal-areas",
+          "text": "Clubhouse",
+          "shortText": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ]
+       },
+       "stats": [
+        {
+         "name": "rank",
+         "displayName": "rank",
+         "shortDisplayName": "R",
+         "description": "Rank",
+         "abbreviation": "R",
+         "type": "rank",
+         "value": 2,
+         "displayValue": "2"
+        },
+        {
+         "name": "matchesPlayed",
+         "displayName": "Matches Played",
+         "shortDisplayName": "Mat",
+         "description": "The number of matches played.",
+         "abbreviation": "M",
+         "type": "matchesplayed",
+         "value": 7,
+         "displayValue": "7"
+        },
+        {
+         "name": "matchesWon",
+         "displayName": "Matches Won",
+         "shortDisplayName": "Won",
+         "description": "The number of matches won.",
+         "abbreviation": "W",
+         "type": "matcheswon",
+         "value": 4,
+         "displayValue": "4"
+        },
+        {
+         "name": "matchesLost",
+         "displayName": "Matches Lost",
+         "shortDisplayName": "Lost",
+         "description": "The number of matches lost.",
+         "abbreviation": "L",
+         "type": "matcheslost",
+         "value": 2,
+         "displayValue": "2"
+        },
+        {
+         "name": "matchesDraw",
+         "displayName": "Matches Draw",
+         "shortDisplayName": "Draw",
+         "description": "The number of matches Draw.",
+         "abbreviation": "D",
+         "type": "matchesdraw",
+         "value": 1,
+         "displayValue": "1"
+        },
+        {
+         "name": "noresult",
+         "displayName": "No Result",
+         "shortDisplayName": "N/R",
+         "description": "The number of matches abandoned.",
+         "abbreviation": "N/R",
+         "type": "noresult",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "name": "matchPoints",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "description": "Number of points awarded.",
+         "abbreviation": "PT",
+         "type": "matchpoints",
+         "value": 117,
+         "displayValue": "117"
+        },
+        {
+         "name": "matchesTied",
+         "displayName": "Matches Tied",
+         "shortDisplayName": "Tied",
+         "description": "The number of matches tied.",
+         "abbreviation": "T",
+         "type": "matchestied",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "id": "1",
+         "name": "Total",
+         "abbreviation": "Total",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "",
+         "displayValue": ""
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "1561012",
+        "uid": "s:200~t:1561012",
+        "location": "Pakistan",
+        "name": "Sialkot Region Blues",
+        "abbreviation": "SRB",
+        "displayName": "Sialkot Region Blues",
+        "shortDisplayName": "SRB",
+        "isNational": false,
+        "isActive": true,
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/cricket/500/1561012.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ],
+        "links": [
+         {
+          "language": "en",
+          "rel": [
+           "clubhouse",
+           "desktop"
+          ],
+          "href": "https://www.espn.in/cricket/team/_/id/1561012/sialkot-region-blues",
+          "text": "Clubhouse",
+          "shortText": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ]
+       },
+       "stats": [
+        {
+         "name": "rank",
+         "displayName": "rank",
+         "shortDisplayName": "R",
+         "description": "Rank",
+         "abbreviation": "R",
+         "type": "rank",
+         "value": 3,
+         "displayValue": "3"
+        },
+        {
+         "name": "matchesPlayed",
+         "displayName": "Matches Played",
+         "shortDisplayName": "Mat",
+         "description": "The number of matches played.",
+         "abbreviation": "M",
+         "type": "matchesplayed",
+         "value": 7,
+         "displayValue": "7*"
+        },
+        {
+         "name": "matchesWon",
+         "displayName": "Matches Won",
+         "shortDisplayName": "Won",
+         "description": "The number of matches won.",
+         "abbreviation": "W",
+         "type": "matcheswon",
+         "value": 4,
+         "displayValue": "4"
+        },
+        {
+         "name": "matchesLost",
+         "displayName": "Matches Lost",
+         "shortDisplayName": "Lost",
+         "description": "The number of matches lost.",
+         "abbreviation": "L",
+         "type": "matcheslost",
+         "value": 1,
+         "displayValue": "1"
+        },
+        {
+         "name": "matchesDraw",
+         "displayName": "Matches Draw",
+         "shortDisplayName": "Draw",
+         "description": "The number of matches Draw.",
+         "abbreviation": "D",
+         "type": "matchesdraw",
+         "value": 1,
+         "displayValue": "1"
+        },
+        {
+         "name": "noresult",
+         "displayName": "No Result",
+         "shortDisplayName": "N/R",
+         "description": "The number of matches abandoned.",
+         "abbreviation": "N/R",
+         "type": "noresult",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "name": "matchPoints",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "description": "Number of points awarded.",
+         "abbreviation": "PT",
+         "type": "matchpoints",
+         "value": 112,
+         "displayValue": "112"
+        },
+        {
+         "name": "matchesTied",
+         "displayName": "Matches Tied",
+         "shortDisplayName": "Tied",
+         "description": "The number of matches tied.",
+         "abbreviation": "T",
+         "type": "matchestied",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "id": "1",
+         "name": "Total",
+         "abbreviation": "Total",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "",
+         "displayValue": ""
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "2905",
+        "uid": "s:200~t:2905",
+        "location": "Pakistan",
+        "name": "Multan Region",
+        "abbreviation": "MUL",
+        "displayName": "Multan Region",
+        "shortDisplayName": "MUL",
+        "isNational": false,
+        "isActive": true,
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2905.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ],
+        "links": [
+         {
+          "language": "en",
+          "rel": [
+           "clubhouse",
+           "desktop"
+          ],
+          "href": "https://www.espn.in/cricket/team/_/id/2905/multan-region",
+          "text": "Clubhouse",
+          "shortText": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ]
+       },
+       "stats": [
+        {
+         "name": "rank",
+         "displayName": "rank",
+         "shortDisplayName": "R",
+         "description": "Rank",
+         "abbreviation": "R",
+         "type": "rank",
+         "value": 4,
+         "displayValue": "4"
+        },
+        {
+         "name": "matchesPlayed",
+         "displayName": "Matches Played",
+         "shortDisplayName": "Mat",
+         "description": "The number of matches played.",
+         "abbreviation": "M",
+         "type": "matchesplayed",
+         "value": 7,
+         "displayValue": "7*"
+        },
+        {
+         "name": "matchesWon",
+         "displayName": "Matches Won",
+         "shortDisplayName": "Won",
+         "description": "The number of matches won.",
+         "abbreviation": "W",
+         "type": "matcheswon",
+         "value": 4,
+         "displayValue": "4"
+        },
+        {
+         "name": "matchesLost",
+         "displayName": "Matches Lost",
+         "shortDisplayName": "Lost",
+         "description": "The number of matches lost.",
+         "abbreviation": "L",
+         "type": "matcheslost",
+         "value": 2,
+         "displayValue": "2"
+        },
+        {
+         "name": "matchesDraw",
+         "displayName": "Matches Draw",
+         "shortDisplayName": "Draw",
+         "description": "The number of matches Draw.",
+         "abbreviation": "D",
+         "type": "matchesdraw",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "name": "noresult",
+         "displayName": "No Result",
+         "shortDisplayName": "N/R",
+         "description": "The number of matches abandoned.",
+         "abbreviation": "N/R",
+         "type": "noresult",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "name": "matchPoints",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "description": "Number of points awarded.",
+         "abbreviation": "PT",
+         "type": "matchpoints",
+         "value": 105,
+         "displayValue": "105"
+        },
+        {
+         "name": "matchesTied",
+         "displayName": "Matches Tied",
+         "shortDisplayName": "Tied",
+         "description": "The number of matches tied.",
+         "abbreviation": "T",
+         "type": "matchestied",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "id": "1",
+         "name": "Total",
+         "abbreviation": "Total",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "",
+         "displayValue": ""
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "2788",
+        "uid": "s:200~t:2788",
+        "location": "Pakistan",
+        "name": "Karachi Region Blues",
+        "abbreviation": "KRBLS",
+        "displayName": "Karachi Region Blues",
+        "shortDisplayName": "KRBLS",
+        "isNational": false,
+        "isActive": true,
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2788.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ],
+        "links": [
+         {
+          "language": "en",
+          "rel": [
+           "clubhouse",
+           "desktop"
+          ],
+          "href": "https://www.espn.in/cricket/team/_/id/2788/karachi-region-blues",
+          "text": "Clubhouse",
+          "shortText": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ]
+       },
+       "stats": [
+        {
+         "name": "rank",
+         "displayName": "rank",
+         "shortDisplayName": "R",
+         "description": "Rank",
+         "abbreviation": "R",
+         "type": "rank",
+         "value": 5,
+         "displayValue": "5"
+        },
+        {
+         "name": "matchesPlayed",
+         "displayName": "Matches Played",
+         "shortDisplayName": "Mat",
+         "description": "The number of matches played.",
+         "abbreviation": "M",
+         "type": "matchesplayed",
+         "value": 7,
+         "displayValue": "7"
+        },
+        {
+         "name": "matchesWon",
+         "displayName": "Matches Won",
+         "shortDisplayName": "Won",
+         "description": "The number of matches won.",
+         "abbreviation": "W",
+         "type": "matcheswon",
+         "value": 3,
+         "displayValue": "3"
+        },
+        {
+         "name": "matchesLost",
+         "displayName": "Matches Lost",
+         "shortDisplayName": "Lost",
+         "description": "The number of matches lost.",
+         "abbreviation": "L",
+         "type": "matcheslost",
+         "value": 2,
+         "displayValue": "2"
+        },
+        {
+         "name": "matchesDraw",
+         "displayName": "Matches Draw",
+         "shortDisplayName": "Draw",
+         "description": "The number of matches Draw.",
+         "abbreviation": "D",
+         "type": "matchesdraw",
+         "value": 2,
+         "displayValue": "2"
+        },
+        {
+         "name": "noresult",
+         "displayName": "No Result",
+         "shortDisplayName": "N/R",
+         "description": "The number of matches abandoned.",
+         "abbreviation": "N/R",
+         "type": "noresult",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "name": "matchPoints",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "description": "Number of points awarded.",
+         "abbreviation": "PT",
+         "type": "matchpoints",
+         "value": 101,
+         "displayValue": "101"
+        },
+        {
+         "name": "matchesTied",
+         "displayName": "Matches Tied",
+         "shortDisplayName": "Tied",
+         "description": "The number of matches tied.",
+         "abbreviation": "T",
+         "type": "matchestied",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "id": "1",
+         "name": "Total",
+         "abbreviation": "Total",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "",
+         "displayValue": ""
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "2706",
+        "uid": "s:200~t:2706",
+        "location": "Pakistan",
+        "name": "Faisalabad Region",
+        "abbreviation": "FSLB",
+        "displayName": "Faisalabad Region",
+        "shortDisplayName": "FSLB",
+        "isNational": false,
+        "isActive": true,
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2706.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ],
+        "links": [
+         {
+          "language": "en",
+          "rel": [
+           "clubhouse",
+           "desktop"
+          ],
+          "href": "https://www.espn.in/cricket/team/_/id/2706/faisalabad-region",
+          "text": "Clubhouse",
+          "shortText": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ]
+       },
+       "stats": [
+        {
+         "name": "rank",
+         "displayName": "rank",
+         "shortDisplayName": "R",
+         "description": "Rank",
+         "abbreviation": "R",
+         "type": "rank",
+         "value": 6,
+         "displayValue": "6"
+        },
+        {
+         "name": "matchesPlayed",
+         "displayName": "Matches Played",
+         "shortDisplayName": "Mat",
+         "description": "The number of matches played.",
+         "abbreviation": "M",
+         "type": "matchesplayed",
+         "value": 7,
+         "displayValue": "7*"
+        },
+        {
+         "name": "matchesWon",
+         "displayName": "Matches Won",
+         "shortDisplayName": "Won",
+         "description": "The number of matches won.",
+         "abbreviation": "W",
+         "type": "matcheswon",
+         "value": 1,
+         "displayValue": "1"
+        },
+        {
+         "name": "matchesLost",
+         "displayName": "Matches Lost",
+         "shortDisplayName": "Lost",
+         "description": "The number of matches lost.",
+         "abbreviation": "L",
+         "type": "matcheslost",
+         "value": 4,
+         "displayValue": "4"
+        },
+        {
+         "name": "matchesDraw",
+         "displayName": "Matches Draw",
+         "shortDisplayName": "Draw",
+         "description": "The number of matches Draw.",
+         "abbreviation": "D",
+         "type": "matchesdraw",
+         "value": 1,
+         "displayValue": "1"
+        },
+        {
+         "name": "noresult",
+         "displayName": "No Result",
+         "shortDisplayName": "N/R",
+         "description": "The number of matches abandoned.",
+         "abbreviation": "N/R",
+         "type": "noresult",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "name": "matchPoints",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "description": "Number of points awarded.",
+         "abbreviation": "PT",
+         "type": "matchpoints",
+         "value": 56,
+         "displayValue": "56"
+        },
+        {
+         "name": "matchesTied",
+         "displayName": "Matches Tied",
+         "shortDisplayName": "Tied",
+         "description": "The number of matches tied.",
+         "abbreviation": "T",
+         "type": "matchestied",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "id": "1",
+         "name": "Total",
+         "abbreviation": "Total",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "",
+         "displayValue": ""
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "382591",
+        "uid": "s:200~t:382591",
+        "location": "Pakistan",
+        "name": "Islamabad Region",
+        "abbreviation": "ISB",
+        "displayName": "Islamabad Region",
+        "shortDisplayName": "ISB",
+        "isNational": false,
+        "isActive": true,
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/cricket/500/382591.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ],
+        "links": [
+         {
+          "language": "en",
+          "rel": [
+           "clubhouse",
+           "desktop"
+          ],
+          "href": "https://www.espn.in/cricket/team/_/id/382591/islamabad-region",
+          "text": "Clubhouse",
+          "shortText": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ]
+       },
+       "stats": [
+        {
+         "name": "rank",
+         "displayName": "rank",
+         "shortDisplayName": "R",
+         "description": "Rank",
+         "abbreviation": "R",
+         "type": "rank",
+         "value": 7,
+         "displayValue": "7"
+        },
+        {
+         "name": "matchesPlayed",
+         "displayName": "Matches Played",
+         "shortDisplayName": "Mat",
+         "description": "The number of matches played.",
+         "abbreviation": "M",
+         "type": "matchesplayed",
+         "value": 7,
+         "displayValue": "7*"
+        },
+        {
+         "name": "matchesWon",
+         "displayName": "Matches Won",
+         "shortDisplayName": "Won",
+         "description": "The number of matches won.",
+         "abbreviation": "W",
+         "type": "matcheswon",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "name": "matchesLost",
+         "displayName": "Matches Lost",
+         "shortDisplayName": "Lost",
+         "description": "The number of matches lost.",
+         "abbreviation": "L",
+         "type": "matcheslost",
+         "value": 5,
+         "displayValue": "5"
+        },
+        {
+         "name": "matchesDraw",
+         "displayName": "Matches Draw",
+         "shortDisplayName": "Draw",
+         "description": "The number of matches Draw.",
+         "abbreviation": "D",
+         "type": "matchesdraw",
+         "value": 1,
+         "displayValue": "1"
+        },
+        {
+         "name": "noresult",
+         "displayName": "No Result",
+         "shortDisplayName": "N/R",
+         "description": "The number of matches abandoned.",
+         "abbreviation": "N/R",
+         "type": "noresult",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "name": "matchPoints",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "description": "Number of points awarded.",
+         "abbreviation": "PT",
+         "type": "matchpoints",
+         "value": 42,
+         "displayValue": "42"
+        },
+        {
+         "name": "matchesTied",
+         "displayName": "Matches Tied",
+         "shortDisplayName": "Tied",
+         "description": "The number of matches tied.",
+         "abbreviation": "T",
+         "type": "matchestied",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "id": "1",
+         "name": "Total",
+         "abbreviation": "Total",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "",
+         "displayValue": ""
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "2858",
+        "uid": "s:200~t:2858",
+        "location": "Pakistan",
+        "name": "Lahore Region Whites",
+        "abbreviation": "LAHW",
+        "displayName": "Lahore Region Whites",
+        "shortDisplayName": "LAHW",
+        "isNational": false,
+        "isActive": true,
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2858.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ],
+        "links": [
+         {
+          "language": "en",
+          "rel": [
+           "clubhouse",
+           "desktop"
+          ],
+          "href": "https://www.espn.in/cricket/team/_/id/2858/lahore-region-whites",
+          "text": "Clubhouse",
+          "shortText": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ]
+       },
+       "stats": [
+        {
+         "name": "rank",
+         "displayName": "rank",
+         "shortDisplayName": "R",
+         "description": "Rank",
+         "abbreviation": "R",
+         "type": "rank",
+         "value": 8,
+         "displayValue": "8"
+        },
+        {
+         "name": "matchesPlayed",
+         "displayName": "Matches Played",
+         "shortDisplayName": "Mat",
+         "description": "The number of matches played.",
+         "abbreviation": "M",
+         "type": "matchesplayed",
+         "value": 7,
+         "displayValue": "7*"
+        },
+        {
+         "name": "matchesWon",
+         "displayName": "Matches Won",
+         "shortDisplayName": "Won",
+         "description": "The number of matches won.",
+         "abbreviation": "W",
+         "type": "matcheswon",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "name": "matchesLost",
+         "displayName": "Matches Lost",
+         "shortDisplayName": "Lost",
+         "description": "The number of matches lost.",
+         "abbreviation": "L",
+         "type": "matcheslost",
+         "value": 5,
+         "displayValue": "5"
+        },
+        {
+         "name": "matchesDraw",
+         "displayName": "Matches Draw",
+         "shortDisplayName": "Draw",
+         "description": "The number of matches Draw.",
+         "abbreviation": "D",
+         "type": "matchesdraw",
+         "value": 1,
+         "displayValue": "1"
+        },
+        {
+         "name": "noresult",
+         "displayName": "No Result",
+         "shortDisplayName": "N/R",
+         "description": "The number of matches abandoned.",
+         "abbreviation": "N/R",
+         "type": "noresult",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "name": "matchPoints",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "description": "Number of points awarded.",
+         "abbreviation": "PT",
+         "type": "matchpoints",
+         "value": 32,
+         "displayValue": "32"
+        },
+        {
+         "name": "matchesTied",
+         "displayName": "Matches Tied",
+         "shortDisplayName": "Tied",
+         "description": "The number of matches tied.",
+         "abbreviation": "T",
+         "type": "matchestied",
+         "value": 0,
+         "displayValue": "0"
+        },
+        {
+         "id": "1",
+         "name": "Total",
+         "abbreviation": "Total",
+         "displayName": "Overall",
+         "shortDisplayName": "OVER",
+         "description": "Overall Record",
+         "type": "total",
+         "summary": "",
+         "displayValue": ""
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "season": {
+   "year": 2026,
+   "startDate": "2026-11-03T00:00Z",
+   "endDate": "2026-12-19T23:59Z"
+  },
+  "rules": {
+   "Story": ""
+  }
+ }
+}

@@ -1,0 +1,2041 @@
+{
+ "situation": {
+  "odds": []
+ },
+ "notes": [
+  {
+   "href": "https://www.cricinfo.com/ci/engine/records/index.html?class=2",
+   "text": "ODI no. 5079",
+   "type": "matchnumber"
+  },
+  {
+   "href": "https://www.cricinfo.com/ci/engine/series/index.html?season=2026/27",
+   "text": "2026/27",
+   "type": "season"
+  },
+  {
+   "text": "9 December 2026 (50-over match)",
+   "type": "matchdays"
+  },
+  {
+   "text": "Italy , elected to field first",
+   "type": "toss"
+  },
+  {
+   "text": "Diwash Thapa",
+   "type": "livescorer"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777420",
+   "section": "1",
+   "text": "Scorers : Diwash Thapa & Suraj Shakya (Online Scorer), Damber Narayan Das & Kaif Ali (Manual Paper)",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777421",
+   "section": "1",
+   "text": "Canada Innings",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777427",
+   "section": "1",
+   "text": "Powerplay 1 : Overs 0.1 - 10.0 (Mandatory- 44 runs, 2 wickets)",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777431",
+   "section": "1",
+   "text": "Canada : 50 runs in 11.5 overs (71 balls),Ex- 8",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777433",
+   "section": "1",
+   "text": "Drinks: Canada - 71/3 in 16.2 overs (YS Samra 44),Ex- 8",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777437",
+   "section": "1",
+   "text": "YS Samra - 50 runs off 54 balls (4x4,6x3)",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777439",
+   "section": "1",
+   "text": "Canada - 100 runs in 21.1 overs (127 balls),Ex- 15",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777442",
+   "section": "1",
+   "text": "4th Wickets: 50 runs in 64 balls (YS Samra 23, H Thaker 19),Ex- 8",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777449",
+   "section": "1",
+   "text": "Bowler replace : Overs 32.2 WL Madsen repalce by HJ Manenti",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777453",
+   "section": "1",
+   "text": "Canada - 150 runs in 34.1 overs (205 balls),Ex- 16",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777454",
+   "section": "1",
+   "text": "Drinks : Canada - 155/6 in 36.0 overs (NR Kirton 10, S Singh 0),Ex- 16",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777461",
+   "section": "1",
+   "text": "Powerplay - Overs 10.1 - 40.0 (176 runs, 7 wickets)",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777470",
+   "section": "1",
+   "text": "Canada - 200 runs in 45.4 overs (274 balls),Ex- 20",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777474",
+   "section": "1",
+   "text": "NR Kirton - 50 runs off 58 balls (4x4,6x1)",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777480",
+   "section": "1",
+   "text": "Powerplay 3: Overs 40.1 - 50.0 (233 runs, 10 wickets)",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777481",
+   "section": "1",
+   "text": "Innings Break: Canada - 233/10 in 50.0 overs (K Sana 18),Ex- 21",
+   "type": "matchnote"
+  }
+ ],
+ "gameInfo": {
+  "venue": {
+   "id": "59566",
+   "fullName": "Tribhuvan University International Cricket Ground, Kirtipur",
+   "shortName": "Tribhuvan University International Cricket Ground, Kirtipur",
+   "address": {
+    "city": "Kirtipur",
+    "zipCode": "",
+    "country": "Nepal",
+    "summary": ""
+   },
+   "capacity": 0,
+   "grass": false,
+   "images": [],
+   "links": [
+    {
+     "language": "en",
+     "rel": [
+      "ground",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/content/ground/59566.html",
+     "text": "Ground",
+     "shortText": "Ground",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ]
+  },
+  "weather": {
+   "temperature": "",
+   "skyCode": "",
+   "highTemperature": "",
+   "lowTemperature": "",
+   "city": "",
+   "country": "",
+   "source": "",
+   "sourceLogo": {
+    "href": "",
+    "width": "",
+    "height": "",
+    "alt": ""
+   },
+   "skyImage": {
+    "href": "",
+    "width": "",
+    "height": "",
+    "alt": ""
+   }
+  },
+  "officials": [
+   {
+    "displayName": "Durga Subedi",
+    "flag": {
+     "alt": "Nepal",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/nep.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/532558.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 1,
+    "position": {
+     "displayName": "umpire",
+     "name": "umpire"
+    }
+   },
+   {
+    "displayName": "Christopher Taylor",
+    "flag": {
+     "alt": "West Indies",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/wi.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/530126.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 2,
+    "position": {
+     "displayName": "umpire",
+     "name": "umpire"
+    }
+   },
+   {
+    "displayName": "Kamran Chaudary",
+    "flag": {
+     "alt": "Pakistan",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/pak.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1234584.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 3,
+    "position": {
+     "displayName": "referee",
+     "name": "referee"
+    }
+   },
+   {
+    "displayName": "Iknow Chabi",
+    "flag": {
+     "alt": "Zimbabwe",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/zim.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/453294.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 4,
+    "position": {
+     "displayName": "reserve umpire",
+     "name": "reserve umpire"
+    }
+   },
+   {
+    "displayName": "Warren Campbell",
+    "flag": {
+     "alt": "Canada",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/can.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1564680.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 5,
+    "position": {
+     "displayName": "sub fielder",
+     "name": "sub fielder"
+    }
+   },
+   {
+    "displayName": "Samit Gohel",
+    "flag": {
+     "alt": "Canada",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/can.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/592728.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 6,
+    "position": {
+     "displayName": "sub fielder",
+     "name": "sub fielder"
+    }
+   },
+   {
+    "displayName": "Akhil Kumar",
+    "flag": {
+     "alt": "Canada",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/can.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1193293.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 7,
+    "position": {
+     "displayName": "sub fielder",
+     "name": "sub fielder"
+    }
+   },
+   {
+    "displayName": "Shivam Sharma",
+    "flag": {
+     "alt": "Canada",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/can.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1481834.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 8,
+    "position": {
+     "displayName": "sub fielder",
+     "name": "sub fielder"
+    }
+   },
+   {
+    "displayName": "Jaspreet Singh",
+    "flag": {
+     "alt": "Italy",
+     "height": 500,
+     "href": "",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1156455.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 9,
+    "position": {
+     "displayName": "sub fielder",
+     "name": "sub fielder"
+    }
+   },
+   {
+    "displayName": "Anthony Mosca",
+    "flag": {
+     "alt": "Italy",
+     "height": 500,
+     "href": "",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1323416.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 10,
+    "position": {
+     "displayName": "sub fielder",
+     "name": "sub fielder"
+    }
+   },
+   {
+    "displayName": "Syed Naqvi",
+    "flag": {
+     "alt": "Italy",
+     "height": 500,
+     "href": "",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1387433.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 11,
+    "position": {
+     "displayName": "sub fielder",
+     "name": "sub fielder"
+    }
+   },
+   {
+    "displayName": "Jonty Webb",
+    "flag": {
+     "alt": "Italy",
+     "height": 500,
+     "href": "",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1565405.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 12,
+    "position": {
+     "displayName": "sub fielder",
+     "name": "sub fielder"
+    }
+   },
+   {
+    "displayName": "Zain Ali",
+    "flag": {
+     "alt": "Italy",
+     "height": 500,
+     "href": "",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1437684.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 13,
+    "position": {
+     "displayName": "sub fielder",
+     "name": "sub fielder"
+    }
+   }
+  ]
+ },
+ "debuts": [
+  {
+   "team": {
+    "id": "31",
+    "name": "Italy",
+    "nickname": "Italy",
+    "abbreviation": "ITA",
+    "displayName": "Italy",
+    "shortDisplayName": "ITA",
+    "color": "",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/31.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "roster": [
+    {
+     "athlete": {
+      "id": "1197103",
+      "guid": "86c09e7e-a7ed-d0b7-e97d-2f59aa5b4ba5",
+      "uid": "s:200~a:1197103",
+      "name": "Marcus Campopiano",
+      "firstName": "Marcus",
+      "lastName": "Campopiano",
+      "fullName": "Marcus Campopiano",
+      "displayName": "Marcus Campopiano",
+      "battingName": "M Campopiano",
+      "fieldingName": "Campopiano",
+      "flag": {
+       "href": "https://a.espncdn.com/i/teamlogos/cricket/500/31.png",
+       "width": 500,
+       "height": 500,
+       "alt": "ITA",
+       "rel": [
+        "full",
+        "default"
+       ]
+      },
+      "debuts": [
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1561099/events/1561108"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1564831/events/1561108"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1564833/events/1561108"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1321212/events/1321257"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1321236/events/1321257"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1321237/events/1321257"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1317798/events/1317951"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1207049/events/1317951"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1317799/events/1317951"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1321212/events/1321257"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1321236/events/1321257"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1321237/events/1321257"
+       }
+      ],
+      "links": [
+       {
+        "language": "en",
+        "rel": [
+         "playercard",
+         "desktop"
+        ],
+        "href": "https://www.cricinfo.com/ci/content/player/1197103.html",
+        "text": "Player Card",
+        "shortText": "Player Card",
+        "isExternal": false,
+        "isPremium": false
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "pickcenter": [],
+ "odds": [],
+ "againstTheSpread": [],
+ "rosters": "[{'homeAway': 'home', 'winner': False, 'team': {'id': '17', 'abbreviation': 'CAN', 'displayName': 'Canada', 'color': '#d70909', 'logos': [{'href': 'https://a.espncdn.com/i/teamlogos/cricket/500/17.png', 'rel': ['full', 'default']}]}, 'roster': [{'captain': False, 'active': False, 'activeName': 'player', 'starter': True, 'athlete': {'id': '1419054', 'guid': '0c515200-32a3-3cd5-b05c-c03a2cd2d994', 'uid': 's:200~a:1419054', 'name': 'Yuvraaj Samra', 'lastName': 'Samra', 'shortName': 'Samra', 'fullName': 'Yuvraaj Singh Samra', 'displayName': 'Yuvraaj Samra', 'style': [{'description': 'Left-hand bat', 'shortDescription': 'Lhb', 'type': 'batting'}, {'description': 'Right-arm medium', 'shortDescription': 'Rm', 'type': 'bowling'}], 'position': {'$ref': 'http://new.core.espnuk.org/v2/sports/cricket/positions/OBT', 'id': 'OBT', 'name': 'Opening batter', 'abbreviation': 'OBT', 'leaf': True, 'parent': {'$ref': 'http://new.core.espnuk.org/v2/sports/cricket/positions/OBT'}}, 'battingName': 'YS Samra', 'fieldingName': 'Samra', 'headshot': {'href': 'https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png', 'rel': ['full', 'default']}, 'links': [{'language': 'en', 'rel': ['playercard', 'desktop'], 'href': 'https://www.cricinfo.com/ci/content/player/1419054.html', 'text': 'Player Card', 'shortText': 'Player Card', 'isExternal': False, 'isPremium': False}]}, 'position': {'id': 'UKN', 'name': 'Unknown', 'abbreviation': 'UKN'}, 'linescores': [{'period': 1, 'mediaId': 0, 'linescores': [{'order': 1, 'mediaId': 0, 'statistics': {'id': '0', 'name': 'Total', 'abbreviation': 'Total', 'categories': [{'name': 'general', 'stats': [{'name': 'ballsFaced', 'value': 99, 'displayValue': '99'}, {'name': 'batted', 'value': 1, 'displayValue': '1'}, {'name': 'battingPosition', 'value': 1, 'displayValue': '1'}, {'name': 'dismissal', 'value': 1, 'displayValue': '1'}, {'name': 'dismissalCard', 'value': 'c', 'displayValue': 'c'}, {'name': 'ducks', 'value': 0, 'displayValue': '0'}, {'name': 'fielderKeeper', 'value': 0, 'displayValue': '0'}, {'name': 'fielderSub', 'value': 1, 'displayValue': '1'}, {'name': 'fiftyPlus', 'value': 1, 'displayValue': '1'}, {'name': 'fours', 'value': 4, 'displayValue': '4'}, {'name': 'hundreds', 'value': 0, 'displayValue': '0'}, {'name': 'innings', 'value': 1, 'displayValue': '1'}, {'name': 'inningsNumber', 'value': 1, 'displayValue': '1'}, {'name': 'minutes', 'value': 0, 'displayValue': ''}, {'name': 'notouts', 'value': 0, 'displayValue': '0'}, {'name': 'outs', 'value': 1, 'displayValue': '1'}, {'name': 'retiredDescription', 'value': 0, 'displayValue': ''}, {'name': 'runs', 'value': 86, 'displayValue': '86'}, {'name': 'sixes', 'value': 5, 'displayValue': '5'}, {'name': 'strikeRate', 'value': 86.86, 'displayValue': '86.86'}]}], 'batting': {'active': False, 'activeName': '', 'order': 1, 'outDetails': {'bowler': {'$ref': 'http://new.core.espnuk.org/v2/sports/cricket/athletes/1118836', 'displayName': 'Crishan Kalugamage', 'firstName': 'Crishan'",
+ "matchcards": [
+  {
+   "extras": "(lb 2, w 6)",
+   "total": "(2 wkts; 10.2 ovs)",
+   "runs": "45",
+   "typeID": "11",
+   "inningsNumber": "1",
+   "teamName": "Canada",
+   "headline": "Batting",
+   "playerDetails": [
+    {
+     "playerID": "1419054",
+     "playerName": "YS Samra",
+     "dismissal": "not out",
+     "runs": "24",
+     "ballsFaced": "30",
+     "fours": "4",
+     "sixes": "0",
+     "href": "http://www.cricinfo.com/ci/content/player/1419054.html"
+    },
+    {
+     "playerID": "498372",
+     "playerName": "Ali Nadeem",
+     "dismissal": "caught",
+     "runs": "10",
+     "ballsFaced": "22",
+     "fours": "1",
+     "sixes": "0",
+     "href": "http://www.cricinfo.com/ci/content/player/498372.html"
+    },
+    {
+     "playerID": "1260388",
+     "playerName": "TE Albert",
+     "dismissal": "caught",
+     "runs": "2",
+     "ballsFaced": "9",
+     "fours": "0",
+     "sixes": "0",
+     "href": "http://www.cricinfo.com/ci/content/player/1260388.html"
+    },
+    {
+     "playerID": "1444109",
+     "playerName": "Aaditya Varadarajan",
+     "dismissal": "not out",
+     "runs": "1",
+     "ballsFaced": "1",
+     "fours": "0",
+     "sixes": "0",
+     "href": "http://www.cricinfo.com/ci/content/player/1444109.html"
+    },
+    {
+     "playerID": "414397",
+     "playerName": "Hamza Tariq",
+     "dismissal": "",
+     "runs": "",
+     "ballsFaced": "",
+     "fours": "",
+     "sixes": "",
+     "href": "http://www.cricinfo.com/ci/content/player/414397.html"
+    },
+    {
+     "playerID": "914503",
+     "playerName": "H Thaker",
+     "dismissal": "",
+     "runs": "",
+     "ballsFaced": "",
+     "fours": "",
+     "sixes": "",
+     "href": "http://www.cricinfo.com/ci/content/player/914503.html"
+    },
+    {
+     "playerID": "820685",
+     "playerName": "NR Kirton",
+     "dismissal": "",
+     "runs": "",
+     "ballsFaced": "",
+     "fours": "",
+     "sixes": "",
+     "href": "http://www.cricinfo.com/ci/content/player/820685.html"
+    },
+    {
+     "playerID": "1481835",
+     "playerName": "Sukhjinder Singh",
+     "dismissal": "",
+     "runs": "",
+     "ballsFaced": "",
+     "fours": "",
+     "sixes": "",
+     "href": "http://www.cricinfo.com/ci/content/player/1481835.html"
+    },
+    {
+     "playerID": "1295893",
+     "playerName": "Sheel Patel",
+     "dismissal": "",
+     "runs": "",
+     "ballsFaced": "",
+     "fours": "",
+     "sixes": "",
+     "href": "http://www.cricinfo.com/ci/content/player/1295893.html"
+    },
+    {
+     "playerID": "385938",
+     "playerName": "Kaleem Sana",
+     "dismissal": "",
+     "runs": "",
+     "ballsFaced": "",
+     "fours": "",
+     "sixes": "",
+     "href": "http://www.cricinfo.com/ci/content/player/385938.html"
+    },
+    {
+     "playerID": "1174716",
+     "playerName": "Zahid Shirzad",
+     "dismissal": "",
+     "runs": "",
+     "ballsFaced": "",
+     "fours": "",
+     "sixes": "",
+     "href": "http://www.cricinfo.com/ci/content/player/1174716.html"
+    }
+   ]
+  }
+ ],
+ "leaders": [
+  {
+   "team": {
+    "id": "17",
+    "uid": "s:200~t:17",
+    "displayName": "Canada",
+    "abbreviation": "CAN",
+    "links": [
+     {
+      "href": "https://www.espn.in/cricket/team/_/id/17/canada",
+      "text": "Clubhouse"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/17.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/17.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "linescores": [
+    {
+     "period": 1,
+     "isBatting": true,
+     "leaders": [
+      {
+       "name": "runs",
+       "displayName": "Runs",
+       "leaders": [
+        {
+         "displayValue": "86",
+         "value": "86",
+         "athlete": {
+          "id": "1419054",
+          "guid": "0c515200-32a3-3cd5-b05c-c03a2cd2d994",
+          "uid": "s:200~a:1419054",
+          "name": "Yuvraaj Samra",
+          "lastName": "Samra",
+          "shortName": "Samra",
+          "fullName": "Yuvraaj Singh Samra",
+          "displayName": "Yuvraaj Samra",
+          "position": {
+           "name": "Opening batter",
+           "abbreviation": "OBT"
+          },
+          "battingName": "YS Samra",
+          "fieldingName": "Samra",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1419054.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "1"
+        },
+        {
+         "displayValue": "53",
+         "value": "53",
+         "athlete": {
+          "id": "820685",
+          "guid": "05ab7add-9e5f-abdd-0ec1-29b155e42fd9",
+          "uid": "s:200~a:820685",
+          "name": "Nicholas Kirton",
+          "lastName": "Kirton",
+          "shortName": "Kirton",
+          "fullName": "Nicholas Rasheed Kirton",
+          "displayName": "Nicholas Kirton",
+          "position": {
+           "name": "Batting allrounder",
+           "abbreviation": "BTA"
+          },
+          "battingName": "NR Kirton",
+          "fieldingName": "Kirton",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/820685.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "2"
+        },
+        {
+         "displayValue": "20",
+         "value": "20",
+         "athlete": {
+          "id": "914503",
+          "guid": "d251e445-c4d1-6122-d3fa-ccdbb9b75d95",
+          "uid": "s:200~a:914503",
+          "name": "Harsh Thaker",
+          "lastName": "Thaker",
+          "shortName": "Thaker",
+          "fullName": "Harsh Thaker",
+          "displayName": "Harsh Thaker",
+          "position": {
+           "name": "Allrounder",
+           "abbreviation": "AR"
+          },
+          "battingName": "H Thaker",
+          "fieldingName": "Thaker",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/full/914503.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/914503.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "3"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "31",
+    "uid": "s:200~t:31",
+    "displayName": "Italy",
+    "abbreviation": "ITA",
+    "links": [
+     {
+      "href": "https://www.espn.in/cricket/team/_/id/31/italy",
+      "text": "Clubhouse"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/31.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/31.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "linescores": [
+    {
+     "period": 1,
+     "isBatting": false,
+     "leaders": [
+      {
+       "name": "wickets",
+       "displayName": "Wickets",
+       "leaders": [
+        {
+         "displayValue": "3",
+         "value": "3",
+         "athlete": {
+          "id": "1323418",
+          "guid": "29841133-59dd-324d-b36e-5b4cf0fcbd26",
+          "uid": "s:200~a:1323418",
+          "name": "Ali Hasan",
+          "lastName": "Hasan",
+          "shortName": "Ali Hasan",
+          "fullName": "Ali Hasan",
+          "displayName": "Ali Hasan",
+          "position": {
+           "name": "Bowler",
+           "abbreviation": "BL"
+          },
+          "battingName": "Ali Hasan",
+          "fieldingName": "Ali Hasan",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1323418.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "1"
+        },
+        {
+         "displayValue": "2",
+         "value": "2",
+         "athlete": {
+          "id": "1118836",
+          "guid": "1dae9442-a625-984c-66f7-9cdfc9935294",
+          "uid": "s:200~a:1118836",
+          "name": "Crishan Kalugamage",
+          "lastName": "Kalugamage",
+          "shortName": "Kalugamage",
+          "fullName": "Crishan Jorge Priyantha Fernando Kalugamage",
+          "displayName": "Crishan Kalugamage",
+          "position": {
+           "name": "Bowler",
+           "abbreviation": "BL"
+          },
+          "battingName": "CJPF Kalugamage",
+          "fieldingName": "Kalugamage",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1118836.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "2"
+        },
+        {
+         "displayValue": "1",
+         "value": "1",
+         "athlete": {
+          "id": "46543",
+          "guid": "1e8e80e6-4a91-12d0-6aad-f8e2d182f347",
+          "uid": "s:200~a:46543",
+          "name": "Wayne Madsen",
+          "lastName": "Madsen",
+          "shortName": "Madsen",
+          "fullName": "Wayne Lee Madsen",
+          "displayName": "Wayne Madsen",
+          "position": {
+           "name": "Batter",
+           "abbreviation": "BT"
+          },
+          "battingName": "WL Madsen",
+          "fieldingName": "Madsen",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/46543.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "3"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "videos": [],
+ "squads": [
+  {
+   "team": {
+    "id": "17",
+    "name": "Canada",
+    "nickname": "Canada",
+    "abbreviation": "CAN",
+    "displayName": "Canada",
+    "shortDisplayName": "CAN",
+    "color": "#d70909",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/17.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "athletes": [
+    {
+     "id": "414397",
+     "guid": "a8540b1c-b06e-28d0-52f5-188b8241f65b",
+     "uid": "s:200~a:414397",
+     "name": "Hamza Tariq",
+     "firstName": "Hamza",
+     "lastName": "Tariq",
+     "fullName": "Hamza Tariq",
+     "displayName": "Hamza Tariq",
+     "captain": true,
+     "keeper": true,
+     "position": {
+      "id": "WK",
+      "name": "Wicketkeeper",
+      "abbreviation": "WK"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/414397.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1444109",
+     "guid": "4998f3a4-bbc2-3482-89f2-ebe350812b65",
+     "uid": "s:200~a:1444109",
+     "name": "Aaditya Varadarajan",
+     "firstName": "Aaditya",
+     "lastName": "Varadarajan",
+     "fullName": "Aaditya Varadarajan",
+     "displayName": "Aaditya Varadarajan",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "MBT",
+      "name": "Middle-order batter",
+      "abbreviation": "MBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1444109.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1260388",
+     "guid": "15e368f3-26b1-361d-9757-b691c197c286",
+     "uid": "s:200~a:1260388",
+     "name": "Toby Albert",
+     "firstName": "Toby",
+     "lastName": "Albert",
+     "fullName": "Toby Edward Albert",
+     "displayName": "Toby Albert",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "OBT",
+      "name": "Opening batter",
+      "abbreviation": "OBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1260388.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "498372",
+     "guid": "c9098f56-4f66-dd0b-9fbe-838ec913effc",
+     "uid": "s:200~a:498372",
+     "name": "Ali Nadeem",
+     "firstName": "Ali",
+     "lastName": "Nadeem",
+     "fullName": "Ali Nadeem Abbasi",
+     "displayName": "Ali Nadeem",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "WBT",
+      "name": "Wicketkeeper batter",
+      "abbreviation": "WBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/498372.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1564680",
+     "guid": "ac3368b8-6240-33a3-ad62-84943cd6bc2a",
+     "uid": "s:200~a:1564680",
+     "name": "Warren Campbell",
+     "firstName": "Warren",
+     "lastName": "Campbell",
+     "fullName": "Warren Campbell",
+     "displayName": "Warren Campbell",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "UKN",
+      "name": "Unknown",
+      "abbreviation": "UKN"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1564680.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "592728",
+     "guid": "90a094b6-6154-8083-fcd8-198a6089edc9",
+     "uid": "s:200~a:592728",
+     "name": "Samit Gohel",
+     "firstName": "Samit",
+     "lastName": "Gohel",
+     "fullName": "Samit Bhanubhai Gohel",
+     "displayName": "Samit Gohel",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "MBT",
+      "name": "Middle-order batter",
+      "abbreviation": "MBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/592728.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "385938",
+     "guid": "0902dc28-8ba8-da70-c5d4-430e28b68b36",
+     "uid": "s:200~a:385938",
+     "name": "Kaleem Sana",
+     "firstName": "Kaleem",
+     "lastName": "Sana",
+     "fullName": "Kaleem Sana Rehman",
+     "displayName": "Kaleem Sana",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BL",
+      "name": "Bowler",
+      "abbreviation": "BL"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/385938.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "820685",
+     "guid": "05ab7add-9e5f-abdd-0ec1-29b155e42fd9",
+     "uid": "s:200~a:820685",
+     "name": "Nicholas Kirton",
+     "firstName": "Nicholas",
+     "lastName": "Kirton",
+     "fullName": "Nicholas Rasheed Kirton",
+     "displayName": "Nicholas Kirton",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BTA",
+      "name": "Batting allrounder",
+      "abbreviation": "BTA"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/820685.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1193293",
+     "guid": "7589e418-fe6c-fe3b-07c6-8d4cebb8b1bf",
+     "uid": "s:200~a:1193293",
+     "name": "Akhil Kumar",
+     "firstName": "Akhil",
+     "lastName": "Kumar",
+     "fullName": "Akhil Kumar",
+     "displayName": "Akhil Kumar",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "AR",
+      "name": "Allrounder",
+      "abbreviation": "AR"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1193293.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1419054",
+     "guid": "0c515200-32a3-3cd5-b05c-c03a2cd2d994",
+     "uid": "s:200~a:1419054",
+     "name": "Yuvraaj Samra",
+     "firstName": "Yuvraaj",
+     "lastName": "Samra",
+     "fullName": "Yuvraaj Singh Samra",
+     "displayName": "Yuvraaj Samra",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "OBT",
+      "name": "Opening batter",
+      "abbreviation": "OBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1419054.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1295893",
+     "guid": "3a712a87-939a-3dcd-9fd5-522702faaafd",
+     "uid": "s:200~a:1295893",
+     "name": "Sheel Patel",
+     "firstName": "Sheel",
+     "lastName": "Patel",
+     "fullName": "Sheel Patel",
+     "displayName": "Sheel Patel",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BT",
+      "name": "Batter",
+      "abbreviation": "BT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1295893.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1481834",
+     "guid": "acfa33d2-fcb9-301d-9c78-6a9860a2303b",
+     "uid": "s:200~a:1481834",
+     "name": "Shivam Sharma",
+     "firstName": "Shivam",
+     "lastName": "Sharma",
+     "fullName": "Shivam Sharma",
+     "displayName": "Shivam Sharma",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "AR",
+      "name": "Allrounder",
+      "abbreviation": "AR"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1481834.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1481835",
+     "guid": "5a6b04b8-d25e-310f-81b8-26bd3435d417",
+     "uid": "s:200~a:1481835",
+     "name": "Sukhjinder Singh",
+     "firstName": "Sukhjinder",
+     "lastName": "Singh",
+     "fullName": "Sukhjinder Singh",
+     "displayName": "Sukhjinder Singh",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BL",
+      "name": "Bowler",
+      "abbreviation": "BL"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1481835.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "914503",
+     "guid": "d251e445-c4d1-6122-d3fa-ccdbb9b75d95",
+     "uid": "s:200~a:914503",
+     "name": "Harsh Thaker",
+     "firstName": "Harsh",
+     "lastName": "Thaker",
+     "fullName": "Harsh Thaker",
+     "displayName": "Harsh Thaker",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "AR",
+      "name": "Allrounder",
+      "abbreviation": "AR"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/914503.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1174716",
+     "guid": "6943ec57-b454-72f8-c0f9-f8d79ef34338",
+     "uid": "s:200~a:1174716",
+     "name": "Zahid Shirzad",
+     "firstName": "Zahid",
+     "lastName": "Shirzad",
+     "fullName": "Zahid Ullah Shirzad",
+     "displayName": "Zahid Shirzad",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BL",
+      "name": "Bowler",
+      "abbreviation": "BL"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1174716.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "31",
+    "name": "Italy",
+    "nickname": "Italy",
+    "abbreviation": "ITA",
+    "displayName": "Italy",
+    "shortDisplayName": "ITA",
+    "color": "",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/31.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "athletes": [
+    {
+     "id": "1323417",
+     "guid": "60e75e1e-44d9-391a-9677-1084d736559f",
+     "uid": "s:200~a:1323417",
+     "name": "Harry Manenti",
+     "firstName": "Harry",
+     "lastName": "Manenti",
+     "fullName": "Harry John Manenti",
+     "displayName": "Harry Manenti",
+     "captain": true,
+     "keeper": false,
+     "position": {
+      "id": "AR",
+      "name": "Allrounder",
+      "abbreviation": "AR"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1323417.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1323418",
+     "guid": "29841133-59dd-324d-b36e-5b4cf0fcbd26",
+     "uid": "s:200~a:1323418",
+     "name": "Ali Hasan",
+     "firstName": "Ali",
+     "lastName": "Hasan",
+     "fullName": "Ali Hasan",
+     "displayName": "Ali Hasan",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BL",
+      "name": "Bowler",
+      "abbreviation": "BL"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1323418.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1197103",
+     "guid": "86c09e7e-a7ed-d0b7-e97d-2f59aa5b4ba5",
+     "uid": "s:200~a:1197103",
+     "name": "Marcus Campopiano",
+     "firstName": "Marcus",
+     "lastName": "Campopiano",
+     "fullName": "Marcus Campopiano",
+     "displayName": "Marcus Campopiano",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "MBT",
+      "name": "Middle-order batter",
+      "abbreviation": "MBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1197103.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1156455",
+     "guid": "151d92ac-6ee1-cb2c-3849-df45c8d4f139",
+     "uid": "s:200~a:1156455",
+     "name": "Jaspreet Singh",
+     "firstName": "Jaspreet",
+     "lastName": "Singh",
+     "fullName": "Jaspreet Singh",
+     "displayName": "Jaspreet Singh",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BL",
+      "name": "Bowler",
+      "abbreviation": "BL"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1156455.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1118836",
+     "guid": "1dae9442-a625-984c-66f7-9cdfc9935294",
+     "uid": "s:200~a:1118836",
+     "name": "Crishan Kalugamage",
+     "firstName": "Crishan",
+     "lastName": "Kalugamage",
+     "fullName": "Crishan Jorge Priyantha Fernando Kalugamage",
+     "displayName": "Crishan Kalugamage",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BL",
+      "name": "Bowler",
+      "abbreviation": "BL"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1118836.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "46543",
+     "guid": "1e8e80e6-4a91-12d0-6aad-f8e2d182f347",
+     "uid": "s:200~a:46543",
+     "name": "Wayne Madsen",
+     "firstName": "Wayne",
+     "lastName": "Madsen",
+     "fullName": "Wayne Lee Madsen",
+     "displayName": "Wayne Madsen",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BT",
+      "name": "Batter",
+      "abbreviation": "BT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/46543.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "807549",
+     "guid": "1c4127cc-72c6-40f1-c84e-bf3e4f29c03a",
+     "uid": "s:200~a:807549",
+     "name": "Gian-Piero Meade",
+     "firstName": "Gian-Piero",
+     "lastName": "Meade",
+     "fullName": "Gian-Piero Sergio Meade",
+     "displayName": "Gian-Piero Meade",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "WBT",
+      "name": "Wicketkeeper batter",
+      "abbreviation": "WBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/807549.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1323416",
+     "guid": "1bc1b15b-ea21-3ce6-8f73-947e31f0b422",
+     "uid": "s:200~a:1323416",
+     "name": "Anthony Mosca",
+     "firstName": "Anthony",
+     "lastName": "Mosca",
+     "fullName": "Anthony Joseph Mosca",
+     "displayName": "Anthony Mosca",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "OBT",
+      "name": "Opening batter",
+      "abbreviation": "OBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1323416.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1323415",
+     "guid": "ac51ed41-0faa-352d-a7fc-ed7b606d729f",
+     "uid": "s:200~a:1323415",
+     "name": "Justin Mosca",
+     "firstName": "Justin",
+     "lastName": "Mosca",
+     "fullName": "Justin Mosca",
+     "displayName": "Justin Mosca",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "OBT",
+      "name": "Opening batter",
+      "abbreviation": "OBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1323415.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "671889",
+     "guid": "edfd5dbd-dde1-0516-a85a-49c79b349833",
+     "uid": "s:200~a:671889",
+     "name": "Rakibul Hasan",
+     "firstName": "Rakibul",
+     "lastName": "Hasan",
+     "fullName": "Rakibul Hasan",
+     "displayName": "Rakibul Hasan",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "UKN",
+      "name": "Unknown",
+      "abbreviation": "UKN"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/671889.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "280490",
+     "guid": "fde935c9-5887-0a24-058f-502637dda9b2",
+     "uid": "s:200~a:280490",
+     "name": "JJ Smuts",
+     "firstName": "JJ",
+     "lastName": "Smuts",
+     "fullName": "Jon-Jon Trevor Smuts",
+     "displayName": "JJ Smuts",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BTA",
+      "name": "Batting allrounder",
+      "abbreviation": "BTA"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/280490.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1098186",
+     "guid": "1732da92-ea6f-0559-9a01-0c136b568102",
+     "uid": "s:200~a:1098186",
+     "name": "Grant Stewart",
+     "firstName": "Grant",
+     "lastName": "Stewart",
+     "fullName": "Grant Stewart",
+     "displayName": "Grant Stewart",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BLA",
+      "name": "Bowling allrounder",
+      "abbreviation": "BLA"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1098186.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1387433",
+     "guid": "783744bf-3580-3f03-9ca9-0a94a45a541a",
+     "uid": "s:200~a:1387433",
+     "name": "Syed Naqvi",
+     "firstName": "Syed",
+     "lastName": "Naqvi",
+     "fullName": "Syed Zain Abbas Naqvi",
+     "displayName": "Syed Naqvi",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "OBT",
+      "name": "Opening batter",
+      "abbreviation": "OBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1387433.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1565405",
+     "guid": "8f25e08c-9163-37cc-976c-9a28643bac86",
+     "uid": "s:200~a:1565405",
+     "name": "Jonty Webb",
+     "firstName": "Jonty",
+     "lastName": "Webb",
+     "fullName": "Jonty Webb",
+     "displayName": "Jonty Webb",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "UKN",
+      "name": "Unknown",
+      "abbreviation": "UKN"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1565405.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1437684",
+     "guid": "cc8a7491-edb5-36f5-ac77-85bafcb72d40",
+     "uid": "s:200~a:1437684",
+     "name": "Zain Ali",
+     "firstName": "Zain",
+     "lastName": "Ali",
+     "fullName": "Zain Ali",
+     "displayName": "Zain Ali",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BL",
+      "name": "Bowler",
+      "abbreviation": "BL"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1437684.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "news": {
+  "header": "CWC Qualifier Play-off News",
+  "articles": [],
+  "type": "series"
+ },
+ "header": "{'id': '1561108', 'uid': 's:200~e:1561108', 'name': 'Canada v Italy', 'shortName': 'CAN v ITA', 'description': '9th Match, ICC Cricket World Cup Qualifier Play-off at Kirtipur, Dec 9 2026', 'season': {'year': 2026, 'slug': 'icc-cricket-world-cup-qualifier-play-off', 'current': True, 'type': 21320}, 'timeValid': True, 'competitions': [{'id': '1561108', 'uid': 's:200~e:1561108~c:1561108', 'description': '9th Match', 'date': '2026-12-09T03:15Z', 'endDate': '2026-12-10T23:59Z', 'neutralSite': True, 'conferenceCompetition': False, 'boxscoreAvailable': False, 'liveAvailable': True, 'fastcastAvailable': True, 'preCommentaryAvailable': False, 'updatesOnly': False, 'limitedOvers': True, 'recent': True, 'reducedOvers': False, 'class': {'internationalClassId': '2', 'generalClassId': '5', 'generalClassCard': 'ODI', 'name': 'One-Day Internationals', 'eventType': 'ODI'}, 'onWatchESPN': False, 'competitors': [{'id': '17', 'uid': 's:200~e:1561108~c:1561108~t:17', 'order': 1, 'homeAway': 'home', 'winner': False, 'score': '233 (50 ov)', 'team': {'id': '17', 'uid': 's:200~t:17', 'location': 'Canada', 'name': 'Canada', 'nickname': 'Canada', 'abbreviation': 'CAN', 'displayName': 'Canada', 'color': '#d70909', 'logos': [{'href': 'https://a.espncdn.com/i/teamlogos/cricket/500/17.png', 'rel': ['full', 'default']}], 'links': [{'rel': ['clubhouse', 'desktop'], 'href': 'https://www.espn.in/cricket/team/_/id/17/canada', 'text': 'Clubhouse'}]}, 'linescores': [{'period': 1, 'source': {'description': 'Dougie', 'id': 1}, 'wickets': 10, 'runs': 233, 'overs': 50.0, 'isBatting': True, 'fours': 11, 'sixes': 7, 'score': '233 (50 ov)', 'description': 'all out', 'isCurrent': 1, 'target': 0, 'followOn': 0, 'statistics': {'id': '0', 'name': 'Total', 'abbreviation': 'Total', 'categories': [{'name': 'general', 'displayName': 'General', 'shortDisplayName': 'General', 'abbreviation': 'gen', 'stats': [{'name': 'ballLimit', 'displayName': 'Ball Limit', 'shortDisplayName': 'BL', 'description': 'Ball Limit', 'abbreviation': 'BL', 'type': 'balllimit', 'value': '300', 'displayValue': '300'}, {'name': 'balls', 'displayName': 'Balls', 'shortDisplayName': 'B', 'description': 'Balls', 'abbreviation': 'B', 'type': 'balls', 'value': '300', 'displayValue': '300'}, {'name': 'bpo', 'displayName': 'Bpo', 'shortDisplayName': 'B', 'description': 'Bpo', 'abbreviation': 'B', 'type': 'bpo', 'value': '6', 'displayValue': '6'}, {'name': 'byes', 'displayName': 'Byes', 'shortDisplayName': 'B', 'description': 'Byes', 'abbreviation': 'B', 'type': 'byes', 'value': '4', 'displayValue': '4'}, {'name': 'extras', 'displayName': 'Extras', 'shortDisplayName': 'E', 'description': 'Extras', 'abbreviation': 'E', 'type': 'extras', 'value': '21', 'displayValue': '21'}, {'name': 'lead', 'displayName': 'Lead', 'shortDisplayName': 'L', 'description': 'Lead', 'abbreviation': 'L', 'type': 'lead', 'value': '233', 'displayValue': '233'}, {'name': 'legbyes', 'displayName': 'Legbyes', 'shortDisplayName': 'L', 'description': 'Legbyes', 'ab",
+ "wallclockAvailable": false,
+ "meta": {
+  "gameSwitcherEnabled": false,
+  "gameState": "in"
+ },
+ "standings": "{'uid': 's:200~l:1561099~g:0', 'id': '0', 'name': 'ICC Cricket World Cup Qualifier Play-off', 'abbreviation': 'CWC Qualifier Play-off', 'children': [{'uid': 's:200~l:1561099~g:1', 'id': '1', 'name': '', 'abbreviation': '', 'standings': {'id': '1', 'name': 'overall', 'displayName': 'Overall Standings', 'season': 2026, 'seasonType': 1, 'entries': [{'team': {'id': '28', 'uid': 's:200~t:28', 'location': 'Namibia', 'name': 'Namibia', 'abbreviation': 'NAM', 'displayName': 'Namibia', 'shortDisplayName': 'NAM', 'isNational': True, 'isActive': True, 'logos': [{'href': 'https://a.espncdn.com/i/teamlogos/cricket/500/28.png', 'rel': ['full', 'default']}], 'links': [{'language': 'en', 'rel': ['clubhouse', 'desktop'], 'href': 'https://www.espn.in/cricket/team/_/id/28/namibia', 'text': 'Clubhouse', 'shortText': 'Clubhouse', 'isExternal': False, 'isPremium': False}]}, 'stats': [{'name': 'rank', 'displayName': 'rank', 'shortDisplayName': 'R', 'description': 'Rank', 'abbreviation': 'R', 'type': 'rank', 'value': 1, 'displayValue': '1'}, {'name': 'matchesPlayed', 'displayName': 'Matches Played', 'shortDisplayName': 'Mat', 'description': 'The number of matches played.', 'abbreviation': 'M', 'type': 'matchesplayed', 'value': 2, 'displayValue': '2'}, {'name': 'matchesWon', 'displayName': 'Matches Won', 'shortDisplayName': 'Won', 'description': 'The number of matches won.', 'abbreviation': 'W', 'type': 'matcheswon', 'value': 2, 'displayValue': '2'}, {'name': 'matchesLost', 'displayName': 'Matches Lost', 'shortDisplayName': 'Lost', 'description': 'The number of matches lost.', 'abbreviation': 'L', 'type': 'matcheslost', 'value': 0, 'displayValue': '0'}, {'name': 'noresult', 'displayName': 'No Result', 'shortDisplayName': 'N/R', 'description': 'The number of matches abandoned.', 'abbreviation': 'N/R', 'type': 'noresult', 'value': 0, 'displayValue': '0'}, {'name': 'matchPoints', 'displayName': 'Points', 'shortDisplayName': 'Pts', 'description': 'Number of points awarded.', 'abbreviation': 'PT', 'type': 'matchpoints', 'value': 4, 'displayValue': '4'}, {'name': 'matchesTied', 'displayName': 'Matches Tied', 'shortDisplayName': 'Tied', 'description': 'The number of matches tied.', 'abbreviation': 'T', 'type': 'matchestied', 'value': 0, 'displayValue': '0'}, {'name': 'netrr', 'displayName': 'Net RR', 'shortDisplayName': 'NET RR', 'description': 'Net Run Rate', 'abbreviation': 'NRR', 'type': 'nrr', 'value': 2.753, 'displayValue': '2.753'}, {'name': 'for', 'displayName': 'For', 'shortDisplayName': 'FOR', 'description': 'For', 'abbreviation': 'FOR', 'type': 'for', 'value': 5.495, 'displayValue': '533/97.0'}, {'name': 'against', 'displayName': 'Against', 'shortDisplayName': 'Against', 'description': 'Against', 'abbreviation': 'Against', 'type': 'against', 'value': 2.742, 'displayValue': '266/97.0'}, {'id': '1', 'name': 'Total', 'abbreviation': 'Total', 'displayName': 'Overall', 'shortDisplayName': 'OVER', 'description': 'Overall Record', 'type': 'total', 'summary': '', 'displayValu"
+}

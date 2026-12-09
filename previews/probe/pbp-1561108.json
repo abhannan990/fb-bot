@@ -1,0 +1,1147 @@
+{
+ "keys": [
+  "id",
+  "clock",
+  "date",
+  "playType",
+  "team",
+  "mediaId",
+  "period",
+  "periodText",
+  "preText",
+  "text",
+  "postText",
+  "shortText",
+  "homeScore",
+  "awayScore",
+  "scoreValue",
+  "sequence",
+  "athletesInvolved",
+  "bowler",
+  "otherBowler",
+  "batsman",
+  "otherBatsman",
+  "innings",
+  "over",
+  "dismissal",
+  "bbbTimestamp"
+ ],
+ "last": [
+  {
+   "id": "110040",
+   "clock": "00:00",
+   "date": "2026-12-09T09:00Z",
+   "playType": {
+    "id": "1",
+    "description": "run"
+   },
+   "team": {
+    "id": "17",
+    "name": "Canada",
+    "abbreviation": "CAN",
+    "displayName": "Canada"
+   },
+   "mediaId": 0,
+   "period": 1,
+   "periodText": "1st innings",
+   "preText": "",
+   "text": "",
+   "postText": "",
+   "shortText": "Stewart to Aaditya Varadarajan, 1 run",
+   "homeScore": "46/2",
+   "awayScore": "0",
+   "scoreValue": 1,
+   "sequence": 101004,
+   "athletesInvolved": [
+    {
+     "id": "1444109",
+     "name": "Aaditya Varadarajan",
+     "shortName": "",
+     "displayName": "Aaditya Varadarajan"
+    },
+    {
+     "id": "1098186",
+     "name": "Grant Stewart",
+     "shortName": "Stewart",
+     "displayName": "Grant Stewart"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "1098186",
+     "name": "Grant Stewart",
+     "shortName": "Stewart",
+     "fullName": "Grant Stewart",
+     "displayName": "Grant Stewart"
+    },
+    "team": {
+     "id": "31",
+     "name": "Italy",
+     "abbreviation": "ITA",
+     "displayName": "Italy"
+    },
+    "maidens": 0,
+    "balls": 34,
+    "wickets": 1,
+    "overs": 5.4,
+    "conceded": 18
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "1323418",
+     "name": "Ali Hasan",
+     "shortName": "Ali Hasan",
+     "fullName": "Ali Hasan",
+     "displayName": "Ali Hasan"
+    },
+    "team": {
+     "id": "31",
+     "name": "Italy",
+     "abbreviation": "ITA",
+     "displayName": "Italy"
+    },
+    "maidens": 1,
+    "balls": 30,
+    "wickets": 1,
+    "overs": 5.0,
+    "conceded": 26
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1444109",
+     "name": "Aaditya Varadarajan",
+     "shortName": "",
+     "fullName": "Aaditya Varadarajan",
+     "displayName": "Aaditya Varadarajan"
+    },
+    "team": {
+     "id": "17",
+     "name": "Canada",
+     "abbreviation": "CAN",
+     "displayName": "Canada"
+    },
+    "totalRuns": 2,
+    "faced": 3,
+    "fours": 0,
+    "runs": 1,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "1419054",
+     "name": "Yuvraaj Samra",
+     "shortName": "Samra",
+     "fullName": "Yuvraaj Singh Samra",
+     "displayName": "Yuvraaj Samra"
+    },
+    "team": {
+     "id": "17",
+     "name": "Canada",
+     "abbreviation": "CAN",
+     "displayName": "Canada"
+    },
+    "totalRuns": 24,
+    "faced": 30,
+    "fours": 4,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298905",
+    "runRate": 4.31,
+    "remainingBalls": 0,
+    "byes": 0,
+    "number": 1,
+    "balls": 64,
+    "noBalls": 0,
+    "wickets": 2,
+    "legByes": 0,
+    "ballLimit": 0,
+    "target": 0,
+    "session": 0,
+    "day": 0,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingOvers": 0.0,
+    "totalRuns": 1,
+    "wides": 0,
+    "runs": 46
+   },
+   "over": {
+    "ball": 4,
+    "balls": 6,
+    "complete": false,
+    "limit": 0.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 11,
+    "runs": 3,
+    "wickets": 0,
+    "overs": 10.4,
+    "actual": 10.4,
+    "unique": 10.04
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "1098186",
+      "name": "Grant Stewart",
+      "shortName": "Stewart",
+      "fullName": "Grant Stewart",
+      "displayName": "Grant Stewart"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1444109",
+      "name": "Aaditya Varadarajan",
+      "shortName": "",
+      "fullName": "Aaditya Varadarajan",
+      "displayName": "Aaditya Varadarajan"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 0
+  },
+  {
+   "id": "110050",
+   "clock": "00:00",
+   "date": "2026-12-09T09:00Z",
+   "playType": {
+    "id": "1",
+    "description": "run"
+   },
+   "team": {
+    "id": "17",
+    "name": "Canada",
+    "abbreviation": "CAN",
+    "displayName": "Canada"
+   },
+   "mediaId": 0,
+   "period": 1,
+   "periodText": "1st innings",
+   "preText": "",
+   "text": "",
+   "postText": "",
+   "shortText": "Stewart to Samra, 1 run",
+   "homeScore": "47/2",
+   "awayScore": "0",
+   "scoreValue": 1,
+   "sequence": 101005,
+   "athletesInvolved": [
+    {
+     "id": "1419054",
+     "name": "Yuvraaj Samra",
+     "shortName": "Samra",
+     "displayName": "Yuvraaj Samra"
+    },
+    {
+     "id": "1098186",
+     "name": "Grant Stewart",
+     "shortName": "Stewart",
+     "displayName": "Grant Stewart"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "1098186",
+     "name": "Grant Stewart",
+     "shortName": "Stewart",
+     "fullName": "Grant Stewart",
+     "displayName": "Grant Stewart"
+    },
+    "team": {
+     "id": "31",
+     "name": "Italy",
+     "abbreviation": "ITA",
+     "displayName": "Italy"
+    },
+    "maidens": 0,
+    "balls": 35,
+    "wickets": 1,
+    "overs": 5.5,
+    "conceded": 19
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "1323418",
+     "name": "Ali Hasan",
+     "shortName": "Ali Hasan",
+     "fullName": "Ali Hasan",
+     "displayName": "Ali Hasan"
+    },
+    "team": {
+     "id": "31",
+     "name": "Italy",
+     "abbreviation": "ITA",
+     "displayName": "Italy"
+    },
+    "maidens": 1,
+    "balls": 30,
+    "wickets": 1,
+    "overs": 5.0,
+    "conceded": 26
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1419054",
+     "name": "Yuvraaj Samra",
+     "shortName": "Samra",
+     "fullName": "Yuvraaj Singh Samra",
+     "displayName": "Yuvraaj Samra"
+    },
+    "team": {
+     "id": "17",
+     "name": "Canada",
+     "abbreviation": "CAN",
+     "displayName": "Canada"
+    },
+    "totalRuns": 25,
+    "faced": 31,
+    "fours": 4,
+    "runs": 1,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "1444109",
+     "name": "Aaditya Varadarajan",
+     "shortName": "",
+     "fullName": "Aaditya Varadarajan",
+     "displayName": "Aaditya Varadarajan"
+    },
+    "team": {
+     "id": "17",
+     "name": "Canada",
+     "abbreviation": "CAN",
+     "displayName": "Canada"
+    },
+    "totalRuns": 2,
+    "faced": 3,
+    "fours": 0,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298905",
+    "runRate": 4.33,
+    "remainingBalls": 0,
+    "byes": 0,
+    "number": 1,
+    "balls": 65,
+    "noBalls": 0,
+    "wickets": 2,
+    "legByes": 0,
+    "ballLimit": 0,
+    "target": 0,
+    "session": 0,
+    "day": 0,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingOvers": 0.0,
+    "totalRuns": 1,
+    "wides": 0,
+    "runs": 47
+   },
+   "over": {
+    "ball": 5,
+    "balls": 6,
+    "complete": false,
+    "limit": 0.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 11,
+    "runs": 3,
+    "wickets": 0,
+    "overs": 10.5,
+    "actual": 10.5,
+    "unique": 10.05
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "1098186",
+      "name": "Grant Stewart",
+      "shortName": "Stewart",
+      "fullName": "Grant Stewart",
+      "displayName": "Grant Stewart"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1419054",
+      "name": "Yuvraaj Samra",
+      "shortName": "Samra",
+      "fullName": "Yuvraaj Singh Samra",
+      "displayName": "Yuvraaj Samra"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 0
+  },
+  {
+   "id": "110060",
+   "clock": "00:00",
+   "date": "2026-12-09T09:00Z",
+   "playType": {
+    "id": "2",
+    "description": "no run"
+   },
+   "team": {
+    "id": "17",
+    "name": "Canada",
+    "abbreviation": "CAN",
+    "displayName": "Canada"
+   },
+   "mediaId": 0,
+   "period": 1,
+   "periodText": "1st innings",
+   "preText": "",
+   "text": "",
+   "postText": "",
+   "shortText": "Stewart to Aaditya Varadarajan, no run",
+   "homeScore": "47/2",
+   "awayScore": "0",
+   "scoreValue": 0,
+   "sequence": 101006,
+   "athletesInvolved": [
+    {
+     "id": "1444109",
+     "name": "Aaditya Varadarajan",
+     "shortName": "",
+     "displayName": "Aaditya Varadarajan"
+    },
+    {
+     "id": "1098186",
+     "name": "Grant Stewart",
+     "shortName": "Stewart",
+     "displayName": "Grant Stewart"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "1098186",
+     "name": "Grant Stewart",
+     "shortName": "Stewart",
+     "fullName": "Grant Stewart",
+     "displayName": "Grant Stewart"
+    },
+    "team": {
+     "id": "31",
+     "name": "Italy",
+     "abbreviation": "ITA",
+     "displayName": "Italy"
+    },
+    "maidens": 0,
+    "balls": 36,
+    "wickets": 1,
+    "overs": 6.0,
+    "conceded": 19
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "1323418",
+     "name": "Ali Hasan",
+     "shortName": "Ali Hasan",
+     "fullName": "Ali Hasan",
+     "displayName": "Ali Hasan"
+    },
+    "team": {
+     "id": "31",
+     "name": "Italy",
+     "abbreviation": "ITA",
+     "displayName": "Italy"
+    },
+    "maidens": 1,
+    "balls": 30,
+    "wickets": 1,
+    "overs": 5.0,
+    "conceded": 26
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1444109",
+     "name": "Aaditya Varadarajan",
+     "shortName": "",
+     "fullName": "Aaditya Varadarajan",
+     "displayName": "Aaditya Varadarajan"
+    },
+    "team": {
+     "id": "17",
+     "name": "Canada",
+     "abbreviation": "CAN",
+     "displayName": "Canada"
+    },
+    "totalRuns": 2,
+    "faced": 4,
+    "fours": 0,
+    "runs": 0,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "1419054",
+     "name": "Yuvraaj Samra",
+     "shortName": "Samra",
+     "fullName": "Yuvraaj Singh Samra",
+     "displayName": "Yuvraaj Samra"
+    },
+    "team": {
+     "id": "17",
+     "name": "Canada",
+     "abbreviation": "CAN",
+     "displayName": "Canada"
+    },
+    "totalRuns": 25,
+    "faced": 31,
+    "fours": 4,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298905",
+    "runRate": 4.27,
+    "remainingBalls": 0,
+    "byes": 0,
+    "number": 1,
+    "balls": 66,
+    "noBalls": 0,
+    "wickets": 2,
+    "legByes": 0,
+    "ballLimit": 0,
+    "target": 0,
+    "session": 0,
+    "day": 0,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingOvers": 0.0,
+    "totalRuns": 0,
+    "wides": 0,
+    "runs": 47
+   },
+   "over": {
+    "ball": 6,
+    "balls": 6,
+    "complete": true,
+    "limit": 0.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 11,
+    "runs": 3,
+    "wickets": 0,
+    "overs": 11.0,
+    "actual": 10.6,
+    "unique": 10.06
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "1098186",
+      "name": "Grant Stewart",
+      "shortName": "Stewart",
+      "fullName": "Grant Stewart",
+      "displayName": "Grant Stewart"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1444109",
+      "name": "Aaditya Varadarajan",
+      "shortName": "",
+      "fullName": "Aaditya Varadarajan",
+      "displayName": "Aaditya Varadarajan"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 0
+  },
+  {
+   "id": "111010",
+   "clock": "00:00",
+   "date": "2026-12-09T09:00Z",
+   "playType": {
+    "id": "2",
+    "description": "no run"
+   },
+   "team": {
+    "id": "17",
+    "name": "Canada",
+    "abbreviation": "CAN",
+    "displayName": "Canada"
+   },
+   "mediaId": 0,
+   "period": 1,
+   "periodText": "1st innings",
+   "preText": "",
+   "text": "",
+   "postText": "",
+   "shortText": "Smuts to Samra, no run",
+   "homeScore": "47/2",
+   "awayScore": "0",
+   "scoreValue": 0,
+   "sequence": 101101,
+   "athletesInvolved": [
+    {
+     "id": "1419054",
+     "name": "Yuvraaj Samra",
+     "shortName": "Samra",
+     "displayName": "Yuvraaj Samra"
+    },
+    {
+     "id": "280490",
+     "name": "JJ Smuts",
+     "shortName": "Smuts",
+     "displayName": "JJ Smuts"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "280490",
+     "name": "JJ Smuts",
+     "shortName": "Smuts",
+     "fullName": "Jon-Jon Trevor Smuts",
+     "displayName": "JJ Smuts"
+    },
+    "team": {
+     "id": "31",
+     "name": "Italy",
+     "abbreviation": "ITA",
+     "displayName": "Italy"
+    },
+    "maidens": 0,
+    "balls": 1,
+    "wickets": 0,
+    "overs": 0.1,
+    "conceded": 0
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "1098186",
+     "name": "Grant Stewart",
+     "shortName": "Stewart",
+     "fullName": "Grant Stewart",
+     "displayName": "Grant Stewart"
+    },
+    "team": {
+     "id": "31",
+     "name": "Italy",
+     "abbreviation": "ITA",
+     "displayName": "Italy"
+    },
+    "maidens": 0,
+    "balls": 36,
+    "wickets": 1,
+    "overs": 6.0,
+    "conceded": 19
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1419054",
+     "name": "Yuvraaj Samra",
+     "shortName": "Samra",
+     "fullName": "Yuvraaj Singh Samra",
+     "displayName": "Yuvraaj Samra"
+    },
+    "team": {
+     "id": "17",
+     "name": "Canada",
+     "abbreviation": "CAN",
+     "displayName": "Canada"
+    },
+    "totalRuns": 25,
+    "faced": 32,
+    "fours": 4,
+    "runs": 0,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "1444109",
+     "name": "Aaditya Varadarajan",
+     "shortName": "",
+     "fullName": "Aaditya Varadarajan",
+     "displayName": "Aaditya Varadarajan"
+    },
+    "team": {
+     "id": "17",
+     "name": "Canada",
+     "abbreviation": "CAN",
+     "displayName": "Canada"
+    },
+    "totalRuns": 2,
+    "faced": 4,
+    "fours": 0,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298905",
+    "runRate": 4.2,
+    "remainingBalls": 0,
+    "byes": 0,
+    "number": 1,
+    "balls": 67,
+    "noBalls": 0,
+    "wickets": 2,
+    "legByes": 0,
+    "ballLimit": 0,
+    "target": 0,
+    "session": 0,
+    "day": 0,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingOvers": 0.0,
+    "totalRuns": 0,
+    "wides": 0,
+    "runs": 47
+   },
+   "over": {
+    "ball": 1,
+    "balls": 6,
+    "complete": false,
+    "limit": 0.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 12,
+    "runs": 3,
+    "wickets": 0,
+    "overs": 11.1,
+    "actual": 11.1,
+    "unique": 11.01
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "280490",
+      "name": "JJ Smuts",
+      "shortName": "Smuts",
+      "fullName": "Jon-Jon Trevor Smuts",
+      "displayName": "JJ Smuts"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1419054",
+      "name": "Yuvraaj Samra",
+      "shortName": "Samra",
+      "fullName": "Yuvraaj Singh Samra",
+      "displayName": "Yuvraaj Samra"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 0
+  },
+  {
+   "id": "111020",
+   "clock": "00:00",
+   "date": "2026-12-09T09:00Z",
+   "playType": {
+    "id": "1",
+    "description": "run"
+   },
+   "team": {
+    "id": "17",
+    "name": "Canada",
+    "abbreviation": "CAN",
+    "displayName": "Canada"
+   },
+   "mediaId": 0,
+   "period": 1,
+   "periodText": "1st innings",
+   "preText": "",
+   "text": "",
+   "postText": "",
+   "shortText": "Smuts to Samra, 2 runs",
+   "homeScore": "49/2",
+   "awayScore": "0",
+   "scoreValue": 2,
+   "sequence": 101102,
+   "athletesInvolved": [
+    {
+     "id": "1419054",
+     "name": "Yuvraaj Samra",
+     "shortName": "Samra",
+     "displayName": "Yuvraaj Samra"
+    },
+    {
+     "id": "280490",
+     "name": "JJ Smuts",
+     "shortName": "Smuts",
+     "displayName": "JJ Smuts"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "280490",
+     "name": "JJ Smuts",
+     "shortName": "Smuts",
+     "fullName": "Jon-Jon Trevor Smuts",
+     "displayName": "JJ Smuts"
+    },
+    "team": {
+     "id": "31",
+     "name": "Italy",
+     "abbreviation": "ITA",
+     "displayName": "Italy"
+    },
+    "maidens": 0,
+    "balls": 2,
+    "wickets": 0,
+    "overs": 0.2,
+    "conceded": 2
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "1098186",
+     "name": "Grant Stewart",
+     "shortName": "Stewart",
+     "fullName": "Grant Stewart",
+     "displayName": "Grant Stewart"
+    },
+    "team": {
+     "id": "31",
+     "name": "Italy",
+     "abbreviation": "ITA",
+     "displayName": "Italy"
+    },
+    "maidens": 0,
+    "balls": 36,
+    "wickets": 1,
+    "overs": 6.0,
+    "conceded": 19
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1419054",
+     "name": "Yuvraaj Samra",
+     "shortName": "Samra",
+     "fullName": "Yuvraaj Singh Samra",
+     "displayName": "Yuvraaj Samra"
+    },
+    "team": {
+     "id": "17",
+     "name": "Canada",
+     "abbreviation": "CAN",
+     "displayName": "Canada"
+    },
+    "totalRuns": 27,
+    "faced": 33,
+    "fours": 4,
+    "runs": 2,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "1444109",
+     "name": "Aaditya Varadarajan",
+     "shortName": "",
+     "fullName": "Aaditya Varadarajan",
+     "displayName": "Aaditya Varadarajan"
+    },
+    "team": {
+     "id": "17",
+     "name": "Canada",
+     "abbreviation": "CAN",
+     "displayName": "Canada"
+    },
+    "totalRuns": 2,
+    "faced": 4,
+    "fours": 0,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298905",
+    "runRate": 4.32,
+    "remainingBalls": 0,
+    "byes": 0,
+    "number": 1,
+    "balls": 68,
+    "noBalls": 0,
+    "wickets": 2,
+    "legByes": 0,
+    "ballLimit": 0,
+    "target": 0,
+    "session": 0,
+    "day": 0,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingOvers": 0.0,
+    "totalRuns": 2,
+    "wides": 0,
+    "runs": 49
+   },
+   "over": {
+    "ball": 2,
+    "balls": 6,
+    "complete": false,
+    "limit": 0.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 12,
+    "runs": 3,
+    "wickets": 0,
+    "overs": 11.2,
+    "actual": 11.2,
+    "unique": 11.02
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "280490",
+      "name": "JJ Smuts",
+      "shortName": "Smuts",
+      "fullName": "Jon-Jon Trevor Smuts",
+      "displayName": "JJ Smuts"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1419054",
+      "name": "Yuvraaj Samra",
+      "shortName": "Samra",
+      "fullName": "Yuvraaj Singh Samra",
+      "displayName": "Yuvraaj Samra"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 0
+  },
+  {
+   "id": "111030",
+   "clock": "00:00",
+   "date": "2026-12-09T09:00Z",
+   "playType": {
+    "id": "2",
+    "description": "no run"
+   },
+   "team": {
+    "id": "17",
+    "name": "Canada",
+    "abbreviation": "CAN",
+    "displayName": "Canada"
+   },
+   "mediaId": 0,
+   "period": 1,
+   "periodText": "1st innings",
+   "preText": "",
+   "text": "",
+   "postText": "",
+   "shortText": "Smuts to Samra, no run",
+   "homeScore": "49/2",
+   "awayScore": "0",
+   "scoreValue": 0,
+   "sequence": 101103,
+   "athletesInvolved": [
+    {
+     "id": "1419054",
+     "name": "Yuvraaj Samra",
+     "shortName": "Samra",
+     "displayName": "Yuvraaj Samra"
+    },
+    {
+     "id": "280490",
+     "name": "JJ Smuts",
+     "shortName": "Smuts",
+     "displayName": "JJ Smuts"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "280490",
+     "name": "JJ Smuts",
+     "shortName": "Smuts",
+     "fullName": "Jon-Jon Trevor Smuts",
+     "displayName": "JJ Smuts"
+    },
+    "team": {
+     "id": "31",
+     "name": "Italy",
+     "abbreviation": "ITA",
+     "displayName": "Italy"
+    },
+    "maidens": 0,
+    "balls": 3,
+    "wickets": 0,
+    "overs": 0.3,
+    "conceded": 2
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "1098186",
+     "name": "Grant Stewart",
+     "shortName": "Stewart",
+     "fullName": "Grant Stewart",
+     "displayName": "Grant Stewart"
+    },
+    "team": {
+     "id": "31",
+     "name": "Italy",
+     "abbreviation": "ITA",
+     "displayName": "Italy"
+    },
+    "maidens": 0,
+    "balls": 36,
+    "wickets": 1,
+    "overs": 6.0,
+    "conceded": 19
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1419054",
+     "name": "Yuvraaj Samra",
+     "shortName": "Samra",
+     "fullName": "Yuvraaj Singh Samra",
+     "displayName": "Yuvraaj Samra"
+    },
+    "team": {
+     "id": "17",
+     "name": "Canada",
+     "abbreviation": "CAN",
+     "displayName": "Canada"
+    },
+    "totalRuns": 27,
+    "faced": 34,
+    "fours": 4,
+    "runs": 0,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "1444109",
+     "name": "Aaditya Varadarajan",
+     "shortName": "",
+     "fullName": "Aaditya Varadarajan",
+     "displayName": "Aaditya Varadarajan"
+    },
+    "team": {
+     "id": "17",
+     "name": "Canada",
+     "abbreviation": "CAN",
+     "displayName": "Canada"
+    },
+    "totalRuns": 2,
+    "faced": 4,
+    "fours": 0,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298905",
+    "runRate": 4.26,
+    "remainingBalls": 0,
+    "byes": 0,
+    "number": 1,
+    "balls": 69,
+    "noBalls": 0,
+    "wickets": 2,
+    "legByes": 0,
+    "ballLimit": 0,
+    "target": 0,
+    "session": 0,
+    "day": 0,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingOvers": 0.0,
+    "totalRuns": 0,
+    "wides": 0,
+    "runs": 49
+   },
+   "over": {
+    "ball": 3,
+    "balls": 6,
+    "complete": false,
+    "limit": 0.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 12,
+    "runs": 3,
+    "wickets": 0,
+    "overs": 11.3,
+    "actual": 11.3,
+    "unique": 11.03
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "280490",
+      "name": "JJ Smuts",
+      "shortName": "Smuts",
+      "fullName": "Jon-Jon Trevor Smuts",
+      "displayName": "JJ Smuts"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1419054",
+      "name": "Yuvraaj Samra",
+      "shortName": "Samra",
+      "fullName": "Yuvraaj Singh Samra",
+      "displayName": "Yuvraaj Samra"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 0
+  }
+ ]
+}

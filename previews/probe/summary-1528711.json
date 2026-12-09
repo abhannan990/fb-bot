@@ -1,0 +1,1724 @@
+{
+ "situation": {
+  "odds": []
+ },
+ "notes": [
+  {
+   "href": "https://www.cricinfo.com/ci/engine/records/index.html?class=1",
+   "text": "Test no. 2650",
+   "type": "matchnumber"
+  },
+  {
+   "href": "https://www.cricinfo.com/ci/engine/series/index.html?season=2026/27",
+   "text": "2026/27",
+   "type": "season"
+  },
+  {
+   "text": "9,10,11,12,13 December 2026 (5-day match)",
+   "type": "matchdays"
+  },
+  {
+   "text": "Australia , elected to bat first",
+   "type": "toss"
+  },
+  {
+   "text": "Sreshth Shah",
+   "type": "livecommentator"
+  },
+  {
+   "text": "Chetan Kumar",
+   "type": "livescorer"
+  },
+  {
+   "dayNumber": "1",
+   "id": "777422",
+   "text": "Drinks: Australia - 38/2 in 13.3 overs (J Clayton 9)",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "1",
+   "id": "777425",
+   "text": "Australia: 50 runs in 17.2 overs (104 balls),  Extras 1",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "1",
+   "id": "777432",
+   "text": "3rd Wicket: 50 runs in 75 balls (J Clayton 20, SPD Smith 28, Ex 2)",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "1",
+   "id": "777434",
+   "text": "Lunch: Australia - 93/2 in 28.0 overs (J Clayton 34, SPD Smith 28)",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "1",
+   "id": "777448",
+   "text": "Australia: 100 runs in 31.1 overs (188 balls),  Extras 3",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "1",
+   "id": "777456",
+   "text": "Drinks: Australia - 127/3 in 36.0 overs (J Clayton 49, C Green 19)",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "1",
+   "id": "777458",
+   "text": "J Clayton: 50 off 102 balls (11 x 4)",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "1",
+   "id": "777463",
+   "text": "4th Wicket: 50 runs in 65 balls (J Clayton 27, C Green 23, Ex 0)",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "1",
+   "id": "777466",
+   "text": "Australia: 150 runs in 42.1 overs (254 balls),  Extras 3",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "1",
+   "id": "777472",
+   "text": "Drinks: Australia - 177/3 in 46.0 overs (J Clayton 78, C Green 40)",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "1",
+   "id": "777477",
+   "text": "C Green: 50 off 55 balls (8 x 4)",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "1",
+   "id": "777478",
+   "text": "4th Wicket: 100 runs in 121 balls (J Clayton 48, C Green 52, Ex 0)",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "1",
+   "id": "777479",
+   "text": "Australia: 200 runs in 51.5 overs (312 balls),  Extras 3",
+   "type": "matchnote"
+  }
+ ],
+ "gameInfo": {
+  "venue": {
+   "id": "1126475",
+   "fullName": "Perth Stadium",
+   "shortName": "Perth Stadium",
+   "address": {
+    "city": "Perth",
+    "zipCode": "",
+    "country": "Australia",
+    "summary": ""
+   },
+   "capacity": 0,
+   "grass": false,
+   "images": [],
+   "links": [
+    {
+     "language": "en",
+     "rel": [
+      "ground",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/content/ground/1126475.html",
+     "text": "Ground",
+     "shortText": "Ground",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ]
+  },
+  "weather": {
+   "temperature": "",
+   "skyCode": "",
+   "highTemperature": "",
+   "lowTemperature": "",
+   "city": "",
+   "country": "",
+   "source": "",
+   "sourceLogo": {
+    "href": "",
+    "width": "",
+    "height": "",
+    "alt": ""
+   },
+   "skyImage": {
+    "href": "",
+    "width": "",
+    "height": "",
+    "alt": ""
+   }
+  },
+  "officials": [
+   {
+    "displayName": "Richard Kettleborough",
+    "flag": {
+     "alt": "England",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/eng.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/15872.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 1,
+    "position": {
+     "displayName": "umpire",
+     "name": "umpire"
+    }
+   },
+   {
+    "displayName": "Sharfuddoula",
+    "flag": {
+     "alt": "Bangladesh",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/ban.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/56128.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 2,
+    "position": {
+     "displayName": "umpire",
+     "name": "umpire"
+    }
+   },
+   {
+    "displayName": "Adrian Holdstock",
+    "flag": {
+     "alt": "South Africa",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/rsa.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/45448.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 3,
+    "position": {
+     "displayName": "tv umpire",
+     "name": "tv umpire"
+    }
+   },
+   {
+    "displayName": "Richie Richardson",
+    "flag": {
+     "alt": "West Indies",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/wi.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/52810.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 4,
+    "position": {
+     "displayName": "referee",
+     "name": "referee"
+    }
+   },
+   {
+    "displayName": "Phillip Gillespie",
+    "flag": {
+     "alt": "Australia",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/588730.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 5,
+    "position": {
+     "displayName": "reserve umpire",
+     "name": "reserve umpire"
+    }
+   }
+  ]
+ },
+ "debuts": [
+  {
+   "team": {
+    "id": "2",
+    "name": "Australia",
+    "nickname": "Australia",
+    "abbreviation": "AUS",
+    "displayName": "Australia",
+    "shortDisplayName": "AUS",
+    "color": "#f3f702",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "roster": [
+    {
+     "athlete": {
+      "id": "1202236",
+      "guid": "",
+      "uid": "s:200~a:1202236",
+      "name": "Jack Clayton",
+      "firstName": "Jack",
+      "lastName": "Clayton",
+      "fullName": "Jack Clayton",
+      "displayName": "Jack Clayton",
+      "battingName": "J Clayton",
+      "fieldingName": "Clayton",
+      "flag": {
+       "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2.png",
+       "width": 500,
+       "height": 500,
+       "alt": "AUS",
+       "rel": [
+        "full",
+        "default"
+       ]
+      },
+      "debuts": [
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1472510/events/1528711"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1528680/events/1528711"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1528681/events/1528711"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1270433/events/1270453"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1322366/events/1322388"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1269637/events/1269674"
+       }
+      ],
+      "links": [
+       {
+        "language": "en",
+        "rel": [
+         "playercard",
+         "desktop"
+        ],
+        "href": "https://www.cricinfo.com/ci/content/player/1202236.html",
+        "text": "Player Card",
+        "shortText": "Player Card",
+        "isExternal": false,
+        "isPremium": false
+       }
+      ]
+     }
+    },
+    {
+     "athlete": {
+      "id": "1205981",
+      "guid": "",
+      "uid": "s:200~a:1205981",
+      "name": "Corey Rocchiccioli",
+      "firstName": "Corey",
+      "lastName": "Rocchiccioli",
+      "fullName": "Corey J Rocchiccioli",
+      "displayName": "Corey Rocchiccioli",
+      "battingName": "CJ Rocchiccioli",
+      "fieldingName": "Rocchiccioli",
+      "flag": {
+       "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2.png",
+       "width": 500,
+       "height": 500,
+       "alt": "AUS",
+       "rel": [
+        "full",
+        "default"
+       ]
+      },
+      "debuts": [
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1472510/events/1528711"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1528680/events/1528711"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1528681/events/1528711"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1270433/events/1270436"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1444469/events/1444486"
+       },
+       {
+        "$ref": "http://new.core.espnuk.org/v2/sports/cricket/leagues/1324623/events/1324670"
+       }
+      ],
+      "links": [
+       {
+        "language": "en",
+        "rel": [
+         "playercard",
+         "desktop"
+        ],
+        "href": "https://www.cricinfo.com/ci/content/player/1205981.html",
+        "text": "Player Card",
+        "shortText": "Player Card",
+        "isExternal": false,
+        "isPremium": false
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "pickcenter": [],
+ "odds": [],
+ "againstTheSpread": [],
+ "rosters": "[{'homeAway': 'home', 'winner': False, 'team': {'id': '2', 'abbreviation': 'AUS', 'displayName': 'Australia', 'color': '#f3f702', 'logos': [{'href': 'https://a.espncdn.com/i/teamlogos/cricket/500/2.png', 'rel': ['full', 'default']}]}, 'roster': [{'captain': False, 'active': False, 'activeName': 'player', 'starter': True, 'athlete': {'id': '530011', 'guid': 'fada420f-c212-af38-00ff-feb575589f1a', 'uid': 's:200~a:530011', 'name': 'Travis Head', 'lastName': 'Head', 'shortName': 'Head', 'fullName': 'Travis Michael Head', 'displayName': 'Travis Head', 'style': [{'description': 'Left-hand bat', 'shortDescription': 'Lhb', 'type': 'batting'}, {'description': 'Right-arm offbreak', 'shortDescription': 'Ob', 'type': 'bowling'}], 'position': {'$ref': 'http://new.core.espnuk.org/v2/sports/cricket/positions/MBT', 'id': 'MBT', 'name': 'Middle-order batter', 'abbreviation': 'MBT', 'leaf': True, 'parent': {'$ref': 'http://new.core.espnuk.org/v2/sports/cricket/positions/MBT'}}, 'battingName': 'TM Head', 'fieldingName': 'Head', 'headshot': {'href': 'https://a.espncdn.com/i/headshots/cricket/players/full/530011.png', 'rel': ['full', 'default']}, 'links': [{'language': 'en', 'rel': ['playercard', 'desktop'], 'href': 'https://www.cricinfo.com/ci/content/player/530011.html', 'text': 'Player Card', 'shortText': 'Player Card', 'isExternal': False, 'isPremium': False}]}, 'position': {'id': 'UKN', 'name': 'Unknown', 'abbreviation': 'UKN'}, 'linescores': [{'period': 1, 'mediaId': 0, 'linescores': [{'order': 1, 'mediaId': 0, 'statistics': {'id': '0', 'name': 'Total', 'abbreviation': 'Total', 'categories': [{'name': 'general', 'stats': [{'name': 'ballsFaced', 'value': 12, 'displayValue': '12'}, {'name': 'batted', 'value': 1, 'displayValue': '1'}, {'name': 'battingPosition', 'value': 1, 'displayValue': '1'}, {'name': 'dismissal', 'value': 1, 'displayValue': '1'}, {'name': 'dismissalCard', 'value': 'c', 'displayValue': 'c'}, {'name': 'ducks', 'value': 0, 'displayValue': '0'}, {'name': 'fielderKeeper', 'value': 1, 'displayValue': '1'}, {'name': 'fielderSub', 'value': 0, 'displayValue': '0'}, {'name': 'fiftyPlus', 'value': 0, 'displayValue': '0'}, {'name': 'fours', 'value': 0, 'displayValue': '0'}, {'name': 'hundreds', 'value': 0, 'displayValue': '0'}, {'name': 'innings', 'value': 1, 'displayValue': '1'}, {'name': 'inningsNumber', 'value': 1, 'displayValue': '1'}, {'name': 'minutes', 'value': 0, 'displayValue': ''}, {'name': 'notouts', 'value': 0, 'displayValue': '0'}, {'name': 'outs', 'value': 1, 'displayValue': '1'}, {'name': 'retiredDescription', 'value': 0, 'displayValue': ''}, {'name': 'runs', 'value': 3, 'displayValue': '3'}, {'name': 'sixes', 'value': 0, 'displayValue': '0'}, {'name': 'strikeRate', 'value': 25, 'displayValue': '25'}]}], 'batting': {'active': False, 'activeName': '', 'order': 1, 'outDetails': {'bowler': {'$ref': 'http://new.core.espnuk.org/v2/sports/cricket/athletes/506612', 'displayName': 'Matt Henry', 'firstName': 'Matthew', 'fullName': 'Matthew James Hen",
+ "matchcards": [],
+ "leaders": [
+  {
+   "team": {
+    "id": "2",
+    "uid": "s:200~t:2",
+    "displayName": "Australia",
+    "abbreviation": "AUS",
+    "links": [
+     {
+      "href": "https://www.espn.in/cricket/team/_/id/2/australia",
+      "text": "Clubhouse"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/2.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "linescores": [
+    {
+     "period": 1,
+     "isBatting": true,
+     "leaders": [
+      {
+       "name": "runs",
+       "displayName": "Runs",
+       "leaders": [
+        {
+         "displayValue": "87",
+         "value": "87",
+         "athlete": {
+          "id": "1202236",
+          "guid": "",
+          "uid": "s:200~a:1202236",
+          "name": "Jack Clayton",
+          "lastName": "Clayton",
+          "shortName": "Clayton",
+          "fullName": "Jack Clayton",
+          "displayName": "Jack Clayton",
+          "position": {
+           "name": "Batter",
+           "abbreviation": "BT"
+          },
+          "battingName": "J Clayton",
+          "fieldingName": "Clayton",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1202236.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "1"
+        },
+        {
+         "displayValue": "57",
+         "value": "57",
+         "athlete": {
+          "id": "1076713",
+          "guid": "1b27bf81-d048-6de3-5fe0-ce0253d1fa62",
+          "uid": "s:200~a:1076713",
+          "name": "Cameron Green",
+          "lastName": "Green",
+          "shortName": "Green",
+          "fullName": "Cameron Donald Green",
+          "displayName": "Cameron Green",
+          "position": {
+           "name": "Batting allrounder",
+           "abbreviation": "BTA"
+          },
+          "battingName": "C Green",
+          "fieldingName": "Green",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/full/1076713.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1076713.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "2"
+        },
+        {
+         "displayValue": "28",
+         "value": "28",
+         "athlete": {
+          "id": "267192",
+          "guid": "7c295f23-5cd0-38ce-85d7-de94ff541b6f",
+          "uid": "s:200~a:267192",
+          "name": "Steven Smith",
+          "lastName": "Smith",
+          "shortName": "Smith",
+          "fullName": "Steven Peter Devereux Smith",
+          "displayName": "Steven Smith",
+          "position": {
+           "name": "Top-order batter",
+           "abbreviation": "TBT"
+          },
+          "battingName": "SPD Smith",
+          "fieldingName": "Smith",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/full/267192.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/267192.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "3"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "5",
+    "uid": "s:200~t:5",
+    "displayName": "New Zealand",
+    "abbreviation": "NZ",
+    "links": [
+     {
+      "href": "https://www.espn.in/cricket/team/_/id/5/new-zealand",
+      "text": "Clubhouse"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/5.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/5.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "linescores": [
+    {
+     "period": 1,
+     "isBatting": false,
+     "leaders": [
+      {
+       "name": "wickets",
+       "displayName": "Wickets",
+       "leaders": [
+        {
+         "displayValue": "1",
+         "value": "1",
+         "athlete": {
+          "id": "625960",
+          "guid": "151312ed-66f6-3a55-fa5b-8c733819daac",
+          "uid": "s:200~a:625960",
+          "name": "Kyle Jamieson",
+          "lastName": "Jamieson",
+          "shortName": "Jamieson",
+          "fullName": "Kyle Alex Jamieson",
+          "displayName": "Kyle Jamieson",
+          "position": {
+           "name": "Bowler",
+           "abbreviation": "BL"
+          },
+          "battingName": "KA Jamieson",
+          "fieldingName": "Jamieson",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/625960.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "1"
+        },
+        {
+         "displayValue": "1",
+         "value": "1",
+         "athlete": {
+          "id": "959771",
+          "guid": "a77397b2-9066-3cec-aadf-3596d16cda3f",
+          "uid": "s:200~a:959771",
+          "name": "Nathan Smith",
+          "lastName": "Smith",
+          "shortName": "Smith",
+          "fullName": "Nathan Gregory Smith",
+          "displayName": "Nathan Smith",
+          "position": {
+           "name": "Bowling allrounder",
+           "abbreviation": "BLA"
+          },
+          "battingName": "NG Smith",
+          "fieldingName": "Smith",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/959771.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "2"
+        },
+        {
+         "displayValue": "1",
+         "value": "1",
+         "athlete": {
+          "id": "506612",
+          "guid": "e3ed61fb-7bd6-f520-8a0a-278c323b5b88",
+          "uid": "s:200~a:506612",
+          "name": "Matt Henry",
+          "lastName": "Henry",
+          "shortName": "Henry",
+          "fullName": "Matthew James Henry",
+          "displayName": "Matt Henry",
+          "position": {
+           "name": "Bowler",
+           "abbreviation": "BL"
+          },
+          "battingName": "MJ Henry",
+          "fieldingName": "Henry",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/full/506612.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/506612.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "3"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "videos": [],
+ "news": "{'header': 'New Zealand in Australia 2026-27 News', 'articles': [{'id': 50729471, 'dataSourceIdentifier': '694371c2cac46', 'type': 'HeadlineNews', 'headline': \"'At the peak of his powers' - Swepson is Waugh's pick to take over from Lyon\", 'description': '\"Up to the current players to go out there, represent Australia really well, have pride in that baggy green and play that hard and fair way,\" Steve Waugh says about the sandpaper saga', 'linkText': \"'At the peak of his powers' - Swepson is Waugh's pick to take over from Lyon\", 'published': '2026-12-09T06:26:11Z', 'source': '', 'images': [{'dataSourceIdentifier': 'f61dedc90f13c', 'id': 50729413, 'type': 'header', 'name': 'cricket:image:1566191 [1296x864]', 'caption': 'Yashasvi Jaiswal catches up with Steve Waugh', 'credit': 'Getty Images', 'height': 864, 'width': 1296, 'url': 'https://a.espncdn.com/i/cricket/cricinfo/1566191_1296x864.jpg'}, {'dataSourceIdentifier': '46cfafa41d118', 'id': 50591309, 'type': 'header', 'name': 'cricket:image:1563902 [900x506]', 'caption': 'Mitchell Swepson took a career-best 11 wickets', 'credit': 'Getty Images', 'height': 506, 'width': 900, 'url': 'https://a.espncdn.com/i/cricket/cricinfo/1563902_900x506.jpg'}], 'categories': [{'id': 757584, 'type': 'league', 'uid': 's:200~l:24270', 'guid': '8f32c478-3bc9-3fb3-877e-42eb053c2cd6', 'description': 'New Zealand tour of Australia 2026/27', 'sportId': 24270, 'leagueId': 24270, 'league': {'id': 24270, 'description': 'New Zealand tour of Australia 2026/27', 'abbreviation': 'New Zealand in Australia 2026-27'}}, {'id': 153928, 'type': 'league', 'uid': 's:200~l:8043', 'guid': '2f8eb6ae-f666-31b9-adf5-4b6c70114e37', 'description': 'Sheffield Shield', 'sportId': 8043, 'leagueId': 8043, 'league': {'id': 8043, 'description': 'Sheffield Shield', 'abbreviation': 'Sheff Shield'}}, {'id': 388724, 'type': 'league', 'uid': 's:200~l:19430', 'guid': '3291268bea1f7351d1091ecaa7e41c36', 'description': 'ICC World Test Championship', 'sportId': 19430, 'leagueId': 19430, 'league': {'id': 19430, 'description': 'ICC World Test Championship', 'abbreviation': 'ICC World Test Championship'}}, {'id': 369550, 'type': 'athlete', 'uid': 's:200~a:8192', 'guid': '1dcf7e40-dea9-ca88-c0ed-ed2849b7632c', 'description': 'Steve Waugh', 'sportId': 200, 'athleteId': 8192, 'athlete': {'id': 8192, 'description': 'Steve Waugh', 'links': {'mobile': {'athletes': {'href': 'https://www.cricinfo.com/ci/content/player/8192.html'}}, 'web': {'athletes': {'href': 'https://www.cricinfo.com/ci/content/player/8192.html'}}}}}, {'id': 299225, 'type': 'athlete', 'uid': 's:200~a:590326', 'guid': '89d479dd-8cee-6eda-7b17-8666206848c2', 'description': 'Mitchell Swepson', 'sportId': 200, 'athleteId': 590326, 'athlete': {'id': 590326, 'description': 'Mitchell Swepson', 'links': {'mobile': {'athletes': {'href': 'https://www.cricinfo.com/ci/content/player/590326.html'}}, 'web': {'athletes': {'href': 'https://www.cricinfo.com/ci/content/player/590326.html'}}}}}, {'id': 323502, 'type': 'a",
+ "squads": [
+  {
+   "team": {
+    "id": "2",
+    "name": "Australia",
+    "nickname": "Australia",
+    "abbreviation": "AUS",
+    "displayName": "Australia",
+    "shortDisplayName": "AUS",
+    "color": "#f3f702",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/2.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "athletes": [
+    {
+     "id": "489889",
+     "guid": "51ff0cb3-370b-1414-da51-37b2332e8da4",
+     "uid": "s:200~a:489889",
+     "name": "Pat Cummins",
+     "firstName": "Pat",
+     "lastName": "Cummins",
+     "fullName": "Patrick James Cummins",
+     "displayName": "Pat Cummins",
+     "captain": true,
+     "keeper": false,
+     "position": {
+      "id": "BL",
+      "name": "Bowler",
+      "abbreviation": "BL"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/489889.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "446548",
+     "guid": "5b873683-bbae-a263-2de8-e327a8a3f7dc",
+     "uid": "s:200~a:446548",
+     "name": "Scott Boland",
+     "firstName": "Scott",
+     "lastName": "Boland",
+     "fullName": "Scott Michael Boland",
+     "displayName": "Scott Boland",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BL",
+      "name": "Bowler",
+      "abbreviation": "BL"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/446548.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "326434",
+     "guid": "0aba7ac8-16fa-dd3b-cfd6-463611b401e2",
+     "uid": "s:200~a:326434",
+     "name": "Alex Carey",
+     "firstName": "Alex",
+     "lastName": "Carey",
+     "fullName": "Alex Tyson Carey",
+     "displayName": "Alex Carey",
+     "captain": false,
+     "keeper": true,
+     "position": {
+      "id": "WBT",
+      "name": "Wicketkeeper batter",
+      "abbreviation": "WBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/326434.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1202236",
+     "guid": "",
+     "uid": "s:200~a:1202236",
+     "name": "Jack Clayton",
+     "firstName": "Jack",
+     "lastName": "Clayton",
+     "fullName": "Jack Clayton",
+     "displayName": "Jack Clayton",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BT",
+      "name": "Batter",
+      "abbreviation": "BT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1202236.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1076713",
+     "guid": "1b27bf81-d048-6de3-5fe0-ce0253d1fa62",
+     "uid": "s:200~a:1076713",
+     "name": "Cameron Green",
+     "firstName": "Cameron",
+     "lastName": "Green",
+     "fullName": "Cameron Donald Green",
+     "displayName": "Cameron Green",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BTA",
+      "name": "Batting allrounder",
+      "abbreviation": "BTA"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1076713.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "288284",
+     "guid": "e77305b4-97e5-57d4-297b-a57adeaeaddd",
+     "uid": "s:200~a:288284",
+     "name": "Josh Hazlewood",
+     "firstName": "Josh",
+     "lastName": "Hazlewood",
+     "fullName": "Josh Reginald Hazlewood",
+     "displayName": "Josh Hazlewood",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BL",
+      "name": "Bowler",
+      "abbreviation": "BL"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/288284.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "530011",
+     "guid": "fada420f-c212-af38-00ff-feb575589f1a",
+     "uid": "s:200~a:530011",
+     "name": "Travis Head",
+     "firstName": "Travis",
+     "lastName": "Head",
+     "fullName": "Travis Michael Head",
+     "displayName": "Travis Head",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "MBT",
+      "name": "Middle-order batter",
+      "abbreviation": "MBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/530011.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "662235",
+     "guid": "f591b186-1ec5-8f99-439c-00a5b4670a2a",
+     "uid": "s:200~a:662235",
+     "name": "Josh Inglis",
+     "firstName": "Josh",
+     "lastName": "Inglis",
+     "fullName": "Joshua Patrick Inglis",
+     "displayName": "Josh Inglis",
+     "captain": false,
+     "keeper": true,
+     "position": {
+      "id": "WBT",
+      "name": "Wicketkeeper batter",
+      "abbreviation": "WBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/662235.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "376169",
+     "guid": "adde2402-c21f-c59d-f4b1-e8b973e467e0",
+     "uid": "s:200~a:376169",
+     "name": "Michael Neser",
+     "firstName": "Michael",
+     "lastName": "Neser",
+     "fullName": "Michael Gertges Neser",
+     "displayName": "Michael Neser",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BLA",
+      "name": "Bowling allrounder",
+      "abbreviation": "BLA"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/376169.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "722303",
+     "guid": "e900e1d7-ddf7-a573-5fb5-3dbd91935f79",
+     "uid": "s:200~a:722303",
+     "name": "Matt Renshaw",
+     "firstName": "Matt",
+     "lastName": "Renshaw",
+     "fullName": "Matthew Thomas Renshaw",
+     "displayName": "Matt Renshaw",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BT",
+      "name": "Batter",
+      "abbreviation": "BT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/722303.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1205981",
+     "guid": "",
+     "uid": "s:200~a:1205981",
+     "name": "Corey Rocchiccioli",
+     "firstName": "Corey",
+     "lastName": "Rocchiccioli",
+     "fullName": "Corey J Rocchiccioli",
+     "displayName": "Corey Rocchiccioli",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BL",
+      "name": "Bowler",
+      "abbreviation": "BL"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1205981.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "267192",
+     "guid": "7c295f23-5cd0-38ce-85d7-de94ff541b6f",
+     "uid": "s:200~a:267192",
+     "name": "Steven Smith",
+     "firstName": "Steven",
+     "lastName": "Smith",
+     "fullName": "Steven Peter Devereux Smith",
+     "displayName": "Steven Smith",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "TBT",
+      "name": "Top-order batter",
+      "abbreviation": "TBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/267192.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "311592",
+     "guid": "c061df98-493e-01c7-bbf3-479c94957802",
+     "uid": "s:200~a:311592",
+     "name": "Mitchell Starc",
+     "firstName": "Mitchell",
+     "lastName": "Starc",
+     "fullName": "Mitchell Aaron Starc",
+     "displayName": "Mitchell Starc",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BL",
+      "name": "Bowler",
+      "abbreviation": "BL"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/311592.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "781285",
+     "guid": "de7ea431-9ecc-d1f4-5186-ecba7e57cb16",
+     "uid": "s:200~a:781285",
+     "name": "Jake Weatherald",
+     "firstName": "Jake",
+     "lastName": "Weatherald",
+     "fullName": "Jake Beath Weatherald",
+     "displayName": "Jake Weatherald",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "OBT",
+      "name": "Opening batter",
+      "abbreviation": "OBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/781285.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "5",
+    "name": "New Zealand",
+    "nickname": "New Zealand",
+    "abbreviation": "NZ",
+    "displayName": "New Zealand",
+    "shortDisplayName": "NZ",
+    "color": "#b7c0c8",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/5.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "athletes": [
+    {
+     "id": "388802",
+     "guid": "abbc3d50-7fbc-bda2-9628-78e63e1f04fd",
+     "uid": "s:200~a:388802",
+     "name": "Tom Latham",
+     "firstName": "Tom",
+     "lastName": "Latham",
+     "fullName": "Thomas William Maxwell Latham",
+     "displayName": "Tom Latham",
+     "captain": true,
+     "keeper": false,
+     "position": {
+      "id": "WBT",
+      "name": "Wicketkeeper batter",
+      "abbreviation": "WBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/388802.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "440516",
+     "guid": "1437f7aa-e01b-070a-76cc-e8170d717bcd",
+     "uid": "s:200~a:440516",
+     "name": "Tom Blundell",
+     "firstName": "Tom",
+     "lastName": "Blundell",
+     "fullName": "Thomas Ackland Blundell",
+     "displayName": "Tom Blundell",
+     "captain": false,
+     "keeper": true,
+     "position": {
+      "id": "WBT",
+      "name": "Wicketkeeper batter",
+      "abbreviation": "WBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/440516.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "379140",
+     "guid": "97f19ffb-24cf-192b-330d-84826850eb84",
+     "uid": "s:200~a:379140",
+     "name": "Devon Conway",
+     "firstName": "Devon",
+     "lastName": "Conway",
+     "fullName": "Devon Philip Conway",
+     "displayName": "Devon Conway",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "WBT",
+      "name": "Wicketkeeper batter",
+      "abbreviation": "WBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/379140.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "547766",
+     "guid": "d9194c20-783b-c415-d62f-917b29f8a295",
+     "uid": "s:200~a:547766",
+     "name": "Jacob Duffy",
+     "firstName": "Jacob",
+     "lastName": "Duffy",
+     "fullName": "Jacob Andrew Duffy",
+     "displayName": "Jacob Duffy",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BL",
+      "name": "Bowler",
+      "abbreviation": "BL"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/547766.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1129635",
+     "guid": "2f1dbb2e-e410-f388-16b5-604005ade172",
+     "uid": "s:200~a:1129635",
+     "name": "Matthew Fisher",
+     "firstName": "Matthew",
+     "lastName": "Fisher",
+     "fullName": "Matthew John Fisher",
+     "displayName": "Matthew Fisher",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BL",
+      "name": "Bowler",
+      "abbreviation": "BL"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1129635.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "596099",
+     "guid": "8c2f97ff-40d1-3b6b-d875-cdebdb0fd25d",
+     "uid": "s:200~a:596099",
+     "name": "Dean Foxcroft",
+     "firstName": "Dean",
+     "lastName": "Foxcroft",
+     "fullName": "Dean Foxcroft",
+     "displayName": "Dean Foxcroft",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "AR",
+      "name": "Allrounder",
+      "abbreviation": "AR"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/596099.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "506612",
+     "guid": "e3ed61fb-7bd6-f520-8a0a-278c323b5b88",
+     "uid": "s:200~a:506612",
+     "name": "Matt Henry",
+     "firstName": "Matt",
+     "lastName": "Henry",
+     "fullName": "Matthew James Henry",
+     "displayName": "Matt Henry",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BL",
+      "name": "Bowler",
+      "abbreviation": "BL"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/506612.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "625960",
+     "guid": "151312ed-66f6-3a55-fa5b-8c733819daac",
+     "uid": "s:200~a:625960",
+     "name": "Kyle Jamieson",
+     "firstName": "Kyle",
+     "lastName": "Jamieson",
+     "fullName": "Kyle Alex Jamieson",
+     "displayName": "Kyle Jamieson",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BL",
+      "name": "Bowler",
+      "abbreviation": "BL"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/625960.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "381743",
+     "guid": "2ef58dda-c214-2526-652f-976a745d1e44",
+     "uid": "s:200~a:381743",
+     "name": "Daryl Mitchell",
+     "firstName": "Daryl",
+     "lastName": "Mitchell",
+     "fullName": "Daryl Joseph Mitchell",
+     "displayName": "Daryl Mitchell",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BTA",
+      "name": "Batting allrounder",
+      "abbreviation": "BTA"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/381743.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "539511",
+     "guid": "1df8d800-5d75-1c9b-bcf0-78d78ca17fde",
+     "uid": "s:200~a:539511",
+     "name": "Henry Nicholls",
+     "firstName": "Henry",
+     "lastName": "Nicholls",
+     "fullName": "Henry Michael Nicholls",
+     "displayName": "Henry Nicholls",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "TBT",
+      "name": "Top-order batter",
+      "abbreviation": "TBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/539511.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "1211825",
+     "guid": "7d65e735-174b-35d1-81fd-cef58d11c8ce",
+     "uid": "s:200~a:1211825",
+     "name": "Will O\u2019Rourke",
+     "firstName": "Will",
+     "lastName": "O\u2019Rourke",
+     "fullName": "William Peter O'Rourke",
+     "displayName": "Will O\u2019Rourke",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BL",
+      "name": "Bowler",
+      "abbreviation": "BL"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/1211825.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "823509",
+     "guid": "74eaa1f3-7f64-66cb-db1e-7df734a24c84",
+     "uid": "s:200~a:823509",
+     "name": "Glenn Phillips",
+     "firstName": "Glenn",
+     "lastName": "Phillips",
+     "fullName": "Glenn Dominic Phillips",
+     "displayName": "Glenn Phillips",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "AR",
+      "name": "Allrounder",
+      "abbreviation": "AR"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/823509.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "622772",
+     "guid": "753fa017-20b5-094e-44c5-97431519f2d6",
+     "uid": "s:200~a:622772",
+     "name": "Michael Rae",
+     "firstName": "Michael",
+     "lastName": "Rae",
+     "fullName": "Michael David Rae",
+     "displayName": "Michael Rae",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BL",
+      "name": "Bowler",
+      "abbreviation": "BL"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/622772.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "959767",
+     "guid": "8a305ad0-3c16-3686-2961-26ef7f8450ec",
+     "uid": "s:200~a:959767",
+     "name": "Rachin Ravindra",
+     "firstName": "Rachin",
+     "lastName": "Ravindra",
+     "fullName": "Rachin Ravindra",
+     "displayName": "Rachin Ravindra",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BTA",
+      "name": "Batting allrounder",
+      "abbreviation": "BTA"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/959767.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "959771",
+     "guid": "a77397b2-9066-3cec-aadf-3596d16cda3f",
+     "uid": "s:200~a:959771",
+     "name": "Nathan Smith",
+     "firstName": "Nathan",
+     "lastName": "Smith",
+     "fullName": "Nathan Gregory Smith",
+     "displayName": "Nathan Smith",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "BLA",
+      "name": "Bowling allrounder",
+      "abbreviation": "BLA"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/959771.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    },
+    {
+     "id": "547749",
+     "guid": "ef282aba-a118-5564-fd3c-e7502a33ec70",
+     "uid": "s:200~a:547749",
+     "name": "Will Young",
+     "firstName": "Will",
+     "lastName": "Young",
+     "fullName": "William Alexander Young",
+     "displayName": "Will Young",
+     "captain": false,
+     "keeper": false,
+     "position": {
+      "id": "TBT",
+      "name": "Top-order batter",
+      "abbreviation": "TBT"
+     },
+     "links": [
+      {
+       "language": "en",
+       "rel": [
+        "playercard",
+        "desktop"
+       ],
+       "href": "https://www.cricinfo.com/ci/content/player/547749.html",
+       "text": "Player Card",
+       "shortText": "Player Card",
+       "isExternal": false,
+       "isPremium": false
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "header": "{'id': '1528711', 'uid': 's:200~e:1528711', 'name': 'Australia v New Zealand', 'shortName': 'AUS v NZ', 'description': '1st Test, New Zealand tour of Australia at Perth, Dec 9-13 2026', 'season': {'year': 2026, 'current': True, 'type': 24270}, 'timeValid': True, 'competitions': [{'id': '1528711', 'uid': 's:200~e:1528711~c:1528711', 'description': '1st Test', 'date': '2026-12-09T02:20Z', 'endDate': '2026-12-14T23:59Z', 'neutralSite': True, 'conferenceCompetition': False, 'boxscoreAvailable': False, 'liveAvailable': True, 'fastcastAvailable': True, 'preCommentaryAvailable': False, 'updatesOnly': False, 'limitedOvers': False, 'recent': True, 'reducedOvers': False, 'class': {'internationalClassId': '1', 'generalClassId': '4', 'generalClassCard': 'Test', 'name': 'Test matches', 'eventType': 'Test'}, 'onWatchESPN': False, 'competitors': [{'id': '2', 'uid': 's:200~e:1528711~c:1528711~t:2', 'order': 1, 'homeAway': 'home', 'winner': False, 'score': '203/3 (53.1 ov)', 'team': {'id': '2', 'uid': 's:200~t:2', 'location': 'Australia', 'name': 'Australia', 'nickname': 'Australia', 'abbreviation': 'AUS', 'displayName': 'Australia', 'color': '#f3f702', 'logos': [{'href': 'https://a.espncdn.com/i/teamlogos/cricket/500/2.png', 'rel': ['full', 'default']}], 'links': [{'rel': ['clubhouse', 'desktop'], 'href': 'https://www.espn.in/cricket/team/_/id/2/australia', 'text': 'Clubhouse'}]}, 'linescores': [{'period': 1, 'source': {'description': 'Feedback', 'id': 1}, 'wickets': 3, 'runs': 203, 'overs': 53.2, 'isBatting': True, 'fours': 31, 'sixes': 2, 'score': '203/3 (53.2 ov)', 'description': '', 'isCurrent': 1, 'target': 0, 'followOn': 0, 'statistics': {'id': '0', 'name': 'Total', 'abbreviation': 'Total', 'categories': [{'name': 'general', 'displayName': 'General', 'shortDisplayName': 'General', 'abbreviation': 'gen', 'stats': [{'name': 'ballLimit', 'displayName': 'Ball Limit', 'shortDisplayName': 'BL', 'description': 'Ball Limit', 'abbreviation': 'BL', 'type': 'balllimit', 'value': '0', 'displayValue': '0'}, {'name': 'balls', 'displayName': 'Balls', 'shortDisplayName': 'B', 'description': 'Balls', 'abbreviation': 'B', 'type': 'balls', 'value': '320', 'displayValue': '320'}, {'name': 'bpo', 'displayName': 'Bpo', 'shortDisplayName': 'B', 'description': 'Bpo', 'abbreviation': 'B', 'type': 'bpo', 'value': '6', 'displayValue': '6'}, {'name': 'byes', 'displayName': 'Byes', 'shortDisplayName': 'B', 'description': 'Byes', 'abbreviation': 'B', 'type': 'byes', 'value': '0', 'displayValue': '0'}, {'name': 'extras', 'displayName': 'Extras', 'shortDisplayName': 'E', 'description': 'Extras', 'abbreviation': 'E', 'type': 'extras', 'value': '3', 'displayValue': '3'}, {'name': 'lead', 'displayName': 'Lead', 'shortDisplayName': 'L', 'description': 'Lead', 'abbreviation': 'L', 'type': 'lead', 'value': '203', 'displayValue': '203'}, {'name': 'legbyes', 'displayName': 'Legbyes', 'shortDisplayName': 'L', 'description': 'Legbyes', 'abbreviation': 'L', 'type': 'legbyes', 'value': '1', 'display",
+ "wallclockAvailable": false,
+ "meta": {
+  "gameSwitcherEnabled": false,
+  "gameState": "in"
+ }
+}

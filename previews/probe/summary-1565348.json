@@ -1,0 +1,958 @@
+{
+ "situation": {
+  "odds": []
+ },
+ "notes": [
+  {
+   "href": "https://www.cricinfo.com/ci/engine/series/index.html?season=2026/27",
+   "text": "2026/27",
+   "type": "season"
+  },
+  {
+   "text": "9 December 2026 (20-over match)",
+   "type": "matchdays"
+  },
+  {
+   "text": "Lumbini Province Women , elected to bat first",
+   "type": "toss"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777451",
+   "section": "1",
+   "text": "Lumbini Province Women innings",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777457",
+   "section": "1",
+   "text": "Powerplay : Overs 0.1 - 2.4 ( Mandatory - 16 Runs , 0 Wkt )",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777465",
+   "section": "1",
+   "text": "Lumbini Province Women : 50 Runs In 7.3 Overs ( 45 Balls ) , Extra - 4",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777467",
+   "section": "1",
+   "text": "Innings Break : Lumbini Province Women - 60/3 In 9 Overs ( Shruti Budhathoki 24* , D Kunwar 0 ) , Extra - 6",
+   "type": "matchnote"
+  },
+  {
+   "dayNumber": "0",
+   "id": "777469",
+   "section": "1",
+   "text": "Bagmati Province Women innings",
+   "type": "matchnote"
+  }
+ ],
+ "gameInfo": {
+  "venue": {
+   "id": "1564736",
+   "fullName": "Nawa Jagaran Cricket Rangshala, Nawalpur",
+   "shortName": "Nawa Jagaran Cricket Rangshala, Nawalpur",
+   "address": {
+    "city": "Nawalpur",
+    "zipCode": "",
+    "country": "Nepal",
+    "summary": ""
+   },
+   "capacity": 0,
+   "grass": false,
+   "images": [],
+   "links": [
+    {
+     "language": "en",
+     "rel": [
+      "ground",
+      "desktop"
+     ],
+     "href": "https://www.cricinfo.com/ci/content/ground/1564736.html",
+     "text": "Ground",
+     "shortText": "Ground",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ]
+  },
+  "officials": [
+   {
+    "displayName": "Pankaj Pandey",
+    "flag": {
+     "alt": "Nepal",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/nep.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1525118.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 1,
+    "position": {
+     "displayName": "umpire",
+     "name": "umpire"
+    }
+   },
+   {
+    "displayName": "Niraj Singh",
+    "flag": {
+     "alt": "Nepal",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/nep.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1211935.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 2,
+    "position": {
+     "displayName": "umpire",
+     "name": "umpire"
+    }
+   },
+   {
+    "displayName": "Rajendra Chand",
+    "flag": {
+     "alt": "Nepal",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/nep.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1418355.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 3,
+    "position": {
+     "displayName": "referee",
+     "name": "referee"
+    }
+   },
+   {
+    "displayName": "Binit Bastola",
+    "flag": {
+     "alt": "Nepal",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/nep.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1565425.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 4,
+    "position": {
+     "displayName": "reserve umpire",
+     "name": "reserve umpire"
+    }
+   },
+   {
+    "displayName": "Binu Japrel",
+    "flag": {
+     "alt": "Nepal",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/nep.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1565316.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 5,
+    "position": {
+     "displayName": "sub fielder",
+     "name": "sub fielder"
+    }
+   },
+   {
+    "displayName": "Reshma Bishwokarma",
+    "flag": {
+     "alt": "Nepal",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/nep.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1565317.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 6,
+    "position": {
+     "displayName": "sub fielder",
+     "name": "sub fielder"
+    }
+   },
+   {
+    "displayName": "Sambhavya Dhakal",
+    "flag": {
+     "alt": "Nepal",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/nep.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1565315.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 7,
+    "position": {
+     "displayName": "sub fielder",
+     "name": "sub fielder"
+    }
+   },
+   {
+    "displayName": "Aayusha Bhusal",
+    "flag": {
+     "alt": "Nepal",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/nep.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1565388.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 8,
+    "position": {
+     "displayName": "sub fielder",
+     "name": "sub fielder"
+    }
+   },
+   {
+    "displayName": "Kabita Khadka",
+    "flag": {
+     "alt": "Nepal",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/nep.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1353648.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 9,
+    "position": {
+     "displayName": "sub fielder",
+     "name": "sub fielder"
+    }
+   },
+   {
+    "displayName": "Purnima Dangi",
+    "flag": {
+     "alt": "Nepal",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/countries/500/nep.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    "links": {
+     "href": "https://www.cricinfo.com/ci/content/player/1565391.html",
+     "rel": "playerprofie",
+     "shortText": "Player Profile",
+     "text": "Player Profile",
+     "type": "desktop"
+    },
+    "order": 10,
+    "position": {
+     "displayName": "sub fielder",
+     "name": "sub fielder"
+    }
+   }
+  ]
+ },
+ "debuts": [],
+ "pickcenter": [],
+ "odds": [],
+ "againstTheSpread": [],
+ "rosters": "[{'homeAway': 'home', 'winner': False, 'team': {'id': '1244942', 'abbreviation': 'BP-W', 'displayName': 'Bagmati Province Women', 'color': '', 'logos': [{'href': 'https://a.espncdn.com/i/teamlogos/cricket/500/1244942.png', 'rel': ['full', 'default']}]}, 'roster': [{'captain': False, 'active': False, 'activeName': 'player', 'starter': True, 'athlete': {'id': '1245643', 'guid': '9a32cc14-c31c-3ff5-b357-f75fe3362d67', 'uid': 's:200~a:1245643', 'name': 'Helisha Gurung', 'lastName': 'Gurung', 'shortName': '', 'fullName': 'Helisha Gurung', 'displayName': 'Helisha Gurung', 'style': [{'description': 'Right-hand bat', 'shortDescription': 'Rhb', 'type': 'batting'}], 'position': {'$ref': 'http://new.core.espnuk.org/v2/sports/cricket/positions/UKN', 'id': 'UKN', 'name': 'Unknown', 'abbreviation': 'UKN', 'leaf': True, 'parent': {'$ref': 'http://new.core.espnuk.org/v2/sports/cricket/positions/UKN'}}, 'battingName': 'H Gurung', 'fieldingName': 'Gurung', 'headshot': {'href': 'https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png', 'rel': ['full', 'default']}, 'links': [{'language': 'en', 'rel': ['playercard', 'desktop'], 'href': 'https://www.cricinfo.com/ci/content/player/1245643.html', 'text': 'Player Card', 'shortText': 'Player Card', 'isExternal': False, 'isPremium': False}]}, 'position': {'id': 'UKN', 'name': 'Unknown', 'abbreviation': 'UKN'}, 'linescores': [{'period': 1, 'mediaId': 0, 'linescores': [{'order': 0, 'mediaId': 0, 'statistics': {'id': '0', 'name': 'Total', 'abbreviation': 'Total', 'categories': [{'name': 'general', 'stats': [{'name': 'balls', 'value': 0, 'displayValue': '0'}, {'name': 'bowled', 'value': 0, 'displayValue': '0'}, {'name': 'bowlingPosition', 'value': 0, 'displayValue': '0'}, {'name': 'bpo', 'value': 6, 'displayValue': '6'}, {'name': 'caught', 'value': 0, 'displayValue': '0'}, {'name': 'caughtFielder', 'value': 0, 'displayValue': '0'}, {'name': 'caughtKeeper', 'value': 0, 'displayValue': '0'}, {'name': 'conceded', 'value': 0, 'displayValue': '0'}, {'name': 'dismissals', 'value': 0, 'displayValue': '0'}, {'name': 'dots', 'value': 0, 'displayValue': ''}, {'name': 'economyRate', 'value': 0, 'displayValue': '-'}, {'name': 'fielded', 'value': 1, 'displayValue': '1'}, {'name': 'fiveWickets', 'value': 0, 'displayValue': '0'}, {'name': 'fourPlusWickets', 'value': 0, 'displayValue': '0'}, {'name': 'foursConceded', 'value': 0, 'displayValue': ''}, {'name': 'illegalOverLimit', 'value': 0, 'displayValue': '0'}, {'name': 'inningsBowled', 'value': 0, 'displayValue': '0'}, {'name': 'inningsFielded', 'value': 1, 'displayValue': '1'}, {'name': 'inningsNumber', 'value': 1, 'displayValue': '1'}, {'name': 'maidens', 'value': 0, 'displayValue': '0'}, {'name': 'noballs', 'value': 0, 'displayValue': '0'}, {'name': 'overs', 'value': 0, 'displayValue': '0'}, {'name': 'sixesConceded', 'value': 0, 'displayValue': ''}, {'name': 'stumped', 'value': 0, 'displayValue': '0'}, {'name': 'tenWickets', 'value': 0, 'displayValue': ''}, {'name': ",
+ "squads": [
+  {
+   "team": {
+    "id": "1244942",
+    "name": "Bagmati Province Women",
+    "nickname": "Bagmati Province Women",
+    "abbreviation": "BP-W",
+    "displayName": "Bagmati Province Women",
+    "shortDisplayName": "BP-W",
+    "color": "",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/1244942.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "athletes": []
+  },
+  {
+   "team": {
+    "id": "1244936",
+    "name": "Lumbini Province Women",
+    "nickname": "Lumbini Province Women",
+    "abbreviation": "LP-W",
+    "displayName": "Lumbini Province Women",
+    "shortDisplayName": "LP-W",
+    "color": "",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/1244936.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "athletes": []
+  }
+ ],
+ "matchcards": [],
+ "leaders": [
+  {
+   "team": {
+    "id": "1244942",
+    "uid": "s:200~t:1244942",
+    "displayName": "Bagmati Province Women",
+    "abbreviation": "BP-W",
+    "links": [
+     {
+      "href": "https://www.espn.in/cricket/team/_/id/1244942/bagmati-province-women",
+      "text": "Clubhouse"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/1244942.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/1244942.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "linescores": [
+    {
+     "period": 1,
+     "isBatting": false,
+     "leaders": [
+      {
+       "name": "wickets",
+       "displayName": "Wickets",
+       "leaders": [
+        {
+         "displayValue": "2",
+         "value": "2",
+         "athlete": {
+          "id": "1203717",
+          "guid": "b3f1c7b8-c507-7a91-b6d9-a92b04311950",
+          "uid": "s:200~a:1203717",
+          "name": "Krishma Gurung",
+          "lastName": "Gurung",
+          "shortName": "Gurung",
+          "fullName": "Krishma Gurung",
+          "displayName": "Krishma Gurung",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "K Gurung",
+          "fieldingName": "Gurung",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1203717.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "1"
+        },
+        {
+         "displayValue": "0",
+         "value": "0",
+         "athlete": {
+          "id": "1418477",
+          "guid": "c31789c4-ea59-3701-a831-2f43f4d04bc2",
+          "uid": "s:200~a:1418477",
+          "name": "Laxmi Rumba",
+          "lastName": "Rumba",
+          "shortName": "Rumba",
+          "fullName": "Laxmi Rumba",
+          "displayName": "Laxmi Rumba",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "L Rumba",
+          "fieldingName": "Rumba",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1418477.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "16"
+        },
+        {
+         "displayValue": "0",
+         "value": "0",
+         "athlete": {
+          "id": "1338809",
+          "guid": "08ba6a27-7a63-3984-a750-ab894dcba800",
+          "uid": "s:200~a:1338809",
+          "name": "Sanskriti Phuyal",
+          "lastName": "Phuyal",
+          "shortName": "Phuyal",
+          "fullName": "Sanskriti Phuyal",
+          "displayName": "Sanskriti Phuyal",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "S Phuyal",
+          "fieldingName": "Phuyal",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1338809.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "18"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "period": 2,
+     "isBatting": true,
+     "leaders": [
+      {
+       "name": "runs",
+       "displayName": "Runs",
+       "leaders": [
+        {
+         "displayValue": "32",
+         "value": "32",
+         "athlete": {
+          "id": "1245643",
+          "guid": "9a32cc14-c31c-3ff5-b357-f75fe3362d67",
+          "uid": "s:200~a:1245643",
+          "name": "Helisha Gurung",
+          "lastName": "Gurung",
+          "shortName": "",
+          "fullName": "Helisha Gurung",
+          "displayName": "Helisha Gurung",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "H Gurung",
+          "fieldingName": "Gurung",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1245643.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "1"
+        },
+        {
+         "displayValue": "14",
+         "value": "14",
+         "athlete": {
+          "id": "1293645",
+          "guid": "4e78753f-7283-3411-be93-cf9e05c283ca",
+          "uid": "s:200~a:1293645",
+          "name": "Bipisha Shahi",
+          "lastName": "Shahi",
+          "shortName": "Shahi",
+          "fullName": "Bipisha Shahi",
+          "displayName": "Bipisha Shahi",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "B Shahi",
+          "fieldingName": "Shahi",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1293645.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "4"
+        },
+        {
+         "displayValue": "7",
+         "value": "7",
+         "athlete": {
+          "id": "1353365",
+          "guid": "e2094a8c-4945-362b-a91f-9f995d37e1b8",
+          "uid": "s:200~a:1353365",
+          "name": "Sabika Yadav",
+          "lastName": "Yadav",
+          "shortName": "",
+          "fullName": "Sabika Kumari Yadav",
+          "displayName": "Sabika Yadav",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "Sabika Yadav",
+          "fieldingName": "Sabika Yadav",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1353365.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "5"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "1244936",
+    "uid": "s:200~t:1244936",
+    "displayName": "Lumbini Province Women",
+    "abbreviation": "LP-W",
+    "links": [
+     {
+      "href": "https://www.espn.in/cricket/team/_/id/1244936/lumbini-province-women",
+      "text": "Clubhouse"
+     }
+    ],
+    "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/1244936.png",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/cricket/500/1244936.png",
+      "rel": [
+       "full",
+       "default"
+      ]
+     }
+    ]
+   },
+   "linescores": [
+    {
+     "period": 1,
+     "isBatting": true,
+     "leaders": [
+      {
+       "name": "runs",
+       "displayName": "Runs",
+       "leaders": [
+        {
+         "displayValue": "26",
+         "value": "26",
+         "athlete": {
+          "id": "1565389",
+          "guid": "222b761b-31b0-38c8-ba33-f90fb7901e50",
+          "uid": "s:200~a:1565389",
+          "name": "Ritu Rawal",
+          "lastName": "Rawal",
+          "shortName": "Ritu Rawal",
+          "fullName": "Ritu Rawal",
+          "displayName": "Ritu Rawal",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "Ritu Rawal",
+          "fieldingName": "Ritu Rawal",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1565389.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "2"
+        },
+        {
+         "displayValue": "24",
+         "value": "24",
+         "athlete": {
+          "id": "1469099",
+          "guid": "4708859e-31f2-3d1e-82d7-e75d63976bba",
+          "uid": "s:200~a:1469099",
+          "name": "Shruti Budathoki",
+          "lastName": "Budathoki",
+          "shortName": "",
+          "fullName": "Shruti Budathoki",
+          "displayName": "Shruti Budathoki",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "Shruti Budathoki",
+          "fieldingName": "Shruti Budathoki",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1469099.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "3"
+        },
+        {
+         "displayValue": "2",
+         "value": "2",
+         "athlete": {
+          "id": "1203432",
+          "guid": "930f71fb-1560-8c04-9440-a422fca62406",
+          "uid": "s:200~a:1203432",
+          "name": "Saraswati Pun",
+          "lastName": "Pun",
+          "shortName": "Pun",
+          "fullName": "Saraswati Pun",
+          "displayName": "Saraswati Pun",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "S Pun",
+          "fieldingName": "Pun",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1203432.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "7"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "period": 2,
+     "isBatting": false,
+     "leaders": [
+      {
+       "name": "wickets",
+       "displayName": "Wickets",
+       "leaders": [
+        {
+         "displayValue": "2",
+         "value": "2",
+         "athlete": {
+          "id": "1293652",
+          "guid": "b647baa9-74c6-328a-b97a-706271d96952",
+          "uid": "s:200~a:1293652",
+          "name": "Saru Tiwari",
+          "lastName": "Tiwari",
+          "shortName": "Tiwari",
+          "fullName": "Saru Tiwari",
+          "displayName": "Saru Tiwari",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "S Tiwari",
+          "fieldingName": "Tiwari",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1293652.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "2"
+        },
+        {
+         "displayValue": "0",
+         "value": "0",
+         "athlete": {
+          "id": "1203430",
+          "guid": "23b4d7f5-8404-5e64-0691-448aed5011eb",
+          "uid": "s:200~a:1203430",
+          "name": "Maneesha Rana",
+          "lastName": "Rana",
+          "shortName": "Rana",
+          "fullName": "Maneesha Rana",
+          "displayName": "Maneesha Rana",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "M Rana",
+          "fieldingName": "Rana",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1203430.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "16"
+        },
+        {
+         "displayValue": "0",
+         "value": "0",
+         "athlete": {
+          "id": "1565389",
+          "guid": "222b761b-31b0-38c8-ba33-f90fb7901e50",
+          "uid": "s:200~a:1565389",
+          "name": "Ritu Rawal",
+          "lastName": "Rawal",
+          "shortName": "Ritu Rawal",
+          "fullName": "Ritu Rawal",
+          "displayName": "Ritu Rawal",
+          "position": {
+           "name": "Unknown",
+           "abbreviation": "UKN"
+          },
+          "battingName": "Ritu Rawal",
+          "fieldingName": "Ritu Rawal",
+          "headshot": {
+           "href": "https://a.espncdn.com/i/headshots/cricket/players/default-player-logo-500.png",
+           "rel": [
+            "full",
+            "default"
+           ]
+          },
+          "links": [
+           {
+            "rel": [
+             "playercard",
+             "desktop"
+            ],
+            "href": "https://www.cricinfo.com/ci/content/player/1565389.html",
+            "text": "Player Card"
+           }
+          ]
+         },
+         "order": "17"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "videos": [],
+ "news": {
+  "header": "PM Cup Women's National News",
+  "articles": [],
+  "type": "series"
+ },
+ "header": "{'id': '1565348', 'uid': 's:200~e:1565348', 'name': 'Bagmati Province Women v Lumbini Province Women', 'shortName': 'BP-W v LP-W', 'description': \"19th Match, Prime Minister's Cup Women's National Cricket Tournament at Nawalpur, Dec 9 2026\", 'season': {'year': 2026, 'slug': 'prime-ministers-cup-womens-national-cricket-tournament', 'current': True, 'type': 19990}, 'timeValid': True, 'competitions': [{'id': '1565348', 'uid': 's:200~e:1565348~c:1565348', 'description': '19th Match', 'date': '2026-12-09T03:45Z', 'endDate': '2026-12-10T23:59Z', 'neutralSite': True, 'conferenceCompetition': False, 'boxscoreAvailable': False, 'liveAvailable': True, 'fastcastAvailable': False, 'preCommentaryAvailable': False, 'updatesOnly': False, 'limitedOvers': True, 'recent': True, 'reducedOvers': True, 'class': {'internationalClassId': '0', 'generalClassId': '13', 'generalClassCard': 'Other T20', 'name': 'Other Twenty20 matches', 'eventType': 'T20'}, 'onWatchESPN': False, 'competitors': [{'id': '1244942', 'uid': 's:200~e:1565348~c:1565348~t:1244942', 'order': 2, 'homeAway': 'home', 'winner': False, 'score': '61/2 (7.5/9 ov, target 61)', 'team': {'id': '1244942', 'uid': 's:200~t:1244942', 'location': 'Nepal', 'name': 'Bagmati Province Women', 'nickname': 'Bagmati Province Women', 'abbreviation': 'BP-W', 'displayName': 'Bagmati Province Women', 'color': '', 'logos': [{'href': 'https://a.espncdn.com/i/teamlogos/cricket/500/1244942.png', 'rel': ['full', 'default']}], 'links': [{'rel': ['clubhouse', 'desktop'], 'href': 'https://www.espn.in/cricket/team/_/id/1244942/bagmati-province-women', 'text': 'Clubhouse'}]}, 'linescores': [{'period': 1, 'source': {'description': 'Dougie', 'id': 1}, 'wickets': 0, 'runs': 0, 'overs': 9.0, 'isBatting': False, 'description': '', 'isCurrent': 0, 'target': 0, 'followOn': 0, 'statistics': {}}, {'period': 2, 'source': {'description': 'Dougie', 'id': 1}, 'wickets': 2, 'runs': 61, 'overs': 7.5, 'isBatting': True, 'fours': 6, 'sixes': 0, 'score': '61/2 (7.5/9 ov, target 61)', 'description': '', 'isCurrent': 1, 'target': 61, 'followOn': 0, 'statistics': {'id': '0', 'name': 'Total', 'abbreviation': 'Total', 'categories': [{'name': 'general', 'displayName': 'General', 'shortDisplayName': 'General', 'abbreviation': 'gen', 'stats': [{'name': 'ballLimit', 'displayName': 'Ball Limit', 'shortDisplayName': 'BL', 'description': 'Ball Limit', 'abbreviation': 'BL', 'type': 'balllimit', 'value': '54', 'displayValue': '54'}, {'name': 'balls', 'displayName': 'Balls', 'shortDisplayName': 'B', 'description': 'Balls', 'abbreviation': 'B', 'type': 'balls', 'value': '47', 'displayValue': '47'}, {'name': 'bpo', 'displayName': 'Bpo', 'shortDisplayName': 'B', 'description': 'Bpo', 'abbreviation': 'B', 'type': 'bpo', 'value': '6', 'displayValue': '6'}, {'name': 'byes', 'displayName': 'Byes', 'shortDisplayName': 'B', 'description': 'Byes', 'abbreviation': 'B', 'type': 'byes', 'value': '0', 'displayValue': '0'}, {'name': 'extras', 'displayName': 'Extras', 'shortDisplayN",
+ "wallclockAvailable": false,
+ "meta": {
+  "gameSwitcherEnabled": false,
+  "gameState": "in"
+ },
+ "standings": "{'uid': 's:200~l:1565323~g:0', 'id': '0', 'name': \"Prime Minister Cup Women's National Cricket Tournament\", 'abbreviation': \"PM Cup Women's National\", 'children': [{'uid': 's:200~l:1565323~g:1', 'id': '1', 'name': '', 'abbreviation': '', 'standings': {'id': '1', 'name': 'overall', 'displayName': 'Overall Standings', 'season': 2026, 'seasonType': 1, 'entries': [{'team': {'id': '1244982', 'uid': 's:200~t:1244982', 'location': 'Nepal', 'name': 'Koshi Province Women', 'abbreviation': 'KP-W', 'displayName': 'Koshi Province Women', 'shortDisplayName': 'KP-W', 'isNational': False, 'isActive': True, 'logos': [{'href': 'https://a.espncdn.com/i/teamlogos/cricket/500/1244982.png', 'rel': ['full', 'default']}], 'links': [{'language': 'en', 'rel': ['clubhouse', 'desktop'], 'href': 'https://www.espn.in/cricket/team/_/id/1244982/koshi-province-women', 'text': 'Clubhouse', 'shortText': 'Clubhouse', 'isExternal': False, 'isPremium': False}]}, 'stats': [{'name': 'rank', 'displayName': 'rank', 'shortDisplayName': 'R', 'description': 'Rank', 'abbreviation': 'R', 'type': 'rank', 'value': 1, 'displayValue': '1'}, {'name': 'matchesPlayed', 'displayName': 'Matches Played', 'shortDisplayName': 'Mat', 'description': 'The number of matches played.', 'abbreviation': 'M', 'type': 'matchesplayed', 'value': 4, 'displayValue': '4'}, {'name': 'matchesWon', 'displayName': 'Matches Won', 'shortDisplayName': 'Won', 'description': 'The number of matches won.', 'abbreviation': 'W', 'type': 'matcheswon', 'value': 4, 'displayValue': '4'}, {'name': 'matchesLost', 'displayName': 'Matches Lost', 'shortDisplayName': 'Lost', 'description': 'The number of matches lost.', 'abbreviation': 'L', 'type': 'matcheslost', 'value': 0, 'displayValue': '0'}, {'name': 'noresult', 'displayName': 'No Result', 'shortDisplayName': 'N/R', 'description': 'The number of matches abandoned.', 'abbreviation': 'N/R', 'type': 'noresult', 'value': 0, 'displayValue': '0'}, {'name': 'matchPoints', 'displayName': 'Points', 'shortDisplayName': 'Pts', 'description': 'Number of points awarded.', 'abbreviation': 'PT', 'type': 'matchpoints', 'value': 8, 'displayValue': '8'}, {'name': 'matchesTied', 'displayName': 'Matches Tied', 'shortDisplayName': 'Tied', 'description': 'The number of matches tied.', 'abbreviation': 'T', 'type': 'matchestied', 'value': 0, 'displayValue': '0'}, {'name': 'netrr', 'displayName': 'Net RR', 'shortDisplayName': 'NET RR', 'description': 'Net Run Rate', 'abbreviation': 'NRR', 'type': 'nrr', 'value': 2.409, 'displayValue': '2.409'}, {'name': 'for', 'displayName': 'For', 'shortDisplayName': 'FOR', 'description': 'For', 'abbreviation': 'FOR', 'type': 'for', 'value': 6.328, 'displayValue': '374/59.1'}, {'name': 'against', 'displayName': 'Against', 'shortDisplayName': 'Against', 'description': 'Against', 'abbreviation': 'Against', 'type': 'against', 'value': 3.913, 'displayValue': '313/80.0'}, {'id': '1', 'name': 'Total', 'abbreviation': 'Total', 'displayName': 'Overall', 'shortDisplayName': 'OVER', 'd"
+}

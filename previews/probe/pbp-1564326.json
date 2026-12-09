@@ -1,0 +1,1127 @@
+{
+ "keys": [
+  "id",
+  "clock",
+  "date",
+  "playType",
+  "team",
+  "mediaId",
+  "period",
+  "periodText",
+  "preText",
+  "text",
+  "postText",
+  "shortText",
+  "homeScore",
+  "awayScore",
+  "scoreValue",
+  "sequence",
+  "athletesInvolved",
+  "bowler",
+  "otherBowler",
+  "batsman",
+  "otherBatsman",
+  "innings",
+  "over",
+  "dismissal",
+  "bbbTimestamp"
+ ],
+ "last": [
+  {
+   "id": "110050",
+   "clock": "00:00",
+   "date": "2026-12-09T09:30Z",
+   "playType": {
+    "id": "1",
+    "description": "run"
+   },
+   "team": {
+    "id": "2964",
+    "name": "Pakistan Under-19s",
+    "abbreviation": "PAK19",
+    "displayName": "Pakistan Under-19s"
+   },
+   "mediaId": 0,
+   "period": 1,
+   "periodText": "1st innings",
+   "preText": "",
+   "text": "",
+   "postText": "",
+   "shortText": "Albert to Hammad Asif, 1 run",
+   "homeScore": "89/1",
+   "awayScore": "0",
+   "scoreValue": 1,
+   "sequence": 101005,
+   "athletesInvolved": [
+    {
+     "id": "1452315",
+     "name": "Ralphie Albert",
+     "shortName": "Albert",
+     "displayName": "Ralphie Albert"
+    },
+    {
+     "id": "1566177",
+     "name": "Hammad Asif",
+     "shortName": "",
+     "displayName": "Hammad Asif"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "1452315",
+     "name": "Ralphie Albert",
+     "shortName": "Albert",
+     "fullName": "Ralphie Beau Albert",
+     "displayName": "Ralphie Albert"
+    },
+    "team": {
+     "id": "971",
+     "name": "England Under-19s",
+     "abbreviation": "ENG19",
+     "displayName": "England Under-19s"
+    },
+    "maidens": 0,
+    "balls": 5,
+    "wickets": 0,
+    "overs": 0.5,
+    "conceded": 2
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "1318270",
+     "name": "Farhan Ahmed",
+     "shortName": "",
+     "fullName": "Farhan Ahmed",
+     "displayName": "Farhan Ahmed"
+    },
+    "team": {
+     "id": "971",
+     "name": "England Under-19s",
+     "abbreviation": "ENG19",
+     "displayName": "England Under-19s"
+    },
+    "maidens": 0,
+    "balls": 12,
+    "wickets": 0,
+    "overs": 2.0,
+    "conceded": 16
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1566177",
+     "name": "Hammad Asif",
+     "shortName": "",
+     "fullName": "Hammad Asif",
+     "displayName": "Hammad Asif"
+    },
+    "team": {
+     "id": "2964",
+     "name": "Pakistan Under-19s",
+     "abbreviation": "PAK19",
+     "displayName": "Pakistan Under-19s"
+    },
+    "totalRuns": 47,
+    "faced": 37,
+    "fours": 7,
+    "runs": 1,
+    "sixes": 1
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "1521726",
+     "name": "Abdul Qadir",
+     "shortName": "Qadir",
+     "fullName": "Abdul Qadir",
+     "displayName": "Abdul Qadir"
+    },
+    "team": {
+     "id": "2964",
+     "name": "Pakistan Under-19s",
+     "abbreviation": "PAK19",
+     "displayName": "Pakistan Under-19s"
+    },
+    "totalRuns": 24,
+    "faced": 11,
+    "fours": 5,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298910",
+    "runRate": 8.21,
+    "remainingBalls": 0,
+    "byes": 0,
+    "number": 1,
+    "balls": 65,
+    "noBalls": 0,
+    "wickets": 1,
+    "legByes": 0,
+    "ballLimit": 0,
+    "target": 0,
+    "session": 0,
+    "day": 0,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingOvers": 0.0,
+    "totalRuns": 1,
+    "wides": 0,
+    "runs": 89
+   },
+   "over": {
+    "ball": 5,
+    "balls": 6,
+    "complete": false,
+    "limit": 0.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 11,
+    "runs": 2,
+    "wickets": 1,
+    "overs": 10.5,
+    "actual": 10.5,
+    "unique": 10.05
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "1452315",
+      "name": "Ralphie Albert",
+      "shortName": "Albert",
+      "fullName": "Ralphie Beau Albert",
+      "displayName": "Ralphie Albert"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1566177",
+      "name": "Hammad Asif",
+      "shortName": "",
+      "fullName": "Hammad Asif",
+      "displayName": "Hammad Asif"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 0
+  },
+  {
+   "id": "110060",
+   "clock": "00:00",
+   "date": "2026-12-09T09:30Z",
+   "playType": {
+    "id": "9",
+    "description": "out"
+   },
+   "team": {
+    "id": "2964",
+    "name": "Pakistan Under-19s",
+    "abbreviation": "PAK19",
+    "displayName": "Pakistan Under-19s"
+   },
+   "mediaId": 0,
+   "period": 1,
+   "periodText": "1st innings",
+   "preText": "",
+   "text": "",
+   "postText": "",
+   "shortText": "Albert to Abdul Qadir, OUT",
+   "homeScore": "89/2",
+   "awayScore": "0",
+   "scoreValue": 0,
+   "sequence": 101006,
+   "athletesInvolved": [
+    {
+     "id": "1452315",
+     "name": "Ralphie Albert",
+     "shortName": "Albert",
+     "displayName": "Ralphie Albert"
+    },
+    {
+     "id": "1521726",
+     "name": "Abdul Qadir",
+     "shortName": "Qadir",
+     "displayName": "Abdul Qadir"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "1452315",
+     "name": "Ralphie Albert",
+     "shortName": "Albert",
+     "fullName": "Ralphie Beau Albert",
+     "displayName": "Ralphie Albert"
+    },
+    "team": {
+     "id": "971",
+     "name": "England Under-19s",
+     "abbreviation": "ENG19",
+     "displayName": "England Under-19s"
+    },
+    "maidens": 0,
+    "balls": 6,
+    "wickets": 1,
+    "overs": 1.0,
+    "conceded": 2
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "1318270",
+     "name": "Farhan Ahmed",
+     "shortName": "",
+     "fullName": "Farhan Ahmed",
+     "displayName": "Farhan Ahmed"
+    },
+    "team": {
+     "id": "971",
+     "name": "England Under-19s",
+     "abbreviation": "ENG19",
+     "displayName": "England Under-19s"
+    },
+    "maidens": 0,
+    "balls": 12,
+    "wickets": 0,
+    "overs": 2.0,
+    "conceded": 16
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1521726",
+     "name": "Abdul Qadir",
+     "shortName": "Qadir",
+     "fullName": "Abdul Qadir",
+     "displayName": "Abdul Qadir"
+    },
+    "team": {
+     "id": "2964",
+     "name": "Pakistan Under-19s",
+     "abbreviation": "PAK19",
+     "displayName": "Pakistan Under-19s"
+    },
+    "totalRuns": 24,
+    "faced": 11,
+    "fours": 5,
+    "runs": 0,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "1566177",
+     "name": "Hammad Asif",
+     "shortName": "",
+     "fullName": "Hammad Asif",
+     "displayName": "Hammad Asif"
+    },
+    "team": {
+     "id": "2964",
+     "name": "Pakistan Under-19s",
+     "abbreviation": "PAK19",
+     "displayName": "Pakistan Under-19s"
+    },
+    "totalRuns": 47,
+    "faced": 37,
+    "fours": 7,
+    "runs": 0,
+    "sixes": 1
+   },
+   "innings": {
+    "id": "298910",
+    "runRate": 8.09,
+    "remainingBalls": 0,
+    "byes": 0,
+    "number": 1,
+    "balls": 66,
+    "noBalls": 0,
+    "wickets": 2,
+    "legByes": 0,
+    "ballLimit": 0,
+    "target": 0,
+    "session": 0,
+    "day": 0,
+    "fallOfWickets": 2,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingOvers": 0.0,
+    "totalRuns": 0,
+    "wides": 0,
+    "runs": 89
+   },
+   "over": {
+    "ball": 6,
+    "balls": 6,
+    "complete": true,
+    "limit": 0.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 11,
+    "runs": 2,
+    "wickets": 1,
+    "overs": 11.0,
+    "actual": 10.6,
+    "unique": 10.06
+   },
+   "dismissal": {
+    "dismissal": true,
+    "bowled": true,
+    "type": "bowled",
+    "bowler": {
+     "athlete": {
+      "id": "1452315",
+      "name": "Ralphie Albert",
+      "shortName": "Albert",
+      "fullName": "Ralphie Beau Albert",
+      "displayName": "Ralphie Albert"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1521726",
+      "name": "Abdul Qadir",
+      "shortName": "Qadir",
+      "fullName": "Abdul Qadir",
+      "displayName": "Abdul Qadir"
+     }
+    },
+    "fielder": {
+     "athlete": {},
+     "isKeeper": false
+    },
+    "text": "Abdul Qadir (1)  b Albert 24 (12b 5x4 0x6) SR: 200",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 0
+  },
+  {
+   "id": "111010",
+   "clock": "00:00",
+   "date": "2026-12-09T09:30Z",
+   "playType": {
+    "id": "4",
+    "description": "six"
+   },
+   "team": {
+    "id": "2964",
+    "name": "Pakistan Under-19s",
+    "abbreviation": "PAK19",
+    "displayName": "Pakistan Under-19s"
+   },
+   "mediaId": 0,
+   "period": 1,
+   "periodText": "1st innings",
+   "preText": "",
+   "text": "",
+   "postText": "",
+   "shortText": "Farhan Ahmed to Hammad Asif, SIX",
+   "homeScore": "95/2",
+   "awayScore": "0",
+   "scoreValue": 6,
+   "sequence": 101101,
+   "athletesInvolved": [
+    {
+     "id": "1318270",
+     "name": "Farhan Ahmed",
+     "shortName": "",
+     "displayName": "Farhan Ahmed"
+    },
+    {
+     "id": "1566177",
+     "name": "Hammad Asif",
+     "shortName": "",
+     "displayName": "Hammad Asif"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "1318270",
+     "name": "Farhan Ahmed",
+     "shortName": "",
+     "fullName": "Farhan Ahmed",
+     "displayName": "Farhan Ahmed"
+    },
+    "team": {
+     "id": "971",
+     "name": "England Under-19s",
+     "abbreviation": "ENG19",
+     "displayName": "England Under-19s"
+    },
+    "maidens": 0,
+    "balls": 13,
+    "wickets": 0,
+    "overs": 2.1,
+    "conceded": 22
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "1452315",
+     "name": "Ralphie Albert",
+     "shortName": "Albert",
+     "fullName": "Ralphie Beau Albert",
+     "displayName": "Ralphie Albert"
+    },
+    "team": {
+     "id": "971",
+     "name": "England Under-19s",
+     "abbreviation": "ENG19",
+     "displayName": "England Under-19s"
+    },
+    "maidens": 0,
+    "balls": 6,
+    "wickets": 1,
+    "overs": 1.0,
+    "conceded": 2
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1566177",
+     "name": "Hammad Asif",
+     "shortName": "",
+     "fullName": "Hammad Asif",
+     "displayName": "Hammad Asif"
+    },
+    "team": {
+     "id": "2964",
+     "name": "Pakistan Under-19s",
+     "abbreviation": "PAK19",
+     "displayName": "Pakistan Under-19s"
+    },
+    "totalRuns": 53,
+    "faced": 38,
+    "fours": 7,
+    "runs": 6,
+    "sixes": 2
+   },
+   "otherBatsman": {
+    "athlete": {},
+    "team": {
+     "id": "2964",
+     "name": "Pakistan Under-19s",
+     "abbreviation": "PAK19",
+     "displayName": "Pakistan Under-19s"
+    },
+    "totalRuns": 0,
+    "faced": 0,
+    "fours": 0,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298910",
+    "runRate": 8.5,
+    "remainingBalls": 0,
+    "byes": 0,
+    "number": 1,
+    "balls": 67,
+    "noBalls": 0,
+    "wickets": 2,
+    "legByes": 0,
+    "ballLimit": 0,
+    "target": 0,
+    "session": 0,
+    "day": 0,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingOvers": 0.0,
+    "totalRuns": 6,
+    "wides": 0,
+    "runs": 95
+   },
+   "over": {
+    "ball": 1,
+    "balls": 6,
+    "complete": false,
+    "limit": 0.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 12,
+    "runs": 11,
+    "wickets": 0,
+    "overs": 11.1,
+    "actual": 11.1,
+    "unique": 11.01
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "1318270",
+      "name": "Farhan Ahmed",
+      "shortName": "",
+      "fullName": "Farhan Ahmed",
+      "displayName": "Farhan Ahmed"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1566177",
+      "name": "Hammad Asif",
+      "shortName": "",
+      "fullName": "Hammad Asif",
+      "displayName": "Hammad Asif"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 0
+  },
+  {
+   "id": "111020",
+   "clock": "00:00",
+   "date": "2026-12-09T09:30Z",
+   "playType": {
+    "id": "2",
+    "description": "no run"
+   },
+   "team": {
+    "id": "2964",
+    "name": "Pakistan Under-19s",
+    "abbreviation": "PAK19",
+    "displayName": "Pakistan Under-19s"
+   },
+   "mediaId": 0,
+   "period": 1,
+   "periodText": "1st innings",
+   "preText": "",
+   "text": "",
+   "postText": "",
+   "shortText": "Farhan Ahmed to Hammad Asif, no run",
+   "homeScore": "95/2",
+   "awayScore": "0",
+   "scoreValue": 0,
+   "sequence": 101102,
+   "athletesInvolved": [
+    {
+     "id": "1318270",
+     "name": "Farhan Ahmed",
+     "shortName": "",
+     "displayName": "Farhan Ahmed"
+    },
+    {
+     "id": "1566177",
+     "name": "Hammad Asif",
+     "shortName": "",
+     "displayName": "Hammad Asif"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "1318270",
+     "name": "Farhan Ahmed",
+     "shortName": "",
+     "fullName": "Farhan Ahmed",
+     "displayName": "Farhan Ahmed"
+    },
+    "team": {
+     "id": "971",
+     "name": "England Under-19s",
+     "abbreviation": "ENG19",
+     "displayName": "England Under-19s"
+    },
+    "maidens": 0,
+    "balls": 14,
+    "wickets": 0,
+    "overs": 2.2,
+    "conceded": 22
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "1452315",
+     "name": "Ralphie Albert",
+     "shortName": "Albert",
+     "fullName": "Ralphie Beau Albert",
+     "displayName": "Ralphie Albert"
+    },
+    "team": {
+     "id": "971",
+     "name": "England Under-19s",
+     "abbreviation": "ENG19",
+     "displayName": "England Under-19s"
+    },
+    "maidens": 0,
+    "balls": 6,
+    "wickets": 1,
+    "overs": 1.0,
+    "conceded": 2
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1566177",
+     "name": "Hammad Asif",
+     "shortName": "",
+     "fullName": "Hammad Asif",
+     "displayName": "Hammad Asif"
+    },
+    "team": {
+     "id": "2964",
+     "name": "Pakistan Under-19s",
+     "abbreviation": "PAK19",
+     "displayName": "Pakistan Under-19s"
+    },
+    "totalRuns": 53,
+    "faced": 39,
+    "fours": 7,
+    "runs": 0,
+    "sixes": 2
+   },
+   "otherBatsman": {
+    "athlete": {},
+    "team": {
+     "id": "2964",
+     "name": "Pakistan Under-19s",
+     "abbreviation": "PAK19",
+     "displayName": "Pakistan Under-19s"
+    },
+    "totalRuns": 0,
+    "faced": 0,
+    "fours": 0,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298910",
+    "runRate": 8.38,
+    "remainingBalls": 0,
+    "byes": 0,
+    "number": 1,
+    "balls": 68,
+    "noBalls": 0,
+    "wickets": 2,
+    "legByes": 0,
+    "ballLimit": 0,
+    "target": 0,
+    "session": 0,
+    "day": 0,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingOvers": 0.0,
+    "totalRuns": 0,
+    "wides": 0,
+    "runs": 95
+   },
+   "over": {
+    "ball": 2,
+    "balls": 6,
+    "complete": false,
+    "limit": 0.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 12,
+    "runs": 11,
+    "wickets": 0,
+    "overs": 11.2,
+    "actual": 11.2,
+    "unique": 11.02
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "1318270",
+      "name": "Farhan Ahmed",
+      "shortName": "",
+      "fullName": "Farhan Ahmed",
+      "displayName": "Farhan Ahmed"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1566177",
+      "name": "Hammad Asif",
+      "shortName": "",
+      "fullName": "Hammad Asif",
+      "displayName": "Hammad Asif"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 0
+  },
+  {
+   "id": "111030",
+   "clock": "00:00",
+   "date": "2026-12-09T09:30Z",
+   "playType": {
+    "id": "3",
+    "description": "four"
+   },
+   "team": {
+    "id": "2964",
+    "name": "Pakistan Under-19s",
+    "abbreviation": "PAK19",
+    "displayName": "Pakistan Under-19s"
+   },
+   "mediaId": 0,
+   "period": 1,
+   "periodText": "1st innings",
+   "preText": "",
+   "text": "",
+   "postText": "",
+   "shortText": "Farhan Ahmed to Hammad Asif, FOUR",
+   "homeScore": "99/2",
+   "awayScore": "0",
+   "scoreValue": 4,
+   "sequence": 101103,
+   "athletesInvolved": [
+    {
+     "id": "1318270",
+     "name": "Farhan Ahmed",
+     "shortName": "",
+     "displayName": "Farhan Ahmed"
+    },
+    {
+     "id": "1566177",
+     "name": "Hammad Asif",
+     "shortName": "",
+     "displayName": "Hammad Asif"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "1318270",
+     "name": "Farhan Ahmed",
+     "shortName": "",
+     "fullName": "Farhan Ahmed",
+     "displayName": "Farhan Ahmed"
+    },
+    "team": {
+     "id": "971",
+     "name": "England Under-19s",
+     "abbreviation": "ENG19",
+     "displayName": "England Under-19s"
+    },
+    "maidens": 0,
+    "balls": 15,
+    "wickets": 0,
+    "overs": 2.3,
+    "conceded": 26
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "1452315",
+     "name": "Ralphie Albert",
+     "shortName": "Albert",
+     "fullName": "Ralphie Beau Albert",
+     "displayName": "Ralphie Albert"
+    },
+    "team": {
+     "id": "971",
+     "name": "England Under-19s",
+     "abbreviation": "ENG19",
+     "displayName": "England Under-19s"
+    },
+    "maidens": 0,
+    "balls": 6,
+    "wickets": 1,
+    "overs": 1.0,
+    "conceded": 2
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1566177",
+     "name": "Hammad Asif",
+     "shortName": "",
+     "fullName": "Hammad Asif",
+     "displayName": "Hammad Asif"
+    },
+    "team": {
+     "id": "2964",
+     "name": "Pakistan Under-19s",
+     "abbreviation": "PAK19",
+     "displayName": "Pakistan Under-19s"
+    },
+    "totalRuns": 57,
+    "faced": 40,
+    "fours": 8,
+    "runs": 4,
+    "sixes": 2
+   },
+   "otherBatsman": {
+    "athlete": {},
+    "team": {
+     "id": "2964",
+     "name": "Pakistan Under-19s",
+     "abbreviation": "PAK19",
+     "displayName": "Pakistan Under-19s"
+    },
+    "totalRuns": 0,
+    "faced": 0,
+    "fours": 0,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298910",
+    "runRate": 8.6,
+    "remainingBalls": 0,
+    "byes": 0,
+    "number": 1,
+    "balls": 69,
+    "noBalls": 0,
+    "wickets": 2,
+    "legByes": 0,
+    "ballLimit": 0,
+    "target": 0,
+    "session": 0,
+    "day": 0,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingOvers": 0.0,
+    "totalRuns": 4,
+    "wides": 0,
+    "runs": 99
+   },
+   "over": {
+    "ball": 3,
+    "balls": 6,
+    "complete": false,
+    "limit": 0.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 12,
+    "runs": 11,
+    "wickets": 0,
+    "overs": 11.3,
+    "actual": 11.3,
+    "unique": 11.03
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "1318270",
+      "name": "Farhan Ahmed",
+      "shortName": "",
+      "fullName": "Farhan Ahmed",
+      "displayName": "Farhan Ahmed"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1566177",
+      "name": "Hammad Asif",
+      "shortName": "",
+      "fullName": "Hammad Asif",
+      "displayName": "Hammad Asif"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 0
+  },
+  {
+   "id": "111040",
+   "clock": "00:00",
+   "date": "2026-12-09T09:30Z",
+   "playType": {
+    "id": "2",
+    "description": "no run"
+   },
+   "team": {
+    "id": "2964",
+    "name": "Pakistan Under-19s",
+    "abbreviation": "PAK19",
+    "displayName": "Pakistan Under-19s"
+   },
+   "mediaId": 0,
+   "period": 1,
+   "periodText": "1st innings",
+   "preText": "",
+   "text": "",
+   "postText": "",
+   "shortText": "Farhan Ahmed to Hammad Asif, no run",
+   "homeScore": "99/2",
+   "awayScore": "0",
+   "scoreValue": 0,
+   "sequence": 101104,
+   "athletesInvolved": [
+    {
+     "id": "1318270",
+     "name": "Farhan Ahmed",
+     "shortName": "",
+     "displayName": "Farhan Ahmed"
+    },
+    {
+     "id": "1566177",
+     "name": "Hammad Asif",
+     "shortName": "",
+     "displayName": "Hammad Asif"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "1318270",
+     "name": "Farhan Ahmed",
+     "shortName": "",
+     "fullName": "Farhan Ahmed",
+     "displayName": "Farhan Ahmed"
+    },
+    "team": {
+     "id": "971",
+     "name": "England Under-19s",
+     "abbreviation": "ENG19",
+     "displayName": "England Under-19s"
+    },
+    "maidens": 0,
+    "balls": 16,
+    "wickets": 0,
+    "overs": 2.4,
+    "conceded": 26
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "1452315",
+     "name": "Ralphie Albert",
+     "shortName": "Albert",
+     "fullName": "Ralphie Beau Albert",
+     "displayName": "Ralphie Albert"
+    },
+    "team": {
+     "id": "971",
+     "name": "England Under-19s",
+     "abbreviation": "ENG19",
+     "displayName": "England Under-19s"
+    },
+    "maidens": 0,
+    "balls": 6,
+    "wickets": 1,
+    "overs": 1.0,
+    "conceded": 2
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1566177",
+     "name": "Hammad Asif",
+     "shortName": "",
+     "fullName": "Hammad Asif",
+     "displayName": "Hammad Asif"
+    },
+    "team": {
+     "id": "2964",
+     "name": "Pakistan Under-19s",
+     "abbreviation": "PAK19",
+     "displayName": "Pakistan Under-19s"
+    },
+    "totalRuns": 57,
+    "faced": 41,
+    "fours": 8,
+    "runs": 0,
+    "sixes": 2
+   },
+   "otherBatsman": {
+    "athlete": {},
+    "team": {
+     "id": "2964",
+     "name": "Pakistan Under-19s",
+     "abbreviation": "PAK19",
+     "displayName": "Pakistan Under-19s"
+    },
+    "totalRuns": 0,
+    "faced": 0,
+    "fours": 0,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298910",
+    "runRate": 8.48,
+    "remainingBalls": 0,
+    "byes": 0,
+    "number": 1,
+    "balls": 70,
+    "noBalls": 0,
+    "wickets": 2,
+    "legByes": 0,
+    "ballLimit": 0,
+    "target": 0,
+    "session": 0,
+    "day": 0,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingOvers": 0.0,
+    "totalRuns": 0,
+    "wides": 0,
+    "runs": 99
+   },
+   "over": {
+    "ball": 4,
+    "balls": 6,
+    "complete": false,
+    "limit": 0.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 12,
+    "runs": 11,
+    "wickets": 0,
+    "overs": 11.4,
+    "actual": 11.4,
+    "unique": 11.04
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "1318270",
+      "name": "Farhan Ahmed",
+      "shortName": "",
+      "fullName": "Farhan Ahmed",
+      "displayName": "Farhan Ahmed"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1566177",
+      "name": "Hammad Asif",
+      "shortName": "",
+      "fullName": "Hammad Asif",
+      "displayName": "Hammad Asif"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 0
+  }
+ ]
+}

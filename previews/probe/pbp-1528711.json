@@ -1,0 +1,1147 @@
+{
+ "keys": [
+  "id",
+  "clock",
+  "date",
+  "playType",
+  "team",
+  "mediaId",
+  "period",
+  "periodText",
+  "preText",
+  "text",
+  "postText",
+  "shortText",
+  "homeScore",
+  "awayScore",
+  "scoreValue",
+  "sequence",
+  "athletesInvolved",
+  "bowler",
+  "otherBowler",
+  "batsman",
+  "otherBatsman",
+  "innings",
+  "over",
+  "dismissal",
+  "bbbTimestamp"
+ ],
+ "last": [
+  {
+   "id": "111040",
+   "clock": "00:00",
+   "date": "2026-12-10T10:20Z",
+   "playType": {
+    "id": "2",
+    "description": "no run"
+   },
+   "team": {
+    "id": "2",
+    "name": "Australia",
+    "abbreviation": "AUS",
+    "displayName": "Australia"
+   },
+   "mediaId": 0,
+   "period": 1,
+   "periodText": "1st innings",
+   "preText": "",
+   "text": "pushed across outside off, 132kph, left alone",
+   "postText": "",
+   "shortText": "Smith to Renshaw, no run",
+   "homeScore": "28/1",
+   "awayScore": "0",
+   "scoreValue": 0,
+   "sequence": 101104,
+   "athletesInvolved": [
+    {
+     "id": "722303",
+     "name": "Matt Renshaw",
+     "shortName": "Renshaw",
+     "displayName": "Matt Renshaw"
+    },
+    {
+     "id": "959771",
+     "name": "Nathan Smith",
+     "shortName": "Smith",
+     "displayName": "Nathan Smith"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "959771",
+     "name": "Nathan Smith",
+     "shortName": "Smith",
+     "fullName": "Nathan Gregory Smith",
+     "displayName": "Nathan Smith"
+    },
+    "team": {
+     "id": "5",
+     "name": "New Zealand",
+     "abbreviation": "NZ",
+     "displayName": "New Zealand"
+    },
+    "maidens": 0,
+    "balls": 16,
+    "wickets": 0,
+    "overs": 2.4,
+    "conceded": 6
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "506612",
+     "name": "Matt Henry",
+     "shortName": "Henry",
+     "fullName": "Matthew James Henry",
+     "displayName": "Matt Henry"
+    },
+    "team": {
+     "id": "5",
+     "name": "New Zealand",
+     "abbreviation": "NZ",
+     "displayName": "New Zealand"
+    },
+    "maidens": 3,
+    "balls": 36,
+    "wickets": 1,
+    "overs": 6.0,
+    "conceded": 11
+   },
+   "batsman": {
+    "athlete": {
+     "id": "722303",
+     "name": "Matt Renshaw",
+     "shortName": "Renshaw",
+     "fullName": "Matthew Thomas Renshaw",
+     "displayName": "Matt Renshaw"
+    },
+    "team": {
+     "id": "2",
+     "name": "Australia",
+     "abbreviation": "AUS",
+     "displayName": "Australia"
+    },
+    "totalRuns": 19,
+    "faced": 43,
+    "fours": 2,
+    "runs": 0,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "1202236",
+     "name": "Jack Clayton",
+     "shortName": "Clayton",
+     "fullName": "Jack Clayton",
+     "displayName": "Jack Clayton"
+    },
+    "team": {
+     "id": "2",
+     "name": "Australia",
+     "abbreviation": "AUS",
+     "displayName": "Australia"
+    },
+    "totalRuns": 5,
+    "faced": 15,
+    "fours": 1,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298901",
+    "runRate": 2.4,
+    "remainingBalls": 0,
+    "byes": 0,
+    "number": 1,
+    "balls": 70,
+    "noBalls": 0,
+    "wickets": 1,
+    "legByes": 0,
+    "ballLimit": 0,
+    "target": 0,
+    "session": 1,
+    "day": 1,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingOvers": 0.0,
+    "totalRuns": 0,
+    "wides": 0,
+    "runs": 28
+   },
+   "over": {
+    "ball": 4,
+    "balls": 6,
+    "complete": false,
+    "limit": 0.0,
+    "maiden": 1,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 12,
+    "runs": 0,
+    "wickets": 0,
+    "overs": 11.4,
+    "actual": 11.4,
+    "unique": 11.04
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "959771",
+      "name": "Nathan Smith",
+      "shortName": "Smith",
+      "fullName": "Nathan Gregory Smith",
+      "displayName": "Nathan Smith"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "722303",
+      "name": "Matt Renshaw",
+      "shortName": "Renshaw",
+      "fullName": "Matthew Thomas Renshaw",
+      "displayName": "Matt Renshaw"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 1796785742000
+  },
+  {
+   "id": "111050",
+   "clock": "00:00",
+   "date": "2026-12-10T10:20Z",
+   "playType": {
+    "id": "2",
+    "description": "no run"
+   },
+   "team": {
+    "id": "2",
+    "name": "Australia",
+    "abbreviation": "AUS",
+    "displayName": "Australia"
+   },
+   "mediaId": 0,
+   "period": 1,
+   "periodText": "1st innings",
+   "preText": "",
+   "text": "tighter to off stump, 133kph, Renshaw makes a reasonable late decision to leave this one",
+   "postText": "",
+   "shortText": "Smith to Renshaw, no run",
+   "homeScore": "28/1",
+   "awayScore": "0",
+   "scoreValue": 0,
+   "sequence": 101105,
+   "athletesInvolved": [
+    {
+     "id": "722303",
+     "name": "Matt Renshaw",
+     "shortName": "Renshaw",
+     "displayName": "Matt Renshaw"
+    },
+    {
+     "id": "959771",
+     "name": "Nathan Smith",
+     "shortName": "Smith",
+     "displayName": "Nathan Smith"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "959771",
+     "name": "Nathan Smith",
+     "shortName": "Smith",
+     "fullName": "Nathan Gregory Smith",
+     "displayName": "Nathan Smith"
+    },
+    "team": {
+     "id": "5",
+     "name": "New Zealand",
+     "abbreviation": "NZ",
+     "displayName": "New Zealand"
+    },
+    "maidens": 0,
+    "balls": 17,
+    "wickets": 0,
+    "overs": 2.5,
+    "conceded": 6
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "506612",
+     "name": "Matt Henry",
+     "shortName": "Henry",
+     "fullName": "Matthew James Henry",
+     "displayName": "Matt Henry"
+    },
+    "team": {
+     "id": "5",
+     "name": "New Zealand",
+     "abbreviation": "NZ",
+     "displayName": "New Zealand"
+    },
+    "maidens": 3,
+    "balls": 36,
+    "wickets": 1,
+    "overs": 6.0,
+    "conceded": 11
+   },
+   "batsman": {
+    "athlete": {
+     "id": "722303",
+     "name": "Matt Renshaw",
+     "shortName": "Renshaw",
+     "fullName": "Matthew Thomas Renshaw",
+     "displayName": "Matt Renshaw"
+    },
+    "team": {
+     "id": "2",
+     "name": "Australia",
+     "abbreviation": "AUS",
+     "displayName": "Australia"
+    },
+    "totalRuns": 19,
+    "faced": 44,
+    "fours": 2,
+    "runs": 0,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "1202236",
+     "name": "Jack Clayton",
+     "shortName": "Clayton",
+     "fullName": "Jack Clayton",
+     "displayName": "Jack Clayton"
+    },
+    "team": {
+     "id": "2",
+     "name": "Australia",
+     "abbreviation": "AUS",
+     "displayName": "Australia"
+    },
+    "totalRuns": 5,
+    "faced": 15,
+    "fours": 1,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298901",
+    "runRate": 2.36,
+    "remainingBalls": 0,
+    "byes": 0,
+    "number": 1,
+    "balls": 71,
+    "noBalls": 0,
+    "wickets": 1,
+    "legByes": 0,
+    "ballLimit": 0,
+    "target": 0,
+    "session": 1,
+    "day": 1,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingOvers": 0.0,
+    "totalRuns": 0,
+    "wides": 0,
+    "runs": 28
+   },
+   "over": {
+    "ball": 5,
+    "balls": 6,
+    "complete": false,
+    "limit": 0.0,
+    "maiden": 1,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 12,
+    "runs": 0,
+    "wickets": 0,
+    "overs": 11.5,
+    "actual": 11.5,
+    "unique": 11.05
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "959771",
+      "name": "Nathan Smith",
+      "shortName": "Smith",
+      "fullName": "Nathan Gregory Smith",
+      "displayName": "Nathan Smith"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "722303",
+      "name": "Matt Renshaw",
+      "shortName": "Renshaw",
+      "fullName": "Matthew Thomas Renshaw",
+      "displayName": "Matt Renshaw"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 1796785777000
+  },
+  {
+   "id": "111060",
+   "clock": "00:00",
+   "date": "2026-12-10T10:20Z",
+   "playType": {
+    "id": "2",
+    "description": "no run"
+   },
+   "team": {
+    "id": "2",
+    "name": "Australia",
+    "abbreviation": "AUS",
+    "displayName": "Australia"
+   },
+   "mediaId": 0,
+   "period": 1,
+   "periodText": "1st innings",
+   "preText": "",
+   "text": "back of a length, through to the keeper...another maiden",
+   "postText": "",
+   "shortText": "Smith to Renshaw, no run",
+   "homeScore": "28/1",
+   "awayScore": "0",
+   "scoreValue": 0,
+   "sequence": 101106,
+   "athletesInvolved": [
+    {
+     "id": "722303",
+     "name": "Matt Renshaw",
+     "shortName": "Renshaw",
+     "displayName": "Matt Renshaw"
+    },
+    {
+     "id": "959771",
+     "name": "Nathan Smith",
+     "shortName": "Smith",
+     "displayName": "Nathan Smith"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "959771",
+     "name": "Nathan Smith",
+     "shortName": "Smith",
+     "fullName": "Nathan Gregory Smith",
+     "displayName": "Nathan Smith"
+    },
+    "team": {
+     "id": "5",
+     "name": "New Zealand",
+     "abbreviation": "NZ",
+     "displayName": "New Zealand"
+    },
+    "maidens": 1,
+    "balls": 18,
+    "wickets": 0,
+    "overs": 3.0,
+    "conceded": 6
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "506612",
+     "name": "Matt Henry",
+     "shortName": "Henry",
+     "fullName": "Matthew James Henry",
+     "displayName": "Matt Henry"
+    },
+    "team": {
+     "id": "5",
+     "name": "New Zealand",
+     "abbreviation": "NZ",
+     "displayName": "New Zealand"
+    },
+    "maidens": 3,
+    "balls": 36,
+    "wickets": 1,
+    "overs": 6.0,
+    "conceded": 11
+   },
+   "batsman": {
+    "athlete": {
+     "id": "722303",
+     "name": "Matt Renshaw",
+     "shortName": "Renshaw",
+     "fullName": "Matthew Thomas Renshaw",
+     "displayName": "Matt Renshaw"
+    },
+    "team": {
+     "id": "2",
+     "name": "Australia",
+     "abbreviation": "AUS",
+     "displayName": "Australia"
+    },
+    "totalRuns": 19,
+    "faced": 45,
+    "fours": 2,
+    "runs": 0,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "1202236",
+     "name": "Jack Clayton",
+     "shortName": "Clayton",
+     "fullName": "Jack Clayton",
+     "displayName": "Jack Clayton"
+    },
+    "team": {
+     "id": "2",
+     "name": "Australia",
+     "abbreviation": "AUS",
+     "displayName": "Australia"
+    },
+    "totalRuns": 5,
+    "faced": 15,
+    "fours": 1,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298901",
+    "runRate": 2.33,
+    "remainingBalls": 0,
+    "byes": 0,
+    "number": 1,
+    "balls": 72,
+    "noBalls": 0,
+    "wickets": 1,
+    "legByes": 0,
+    "ballLimit": 0,
+    "target": 0,
+    "session": 1,
+    "day": 1,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingOvers": 0.0,
+    "totalRuns": 0,
+    "wides": 0,
+    "runs": 28
+   },
+   "over": {
+    "ball": 6,
+    "balls": 6,
+    "complete": true,
+    "limit": 0.0,
+    "maiden": 1,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 12,
+    "runs": 0,
+    "wickets": 0,
+    "overs": 11.6,
+    "actual": 11.6,
+    "unique": 11.06
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "959771",
+      "name": "Nathan Smith",
+      "shortName": "Smith",
+      "fullName": "Nathan Gregory Smith",
+      "displayName": "Nathan Smith"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "722303",
+      "name": "Matt Renshaw",
+      "shortName": "Renshaw",
+      "fullName": "Matthew Thomas Renshaw",
+      "displayName": "Matt Renshaw"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 1796785820000
+  },
+  {
+   "id": "112010",
+   "clock": "00:00",
+   "date": "2026-12-10T10:20Z",
+   "playType": {
+    "id": "2",
+    "description": "no run"
+   },
+   "team": {
+    "id": "2",
+    "name": "Australia",
+    "abbreviation": "AUS",
+    "displayName": "Australia"
+   },
+   "mediaId": 0,
+   "period": 1,
+   "periodText": "1st innings",
+   "preText": "Change of ends for Kyle Jamieson. Still no Will O'Rourke",
+   "text": "around the wicket, at off stump, tucked to midwicket",
+   "postText": "",
+   "shortText": "Jamieson to Clayton, no run",
+   "homeScore": "28/1",
+   "awayScore": "0",
+   "scoreValue": 0,
+   "sequence": 101201,
+   "athletesInvolved": [
+    {
+     "id": "1202236",
+     "name": "Jack Clayton",
+     "shortName": "Clayton",
+     "displayName": "Jack Clayton"
+    },
+    {
+     "id": "625960",
+     "name": "Kyle Jamieson",
+     "shortName": "Jamieson",
+     "displayName": "Kyle Jamieson"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "625960",
+     "name": "Kyle Jamieson",
+     "shortName": "Jamieson",
+     "fullName": "Kyle Alex Jamieson",
+     "displayName": "Kyle Jamieson"
+    },
+    "team": {
+     "id": "5",
+     "name": "New Zealand",
+     "abbreviation": "NZ",
+     "displayName": "New Zealand"
+    },
+    "maidens": 0,
+    "balls": 19,
+    "wickets": 0,
+    "overs": 3.1,
+    "conceded": 10
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "959771",
+     "name": "Nathan Smith",
+     "shortName": "Smith",
+     "fullName": "Nathan Gregory Smith",
+     "displayName": "Nathan Smith"
+    },
+    "team": {
+     "id": "5",
+     "name": "New Zealand",
+     "abbreviation": "NZ",
+     "displayName": "New Zealand"
+    },
+    "maidens": 1,
+    "balls": 18,
+    "wickets": 0,
+    "overs": 3.0,
+    "conceded": 6
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1202236",
+     "name": "Jack Clayton",
+     "shortName": "Clayton",
+     "fullName": "Jack Clayton",
+     "displayName": "Jack Clayton"
+    },
+    "team": {
+     "id": "2",
+     "name": "Australia",
+     "abbreviation": "AUS",
+     "displayName": "Australia"
+    },
+    "totalRuns": 5,
+    "faced": 16,
+    "fours": 1,
+    "runs": 0,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "722303",
+     "name": "Matt Renshaw",
+     "shortName": "Renshaw",
+     "fullName": "Matthew Thomas Renshaw",
+     "displayName": "Matt Renshaw"
+    },
+    "team": {
+     "id": "2",
+     "name": "Australia",
+     "abbreviation": "AUS",
+     "displayName": "Australia"
+    },
+    "totalRuns": 19,
+    "faced": 45,
+    "fours": 2,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298901",
+    "runRate": 2.3,
+    "remainingBalls": 0,
+    "byes": 0,
+    "number": 1,
+    "balls": 73,
+    "noBalls": 0,
+    "wickets": 1,
+    "legByes": 0,
+    "ballLimit": 0,
+    "target": 0,
+    "session": 1,
+    "day": 1,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingOvers": 0.0,
+    "totalRuns": 0,
+    "wides": 0,
+    "runs": 28
+   },
+   "over": {
+    "ball": 1,
+    "balls": 6,
+    "complete": false,
+    "limit": 0.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 13,
+    "runs": 4,
+    "wickets": 0,
+    "overs": 12.1,
+    "actual": 12.1,
+    "unique": 12.01
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "625960",
+      "name": "Kyle Jamieson",
+      "shortName": "Jamieson",
+      "fullName": "Kyle Alex Jamieson",
+      "displayName": "Kyle Jamieson"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1202236",
+      "name": "Jack Clayton",
+      "shortName": "Clayton",
+      "fullName": "Jack Clayton",
+      "displayName": "Jack Clayton"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 1796785898000
+  },
+  {
+   "id": "112020",
+   "clock": "00:00",
+   "date": "2026-12-10T10:20Z",
+   "playType": {
+    "id": "2",
+    "description": "no run"
+   },
+   "team": {
+    "id": "2",
+    "name": "Australia",
+    "abbreviation": "AUS",
+    "displayName": "Australia"
+   },
+   "mediaId": 0,
+   "period": 1,
+   "periodText": "1st innings",
+   "preText": "",
+   "text": "a bouncer, Clayton ducks underneath",
+   "postText": "Smith with an ice towel around his neck at fine leg",
+   "shortText": "Jamieson to Clayton, no run",
+   "homeScore": "28/1",
+   "awayScore": "0",
+   "scoreValue": 0,
+   "sequence": 101202,
+   "athletesInvolved": [
+    {
+     "id": "1202236",
+     "name": "Jack Clayton",
+     "shortName": "Clayton",
+     "displayName": "Jack Clayton"
+    },
+    {
+     "id": "625960",
+     "name": "Kyle Jamieson",
+     "shortName": "Jamieson",
+     "displayName": "Kyle Jamieson"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "625960",
+     "name": "Kyle Jamieson",
+     "shortName": "Jamieson",
+     "fullName": "Kyle Alex Jamieson",
+     "displayName": "Kyle Jamieson"
+    },
+    "team": {
+     "id": "5",
+     "name": "New Zealand",
+     "abbreviation": "NZ",
+     "displayName": "New Zealand"
+    },
+    "maidens": 0,
+    "balls": 20,
+    "wickets": 0,
+    "overs": 3.2,
+    "conceded": 10
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "959771",
+     "name": "Nathan Smith",
+     "shortName": "Smith",
+     "fullName": "Nathan Gregory Smith",
+     "displayName": "Nathan Smith"
+    },
+    "team": {
+     "id": "5",
+     "name": "New Zealand",
+     "abbreviation": "NZ",
+     "displayName": "New Zealand"
+    },
+    "maidens": 1,
+    "balls": 18,
+    "wickets": 0,
+    "overs": 3.0,
+    "conceded": 6
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1202236",
+     "name": "Jack Clayton",
+     "shortName": "Clayton",
+     "fullName": "Jack Clayton",
+     "displayName": "Jack Clayton"
+    },
+    "team": {
+     "id": "2",
+     "name": "Australia",
+     "abbreviation": "AUS",
+     "displayName": "Australia"
+    },
+    "totalRuns": 5,
+    "faced": 17,
+    "fours": 1,
+    "runs": 0,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "722303",
+     "name": "Matt Renshaw",
+     "shortName": "Renshaw",
+     "fullName": "Matthew Thomas Renshaw",
+     "displayName": "Matt Renshaw"
+    },
+    "team": {
+     "id": "2",
+     "name": "Australia",
+     "abbreviation": "AUS",
+     "displayName": "Australia"
+    },
+    "totalRuns": 19,
+    "faced": 45,
+    "fours": 2,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298901",
+    "runRate": 2.27,
+    "remainingBalls": 0,
+    "byes": 0,
+    "number": 1,
+    "balls": 74,
+    "noBalls": 0,
+    "wickets": 1,
+    "legByes": 0,
+    "ballLimit": 0,
+    "target": 0,
+    "session": 1,
+    "day": 1,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingOvers": 0.0,
+    "totalRuns": 0,
+    "wides": 0,
+    "runs": 28
+   },
+   "over": {
+    "ball": 2,
+    "balls": 6,
+    "complete": false,
+    "limit": 0.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 13,
+    "runs": 4,
+    "wickets": 0,
+    "overs": 12.2,
+    "actual": 12.2,
+    "unique": 12.02
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "625960",
+      "name": "Kyle Jamieson",
+      "shortName": "Jamieson",
+      "fullName": "Kyle Alex Jamieson",
+      "displayName": "Kyle Jamieson"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1202236",
+      "name": "Jack Clayton",
+      "shortName": "Clayton",
+      "fullName": "Jack Clayton",
+      "displayName": "Jack Clayton"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 1796785928000
+  },
+  {
+   "id": "112030",
+   "clock": "00:00",
+   "date": "2026-12-10T10:20Z",
+   "playType": {
+    "id": "2",
+    "description": "no run"
+   },
+   "team": {
+    "id": "2",
+    "name": "Australia",
+    "abbreviation": "AUS",
+    "displayName": "Australia"
+   },
+   "mediaId": 0,
+   "period": 1,
+   "periodText": "1st innings",
+   "preText": "",
+   "text": "<strong>good delivery!</strong> Short at off stump, 127kph, Clayton can't get out of the line and it follows him, takes the shoulder into gully",
+   "postText": "",
+   "shortText": "Jamieson to Clayton, no run",
+   "homeScore": "28/1",
+   "awayScore": "0",
+   "scoreValue": 0,
+   "sequence": 101203,
+   "athletesInvolved": [
+    {
+     "id": "1202236",
+     "name": "Jack Clayton",
+     "shortName": "Clayton",
+     "displayName": "Jack Clayton"
+    },
+    {
+     "id": "625960",
+     "name": "Kyle Jamieson",
+     "shortName": "Jamieson",
+     "displayName": "Kyle Jamieson"
+    }
+   ],
+   "bowler": {
+    "athlete": {
+     "id": "625960",
+     "name": "Kyle Jamieson",
+     "shortName": "Jamieson",
+     "fullName": "Kyle Alex Jamieson",
+     "displayName": "Kyle Jamieson"
+    },
+    "team": {
+     "id": "5",
+     "name": "New Zealand",
+     "abbreviation": "NZ",
+     "displayName": "New Zealand"
+    },
+    "maidens": 0,
+    "balls": 21,
+    "wickets": 0,
+    "overs": 3.3,
+    "conceded": 10
+   },
+   "otherBowler": {
+    "athlete": {
+     "id": "959771",
+     "name": "Nathan Smith",
+     "shortName": "Smith",
+     "fullName": "Nathan Gregory Smith",
+     "displayName": "Nathan Smith"
+    },
+    "team": {
+     "id": "5",
+     "name": "New Zealand",
+     "abbreviation": "NZ",
+     "displayName": "New Zealand"
+    },
+    "maidens": 1,
+    "balls": 18,
+    "wickets": 0,
+    "overs": 3.0,
+    "conceded": 6
+   },
+   "batsman": {
+    "athlete": {
+     "id": "1202236",
+     "name": "Jack Clayton",
+     "shortName": "Clayton",
+     "fullName": "Jack Clayton",
+     "displayName": "Jack Clayton"
+    },
+    "team": {
+     "id": "2",
+     "name": "Australia",
+     "abbreviation": "AUS",
+     "displayName": "Australia"
+    },
+    "totalRuns": 5,
+    "faced": 18,
+    "fours": 1,
+    "runs": 0,
+    "sixes": 0
+   },
+   "otherBatsman": {
+    "athlete": {
+     "id": "722303",
+     "name": "Matt Renshaw",
+     "shortName": "Renshaw",
+     "fullName": "Matthew Thomas Renshaw",
+     "displayName": "Matt Renshaw"
+    },
+    "team": {
+     "id": "2",
+     "name": "Australia",
+     "abbreviation": "AUS",
+     "displayName": "Australia"
+    },
+    "totalRuns": 19,
+    "faced": 45,
+    "fours": 2,
+    "runs": 0,
+    "sixes": 0
+   },
+   "innings": {
+    "id": "298901",
+    "runRate": 2.24,
+    "remainingBalls": 0,
+    "byes": 0,
+    "number": 1,
+    "balls": 75,
+    "noBalls": 0,
+    "wickets": 1,
+    "legByes": 0,
+    "ballLimit": 0,
+    "target": 0,
+    "session": 1,
+    "day": 1,
+    "fallOfWickets": 0,
+    "trailBy": 0,
+    "leadBy": 0,
+    "remainingOvers": 0.0,
+    "totalRuns": 0,
+    "wides": 0,
+    "runs": 28
+   },
+   "over": {
+    "ball": 3,
+    "balls": 6,
+    "complete": false,
+    "limit": 0.0,
+    "maiden": 0,
+    "noBall": 0,
+    "wide": 0,
+    "legByes": 0,
+    "byes": 0,
+    "number": 13,
+    "runs": 4,
+    "wickets": 0,
+    "overs": 12.3,
+    "actual": 12.3,
+    "unique": 12.03
+   },
+   "dismissal": {
+    "dismissal": false,
+    "bowled": false,
+    "type": "",
+    "bowler": {
+     "athlete": {
+      "id": "625960",
+      "name": "Kyle Jamieson",
+      "shortName": "Jamieson",
+      "fullName": "Kyle Alex Jamieson",
+      "displayName": "Kyle Jamieson"
+     }
+    },
+    "batsman": {
+     "athlete": {
+      "id": "1202236",
+      "name": "Jack Clayton",
+      "shortName": "Clayton",
+      "fullName": "Jack Clayton",
+      "displayName": "Jack Clayton"
+     }
+    },
+    "text": "",
+    "minutes": 0,
+    "retiredText": ""
+   },
+   "bbbTimestamp": 1796785971000
+  }
+ ]
+}
