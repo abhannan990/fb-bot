@@ -151,7 +151,7 @@ def run(args):
         from live import ytlive
         title, desc, tags = meta(feed)
         if ytlive.enabled():
-            yt_id, url = ytlive.start(title, desc, "markets-" + time.strftime("%Y%m%d%H"), tags)
+            yt_id, url = ytlive.start(title, desc, None, tags)
             if yt_id:
                 try:
                     from markets import thumb
