@@ -186,16 +186,10 @@ def run(args):
             k, name, st = scr.scene_at(t)
             if k != last_k:
                 last_k = k
-                if name == "news":
-                    h = scr.news_for_scene(k)
-                    if h:
-                        ready = getattr(scr, "news_lines", {}).get(h["title"])
-                        if ready:
-                            talk.ask("lines", ready, tag=k)
-                        else:
-                            talk.ask("news", h, tag=k)
-                else:
-                    talk.ask("scene", name, facts(feed, name), tag=k)
+                try:
+                    _scene_talk(scr, talk, feed, k, name)
+                except Exception as e:
+                    log(f"scene talk: {str(e)[:160]}")
             # voiced lines ready
             try:
                 while True:
@@ -212,24 +206,21 @@ def run(args):
                 if pcm and not stale:
                     voice_end = t + mix.add_voice(pcm) + 1.2
             # alerts
-            if time.time() - last_check > 5 or (sample_alert and t >= args.alert_at):
+            try:
+                last_check, sample_alert, last_btc_k = _alerts(args, feed, scr, mix, talk, cooldown, t, last_check,
+                                                               sample_alert, last_btc_k)
+            except Exception as e:                   # an alert problem never stops the stream
+                log(f"alerts: {str(e)[:160]}")
                 last_check = time.time()
-                a = None
-                if sample_alert and t >= args.alert_at:
-                    sample_alert = False
-                    a = top_mover(feed)
-                elif not args.fake:
-                    a = check_alerts(feed, cooldown)
-                    b = round_number(feed, last_btc_k)
-                    last_btc_k = b[1]
-                    a = a or b[0]
-                if a:
-                    scr.set_alert(a, t)
-                    mix.add_fx(sting(a["pct"] >= 0))
-                    talk.ask("alert", a, tag="alert")
             behind = (rtmp or args.sample) and (time.time() - t0) > t + 0.2
             if frame is None or not behind:
-                frame = scr.frame(t).tobytes()
+                try:
+                    frame = scr.frame(t).tobytes()
+                except Exception as e:               # keep the last picture rather than stop the stream
+                    if n % (FPS * 10) == 0 or frame is None:
+                        log(f"frame: {str(e)[:160]}")
+                    if frame is None:
+                        raise
             out.write(frame, mix.frame())
             n += 1
             if rtmp or args.sample:          # live pace (the sample too, so the voice keeps up like it will live)
@@ -248,6 +239,37 @@ def run(args):
             ytlive.end(yt_id)
     log("Stream ended")
     return 0
+
+
+def _scene_talk(scr, talk, feed, k, name):
+    if name == "news":
+        h = scr.news_for_scene(k)
+        if h:
+            ready = getattr(scr, "news_lines", {}).get(h["title"])
+            if ready:
+                talk.ask("lines", ready, tag=k)
+            else:
+                talk.ask("news", h, tag=k)
+    else:
+        talk.ask("scene", name, facts(feed, name), tag=k)
+
+
+def _alerts(args, feed, scr, mix, talk, cooldown, t, last_check, sample_alert, last_btc_k):
+    if time.time() - last_check > 5 or (sample_alert and t >= args.alert_at):
+        last_check = time.time()
+        a = None
+        if sample_alert and t >= args.alert_at:
+            sample_alert = False
+            a = top_mover(feed)
+        elif not args.fake:
+            a = check_alerts(feed, cooldown)
+            b, last_btc_k = round_number(feed, last_btc_k)
+            a = a or b
+        if a:
+            scr.set_alert(a, t)
+            mix.add_fx(sting(a["pct"] >= 0))
+            talk.ask("alert", a, tag="alert")
+    return last_check, sample_alert, last_btc_k
 
 
 def check_alerts(feed, cooldown):

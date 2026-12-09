@@ -96,6 +96,8 @@ class Brain:
         return None
 
     def _gem(self, prompt):
+        if time.time() < getattr(self, "gem_off", 0):
+            return None
         for model in (os.environ.get("GEMINI_MODEL") or "gemini-flash-lite-latest", "gemini-flash-latest"):
             try:
                 r = self.gemini.models.generate_content(model=model, contents=prompt, config={
@@ -106,6 +108,9 @@ class Brain:
                 return obj if isinstance(obj, dict) else None
             except Exception as e:
                 log(f"Gemini {model} failed: {str(e)[:100]}")
+                if "429" in str(e)[:20] or "RESOURCE_EXHAUSTED" in str(e):
+                    self.gem_off = time.time() + 600      # free limit used up: rest for 10 minutes
+                    return None
         return None
 
     def ask(self, prompt):
