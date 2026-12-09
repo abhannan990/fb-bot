@@ -13,8 +13,8 @@ on:
         description: "Second country"
         default: "GBR"
       script:
-        description: "Saved script in explainer/samples to reuse (empty = write a new one with the free AI)"
-        default: ""
+        description: "Saved script in explainer/samples to reuse (none = write a new one with the free AI)"
+        default: "none"
   push:
     branches: ["claude/explainer**"]
     paths: ["explainer/**", ".github/workflows/explainer-test.yml"]
