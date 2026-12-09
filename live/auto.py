@@ -138,6 +138,8 @@ def main():
         wait, name = one(sys.argv[2], sys.argv[3])
         if wait is None:
             print(f"Not on air now: {name or sys.argv[3]} (finished, at a break, or already over)")
+            from live import ytlive            # a video left open by a hand-over that never came: close it
+            ytlive.end_active(sys.argv[3])
             return
         print(f"Stream: {name}, going on air in {wait // 60} min")
         if out:

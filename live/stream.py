@@ -520,6 +520,39 @@ class Renderer:
         return img.tobytes()
 
 
+UPDATE_EVERY = int(os.environ.get("LIVE_UPDATE_EVERY", "300"))   # seconds between checks for new code on main
+CODE_PATHS = ("live/", "bot/", "assets/", "requirements.txt", "config.yaml")
+
+
+def new_code():
+    """On GitHub Actions: has main got new stream code since this job started?"""
+    if not os.environ.get("GITHUB_ACTIONS") or os.environ.get("LIVE_SELF_UPDATE", "1") == "0":
+        return False
+    try:
+        git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True, timeout=60)
+        if git("fetch", "-q", "origin", "main").returncode:
+            return False
+        changed = git("diff", "--name-only", "HEAD", "origin/main").stdout.split()
+        return any(f.startswith(CODE_PATHS) for f in changed)
+    except Exception as e:
+        log(f"(update check: {e})")
+        return False
+
+
+def hand_over(yt_id, url, used):
+    """Switch this job to main's code and restart the stream into the same YouTube video."""
+    import sys
+    subprocess.run(["git", "reset", "-q", "--hard", "origin/main"], timeout=60)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements.txt"], timeout=600)
+    argv = list(sys.argv)
+    if "--seconds" in argv:
+        i = argv.index("--seconds")
+        argv[i + 1] = str(max(60, int(float(argv[i + 1]) - used)))
+    os.environ["LIVE_RESUME"] = f"{yt_id}|{url}"
+    log("Restarting on the new code")
+    os.execv(sys.executable, [sys.executable, "-m", "live.stream", *argv[1:]])
+
+
 def run(args):
     if args.league and args.event:
         league, event = args.league, args.event
@@ -613,6 +646,7 @@ def run(args):
     inbox = queue.Queue()             # lists of updates made by the brain thread (live) or inline (replay)
     want_chat = threading.Event()
     finished = threading.Event()
+    update_ready = threading.Event()
     if args.replay:
         start = args.from_ball if args.from_ball >= 0 else max(0, len(items) + args.from_ball)
         prod.warm(items[:start])
@@ -625,7 +659,7 @@ def run(args):
             """Polls the score, writes and voices each ball, and fills pauses with chat. Never blocks the frames."""
             started = bool(items)
             inbox.put(prod.ball(items[-1]) if started else [prod.prematch()])
-            k, last_poll, last_ball = 0, 0.0, time.time()
+            k, last_poll, last_ball, last_check = 0, 0.0, time.time(), time.time()
             while not stop.is_set():
                 time.sleep(0.5)
                 if time.time() - last_poll >= args.poll:
@@ -671,6 +705,12 @@ def run(args):
                     log(f"No ball after {args.pre_max} minutes on air: ending")
                     finished.set()
                     return
+                if time.time() - last_check >= UPDATE_EVERY:
+                    last_check = time.time()
+                    if new_code():
+                        log("New code on main: handing over to it in the same live video")
+                        update_ready.set()
+                        return
                 if want_chat.is_set() and ren.cur:
                     want_chat.clear()
                     c = prod.chat(ren.cur) if started else prod.prematch_chat()
@@ -750,6 +790,8 @@ def run(args):
                     chats += 1
                     last_chat_t = t
                     want_chat.set()
+                if update_ready.is_set() and not pending:
+                    break
                 if finished.is_set():
                     finished_at = finished_at if finished_at is not None else t
                     if t - finished_at > args.end_after or (not pending and idle and t - finished_at > 15):
@@ -775,8 +817,16 @@ def run(args):
         stop.set()
         out.close()
         fb_end(fb_id)
-        ytlive.end(yt_id)
+        capped = total is not None and n >= total and not args.replay
+        if update_ready.is_set():
+            pass                      # the new code carries on in this video
+        elif capped and not finished.is_set():
+            log("Time limit of this server: the next one carries on in the same live video")
+        else:
+            ytlive.end(yt_id)
     log("Stream ended")
+    if update_ready.is_set() and yt_id and rtmp:
+        return ("update", yt_id, next((u for u in rtmp if "youtube" in u), rtmp[0]), time.time() - t0)
     return 0
 
 
@@ -827,7 +877,10 @@ def main():
     if a.wait:
         watch(a)
     else:
-        raise SystemExit(run(a))
+        rc = run(a)
+        if isinstance(rc, tuple) and rc[0] == "update":
+            hand_over(*rc[1:])
+        raise SystemExit(rc)
 
 
 if __name__ == "__main__":
