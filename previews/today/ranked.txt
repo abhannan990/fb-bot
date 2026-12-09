@@ -1,0 +1,30 @@
+[12:19:37] asteroids: 18 items
+[12:19:44] launches: 15 items
+[12:19:44] quakes: 8 items
+[12:19:44] aurora: 0 items
+[12:19:44] eonet: 3 items
+ 11.62  storm    Tropical Cyclone Bertrand  2026-12-08T18:00:00Z
+  9.59  asteroid (2026 XZ2)  2026-12-09T23:47:00+00:00
+  6.44  asteroid (2026 XY3)  2026-12-09T19:38:00+00:00
+  6.34  asteroid (2026 XP)  2026-12-10T20:01:00+00:00
+  6.27  asteroid (2026 XL2)  2026-12-10T00:09:00+00:00
+  5.82  asteroid (2026 XH2)  2026-12-12T06:50:00+00:00
+  5.72  asteroid (2026 XJ2)  2026-12-12T05:20:00+00:00
+  5.62  asteroid (2026 XO2)  2026-12-09T09:20:00+00:00
+  5.48  asteroid (2026 XG2)  2026-12-09T11:20:00+00:00
+  5.00  asteroid (2026 WB4)  2026-12-11T16:01:00+00:00
+  4.87  asteroid (2010 VQ)  2026-12-12T04:54:00+00:00
+  4.69  asteroid (2026 XF2)  2026-12-09T09:34:00+00:00
+  4.63  asteroid (2026 XM3)  2026-12-11T06:45:00+00:00
+  4.00  launch   Long March 4B | Unknown Payload  2026-12-09T23:25:00Z
+  4.00  launch   Falcon 9 Block 5 | NROL-53  2026-12-10T14:00:00Z
+  0.00  asteroid (2026 QQ8)  2026-12-13T13:41:00+00:00
+  0.00  asteroid (2026 WD5)  2026-12-14T10:40:00+00:00
+  0.00  asteroid (2026 XS)  2026-12-13T05:14:00+00:00
+  0.00  asteroid (2026 XS2)  2026-12-12T17:09:00+00:00
+  0.00  asteroid (2026 XU1)  2026-12-14T03:52:00+00:00
+  0.00  asteroid (2025 XN6)  2026-12-12T22:26:00+00:00
+  0.00  launch   Long March 4B | Unknown Payload  2026-12-11T03:10:00Z
+  0.00  launch   Electron | BlackSky Gen-3 6  2026-12-11T06:00:00Z
+  0.00  launch   Falcon 9 Block 5 | USSF-321  2026-12-13T00:20:00Z
+  0.00  launch   Long March 12 | SatNet LEO Group TBD?  2026-12-14T07:25:00Z
