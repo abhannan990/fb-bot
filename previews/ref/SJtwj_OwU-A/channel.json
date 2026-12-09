@@ -1,0 +1,49 @@
+{
+ "kind": "youtube#channelListResponse",
+ "etag": "q45GJ0TgTOd-chtQ8cpy8nW2-Fo",
+ "pageInfo": {
+  "totalResults": 1,
+  "resultsPerPage": 5
+ },
+ "items": [
+  {
+   "kind": "youtube#channel",
+   "etag": "tr5Vxi316PheIWWMJS_5gG_N3nU",
+   "id": "UC1Mxw3Cv_KLo_PJ3EzCAIRg",
+   "snippet": {
+    "title": "Arnas St",
+    "description": "I cracked YouTube automation & now helping others do the same.\n\nFor Sponsorships: arnas@boostchannels.com\nBusiness Inquiries: arnas@boostchannels.com\n",
+    "customUrl": "@arnas.st1",
+    "publishedAt": "2017-05-18T15:06:08Z",
+    "thumbnails": {
+     "default": {
+      "url": "https://yt3.ggpht.com/IP6dZkjs9sFjhpi15ZNw76WNvANWEvYUIWdf5IsT82RT5cHyjsPUHDD-x_n1QqpgD_eW8cIUAa4=s88-c-k-c0x00ffffff-no-rj",
+      "width": 88,
+      "height": 88
+     },
+     "medium": {
+      "url": "https://yt3.ggpht.com/IP6dZkjs9sFjhpi15ZNw76WNvANWEvYUIWdf5IsT82RT5cHyjsPUHDD-x_n1QqpgD_eW8cIUAa4=s240-c-k-c0x00ffffff-no-rj",
+      "width": 240,
+      "height": 240
+     },
+     "high": {
+      "url": "https://yt3.ggpht.com/IP6dZkjs9sFjhpi15ZNw76WNvANWEvYUIWdf5IsT82RT5cHyjsPUHDD-x_n1QqpgD_eW8cIUAa4=s800-c-k-c0x00ffffff-no-rj",
+      "width": 800,
+      "height": 800
+     }
+    },
+    "localized": {
+     "title": "Arnas St",
+     "description": "I cracked YouTube automation & now helping others do the same.\n\nFor Sponsorships: arnas@boostchannels.com\nBusiness Inquiries: arnas@boostchannels.com\n"
+    },
+    "country": "US"
+   },
+   "statistics": {
+    "viewCount": "728089",
+    "subscriberCount": "5140",
+    "hiddenSubscriberCount": false,
+    "videoCount": "21"
+   }
+  }
+ ]
+}
