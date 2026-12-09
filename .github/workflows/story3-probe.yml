@@ -25,8 +25,9 @@ jobs:
         with: { node-version: 22 }
       - name: Install three.js + Playwright Chromium
         run: |
-          cd story3 && npm install --no-audit --no-fund && npm install --no-save --no-audit --no-fund playwright@1.57.0
-          npx playwright install --with-deps chromium > /dev/null
+          cd story3 && npm install --no-audit --no-fund && npm install --no-save --no-audit --no-fund playwright@latest
+          npx playwright --version
+          npx playwright install --with-deps chromium > /dev/null 2>&1 || npx playwright install chromium > /dev/null
           echo "CPUS $(nproc)"
       - name: Render full HD (1080x1920, 30 fps, 4 s)
         run: node story3/render.mjs --scene probe --seconds 4 --fps 30 --w 1080 --h 1920 --out /tmp/hd 2>&1 | grep -v "Driver Message"
