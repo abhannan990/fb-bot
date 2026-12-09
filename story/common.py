@@ -23,8 +23,11 @@ def load(path):
     return json.load(open(path))
 
 
-def narrate(story, speed=1.0):
-    """-> (voice pcm, timeline [{beat..., start, dur, words:[(w, s, e)]}], total seconds)."""
+def narrate(story, speed=None):
+    """-> (voice pcm, timeline [{beat..., start, dur, words:[(w, s, e)]}], total seconds).
+    Default pace 1.3x (the person's choice, 9 Dec 2026); a story can set its own "speed", or env STORY_SPEED."""
+    if speed is None:
+        speed = float(story.get("speed") or os.environ.get("STORY_SPEED") or 1.3)
     sc = {"scenes": [dict(b, type=("outro" if i == len(story["beats"]) - 1 else "beat")) for i, b in enumerate(story["beats"])]}
     vo, scene_words, starts, total = make.narrate_scenes(sc, speed)
     lead = 0.3
