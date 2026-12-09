@@ -74,7 +74,7 @@ def _groq(prompt):
     key = os.environ.get("GROQ_API_KEY")
     if not key:
         return None
-    for model in ("openai/gpt-oss-120b", "llama-3.3-70b-versatile", "openai/gpt-oss-20b"):
+    for model in ("openai/gpt-oss-120b", "openai/gpt-oss-20b"):
         try:
             body = {"model": model, "temperature": 0.9, "response_format": {"type": "json_object"},
                     "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]}

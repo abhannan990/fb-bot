@@ -48,10 +48,12 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          EXPLAINER_SAMPLE_SCRIPT: ${{ vars.EXPLAINER_SAMPLE_SCRIPT || 'pak-gbr.json' }}
         run: |
           A="${{ github.event.inputs.a }}"; B="${{ github.event.inputs.b }}"
           rm -rf previews/explainer && mkdir -p previews/explainer
-          python -m explainer.make "${A:-PAK}" "${B:-GBR}" --out previews/explainer/short.mp4 \
+          USE=""; [ -f "explainer/samples/${EXPLAINER_SAMPLE_SCRIPT}" ] && USE="--use-script explainer/samples/${EXPLAINER_SAMPLE_SCRIPT}"
+          python -m explainer.make "${A:-PAK}" "${B:-GBR}" $USE --out previews/explainer/short.mp4 \
             --cover previews/explainer/cover.jpg --meta previews/explainer/meta.json --script previews/explainer/script.json
           python - <<'PY'
           # the same flowing lines in several free voices, to choose from

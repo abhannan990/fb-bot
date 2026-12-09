@@ -1,0 +1,52 @@
+{
+ "title": "Could the UK Fit Inside Pakistan? True Size Comparison",
+ "headline": "PAKISTAN VS UK SIZE COMPARISON",
+ "tags": [
+  "pakistan",
+  "united kingdom",
+  "pakistan vs uk",
+  "true size",
+  "size comparison",
+  "country comparison",
+  "geography",
+  "map",
+  "gdp",
+  "population"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "say": "Could the entire United Kingdom actually fit inside Pakistan with room to spare?"
+  },
+  {
+   "type": "overlay",
+   "say": "When we drop the UK directly over Pakistan at true scale, the British Isles look tiny."
+  },
+  {
+   "type": "fit",
+   "say": "In fact, you can fit the UK inside Pakistan 3.6 times, filling up its massive 882,000 square kilometres."
+  },
+  {
+   "type": "compare",
+   "metric": "population",
+   "say": "And that size difference extends to population, where Pakistan counts 224 million people against the UK's 67.3 million."
+  },
+  {
+   "type": "compare",
+   "metric": "gdp",
+   "say": "Now here is the shocking twist, because looking at total economic power flips everything around."
+  },
+  {
+   "type": "fact",
+   "country": "United Kingdom",
+   "metric": "gdp",
+   "headline": "ECONOMIC POWER",
+   "say": "The United Kingdom generates a massive 3.1 trillion US dollars in GDP, while Pakistan sits at 377 billion US dollars."
+  },
+  {
+   "type": "outro",
+   "say": "Did you expect such a massive contrast between these two countries? Follow for more."
+  }
+ ],
+ "writer": "gemini-flash-latest (saved from an earlier run)"
+}
