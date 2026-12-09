@@ -70,3 +70,58 @@ class FakeFeed(Feed):
             with self.lock:
                 for s in rnd.sample(list(self.price), 4):
                     self._set(s, self.price[s] * (1 + rnd.gauss(0, 0.0007)), time.time())
+
+
+class FakeMacro:
+    """Made-up global data with the same shape as markets.macro.Macro (offline screen tests only)."""
+
+    def __new__(cls):
+        import datetime as dt
+        from markets.macro import Macro, PAIRS, SERIES, COUNTRIES
+        m = Macro.__new__(Macro)
+        Macro.__init__(m)
+        m.load = lambda: None
+        m.start = lambda: None
+        rnd = random.Random(7)
+        base = {"EUR/USD": 1.164, "GBP/USD": 1.331, "USD/JPY": 155.4, "USD/CHF": 0.806, "USD/CAD": 1.383, "AUD/USD": 0.662,
+                "NZD/USD": 0.578, "EUR/GBP": 0.874, "EUR/JPY": 180.9, "GBP/JPY": 206.8, "USD/CNY": 7.07, "USD/INR": 89.9,
+                "USD/MXN": 18.2, "USD/TRY": 42.5, "USD/SGD": 1.297, "USD/KRW": 1468.0}
+        for a, b in PAIRS:
+            p = f"{a}/{b}"
+            hist = [base[p] * (1 + 0.01 * math.sin(i / 5) + rnd.gauss(0, 0.002)) for i in range(31)]
+            m.fx[p] = {"rate": hist[-1], "prev": hist[-2], "ch": (hist[-1] / hist[-2] - 1) * 100,
+                       "ch30": (hist[-1] / hist[0] - 1) * 100, "hist": hist, "date": "2026-12-08"}
+        m.fx_date = "2026-12-08"
+        today = dt.date.today()
+        vals = {"us3m": 3.62, "us2y": 3.52, "us5y": 3.66, "us10y": 4.12, "us30y": 4.76, "fed_hi": 3.75, "fed_lo": 3.5,
+                "ecb": 2.0, "wti": 58.9, "brent": 62.6, "natgas": 4.6, "heating": 2.31, "gasoline": 2.98, "cpi": 324.4,
+                "core": 330.5, "unrate": 4.4, "payems": 159500, "gdp": 3.8, "retail": 732000, "pce": 127.6,
+                "copper": 10900, "alu": 2790, "nickel": 14800, "zinc": 3080, "wheat": 232, "corn": 198, "soy": 405,
+                "coffee": 382, "sugar": 15.2, "cocoa": 5600, "cotton": 64.1}
+        for k, (sid, label, unit, kind) in SERIES.items():
+            daily = kind in ("yield", "energy", "rate")
+            n = 500 if daily else 30
+            step = 1 if daily else 30
+            v = vals[k]
+            obs = []
+            for i in range(n):
+                day = (today - dt.timedelta(days=(n - i) * step)).isoformat()
+                if k in ("cpi", "core", "pce", "payems", "retail"):
+                    x = v * (1 - 0.0025 * (n - 1 - i))
+                elif kind == "rate":
+                    x = v + (0.75 if i < n - 90 else 0)
+                else:
+                    x = v * (1 + 0.15 * math.sin(i / (40 if daily else 6) + len(k)) * (n - i) / n + rnd.gauss(0, 0.004))
+                obs.append((day, x))
+            obs[-1] = (obs[-1][0], v)
+            m.series[k] = {"sid": sid, "label": label, "unit": unit, "kind": kind, "obs": obs, "latest": v,
+                           "prev": obs[-2][1], "date": obs[-1][0]}
+        m.boe = (4.0, "08 Dec 2026")
+        m.silver = {"price": 58.4, "open": 57.9, "ts": time.time(), "day": today}
+        for i, (c, nm) in enumerate(COUNTRIES):
+            m.world.append({"code": c, "name": nm, "gdp": rnd.uniform(-0.5, 7), "gdp_year": 2024,
+                            "infl": rnd.uniform(0.5, 9), "infl_year": 2024})
+        names = ["US CPI (inflation)", "US jobless claims", "US retail sales", "Fed rate decision (FOMC)", "US PPI",
+                 "US jobs report (payrolls)", "US GDP", "US PCE inflation"]
+        m.calendar = [{"name": n, "date": (today + dt.timedelta(days=i * 2)).isoformat()} for i, n in enumerate(names)]
+        return m
