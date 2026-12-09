@@ -160,11 +160,30 @@ def main():
     ap.add_argument("--b")
     ap.add_argument("--out-dir", default="out")
     ap.add_argument("--fake", action="store_true")
+    ap.add_argument("--upload", type=int, default=0, help="make and upload this many new Shorts to AH MARKETS")
     a = ap.parse_args()
     os.makedirs(a.out_dir, exist_ok=True)
     if a.fake:
         os.environ.setdefault("MONEY_TTS", "silent")
     d = fake_data() if a.fake else D.load()
+    if a.upload:
+        from moneyshorts import upload as U
+        done = U.posted_titles()
+        n = 0
+        for s in T.candidates(d):
+            m = meta(s, d)
+            if U.norm(m["title"]) in done:
+                continue
+            out = os.path.join(a.out_dir, f"{s['id']}.mp4")
+            if not build(s, d, out):
+                continue
+            U.upload(out, json.load(open(re.sub(r"\.mp4$", ".json", out))))
+            done.add(U.norm(m["title"]))
+            n += 1
+            if n >= a.upload:
+                break
+        log(f"{n} Shorts uploaded")
+        return
     if a.topic == "vs" and a.a:
         specs = [T.versus(d, random.Random(1), a.a.upper(), a.b.upper())]
     elif a.topic:

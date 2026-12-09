@@ -140,6 +140,7 @@ def ranking(d, rnd, key, n=8):
         "infl": f"How fast did prices rise in a year? {n} countries, from lowest to highest.",
     }
     top = items[-1]
+    title = f"{title}: {top['name']} Is #1"
     return {"kind": "rank", "id": key, "title": title, "kicker": kicker, "unit": note, "items": items,
             "intro": intros[key],
             "outro": "Numbers from official data, not opinions. Follow AH Markets for a money fact every day.",
@@ -195,6 +196,19 @@ def make(d, name, seed):
     if name == "vs":
         return versus(d, rnd)
     return ranking(d, rnd, name)
+
+
+def candidates(d, day=None, n=40):
+    """Many different Shorts for today, in rotation order (the uploader skips ones already posted)."""
+    day = day or dt.date.today()
+    out, seen = [], set()
+    for i in range(n):
+        name = ROTATION[(day.toordinal() * 4 + i) % len(ROTATION)]
+        t = make(d, name, f"{day}-{i}")
+        if t and (t.get("items") or t.get("rows")) and t["title"] not in seen:
+            seen.add(t["title"])
+            out.append(t)
+    return out
 
 
 def todays(d, count=3, day=None):

@@ -1,0 +1,41 @@
+name: Money Shorts - upload
+
+# Makes new money-by-country Shorts (World Bank + ILOSTAT facts) and uploads them to AH MARKETS.
+# Started by every markets live block (about 4 times a day), or by hand. Never posts the same Short twice
+# (checks the channel's uploads first). Pause: variable MONEY_SHORTS_ENABLED = false. Privacy: variable MONEY_PRIVACY.
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "How many Shorts to upload"
+        default: "1"
+      privacy:
+        description: "public, unlisted or private (empty = variable MONEY_PRIVACY, else public)"
+        default: ""
+
+concurrency:
+  group: moneyshorts-upload
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    if: vars.MONEY_SHORTS_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Make and upload
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_MARKETS_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_MARKETS_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_MARKETS_REFRESH_TOKEN }}
+          MONEY_PRIVACY: ${{ github.event.inputs.privacy || vars.MONEY_PRIVACY || 'public' }}
+        run: python -m moneyshorts.make --upload "${{ github.event.inputs.count || '1' }}" --out-dir out
