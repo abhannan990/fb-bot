@@ -1,0 +1,56 @@
+name: Explainer Short test (sample)
+
+# Makes a sample vertical Short (YouTube Shorts / Facebook Reels) comparing two countries, with free tools only:
+# Wikidata + Natural Earth facts, a script from the free Gemini / Groq keys, the free Kokoro voice. Nothing is
+# uploaded: the video, cover, script and stills are saved in previews/explainer/ on the branch to be checked first.
+on:
+  workflow_dispatch:
+    inputs:
+      a:
+        description: "First country (name or ISO code)"
+        default: "PAK"
+      b:
+        description: "Second country"
+        default: "GBR"
+  push:
+    branches: ["claude/explainer**"]
+    paths: ["explainer/**", ".github/workflows/explainer-test.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: explainer-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Make the Short
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          A="${{ github.event.inputs.a }}"; B="${{ github.event.inputs.b }}"
+          rm -rf previews/explainer && mkdir -p previews/explainer
+          python -m explainer.make "${A:-PAK}" "${B:-GBR}" --out previews/explainer/short.mp4 \
+            --cover previews/explainer/cover.jpg --meta previews/explainer/meta.json --script previews/explainer/script.json
+          for s in 2 6 10 15 20 26 32; do ffmpeg -loglevel error -y -ss $s -i previews/explainer/short.mp4 -frames:v 1 -q:v 3 previews/explainer/frame-$s.jpg || true; done
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "explainer-test-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add previews/explainer
+          git commit -m "explainer test: sample" && git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" || true
