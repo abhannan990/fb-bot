@@ -1,43 +1,43 @@
 {
- "title": "Pakistan vs United Kingdom: Size and Wealth Compared",
+ "title": "Pakistan vs United Kingdom: True Size Comparison",
  "headline": "PAKISTAN VS UNITED KINGDOM",
  "tags": [
-  "Pakistan",
-  "United Kingdom",
-  "Pakistan vs UK",
+  "pakistan",
+  "united kingdom",
   "geography",
-  "comparison",
-  "map",
-  "population",
-  "economy",
-  "size comparison"
+  "map comparison",
+  "country size",
+  "uk vs pakistan",
+  "world geography",
+  "geography shorts",
+  "true size"
  ],
  "scenes": [
   {
    "type": "title",
-   "say": "Pakistan and the United Kingdom look totally different. But how do they actually compare?"
+   "say": "How different are Pakistan and the United Kingdom when placed side by side?"
   },
   {
    "type": "overlay",
-   "say": "Drop the United Kingdom onto Pakistan at true scale. Pakistan stretches much further."
+   "say": "If you lift the entire United Kingdom and drop it onto Pakistan, it gets swallowed up by the vast terrain."
   },
   {
    "type": "fit",
-   "say": "You can fit the United Kingdom inside Pakistan 3.6 times."
+   "say": "In fact, with an area of 882,000 square kilometres, Pakistan can fit the United Kingdom inside it 3.6 times."
   },
   {
    "type": "compare",
    "metric": "population",
-   "say": "Pakistan packs in 224 million people. The United Kingdom has 67.3 million."
+   "say": "Pakistan is also packed with 224 million people, which is over three times the UK's 67.3 million."
   },
   {
    "type": "compare",
    "metric": "gdp",
-   "say": "But the economy tells a different story. The United Kingdom reaches 3.1 trillion US dollars while Pakistan sits at 377 billion."
+   "say": "Now here is the twist, because despite its smaller size, the United Kingdom generates 3.1 trillion US dollars compared to 377 billion US dollars from Pakistan."
   },
   {
    "type": "outro",
-   "say": "Which country should we compare next? Follow for more."
+   "say": "Which of these two countries surprised you the most? Follow for more."
   }
  ],
  "writer": "gemini"
