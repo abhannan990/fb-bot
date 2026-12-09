@@ -23,7 +23,7 @@ from explainer import geo, make, script as S, today, today_render
 
 UTC = dt.timezone.utc
 make.MIN_DUR.update({"hook": 2.6, "where": 3.4, "stat": 3.0, "gauge": 3.4, "swirl": 3.0, "orbit": 4.2, "size": 3.6,
-                     "countdown": 3.2})
+                     "countdown": 3.2, "flyby": 2.5})
 
 SCENES = {
     "hook": "HOOK: the globe flies in from space to the event. Opening line only, under 14 words, makes people stay.",
@@ -51,6 +51,11 @@ Rules:
 - 85 to 125 words in total. Flowing speech: link ideas with "and", "so", "which means", "now", "here's the thing".
   Mix sentence lengths; never two short choppy sentences in a row.
 - Explain why it matters or why it is amazing in everyday terms (compare with things people know), using only facts.
+- Never describe the pictures ("watch the globe", "here on the map"): talk about the event itself.
+- Get the timing right from "timing": future tense for what has not happened yet, present for what is happening.
+- Only use comparisons that are in the facts (never invent "that's like X football pitches"). Write numbers in
+  digits exactly as in the facts.
+- Each scene is 1 or 2 sentences, 10 to 28 words. The hook is under 14 words.
 - Scene 1 is "hook". The last scene is "outro". 4 to 6 scenes, each scene type at most once, only from SCENES.
 Return JSON only: {"title": "YouTube title under 70 characters, curiosity-driven, true", "headline": "on-screen hook,
 2 to 5 words", "tags": [8 to 12 search keywords], "scenes": [{"type": "...", "say": "...", "stat": "only for stat"}]}"""
@@ -64,7 +69,7 @@ def _round(n, to):
 def _nearest_land(lon, lat):
     """(km, country name) of the closest coast, from Natural Earth outlines."""
     la1 = math.radians(lat)
-    best = (1e9, None)
+    best = (1e9, None, (lon, lat))
     for f in geo.load():
         p = f["properties"]
         if p.get("TYPE") in ("Disputed", "Indeterminate"):
@@ -73,9 +78,10 @@ def _nearest_land(lon, lat):
             la2 = np.radians(r[:, 1])
             dlo = np.radians(r[:, 0] - lon)
             h = np.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * np.cos(la2) * np.sin(dlo / 2) ** 2
-            d = float((2 * geo.R * np.arcsin(np.sqrt(np.clip(h, 0, 1)))).min())
-            if d < best[0]:
-                best = (d, p.get("NAME"))
+            dd = 2 * geo.R * np.arcsin(np.sqrt(np.clip(h, 0, 1)))
+            i = int(dd.argmin())
+            if dd[i] < best[0]:
+                best = (float(dd[i]), p.get("NAME"), (float(r[i, 0]), float(r[i, 1])))
     return best
 
 
@@ -97,15 +103,22 @@ def facts(st):
     k = st["kind"]
     when = today._t(str(st.get("when")))
     f = {"kind": k, "event": st["name"], "time_utc": when.strftime("%d %B %Y, %H:%M UTC") if when else None}
+    if when:
+        hrs = (when - dt.datetime.now(UTC)).total_seconds() / 3600
+        f["timing"] = (f"in about {max(1, round(hrs))} hours from now (has not happened yet)" if hrs > 0.5 else
+                       f"about {max(1, round(-hrs))} hours ago" if hrs < -0.5 else "right now")
     if k == "storm":
         kts = float(st.get("wind_kts") or 0)
         kmh, mph = _round(kts * 1.852, 5), _round(kts * 1.151, 5)
         cat = 5 if kts >= 137 else 4 if kts >= 113 else 3 if kts >= 96 else 2 if kts >= 83 else 1 if kts >= 64 else 0
-        d, land = _nearest_land(st["lon"], st["lat"])
+        d, land, (llon, llat) = _nearest_land(st["lon"], st["lat"])
         f.update(name=st["name"], winds=f"{kmh} kilometres per hour ({mph} miles per hour)",
                  strength=f"as strong as a Category {cat} hurricane" if cat else "below hurricane strength",
                  where=f"over {_ocean(st['lon'], st['lat'])}", nearest_land=land,
-                 distance_to_nearest_land=f"about {_round(d, 50):,} kilometres", observed=f["time_utc"])
+                 position=f"about {_round(d, 50):,} kilometres {_compass(llon, llat, st['lon'], st['lat'])} of {land}",
+                 latest_position_observed=f"{f['timing']} ({f['time_utc']})")
+        f.pop("timing", None)
+        f.pop("time_utc", None)
         if len(st.get("track") or []) >= 2:
             (a, b), (c, e) = st["track"][-2], st["track"][-1]
             f["heading"] = _compass(a, b, c, e)
@@ -133,6 +146,12 @@ def facts(st):
             mon = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
                    "November", "December"][min(11, idx // 2)]
             f["discovered"] = f"in the {'first' if idx % 2 == 0 else 'second'} half of {mon} {m.group(1)} (its name says so)"
+        things = [("a person", 1.8), ("a car", 4.5), ("a bus", 12), ("a house", 10), ("a blue whale", 30),
+                  ("a jumbo jet", 70), ("a football pitch", 105), ("the Eiffel Tower", 330)]
+        if size:
+            obj = min(things, key=lambda x: abs(math.log(x[1] / size)))
+            f["size_compared"] = f"about the size of {obj[0]}"
+        f["distance_compared"] = f"about {round(dist / 40075)} times around Earth's equator"
         mins = 5570 / (float(st["speed_kms"]) * 60)          # London to New York, about 5,570 km
         f["speed_compared"] = f"fast enough to fly from London to New York in about {max(1, round(mins))} minutes"
         f["subs"] = {"speed_kmh": f"LONDON TO NEW YORK IN {max(1, round(mins))} MIN"}
@@ -164,6 +183,9 @@ def facts(st):
 
 
 # ---------------------------------------------------------------- script
+NUMW = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+                                     "fifteen sixteen seventeen eighteen nineteen twenty".split()) if i >= 2}
+NUMW.update({"thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90})
 def _prompt(f):
     pub = {a: b for a, b in f.items() if a not in ("gauge", "stats", "place_short", "kind", "subs")}
     sc = {k: SCENES[k] for k in KIND_SCENES.get(f["kind"], SCENES)}
@@ -181,6 +203,7 @@ def check(sc, f):
         if not isinstance(s, dict) or s.get("type") not in allowed or s["type"] in seen or not str(s.get("say", "")).strip():
             continue
         bad = [n for n in S.NUM.findall(s["say"]) if not S._near(n.replace(",", "").rstrip("."), ok)]
+        bad += [w for w in re.findall(r"[a-z]+", s["say"].lower()) if w in NUMW and not S._near(str(NUMW[w]), ok)]
         if bad:
             log(f"Script: dropped a scene with numbers not in the facts {bad}: {s['say']}")
             continue
@@ -193,6 +216,14 @@ def check(sc, f):
         seen.add(s["type"])
         out.append(s)
     words = sum(len(s["say"].split()) for s in out)
+    longest = max((len(s["say"].split()) for s in out), default=0)
+    if longest > 36:
+        log(f"Script: a scene has {longest} words, too long for one picture")
+        return None
+    if re.search(r"\b(watch|look at) (the|this|our) (globe|map|screen)|\bon (the|this|our) (globe|map|screen)\b",
+                 " ".join(s["say"] for s in out), re.I):
+        log("Script: describes the pictures, not used")
+        return None
     if len(out) < 3 or out[0]["type"] != "hook" or not 70 <= words <= 140:
         log(f"Script: not usable ({len(out)} scenes, {words} words)")
         return None
@@ -231,7 +262,7 @@ def builtin(f):
     k = f["kind"]
     if k == "storm":
         sc = [{"type": "hook", "say": f"Right now a monster storm is spinning {f['where']}, and it's called {f['name']}."},
-              {"type": "where", "say": f"Here's its real track, and the nearest land is {f['nearest_land']}, {f['distance_to_nearest_land']} away."},
+              {"type": "where", "say": f"It's heading {f.get('heading', 'across the ocean')}, and right now it sits {f['position']}."},
               {"type": "stat", "stat": "wind_kmh", "say": f"Its winds are blowing at {f['winds']}, which makes it {f['strength']}."},
               {"type": "outro", "say": "Have you ever been through a storm like this? Tell me in the comments, and follow for daily Earth and space updates."}]
     elif k == "asteroid":
@@ -246,6 +277,75 @@ def builtin(f):
               {"type": "outro", "say": "What should we track tomorrow? Tell me in the comments, and follow for daily Earth and space updates."}]
     return {"title": f"{f['event']}: live data explained", "headline": today_render.KIND_LABEL.get(k, "TODAY"),
             "tags": [f["event"], k, "space news", "earth today", "shorts"], "scenes": sc, "writer": "built-in"}
+
+
+# ---------------------------------------------------------------- beats
+SPLIT_AT = 5.0
+CUES = {"storm": [(r"km/h|kilometres per hour|mph|miles per hour|wind", {"type": "stat", "stat": "wind_kmh"}),
+                  (r"categor|strength|strong", {"type": "gauge"}),
+                  (r"kilometres (north|south|east|west)|of the|from the|land|island|coast", {"type": "stat", "stat": "land_km"}),
+                  (r"spiral|band|eye|cloud|spin|warm", {"type": "swirl"}),
+                  (r"heading|track|moving|path", {"type": "where", "zoom": True})],
+        "asteroid": [(r"per hour|per second|fast|speed|new york", {"type": "stat", "stat": "speed_kmh"}),
+                     (r"metres across|size|small|big|tiny|car|bus|house", {"type": "size"}),
+                     (r"moon|equator|kilometres", {"type": "stat", "stat": "dist_km"}),
+                     (r"atmosphere|burn|danger|safe|harm", {"type": "flyby"})],
+        "quake": [(r"magnitude|energy|strong", {"type": "gauge"}), (r"deep|depth", {"type": "stat", "stat": "depth_km"})],
+        "launch": [(r"utc|lift|launch", {"type": "countdown"})]}
+ROTATE = {"storm": [{"type": "swirl"}, {"type": "where", "zoom": True}, {"type": "gauge"}, {"type": "stat", "stat": "wind_kmh"}],
+          "asteroid": [{"type": "flyby"}, {"type": "stat", "stat": "dist_km"}, {"type": "stat", "stat": "speed_kmh"}, {"type": "size"}],
+          "quake": [{"type": "where", "zoom": True}, {"type": "gauge"}], "launch": [{"type": "where", "zoom": True}, {"type": "countdown"}],
+          "aurora": [{"type": "where"}, {"type": "gauge"}]}
+
+
+def _same(a, b):
+    return a["type"] == b["type"] and a.get("stat") == b.get("stat") and bool(a.get("zoom")) == bool(b.get("zoom"))
+
+
+def _beat(kind, x, words, prev, f):
+    text = " ".join(w for w, _, _ in words).lower()
+    ok = lambda b: (not _same(b, x) and not _same(b, prev) and (b["type"] != "stat" or b["stat"] in f.get("stats", {}))
+                    and (b["type"] != "gauge" or "gauge" in f))
+    for pat, b in CUES.get(kind, []):
+        if re.search(pat, text) and ok(b):
+            return dict(b)
+    return next((dict(b) for b in ROTATE.get(kind, []) if ok(b)), None)
+
+
+def split_beats(timeline, kind, f):
+    """No picture stays up longer than about 5 s: a long scene is cut at a clause and the second part gets the
+    visual that matches what is said then (or the next one in the rotation)."""
+    out = list(timeline)
+    for _ in range(3):
+        nxt, changed = [], False
+        for x in out:
+            ws = x["words"]
+            if x["type"] in ("hook", "outro") or x["dur"] < SPLIT_AT or len(ws) < 6:
+                nxt.append(x)
+                continue
+            lo, hi = x["start"] + 1.8, x["start"] + x["dur"] - 1.6
+            cands = [i for i in range(2, len(ws) - 2) if ws[i - 1][0][-1:] in ",.;:!?" and lo <= ws[i][1] <= hi]
+            if not cands:
+                cands = [i for i in range(2, len(ws) - 2) if lo <= ws[i][1] <= hi]
+            if not cands:
+                nxt.append(x)
+                continue
+            mid = x["start"] + x["dur"] / 2
+            k = min(cands, key=lambda i: abs(ws[i][1] - mid))
+            beat = _beat(kind, x, ws[k:], nxt[-1] if nxt else {"type": ""}, f)
+            if not beat:
+                nxt.append(x)
+                continue
+            cut = ws[k][1] - 0.1
+            a = dict(x, dur=cut - x["start"], words=ws[:k])
+            b = {k2: v for k2, v in x.items() if k2 not in ("stat", "zoom", "sub")}
+            b.update(beat, start=cut, dur=x["start"] + x["dur"] - cut, words=ws[k:])
+            nxt += [a, b]
+            changed = True
+        out = nxt
+        if not changed:
+            break
+    return out
 
 
 # ---------------------------------------------------------------- build
@@ -279,10 +379,11 @@ def build(st, out, cover=None, meta=None):
         timeline.append(dict(s, start=stt, words=[(w, a + make.LEAD, b + make.LEAD) for w, a, b in scene_words[i]]))
     for i, x in enumerate(timeline):
         x["dur"] = (timeline[i + 1]["start"] if i + 1 < len(timeline) else total) - x["start"]
+    timeline = split_beats(timeline, st["kind"], f)
     v = today_render.TodayVideo(st, f, sc, timeline, total)
     log(f"Length {total:.1f} s: " + ", ".join(f"{x['type']} {x['dur']:.1f}s" for x in timeline))
     mix = make.build_audio(total, vo, [dict(x, type="title" if x["type"] == "hook" else
-                                            "compare" if x["type"] in ("stat", "gauge") else x["type"]) for x in timeline], v)
+                                            "compare" if x["type"] in ("stat", "gauge", "size") else x["type"]) for x in timeline], v)
     _V = v
     frames = int(total * make.render.FPS)
     with tempfile.TemporaryDirectory() as d:
@@ -302,10 +403,8 @@ def build(st, out, cover=None, meta=None):
             raise SystemExit("ffmpeg failed")
     log(f"Video {out}: {frames} frames, {time.time() - t0:.0f} s")
     if cover:
-        mid = timeline[min(1, len(timeline) - 1)]
         words = (sc.get("headline") or today_render.KIND_LABEL.get(st["kind"], "")).upper()
-        lines = S_wrap(words)
-        v.render(mid["start"] + mid["dur"] * 0.6, cover=lines).save(cover, quality=92)
+        v.render(min(2.4, timeline[0]["dur"] - 0.1), cover=S_wrap(words)).save(cover, quality=92)
     src = {"storm": "NASA EONET", "asteroid": "NASA/JPL Center for Near-Earth Object Studies",
            "launch": "The Space Devs Launch Library 2", "quake": "USGS", "aurora": "NOAA Space Weather Prediction Center"}
     m = {"title": (sc.get("title") or f["event"])[:88] + " #shorts",

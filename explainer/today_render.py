@@ -100,6 +100,18 @@ class TodayVideo(R.Video):
         return (self.f.get("stats") or {}).get(key) or next(iter((self.f.get("stats") or {}).values()), ("", ""))
 
     # ---------- scenes ----------
+    def sc_flyby(self, arr, sc, lt, d, t):
+        """A big Earth with the asteroid streaking past (no headline)."""
+        Rr = 560 + 25 * ease_out(lt / 2)
+        self.earth.globe(arr, 540, VIS_Y + 120, Rr, self.loc[0] + lt * 10, 12, border_alpha=0.12)
+        q = clamp(lt / max(d, 1.5))
+        x0, y0 = 1250 - q * 1600, 260 + q * 380
+        for i in range(34):
+            a = 1 - i / 34
+            cv2.circle(arr, (int(x0 + i * 18), int(y0 - i * 4.3)), max(1, int(14 * a)), tuple(int(c * a) for c in self.acc), -1, cv2.LINE_AA)
+        cv2.circle(arr, (int(x0), int(y0)), 15, WHITE, -1, cv2.LINE_AA)
+        return lambda img: None
+
     def sc_hook(self, arr, sc, lt, d, t):
         lon0, lat0 = self.loc
         p = ease_io(lt / 1.9)
@@ -137,11 +149,16 @@ class TodayVideo(R.Video):
             self._oval(arr, lon, lat, Rr, cx, cy, t)
         else:
             span = 70 * (1 - ease_io(lt / max(2.0, d * 0.7))) + 16       # zooms in from far out
+            if sc.get("zoom"):
+                span = 14 - 4 * ease_io(lt / max(d, 1))
             clon, clat = lon0, lat0
             if self.kind == "storm" and len(self.track) > 1:
                 tr = np.array(self.track)
                 clon, clat = float(tr[:, 0].mean()), float(tr[:, 1].mean())
-                span = max(span, (np.ptp(tr[:, 0]) + np.ptp(tr[:, 1])) * 1.6 + 6)
+                if sc.get("zoom"):
+                    clon, clat = self.track[-1]
+                else:
+                    span = max(span, (np.ptp(tr[:, 0]) + np.ptp(tr[:, 1])) * 1.6 + 6)
             img, to_px = self.map_frame(clon, clat, span)
             arr[:] = img
             if self.kind == "storm" and len(self.track) > 1:
@@ -299,9 +316,11 @@ class TodayVideo(R.Video):
     def sc_orbit(self, arr, sc, lt, d, t):
         """Earth and the Moon's orbit to scale (1 px = 1,000 km at this zoom), the asteroid's line at its true distance."""
         dist = float(self.st.get("dist_km") or 300000)
-        scale = 420 / max(384400, dist * 1.08)
+        full = 420 / max(384400, dist * 1.08)
+        z = ease_io(clamp(lt / 2.6))
+        scale = math.exp(math.log(110 / 6371) * (1 - z) + math.log(full) * z)      # from Earth close-up to the whole orbit
         cx, cy = 540, VIS_Y + 40
-        re = max(10, int(6371 * scale))
+        re = max(10, int(6371 * scale / 2.2))
         moon_r = 384400 * scale
         cv2.circle(arr, (cx, cy), int(moon_r), (120, 140, 190), 2, cv2.LINE_AA)
         ma = t * 0.15
@@ -411,7 +430,7 @@ class TodayVideo(R.Video):
         sc = self.scene_at(t)
         lt, d = t - sc["start"], sc["dur"]
         typ = sc["type"]
-        if typ in ("hook", "outro", "orbit", "where", "size", "countdown", "gauge", "swirl"):
+        if typ in ("hook", "outro", "orbit", "where", "size", "countdown", "gauge", "swirl", "flyby"):
             arr = self.space.frame(t)
         elif typ == "swirl":
             arr = self.back.frame(t, self.total)
@@ -427,7 +446,8 @@ class TodayVideo(R.Video):
         img = Image.fromarray(arr).convert("RGBA")
         if typ != "hook":
             self.header(img, t, live=typ != "outro")
-        text(img)
+        if not cover:
+            text(img)
         if cover:
             band = np.zeros((img.height, img.width, 4), np.uint8)
             ys = np.arange(img.height)[:, None]
