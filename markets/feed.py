@@ -140,7 +140,7 @@ class Feed:
     """Everything on screen, kept fresh in background threads. Read it from the render loop at any time."""
 
     def __init__(self):
-        self.lock = threading.Lock()
+        self.lock = threading.RLock()   # re-entrant: the screen holds it while calling move()
         self.coins = []                   # CoinGecko rows
         self.price = {}                   # SYM -> latest price (websocket beats CoinGecko)
         self.open24 = {}                  # SYM -> price 24h ago (for live % change)
@@ -300,7 +300,8 @@ class Feed:
 
     def move(self, sym, secs):
         """% change over the last `secs` seconds from live ticks (None if we have not watched that long)."""
-        d = self.ticks.get(sym)
+        with self.lock:                  # the websocket thread adds ticks while we read
+            d = list(self.ticks.get(sym) or ())
         if not d or d[-1][0] - d[0][0] < secs * 0.9:
             return None
         now = d[-1][0]
