@@ -1,0 +1,50 @@
+name: Story reels - reference video details
+
+# For each public video id in story3/ref/videos.txt: title, channel, description, stats and thumbnail
+# (YouTube Data API, a few quota units). Saved in previews/ref/<id>/. No video download.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["story3/ref/videos.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  details:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Details
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_MARKETS_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_MARKETS_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_MARKETS_REFRESH_TOKEN }}
+        run: |
+          pip install -q requests
+          for id in $(grep -v '^#' story3/ref/videos.txt); do
+            d=previews/ref/$id; mkdir -p $d
+            python3 - "$id" "$d" <<'PY'
+          import json, os, sys, requests
+          vid, d = sys.argv[1], sys.argv[2]
+          tok = requests.post("https://oauth2.googleapis.com/token", data={"client_id": os.environ["YT_CLIENT_ID"],
+                "client_secret": os.environ["YT_CLIENT_SECRET"], "refresh_token": os.environ["YT_REFRESH_TOKEN"],
+                "grant_type": "refresh_token"}, timeout=30).json()["access_token"]
+          h = {"Authorization": f"Bearer {tok}"}
+          j = requests.get("https://www.googleapis.com/youtube/v3/videos", params={"part": "snippet,contentDetails,statistics", "id": vid}, headers=h, timeout=30).json()
+          json.dump(j, open(f"{d}/meta.json", "w"), indent=1)
+          it = (j.get("items") or [{}])[0]
+          th = (it.get("snippet") or {}).get("thumbnails") or {}
+          for k in ("maxres", "standard", "high"):
+              if th.get(k):
+                  open(f"{d}/thumb.jpg", "wb").write(requests.get(th[k]["url"], timeout=30).content); break
+          if it.get("snippet"):
+              c = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet,statistics", "id": it["snippet"]["channelId"]}, headers=h, timeout=30).json()
+              json.dump(c, open(f"{d}/channel.json", "w"), indent=1)
+          PY
+          done
+      - name: Save
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/ref && git commit -qm "ref: details [skip ci]" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
