@@ -239,7 +239,8 @@ class Video:
             pa = ease_out((t - 0.2) / 0.4)
             dot = "●" if int(t * 2) % 2 == 0 else " "
             put(img, text_img(f"TRUE SCALE", "BebasNeue-Regular.ttf", 60, fill=WHITE), 540, 400, alpha=pa)
-            put(img, text_img(dot, "Inter-Black.otf", 30, fill=(255, 70, 70)), 470, 400, alpha=pa)
+            put(img, text_img(dot, "Inter-Black.otf", 30, fill=(255, 70, 70)),
+                540 - text_img("TRUE SCALE", "BebasNeue-Regular.ttf", 60, fill=WHITE).width / 2 - 28, 400, alpha=pa)
             for i, key in enumerate(() if self.cover else (self.big, self.small)):
                 lab = f"{self.name[key].upper()}  {F.screen_value('area', self.c[key]['area'] * ease_out((t - 1.2 - i * 0.25) / 0.9))}"
                 put(img, fit_text(lab, "Anton-Regular.ttf", 54, 960, fill=COL[key], stroke=4), 540, 1300 + i * 70,

@@ -53,6 +53,9 @@ def _gemini(prompt):
                                   "systemInstruction": {"parts": [{"text": SYSTEM}]},
                                   "contents": [{"parts": [{"text": prompt}]}],
                                   "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"}})
+            if r.status_code >= 500:      # busy: one more try after a pause
+                time.sleep(15)
+                r = requests.post(r.url, timeout=200, json=json.loads(r.request.body))
             if r.status_code == 429:
                 log(f"Gemini {model}: free limit reached")
                 continue
