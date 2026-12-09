@@ -1,0 +1,1066 @@
+[
+ {
+  "id": "why-are-plane-windows-round",
+  "kind": "transport",
+  "q": "Why are plane windows round?",
+  "wiki": "De Havilland Comet",
+  "hero": "airliner"
+ },
+ {
+  "id": "why-do-planes-fly-so-high",
+  "kind": "transport",
+  "q": "Why do planes fly so high?",
+  "wiki": "Cruise (aeronautics)",
+  "hero": "airliner"
+ },
+ {
+  "id": "how-does-a-400-tonne-plane-stay-in-the-air",
+  "kind": "transport",
+  "q": "How does a 400-tonne plane stay in the air?",
+  "wiki": "Lift (force)",
+  "hero": "airliner wing"
+ },
+ {
+  "id": "why-do-ships-not-sink",
+  "kind": "transport",
+  "q": "Why do ships not sink?",
+  "wiki": "Buoyancy",
+  "hero": "cargo ship"
+ },
+ {
+  "id": "how-does-a-giant-ship-turn",
+  "kind": "transport",
+  "q": "How does a giant ship turn?",
+  "wiki": "Rudder",
+  "hero": "cargo ship"
+ },
+ {
+  "id": "why-do-trains-have-no-steering-wheel",
+  "kind": "transport",
+  "q": "Why do trains have no steering wheel?",
+  "wiki": "Flanged wheel",
+  "hero": "train"
+ },
+ {
+  "id": "how-does-a-submarine-dive-and-surface",
+  "kind": "transport",
+  "q": "How does a submarine dive and surface?",
+  "wiki": "Ballast tank",
+  "hero": "submarine"
+ },
+ {
+  "id": "why-do-helicopters-need-a-tail-rotor",
+  "kind": "transport",
+  "q": "Why do helicopters need a tail rotor?",
+  "wiki": "Tail rotor",
+  "hero": "helicopter"
+ },
+ {
+  "id": "how-do-brakes-stop-a-car",
+  "kind": "transport",
+  "q": "How do brakes stop a car?",
+  "wiki": "Disc brake",
+  "hero": "car wheel"
+ },
+ {
+  "id": "why-do-race-cars-have-wings",
+  "kind": "transport",
+  "q": "Why do race cars have wings?",
+  "wiki": "Downforce",
+  "hero": "race car"
+ },
+ {
+  "id": "how-does-a-jet-engine-work",
+  "kind": "transport",
+  "q": "How does a jet engine work?",
+  "wiki": "Turbofan",
+  "hero": "jet engine"
+ },
+ {
+  "id": "how-do-canal-locks-lift-ships",
+  "kind": "transport",
+  "q": "How do canal locks lift ships?",
+  "wiki": "Lock (water navigation)",
+  "hero": "canal lock"
+ },
+ {
+  "id": "how-did-the-panama-canal-cut-a-continent",
+  "kind": "transport",
+  "q": "How did the Panama Canal cut a continent?",
+  "wiki": "Panama Canal",
+  "hero": "canal lock"
+ },
+ {
+  "id": "how-did-one-ship-block-the-suez-canal",
+  "kind": "transport",
+  "q": "How did one ship block the Suez Canal?",
+  "wiki": "2021 Suez Canal obstruction",
+  "hero": "cargo ship"
+ },
+ {
+  "id": "why-do-bicycles-stay-upright",
+  "kind": "transport",
+  "q": "Why do bicycles stay upright?",
+  "wiki": "Bicycle and motorcycle dynamics",
+  "hero": "bicycle"
+ },
+ {
+  "id": "how-does-a-hovercraft-float",
+  "kind": "transport",
+  "q": "How does a hovercraft float?",
+  "wiki": "Hovercraft",
+  "hero": "hovercraft"
+ },
+ {
+  "id": "how-does-an-elevator-stop-from-falling",
+  "kind": "transport",
+  "q": "How does an elevator stop from falling?",
+  "wiki": "Elevator",
+  "hero": "elevator"
+ },
+ {
+  "id": "why-are-runways-numbered",
+  "kind": "transport",
+  "q": "Why are runways numbered?",
+  "wiki": "Runway",
+  "hero": "runway"
+ },
+ {
+  "id": "how-do-tunnel-boring-machines-dig",
+  "kind": "transport",
+  "q": "How do tunnel boring machines dig?",
+  "wiki": "Tunnel boring machine",
+  "hero": "tunnel boring machine"
+ },
+ {
+  "id": "how-does-a-maglev-train-float",
+  "kind": "transport",
+  "q": "How does a maglev train float?",
+  "wiki": "Maglev",
+  "hero": "train"
+ },
+ {
+  "id": "why-do-tyres-have-grooves",
+  "kind": "transport",
+  "q": "Why do tyres have grooves?",
+  "wiki": "Tread",
+  "hero": "car wheel"
+ },
+ {
+  "id": "how-does-an-aircraft-carrier-launch-planes",
+  "kind": "transport",
+  "q": "How does an aircraft carrier launch planes?",
+  "wiki": "Aircraft catapult",
+  "hero": "aircraft carrier"
+ },
+ {
+  "id": "why-are-ships-painted-red-below-the-waterline",
+  "kind": "transport",
+  "q": "Why are ships painted red below the waterline?",
+  "wiki": "Antifouling paint",
+  "hero": "cargo ship"
+ },
+ {
+  "id": "how-do-container-ships-carry-20-000-boxes",
+  "kind": "transport",
+  "q": "How do container ships carry 20,000 boxes?",
+  "wiki": "Container ship",
+  "hero": "container ship"
+ },
+ {
+  "id": "what-is-inside-a-black-box-flight-recorder",
+  "kind": "transport",
+  "q": "What is inside a black box flight recorder?",
+  "wiki": "Flight recorder",
+  "hero": "flight recorder"
+ },
+ {
+  "id": "how-do-skyscrapers-survive-earthquakes",
+  "kind": "structures",
+  "q": "How do skyscrapers survive earthquakes?",
+  "wiki": "Tuned mass damper",
+  "hero": "skyscraper"
+ },
+ {
+  "id": "why-does-taipei-101-hide-a-giant-ball",
+  "kind": "structures",
+  "q": "Why does Taipei 101 hide a giant ball?",
+  "wiki": "Taipei 101",
+  "hero": "skyscraper"
+ },
+ {
+  "id": "how-was-the-burj-khalifa-built-so-tall",
+  "kind": "structures",
+  "q": "How was the Burj Khalifa built so tall?",
+  "wiki": "Burj Khalifa",
+  "hero": "skyscraper"
+ },
+ {
+  "id": "why-did-the-tacoma-narrows-bridge-twist-apart",
+  "kind": "structures",
+  "q": "Why did the Tacoma Narrows Bridge twist apart?",
+  "wiki": "Tacoma Narrows Bridge (1940)",
+  "hero": "suspension bridge"
+ },
+ {
+  "id": "how-do-suspension-bridges-hold-up",
+  "kind": "structures",
+  "q": "How do suspension bridges hold up?",
+  "wiki": "Suspension bridge",
+  "hero": "suspension bridge"
+ },
+ {
+  "id": "how-do-dams-hold-back-a-lake",
+  "kind": "structures",
+  "q": "How do dams hold back a lake?",
+  "wiki": "Arch dam",
+  "hero": "dam"
+ },
+ {
+  "id": "how-does-the-hoover-dam-make-power",
+  "kind": "structures",
+  "q": "How does the Hoover Dam make power?",
+  "wiki": "Hoover Dam",
+  "hero": "dam"
+ },
+ {
+  "id": "why-is-the-leaning-tower-of-pisa-leaning",
+  "kind": "structures",
+  "q": "Why is the Leaning Tower of Pisa leaning?",
+  "wiki": "Leaning Tower of Pisa",
+  "hero": "tower"
+ },
+ {
+  "id": "how-were-the-pyramids-built",
+  "kind": "structures",
+  "q": "How were the pyramids built?",
+  "wiki": "Great Pyramid of Giza",
+  "hero": "pyramid"
+ },
+ {
+  "id": "why-do-bridges-have-gaps-in-the-road",
+  "kind": "structures",
+  "q": "Why do bridges have gaps in the road?",
+  "wiki": "Expansion joint",
+  "hero": "bridge"
+ },
+ {
+  "id": "how-do-they-build-bridges-in-deep-water",
+  "kind": "structures",
+  "q": "How do they build bridges in deep water?",
+  "wiki": "Caisson (engineering)",
+  "hero": "bridge"
+ },
+ {
+  "id": "how-does-the-channel-tunnel-run-under-the-sea",
+  "kind": "structures",
+  "q": "How does the Channel Tunnel run under the sea?",
+  "wiki": "Channel Tunnel",
+  "hero": "tunnel"
+ },
+ {
+  "id": "why-are-manhole-covers-round",
+  "kind": "structures",
+  "q": "Why are manhole covers round?",
+  "wiki": "Manhole cover",
+  "hero": "manhole"
+ },
+ {
+  "id": "how-does-a-lighthouse-light-reach-so-far",
+  "kind": "structures",
+  "q": "How does a lighthouse light reach so far?",
+  "wiki": "Fresnel lens",
+  "hero": "lighthouse"
+ },
+ {
+  "id": "how-do-cranes-build-themselves-taller",
+  "kind": "structures",
+  "q": "How do cranes build themselves taller?",
+  "wiki": "Tower crane",
+  "hero": "tower crane"
+ },
+ {
+  "id": "why-do-power-lines-hum",
+  "kind": "structures",
+  "q": "Why do power lines hum?",
+  "wiki": "Overhead power line",
+  "hero": "power line"
+ },
+ {
+  "id": "how-does-a-nuclear-power-plant-boil-water",
+  "kind": "structures",
+  "q": "How does a nuclear power plant boil water?",
+  "wiki": "Nuclear power plant",
+  "hero": "cooling tower"
+ },
+ {
+  "id": "why-are-cooling-towers-shaped-like-that",
+  "kind": "structures",
+  "q": "Why are cooling towers shaped like that?",
+  "wiki": "Cooling tower",
+  "hero": "cooling tower"
+ },
+ {
+  "id": "how-does-the-thames-barrier-stop-floods",
+  "kind": "structures",
+  "q": "How does the Thames Barrier stop floods?",
+  "wiki": "Thames Barrier",
+  "hero": "flood barrier"
+ },
+ {
+  "id": "how-did-dubai-build-islands-in-the-sea",
+  "kind": "structures",
+  "q": "How did Dubai build islands in the sea?",
+  "wiki": "Palm Jumeirah",
+  "hero": "island"
+ },
+ {
+  "id": "why-is-venice-sinking",
+  "kind": "structures",
+  "q": "Why is Venice sinking?",
+  "wiki": "Venice",
+  "hero": "city"
+ },
+ {
+  "id": "how-does-the-eiffel-tower-grow-in-summer",
+  "kind": "structures",
+  "q": "How does the Eiffel Tower grow in summer?",
+  "wiki": "Eiffel Tower",
+  "hero": "tower"
+ },
+ {
+  "id": "how-was-the-golden-gate-bridge-built",
+  "kind": "structures",
+  "q": "How was the Golden Gate Bridge built?",
+  "wiki": "Golden Gate Bridge",
+  "hero": "suspension bridge"
+ },
+ {
+  "id": "how-does-a-wind-turbine-make-electricity",
+  "kind": "structures",
+  "q": "How does a wind turbine make electricity?",
+  "wiki": "Wind turbine",
+  "hero": "wind turbine"
+ },
+ {
+  "id": "how-deep-is-the-deepest-hole-ever-dug",
+  "kind": "structures",
+  "q": "How deep is the deepest hole ever dug?",
+  "wiki": "Kola Superdeep Borehole",
+  "hero": "drill"
+ },
+ {
+  "id": "why-does-a-microwave-heat-food",
+  "kind": "everyday",
+  "q": "Why does a microwave heat food?",
+  "wiki": "Microwave oven",
+  "hero": "microwave"
+ },
+ {
+  "id": "how-does-a-fridge-make-cold",
+  "kind": "everyday",
+  "q": "How does a fridge make cold?",
+  "wiki": "Refrigerator",
+  "hero": "fridge"
+ },
+ {
+  "id": "why-do-mirrors-flip-left-and-right",
+  "kind": "everyday",
+  "q": "Why do mirrors flip left and right?",
+  "wiki": "Mirror",
+  "hero": "mirror"
+ },
+ {
+  "id": "how-does-a-zip-work",
+  "kind": "everyday",
+  "q": "How does a zip work?",
+  "wiki": "Zipper",
+  "hero": "zipper"
+ },
+ {
+  "id": "why-are-batteries-different-sizes",
+  "kind": "everyday",
+  "q": "Why are batteries different sizes?",
+  "wiki": "List of battery sizes",
+  "hero": "battery"
+ },
+ {
+  "id": "how-does-a-touchscreen-feel-your-finger",
+  "kind": "everyday",
+  "q": "How does a touchscreen feel your finger?",
+  "wiki": "Touchscreen",
+  "hero": "phone"
+ },
+ {
+  "id": "how-does-a-lock-and-key-work",
+  "kind": "everyday",
+  "q": "How does a lock and key work?",
+  "wiki": "Pin tumbler lock",
+  "hero": "lock"
+ },
+ {
+  "id": "why-does-ice-float",
+  "kind": "everyday",
+  "q": "Why does ice float?",
+  "wiki": "Ice",
+  "hero": "ice cube"
+ },
+ {
+  "id": "how-does-a-light-bulb-make-light",
+  "kind": "everyday",
+  "q": "How does a light bulb make light?",
+  "wiki": "Incandescent light bulb",
+  "hero": "light bulb"
+ },
+ {
+  "id": "how-does-an-led-make-light",
+  "kind": "everyday",
+  "q": "How does an LED make light?",
+  "wiki": "Light-emitting diode",
+  "hero": "light bulb"
+ },
+ {
+  "id": "why-are-qr-codes-square",
+  "kind": "everyday",
+  "q": "Why are QR codes square?",
+  "wiki": "QR code",
+  "hero": "qr code"
+ },
+ {
+  "id": "how-does-a-pressure-cooker-cook-faster",
+  "kind": "everyday",
+  "q": "How does a pressure cooker cook faster?",
+  "wiki": "Pressure cooking",
+  "hero": "pressure cooker"
+ },
+ {
+  "id": "why-do-kettles-click-off-by-themselves",
+  "kind": "everyday",
+  "q": "Why do kettles click off by themselves?",
+  "wiki": "Bimetallic strip",
+  "hero": "kettle"
+ },
+ {
+  "id": "how-does-a-toilet-flush",
+  "kind": "everyday",
+  "q": "How does a toilet flush?",
+  "wiki": "Flush toilet",
+  "hero": "toilet"
+ },
+ {
+  "id": "why-does-a-fan-feel-cool",
+  "kind": "everyday",
+  "q": "Why does a fan feel cool?",
+  "wiki": "Wind chill",
+  "hero": "fan"
+ },
+ {
+  "id": "how-does-an-air-conditioner-move-heat",
+  "kind": "everyday",
+  "q": "How does an air conditioner move heat?",
+  "wiki": "Air conditioning",
+  "hero": "air conditioner"
+ },
+ {
+  "id": "how-does-a-ballpoint-pen-work",
+  "kind": "everyday",
+  "q": "How does a ballpoint pen work?",
+  "wiki": "Ballpoint pen",
+  "hero": "pen"
+ },
+ {
+  "id": "why-do-keyboards-use-qwerty",
+  "kind": "everyday",
+  "q": "Why do keyboards use QWERTY?",
+  "wiki": "QWERTY",
+  "hero": "keyboard"
+ },
+ {
+  "id": "how-does-a-camera-lens-focus",
+  "kind": "everyday",
+  "q": "How does a camera lens focus?",
+  "wiki": "Camera lens",
+  "hero": "camera"
+ },
+ {
+  "id": "how-does-a-smoke-detector-smell-smoke",
+  "kind": "everyday",
+  "q": "How does a smoke detector smell smoke?",
+  "wiki": "Smoke detector",
+  "hero": "smoke detector"
+ },
+ {
+  "id": "why-do-power-plugs-look-different-in-every-count",
+  "kind": "everyday",
+  "q": "Why do power plugs look different in every country?",
+  "wiki": "AC power plugs and sockets",
+  "hero": "plug"
+ },
+ {
+  "id": "how-does-a-vending-machine-know-your-coin",
+  "kind": "everyday",
+  "q": "How does a vending machine know your coin?",
+  "wiki": "Coin acceptor",
+  "hero": "coin"
+ },
+ {
+  "id": "how-does-a-barcode-scanner-read-lines",
+  "kind": "everyday",
+  "q": "How does a barcode scanner read lines?",
+  "wiki": "Barcode",
+  "hero": "barcode"
+ },
+ {
+  "id": "why-is-there-a-tiny-pocket-in-jeans",
+  "kind": "everyday",
+  "q": "Why is there a tiny pocket in jeans?",
+  "wiki": "Jeans",
+  "hero": "jeans"
+ },
+ {
+  "id": "why-do-pencils-have-six-sides",
+  "kind": "everyday",
+  "q": "Why do pencils have six sides?",
+  "wiki": "Pencil",
+  "hero": "pencil"
+ },
+ {
+  "id": "how-does-a-thermos-keep-tea-hot",
+  "kind": "everyday",
+  "q": "How does a thermos keep tea hot?",
+  "wiki": "Vacuum flask",
+  "hero": "flask"
+ },
+ {
+  "id": "how-does-a-gps-know-where-you-are",
+  "kind": "everyday",
+  "q": "How does a GPS know where you are?",
+  "wiki": "Global Positioning System",
+  "hero": "satellite"
+ },
+ {
+  "id": "how-does-a-sewing-machine-make-a-stitch",
+  "kind": "everyday",
+  "q": "How does a sewing machine make a stitch?",
+  "wiki": "Lockstitch",
+  "hero": "sewing machine"
+ },
+ {
+  "id": "how-does-a-mechanical-watch-keep-time",
+  "kind": "everyday",
+  "q": "How does a mechanical watch keep time?",
+  "wiki": "Mechanical watch",
+  "hero": "watch"
+ },
+ {
+  "id": "why-does-a-matchstick-light",
+  "kind": "everyday",
+  "q": "Why does a matchstick light?",
+  "wiki": "Match",
+  "hero": "matchstick"
+ },
+ {
+  "id": "how-is-chocolate-made-from-a-bean",
+  "kind": "food",
+  "q": "How is chocolate made from a bean?",
+  "wiki": "Cocoa bean",
+  "hero": "cocoa pod"
+ },
+ {
+  "id": "why-does-popcorn-pop",
+  "kind": "food",
+  "q": "Why does popcorn pop?",
+  "wiki": "Popcorn",
+  "hero": "popcorn"
+ },
+ {
+  "id": "how-do-they-get-salt-from-the-sea",
+  "kind": "food",
+  "q": "How do they get salt from the sea?",
+  "wiki": "Sea salt",
+  "hero": "salt pan"
+ },
+ {
+  "id": "how-is-sugar-made-from-cane",
+  "kind": "food",
+  "q": "How is sugar made from cane?",
+  "wiki": "Sugarcane",
+  "hero": "sugarcane"
+ },
+ {
+  "id": "why-does-bread-rise",
+  "kind": "food",
+  "q": "Why does bread rise?",
+  "wiki": "Leavening agent",
+  "hero": "bread"
+ },
+ {
+  "id": "how-does-instant-coffee-get-instant",
+  "kind": "food",
+  "q": "How does instant coffee get instant?",
+  "wiki": "Instant coffee",
+  "hero": "coffee"
+ },
+ {
+  "id": "how-are-tea-bags-made",
+  "kind": "food",
+  "q": "How are tea bags made?",
+  "wiki": "Tea bag",
+  "hero": "tea bag"
+ },
+ {
+  "id": "why-does-a-fizzy-drink-fizz",
+  "kind": "food",
+  "q": "Why does a fizzy drink fizz?",
+  "wiki": "Carbonated water",
+  "hero": "soda can"
+ },
+ {
+  "id": "how-is-a-cricket-ball-made",
+  "kind": "food",
+  "q": "How is a cricket ball made?",
+  "wiki": "Cricket ball",
+  "hero": "cricket ball"
+ },
+ {
+  "id": "how-does-a-can-keep-food-for-years",
+  "kind": "food",
+  "q": "How does a can keep food for years?",
+  "wiki": "Canning",
+  "hero": "tin can"
+ },
+ {
+  "id": "why-is-the-sea-salty",
+  "kind": "earth",
+  "q": "Why is the sea salty?",
+  "wiki": "Seawater",
+  "hero": "ocean"
+ },
+ {
+  "id": "how-do-volcanoes-erupt",
+  "kind": "earth",
+  "q": "How do volcanoes erupt?",
+  "wiki": "Volcano",
+  "hero": "volcano"
+ },
+ {
+  "id": "why-do-earthquakes-happen",
+  "kind": "earth",
+  "q": "Why do earthquakes happen?",
+  "wiki": "Earthquake",
+  "hero": "fault"
+ },
+ {
+  "id": "how-does-a-tsunami-cross-an-ocean",
+  "kind": "earth",
+  "q": "How does a tsunami cross an ocean?",
+  "wiki": "Tsunami",
+  "hero": "wave"
+ },
+ {
+  "id": "why-is-the-dead-sea-so-salty",
+  "kind": "earth",
+  "q": "Why is the Dead Sea so salty?",
+  "wiki": "Dead Sea",
+  "hero": "lake"
+ },
+ {
+  "id": "what-happened-to-the-aral-sea",
+  "kind": "earth",
+  "q": "What happened to the Aral Sea?",
+  "wiki": "Aral Sea",
+  "hero": "lake"
+ },
+ {
+  "id": "how-do-hurricanes-spin",
+  "kind": "earth",
+  "q": "How do hurricanes spin?",
+  "wiki": "Tropical cyclone",
+  "hero": "hurricane"
+ },
+ {
+  "id": "why-is-the-sky-blue",
+  "kind": "earth",
+  "q": "Why is the sky blue?",
+  "wiki": "Rayleigh scattering",
+  "hero": "sky"
+ },
+ {
+  "id": "how-do-glaciers-move",
+  "kind": "earth",
+  "q": "How do glaciers move?",
+  "wiki": "Glacier",
+  "hero": "glacier"
+ },
+ {
+  "id": "how-are-caves-formed",
+  "kind": "earth",
+  "q": "How are caves formed?",
+  "wiki": "Cave",
+  "hero": "cave"
+ },
+ {
+  "id": "why-does-lightning-zigzag",
+  "kind": "earth",
+  "q": "Why does lightning zigzag?",
+  "wiki": "Lightning",
+  "hero": "lightning"
+ },
+ {
+  "id": "how-does-a-river-carve-a-canyon",
+  "kind": "earth",
+  "q": "How does a river carve a canyon?",
+  "wiki": "Grand Canyon",
+  "hero": "canyon"
+ },
+ {
+  "id": "how-do-icebergs-float",
+  "kind": "earth",
+  "q": "How do icebergs float?",
+  "wiki": "Iceberg",
+  "hero": "iceberg"
+ },
+ {
+  "id": "why-does-mount-everest-keep-growing",
+  "kind": "earth",
+  "q": "Why does Mount Everest keep growing?",
+  "wiki": "Mount Everest",
+  "hero": "mountain"
+ },
+ {
+  "id": "how-deep-is-the-ocean",
+  "kind": "earth",
+  "q": "How deep is the ocean?",
+  "wiki": "Challenger Deep",
+  "hero": "ocean"
+ },
+ {
+  "id": "why-do-deserts-get-cold-at-night",
+  "kind": "earth",
+  "q": "Why do deserts get cold at night?",
+  "wiki": "Desert",
+  "hero": "desert"
+ },
+ {
+  "id": "how-do-sand-dunes-move",
+  "kind": "earth",
+  "q": "How do sand dunes move?",
+  "wiki": "Dune",
+  "hero": "dune"
+ },
+ {
+  "id": "how-does-a-geyser-shoot-water",
+  "kind": "earth",
+  "q": "How does a geyser shoot water?",
+  "wiki": "Geyser",
+  "hero": "geyser"
+ },
+ {
+  "id": "how-does-the-iss-stay-up",
+  "kind": "space",
+  "q": "How does the ISS stay up?",
+  "wiki": "International Space Station",
+  "hero": "space station"
+ },
+ {
+  "id": "why-don-t-satellites-fall-down",
+  "kind": "space",
+  "q": "Why don't satellites fall down?",
+  "wiki": "Orbit",
+  "hero": "satellite"
+ },
+ {
+  "id": "how-does-a-rocket-reach-orbit",
+  "kind": "space",
+  "q": "How does a rocket reach orbit?",
+  "wiki": "Rocket",
+  "hero": "rocket"
+ },
+ {
+  "id": "how-do-astronauts-get-back-to-earth",
+  "kind": "space",
+  "q": "How do astronauts get back to Earth?",
+  "wiki": "Atmospheric entry",
+  "hero": "capsule"
+ },
+ {
+  "id": "why-does-the-moon-show-one-face",
+  "kind": "space",
+  "q": "Why does the Moon show one face?",
+  "wiki": "Tidal locking",
+  "hero": "moon"
+ },
+ {
+  "id": "how-big-is-the-sun-really",
+  "kind": "space",
+  "q": "How big is the Sun really?",
+  "wiki": "Sun",
+  "hero": "sun"
+ },
+ {
+  "id": "how-did-voyager-leave-the-solar-system",
+  "kind": "space",
+  "q": "How did Voyager leave the solar system?",
+  "wiki": "Voyager 1",
+  "hero": "space probe"
+ },
+ {
+  "id": "how-does-a-space-telescope-see-the-past",
+  "kind": "space",
+  "q": "How does a space telescope see the past?",
+  "wiki": "James Webb Space Telescope",
+  "hero": "telescope"
+ },
+ {
+  "id": "how-do-rockets-land-themselves",
+  "kind": "space",
+  "q": "How do rockets land themselves?",
+  "wiki": "Falcon 9",
+  "hero": "rocket"
+ },
+ {
+  "id": "what-is-inside-saturn-s-rings",
+  "kind": "space",
+  "q": "What is inside Saturn's rings?",
+  "wiki": "Rings of Saturn",
+  "hero": "planet"
+ },
+ {
+  "id": "how-did-apollo-13-get-home",
+  "kind": "space",
+  "q": "How did Apollo 13 get home?",
+  "wiki": "Apollo 13",
+  "hero": "capsule"
+ },
+ {
+  "id": "why-is-mars-red",
+  "kind": "space",
+  "q": "Why is Mars red?",
+  "wiki": "Mars",
+  "hero": "planet"
+ },
+ {
+  "id": "how-did-the-titanic-sink",
+  "kind": "history",
+  "q": "How did the Titanic sink?",
+  "wiki": "Titanic",
+  "hero": "ship"
+ },
+ {
+  "id": "why-did-the-hindenburg-burn",
+  "kind": "history",
+  "q": "Why did the Hindenburg burn?",
+  "wiki": "Hindenburg disaster",
+  "hero": "airship"
+ },
+ {
+  "id": "how-did-the-mary-rose-sink",
+  "kind": "history",
+  "q": "How did the Mary Rose sink?",
+  "wiki": "Mary Rose",
+  "hero": "ship"
+ },
+ {
+  "id": "how-did-the-vasa-sink-on-its-first-trip",
+  "kind": "history",
+  "q": "How did the Vasa sink on its first trip?",
+  "wiki": "Vasa (ship)",
+  "hero": "ship"
+ },
+ {
+  "id": "how-did-apollo-11-land-on-the-moon",
+  "kind": "history",
+  "q": "How did Apollo 11 land on the Moon?",
+  "wiki": "Apollo Lunar Module",
+  "hero": "lunar module"
+ },
+ {
+  "id": "how-was-the-first-telephone-call-made",
+  "kind": "history",
+  "q": "How was the first telephone call made?",
+  "wiki": "Telephone",
+  "hero": "telephone"
+ },
+ {
+  "id": "how-did-the-wright-brothers-fly-first",
+  "kind": "history",
+  "q": "How did the Wright brothers fly first?",
+  "wiki": "Wright Flyer",
+  "hero": "biplane"
+ },
+ {
+  "id": "how-was-the-first-car-built",
+  "kind": "history",
+  "q": "How was the first car built?",
+  "wiki": "Benz Patent-Motorwagen",
+  "hero": "car"
+ },
+ {
+  "id": "how-did-the-concorde-fly-so-fast",
+  "kind": "history",
+  "q": "How did the Concorde fly so fast?",
+  "wiki": "Concorde",
+  "hero": "airliner"
+ },
+ {
+  "id": "why-was-concorde-retired",
+  "kind": "history",
+  "q": "Why was Concorde retired?",
+  "wiki": "Air France Flight 4590",
+  "hero": "airliner"
+ },
+ {
+  "id": "how-did-the-great-wall-get-built",
+  "kind": "history",
+  "q": "How did the Great Wall get built?",
+  "wiki": "Great Wall of China",
+  "hero": "wall"
+ },
+ {
+  "id": "how-was-the-statue-of-liberty-shipped",
+  "kind": "history",
+  "q": "How was the Statue of Liberty shipped?",
+  "wiki": "Statue of Liberty",
+  "hero": "statue"
+ },
+ {
+  "id": "how-did-the-colosseum-flood-for-sea-battles",
+  "kind": "history",
+  "q": "How did the Colosseum flood for sea battles?",
+  "wiki": "Colosseum",
+  "hero": "colosseum"
+ },
+ {
+  "id": "how-did-big-ben-s-clock-keep-time",
+  "kind": "history",
+  "q": "How did Big Ben's clock keep time?",
+  "wiki": "Big Ben",
+  "hero": "clock tower"
+ },
+ {
+  "id": "how-does-an-escalator-work",
+  "kind": "machines",
+  "q": "How does an escalator work?",
+  "wiki": "Escalator",
+  "hero": "escalator"
+ },
+ {
+  "id": "how-does-a-printer-put-ink-on-paper",
+  "kind": "machines",
+  "q": "How does a printer put ink on paper?",
+  "wiki": "Inkjet printing",
+  "hero": "printer"
+ },
+ {
+  "id": "how-does-a-hard-drive-store-data",
+  "kind": "machines",
+  "q": "How does a hard drive store data?",
+  "wiki": "Hard disk drive",
+  "hero": "hard drive"
+ },
+ {
+  "id": "how-does-a-car-engine-work",
+  "kind": "machines",
+  "q": "How does a car engine work?",
+  "wiki": "Four-stroke engine",
+  "hero": "engine"
+ },
+ {
+  "id": "how-does-an-electric-motor-spin",
+  "kind": "machines",
+  "q": "How does an electric motor spin?",
+  "wiki": "Electric motor",
+  "hero": "motor"
+ },
+ {
+  "id": "how-does-a-solar-panel-make-power",
+  "kind": "machines",
+  "q": "How does a solar panel make power?",
+  "wiki": "Solar cell",
+  "hero": "solar panel"
+ },
+ {
+  "id": "how-does-a-nuclear-submarine-stay-underwater-for",
+  "kind": "machines",
+  "q": "How does a nuclear submarine stay underwater for months?",
+  "wiki": "Nuclear submarine",
+  "hero": "submarine"
+ },
+ {
+  "id": "how-does-an-x-ray-see-inside-you",
+  "kind": "machines",
+  "q": "How does an X-ray see inside you?",
+  "wiki": "X-ray",
+  "hero": "x-ray machine"
+ },
+ {
+  "id": "how-does-a-3d-printer-build-things",
+  "kind": "machines",
+  "q": "How does a 3D printer build things?",
+  "wiki": "3D printing",
+  "hero": "3d printer"
+ },
+ {
+  "id": "how-does-a-drone-hover",
+  "kind": "machines",
+  "q": "How does a drone hover?",
+  "wiki": "Quadcopter",
+  "hero": "drone"
+ },
+ {
+  "id": "how-does-a-parachute-slow-you-down",
+  "kind": "machines",
+  "q": "How does a parachute slow you down?",
+  "wiki": "Parachute",
+  "hero": "parachute"
+ },
+ {
+  "id": "how-does-a-fire-extinguisher-work",
+  "kind": "machines",
+  "q": "How does a fire extinguisher work?",
+  "wiki": "Fire extinguisher",
+  "hero": "fire extinguisher"
+ },
+ {
+  "id": "how-does-a-dishwasher-clean",
+  "kind": "machines",
+  "q": "How does a dishwasher clean?",
+  "wiki": "Dishwasher",
+  "hero": "dishwasher"
+ },
+ {
+  "id": "how-does-a-washing-machine-spin-dry-clothes",
+  "kind": "machines",
+  "q": "How does a washing machine spin dry clothes?",
+  "wiki": "Washing machine",
+  "hero": "washing machine"
+ },
+ {
+  "id": "how-does-a-metal-detector-find-metal",
+  "kind": "machines",
+  "q": "How does a metal detector find metal?",
+  "wiki": "Metal detector",
+  "hero": "metal detector"
+ },
+ {
+  "id": "how-do-noise-cancelling-headphones-work",
+  "kind": "machines",
+  "q": "How do noise-cancelling headphones work?",
+  "wiki": "Active noise control",
+  "hero": "headphones"
+ },
+ {
+  "id": "how-does-a-lift-bridge-open",
+  "kind": "machines",
+  "q": "How does a lift bridge open?",
+  "wiki": "Bascule bridge",
+  "hero": "bridge"
+ },
+ {
+  "id": "how-does-tower-bridge-open",
+  "kind": "machines",
+  "q": "How does Tower Bridge open?",
+  "wiki": "Tower Bridge",
+  "hero": "bridge"
+ }
+]
