@@ -38,16 +38,16 @@ def _t(info):
     return out + [("", "", "")] * (2 - len(out))
 
 
+PREFIX = "Live Score & Commentary (no match video)"
+
+
 def title(info):
+    """Always starts with what the video is (promised to YouTube in the 9 Dec appeal): score graphics, no match video."""
     (a, aa, _), (b, bb, _) = _t(info)
     comp = info.get("league") or ""
-    s = season(info)
-    parts = [f"{a} vs {b} Live", f"{comp} {s}".strip(), "Live Score & Commentary"]
-    t = " | ".join(p for p in parts if p)
-    if len(t) > 100:
-        t = f"{a} vs {b} Live | {comp} | Live Score"
-    if len(t) > 100:
-        t = f"{aa} vs {bb} Live | {comp}"
+    for t in (f"{PREFIX} | {a} vs {b} | {comp}", f"{PREFIX} | {a} vs {b}", f"{PREFIX} | {aa} vs {bb}"):
+        if len(t) <= 100:
+            break
     return t[:100].replace("<", "").replace(">", "")
 
 
@@ -72,27 +72,31 @@ def keywords(info):
     return out
 
 
-def tags(info, limit=480):
-    out, n = [], 0
-    for k in keywords(info):
-        k = k.replace(",", " ").replace("<", "").replace(">", "")[:100]
-        cost = len(k) + (2 if " " in k else 0) + 1
-        if n + cost > limit:
-            continue
-        out.append(k)
-        n += cost
+def tags(info):
+    """A few honest tags (score and commentary words only, nothing that suggests a match video)."""
+    (a, aa, af), (b, bb, bf) = _t(info)
+    comp = info.get("league") or ""
+    kw = [f"{a} vs {b}", f"{b} vs {a}", f"{a} vs {b} live score", f"{af} vs {bf}", f"{comp} live score",
+          comp, "football live score", "football commentary", a, b]
+    out, seen = [], set()
+    for k in kw:
+        k = re.sub(r"\s+", " ", k or "").replace(",", " ").replace("<", "").replace(">", "").strip()[:100]
+        if k and k.lower() not in seen:
+            seen.add(k.lower())
+            out.append(k)
     return out
 
 
 def description(info, kickoff=""):
+    """Plain description, no keyword lists (promised to YouTube in the 9 Dec appeal)."""
     (a, aa, af), (b, bb, bf) = _t(info)
     comp = info.get("league") or ""
     tag = lambda x: "#" + re.sub(r"[^A-Za-z0-9]", "", x)
     where = f" at {info['venue']}" if info.get("venue") else ""
     when = f"Kick-off: {kickoff}.\n" if kickoff else ""
-    hs = [tag(f"{a}vs{b}"), tag(comp), tag(a), tag(b), "#FootballLive", "#LiveScore"] + [tag(x) for x in ALIASES.get(comp, [])[:1]]
-    return (f"{af} vs {bf} live, {comp} {season(info)}{where}.\n{when}"
-            "Live score, goals, cards, substitutions, possession and shots, with live commentary for the whole match.\n\n"
-            "What you see: our own live score graphics and AI commentary from live match data (no match footage).\n\n"
-            + " | ".join(keywords(info)[:25]) + "\n\n" + " ".join(dict.fromkeys(hs)) +
-            "\n\nCommentary is AI-generated from live match data.")
+    hs = [tag(f"{a}vs{b}"), tag(comp), "#LiveScore"]
+    return (f"{af} vs {bf}, {comp} {season(info)}{where}.\n{when}\n"
+            "This is NOT a video of the match. There is no match footage on this channel.\n"
+            "You get our own live score graphics (score, goals, cards, substitutions, stats) and AI commentary "
+            "made from live match data. The ball movement on the tracker is animated from that data.\n\n"
+            + " ".join(dict.fromkeys(hs)))

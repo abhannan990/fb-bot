@@ -1,6 +1,6 @@
 """Which football matches go on air: top competitions and big clubs only, the most important first.
 
-python -m football.pick                -> up to FOOTBALL_MAX matches (default 10) for the next stream job ($GITHUB_OUTPUT)
+python -m football.pick                -> up to FOOTBALL_MAX matches (default 1) for the next stream job ($GITHUB_OUTPUT)
 python -m football.pick --one LEAGUE EVENT -> checks one match again right before its stream starts
 
 Every match of the top leagues and European cups (YouTube allows several live streams at once). The domestic cups
@@ -40,7 +40,7 @@ BIG = ["Real Madrid", "Barcelona", "Atlético Madrid", "Atletico Madrid", "Manch
        "Al-Hilal", "Al Ittihad", "Al-Ittihad", "Inter Miami"]
 LEAD = int(os.environ.get("FOOTBALL_LEAD", "10"))     # on air this many minutes before kick-off
 WINDOW = int(os.environ.get("FOOTBALL_WINDOW", "40"))
-MAX = int(os.environ.get("FOOTBALL_MAX", "10"))
+MAX = int(os.environ.get("FOOTBALL_MAX", "1"))
 
 
 def big_count(name):
@@ -113,9 +113,9 @@ def pick(words=None, limit=None):
         wait = check(state, start, now)
         if wait is None:
             continue
-        found.append((pr, wait, lg, ev, name))
-    found.sort()
-    return [f[1:] for f in found[:limit or MAX]]
+        found.append((0 if state == "in" else 1, pr, wait, lg, ev, name))
+    found.sort()                # a match already on keeps its place, so a new kick-off never adds a second stream
+    return [f[2:] for f in found[:limit or MAX]]
 
 
 def one(league, event):
