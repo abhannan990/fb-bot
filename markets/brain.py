@@ -196,6 +196,10 @@ def _chg(x):
     return f"{'up' if x >= 0 else 'down'} {abs(x):.1f} percent"
 
 
+def _when(n):
+    return "today" if n == 0 else "tomorrow" if n == 1 else f"in {n} days"
+
+
 def _fx_line(p, lead):
     if not p:
         return ""
@@ -235,7 +239,7 @@ FALLBACK = {
                         f"{_first(f.get('countries')).get('gdp_growth_pct')} percent." if f.get("countries") else "",
                         "Here is how the world's big economies compare on growth and inflation."],
     "calendar": lambda f: [f"Coming up: {_first(f.get('upcoming')).get('release')}, "
-                           f"{'today' if _first(f.get('upcoming')).get('days_away') == 0 else 'in ' + str(_first(f.get('upcoming')).get('days_away')) + ' days'}."
+                           f"{_when(_first(f.get('upcoming')).get('days_away'))}."
                            if f.get("upcoming") else "", "Here is the economic calendar for the weeks ahead."],
     "btc": lambda f: [f"Bitcoin is trading at {money(f.get('price'))}, {_chg(f.get('change_24h_pct'))} over 24 hours.",
                       f"The 24-hour range runs from {money(f.get('low_24h'))} to {money(f.get('high_24h'))}."],
