@@ -1,51 +1,52 @@
 {
- "title": "Asteroid 2026 XZ2 brushes Earth at 70% Moon distance #shorts",
- "description": "An asteroid just skimmed Earth’s neighborhood—watch its path in real time!\n\nDrawn from live data (NASA/JPL Center for Near-Earth Object Studies), as of 09 Dec 2026 12:36 UTC.\nGlobe imagery: NASA Blue Marble. Narration voice is AI-generated.\n\n#asteroid #2026XZ2 #nearEarthobject #spacerock #shorts #science",
+ "title": "Asteroid 2026 XZ2 Flyby: Bigger Than a Car? #shorts",
+ "description": "A massive asteroid will fly past Earth in just eleven hours. It is arriving very soon.\n\nDrawn from live data (NASA/JPL Center for Near-Earth Object Studies), as of 09 Dec 2026 12:49 UTC.\nGlobe imagery: NASA Blue Marble. Narration voice is AI-generated.\n\n#asteroid #space #astronomy #earth #shorts #science",
  "tags": [
   "asteroid",
-  "2026 XZ2",
-  "near-Earth object",
-  "space rock",
-  "Earth",
-  "Moon distance",
-  "asteroid speed",
+  "space",
   "astronomy",
-  "space news",
-  "daily update",
-  "cosmic event",
+  "earth",
+  "near-miss",
+  "flyby",
+  "science",
+  "night sky",
+  "astronomy2026",
+  "observation",
+  "nebula",
   "earth and space today",
   "science news",
   "shorts"
  ],
- "writer": "@cf/openai/gpt-oss-120b",
- "seconds": 40.3,
+ "writer": "@cf/zai-org/glm-4.7-flash",
+ "seconds": 30.6,
  "script": [
   {
    "type": "hook",
-   "say": "An asteroid just skimmed Earth’s neighborhood—watch its path in real time!"
+   "say": "A massive asteroid will fly past Earth in just eleven hours. It is arriving very soon."
   },
   {
    "type": "orbit",
-   "say": "At its closest, 2026 XZ2 whizzed by at about 270,000 km, roughly 70 percent of the Moon’s distance, so you can picture it hugging the space between us and our satellite."
-  },
-  {
-   "type": "stat",
-   "say": "That distance is 270,000 kilometres—imagine a line stretching from New York to Los Angeles nearly eight times!",
-   "stat": "dist_km"
+   "say": "It is zooming by at 70 percent of the distance to the Moon, which is quite close."
   },
   {
    "type": "size",
-   "say": "The rock is only about 4 metres across, roughly the length of a city bus, and it will burn up high in the atmosphere."
+   "say": "The rock is estimated to be about 4 metres across, which makes it roughly the size of a car."
+  },
+  {
+   "type": "stat",
+   "stat": "speed_kmh",
+   "say": "Moving at 39,000 km/h, it could fly from London to New York in about nine minutes."
   },
   {
    "type": "outro",
-   "say": "What would you name a space rock that fast? Drop your ideas below, and follow for daily Earth and space updates."
+   "say": "It is too small to be dangerous, so it will just break up high in the atmosphere. Do you love seeing these space neighbours?"
   }
  ],
  "facts": {
   "kind": "asteroid",
   "event": "Asteroid 2026 XZ2",
   "time_utc": "09 December 2026, 23:47 UTC",
+  "timing": "in about 11 hours from now (has not happened yet)",
   "name": "2026 XZ2",
   "closest_approach": "09 December 2026, 23:47 UTC",
   "distance": "about 270,000 kilometres",
@@ -55,6 +56,8 @@
   "size_estimate": "about 4 metres across (estimated from its brightness)",
   "danger": "too small to be dangerous: a rock this size would break up high in the atmosphere",
   "discovered": "in the first half of December 2026 (its name says so)",
+  "size_compared": "about the size of a car",
+  "distance_compared": "about 7 times around Earth's equator",
   "speed_compared": "fast enough to fly from London to New York in about 9 minutes",
   "subs": {
    "speed_kmh": "LONDON TO NEW YORK IN 9 MIN"
