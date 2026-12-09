@@ -196,6 +196,15 @@ def _chg(x):
     return f"{'up' if x >= 0 else 'down'} {abs(x):.1f} percent"
 
 
+def _fx_line(p, lead):
+    if not p:
+        return ""
+    a, b = p["pair"].split("/")
+    r = p["rate"]
+    r = f"{r:,.2f}" if r >= 100 else f"{r:.4f}" if r < 10 else f"{r:.3f}"
+    return f"{lead}{a} against {b} is at {r}, {_chg(p['day_change_pct'])} on the day."
+
+
 def _first(xs):
     return xs[0] if xs else {}
 
@@ -205,9 +214,9 @@ FALLBACK = {
                            "The major stock exchanges are closed right now, while crypto trades around the clock.",
                            (f"Next to open is {f['next_open']['market']}, in about {f['next_open']['minutes'] // 60} hours "
                             f"and {f['next_open']['minutes'] % 60} minutes.") if f.get("next_open") else ""],
-    "forex": lambda f: [f"On the European Central Bank's reference rates, {_first(f.get('pairs'))['pair'].replace('/', ' against ')} "
-                        f"is at {_first(f.get('pairs'))['rate']}, {_chg(_first(f.get('pairs'))['day_change_pct'])} on the day."
-                        if f.get("pairs") else "Here are the day's currency reference rates.",
+    "forex": lambda f: [_fx_line(f.get("eur_usd"), "On the European Central Bank's reference rates, ") or
+                        "Here are the day's currency reference rates.",
+                        _fx_line(_first(f.get("pairs")), "The biggest mover: ") if f.get("pairs") else "",
                         "These are official daily reference rates, not live trading quotes."],
     "metals": lambda f: [f"Gold is at {money(f.get('gold_per_oz'))} an ounce, or {money(f.get('gold_per_gram'))} a gram.",
                          f"Silver is at {money(f.get('silver_per_oz'))} an ounce, so one ounce of gold buys about "

@@ -680,7 +680,8 @@ class Screen(WorldScenes):
         strip.paste(tk, (tk.width - off, 0))
         img.paste(strip, (0, ty))
         d.line((0, ty, W, ty), fill=LINE, width=1)
-        credits = CREDITS if self.macro else CREDITS[:1]
+        m = self.macro
+        credits = [CREDITS[0]] + ([CREDITS[1]] if m and m.series else []) + ([CREDITS[2]] if m and (m.fx or m.world) else [])
         text(d, (W / 2, H - 16), credits[int(t // 12) % len(credits)], F("M", 16), DIM, "mm")
 
     def _build_ticker(self):

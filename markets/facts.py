@@ -28,7 +28,9 @@ def world_facts(feed, m, name):
         return {}
     if name == "forex":
         rows = sorted(m.fx.items(), key=lambda kv: -abs(kv[1]["ch"]))
+        eu = m.fx.get("EUR/USD")
         return {"type": "ECB daily reference rates, not live quotes", "date": m.fx_date,
+                "eur_usd": {"pair": "EUR/USD", "rate": _r(eu["rate"], 4), "day_change_pct": _r(eu["ch"])} if eu else None,
                 "pairs": [{"pair": p, "rate": _r(v["rate"], 4), "day_change_pct": _r(v["ch"]),
                            "change_30d_pct": _r(v["ch30"])} for p, v in rows[:6]]}
     if name == "energy":

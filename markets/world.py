@@ -556,10 +556,8 @@ class WorldScenes:
         out = []
         if not m:
             return out
-        for p in ("EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/USD", "USD/CAD"):
-            v = m.fx.get(p)
-            if v:
-                out.append((p, "FX reference", fx_fmt(v["rate"]), v["ch"], CYAN))
+        fx = [(p, m.fx.get(p)) for p in ("EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/USD", "USD/CAD", "USD/CNY",
+                                          "USD/INR", "EUR/GBP", "USD/MXN") if m.fx.get(p)]
         if m.silver:
             so = m.silver.get("open")
             sv = m.silver["price"]
@@ -571,7 +569,8 @@ class WorldScenes:
         s = m.s("us10y")
         if s:
             out.append(("US 10Y", "Treasury yield", f"{s['latest']:.2f}%", None, VIOLET))
-        return out
+        room = max(6, 10 - len(out))           # FX fills the rail up to 10 rows
+        return [(p, "FX reference", fx_fmt(v["rate"]), v["ch"], CYAN) for p, v in fx[:room]] + out
 
 
 def _unit(u):
