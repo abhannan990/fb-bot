@@ -354,10 +354,12 @@ def _same(a, b):
     return a["type"] == b["type"] and a.get("stat") == b.get("stat") and bool(a.get("zoom")) == bool(b.get("zoom"))
 
 
-def _beat(kind, x, words, prev, f, after=None):
+def _beat(kind, x, words, prev, f, after=None, recent=None):
     text = " ".join(w for w, _, _ in words).lower()
     after = after or {"type": ""}
-    ok = lambda b: (not _same(b, x) and not _same(b, prev) and not _same(b, after) and (b["type"] != "stat" or b["stat"] in f.get("stats", {}))
+    recent = recent or []
+    ok = lambda b: (not _same(b, x) and not _same(b, prev) and not _same(b, after)
+                    and not any(_same(b, r) for r in recent[-3:]) and (b["type"] != "stat" or b["stat"] in f.get("stats", {}))
                     and (b["type"] != "gauge" or "gauge" in f))
     for pat, b in CUES.get(kind, []):
         if re.search(pat, text) and ok(b):
@@ -385,7 +387,8 @@ def split_beats(timeline, kind, f):
                 continue
             mid = x["start"] + x["dur"] / 2
             k = min(cands, key=lambda i: abs(ws[i][1] - mid))
-            beat = _beat(kind, x, ws[k:], nxt[-1] if nxt else {"type": ""}, f, out[j + 1] if j + 1 < len(out) else None)
+            beat = _beat(kind, x, ws[k:], nxt[-1] if nxt else {"type": ""}, f, out[j + 1] if j + 1 < len(out) else None,
+                         recent=nxt)
             if not beat:
                 nxt.append(x)
                 continue
