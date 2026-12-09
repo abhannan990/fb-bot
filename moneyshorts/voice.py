@@ -88,14 +88,18 @@ def narrate(text, engine=None):
         dur = len(text.split()) * 0.36
         return np.zeros((int(dur * SR), 2), np.float32), estimate(text, dur)
     if engine == "edge":
-        try:
-            mp3, marks = asyncio.run(_edge(text))
-            pcm = _decode(["-f", "mp3", "-i", "-"], mp3)
-            if marks:
-                log(f"Voice: {VOICE} {RATE}, {len(pcm) / SR:.1f} s")
-                return pcm, _align(text, marks)
-        except Exception as e:
-            log(f"Microsoft voice failed ({str(e)[:90]}), using Kokoro")
+        import time
+        for k in range(4):                       # the free service drops connections now and then: retry
+            try:
+                mp3, marks = asyncio.run(_edge(text))
+                pcm = _decode(["-f", "mp3", "-i", "-"], mp3)
+                if marks:
+                    log(f"Voice: {VOICE} {RATE}, {len(pcm) / SR:.1f} s")
+                    return pcm, _align(text, marks)
+            except Exception as e:
+                log(f"Microsoft voice try {k + 1} failed ({str(e)[:90]})")
+            time.sleep(4 * (k + 1))
+        log("Microsoft voice unavailable, using Kokoro")
     import urllib.request
     from kokoro_onnx import Kokoro
     d = os.path.expanduser("~/.cache/kokoro")
