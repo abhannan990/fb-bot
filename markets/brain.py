@@ -1,0 +1,201 @@
+"""What the AI news reader says, written from live facts by the free Groq / Gemini models, with built-in lines
+when the free limits run out.
+
+It reports, it never advises: no buy/sell, no targets, no predictions (YouTube demonetizes an AI "expert" giving
+financial advice, and it would be wrong). Every line goes through a filter, and a line that fails it is dropped.
+"""
+import json
+import os
+import random
+import re
+import time
+
+from bot.util import log
+from markets.look import pct
+
+SYSTEM = """You are the AI news reader on a 24/7 live crypto and gold markets stream for viewers in the US and UK.
+You REPORT what prices and headlines show, like a calm, lively financial TV presenter. You are an AI, not a human expert.
+Rules:
+- Use only the facts given. Never invent prices, numbers, names or reasons.
+- Never give advice or opinions on what to do: no buy, sell, hold, entry, target, prediction, "should", "will reach",
+  "good time to", "opportunity", "moon", "dip to buy", "guaranteed". Do not forecast where prices go next.
+- Say numbers the way a presenter reads them: "ninety-one thousand two hundred dollars" is fine as digits: 91,200 dollars.
+  Percentages as "2.4 percent". Round prices sensibly (Bitcoin to the nearest 10 dollars).
+- Short spoken sentences, 8 to 22 words each. Vary how you start. No emojis, hashtags or stage directions.
+- Never repeat a sentence from RECENT.
+Answer only with JSON."""
+
+BANNED = re.compile(r"\b(you should|you must|should (buy|sell|hold)|(buy|sell) (now|it|the dip)|buy the dip|time to (buy|sell)|"
+                    r"good time to|price target|targets? of|entry point|will (reach|hit|rise to|fall to|go to)|"
+                    r"predict\w*|forecast\w*|to the moon|moon\b|guarantee\w*|opportunit\w*|load up|don't miss|"
+                    r"accumulate|financial advice)", re.I)
+
+
+def clean(line):
+    line = " ".join((line or "").replace("*", "").split())
+    if not line or BANNED.search(line) and "not financial advice" not in line.lower():
+        return None
+    return line
+
+
+def money(p):
+    if p is None:
+        return ""
+    if p >= 1000:
+        return f"{p:,.0f} dollars"
+    if p >= 1:
+        return f"{p:,.2f} dollars"
+    return f"{p:.4g} dollars"
+
+
+class Brain:
+    def __init__(self):
+        self.recent = []
+        self.groq_key = os.environ.get("GROQ_API_KEY")
+        # models the cricket and football streams do not lean on, so the shared free limits last longer
+        self.groq_models = [m.strip() for m in os.environ.get(
+            "MARKETS_GROQ_MODELS", "llama-3.3-70b-versatile,openai/gpt-oss-20b,llama-3.1-8b-instant,openai/gpt-oss-120b"
+        ).split(",") if m.strip()]
+        self.groq_off = {}
+        self.gemini = None
+        key = os.environ.get("GEMINI_API_KEY")
+        if key:
+            try:
+                from google import genai
+                self.gemini = genai.Client(api_key=key, http_options={"api_version": "v1beta", "timeout": 15000})
+            except Exception as e:
+                log(f"Gemini not available ({e})")
+
+    # ---------- AI ----------
+    def _groq(self, prompt):
+        import requests
+        for model in list(self.groq_models):
+            if self.groq_off.get(model, 0) > time.time():
+                continue
+            try:
+                body = {"model": model, "temperature": 0.8, "max_tokens": 700, "response_format": {"type": "json_object"},
+                        "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]}
+                if "gpt-oss" in model:
+                    body["reasoning_effort"] = "low"
+                r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=20, json=body,
+                                  headers={"Authorization": f"Bearer {self.groq_key}"})
+                if r.status_code in (400, 404) and "model" in r.text.lower():
+                    self.groq_models.remove(model)       # retired model: stop asking it
+                    continue
+                if r.status_code == 429:
+                    wait = float(r.headers.get("retry-after") or 60)
+                    self.groq_off[model] = time.time() + min(max(wait, 5), 3600)
+                    continue
+                r.raise_for_status()
+                txt = r.json()["choices"][0]["message"]["content"] or ""
+                obj, _ = json.JSONDecoder().raw_decode(txt[txt.find("{"):])
+                if isinstance(obj, dict):
+                    return obj
+            except Exception as e:
+                log(f"Groq {model} failed: {str(e)[:100]}")
+        return None
+
+    def _gem(self, prompt):
+        for model in (os.environ.get("GEMINI_MODEL") or "gemini-flash-lite-latest", "gemini-flash-latest"):
+            try:
+                r = self.gemini.models.generate_content(model=model, contents=prompt, config={
+                    "system_instruction": SYSTEM, "temperature": 0.9, "max_output_tokens": 700,
+                    "response_mime_type": "application/json", "thinking_config": {"thinking_budget": 0}})
+                txt = r.text or ""
+                obj, _ = json.JSONDecoder().raw_decode(txt[txt.find("{"):])
+                return obj if isinstance(obj, dict) else None
+            except Exception as e:
+                log(f"Gemini {model} failed: {str(e)[:100]}")
+        return None
+
+    def ask(self, prompt):
+        j = self._groq(prompt) if self.groq_key else None
+        wait = float(os.environ.get("LLM_WAIT", "0"))
+        if j is None and wait and self.groq_key and self.groq_off:
+            time.sleep(min(wait, max(1.0, min(self.groq_off.values()) - time.time())))
+            j = self._groq(prompt)
+        if j is None and self.gemini is not None:
+            j = self._gem(prompt)
+        return j
+
+    def _lines(self, prompt, fallback):
+        j = self.ask(prompt + f"\nRECENT: {json.dumps(self.recent[-8:])}")
+        out = []
+        if j:
+            for ln in j.get("lines") or []:
+                ln = clean(ln if isinstance(ln, str) else (ln or {}).get("text"))
+                if ln and ln not in self.recent:
+                    out.append(ln)
+        if not out:
+            out = [ln for ln in (clean(x) for x in fallback) if ln]
+        self.recent = (self.recent + out)[-30:]
+        log("say: " + " | ".join(out))
+        return out
+
+    # ---------- what to say ----------
+    def scene(self, name, facts):
+        ask = {
+            "btc": "Describe Bitcoin's price action right now from FACTS (live price, 24h change, 24h high/low, last 5 minutes).",
+            "heat": "Describe the whole crypto market today from FACTS: how many of the top coins are up, the biggest coins' moves.",
+            "movers": "Read out today's biggest gainers and losers from FACTS, with their 24h percentages.",
+            "gold": "Compare gold (PAX Gold token, one ounce each) and Bitcoin over the last 24 hours from FACTS.",
+            "spot": "Introduce the coin of the hour (biggest move in the last hour) from FACTS: its 1h, 24h and 7-day moves.",
+            "mood": "Explain the Fear and Greed index reading and market breadth from FACTS, in plain words.",
+        }.get(name)
+        if not ask:
+            return []
+        prompt = f"FACTS: {json.dumps(facts)}\nTASK: {ask}\nWrite 2 or 3 sentences as JSON: {{\"lines\": [\"...\", \"...\"]}}"
+        return self._lines(prompt, FALLBACK[name](facts))
+
+    def news(self, h):
+        """-> (summary for the screen, lines to say)."""
+        prompt = (f"HEADLINE ({h['source']}): {h['title']}\nTASK: The headline is all we know. Write a one-sentence "
+                  f"plain-English summary for the screen (max 22 words, no facts beyond the headline), and 2 spoken "
+                  f"lines that read the news, crediting {h['source']}. JSON: "
+                  f"{{\"summary\": \"...\", \"lines\": [\"...\", \"...\"]}}")
+        j = self.ask(prompt + f"\nRECENT: {json.dumps(self.recent[-8:])}")
+        summ = clean((j or {}).get("summary")) if j else None
+        lines = [ln for ln in (clean(x) for x in ((j or {}).get("lines") or []) if isinstance(x, str)) if ln]
+        if not lines:
+            lines = [f"In the news, from {h['source']}.", h["title"].rstrip(".") + "."]
+            lines = [ln for ln in (clean(x) for x in lines) if ln]
+        self.recent = (self.recent + lines)[-30:]
+        log(f"news: {summ} | " + " | ".join(lines))
+        return summ, lines
+
+    def alert(self, a):
+        prompt = (f"ALERT: {json.dumps(a)}\nTASK: One or two short, energetic sentences announcing this move, "
+                  f"as JSON: {{\"lines\": [\"...\"]}}")
+        return self._lines(prompt, [f"Big move! {a['name']} is {'up' if a['pct'] >= 0 else 'down'} "
+                                    f"{abs(a['pct']):.1f} percent {a['span']}, now at {money(a.get('price'))}."])
+
+    def welcome(self, facts):
+        prompt = (f"FACTS: {json.dumps(facts)}\nTASK: Welcome viewers to the live stream in 2 sentences: say it is a 24/7 "
+                  f"AI-read crypto and gold market stream, then give Bitcoin's price. JSON: {{\"lines\": [\"...\"]}}")
+        return self._lines(prompt, [f"Welcome to {facts.get('channel', 'the stream')}, live crypto and gold prices around the clock, read by AI.",
+                                    f"Bitcoin is at {money(facts.get('btc'))}, {_chg(facts.get('btc_24h'))} on the day."])
+
+
+def _chg(x):
+    if x is None:
+        return "flat"
+    return f"{'up' if x >= 0 else 'down'} {abs(x):.1f} percent"
+
+
+FALLBACK = {
+    "btc": lambda f: [f"Bitcoin is trading at {money(f.get('price'))}, {_chg(f.get('change_24h_pct'))} over 24 hours.",
+                      f"The 24-hour range runs from {money(f.get('low_24h'))} to {money(f.get('high_24h'))}."],
+    "heat": lambda f: [f"Across the top {f.get('coins', 30)} coins, {f.get('up', 0)} are higher today and {f.get('down', 0)} are lower.",
+                       random.choice(["Green tiles are gainers, red tiles are losers, sized by market value.",
+                                      "Each tile on the heat map is sized by market value."])],
+    "movers": lambda f: [f"Top gainer today: {f['gainers'][0]['name']}, {_chg(f['gainers'][0]['change_24h_pct'])}."
+                         if f.get("gainers") else "Here are today's biggest movers.",
+                         f"Biggest faller: {f['losers'][0]['name']}, {_chg(f['losers'][0]['change_24h_pct'])}."
+                         if f.get("losers") else ""],
+    "gold": lambda f: [f"Gold, tracked by the PAX Gold token, is {_chg(f.get('gold_24h_pct'))} over 24 hours.",
+                       f"Bitcoin is {_chg(f.get('btc_24h_pct'))} over the same time."],
+    "spot": lambda f: [f"Coin of the hour: {f.get('name')}, {_chg(f.get('change_1h_pct'))} in the last hour.",
+                       f"It now trades at {money(f.get('price'))}."],
+    "mood": lambda f: [f"The Fear and Greed index reads {f.get('fear_greed')}, which counts as {f.get('label', '').lower()}.",
+                       f"{f.get('up', 0)} of the top {f.get('coins', 50)} coins are up today."],
+}
