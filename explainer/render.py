@@ -117,6 +117,11 @@ def _stars(seed, n, w, h, size, bright):
     return im
 
 
+
+def times(r):
+    """4.4×, 12×, 24,817× (no decimals once the gap is big)."""
+    return f"{r:,.0f}×" if r >= 20 else (f"{r:.1f}×" if r != int(r) else f"{int(r)}×")
+
 class Space:
     """Deep-space background: a soft nebula and three star layers drifting at different speeds (parallax)."""
 
@@ -401,7 +406,7 @@ class Video:
             put(img, fit_text(F.screen_value(m, self.c[win].get(m, 0) * ease_out((lt - 0.2) / 1.0)), "Anton-Regular.ttf",
                               150, 1000, fill=COL[win], stroke=8), 540, 1130, scale=max(0.01, back((lt - 0.2) / 0.4)))
             if r >= 1.15:
-                put(img, fit_text(f"{r:.1f}× {self.name[lose].upper()}", "Anton-Regular.ttf", 76, 1000, fill=WHITE,
+                put(img, fit_text(f"{times(r)} {self.name[lose].upper()}", "Anton-Regular.ttf", 76, 1000, fill=WHITE,
                                   stroke=5), 540, 1270, alpha=ease_out((lt - 0.8) / 0.3))
         return text
 
@@ -433,7 +438,7 @@ class Video:
         def text(img):
             span = self.fit_times()[-1] - 0.6 + 0.3
             v = 1 + (self.ratio - 1) * ease_out((lt - 0.6) / max(0.5, span))
-            put(img, text_img(f"{v:.1f}×", "Anton-Regular.ttf", 150, fill=YELLOW, stroke=8), 540, 860,
+            put(img, text_img(times(v), "Anton-Regular.ttf", 150, fill=YELLOW, stroke=8), 540, 860,
                 scale=max(0.01, back((lt - 0.4) / 0.4)))
             self.badge(img, f"{self.name[self.small].upper()} FITS INSIDE", lt, COL[self.small])
             if self.ratio > 12:
@@ -485,7 +490,7 @@ class Video:
             if va and vb and lt > 1.4:
                 r = max(va, vb) / max(1e-9, min(va, vb))
                 if r >= 1.15:
-                    put(img, text_img(f"{r:.1f}×", "Anton-Regular.ttf", 92, fill=YELLOW, stroke=6), 540, 760,
+                    put(img, text_img(times(r), "Anton-Regular.ttf", 92, fill=YELLOW, stroke=6), 540, 760,
                         scale=max(0.01, back((lt - 1.4) / 0.35)))
         return text
 
@@ -621,6 +626,11 @@ class Video:
             self.header(img, t)
         text(img)
         if cover:
+            # a dark band behind the cover words, so labels underneath never show through
+            band = np.zeros((img.height, img.width, 4), np.uint8)
+            ys = np.arange(img.height)[:, None]
+            band[..., 3] = (np.clip(1 - np.abs(ys - 1470) / 330, 0, 1) ** 0.6 * 225).astype(np.uint8)
+            img.alpha_composite(Image.fromarray(band))
             for i, ln in enumerate(cover):
                 put(img, fit_text(ln, "Anton-Regular.ttf", 150, 1010, fill=YELLOW if i else WHITE, stroke=10), 540,
                     1390 + i * 160)
