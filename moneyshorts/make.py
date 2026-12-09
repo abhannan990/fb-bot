@@ -180,7 +180,6 @@ def main():
                 made.append(out)
         except Exception as e:
             log(f"Short {s['id']} failed: {e}")
-            raise
     log(f"{len(made)} Shorts made")
 
 

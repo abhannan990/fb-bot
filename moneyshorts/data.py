@@ -62,7 +62,7 @@ def countries():
 def world_bank(ind):
     """iso3 -> (value, year): latest of the last 6 years."""
     j = _get(f"https://api.worldbank.org/v2/country/all/indicator/{ind}",
-             {"format": "json", "per_page": 20000, "mrv": 6}).json()
+             {"format": "json", "per_page": 20000, "mrv": 8}).json()
     out = {}
     for row in (j[1] if len(j) > 1 and j[1] else []):
         c, v = row["countryiso3code"], row["value"]
@@ -76,10 +76,29 @@ def world_bank(ind):
 
 def ilostat(ind):
     """iso3 -> (value in US$, year), total for both sexes, latest year."""
-    r = _get("https://rplumber.ilo.org/data/indicator/", {"id": ind, "type": "code", "format": ".csv",
-                                                         "timefrom": "2015"}, timeout=90)
+    tries = [("https://rplumber.ilo.org/data/indicator/", {"id": ind, "format": ".csv"}),
+             ("https://rplumber.ilo.org/data/indicator/", {"id": ind, "type": "code", "format": ".csv"}),
+             ("https://rplumber.ilo.org/data/indicator/", {"id": ind, "lang": "en", "type": "code", "format": ".csv.gz"}),
+             (f"https://www.ilo.org/ilostat-files/WEB_bulk_download/indicator/{ind}.csv.gz", None)]
+    r, err = None, None
+    for url, params in tries:
+        try:
+            r = _get(url, params, timeout=120)
+            if url.endswith(".gz") or (params or {}).get("format", "").endswith(".gz"):
+                import gzip
+                txt = gzip.decompress(r.content).decode("utf-8", "replace")
+            else:
+                txt = r.text
+            if "obs_value" in txt[:2000]:
+                break
+            err, r = f"no data from {url}", None
+        except Exception as e:
+            err, r = str(e)[:120], None
+    if r is None:
+        raise RuntimeError(err)
     out = {}
-    for row in csv.DictReader(io.StringIO(r.text)):
+    r_text = txt
+    for row in csv.DictReader(io.StringIO(r_text)):
         if row.get("sex", "SEX_T") not in ("SEX_T", "") or "USD" not in (row.get("classif1") or "USD"):
             continue
         try:
@@ -104,6 +123,13 @@ def load(max_age=86400):
             d["series"][k] = world_bank(ind)
         except Exception as e:
             log(f"World Bank {ind}: {str(e)[:120]}")
+    if len(d["series"].get("plr") or {}) < 50:         # price level = PPP factor / market exchange rate
+        try:
+            ppp, fx = world_bank("PA.NUS.PPP"), world_bank("PA.NUS.FCRF")
+            d["series"]["plr"] = {c: (ppp[c][0] / fx[c][0], min(ppp[c][1], fx[c][1])) for c in ppp
+                                  if c in fx and fx[c][0] and abs(ppp[c][1] - fx[c][1]) <= 1}
+        except Exception as e:
+            log(f"World Bank PPP/FX: {str(e)[:120]}")
     for k, (ind, _) in ILO.items():
         try:
             d["series"][k] = ilostat(ind)

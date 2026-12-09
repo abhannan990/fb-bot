@@ -45,6 +45,8 @@ def _years(items):
 def hundred(d, rnd, cheap=True):
     s = d["series"].get("plr") or {}
     pool = [c for c in POPULAR if c in s and c != "USA"]
+    if len(pool) < 12:
+        return None
     pool.sort(key=lambda c: s[c][0])
     chosen = pool[:8] if cheap else pool[-8:]
     if cheap:
@@ -146,7 +148,7 @@ def ranking(d, rnd, key, n=8):
 
 def versus(d, rnd, a=None, b=None):
     se = d["series"]
-    pool = [c for c in POPULAR if all(c in (se.get(k) or {}) for k in ("gni", "plr", "infl"))]
+    pool = [c for c in POPULAR if all(c in (se.get(k) or {}) for k in ("gni", "infl"))]
     if a is None:
         a, b = rnd.sample(pool, 2)
     na, nb = say_name(d, a), say_name(d, b)

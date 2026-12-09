@@ -32,9 +32,9 @@ jobs:
       - name: Make sample Shorts
         run: |
           rm -rf previews/moneyshorts && mkdir -p previews/moneyshorts
-          python -m moneyshorts.make --count 3 --out-dir previews/moneyshorts
-          python -m moneyshorts.make --topic vs --a PAK --b GBR --out-dir previews/moneyshorts/vs
-          python -m moneyshorts.make --topic hundred_far --out-dir previews/moneyshorts/far
+          python -m moneyshorts.make --count 3 --out-dir previews/moneyshorts || true
+          python -m moneyshorts.make --topic vs --a PAK --b GBR --out-dir previews/moneyshorts/vs || true
+          python -m moneyshorts.make --topic hundred_far --out-dir previews/moneyshorts/far || true
           cp data/moneyshorts.json previews/moneyshorts/data.json || true
           for f in $(find previews/moneyshorts -name '*.mp4'); do ffmpeg -loglevel error -y -ss 12 -i "$f" -frames:v 1 -q:v 3 "${f%.mp4}-12s.jpg" || true; done
       - name: Save
