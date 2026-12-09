@@ -1,54 +1,56 @@
 {
- "title": "Greenland vs China: The Map Illusion #shorts",
- "description": "Greenland looks massive on every map, but is it really bigger than China?\n\nGreenland vs China compared at true scale (equal-area projection), with real numbers.\nData: Wikidata, Natural Earth. Imagery: NASA Blue Marble. Flags: flag-icons (MIT).\nNarration voice is AI-generated.\n\n#Greenland #China #mapcomparison #geographyfacts #shorts #geography #maps\n\nMap ID: GRL-CHN",
+ "title": "Does Greenland Really Outsize China? The Truth Revealed #shorts",
+ "description": "Greenland looks bigger than China on maps—does it really?\n\nGreenland vs China compared at true scale (equal-area projection), with real numbers.\nData: Wikidata, Natural Earth. Imagery: NASA Blue Marble. Flags: flag-icons (MIT).\nNarration voice is AI-generated.\n\n#Greenland #China #mapdistortion #Mercator #shorts #geography #maps\n\nMap ID: GRL-CHN",
  "tags": [
   "Greenland",
   "China",
-  "map comparison",
-  "geography facts",
-  "world size",
-  "true scale",
-  "Mercator projection",
-  "population density",
+  "map distortion",
+  "Mercator",
+  "area comparison",
+  "population",
+  "GDP per capita",
+  "geography",
+  "true size",
+  "world map",
   "shorts",
   "geography",
   "country comparison",
   "true size map"
  ],
- "writer": "@cf/zai-org/glm-4.7-flash",
- "seconds": 38.0,
+ "writer": "@cf/openai/gpt-oss-120b",
+ "seconds": 48.3,
  "script": [
   {
    "type": "title",
-   "say": "Greenland looks massive on every map, but is it really bigger than China?"
+   "say": "Greenland looks bigger than China on maps—does it really?"
   },
   {
    "type": "overlay",
-   "say": "Now let's lay Greenland on top of China at true scale, and suddenly the giant looks tiny."
+   "say": "When we place true‑size Greenland on top of China, the island slides into the middle and suddenly China dwarfs it."
   },
   {
    "type": "fit",
-   "say": "You could stack Greenland inside China over 4.4 times, but that leaves heaps of empty space."
+   "say": "China's area is about 4.4 times larger, so you could tuck Greenland inside it four whole times."
   },
   {
    "type": "compare",
-   "say": "But density flips the script, because China crams nearly 1.4 billion people into its massive borders.",
-   "metric": "density"
+   "metric": "population",
+   "say": "Looking at people, China holds roughly 1.4 billion souls while Greenland is home to just 57 thousand, a gap of nearly 25,000 times."
   },
   {
    "type": "fact",
-   "say": "Surprisingly, the average income in Greenland is about 57,200 dollars, which dwarfs the 12,800 in China.",
-   "metric": "gdp_per_person",
    "country": "Greenland",
-   "headline": "gdp per person"
+   "metric": "gdp_per_person",
+   "headline": "INCOME",
+   "say": "Greenland's per‑person income tops at 57,200 dollars, more than four times what the average Chinese earns."
   },
   {
    "type": "locate",
-   "say": "Flying between them covers a distance of 7,681 kilometres, proving they are truly separated by a vast ocean."
+   "say": "The two lie 7,681 kilometres apart, stretching from the icy Arctic to bustling East Asia."
   },
   {
    "type": "outro",
-   "say": "So which life would you pick, the empty sparsely populated giant or the crowded economic powerhouse? Tell me in the comments, follow for more."
+   "say": "Which country surprises you more, the giant or the tiny wealth? Comment below and follow for more."
   }
  ],
  "facts": {
