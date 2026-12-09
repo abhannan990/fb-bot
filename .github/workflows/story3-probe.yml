@@ -35,6 +35,7 @@ jobs:
         run: node story3/render.mjs --scene probe --seconds 4 --fps 30 --w 540 --h 960 --out /tmp/sd 2>&1 | grep -v "Driver Message"
       - name: Save clip + numbers
         run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
           mkdir -p previews/story3
           ffmpeg -loglevel error -y -framerate 30 -i /tmp/hd/f_%04d.jpg -c:v libx264 -pix_fmt yuv420p -crf 20 previews/story3/probe.mp4
           cp /tmp/hd/f_0060.jpg previews/story3/probe.jpg
