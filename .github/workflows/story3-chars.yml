@@ -1,0 +1,45 @@
+name: Story reels - probe free character rigs
+
+# Finds the download links on Blender Studio character pages (CC-BY rigs), tries to download each one,
+# writes a report to previews/story3/chars.txt and keeps the files as a workflow artifact + cache.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["story3/chars/pages.txt", ".github/workflows/story3-chars.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe and download
+        run: |
+          mkdir -p /tmp/chars previews/story3
+          R=previews/story3/chars.txt; : > $R
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
+          for u in $(grep -v '^#' story3/chars/pages.txt); do
+            n=$(echo "$u" | sed -E 's#.*/characters/##; s#/$##; s#/#-#g')
+            curl -sL -A "$UA" -c /tmp/cj -b /tmp/cj "$u" -o /tmp/p.html -w "page $n %{http_code}\n" >> $R
+            grep -oE 'href="[^"]+"' /tmp/p.html | grep -iE 'download|\.zip|\.blend|files' | sort -u | head -8 | sed "s/^/  link /" >> $R
+            dl=$(grep -oE 'href="[^"]+"' /tmp/p.html | grep -iE 'download' | head -1 | sed -E 's/href="//; s/"$//; s/&amp;/\&/g')
+            [ -z "$dl" ] && { echo "  no download link" >> $R; continue; }
+            case "$dl" in http*) ;; *) dl="https://studio.blender.org$dl";; esac
+            curl -sL -A "$UA" -c /tmp/cj -b /tmp/cj "$dl" -o "/tmp/chars/$n.bin" -w "  get %{http_code} %{content_type} %{size_download} bytes final=%{url_effective}\n" >> $R || echo "  get failed" >> $R
+            file "/tmp/chars/$n.bin" | sed 's/^/  /' >> $R
+            if file "/tmp/chars/$n.bin" | grep -qi zip; then unzip -l "/tmp/chars/$n.bin" | tail -n +4 | head -15 | sed 's/^/    /' >> $R; fi
+          done
+          cat $R
+      - uses: actions/upload-artifact@v4
+        with: { name: bstudio-chars, path: /tmp/chars, retention-days: 30, if-no-files-found: ignore }
+      - uses: actions/cache/save@v4
+        with: { path: /tmp/chars, key: bstudio-chars-${{ github.run_id }} }
+      - name: Save report
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/story3/chars.txt
+          git commit -qm "story3: character probe report [skip ci]" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true

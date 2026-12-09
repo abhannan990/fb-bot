@@ -1,0 +1,8 @@
+# Blender Studio character pages to probe for free (CC-BY) downloads
+https://studio.blender.org/characters/rain/v2/
+https://studio.blender.org/characters/ellie/
+https://studio.blender.org/characters/snow/v3/
+https://studio.blender.org/characters/victoria/v1/
+https://studio.blender.org/characters/rex/v1/
+https://studio.blender.org/characters/sprite/
+https://studio.blender.org/characters/elder-sprite/v1/
