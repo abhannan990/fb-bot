@@ -159,6 +159,33 @@ def _allowed_numbers(facts):
     return {n.replace(",", "").rstrip(".") for n in NUM.findall(blob)}
 
 
+# Which metric a line talks about, most specific first (models often leave "metric" out).
+ORDER = ["gdp_per_person", "density", "life_expectancy", "highest_m", "gdp", "population", "area"]
+
+
+def _infer(s, A, B):
+    """Fill in a missing or misspelt "metric" (and "country" for a fact scene) from what the line says."""
+    m = str(s.get("metric") or "").strip().lower().replace(" ", "_").replace("-", "_")
+    m = {"gdp_per_capita": "gdp_per_person", "per_capita": "gdp_per_person", "life": "life_expectancy",
+         "highest_point": "highest_m", "elevation": "highest_m", "people": "population"}.get(m, m)
+    if m not in ORDER:
+        say = str(s.get("say", ""))
+        m = next((k for k in ORDER if re.search(METRIC_WORDS[k], say, re.I)
+                  and (s["type"] == "fact" or (A.get(k) and B.get(k)))), None)
+    if m:
+        s["metric"] = m
+    if s["type"] == "fact" and s.get("country") not in (A["name"], B["name"]):
+        c = str(s.get("country") or "").lower()
+        say = str(s.get("say", "")).lower()
+        hit = [x for x in (A, B) if x["name"].lower().removeprefix("the ") in (c or say)]
+        if m:
+            hit = [x for x in hit if x.get(m)] or hit
+        if hit:
+            s["country"] = hit[0]["name"]
+    if s["type"] == "fact" and not s.get("headline") and m:
+        s["headline"] = m.replace("_", " ").replace("highest m", "highest point")
+
+
 def check(script, facts, A, B):
     """Keep only a script the renderer can draw and whose numbers all come from the facts."""
     if not isinstance(script, dict) or not isinstance(script.get("scenes"), list):
@@ -175,14 +202,15 @@ def check(script, facts, A, B):
             log(f"Script: dropped a scene with numbers not in the facts {bad}: {s['say']}")
             continue
         if s["type"] in ("compare", "fact"):
+            _infer(s, A, B)
             m = s.get("metric")
             if s["type"] == "compare" and not (A.get(m) and B.get(m)):
-                log(f"Script: dropped a compare scene with metric {m!r}")
+                log(f"Script: dropped a compare scene with metric {m!r}: {json.dumps(s)[:240]}")
                 continue
             if s["type"] == "fact":
                 c = names.get(s.get("country"))
                 if not c or not c.get(m):
-                    log(f"Script: dropped a fact scene ({s.get('country')!r}, {m!r})")
+                    log(f"Script: dropped a fact scene ({s.get('country')!r}, {m!r}): {json.dumps(s)[:240]}")
                     continue
         out.append(s)
     if len(out) < 4 or out[0]["type"] != "title" or not any(s["type"] == "overlay" for s in out):
@@ -201,18 +229,31 @@ def builtin(facts, A, B):
     nb, ns = facts["numbers"][big], facts["numbers"][small]
     na, nbm = facts["numbers"][A["name"]], facts["numbers"][B["name"]]
     scenes = [
-        {"type": "title", "say": f"Everyone thinks they know how big {big} is, but have you ever seen it next to {small}?"},
+        {"type": "title", "say": (f"{A['name'][0].upper() + A['name'][1:]} looks huge on most world maps, but how big is it really next to {B['name']}?"
+                                  if A["name"] == small else
+                                  f"Everyone thinks they know how big {big} is, but have you ever seen it next to {small}?")},
         {"type": "overlay", "say": f"So let's pick up {small} and drop it right on top of {big}, at true scale, and watch how much ground is left uncovered."},
         {"type": "fit", "say": f"In fact {big} is {x} times bigger, which means you could fit {small} inside it more than {int(float(x))} times over."},
     ]
     if A.get("population") and B.get("population"):
         scenes.append({"type": "compare", "metric": "population",
                        "say": f"And the people follow the land, with {nb.get('population', '')} in {big} against {ns.get('population', '')} in {small}."})
-    if A.get("gdp") and B.get("gdp"):
+    small_c = A if A["name"] == small else B
+    big_c = B if small_c is A else A
+    twist = next((k for k in ("gdp_per_person", "life_expectancy", "highest_m")
+                  if small_c.get(k) and big_c.get(k) and small_c[k] > big_c[k] * 1.05), None)
+    if twist:
+        what = {"gdp_per_person": "the average person earns more", "life_expectancy": "people live longer",
+                "highest_m": "the mountains reach higher"}[twist]
+        scenes.append({"type": "compare", "metric": twist,
+                       "say": f"But here's the twist, because in {small} {what}: {ns[twist]}, against {nb[twist]} in {big}."})
+    elif A.get("gdp") and B.get("gdp"):
         scenes.append({"type": "compare", "metric": "gdp",
-                       "say": f"But here's the twist, because the economy tells the opposite story: {na['gdp']} for {A['name']}, and {nbm['gdp']} for {B['name']}."})
+                       "say": f"And the economies are worlds apart too, with {na['gdp']} for {A['name']} and {nbm['gdp']} for {B['name']}."})
     scenes.append({"type": "outro", "say": "So which two countries should we compare next? Tell me in the comments, and follow for more."})
-    return {"title": f"How Big Is {big} Compared to {small}? (True Size)", "headline": f"{big.upper()} vs {small.upper()}",
+    lead = A["name"].removeprefix("the ")
+    return {"title": f"How Big Is {lead} Really? {A['name'].removeprefix('the ')} vs {B['name'].removeprefix('the ')} at True Size"[:95],
+            "headline": f"{lead.upper()} VS {B['name'].removeprefix('the ').upper()}",
             "tags": [big, small, f"{big} vs {small}", "true size", "country comparison", "geography", "maps", "shorts"],
             "scenes": scenes, "writer": "built-in"}
 
