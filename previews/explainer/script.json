@@ -1,51 +1,48 @@
 {
- "title": "Pakistan vs United Kingdom: Which is Bigger?",
+ "title": "Pakistan vs United Kingdom: True Size Comparison",
  "headline": "PAKISTAN VS UNITED KINGDOM",
  "tags": [
-  "Pakistan",
-  "United Kingdom",
+  "pakistan",
+  "united kingdom",
   "geography",
+  "true size",
+  "maps",
   "comparison",
-  "population",
-  "area",
-  "gdp",
-  "stats",
-  "countries",
-  "world"
+  "uk vs pakistan",
+  "pakistan vs uk",
+  "world geography"
  ],
  "scenes": [
   {
    "type": "title",
-   "say": "How do Pakistan and the United Kingdom truly compare?"
+   "say": "How does Pakistan really compare to the United Kingdom?"
   },
   {
    "type": "overlay",
-   "say": "Let us slide the United Kingdom right over Pakistan at true scale."
+   "say": "Drop the United Kingdom onto Pakistan at true scale. Pakistan completely dwarfs it."
   },
   {
    "type": "fit",
-   "say": "The United Kingdom fits inside Pakistan 3.6 times."
+   "say": "Pakistan spans 882,000 square kilometres. The UK covers 242,000 square kilometres. You can fit the United Kingdom inside Pakistan 3.6 times."
   },
   {
    "type": "compare",
    "metric": "population",
-   "say": "Pakistan has a population of 224 million people. The United Kingdom has 67.3 million."
+   "say": "The population gap is just as huge. Pakistan is home to 224 million people. The United Kingdom has 67.3 million people."
   },
   {
-   "type": "fact",
-   "country": "Pakistan",
-   "metric": "highest_m",
-   "headline": "PEAK K2",
-   "say": "Pakistan reaches a massive height of 8,611 metres at K2."
+   "type": "compare",
+   "metric": "gdp",
+   "say": "But the economy flips the entire story. The UK produces 3.1 trillion US dollars. Pakistan generates 377 billion US dollars."
   },
   {
    "type": "compare",
    "metric": "gdp_per_person",
-   "say": "The United Kingdom reaches 45,600 US dollars per person, while Pakistan is 1,700."
+   "say": "That leaves a massive gap per person. The UK reaches 45,600 US dollars per person. Pakistan sits at 1,700 US dollars."
   },
   {
    "type": "outro",
-   "say": "Which country should we compare next? Follow for more."
+   "say": "Which of these stats surprised you the most? Follow for more."
   }
  ],
  "writer": "gemini"
