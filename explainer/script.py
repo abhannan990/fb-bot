@@ -44,7 +44,7 @@ Answer only with JSON: {{"title": "...", "headline": "...", "tags": [...], "scen
 
 
 def _gemini(prompt):
-    key = os.environ.get("GEMINI_API_KEY")
+    key = os.environ.get("GEMINI_EXPLAINER_KEY") or os.environ.get("GEMINI_API_KEY")
     if not key:
         return None
     models = [m.strip() for m in os.environ.get("EXPLAINER_GEMINI_MODELS", "gemini-flash-latest,gemini-flash-lite-latest").split(",") if m.strip()]
@@ -67,6 +67,52 @@ def _gemini(prompt):
             return txt
         except Exception as e:
             log(f"Gemini {model} failed: {str(e)[:120]}")
+    return None
+
+
+def _cloudflare(prompt):
+    """Kimi K2.5 (open weights, among the best open models for writing) on Cloudflare Workers AI's free daily
+    allowance: about 30 scripts a day at no cost."""
+    acct, tok = os.environ.get("CF_ACCOUNT_ID"), os.environ.get("CF_API_TOKEN")
+    if not (acct and tok):
+        return None
+    for model in [m.strip() for m in os.environ.get("EXPLAINER_CF_MODELS", "@cf/moonshotai/kimi-k2.5,@cf/openai/gpt-oss-120b").split(",") if m.strip()]:
+        try:
+            r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/v1/chat/completions",
+                              headers={"Authorization": f"Bearer {tok}"}, timeout=180,
+                              json={"model": model, "temperature": 0.9, "max_tokens": 1500,
+                                    "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]})
+            if r.status_code == 429 or "daily free allocation" in r.text.lower():
+                log(f"Cloudflare {model}: free limit reached")
+                continue
+            r.raise_for_status()
+            txt = r.json()["choices"][0]["message"]["content"] or ""
+            log(f"Script written by Cloudflare {model}")
+            return txt
+        except Exception as e:
+            log(f"Cloudflare {model} failed: {str(e)[:120]}")
+    return None
+
+
+def _openrouter(prompt):
+    """OpenRouter's free models (50 requests a day on a free key)."""
+    key = os.environ.get("OPENROUTER_API_KEY")
+    if not key:
+        return None
+    for model in [m.strip() for m in os.environ.get("EXPLAINER_OR_MODELS", "openai/gpt-oss-120b:free").split(",") if m.strip()]:
+        try:
+            r = requests.post("https://openrouter.ai/api/v1/chat/completions", timeout=180,
+                              headers={"Authorization": f"Bearer {key}"},
+                              json={"model": model, "temperature": 0.9,
+                                    "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]})
+            if r.status_code == 429:
+                log(f"OpenRouter {model}: free limit reached")
+                continue
+            r.raise_for_status()
+            log(f"Script written by OpenRouter {model}")
+            return r.json()["choices"][0]["message"]["content"]
+        except Exception as e:
+            log(f"OpenRouter {model} failed: {str(e)[:120]}")
     return None
 
 
@@ -156,7 +202,7 @@ def builtin(facts, A, B):
 def write(facts, A, B):
     prompt = "FACTS:\n" + json.dumps(facts, indent=1) + f"\nWrite the Short comparing {A['name']} and {B['name']}."
     for attempt in range(2):
-        for fn in (_gemini, _groq):
+        for fn in (_cloudflare, _openrouter, _gemini, _groq):
             txt = fn(prompt if attempt == 0 else prompt + "\nKeep strictly to the rules: only numbers from FACTS, 105-135 words, flowing speech.")
             if not txt:
                 continue
