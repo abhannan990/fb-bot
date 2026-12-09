@@ -2,7 +2,8 @@
 // camera push-in, waving arm, talking mouth, sparks. Close to a real reel's load.
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-export async function build({ THREE, scene, camera }) {
+export async function build({ THREE, scene, camera, post }) {
+  post.bloom = 0.25;
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const std = (color, rough = 0.5, metal = 0, extra = {}) =>
     new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, ...extra });

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/explainer-shorts"]
-    paths: ["story3/**", ".github/workflows/story3-probe.yml"]
+    paths: ["story3/scenes/probe.js", ".github/workflows/story3-probe.yml"]
 
 permissions:
   contents: write
