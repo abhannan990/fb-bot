@@ -43,6 +43,22 @@ WINDOW = int(os.environ.get("FOOTBALL_WINDOW", "40"))
 MAX = int(os.environ.get("FOOTBALL_MAX", "1"))
 
 
+# How big a club is worldwide (more = bigger). Breaks ties, so with one stream at a time the most watched game wins.
+FAME = {"Real Madrid": 10, "Barcelona": 10, "Manchester City": 9, "Manchester United": 9, "Liverpool": 9,
+        "Bayern": 9, "Arsenal": 8, "Chelsea": 8, "Paris Saint-Germain": 8, "Juventus": 7, "Internazionale": 7,
+        "Inter Milan": 7, "AC Milan": 7, "Atlético Madrid": 6, "Atletico Madrid": 6, "Borussia Dortmund": 6,
+        "Tottenham": 6, "Al Nassr": 6, "Al-Nassr": 6, "Inter Miami": 6, "Napoli": 5, "Newcastle": 5, "Al Hilal": 5,
+        "Al-Hilal": 5, "Al Ittihad": 4, "Al-Ittihad": 4, "Benfica": 4, "FC Porto": 4, "Ajax": 4, "AS Roma": 4,
+        "Bayer Leverkusen": 4, "Aston Villa": 3, "Sevilla": 3, "Atalanta": 3, "Lazio": 3, "Marseille": 3, "Lyon": 3,
+        "Galatasaray": 3, "Fenerbahce": 3, "PSV": 3, "Celtic": 3, "Sporting": 3, "Real Betis": 2, "Villarreal": 2,
+        "Shakhtar": 2, "Como": 1, "Club Brugge": 2, "RB Leipzig": 2, "Feyenoord": 2, "Monaco": 2}
+
+
+def fame(name):
+    n = name.lower()
+    return sum(v for k, v in FAME.items() if k.lower() in n)
+
+
 def big_count(name):
     n = name.lower()
     return sum(1 for b in dict.fromkeys(BIG) if b.lower() in n)
@@ -113,9 +129,9 @@ def pick(words=None, limit=None):
         wait = check(state, start, now)
         if wait is None:
             continue
-        found.append((0 if state == "in" else 1, pr, wait, lg, ev, name))
-    found.sort()                # a match already on keeps its place, so a new kick-off never adds a second stream
-    return [f[2:] for f in found[:limit or MAX]]
+        found.append((0 if state == "in" else 1, pr, -fame(name), wait, lg, ev, name))
+    found.sort()                # a match already on keeps its place, so a new kick-off never adds a second stream;
+    return [f[3:] for f in found[:limit or MAX]]    # on equal rank the bigger clubs win
 
 
 def one(league, event):

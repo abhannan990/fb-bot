@@ -31,7 +31,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - if: steps.keys.outputs.ok == 'true'
-        run: pip install -q requests pillow
+        run: pip install -q requests pillow pyyaml
       - name: Schedule the next matches
         if: steps.keys.outputs.ok == 'true'
         env:
