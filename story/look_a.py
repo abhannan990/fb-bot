@@ -328,6 +328,14 @@ class Scene:
         b.limit_method = "ANGLE"
         return o
 
+    def apply_scale(self, obj):
+        bpy = self.bpy
+        for o in bpy.context.selected_objects:
+            o.select_set(False)
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+
     def apply(self, obj, mod):
         self.bpy.context.view_layer.objects.active = obj
         self.bpy.ops.object.modifier_apply(modifier=mod.name)
@@ -1232,6 +1240,21 @@ def sc_flow_round(S, dur):
     return _flow(S, dur, "round")
 
 
+def scene_fn(name):
+    """Scene builders live here (plane story) and in story/scenes_*.py (other stories)."""
+    if f"sc_{name}" in globals():
+        return globals()[f"sc_{name}"]
+    import importlib
+    import pkgutil
+    import story
+    for m in pkgutil.iter_modules(story.__path__):
+        if m.name.startswith("scenes_"):
+            mod = importlib.import_module(f"story.{m.name}")
+            if hasattr(mod, f"sc_{name}"):
+                return getattr(mod, f"sc_{name}")
+    raise SystemExit(f"no 3D scene called {name}")
+
+
 def render_part(timeline, part, parts, out_dir, samples=16):
     """Every part renders every parts-th frame of the whole reel, so all machines finish at about the same time
     (scenes differ a lot in render cost)."""
@@ -1250,7 +1273,7 @@ def render_part(timeline, part, parts, out_dir, samples=16):
         if not todo:
             continue
         S = Scene(samples)
-        upd = globals()[f"sc_{name}"](S, dur)
+        upd = scene_fn(name)(S, dur)
         t0 = time.time()
         for f in todo:
             upd(f / RFPS)
@@ -1341,7 +1364,7 @@ if __name__ == "__main__":
             for i in [int(x) for x in beats_s.split(",")]:
                 b = tl["beats"][i]
                 S = Scene(a.samples)
-                upd = globals()[f"sc_{b['a']['scene']}"](S, b["dur"])
+                upd = scene_fn(b["a"]["scene"])(S, b["dur"])
                 upd(float(at))
                 S.bpy.context.view_layer.update()
                 os.makedirs(a.frames, exist_ok=True)

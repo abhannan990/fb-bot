@@ -1,0 +1,21 @@
+{
+ "id": "gold-vault",
+ "title": "The gold vault under a New York street",
+ "headline": "6,331 TONNES OF GOLD UNDER A STREET",
+ "channel": "markets",
+ "style": "stylised 3D",
+ "sources": ["https://www.newyorkfed.org/aboutthefed/goldvault"],
+ "beats": [
+  {"say": "Eighty feet under a busy street in New York, there's a room full of gold.", "a": {"scene": "street_dive"}},
+  {"say": "It sits fifty feet below sea level, right on the bedrock of Manhattan.", "big": "80 FT DOWN", "a": {"scene": "bedrock"}},
+  {"say": "Inside, there are about 507,000 gold bars. That's 6,331 tonnes.", "counter": [0, 507000, "GOLD BARS"], "a": {"scene": "gold_fly"}},
+  {"say": "Each bar weighs about twenty-seven pounds.", "big": "27 LB EACH", "a": {"scene": "bar_hero"}},
+  {"say": "The only way in is through a ninety-ton steel cylinder, set in a frame of a hundred and forty tons.", "big": "90 TONS", "a": {"scene": "cylinder_door"}},
+  {"say": "When it turns shut, the vault is airtight and watertight, and time locks keep it closed until the next business day.", "a": {"scene": "lock_rods"}},
+  {"say": "The gold sits in 122 cages, each with a padlock, two combination locks and an auditor's seal.", "big": "122 CAGES", "a": {"scene": "cages"}},
+  {"say": "And here's the twist. None of this gold belongs to the bank. It belongs to governments and central banks.", "big": "NOT THEIRS", "a": {"scene": "owners"}},
+  {"say": "Storing it here is free. A fee only comes when gold moves in, out, or changes hands.", "big": "$0 RENT", "a": {"scene": "fee"}},
+  {"say": "So when one country pays another, the bars can simply be wheeled from one cage to the next.", "a": {"scene": "transfer"}},
+  {"say": "Follow for more hidden stories about money.", "a": {"scene": "vault_out"}}
+ ]
+}
