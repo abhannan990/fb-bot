@@ -23,6 +23,7 @@ const norm = (n) => { let s = n.replace(/^GLTF_created_\d+_/, ''); while (/_\d+$
 
 export async function loadPerson(THREE, url, o = {}) {
   const gltf = await new GLTFLoader().loadAsync(url);
+  const texLoader = new THREE.TextureLoader();
   const model = gltf.scene, root = new THREE.Group(); root.add(model);
   // skinned bones first (exporters sometimes add same-named helper nodes)
   const skinned = new Set(); model.traverse(m => { if (m.isSkinnedMesh) m.skeleton.bones.forEach(b => skinned.add(b)); });
@@ -36,7 +37,10 @@ export async function loadPerson(THREE, url, o = {}) {
   box = new THREE.Box3().setFromObject(model);
   model.position.x -= (box.min.x + box.max.x) / 2; model.position.y -= box.min.y; model.position.z -= (box.min.z + box.max.z) / 2;
   model.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false;
-    [].concat(m.material).forEach(mt => { const t = o.tint && Object.entries(o.tint).find(([re]) => new RegExp(re, 'i').test(mt.name)); if (t) mt.color.multiply(new THREE.Color(t[1])); }); } });
+    [].concat(m.material).forEach(mt => { const t = o.tint && Object.entries(o.tint).find(([re]) => new RegExp(re, 'i').test(mt.name)); if (t) mt.color.multiply(new THREE.Color(t[1]));
+      const mp = o.maps && Object.entries(o.maps).find(([re]) => new RegExp(re, 'i').test(mt.name));
+      if (mp && mt.map) { const tex = texLoader.load(mp[1]); tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = mt.map.wrapS; tex.wrapT = mt.map.wrapT; tex.channel = mt.map.channel; mt.map = tex; mt.needsUpdate = true; } }); } });
+  if (o.quiff) quiff(THREE, model, o.quiff);
   const rest = new Map(); Object.values(bones).forEach(b => rest.set(b, b.quaternion.clone()));
   const restHipY = bones.hips ? bones.hips.position.y : 0;
   const V = THREE.Vector3, Q = THREE.Quaternion, tmp = { a: new V(), b: new V(), q: new Q(), w: new Q(), p: new Q() };
@@ -81,4 +85,26 @@ export async function loadPerson(THREE, url, o = {}) {
     aim(up, fo, new V(s * 0.75, -0.62, -0.2)); aim(fo, ha, new V(-s * 0.55, -0.55, 0.35)); }); };
   c.rest();
   return c;
+}
+
+// Swept-up quiff: push the top-front of a hair mesh up and forward (done in world space at bind pose, written back to
+// the geometry), so a short taper becomes a tall swept-back style.
+function quiff(THREE, model, { match = 'Classic_Taper$', lift = 0.05, fwd = 0.35, back = 0.4 } = {}) {
+  model.updateMatrixWorld(true);
+  model.traverse(m => {
+    if (!m.isMesh || ![].concat(m.material).some(mt => new RegExp(match, 'i').test(mt.name))) return;
+    const g = m.geometry, P = g.attributes.position, mw = m.matrixWorld, inv = new THREE.Matrix3().setFromMatrix4(mw).invert();
+    const v = new THREE.Vector3(), box = new THREE.Box3();
+    for (let i = 0; i < P.count; i++) box.expandByPoint(v.fromBufferAttribute(P, i).applyMatrix4(mw));
+    const c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
+    const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    for (let i = 0; i < P.count; i++) {
+      v.fromBufferAttribute(P, i); const w = v.clone().applyMatrix4(mw);
+      const u = (w.x - c.x) / (sz.x / 2), h = (w.y - box.min.y) / sz.y, f = (w.z - c.z) / (sz.z / 2);
+      const k = sm(0.55, 1.0, h) * sm(-0.7, 0.5, f) * (1 - 0.35 * u * u);
+      const d = new THREE.Vector3(0, lift * k, lift * k * fwd - lift * back * sm(0.75, 1, h) * sm(0.3, 1, f) * 0.3).applyMatrix3(inv);
+      P.setXYZ(i, v.x + d.x, v.y + d.y, v.z + d.z);
+    }
+    P.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere();
+  });
 }
