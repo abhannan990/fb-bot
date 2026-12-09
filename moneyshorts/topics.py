@@ -106,13 +106,15 @@ def ranking(d, rnd, key, n=8):
                    "Average monthly earnings of employees, in US dollars", ILO_CREDIT,
                    ["average salary", "salary by country", "monthly salary", "wages around the world"]),
         "minwage": ("Minimum Wage Around the World", "MINIMUM WAGE · PER MONTH", "a month",
-                    "Statutory gross monthly minimum wage, in US dollars", ILO_CREDIT,
+                    "Monthly minimum wage, converted to US dollars at the year's average exchange rate", ILO_CREDIT,
                     ["minimum wage", "minimum wage by country", "wages", "salary by country"]),
         "infl": ("Where Prices Rose the Most", "INFLATION · ONE YEAR", "",
                  "Consumer price inflation, annual %", WB_CREDIT, ["inflation", "inflation by country", "prices",
                                                                    "cost of living"]),
     }[key]
     title, kicker, per, note, credit, tags = meta
+    if key == "minwage":
+        credit = ILO_CREDIT + "; exchange rates: " + WB_CREDIT
     items = []
     for i, c in enumerate(chosen):
         v, y = s[c]

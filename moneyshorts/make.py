@@ -111,7 +111,7 @@ def build(spec, d, out):
     spec["iso2"] = {c: v["iso2"] for c, v in d["countries"].items()}
     spec["fmt"] = "pct" if spec["id"] == "infl" else "money"
     if spec["kind"] == "rank":
-        spec["unit_line"] = spec["note"].upper()[:60]
+        spec["unit_line"] = (spec["note"] if len(spec["note"]) <= 58 else spec["note"].split(",")[0]).upper()
     pcm, words, timeline, total = plan(spec)
     if total > 59:
         log(f"Short is {total:.1f} s, over 59 s: trimming items")

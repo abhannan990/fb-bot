@@ -29,7 +29,7 @@ WB = {
 }
 ILO = {   # found in ILOSTAT's index by label (ILO renames its dataset ids from time to time)
     "salary": (r"^average monthly earnings of employees by sex and currency", "Average monthly earnings of employees"),
-    "minwage": (r"minimum wage.*currency|minimum wage.*u\.?s\.? dollars", "Monthly minimum wage"),
+    "minwage": (r"monthly minimum wage", "Monthly minimum wage (local currency, converted to US$ below)"),
 }
 TOC = "https://rplumber.ilo.org/metadata/toc/indicator/?lang=en&format=.csv"
 
@@ -160,9 +160,13 @@ def load(max_age=86400):
             d["series"][k] = world_bank(ind)
         except Exception as e:
             log(f"World Bank {ind}: {str(e)[:120]}")
+    try:
+        d["series"]["fx"] = world_bank("PA.NUS.FCRF")      # local currency per US$, yearly average
+    except Exception as e:
+        log(f"World Bank exchange rates: {str(e)[:120]}")
     if len(d["series"].get("plr") or {}) < 50:         # price level = PPP factor / market exchange rate
         try:
-            ppp, fx = world_bank("PA.NUS.PPP"), world_bank("PA.NUS.FCRF")
+            ppp, fx = world_bank("PA.NUS.PPP"), d["series"].get("fx") or world_bank("PA.NUS.FCRF")
             d["series"]["plr"] = {c: (ppp[c][0] / fx[c][0], min(ppp[c][1], fx[c][1])) for c in ppp
                                   if c in fx and fx[c][0] and abs(ppp[c][1] - fx[c][1]) <= 1}
         except Exception as e:
@@ -184,6 +188,12 @@ def load(max_age=86400):
             log(f"ILOSTAT {k}: {ind}, {len(d['series'][k])} countries")
         except Exception as e:
             log(f"ILOSTAT {ind}: {str(e)[:120]}")
+    mw, fx = d["series"].get("minwage") or {}, d["series"].get("fx") or {}
+    if mw:                              # ILOSTAT minimum wage is in local currency: convert at that year's rate
+        d["series"]["minwage"] = {c: (v / fx[c][0], y) for c, (v, y) in mw.items()
+                                  if c in fx and fx[c][0] and abs(fx[c][1] - y) <= 1}
+    for k in ("salary", "minwage"):     # only recent figures
+        d["series"][k] = {c: vy for c, vy in (d["series"].get(k) or {}).items() if vy[1] >= 2018}
     log("money data: " + ", ".join(f"{k} {len(v)}" for k, v in d["series"].items()))
     os.makedirs(os.path.dirname(CACHE), exist_ok=True)
     json.dump(d, open(CACHE, "w"))
