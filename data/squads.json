@@ -1,4 +1,18 @@
 {
+ "Abu Dhabi Knight Riders": [
+  "Alishan Sharafu",
+  "Amshi de Silva",
+  "Andre Fletcher",
+  "Andre Russell",
+  "Arab Gul",
+  "Colin Munro",
+  "Finn Allen",
+  "Gulbadin Naib",
+  "Jason Holder",
+  "Moeen Ali",
+  "Sunil Narine",
+  "Tahir Zaman"
+ ],
  "Australia": [
   "Alex Carey",
   "Cameron Green",
@@ -41,6 +55,19 @@
   "Sediqullah Atal",
   "Tom Moores"
  ],
+ "England Under-19s": [
+  "Charlie Taylor",
+  "Farhan Ahmed",
+  "Harry Wallace",
+  "Isaac Mohammed",
+  "Jack Nelson",
+  "Joe Moores",
+  "Luke Symington",
+  "Ralphie Albert",
+  "Robbie Bowman",
+  "Subhaan Ali",
+  "Tom Edwards"
+ ],
  "New Zealand": [
   "Daryl Mitchell",
   "Devon Conway",
@@ -54,8 +81,24 @@
   "Tom Latham",
   "Will O’Rourke"
  ],
+ "Pakistan Under-19s": [
+  "Abdul Qadir",
+  "Farhan Yousaf",
+  "Hammad Asif",
+  "Hammad Aziz",
+  "Hamza Zahoor",
+  "Hasnain Abbas Dar",
+  "Huzaifa Ahsan",
+  "Mohammad Sayyam",
+  "Niqab Shafiq",
+  "Rizwanullah",
+  "Usman Khan"
+ ],
  "Sharjah Warriorz": [
+  "Adam Milne",
   "Adil Rashid",
+  "Brandon McMullen",
+  "Craig Overton",
   "Farhan Khan",
   "George Linde",
   "James Vince",
