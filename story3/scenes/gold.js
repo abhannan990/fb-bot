@@ -107,9 +107,8 @@ export async function hoard({ THREE, scene, camera, kit, dur, post }) {
   };
 }
 
-function guard(kit) {
-  return kit.character({ shirt: '#2f4f8f', pants: '#1f2533', hat: 'cap', skin: '#d9a27c', tie: '#16213b' });
-}
+// cast: CC0 100Avatars (story3/assets/avatars): Kate = narrator, Kyle = vault worker, Bizdude = banker
+import { actor } from '../lib/actors.js';
 
 // 3. "You'd think it's all America's gold": the guard, proud, a thought bubble
 export async function guess({ THREE, scene, camera, kit, dur, post }) {
@@ -117,19 +116,20 @@ export async function guess({ THREE, scene, camera, kit, dur, post }) {
   post.bloom = 0.09; post.exposure = 0.8;
   const v = vault(kit, scene);
   const c = cage({ num: 57, fill: 2, seed: 3 }); c.position.set(0.5, 0, -1.4); scene.add(c);
-  const g = guard(kit); g.root.position.set(-0.35, 0, 0.6); g.root.rotation.y = 0.35; scene.add(g.root);
-  const bubble = new THREE.Group(); bubble.position.set(0.75, 2.75, 0.4); scene.add(bubble);
+  const g = await actor('Kate', { height: 1.7 }); g.root.position.set(-0.35, 0, 0.6); g.root.rotation.y = 0.35; scene.add(g.root);
+  const bubble = new THREE.Group(); bubble.position.set(0.55, 2.45, 0.6); scene.add(bubble);
   const cloud = new THREE.Mesh(new THREE.SphereGeometry(0.6, 32, 20), std('#fbfbf7', 0.5)); cloud.scale.set(1.35, 0.75, 0.3); bubble.add(cloud);
   for (const [x, y, r] of [[-0.55, -0.62, 0.09], [-0.75, -0.85, 0.06]]) { const s = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), cloud.material); s.position.set(x, y, 0); bubble.add(s); }
   const txt = text3d("AMERICA'S?", { size: 0.2, depth: 0.04, mat: std('#c0392b', 0.4) }); txt.position.z = 0.2; bubble.add(txt);
   const stars = text3d('★', { size: 0.1, depth: 0.02 });
   return (t) => {
-    const p = track([[0, [0.9, 1.7, 5.6]], [dur, [0.6, 1.75, 4.4]]], t, easeIO);
-    camera.position.copy(p); camera.lookAt(0.2, 1.55, 0); shake(camera, t, 0.006);
+    const p = track([[0, [0.2, 1.55, 4.4]], [dur, [0.0, 1.5, 3.3]]], t, easeIO);
+    camera.position.copy(p); camera.lookAt(0.0, 1.45, 0); shake(camera, t, 0.006);
     g.rest(); g.breathe(t); g.blink(t, 2.4);
-    g.arm(1, 0.6, 0.9 + 0.1 * Math.sin(t * 3), 0.9);          // right hand points at the gold
-    g.arm(0, 0.15, 0.0, 1.6, 0.4);                            // left hand on hip
-    g.head.rotation.y = -0.25 + 0.1 * Math.sin(t * 1.5); g.talk(t, t < dur - 0.3 ? 1 : 0, 0.8); g.brows(0.5, 0.2); g.look(0.4, 0.3);
+    g.arm(0, 0.55, 1.0 + 0.08 * Math.sin(t * 3), 0.25);       // left hand points at the gold behind her
+    g.arm(1, 0.45, -0.25, 1.9);                               // right hand on hip
+    g.head.rotation.y = 0.15 + 0.1 * Math.sin(t * 1.5); g.talk(t, t < dur - 0.3 ? 1 : 0, 0.8); g.feel('happy', 0.6);
+    g.update();
     const k = back((t - 0.25) / 0.45); bubble.scale.setScalar(Math.max(0.001, k)); bubble.rotation.z = 0.05 * Math.sin(t * 2);
     v.dust(t);
   };
@@ -146,7 +146,7 @@ export async function but({ THREE, scene, camera, kit, dur, post }) {
     const c = cage({ fill: 2, seed: i + 20 }); const x = (i - 2) * 2.45; c.position.set(x, 0, -2.2 - Math.abs(i - 2) * 0.4); c.rotation.y = -x * 0.08; scene.add(c);
     const tg = label(name, { h: 0.42, color: '#fff', bg: col }); tg.position.set(x, 2.95, c.position.z + 0.9); scene.add(tg); tags.push(tg);
   });
-  const g = guard(kit); g.root.position.set(0, 0, 1.2); scene.add(g.root);
+  const g = await actor('Kate', { height: 1.7 }); g.root.position.set(0, 0, 1.2); scene.add(g.root);
   const sp = sparks(scene, { n: 90, origin: [0, 2.0, 1.3], speed: 3, up: 1.5, color: '#ffffff', size: 0.03 });
   return (t) => {
     // 0-0.5 s: whip in to the face; then pull back wide to show the tags
@@ -155,9 +155,11 @@ export async function but({ THREE, scene, camera, kit, dur, post }) {
     shake(camera, t, 0.006, 0.05 * pulse(t, 0.25, 0.25));
     g.rest(); g.breathe(t); g.blink(t, 3.1, 0.5);
     const shock = clamp((t - 0.15) / 0.15);
-    g.brows(0.2 + 0.8 * shock, -0.3 * shock); g.say(0.25 + 0.55 * shock, 0.2); g.look(0, 0.2);
-    g.arm(0, 0.35 + 0.6 * shock, 0.5 * shock, 1.4 * shock); g.arm(1, 0.35 + 0.6 * shock, 0.5 * shock, 1.4 * shock);
-    g.spine.rotation.x = -0.12 * shock; g.head.rotation.z = 0.05 * Math.sin(t * 9) * pulse(t, 0.3, 0.3);
+    g.feel('surprised', shock); g.say(0.2 + 0.6 * shock, 0); g.look(0, 0.1);
+    g.arm(0, 0.35 + 0.7 * shock, 0.5 * shock, 1.5 * shock); g.arm(1, 0.35 + 0.7 * shock, 0.5 * shock, 1.5 * shock);
+    g.lean(-0.12 * shock); g.head.rotation.z += 0.05 * Math.sin(t * 9) * pulse(t, 0.3, 0.3);
+    if (t > 1.0) { g.talk(t, 1, 0); g.feel('surprised', 0.5); g.arm(1, 0.5, 0.9, 0.4); }   // then explains, pointing at the tags
+    g.update();
     tags.forEach((tg, i) => { const k = back((t - 0.9 - i * 0.18) / 0.35); tg.scale.setScalar(Math.max(0.001, k)); tg.position.y = 2.95 + 0.04 * Math.sin(t * 3 + i); });
     sp(t - 0.22, 0.9); v.dust(t);
   };
@@ -194,7 +196,7 @@ export async function door({ THREE, scene, camera, kit, dur, post }) {
   const glow = new THREE.PointLight('#ffc670', 14, 8, 1.4); glow.position.set(0, 1.3, -2.5); scene.add(glow);
   const backPlate = new THREE.Mesh(new THREE.PlaneGeometry(3, 3), new THREE.MeshStandardMaterial({ color: '#ffcf80', emissive: '#ffb347', emissiveIntensity: 1.2 }));
   backPlate.position.set(0, 1.4, -3); scene.add(backPlate);
-  const g = guard(kit); g.root.position.set(0.95, 0, R + 1.6); g.root.rotation.y = -0.7; g.root.scale.setScalar(0.95); scene.add(g.root);
+  const g = await actor('Kyle', { height: 1.78 }); g.root.position.set(0.95, 0, R + 1.6); g.root.rotation.y = -0.7; scene.add(g.root);
   const sp = sparks(scene, { n: 160, origin: [0.5, 1.2, R + 0.65], speed: 3.5, up: 2, size: 0.035 });
   const rp = ripple(scene, [0, 0.02, R + 0.8], '#ffd27a');
   const tClose0 = dur * 0.25, tClose1 = dur * 0.72;
@@ -205,9 +207,10 @@ export async function door({ THREE, scene, camera, kit, dur, post }) {
     camera.position.copy(p); camera.lookAt(0, 1.4, 0);
     const hit = pulse(t, tClose1 + 0.05, 0.35);
     shake(camera, t, 0.006 + 0.01 * (k > 0 && k < 1 ? 1 : 0), 0.07 * hit);
-    g.rest(); g.breathe(t); g.blink(t, 2.6); g.head.rotation.y = -0.5; g.look(-0.6, 0.1);
-    g.brows(0.3 + 0.6 * hit, 0); g.say(0.15 + 0.5 * clamp((t - tClose1) / 0.2), 0.2);
-    g.arm(0, 0.2 + 0.5 * hit, 0.2, 0.9); g.arm(1, 0.15, 0, 0.5);
+    g.rest(); g.breathe(t); g.blink(t, 2.6); g.look(-1.4, 0.2);
+    g.feel('surprised', clamp((t - tClose1) / 0.2)); g.say(0.5 * clamp((t - tClose1) / 0.2), 0);
+    g.arm(1, 0.2 + 0.6 * hit, 0.3 + 0.5 * hit, 1.2 * hit); g.arm(0, 0.15, 0, 0.3); g.lean(-0.1 * hit);
+    g.update();
     sp(t - tClose1, 1.2); rp(t - tClose1, 0.7, 4);
     glow.intensity = 14 * (1 - k * 0.85);
   };
@@ -253,36 +256,40 @@ export async function fee({ THREE, scene, camera, kit, dur, post }) {
   const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.06, 40), std('#e0b13a', 0.25, 1)); disc.rotation.x = Math.PI / 2; coin.add(disc);
   const fee = text3d('FEE', { size: 0.13, depth: 0.03, mat: std('#5a3d00', 0.4) }); fee.position.z = 0.045; coin.add(fee);
   const sp = sparks(scene, { n: 80, origin: [0.9, 1.6, 0.9], speed: 2, up: 1.5, size: 0.03 });
+  const b = await actor('Bizdude', { height: 1.8 }); b.root.position.set(-0.75, 0, 0.75); b.root.rotation.y = 0.45; scene.add(b.root);
   const tm = dur * 0.5;
   return (t) => {
-    const p = track([[0, [0.3, 1.8, 4.8]], [dur, [0.5, 1.55, 3.9]]], t, easeIO);
-    camera.position.copy(p); camera.lookAt(0.35, 1.45, 0); shake(camera, t, 0.006);
+    const p = track([[0, [0.0, 1.7, 5.2]], [dur, [0.3, 1.55, 4.4]]], t, easeIO);
+    camera.position.copy(p); camera.lookAt(0.1, 1.35, 0); shake(camera, t, 0.006);
     const sw = Math.exp(-t * 1.2) * Math.sin(t * 6) * 0.5; hang.rotation.z = sw; hang.scale.setScalar(Math.max(0.001, back(t / 0.35)));
     const k = easeOut((t - tm) / 0.6); bar.position.set(-0.3 + 1.2 * k, 0.35 + 0.9 * Math.sin(Math.PI * clamp(k)) * 0.6 + k * 0.5, 0.2 + 0.7 * k); bar.rotation.y = k * 0.6;
     coin.position.set(0.7, 1.75 + 0.15 * clamp(t - tm - 0.4), 0.95); coin.rotation.y = (t - tm) * 3;
     coin.scale.setScalar(Math.max(0.001, elastic((t - tm - 0.35) / 0.6)));
+    b.rest(); b.breathe(t); b.blink(t, 2.7); b.talk(t, 1, 0.6);
+    if (t < tm) b.arm(1, 0.7, 0.7, 0.5); else b.arm(0, 0.5, 1.0, 0.3);      // shows the free tag, then the moving bar
+    b.update();
     sp(t - tm - 0.4, 1); v.dust(t);
   };
 }
 
 // 8. A worker wheels bars from Country A's cage to Country B's cage
 export async function transfer({ THREE, scene, camera, kit, dur, post }) {
-  const { cage, label, cart, barStack, track, easeIO, smooth, shake, character } = kit;
+  const { cage, label, cart, barStack, track, easeIO, smooth, shake } = kit;
   post.bloom = 0.09; post.exposure = 0.82;
   const v = vault(kit, scene);
   const A = cage({ fill: 1, seed: 61 }), B = cage({ fill: 1, seed: 62 });
   A.position.set(-2.2, 0, -1.2); B.position.set(2.2, 0, -1.2); scene.add(A, B);
   const la = label('COUNTRY A', { h: 0.34, color: '#fff', bg: '#3d7dd9' }); la.position.set(-2.2, 2.75, -0.3); scene.add(la);
   const lb = label('COUNTRY B', { h: 0.34, color: '#fff', bg: '#d94b3d' }); lb.position.set(2.2, 2.75, -0.3); scene.add(lb);
-  const w = character({ shirt: '#6b7a8f', pants: '#2b2f38', hat: 'cap', skin: '#b9825f' }); scene.add(w.root);
+  const w = await actor('Kyle', { height: 1.78 }); scene.add(w.root);
   const ct = cart(); scene.add(ct);
   const load = barStack([3, 2, 2]); load.position.set(0, 0.36, 0); ct.add(load);
   const x0 = -2.2, x1 = 2.0;
   return (t) => {
     const k = smooth((t - 0.2) / (dur - 0.6)), x = x0 + (x1 - x0) * k;
     ct.position.set(x + 0.55, 0, 0.6); w.root.position.set(x - 0.35, 0, 0.6); w.root.rotation.y = Math.PI / 2;
-    w.rest(); w.walk(t, 1, k > 0.01 && k < 0.99 ? 1 : 0.1); w.arm(0, 0.1, 1.2, 0.5); w.arm(1, 0.1, 1.2, 0.5);
-    w.spine.rotation.x = 0.15; w.blink(t, 2.2); w.brows(0.2, 0); w.say(0.05, 0.7); w.look(0.5, 0);
+    w.rest(); w.walk(t, 1, k > 0.01 && k < 0.99 ? 1 : 0.1); w.arm(0, 0.12, 1.15, 0.45); w.arm(1, 0.12, 1.15, 0.45);
+    w.lean(0.15); w.blink(t, 2.2); w.feel('happy', 0.5); w.update();
     const p = track([[0, [-1.5, 1.8, 6.6]], [dur, [1.3, 1.7, 6.4]]], t, easeIO);
     camera.position.copy(p); camera.lookAt(p.x * 0.8, 1.0, 0); shake(camera, t, 0.007);
     la.position.y = 2.75 + 0.03 * Math.sin(t * 3); lb.position.y = 2.75 + 0.03 * Math.sin(t * 3 + 1);

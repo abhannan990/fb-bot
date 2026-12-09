@@ -1263,6 +1263,8 @@ def render_part(timeline, part, parts, out_dir, samples=16):
     os.makedirs(out_dir, exist_ok=True)
     g = 0
     for b in tl["beats"]:
+        if not b.get("a") and b.get("s3"):
+            continue                       # a three.js shot (story3/render.mjs renders it)
         i = b["i"]
         name = (b.get("a") or {}).get("scene", "comet_fly")
         dur = b["dur"]

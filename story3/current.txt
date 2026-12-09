@@ -1,1 +1,2 @@
 gold-vault-3js.json
+# mixed: three.js characters + Blender hero shots

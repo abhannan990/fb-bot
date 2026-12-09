@@ -3,18 +3,86 @@
  "title": "The gold under a New York street isn't America's",
  "headline": "6,331 TONNES OF GOLD UNDER A STREET",
  "channel": "markets",
- "style": "three.js cartoon 3D",
- "sources": ["https://www.newyorkfed.org/aboutthefed/goldvault"],
+ "style": "three.js characters + Blender hero shots",
+ "sources": [
+  "https://www.newyorkfed.org/aboutthefed/goldvault"
+ ],
  "beats": [
-  {"say": "Eighty feet under a New York street, there's a room full of gold.", "s3": {"scene": "gold:street"}},
-  {"say": "About five hundred and seven thousand bars. Six thousand three hundred tonnes.", "counter": [0, 507000, "GOLD BARS"], "s3": {"scene": "gold:hoard"}},
-  {"say": "You'd think it's all America's gold.", "s3": {"scene": "gold:guess"}},
-  {"say": "But it isn't. It belongs to other countries' governments and central banks.", "big": "NOT THEIRS", "s3": {"scene": "gold:but"}},
-  {"say": "To reach it, you pass a ninety-ton steel cylinder that turns to seal the vault.", "big": "90 TONS", "s3": {"scene": "gold:door"}},
-  {"say": "Inside are 122 cages, each with a padlock, two combination locks and an auditor's seal.", "big": "122 CAGES", "s3": {"scene": "gold:cages"}},
-  {"say": "Keeping gold here is free. A fee comes only when it moves.", "big": "$0 RENT", "s3": {"scene": "gold:fee"}},
-  {"say": "So when one country pays another, workers just wheel the bars to the next cage.", "s3": {"scene": "gold:transfer"}},
-  {"say": "The payment is done, and the gold has moved a few steps.", "big": "A FEW STEPS", "s3": {"scene": "gold:steps"}},
-  {"say": "Follow for more hidden stories about money.", "s3": {"scene": "gold:outro"}}
+  {
+   "say": "Eighty feet under a New York street, there's a room full of gold.",
+   "s3": {
+    "scene": "gold:street"
+   }
+  },
+  {
+   "say": "About five hundred and seven thousand bars. Six thousand three hundred tonnes.",
+   "counter": [
+    0,
+    507000,
+    "GOLD BARS"
+   ],
+   "s3": {
+    "scene": "gold:hoard"
+   },
+   "a": {
+    "scene": "gold_fly"
+   }
+  },
+  {
+   "say": "You'd think it's all America's gold.",
+   "s3": {
+    "scene": "gold:guess"
+   }
+  },
+  {
+   "say": "But it isn't. It belongs to other countries' governments and central banks.",
+   "big": "NOT THEIRS",
+   "s3": {
+    "scene": "gold:but"
+   }
+  },
+  {
+   "say": "To reach it, you pass a ninety-ton steel cylinder that turns to seal the vault.",
+   "big": "90 TONS",
+   "s3": {
+    "scene": "gold:door"
+   },
+   "a": {
+    "scene": "cylinder_door"
+   }
+  },
+  {
+   "say": "Inside are 122 cages, each with a padlock, two combination locks and an auditor's seal.",
+   "big": "122 CAGES",
+   "s3": {
+    "scene": "gold:cages"
+   }
+  },
+  {
+   "say": "Keeping gold here is free. A fee comes only when it moves.",
+   "big": "$0 RENT",
+   "s3": {
+    "scene": "gold:fee"
+   }
+  },
+  {
+   "say": "So when one country pays another, workers just wheel the bars to the next cage.",
+   "s3": {
+    "scene": "gold:transfer"
+   }
+  },
+  {
+   "say": "The payment is done, and the gold has moved a few steps.",
+   "big": "A FEW STEPS",
+   "s3": {
+    "scene": "gold:steps"
+   }
+  },
+  {
+   "say": "Follow for more hidden stories about money.",
+   "s3": {
+    "scene": "gold:outro"
+   }
+  }
  ]
 }

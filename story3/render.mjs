@@ -58,6 +58,7 @@ if (!timeline) {
   } else {
     let g = 0;
     for (const b of tl.beats) {
+      if (b.a && b.a.scene) continue;      // a Blender hero shot (story/look_a.py renders it)
       const n = Math.max(1, Math.ceil(b.dur * fps)), mine = [];
       for (let f = 0; f < n; f++) if ((g + f) % parts === part) mine.push(f);
       g += n;

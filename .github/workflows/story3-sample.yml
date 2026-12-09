@@ -1,6 +1,7 @@
 name: Story reel sample (three.js)
 
-# Makes one 3D story reel with the three.js engine (story3/) on 4 machines and saves it in previews/story3/.
+# Makes one 3D story reel: three.js shots (story3/, beats with "s3") on 4 machines and Blender hero shots (story/look_a.py,
+# beats with "a") on 6 machines at the same time, then joins them in previews/story3/.
 # Story = story/samples/<name in story3/current.txt>; free edge voice at 1.3x, music, captions. Nothing is uploaded.
 on:
   workflow_dispatch:
@@ -74,8 +75,51 @@ jobs:
           path: /tmp/frames/
           retention-days: 2
 
+  render-blender:
+    needs: narrate
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: narration
+          path: /tmp/story
+      - name: Any Blender shots?
+        id: need
+        run: python3 -c "import json; print('yes=' + str(any((b.get('a') or {}).get('scene') for b in json.load(open('/tmp/story/tl.json'))['beats'])).lower())" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.need.outputs.yes == 'true'
+        with:
+          python-version: "3.13"
+      - name: Install Blender (as a Python module)
+        if: steps.need.outputs.yes == 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxkbcommon0 libsm6 libxi6 libxxf86vm1 libgl1 libegl1 > /dev/null
+          pip install -q bpy==5.3.1 numpy
+      - name: Render my share of the Blender hero shots
+        if: steps.need.outputs.yes == 'true'
+        run: |
+          st=0
+          python -m story.look_a render /tmp/story/tl.json --part ${{ matrix.part }} --parts 6 --frames /tmp/frames --samples 16 > /tmp/render.log 2>&1 || st=$?
+          grep -E "^beat|Error|Traceback|line [0-9]" /tmp/render.log | head -50 || true
+          [ $st -eq 0 ] || { tail -40 /tmp/render.log; exit $st; }
+      - name: Nothing to render
+        if: steps.need.outputs.yes != 'true'
+        run: mkdir -p /tmp/frames && touch /tmp/frames/.none
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-b${{ matrix.part }}
+          path: /tmp/frames/
+          retention-days: 2
+          include-hidden-files: true
+
   compose:
-    needs: render
+    needs: [render, render-blender]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
