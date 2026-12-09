@@ -1,0 +1,105 @@
+{
+ "title": "Cyclone Bertrand Roars Over Indian Ocean – Category 4 Power! #shorts",
+ "description": "Watch the globe swoop to a raging storm over the Indian Ocean.\n\nDrawn from live data (NASA EONET), as of 09 Dec 2026 12:31 UTC.\nGlobe imagery: NASA Blue Marble. Narration voice is AI-generated.\n\n#tropicalcyclone #Bertrand #IndianOcean #Category4 #shorts #science",
+ "tags": [
+  "tropical cyclone",
+  "Bertrand",
+  "Indian Ocean",
+  "Category 4",
+  "storm tracking",
+  "satellite globe",
+  "weather update",
+  "Maldives",
+  "wind speed",
+  "Earth and Space Today",
+  "earth and space today",
+  "science news",
+  "shorts"
+ ],
+ "writer": "openai/gpt-oss-120b",
+ "seconds": 50.7,
+ "script": [
+  {
+   "type": "hook",
+   "say": "Watch the globe swoop to a raging storm over the Indian Ocean."
+  },
+  {
+   "type": "where",
+   "say": "Here’s Tropical Cyclone Bertrand, churning just west of the Maldives, heading southwest. Observed at 18:00 UTC on 8 December 2026."
+  },
+  {
+   "type": "swirl",
+   "say": "Its massive spiral wraps the sea, whipping winds up to 230 km/h, which is about a Category 4 hurricane, and the bands stretch for hundreds of kilometres, feeding energy from warm water."
+  },
+  {
+   "type": "stat",
+   "say": "The storm’s wind speed tops 230 km/h.",
+   "stat": "wind_kmh"
+  },
+  {
+   "type": "gauge",
+   "say": "On the strength dial that’s a solid Category 4, meaning damage potential is extreme, and it lies about 1,350 km from the Maldives."
+  },
+  {
+   "type": "outro",
+   "say": "What could this cyclone mean for island communities? Follow for daily Earth and space updates, and stay tuned to see how forecasts evolve."
+  }
+ ],
+ "facts": {
+  "kind": "storm",
+  "event": "Tropical Cyclone Bertrand",
+  "time_utc": "08 December 2026, 18:00 UTC",
+  "name": "Tropical Cyclone Bertrand",
+  "winds": "230 kilometres per hour (145 miles per hour)",
+  "strength": "as strong as a Category 4 hurricane",
+  "where": "over the Indian Ocean",
+  "nearest_land": "Maldives",
+  "distance_to_nearest_land": "about 1,350 kilometres",
+  "observed": "08 December 2026, 18:00 UTC",
+  "heading": "southwest",
+  "stats": {
+   "wind_kmh": [
+    "230 KM/H",
+    "sustained winds"
+   ],
+   "wind_mph": [
+    "145 MPH",
+    "sustained winds"
+   ],
+   "land_km": [
+    "1,350 KM",
+    "from Maldives"
+   ]
+  },
+  "gauge": {
+   "label": "hurricane scale",
+   "min": 0,
+   "max": 5,
+   "value": 4,
+   "show": "CATEGORY 4",
+   "ticks": [
+    [
+     1,
+     "1"
+    ],
+    [
+     2,
+     "2"
+    ],
+    [
+     3,
+     "3"
+    ],
+    [
+     4,
+     "4"
+    ],
+    [
+     5,
+     "5"
+    ]
+   ]
+  },
+  "place_short": "Indian Ocean"
+ }
+}

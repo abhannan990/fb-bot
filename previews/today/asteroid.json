@@ -1,0 +1,73 @@
+{
+ "title": "Asteroid 2026 XZ2 brushes Earth at 70% Moon distance #shorts",
+ "description": "An asteroid just skimmed Earth’s neighborhood—watch its path in real time!\n\nDrawn from live data (NASA/JPL Center for Near-Earth Object Studies), as of 09 Dec 2026 12:36 UTC.\nGlobe imagery: NASA Blue Marble. Narration voice is AI-generated.\n\n#asteroid #2026XZ2 #nearEarthobject #spacerock #shorts #science",
+ "tags": [
+  "asteroid",
+  "2026 XZ2",
+  "near-Earth object",
+  "space rock",
+  "Earth",
+  "Moon distance",
+  "asteroid speed",
+  "astronomy",
+  "space news",
+  "daily update",
+  "cosmic event",
+  "earth and space today",
+  "science news",
+  "shorts"
+ ],
+ "writer": "@cf/openai/gpt-oss-120b",
+ "seconds": 40.3,
+ "script": [
+  {
+   "type": "hook",
+   "say": "An asteroid just skimmed Earth’s neighborhood—watch its path in real time!"
+  },
+  {
+   "type": "orbit",
+   "say": "At its closest, 2026 XZ2 whizzed by at about 270,000 km, roughly 70 percent of the Moon’s distance, so you can picture it hugging the space between us and our satellite."
+  },
+  {
+   "type": "stat",
+   "say": "That distance is 270,000 kilometres—imagine a line stretching from New York to Los Angeles nearly eight times!",
+   "stat": "dist_km"
+  },
+  {
+   "type": "size",
+   "say": "The rock is only about 4 metres across, roughly the length of a city bus, and it will burn up high in the atmosphere."
+  },
+  {
+   "type": "outro",
+   "say": "What would you name a space rock that fast? Drop your ideas below, and follow for daily Earth and space updates."
+  }
+ ],
+ "facts": {
+  "kind": "asteroid",
+  "event": "Asteroid 2026 XZ2",
+  "time_utc": "09 December 2026, 23:47 UTC",
+  "name": "2026 XZ2",
+  "closest_approach": "09 December 2026, 23:47 UTC",
+  "distance": "about 270,000 kilometres",
+  "moon_distance": "384,400 kilometres",
+  "compared_with_moon": "about 70 percent of the distance to the Moon",
+  "speed": "10.9 kilometres per second, about 39,000 kilometres per hour",
+  "size_estimate": "about 4 metres across (estimated from its brightness)",
+  "danger": "too small to be dangerous: a rock this size would break up high in the atmosphere",
+  "discovered": "in the first half of December 2026 (its name says so)",
+  "speed_compared": "fast enough to fly from London to New York in about 9 minutes",
+  "subs": {
+   "speed_kmh": "LONDON TO NEW YORK IN 9 MIN"
+  },
+  "stats": {
+   "dist_km": [
+    "270,000 KM",
+    "from Earth"
+   ],
+   "speed_kmh": [
+    "39,000 KM/H",
+    "speed"
+   ]
+  }
+ }
+}
