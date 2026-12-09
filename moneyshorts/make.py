@@ -83,7 +83,9 @@ def audio(pcm, timeline, total):
 def meta(spec, d):
     names = [it["name"] for it in spec.get("items", [])] or [spec.get("name_a"), spec.get("name_b")]
     title = spec["title"]
-    if spec["kind"] != "versus":
+    if spec["kind"] == "versus":
+        title += ": Income, Prices & Money Compared"
+    else:
         title = f"{spec['title']} ({len(spec['items'])} Countries)"
     title = (title + " #shorts")[:100]
     lines = [f"{spec['title']}: {spec['explain']}", ""]

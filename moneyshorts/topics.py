@@ -82,7 +82,7 @@ def hundred(d, rnd, cheap=True):
         "items": items, "intro": hook,
         "outro": "That's the price level gap, from World Bank data. Follow AH Markets for a money fact every day.",
         "source": f"{WB_CREDIT} · price level ratio, {_years(items)}",
-        "note": "Value of $100 changed at the market rate, in US prices (purchasing power parity)",
+        "note": "What $100 buys there, in US prices",
         "cover": cover, "tags": ["cost of living", "purchasing power", "ppp", "100 dollars", "cheapest countries",
                                  "most expensive countries", "money by country"],
         "explain": "How much $100 buys in each country, compared with what it buys in the United States. "
@@ -172,7 +172,7 @@ def versus(d, rnd, a=None, b=None):
         lambda x, y: f"Prices rose {x:.1f} percent in {na} and {y:.1f} percent in {nb}.")
     an, bn = screen_name(d, a), screen_name(d, b)
     return {"kind": "versus", "id": f"vs-{a}-{b}", "a": a, "b": b, "name_a": an, "name_b": bn,
-            "title": f"{an} vs {bn}: Money Compared", "kicker": "MONEY · HEAD TO HEAD", "rows": rows,
+            "title": f"{an} vs {bn}", "kicker": "MONEY · HEAD TO HEAD", "rows": rows,
             "intro": f"{na.capitalize() if na[0].islower() else na} versus {nb}. How does money compare?",
             "outro": "Official numbers, side by side. Follow AH Markets for a money fact every day.",
             "source": f"{WB_CREDIT}; {ILO_CREDIT}", "cover": (f"{an.upper()} vs {bn.upper()}", "MONEY COMPARED"),

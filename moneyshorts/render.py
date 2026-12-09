@@ -224,10 +224,10 @@ class Frame:
         q = back((t - 0.2) / 0.6)
         for j, (c, nm) in enumerate(((s["a"], s["name_a"]), (s["b"], s["name_b"]))):
             x = cx[j] + (-1 if j == 0 else 1) * 300 * (1 - min(1, q))
-            paste_flag(img, d, s["iso2"].get(c, ""), x, 540, 88, c)
-            text(d, (x, 670), nm.upper(), fit(nm.upper(), "A", 52, 440), TEXT, "mm")
+            paste_flag(img, d, s["iso2"].get(c, ""), x, 560, 84, c)
+            text(d, (x, 682), nm.upper(), fit(nm.upper(), "A", 52, 440), TEXT, "mm")
         pulse = 1 + 0.08 * math.sin(t * 6)
-        text(d, (W / 2, 545), "VS", F("A", int(76 * pulse)), GOLD, "mm")
+        text(d, (W / 2, 565), "VS", F("A", int(76 * pulse)), GOLD, "mm")
         rows = s["rows"]
         y0, rh = 720, 118
         cur = self._scene(t)
