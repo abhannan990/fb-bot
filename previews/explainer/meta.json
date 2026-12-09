@@ -1,48 +1,56 @@
 {
- "title": "How Big Is China Compared to Greenland? (True Size) #shorts",
- "description": "Everyone thinks they know how big China is, but have you ever seen it next to Greenland?\n\nGreenland vs China compared at true scale (equal-area projection), with real numbers.\nData: Wikidata, Natural Earth. Imagery: NASA Blue Marble. Flags: flag-icons (MIT).\nNarration voice is AI-generated.\n\n#China #Greenland #ChinavsGreenland #truesize #shorts #geography #maps\n\nMap ID: GRL-CHN",
+ "title": "Greenland vs China: Size, Wealth and Population Compared #shorts",
+ "description": "Can you guess how Greenland compares to the giant nation of China?\n\nGreenland vs China compared at true scale (equal-area projection), with real numbers.\nData: Wikidata, Natural Earth. Imagery: NASA Blue Marble. Flags: flag-icons (MIT).\nNarration voice is AI-generated.\n\n#Greenland #China #comparison #geography #shorts #geography #maps\n\nMap ID: GRL-CHN",
  "tags": [
-  "China",
   "Greenland",
-  "China vs Greenland",
-  "true size",
-  "country comparison",
+  "China",
+  "comparison",
   "geography",
-  "maps",
-  "shorts",
+  "population",
+  "economy",
+  "gdp per person",
+  "area",
+  "world stats",
+  "globe",
   "shorts",
   "geography",
   "country comparison",
   "true size map"
  ],
- "writer": "built-in",
- "seconds": 41.1,
+ "writer": "gemini-flash-lite-latest",
+ "seconds": 41.2,
  "script": [
   {
    "type": "title",
-   "say": "Everyone thinks they know how big China is, but have you ever seen it next to Greenland?"
+   "say": "Can you guess how Greenland compares to the giant nation of China?"
   },
   {
    "type": "overlay",
-   "say": "So let's pick up Greenland and drop it right on top of China, at true scale, and watch how much ground is left uncovered."
+   "say": "At true scale, Greenland looks massive, but here's the twist when you see it next to China."
   },
   {
    "type": "fit",
-   "say": "In fact China is 4.4 times bigger, which means you could fit Greenland inside it more than 4 times over."
+   "say": "In fact, you can fit Greenland into China 4.4 times."
   },
   {
    "type": "compare",
    "metric": "population",
-   "say": "And the people follow the land, with 1.4 billion people in China against 57,000 people in Greenland."
+   "say": "China holds 1.4 billion people, while Greenland is home to just 57,000."
   },
   {
-   "type": "compare",
-   "metric": "gdp",
-   "say": "But here's the twist, because the economy tells the opposite story: 3.2 billion US dollars for Greenland, and 18 trillion US dollars for China."
+   "type": "fact",
+   "country": "Greenland",
+   "metric": "gdp_per_person",
+   "headline": "WEALTH SURPRISE",
+   "say": "Yet Greenland reaches a gdp per person of 57,200 US dollars, which beats China's 12,800 US dollars."
+  },
+  {
+   "type": "locate",
+   "say": "These two lands sit 7,681 kilometres apart across our globe, connecting two very different worlds."
   },
   {
    "type": "outro",
-   "say": "So which two countries should we compare next? Tell me in the comments, and follow for more."
+   "say": "Which of these two places would you rather explore first? Follow for more."
   }
  ],
  "facts": {
