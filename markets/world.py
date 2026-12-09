@@ -431,7 +431,7 @@ class WorldScenes:
             text(d, (x + 24, y + ch / 2 + 12), val, F("K", 46), TEXT, "lm", True)
             text(d, (PWX - 54, y + ch - 24), sub + " · " + (day_label(day) if "-" in str(day) else str(day)),
                  F("M", 14), MUTED, "rm")
-        text(d, (34, PHX - 40), "Treasury yields: U.S. Treasury via FRED · Fed, ECB rates via FRED · Bank Rate: Bank of England",
+        text(d, (34, PHX - 40), "Treasury yields + Fed range: FRED · ECB deposit rate: ECB Data Portal · Bank Rate: Bank of England",
              F("M", 16), DIM, "lm")
 
     # ----- U.S. economy -----

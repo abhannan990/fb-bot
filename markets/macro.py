@@ -2,7 +2,8 @@
 
 - Forex: Frankfurter (central-bank reference rates, once a day ~16:00 CET). Shown as "reference rates", not live quotes.
 - FRED (free key, secret FRED_API_KEY): US Treasury yields, Fed / ECB rates, US CPI, jobs, GDP, retail sales,
-  oil (WTI, Brent), natural gas, heating oil, US gasoline, IMF monthly commodity prices, and the release calendar.
+  oil (WTI, Brent), natural gas, heating oil, US gasoline, and the release calendar. (IMF commodity
+  prices and ECBDFR on FRED are marked copyright, so they are not used; the ECB rate comes from the ECB Data Portal.)
   FRED's terms: a series owned by someone else (its notes say "Copyright") needs that owner's permission, so
   those are skipped automatically (this is why S&P 500 / Nasdaq / Dow / VIX / Nikkei are NOT shown).
 - Bank of England: Bank Rate (its database allows reuse with credit).
@@ -36,7 +37,6 @@ SERIES = {
     "us3m": ("DGS3MO", "3M", "%", "yield"), "us2y": ("DGS2", "2Y", "%", "yield"), "us5y": ("DGS5", "5Y", "%", "yield"),
     "us10y": ("DGS10", "10Y", "%", "yield"), "us30y": ("DGS30", "30Y", "%", "yield"),
     "fed_hi": ("DFEDTARU", "Fed upper target", "%", "rate"), "fed_lo": ("DFEDTARL", "Fed lower target", "%", "rate"),
-    "ecb": ("ECBDFR", "ECB deposit rate", "%", "rate"),
     "wti": ("DCOILWTICO", "WTI crude", "$/bbl", "energy"), "brent": ("DCOILBRENTEU", "Brent crude", "$/bbl", "energy"),
     "natgas": ("DHHNGSP", "Natural gas (Henry Hub)", "$/MMBtu", "energy"),
     "heating": ("DHOILNYH", "Heating oil (NY Harbor)", "$/gal", "energy"),
@@ -45,18 +45,12 @@ SERIES = {
     "unrate": ("UNRATE", "Unemployment rate", "%", "econ"), "payems": ("PAYEMS", "Non-farm payrolls", "k", "econ"),
     "gdp": ("A191RL1Q225SBEA", "GDP growth (annualised)", "%", "econ"), "retail": ("RSAFS", "Retail sales", "$m", "econ"),
     "pce": ("PCEPI", "PCE price index", "", "econ"),
-    "copper": ("PCOPPUSDM", "Copper", "$/t", "commod"), "alu": ("PALUMUSDM", "Aluminium", "$/t", "commod"),
-    "nickel": ("PNICKUSDM", "Nickel", "$/t", "commod"), "zinc": ("PZINCUSDM", "Zinc", "$/t", "commod"),
-    "wheat": ("PWHEAMTUSDM", "Wheat", "$/t", "commod"), "corn": ("PMAIZMTUSDM", "Corn", "$/t", "commod"),
-    "soy": ("PSOYBUSDM", "Soybeans", "$/t", "commod"), "coffee": ("PCOFFOTMUSDM", "Coffee", "¢/lb", "commod"),
-    "sugar": ("PSUGAISAUSDM", "Sugar", "¢/lb", "commod"), "cocoa": ("PCOCOUSDM", "Cocoa", "$/t", "commod"),
-    "cotton": ("PCOTTINDUSDM", "Cotton", "¢/lb", "commod"),
 }
 RELEASES = {   # FRED release name (start) -> what we call it
     "Consumer Price Index": "US CPI (inflation)", "Employment Situation": "US jobs report (payrolls)",
     "Gross Domestic Product": "US GDP", "Producer Price Index": "US PPI", "Advance Monthly Sales for Retail": "US retail sales",
     "Personal Income and Outlays": "US PCE inflation", "Job Openings and Labor Turnover Survey": "US job openings (JOLTS)",
-    "FOMC Press Release": "Fed rate decision (FOMC)", "Unemployment Insurance Weekly Claims": "US jobless claims",
+    "Unemployment Insurance Weekly Claims": "US jobless claims",
 }
 COUNTRIES = [("USA", "United States"), ("CHN", "China"), ("DEU", "Germany"), ("JPN", "Japan"), ("IND", "India"),
              ("GBR", "United Kingdom"), ("FRA", "France"), ("CAN", "Canada"), ("BRA", "Brazil"), ("AUS", "Australia"),
@@ -116,7 +110,7 @@ class Macro:
 
     # ---------- loading ----------
     def load(self):
-        for f in (self._fx, self._fred, self._boe, self._world, self._calendar, self._silver):
+        for f in (self._fx, self._fred, self._ecb, self._boe, self._world, self._calendar, self._silver):
             try:
                 f()
             except Exception as e:
@@ -142,7 +136,7 @@ class Macro:
             k += 1
             jobs = []
             if k % 30 == 0:
-                jobs += [self._fx, self._fred, self._boe]
+                jobs += [self._fx, self._fred, self._ecb, self._boe]
             if k % 180 == 0:
                 jobs += [self._calendar]
             if k % 720 == 0:
@@ -200,6 +194,19 @@ class Macro:
                 time.sleep(0.6)          # well under FRED's 120 requests a minute
             except Exception as e:
                 log(f"FRED {sid}: {str(e)[:120]}")
+
+    def _ecb(self):
+        """ECB deposit facility rate from the ECB Data Portal (reuse allowed with the source named)."""
+        if "ecb" in self.series:
+            return
+        txt = _get("https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV",
+                   {"format": "csvdata", "lastNObservations": 400}, as_json=False)
+        rows = list(csv.DictReader(io.StringIO(txt)))
+        vals = [(r["TIME_PERIOD"], float(r["OBS_VALUE"])) for r in rows if r.get("OBS_VALUE")]
+        if len(vals) >= 2:
+            with self.lock:
+                self.series["ecb"] = {"sid": "ECB", "label": "ECB deposit rate", "unit": "%", "kind": "rate", "obs": vals,
+                                      "latest": vals[-1][1], "prev": vals[-2][1], "date": vals[-1][0], "src": "ecb"}
 
     def _boe(self):
         url = "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp"
