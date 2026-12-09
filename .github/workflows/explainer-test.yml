@@ -12,6 +12,9 @@ on:
       b:
         description: "Second country"
         default: "GBR"
+      script:
+        description: "Saved script in explainer/samples to reuse (empty = write a new one with the free AI)"
+        default: ""
   push:
     branches: ["claude/explainer**"]
     paths: ["explainer/**", ".github/workflows/explainer-test.yml"]
@@ -52,7 +55,7 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          EXPLAINER_SAMPLE_SCRIPT: ${{ vars.EXPLAINER_SAMPLE_SCRIPT || 'pak-gbr.json' }}
+          EXPLAINER_SAMPLE_SCRIPT: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.script || 'pak-gbr.json' }}
         run: |
           A="${{ github.event.inputs.a }}"; B="${{ github.event.inputs.b }}"
           rm -rf previews/explainer && mkdir -p previews/explainer
