@@ -30,6 +30,16 @@ def multi_day(info):
     return any(x in fmt for x in MULTI_DAY)
 
 
+DAY_OVER = ("stumps", "close of play", "end of day", "day over", "abandoned", "no play")
+
+
+def day_over(info):
+    """Stumps or no more play today (not lunch, tea or a short rain delay)."""
+    st = info.get("status") or {}
+    text = " ".join(str(st.get(k) or "") for k in ("detail", "shortDetail", "description", "name")).lower()
+    return any(x in text for x in DAY_OVER)
+
+
 def on_break(info):
     st = info.get("status") or {}
     text = " ".join(str(st.get(k) or "") for k in ("detail", "shortDetail", "description", "name")).lower()

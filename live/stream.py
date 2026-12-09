@@ -648,18 +648,23 @@ def run(args):
                             inbox.put([prod.goodbye(ren.cur)] if ren.cur else [])
                             finished.set()
                             return
-                        # Tests: one live video per session. At lunch, tea, stumps or rain this one ends,
-                        # and the 10-minute check starts a new one when play resumes.
-                        if (info and started and auto.multi_day(info) and auto.on_break(info)
-                                and time.time() - last_ball > 180):
-                            log(f"Session break ({info['status'].get('detail') or 'break'}): ending this stream")
-                            inbox.put([prod.goodbye(ren.cur)] if ren.cur else [])
-                            finished.set()
-                            return
+                        # Tests stay on air through lunch, tea and drinks (break screen and talk) and end
+                        # only at stumps; the 10-minute check starts the next day's video.
+                        if info:
+                            on_break = started and auto.multi_day(info) and auto.on_break(info)
+                            if on_break and auto.day_over(info) and time.time() - last_ball > 180:
+                                log(f"Stumps ({info['status'].get('detail') or 'end of play'}): ending this stream")
+                                inbox.put([prod.goodbye(ren.cur)] if ren.cur else [])
+                                finished.set()
+                                return
+                            if on_break and not getattr(prod, "on_break", False):
+                                log(f"Break ({info['status'].get('detail') or 'break'}): staying on air")
+                            prod.on_break = on_break
                     except Exception as e:
                         log(f"poll failed: {e}")
-                    if started and time.time() - last_ball > args.idle_end * 60:
-                        log(f"No ball for {args.idle_end} minutes (break, rain or stumps): ending this stream")
+                    idle = args.break_max if getattr(prod, "on_break", False) else args.idle_end
+                    if started and time.time() - last_ball > idle * 60:
+                        log(f"No ball for {idle} minutes (long break, rain or stumps): ending this stream")
                         finished.set()
                         return
                 if not started and time.time() - last_ball > args.pre_max * 60:
@@ -815,6 +820,8 @@ def main():
     ap.add_argument("--chat-every", type=float, default=float(os.environ.get("LIVE_CHAT_EVERY", "0")), help="at most one between-ball exchange this often (seconds)")
     ap.add_argument("--pre-max", type=int, default=90, help="minutes to wait on air for the first ball")
     ap.add_argument("--idle-end", type=int, default=25, help="minutes without a ball before the stream ends")
+    ap.add_argument("--break-max", type=int, default=int(os.environ.get("LIVE_BREAK_MAX", "75")),
+                    help="Tests: minutes on air during a lunch/tea/rain break before the stream ends")
     ap.add_argument("--end-after", type=int, default=90, help="seconds to stay on air after the match ends")
     a = ap.parse_args()
     if a.wait:
