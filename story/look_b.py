@@ -11,7 +11,9 @@ import math
 import multiprocessing as mp
 import os
 import time
+import urllib.parse
 import urllib.request
+import zlib
 
 import cv2
 import numpy as np
@@ -33,8 +35,8 @@ def image(prompt, key):
     path = os.path.join(CACHE, f"{key}.jpg")
     if os.path.exists(path):
         return Image.open(path).convert("RGB")
-    acct, tok = os.environ["CF_ACCOUNT_ID"], os.environ["CF_API_TOKEN"]
-    for model, extra in MODELS:
+    acct, tok = os.environ.get("CF_ACCOUNT_ID", ""), os.environ.get("CF_API_TOKEN", "")
+    for model, extra in (MODELS if acct and tok and not _LIMITED else []):
         for attempt in range(2):
             try:
                 body = dict(extra, prompt=prompt)
@@ -51,8 +53,34 @@ def image(prompt, key):
                 return Image.open(path).convert("RGB")
             except Exception as e:
                 log(f"Picture {key} with {model} failed: {str(e)[:150]}")
+                if getattr(e, "code", 0) == 429:
+                    break
                 time.sleep(2)
+    if acct and not os.path.exists(path):
+        _LIMITED.add("cf")  # free daily Cloudflare allowance used up: don't keep asking for every picture
+    # free fallback: Pollinations (no key)
+    seed = zlib.crc32(key.encode()) % 100000
+    url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:900]) +
+           f"?width=768&height=1344&nologo=true&model=flux&seed={seed}")
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "story-reel/1.0"})
+            data = urllib.request.urlopen(req, timeout=180).read()
+            if len(data) < 5000:
+                raise ValueError(f"tiny answer {data[:120]!r}")
+            open(path, "wb").write(data)
+            Image.open(path).convert("RGB")
+            log(f"Picture {key}: pollinations flux")
+            return Image.open(path).convert("RGB")
+        except Exception as e:
+            log(f"Picture {key} with pollinations failed: {str(e)[:150]}")
+            if os.path.exists(path):
+                os.remove(path)
+            time.sleep(8 + 8 * attempt)
     raise SystemExit(f"No picture for {key}")
+
+
+_LIMITED = set()
 
 
 def cover_fit(im, w, h):
@@ -247,14 +275,25 @@ def main():
     ap.add_argument("story")
     ap.add_argument("--out", default="b.mp4")
     ap.add_argument("--timeline", help="save the timeline (for look A)")
+    ap.add_argument("--timeline-only", action="store_true", help="only make the voice, sound and timeline")
+    ap.add_argument("--use-timeline", help="reuse a saved timeline + sound instead of making a new voice")
     a = ap.parse_args()
     story = C.load(a.story)
-    vo, tl, total, lead = C.narrate(story)
-    log(f"Narration {total:.1f} s: " + ", ".join(f"{x['i']}:{x['dur']:.1f}s" for x in tl))
-    audio = C.mix(vo, tl, total, lead)
+    if a.use_timeline:
+        saved = json.load(open(a.use_timeline))
+        tl, total = saved["beats"], saved["total"]
+        for x in tl:
+            x["words"] = [tuple(w) for w in x["words"]]
+        audio = np.fromfile(a.use_timeline.replace(".json", ".f32"), dtype="<f4").reshape(-1, 2)
+    else:
+        vo, tl, total, lead = C.narrate(story)
+        log(f"Narration {total:.1f} s: " + ", ".join(f"{x['i']}:{x['dur']:.1f}s" for x in tl))
+        audio = C.mix(vo, tl, total, lead)
     if a.timeline:
         json.dump({"total": total, "lead": lead, "beats": tl}, open(a.timeline, "w"), indent=1)
         audio.astype("<f4").tofile(a.timeline.replace(".json", ".f32"))
+    if a.timeline_only:
+        return
     _R = Reel(story, tl, total)
     n = int(total * C.FPS)
     with mp.get_context("fork").Pool(max(1, os.cpu_count() or 1)) as pool:

@@ -49,17 +49,51 @@ jobs:
             ~/.cache/kokoro
           key: story-assets-v1-${{ hashFiles(env.STORY) }}
           restore-keys: story-assets-v1-
-      - name: Voice, timeline and the illustrated look
-        env:
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      - name: Voice, sound and timeline (shared by both looks)
         run: |
           mkdir -p /tmp/story
-          python -m story.look_b "$STORY" --out /tmp/story/look-b.mp4 --timeline /tmp/story/tl.json
+          python -m story.look_b "$STORY" --timeline /tmp/story/tl.json --timeline-only
       - uses: actions/upload-artifact@v4
         with:
           name: narration
           path: /tmp/story/
+          retention-days: 2
+
+  illustrate:
+    needs: narrate
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/story
+          key: story-pictures-v1-${{ hashFiles(env.STORY) }}-${{ github.run_id }}
+          restore-keys: story-pictures-v1-${{ hashFiles(env.STORY) }}-
+      - uses: actions/download-artifact@v4
+        with:
+          name: narration
+          path: /tmp/story
+      - name: The illustrated look
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          mkdir -p /tmp/lookb
+          python -m story.look_b "$STORY" --use-timeline /tmp/story/tl.json --out /tmp/lookb/look-b.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: look-b
+          path: /tmp/lookb/
           retention-days: 2
 
   render:
@@ -99,7 +133,8 @@ jobs:
           retention-days: 2
 
   compose:
-    needs: render
+    needs: [render, illustrate]
+    if: always() && needs.render.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -121,13 +156,18 @@ jobs:
           pattern: frames-*
           path: /tmp/frames
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: look-b
+          path: /tmp/lookb
       - name: Captions, titles, sound
         run: |
           ls /tmp/frames | wc -l
           mkdir -p previews/story
           python -m story.look_a compose /tmp/story/tl.json --frames /tmp/frames --out previews/story/look-a.mp4 --story "$STORY"
-          cp /tmp/story/look-b.mp4 previews/story/look-b.mp4
-          for v in a b; do ffmpeg -loglevel error -y -ss 3 -i previews/story/look-$v.mp4 -frames:v 1 -q:v 3 previews/story/look-$v.jpg; done
+          [ -f /tmp/lookb/look-b.mp4 ] && cp /tmp/lookb/look-b.mp4 previews/story/look-b.mp4
+          for v in a b; do [ -f previews/story/look-$v.mp4 ] && ffmpeg -loglevel error -y -ss 3 -i previews/story/look-$v.mp4 -frames:v 1 -q:v 3 previews/story/look-$v.jpg; done; true
       - name: Save
         run: |
           git config user.name "explainer-test-bot"
