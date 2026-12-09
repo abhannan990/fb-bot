@@ -59,10 +59,36 @@ def countries():
     return out
 
 
+def _sdmx_csv(txt):
+    """Make an SDMX csv (REF_AREA, SEX, CUR, TIME_PERIOD, OBS_VALUE) look like the ILOSTAT bulk csv."""
+    first = txt.split("\n", 1)[0]
+    if "ref_area" in first:
+        return txt
+    rows = list(csv.DictReader(io.StringIO(txt)))
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["ref_area", "sex", "classif1", "time", "obs_value"])
+    for r in rows:
+        g = lambda k: next((v for kk, v in r.items() if kk and kk.split(":")[0].strip().upper() == k), "")
+        cur = g("CUR") or g("CLASSIF1")
+        w.writerow([g("REF_AREA"), "SEX_T" if g("SEX") in ("SEX_T", "", "T") else g("SEX"),
+                    ("CUR_TYPE_USD" if "USD" in cur.upper() else cur), g("TIME_PERIOD"), g("OBS_VALUE")])
+    return buf.getvalue()
+
+
 def world_bank(ind):
     """iso3 -> (value, year): latest of the last 6 years."""
-    j = _get(f"https://api.worldbank.org/v2/country/all/indicator/{ind}",
-             {"format": "json", "per_page": 20000, "mrv": 8}).json()
+    for k in range(3):
+        try:
+            j = _get(f"https://api.worldbank.org/v2/country/all/indicator/{ind}",
+                     {"format": "json", "per_page": 20000, "mrv": 8}, timeout=120).json()
+            break
+        except Exception:
+            if k == 2:
+                raise
+            time.sleep(5)
+    if len(j) < 2 or not j[1]:
+        log(f"World Bank {ind}: no rows ({str(j)[:160]})")
     out = {}
     for row in (j[1] if len(j) > 1 and j[1] else []):
         c, v = row["countryiso3code"], row["value"]
@@ -76,7 +102,10 @@ def world_bank(ind):
 
 def ilostat(ind):
     """iso3 -> (value in US$, year), total for both sexes, latest year."""
-    tries = [("https://rplumber.ilo.org/data/indicator/", {"id": ind, "format": ".csv"}),
+    tries = [(f"https://rplumber.ilo.org/files/website/bulk/indicator/{ind}.csv.gz", None),
+             (f"https://sdmx.ilo.org/rest/data/ILO,DF_{ind[:-2]},1.0/", {"format": "csvfilewithlabels",
+                                                                         "startPeriod": "2015"}),
+             ("https://rplumber.ilo.org/data/indicator/", {"id": ind, "format": ".csv"}),
              ("https://rplumber.ilo.org/data/indicator/", {"id": ind, "type": "code", "format": ".csv"}),
              ("https://rplumber.ilo.org/data/indicator/", {"id": ind, "lang": "en", "type": "code", "format": ".csv.gz"}),
              (f"https://www.ilo.org/ilostat-files/WEB_bulk_download/indicator/{ind}.csv.gz", None)]
@@ -89,7 +118,9 @@ def ilostat(ind):
                 txt = gzip.decompress(r.content).decode("utf-8", "replace")
             else:
                 txt = r.text
-            if "obs_value" in txt[:2000]:
+            if "obs_value" in txt[:3000].lower():
+                txt = _sdmx_csv(txt)
+                log(f"ILOSTAT {ind}: from {url}")
                 break
             err, r = f"no data from {url}", None
         except Exception as e:
