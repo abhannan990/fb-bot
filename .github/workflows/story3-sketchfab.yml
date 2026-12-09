@@ -35,5 +35,5 @@ jobs:
       - name: Save
         run: |
           git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
-          git add previews/story3/chars story3/assets/sketchfab 2>/dev/null || true
+          git add previews/story3/chars 2>/dev/null || true; git add story3/assets/sketchfab 2>/dev/null || true
           git commit -qm "story3: sketchfab characters [skip ci]" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
