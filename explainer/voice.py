@@ -7,6 +7,7 @@ Kokoro (open source, runs on the machine) as the backup, with word times estimat
 import asyncio
 import os
 import re
+import time
 import subprocess
 
 import numpy as np
@@ -111,18 +112,20 @@ def narrate(text, engine=None, speed=1.0):
     """The whole narration in one take -> (float32 stereo PCM at 48 kHz, [(start, end)] for each word of text)."""
     engine = engine or os.environ.get("EXPLAINER_TTS", "edge")
     if engine == "edge":
-        try:
-            rate = EDGE_RATE
-            if speed != 1.0:
-                base = int(re.sub(r"[^\d-]", "", EDGE_RATE) or 0)
-                rate = f"{round((1 + base / 100) * speed * 100 - 100):+d}%"
-            mp3, marks = asyncio.run(_edge(text, EDGE_VOICE, rate))
-            pcm = _decode(["-f", "mp3", "-i", "-"], mp3)
-            if marks:
-                log(f"Voice: {EDGE_VOICE} ({rate}), {len(pcm) / SR:.1f} s, {len(marks)} word marks")
-                return pcm, _align(text, marks)
-        except Exception as e:
-            log(f"Microsoft voice failed ({str(e)[:90]}), using Kokoro")
+        rate = EDGE_RATE
+        if speed != 1.0:
+            base = int(re.sub(r"[^\d-]", "", EDGE_RATE) or 0)
+            rate = f"{round((1 + base / 100) * speed * 100 - 100):+d}%"
+        for attempt in range(3):          # the service sometimes drops a connection: try again before giving up
+            try:
+                mp3, marks = asyncio.run(_edge(text, EDGE_VOICE, rate))
+                pcm = _decode(["-f", "mp3", "-i", "-"], mp3)
+                if marks:
+                    log(f"Voice: {EDGE_VOICE} ({rate}), {len(pcm) / SR:.1f} s, {len(marks)} word marks")
+                    return pcm, _align(text, marks)
+            except Exception as e:
+                log(f"Microsoft voice failed ({str(e)[:90]})" + (", trying again" if attempt < 2 else ", using Kokoro"))
+                time.sleep(4 * (attempt + 1))
     k = _kokoro()
     audio, sr = k.create(text, voice=KOKORO_VOICE, speed=KOKORO_SPEED * speed,
                          lang="en-gb" if KOKORO_VOICE.startswith("b") else "en-us")
