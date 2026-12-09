@@ -73,13 +73,14 @@ def title(info):
     fmt, no = _fmt(info), _match_no(info)
     year = season[:4]
     comp = f"{no or fmt} {year}" if _bilateral(info) else f"{short or full} {year}" + (f" {no}" if no else "")
-    head = f"{a} vs {b} Live" if a and b else (info.get("title") or "Live Cricket")
+    inn = (info.get("innings_label") or "").upper()  # e.g. "SECOND INNINGS" when each innings gets its own video
+    head = f"🔴 LIVE {a} vs {b}" + (f" {inn}" if inn else "") if a and b else (info.get("title") or "Live Cricket")
     parts = [head, f"{aa} vs {bb} {comp}".strip() if aa else comp, "Live Score & Commentary"]
     t = " | ".join(p for p in parts if p)
     if len(t) > 100:
         t = " | ".join(p for p in parts[:2] if p)
     if len(t) > 100:
-        t = f"{aa} vs {bb} Live | {comp}"[:100]
+        t = f"🔴 LIVE {aa} vs {bb}{' ' + inn if inn else ''} | {comp}"[:100]
     return t.replace("<", "").replace(">", "")
 
 
@@ -138,6 +139,16 @@ def tags(info, limit=480):
     return out
 
 
+def _side(x, X, y, Y, S, no, fmt, year):
+    """One block of search lines for one team order, the way rival channels list them."""
+    v = f"{x} vs {y}"
+    return [f"{v} live", f"{v} live match today", f"{v} live match", f"{v} live score", f"{v} live score today",
+            f"{v} live commentary", f"{v} today match", f"{v} {no} live" if no else f"{v} {fmt} live",
+            f"{v} playing 11", f"{v} toss today", f"{v} pitch report", f"{v} ball by ball",
+            f"{X} vs {Y} live today", f"{v} {S} {year}" if S else f"{v} {fmt} {year}",
+            f"{X} cricket live match", f"{v} cricket live"]
+
+
 def description(info):
     (a, aa), (b, bb) = (_teams(info) + [("", ""), ("", "")])[:2]
     full, short, season = _league(info)
@@ -148,7 +159,14 @@ def description(info):
     hs = [hashtag(f"{aa}vs{bb}"), hashtag(S) if S else "", hashtag(f"{S}{season[:4]}") if S else "",
           hashtag(f"{fmt}Cricket"), "#CricketLive", "#LiveScore", hashtag(a), hashtag(b)]
     where = f" at {info['venue']}" if info.get("venue") else ""
+    year = season[:4]
+    lo = lambda x: x.lower()
+    blocks = ["\n".join(_side(lo(aa), lo(a), lo(bb), lo(b), lo(S), lo(no), lo(fmt), year)),
+              "\n".join(_side(lo(bb), lo(b), lo(aa), lo(a), lo(S), lo(no), lo(fmt), year))]
     return (f"{a} vs {b} live ({aa} vs {bb}){', ' + no if no else ''}{', ' + full if full and not _bilateral(info) else ''}"
             f" {season}{where}.\n"
             f"Live score, ball-by-ball commentary, run rate, partnership and win chance for every ball of this {fmt} match.\n\n"
-            + " | ".join(keywords(info)[:30]) + "\n\n" + " ".join(dict.fromkeys(h for h in hs if len(h) > 1)))
+            "IN THIS LIVE STREAM: live score, playing 11, toss, pitch report, partnerships, run rate and "
+            "non-stop commentary.\n\n" + "\n\n".join(blocks) + "\n\n"
+            + " | ".join(keywords(info)[:20]) + "\n\n" + " ".join(dict.fromkeys(h for h in hs if len(h) > 1))
+            + "\n\nSubscribe to AH CRICKET for every top match live.")
