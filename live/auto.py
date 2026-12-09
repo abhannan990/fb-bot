@@ -53,12 +53,19 @@ LEAGUES = [("Pakistan Super League", 2), ("Indian Premier League", 2), ("Interna
            ("ILT20", 3), ("Big Bash League", 3), ("SA20", 3), ("Caribbean Premier League", 3),
            ("The Hundred", 3), ("Major League Cricket", 3), ("Bangladesh Premier League", 3),
            ("Lanka Premier League", 3)]
+U19 = ("under-19", "under 19", "u19", "u-19")
+U19_TEAMS = [t.strip() for t in os.environ.get("LIVE_U19_TEAMS", "Pakistan,India").split(",") if t.strip()]
 NOT_SENIOR = ("under-19", "under 19", "u19", "u-19", "women", " a ", " a)", "xi", "emerging", "academy", "legends")
 
 
 def priority(name, league_name):
-    """0 Pakistan international, 1 other international, 2 PSL/IPL, 3 other top leagues, None = not ours."""
+    """0 Pakistan international, 1 other international, 2 PSL/IPL, 3 other top leagues, 4 Pakistan/India U19,
+    None = not ours."""
     text = f" {name} {league_name} ".lower()
+    if U19_TEAMS and any(x in text for x in U19) and "women" not in text:
+        sides = [x.strip().lower() for x in name.replace(" vs ", " v ").split(" v ")]
+        if any(sd.split()[0:1] and any(sd.startswith(t.lower()) for t in U19_TEAMS) for sd in sides):
+            return 4                                  # Pakistan / India under-19s: on air, lowest priority
     if any(x in text for x in NOT_SENIOR):
         return None
     sides = [x.strip() for x in name.replace(" vs ", " v ").split(" v ")]
