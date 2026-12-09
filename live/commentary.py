@@ -245,13 +245,22 @@ def feed_lines(ev):
     short, text = _clean(it.get("shortText")), _clean(it.get("text"))
     if not short and not text:
         return []
+    pre, post = _clean(it.get("preText")), _clean(it.get("postText"))
     big = ev.kind in BIG
     out = []
+    if pre:                                   # the commentator's note before the ball (bowling change, field...)
+        out.append((_end(pre), True, False))
     if short:
         out.append((_shout(short, ev.kind), False, big))
     if text and text.lower().rstrip(".") not in short.lower():
-        out.append((text if text.endswith((".", "!", "?")) else text + ".", True, False))
+        out.append((_end(text), True, False))
+    if post:                                  # and after it (end-of-over notes, what is happening out there)
+        out.append((_end(post), True, False))
     return out
+
+
+def _end(t):
+    return t if t.endswith((".", "!", "?")) else t + "."
 
 
 class Writer:
@@ -288,9 +297,14 @@ class Writer:
 
     def _ask(self, prompt, tries=2):
         """Ask, and make sure the answer is in the right script (Roman Urdu is read badly by the Urdu voice)."""
+        if time.time() < getattr(self, "ai_rest", 0):
+            return None                       # free limit reached a moment ago: don't wait on it, use our own lines
         for _ in range(tries):
             j = self._ask_once(prompt)
-            if j is None or _script_ok(j):
+            if j is None:
+                self.ai_rest = time.time() + 90
+                return None
+            if _script_ok(j):
                 return j
             log("AI answered in the wrong script, asking again")
             prompt += "\nIMPORTANT: your last answer used Roman/Latin letters. Write every word, including names and English cricket words, in " + ("Urdu script." if LANG == "ur" else "Devanagari." if LANG == "hi" else "English.")
@@ -470,6 +484,7 @@ class Writer:
         return [(pre[self.pre_i % len(pre)], self.pre_i % 2 == 1, False)]
 
     def stat(self, view):
+        """A line about the match from the numbers. Never empty, so the box never goes quiet."""
         t, opts = _tl(), []
         if view.get("partnership") and view["partnership"][0] >= 20:
             pr, pb, _ = view["partnership"]
@@ -482,10 +497,39 @@ class Writer:
         if view.get("top_bat"):
             b = view["top_bat"]
             opts.append(t["top_bat"].format(n=b["name"], r=b["runs"], bl=b["balls"]))
-        opts = [o for o in opts if o not in self.recent[-4:]]
-        s = random.choice(opts) if opts else None
-        if s:
-            self.recent.append(s)
+        extra = []                            # more of the match in plain English (translated if needed)
+        if view.get("bat_team") and view.get("score"):
+            extra.append(f"{view['bat_team']} are {view['score']} after {view.get('overs')} overs.")
+        for c in view.get("crease") or []:
+            if c.get("name"):
+                extra.append(f"{c['name']} is on {c.get('runs', 0)} from {c.get('balls', 0)} balls.")
+        bw = view.get("bowler") or {}
+        if bw.get("name"):
+            extra.append(f"{bw['name']} has figures of {bw.get('wkts', 0)} for {bw.get('runs', 0)} so far.")
+        if view.get("target"):
+            extra.append(str(view.get("need") or "") + ".")
+        elif view.get("crr"):
+            extra.append(f"The run rate is {view['crr']:.2f} an over.")
+        if view.get("projected"):
+            extra.append(f"At this rate {view['bat_team']} are heading for around {view['projected']}.")
+        if view.get("other_score"):
+            extra.append(f"{view['bowl_team']} made {view['other_score']}.")
+        fow = view.get("fow") or []
+        if fow and len(fow[-1]) >= 3 and fow[-1][2]:
+            extra.append(f"The last wicket to fall was {fow[-1][2]}, with the score on {fow[-1][1]}.")
+        ov, balls = view.get("this_over") or (0, [])
+        if balls:
+            runs = sum(int(d) for b in balls for d in re.findall(r"\d+", str(b)))
+            extra.append(f"{runs} from this over so far.")
+        if view.get("venue"):
+            extra.append(f"We are live from {view['venue']}.")
+        extra.append("Tell us in the comments who you think wins this, and hit like if you are enjoying it.")
+        if LANG != "en":
+            extra = [x for x in (translate(e, LANG) for e in extra[:3]) if x]
+        opts += [e for e in extra if len(e) > 3]
+        fresh = [o for o in opts if o not in self.recent[-8:]]
+        s = random.choice(fresh or opts)
+        self.recent.append(s)
         return s
 
     def goodbye(self):
