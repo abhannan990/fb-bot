@@ -31,9 +31,12 @@ COIN_ALERT = float(os.environ.get("MARKETS_COIN_ALERT", "4.0"))   # % in 15 minu
 COOLDOWN = 1200
 
 
-def facts(feed, name):
+def facts(feed, name, macro=None):
     """Plain facts for the AI about what a scene shows."""
     f = feed
+    if name in S.GLOBAL:
+        from markets.facts import world_facts
+        return world_facts(feed, macro, name)
     cs = f.coins
     if name == "btc":
         hi = max((c[2] for c in f.btc_5m[-288:]), default=None)
@@ -113,11 +116,22 @@ def run(args):
         feed = Feed()
     feed.load()
     feed.start()
+    if args.fake:
+        from markets.fake import FakeMacro
+        macro = FakeMacro()
+    else:
+        from markets.macro import Macro
+        macro = Macro()
+    if os.environ.get("MARKETS_GLOBAL", "1") != "0":
+        macro.load()
+        macro.start()
+    else:
+        macro = None
     if args.sample:
         S.SCENE = args.scene or 11
     elif args.scene:
         S.SCENE = args.scene
-    scr = S.Screen(feed)
+    scr = S.Screen(feed, macro)
     brain = Brain()
     talk = Talker(brain)
     mix = Mixer()
@@ -187,7 +201,7 @@ def run(args):
             if k != last_k:
                 last_k = k
                 try:
-                    _scene_talk(scr, talk, feed, k, name)
+                    _scene_talk(scr, talk, feed, k, name, macro)
                 except Exception as e:
                     log(f"scene talk: {str(e)[:160]}")
             # voiced lines ready
@@ -233,6 +247,8 @@ def run(args):
         pass
     finally:
         feed.stop.set()
+        if macro:
+            macro.stop.set()
         out.close()
         if yt_id:
             from live import ytlive
@@ -241,7 +257,7 @@ def run(args):
     return 0
 
 
-def _scene_talk(scr, talk, feed, k, name):
+def _scene_talk(scr, talk, feed, k, name, macro):
     if name == "news":
         h = scr.news_for_scene(k)
         if h:
@@ -251,7 +267,7 @@ def _scene_talk(scr, talk, feed, k, name):
             else:
                 talk.ask("news", h, tag=k)
     else:
-        talk.ask("scene", name, facts(feed, name), tag=k)
+        talk.ask("scene", name, facts(feed, name, macro), tag=k)
 
 
 def _alerts(args, feed, scr, mix, talk, cooldown, t, last_check, sample_alert, last_btc_k):

@@ -13,7 +13,7 @@ import time
 from bot.util import log
 from markets.look import pct
 
-SYSTEM = """You are the AI news reader on a 24/7 live crypto and gold markets stream for viewers in the US and UK.
+SYSTEM = """You are the AI news reader on a 24/7 live crypto, gold and global markets stream for viewers in the US and UK.
 You REPORT what prices and headlines show, like a calm, lively financial TV presenter. You are an AI, not a human expert.
 Rules:
 - Use only the facts given. Never invent prices, numbers, names or reasons.
@@ -146,6 +146,15 @@ class Brain:
             "gold": "Compare gold (PAX Gold token, one ounce each) and Bitcoin over the last 24 hours from FACTS.",
             "spot": "Introduce the coin of the hour (biggest move in the last hour) from FACTS: its 1h, 24h and 7-day moves.",
             "mood": "Explain the Fear and Greed index reading and market breadth from FACTS, in plain words.",
+            "sessions": "Say which stock markets are open now and which opens next, from FACTS (time in GMT).",
+            "forex": "Read the main currency pairs from FACTS. Say these are the European Central Bank's daily reference rates.",
+            "metals": "Give gold per ounce and per gram, silver per ounce, and the gold to silver ratio from FACTS.",
+            "energy": "Read oil and gas prices from FACTS, saying they are the latest daily closing prices and their date.",
+            "commod": "Read which commodities rose and fell most over 12 months from FACTS (IMF monthly averages).",
+            "rates": "Read US Treasury yields and central bank rates from FACTS, and the gap between 10-year and 2-year yields.",
+            "economy": "Read the latest US economic figures from FACTS, naming the month each is for.",
+            "world": "Compare economic growth and inflation across the countries in FACTS (World Bank, yearly).",
+            "calendar": "Read the upcoming US economic data releases from FACTS, with how many days away each is.",
         }.get(name)
         if not ask:
             return []
@@ -187,7 +196,38 @@ def _chg(x):
     return f"{'up' if x >= 0 else 'down'} {abs(x):.1f} percent"
 
 
+def _first(xs):
+    return xs[0] if xs else {}
+
+
 FALLBACK = {
+    "sessions": lambda f: [("Stock markets open right now: " + ", ".join(f["open"]) + ".") if f.get("open") else
+                           "The major stock exchanges are closed right now, while crypto trades around the clock.",
+                           (f"Next to open is {f['next_open']['market']}, in about {f['next_open']['minutes'] // 60} hours "
+                            f"and {f['next_open']['minutes'] % 60} minutes.") if f.get("next_open") else ""],
+    "forex": lambda f: [f"On the European Central Bank's reference rates, {_first(f.get('pairs'))['pair'].replace('/', ' against ')} "
+                        f"is at {_first(f.get('pairs'))['rate']}, {_chg(_first(f.get('pairs'))['day_change_pct'])} on the day."
+                        if f.get("pairs") else "Here are the day's currency reference rates.",
+                        "These are official daily reference rates, not live trading quotes."],
+    "metals": lambda f: [f"Gold is at {money(f.get('gold_per_oz'))} an ounce, or {money(f.get('gold_per_gram'))} a gram.",
+                         f"Silver is at {money(f.get('silver_per_oz'))} an ounce, so one ounce of gold buys about "
+                         f"{f.get('gold_silver_ratio')} ounces of silver." if f.get("silver_per_oz") else ""],
+    "energy": lambda f: [f"{k} closed at {v['price']} dollars, {_chg(v['change_pct'])}." for k, v in list(
+                         (k, v) for k, v in f.items() if isinstance(v, dict))[:2]] or ["Here are the latest oil and gas prices."],
+    "commod": lambda f: [f"Over the past year, {_first(f.get('biggest_rises')).get('name', 'commodities')} is "
+                         f"{_chg(_first(f.get('biggest_rises')).get('change_12m_pct'))}." if f.get("biggest_rises") else "",
+                         f"{_first(f.get('biggest_falls')).get('name')} is {_chg(_first(f.get('biggest_falls')).get('change_12m_pct'))}."
+                         if f.get("biggest_falls") else ""],
+    "rates": lambda f: [f"The US ten-year Treasury yield is {f['US 10Y yield']['pct']} percent." if f.get("US 10Y yield") else "",
+                        f"The Fed's target range is {f['Fed target range']}." if f.get("Fed target range") else ""],
+    "economy": lambda f: [f"US inflation is {f['CPI inflation y/y']['pct']} percent over a year." if f.get("CPI inflation y/y") else "",
+                          f"Unemployment stands at {f['unemployment rate pct']['value']} percent." if f.get("unemployment rate pct") else ""],
+    "world": lambda f: [f"In the World Bank's latest figures, {_first(f.get('countries')).get('country')} grew "
+                        f"{_first(f.get('countries')).get('gdp_growth_pct')} percent." if f.get("countries") else "",
+                        "Here is how the world's big economies compare on growth and inflation."],
+    "calendar": lambda f: [f"Coming up: {_first(f.get('upcoming')).get('release')}, "
+                           f"{'today' if _first(f.get('upcoming')).get('days_away') == 0 else 'in ' + str(_first(f.get('upcoming')).get('days_away')) + ' days'}."
+                           if f.get("upcoming") else "", "Here is the economic calendar for the weeks ahead."],
     "btc": lambda f: [f"Bitcoin is trading at {money(f.get('price'))}, {_chg(f.get('change_24h_pct'))} over 24 hours.",
                       f"The 24-hour range runs from {money(f.get('low_24h'))} to {money(f.get('high_24h'))}."],
     "heat": lambda f: [f"Across the top {f.get('coins', 30)} coins, {f.get('up', 0)} are higher today and {f.get('down', 0)} are lower.",
