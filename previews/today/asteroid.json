@@ -1,45 +1,46 @@
 {
- "title": "Asteroid 2026 XZ2 Flyby: Bigger Than a Car? #shorts",
- "description": "A massive asteroid will fly past Earth in just eleven hours. It is arriving very soon.\n\nDrawn from live data (NASA/JPL Center for Near-Earth Object Studies), as of 09 Dec 2026 12:49 UTC.\nGlobe imagery: NASA Blue Marble. Narration voice is AI-generated.\n\n#asteroid #space #astronomy #earth #shorts #science",
+ "title": "Asteroid 2026 XZ2 passes closer than the Moon #shorts",
+ "description": "In about 11 hours, a small asteroid will slip between Earth and the Moon.\n\nDrawn from live data (NASA/JPL Center for Near-Earth Object Studies), as of 09 Dec 2026 13:07 UTC.\nGlobe imagery: NASA Blue Marble. Narration voice is AI-generated.\n\n#Asteroid2026XZ2 #asteroid #asteroidtoday #spacenews #shorts #science",
  "tags": [
+  "Asteroid 2026 XZ2",
   "asteroid",
-  "space",
-  "astronomy",
-  "earth",
-  "near-miss",
-  "flyby",
-  "science",
-  "night sky",
-  "astronomy2026",
-  "observation",
-  "nebula",
+  "asteroid today",
+  "space news",
+  "earth today",
+  "science news",
+  "live data",
+  "shorts",
   "earth and space today",
   "science news",
   "shorts"
  ],
- "writer": "@cf/zai-org/glm-4.7-flash",
- "seconds": 30.6,
+ "writer": "built-in",
+ "seconds": 50.0,
  "script": [
   {
    "type": "hook",
-   "say": "A massive asteroid will fly past Earth in just eleven hours. It is arriving very soon."
+   "say": "In about 11 hours, a small asteroid will slip between Earth and the Moon."
   },
   {
    "type": "orbit",
-   "say": "It is zooming by at 70 percent of the distance to the Moon, which is quite close."
-  },
-  {
-   "type": "size",
-   "say": "The rock is estimated to be about 4 metres across, which makes it roughly the size of a car."
+   "say": "It's called 2026 XZ2, and at its closest, at 23:47 UTC, it will be about 270,000 kilometres away, only about 70 percent of the distance to the Moon."
   },
   {
    "type": "stat",
    "stat": "speed_kmh",
-   "say": "Moving at 39,000 km/h, it could fly from London to New York in about nine minutes."
+   "say": "It's flying at 10.9 kilometres per second, about 39,000 kilometres per hour, fast enough to fly from London to New York in about 9 minutes."
+  },
+  {
+   "type": "size",
+   "say": "But it's only about 4 metres across, about the size of a car, so it's too small to be dangerous, because a rock this size would break up high in the atmosphere."
+  },
+  {
+   "type": "flyby",
+   "say": "And here's the wild part: astronomers only spotted it in the first half of December 2026."
   },
   {
    "type": "outro",
-   "say": "It is too small to be dangerous, so it will just break up high in the atmosphere. Do you love seeing these space neighbours?"
+   "say": "How many of these do you think pass us every year? Tell me in the comments, and follow for daily Earth and space updates."
   }
  ],
  "facts": {
@@ -54,8 +55,9 @@
   "compared_with_moon": "about 70 percent of the distance to the Moon",
   "speed": "10.9 kilometres per second, about 39,000 kilometres per hour",
   "size_estimate": "about 4 metres across (estimated from its brightness)",
-  "danger": "too small to be dangerous: a rock this size would break up high in the atmosphere",
-  "discovered": "in the first half of December 2026 (its name says so)",
+  "size_word": "small",
+  "danger": "too small to be dangerous, because a rock this size would break up high in the atmosphere",
+  "discovered": "in the first half of December 2026",
   "size_compared": "about the size of a car",
   "distance_compared": "about 7 times around Earth's equator",
   "speed_compared": "fast enough to fly from London to New York in about 9 minutes",
