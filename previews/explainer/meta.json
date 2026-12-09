@@ -1,48 +1,57 @@
 {
- "title": "How Big Is Pakistan Compared to United Kingdom? (True Size) #shorts",
- "description": "Everyone thinks they know how big Pakistan is, but have you ever seen it next to United Kingdom?\n\nPakistan vs United Kingdom compared at true scale (equal-area projection), with real numbers.\nData: Wikidata, Natural Earth. Imagery: NASA Blue Marble. Flags: flag-icons (MIT).\nNarration voice is AI-generated.\n\n#Pakistan #UnitedKingdom #PakistanvsUnitedKingdom #truesize #shorts #geography #maps",
+ "title": "Could the UK Fit Inside Pakistan? True Size Comparison #shorts",
+ "description": "Could the entire United Kingdom actually fit inside Pakistan with room to spare?\n\nPakistan vs United Kingdom compared at true scale (equal-area projection), with real numbers.\nData: Wikidata, Natural Earth. Imagery: NASA Blue Marble. Flags: flag-icons (MIT).\nNarration voice is AI-generated.\n\n#pakistan #unitedkingdom #pakistanvsuk #truesize #shorts #geography #maps",
  "tags": [
-  "Pakistan",
-  "United Kingdom",
-  "Pakistan vs United Kingdom",
+  "pakistan",
+  "united kingdom",
+  "pakistan vs uk",
   "true size",
+  "size comparison",
   "country comparison",
   "geography",
-  "maps",
-  "shorts",
+  "map",
+  "gdp",
+  "population",
   "shorts",
   "geography",
   "country comparison",
   "true size map"
  ],
- "writer": "built-in",
- "seconds": 45.0,
+ "writer": "gemini-flash-latest (saved from an earlier run)",
+ "seconds": 51.5,
  "script": [
   {
    "type": "title",
-   "say": "Everyone thinks they know how big Pakistan is, but have you ever seen it next to United Kingdom?"
+   "say": "Could the entire United Kingdom actually fit inside Pakistan with room to spare?"
   },
   {
    "type": "overlay",
-   "say": "So let's pick up United Kingdom and drop it right on top of Pakistan, at true scale, and watch how much ground is left uncovered."
+   "say": "When we drop the UK directly over Pakistan at true scale, the British Isles look tiny."
   },
   {
    "type": "fit",
-   "say": "In fact Pakistan is 3.6 times bigger, which means you could fit United Kingdom inside it more than 3 times over."
+   "say": "In fact, you can fit the UK inside Pakistan 3.6 times, filling up its massive 882,000 square kilometres."
   },
   {
    "type": "compare",
    "metric": "population",
-   "say": "And the people follow the land, with 224 million people in Pakistan against 67.3 million people in United Kingdom."
+   "say": "And that size difference extends to population, where Pakistan counts 224 million people against the UK's 67.3 million."
   },
   {
    "type": "compare",
    "metric": "gdp",
-   "say": "But here's the twist, because the economy tells the opposite story: 377 billion US dollars for Pakistan, and 3.1 trillion US dollars for United Kingdom."
+   "say": "Now here is the shocking twist, because looking at total economic power flips everything around."
+  },
+  {
+   "type": "fact",
+   "country": "United Kingdom",
+   "metric": "gdp",
+   "headline": "ECONOMIC POWER",
+   "say": "The United Kingdom generates a massive 3.1 trillion US dollars in GDP, while Pakistan sits at 377 billion US dollars."
   },
   {
    "type": "outro",
-   "say": "So which two countries should we compare next? Tell me in the comments, and follow for more."
+   "say": "Did you expect such a massive contrast between these two countries? Follow for more."
   }
  ],
  "facts": {
