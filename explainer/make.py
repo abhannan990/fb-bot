@@ -65,8 +65,7 @@ def build(a, b, out, cover=None, meta=None, script_path=None, script_in=None):
             caps.append((t, t + dur + 0.08, sent))
             t += dur + 0.14
         t += 0.45 if s["type"] in ("overlay", "fit", "compare") else 0.25
-        if s["type"] == "overlay":
-            t = max(t, start + 3.4)      # let the shape land and the numbers count
+        t = max(t, start + {"overlay": 3.6, "fit": 3.4, "compare": 3.0, "fact": 3.0}.get(s["type"], 0))  # let the motion finish
         if s["type"] == "outro":
             t += 1.0
         timeline.append(dict(s, start=start, dur=t - start, caps=caps))

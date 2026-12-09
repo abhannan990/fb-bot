@@ -31,6 +31,11 @@ Rules:
 - The last scene is "outro": one question that gets comments, then "Follow for more."
 - 5 to 7 scenes. Each scene type from this list, each with "say" (1 to 3 sentences that match the visual):
 {json.dumps(SCENES, indent=1)}
+Make it feel like a story, not a list: hook, the big visual surprise, then a twist that flips the first impression
+(for example "but the economy tells the opposite story"), then the comment question. Talk to the viewer ("you").
+Example of the style (different countries, made-up numbers, do NOT reuse): "Japan looks tiny on the map. But is it?
+Drop Japan onto Germany, at true scale. It stretches way past Germany's borders. Japan is 1 point 1 times bigger.
+And it packs in 125 million people. Germany? 84 million. But here's the twist..."
 Also return "title" (a YouTube title under 70 characters, curiosity-driven, no clickbait lies), "headline" (on-screen
 title, 2 to 6 words, CAPITALS allowed) and "tags" (8 to 12 search keywords).
 Answer only with JSON: {{"title": "...", "headline": "...", "tags": [...], "scenes": [{{"type": "...", "say": "...", ...}}]}}"""
@@ -44,7 +49,7 @@ def _gemini(prompt):
     for model in models:
         try:
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                              params={"key": key}, timeout=90, json={
+                              params={"key": key}, timeout=200, json={
                                   "systemInstruction": {"parts": [{"text": SYSTEM}]},
                                   "contents": [{"parts": [{"text": prompt}]}],
                                   "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"}})
@@ -115,7 +120,7 @@ def check(script, facts, A, B):
     if len(out) < 4 or out[0]["type"] != "title" or not any(s["type"] == "overlay" for s in out):
         return None
     words = sum(len(s["say"].split()) for s in out)
-    if not 60 <= words <= 170:
+    if not 80 <= words <= 170:
         log(f"Script: {words} words, not used")
         return None
     script["scenes"] = out
