@@ -1,0 +1,43 @@
+name: Story reels - three.js speed test
+
+# Renders the story3 probe scene with three.js in headless Chromium (software GL, no graphics card)
+# and saves the clip + measured seconds per frame in previews/story3/ on the branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["story3/**", ".github/workflows/story3-probe.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: story3-probe
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install three.js + Playwright Chromium
+        run: |
+          cd story3 && npm install --no-audit --no-fund && npm install --no-save --no-audit --no-fund playwright@1.57.0
+          npx playwright install --with-deps chromium > /dev/null
+          echo "CPUS $(nproc)"
+      - name: Render full HD (1080x1920, 30 fps, 4 s)
+        run: node story3/render.mjs --scene probe --seconds 4 --fps 30 --w 1080 --h 1920 --out /tmp/hd 2>&1 | grep -v "Driver Message"
+      - name: Render half size (540x960)
+        run: node story3/render.mjs --scene probe --seconds 4 --fps 30 --w 540 --h 960 --out /tmp/sd 2>&1 | grep -v "Driver Message"
+      - name: Save clip + numbers
+        run: |
+          mkdir -p previews/story3
+          ffmpeg -loglevel error -y -framerate 30 -i /tmp/hd/f_%04d.jpg -c:v libx264 -pix_fmt yuv420p -crf 20 previews/story3/probe.mp4
+          cp /tmp/hd/f_0060.jpg previews/story3/probe.jpg
+          python3 -c "import json; print(json.dumps({'cpus': $(nproc), 'hd': json.load(open('/tmp/hd/speed.json')), 'sd': json.load(open('/tmp/sd/speed.json'))}, indent=1))" > previews/story3/speed.json
+          cat previews/story3/speed.json
+          git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add previews/story3 && git commit -qm "story3: speed test [skip ci]" && for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
