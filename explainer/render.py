@@ -347,13 +347,14 @@ class Video:
             return []
         pts = np.stack([xs, ys], 1).astype(np.float32)[:: max(1, len(xs) // 4000)]
         n = min(12, math.ceil(self.ratio - 0.05))
-        c = pts.mean(0)
-        chosen = [pts[np.argmin(((pts - c) ** 2).sum(1))]]
-        d = ((pts - chosen[0]) ** 2).sum(1)
-        for _ in range(n - 1):
-            i = int(np.argmax(d))
-            chosen.append(pts[i])
-            d = np.minimum(d, ((pts - pts[i]) ** 2).sum(1))
+        # k-means: split the country into n equal-ish regions and put one copy at the centre of each
+        rnd = np.random.default_rng(1)
+        cent = pts[rnd.choice(len(pts), n, replace=False)]
+        for _ in range(15):
+            lab = np.argmin(((pts[:, None, :] - cent[None]) ** 2).sum(2), 1)
+            cent = np.array([pts[lab == j].mean(0) if (lab == j).any() else cent[j] for j in range(n)])
+        order = np.argsort(np.arctan2(cent[:, 1] - cent[:, 1].mean(), cent[:, 0] - cent[:, 0].mean()))
+        chosen = list(cent[order])
         return [(float(x - sp.origin[0]), float(y - sp.origin[1])) for x, y in chosen]
 
     def tile_times(self):
@@ -373,7 +374,7 @@ class Video:
             shown = i + 1
             last = i == len(self.tiles) - 1 and frac > 0.05 and self.ratio < 12
             E.draw_sprite(arr, self.sp[small], 540 + dx * k, VIS_Y + dy * k, k=max(0.05, back(lt_i / 0.3)) * k,
-                          alpha=0.35 if last else 0.72, glow=0.5, outline=WHITE, rot=0.03 * math.sin(t * 2 + i))
+                          alpha=0.3 if last else 0.62, glow=0.35, outline=(230, 240, 255), rot=0.03 * math.sin(t * 2 + i))
             self.burst(arr, 540 + dx * k, VIS_Y + dy * k, lt_i, COL[small], n=12, r=140)
 
         def text(img):
@@ -560,12 +561,12 @@ class Video:
         q = sc["say"].split("?")[0] + "?" if "?" in sc["say"] else "Which should we compare next?"
 
         def text(img):
-            lines = wrap(q.upper(), 24)[:2]
+            lines = wrap(q.upper(), 22)[:4]
             for i, ln in enumerate(lines):
-                put(img, fit_text(ln, "Anton-Regular.ttf", 80, 1000, fill=WHITE, stroke=6), 540, 1150 + i * 88,
+                put(img, fit_text(ln, "Anton-Regular.ttf", 80, 1000, fill=WHITE, stroke=6), 540, 1150 + i * 86,
                     alpha=ease_out((lt - 0.1 - i * 0.1) / 0.3))
             put(img, text_img("COMMENT BELOW  ▼", "Inter-Black.otf", 50, fill=YELLOW, stroke=3), 540,
-                1160 + len(lines) * 88 + 10 * abs(math.sin(t * 4)), alpha=ease_out((lt - 0.5) / 0.3))
+                1180 + len(lines) * 86 + 10 * abs(math.sin(t * 4)), alpha=ease_out((lt - 0.5) / 0.3))
             put(img, text_img("FOLLOW FOR MORE", "Anton-Regular.ttf", 66, fill=WHITE, stroke=4), 540, BADGE_Y,
                 alpha=ease_out((lt - 0.3) / 0.3), scale=1 + 0.06 * math.sin(t * 6))
         return text
@@ -621,6 +622,6 @@ class Video:
             for i, ln in enumerate(cover):
                 put(img, fit_text(ln, "Anton-Regular.ttf", 150, 1010, fill=YELLOW if i else WHITE, stroke=10), 540,
                     1390 + i * 160)
-        else:
+        elif typ != "outro":       # the outro shows its question in big letters instead
             self.captions(img, t)
         return img.convert("RGB")

@@ -117,15 +117,18 @@ def build_audio(total, vo, timeline, video):
     return out
 
 
-SECOND_BEAT = {"fit": "fit_tile", "compare": "compare_focus"}
+SECOND_BEAT = {"fit": "fit_tile", "compare": "compare_focus", "fact": "fact"}
 SPLIT_AT = 5.6
 
 
 def split_long(timeline):
     """A long scene gets a second visual halfway (at a word), so the picture changes every few seconds."""
     out = []
-    for x in timeline:
+    for j, x in enumerate(timeline):
         nxt = SECOND_BEAT.get(x["type"])
+        after = timeline[j + 1] if j + 1 < len(timeline) else {}
+        if x["type"] == "compare" and after.get("type") == "fact" and after.get("metric") == x.get("metric"):
+            nxt = None            # the next scene already shows this number big: no repeat
         if not nxt or x["dur"] < SPLIT_AT or len(x["words"]) < 6:
             out.append(x)
             continue
@@ -134,6 +137,13 @@ def split_long(timeline):
         cut = x["words"][k][1] - 0.1
         a = dict(x, dur=cut - x["start"], words=x["words"][:k])
         b = dict(x, type=nxt, start=cut, dur=x["start"] + x["dur"] - cut, words=x["words"][k:])
+        if x["type"] == "fact":   # second half: the other country's number
+            other = [c for c in x.get("_names", []) if c != x.get("country")]
+            if not other:
+                out.append(x)
+                continue
+            b["country"] = other[0]
+            b["headline"] = x.get("headline")
         out += [a, b]
     return out
 
@@ -170,6 +180,8 @@ def build(a, b, out, cover=None, meta=None, script_path=None, script_in=None):
         timeline.append(dict(s, start=st, words=[(w, ws + LEAD, we + LEAD) for w, ws, we in scene_words[i]]))
     for i, x in enumerate(timeline):
         x["dur"] = (timeline[i + 1]["start"] if i + 1 < len(timeline) else total) - x["start"]
+    for x in timeline:
+        x["_names"] = [A["name"], B["name"]] if (x.get("metric") and A.get(x["metric"]) and B.get(x["metric"])) else []
     timeline = split_long(timeline)
     v = render.Video(A, B, sc, timeline, total)
     log(f"Length {total:.1f} s: " + ", ".join(f"{x['type']} {x['dur']:.1f}s" for x in v.tl))
