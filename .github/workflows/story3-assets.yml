@@ -1,0 +1,35 @@
+name: Story reels - fetch free 3D characters
+
+# Downloads CC0 avatars (100Avatars by Polygonal Mind) and the CC0 RobotExpressive model into story3/assets/,
+# so the three.js reels can use real rigged characters with face expressions. Runs when the list changes.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["story3/assets/avatars.txt", ".github/workflows/story3-assets.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Fetch
+        run: |
+          pip install -q pillow
+          git clone -q --depth 1 https://github.com/ToxSam/open-source-avatars /tmp/oa
+          python story3/tools/fetch_avatars.py /tmp/oa story3/assets/avatars $(grep -v '^#' story3/assets/avatars.txt)
+          mkdir -p story3/assets/models
+          curl -sfL -o story3/assets/models/RobotExpressive.glb https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/RobotExpressive/RobotExpressive.glb
+          curl -sfL -o story3/assets/models/RobotExpressive-README.md https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/RobotExpressive/README.md || true
+          du -sh story3/assets/avatars story3/assets/models
+      - name: Save
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add story3/assets previews/story3
+          git commit -qm "story3: CC0 characters [skip ci]" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
