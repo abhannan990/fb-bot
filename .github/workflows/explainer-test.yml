@@ -16,7 +16,7 @@ on:
         description: "Saved script in explainer/samples to reuse (none = write a new one with the free AI)"
         default: "none"
   push:
-    branches: ["claude/explainer**"]
+    branches: ["claude/explainer-shorts", "claude/explainer-test**"]
     paths: ["explainer/**", ".github/workflows/explainer-test.yml"]
 
 permissions:
