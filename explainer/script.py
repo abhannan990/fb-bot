@@ -34,6 +34,7 @@ Rules:
   short choppy sentences in a row. No sentence fragments like "Pakistan. Huge." Each scene's text continues from the
   previous one.
 - Scene 1 is "title": a hook that makes people stay, under 14 words (a bold question or a surprising claim).
+  When the facts include "on_usual_map", that illusion IS the hook: open with how the usual map fools people.
 - Build to a twist that flips the first impression (for example, the economy or density tells the opposite story).
 - The last scene is "outro": one question that gets comments, then "Follow for more."
 - 5 to 7 scenes, no scene type more than twice. Each scene has "say" (1 to 3 sentences matching its visual):

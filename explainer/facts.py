@@ -175,6 +175,22 @@ def pair(a, b):
              "times_bigger": f"{ratio:.1f}".rstrip("0").rstrip("."),
              "distance_km": big(geo.distance_km(A["shape"].center_ll, B["shape"].center_ll), " kilometres"),
              "numbers": {}}
+    # How the usual (Mercator) world map shows the pair: it stretches areas by 1/cos²(latitude).
+    sec2 = lambda c: 1 / max(math.cos(math.radians(min(abs(c["shape"].lat0), 80))), 0.17) ** 2
+    looks = A["area"] * sec2(A) / (B["area"] * sec2(B))
+    true = A["area"] / B["area"]
+    if abs(math.log(looks / true)) > 0.35:
+        if 0.87 < looks < 1.15:
+            seen = f"about the same size as {B['name']}"
+        elif looks > 1:
+            seen = f"{looks:.1f} times bigger than {B['name']}".replace(".0 times", " times")
+        else:
+            seen = f"{1 / looks:.1f} times smaller than {B['name']}".replace(".0 times", " times")
+        facts["on_usual_map"] = (f"On the usual Mercator world map, {A['name']} looks {seen}, because that map "
+                                 f"stretches places far from the equator. At true size it is the other way round."
+                                 if (looks > 1) != (true > 1) else
+                                 f"On the usual Mercator world map, {A['name']} looks {seen}, because that map "
+                                 f"stretches places far from the equator.")
     for side, c in (("A", A), ("B", B)):
         d = {}
         for k, (_, unit, _) in METRICS.items():
