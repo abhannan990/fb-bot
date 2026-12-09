@@ -120,6 +120,26 @@ def replay_clock(base, since):
     return f"{secs // 60:02d}:{secs % 60:02d}"
 
 
+def _already_streamed(ytlive, event):
+    """True when the channel already has a finished live video for this match (no restarts or duplicate videos,
+    promised to YouTube on 9 Dec). On an API error it says True too: better no stream than a duplicate."""
+    try:
+        tok = ytlive._token()
+        page = ""
+        for _ in range(4):
+            j = ytlive._call("GET", "liveBroadcasts?part=snippet&broadcastStatus=completed&maxResults=50"
+                             + (f"&pageToken={page}" if page else ""), tok)
+            if any(ytlive.marker(event) in (b.get("snippet") or {}).get("description", "") for b in j.get("items", [])):
+                return True
+            page = j.get("nextPageToken")
+            if not page:
+                return False
+        return False
+    except Exception as e:
+        print(f"(could not check for an earlier video: {str(e)[:200]})")
+        return True
+
+
 def run(args):
     match = Match(args.league, args.event)
     match.load()
@@ -163,6 +183,9 @@ def run(args):
         title = seo.title(info)
         desc = seo.description(info, thumb.kickoff_utc(info.get("date")))
         if ytlive.enabled():
+            if _already_streamed(ytlive, args.event):
+                print("This match already has a finished video on the channel: not making a second one.")
+                return
             yt_id, url = ytlive.start(title, desc, args.event, seo.tags(info))
             if yt_id:
                 tp = os.path.join(tempfile.gettempdir(), f"fthumb-{args.event}.jpg")

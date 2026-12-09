@@ -12,7 +12,7 @@ from football import pick, seo, thumb
 from football.data import Match
 
 HOURS = int(os.environ.get("FOOTBALL_SCHEDULE_HOURS", "24"))
-MAX_NEW = int(os.environ.get("FOOTBALL_SCHEDULE_MAX", "10"))
+MAX_NEW = int(os.environ.get("FOOTBALL_SCHEDULE_MAX", "2"))
 
 
 def plan(now=None):
@@ -27,7 +27,7 @@ def plan(now=None):
         if pr is None or state != "pre" or not st or not (now < st <= now + HOURS * 3600):
             continue
         cand.append((pr, st, lg, ev, name, start))
-    cand.sort()
+    cand.sort(key=lambda c: (c[0], -pick.fame(c[4]), c[1]))      # bigger clubs win a tie, as in the live pick
     chosen = []
     for c in cand:
         clash = [x for x in chosen if abs(x[1] - c[1]) < 2 * 3600]
