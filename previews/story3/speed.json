@@ -1,0 +1,19 @@
+{
+ "cpus": 4,
+ "hd": {
+  "scene": "probe",
+  "w": 1080,
+  "h": 1920,
+  "frames": 120,
+  "avg_s": 1.3390336134453786,
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "sd": {
+  "scene": "probe",
+  "w": 540,
+  "h": 960,
+  "frames": 120,
+  "avg_s": 0.3960588235294116,
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+ }
+}
