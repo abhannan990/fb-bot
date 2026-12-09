@@ -1,0 +1,57 @@
+name: Story reel - illustrated look only
+
+# Remakes only the illustrated look (look-b.mp4) with the voice/timeline of an earlier "Story reel samples" run, so the
+# 3D look doesn't need to render again. The free picture sources allow only a few pictures a minute, so it keeps
+# going in rounds: every picture that worked is kept, and the next round only asks for the missing ones.
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "Run id of the 'Story reel samples' run whose voice to reuse"
+        required: true
+      story:
+        description: "Story file in story/samples"
+        default: "plane-windows.json"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  illustrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: narration
+          path: /tmp/story
+          run-id: ${{ github.event.inputs.run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: The illustrated look, in rounds
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          mkdir -p previews/story
+          for i in $(seq 1 15); do
+            python -m story.look_b "story/samples/${{ github.event.inputs.story }}" --use-timeline /tmp/story/tl.json \
+              --out previews/story/look-b.mp4 2>&1 | grep -E "Picture .*: |No picture|Look B" && [ -f previews/story/look-b.mp4 ] && break
+            echo "round $i: $(ls ~/.cache/story 2>/dev/null | wc -l) pictures so far"; sleep 45
+          done
+          ffmpeg -loglevel error -y -ss 3 -i previews/story/look-b.mp4 -frames:v 1 -q:v 3 previews/story/look-b.jpg
+      - name: Save
+        run: |
+          git config user.name "explainer-test-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add previews/story
+          git commit -m "story: illustrated look [skip ci]" && git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" || true
