@@ -1,0 +1,25 @@
+name: Fixtures today (temporary)
+on:
+  push:
+    branches: [claude/fixtures-today]
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q requests
+          python - <<'P'
+          import time
+          from football import pick
+          now = time.time()
+          rows = []
+          for lg, ev, st, name, start in pick.matches(days_back=0, days_ahead=1):
+              pr = pick.priority(lg, name)
+              t = pick.start_time(start)
+              if pr is None or not t or st == "post" or t > now + 86400 or t < now - 3*3600:
+                  continue
+              rows.append((t, pr, lg, name, st, start))
+          for r in sorted(rows):
+              print("ROW", r[5], r[2], r[1], r[4], r[3])
+          P
