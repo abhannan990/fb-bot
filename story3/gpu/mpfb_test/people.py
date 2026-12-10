@@ -67,7 +67,9 @@ def apply_curve_hair(h, names, col1, col2, info, density=1.0):
         for md in o.modifiers:
             ng = getattr(md, 'node_group', None)
             if md.type == 'NODES' and ng and 'profile' in (md.name + ng.name).lower():
-                try: info.setdefault('density_before', []).append(float(md['Socket_0'])); md['Socket_0'] = density; o.data.update_tag()
+                try:
+                    MS = di('mpfb.services.modifierservice', 'ModifierService')
+                    info.setdefault('density_before', []).append(MS.get_node_group_input(md, 'Socket_0')); MS.set_node_group_input(md, 'Socket_0', density)
                 except Exception as e: info.setdefault('density_err', []).append(f'{md.name}: {e}')
         m = o.active_material
         info.setdefault('hair_set', []).extend(set_inputs(m, lambda n: n == 'color 1', (*col1, 1.0)))
@@ -93,7 +95,7 @@ def first(sub, names):
     return None
 CAST = [
     dict(name='man_south_asian', gender=1.0, age=0.5, muscle=0.6, weight=0.5, height=0.55, race=(0.45, 0.35, 0.20),
-         skin=['young_asian_male', 'middleage_asian_male'], hair=['short02', 'short04'], brows='eyebrow001', chair=['hedgehog'], hc1=(0.035, 0.025, 0.02), hc2=(0.006, 0.004, 0.003), iris=(0.12, 0.06, 0.03), beard=['wild_thick_beard'],
+         skin=['young_asian_male', 'middleage_asian_male'], hair=['short02', 'short04'], brows='eyebrow001', chair=['basic_short_hair'], hc1=(0.035, 0.025, 0.02), hc2=(0.006, 0.004, 0.003), iris=(0.12, 0.06, 0.03), beard=['wild_thick_beard'],
          wear=[['male_casualsuit01', 'male_casualsuit03', 'male_casualsuit04'], ['shoes01', 'shoes02', 'toigo_ankle_boots_male']]),
     dict(name='woman_young', gender=0.0, age=0.45, muscle=0.45, weight=0.45, height=0.5, race=(0.10, 0.85, 0.05),
          skin=['young_caucasian_female', 'young_caucasian_female2', 'toigo_light_skin_female_freckles'], hair=['ponytail01', 'long01', 'bob02'], brows='eyebrow010', chair=['hair_to_shoulder'], hc1=(0.16, 0.09, 0.04), hc2=(0.05, 0.025, 0.01), iris=(0.15, 0.32, 0.2),
