@@ -43,7 +43,9 @@ for pg in sorted(pagelinks):
         u = urllib.parse.urljoin(pg, href); zips[os.path.basename(u)] = u; lic[os.path.basename(u)] = m.group(1) if m else '?'
 log['zips_found'] = zips; log['licence'] = lic
 he = get('https://static.makehumancommunity.org/assets/assetpacks/haireditor.html')
-log['haireditor_page'] = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', he))[:3000]
+he = re.sub(r'(?is)<(script|style|head)[^>]*>.*?</\1>', ' ', he)
+txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', he)); i = txt.lower().find('licen')
+log['haireditor_page'] = txt[max(0, i - 800):i + 800] if i >= 0 else txt[:2500]
 total = 0
 for name, u in sorted(zips.items(), key=lambda kv: (0 if 'system_assets' in kv[0] else 1, kv[0])):
     if not any(w in name.lower() for w in WANT): continue
