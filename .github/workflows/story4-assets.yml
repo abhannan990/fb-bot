@@ -19,5 +19,8 @@ jobs:
       - name: Save
         run: |
           git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          # GitHub refuses files over 100 MB: drop any model that has one (and list it)
+          for f in $(find story4/assets/polyhaven -type f -size +90M); do d=$(dirname "$f"); echo "too big, skipped: $d"; rm -rf "$d"; done
+          du -sh story4/assets/polyhaven/* || true
           git add story4/assets/polyhaven
           git commit -qm "story4: Poly Haven CC0 assets [skip ci]" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true

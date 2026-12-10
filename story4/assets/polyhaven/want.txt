@@ -41,7 +41,6 @@ model street_lamp_01
 model street_lamp_02
 model painted_wooden_bench
 model modular_urban_apartments_facade
-model pine_tree_01
 model modular_electricity_poles
 model sofa_02
 model modern_arm_chair_01
