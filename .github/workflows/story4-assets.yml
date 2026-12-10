@@ -1,0 +1,23 @@
+name: Story4 assets (Poly Haven CC0)
+
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["story4/assets/polyhaven/want.txt", "story4/tools/polyhaven.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 story4/tools/polyhaven.py
+      - name: Save
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add story4/assets/polyhaven
+          git commit -qm "story4: Poly Haven CC0 assets [skip ci]" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true

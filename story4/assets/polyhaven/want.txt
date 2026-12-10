@@ -1,0 +1,1 @@
+# kind name   (Poly Haven, CC0). First pass: only the catalog; names added after reading catalog.json
