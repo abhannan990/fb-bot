@@ -248,12 +248,14 @@
   "system_hair_materials01_cc0.zip": "\n  ",
   "system_hair_materials02_cc0.zip": "\n  "
  },
+ "haireditor_page": " Hair editor :: MakeHuman Community window.relearn = window.relearn || {}; window.relearn.index_js_url=\"/searchindex.en.js?1795704007\"; window.relearn = window.relearn || {}; window.relearn.contentLangs=['en']; window.relearn = window.relearn || {}; // configuration window.relearn.min = `.min`; window.relearn.path='\\/\\/assets\\/assetpacks\\/haireditor.html'; window.relearn.relBasePath='..\\/..'; window.relearn.relBaseUri='..\\/..'; window.relearn.absBaseUri='https:\\/\\/static.makehumancommunity.org'; window.relearn.disableInlineCopyToClipboard=false; window.relearn.enableBlockCodeWrap=true; // translations window.T_Copy_to_clipboard = `Copy text to clipboard`; window.T_Copied_to_clipboard = `Text copied to clipboard!`; window.T_Link_copied_to_clipboard = `Link copied to clipboard!`; window.T_Reset_view = `Reset view`; window.T_View_reset = `View reset!`; window.T_No_results_found = `No results found for \"{0}\"`; window.T_N_results_found = `{1} results found for \"{0}\"`; window.T_Browser_unsupported_feature = `This browser doesn't support this feature`; // variant stuff window.relearn.themevariants = [ 'makehuman' ]; window.relearn.customvariantprefix = \"my-custom-\"; window.relearn.changeVariant = function(variant) { var oldVariant = document.documentElement.dataset.rThemeVariant; window.localStorage.setItem(window.relearn.absBaseUri + \"/variant\", variant); document.documentElement.dataset.rThemeVariant = variant; if (oldVariant != variant) { document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) ); window.relearn.markVariant(); } } window.relearn.markVariant = function() { var variant = window.localStorage.getItem(window.relearn.absBaseUri + \"/variant\"); document.querySelectorAll(\".R-variantswitcher select\").forEach((select) => {select.value = variant;}); } window.relearn.initVariant = function() { var variant = window.localStorage.getItem(window.relearn.absBaseUri + \"/variant\") ?? \"\"; if( !variant || (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) || (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + \"/variantstylesheet-\" + variant)) ){ variant = window.relearn.themevariants[0]; window.localStorage.setItem(window.relearn.absBaseUri + \"/variant\", variant); } document.documentElement.dataset.rThemeVariant = variant; } window.relearn.initVariant(); window.relearn.markVariant(); :root { --MAIN-WIDTH-MAX: 1000rem; } Included assets MakeHuman Community &nbsp;>&nbsp; Assets &nbsp;>&nbsp; Asset Packs &nbsp;>&nbsp; Hair editor Hair editor Geometry nodes hair and fur, necessary for the hair editor: mirror1 , mirror2 (18 mb) Included assets This pack contains two blend files (&ldquo;hair.blend&rdquo; and &ldquo;fur.blend&rdquo;), both by Tom\u00e1\u0161 Klecer. Each contain template hair styles. MakeHuman Community Search Submenu News News Banning AI bots by IP Community is moving to discord Community serv",
  "downloaded": {
   "makehuman_system_assets_cc0.zip": 280737770,
   "clothes_materials01_cc0.zip": 98124273,
   "dress01_cc0.zip": 46598791,
   "eyebrows01_cc0.zip": 11477790,
   "hair01_cc0.zip": 227775853,
+  "haireditor.zip": 18251712,
   "pants01_cc0.zip": 21908723,
   "shirts01_cc0.zip": 24479483,
   "shoes01_cc0.zip": 82953569,
@@ -272,7 +274,6 @@
   "dress03_cc-by.zip",
   "hair02_ccby.zip",
   "hair03_ccby.zip",
-  "haireditor.zip",
   "pants02_ccby.zip",
   "pants03_ccby.zip",
   "shirts02_ccby.zip",
@@ -282,5 +283,5 @@
   "suits03_cc-by.zip",
   "suits04_cc-by.zip"
  ],
- "people_s": 149.7
+ "people_s": 206.0
 }

@@ -4,6 +4,7 @@
   "dress01_cc0.zip": "(True, None, False)",
   "eyebrows01_cc0.zip": "(True, None, False)",
   "hair01_cc0.zip": "(True, None, False)",
+  "haireditor.zip": "(True, None, False)",
   "makehuman_system_assets_cc0.zip": "(True, None, False)",
   "pants01_cc0.zip": "(True, None, False)",
   "shirts01_cc0.zip": "(True, None, False)",
@@ -28,6 +29,36 @@
   "hair": 35,
   "clothes": 102
  },
+ "hair_blend": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/hair/haireditor/hair.blend",
+ "curve_hairs": [
+  "wild_thick_moustache",
+  "wild_thick_eyebrow_cards",
+  "wild_thick_eyebrow",
+  "wild_thick_beard_cards",
+  "wild_thick_beard",
+  "wild_moustache",
+  "wild_eyebrow",
+  "wild_beard",
+  "tail_base",
+  "straight_hair_to_shoulder",
+  "short_ponnytail_cards",
+  "short_ponnytail",
+  "short_hedgehog",
+  "short_crown",
+  "short_cap",
+  "Light",
+  "hedgehog",
+  "hair_to_shoulder",
+  "empty_hair",
+  "Cube",
+  "Camera",
+  "basic_short_hair",
+  "basic_lashes_upper_cards",
+  "basic_lashes_upper",
+  "basic_lashes_lower_cards",
+  "basic_lashes_lower",
+  "back_pigtail"
+ ],
  "man_south_asian": {
   "macro": {
    "gender": 1.0,
@@ -51,12 +82,75 @@
   "Teeth": "teeth_base",
   "Tongue": "tongue01",
   "rig": "default",
-  "worn": [
-   "short02",
-   "male_casualsuit03",
-   "toigo_ankle_boots_male"
+  "curve_hair": [
+   "short_crown -> {'FINISHED'} ['Curves', 'short_crown']",
+   "wild_beard -> {'FINISHED'} ['wild_beard']"
   ],
-  "secs": 4.6
+  "hair_mat": {
+   "Curves": {},
+   "short_crown": {
+    "Group": [
+     [
+      "Color 1",
+      "(0.11699999868869781, 0.09300000220537186, 0.04699999839067459, 1.0)"
+     ],
+     [
+      "Color 2",
+      "(0.03099999949336052, 0.01600000075995922, 0.004000000189989805, 1.0)"
+     ],
+     [
+      "Darken root",
+      "0.5"
+     ],
+     [
+      "Root color length",
+      "0.5"
+     ],
+     [
+      "Random color",
+      "1.0"
+     ],
+     [
+      "Noise Scale",
+      "250.0"
+     ]
+    ]
+   },
+   "wild_beard": {
+    "Group": [
+     [
+      "Color 1",
+      "(0.11699999868869781, 0.09300000220537186, 0.04699999839067459, 1.0)"
+     ],
+     [
+      "Color 2",
+      "(0.03099999949336052, 0.01600000075995922, 0.004000000189989805, 1.0)"
+     ],
+     [
+      "Darken root",
+      "0.5"
+     ],
+     [
+      "Root color length",
+      "0.5"
+     ],
+     [
+      "Random color",
+      "1.0"
+     ],
+     [
+      "Noise Scale",
+      "250.0"
+     ]
+    ]
+   }
+  },
+  "hair_set": [],
+  "worn": [
+   "male_casualsuit03",
+   "shoes01"
+  ],
+  "secs": 8.3
  },
  "woman_young": {
   "macro": {
@@ -86,7 +180,7 @@
    "female_casualsuit02",
    "toigo_ankle_boots_female"
   ],
-  "secs": 6.8
+  "secs": 4.1
  },
  "old_man": {
   "macro": {
@@ -111,13 +205,76 @@
   "Teeth": "teeth_base",
   "Tongue": "tongue01",
   "rig": "default",
+  "curve_hair": [
+   "basic_short_hair -> {'FINISHED'} ['Curves.001', 'basic_short_hair']",
+   "wild_thick_beard -> {'FINISHED'} ['wild_thick_beard']"
+  ],
+  "hair_mat": {
+   "Curves.001": {},
+   "basic_short_hair": {
+    "Group": [
+     [
+      "Color 1",
+      "(0.11699999868869781, 0.09300000220537186, 0.04699999839067459, 1.0)"
+     ],
+     [
+      "Color 2",
+      "(0.03099999949336052, 0.01600000075995922, 0.004000000189989805, 1.0)"
+     ],
+     [
+      "Darken root",
+      "0.5"
+     ],
+     [
+      "Root color length",
+      "0.5"
+     ],
+     [
+      "Random color",
+      "1.0"
+     ],
+     [
+      "Noise Scale",
+      "250.0"
+     ]
+    ]
+   },
+   "wild_thick_beard": {
+    "Group": [
+     [
+      "Color 1",
+      "(0.11699999868869781, 0.09300000220537186, 0.04699999839067459, 1.0)"
+     ],
+     [
+      "Color 2",
+      "(0.03099999949336052, 0.01600000075995922, 0.004000000189989805, 1.0)"
+     ],
+     [
+      "Darken root",
+      "0.5"
+     ],
+     [
+      "Root color length",
+      "0.5"
+     ],
+     [
+      "Random color",
+      "1.0"
+     ],
+     [
+      "Noise Scale",
+      "250.0"
+     ]
+    ]
+   }
+  },
+  "hair_set": [],
   "worn": [
-   "short01",
    "toigo_fisherman_sweater",
    "toigo_wool_pants",
    "shoes03"
   ],
-  "secs": 2.4
+  "secs": 15.9
  },
  "woman_african": {
   "macro": {
@@ -147,7 +304,7 @@
    "female_elegantsuit01",
    "toigo_ankle_boots_female"
   ],
-  "secs": 2.4
+  "secs": 6.0
  },
  "bones": {
   "man_south_asian": [
@@ -400,10 +557,10 @@
   ]
  },
  "render_s": {
-  "lineup": 26.8,
-  "man_south_asian": 23.1,
-  "woman_young": 23.1,
-  "old_man": 23.6,
-  "woman_african": 23.5
+  "lineup": 30.4,
+  "man_south_asian": 26.5,
+  "woman_young": 26.3,
+  "old_man": 27.5,
+  "woman_african": 26.7
  }
 }
