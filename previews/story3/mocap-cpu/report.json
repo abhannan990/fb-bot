@@ -1,0 +1,358 @@
+{
+ "packs": {
+  "clothes_materials01_cc0.zip": "(True, None, False)",
+  "dress01_cc0.zip": "(True, None, False)",
+  "eyebrows01_cc0.zip": "(True, None, False)",
+  "hair01_cc0.zip": "(True, None, False)",
+  "haireditor.zip": "(True, None, False)",
+  "makehuman_system_assets_cc0.zip": "(True, None, False)",
+  "pants01_cc0.zip": "(True, None, False)",
+  "shirts01_cc0.zip": "(True, None, False)",
+  "shoes01_cc0.zip": "(True, None, False)",
+  "skins01_cc0.zip": "(True, None, False)",
+  "skins02_cc0.zip": "(True, None, False)",
+  "skins03_cc0.zip": "(True, None, False)",
+  "suits01_cc0.zip": "(True, None, False)",
+  "suits02_cc0.zip": "(True, None, False)",
+  "suits05_cc0.zip": "(True, None, False)",
+  "system_clothes_materials01_cc0.zip": "(True, None, False)",
+  "system_hair_materials01_cc0.zip": "(True, None, False)",
+  "system_hair_materials02_cc0.zip": "(True, None, False)"
+ },
+ "counts": {
+  "skins": 79,
+  "eyes": 2,
+  "eyebrows": 26,
+  "eyelashes": 4,
+  "teeth": 6,
+  "tongue": 1,
+  "hair": 35,
+  "clothes": 102
+ },
+ "hair_blend": "/home/runner/.config/blender/5.3/extensions/.user/user_default/mpfb/data/hair/haireditor/hair.blend",
+ "curve_hairs": [
+  "wild_thick_moustache",
+  "wild_thick_eyebrow_cards",
+  "wild_thick_eyebrow",
+  "wild_thick_beard_cards",
+  "wild_thick_beard",
+  "wild_moustache",
+  "wild_eyebrow",
+  "wild_beard",
+  "tail_base",
+  "straight_hair_to_shoulder",
+  "short_ponnytail_cards",
+  "short_ponnytail",
+  "short_hedgehog",
+  "short_crown",
+  "short_cap",
+  "Light",
+  "hedgehog",
+  "hair_to_shoulder",
+  "empty_hair",
+  "Cube",
+  "Camera",
+  "basic_short_hair",
+  "basic_lashes_upper_cards",
+  "basic_lashes_upper",
+  "basic_lashes_lower_cards",
+  "basic_lashes_lower",
+  "back_pigtail"
+ ],
+ "man_south_asian": {
+  "macro": {
+   "gender": 1.0,
+   "age": 0.5,
+   "muscle": 0.6,
+   "weight": 0.5,
+   "proportions": 0.5,
+   "height": 0.55,
+   "cupsize": 0.5,
+   "firmness": 0.5,
+   "race": {
+    "asian": 0.45,
+    "caucasian": 0.35,
+    "african": 0.2
+   }
+  },
+  "skin": "young_asian_male",
+  "Eyes": "high-poly",
+  "Eyebrows": "eyebrow001",
+  "Eyelashes": "eyelashes01",
+  "Teeth": "teeth_base",
+  "Tongue": "tongue01",
+  "rig": "cmu_mb",
+  "eye_mat": {
+   "EnhancedEye": [
+    [
+     "Clearcoat",
+     "0.4000000059604645"
+    ],
+    [
+     "Clearcoat Roughness",
+     "0.0"
+    ],
+    [
+     "EyeWhiteColor",
+     "(1.0, 1.0, 1.0, 1.0)"
+    ],
+    [
+     "InnerLayerRoughness",
+     "0.05000000074505806"
+    ],
+    [
+     "IrisBumpStrength",
+     "0.30000001192092896"
+    ],
+    [
+     "IrisClockwiseMult",
+     "3.5"
+    ],
+    [
+     "IrisFeatureScale",
+     "16.899999618530273"
+    ],
+    [
+     "IrisMajorColor",
+     "(0.18447503447532654, 0.48514994978904724, 0.913098931312561, 1.0)"
+    ],
+    [
+     "IrisMinorColor",
+     "(0.1144353598356247, 0.15896086394786835, 0.4072403311729431, 1.0)"
+    ],
+    [
+     "IrisRadialMult",
+     "0.30000001192092896"
+    ],
+    [
+     "IrisSection1End",
+     "0.10000000149011612"
+    ],
+    [
+     "IrisSection2End",
+     "0.800000011920929"
+    ],
+    [
+     "IrisSection3End",
+     "0.8500000238418579"
+    ],
+    [
+     "IrisSection4Color",
+     "(0.056128498166799545, 0.05612850934267044, 0.11697070300579071, 1.0)"
+    ],
+    [
+     "IrisToEyeWhiteRelation",
+     "0.38999998569488525"
+    ],
+    [
+     "OuterLayerAlpha",
+     "1.0"
+    ],
+    [
+     "OuterLayerColor",
+     "(1.0, 1.0, 1.0, 1.0)"
+    ],
+    [
+     "OuterLayerIOR",
+     "1.3300000429153442"
+    ],
+    [
+     "OuterLayerRoughness",
+     "0.0"
+    ],
+    [
+     "OuterLayerTransmission",
+     "1.0"
+    ],
+    [
+     "PupilColor",
+     "(0.0, 0.0, 0.0, 1.0)"
+    ],
+    [
+     "PupilSize",
+     "0.30000001192092896"
+    ]
+   ]
+  },
+  "eye_set": [
+   "EnhancedEye.IrisMajorColor",
+   "EnhancedEye.IrisMinorColor",
+   "EnhancedEye.IrisSection4Color"
+  ],
+  "curve_hair": [
+   "basic_short_hair -> {'FINISHED'}",
+   "wild_thick_beard -> {'FINISHED'}"
+  ],
+  "mods": {
+   "basic_short_hair": [
+    [
+     "Surface Deform",
+     "NODES",
+     "Surface Deform"
+    ],
+    [
+     "GeometryNodes_basic_short",
+     "NODES",
+     "Duplicate Hair Curves"
+    ],
+    [
+     "Set Hair Curve Profile",
+     "NODES",
+     "Set Hair Curve Profile.005"
+    ],
+    [
+     "Curl Hair Curves",
+     "NODES",
+     "Curl Hair Curves"
+    ],
+    [
+     "Hair Curves Noise",
+     "NODES",
+     "Hair Curves Noise"
+    ],
+    [
+     "Frizz Hair Curves",
+     "NODES",
+     "Frizz Hair Curves"
+    ],
+    [
+     "Roll Hair Curves",
+     "NODES",
+     "Roll Hair Curves"
+    ],
+    [
+     "Clump Hair Curves",
+     "NODES",
+     "Clump Hair Curves"
+    ]
+   ],
+   "wild_thick_beard": [
+    [
+     "Surface Deform",
+     "NODES",
+     "Surface Deform.001"
+    ],
+    [
+     "Set Hair Curve Profile",
+     "NODES",
+     "Set Hair Curve Profile.004"
+    ],
+    [
+     "Duplicate Hair Curves.001",
+     "NODES",
+     "Duplicate Hair Curves.001"
+    ],
+    [
+     "Curl Hair Curves",
+     "NODES",
+     "Curl Hair Curves.001"
+    ],
+    [
+     "Hair Curves Noise",
+     "NODES",
+     "Hair Curves Noise.001"
+    ],
+    [
+     "Clump Hair Curves",
+     "NODES",
+     "Clump Hair Curves.001"
+    ],
+    [
+     "Frizz Hair Curves",
+     "NODES",
+     "Frizz Hair Curves.001"
+    ],
+    [
+     "Roll Hair Curves",
+     "NODES",
+     "Roll Hair Curves.001"
+    ]
+   ]
+  },
+  "density_before": [
+   0.30000001192092896,
+   0.5
+  ],
+  "hair_set": [
+   "Group.Color 1",
+   "Group.Color 1"
+  ],
+  "worn": [
+   "male_casualsuit04",
+   "toigo_ankle_boots_male"
+  ],
+  "secs": 8.2
+ },
+ "bvh_bones": [
+  "Hips",
+  "LHipJoint",
+  "LeftUpLeg",
+  "LeftLeg",
+  "LeftFoot",
+  "LeftToeBase",
+  "RHipJoint",
+  "RightUpLeg",
+  "RightLeg",
+  "RightFoot",
+  "RightToeBase",
+  "LowerBack",
+  "Spine",
+  "Spine1",
+  "Neck",
+  "Neck1",
+  "Head",
+  "LeftShoulder",
+  "LeftArm",
+  "LeftForeArm",
+  "LeftHand",
+  "LeftFingerBase",
+  "LeftHandIndex1",
+  "LThumb",
+  "RightShoulder",
+  "RightArm",
+  "RightForeArm",
+  "RightHand",
+  "RightFingerBase",
+  "RightHandIndex1",
+  "RThumb"
+ ],
+ "bvh_frames": [
+  1,
+  69
+ ],
+ "bvh_scale": 0.0565782338203935,
+ "matched": [
+  "Hips",
+  "LHipJoint",
+  "LeftUpLeg",
+  "LeftLeg",
+  "LeftFoot",
+  "LeftToeBase",
+  "LowerBack",
+  "Spine",
+  "Spine1",
+  "LeftShoulder",
+  "LeftArm",
+  "LeftForeArm",
+  "LeftHand",
+  "LThumb",
+  "LeftFingerBase",
+  "Neck",
+  "Neck1",
+  "Head",
+  "RightShoulder",
+  "RightArm",
+  "RightForeArm",
+  "RightHand",
+  "RThumb",
+  "RightFingerBase",
+  "RHipJoint",
+  "RightUpLeg",
+  "RightLeg",
+  "RightFoot",
+  "RightToeBase"
+ ],
+ "floor_shift": -0.052676972001791,
+ "anim_s": 1281.3,
+ "anim_frames": 69
+}
