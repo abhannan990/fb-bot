@@ -130,7 +130,7 @@ jobs:
           STORY_CAP_WORDS=1 python -m story.look_a compose /tmp/s/tl.json --frames /tmp/frames --out /tmp/$SLUG.mp4
           ffmpeg -loglevel error -y -i /tmp/$SLUG.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k previews/story4/$SLUG.mp4
           cp /tmp/frames/render_log_p*.json /tmp/frames/kernel_log_p*.json previews/story4/ 2>/dev/null || true
-          for f in previews/story4/render_log_p*.json previews/story4/kernel_log_p*.json; do [ -f "$f" ] && mv "$f" "previews/story4/$SLUG-$(basename $f)"; done
+          for f in previews/story4/render_log_p*.json previews/story4/kernel_log_p*.json; do if [ -f "$f" ]; then mv "$f" "previews/story4/$SLUG-$(basename $f)"; fi; done
       - name: Save
         if: always()
         run: |
