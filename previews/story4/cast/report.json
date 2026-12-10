@@ -553,7 +553,7 @@
    "male_elegantsuit01",
    "shoes02"
   ],
-  "secs": 8.7
+  "secs": 8.1
  },
  "man_runner": {
   "macro": {
@@ -732,7 +732,7 @@
    "male_casualsuit01",
    "shoes01"
   ],
-  "secs": 10.9
+  "secs": 10.7
  },
  "man_african": {
   "macro": {
@@ -903,7 +903,7 @@
    "male_casualsuit05",
    "shoes01"
   ],
-  "secs": 12.4
+  "secs": 12.3
  },
  "man_heavy": {
   "macro": {
@@ -1082,7 +1082,7 @@
    "male_casualsuit06",
    "shoes02"
   ],
-  "secs": 9.0
+  "secs": 8.6
  },
  "woman_young": {
   "macro": {
@@ -1263,7 +1263,7 @@
    "toigo_dress_with_tiered_skirt",
    "toigo_ballet_flats"
   ],
-  "secs": 20.8
+  "secs": 20.4
  },
  "woman_african": {
   "macro": {
@@ -1434,7 +1434,7 @@
    "female_elegantsuit01",
    "toigo_ankle_boots_female"
   ],
-  "secs": 16.1
+  "secs": 15.9
  },
  "woman_asian": {
   "macro": {
@@ -1610,7 +1610,7 @@
    "female_casualsuit01",
    "shoes05"
   ],
-  "secs": 14.5
+  "secs": 14.2
  },
  "old_man": {
   "macro": {
@@ -1834,7 +1834,17 @@
    "toigo_wool_pants",
    "shoes03"
   ],
-  "secs": 19.9
+  "secs": 19.6
+ },
+ "baked_sum": {
+  "man_african": 3.248,
+  "man_heavy": 3.141,
+  "man_runner": 3.139,
+  "man_south_asian": 3.06,
+  "old_man": 3.023,
+  "woman_african": 3.029,
+  "woman_asian": 3.025,
+  "woman_young": 2.963
  },
  "baked_shapes": [
   "man_african",
@@ -2571,14 +2581,14 @@
   ]
  },
  "render_s": {
-  "lineup": 33.6,
-  "man_south_asian": 35.6,
-  "man_runner": 35.3,
-  "man_african": 34.6,
-  "man_heavy": 34.1,
-  "woman_young": 43.2,
-  "woman_african": 34.2,
-  "woman_asian": 39.3,
-  "old_man": 39.3
+  "lineup": 33.4,
+  "man_south_asian": 35.2,
+  "man_runner": 35.1,
+  "man_african": 34.1,
+  "man_heavy": 33.8,
+  "woman_young": 42.6,
+  "woman_african": 33.8,
+  "woman_asian": 38.6,
+  "old_man": 38.3
  }
 }
