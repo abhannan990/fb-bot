@@ -62,7 +62,7 @@ jobs:
           read SLUG SCENE < story4/current-cpu.txt
           echo "slug=$SLUG" >> $GITHUB_OUTPUT; echo "scene=$SCENE" >> $GITHUB_OUTPUT
           mkdir -p story4/out/$SLUG /tmp/s
-          python -c "import json,sys;d=json.load(open('story3/reels/first3.json'))[sys.argv[1]];json.dump({'beats':d['beats'],'title':d['title']},open('/tmp/s/story.json','w'))" $SLUG
+          python -c "import json,sys;d=json.load(open('story3/reels/first3.json'))[sys.argv[1]];json.dump({k:d[k] for k in ('beats','title','speed') if k in d},open('/tmp/s/story.json','w'))" $SLUG
           python -m story.look_b /tmp/s/story.json --timeline /tmp/s/tl.json --timeline-only
           cp /tmp/s/tl.json story4/out/$SLUG/tl.json
           git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
