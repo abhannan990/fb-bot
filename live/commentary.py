@@ -37,8 +37,11 @@ LANG_RULES = {
            "and Geo Super at their most exciting: energetic, punchy and passionate, mixing in the common English cricket words people really use "
            "(shot, boundary, over, wicket, run rate, partnership, bowler, cover drive), written in Urdu script. "
            "Everything in Urdu script, including player and team names: never Roman Urdu, never Latin letters."),
-    "hi": ("Write in natural spoken Hindi, in Devanagari, the way Indian TV commentators talk: lively and flowing, "
-           "mixing in the common English cricket words people really use, written in Devanagari."),
+    "hi": ("Write in natural spoken Hindi the way Indian TV commentators really talk (Hinglish): Hindi words in "
+           "Devanagari, but every player name, team name and English cricket word (over, run rate, boundary, four, six, "
+           "wicket, bowler, short ball, yorker, cover drive, mid-on, LBW, partnership...) stays in English, in Latin "
+           "letters, exactly as spelled in the facts. Never write names or cricket words in Devanagari. Simple everyday "
+           "Hindi, never formal or bookish words."),
     "en": ("Write in natural spoken English, like a top international TV cricket commentator: big voice, high energy, "
            "punchy and colourful phrases, vivid but accurate, the style of the most exciting world-feed broadcasts."),
 }
@@ -163,6 +166,8 @@ def _script_ok(j):
     text = re.sub(r'"(caller|expert|lines|who|text)"|caller|expert', "", text)
     latin = len(re.findall(r"[A-Za-z]", text))
     own = len(re.findall(r"[\u0600-\u06FF]" if LANG == "ur" else r"[\u0900-\u097F]", text))
+    if LANG == "hi":                          # Hinglish: names and cricket words stay in English
+        return own > 0 and own >= 0.35 * (latin + own)
     return own > 0 and latin <= 0.15 * (latin + own)
 
 
@@ -226,17 +231,71 @@ def _shout(short, kind):
     return s if s.endswith(("!", "?")) else s + "."
 
 
+# Hindi commentators say these in English. Translated, they come out as bookish Hindi or garbled Devanagari
+# that the voice mispronounces, so they (and every name) are kept in English when we translate.
+CRICKET_WORDS = sorted({w.strip() for w in """over, overs, maiden, run rate, required rate, boundary, boundaries, four, fours,
+six, sixes, wicket, wickets, bowler, bowlers, batter, batters, batsman, short ball, yorker, bouncer, full toss, good length,
+length ball, off stump, middle stump, leg stump, stumps, off side, leg side, extra cover, cover drive, straight drive,
+cover, covers, backward point, point, gully, slip, slips, first slip, second slip, mid-on, mid-off, midwicket,
+mid-wicket, square leg, fine leg, third man, long-on, long-off, deep square, keeper, wicketkeeper, inside edge,
+outside edge, pull shot, reverse sweep, sweep, flick, LBW, run out, stumped, single, singles, partnership, inswinger,
+outswinger, spinner, pacer, seamer, no ball, no-ball, wide, free hit, DRS, review, innings, target, powerplay, fifty,
+half-century, hundred, century, non-striker, crease, umpire, captain, economy, Test, ODI, T20I, T20, back foot,
+front foot, bouncer, googly, doosra, leg-break, off-break, full, short""".replace("\n", " ").split(",")}, key=len, reverse=True)
+NAMES = set()                                  # player and team names of the match (filled by the Writer)
+
+
+def learn_names(view):
+    """Remember this match's player and team names, so translation keeps them in English."""
+    try:
+        names = [view.get("bat_team"), view.get("bowl_team"), (view.get("bowler") or {}).get("name")]
+        names += [b.get("name") for b in view.get("crease") or []]
+        names += [f[2] for f in view.get("fow") or [] if len(f) >= 3]
+        for n in names:
+            if n and isinstance(n, str):
+                NAMES.add(n.strip())
+                NAMES.update(p for p in n.split() if len(p) > 2 and p[0].isupper())
+    except Exception:
+        pass
+
+
+def _protect(text):
+    """Swap names and cricket words for tokens the translator leaves alone; returns (text, tokens)."""
+    keep = []
+
+    def tok(m):
+        keep.append(m.group(0))
+        return f"Q{len(keep)}Z"
+    words = sorted(NAMES | set(CRICKET_WORDS), key=len, reverse=True)
+    words = [w for w in words if w and len(w) > 1]
+    if words:
+        text = re.sub(r"(?<![A-Za-z])(" + "|".join(re.escape(w) for w in words) + r")(?![A-Za-z])", tok, text,
+                      flags=re.I)
+    # any other capitalised word inside a sentence is a name too (fielders, umpires, grounds)
+    text = re.sub(r"(?<=[a-z,;] )([A-Z][a-z'\-]+(?: [A-Z][a-z'\-]+)*)", tok, text)
+    return text, keep
+
+
 def translate(text, lang):
-    """Free Google Translate (no key) for when the AI is out of its free limit."""
+    """Free Google Translate (no key) for when the AI is out of its free limit.
+    Hindi keeps names and cricket words in English (Hinglish), the way Indian commentators talk."""
+    keep = []
+    if lang == "hi":
+        text, keep = _protect(text)
     try:
         import requests
         r = requests.get("https://translate.googleapis.com/translate_a/single",
                          params={"client": "gtx", "sl": "en", "tl": lang, "dt": "t", "q": text}, timeout=8)
         r.raise_for_status()
-        return "".join(p[0] for p in r.json()[0] if p and p[0]).strip()
+        out = "".join(p[0] for p in r.json()[0] if p and p[0]).strip()
     except Exception as e:
         log(f"translate failed: {str(e)[:80]}")
         return ""
+    for i, w in reversed(list(enumerate(keep, 1))):
+        out = re.sub(rf"Q\s*{i}\s*Z", w, out, flags=re.I)
+    if re.search(r"Q\s*\d+\s*Z", out, re.I):     # the translator mangled a token: don't read it out
+        out = re.sub(r"Q\s*\d+\s*Z", "", out, flags=re.I)
+    return re.sub(r"\s+", " ", out).strip()
 
 
 def feed_lines(ev):
@@ -307,7 +366,8 @@ class Writer:
             if _script_ok(j):
                 return j
             log("AI answered in the wrong script, asking again")
-            prompt += "\nIMPORTANT: your last answer used Roman/Latin letters. Write every word, including names and English cricket words, in " + ("Urdu script." if LANG == "ur" else "Devanagari." if LANG == "hi" else "English.")
+            prompt += ("\nIMPORTANT: your last answer had too much English. Write the Hindi words in Devanagari; only names and cricket words stay in English."
+                       if LANG == "hi" else "\nIMPORTANT: your last answer used Roman/Latin letters. Write every word, including names and English cricket words, in " + ("Urdu script." if LANG == "ur" else "English."))
         return None
 
     def _groq(self, prompt):
@@ -426,6 +486,7 @@ class Writer:
 
     def _feed(self, ev, view):
         """The feed's own lines for this ball, translated when the stream is not in English."""
+        learn_names(view)
         out = feed_lines(ev)
         if not out or LANG == "en":
             return out
@@ -525,6 +586,7 @@ class Writer:
             extra.append(f"We are live from {view['venue']}.")
         extra.append("Tell us in the comments who you think wins this, and hit like if you are enjoying it.")
         if LANG != "en":
+            learn_names(view)
             extra = [x for x in (translate(e, LANG) for e in extra[:3]) if x]
         opts += [e for e in extra if len(e) > 3]
         fresh = [o for o in opts if o not in self.recent[-8:]]
