@@ -1,0 +1,495 @@
+{
+ "total": 23.381770833333334,
+ "lead": 0.3,
+ "beats": [
+  {
+   "sec": 1.8,
+   "say": "Why is tank armour slanted?",
+   "shot": "shell in slow motion an inch from a sloped steel plate, camera orbiting it",
+   "i": 0,
+   "start": 0.0,
+   "words": [
+    [
+     "Why",
+     0.37141599999999997,
+     0.478541
+    ],
+    [
+     "is",
+     0.478583,
+     0.576791
+    ],
+    [
+     "tank",
+     0.585708,
+     0.817833
+    ],
+    [
+     "armour",
+     0.826791,
+     0.9874989999999999
+    ],
+    [
+     "slanted?",
+     0.9875,
+     1.3178750000000001
+    ]
+   ],
+   "dur": 1.483583
+  },
+  {
+   "sec": 2.4,
+   "say": "Take a steel plate one hundred millimetres thick.",
+   "shot": "plate stands upright, thickness ruler glows",
+   "num": "100 mm",
+   "i": 1,
+   "start": 1.483583,
+   "words": [
+    [
+     "Take",
+     1.603583,
+     1.683916
+    ],
+    [
+     "a",
+     1.683916,
+     1.719624
+    ],
+    [
+     "steel",
+     1.728583,
+     1.942874
+    ],
+    [
+     "plate",
+     1.9428750000000001,
+     2.192875
+    ],
+    [
+     "one",
+     2.201791,
+     2.299999
+    ],
+    [
+     "hundred",
+     2.3,
+     2.541083
+    ],
+    [
+     "millimetres",
+     2.541083,
+     2.9428739999999998
+    ],
+    [
+     "thick.",
+     2.942875,
+     3.2375
+    ]
+   ],
+   "dur": 1.9285419999999995
+  },
+  {
+   "sec": 2.2,
+   "say": "A shell flying level goes straight through those hundred millimetres.",
+   "shot": "x-ray side view: straight path line through vertical plate",
+   "i": 2,
+   "start": 3.4121249999999996,
+   "words": [
+    [
+     "A",
+     3.5321249999999997,
+     3.567833
+    ],
+    [
+     "shell",
+     3.5767909999999996,
+     3.8446659999999997
+    ],
+    [
+     "flying",
+     3.853583,
+     4.219666
+    ],
+    [
+     "level",
+     4.3982079999999995,
+     4.630332999999999
+    ],
+    [
+     "goes",
+     4.630375,
+     4.782166
+    ],
+    [
+     "straight",
+     4.7910829999999995,
+     5.2107079999999995
+    ],
+    [
+     "through",
+     5.3,
+     5.532125
+    ],
+    [
+     "those",
+     5.532125,
+     5.70175
+    ],
+    [
+     "hundred",
+     5.7107079999999995,
+     5.9160829999999995
+    ],
+    [
+     "millimetres.",
+     5.925,
+     6.469625
+    ]
+   ],
+   "dur": 3.22325
+  },
+  {
+   "sec": 2.6,
+   "say": "Now tilt the same plate sixty degrees.",
+   "shot": "plate rotates back, angle arc draws",
+   "num": "60\u00b0",
+   "i": 3,
+   "start": 6.635375,
+   "words": [
+    [
+     "Now",
+     6.755375,
+     6.889291
+    ],
+    [
+     "tilt",
+     6.8982079999999995,
+     7.058915999999999
+    ],
+    [
+     "the",
+     7.067875,
+     7.130375
+    ],
+    [
+     "same",
+     7.130375,
+     7.4160829999999995
+    ],
+    [
+     "plate",
+     7.4160829999999995,
+     7.701790999999999
+    ],
+    [
+     "sixty",
+     7.782125,
+     8.067833
+    ],
+    [
+     "degrees.",
+     8.067875,
+     8.505375
+    ]
+   ],
+   "dur": 2.0446250000000017
+  },
+  {
+   "sec": 3.0,
+   "say": "The shell now has to cross two hundred millimetres of steel.",
+   "shot": "same path line now long and diagonal through the plate, number doubles",
+   "num": "200 mm",
+   "i": 4,
+   "start": 8.680000000000001,
+   "words": [
+    [
+     "The",
+     8.8,
+     8.835708
+    ],
+    [
+     "shell",
+     8.844625,
+     9.058916
+    ],
+    [
+     "now",
+     9.058916,
+     9.273207
+    ],
+    [
+     "has",
+     9.282125,
+     9.425
+    ],
+    [
+     "to",
+     9.425,
+     9.478583
+    ],
+    [
+     "cross",
+     9.4875,
+     9.7375
+    ],
+    [
+     "two",
+     9.746416,
+     9.933916
+    ],
+    [
+     "hundred",
+     9.942875,
+     10.157166
+    ],
+    [
+     "millimetres",
+     10.166083,
+     10.541083
+    ],
+    [
+     "of",
+     10.541083,
+     10.576791
+    ],
+    [
+     "steel.",
+     10.576791,
+     10.942874
+    ]
+   ],
+   "dur": 2.4464159999999993
+  },
+  {
+   "sec": 2.4,
+   "say": "The plate didn't get thicker. The path did.",
+   "shot": "split screen: both plates side by side, same thickness markers",
+   "i": 5,
+   "start": 11.126416,
+   "words": [
+    [
+     "The",
+     11.246416,
+     11.291041
+    ],
+    [
+     "plate",
+     11.3,
+     11.55
+    ],
+    [
+     "didn't",
+     11.603583,
+     11.746416
+    ],
+    [
+     "get",
+     11.746416,
+     11.835707
+    ],
+    [
+     "thicker.",
+     11.835708,
+     12.210708
+    ],
+    [
+     "The",
+     12.514291,
+     12.549999
+    ],
+    [
+     "path",
+     12.55,
+     12.8
+    ],
+    [
+     "did.",
+     12.808916,
+     12.987499
+    ]
+   ],
+   "dur": 2.0446670000000005
+  },
+  {
+   "sec": 2.4,
+   "say": "Hit steep enough, and shells can even bounce off.",
+   "shot": "shell glances off, sparks, ricochets past camera",
+   "i": 6,
+   "start": 13.171083000000001,
+   "words": [
+    [
+     "Hit",
+     13.291083,
+     13.371458
+    ],
+    [
+     "steep",
+     13.380375,
+     13.576791
+    ],
+    [
+     "enough,",
+     13.576791,
+     13.862499
+    ],
+    [
+     "and",
+     14.175,
+     14.2375
+    ],
+    [
+     "shells",
+     14.2375,
+     14.442875
+    ],
+    [
+     "can",
+     14.451791,
+     14.514291
+    ],
+    [
+     "even",
+     14.514291,
+     14.630374
+    ],
+    [
+     "bounce",
+     14.630375,
+     14.898208
+    ],
+    [
+     "off.",
+     14.898208,
+     15.166083
+    ]
+   ],
+   "dur": 2.178542
+  },
+  {
+   "sec": 3.0,
+   "say": "That's why the T-34's forty-five millimetre front plate was set at sixty degrees.",
+   "shot": "wide hero shot of a generic WW2-style medium tank front, plate angle highlighted",
+   "num": "45 mm @ 60\u00b0",
+   "i": 7,
+   "start": 15.349625000000001,
+   "words": [
+    [
+     "That's",
+     15.469625,
+     15.558916
+    ],
+    [
+     "why",
+     15.558916,
+     15.648207
+    ],
+    [
+     "the",
+     15.657125,
+     15.719625
+    ],
+    [
+     "T-34's",
+     15.728583,
+     16.4339159
+    ],
+    [
+     "forty-five",
+     16.523208,
+     17.130333
+    ],
+    [
+     "millimetre",
+     17.130375,
+     17.46075
+    ],
+    [
+     "front",
+     17.469625,
+     17.621416
+    ],
+    [
+     "plate",
+     17.621416,
+     17.853541
+    ],
+    [
+     "was",
+     17.996416,
+     18.112499
+    ],
+    [
+     "set",
+     18.121416,
+     18.433916
+    ],
+    [
+     "at",
+     18.621416,
+     18.683916
+    ],
+    [
+     "sixty",
+     18.683916,
+     18.969624
+    ],
+    [
+     "degrees.",
+     18.969625,
+     19.416041
+    ]
+   ],
+   "dur": 4.232165999999998
+  },
+  {
+   "sec": 2.0,
+   "say": "And why almost every tank since is slanted.",
+   "shot": "back to the slow-motion shell from beat 1 (loop)",
+   "i": 8,
+   "start": 19.581791,
+   "words": [
+    [
+     "And",
+     19.701791,
+     19.791082
+    ],
+    [
+     "why",
+     19.8,
+     19.942875
+    ],
+    [
+     "almost",
+     19.942875,
+     20.201791
+    ],
+    [
+     "every",
+     20.273208,
+     20.478583
+    ],
+    [
+     "tank",
+     20.4875,
+     20.755375
+    ],
+    [
+     "since",
+     20.764291,
+     20.960707
+    ],
+    [
+     "is",
+     20.960708,
+     21.014291
+    ],
+    [
+     "slanted.",
+     21.023208,
+     21.389291
+    ]
+   ],
+   "dur": 3.799979833333335
+  }
+ ]
+}
