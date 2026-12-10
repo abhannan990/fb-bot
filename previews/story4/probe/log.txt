@@ -1,6 +1,11 @@
-00:00.354  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast man_runner 11 objects 4.2 s
-mocap man_runner 82_08.bvh 74 frames 1.7 s
+00:00.312  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast man_runner 11 objects 2.6 s
+mocap man_runner 82_08.bvh 74 frames 2.1 s
 Error: Could not allocate velocity geometry buffer. Only object and camera velocities will be used.
-Traceback (most recent call last):
-ModuleNotFoundError: No module named 'PIL'
+Error: Could not allocate velocity geometry buffer. Only object and camera velocities will be used.
+shot 1 {'dur': 3.0, 'frames': 72, 'secs': 845.9}
+cast man_south_asian 12 objects 2.8 s
+mocap man_south_asian 82_08.bvh 74 frames 2.0 s
+cast man_runner 11 objects 4.2 s
+mocap man_runner 90_16.bvh 74 frames 2.0 s
+Error: Could not allocate velocity geometry buffer. Only object and camera velocities will be used.
