@@ -36,6 +36,18 @@
   "source": "web",
   "team": "Australia"
  },
+ "alexandra-candler": {
+  "checked": 1796913281,
+  "file": null,
+  "name": "Alexandra Candler",
+  "team": "South Africa Women"
+ },
+ "alzarri-joseph": {
+  "checked": 1796915198,
+  "file": null,
+  "name": "Alzarri Joseph",
+  "team": "Gulf Giants"
+ },
  "andre-russell": {
   "checked": 1796566340,
   "credit": "khelnow.com",
@@ -44,6 +56,18 @@
   "score": 20.79,
   "source": "web",
   "team": "West Indies"
+ },
+ "annerie-dercksen": {
+  "checked": 1796913513,
+  "file": null,
+  "name": "Annerie Dercksen",
+  "team": "South Africa Women"
+ },
+ "azmatullah-omarzai": {
+  "checked": 1796915078,
+  "file": null,
+  "name": "Azmatullah Omarzai",
+  "team": "Gulf Giants"
  },
  "babar-azam": {
   "checked": 1796565849,
@@ -69,6 +93,12 @@
   "file": null,
   "name": "Brandon McMullen",
   "team": "Sharjah Warriorz"
+ },
+ "caitlin-wyngaard": {
+  "checked": 1796913685,
+  "file": null,
+  "name": "Caitlin Wyngaard",
+  "team": "South Africa Women"
  },
  "cameron-green": {
   "check": "ok",
@@ -113,7 +143,7 @@
   "team": "Sharjah Warriorz"
  },
  "daryl-mitchell": {
-  "checked": 1796849300,
+  "checked": 1796912987,
   "file": null,
   "name": "Daryl Mitchell",
   "team": "New Zealand"
@@ -127,8 +157,20 @@
   "source": "web",
   "team": "Sri Lanka"
  },
+ "david-miller": {
+  "checked": 1796915141,
+  "file": null,
+  "name": "David Miller",
+  "team": "Gulf Giants"
+ },
+ "deepti-sharma": {
+  "checked": 1796914151,
+  "file": null,
+  "name": "Deepti Sharma",
+  "team": "India Women"
+ },
  "devon-conway": {
-  "checked": 1796849250,
+  "checked": 1796912871,
   "file": null,
   "name": "Devon Conway",
   "team": "New Zealand"
@@ -162,6 +204,12 @@
   "score": 37.66,
   "source": "web",
   "team": "Dubai Capitals"
+ },
+ "eliz-mari-marx": {
+  "checked": 1796913628,
+  "file": null,
+  "name": "Eliz-Mari Marx",
+  "team": "South Africa Women"
  },
  "faf-du-plessis": {
   "check": "ok, white kit 38%",
@@ -210,7 +258,7 @@
   "team": "Sharjah Warriorz"
  },
  "glenn-phillips": {
-  "checked": 1796849331,
+  "checked": 1796913105,
   "file": null,
   "name": "Glenn Phillips",
   "team": "New Zealand"
@@ -233,6 +281,12 @@
   "source": "web",
   "team": "Pakistan"
  },
+ "harmanpreet-kaur": {
+  "checked": 1796914093,
+  "file": null,
+  "name": "Harmanpreet Kaur",
+  "team": "India Women"
+ },
  "hassan-khan": {
   "check": "ok",
   "checked": 1796753775,
@@ -243,6 +297,12 @@
   "score": 31.66,
   "source": "web",
   "team": "Dubai Capitals"
+ },
+ "heinrich-klaasen": {
+  "checked": 1796914963,
+  "file": null,
+  "name": "Heinrich Klaasen",
+  "team": "Gulf Giants"
  },
  "henry-nicholls": {
   "check": "ok, turn 0.17, white kit 63%",
@@ -255,6 +315,17 @@
   "source": "web",
   "team": "New Zealand"
  },
+ "ibrahim-zadran": {
+  "check": "ok, turn 0.18",
+  "checked": 1796914848,
+  "credit": "Afghanistan Cricket Board / CC BY 3.0 / Wikimedia Commons",
+  "ctx": "ILT20",
+  "file": "ibrahim-zadran.jpg",
+  "name": "Ibrahim Zadran",
+  "score": 23.82,
+  "source": "wikimedia-lead",
+  "team": "Gulf Giants"
+ },
  "imam-ul-haq": {
   "checked": 1796566047,
   "credit": "Dave Morton / Public domain / Wikimedia Commons",
@@ -263,6 +334,12 @@
   "score": 29.67,
   "source": "wikimedia-lead",
   "team": "Pakistan"
+ },
+ "imran-mir": {
+  "checked": 1796914790,
+  "file": null,
+  "name": "Imran Mir",
+  "team": "Gulf Giants"
  },
  "jack-clayton": {
   "check": "ok",
@@ -300,6 +377,18 @@
   "source": "web",
   "team": "India"
  },
+ "jemimah-rodrigues": {
+  "checked": 1796914034,
+  "file": null,
+  "name": "Jemimah Rodrigues",
+  "team": "India Women"
+ },
+ "jintimani-kalita": {
+  "checked": 1796914440,
+  "file": null,
+  "name": "Jintimani Kalita",
+  "team": "India Women"
+ },
  "joe-root": {
   "checked": 1796566256,
   "credit": "sportskeeda.com",
@@ -320,7 +409,7 @@
   "team": "South Africa"
  },
  "josh-inglis": {
-  "checked": 1796849213,
+  "checked": 1796912754,
   "file": null,
   "name": "Josh Inglis",
   "team": "Australia"
@@ -333,6 +422,18 @@
   "score": 20.53,
   "source": "web",
   "team": "New Zealand"
+ },
+ "karabo-meso": {
+  "checked": 1796913571,
+  "file": null,
+  "name": "Karabo Meso",
+  "team": "South Africa Women"
+ },
+ "karim-janat": {
+  "checked": 1796914676,
+  "file": null,
+  "name": "Karim Janat",
+  "team": "Dubai Capitals"
  },
  "keshav-maharaj": {
   "check": "ok, other kit 17%",
@@ -354,6 +455,12 @@
   "source": "web",
   "team": "Bangladesh"
  },
+ "kranti-gaud": {
+  "checked": 1796914325,
+  "file": null,
+  "name": "Kranti Gaud",
+  "team": "India Women"
+ },
  "kusal-mendis": {
   "checked": 1796566091,
   "credit": "cricinfo.com",
@@ -373,6 +480,18 @@
   "score": 0.5,
   "source": "web",
   "team": "New Zealand"
+ },
+ "laura-wolvaardt": {
+  "checked": 1796913225,
+  "file": null,
+  "name": "Laura Wolvaardt",
+  "team": "South Africa Women"
+ },
+ "liam-livingstone": {
+  "checked": 1796915021,
+  "file": null,
+  "name": "Liam Livingstone",
+  "team": "Gulf Giants"
  },
  "litton-das": {
   "check": "ok, team kit 64%",
@@ -427,6 +546,12 @@
   "source": "wikimedia-lead",
   "team": "Dubai Capitals"
  },
+ "marizanne-kapp": {
+  "checked": 1796913456,
+  "file": null,
+  "name": "Marizanne Kapp",
+  "team": "South Africa Women"
+ },
  "mark-adair": {
   "checked": 1796849365,
   "file": null,
@@ -445,7 +570,7 @@
   "team": "New Zealand"
  },
  "matt-renshaw": {
-  "checked": 1796849182,
+  "checked": 1796912630,
   "file": null,
   "name": "Matt Renshaw",
   "team": "Australia"
@@ -502,7 +627,7 @@
   "team": "Pakistan"
  },
  "muhammad-arfan": {
-  "checked": 1796849377,
+  "checked": 1796914733,
   "file": null,
   "name": "Muhammad Arfan",
   "team": "Dubai Capitals"
@@ -538,10 +663,22 @@
   "team": "Pakistan"
  },
  "nathan-smith": {
-  "checked": 1796849348,
+  "checked": 1796913164,
   "file": null,
   "name": "Nathan Smith",
   "team": "New Zealand"
+ },
+ "nondumiso-shangase": {
+  "checked": 1796913339,
+  "file": null,
+  "name": "Nondumiso Shangase",
+  "team": "South Africa Women"
+ },
+ "nonkululeko-mlaba": {
+  "checked": 1796913800,
+  "file": null,
+  "name": "Nonkululeko Mlaba",
+  "team": "South Africa Women"
  },
  "noor-ahmad": {
   "check": "ok",
@@ -553,6 +690,12 @@
   "score": 33.980000000000004,
   "source": "web",
   "team": "Dubai Capitals"
+ },
+ "oluhle-siyo": {
+  "checked": 1796913742,
+  "file": null,
+  "name": "Oluhle Siyo",
+  "team": "South Africa Women"
  },
  "parvez-hossain-emon": {
   "check": "ok, team kit 83%",
@@ -594,7 +737,7 @@
   "team": "Sharjah Warriorz"
  },
  "phil-salt": {
-  "checked": 1796849390,
+  "checked": 1796914500,
   "file": null,
   "name": "Phil Salt",
   "team": "Dubai Capitals"
@@ -610,7 +753,7 @@
   "team": "South Africa"
  },
  "rachin-ravindra": {
-  "checked": 1796849282,
+  "checked": 1796912929,
   "file": null,
   "name": "Rachin Ravindra",
   "team": "New Zealand"
@@ -623,6 +766,18 @@
   "score": 21.439999999999998,
   "source": "web",
   "team": "Afghanistan"
+ },
+ "rehan-ahmed": {
+  "checked": 1796914619,
+  "file": null,
+  "name": "Rehan Ahmed",
+  "team": "Dubai Capitals"
+ },
+ "richa-ghosh": {
+  "checked": 1796914209,
+  "file": null,
+  "name": "Richa Ghosh",
+  "team": "India Women"
  },
  "ripon-mondol": {
   "check": "ok, team kit 73%",
@@ -644,10 +799,16 @@
   "team": "India"
  },
  "rovman-powell": {
-  "checked": 1796849408,
+  "checked": 1796914560,
   "file": null,
   "name": "Rovman Powell",
   "team": "Dubai Capitals"
+ },
+ "sagar-kalyan": {
+  "checked": 1796914905,
+  "file": null,
+  "name": "Sagar Kalyan",
+  "team": "Gulf Giants"
  },
  "saim-ayub": {
   "checked": 1796566866,
@@ -687,8 +848,14 @@
   "source": "web",
   "team": "Pakistan"
  },
+ "sayali-satghare": {
+  "checked": 1796914382,
+  "file": null,
+  "name": "Sayali Satghare",
+  "team": "India Women"
+ },
  "scott-boland": {
-  "checked": 1796849234,
+  "checked": 1796912813,
   "file": null,
   "name": "Scott Boland",
   "team": "Australia"
@@ -713,6 +880,12 @@
   "source": "web",
   "team": "Pakistan"
  },
+ "shafali-verma": {
+  "checked": 1796913918,
+  "file": null,
+  "name": "Shafali Verma",
+  "team": "India Women"
+ },
  "shaheen-afridi": {
   "checked": 1796565881,
   "credit": "Nazly Ahmed / CC BY-SA 4.0 / Wikimedia Commons",
@@ -730,6 +903,12 @@
   "score": 21.97,
   "source": "web",
   "team": "Bangladesh"
+ },
+ "shubham-ranjane": {
+  "checked": 1796915257,
+  "file": null,
+  "name": "Shubham Ranjane",
+  "team": "Gulf Giants"
  },
  "shubman-gill": {
   "checked": 1796566191,
@@ -761,6 +940,18 @@
   "source": "web",
   "team": "South Africa"
  },
+ "smriti-mandhana": {
+  "checked": 1796913859,
+  "file": null,
+  "name": "Smriti Mandhana",
+  "team": "India Women"
+ },
+ "sneh-rana": {
+  "checked": 1796914267,
+  "file": null,
+  "name": "Sneh Rana",
+  "team": "India Women"
+ },
  "steve-smith": {
   "checked": 1796566279,
   "credit": "NAPARAZZI / CC BY-SA 2.0 / Wikimedia Commons",
@@ -771,10 +962,16 @@
   "team": "Australia"
  },
  "steven-smith": {
-  "checked": 1796849200,
+  "checked": 1796912693,
   "file": null,
   "name": "Steven Smith",
   "team": "Australia"
+ },
+ "sune-luus": {
+  "checked": 1796913397,
+  "file": null,
+  "name": "Sune Luus",
+  "team": "South Africa Women"
  },
  "suryakumar-yadav": {
   "checked": 1796566234,
@@ -837,7 +1034,7 @@
   "team": "Sharjah Warriorz"
  },
  "tom-blundell": {
-  "checked": 1796849318,
+  "checked": 1796913046,
   "file": null,
   "name": "Tom Blundell",
   "team": "New Zealand"
@@ -909,6 +1106,12 @@
   "source": "web",
   "team": "India"
  },
+ "wahidullah-zadran": {
+  "checked": 1796915313,
+  "file": null,
+  "name": "Wahidullah Zadran",
+  "team": "Gulf Giants"
+ },
  "wanindu-hasaranga": {
   "checked": 1796566078,
   "credit": "espncricinfo.com",
@@ -939,5 +1142,11 @@
   "score": 46.07,
   "source": "web",
   "team": "New Zealand"
+ },
+ "yastika-bhatia": {
+  "checked": 1796913976,
+  "file": null,
+  "name": "Yastika Bhatia",
+  "team": "India Women"
  }
 }

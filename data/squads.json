@@ -44,12 +44,14 @@
   "Dushmantha Chameera",
   "Faf du Plessis",
   "Hassan Khan",
+  "Karim Janat",
   "Marcus Stoinis",
   "Mark Adair",
   "Muhammad Arfan",
   "Muhammad Zuhaib",
   "Noor Ahmad",
   "Phil Salt",
+  "Rehan Ahmed",
   "Rovman Powell",
   "Sam Billings",
   "Sediqullah Atal",
@@ -67,6 +69,32 @@
   "Robbie Bowman",
   "Subhaan Ali",
   "Tom Edwards"
+ ],
+ "Gulf Giants": [
+  "Alzarri Joseph",
+  "Azmatullah Omarzai",
+  "David Miller",
+  "Haider Razzaq",
+  "Heinrich Klaasen",
+  "Ibrahim Zadran",
+  "Imran Mir",
+  "Liam Livingstone",
+  "Sagar Kalyan",
+  "Shubham Ranjane",
+  "Wahidullah Zadran"
+ ],
+ "India Women": [
+  "Deepti Sharma",
+  "Harmanpreet Kaur",
+  "Jemimah Rodrigues",
+  "Jintimani Kalita",
+  "Kranti Gaud",
+  "Richa Ghosh",
+  "Sayali Satghare",
+  "Shafali Verma",
+  "Smriti Mandhana",
+  "Sneh Rana",
+  "Yastika Bhatia"
  ],
  "New Zealand": [
   "Daryl Mitchell",
@@ -110,5 +138,18 @@
   "Tim Seifert",
   "Tom Banton",
   "Waqar Salamkheil"
+ ],
+ "South Africa Women": [
+  "Alexandra Candler",
+  "Annerie Dercksen",
+  "Caitlin Wyngaard",
+  "Eliz-Mari Marx",
+  "Karabo Meso",
+  "Laura Wolvaardt",
+  "Marizanne Kapp",
+  "Nondumiso Shangase",
+  "Nonkululeko Mlaba",
+  "Oluhle Siyo",
+  "Sune Luus"
  ]
 }
