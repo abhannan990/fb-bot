@@ -155,7 +155,32 @@ T = {
                 "Like the stream and subscribe so you never miss a live match."],
     },
 }
-T["hi"] = T["en"]  # Hindi uses the AI; built-in fallback in English
+# Hindi when the AI is out of its free limit: hand-written Hinglish, the way Indian TV commentators talk
+# (names and cricket words in English, so the voice says them properly). Never machine-translated.
+T["hi"] = {
+    "four": ["FOUR! {b} ने gap ढूंढ लिया, गेंद सीधी boundary के पार!", "क्या timing है {b} की, चार रन और!",
+             "शानदार shot! {b} का एक और boundary!", "{bw} की गेंद पर {b} का करारा जवाब, FOUR!"],
+    "six": ["SIX! {b} ने गेंद को stands में भेज दिया!", "बहुत बड़ा shot! {b}, सीधा rope के पार, छक्का!",
+            "{bw} की गेंद, और {b} ने उसे हवा में उड़ा दिया, SIX!"],
+    "wicket": ["OUT! {b} को वापस जाना होगा, {bw} को बड़ी सफलता!", "Wicket! {bw} ने {b} का खेल खत्म कर दिया!",
+               "गया! {b} out, और match में यह बहुत बड़ा moment है!"],
+    "fifty": ["Fifty! {b} की शानदार पारी, पचास रन पूरे!", "{b} का fifty पूरा, बेहतरीन batting!"],
+    "hundred": ["Century! {b} के सौ रन पूरे, क्या पारी है!", "शतक! {b} ने कमाल कर दिया!"],
+    "dot": ["{bw} की अच्छी गेंद, कोई रन नहीं।", "Tight line, {b} ने रोक दिया।", "{bw} pressure बना रहे हैं, dot ball।",
+            "कोई रन नहीं, बढ़िया bowling।", "{b} ने defend किया, कोई रन नहीं।"],
+    "run": ["{b} ने एक रन लिया।", "Gap में खेला, single मिल गया।", "{b} strike बदलते हैं।", "आसानी से एक रन।",
+            "{b} ने गेंद को धकेला, रन पूरा।"],
+    "extra": ["Extra रन मिला, {bw} इससे खुश नहीं होंगे।", "{bw} से गलती, extra रन।"],
+    "innings_break": ["और innings यहीं खत्म होती है!"],
+    "partnership": "यह partnership अब {pb} गेंदों में {pr} रन की हो गई है।",
+    "best_bowler": "अब तक के best bowler: {n}, {r} रन देकर {w} wicket।",
+    "rates": "Required rate {rrr} है, और current rate {crr}।",
+    "top_bat": "अब तक top scorer: {n}, {bl} गेंदों में {r} रन।",
+    "end": "Match यहीं खत्म होता है। हमारे साथ देखने के लिए शुक्रिया, अगले match में फिर मिलेंगे!",
+    "pre": ["नमस्कार! Match बस शुरू होने वाला है, हमारे साथ बने रहिए।",
+            "आज कौन जीतेगा? Comments में अपनी prediction लिखिए।",
+            "Stream को like कीजिए और channel subscribe कीजिए, ताकि कोई live match छूटे नहीं।"],
+}
 
 
 def _script_ok(j):
@@ -243,6 +268,30 @@ outswinger, spinner, pacer, seamer, no ball, no-ball, wide, free hit, DRS, revie
 half-century, hundred, century, non-striker, crease, umpire, captain, economy, Test, ODI, T20I, T20, back foot,
 front foot, bouncer, googly, doosra, leg-break, off-break, full, short""".replace("\n", " ").split(",")}, key=len, reverse=True)
 NAMES = set()                                  # player and team names of the match (filled by the Writer)
+
+
+def _extra_hi(view):
+    """The plain match lines of stat(), written in Hinglish (no translation)."""
+    x = []
+    if view.get("bat_team") and view.get("score"):
+        x.append(f"{view['bat_team']} का score {view['score']}, {view.get('overs')} overs के बाद।")
+    for c in view.get("crease") or []:
+        if c.get("name"):
+            x.append(f"{c['name']} {c.get('balls', 0)} गेंदों में {c.get('runs', 0)} रन पर खेल रहे हैं।")
+    bw = view.get("bowler") or {}
+    if bw.get("name"):
+        x.append(f"{bw['name']} के figures अब तक {bw.get('runs', 0)} रन देकर {bw.get('wkts', 0)} wicket।")
+    if view.get("crr") and not view.get("target"):
+        x.append(f"Run rate {view['crr']:.2f} का चल रहा है।")
+    if view.get("projected"):
+        x.append(f"इसी रफ़्तार से {view['bat_team']} करीब {view['projected']} तक पहुँच सकते हैं।")
+    fow = view.get("fow") or []
+    if fow and len(fow[-1]) >= 3 and fow[-1][2]:
+        x.append(f"आखिरी wicket {fow[-1][2]} का गिरा था, score तब {fow[-1][1]} था।")
+    if view.get("venue"):
+        x.append(f"हम live हैं {view['venue']} से।")
+    x.append("Comments में बताइए, आज कौन जीतेगा? और मज़ा आ रहा है तो like ज़रूर कीजिए।")
+    return x
 
 
 def learn_names(view):
@@ -499,6 +548,8 @@ class Writer:
                     res.append((j["expert"].strip(), True, False))
             else:
                 self.ai_rest = time.time() + 120   # AI limit reached: Google Translate for a while
+        if not res and LANG == "hi":
+            return []                         # no AI: our own Hinglish lines read far better than machine translation
         if not res:
             for t, ex, big in out:
                 tr = translate(t, LANG)
@@ -585,7 +636,9 @@ class Writer:
         if view.get("venue"):
             extra.append(f"We are live from {view['venue']}.")
         extra.append("Tell us in the comments who you think wins this, and hit like if you are enjoying it.")
-        if LANG != "en":
+        if LANG == "hi":
+            extra = _extra_hi(view)
+        elif LANG != "en":
             learn_names(view)
             extra = [x for x in (translate(e, LANG) for e in extra[:3]) if x]
         opts += [e for e in extra if len(e) > 3]
