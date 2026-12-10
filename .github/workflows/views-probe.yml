@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -q requests
-      - run: python tools/views_probe.py
+      - run: PYTHONPATH=. python tools/views_probe.py
         env:
           VID: s6a50uKJPag
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
