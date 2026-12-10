@@ -129,8 +129,8 @@ def s4(dur):
     for i in range(12):
         rr = K.cyl((0, -0.33 + i * 0.06, 0.235), R * 1.4, 1.1, g, rot=(0, math.radians(90), 0), v=16); rr.parent = tray
     K.key(tray, 'location', [(0, (-2.0, 0, 0)), (dur, (-0.15, 0, 0))])
-    K.number('1,000°C', (-0.7, -1.0, 0.95), 0.3, cam, col=(1.0, 0.55, 0.15), t_in=dur * 0.4)
-    K.move_cam(cam, [(0, (-2.6, -2.2, 0.55), (-0.8, 0, 0.4)), (dur, (-1.5, -2.0, 0.7), (0.1, 0, 0.55))], dur, focus=lambda t: (-1.2 + t / dur, 0, 0.3), shake=0.006)
+    K.number('1,000°C', (-1.42, -1.21, 0.9), 0.2, cam, col=(1.0, 0.55, 0.15), t_in=dur * 0.25)
+    K.move_cam(cam, [(0, (-2.6, -2.2, 0.55), (-0.8, 0, 0.4)), (dur, (-1.9, -2.2, 0.8), (-0.3, 0, 0.55))], dur, focus=lambda t: (-1.2 + 0.6 * t / dur, 0, 0.3), shake=0.006)
 
 
 def s5(dur):
@@ -201,7 +201,7 @@ def s8(dur):
         K.key(p, 'location', [(0, (-0.6, (i - 2) * 0.14, 0.05)), (dur, (0.6, (i - 2) * 0.14, 0.05))], interp='LINEAR')
     mist = K.mat('mist', (1, 1, 1), 0, 0.2, alpha=0.15)
     K.box((0, 0, 0.3), (0.02, 1.2, 0.8), mist)
-    K.number('x8', (0.0, -0.25, 0.42), 0.3, cam, t_in=dur * 0.35)
+    K.number('x8', (-0.01, -0.68, 0.34), 0.1, cam, t_in=dur * 0.35)
     K.move_cam(cam, [(0, (0.6, -1.3, 0.35), (0, 0, 0.08)), (dur, (-0.5, -1.2, 0.3), (0.1, 0, 0.08))], dur, focus=(0, 0, 0.05), shake=0.004)
 
 
