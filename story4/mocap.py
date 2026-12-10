@@ -12,13 +12,14 @@ from mathutils import Vector, Matrix, Quaternion
 
 CMU_URL = 'https://raw.githubusercontent.com/meshula/cmu-mocap/master/data/{s:03d}/{name}'
 
+# clavicles are left in the character's own pose: CMU shoulder shapes tear CC shirts
 # (target role, CMU bone, CMU end-bone or None, mode)  mode: 'delta' = copy world rotation change, 'aim' = aim at end joint
 ROLES = [
     ('hips', 'Hips', None, 'delta'),
     ('spine0', 'LowerBack', 'Spine', 'aim'), ('spine1', 'Spine', 'Spine1', 'aim'), ('spine2', 'Spine1', 'Neck1', 'aim'),
     ('neck', 'Neck1', 'Head', 'aim'), ('head', 'Head', None, 'delta'),
-    ('l_clav', 'LeftShoulder', 'LeftArm', 'aim'), ('l_arm', 'LeftArm', 'LeftForeArm', 'aim'), ('l_fore', 'LeftForeArm', 'LeftHand', 'aim'),
-    ('r_clav', 'RightShoulder', 'RightArm', 'aim'), ('r_arm', 'RightArm', 'RightForeArm', 'aim'), ('r_fore', 'RightForeArm', 'RightHand', 'aim'),
+    ('l_arm', 'LeftArm', 'LeftForeArm', 'aim'), ('l_fore', 'LeftForeArm', 'LeftHand', 'aim'),
+    ('r_arm', 'RightArm', 'RightForeArm', 'aim'), ('r_fore', 'RightForeArm', 'RightHand', 'aim'),
     ('l_thigh', 'LeftUpLeg', 'LeftLeg', 'aim'), ('l_calf', 'LeftLeg', 'LeftFoot', 'aim'), ('l_foot', 'LeftFoot', 'LeftToeBase', 'aim'),
     ('r_thigh', 'RightUpLeg', 'RightLeg', 'aim'), ('r_calf', 'RightLeg', 'RightFoot', 'aim'), ('r_foot', 'RightFoot', 'RightToeBase', 'aim'),
 ]
@@ -80,8 +81,8 @@ def _wq(arm, bname, posed=True):
     return m.to_quaternion()
 
 
-def _facing(arm, l_thigh, r_thigh, up=Vector((0, 0, 1))):
-    side = _wpos(arm, l_thigh, False) - _wpos(arm, r_thigh, False); side.z = 0
+def _facing(arm, l_thigh, r_thigh, up=Vector((0, 0, 1)), posed=False):
+    side = _wpos(arm, l_thigh, posed) - _wpos(arm, r_thigh, posed); side.z = 0
     f = up.cross(side.normalized()) if side.length else Vector((0, -1, 0))   # left-to-right x up -> forward
     return math.atan2(f.y, f.x)
 
@@ -112,16 +113,25 @@ def retarget(tgt, bvh_path, start=1, n=None, every=5, src_from=1, keep_src=False
     def tfacing():
         side = T0['l_thigh'][0] - T0['r_thigh'][0]; side.z = 0
         f = Vector((0, 0, 1)).cross(side.normalized()); return math.atan2(f.y, f.x)
-    # face the same way at rest, then extra turn
-    yaw = tfacing() - _facing(src, 'LeftUpLeg', 'RightUpLeg') + turn
-    src.rotation_euler.z += yaw
+    # turn the source so the actor faces the target's way AT THE FIRST USED FRAME (CMU actors start facing anywhere).
+    # The actor's heading change is read from the hips bone's own rotation (thigh lines are unreliable in idle stances).
+    sc.frame_set(src_from); bpy.context.view_layer.update()
+    qd = _wq(src, 'Hips') @ _wq(src, 'Hips', False).inverted()
+    hx = qd @ Vector((1, 0, 0)); a = math.atan2(hx.y, hx.x)
+    yaw = tfacing() + turn - (_facing(src, 'LeftUpLeg', 'RightUpLeg') + a)
+    src.rotation_euler.z += yaw; bpy.context.view_layer.update()
+    Ra = Quaternion((0, 0, 1), a - turn)   # rest turned to the actor's starting heading: hips/head deltas start near zero
     sc.frame_set(f0); bpy.context.view_layer.update()
     # leg length ratio for root motion
     sl = (_wpos(src, 'LeftUpLeg', False) - _wpos(src, 'LeftFoot', False)).length
     tl = (T0['l_thigh'][0] - T0['l_foot'][0]).length
     ratio = tl / sl
-    s_h0 = _wpos(src, 'Hips', False); t_h0 = T0['hips'][0]
-    rest_q = {r: (_wq(src, sb, False), T0[r][1]) for r, sb, _, m in ROLES if m == 'delta' and r in tb}
+    sc.frame_set(src_from); bpy.context.view_layer.update()
+    s_h0 = _wpos(src, 'Hips'); t_h0 = T0['hips'][0]          # motion is relative to the first used frame (CMU takes start anywhere)
+    feet = [tb[r] for r in ('l_foot', 'r_foot', 'l_toe', 'r_toe') if r in tb]
+    rest_floor = min(T0[r][0].z for r in ('l_foot', 'r_foot', 'l_toe', 'r_toe') if r in T0)
+    low = []
+    rest_q = {r: (Ra @ _wq(src, sb, False), T0[r][1]) for r, sb, _, m in ROLES if m == 'delta' and r in tb}
     for pb in tgt.pose.bones: pb.rotation_mode = 'QUATERNION'
     order = [r for r, _, _, _ in ROLES if r in tb]
     for k in range(n):
@@ -153,10 +163,20 @@ def retarget(tgt, bvh_path, start=1, n=None, every=5, src_from=1, keep_src=False
                 _set_world_rot(tgt, pb, q @ mw.to_quaternion())
             bpy.context.view_layer.update()
         fr = start + k
+        low.append(min((_wpos(tgt, b)).z for b in feet))
         for r in order:
             pb = tgt.pose.bones[tb[r]]
             pb.keyframe_insert('rotation_quaternion', frame=fr)
             if r == 'hips': pb.keyframe_insert('location', frame=fr)
+    # feet on the floor: lift/lower the whole motion so its lowest foot point matches the loaded pose
+    off = rest_floor - min(low) if low else 0.0
+    if abs(off) > 1e-4:
+        hp = tgt.pose.bones[tb['hips']]
+        for k in range(n):
+            sc.frame_set(start + k); bpy.context.view_layer.update()
+            mw = tgt.matrix_world @ hp.matrix; loc, q, scl = mw.decompose()
+            hp.matrix = tgt.matrix_world.inverted() @ Matrix.LocRotScale(loc + Vector((0, 0, off)), q, scl)
+            hp.keyframe_insert('location', frame=start + k)
     for pb in tgt.pose.bones:      # unmapped bones (fingers, twist helpers) keep the loaded pose
         if pb.name not in tb.values(): pb.matrix_basis = ref_basis[pb.name]
     if not keep_src:

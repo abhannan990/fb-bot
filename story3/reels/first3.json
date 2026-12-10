@@ -218,5 +218,36 @@
     "shot": "s6 payoff glide back to the opening framing"
    }
   ]
+ },
+ "door": {
+  "channel": "whatif",
+  "tier": 2,
+  "title": "What if you held the door for someone way too far away?",
+  "speed": 1.05,
+  "tone": "dry, sarcastic, deadpan",
+  "scene": "door",
+  "sources": [],
+  "beats": [
+   {
+    "say": "What if you held the door for someone way too far away?",
+    "shot": "s0 OTS at the door, stranger tiny down the street"
+   },
+   {
+    "say": "He sees you. And now he is trapped.",
+    "shot": "s1 telephoto: he notices and starts jogging"
+   },
+   {
+    "say": "You can't let go. He can't just walk. That's the deal now.",
+    "shot": "s2 low angle on you, holding on"
+   },
+   {
+    "say": "So he sprints. For a door. That you are holding.",
+    "shot": "s3 side tracking shot of him sprinting"
+   },
+   {
+    "say": "Thanks. No problem. Neither of you will ever recover.",
+    "shot": "s4 two-shot at the door"
+   }
+  ]
  }
 }
