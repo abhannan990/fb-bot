@@ -1,10 +1,6 @@
-person /tmp/person/person.blend bones {'ual': 'upperarm01.L', 'uar': 'upperarm01.R', 'lal': 'lowerarm01.L', 'lar': 'lowerarm01.R', 'ull': 'upperleg01.L', 'ulr': 'upperleg01.R', 'lll': 'lowerleg01.L', 'llr': 'lowerleg01.R'}
-shot 0 {'dur': 1.8, 'frames': 43, 'secs': 131.0}
-person /tmp/person/person.blend bones {'ual': 'upperarm01.L', 'uar': 'upperarm01.R', 'lal': 'lowerarm01.L', 'lar': 'lowerarm01.R', 'ull': 'upperleg01.L', 'ulr': 'upperleg01.R', 'lll': 'lowerleg01.L', 'llr': 'lowerleg01.R'}
-shot 1 {'dur': 2.2, 'frames': 53, 'secs': 237.9}
-person /tmp/person/person.blend bones {'ual': 'upperarm01.L', 'uar': 'upperarm01.R', 'lal': 'lowerarm01.L', 'lar': 'lowerarm01.R', 'ull': 'upperleg01.L', 'ulr': 'upperleg01.R', 'lll': 'lowerleg01.L', 'llr': 'lowerleg01.R'}
-shot 3 {'dur': 2.8, 'frames': 67, 'secs': 461.8}
-person /tmp/person/person.blend bones {'ual': 'upperarm01.L', 'uar': 'upperarm01.R', 'lal': 'lowerarm01.L', 'lar': 'lowerarm01.R', 'ull': 'upperleg01.L', 'ulr': 'upperleg01.R', 'lll': 'lowerleg01.L', 'llr': 'lowerleg01.R'}
-shot 4 {'dur': 2.6, 'frames': 62, 'secs': 286.5}
-person /tmp/person/person.blend bones {'ual': 'upperarm01.L', 'uar': 'upperarm01.R', 'lal': 'lowerarm01.L', 'lar': 'lowerarm01.R', 'ull': 'upperleg01.L', 'ulr': 'upperleg01.R', 'lll': 'lowerleg01.L', 'llr': 'lowerleg01.R'}
-shot 6 {'dur': 2.8, 'frames': 67, 'secs': 191.5}
+00:00.354  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast man_runner 11 objects 4.2 s
+mocap man_runner 82_08.bvh 74 frames 1.7 s
+Error: Could not allocate velocity geometry buffer. Only object and camera velocities will be used.
+Traceback (most recent call last):
+ModuleNotFoundError: No module named 'PIL'
