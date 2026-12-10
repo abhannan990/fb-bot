@@ -12,7 +12,7 @@
  {
   "version": "before",
   "english": "Dercksen to Bhatia, FOUR runs, cracking cover drive by Yastika Bhatia.",
-  "hindi": "डर्कसेन से भाटिया तक, चार रन, यास्तिका भाटिया द्वारा कवर ड्राइव।"
+  "hindi": "डर्कसन से भाटिया तक, चार रन, यास्तिका भाटिया द्वारा कवर ड्राइव।"
  },
  {
   "version": "before",
@@ -46,47 +46,57 @@
  },
  {
   "version": "after",
-  "english": "Mlaba to Mandhana, no run.",
-  "hindi": "Mlaba से Mandhana, कोई रन नहीं।"
+  "english": "Mlaba की अच्छी गेंद, कोई रन नहीं।",
+  "hindi": "Mlaba की अच्छी गेंद, कोई रन नहीं।"
  },
  {
   "version": "after",
-  "english": "Tossed up outside off stump, Mandhana drives it to cover.",
-  "hindi": "off stump के बाहर फेंका गया, Mandhana इसे cover तक ले जाता है।"
+  "english": "Mandhana ने defend किया, कोई रन नहीं।",
+  "hindi": "Mandhana ने defend किया, कोई रन नहीं।"
  },
  {
   "version": "after",
-  "english": "Dercksen to Bhatia, FOUR runs, cracking cover drive by Yastika Bhatia.",
-  "hindi": "Dercksen से Bhatia, FOUR चलता है, cover drive को Yastika Bhatia से क्रैक करता है।"
+  "english": "Dercksen की गेंद पर Bhatia का करारा जवाब, FOUR!",
+  "hindi": "Dercksen की गेंद पर Bhatia का करारा जवाब, FOUR!"
  },
  {
   "version": "after",
-  "english": "Short ball, comes in sharply and Bhatia defends it off the back foot.",
-  "hindi": "Short ball, तेजी से आता है और Bhatia, back foot से इसका बचाव करता है।"
+  "english": "Tight line, Bhatia ने रोक दिया।",
+  "hindi": "Tight line, Bhatia ने रोक दिया।"
  },
  {
   "version": "after",
-  "english": "Squeezed out towards gully, the gully fielder gets it.",
-  "hindi": "gully की ओर निचोड़ा हुआ, gully क्षेत्ररक्षक को मिल जाता है।"
+  "english": "Gap में खेला, single मिल गया।",
+  "hindi": "Gap में खेला, single मिल गया।"
  },
  {
   "version": "after",
-  "english": "Full on middle, worked to mid-on for a single.",
-  "hindi": "बीच में Full, single के लिए mid-on पर काम किया।"
+  "english": "Mandhana ने एक रन लिया।",
+  "hindi": "Mandhana ने एक रन लिया।"
  },
  {
   "version": "after",
-  "english": "Kapp to Mandhana, OUT! Caught at slip, a big wicket for South Africa Women.",
-  "hindi": "Kapp से Mandhana, बाहर! slip में पकड़ा गया, South Africa Women के लिए एक बड़ा wicket।"
+  "english": "OUT! Mandhana को वापस जाना होगा, Kapp को बड़ी सफलता!",
+  "hindi": "OUT! Mandhana को वापस जाना होगा, Kapp को बड़ी सफलता!"
  },
  {
   "version": "after",
-  "english": "This partnership is now worth 93 from 137 balls.",
-  "hindi": "यह partnership अब 137 गेंदों में 93 रन का है।"
+  "english": "यह partnership अब 137 गेंदों में 93 रन की हो गई है।",
+  "hindi": "यह partnership अब 137 गेंदों में 93 रन की हो गई है।"
  },
  {
   "version": "after",
-  "english": "The last wicket to fall was Shafali Verma, with the score on 9.",
-  "hindi": "गिरने वाला अंतिम wicket Shafali Verma था, जिसका स्कोर 9 था।"
+  "english": "आखिरी wicket Shafali Verma का गिरा था, score तब 9 था।",
+  "hindi": "आखिरी wicket Shafali Verma का गिरा था, score तब 9 था।"
+ },
+ {
+  "version": "after",
+  "english": "Smriti Mandhana 80 गेंदों में 47 रन पर खेल रहे हैं।",
+  "hindi": "Smriti Mandhana 80 गेंदों में 47 रन पर खेल रहे हैं।"
+ },
+ {
+  "version": "after",
+  "english": "SIX! Bhatia ने गेंद को stands में भेज दिया!",
+  "hindi": "SIX! Bhatia ने गेंद को stands में भेज दिया!"
  }
 ]
