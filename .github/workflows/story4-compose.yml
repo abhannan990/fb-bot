@@ -1,0 +1,40 @@
+name: Story4 compose again (from an earlier render run's frames)
+# Re-make the final video when a render run's compose/save step failed. Inputs: run id + slug.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: "render run id", required: true }
+      slug: { description: "reel slug (file name)", required: true }
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SLUG: ${{ inputs.slug }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: timeline, path: /tmp/s, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", path: /tmp/frames, merge-multiple: true, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - name: Compose
+        run: |
+          mkdir -p previews/story4; ls /tmp/frames | wc -l
+          STORY_CAP_WORDS=1 python -m story.look_a compose /tmp/s/tl.json --frames /tmp/frames --out /tmp/$SLUG.mp4
+          ffmpeg -loglevel error -y -i /tmp/$SLUG.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k previews/story4/$SLUG.mp4
+      - name: Save
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/story4
+          git commit -qm "story4: reel $SLUG (compose again) [skip ci]" && git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"

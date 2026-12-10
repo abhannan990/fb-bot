@@ -153,4 +153,4 @@ jobs:
         run: |
           git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
           git add previews/story4 || true
-          git commit -qm "story4: reel $SLUG [skip ci]" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
+          git commit -qm "story4: reel $SLUG [skip ci]" && git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
