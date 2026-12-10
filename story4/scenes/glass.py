@@ -18,7 +18,15 @@ PARISON = [(0.0, 0.07), (0.010, 0.07), (0.015, 0.075), (0.017, 0.085), (0.0175, 
 
 
 def hot_glass(name='hotglass', es=3.0):
-    m = K.mat(name, (0.35, 0.1, 0.01), 0.0, 0.15, emit=HOT, es=es * 0.5)
+    """molten glass: white-yellow where you look straight in, deep orange-red at the edges (thickness cue), glossy skin"""
+    m = K.mat(name, (0.35, 0.1, 0.01), 0.0, 0.12, emit=HOT, es=es * 0.7)
+    nt = m.node_tree; p = nt.nodes['Principled BSDF']
+    lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.45
+    ramp = nt.nodes.new('ShaderNodeValToRGB'); el = ramp.color_ramp.elements
+    el[0].position, el[0].color = 0.0, (1.0, 0.5, 0.08, 1)
+    el[1].position, el[1].color = 0.85, (0.75, 0.07, 0.004, 1)
+    e = el.new(0.45); e.color = (1.0, 0.3, 0.03, 1)
+    nt.links.new(lw.outputs['Facing'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], p.inputs['Emission Color'])
     return m
 
 
@@ -62,7 +70,7 @@ def blow(o, t0, t1, f0=1):
         k.value = v; k.keyframe_insert('value', frame=f0 + int(round(t * K.FPS)))
 
 
-def iron(): return K.brushed('mould', col=(0.09, 0.09, 0.095), rough=0.42)
+def iron(): return K.mat('mould', (0.07, 0.07, 0.075), 1.0, 0.36)   # cast iron (brushed grain read as wood under the orange glow)
 
 
 def mould(loc, r=0.045, h=0.25, open_t=None, opened=False, name='mould'):
@@ -85,14 +93,18 @@ def mould(loc, r=0.045, h=0.25, open_t=None, opened=False, name='mould'):
 
 
 def foundry(exposure=0.0):
-    K.hdri('industrial_workshop_foundry', 0.5, 1.2)
-    sc = bpy.context.scene; sc.view_settings.exposure = exposure
+    """dark glassworks: the HDRI lights the scene but the camera sees it dimmed, so the hot glass is the brightest thing"""
+    K.hdri('industrial_workshop_foundry', 0.35, 2.6, blur_bg=0.12)
+    sc = bpy.context.scene; sc.view_settings.exposure = exposure - 0.3
     try:                                   # hot glass: AgX turns bright orange into pastel peach; Filmic keeps it molten
         sc.view_settings.view_transform = 'Filmic'; sc.view_settings.look = 'Filmic - High Contrast'
     except Exception:
         try: sc.view_settings.look = 'AgX - Punchy'
         except Exception: pass
     bpy.ops.mesh.primitive_plane_add(size=60); fl = bpy.context.object; fl.data.materials.append(K.pbr('concrete_floor_worn_001', scale=0.5))
+    # dark steel back wall with a warm haze band, so no bright curtain fills the frame
+    K.box((0, 9.0, 3.0), (40, 0.2, 6.0), K.pbr('painted_metal_shutter', scale=0.25, tint=(0.1, 0.1, 0.11)), name='backwall')
+    K.point('haze', (0, 7.0, 2.4), 500, (1.0, 0.45, 0.12), r=1.5)
     return fl
 
 
@@ -115,20 +127,27 @@ def s0(dur):
     K.path_cam(c, lambda u: ((0.12 - 0.05 * u, -0.42 + 0.05 * u, 1.66 - 0.12 * u), (0, 0, 1.62 - 0.14 * u)), dur)
 
 
-# 2. Sand, soda ash and limestone melt in a furnace at up to 1,575 degrees.
+# 2. Sand, soda ash and limestone melt in a furnace at up to 1,575 degrees.   (push into a glowing furnace port)
 def s1(dur):
-    foundry(-0.2)
-    wall = K.pbr('brick_wall_02', scale=1.2, tint=(0.55, 0.42, 0.36))
-    K.box((0, 1.2, 1.0), (3.0, 0.6, 2.0), wall, name='furnace')
-    melt = K.mat('melt', (0.3, 0.06, 0.01), 0, 0.2, emit=(1.0, 0.2, 0.02), es=1.6)
+    foundry(-0.1)
+    wall = K.pbr('brick_wall_02', scale=1.2, tint=(0.45, 0.34, 0.3))
+    fw = K.box((0, 1.2, 1.2), (4.0, 0.6, 2.4), wall, name='furnace')
+    hole = K.box((0, 1.0, 0.95), (1.0, 1.2, 0.7), name='port'); hole.display_type = 'WIRE'; hole.hide_render = True
+    bo = fw.modifiers.new('port', 'BOOLEAN'); bo.object = hole; bo.operation = 'DIFFERENCE'
+    # inside: white-hot walls and a churning orange melt surface
+    melt = K.mat('melt', (0.3, 0.06, 0.01), 0, 0.15, emit=(1.0, 0.2, 0.02), es=2.2)
     nt = melt.node_tree; p = nt.nodes['Principled BSDF']
-    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 6.0
-    ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = (1.0, 0.08, 0.0, 1); ramp.color_ramp.elements[1].color = (1.0, 0.32, 0.03, 1)
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.noise_dimensions = '4D'; nz.inputs['Scale'].default_value = 5.0; nz.inputs['Detail'].default_value = 6
+    w = nz.inputs['W']; w.default_value = 0.0; w.keyframe_insert('default_value', frame=1); w.default_value = dur * 0.5; w.keyframe_insert('default_value', frame=1 + int(dur * K.FPS))
+    ramp = nt.nodes.new('ShaderNodeValToRGB'); el = ramp.color_ramp.elements
+    el[0].position, el[0].color = 0.35, (0.8, 0.04, 0.0, 1); el[1].position, el[1].color = 0.7, (1.0, 0.55, 0.1, 1)
     nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], p.inputs['Emission Color'])
-    K.box((0, 0.895, 0.75), (0.86, 0.02, 0.5), melt, name='glow')
-    K.point('heat', (0, 0.7, 0.8), 400, HOT, r=0.3)
-    c = cam(35)
-    K.path_cam(c, lambda u: ((0.9 - 0.5 * u, -1.6 + 0.5 * u, 1.0 - 0.1 * u), (0, 0.9, 0.78)), dur)
+    K.box((0, 2.2, 0.62), (3.0, 2.0, 0.04), melt, name='pool')
+    inner = K.mat('inner', (0.4, 0.15, 0.05), 0, 0.8, emit=(1.0, 0.25, 0.04), es=0.7)
+    K.box((0, 3.2, 1.2), (3.0, 0.1, 2.0), melt, name='farwall'); K.box((0, 2.2, 1.9), (3.0, 2.0, 0.1), inner, name='roof')
+    K.point('heat', (0, 0.6, 0.95), 120, HOT, r=0.4)
+    c = cam(30)
+    K.path_cam(c, lambda u: ((0.5 - 0.35 * u, -1.9 + 0.9 * u, 1.05 - 0.05 * u), (0, 1.6, 0.85)), dur)
     num('1,575°C', dur * 0.4)
 
 
