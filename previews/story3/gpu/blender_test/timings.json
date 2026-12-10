@@ -1,0 +1,9 @@
+{
+ "gpu": "Tesla T4, 15360 MiB\nTesla T4, 15360 MiB",
+ "blender": "https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz",
+ "blender_dl_s": 29,
+ "gpu_close_s": 27.0,
+ "gpu_full_s": 26.1,
+ "gpu_fast_s": 10.3,
+ "cpu_fast_s": 56.9
+}
