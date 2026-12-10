@@ -78,7 +78,8 @@ def chunks(tl):
         cur = []
         for w in sc["words"]:
             cur.append(w)
-            if len(cur) >= 3 or len(" ".join(x[0] for x in cur)) >= 14 or w[0][-1:] in ".,!?;:":
+            mx = int(os.environ.get("STORY_CAP_WORDS", "3"))
+            if len(cur) >= mx or len(" ".join(x[0] for x in cur)) >= 14 or w[0][-1:] in ".,!?;:":
                 out.append(cur)
                 cur = []
         if cur:

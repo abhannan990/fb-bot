@@ -1,0 +1,189 @@
+"""Blender helpers for story4 reels: materials, lights, studio, cameras with easing/shake, glowing 3D numbers."""
+import bpy, math, os, random
+from mathutils import Vector, Euler
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONT = os.path.join(HERE, '..', 'assets', 'fonts', 'Anton-Regular.ttf')
+FPS = 24
+
+
+def reset():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    sc.render.fps = FPS
+    return sc
+
+
+def setup_render(sc, w, h, spp, gpu=True, blur=True):
+    sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.samples = spp; cy.use_denoising = True
+    cy.max_bounces = 6; cy.diffuse_bounces = 2; cy.glossy_bounces = 3; cy.transmission_bounces = 4
+    sc.render.resolution_x, sc.render.resolution_y = w, h
+    sc.render.use_motion_blur = blur; sc.render.motion_blur_shutter = 0.5
+    sc.view_settings.view_transform = 'AgX'
+    try: sc.view_settings.look = 'AgX - Medium High Contrast'
+    except Exception: pass
+    sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 92
+    if gpu:
+        pr = bpy.context.preferences.addons['cycles'].preferences
+        for kind in ('OPTIX', 'CUDA'):
+            try:
+                pr.compute_device_type = kind; pr.get_devices()
+                if any(d.type == kind for d in pr.devices): break
+            except Exception: pass
+        for d in pr.devices: d.use = d.type != 'CPU'
+        cy.device = 'GPU'
+
+
+def mat(name, col, metal=0.0, rough=0.45, emit=None, es=0.0, coat=0.0, alpha=1.0, sss=0.0):
+    m = bpy.data.materials.new(name); m.use_nodes = True; p = m.node_tree.nodes['Principled BSDF']
+    p.inputs['Base Color'].default_value = (*col, 1); p.inputs['Metallic'].default_value = metal
+    p.inputs['Roughness'].default_value = rough; p.inputs['Coat Weight'].default_value = coat
+    if emit: p.inputs['Emission Color'].default_value = (*emit, 1); p.inputs['Emission Strength'].default_value = es
+    if alpha < 1: p.inputs['Alpha'].default_value = alpha
+    if sss: p.inputs['Subsurface Weight'].default_value = sss
+    return m
+
+
+def wood(name='cedar', base=(0.55, 0.26, 0.12), dark=(0.30, 0.12, 0.05), scale=14.0):
+    """Procedural straight-grain wood: wave texture along X mixed by noise."""
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; p = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, scale, scale)
+    wv = nt.nodes.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'Y'
+    wv.inputs['Scale'].default_value = 3.0; wv.inputs['Distortion'].default_value = 6.0; wv.inputs['Detail'].default_value = 4.0
+    ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = (*dark, 1); ramp.color_ramp.elements[1].color = (*base, 1)
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], wv.inputs['Vector'])
+    nt.links.new(wv.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], p.inputs['Base Color'])
+    p.inputs['Roughness'].default_value = 0.55
+    return m
+
+
+def obj_add(o, m=None, smooth=False, bevel=0.0, seg=3):
+    if m: o.data.materials.append(m)
+    if bevel:
+        b = o.modifiers.new('bv', 'BEVEL'); b.width = bevel; b.segments = seg; b.limit_method = 'ANGLE'
+    if smooth:
+        for p in o.data.polygons: p.use_smooth = True
+    return o
+
+
+def box(loc, size, m=None, bevel=0.0, name='box'):
+    bpy.ops.mesh.primitive_cube_add(location=loc); o = bpy.context.object; o.name = name
+    o.scale = (size[0] / 2, size[1] / 2, size[2] / 2); bpy.ops.object.transform_apply(scale=True)
+    return obj_add(o, m, bevel=bevel)
+
+
+def cyl(loc, r, depth, m=None, rot=(0, 0, 0), v=48, bevel=0.0, name='cyl', smooth=True):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=v, radius=r, depth=depth, location=loc, rotation=rot); o = bpy.context.object; o.name = name
+    return obj_add(o, m, smooth=smooth, bevel=bevel)
+
+
+def cone(loc, r1, r2, depth, m=None, rot=(0, 0, 0), v=48, name='cone'):
+    bpy.ops.mesh.primitive_cone_add(vertices=v, radius1=r1, radius2=r2, depth=depth, location=loc, rotation=rot); o = bpy.context.object; o.name = name
+    return obj_add(o, m, smooth=True)
+
+
+def sphere(loc, r, m=None, name='sph'):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc, segments=48, ring_count=24); o = bpy.context.object; o.name = name
+    return obj_add(o, m, smooth=True)
+
+
+def text3d(s, loc, size, m, extrude=0.02, name='txt'):
+    cu = bpy.data.curves.new(name, 'FONT'); cu.body = s; cu.font = bpy.data.fonts.load(FONT); cu.size = size; cu.extrude = extrude
+    cu.bevel_depth = extrude * 0.25; cu.bevel_resolution = 2; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
+    o = bpy.data.objects.new(name, cu); bpy.context.scene.collection.objects.link(o); o.location = loc; o.data.materials.append(m)
+    return o
+
+
+def number(s, loc, size, cam, col=(1.0, 0.82, 0.35), t_in=0.2, f0=1):
+    """Glowing in-world number that faces the camera and pops in at t_in seconds."""
+    m = mat('num_' + s, col, 0.0, 0.3, emit=col, es=6.0)
+    o = text3d(s, loc, size, m, extrude=size * 0.12, name='num')
+    c = o.constraints.new('TRACK_TO'); c.target = cam; c.track_axis = 'TRACK_Z'; c.up_axis = 'UP_Y'
+    k0 = f0 + int(t_in * FPS)
+    o.scale = (0.001,) * 3; o.keyframe_insert('scale', frame=k0)
+    o.scale = (1.18,) * 3; o.keyframe_insert('scale', frame=k0 + 5)
+    o.scale = (1.0,) * 3; o.keyframe_insert('scale', frame=k0 + 9)
+    return o
+
+
+def area(name, loc, energy, size, col=(1, 1, 1), tgt=(0, 0, 0)):
+    l = bpy.data.lights.new(name, 'AREA'); l.energy = energy; l.size = size; l.color = col
+    o = bpy.data.objects.new(name, l); bpy.context.scene.collection.objects.link(o); o.location = loc
+    o.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+    return o
+
+
+def point(name, loc, energy, col=(1, 1, 1), r=0.05):
+    l = bpy.data.lights.new(name, 'POINT'); l.energy = energy; l.color = col; l.shadow_soft_size = r
+    o = bpy.data.objects.new(name, l); bpy.context.scene.collection.objects.link(o); o.location = loc
+    return o
+
+
+def studio(world=(0.012, 0.011, 0.012), strength=1.0, floor=None, backdrop=(0.035, 0.032, 0.03)):
+    sc = bpy.context.scene; w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
+    w.node_tree.nodes['Background'].inputs[0].default_value = (*world, 1); w.node_tree.nodes['Background'].inputs[1].default_value = strength
+    if floor is not None:
+        bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, floor)); fl = bpy.context.object
+        fl.data.materials.append(mat('floor', backdrop, 0.0, 0.35))
+        return fl
+
+
+def camera(lens=35, fstop=None):
+    cd = bpy.data.cameras.new('cam'); cd.lens = lens; cd.sensor_width = 36
+    cam = bpy.data.objects.new('cam', cd); bpy.context.scene.collection.objects.link(cam); bpy.context.scene.camera = cam
+    if fstop: cd.dof.use_dof = True; cd.dof.aperture_fstop = fstop
+    return cam
+
+
+def look_at(cam, loc, tgt, roll=0.0):
+    cam.location = Vector(loc)
+    q = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y'); e = q.to_euler(); e.rotate_axis('Z', roll) if roll else None
+    cam.rotation_euler = e
+
+
+def ease(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
+
+
+def move_cam(cam, keys, dur, focus=None, shake=0.0, f0=1):
+    """keys: list of (t, loc, target[, lens]) ; keyframes every frame with smoothstep between keys; optional handheld shake."""
+    n = max(1, int(round(dur * FPS)))
+    rnd = random.Random(7)
+    ph = [rnd.random() * 10 for _ in range(6)]
+    for f in range(n + 1):
+        t = f / FPS
+        a = keys[0]; b = keys[-1]
+        for i in range(len(keys) - 1):
+            if keys[i][0] <= t <= keys[i + 1][0]: a, b = keys[i], keys[i + 1]; break
+        u = ease((t - a[0]) / max(1e-6, b[0] - a[0])) if b is not a else 0.0
+        loc = Vector(a[1]).lerp(Vector(b[1]), u); tgt = Vector(a[2]).lerp(Vector(b[2]), u)
+        if shake:
+            loc += Vector((math.sin(t * 7.1 + ph[0]), math.sin(t * 6.3 + ph[1]), math.sin(t * 5.7 + ph[2]))) * shake
+            tgt += Vector((math.sin(t * 4.3 + ph[3]), math.sin(t * 3.9 + ph[4]), math.sin(t * 5.1 + ph[5]))) * shake * 0.5
+        look_at(cam, loc, tgt)
+        cam.keyframe_insert('location', frame=f0 + f); cam.keyframe_insert('rotation_euler', frame=f0 + f)
+        if len(a) > 3 and len(b) > 3:
+            cam.data.lens = a[3] + (b[3] - a[3]) * u; cam.data.keyframe_insert('lens', frame=f0 + f)
+        if focus is not None and cam.data.dof.use_dof:
+            fp = focus(t) if callable(focus) else Vector(focus)
+            cam.data.dof.focus_distance = (Vector(fp) - loc).length; cam.data.keyframe_insert('dof.focus_distance', frame=f0 + f)
+
+
+def key(o, path, frames_vals, f0=1, interp='BEZIER'):
+    """frames_vals: [(t_seconds, value)]"""
+    for t, v in frames_vals:
+        setattr(o, path, v); o.keyframe_insert(path, frame=f0 + int(round(t * FPS)))
+    ad = o.animation_data
+    if ad and ad.action:
+        try:
+            for fc in ad.action.fcurves:
+                for kp in fc.keyframe_points: kp.interpolation = interp
+        except Exception: pass
+
+
+def shake_impact(cam, t_hit, amp=0.02, f0=1, dur=0.35):
+    """add a decaying jolt on top of existing camera keys"""
+    n = int(dur * FPS); k0 = f0 + int(t_hit * FPS)
+    sc = bpy.context.scene
+    for i in range(n):
+        sc.frame_set(k0 + i); d = amp * (1 - i / n) * (1 if i % 2 else -1)
+        cam.location.z += d; cam.keyframe_insert('location', frame=k0 + i)
