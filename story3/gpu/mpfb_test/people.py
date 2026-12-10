@@ -49,7 +49,7 @@ def set_inputs(mat, pred, value):
                 except Exception: pass
     return hit
 OS = di('mpfb.services.objectservice', 'ObjectService')
-def apply_curve_hair(h, names, col1, col2, info, density=1.0):
+def apply_curve_hair(h, names, col1, col2, info, density=None):
     cand = [n for n in names if n in CURVE_HAIRS]
     if not cand: return False
     name = random.choice(cand)
@@ -67,7 +67,7 @@ def apply_curve_hair(h, names, col1, col2, info, density=1.0):
         info.setdefault('mods', {})[o.name] = [(md.name, md.type, getattr(getattr(md, 'node_group', None), 'name', None)) for md in o.modifiers]
         for md in o.modifiers:
             ng = getattr(md, 'node_group', None)
-            if md.type == 'NODES' and ng and 'profile' in (md.name + ng.name).lower():
+            if density is not None and md.type == 'NODES' and ng and 'profile' in (md.name + ng.name).lower():   # strand thickness
                 try:
                     MS = di('mpfb.services.modifierservice', 'ModifierService')
                     info.setdefault('density_before', []).append(MS.get_node_group_input(md, 'Socket_0')); MS.set_node_group_input(md, 'Socket_0', density)
@@ -97,10 +97,10 @@ def first(sub, names):
 CAST = [
     dict(name='man_south_asian', gender=1.0, age=0.5, muscle=0.6, weight=0.5, height=0.55, race=(0.45, 0.35, 0.20),
          skin=['young_asian_male', 'middleage_asian_male'], hair=['short02', 'short04'], brows='eyebrow001', chair=['basic_short_hair'], hc1=(0.035, 0.025, 0.02), hc2=(0.006, 0.004, 0.003), iris=(0.12, 0.06, 0.03), beard=['wild_thick_beard'],
-         wear=[['male_casualsuit01', 'male_casualsuit03', 'male_casualsuit04'], ['shoes01', 'shoes02', 'toigo_ankle_boots_male']]),
+         wear=[['male_casualsuit01', 'male_casualsuit03', 'male_casualsuit04'], ['shoes01', 'shoes02', 'toigo_ankle_boots_male']], wear2=[['male_elegantsuit01'], ['shoes04', 'shoes02']]),
     dict(name='woman_young', gender=0.0, age=0.45, muscle=0.45, weight=0.45, height=0.5, race=(0.10, 0.85, 0.05),
          skin=['young_caucasian_female', 'young_caucasian_female2', 'toigo_light_skin_female_freckles'], hair=['ponytail01', 'long01', 'bob02'], brows='eyebrow010', chair=['hair_to_shoulder'], hc1=(0.16, 0.09, 0.04), hc2=(0.05, 0.025, 0.01), iris=(0.15, 0.32, 0.2),
-         wear=[['female_casualsuit01', 'female_casualsuit02', 'female_sportsuit01'], ['toigo_flats', 'toigo_ankle_boots_female', 'shoes05']]),
+         wear=[['female_casualsuit01', 'female_casualsuit02', 'female_sportsuit01'], ['toigo_flats', 'toigo_ankle_boots_female', 'shoes05']], wear2=[['toigo_dress_with_tiered_skirt', 'toigo_shift_dress'], ['toigo_ballet_flats', 'toigo_flats']]),
     dict(name='old_man', gender=1.0, age=0.9, muscle=0.4, weight=0.6, height=0.45, race=(0.05, 0.9, 0.05),
          skin=['old_caucasian_male', 'onlytheghosts_old_eurasian_male'], hair=['short01', 'short03'], brows='eyebrow004', chair=['basic_short_hair'], hc1=(0.55, 0.53, 0.5), hc2=(0.25, 0.24, 0.23), iris=(0.25, 0.35, 0.45), beard=['wild_beard', 'wild_moustache'],
          wear=[['toigo_fisherman_sweater'], ['toigo_wool_pants'], ['shoes03', 'shoes06']]),
@@ -159,7 +159,8 @@ for i, c in enumerate(CAST):
         info['eye_set'] = set_inputs(em, lambda n: 'iris' in n and ('color' in n or 'colour' in n), (*c['iris'], 1.0))
     curve_ok = apply_curve_hair(h, c['chair'], c['hc1'], c['hc2'], info)
     if c.get('beard'): apply_curve_hair(h, c['beard'], c['hc1'], c['hc2'], info)
-    wanted = ([] if curve_ok else [(first('hair', c['hair']), 'Hair')]) + [(first('clothes', g), 'Clothes') for g in c['wear']]
+    wear = c.get('wear2') if (os.environ.get('CAST_LIST') and c.get('wear2')) else c['wear']      # door v2 cast: no shared blue tees
+    wanted = ([] if curve_ok else [(first('hair', c['hair']), 'Hair')]) + [(first('clothes', g), 'Clothes') for g in wear]
     for p, atype in wanted:
         if not p: info.setdefault('missing', []).append(atype); continue
         try: HS.add_mhclo_asset(p, h, asset_type=atype, material_type='MAKESKIN'); info.setdefault('worn', []).append(base(p))
