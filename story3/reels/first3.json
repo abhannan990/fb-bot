@@ -254,7 +254,7 @@
   "channel": "whatif",
   "tier": 2,
   "title": "What if you held the door for someone way too far away?",
-  "speed": 1.25,
+  "speed": 1.12,
   "tone": "dry, sarcastic, deadpan",
   "scene": "door2",
   "sources": [],
@@ -370,14 +370,14 @@
    }
   ],
   "scene": "armour2",
-  "speed": 1.25,
+  "speed": 1.12,
   "tier": 1
  },
  "screw": {
   "channel": "factory",
   "tier": 1,
   "title": "How are screws made?",
-  "speed": 1.25,
+  "speed": 1.12,
   "tone": "curious, confident, light humour",
   "scene": "screw",
   "sources": [
@@ -431,7 +431,7 @@
   "channel": "factory",
   "tier": 1,
   "title": "How are glass bottles made?",
-  "speed": 1.25,
+  "speed": 1.12,
   "tone": "curious, confident, light humour",
   "scene": "glass",
   "sources": [
