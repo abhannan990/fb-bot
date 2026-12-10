@@ -1,0 +1,49 @@
+{
+ "_note": "First test reel per channel. Narration ~70 words (<30 s at fast pace). Each beat: say (voice), shot (3D direction), num (glowing in-world number), sec (approx). Facts carry their sources.",
+ "pencil": {
+  "channel": "factory", "title": "How does the lead get INSIDE a pencil?",
+  "sources": ["https://www.discoveryuk.com/how-its-made/how-are-pencils-made/", "https://science.howstuffworks.com/innovation/science-questions/question465.htm"],
+  "beats": [
+   {"sec": 2.0, "say": "How does the lead get inside a pencil?", "shot": "macro, low angle: a grey rod slides into a groove in pale cedar, camera pushes in fast"},
+   {"sec": 1.6, "say": "Nobody drills it in.", "shot": "a drill bit comes at a finished pencil end and freezes; red X flash"},
+   {"sec": 2.8, "say": "It starts as graphite and clay, churned with water for up to three days,", "shot": "top-down into a huge spinning mixing drum, dark slurry", "num": "3 DAYS"},
+   {"sec": 2.0, "say": "squeezed into thin rods,", "shot": "extruder nozzle pushing out an endless rod, tracking alongside"},
+   {"sec": 2.2, "say": "and baked at nearly one thousand degrees.", "shot": "rods on a tray slide into an orange kiln, heat shimmer", "num": "1,000°C"},
+   {"sec": 2.6, "say": "Here's the trick: a cedar slat with eight grooves.", "shot": "slat rises into frame, grooves light up one by one", "num": "8"},
+   {"sec": 2.6, "say": "Rods drop in, glue, and a second slat on top.", "shot": "rods fall into grooves in slow motion, glue line, top slat slams down (camera shake)"},
+   {"sec": 2.4, "say": "One sandwich is sliced into eight pencils,", "shot": "saw blades split the sandwich, 8 pencils fan out toward camera"},
+   {"sec": 2.2, "say": "painted up to eight times,", "shot": "pencils spin through a paint curtain, colour flips each pass", "num": "x8"},
+   {"sec": 2.0, "say": "so the lead was never put in. The pencil was built around it.", "shot": "pull back to the groove shot from beat 1 (loop)"}
+  ]
+ },
+ "armour": {
+  "channel": "military", "title": "Why is tank armour slanted?",
+  "sources": ["https://en.wikipedia.org/wiki/Sloped_armour", "https://en.wikipedia.org/wiki/T-34"],
+  "beats": [
+   {"sec": 1.8, "say": "Why is tank armour slanted?", "shot": "shell in slow motion an inch from a sloped steel plate, camera orbiting it"},
+   {"sec": 2.4, "say": "Take a steel plate one hundred millimetres thick.", "shot": "plate stands upright, thickness ruler glows", "num": "100 mm"},
+   {"sec": 2.2, "say": "A shell flying level goes straight through those hundred millimetres.", "shot": "x-ray side view: straight path line through vertical plate"},
+   {"sec": 2.6, "say": "Now tilt the same plate sixty degrees.", "shot": "plate rotates back, angle arc draws", "num": "60°"},
+   {"sec": 3.0, "say": "The shell now has to cross two hundred millimetres of steel.", "shot": "same path line now long and diagonal through the plate, number doubles", "num": "200 mm"},
+   {"sec": 2.4, "say": "The plate didn't get thicker. The path did.", "shot": "split screen: both plates side by side, same thickness markers"},
+   {"sec": 2.4, "say": "Hit steep enough, and shells can even bounce off.", "shot": "shell glances off, sparks, ricochets past camera"},
+   {"sec": 3.0, "say": "That's why the T-34's forty-five millimetre front plate was set at sixty degrees.", "shot": "wide hero shot of a generic WW2-style medium tank front, plate angle highlighted", "num": "45 mm @ 60°"},
+   {"sec": 2.0, "say": "And why almost every tank since is slanted.", "shot": "back to the slow-motion shell from beat 1 (loop)"}
+  ]
+ },
+ "tunnel": {
+  "channel": "whatif", "title": "What if you jumped into a tunnel through the Earth?",
+  "sources": ["https://arxiv.org/abs/1308.1342", "https://www.livescience.com/50312-how-long-to-fall-through-earth.html"],
+  "assumption": "No air, no heat, tunnel straight through the centre (hypothetical). Peak speed with real Earth density computed from PREM gravity profile: ~9.7 km/s (uniform-density model gives 7.9 km/s).",
+  "beats": [
+   {"sec": 1.8, "say": "What if you jumped into a tunnel straight through the Earth?", "shot": "realistic person mid-jump over a glowing hole in a street, low angle, camera dives after them"},
+   {"sec": 2.2, "say": "With no air to slow you down, you'd just keep speeding up.", "shot": "tracking behind the faller down the tunnel, rings of light whipping past, speed lines"},
+   {"sec": 2.6, "say": "After about nineteen minutes, you'd pass the centre", "shot": "tunnel opens into a cutaway Earth, tiny figure at the core", "num": "19 MIN"},
+   {"sec": 2.8, "say": "at nearly ten kilometres per second, about ten times faster than a rifle bullet.", "shot": "speedometer number racing up beside the faller, motion blur", "num": "9.7 km/s"},
+   {"sec": 2.6, "say": "Then gravity flips, and starts pulling you back.", "shot": "camera swings around the faller as arrows reverse direction"},
+   {"sec": 2.6, "say": "You'd slow down all the way up the other side,", "shot": "slowing, rings pass slower, light at the far end"},
+   {"sec": 2.8, "say": "and pop out thirty-eight minutes later, perfectly still, on the opposite side of the planet.", "shot": "person rises out of a hole on the far side, hangs in the air for a moment", "num": "38 MIN"},
+   {"sec": 2.0, "say": "Then you'd fall back in. Forever.", "shot": "they drop back into the hole: cut to beat 1 (loop)"}
+  ]
+ }
+}
