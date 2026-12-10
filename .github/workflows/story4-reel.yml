@@ -50,7 +50,7 @@ jobs:
         run: |
           mkdir -p /tmp/k && sed -e "s|__REF__|${GITHUB_REF_NAME}|" -e "s|__SCENE__|$SCENE|" -e "s|__SLUG__|$SLUG|" -e "s|__RES__|720x1280|" -e "s|__SPP__|48|" story4/tools/kernel_template.py > /tmp/k/kernel.py
           KSLUG="story4-${SLUG//_/-}"
-          KS="[]"; test -f story4/kernels.txt && KS=$(python3 -c "import json,sys;u=sys.argv[2];print(json.dumps([(l.strip() if '/' in l else u+'/'+l.strip()) for l in open(sys.argv[1]) if l.strip()]))" story4/kernels.txt "$KAGGLE_USERNAME")
+          KS="[]"; test -f story4/kernels-$SCENE.txt && KS=$(python3 -c "import json,sys;u=sys.argv[2];print(json.dumps([(l.strip() if '/' in l else u+'/'+l.strip()) for l in open(sys.argv[1]) if l.strip()]))" story4/kernels-$SCENE.txt "$KAGGLE_USERNAME")
           cat > /tmp/k/kernel-metadata.json <<META
           {"id": "${KAGGLE_USERNAME}/${KSLUG}", "title": "${KSLUG}", "code_file": "kernel.py", "language": "python",
            "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
