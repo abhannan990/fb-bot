@@ -34,10 +34,11 @@ jobs:
           JOB=$(cat story3/gpu/current.txt | head -1 | tr -d '[:space:]')
           mkdir -p /tmp/k && cp story3/gpu/$JOB/kernel.py /tmp/k/kernel.py
           SLUG="story3-${JOB//_/-}"
+          DS=$(test -f story3/gpu/$JOB/datasets.txt && python3 -c "import json,sys;print(json.dumps([l.strip() for l in open(sys.argv[1]) if l.strip()]))" story3/gpu/$JOB/datasets.txt || echo "[]")
           cat > /tmp/k/kernel-metadata.json <<META
           {"id": "${KAGGLE_USERNAME}/${SLUG}", "title": "${SLUG}", "code_file": "kernel.py", "language": "python",
            "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
-           "machine_shape": "NvidiaTeslaT4", "dataset_sources": [], "competition_sources": [], "kernel_sources": []}
+           "machine_shape": "NvidiaTeslaT4", "dataset_sources": ${DS}, "competition_sources": [], "kernel_sources": []}
           META
           kaggle kernels push -p /tmp/k
           for i in $(seq 1 110); do

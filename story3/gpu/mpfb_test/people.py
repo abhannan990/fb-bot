@@ -1,0 +1,164 @@
+# Blender script: generate varied realistic people with MPFB2 (MakeHuman, CC0 output + CC0 asset packs),
+# pose them, light them like a film studio and render with Cycles.
+# args after --: MPFB_ZIP PACK_DIR OUT_DIR W H SPP GPU|CPU
+import bpy, sys, os, glob, json, random, importlib, math, time
+from mathutils import Vector
+A = sys.argv[sys.argv.index('--') + 1:]
+MPFB_ZIP, PACKS, OUT, W, H, SPP, DEV = A[0], A[1], A[2], int(A[3]), int(A[4]), int(A[5]), A[6]
+os.makedirs(OUT, exist_ok=True)
+report = {}
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.extensions.package_install_files(filepath=MPFB_ZIP, repo='user_default', enable_on_install=True)
+def di(p, k):
+    for a in list(sys.modules):
+        if a.endswith(p): return getattr(importlib.import_module(a), k)
+    raise ValueError(p)
+HS = di('mpfb.services.humanservice', 'HumanService'); AS = di('mpfb.services.assetservice', 'AssetService')
+LS = di('mpfb.services.locationservice', 'LocationService'); TS = di('mpfb.services.targetservice', 'TargetService')
+UD = LS.get_user_data()
+for z in sorted(glob.glob(os.path.join(PACKS, '*.zip'))):
+    ok = AS.install_asset_pack_zip(z, UD, 'FIX'); report.setdefault('packs', {})[os.path.basename(z)] = str(ok)
+AS.update_all_asset_lists()
+lists = {}
+for sub in ['skins', 'eyes', 'eyebrows', 'eyelashes', 'teeth', 'tongue', 'hair', 'clothes']:
+    fn = AS.list_mhmat_assets if sub == 'skins' else AS.list_mhclo_assets
+    try: lists[sub] = sorted(str(p) for p in fn(sub))
+    except Exception as e: lists[sub] = []; report.setdefault('list_err', {})[sub] = str(e)
+report['counts'] = {k: len(v) for k, v in lists.items()}
+json.dump(lists, open(os.path.join(OUT, 'assets.json'), 'w'), indent=1)
+def pick(sub, *words, avoid=()):
+    c = [p for p in lists.get(sub, []) if all(w in os.path.basename(p).lower() for w in words) and not any(a in p.lower() for a in avoid)]
+    return random.choice(c) if c else None
+
+# cast: varied gender / age / build / ethnicity (fixed seed per test)
+CAST = [
+    dict(name='man_south_asian', gender=1.0, age=0.5, muscle=0.6, weight=0.5, height=0.55, race=(0.45, 0.25, 0.30), skin=('male',), hair=('short',), top=('shirt',)),
+    dict(name='woman_young', gender=0.0, age=0.45, muscle=0.45, weight=0.45, height=0.5, race=(0.15, 0.75, 0.10), skin=('female',), hair=('long', 'pony', 'bob'), top=('shirt', 'top', 'sweater')),
+    dict(name='old_man', gender=1.0, age=0.9, muscle=0.4, weight=0.6, height=0.45, race=(0.1, 0.85, 0.05), skin=('old', 'male'), hair=('short',), top=('shirt', 'sweater', 'suit')),
+    dict(name='woman_african', gender=0.0, age=0.55, muscle=0.5, weight=0.55, height=0.55, race=(0.05, 0.05, 0.9), skin=('african', 'female'), hair=('afro', 'bun', 'braid', 'long'), top=('shirt', 'top', 'dress')),
+]
+random.seed(7)
+people = []
+for i, c in enumerate(CAST):
+    t0 = time.time()
+    m = TS.get_default_macro_info_dict()
+    for k in ['gender', 'age', 'muscle', 'weight', 'height']: m[k] = c[k]
+    m['race'] = {'asian': c['race'][0], 'caucasian': c['race'][1], 'african': c['race'][2]}
+    h = HS.create_human(macro_detail_dict=m); h.name = c['name']
+    info = {'macro': m}
+    # skin: match ethnicity/sex words in the skin name, else any
+    skin = None
+    for words in [c['skin'], (('male',) if c['gender'] > 0.5 else ('female',)), ()]:
+        cand = [p for p in lists['skins'] if all(w in os.path.basename(p).lower() for w in words) and not ('female' in os.path.basename(p).lower() and c['gender'] > 0.5 and 'male' in words)]
+        if cand: skin = random.choice(cand); break
+    try:
+        HS.set_character_skin(skin, h, skin_type='ENHANCED_SSS'); info['skin'] = skin
+    except Exception as e: info['skin_err'] = str(e)
+    for sub, fname, atype in [('eyes', 'low-poly.mhclo', 'Eyes'), ('eyebrows', 'eyebrow001.mhclo', 'Eyebrows'), ('eyelashes', 'eyelashes01.mhclo', 'Eyelashes'),
+                              ('teeth', 'teeth_base.mhclo', 'Teeth'), ('tongue', 'tongue01.mhclo', 'Tongue')]:
+        p = AS.find_asset_absolute_path(fname, asset_subdir=sub) or (lists[sub][0] if lists.get(sub) else None)
+        if p:
+            try: HS.add_mhclo_asset(p, h, asset_type=atype, material_type='MAKESKIN'); info[atype] = p
+            except Exception as e: info[atype + '_err'] = str(e)
+    try: HS.add_builtin_rig(h, 'default'); info['rig'] = 'default'
+    except Exception as e: info['rig_err'] = str(e)
+    wanted = []
+    hp = None
+    for w in c['hair']:
+        hp = pick('hair', w, avoid=('female',) if c['gender'] > 0.5 else ())
+        if hp: break
+    hp = hp or (random.choice(lists['hair']) if lists.get('hair') else None)
+    if hp: wanted.append((hp, 'Hair'))
+    top = None
+    for w in c['top']:
+        top = pick('clothes', w)
+        if top: break
+    if top: wanted.append((top, 'Clothes'))
+    if not top or 'dress' not in top:
+        for w in ['jeans', 'pants', 'trousers']:
+            p = pick('clothes', w)
+            if p: wanted.append((p, 'Clothes')); break
+    for w in ['shoes', 'sneaker', 'boots']:
+        p = pick('clothes', w)
+        if p: wanted.append((p, 'Clothes')); break
+    for p, atype in wanted:
+        try: HS.add_mhclo_asset(p, h, asset_type=atype, material_type='MAKESKIN'); info.setdefault('worn', []).append(p)
+        except Exception as e: info.setdefault('worn_err', []).append(f'{p}: {e}')
+    info['secs'] = round(time.time() - t0, 1)
+    report[c['name']] = info
+    people.append(h)
+    print('made', c['name'], info, flush=True)
+
+# arms down from the A/T pose: aim upper/lower arm bones in world space
+def armature_of(h):
+    return next((o for o in bpy.data.objects if o.type == 'ARMATURE' and (h.parent == o or o in [m.object for m in h.modifiers if m.type == 'ARMATURE'])), None)
+def aim(arm, pb, d_world):
+    bpy.context.view_layer.update()
+    cur = (arm.matrix_world.to_3x3() @ (pb.tail - pb.head)).normalized()
+    q = cur.rotation_difference(Vector(d_world).normalized())
+    mw = arm.matrix_world.to_3x3(); local = mw.inverted() @ q.to_matrix() @ mw
+    m = pb.matrix.copy(); r = local @ m.to_3x3(); new = r.to_4x4(); new.translation = m.translation
+    pb.matrix = new
+for idx, h in enumerate(people):
+    arm = armature_of(h)
+    report.setdefault('bones', {})[h.name] = [b.name for b in arm.pose.bones][:60] if arm else None
+    if not arm: continue
+    for side, sx in [('l', 1), ('r', -1)]:
+        ua = next((b for b in arm.pose.bones if b.name.lower().replace('.', '_') in (f'upperarm01_{side}', f'upperarm_{side}', f'upper_arm_{side}')), None)
+        la = next((b for b in arm.pose.bones if b.name.lower().replace('.', '_') in (f'lowerarm01_{side}', f'lowerarm_{side}', f'forearm_{side}')), None)
+        if ua: aim(arm, ua, (sx * 0.2, 0.02, -1))
+        if la: aim(arm, la, (sx * 0.08, -0.3, -1))
+bpy.context.view_layer.update()
+# lineup
+xs = [-1.05, -0.35, 0.35, 1.05]
+for x, h in zip(xs, people):
+    root = armature_of(h) or h; root.location.x = x
+for o in bpy.data.objects:
+    if o.type == 'MESH' and 'helper' not in o.name.lower():
+        if not any(m.type == 'SUBSURF' for m in o.modifiers): pass
+bpy.context.view_layer.update()
+
+sc = bpy.context.scene
+sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.samples = SPP; cy.use_denoising = True
+if DEV == 'GPU':
+    pr = bpy.context.preferences.addons['cycles'].preferences
+    for kind in ('OPTIX', 'CUDA'):
+        try:
+            pr.compute_device_type = kind; pr.get_devices()
+            if any(d.type == kind for d in pr.devices): break
+        except Exception: pass
+    for d in pr.devices: d.use = d.type != 'CPU'
+    cy.device = 'GPU'
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
+bpy.ops.mesh.primitive_plane_add(size=40); fl = bpy.context.object
+fm = bpy.data.materials.new('floor'); fm.use_nodes = True; fm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.62, 0.55, 0.48, 1); fl.data.materials.append(fm)
+w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
+w.node_tree.nodes['Background'].inputs[0].default_value = (0.75, 0.82, 0.95, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.6
+def area(name, loc, energy, size, color=(1, 1, 1)):
+    l = bpy.data.lights.new(name, 'AREA'); l.energy = energy; l.size = size; l.color = color
+    o = bpy.data.objects.new(name, l); sc.collection.objects.link(o); o.location = loc
+    d = Vector((0, 0, 1.4)) - Vector(loc); o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+area('key', (-2.2, -3.2, 3.0), 700, 2.5, (1, 0.95, 0.88))
+area('fill', (2.8, -2.5, 1.6), 180, 3.0, (0.85, 0.9, 1))
+area('rim', (1.0, 3.0, 3.2), 600, 1.5)
+cam_d = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_d); sc.collection.objects.link(cam); sc.camera = cam
+def look(cam, loc, tgt): cam.location = loc; cam.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+sc.render.resolution_x = W; sc.render.resolution_y = H
+def head_pos(h):
+    arm = armature_of(h)
+    if arm:
+        b = next((b for b in arm.pose.bones if b.name.lower() == 'head'), None)
+        if b: return arm.matrix_world @ b.head
+    pts = [h.matrix_world @ Vector(c) for c in h.bound_box]; return Vector((sum(p.x for p in pts) / 8, 0, max(p.z for p in pts) - 0.12))
+shots = [('lineup', None)] + [(h.name, h) for h in people]
+for name, h in shots:
+    t0 = time.time()
+    if h is None:
+        cam_d.lens = 45; cam_d.dof.use_dof = False; look(cam, (0, -5.2, 1.1), (0, 0, 0.9))
+    else:
+        hp = head_pos(h) + Vector((0, 0, 0.06)); cam_d.lens = 85; cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = 2.8
+        loc = hp + Vector((0.35, -1.25, 0.03)); look(cam, loc, hp); cam_d.dof.focus_distance = (loc - hp).length
+    sc.render.filepath = os.path.join(OUT, f'{name}.png'); bpy.ops.render.render(write_still=True)
+    report.setdefault('render_s', {})[name] = round(time.time() - t0, 1)
+json.dump(report, open(os.path.join(OUT, 'report.json'), 'w'), indent=1, default=str)
+print('REPORT', json.dumps(report, default=str)[:4000])
