@@ -28,3 +28,20 @@ model cardboard_box_01
 model tool_cart
 model old_military_compressor
 model portable_welding_cart
+# Tier 2 story reels (streets, homes)
+hdri urban_street_01
+hdri modern_evening_street
+hdri pretville_street
+hdri stuttgart_suburbs
+tex asphalt_02
+tex concrete_pavement
+tex brick_wall_02
+tex brick_pavement
+model street_lamp_01
+model street_lamp_02
+model painted_wooden_bench
+model modular_urban_apartments_facade
+model pine_tree_01
+model modular_electricity_poles
+model sofa_02
+model modern_arm_chair_01
