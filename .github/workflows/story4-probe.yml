@@ -1,0 +1,46 @@
+name: Story4 probe (few low-res frames with the realistic person)
+
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["story4/probe.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 > /dev/null || true
+          pip install -q "bpy==5.3.*" || pip install -q bpy
+      - name: Person
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ID=$(gh run list -R "$GITHUB_REPOSITORY" --workflow story3-person-cpu.yml --status success -L 1 --json databaseId -q '.[0].databaseId')
+          mkdir -p /tmp/person && gh run download "$ID" -R "$GITHUB_REPOSITORY" -n person-blend -D /tmp/person && ls -la /tmp/person
+      - name: Render probe frames
+        run: |
+          read SCENE ONLY STEP < story4/probe.txt
+          python -c "import json;d=json.load(open('story3/reels/first3.json'));json.dump({'beats':d['$SCENE']['beats']},open('/tmp/tl.json','w'))"
+          cat > /tmp/run_reel.py <<'PY'
+          import sys, os
+          sys.argv = ['blender', '--'] + sys.argv[1:]
+          __file__ = os.path.abspath('story4/reel.py')
+          exec(compile(open(__file__).read(), __file__, 'exec'))
+          PY
+          rm -rf previews/story4/probe && mkdir -p previews/story4/probe
+          PERSON_BLEND=/tmp/person/person.blend python /tmp/run_reel.py /tmp/tl.json $SCENE previews/story4/probe 360 640 16 CPU --only $ONLY --step $STEP > /tmp/log.txt 2>&1 || true
+          grep -E "^person|^shot|Error|Traceback|rror" /tmp/log.txt | head -40 | tee previews/story4/probe/log.txt
+      - name: Save
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/story4/probe
+          git commit -qm "story4: probe frames [skip ci]" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
