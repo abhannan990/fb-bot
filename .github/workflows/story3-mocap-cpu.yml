@@ -1,0 +1,37 @@
+name: Story3 mocap test (CPU on Actions)
+
+# Realistic MPFB person driven by a CMU motion-capture walk (BVH, free for any use), tracking camera -> walk.mp4.
+# Same script as the Kaggle job, run on a GitHub runner because the Kaggle GPU queue was stuck. Output: artifact + previews.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: [".github/workflows/story3-mocap-cpu.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mocap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Libraries
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 zip ffmpeg > /dev/null || true
+      - name: Run
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p /tmp/kw /tmp/kt
+          sed -e "s|/kaggle/working|/tmp/kw|g" -e "s|/kaggle/tmp|/tmp/kt|g" -e "s|/kaggle/input|/tmp/kin|g" \
+              -e "s|FRAMES=96 {BL}|FRAMES=72 {BL}|" -e "s|{W} 720 1280 48 GPU|{W} 540 960 32 CPU|" story3/gpu/mocap_test/kernel.py > /tmp/kernel.py
+          python3 /tmp/kernel.py 2>&1 | tail -40
+          ls -la /tmp/kw
+          mkdir -p previews/story3/mocap-cpu && cp /tmp/kw/walk.mp4 /tmp/kw/mid_frame.jpg /tmp/kw/report.json /tmp/kw/kernel_log.json previews/story3/mocap-cpu/ 2>/dev/null || true
+          tail -c 20000 /tmp/kw/blender_stdout.txt > previews/story3/mocap-cpu/blender_tail.txt 2>/dev/null || true
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/story3/mocap-cpu || true
+          git commit -qm "story3: mocap cpu output [skip ci]" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
