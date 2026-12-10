@@ -39,5 +39,33 @@ def load(name):
         if o in keep: bpy.context.scene.collection.objects.link(o)
         else: bpy.data.objects.remove(o, do_unlink=True)
     arm = root if root.type == 'ARMATURE' else next((o for o in keep if o.type == 'ARMATURE'), None)
-    print('cast', name, len(keep), 'objects', round(time.time() - t0, 1), 's', flush=True)
+    pinned = pin_unweighted(arm, keep) if arm else []
+    print('cast', name, len(keep), 'objects', round(time.time() - t0, 1), 's', 'pinned to head:', pinned, flush=True)
     return arm, sorted(keep, key=lambda o: o.name)
+
+
+def pin_unweighted(arm, objs):
+    """MPFB eyes/teeth/tongue carry vertex groups for MPFB's default rig (eye.L, jaw...), which the CMU-named rig lacks:
+    the armature modifier then leaves them at rest while the head moves, so they float off the face.
+    Such meshes are parented rigidly to the head bone instead."""
+    bones = {b.name for b in arm.data.bones}
+    head = next((b for b in ('Head', 'head', 'mixamorig:Head') if b in bones), None) \
+        or next((b for b in bones if b.lower().endswith('head')), None)
+    if not head: return []
+    bpy.context.view_layer.update()
+    out = []
+    for o in objs:
+        if o.type != 'MESH' or o is arm: continue
+        mods = [m for m in o.modifiers if m.type == 'ARMATURE']
+        if not mods: continue
+        ok_idx = {g.index for g in o.vertex_groups if g.name in bones}
+        vs = o.data.vertices
+        bound = sum(1 for v in vs if any(e.group in ok_idx and e.weight > 0.01 for e in v.groups))
+        if len(vs) and bound / len(vs) > 0.9: continue          # properly skinned to this rig
+        mw = o.matrix_world.copy()
+        for m in mods: o.modifiers.remove(m)
+        o.parent, o.parent_type, o.parent_bone = arm, 'BONE', head
+        bpy.context.view_layer.update()
+        o.matrix_world = mw
+        out.append(o.name)
+    return out
