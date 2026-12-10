@@ -70,7 +70,7 @@ def obj_add(o, m=None, smooth=False, bevel=0.0, seg=3):
 
 def box(loc, size, m=None, bevel=0.0, name='box'):
     bpy.ops.mesh.primitive_cube_add(location=loc); o = bpy.context.object; o.name = name
-    o.scale = (size[0] / 2, size[1] / 2, size[2] / 2); bpy.ops.object.transform_apply(scale=True)
+    o.scale = (size[0] / 2, size[1] / 2, size[2] / 2); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     return obj_add(o, m, bevel=bevel)
 
 
@@ -263,3 +263,114 @@ def sparks(pos, direction, t_hit, n=40, speed=2.5, spread=0.7, life=0.45, seed=3
             tt = lf * j / steps; s.location = Vector(pos) + v * tt + Vector((0, 0, -4.9 * tt * tt))
             s.scale = (1 - j / steps * 0.95,) * 3
             s.keyframe_insert('location', frame=k0 + int(tt * FPS)); s.keyframe_insert('scale', frame=k0 + int(tt * FPS))
+
+
+# ---------- real-asset helpers (Poly Haven CC0: story4/assets/polyhaven) ----------
+PH = os.path.join(HERE, 'assets', 'polyhaven')
+
+
+def hdri(name, strength=1.0, rot=0.0, res='2k', blur_bg=None):
+    """world lit by a real HDRI; blur_bg (0..1) keeps lighting but shows a softened, darker background"""
+    sc = bpy.context.scene; w = bpy.data.worlds.new('hdri'); sc.world = w; w.use_nodes = True; nt = w.node_tree
+    bg = nt.nodes['Background']; env = nt.nodes.new('ShaderNodeTexEnvironment')
+    env.image = bpy.data.images.load(os.path.join(PH, 'hdri', f'{name}_{res}.hdr'), check_existing=True)
+    tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value[2] = rot
+    nt.links.new(tc.outputs['Generated'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], env.inputs['Vector'])
+    nt.links.new(env.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = strength
+    if blur_bg is not None:   # camera rays see a dimmed copy, everything else sees the full HDRI
+        lp = nt.nodes.new('ShaderNodeLightPath'); bg2 = nt.nodes.new('ShaderNodeBackground'); mix = nt.nodes.new('ShaderNodeMixShader')
+        nt.links.new(env.outputs['Color'], bg2.inputs['Color']); bg2.inputs['Strength'].default_value = strength * blur_bg
+        out = nt.nodes['World Output']
+        nt.links.new(lp.outputs['Is Camera Ray'], mix.inputs['Fac']); nt.links.new(bg.outputs['Background'], mix.inputs[1])
+        nt.links.new(bg2.outputs['Background'], mix.inputs[2]); nt.links.new(mix.outputs['Shader'], out.inputs['Surface'])
+    return w
+
+
+def pbr(name, scale=1.0, tint=None, rough_mul=1.0, metal=None, coat=0.0, rot=0.0):
+    """PBR material from a Poly Haven texture set (Diffuse, nor_gl, Rough/arm). Object-space box mapping: no UVs needed."""
+    d = os.path.join(PH, 'tex', name); m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; p = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (scale,) * 3
+    mp.inputs['Rotation'].default_value[2] = rot
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+
+    def img(fn, non_color=False):
+        path = next((os.path.join(d, f) for f in os.listdir(d) if f.split('.')[0] == fn), None) if os.path.isdir(d) else None
+        if not path: return None
+        t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(path, check_existing=True); t.projection = 'BOX'; t.projection_blend = 0.25
+        if non_color: t.image.colorspace_settings.name = 'Non-Color'
+        nt.links.new(mp.outputs['Vector'], t.inputs['Vector']); return t
+    dif = img('Diffuse')
+    if dif:
+        if tint:
+            mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0
+            mx.inputs['B'].default_value = (*tint, 1); nt.links.new(dif.outputs['Color'], mx.inputs['A']); nt.links.new(mx.outputs['Result'], p.inputs['Base Color'])
+        else: nt.links.new(dif.outputs['Color'], p.inputs['Base Color'])
+    rg = img('Rough', True)
+    arm = img('arm', True) if not rg else None
+    src = rg.outputs['Color'] if rg else None
+    if arm:
+        sp = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(arm.outputs['Color'], sp.inputs['Color']); src = sp.outputs['Green']
+        if metal is None: nt.links.new(sp.outputs['Blue'], p.inputs['Metallic'])
+    if src is not None:
+        mt = nt.nodes.new('ShaderNodeMath'); mt.operation = 'MULTIPLY'; mt.inputs[1].default_value = rough_mul
+        nt.links.new(src, mt.inputs[0]); nt.links.new(mt.outputs['Value'], p.inputs['Roughness'])
+    nm = img('nor_gl', True)
+    if nm:
+        n = nt.nodes.new('ShaderNodeNormalMap'); nt.links.new(nm.outputs['Color'], n.inputs['Color']); nt.links.new(n.outputs['Normal'], p.inputs['Normal'])
+    if metal is not None: p.inputs['Metallic'].default_value = metal
+    p.inputs['Coat Weight'].default_value = coat
+    return m
+
+
+def model(name, loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0):
+    """import a Poly Haven glTF model under one empty (returns the empty)"""
+    path = os.path.join(PH, 'model', name, f'{name}.gltf')
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=path)
+    new = [o for o in bpy.data.objects if o not in before]
+    root = empty(loc, rot, name + '_root'); root.scale = (scale,) * 3
+    for o in new:
+        if o.parent is None: o.parent = root
+    return root
+
+
+def label(s, loc, size, cam, t_in=0.2, f0=1, col=(1.0, 0.97, 0.9), outline=(0.02, 0.02, 0.02)):
+    """crisp readable in-world label: light letters, dark outline, gentle pop-in, faces the camera"""
+    piv = empty(loc, name='label')
+    c = piv.constraints.new('TRACK_TO'); c.target = cam; c.track_axis = 'TRACK_Z'; c.up_axis = 'UP_Y'
+    front = text3d(s, (0, 0, 0.0), size, mat('lab_' + s, col, 0.0, 0.35, emit=col, es=1.2), extrude=size * 0.06, name='lab')
+    back = text3d(s, (0, 0, -size * 0.08), size, mat('labo_' + s, outline, 0.0, 0.6), extrude=size * 0.05, name='labo')
+    back.data.offset = size * 0.045
+    for o in (front, back): o.parent = piv
+    k0 = f0 + int(t_in * FPS)
+    piv.scale = (0.001,) * 3; piv.keyframe_insert('scale', frame=k0)
+    piv.scale = (1.08,) * 3; piv.keyframe_insert('scale', frame=k0 + 5)
+    piv.scale = (1.0,) * 3; piv.keyframe_insert('scale', frame=k0 + 9)
+    return piv
+
+
+def brushed(name='brushed', col=(0.62, 0.62, 0.64), rough=0.28, scale=(1.0, 60.0, 1.0)):
+    """clean brushed stainless: streaky roughness from stretched noise, no plate pattern"""
+    m = mat(name, col, 1.0, rough); nt = m.node_tree; p = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (scale[0] * 40, scale[1] * 40, scale[2] * 40)
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.0; nz.inputs['Detail'].default_value = 6
+    mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = rough * 0.6; mr.inputs['To Max'].default_value = rough * 1.5
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], nz.inputs['Vector'])
+    nt.links.new(nz.outputs['Fac'], mr.inputs['Value']); nt.links.new(mr.outputs['Result'], p.inputs['Roughness'])
+    try: p.inputs['Anisotropic'].default_value = 0.6
+    except Exception: pass
+    return m
+
+
+def cam_label(s, cam, fn, u, lens, width_frac=0.72, up_frac=0.30, t_in=0.2, depth=None, near=0.85, side_frac=0.0, col=(1.0, 0.97, 0.9), f0=1):
+    """label placed in the camera's focus plane (always sharp), sized to a share of frame width, in the upper part of frame.
+    fn(u) -> (loc, tgt); depth = distance along view (default: target distance)."""
+    r = fn(u); loc, tgt = Vector(r[0]), Vector(r[1])
+    fwd = (tgt - loc).normalized(); d = depth or (tgt - loc).length * near   # in front of the subject so nothing cuts through it
+    right = fwd.cross(Vector((0, 0, 1))).normalized(); up = right.cross(fwd).normalized()
+    sc = bpy.context.scene; asp = sc.render.resolution_x / sc.render.resolution_y
+    H = d * 36.0 / lens if asp < 1 else d * 36.0 / lens / asp
+    W = H * asp
+    size = width_frac * W / (0.5 * max(4, len(s)))      # Anton caps ~0.5 em wide
+    size = min(size, H * 0.16)
+    return label(s, tuple(loc + fwd * d + up * (up_frac * H) + right * (side_frac * W)), size, cam, t_in=t_in, f0=f0, col=col)

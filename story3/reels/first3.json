@@ -177,5 +177,46 @@
    }
   ],
   "tone": "sarcastic/funny narrator; numbers kept real"
+ },
+ "pencil2": {
+  "channel": "factory",
+  "title": "How does the lead get INSIDE a pencil?",
+  "speed": 1.05,
+  "tone": "calm, curious, clear",
+  "sources": [
+   "https://www.discoveryuk.com/how-its-made/how-are-pencils-made/",
+   "https://science.howstuffworks.com/innovation/science-questions/question465.htm"
+  ],
+  "scene": "pencil2",
+  "beats": [
+   {
+    "say": "How does the lead get inside a pencil? Nobody drills a hole.",
+    "shot": "s0 macro hero pencil tip, slow push"
+   },
+   {
+    "say": "It starts as graphite and clay, mixed for up to three days.",
+    "shot": "s1 mixing vat, paddle turning paste"
+   },
+   {
+    "say": "The paste is squeezed into thin rods, then baked at about one thousand degrees.",
+    "shot": "s2 extruder rods glow as they enter the kiln"
+   },
+   {
+    "say": "Here's the trick: a cedar slat is cut with eight grooves.",
+    "shot": "s3 gang saw cuts eight grooves"
+   },
+   {
+    "say": "The rods drop into the grooves, and a second slat is glued on top.",
+    "shot": "s4 rods drop in, glue lines, top slat"
+   },
+   {
+    "say": "Then the sandwich is sliced into eight pencils and painted, coat after coat.",
+    "shot": "s5 pencils pass the paint head"
+   },
+   {
+    "say": "So the lead was never put in. The pencil was built around it.",
+    "shot": "s6 payoff glide back to the opening framing"
+   }
+  ]
  }
 }
