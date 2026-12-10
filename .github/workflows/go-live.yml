@@ -58,6 +58,7 @@ jobs:
           YT_LIVE: ${{ vars.YT_LIVE }}
           FB_LIVE: ${{ vars.FB_LIVE }}
           YT_LIVE_PRIVACY: ${{ vars.YT_LIVE_PRIVACY }}
+          LIVE_LANG: ${{ vars.LIVE_LANG || 'hi' }}   # commentary + search words: hi (default), ur, en
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           OPENVERSE_CLIENT_ID: ${{ secrets.OPENVERSE_CLIENT_ID }}
           OPENVERSE_CLIENT_SECRET: ${{ secrets.OPENVERSE_CLIENT_SECRET }}

@@ -7,7 +7,11 @@ No "live streaming" or "highlights" claims: the stream is score graphics and com
 (YouTube's misleading-metadata rule).
 """
 import datetime
+import os
 import re
+
+HINDI = os.environ.get("LIVE_LANG", "en").lower() in ("hi", "ur")   # Hindi/Urdu commentary: say so in titles and search words
+COMM = "Hindi Commentary" if HINDI else "Commentary"
 
 ALIASES = {
     "ILT20": ["DP World ILT20", "International League T20", "UAE T20 League", "ILT 20"],
@@ -75,7 +79,7 @@ def title(info):
     comp = f"{no or fmt} {year}" if _bilateral(info) else f"{short or full} {year}" + (f" {no}" if no else "")
     inn = (info.get("innings_label") or "").upper()  # e.g. "SECOND INNINGS" when each innings gets its own video
     head = f"🔴 LIVE {a} vs {b}" + (f" {inn}" if inn else "") if a and b else (info.get("title") or "Live Cricket")
-    parts = [head, f"{aa} vs {bb} {comp}".strip() if aa else comp, "Live Score & Commentary"]
+    parts = [head, f"{aa} vs {bb} {comp}".strip() if aa else comp, f"Live Score & {COMM}"]
     t = " | ".join(p for p in parts if p)
     if len(t) > 100:
         t = " | ".join(p for p in parts[:2] if p)
@@ -104,6 +108,9 @@ def keywords(info):
     kw += [f"{fmt} live", f"{fmt} cricket live", f"{fmt} match today", "cricket live", "live cricket", "cricket live today",
            "live cricket score", "cricket score", "cricket live match", "cricket match today", "ball by ball commentary", "cricket commentary", "today cricket match",
            f"{a} cricket", f"{b} cricket", a, b, aa, bb, f"cricket {city}" if city else ""]
+    if HINDI:
+        kw[1:1] = [f"{aa} vs {bb} hindi commentary", f"{a} vs {b} live hindi", f"{aa} vs {bb} aaj ka match"]
+        kw += ["hindi commentary", "cricket live hindi", "live cricket hindi commentary", "aaj ka match", "aaj ka match live"]
     seen, out = set(), []
     for k in kw:
         k = re.sub(r"\s+", " ", k or "").strip()
@@ -125,6 +132,8 @@ def tags(info, limit=480):
             "cricket live", "live cricket", "cricket live today", "live cricket match", "cricket match",
             "live cricket score", "cricket score", "live score", f"{fmt} cricket", f"{fmt} cricket live", a, b, f"{aa} vs {bb} {no}" if no else "",
             "ball by ball commentary", "today match"]
+    if HINDI:
+        core[4:4] = [f"{aa} vs {bb} hindi commentary", "hindi commentary", "cricket live hindi"]
     out, n, seen = [], 0, set()
     for k in [c for c in core if c and c.strip()] + keywords(info):
         if k.lower() in seen:
@@ -142,11 +151,11 @@ def tags(info, limit=480):
 def _side(x, X, y, Y, S, no, fmt, year):
     """One block of search lines for one team order, the way rival channels list them."""
     v = f"{x} vs {y}"
-    return [f"{v} live", f"{v} live match today", f"{v} live match", f"{v} live score", f"{v} live score today",
-            f"{v} live commentary", f"{v} today match", f"{v} {no} live" if no else f"{v} {fmt} live",
+    return [s for s in [f"{v} live", f"{v} live match today", f"{v} live match", f"{v} live score", f"{v} live score today",
+            f"{v} live commentary", f"{v} hindi commentary" if HINDI else "", f"{v} today match", f"{v} {no} live" if no else f"{v} {fmt} live",
             f"{v} playing 11", f"{v} toss today", f"{v} pitch report", f"{v} ball by ball",
             f"{X} vs {Y} live today", f"{v} {S} {year}" if S else f"{v} {fmt} {year}",
-            f"{X} cricket live match", f"{v} cricket live"]
+            f"{X} cricket live match", f"{v} cricket live"] if s]
 
 
 def description(info):
@@ -157,7 +166,7 @@ def description(info):
     hashtag = lambda x: "#" + re.sub(r"[^A-Za-z0-9]", "", x)
     S = "" if _bilateral(info) else S
     hs = [hashtag(f"{aa}vs{bb}"), hashtag(S) if S else "", hashtag(f"{S}{season[:4]}") if S else "",
-          hashtag(f"{fmt}Cricket"), "#CricketLive", "#LiveScore", hashtag(a), hashtag(b)]
+          hashtag(f"{fmt}Cricket"), "#CricketLive", "#HindiCommentary" if HINDI else "", "#LiveScore", hashtag(a), hashtag(b)]
     where = f" at {info['venue']}" if info.get("venue") else ""
     year = season[:4]
     lo = lambda x: x.lower()
@@ -167,6 +176,6 @@ def description(info):
             f" {season}{where}.\n"
             f"Live score, ball-by-ball commentary, run rate, partnership and win chance for every ball of this {fmt} match.\n\n"
             "IN THIS LIVE STREAM: live score, playing 11, toss, pitch report, partnerships, run rate and "
-            "non-stop commentary.\n\n" + "\n\n".join(blocks) + "\n\n"
+            "non-stop " + ("commentary in Hindi" if HINDI else "commentary") + ".\n\n" + "\n\n".join(blocks) + "\n\n"
             + " | ".join(keywords(info)[:20]) + "\n\n" + " ".join(dict.fromkeys(h for h in hs if len(h) > 1))
             + "\n\nSubscribe to AH CRICKET for every top match live.")
