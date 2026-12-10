@@ -42,10 +42,12 @@ for pg in sorted(pagelinks):
     for href in re.findall(r'href="([^"]+\.zip)"', html):
         u = urllib.parse.urljoin(pg, href); zips[os.path.basename(u)] = u; lic[os.path.basename(u)] = m.group(1) if m else '?'
 log['zips_found'] = zips; log['licence'] = lic
+he = get('https://static.makehumancommunity.org/assets/assetpacks/haireditor.html')
+log['haireditor_page'] = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', he))[:3000]
 total = 0
 for name, u in sorted(zips.items(), key=lambda kv: (0 if 'system_assets' in kv[0] else 1, kv[0])):
     if not any(w in name.lower() for w in WANT): continue
-    if 'cc0' not in name.lower() and 'system_assets' not in name.lower() and lic.get(name, '?').upper().find('CC0') < 0: log.setdefault('skipped_not_cc0', []).append(name); continue
+    if 'cc0' not in name.lower() and 'system_assets' not in name.lower() and name != 'haireditor.zip' and lic.get(name, '?').upper().find('CC0') < 0: log.setdefault('skipped_not_cc0', []).append(name); continue
     if total > 2.5e9: break
     r = sh(f'curl -sL -o {P}/{name} "{u}"'); sz = os.path.getsize(f'{P}/{name}') if os.path.exists(f'{P}/{name}') else 0
     total += sz; log.setdefault('downloaded', {})[name] = sz
