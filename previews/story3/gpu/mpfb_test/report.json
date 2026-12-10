@@ -180,13 +180,99 @@
    "EnhancedEye.IrisSection4Color"
   ],
   "curve_hair": [
-   "short_hedgehog -> {'FINISHED'}",
-   "wild_beard -> {'FINISHED'}"
+   "hedgehog -> {'FINISHED'}",
+   "wild_thick_beard -> {'FINISHED'}"
   ],
+  "mods": {
+   "hedgehog": [
+    [
+     "Surface Deform",
+     "NODES",
+     "Surface Deform"
+    ],
+    [
+     "GeometryNodes",
+     "NODES",
+     "Duplicate Hair Curves"
+    ],
+    [
+     "Set Hair Curve Profile",
+     "NODES",
+     "Set Hair Curve Profile.005"
+    ],
+    [
+     "Curl Hair Curves",
+     "NODES",
+     "Curl Hair Curves"
+    ],
+    [
+     "Hair Curves Noise",
+     "NODES",
+     "Hair Curves Noise"
+    ],
+    [
+     "Frizz Hair Curves",
+     "NODES",
+     "Frizz Hair Curves"
+    ],
+    [
+     "Roll Hair Curves",
+     "NODES",
+     "Roll Hair Curves"
+    ],
+    [
+     "Clump Hair Curves",
+     "NODES",
+     "Clump Hair Curves"
+    ]
+   ],
+   "wild_thick_beard": [
+    [
+     "Surface Deform",
+     "NODES",
+     "Surface Deform.001"
+    ],
+    [
+     "Set Hair Curve Profile",
+     "NODES",
+     "Set Hair Curve Profile.004"
+    ],
+    [
+     "Duplicate Hair Curves.001",
+     "NODES",
+     "Duplicate Hair Curves.001"
+    ],
+    [
+     "Curl Hair Curves",
+     "NODES",
+     "Curl Hair Curves.001"
+    ],
+    [
+     "Hair Curves Noise",
+     "NODES",
+     "Hair Curves Noise.001"
+    ],
+    [
+     "Clump Hair Curves",
+     "NODES",
+     "Clump Hair Curves.001"
+    ],
+    [
+     "Frizz Hair Curves",
+     "NODES",
+     "Frizz Hair Curves.001"
+    ],
+    [
+     "Roll Hair Curves",
+     "NODES",
+     "Roll Hair Curves.001"
+    ]
+   ]
+  },
   "density_before": [],
   "density_err": [
-   "this type doesn't support IDProperties",
-   "this type doesn't support IDProperties"
+   "Set Hair Curve Profile: this type doesn't support IDProperties",
+   "Set Hair Curve Profile: this type doesn't support IDProperties"
   ],
   "hair_set": [
    "Group.Color 1",
@@ -196,7 +282,7 @@
    "male_casualsuit04",
    "toigo_ankle_boots_male"
   ],
-  "secs": 13.4
+  "secs": 8.1
  },
  "woman_young": {
   "macro": {
@@ -319,11 +405,60 @@
    "EnhancedEye.IrisSection4Color"
   ],
   "curve_hair": [
-   "straight_hair_to_shoulder -> {'FINISHED'}"
+   "hair_to_shoulder -> {'FINISHED'}"
   ],
+  "mods": {
+   "hair_to_shoulder": [
+    [
+     "Surface Deform",
+     "NODES",
+     "Surface Deform.002"
+    ],
+    [
+     "Set Hair Curve Profile",
+     "NODES",
+     "Set Hair Curve Profile.001"
+    ],
+    [
+     "Duplicate Hair Curves.001",
+     "NODES",
+     "Duplicate Hair Curves.002"
+    ],
+    [
+     "Curl Hair Curves",
+     "NODES",
+     "Curl Hair Curves.002"
+    ],
+    [
+     "Hair Curves Noise.001",
+     "NODES",
+     "Hair Curves Noise.002"
+    ],
+    [
+     "Clump Hair Curves",
+     "NODES",
+     "Clump Hair Curves.002"
+    ],
+    [
+     "Frizz Hair Curves",
+     "NODES",
+     "Frizz Hair Curves.002"
+    ],
+    [
+     "Roll Hair Curves",
+     "NODES",
+     "Roll Hair Curves.002"
+    ],
+    [
+     "Hair Curves Noise",
+     "NODES",
+     "Hair Curves Noise.002"
+    ]
+   ]
+  },
   "density_before": [],
   "density_err": [
-   "this type doesn't support IDProperties"
+   "Set Hair Curve Profile: this type doesn't support IDProperties"
   ],
   "hair_set": [
    "Group.Color 1"
@@ -332,7 +467,7 @@
    "female_casualsuit02",
    "toigo_ankle_boots_female"
   ],
-  "secs": 13.1
+  "secs": 27.8
  },
  "old_man": {
   "macro": {
@@ -458,10 +593,96 @@
    "basic_short_hair -> {'FINISHED'}",
    "wild_moustache -> {'FINISHED'}"
   ],
+  "mods": {
+   "basic_short_hair": [
+    [
+     "Surface Deform",
+     "NODES",
+     "Surface Deform.003"
+    ],
+    [
+     "GeometryNodes_basic_short",
+     "NODES",
+     "Duplicate Hair Curves.003"
+    ],
+    [
+     "Set Hair Curve Profile",
+     "NODES",
+     "Set Hair Curve Profile.002"
+    ],
+    [
+     "Curl Hair Curves",
+     "NODES",
+     "Curl Hair Curves.003"
+    ],
+    [
+     "Hair Curves Noise",
+     "NODES",
+     "Hair Curves Noise.003"
+    ],
+    [
+     "Frizz Hair Curves",
+     "NODES",
+     "Frizz Hair Curves.003"
+    ],
+    [
+     "Roll Hair Curves",
+     "NODES",
+     "Roll Hair Curves.003"
+    ],
+    [
+     "Clump Hair Curves",
+     "NODES",
+     "Clump Hair Curves.003"
+    ]
+   ],
+   "wild_moustache": [
+    [
+     "Surface Deform",
+     "NODES",
+     "Surface Deform.004"
+    ],
+    [
+     "GeometryNodes",
+     "NODES",
+     "Duplicate Hair Curves.004"
+    ],
+    [
+     "Set Hair Curve Profile",
+     "NODES",
+     "Set Hair Curve Profile.003"
+    ],
+    [
+     "Curl Hair Curves",
+     "NODES",
+     "Curl Hair Curves.004"
+    ],
+    [
+     "Hair Curves Noise",
+     "NODES",
+     "Hair Curves Noise.004"
+    ],
+    [
+     "Frizz Hair Curves",
+     "NODES",
+     "Frizz Hair Curves.004"
+    ],
+    [
+     "Roll Hair Curves",
+     "NODES",
+     "Roll Hair Curves.004"
+    ],
+    [
+     "Clump Hair Curves",
+     "NODES",
+     "Clump Hair Curves.004"
+    ]
+   ]
+  },
   "density_before": [],
   "density_err": [
-   "this type doesn't support IDProperties",
-   "this type doesn't support IDProperties"
+   "Set Hair Curve Profile: this type doesn't support IDProperties",
+   "Set Hair Curve Profile: this type doesn't support IDProperties"
   ],
   "hair_set": [
    "Group.Color 1",
@@ -472,7 +693,7 @@
    "toigo_wool_pants",
    "shoes03"
   ],
-  "secs": 17.6
+  "secs": 28.0
  },
  "woman_african": {
   "macro": {
@@ -597,9 +818,48 @@
   "curve_hair": [
    "short_ponnytail -> {'FINISHED'}"
   ],
+  "mods": {
+   "short_ponnytail": [
+    [
+     "Surface Deform",
+     "NODES",
+     "Surface Deform.005"
+    ],
+    [
+     "Set Hair Curve Profile",
+     "NODES",
+     "Set Hair Curve Profile.006"
+    ],
+    [
+     "Curl Hair Curves",
+     "NODES",
+     "Curl Hair Curves.005"
+    ],
+    [
+     "Hair Curves Noise",
+     "NODES",
+     "Hair Curves Noise.005"
+    ],
+    [
+     "Frizz Hair Curves",
+     "NODES",
+     "Frizz Hair Curves.005"
+    ],
+    [
+     "Roll Hair Curves",
+     "NODES",
+     "Roll Hair Curves.005"
+    ],
+    [
+     "Clump Hair Curves",
+     "NODES",
+     "Clump Hair Curves.005"
+    ]
+   ]
+  },
   "density_before": [],
   "density_err": [
-   "this type doesn't support IDProperties"
+   "Set Hair Curve Profile: this type doesn't support IDProperties"
   ],
   "hair_set": [
    "Group.Color 1"
@@ -608,7 +868,7 @@
    "toigo_female_suit",
    "toigo_flats"
   ],
-  "secs": 14.1
+  "secs": 18.2
  },
  "bones": {
   "man_south_asian": [
@@ -861,10 +1121,10 @@
   ]
  },
  "render_s": {
-  "lineup": 33.0,
-  "man_south_asian": 29.6,
-  "woman_young": 29.9,
-  "old_man": 29.9,
-  "woman_african": 29.2
+  "lineup": 37.4,
+  "man_south_asian": 34.5,
+  "woman_young": 36.9,
+  "old_man": 34.0,
+  "woman_african": 33.5
  }
 }

@@ -283,5 +283,13 @@
   "suits03_cc-by.zip",
   "suits04_cc-by.zip"
  ],
- "people_s": 259.4
+ "haireditor_files": [
+  "packs/",
+  "hair/",
+  "hair/haireditor/",
+  "packs/haireditor.json",
+  "hair/haireditor/fur.blend",
+  "hair/haireditor/hair.blend"
+ ],
+ "people_s": 330.3
 }
