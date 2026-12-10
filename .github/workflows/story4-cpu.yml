@@ -3,7 +3,7 @@ name: Story4 reel (Blender CPU on Actions, parallel)
 # Backup for when the free Kaggle GPU queue is stuck. Push story4/current-cpu.txt = "<slug> <scene>"
 # -> free edge voice + timeline -> Blender Cycles (CPU) on PARTS GitHub runners, every PARTS-th frame each
 # -> composed with one-word captions, music, -14 LUFS -> previews/story4/<slug>.mp4. Nothing is uploaded.
-# PARTS stays at 6 so live streams (cricket up to 10, football, markets) always keep free runner slots (20 concurrent jobs per account).
+# Runner count = free slots of the 20 concurrent jobs minus 4 kept spare for live streams (4..16).
 on:
   push:
     branches: ["claude/explainer-shorts"]
@@ -17,9 +17,9 @@ permissions:
 concurrency: { group: story4-cpu, cancel-in-progress: false }
 
 env:
-  PARTS: "6"
+  MAXPARTS: "16"
   RES: "720x1280"
-  SPP: "48"
+  SPP: "24"   # A/B tested: no visible difference from 48 with the denoiser, half the time
 
 jobs:
   narrate:
@@ -29,6 +29,8 @@ jobs:
       slug: ${{ steps.v.outputs.slug }}
       scene: ${{ steps.v.outputs.scene }}
       sha: ${{ steps.v.outputs.sha }}
+      parts: ${{ steps.slots.outputs.parts }}
+      plist: ${{ steps.slots.outputs.plist }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,6 +45,17 @@ jobs:
             ~/.cache/story
             ~/.cache/explainer
           key: story-assets-v1
+      - name: Free runner slots (keep 4 spare for live streams)
+        id: slots
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          BUSY=0
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs?status=in_progress&per_page=100" --jq '.workflow_runs[].id'); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs?per_page=100" --jq '[.jobs[]|select(.status=="in_progress" or .status=="queued")]|length'); BUSY=$((BUSY+n))
+          done
+          P=$((20 - BUSY - 4)); [ $P -gt $MAXPARTS ] && P=$MAXPARTS; [ $P -lt 4 ] && P=4
+          echo "busy=$BUSY parts=$P"; echo "parts=$P" >> $GITHUB_OUTPUT
+          echo "plist=$(python3 -c "print(list(range($P)))")" >> $GITHUB_OUTPUT
       - name: Voice + timeline
         id: v
         run: |
@@ -66,10 +79,11 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      matrix: { part: [0, 1, 2, 3, 4, 5] }
+      matrix: { part: "${{ fromJSON(needs.narrate.outputs.plist) }}" }
     env:
       SLUG: ${{ needs.narrate.outputs.slug }}
       SCENE: ${{ needs.narrate.outputs.scene }}
+      PARTS: ${{ needs.narrate.outputs.parts }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ needs.narrate.outputs.sha }}" }

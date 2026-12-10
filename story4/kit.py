@@ -98,7 +98,7 @@ def text3d(s, loc, size, m, extrude=0.02, name='txt'):
 
 def number(s, loc, size, cam, col=(1.0, 0.82, 0.35), t_in=0.2, f0=1):
     """Glowing in-world number that faces the camera and pops in at t_in seconds."""
-    m = mat('num_' + s, col, 0.0, 0.3, emit=col, es=6.0)
+    m = mat('num_' + s, col, 0.0, 0.3, emit=col, es=2.5)   # brighter blows the letters into blobs
     o = text3d(s, loc, size, m, extrude=size * 0.12, name='num')
     c = o.constraints.new('TRACK_TO'); c.target = cam; c.track_axis = 'TRACK_Z'; c.up_axis = 'UP_Y'
     k0 = f0 + int(t_in * FPS)
