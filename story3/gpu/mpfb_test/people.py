@@ -30,14 +30,34 @@ def pick(sub, *words, avoid=()):
     c = [p for p in lists.get(sub, []) if all(w in os.path.basename(p).lower() for w in words) and not any(a in p.lower() for a in avoid)]
     return random.choice(c) if c else None
 
-# cast: varied gender / age / build / ethnicity (fixed seed per test)
+# cast: varied gender / age / build / ethnicity, curated asset allow-lists (only normal skins, everyday clothes)
+import re
+def base(p): return os.path.basename(p).rsplit('.', 1)[0]
+def find(sub, name):
+    for p in lists.get(sub, []):
+        if base(p) == name: return p
+    return None
+def first(sub, names):
+    names = list(names); random.shuffle(names)
+    for n in names:
+        p = find(sub, n)
+        if p: return p
+    return None
 CAST = [
-    dict(name='man_south_asian', gender=1.0, age=0.5, muscle=0.6, weight=0.5, height=0.55, race=(0.45, 0.25, 0.30), skin=('male',), hair=('short',), top=('shirt',)),
-    dict(name='woman_young', gender=0.0, age=0.45, muscle=0.45, weight=0.45, height=0.5, race=(0.15, 0.75, 0.10), skin=('female',), hair=('long', 'pony', 'bob'), top=('shirt', 'top', 'sweater')),
-    dict(name='old_man', gender=1.0, age=0.9, muscle=0.4, weight=0.6, height=0.45, race=(0.1, 0.85, 0.05), skin=('old', 'male'), hair=('short',), top=('shirt', 'sweater', 'suit')),
-    dict(name='woman_african', gender=0.0, age=0.55, muscle=0.5, weight=0.55, height=0.55, race=(0.05, 0.05, 0.9), skin=('african', 'female'), hair=('afro', 'bun', 'braid', 'long'), top=('shirt', 'top', 'dress')),
+    dict(name='man_south_asian', gender=1.0, age=0.5, muscle=0.6, weight=0.5, height=0.55, race=(0.45, 0.35, 0.20),
+         skin=['young_asian_male', 'middleage_asian_male'], hair=['short02', 'short04'], brows='eyebrow001',
+         wear=[['male_casualsuit01', 'male_casualsuit03', 'male_casualsuit04'], ['shoes01', 'shoes02', 'toigo_ankle_boots_male']]),
+    dict(name='woman_young', gender=0.0, age=0.45, muscle=0.45, weight=0.45, height=0.5, race=(0.10, 0.85, 0.05),
+         skin=['young_caucasian_female', 'young_caucasian_female2', 'toigo_light_skin_female_freckles'], hair=['ponytail01', 'long01', 'bob02'], brows='eyebrow010',
+         wear=[['female_casualsuit01', 'female_casualsuit02', 'female_sportsuit01'], ['toigo_flats', 'toigo_ankle_boots_female', 'shoes05']]),
+    dict(name='old_man', gender=1.0, age=0.9, muscle=0.4, weight=0.6, height=0.45, race=(0.05, 0.9, 0.05),
+         skin=['old_caucasian_male', 'onlytheghosts_old_eurasian_male'], hair=['short01', 'short03'], brows='eyebrow004',
+         wear=[['toigo_fisherman_sweater'], ['toigo_wool_pants'], ['shoes03', 'shoes06']]),
+    dict(name='woman_african', gender=0.0, age=0.55, muscle=0.5, weight=0.55, height=0.55, race=(0.03, 0.04, 0.93),
+         skin=['young_african_female', 'middleage_african_female'], hair=['afro01', 'braid01', 'bob01'], brows='eyebrow011',
+         wear=[['female_casualsuit02', 'female_elegantsuit01', 'toigo_female_suit'], ['toigo_flats', 'toigo_ankle_boots_female']]),
 ]
-random.seed(7)
+random.seed(int(os.environ.get('CAST_SEED', '11')))
 people = []
 for i, c in enumerate(CAST):
     t0 = time.time()
@@ -46,44 +66,28 @@ for i, c in enumerate(CAST):
     m['race'] = {'asian': c['race'][0], 'caucasian': c['race'][1], 'african': c['race'][2]}
     h = HS.create_human(macro_detail_dict=m); h.name = c['name']
     info = {'macro': m}
-    # skin: match ethnicity/sex words in the skin name, else any
-    skin = None
-    for words in [c['skin'], (('male',) if c['gender'] > 0.5 else ('female',)), ()]:
-        cand = [p for p in lists['skins'] if all(w in os.path.basename(p).lower() for w in words) and not ('female' in os.path.basename(p).lower() and c['gender'] > 0.5 and 'male' in words)]
-        if cand: skin = random.choice(cand); break
-    try:
-        HS.set_character_skin(skin, h, skin_type='ENHANCED_SSS'); info['skin'] = skin
+    skin = first('skins', c['skin'])
+    try: HS.set_character_skin(skin, h, skin_type='ENHANCED_SSS'); info['skin'] = base(skin) if skin else None
     except Exception as e: info['skin_err'] = str(e)
-    for sub, fname, atype in [('eyes', 'low-poly.mhclo', 'Eyes'), ('eyebrows', 'eyebrow001.mhclo', 'Eyebrows'), ('eyelashes', 'eyelashes01.mhclo', 'Eyelashes'),
-                              ('teeth', 'teeth_base.mhclo', 'Teeth'), ('tongue', 'tongue01.mhclo', 'Tongue')]:
-        p = AS.find_asset_absolute_path(fname, asset_subdir=sub) or (lists[sub][0] if lists.get(sub) else None)
-        if p:
-            try: HS.add_mhclo_asset(p, h, asset_type=atype, material_type='MAKESKIN'); info[atype] = p
-            except Exception as e: info[atype + '_err'] = str(e)
+    parts = [('eyes', 'high-poly', 'Eyes', 'PROCEDURAL_EYES'), ('eyebrows', c['brows'], 'Eyebrows', 'MAKESKIN'), ('eyelashes', 'eyelashes01', 'Eyelashes', 'MAKESKIN'),
+             ('teeth', 'teeth_base', 'Teeth', 'MAKESKIN'), ('tongue', 'tongue01', 'Tongue', 'MAKESKIN')]
+    for sub, nm, atype, mt in parts:
+        p = find(sub, nm) or (lists[sub][0] if lists.get(sub) else None)
+        if not p: continue
+        try: HS.add_mhclo_asset(p, h, asset_type=atype, material_type=mt); info[atype] = base(p)
+        except Exception as e:
+            info[atype + '_err'] = str(e)
+            if mt != 'MAKESKIN':
+                try: HS.add_mhclo_asset(p, h, asset_type=atype, material_type='MAKESKIN'); info[atype] = base(p) + ' (makeskin)'
+                except Exception as e2: info[atype + '_err2'] = str(e2)
     try: HS.add_builtin_rig(h, 'default'); info['rig'] = 'default'
     except Exception as e: info['rig_err'] = str(e)
-    wanted = []
-    hp = None
-    for w in c['hair']:
-        hp = pick('hair', w, avoid=('female',) if c['gender'] > 0.5 else ())
-        if hp: break
-    hp = hp or (random.choice(lists['hair']) if lists.get('hair') else None)
-    if hp: wanted.append((hp, 'Hair'))
-    top = None
-    for w in c['top']:
-        top = pick('clothes', w)
-        if top: break
-    if top: wanted.append((top, 'Clothes'))
-    if not top or 'dress' not in top:
-        for w in ['jeans', 'pants', 'trousers']:
-            p = pick('clothes', w)
-            if p: wanted.append((p, 'Clothes')); break
-    for w in ['shoes', 'sneaker', 'boots']:
-        p = pick('clothes', w)
-        if p: wanted.append((p, 'Clothes')); break
+    wanted = [(first('hair', c['hair']), 'Hair')] + [(first('clothes', g), 'Clothes') for g in c['wear']]
     for p, atype in wanted:
-        try: HS.add_mhclo_asset(p, h, asset_type=atype, material_type='MAKESKIN'); info.setdefault('worn', []).append(p)
-        except Exception as e: info.setdefault('worn_err', []).append(f'{p}: {e}')
+        if not p: info.setdefault('missing', []).append(atype); continue
+        try: HS.add_mhclo_asset(p, h, asset_type=atype, material_type='MAKESKIN'); info.setdefault('worn', []).append(base(p))
+        except Exception as e: info.setdefault('worn_err', []).append(f'{base(p)}: {e}')
+    sub = h.modifiers.new('subd', 'SUBSURF'); sub.levels = 1; sub.render_levels = 2
     info['secs'] = round(time.time() - t0, 1)
     report[c['name']] = info
     people.append(h)
@@ -129,18 +133,20 @@ if DEV == 'GPU':
         except Exception: pass
     for d in pr.devices: d.use = d.type != 'CPU'
     cy.device = 'GPU'
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
+sc.view_settings.view_transform = 'AgX'
+try: sc.view_settings.look = 'AgX - Base Contrast'
+except Exception as e: print('look', e)
 bpy.ops.mesh.primitive_plane_add(size=40); fl = bpy.context.object
 fm = bpy.data.materials.new('floor'); fm.use_nodes = True; fm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.62, 0.55, 0.48, 1); fl.data.materials.append(fm)
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
-w.node_tree.nodes['Background'].inputs[0].default_value = (0.75, 0.82, 0.95, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.6
+w.node_tree.nodes['Background'].inputs[0].default_value = (0.75, 0.82, 0.95, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.25
 def area(name, loc, energy, size, color=(1, 1, 1)):
     l = bpy.data.lights.new(name, 'AREA'); l.energy = energy; l.size = size; l.color = color
     o = bpy.data.objects.new(name, l); sc.collection.objects.link(o); o.location = loc
     d = Vector((0, 0, 1.4)) - Vector(loc); o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
-area('key', (-2.2, -3.2, 3.0), 700, 2.5, (1, 0.95, 0.88))
-area('fill', (2.8, -2.5, 1.6), 180, 3.0, (0.85, 0.9, 1))
-area('rim', (1.0, 3.0, 3.2), 600, 1.5)
+area('key', (-2.2, -3.2, 3.0), 320, 2.5, (1, 0.95, 0.88))
+area('fill', (2.8, -2.5, 1.6), 70, 3.0, (0.85, 0.9, 1))
+area('rim', (1.0, 3.0, 3.2), 380, 1.5)
 cam_d = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_d); sc.collection.objects.link(cam); sc.camera = cam
 def look(cam, loc, tgt): cam.location = loc; cam.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
 sc.render.resolution_x = W; sc.render.resolution_y = H
