@@ -1,1 +1,1 @@
-man_runner,man_south_asian,man_african,man_heavy,woman_young,woman_african,woman_asian,old_man
+man_south_asian,man_runner,man_african,man_heavy,woman_young,woman_african,woman_asian,old_man
