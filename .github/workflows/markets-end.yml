@@ -1,0 +1,28 @@
+name: Markets - close live video (one-off)
+on:
+  push:
+    branches: ["claude/markets-end"]
+jobs:
+  end:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: End open AH MARKETS live videos
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_MARKETS_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_MARKETS_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_MARKETS_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          from live import ytlive
+          tok = ytlive._token()
+          j = ytlive._call("GET", "liveBroadcasts?part=snippet,status&broadcastStatus=active&maxResults=50", tok)
+          for b in j.get("items", []):
+              print("open:", b["id"], b["snippet"]["title"])
+              ytlive.end(b["id"])
+          print("done,", len(j.get("items", [])), "closed")
+          PY
