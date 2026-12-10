@@ -1,0 +1,56 @@
+name: Story reels - Kaggle GPU job
+
+# Push a change under story3/gpu/<job>/ -> that job's kernel.py runs on a free Kaggle GPU (T4), outputs land in previews/story3/gpu/<job>/.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["story3/gpu/**", ".github/workflows/story3-gpu.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: { group: story3-gpu, cancel-in-progress: false }
+
+jobs:
+  gpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Kaggle CLI
+        run: |
+          pip install -q "kaggle>=1.8"
+          kaggle --version
+          test -n "$KAGGLE_USERNAME" || { echo "KAGGLE_USERNAME secret missing"; exit 1; }
+          test -n "$KAGGLE_API_TOKEN" || { echo "KAGGLE_API_TOKEN secret missing"; exit 1; }
+      - name: Run job on GPU
+        run: |
+          JOB=$(cat story3/gpu/current.txt | head -1 | tr -d '[:space:]')
+          mkdir -p /tmp/k && cp story3/gpu/$JOB/kernel.py /tmp/k/kernel.py
+          SLUG="story3-${JOB//_/-}"
+          cat > /tmp/k/kernel-metadata.json <<META
+          {"id": "${KAGGLE_USERNAME}/${SLUG}", "title": "${SLUG}", "code_file": "kernel.py", "language": "python",
+           "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
+           "machine_shape": "NvidiaTeslaT4", "dataset_sources": [], "competition_sources": [], "kernel_sources": []}
+          META
+          kaggle kernels push -p /tmp/k
+          for i in $(seq 1 110); do
+            sleep 60; S=$(kaggle kernels status "${KAGGLE_USERNAME}/${SLUG}" 2>&1 | tail -1); echo "$i $S"
+            echo "$S" | grep -qiE 'complete|error|cancel' && break
+          done
+          mkdir -p previews/story3/gpu/$JOB
+          kaggle kernels output "${KAGGLE_USERNAME}/${SLUG}" -p previews/story3/gpu/$JOB || true
+          ls -la previews/story3/gpu/$JOB
+          find previews/story3/gpu/$JOB -name '*.log' -exec tail -c 6000 {} \;
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/story3/gpu || true
+          git commit -qm "story3: gpu job output [skip ci]" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
