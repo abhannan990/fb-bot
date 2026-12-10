@@ -8,18 +8,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          pip install -q requests
+          pip install -q requests pyyaml
           python - <<'P'
-          import time
           from football import pick
-          now = time.time()
-          rows = []
-          for lg, ev, st, name, start in pick.matches(days_back=0, days_ahead=1):
-              pr = pick.priority(lg, name)
-              t = pick.start_time(start)
-              if pr is None or not t or st == "post" or t > now + 86400 or t < now - 3*3600:
-                  continue
-              rows.append((t, pr, lg, name, st, start))
-          for r in sorted(rows):
-              print("ROW", r[5], r[2], r[1], r[4], r[3])
+          from football.data import Match, parse_events
+          for lg, ev, st, name, start in pick.matches(leagues=["ksa.1"]):
+              if "Diriyah" not in name: continue
+              m = Match(lg, ev); j = m.load()
+              for s in ("home", "away"):
+                  ps = (m.info.get("lineups") or {}).get(s, {}).get("players", [])
+                  print("LINEUP", s, len(ps), [(p.get("name"), p.get("no")) for p in ps[:5]])
+              evs = parse_events(j, m.info)
+              print("EVENTS", len(evs), "commentary", len(j.get("commentary") or []), "keyEvents", len(j.get("keyEvents") or []))
+              from collections import Counter
+              print("KINDS", Counter(e["kind"] for e in evs))
+              for e in evs:
+                  if e["kind"] in ("goal","save","chance","blocked","post"):
+                      print("SHOT", e["kind"], e.get("player"), e.get("x"), e.get("y"), e.get("minute"))
+              for c in (j.get("commentary") or [])[-5:]:
+                  print("RAW", {k: c.get(k) for k in ("text","play")} )
           P
