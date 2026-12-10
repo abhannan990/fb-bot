@@ -3,7 +3,7 @@ name: Story4 reel (Blender CPU on Actions, parallel)
 # Backup for when the free Kaggle GPU queue is stuck. Push story4/current-cpu.txt = "<slug> <scene>"
 # -> free edge voice + timeline -> Blender Cycles (CPU) on PARTS GitHub runners, every PARTS-th frame each
 # -> composed with one-word captions, music, -14 LUFS -> previews/story4/<slug>.mp4. Nothing is uploaded.
-# PARTS stays at 10 so live-stream jobs keep free runner slots (20 concurrent jobs per account).
+# PARTS stays at 6 so live streams (cricket up to 10, football, markets) always keep free runner slots (20 concurrent jobs per account).
 on:
   push:
     branches: ["claude/explainer-shorts"]
@@ -12,11 +12,12 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency: { group: story4-cpu, cancel-in-progress: false }
 
 env:
-  PARTS: "10"
+  PARTS: "6"
   RES: "720x1280"
   SPP: "48"
 
@@ -65,7 +66,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }
+      matrix: { part: [0, 1, 2, 3, 4, 5] }
     env:
       SLUG: ${{ needs.narrate.outputs.slug }}
       SCENE: ${{ needs.narrate.outputs.scene }}
@@ -78,6 +79,13 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 > /dev/null || true
           pip install -q "bpy==5.3.*" || pip install -q bpy
+      - name: Realistic person for scenes that need one (latest person-blend artifact)
+        if: env.SCENE == 'tunnel'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ID=$(gh run list -R "$GITHUB_REPOSITORY" --workflow story3-person-cpu.yml --status success -L 1 --json databaseId -q '.[0].databaseId')
+          mkdir -p /tmp/person && gh run download "$ID" -R "$GITHUB_REPOSITORY" -n person-blend -D /tmp/person && ls -la /tmp/person
+          echo "PERSON_BLEND=/tmp/person/person.blend" >> $GITHUB_ENV
       - name: Render every ${{ env.PARTS }}th frame
         run: |
           mkdir -p /tmp/frames
