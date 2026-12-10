@@ -1,0 +1,134 @@
+name: Story4 reel (Blender CPU on Actions, parallel)
+
+# Backup for when the free Kaggle GPU queue is stuck. Push story4/current-cpu.txt = "<slug> <scene>"
+# -> free edge voice + timeline -> Blender Cycles (CPU) on PARTS GitHub runners, every PARTS-th frame each
+# -> composed with one-word captions, music, -14 LUFS -> previews/story4/<slug>.mp4. Nothing is uploaded.
+# PARTS stays at 10 so live-stream jobs keep free runner slots (20 concurrent jobs per account).
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["story4/current-cpu.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: { group: story4-cpu, cancel-in-progress: false }
+
+env:
+  PARTS: "10"
+  RES: "720x1280"
+  SPP: "48"
+
+jobs:
+  narrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      slug: ${{ steps.v.outputs.slug }}
+      scene: ${{ steps.v.outputs.scene }}
+      sha: ${{ steps.v.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/story
+            ~/.cache/explainer
+          key: story-assets-v1
+      - name: Voice + timeline
+        id: v
+        run: |
+          read SLUG SCENE < story4/current-cpu.txt
+          echo "slug=$SLUG" >> $GITHUB_OUTPUT; echo "scene=$SCENE" >> $GITHUB_OUTPUT
+          mkdir -p story4/out/$SLUG /tmp/s
+          python -c "import json,sys;d=json.load(open('story3/reels/first3.json'))[sys.argv[1]];json.dump({'beats':d['beats'],'title':d['title']},open('/tmp/s/story.json','w'))" $SLUG
+          python -m story.look_b /tmp/s/story.json --timeline /tmp/s/tl.json --timeline-only
+          cp /tmp/s/tl.json story4/out/$SLUG/tl.json
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add story4/out/$SLUG/tl.json; git commit -qm "story4: timeline $SLUG [skip ci]" || true
+          git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
+          echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
+          python -c "import json;t=json.load(open('/tmp/s/tl.json'));print('total',round(t['total'],1),[round(b['dur'],1) for b in t['beats']])"
+      - uses: actions/upload-artifact@v4
+        with: { name: timeline, path: "/tmp/s/tl.*" }
+
+  render:
+    needs: narrate
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }
+    env:
+      SLUG: ${{ needs.narrate.outputs.slug }}
+      SCENE: ${{ needs.narrate.outputs.scene }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.narrate.outputs.sha }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Install Blender (bpy)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 > /dev/null || true
+          pip install -q "bpy==5.3.*" || pip install -q bpy
+      - name: Render every ${{ env.PARTS }}th frame
+        run: |
+          mkdir -p /tmp/frames
+          cat > /tmp/run_reel.py <<'PY'
+          import sys, os
+          sys.argv = ['blender', '--'] + sys.argv[1:]
+          __file__ = os.path.abspath('story4/reel.py')
+          exec(compile(open(__file__).read(), __file__, 'exec'))
+          PY
+          W=${RES%x*}; H=${RES#*x}
+          python /tmp/run_reel.py story4/out/$SLUG/tl.json $SCENE /tmp/frames $W $H $SPP CPU --part ${{ matrix.part }}/$PARTS 2>&1 | grep -E "^shot|Error|Traceback|person" || true
+          ls /tmp/frames | wc -l
+          mv /tmp/frames/render_log.json /tmp/frames/render_log_p${{ matrix.part }}.json || true
+      - uses: actions/upload-artifact@v4
+        with: { name: "frames-${{ matrix.part }}", path: /tmp/frames, compression-level: 0 }
+
+  compose:
+    needs: [narrate, render]
+    if: always() && needs.narrate.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SLUG: ${{ needs.narrate.outputs.slug }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/story
+            ~/.cache/explainer
+          key: story-assets-v1
+      - uses: actions/download-artifact@v4
+        with: { name: timeline, path: /tmp/s }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", path: /tmp/frames, merge-multiple: true }
+      - name: Compose
+        run: |
+          mkdir -p previews/story4; ls /tmp/frames | wc -l
+          STORY_CAP_WORDS=1 python -m story.look_a compose /tmp/s/tl.json --frames /tmp/frames --out /tmp/$SLUG.mp4
+          ffmpeg -loglevel error -y -i /tmp/$SLUG.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k previews/story4/$SLUG.mp4
+          cp /tmp/frames/render_log_p*.json /tmp/frames/kernel_log_p*.json previews/story4/ 2>/dev/null || true
+          for f in previews/story4/render_log_p*.json previews/story4/kernel_log_p*.json; do [ -f "$f" ] && mv "$f" "previews/story4/$SLUG-$(basename $f)"; done
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/story4 || true
+          git commit -qm "story4: reel $SLUG [skip ci]" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
