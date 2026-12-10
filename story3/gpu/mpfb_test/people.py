@@ -25,6 +25,7 @@ for sub in ['skins', 'eyes', 'eyebrows', 'eyelashes', 'teeth', 'tongue', 'hair',
     try: lists[sub] = sorted(str(p) for p in fn(sub))
     except Exception as e: lists[sub] = []; report.setdefault('list_err', {})[sub] = str(e)
 report['counts'] = {k: len(v) for k, v in lists.items()}
+report['names'] = {k: [os.path.basename(p).rsplit('.', 1)[0] for p in v] for k, v in lists.items()}
 HES = di('mpfb.services.haireditorservices', 'HairEditorService')
 HB = HES.get_hair_blend_path(); report['hair_blend'] = HB
 CURVE_HAIRS = []
@@ -106,11 +107,25 @@ CAST = [
     dict(name='woman_african', gender=0.0, age=0.55, muscle=0.5, weight=0.55, height=0.55, race=(0.03, 0.04, 0.93),
          skin=['young_african_female', 'middleage_african_female'], hair=['afro01', 'braid01', 'bob01'], brows='eyebrow011', chair=['short_ponnytail'], hc1=(0.02, 0.015, 0.012), hc2=(0.004, 0.003, 0.002), iris=(0.08, 0.04, 0.02),
          wear=[['female_casualsuit02', 'female_elegantsuit01', 'toigo_female_suit'], ['toigo_flats', 'toigo_ankle_boots_female']]),
+    # door v2 cast (Tier 2): varied faces, bodies, ages, hair; strand hair = MakeHuman hair editor pack (CC0)
+    dict(name='man_runner', gender=1.0, age=0.42, muscle=0.6, weight=0.45, height=0.6, race=(0.05, 0.9, 0.05),
+         skin=['young_caucasian_male', 'middleage_caucasian_male'], hair=['short02', 'short01'], brows='eyebrow001', chair=['basic_short_hair'], hc1=(0.22, 0.12, 0.05), hc2=(0.08, 0.04, 0.02), iris=(0.2, 0.3, 0.45),
+         wear=[['male_casualsuit02', 'male_casualsuit01', 'male_casualsuit06'], ['shoes02', 'shoes01']]),
+    dict(name='man_african', gender=1.0, age=0.4, muscle=0.7, weight=0.5, height=0.65, race=(0.03, 0.04, 0.93),
+         skin=['young_african_male', 'middleage_african_male'], hair=['short04', 'short02'], brows='eyebrow001', chair=['short_hedgehog', 'basic_short_hair'], hc1=(0.015, 0.012, 0.01), hc2=(0.004, 0.003, 0.002), iris=(0.07, 0.04, 0.02),
+         wear=[['male_casualsuit05', 'male_casualsuit03', 'male_casualsuit01'], ['shoes01', 'shoes06']]),
+    dict(name='man_heavy', gender=1.0, age=0.62, muscle=0.35, weight=0.95, height=0.4, race=(0.2, 0.7, 0.1),
+         skin=['middleage_caucasian_male', 'old_caucasian_male'], hair=[], brows='eyebrow004', chair=[], hc1=(0.3, 0.25, 0.2), hc2=(0.1, 0.08, 0.06), iris=(0.15, 0.1, 0.05), beard=['wild_moustache'],
+         wear=[['male_casualsuit04', 'male_casualsuit06', 'male_casualsuit02'], ['shoes03', 'shoes02']]),
+    dict(name='woman_asian', gender=0.0, age=0.4, muscle=0.45, weight=0.4, height=0.45, race=(0.9, 0.08, 0.02),
+         skin=['young_asian_female', 'middleage_asian_female'], hair=['long01', 'bob02'], brows='eyebrow010', chair=['straight_hair_to_shoulder'], hc1=(0.02, 0.015, 0.012), hc2=(0.005, 0.004, 0.003), iris=(0.06, 0.035, 0.02),
+         wear=[['female_sportsuit01', 'female_casualsuit01'], ['shoes05', 'toigo_flats']]),
 ]
 BVH = os.environ.get('BVH', '')
 if BVH: CAST = CAST[:1]
 if os.environ.get('CAST_ONLY'): CAST = [c for c in CAST if c['name'] == os.environ['CAST_ONLY']]
-RIG = 'cmu_mb' if BVH else 'default'
+if os.environ.get('CAST_LIST'): CAST = [c for n in os.environ['CAST_LIST'].split(',') for c in CAST if c['name'] == n.strip()]
+RIG = os.environ.get('RIG') or ('cmu_mb' if BVH else 'default')
 random.seed(int(os.environ.get('CAST_SEED', '11')))
 def armature_of_any(h): return h.parent
 people = []
@@ -183,7 +198,7 @@ for idx, h in enumerate([] if BVH else people):
         if la: aim(arm, la, (sx * 0.08, -0.3, -1))
 bpy.context.view_layer.update()
 # lineup
-xs = [-1.05, -0.35, 0.35, 1.05]
+xs = [(i - (len(people) - 1) / 2) * 0.7 for i in range(len(people))]
 for x, h in zip(xs, people):
     root = armature_of(h) or h; root.location.x = x
 for o in bpy.data.objects:
@@ -273,7 +288,7 @@ if BVH:
 for name, h in shots:
     t0 = time.time()
     if h is None:
-        cam_d.lens = 45; cam_d.dof.use_dof = False; look(cam, (0, -5.2, 1.1), (0, 0, 0.9))
+        cam_d.lens = 45; cam_d.dof.use_dof = False; look(cam, (0, -2.6 - 0.75 * len(people), 1.1), (0, 0, 0.9))
     else:
         hp = head_pos(h) + Vector((0, 0, 0.06)); cam_d.lens = 85; cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = 2.8
         loc = hp + Vector((0.35, -1.25, 0.03)); look(cam, loc, hp); cam_d.dof.focus_distance = (loc - hp).length

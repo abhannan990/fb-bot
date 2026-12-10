@@ -65,7 +65,7 @@ if os.path.exists(f'{P}/haireditor.zip'):
     for n in z.namelist():
         if any(k in n.lower() for k in ('licen', 'readme', 'copying', 'credits')): log.setdefault('haireditor_licence', {})[n] = z.read(n)[:3000].decode('utf-8', 'replace')
 t0 = time.time()
-urllib.request.urlretrieve(RAW + 'story3/gpu/mpfb_test/people.py', f'{T}/people.py'); os.environ.update(CAST_ONLY='man_south_asian', SAVE_BLEND=f'{W}/person.blend')
+urllib.request.urlretrieve(RAW + 'story3/gpu/mpfb_test/people.py', f'{T}/people.py'); os.environ.setdefault('CAST_ONLY', 'man_south_asian'); os.environ.setdefault('SAVE_BLEND', f'{W}/person.blend')
 r = sh(f'{BL} -b -P {T}/people.py -- {T}/mpfb.zip {P} {W} 720 900 64 GPU')
 log['people_s'] = round(time.time() - t0, 1)
 print(r.stdout[-6000:], r.stderr[-3000:])
