@@ -96,7 +96,7 @@ def sway(p, dur, a='fall', b='fall2', every=0.45):
 def rock(name, dark, light, glow=None, gs=0.0, scale=1.2):
     m = K.mat(name, dark, 0.0, 0.85); nt = m.node_tree; p = nt.nodes['Principled BSDF']
     tc = nt.nodes.new('ShaderNodeTexCoord')      # object space: textures in metres, not stretched over long walls
-    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = scale; nz.inputs['Detail'].default_value = 12.0
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = scale; nz.inputs['Detail'].default_value = 4.0
     nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
     ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = (*dark, 1); ramp.color_ramp.elements[1].color = (*light, 1)
     nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], p.inputs['Base Color'])
