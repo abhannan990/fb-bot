@@ -7,7 +7,11 @@ FONT = os.path.join(HERE, '..', 'assets', 'fonts', 'Anton-Regular.ttf')
 FPS = 24
 
 
+LABELS = []      # 2D screen labels drawn on rendered frames: dict(text, t_in, t_out, y, col)
+
+
 def reset():
+    LABELS.clear()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     sc.render.fps = FPS
@@ -24,7 +28,10 @@ def setup_render(sc, w, h, spp, gpu=True, blur=True):
     sc.view_settings.view_transform = 'AgX'
     try: sc.view_settings.look = 'AgX - Medium High Contrast'
     except Exception: pass
-    sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 92
+    sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 95
+    for k_, v_ in (('denoising_prefilter', 'ACCURATE'), ('denoising_quality', 'HIGH'), ('denoiser', 'OPENIMAGEDENOISE')):
+        try: setattr(cy, k_, v_)
+        except Exception: pass
     if gpu:
         pr = bpy.context.preferences.addons['cycles'].preferences
         for kind in ('OPTIX', 'CUDA'):
@@ -374,3 +381,34 @@ def cam_label(s, cam, fn, u, lens, width_frac=0.72, up_frac=0.30, t_in=0.2, dept
     size = width_frac * W / (0.5 * max(4, len(s)))      # Anton caps ~0.5 em wide
     size = min(size, H * 0.16)
     return label(s, tuple(loc + fwd * d + up * (up_frac * H) + right * (side_frac * W)), size, cam, t_in=t_in, f0=f0, col=col)
+
+
+def overlay(text, t_in, t_out=None, y=0.17, col=(255, 255, 255), size=None):
+    """crisp screen label (drawn on the rendered frame, never blurred by lens or motion); y = centre as share of height"""
+    LABELS.append(dict(text=text, t_in=t_in, t_out=t_out, y=y, col=col, size=size))
+
+
+def draw_overlays(path, t):
+    """draw LABELS active at time t (seconds into the shot) onto the frame file: big Anton, thick black outline, shadow, pop-in"""
+    act = [L for L in LABELS if t >= L['t_in'] and (L['t_out'] is None or t < L['t_out'])]
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    im = Image.open(path).convert('RGB'); W, H = im.size
+    im = im.filter(ImageFilter.UnsharpMask(radius=max(1.0, W / 900), percent=70, threshold=2))   # crisp detail after denoise
+    for L in act:
+        size = L['size'] or int(H * 0.085)
+        f = ImageFont.truetype(FONT, size)
+        while f.getlength(L['text']) > W * 0.86 and size > 20:
+            size = int(size * 0.94); f = ImageFont.truetype(FONT, size)
+        k = min(1.0, (t - L['t_in']) / 0.22); pop = 1 + 0.25 * (1 - k) * (1 - k) - 0.0
+        sw = max(3, int(size * 0.075)); tw = int(f.getlength(L['text'])) + 4 * sw; th = int(size * 1.45) + 4 * sw
+        lay = Image.new('RGBA', (tw, th), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        sh = Image.new('RGBA', (tw, th), (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
+        ds.text((2 * sw + sw * 0.6, sw + sw * 0.9), L['text'], font=f, fill=(0, 0, 0, 170), stroke_width=sw, stroke_fill=(0, 0, 0, 170))
+        sh = sh.filter(ImageFilter.GaussianBlur(sw * 0.8))
+        d.text((2 * sw, sw), L['text'], font=f, fill=(*L['col'], 255), stroke_width=sw, stroke_fill=(0, 0, 0, 255))
+        lay = Image.alpha_composite(sh, lay)
+        if pop != 1: lay = lay.resize((max(1, int(tw * pop)), max(1, int(th * pop))), Image.LANCZOS)
+        a = min(1.0, (t - L['t_in']) / 0.08)
+        if a < 1: lay.putalpha(lay.getchannel('A').point(lambda v: int(v * a)))
+        im.paste(lay, (int(W / 2 - lay.width / 2), int(H * L['y'] - lay.height / 2)), lay)
+    im.save(path, quality=95)

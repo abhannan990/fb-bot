@@ -25,5 +25,6 @@ for i, b in enumerate(beats):
         gidx += 1
         if part and (gidx - 1) % part[1] != part[0]: continue
         sc.frame_set(1 + k); sc.render.filepath = os.path.join(OUT, f'b{i:02d}_{k:04d}.jpg'); bpy.ops.render.render(write_still=True)
+        K.draw_overlays(sc.render.filepath, k / K.FPS)
     log[i] = dict(dur=dur, frames=n, secs=round(time.time() - t0, 1)); print('shot', i, log[i], flush=True)
 json.dump(log, open(os.path.join(OUT, 'render_log.json'), 'w'), indent=1)

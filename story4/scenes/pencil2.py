@@ -31,13 +31,15 @@ def painted_steel(col=(0.16, 0.32, 0.45)): return K.pbr('painted_metal_shutter',
 def graphite(): return K.mat('graphite', (0.025, 0.025, 0.028), 0.15, 0.6)
 
 
-def lacquer(col=(0.95, 0.5, 0.0)): return K.mat('lacquer', col, 0.0, 0.25, coat=1.0)
+def lacquer(col=(1.0, 0.42, 0.0)): return K.mat('lacquer', col, 0.0, 0.25, coat=1.0)
 
 
 # ---------- set ----------
-def factory(hdri='machine_shop_02', strength=0.6, rot=0.6, props=True, floor_z=0.0):
+def factory(hdri='machine_shop_02', strength=0.9, rot=0.6, props=True, floor_z=0.0):
     K.hdri(hdri, strength, rot)
-    bpy.context.scene.view_settings.exposure = -0.6
+    bpy.context.scene.view_settings.exposure = 0.3
+    try: bpy.context.scene.view_settings.look = 'AgX - Punchy'
+    except Exception: pass
     bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, floor_z)); fl = bpy.context.object
     fl.data.materials.append(K.pbr('concrete_floor_worn_001', scale=0.5))
     if not props: return fl
@@ -96,9 +98,13 @@ def rod(loc, length=SLAT[0]):
     return K.cyl(loc, LEAD, length, graphite(), rot=(0, math.radians(90), 0), v=24, name='rod')
 
 
+YEL = (255, 214, 10)
+
+
 def cam(lens=50, fstop=8.0):
-    c = K.camera(lens, fstop); c.data.clip_start = 0.002; c.data.clip_end = 200
-    bpy.context.scene.render.motion_blur_shutter = 0.18
+    """sharp by default: depth of field only on macro lenses (and then very deep), barely-there motion blur"""
+    c = K.camera(lens, None); c.data.clip_start = 0.002; c.data.clip_end = 200
+    bpy.context.scene.render.motion_blur_shutter = 0.06
     return c
 
 
@@ -157,7 +163,7 @@ def s1(dur):
     K.box((0, 0, z0 + 1.55), (0.25, 0.25, 0.3), K.brushed('motor', col=(0.25, 0.26, 0.28), rough=0.4), bevel=0.01, name='motor')
     c = cam(28, 11.0)
     fn = lambda u: (Vector((0.95 - 0.2 * u, -1.3 + 0.3 * u, 2.75 - 0.25 * u)), Vector((0.0, 0.05, z0 + 0.55)))
-    K.cam_label('UP TO 3 DAYS', c, fn, 0.6, 28, width_frac=0.7, up_frac=0.1, near=0.45, t_in=dur * 0.3)
+    K.overlay('UP TO 3 DAYS', dur * 0.3, col=YEL)
     K.area('key', (1.5, -1.5, 3.0), 250, 1.5, (1.0, 0.93, 0.85), tgt=(0, 0, z0 + 0.6))
     K.path_cam(c, fn, dur, focus=(0, 0, z0 + 0.6))
 
@@ -198,7 +204,7 @@ def s2(dur):
         piv.scale = (0.9, 1, 1); piv.keyframe_insert('scale', frame=1 + int(dur * 0.8 * K.FPS))
     c = cam(30, 14.0)
     fn = lambda u: (Vector((-0.42 + 0.12 * u, -0.3 + 0.04 * u, z + 0.2 - 0.04 * u)), Vector((0.55, 0.0, z + 0.03)))
-    K.cam_label('1,000°C', c, fn, 0.8, 30, width_frac=0.55, up_frac=0.3, near=0.6, t_in=dur * 0.5, col=(1.0, 0.85, 0.6))
+    K.overlay('1,000°C', dur * 0.5, col=YEL)
     K.area('key', (0.2, -1.2, 2.2), 150, 1.2, (1.0, 0.93, 0.85), tgt=(0.2, 0, z))
     K.path_cam(c, fn, dur, focus=(0.3, 0, z))
 
@@ -244,7 +250,7 @@ def s3(dur):
     gang_saw(0.0, zc + 0.03, dur)
     c = cam(45, 22.0)
     fn = lambda u: (Vector((0.30 - 0.04 * u, -0.13 + 0.03 * u, zc + 0.12 - 0.02 * u)), Vector((0.03, 0, zc + 0.005)))
-    K.cam_label('8 GROOVES', c, fn, 0.7, 45, up_frac=0.30, t_in=dur * 0.35)
+    K.overlay('8 GROOVES', dur * 0.35, col=YEL)
     K.area('key', (0.4, -0.6, z + 0.8), 60, 0.6, (1.0, 0.93, 0.85), tgt=(0, 0, zc))
     K.area('graze', (0.9, 0.1, zc + 0.08), 30, 0.3, (1.0, 0.95, 0.9), tgt=(0, 0, zc))
     K.path_cam(c, fn, dur, focus=(0.06, 0, zc))
@@ -273,7 +279,7 @@ def s4(dur):
     K.path_cam(c, fn, dur, focus=(0, 0, zc))
 
 
-def paint_curtain_mat(col=(0.95, 0.5, 0.0)):
+def paint_curtain_mat(col=(1.0, 0.42, 0.0)):
     """wood where world x < 0, glossy paint where x > 0 (pencils pass through a paint station at x = 0)"""
     m = K.mat('paintmix', col, 0.0, 0.25, coat=1.0); nt = m.node_tree; p = nt.nodes['Principled BSDF']
     geo = nt.nodes.new('ShaderNodeNewGeometry'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); gt = nt.nodes.new('ShaderNodeMath'); gt.operation = 'GREATER_THAN'
@@ -299,7 +305,7 @@ def s5(dur):
     K.box((0, 0, z + PW / 2), (0.03, 0.2, 0.016), painted_steel((0.25, 0.27, 0.3)), bevel=0.003, name='paint_head')
     c = cam(45, 11.0)
     fn = lambda u: (Vector((0.26 + 0.03 * u, -0.13 + 0.02 * u, z + 0.07 - 0.015 * u)), Vector((0.03 + 0.01 * u, 0, z + 0.004)))
-    K.cam_label('8 PENCILS', c, fn, 0.6, 45, up_frac=0.30, t_in=dur * 0.3)
+    K.overlay('8 PENCILS', dur * 0.3, col=YEL)
     K.area('key', (0.4, -0.6, z + 0.8), 70, 0.6, (1.0, 0.93, 0.85), tgt=(0, 0, z))
     K.path_cam(c, fn, dur, focus=(0.03, 0, z))
 
