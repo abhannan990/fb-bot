@@ -18,7 +18,7 @@ concurrency: { group: story4-cpu, cancel-in-progress: false }
 
 env:
   MAXPARTS: "16"
-  RES: "720x1280"
+  RES: "1080x1920"
   SPP: "24"   # A/B tested: no visible difference from 48 with the denoiser, half the time
 
 jobs:
