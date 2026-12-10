@@ -105,6 +105,9 @@ CAST = [
          skin=['young_african_female', 'middleage_african_female'], hair=['afro01', 'braid01', 'bob01'], brows='eyebrow011', chair=['short_ponnytail'], hc1=(0.02, 0.015, 0.012), hc2=(0.004, 0.003, 0.002), iris=(0.08, 0.04, 0.02),
          wear=[['female_casualsuit02', 'female_elegantsuit01', 'toigo_female_suit'], ['toigo_flats', 'toigo_ankle_boots_female']]),
 ]
+BVH = os.environ.get('BVH', '')
+if BVH: CAST = CAST[:1]
+RIG = 'cmu_mb' if BVH else 'default'
 random.seed(int(os.environ.get('CAST_SEED', '11')))
 def armature_of_any(h): return h.parent
 people = []
@@ -129,7 +132,7 @@ for i, c in enumerate(CAST):
             if mt != 'MAKESKIN':
                 try: HS.add_mhclo_asset(p, h, asset_type=atype, material_type='MAKESKIN'); info[atype] = base(p) + ' (makeskin)'
                 except Exception as e2: info[atype + '_err2'] = str(e2)
-    try: HS.add_builtin_rig(h, 'default'); info['rig'] = 'default'
+    try: HS.add_builtin_rig(h, RIG); info['rig'] = RIG
     except Exception as e: info['rig_err'] = str(e)
     try: eyes = OS.find_object_of_type_amongst_nearest_relatives(h, 'Eyes')
     except Exception as e: eyes = None; info['eyes_find_err'] = str(e)
@@ -159,7 +162,7 @@ def aim(arm, pb, d_world):
     mw = arm.matrix_world.to_3x3(); local = mw.inverted() @ q.to_matrix() @ mw
     m = pb.matrix.copy(); r = local @ m.to_3x3(); new = r.to_4x4(); new.translation = m.translation
     pb.matrix = new
-for idx, h in enumerate(people):
+for idx, h in enumerate([] if BVH else people):
     arm = armature_of(h)
     report.setdefault('bones', {})[h.name] = [b.name for b in arm.pose.bones][:60] if arm else None
     if not arm: continue
@@ -212,7 +215,51 @@ def head_pos(h):
         b = next((b for b in arm.pose.bones if b.name.lower() == 'head'), None)
         if b: return arm.matrix_world @ b.head
     pts = [h.matrix_world @ Vector(c) for c in h.bound_box]; return Vector((sum(p.x for p in pts) / 8, 0, max(p.z for p in pts) - 0.12))
-shots = [('lineup', None)] + [(h.name, h) for h in people]
+shots = [] if BVH else [('lineup', None)] + [(h.name, h) for h in people]
+if BVH:
+    h = people[0]; dest = armature_of(h); dest.location = (0, 0, 0)
+    bpy.ops.import_anim.bvh(filepath=BVH, rotate_mode='NATIVE', use_fps_scale=True, update_scene_fps=False, update_scene_duration=False)
+    src = bpy.context.object; report['bvh_bones'] = [b.name for b in src.data.bones]
+    sc.render.fps = 24
+    act = src.animation_data.action; f0, f1 = [int(x) for x in act.frame_range]; report['bvh_frames'] = (f0, f1)
+    bpy.context.scene.frame_set(f0); bpy.context.view_layer.update()
+    sh = (src.matrix_world @ src.pose.bones['Hips'].head).z; dh = (dest.matrix_world @ dest.pose.bones['Hips'].head).z
+    k = dh / sh if sh > 1e-4 else 1.0; src.scale = (src.scale.x * k,) * 3; bpy.context.view_layer.update()
+    report['bvh_scale'] = k
+    # same bone rolls -> world rotations transfer one to one
+    def rolls(o):
+        bpy.context.view_layer.objects.active = o; bpy.ops.object.mode_set(mode='EDIT'); r = {b.name: b.roll for b in o.data.edit_bones}; bpy.ops.object.mode_set(mode='OBJECT'); return r
+    sr = rolls(src)
+    bpy.context.view_layer.objects.active = dest; bpy.ops.object.mode_set(mode='EDIT')
+    for b in dest.data.edit_bones:
+        if b.name in sr: b.roll = sr[b.name]
+    bpy.ops.object.mode_set(mode='OBJECT')
+    matched = []
+    for pb in dest.pose.bones:
+        if pb.name in src.pose.bones:
+            c = pb.constraints.new('COPY_ROTATION'); c.target = src; c.subtarget = pb.name; c.owner_space = c.target_space = 'WORLD'; matched.append(pb.name)
+    c = dest.pose.bones['Hips'].constraints.new('COPY_LOCATION'); c.target = src; c.subtarget = 'Hips'; c.owner_space = c.target_space = 'WORLD'
+    report['matched'] = matched
+    src.hide_render = True; src.hide_viewport = True
+    # feet on the floor: lowest foot over the clip
+    lows = []
+    for f in range(f0, f1 + 1, 4):
+        sc.frame_set(f)
+        lows.append(min((dest.matrix_world @ dest.pose.bones[n].tail).z for n in ('LeftToeBase', 'RightToeBase') if n in dest.pose.bones))
+    src.location.z -= min(lows) - 0.02; report['floor_shift'] = min(lows)
+    N = int(os.environ.get('FRAMES', '96')); f1 = min(f1, f0 + N - 1)
+    sc.frame_start, sc.frame_end = f0, f1
+    cam_d.lens = 30; cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = 4
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f); hp = dest.matrix_world @ dest.pose.bones['Hips'].head
+        t = (f - f0) / max(1, f1 - f0); ang = math.radians(-60 + 80 * t)
+        loc = hp + Vector((math.sin(ang) * 2.6, -math.cos(ang) * 2.6, -0.45 + 0.2 * t)); look(cam, loc, hp + Vector((0, 0, 0.25)))
+        cam_d.dof.focus_distance = (loc - hp).length
+        cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_euler', frame=f); cam_d.keyframe_insert('dof.focus_distance', frame=f)
+    sc.render.fps = 24; sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 92
+    sc.render.filepath = os.path.join(OUT, 'frames', 'f_'); t0 = time.time()
+    bpy.ops.render.render(animation=True)
+    report['anim_s'] = round(time.time() - t0, 1); report['anim_frames'] = f1 - f0 + 1
 for name, h in shots:
     t0 = time.time()
     if h is None:
