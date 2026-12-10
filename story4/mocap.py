@@ -92,7 +92,25 @@ def _set_world_rot(arm, pb, q):
     pb.matrix = arm.matrix_world.inverted() @ Matrix.LocRotScale(loc, q, sc)
 
 
-def retarget(tgt, bvh_path, start=1, n=None, every=5, src_from=1, keep_src=False, root_motion=True, turn=0.0):
+def _cycle(src, a0, f1):
+    """gait period of a looping clip (walk/run): P source frames where the pose (feet/hands relative to hips) repeats best,
+    and the horizontal hips travel D over one period"""
+    sc = bpy.context.scene; feat = {}
+    for f in range(a0, f1 + 1):
+        sc.frame_set(f); bpy.context.view_layer.update()
+        h = _wpos(src, 'Hips'); feat[f] = (h, [_wpos(src, b) - h for b in ('LeftFoot', 'RightFoot', 'LeftHand', 'RightHand')])
+    best = None
+    for P in range(50, max(51, (f1 - a0) - 10)):
+        fs = range(a0, f1 - P + 1, 3)
+        if len(fs) < 3: break
+        c = sum(sum((x - y).length for x, y in zip(feat[f][1], feat[f + P][1])) for f in fs) / len(fs)
+        if best is None or c < best[0]: best = (c, P)
+    P = best[1]; a = f1 - P
+    D = feat[f1][0] - feat[a][0]; D.z = 0
+    return P, D
+
+
+def retarget(tgt, bvh_path, start=1, n=None, every=5, src_from=1, keep_src=False, root_motion=True, turn=0.0, loop=False):
     """Bake BVH motion onto armature object tgt from scene frame `start`. every = BVH frames per output frame
     (CMU is 120 fps -> 5 gives 24 fps). turn = extra yaw (radians) for the whole motion. Returns frames written."""
     sc = bpy.context.scene
@@ -103,7 +121,12 @@ def retarget(tgt, bvh_path, start=1, n=None, every=5, src_from=1, keep_src=False
     bpy.context.view_layer.update()
     act = src.animation_data.action; f0, f1 = (int(x) for x in act.frame_range)
     total = (f1 - src_from) // every + 1
-    n = min(n or total, total)
+    P, D = 0, Vector((0, 0, 0))
+    if loop and n and n > total:
+        P, D = _cycle(src, src_from, f1)
+        print('mocap loop: period', P, 'src frames, step', [round(v, 2) for v in D])
+    else:
+        n = min(n or total, total)
     tb = find_bones(tgt); missing = [r for r, _, _, _ in ROLES if r not in tb]
     if missing: print('mocap: target bones not found for', missing)
     # target reference = its pose as loaded (glTF characters show an A-pose that differs from the bind/rest pose)
@@ -120,6 +143,7 @@ def retarget(tgt, bvh_path, start=1, n=None, every=5, src_from=1, keep_src=False
     hx = qd @ Vector((1, 0, 0)); a = math.atan2(hx.y, hx.x)
     yaw = tfacing() + turn - (_facing(src, 'LeftUpLeg', 'RightUpLeg') + a)
     src.rotation_euler.z += yaw; bpy.context.view_layer.update()
+    if P: D = Quaternion((0, 0, 1), yaw) @ D
     Ra = Quaternion((0, 0, 1), a - turn)   # rest turned to the actor's starting heading: hips/head deltas start near zero
     sc.frame_set(f0); bpy.context.view_layer.update()
     # leg length ratio for root motion
@@ -135,8 +159,11 @@ def retarget(tgt, bvh_path, start=1, n=None, every=5, src_from=1, keep_src=False
     for pb in tgt.pose.bones: pb.rotation_mode = 'QUATERNION'
     order = [r for r, _, _, _ in ROLES if r in tb]
     for k in range(n):
-        sc.frame_set(src_from + k * every); bpy.context.view_layer.update()
+        sf, m = src_from + k * every, 0
+        while P and sf > f1: sf -= P; m += 1
+        sc.frame_set(sf); bpy.context.view_layer.update()
         S = {sb: (_wpos(src, sb), _wq(src, sb)) for _, sb, _, _ in ROLES}
+        if m: S['Hips'] = (S['Hips'][0] + D * m, S['Hips'][1])
         for _, _, e, _ in ROLES:
             if e and e not in S: S[e] = (_wpos(src, e), None)
         for pb in tgt.pose.bones: pb.matrix_basis = ref_basis[pb.name]

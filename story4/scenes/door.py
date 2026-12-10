@@ -10,7 +10,7 @@ BVH = os.environ.get('BVH_CACHE', '/tmp/bvh')
 PH = os.path.join(HERE, 'story4', 'assets', 'polyhaven')
 WHITE = (255, 255, 255)
 DOOR = Vector((-2.6, 0.0, 0.0))      # shop doorway; sidewalk runs along +Y
-YOU = Vector((-1.3, -0.95, 0.0))     # you stand at the open door's edge, looking up the street
+YOU = Vector((-1.35, -0.85, 0.0))     # you stand at the open door's edge, looking up the street
 
 
 def eevee(samples=16):
@@ -51,6 +51,12 @@ def street(night=False):
     K.box((-2.6, 1.2, 2.9), (0.3, 5.4, 0.55), K.mat('sign', (0.08, 0.25, 0.18), 0.0, 0.4), bevel=0.02, name='sign')
     t = K.text3d('CORNER CAFE', (-2.43, 1.2, 2.9), 0.32, K.mat('signtxt', (1, 0.92, 0.7), 0, 0.4, emit=(1, 0.9, 0.65), es=2.0), extrude=0.01, name='signtxt')
     t.rotation_euler = (math.radians(90), 0, math.radians(90))
+    blade = K.mat('blade', (0.08, 0.25, 0.18), 0.0, 0.4)
+    K.box((-2.5, -0.9, 2.75), (0.5, 0.04, 0.04), K.mat('bracket', (0.05, 0.05, 0.05), 0.8, 0.4), name='bracket')
+    K.box((-2.2, -0.9, 2.45), (0.8, 0.07, 0.5), blade, bevel=0.02, name='blade')
+    for yy, rz in ((-0.94, 0.0), (-0.86, math.pi)):
+        bt = K.text3d('CAFE', (-2.2, yy, 2.45), 0.3, K.mat('bladetxt', (1, 0.92, 0.7), 0, 0.4, emit=(1, 0.9, 0.65), es=3.0), extrude=0.005, name='bladetxt')
+        bt.rotation_euler = (math.radians(90), 0, rz)
     for y in range(-24, 60, 12):
         lamp = 'street_lamp_01'
         if have('model', lamp):
@@ -72,10 +78,44 @@ def door(open_deg=80, t_open=None, dur=2.0):
     return piv
 
 
+ROOTS = {}
+
+
+def land(arm, target, frame):
+    """shift a character so its hips are over target (x, y) at `frame` (e.g. where a run comes to a stop)"""
+    sc = bpy.context.scene; sc.frame_set(frame); bpy.context.view_layer.update()
+    h = bone_pos(arm, 'hips'); d = Vector((target[0] - h.x, target[1] - h.y, 0))
+    for o in ROOTS[arm.name]: o.location += d
+    bpy.context.view_layer.update()
+
+
+def hold(arm, piv, frames, side='l'):
+    """two-bone IK on top of the mocap: the hand grips the door handle on every frame"""
+    tb = mocap.find_bones(arm); sc = bpy.context.scene
+    ua, fa, ha = tb[side + '_arm'], tb[side + '_fore'], tb[side + '_hand']
+    W = lambda b: arm.matrix_world @ arm.pose.bones[b].head
+    for f in range(1, frames + 1):
+        sc.frame_set(f); bpy.context.view_layer.update()
+        S, E0, H0 = W(ua), W(fa), W(ha)
+        a, b = (E0 - S).length, (H0 - E0).length
+        T = piv.matrix_world @ Vector((0.06, 1.05, 1.0))
+        v = T - S; d = min(v.length, (a + b) * 0.995); v = v.normalized(); T = S + v * d
+        x = (a * a - b * b + d * d) / (2 * d); r = math.sqrt(max(a * a - x * x, 0.0))
+        pole = Vector((-0.6 if side == 'l' else 0.6, -0.4, -1.0)); pole = (pole - v * pole.dot(v)).normalized()
+        E = S + v * x + pole * r
+        for bn, tip, want in ((ua, fa, E - S), (fa, ha, T - E)):
+            bpy.context.view_layer.update(); pb = arm.pose.bones[bn]
+            cur = W(tip) - (arm.matrix_world @ pb.head)
+            mw = arm.matrix_world @ pb.matrix
+            mocap._set_world_rot(arm, pb, cur.rotation_difference(want) @ mw.to_quaternion())
+        bpy.context.view_layer.update()
+        for bn in (ua, fa): arm.pose.bones[bn].keyframe_insert('rotation_quaternion', frame=f)
+
+
 HEIGHT = {'man_game': 1.80, 'boy_hoodie': 1.74, 'girl_red': 1.66, 'boy_asian': 1.70}
 
 
-def person(name, loc, face, bvh, frames, src_from=1, root=True, every=5, tint=None, turn=0.0):
+def person(name, loc, face, bvh, frames, src_from=1, root=True, every=5, tint=None, turn=0.0, loop=False):
     """face = world heading in radians the character looks along (0 = +X, pi/2 = +Y)"""
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=os.path.join(CHARS, name + '.glb'))
@@ -100,7 +140,8 @@ def person(name, loc, face, bvh, frames, src_from=1, root=True, every=5, tint=No
     foot = min(P('l_toe').z, P('r_toe').z); c = (P('l_toe') + P('r_toe')) / 2
     for o in roots: o.location += Vector((loc[0] - c.x, loc[1] - c.y, -foot + 0.02))
     bpy.context.view_layer.update()
-    mocap.retarget(arm, mocap.fetch_bvh(bvh, BVH), start=1, n=frames, src_from=src_from, every=every, root_motion=root, turn=turn)
+    mocap.retarget(arm, mocap.fetch_bvh(bvh, BVH), start=1, n=frames, src_from=src_from, every=every, root_motion=root, turn=turn, loop=loop)
+    ROOTS[arm.name] = roots
     return arm
 
 
@@ -125,6 +166,11 @@ def bone_pos(arm, role):
     return arm.matrix_world @ arm.pose.bones[mocap.find_bones(arm)[role]].head
 
 
+def setup():
+    eevee(); street(); _cache.clear()
+    return door(80)
+
+
 def cam(lens=35):
     c = K.camera(lens, None); c.data.clip_start = 0.05; return c
 
@@ -135,17 +181,17 @@ def n_of(dur): return int(round(dur * K.FPS)) + 2
 # "you": standing at the door (CMU 82_08 stand still); runner: walk 02_01, jog 02_03, run 09_01
 def s0(dur):
     """over the shoulder: you hold the door; far down the street someone is walking"""
-    eevee(); street(); door(80)
-    you = person('man_game', YOU, math.pi / 2,  '82_08.bvh', n_of(dur), src_from=200, root=False)
-    far = person(RUNNER['name'], (-1.2, 34, 0), -math.pi / 2, '02_01.bvh', n_of(dur), src_from=30, tint=RUNNER['tint'])
+    piv = setup()
+    you = person('man_game', YOU, math.pi / 2,  '82_08.bvh', n_of(dur), src_from=200, root=False); hold(you, piv, n_of(dur))
+    far = person(RUNNER['name'], (-1.2, 34, 0), -math.pi / 2, '02_01.bvh', n_of(dur), src_from=30, tint=RUNNER['tint'], loop=True)
     c = cam(28)
     K.path_cam(c, lambda u: (YOU + Vector((0.45 - 0.05 * u, -1.3 + 0.15 * u, 1.66)), Vector((-1.0, 12, 1.25))), dur)
 
 
 def s1(dur):
     """telephoto on the stranger: he notices you holding it... and starts to jog"""
-    eevee(); street(); door(80)
-    far = person(RUNNER['name'], (-1.2, 26, 0), -math.pi / 2, '02_03.bvh', n_of(dur), src_from=40, tint=RUNNER['tint'])
+    setup()
+    far = person(RUNNER['name'], (-1.2, 26, 0), -math.pi / 2, '02_03.bvh', n_of(dur), src_from=40, tint=RUNNER['tint'], loop=True)
     c = cam(110)
     K.path_cam(c, lambda u: (Vector((-0.6, 4.0, 1.5)), bone_pos_cached(far, u, dur) + Vector((0, 0, 0.1))), dur)
 
@@ -165,26 +211,27 @@ def bone_pos_cached(arm, u, dur):
 
 def s2(dur):
     """low front angle on you: still holding... smiling politely"""
-    eevee(); street(); door(80)
-    you = person('man_game', YOU, math.pi / 2,  '82_08.bvh', n_of(dur), src_from=500, root=False)
+    piv = setup()
+    you = person('man_game', YOU, math.pi / 2,  '82_08.bvh', n_of(dur), src_from=500, root=False); hold(you, piv, n_of(dur))
     c = cam(28)
     h = YOU + Vector((0, 0, 1.45))
     K.path_cam(c, lambda u: (h + Vector((0.75 - 0.15 * u, 1.7 - 0.3 * u, -0.7)), h + Vector((0, 0, 0.0))), dur)
 
 
 def s3(dur):
-    """side tracking shot: he sprints down the sidewalk"""
-    eevee(); street(); door(80)
-    run = person(RUNNER['name'], (-1.0, 18, 0), -math.pi / 2, '09_01.bvh', n_of(dur), src_from=10, tint=RUNNER['tint'])
+    """side tracking shot in slow motion (2.5x): he sprints down the sidewalk"""
+    setup()
+    run = person(RUNNER['name'], (-1.0, 14, 0), -math.pi / 2, '16_55.bvh', n_of(dur), src_from=10, every=2, tint=RUNNER['tint'], loop=True)
     c = cam(35)
     K.path_cam(c, lambda u: (bone_pos_cached(run, u, dur) + Vector((3.2, 1.2, 0.1)), bone_pos_cached(run, u, dur) + Vector((0, -0.6, -0.2))), dur, eased=False)
 
 
 def s4(dur):
     """two-shot at the door: he arrives out of breath, you both pretend this was normal"""
-    eevee(); street(); door(80)
-    you = person('man_game', YOU, math.pi / 2,  '82_08.bvh', n_of(dur), src_from=900, root=False)
-    run = person(RUNNER['name'], (-1.2, 3.2, 0), -math.pi / 2, '02_01.bvh', n_of(dur), src_from=30, tint=RUNNER['tint'])
+    piv = setup()
+    you = person('man_game', YOU, math.pi / 2,  '82_08.bvh', n_of(dur), src_from=200, root=False); hold(you, piv, n_of(dur))
+    run = person(RUNNER['name'], (-1.0, 8.0, 0), -math.pi / 2, '16_08.bvh', n_of(dur), src_from=20, tint=RUNNER['tint'])
+    land(run, (-1.05, 0.35), min(n_of(dur), 44))       # the run ends in a sudden stop right at the door
     c = cam(32)
     K.path_cam(c, lambda u: (Vector((0.7 - 0.1 * u, -3.2 + 0.2 * u, 1.6)), Vector((-1.3, 0.9, 1.3))), dur)
 
