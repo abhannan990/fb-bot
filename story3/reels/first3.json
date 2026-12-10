@@ -426,5 +426,63 @@
     "sec": 3.0
    }
   ]
+ },
+ "glass": {
+  "channel": "factory",
+  "tier": 1,
+  "title": "How are glass bottles made?",
+  "speed": 1.25,
+  "tone": "curious, confident, light humour",
+  "scene": "glass",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Glass_container_production"
+  ],
+  "beats": [
+   {
+    "say": "This glowing blob is about to become a bottle.",
+    "shot": "s0 slow-motion gob falling past the lens",
+    "sec": 3.0
+   },
+   {
+    "say": "Sand, soda ash and limestone melt in a furnace at up to fifteen hundred degrees.",
+    "shot": "s1 furnace mouth glowing (label 1,575°C)",
+    "sec": 3.0
+   },
+   {
+    "say": "A blade slices the stream into blobs called gobs.",
+    "shot": "s2 shears cut the molten stream",
+    "sec": 3.0
+   },
+   {
+    "say": "Each gob drops into a mould and gets a puff of air.",
+    "shot": "s3 blank mould opens: glowing parison",
+    "sec": 3.0
+   },
+   {
+    "say": "The half-made bottle flips over into a second mould.",
+    "shot": "s4 invert arm flips the parison",
+    "sec": 3.0
+   },
+   {
+    "say": "Another blast of air blows it to full size.",
+    "shot": "s5 cut-away mould: parison inflates into the bottle",
+    "sec": 3.0
+   },
+   {
+    "say": "Then it cools slowly for up to an hour, so it doesn't crack.",
+    "shot": "s6 annealing lehr: bottles fade from orange to clear (label 20-60 minutes)",
+    "sec": 3.0
+   },
+   {
+    "say": "One factory can make up to three million bottles a day.",
+    "shot": "s7 endless rows of green bottles on the belt",
+    "sec": 3.0
+   },
+   {
+    "say": "All from a glowing blob.",
+    "shot": "s8 back to the falling gob (loop)",
+    "sec": 3.0
+   }
+  ]
  }
 }
