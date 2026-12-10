@@ -53,6 +53,11 @@ for name, u in sorted(zips.items(), key=lambda kv: (0 if 'system_assets' in kv[0
     if total > 2.5e9: break
     r = sh(f'curl -sL -o {P}/{name} "{u}"'); sz = os.path.getsize(f'{P}/{name}') if os.path.exists(f'{P}/{name}') else 0
     total += sz; log.setdefault('downloaded', {})[name] = sz
+import zipfile
+if os.path.exists(f'{P}/haireditor.zip'):
+    z = zipfile.ZipFile(f'{P}/haireditor.zip'); log['haireditor_files'] = z.namelist()[:60]
+    for n in z.namelist():
+        if any(k in n.lower() for k in ('licen', 'readme', 'copying', 'credits')): log.setdefault('haireditor_licence', {})[n] = z.read(n)[:3000].decode('utf-8', 'replace')
 t0 = time.time()
 urllib.request.urlretrieve(RAW + 'story3/gpu/mpfb_test/people.py', f'{T}/people.py')
 r = sh(f'{BL} -b -P {T}/people.py -- {T}/mpfb.zip {P} {W} 1080 1350 128 GPU')

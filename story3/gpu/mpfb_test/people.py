@@ -63,10 +63,12 @@ def apply_curve_hair(h, names, col1, col2, info, density=1.0):
     hair = [o for o in new if o.type == 'CURVES' and o.name.split('.')[0] != 'Curves' and not o.name.endswith('_brace')]
     info.setdefault('curve_hair', []).append(f'{name} -> {r}')
     for o in hair:
-        mod = o.modifiers.get('Set Hair Curve Profile')
-        if mod:
-            try: info.setdefault('density_before', []).append(float(mod['Socket_0'])); mod['Socket_0'] = density
-            except Exception as e: info.setdefault('density_err', []).append(str(e))
+        info.setdefault('mods', {})[o.name] = [(md.name, md.type, getattr(getattr(md, 'node_group', None), 'name', None)) for md in o.modifiers]
+        for md in o.modifiers:
+            ng = getattr(md, 'node_group', None)
+            if md.type == 'NODES' and ng and 'profile' in (md.name + ng.name).lower():
+                try: info.setdefault('density_before', []).append(float(md['Socket_0'])); md['Socket_0'] = density; o.data.update_tag()
+                except Exception as e: info.setdefault('density_err', []).append(f'{md.name}: {e}')
         m = o.active_material
         info.setdefault('hair_set', []).extend(set_inputs(m, lambda n: n == 'color 1', (*col1, 1.0)))
         set_inputs(m, lambda n: n == 'color 2', (*col2, 1.0))
@@ -91,10 +93,10 @@ def first(sub, names):
     return None
 CAST = [
     dict(name='man_south_asian', gender=1.0, age=0.5, muscle=0.6, weight=0.5, height=0.55, race=(0.45, 0.35, 0.20),
-         skin=['young_asian_male', 'middleage_asian_male'], hair=['short02', 'short04'], brows='eyebrow001', chair=['hedgehog', 'short_hedgehog'], hc1=(0.035, 0.025, 0.02), hc2=(0.006, 0.004, 0.003), iris=(0.12, 0.06, 0.03), beard=['wild_beard'],
+         skin=['young_asian_male', 'middleage_asian_male'], hair=['short02', 'short04'], brows='eyebrow001', chair=['hedgehog'], hc1=(0.035, 0.025, 0.02), hc2=(0.006, 0.004, 0.003), iris=(0.12, 0.06, 0.03), beard=['wild_thick_beard'],
          wear=[['male_casualsuit01', 'male_casualsuit03', 'male_casualsuit04'], ['shoes01', 'shoes02', 'toigo_ankle_boots_male']]),
     dict(name='woman_young', gender=0.0, age=0.45, muscle=0.45, weight=0.45, height=0.5, race=(0.10, 0.85, 0.05),
-         skin=['young_caucasian_female', 'young_caucasian_female2', 'toigo_light_skin_female_freckles'], hair=['ponytail01', 'long01', 'bob02'], brows='eyebrow010', chair=['straight_hair_to_shoulder', 'hair_to_shoulder'], hc1=(0.16, 0.09, 0.04), hc2=(0.05, 0.025, 0.01), iris=(0.15, 0.32, 0.2),
+         skin=['young_caucasian_female', 'young_caucasian_female2', 'toigo_light_skin_female_freckles'], hair=['ponytail01', 'long01', 'bob02'], brows='eyebrow010', chair=['hair_to_shoulder'], hc1=(0.16, 0.09, 0.04), hc2=(0.05, 0.025, 0.01), iris=(0.15, 0.32, 0.2),
          wear=[['female_casualsuit01', 'female_casualsuit02', 'female_sportsuit01'], ['toigo_flats', 'toigo_ankle_boots_female', 'shoes05']]),
     dict(name='old_man', gender=1.0, age=0.9, muscle=0.4, weight=0.6, height=0.45, race=(0.05, 0.9, 0.05),
          skin=['old_caucasian_male', 'onlytheghosts_old_eurasian_male'], hair=['short01', 'short03'], brows='eyebrow004', chair=['basic_short_hair'], hc1=(0.55, 0.53, 0.5), hc2=(0.25, 0.24, 0.23), iris=(0.25, 0.35, 0.45), beard=['wild_beard', 'wild_moustache'],
