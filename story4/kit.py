@@ -187,3 +187,77 @@ def shake_impact(cam, t_hit, amp=0.02, f0=1, dur=0.35):
     for i in range(n):
         sc.frame_set(k0 + i); d = amp * (1 - i / n) * (1 if i % 2 else -1)
         cam.location.z += d; cam.keyframe_insert('location', frame=k0 + i)
+
+
+def path_cam(cam, fn, dur, focus=None, shake=0.0, f0=1, eased=True):
+    """fn(u in 0..1) -> (loc, target[, lens]); keyframed every frame. Smooth orbits / curved moves without stops at keys."""
+    n = max(1, int(round(dur * FPS))); rnd = random.Random(11); ph = [rnd.random() * 10 for _ in range(6)]
+    for f in range(n + 1):
+        t = f / FPS; u = ease(f / n) if eased else f / n
+        r = fn(u); loc, tgt = Vector(r[0]), Vector(r[1])
+        if shake:
+            loc += Vector((math.sin(t * 7.1 + ph[0]), math.sin(t * 6.3 + ph[1]), math.sin(t * 5.7 + ph[2]))) * shake
+            tgt += Vector((math.sin(t * 4.3 + ph[3]), math.sin(t * 3.9 + ph[4]), math.sin(t * 5.1 + ph[5]))) * shake * 0.5
+        look_at(cam, loc, tgt)
+        cam.keyframe_insert('location', frame=f0 + f); cam.keyframe_insert('rotation_euler', frame=f0 + f)
+        if len(r) > 2: cam.data.lens = r[2]; cam.data.keyframe_insert('lens', frame=f0 + f)
+        if focus is not None and cam.data.dof.use_dof:
+            fp = focus(t) if callable(focus) else Vector(focus)
+            cam.data.dof.focus_distance = max(0.01, (Vector(fp) - loc).length); cam.data.keyframe_insert('dof.focus_distance', frame=f0 + f)
+
+
+def empty(loc=(0, 0, 0), rot=(0, 0, 0), name='pivot'):
+    o = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(o); o.location = loc; o.rotation_euler = rot
+    return o
+
+
+def glow(name, col, es=8.0):
+    return mat(name, col, 0.0, 0.4, emit=col, es=es)
+
+
+def line(p0, p1, r, m, name='line'):
+    """Cylinder from p0 to p1 under a pivot at p0 (pivot.scale.z 0->1 draws it in)."""
+    p0, p1 = Vector(p0), Vector(p1); d = p1 - p0; L = d.length
+    piv = empty(p0, d.to_track_quat('Z', 'Y').to_euler(), name + '_piv')
+    c = cyl((0, 0, L / 2), r, L, m, v=16, name=name); c.parent = piv
+    return piv
+
+
+def draw_in(piv, t0, t1, f0=1):
+    piv.scale = (1, 1, 0.0001); piv.keyframe_insert('scale', frame=f0 + int(t0 * FPS))
+    piv.scale = (1, 1, 1); piv.keyframe_insert('scale', frame=f0 + max(int(t0 * FPS) + 1, int(t1 * FPS)))
+
+
+def poly_curve(pts, bevel, m, name='curve'):
+    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = bevel; cu.bevel_resolution = 3
+    sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
+    for p, q in zip(sp.points, pts): p.co = (*q, 1)
+    o = bpy.data.objects.new(name, cu); bpy.context.scene.collection.objects.link(o); cu.materials.append(m)
+    return o
+
+
+def grow_curve(o, t0, t1, f0=1):
+    cu = o.data; cu.bevel_factor_end = 0.0; cu.keyframe_insert('bevel_factor_end', frame=f0 + int(t0 * FPS))
+    cu.bevel_factor_end = 1.0; cu.keyframe_insert('bevel_factor_end', frame=f0 + max(int(t0 * FPS) + 1, int(t1 * FPS)))
+
+
+def pulse_emit(m, keys, f0=1):
+    """keys: [(t, strength)] on a material made with emit"""
+    s = m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+    for t, v in keys: s.default_value = v; s.keyframe_insert('default_value', frame=f0 + int(round(t * FPS)))
+
+
+def sparks(pos, direction, t_hit, n=40, speed=2.5, spread=0.7, life=0.45, seed=3, col=(1.0, 0.55, 0.15), size=0.006, f0=1):
+    """Hot streaks flying out from pos around direction, starting at t_hit, shrinking out over life seconds."""
+    rnd = random.Random(seed); m = glow('spark', col, 25.0); base = Vector(direction).normalized()
+    for i in range(n):
+        d = (base + Vector((rnd.gauss(0, spread), rnd.gauss(0, spread), rnd.gauss(0, spread)))).normalized()
+        v = d * speed * (0.4 + rnd.random()); lf = life * (0.5 + rnd.random())
+        s = sphere(pos, size, m, name='spark'); s.scale = (0.001,) * 3
+        k0 = f0 + int(t_hit * FPS); s.keyframe_insert('scale', frame=k0 - 1); s.location = pos; s.keyframe_insert('location', frame=k0)
+        s.scale = (1, 1, 1); s.keyframe_insert('scale', frame=k0)
+        steps = 4
+        for j in range(1, steps + 1):
+            tt = lf * j / steps; s.location = Vector(pos) + v * tt + Vector((0, 0, -4.9 * tt * tt))
+            s.scale = (1 - j / steps * 0.95,) * 3
+            s.keyframe_insert('location', frame=k0 + int(tt * FPS)); s.keyframe_insert('scale', frame=k0 + int(tt * FPS))
