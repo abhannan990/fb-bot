@@ -17,17 +17,26 @@ def plain(t):
                      params={"client": "gtx", "sl": "en", "tl": "hi", "dt": "t", "q": t}, timeout=8)
     return "".join(p[0] for p in r.json()[0] if p and p[0]).strip()
 
-async def say(text, path):
+async def _say(text, path):
     await edge_tts.Communicate(text, "hi-IN-MadhurNeural", rate="+8%").save(path)
+
+def say_sync(text, path):
+    import time
+    for k in range(6):
+        try:
+            return asyncio.run(_say(text, path))
+        except Exception as e:
+            print("retry", k, str(e)[:60]); time.sleep(3 + 4 * k)
+    raise SystemExit("edge voice failed")
 
 os.makedirs("previews/hinglish", exist_ok=True)
 rows, parts = [], []
 for tag, fn in (("before", plain), ("after", lambda t: c.translate(t, "hi"))):
-    asyncio.run(say("पहले वाला तरीका" if tag == "before" else "नया तरीका", f"/tmp/{tag}-0.mp3"))
+    say_sync("पहले वाला तरीका" if tag == "before" else "नया तरीका", f"/tmp/{tag}-0.mp3")
     parts.append(f"/tmp/{tag}-0.mp3")
     for i, t in enumerate(LINES, 1):
         h = fn(t); rows.append({"version": tag, "english": t, "hindi": h}); print(tag, "|", h)
-        p = f"/tmp/{tag}-{i}.mp3"; asyncio.run(say(h, p)); parts.append(p)
+        p = f"/tmp/{tag}-{i}.mp3"; say_sync(h, p); parts.append(p)
 open("/tmp/list.txt", "w").write("".join(f"file '{p}'\n" for p in parts))
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", "/tmp/list.txt",
                 "-c:a", "libmp3lame", "-b:a", "96k", "previews/hinglish/before-after.mp3"], check=True)
