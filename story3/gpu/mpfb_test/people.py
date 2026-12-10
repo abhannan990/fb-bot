@@ -95,20 +95,20 @@ def first(sub, names):
         if p: return p
     return None
 CAST = [
-    dict(name='man_south_asian', gender=1.0, age=0.5, muscle=0.6, weight=0.5, height=0.55, race=(0.45, 0.35, 0.20),
+    dict(name='man_south_asian', hthick=0.7, gender=1.0, age=0.5, muscle=0.6, weight=0.5, height=0.55, race=(0.45, 0.35, 0.20),
          skin=['young_asian_male', 'middleage_asian_male'], hair=['short02', 'short04'], brows='eyebrow001', chair=['basic_short_hair'], hc1=(0.035, 0.025, 0.02), hc2=(0.006, 0.004, 0.003), iris=(0.12, 0.06, 0.03), beard=['wild_thick_beard'],
          wear=[['male_casualsuit01', 'male_casualsuit03', 'male_casualsuit04'], ['shoes01', 'shoes02', 'toigo_ankle_boots_male']], wear2=[['male_elegantsuit01'], ['shoes04', 'shoes02']]),
     dict(name='woman_young', gender=0.0, age=0.45, muscle=0.45, weight=0.45, height=0.5, race=(0.10, 0.85, 0.05),
          skin=['young_caucasian_female', 'young_caucasian_female2', 'toigo_light_skin_female_freckles'], hair=['ponytail01', 'long01', 'bob02'], brows='eyebrow010', chair=['hair_to_shoulder'], hc1=(0.16, 0.09, 0.04), hc2=(0.05, 0.025, 0.01), iris=(0.15, 0.32, 0.2),
          wear=[['female_casualsuit01', 'female_casualsuit02', 'female_sportsuit01'], ['toigo_flats', 'toigo_ankle_boots_female', 'shoes05']], wear2=[['toigo_dress_with_tiered_skirt', 'toigo_shift_dress'], ['toigo_ballet_flats', 'toigo_flats']]),
-    dict(name='old_man', gender=1.0, age=0.9, muscle=0.4, weight=0.6, height=0.45, race=(0.05, 0.9, 0.05),
+    dict(name='old_man', hthick=0.7, gender=1.0, age=0.9, muscle=0.4, weight=0.6, height=0.45, race=(0.05, 0.9, 0.05),
          skin=['old_caucasian_male', 'onlytheghosts_old_eurasian_male'], hair=['short01', 'short03'], brows='eyebrow004', chair=['basic_short_hair'], hc1=(0.55, 0.53, 0.5), hc2=(0.25, 0.24, 0.23), iris=(0.25, 0.35, 0.45), beard=['wild_beard', 'wild_moustache'],
          wear=[['toigo_fisherman_sweater'], ['toigo_wool_pants'], ['shoes03', 'shoes06']]),
     dict(name='woman_african', gender=0.0, age=0.55, muscle=0.5, weight=0.55, height=0.55, race=(0.03, 0.04, 0.93),
          skin=['young_african_female', 'middleage_african_female'], hair=['afro01', 'braid01', 'bob01'], brows='eyebrow011', chair=['short_ponnytail'], hc1=(0.02, 0.015, 0.012), hc2=(0.004, 0.003, 0.002), iris=(0.08, 0.04, 0.02),
          wear=[['female_casualsuit02', 'female_elegantsuit01', 'toigo_female_suit'], ['toigo_flats', 'toigo_ankle_boots_female']]),
     # door v2 cast (Tier 2): varied faces, bodies, ages, hair; strand hair = MakeHuman hair editor pack (CC0)
-    dict(name='man_runner', gender=1.0, age=0.42, muscle=0.6, weight=0.45, height=0.6, race=(0.05, 0.9, 0.05),
+    dict(name='man_runner', hthick=0.7, gender=1.0, age=0.42, muscle=0.6, weight=0.45, height=0.6, race=(0.05, 0.9, 0.05),
          skin=['young_caucasian_male', 'middleage_caucasian_male'], hair=['short02', 'short01'], brows='eyebrow001', chair=['basic_short_hair'], hc1=(0.22, 0.12, 0.05), hc2=(0.08, 0.04, 0.02), iris=(0.2, 0.3, 0.45),
          wear=[['male_casualsuit02', 'male_casualsuit01', 'male_casualsuit06'], ['shoes02', 'shoes01']]),
     dict(name='man_african', gender=1.0, age=0.4, muscle=0.7, weight=0.5, height=0.65, race=(0.03, 0.04, 0.93),
@@ -157,7 +157,7 @@ for i, c in enumerate(CAST):
     if eyes:
         em = eyes.active_material; info['eye_mat'] = node_dump(em)
         info['eye_set'] = set_inputs(em, lambda n: 'iris' in n and ('color' in n or 'colour' in n), (*c['iris'], 1.0))
-    curve_ok = apply_curve_hair(h, c['chair'], c['hc1'], c['hc2'], info)
+    curve_ok = apply_curve_hair(h, c['chair'], c['hc1'], c['hc2'], info, density=c.get('hthick'))
     if c.get('beard'): apply_curve_hair(h, c['beard'], c['hc1'], c['hc2'], info)
     wear = c.get('wear2') if (os.environ.get('CAST_LIST') and c.get('wear2')) else c['wear']      # door v2 cast: no shared blue tees
     wanted = ([] if curve_ok else [(first('hair', c['hair']), 'Hair')]) + [(first('clothes', g), 'Clothes') for g in wear]
