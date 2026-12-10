@@ -372,5 +372,59 @@
   "scene": "armour2",
   "speed": 1.25,
   "tier": 1
+ },
+ "screw": {
+  "channel": "factory",
+  "tier": 1,
+  "title": "How are screws made?",
+  "speed": 1.25,
+  "tone": "curious, confident, light humour",
+  "scene": "screw",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Threading_(manufacturing)",
+   "https://en.wikipedia.org/wiki/Cold_heading"
+  ],
+  "beats": [
+   {
+    "say": "Screw threads aren't cut. They're squeezed.",
+    "shot": "s0 macro down the die gap: thread grows out of the plain blank",
+    "sec": 3.0
+   },
+   {
+    "say": "It starts as a coil of steel wire.",
+    "shot": "s1 big wire coil feeding up into the machine",
+    "sec": 3.0
+   },
+   {
+    "say": "A machine snips off a short piece and hammers one end into a head.",
+    "shot": "s2 cold heading: punch slams, head mushrooms out (label up to 400 a minute)",
+    "sec": 3.0
+   },
+   {
+    "say": "A second punch stamps the cross into the head.",
+    "shot": "s3 cross punch macro",
+    "sec": 3.0
+   },
+   {
+    "say": "Then it rolls between two steel dies. One fixed, one sliding.",
+    "shot": "s4 wider end view of the flat dies",
+    "sec": 3.0
+   },
+   {
+    "say": "The ridges press the steel into a thread. Nothing is cut away.",
+    "shot": "s5 macro of ridges (label 0 chips)",
+    "sec": 3.0
+   },
+   {
+    "say": "That makes rolled threads up to twenty percent stronger.",
+    "shot": "s6 two finished screws rolling on the bed",
+    "sec": 3.0
+   },
+   {
+    "say": "Your screw was never cut. It was squeezed.",
+    "shot": "s7 back to the macro of shot 1 (loop)",
+    "sec": 3.0
+   }
+  ]
  }
 }
