@@ -109,6 +109,7 @@ CAST = [
 ]
 BVH = os.environ.get('BVH', '')
 if BVH: CAST = CAST[:1]
+if os.environ.get('CAST_ONLY'): CAST = [c for c in CAST if c['name'] == os.environ['CAST_ONLY']]
 RIG = 'cmu_mb' if BVH else 'default'
 random.seed(int(os.environ.get('CAST_SEED', '11')))
 def armature_of_any(h): return h.parent
@@ -153,6 +154,13 @@ for i, c in enumerate(CAST):
     report[c['name']] = info
     people.append(h)
     print('made', c['name'], info, flush=True)
+
+SAVE = os.environ.get('SAVE_BLEND')
+if SAVE:   # reusable person asset (rest pose, default rig) for story4 scenes; textures packed in
+    try: bpy.ops.file.pack_all()
+    except Exception as e: report['pack_err'] = str(e)
+    bpy.ops.wm.save_as_mainfile(filepath=SAVE, compress=True, copy=True); report['saved'] = SAVE
+    report['save_objects'] = [(o.name, o.type, o.parent.name if o.parent else None) for o in bpy.data.objects]
 
 # arms down from the A/T pose: aim upper/lower arm bones in world space
 def armature_of(h):

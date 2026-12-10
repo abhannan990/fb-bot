@@ -1,1 +1,1 @@
-asset_cache
+person_asset
