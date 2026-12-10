@@ -1,0 +1,130 @@
+name: Story4 reel (Blender GPU on Modal)
+
+# Main renderer once secrets MODAL_TOKEN_ID / MODAL_TOKEN_SECRET exist (Modal Starter: $30 free GPU credit per month).
+# Push story4/current-modal.txt = "<slug> <scene>" -> voice + timeline -> Blender Cycles on PARTS Modal GPUs (one GitHub
+# runner waits for them, so lives keep their slots) -> composed -> previews/story4/<slug>.mp4. Nothing is uploaded.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["story4/current-modal.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency: { group: story4-modal, cancel-in-progress: false }
+
+env:
+  PARTS: "8"
+  RES: "720x1280"
+  SPP: "48"
+
+jobs:
+  narrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      slug: ${{ steps.v.outputs.slug }}
+      scene: ${{ steps.v.outputs.scene }}
+      sha: ${{ steps.v.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/story
+            ~/.cache/explainer
+          key: story-assets-v1
+      - name: Voice + timeline
+        id: v
+        run: |
+          read SLUG SCENE < story4/current-modal.txt
+          echo "slug=$SLUG" >> $GITHUB_OUTPUT; echo "scene=$SCENE" >> $GITHUB_OUTPUT
+          mkdir -p story4/out/$SLUG /tmp/s
+          python -c "import json,sys;d=json.load(open('story3/reels/first3.json'))[sys.argv[1]];json.dump({'beats':d['beats'],'title':d['title']},open('/tmp/s/story.json','w'))" $SLUG
+          python -m story.look_b /tmp/s/story.json --timeline /tmp/s/tl.json --timeline-only
+          cp /tmp/s/tl.json story4/out/$SLUG/tl.json
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add story4/out/$SLUG/tl.json; git commit -qm "story4: timeline $SLUG [skip ci]" || true
+          git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
+          echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
+          python -c "import json;t=json.load(open('/tmp/s/tl.json'));print('total',round(t['total'],1),[round(b['dur'],1) for b in t['beats']])"
+      - uses: actions/upload-artifact@v4
+        with: { name: timeline, path: "/tmp/s/tl.*" }
+
+  render:
+    needs: narrate
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    env:
+      SLUG: ${{ needs.narrate.outputs.slug }}
+      SCENE: ${{ needs.narrate.outputs.scene }}
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.narrate.outputs.sha }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q modal
+      - name: Realistic person for scenes that need one
+        if: env.SCENE == 'tunnel'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ID=$(gh run list -R "$GITHUB_REPOSITORY" --workflow story3-person-cpu.yml --status success -L 1 --json databaseId -q '.[0].databaseId')
+          mkdir -p /tmp/person && gh run download "$ID" -R "$GITHUB_REPOSITORY" -n person-blend -D /tmp/person
+          modal volume create story4-assets 2>/dev/null || true
+          modal volume put --force story4-assets /tmp/person/person.blend person.blend
+          echo "PERSON=person.blend" >> $GITHUB_ENV
+      - name: Render on Modal GPUs
+        run: |
+          modal run story4/modal_render.py --tl story4/out/$SLUG/tl.json --scene $SCENE --out /tmp/frames --parts $PARTS --res $RES --spp $SPP --person "${PERSON:-}"
+          ls /tmp/frames | wc -l; tail -n 5 /tmp/frames/blender_tail_0of*.txt || true
+      - uses: actions/upload-artifact@v4
+        with: { name: "frames-0", path: /tmp/frames, compression-level: 0 }
+
+  compose:
+    needs: [narrate, render]
+    if: always() && needs.narrate.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SLUG: ${{ needs.narrate.outputs.slug }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/story
+            ~/.cache/explainer
+          key: story-assets-v1
+      - uses: actions/download-artifact@v4
+        with: { name: timeline, path: /tmp/s }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", path: /tmp/frames, merge-multiple: true }
+      - name: Compose
+        run: |
+          mkdir -p previews/story4; ls /tmp/frames | wc -l
+          STORY_CAP_WORDS=1 python -m story.look_a compose /tmp/s/tl.json --frames /tmp/frames --out /tmp/$SLUG.mp4
+          ffmpeg -loglevel error -y -i /tmp/$SLUG.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k previews/story4/$SLUG.mp4
+          cp /tmp/frames/render_log_p*.json /tmp/frames/kernel_log_p*.json previews/story4/ 2>/dev/null || true
+          for f in previews/story4/render_log_p*.json previews/story4/kernel_log_p*.json; do [ -f "$f" ] && mv "$f" "previews/story4/$SLUG-$(basename $f)"; done
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/story4 || true
+          git commit -qm "story4: reel $SLUG [skip ci]" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
