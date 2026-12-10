@@ -43,8 +43,8 @@ jobs:
           exec(compile(open(__file__).read(), __file__, 'exec'))
           PY
           rm -rf previews/story4/probe && mkdir -p previews/story4/probe
-          PERSON_BLEND=/tmp/person/person.blend python /tmp/run_reel.py /tmp/tl.json $SCENE previews/story4/probe 360 640 16 CPU --only $ONLY --step $STEP > /tmp/log.txt 2>&1 || true
-          grep -E "^person|^shot|Error|Traceback|rror" /tmp/log.txt | head -40 | tee previews/story4/probe/log.txt
+          PERSON_BLEND=/tmp/person/person.blend timeout 40m python -u /tmp/run_reel.py /tmp/tl.json $SCENE previews/story4/probe 360 640 16 CPU --only $ONLY --step $STEP > /tmp/log.txt 2>&1 || true
+          grep -E "^person|^shot|^cast|^mocap|Error|Traceback|rror" /tmp/log.txt | grep -v EGL | head -80 | tee previews/story4/probe/log.txt
       - name: Save
         run: |
           git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"

@@ -160,4 +160,4 @@ def b9(dur):
     K.path_cam(c, lambda u: (Vector((-0.75, 2.7, 1.72)), Vector((-1.5, far.y - 1, 1.2)), 30 + 70 * K.ease(u)), dur)
 
 
-SHOTS = [b0, b1, b2, b3, b4, b5, b6, b7, b8, b9]
+SHOTS = [D.finished(f) for f in (b0, b1, b2, b3, b4, b5, b6, b7, b8, b9)]

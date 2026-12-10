@@ -1,6 +1,6 @@
 """Realistic cast for story4 scenes: MPFB2 people (CC0) built by story4-cast.yml into cast.blend (artifact cast-blend),
 each with the CMU-named mocap rig (cmu_mb). load(name) appends one person (rig + body + clothes, eyes, hair) to the scene."""
-import bpy, glob, os
+import bpy, glob, os, time
 
 NAMES = ['man_south_asian', 'man_runner', 'man_african', 'man_heavy', 'woman_young', 'woman_african', 'woman_asian', 'old_man']
 
@@ -19,6 +19,7 @@ def load(name):
     """append person `name`; returns (armature, [all objects]) or None when cast.blend is missing"""
     p = path()
     if not p: return None
+    t0 = time.time()
     with bpy.data.libraries.load(p, link=False) as (src, dst):
         dst.objects = list(src.objects)
     objs = [o for o in dst.objects if o]
@@ -38,4 +39,5 @@ def load(name):
         if o in keep: bpy.context.scene.collection.objects.link(o)
         else: bpy.data.objects.remove(o, do_unlink=True)
     arm = root if root.type == 'ARMATURE' else next((o for o in keep if o.type == 'ARMATURE'), None)
+    print('cast', name, len(keep), 'objects', round(time.time() - t0, 1), 's', flush=True)
     return arm, sorted(keep, key=lambda o: o.name)

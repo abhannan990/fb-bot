@@ -1,6 +1,6 @@
 """Tier 2 test (Facebook funny story, fast Eevee): "What if you held the door for someone way too far away?"
 Real CMU motion capture on rigged characters (CC-BY, credited), street set from Poly Haven CC0, new camera every shot."""
-import bpy, math, os
+import bpy, math, os, time
 from mathutils import Vector
 from story4 import kit as K, mocap, cast
 
@@ -79,6 +79,22 @@ def door(open_deg=80, t_open=None, dur=2.0):
 
 
 ROOTS = {}
+HIDDEN = []
+
+
+def show_all():
+    for o in HIDDEN:
+        try: o.hide_viewport = False
+        except ReferenceError: pass
+    HIDDEN.clear()
+
+
+def finished(shot):
+    """wrap a shot builder so hidden character meshes come back once the motion is baked"""
+    def run(dur):
+        HIDDEN.clear(); r = shot(dur); show_all(); return r
+    run.__name__ = shot.__name__; run.__doc__ = shot.__doc__
+    return run
 
 
 def land(arm, target, frame):
@@ -144,7 +160,13 @@ def person(name, loc, face, bvh, frames, src_from=1, root=True, every=5, tint=No
     foot = min(P('l_toe').z, P('r_toe').z); c = (P('l_toe') + P('r_toe')) / 2
     for o in roots: o.location += Vector((loc[0] - c.x, loc[1] - c.y, -foot + 0.02))
     bpy.context.view_layer.update()
+    # skin, clothes and strand hair are re-evaluated on every pose update: keep them out of the depsgraph while baking
+    # (the realistic cast took ~1 h per shot otherwise); show_all() brings them back before rendering
+    for o in new:
+        if o is not arm and o.type in ('MESH', 'CURVES', 'CURVE') and not o.hide_viewport: o.hide_viewport = True; HIDDEN.append(o)
+    t0 = time.time()
     mocap.retarget(arm, mocap.fetch_bvh(bvh, BVH), start=1, n=frames, src_from=src_from, every=every, root_motion=root, turn=turn, loop=loop)
+    print('mocap', name, bvh, frames, 'frames', round(time.time() - t0, 1), 's', flush=True)
     ROOTS[arm.name] = roots
     return arm
 
@@ -240,4 +262,4 @@ def s4(dur):
     K.path_cam(c, lambda u: (Vector((0.7 - 0.1 * u, -3.2 + 0.2 * u, 1.6)), Vector((-1.3, 0.9, 1.3))), dur)
 
 
-SHOTS = [s0, s1, s2, s3, s4]
+SHOTS = [finished(f) for f in (s0, s1, s2, s3, s4)]
