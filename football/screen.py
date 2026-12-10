@@ -279,6 +279,7 @@ class Screen:
         self.moment = None          # the last real moment for the big scene: (event, start, line)
         self.chat_lines = []        # viewers' live chat messages [(name, text)]
         self._pins = {}             # player photo pins for the shots on the pitch
+        self.keys = []              # goals and cards so far: (kind, team index, shirt number, minute)
         self.feat = {}              # big feature scenes over the pitch: kind -> (image, built at)
         self.feat_order = ["stats", "spotlight", "grounds", "table"]
         self.tracker = Tracker()    # the ball, always moving (real moments + animated passing in between)
@@ -959,6 +960,9 @@ class Screen:
         else:
             self.tracker.real(k, si if side else None, to_field(side, ev.get("x"), ev.get("y")) if side else None, t,
                               to_field(side, ev.get("x2"), ev.get("y2")) if side else None)
+        if side and ev.get("player") and k in GOALS + ("yellow", "red"):
+            no = self._shirt(side, ev["player"]) if k != "own_goal" else ""
+            self.keys = (self.keys + [(k, si, no, ev.get("minute") or "")])[-12:]
         if p:
             self.anim = (ev, t)
             self.trail = (self.trail + [(p, si, k)])[-7:]
@@ -1672,6 +1676,7 @@ class Screen:
         g.rounded_rectangle((RX0 + 12, CY0 + 10, RX0 + 210, CY0 + 44), 10, fill=(8, 12, 26, 220))
         g.ellipse((RX0 + 24, CY0 + 21, RX0 + 36, CY0 + 33), fill=RED + (int(150 + 100 * math.sin(t * 5)),))
         g.text((RX0 + 46, CY0 + 27), "LIVE TRACKER", font=IK(20), fill=WHITE, anchor="lm")
+        self._key_chips(g)
         ph, si = self.tracker.phase(t)
         if ph is None:
             return
@@ -1686,6 +1691,29 @@ class Screen:
         g.text((x0 + w / 2, y0 + 19), txt, font=f, fill=ink(GOLD if flash else c), anchor="mm")
         g.text((RX1 - 10, CY0 + TH - 4), "ball movement animated from live data", font=IM(12), fill=(220, 225, 240, 150),
                anchor="rd")
+
+    def _key_chips(self, g):
+        """Real data in the tracker box, top right: shirt number, goal ball or card, and minute of the latest goals
+        and cards (some feeds, e.g. the Saudi league, give no pitch positions, so shot pins can't be placed)."""
+        keys = self.keys[-3:]
+        if not keys:
+            return
+        f, fm = IK(19), IK(16)
+        x = RX1 - 12
+        for k, si, no, minute in reversed(keys):
+            w = 116
+            x0 = x - w
+            y0 = CY0 + 10
+            g.rounded_rectangle((x0, y0, x, y0 + 34), 9, fill=(8, 12, 26, 225), outline=self.acc[si] + (255,), width=2)
+            fill = self.cols[si] if lum(self.cols[si]) > 40 else self.acc[si]
+            g.ellipse((x0 + 4, y0 + 3, x0 + 32, y0 + 31), fill=fill, outline=WHITE, width=2)
+            g.text((x0 + 18, y0 + 17), no or "-", font=f if len(no or "-") < 3 else fm, fill=ink(fill), anchor="mm")
+            if k in GOALS:
+                _ball(g, x0 + 46, y0 + 17, 9)
+            else:
+                g.rounded_rectangle((x0 + 40, y0 + 8, x0 + 52, y0 + 26), 2, fill=YELLOW if k == "yellow" else RED)
+            g.text((x0 + 58, y0 + 17), minute.replace("'+", "+"), font=fm, fill=WHITE, anchor="lm")
+            x = x0 - 6
 
     # ---------- the big area: nonstop scenes ----------
     SCENES = ["stats", "lineups", "spotlight", "form", "grounds", "chat", "table", "predict"]
