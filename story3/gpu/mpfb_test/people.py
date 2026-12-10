@@ -172,14 +172,21 @@ for i, c in enumerate(CAST):
     print('made', c['name'], info, flush=True)
 
 SAVE = os.environ.get('SAVE_BLEND')
-if SAVE:   # reusable person asset (rest pose, default rig) for story4 scenes; textures packed in
+if SAVE:
+    bpy.context.view_layer.update()   # reusable person asset (rest pose, default rig) for story4 scenes; textures packed in
     # bake the body shape: MPFB drives its shape keys from add-on properties; in a scene without MPFB those drivers fail,
     # the face falls back to the base mesh and the fitted eyes/teeth poke out of it
     for o in list(bpy.data.objects):
         if o.type != 'MESH' or not o.data.shape_keys: continue
         try:
+            sk = o.data.shape_keys.key_blocks
+            vals = {k.name: k.value for k in sk}            # driver-evaluated values (read BEFORE the drivers go)
+            try:                                             # the evaluated copy holds what the drivers computed
+                ek = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.shape_keys
+                if ek: vals.update({k.name: k.value for k in ek.key_blocks if k.name in vals})
+            except Exception as e: report.setdefault('bake_err', []).append(f'{o.name} eval: {e}')
+            report.setdefault('baked_sum', {})[o.name] = round(sum(vals.values()), 3)
             o.data.shape_keys.animation_data_clear()
-            sk = o.data.shape_keys.key_blocks; vals = {k.name: k.value for k in sk}
             for o2 in bpy.context.view_layer.objects: o2.select_set(False)
             bpy.context.view_layer.objects.active = o; o.select_set(True)
             for k in sk: k.value = vals[k.name]
