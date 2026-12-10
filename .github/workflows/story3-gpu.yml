@@ -25,7 +25,7 @@ jobs:
         with: { python-version: "3.12" }
       - name: Kaggle CLI
         run: |
-          pip install -q "kaggle>=1.8"
+          pip install -q "kaggle>=1.8" six
           kaggle --version
           test -n "$KAGGLE_USERNAME" || { echo "KAGGLE_USERNAME secret missing"; exit 1; }
           test -n "$KAGGLE_API_TOKEN" || { echo "KAGGLE_API_TOKEN secret missing"; exit 1; }
