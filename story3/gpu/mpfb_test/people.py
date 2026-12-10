@@ -96,7 +96,7 @@ def first(sub, names):
     return None
 CAST = [
     dict(name='man_south_asian', hthick=0.7, gender=1.0, age=0.5, muscle=0.6, weight=0.5, height=0.55, race=(0.45, 0.35, 0.20),
-         skin=['young_asian_male', 'middleage_asian_male'], hair=['short02', 'short04'], brows='eyebrow001', chair=['basic_short_hair'], hc1=(0.035, 0.025, 0.02), hc2=(0.006, 0.004, 0.003), iris=(0.12, 0.06, 0.03), beard=['wild_thick_beard'],
+         skin=['toigo_light_skin_male_bronze', 'middleage_asian_male'], hair=['short02', 'short04'], brows='eyebrow001', chair=['basic_short_hair'], hc1=(0.035, 0.025, 0.02), hc2=(0.006, 0.004, 0.003), iris=(0.12, 0.06, 0.03), beard=['wild_thick_beard'],
          wear=[['male_casualsuit01', 'male_casualsuit03', 'male_casualsuit04'], ['shoes01', 'shoes02', 'toigo_ankle_boots_male']], wear2=[['male_elegantsuit01'], ['shoes04', 'shoes02']]),
     dict(name='woman_young', gender=0.0, age=0.45, muscle=0.45, weight=0.45, height=0.5, race=(0.10, 0.85, 0.05),
          skin=['young_caucasian_female', 'young_caucasian_female2', 'toigo_light_skin_female_freckles'], hair=['ponytail01', 'long01', 'bob02'], brows='eyebrow010', chair=['hair_to_shoulder'], hc1=(0.16, 0.09, 0.04), hc2=(0.05, 0.025, 0.01), iris=(0.15, 0.32, 0.2),
@@ -187,10 +187,9 @@ if SAVE:
             except Exception as e: report.setdefault('bake_err', []).append(f'{o.name} eval: {e}')
             report.setdefault('baked_sum', {})[o.name] = round(sum(vals.values()), 3)
             o.data.shape_keys.animation_data_clear()
-            for o2 in bpy.context.view_layer.objects: o2.select_set(False)
-            bpy.context.view_layer.objects.active = o; o.select_set(True)
+            # freeze the values but KEEP the keys: applying the mix moved the mesh rest positions and the strand
+            # hair/beard (deform-on-surface) slid off the head
             for k in sk: k.value = vals[k.name]
-            bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
             report.setdefault('baked_shapes', []).append(o.name)
         except Exception as e: report.setdefault('bake_err', []).append(f'{o.name}: {e}')
     try: bpy.ops.file.pack_all()
