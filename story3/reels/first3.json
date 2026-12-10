@@ -249,5 +249,56 @@
     "shot": "s4 two-shot at the door"
    }
   ]
+ },
+ "door2": {
+  "channel": "whatif",
+  "tier": 2,
+  "title": "What if you held the door for someone way too far away?",
+  "speed": 1.25,
+  "tone": "dry, sarcastic, deadpan",
+  "scene": "door2",
+  "sources": [],
+  "beats": [
+   {
+    "say": "What if you held the door for someone way too far away?",
+    "shot": "b0 over the shoulder at the door, day; he is tiny down the street"
+   },
+   {
+    "say": "He sees you. Now he's trapped.",
+    "shot": "b1 telephoto push-in on his face; he freezes"
+   },
+   {
+    "say": "He can't just walk. That would be rude.",
+    "shot": "b2 frontal telephoto; awkward jog"
+   },
+   {
+    "say": "So he runs.",
+    "shot": "b3 slow-motion side tracking sprint"
+   },
+   {
+    "say": "Night falls. You're still holding it.",
+    "shot": "b4 night, rain, push-in to your face"
+   },
+   {
+    "say": "Strangers start running behind him.",
+    "shot": "b5 night telephoto: three strangers running behind him"
+   },
+   {
+    "say": "Half the city is now sprinting to your door.",
+    "shot": "b6 high wide crane shot of the crowd at dawn"
+   },
+   {
+    "say": "He arrives. Barely alive.",
+    "shot": "b7 he reaches the door and falls flat on his face"
+   },
+   {
+    "say": "Thanks. No problem.",
+    "shot": "b8 eye-level two-shot; he bows, you nod"
+   },
+   {
+    "say": "Then he holds the next door open for you. From very far away.",
+    "shot": "b9 mirror of shot 1: he waves from a far door; now you are trapped"
+   }
+  ]
  }
 }

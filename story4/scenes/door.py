@@ -2,7 +2,7 @@
 Real CMU motion capture on rigged characters (CC-BY, credited), street set from Poly Haven CC0, new camera every shot."""
 import bpy, math, os
 from mathutils import Vector
-from story4 import kit as K, mocap
+from story4 import kit as K, mocap, cast
 
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHARS = os.path.join(HERE, 'story3', 'assets', 'sketchfab')
@@ -33,9 +33,9 @@ def street(night=False):
     if have('hdri', 'urban_street_01'): K.hdri('urban_street_01', 0.9 if not night else 0.08, 1.2)
     else: K.hdri('factory_yard', 0.9 if not night else 0.08, 1.2)
     bpy.ops.mesh.primitive_plane_add(size=1, location=(-1.25, 10, 0)); g = bpy.context.object; g.scale = (3.5, 80, 1); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    g.data.materials.append(K.pbr('concrete_pavement' if have('tex', 'concrete_pavement') else 'worn_concrete_floor', scale=0.6))
+    g.data.materials.append(K.pbr('concrete_pavement' if have('tex', 'concrete_pavement') else 'worn_concrete_floor', scale=0.6, rough_mul=0.3 if night else 1.0))
     bpy.ops.mesh.primitive_plane_add(size=1, location=(4.5, 10, -0.12)); r = bpy.context.object; r.scale = (8, 80, 1); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    r.data.materials.append(K.pbr('asphalt_02' if have('tex', 'asphalt_02') else 'hangar_concrete_floor', scale=0.4))
+    r.data.materials.append(K.pbr('asphalt_02' if have('tex', 'asphalt_02') else 'hangar_concrete_floor', scale=0.4, rough_mul=0.25 if night else 1.0))
     K.box((0.5, 10, -0.06), (0.25, 80, 0.14), K.mat('kerb', (0.55, 0.55, 0.53), 0, 0.7), name='kerb')
     wall = K.pbr('brick_wall_02', scale=0.8) if have('tex', 'brick_wall_02') else K.mat('wall', (0.55, 0.35, 0.28), 0, 0.8)
     for y0, y1 in ((-30, -0.7), (0.7, 60)):
@@ -117,19 +117,23 @@ HEIGHT = {'man_game': 1.80, 'boy_hoodie': 1.74, 'girl_red': 1.66, 'boy_asian': 1
 
 def person(name, loc, face, bvh, frames, src_from=1, root=True, every=5, tint=None, turn=0.0, loop=False):
     """face = world heading in radians the character looks along (0 = +X, pi/2 = +Y)"""
-    before = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=os.path.join(CHARS, name + '.glb'))
-    new = [o for o in bpy.data.objects if o not in before]
-    for o in list(new):
-        if o.type == 'MESH' and o.name.lower().startswith('icosphere'): bpy.data.objects.remove(o, do_unlink=True); new.remove(o)
-    arm = [o for o in new if o.type == 'ARMATURE'][0]
+    real = name in cast.NAMES and cast.available()
+    if real:                                                    # realistic MPFB person (metres already)
+        arm, new = cast.load(name)
+    else:
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=os.path.join(CHARS, ('man_game' if name in cast.NAMES else name) + '.glb'))
+        new = [o for o in bpy.data.objects if o not in before]
+        for o in list(new):
+            if o.type == 'MESH' and o.name.lower().startswith('icosphere'): bpy.data.objects.remove(o, do_unlink=True); new.remove(o)
+        arm = [o for o in new if o.type == 'ARMATURE'][0]
+        if tint: retint(new, tint)
     roots = [o for o in new if o.parent is None]
-    if tint: retint(new, tint)
     bpy.context.view_layer.update()
     tb = mocap.find_bones(arm)
     P = lambda r: arm.matrix_world @ arm.pose.bones[tb[r]].head
     h = P('head').z - min(P('l_toe').z, P('r_toe').z)
-    k = (HEIGHT.get(name, 1.75) * 0.88) / max(h, 1e-4)          # head joint sits ~88% of full height
+    k = 1.0 if real else (HEIGHT.get(name, 1.75) * 0.88) / max(h, 1e-4)          # head joint sits ~88% of full height
     side = P('l_thigh') - P('r_thigh'); side.z = 0
     fwd = side.normalized().cross(Vector((0, 0, 1)))          # left x up = forward
     turn = face - math.atan2(fwd.y, fwd.x)
