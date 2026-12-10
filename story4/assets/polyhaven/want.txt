@@ -1,1 +1,30 @@
-# kind name   (Poly Haven, CC0). First pass: only the catalog; names added after reading catalog.json
+# kind name   (Poly Haven, CC0)
+hdri machine_shop_02
+hdri carpentry_shop_01
+hdri industrial_workshop_foundry
+hdri studio_small_03
+hdri empty_warehouse_01
+hdri factory_yard
+tex fine_grained_wood
+tex oak_veneer_01
+tex japanese_cedar_planks
+tex metal_plate
+tex metal_plate_02
+tex rusty_metal_02
+tex painted_metal_shutter
+tex concrete_floor_worn_001
+tex worn_concrete_floor
+tex hangar_concrete_floor
+model drill_press_01
+model old_drill_press
+model bench_vice_01
+model hanging_industrial_lamp
+model industrial_storage_cart
+model metal_tool_chest
+model modular_industrial_pipes_01
+model wooden_crate_01
+model worn_metal_rack
+model cardboard_box_01
+model tool_cart
+model old_military_compressor
+model portable_welding_cart
