@@ -310,5 +310,67 @@
     "sec": 3.0
    }
   ]
+ },
+ "armour2": {
+  "channel": "military",
+  "title": "Why is tank armour slanted?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sloped_armour",
+   "https://en.wikipedia.org/wiki/T-34"
+  ],
+  "beats": [
+   {
+    "sec": 1.8,
+    "say": "Why is tank armour slanted?",
+    "shot": "shell in slow motion an inch from a sloped steel plate, camera orbiting it"
+   },
+   {
+    "sec": 2.4,
+    "say": "Take a steel plate one hundred millimetres thick.",
+    "shot": "plate stands upright, thickness ruler glows",
+    "num": "100 mm"
+   },
+   {
+    "sec": 2.2,
+    "say": "A shell flying level goes straight through those hundred millimetres.",
+    "shot": "x-ray side view: straight path line through vertical plate"
+   },
+   {
+    "sec": 2.6,
+    "say": "Now tilt the same plate sixty degrees.",
+    "shot": "plate rotates back, angle arc draws",
+    "num": "60°"
+   },
+   {
+    "sec": 3.0,
+    "say": "The shell now has to cross two hundred millimetres of steel.",
+    "shot": "same path line now long and diagonal through the plate, number doubles",
+    "num": "200 mm"
+   },
+   {
+    "sec": 2.4,
+    "say": "The plate didn't get thicker. The path did.",
+    "shot": "split screen: both plates side by side, same thickness markers"
+   },
+   {
+    "sec": 2.4,
+    "say": "Hit steep enough, and shells can even bounce off.",
+    "shot": "shell glances off, sparks, ricochets past camera"
+   },
+   {
+    "sec": 3.0,
+    "say": "That's why the T-34's forty-five millimetre front plate was set at sixty degrees.",
+    "shot": "wide hero shot of a generic WW2-style medium tank front, plate angle highlighted",
+    "num": "45 mm @ 60°"
+   },
+   {
+    "sec": 2.0,
+    "say": "And why almost every tank since is slanted.",
+    "shot": "back to the slow-motion shell from beat 1 (loop)"
+   }
+  ],
+  "scene": "armour2",
+  "speed": 1.25,
+  "tier": 1
  }
 }
