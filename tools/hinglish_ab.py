@@ -31,11 +31,17 @@ def say_sync(text, path):
 
 os.makedirs("previews/hinglish", exist_ok=True)
 rows, parts = [], []
-for tag, fn in (("before", plain), ("after", lambda t: c.translate(t, "hi"))):
+T = c.T["hi"]
+AFTER = [T["dot"][0].format(b="Mandhana", bw="Mlaba"), T["dot"][4].format(b="Mandhana", bw="Mlaba"),
+         T["four"][3].format(b="Bhatia", bw="Dercksen"), T["dot"][1].format(b="Bhatia", bw="Dercksen"),
+         T["run"][1], T["run"][0].format(b="Mandhana"), T["wicket"][0].format(b="Mandhana", bw="Kapp"),
+         T["partnership"].format(pr=93, pb=137), "आखिरी wicket Shafali Verma का गिरा था, score तब 9 था।",
+         "Smriti Mandhana 80 गेंदों में 47 रन पर खेल रहे हैं।", T["six"][0].format(b="Bhatia")]
+for tag, fn in (("before", plain), ("after", None)):
     say_sync("पहले वाला तरीका" if tag == "before" else "नया तरीका", f"/tmp/{tag}-0.mp3")
     parts.append(f"/tmp/{tag}-0.mp3")
-    for i, t in enumerate(LINES, 1):
-        h = fn(t); rows.append({"version": tag, "english": t, "hindi": h}); print(tag, "|", h)
+    for i, t in enumerate(LINES if fn else AFTER, 1):
+        h = fn(t) if fn else t; rows.append({"version": tag, "english": t, "hindi": h}); print(tag, "|", h)
         p = f"/tmp/{tag}-{i}.mp3"; say_sync(h, p); parts.append(p)
 open("/tmp/list.txt", "w").write("".join(f"file '{p}'\n" for p in parts))
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", "/tmp/list.txt",
