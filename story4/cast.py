@@ -47,7 +47,7 @@ def load(name):
 def pin_unweighted(arm, objs):
     """MPFB eyes/teeth/tongue carry vertex groups for MPFB's default rig (eye.L, jaw...), which the CMU-named rig lacks:
     the armature modifier then leaves them at rest while the head moves, so they float off the face.
-    Such meshes are parented rigidly to the head bone instead."""
+    Such meshes (and always eyes, lashes, brows, teeth, tongue) are parented rigidly to the head bone instead."""
     bones = {b.name for b in arm.data.bones}
     head = next((b for b in ('Head', 'head', 'mixamorig:Head') if b in bones), None) \
         or next((b for b in bones if b.lower().endswith('head')), None)
@@ -58,7 +58,13 @@ def pin_unweighted(arm, objs):
         if o.type != 'MESH' or o is arm: continue
         mods = [m for m in o.modifiers if m.type == 'ARMATURE']
         if not mods: continue
-        ok_idx = {g.index for g in o.vertex_groups if g.name in bones}
+        tot = {}
+        for v in o.data.vertices:
+            for e in v.groups: tot[e.group] = tot.get(e.group, 0) + e.weight
+        top = sorted(tot.items(), key=lambda kv: -kv[1])[:3]
+        print('cast vg', o.name, [(o.vertex_groups[i].name, round(w)) for i, w in top], flush=True)
+        face_part = any(k in o.name.lower() for k in ('eye', 'lash', 'brow', 'teeth', 'tongue'))
+        ok_idx = set() if face_part else {g.index for g in o.vertex_groups if g.name in bones}
         vs = o.data.vertices
         bound = sum(1 for v in vs if any(e.group in ok_idx and e.weight > 0.01 for e in v.groups))
         if len(vs) and bound / len(vs) > 0.9: continue          # properly skinned to this rig
