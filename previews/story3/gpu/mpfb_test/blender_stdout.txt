@@ -11,67 +11,85 @@ Will rewrite log config /root/.config/blender/5.3/mpfb/config/log_levels.json
 [INFO ] mpfb.init ..............................: Build info FROM_SOURCE
 [INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
 [INFO ] mpfb.init ..............................: MPFB initialization has finished.
+[ERROR] services.nodeservice ...................: Found an input name which didn't exist as socket: Scale
+[ERROR] services.nodeservice ...................: The following input sockets exist on node (bpy.data.node_groups['DistanceFromCenter'].nodes["Vector Math"], [('Vector', 'VECTOR'), ('Vector', 'VECTOR'), ('Vector', 'VECTOR'), ('Scale', 'VALUE')])
+[ERROR] services.nodeservice ...................: Found an input name which didn't exist as socket: Scale
+[ERROR] services.nodeservice ...................: The following input sockets exist on node (bpy.data.node_groups['DistanceFromCenter'].nodes["Vector Math"], [('Vector', 'VECTOR'), ('Vector', 'VECTOR'), ('Vector', 'VECTOR'), ('Scale', 'VALUE')])
+[ERROR] services.nodeservice ...................: Found an input name which didn't exist as socket: Scale
+[ERROR] services.nodeservice ...................: The following input sockets exist on node (bpy.data.node_groups['DistanceFromCenter'].nodes["Vector Math"], [('Vector', 'VECTOR'), ('Vector', 'VECTOR'), ('Vector', 'VECTOR'), ('Scale', 'VALUE')])
+[ERROR] services.nodeservice ...................: Found an input name which didn't exist as socket: Scale
+[ERROR] services.nodeservice ...................: The following input sockets exist on node (bpy.data.node_groups['DistanceFromCenter'].nodes["Vector Math"], [('Vector', 'VECTOR'), ('Vector', 'VECTOR'), ('Vector', 'VECTOR'), ('Scale', 'VALUE')])
+[ERROR] services.nodeservice ...................: Found an input name which didn't exist as socket: Scale
+[ERROR] services.nodeservice ...................: The following input sockets exist on node (bpy.data.node_groups['DistanceFromCenter'].nodes["Vector Math"], [('Vector', 'VECTOR'), ('Vector', 'VECTOR'), ('Vector', 'VECTOR'), ('Scale', 'VALUE')])
+[ERROR] services.nodeservice ...................: Found an input name which didn't exist as socket: Scale
+[ERROR] services.nodeservice ...................: The following input sockets exist on node (bpy.data.node_groups['IrisMain'].nodes["Vector Math"], [('Vector', 'VECTOR'), ('Vector', 'VECTOR'), ('Vector', 'VECTOR'), ('Scale', 'VALUE')])
+[ERROR] services.nodeservice ...................: Found an input name which didn't exist as socket: Exponent
+[ERROR] services.nodeservice ...................: The following input sockets exist on node (bpy.data.node_groups['IrisMain'].nodes["Voronoi Texture"], [('Vector', 'VECTOR'), ('W', 'VALUE'), ('Scale', 'VALUE'), ('Detail', 'VALUE'), ('Roughness', 'VALUE'), ('Lacunarity', 'VALUE'), ('Smoothness', 'VALUE'), ('Exponent', 'VALUE'), ('Randomness', 'VALUE')])
+[ERROR] services.nodeservice ...................: Found an input name which didn't exist as socket: Smoothness
+[ERROR] services.nodeservice ...................: The following input sockets exist on node (bpy.data.node_groups['IrisMain'].nodes["Voronoi Texture"], [('Vector', 'VECTOR'), ('W', 'VALUE'), ('Scale', 'VALUE'), ('Detail', 'VALUE'), ('Roughness', 'VALUE'), ('Lacunarity', 'VALUE'), ('Smoothness', 'VALUE'), ('Exponent', 'VALUE'), ('Randomness', 'VALUE')])
+[ERROR] services.nodeservice ...................: Found an input name which didn't exist as socket: W
+[ERROR] services.nodeservice ...................: The following input sockets exist on node (bpy.data.node_groups['IrisMain'].nodes["Voronoi Texture"], [('Vector', 'VECTOR'), ('W', 'VALUE'), ('Scale', 'VALUE'), ('Detail', 'VALUE'), ('Roughness', 'VALUE'), ('Lacunarity', 'VALUE'), ('Smoothness', 'VALUE'), ('Exponent', 'VALUE'), ('Randomness', 'VALUE')])
+[ERROR] services.nodeservice ...................: Found an input name which didn't exist as socket: Scale
+[ERROR] services.nodeservice ...................: The following input sockets exist on node (bpy.data.node_groups['RadiatingFromCoord'].nodes["Vector Math"], [('Vector', 'VECTOR'), ('Vector', 'VECTOR'), ('Vector', 'VECTOR'), ('Scale', 'VALUE')])
 [WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
-made man_south_asian {'macro': {'gender': 1.0, 'age': 0.5, 'muscle': 0.6, 'weight': 0.5, 'proportions': 0.5, 'height': 0.55, 'cupsize': 0.5, 'firmness': 0.5, 'race': {'asian': 0.45, 'caucasian': 0.25, 'african': 0.3}}, 'skin': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/skins/middleage_asian_male/middleage_asian_male.mhmat', 'Eyes': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyes/low-poly/low-poly.mhclo', 'Eyebrows': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyebrows/eyebrow001/eyebrow001.mhclo', 'Eyelashes': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyelashes/eyelashes01/eyelashes01.mhclo', 'Teeth': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/teeth/teeth_base/teeth_base.mhclo', 'Tongue': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/tongue/tongue01/tongue01.mhclo', 'rig': 'default', 'worn': ['/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/hair/short02/short02.mhclo', '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/elvs_crude_t-shirt_male/elvs_crude_t-shirt_male.mhclo', '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/cortu_jeans_shorts/cortu_jeans_shorts.mhclo', '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/cortu_floppy_overknee_shoes/cortu_floppy_overknee_shoes.mhclo'], 'secs': 2.3}
+made man_south_asian {'macro': {'gender': 1.0, 'age': 0.5, 'muscle': 0.6, 'weight': 0.5, 'proportions': 0.5, 'height': 0.55, 'cupsize': 0.5, 'firmness': 0.5, 'race': {'asian': 0.45, 'caucasian': 0.35, 'african': 0.2}}, 'skin': 'young_asian_male', 'Eyes': 'high-poly', 'Eyebrows': 'eyebrow001', 'Eyelashes': 'eyelashes01', 'Teeth': 'teeth_base', 'Tongue': 'tongue01', 'rig': 'default', 'worn': ['short02', 'male_casualsuit03', 'toigo_ankle_boots_male'], 'secs': 4.6}
 [WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
-made woman_young {'macro': {'gender': 0.0, 'age': 0.45, 'muscle': 0.45, 'weight': 0.45, 'proportions': 0.5, 'height': 0.5, 'cupsize': 0.5, 'firmness': 0.5, 'race': {'asian': 0.15, 'caucasian': 0.75, 'african': 0.1}}, 'skin': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/skins/middleage_african_female/middleage_african_female.mhmat', 'Eyes': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyes/low-poly/low-poly.mhclo', 'Eyebrows': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyebrows/eyebrow001/eyebrow001.mhclo', 'Eyelashes': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyelashes/eyelashes01/eyelashes01.mhclo', 'Teeth': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/teeth/teeth_base/teeth_base.mhclo', 'Tongue': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/tongue/tongue01/tongue01.mhclo', 'rig': 'default', 'worn': ['/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/hair/o4saken_long01/o4saken_long01.mhclo', '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/elvs_crude_t-shirt_male/elvs_crude_t-shirt_male.mhclo', '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/cortu_jeans_shorts/cortu_jeans_shorts.mhclo', '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/cortu_floppy_overknee_shoes/cortu_floppy_overknee_shoes.mhclo'], 'secs': 2.9}
+made woman_young {'macro': {'gender': 0.0, 'age': 0.45, 'muscle': 0.45, 'weight': 0.45, 'proportions': 0.5, 'height': 0.5, 'cupsize': 0.5, 'firmness': 0.5, 'race': {'asian': 0.1, 'caucasian': 0.85, 'african': 0.05}}, 'skin': 'young_caucasian_female2', 'Eyes': 'high-poly', 'Eyebrows': 'eyebrow010', 'Eyelashes': 'eyelashes01', 'Teeth': 'teeth_base', 'Tongue': 'tongue01', 'rig': 'default', 'worn': ['long01', 'female_casualsuit02', 'toigo_ankle_boots_female'], 'secs': 6.8}
 [WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
-made old_man {'macro': {'gender': 1.0, 'age': 0.9, 'muscle': 0.4, 'weight': 0.6, 'proportions': 0.5, 'height': 0.45, 'cupsize': 0.5, 'firmness': 0.5, 'race': {'asian': 0.1, 'caucasian': 0.85, 'african': 0.05}}, 'skin': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/skins/jartur69_old_slavic_male_with_genitals_and_beard/jartur69_old_slavic_male_with_genitals_and_beard.mhmat', 'Eyes': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyes/low-poly/low-poly.mhclo', 'Eyebrows': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyebrows/eyebrow001/eyebrow001.mhclo', 'Eyelashes': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyelashes/eyelashes01/eyelashes01.mhclo', 'Teeth': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/teeth/teeth_base/teeth_base.mhclo', 'Tongue': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/tongue/tongue01/tongue01.mhclo', 'rig': 'default', 'worn': ['/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/hair/cortu_short_messy_hair/cortu_short_messy_hair.mhclo', '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/elvs_crude_t-shirt_male/elvs_crude_t-shirt_male.mhclo', '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/cortu_jeans_shorts/cortu_jeans_shorts.mhclo', '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/shoes03/shoes03.mhclo'], 'secs': 2.4}
 [WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
-made woman_african {'macro': {'gender': 0.0, 'age': 0.55, 'muscle': 0.5, 'weight': 0.55, 'proportions': 0.5, 'height': 0.55, 'cupsize': 0.5, 'firmness': 0.5, 'race': {'asian': 0.05, 'caucasian': 0.05, 'african': 0.9}}, 'skin': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/skins/young_african_female/young_african_female.mhmat', 'Eyes': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyes/low-poly/low-poly.mhclo', 'Eyebrows': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyebrows/eyebrow001/eyebrow001.mhclo', 'Eyelashes': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyelashes/eyelashes01/eyelashes01.mhclo', 'Teeth': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/teeth/teeth_base/teeth_base.mhclo', 'Tongue': '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/tongue/tongue01/tongue01.mhclo', 'rig': 'default', 'worn': ['/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/hair/afro01/afro01.mhclo', '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/elvs_crude_t-shirt_male/elvs_crude_t-shirt_male.mhclo', '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/cortu_jeans_shorts/cortu_jeans_shorts.mhclo', '/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/toigo_mj_cloth_shoes/toigo_mj_cloth_shoes.mhclo'], 'secs': 1.9}
-00:23.411  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+made old_man {'macro': {'gender': 1.0, 'age': 0.9, 'muscle': 0.4, 'weight': 0.6, 'proportions': 0.5, 'height': 0.45, 'cupsize': 0.5, 'firmness': 0.5, 'race': {'asian': 0.05, 'caucasian': 0.9, 'african': 0.05}}, 'skin': 'onlytheghosts_old_eurasian_male', 'Eyes': 'high-poly', 'Eyebrows': 'eyebrow004', 'Eyelashes': 'eyelashes01', 'Teeth': 'teeth_base', 'Tongue': 'tongue01', 'rig': 'default', 'worn': ['short01', 'toigo_fisherman_sweater', 'toigo_wool_pants', 'shoes03'], 'secs': 2.4}
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+made woman_african {'macro': {'gender': 0.0, 'age': 0.55, 'muscle': 0.5, 'weight': 0.55, 'proportions': 0.5, 'height': 0.55, 'cupsize': 0.5, 'firmness': 0.5, 'race': {'asian': 0.03, 'caucasian': 0.04, 'african': 0.93}}, 'skin': 'young_african_female', 'Eyes': 'high-poly', 'Eyebrows': 'eyebrow011', 'Eyelashes': 'eyelashes01', 'Teeth': 'teeth_base', 'Tongue': 'tongue01', 'rig': 'default', 'worn': ['afro01', 'female_elegantsuit01', 'toigo_ankle_boots_female'], 'secs': 2.4}
+00:29.007  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
-OBJ import of 'base.obj' took 21.57 ms
-OBJ import of 'low-poly.obj' took 0.54 ms
-OBJ import of 'eyebrow001.obj' took 0.41 ms
-OBJ import of 'eyelashes01.obj' took 0.63 ms
-OBJ import of 'teeth_base.obj' took 4.27 ms
-OBJ import of 'tongue01.obj' took 0.70 ms
-OBJ import of 'short02.obj' took 2.63 ms
-OBJ import of 'crude_male_shirt.obj' took 2.35 ms
-OBJ import of 'jean_shorts.obj' took 0.80 ms
-OBJ import of 'floppy_overknee_shoe.obj' took 3.08 ms
-OBJ import of 'base.obj' took 20.56 ms
-OBJ import of 'low-poly.obj' took 0.49 ms
-OBJ import of 'eyebrow001.obj' took 0.46 ms
-OBJ import of 'eyelashes01.obj' took 0.67 ms
-OBJ import of 'teeth_base.obj' took 4.28 ms
-OBJ import of 'tongue01.obj' took 0.69 ms
-OBJ import of 'o4saken_long01.obj' took 9.14 ms
-OBJ import of 'crude_male_shirt.obj' took 2.16 ms
-OBJ import of 'jean_shorts.obj' took 0.92 ms
-OBJ import of 'floppy_overknee_shoe.obj' took 2.64 ms
-OBJ import of 'base.obj' took 21.23 ms
-OBJ import of 'low-poly.obj' took 0.62 ms
-OBJ import of 'eyebrow001.obj' took 0.50 ms
-OBJ import of 'eyelashes01.obj' took 0.75 ms
-OBJ import of 'teeth_base.obj' took 5.02 ms
-OBJ import of 'tongue01.obj' took 0.68 ms
-OBJ import of 'short_messy.obj' took 1.41 ms
-OBJ import of 'crude_male_shirt.obj' took 2.57 ms
-OBJ import of 'jean_shorts.obj' took 0.83 ms
-OBJ import of 'shoes03.obj' took 3.17 ms
-OBJ import of 'base.obj' took 18.92 ms
-OBJ import of 'low-poly.obj' took 0.54 ms
-OBJ import of 'eyebrow001.obj' took 0.48 ms
+OBJ import of 'base.obj' took 18.34 ms
+OBJ import of 'high-poly.obj' took 3.12 ms
+OBJ import of 'eyebrow001.obj' took 0.63 ms
+OBJ import of 'eyelashes01.obj' took 0.87 ms
+OBJ import of 'teeth_base.obj' took 4.17 ms
+OBJ import of 'tongue01.obj' took 0.82 ms
+OBJ import of 'short02.obj' took 2.78 ms
+OBJ import of 'male_casualsuit03.obj' took 3.33 ms
+OBJ import of 'boots_ankle_male.obj' took 3.47 ms
+OBJ import of 'base.obj' took 24.37 ms
+OBJ import of 'high-poly.obj' took 3.00 ms
+OBJ import of 'eyebrow010.obj' took 0.56 ms
+OBJ import of 'eyelashes01.obj' took 0.74 ms
+OBJ import of 'teeth_base.obj' took 4.17 ms
+OBJ import of 'tongue01.obj' took 0.82 ms
+OBJ import of 'long01.obj' took 3.55 ms
+OBJ import of 'female_casualsuit02.obj' took 4.35 ms
+OBJ import of 'boots_ankle.obj' took 3.67 ms
+OBJ import of 'base.obj' took 19.12 ms
+OBJ import of 'high-poly.obj' took 3.17 ms
+OBJ import of 'eyebrow004.obj' took 0.61 ms
 OBJ import of 'eyelashes01.obj' took 0.78 ms
 OBJ import of 'teeth_base.obj' took 4.25 ms
+OBJ import of 'tongue01.obj' took 0.88 ms
+OBJ import of 'short01.obj' took 3.37 ms
+OBJ import of 'sweater_fisherman.obj' took 2.99 ms
+OBJ import of 'pants_wool.obj' took 2.37 ms
+OBJ import of 'shoes03.obj' took 3.05 ms
+OBJ import of 'base.obj' took 18.84 ms
+OBJ import of 'high-poly.obj' took 3.07 ms
+OBJ import of 'eyebrow011.obj' took 0.64 ms
+OBJ import of 'eyelashes01.obj' took 0.79 ms
+OBJ import of 'teeth_base.obj' took 4.39 ms
 OBJ import of 'tongue01.obj' took 0.86 ms
-OBJ import of 'afro01.obj' took 2.35 ms
-OBJ import of 'crude_male_shirt.obj' took 2.01 ms
-OBJ import of 'jean_shorts.obj' took 0.81 ms
-OBJ import of 'mj_shoes.obj' took 1.38 ms
-00:49.537  render           | Saved: '/kaggle/working/lineup.png'
-01:11.499  render           | Saved: '/kaggle/working/man_south_asian.png'
-01:35.426  render           | Saved: '/kaggle/working/woman_young.png'
-01:57.358  render           | Saved: '/kaggle/working/old_man.png'
-02:19.175  render           | Saved: '/kaggle/working/woman_african.png'
-REPORT {"packs": {"clothes_materials01_cc0.zip": "(True, None, False)", "dress01_cc0.zip": "(True, None, False)", "eyebrows01_cc0.zip": "(True, None, False)", "hair01_cc0.zip": "(True, None, False)", "makehuman_system_assets_cc0.zip": "(True, None, False)", "pants01_cc0.zip": "(True, None, False)", "shirts01_cc0.zip": "(True, None, False)", "shoes01_cc0.zip": "(True, None, False)", "skins01_cc0.zip": "(True, None, False)", "skins02_cc0.zip": "(True, None, False)", "skins03_cc0.zip": "(True, None, False)", "suits01_cc0.zip": "(True, None, False)", "suits02_cc0.zip": "(True, None, False)", "suits05_cc0.zip": "(True, None, False)", "system_clothes_materials01_cc0.zip": "(True, None, False)", "system_hair_materials01_cc0.zip": "(True, None, False)", "system_hair_materials02_cc0.zip": "(True, None, False)"}, "counts": {"skins": 79, "eyes": 2, "eyebrows": 26, "eyelashes": 4, "teeth": 6, "tongue": 1, "hair": 35, "clothes": 102}, "man_south_asian": {"macro": {"gender": 1.0, "age": 0.5, "muscle": 0.6, "weight": 0.5, "proportions": 0.5, "height": 0.55, "cupsize": 0.5, "firmness": 0.5, "race": {"asian": 0.45, "caucasian": 0.25, "african": 0.3}}, "skin": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/skins/middleage_asian_male/middleage_asian_male.mhmat", "Eyes": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyes/low-poly/low-poly.mhclo", "Eyebrows": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyebrows/eyebrow001/eyebrow001.mhclo", "Eyelashes": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyelashes/eyelashes01/eyelashes01.mhclo", "Teeth": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/teeth/teeth_base/teeth_base.mhclo", "Tongue": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/tongue/tongue01/tongue01.mhclo", "rig": "default", "worn": ["/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/hair/short02/short02.mhclo", "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/elvs_crude_t-shirt_male/elvs_crude_t-shirt_male.mhclo", "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/cortu_jeans_shorts/cortu_jeans_shorts.mhclo", "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/cortu_floppy_overknee_shoes/cortu_floppy_overknee_shoes.mhclo"], "secs": 2.3}, "woman_young": {"macro": {"gender": 0.0, "age": 0.45, "muscle": 0.45, "weight": 0.45, "proportions": 0.5, "height": 0.5, "cupsize": 0.5, "firmness": 0.5, "race": {"asian": 0.15, "caucasian": 0.75, "african": 0.1}}, "skin": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/skins/middleage_african_female/middleage_african_female.mhmat", "Eyes": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyes/low-poly/low-poly.mhclo", "Eyebrows": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyebrows/eyebrow001/eyebrow001.mhclo", "Eyelashes": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyelashes/eyelashes01/eyelashes01.mhclo", "Teeth": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/teeth/teeth_base/teeth_base.mhclo", "Tongue": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/tongue/tongue01/tongue01.mhclo", "rig": "default", "worn": ["/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/hair/o4saken_long01/o4saken_long01.mhclo", "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/elvs_crude_t-shirt_male/elvs_crude_t-shirt_male.mhclo", "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/cortu_jeans_shorts/cortu_jeans_shorts.mhclo", "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/cortu_floppy_overknee_shoes/cortu_floppy_overknee_shoes.mhclo"], "secs": 2.9}, "old_man": {"macro": {"gender": 1.0, "age": 0.9, "muscle": 0.4, "weight": 0.6, "proportions": 0.5, "height": 0.45, "cupsize": 0.5, "firmness": 0.5, "race": {"asi
+OBJ import of 'afro01.obj' took 2.41 ms
+OBJ import of 'female_elegantsuit01.obj' took 3.05 ms
+OBJ import of 'boots_ankle.obj' took 3.11 ms
+00:55.791  render           | Saved: '/kaggle/working/lineup.png'
+01:18.925  render           | Saved: '/kaggle/working/man_south_asian.png'
+01:42.017  render           | Saved: '/kaggle/working/woman_young.png'
+02:05.573  render           | Saved: '/kaggle/working/old_man.png'
+02:29.101  render           | Saved: '/kaggle/working/woman_african.png'
+REPORT {"packs": {"clothes_materials01_cc0.zip": "(True, None, False)", "dress01_cc0.zip": "(True, None, False)", "eyebrows01_cc0.zip": "(True, None, False)", "hair01_cc0.zip": "(True, None, False)", "makehuman_system_assets_cc0.zip": "(True, None, False)", "pants01_cc0.zip": "(True, None, False)", "shirts01_cc0.zip": "(True, None, False)", "shoes01_cc0.zip": "(True, None, False)", "skins01_cc0.zip": "(True, None, False)", "skins02_cc0.zip": "(True, None, False)", "skins03_cc0.zip": "(True, None, False)", "suits01_cc0.zip": "(True, None, False)", "suits02_cc0.zip": "(True, None, False)", "suits05_cc0.zip": "(True, None, False)", "system_clothes_materials01_cc0.zip": "(True, None, False)", "system_hair_materials01_cc0.zip": "(True, None, False)", "system_hair_materials02_cc0.zip": "(True, None, False)"}, "counts": {"skins": 79, "eyes": 2, "eyebrows": 26, "eyelashes": 4, "teeth": 6, "tongue": 1, "hair": 35, "clothes": 102}, "man_south_asian": {"macro": {"gender": 1.0, "age": 0.5, "muscle": 0.6, "weight": 0.5, "proportions": 0.5, "height": 0.55, "cupsize": 0.5, "firmness": 0.5, "race": {"asian": 0.45, "caucasian": 0.35, "african": 0.2}}, "skin": "young_asian_male", "Eyes": "high-poly", "Eyebrows": "eyebrow001", "Eyelashes": "eyelashes01", "Teeth": "teeth_base", "Tongue": "tongue01", "rig": "default", "worn": ["short02", "male_casualsuit03", "toigo_ankle_boots_male"], "secs": 4.6}, "woman_young": {"macro": {"gender": 0.0, "age": 0.45, "muscle": 0.45, "weight": 0.45, "proportions": 0.5, "height": 0.5, "cupsize": 0.5, "firmness": 0.5, "race": {"asian": 0.1, "caucasian": 0.85, "african": 0.05}}, "skin": "young_caucasian_female2", "Eyes": "high-poly", "Eyebrows": "eyebrow010", "Eyelashes": "eyelashes01", "Teeth": "teeth_base", "Tongue": "tongue01", "rig": "default", "worn": ["long01", "female_casualsuit02", "toigo_ankle_boots_female"], "secs": 6.8}, "old_man": {"macro": {"gender": 1.0, "age": 0.9, "muscle": 0.4, "weight": 0.6, "proportions": 0.5, "height": 0.45, "cupsize": 0.5, "firmness": 0.5, "race": {"asian": 0.05, "caucasian": 0.9, "african": 0.05}}, "skin": "onlytheghosts_old_eurasian_male", "Eyes": "high-poly", "Eyebrows": "eyebrow004", "Eyelashes": "eyelashes01", "Teeth": "teeth_base", "Tongue": "tongue01", "rig": "default", "worn": ["short01", "toigo_fisherman_sweater", "toigo_wool_pants", "shoes03"], "secs": 2.4}, "woman_african": {"macro": {"gender": 0.0, "age": 0.55, "muscle": 0.5, "weight": 0.55, "proportions": 0.5, "height": 0.55, "cupsize": 0.5, "firmness": 0.5, "race": {"asian": 0.03, "caucasian": 0.04, "african": 0.93}}, "skin": "young_african_female", "Eyes": "high-poly", "Eyebrows": "eyebrow011", "Eyelashes": "eyelashes01", "Teeth": "teeth_base", "Tongue": "tongue01", "rig": "default", "worn": ["afro01", "female_elegantsuit01", "toigo_ankle_boots_female"], "secs": 2.4}, "bones": {"man_south_asian": ["root", "pelvis.L", "upperleg01.L", "upperleg02.L", "lowerleg01.L", "lowerleg02.L", "foot.L", "toe1-1.L", "toe1-2.L", "toe2-1.L", "toe2-2.L", "toe2-3.L", "toe3-1.L", "toe3-2.L", "toe3-3.L", "toe4-1.L", "toe4-2.L", "toe4-3.L", "toe5-1.L", "toe5-2.L", "toe5-3.L", "pelvis.R", "upperleg01.R", "upperleg02.R", "lowerleg01.R", "lowerleg02.R", "foot.R", "toe1-1.R", "toe1-2.R", "toe2-1.R", "toe2-2.R", "toe2-3.R", "toe3-1.R", "toe3-2.R", "toe3-3.R", "toe4-1.R", "toe4-2.R", "toe4-3.R", "toe5-1.R", "toe5-2.R", "toe5-3.R", "spine05", "spine04", "spine03", "spine02", "breast.L", "breast.R", "spine01", "clavicle.L", "shoulder01.L", "upperarm01.L", "upperarm02.L", "lowerarm01.L", "lowerarm02.L", "wrist.L", "finger1-1.L", "finger1-2.L", "finger1-3.L", "metacarpal1.L", "finger2-1.L"], "woman_young": ["root", "pelvis.L", "upperleg01.L", "upperleg02.L", "lowerleg01.L", "lowerleg02.L", "foot.L", "toe1-1.L", "toe1-2.L", "toe2-1.L", "toe2-2.L", "toe2-3.L", "toe3-1.L", "toe3-2.L", "toe3-3.L", "toe4-1.L", "toe4-2.L", "toe4-3.L", "toe5-1.L", "toe5-2.L", "toe5-3.L", "pelvis.R", "upperleg01.R", "upperleg02.R", "lowerleg01.R", "lowerleg02.R", "foot.R", "toe
 
 Blender quit
 
 ---STDERR---
-/kaggle/tmp/people.py:134: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+/kaggle/tmp/people.py:140: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   fm = bpy.data.materials.new('floor'); fm.use_nodes = True; fm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.62, 0.55, 0.48, 1); fl.data.materials.append(fm)
-/kaggle/tmp/people.py:135: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+/kaggle/tmp/people.py:141: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
   w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True

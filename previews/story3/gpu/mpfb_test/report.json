@@ -40,24 +40,23 @@
    "firmness": 0.5,
    "race": {
     "asian": 0.45,
-    "caucasian": 0.25,
-    "african": 0.3
+    "caucasian": 0.35,
+    "african": 0.2
    }
   },
-  "skin": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/skins/middleage_asian_male/middleage_asian_male.mhmat",
-  "Eyes": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyes/low-poly/low-poly.mhclo",
-  "Eyebrows": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyebrows/eyebrow001/eyebrow001.mhclo",
-  "Eyelashes": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyelashes/eyelashes01/eyelashes01.mhclo",
-  "Teeth": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/teeth/teeth_base/teeth_base.mhclo",
-  "Tongue": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/tongue/tongue01/tongue01.mhclo",
+  "skin": "young_asian_male",
+  "Eyes": "high-poly",
+  "Eyebrows": "eyebrow001",
+  "Eyelashes": "eyelashes01",
+  "Teeth": "teeth_base",
+  "Tongue": "tongue01",
   "rig": "default",
   "worn": [
-   "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/hair/short02/short02.mhclo",
-   "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/elvs_crude_t-shirt_male/elvs_crude_t-shirt_male.mhclo",
-   "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/cortu_jeans_shorts/cortu_jeans_shorts.mhclo",
-   "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/cortu_floppy_overknee_shoes/cortu_floppy_overknee_shoes.mhclo"
+   "short02",
+   "male_casualsuit03",
+   "toigo_ankle_boots_male"
   ],
-  "secs": 2.3
+  "secs": 4.6
  },
  "woman_young": {
   "macro": {
@@ -70,25 +69,24 @@
    "cupsize": 0.5,
    "firmness": 0.5,
    "race": {
-    "asian": 0.15,
-    "caucasian": 0.75,
-    "african": 0.1
+    "asian": 0.1,
+    "caucasian": 0.85,
+    "african": 0.05
    }
   },
-  "skin": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/skins/middleage_african_female/middleage_african_female.mhmat",
-  "Eyes": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyes/low-poly/low-poly.mhclo",
-  "Eyebrows": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyebrows/eyebrow001/eyebrow001.mhclo",
-  "Eyelashes": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyelashes/eyelashes01/eyelashes01.mhclo",
-  "Teeth": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/teeth/teeth_base/teeth_base.mhclo",
-  "Tongue": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/tongue/tongue01/tongue01.mhclo",
+  "skin": "young_caucasian_female2",
+  "Eyes": "high-poly",
+  "Eyebrows": "eyebrow010",
+  "Eyelashes": "eyelashes01",
+  "Teeth": "teeth_base",
+  "Tongue": "tongue01",
   "rig": "default",
   "worn": [
-   "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/hair/o4saken_long01/o4saken_long01.mhclo",
-   "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/elvs_crude_t-shirt_male/elvs_crude_t-shirt_male.mhclo",
-   "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/cortu_jeans_shorts/cortu_jeans_shorts.mhclo",
-   "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/cortu_floppy_overknee_shoes/cortu_floppy_overknee_shoes.mhclo"
+   "long01",
+   "female_casualsuit02",
+   "toigo_ankle_boots_female"
   ],
-  "secs": 2.9
+  "secs": 6.8
  },
  "old_man": {
   "macro": {
@@ -101,23 +99,23 @@
    "cupsize": 0.5,
    "firmness": 0.5,
    "race": {
-    "asian": 0.1,
-    "caucasian": 0.85,
+    "asian": 0.05,
+    "caucasian": 0.9,
     "african": 0.05
    }
   },
-  "skin": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/skins/jartur69_old_slavic_male_with_genitals_and_beard/jartur69_old_slavic_male_with_genitals_and_beard.mhmat",
-  "Eyes": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyes/low-poly/low-poly.mhclo",
-  "Eyebrows": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyebrows/eyebrow001/eyebrow001.mhclo",
-  "Eyelashes": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyelashes/eyelashes01/eyelashes01.mhclo",
-  "Teeth": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/teeth/teeth_base/teeth_base.mhclo",
-  "Tongue": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/tongue/tongue01/tongue01.mhclo",
+  "skin": "onlytheghosts_old_eurasian_male",
+  "Eyes": "high-poly",
+  "Eyebrows": "eyebrow004",
+  "Eyelashes": "eyelashes01",
+  "Teeth": "teeth_base",
+  "Tongue": "tongue01",
   "rig": "default",
   "worn": [
-   "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/hair/cortu_short_messy_hair/cortu_short_messy_hair.mhclo",
-   "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/elvs_crude_t-shirt_male/elvs_crude_t-shirt_male.mhclo",
-   "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/cortu_jeans_shorts/cortu_jeans_shorts.mhclo",
-   "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/shoes03/shoes03.mhclo"
+   "short01",
+   "toigo_fisherman_sweater",
+   "toigo_wool_pants",
+   "shoes03"
   ],
   "secs": 2.4
  },
@@ -132,25 +130,24 @@
    "cupsize": 0.5,
    "firmness": 0.5,
    "race": {
-    "asian": 0.05,
-    "caucasian": 0.05,
-    "african": 0.9
+    "asian": 0.03,
+    "caucasian": 0.04,
+    "african": 0.93
    }
   },
-  "skin": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/skins/young_african_female/young_african_female.mhmat",
-  "Eyes": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyes/low-poly/low-poly.mhclo",
-  "Eyebrows": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyebrows/eyebrow001/eyebrow001.mhclo",
-  "Eyelashes": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/eyelashes/eyelashes01/eyelashes01.mhclo",
-  "Teeth": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/teeth/teeth_base/teeth_base.mhclo",
-  "Tongue": "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/tongue/tongue01/tongue01.mhclo",
+  "skin": "young_african_female",
+  "Eyes": "high-poly",
+  "Eyebrows": "eyebrow011",
+  "Eyelashes": "eyelashes01",
+  "Teeth": "teeth_base",
+  "Tongue": "tongue01",
   "rig": "default",
   "worn": [
-   "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/hair/afro01/afro01.mhclo",
-   "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/elvs_crude_t-shirt_male/elvs_crude_t-shirt_male.mhclo",
-   "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/cortu_jeans_shorts/cortu_jeans_shorts.mhclo",
-   "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data/clothes/toigo_mj_cloth_shoes/toigo_mj_cloth_shoes.mhclo"
+   "afro01",
+   "female_elegantsuit01",
+   "toigo_ankle_boots_female"
   ],
-  "secs": 1.9
+  "secs": 2.4
  },
  "bones": {
   "man_south_asian": [
@@ -403,10 +400,10 @@
   ]
  },
  "render_s": {
-  "lineup": 26.1,
-  "man_south_asian": 22.0,
-  "woman_young": 23.9,
-  "old_man": 21.9,
-  "woman_african": 21.8
+  "lineup": 26.8,
+  "man_south_asian": 23.1,
+  "woman_young": 23.1,
+  "old_man": 23.6,
+  "woman_african": 23.5
  }
 }
