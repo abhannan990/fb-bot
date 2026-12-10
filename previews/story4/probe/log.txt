@@ -1,10 +1,9 @@
-00:00.450  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast man_runner 11 objects 6.9 s pinned to head: []
-mocap man_runner 82_08.bvh 74 frames 2.1 s
+00:00.351  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast vg man_runner [('body', 13380), ('Right', 8946), ('Left', 8946)]
+cast vg man_runner.male_casualsuit01 [('RightLeg', 1324), ('RightUpLeg', 839), ('LeftLeg', 707)]
+cast vg man_runner.shoes01 [('LeftToeBase', 390), ('RightToeBase', 390), ('RightLeg', 349)]
+cast man_runner 11 objects 5.6 s pinned to head: []
+mocap man_runner 82_08.bvh 74 frames 1.7 s
 Error: Could not allocate velocity geometry buffer. Only object and camera velocities will be used.
 Error: Could not allocate velocity geometry buffer. Only object and camera velocities will be used.
-shot 1 {'dur': 3.0, 'frames': 72, 'secs': 1085.5}
-cast man_south_asian 12 objects 7.4 s pinned to head: []
-mocap man_south_asian 82_08.bvh 74 frames 2.1 s
-cast man_runner 11 objects 12.0 s pinned to head: []
-mocap man_runner 90_16.bvh 74 frames 2.2 s
+shot 1 {'dur': 3.0, 'frames': 72, 'secs': 769.0}
