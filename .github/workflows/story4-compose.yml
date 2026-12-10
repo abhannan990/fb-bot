@@ -1,10 +1,10 @@
 name: Story4 compose again (from an earlier render run's frames)
 # Re-make the final video when a render run's compose/save step failed. Inputs: run id + slug.
+# Push story4/compose.txt = "<run_id> <slug>".
 on:
-  workflow_dispatch:
-    inputs:
-      run_id: { description: "render run id", required: true }
-      slug: { description: "reel slug (file name)", required: true }
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["story4/compose.txt"]
 
 permissions:
   contents: write
@@ -14,10 +14,10 @@ jobs:
   compose:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env:
-      SLUG: ${{ inputs.slug }}
     steps:
       - uses: actions/checkout@v4
+      - id: v
+        run: read RID SLUG < story4/compose.txt; echo "rid=$RID" >> $GITHUB_OUTPUT; echo "SLUG=$SLUG" >> $GITHUB_ENV
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - name: Install
@@ -25,9 +25,9 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q -r requirements.txt
       - uses: actions/download-artifact@v4
-        with: { name: timeline, path: /tmp/s, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+        with: { name: timeline, path: /tmp/s, run-id: "${{ steps.v.outputs.rid }}", github-token: "${{ github.token }}" }
       - uses: actions/download-artifact@v4
-        with: { pattern: "frames-*", path: /tmp/frames, merge-multiple: true, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+        with: { pattern: "frames-*", path: /tmp/frames, merge-multiple: true, run-id: "${{ steps.v.outputs.rid }}", github-token: "${{ github.token }}" }
       - name: Compose
         run: |
           mkdir -p previews/story4; ls /tmp/frames | wc -l
