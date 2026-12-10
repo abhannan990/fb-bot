@@ -261,43 +261,53 @@
   "beats": [
    {
     "say": "What if you held the door for someone way too far away?",
-    "shot": "b0 over the shoulder at the door, day; he is tiny down the street"
+    "shot": "b0 over the shoulder at the door, day; he is tiny down the street",
+    "sec": 3.0
    },
    {
     "say": "He sees you. Now he's trapped.",
-    "shot": "b1 telephoto push-in on his face; he freezes"
+    "shot": "b1 telephoto push-in on his face; he freezes",
+    "sec": 3.0
    },
    {
     "say": "He can't just walk. That would be rude.",
-    "shot": "b2 frontal telephoto; awkward jog"
+    "shot": "b2 frontal telephoto; awkward jog",
+    "sec": 3.0
    },
    {
     "say": "So he runs.",
-    "shot": "b3 slow-motion side tracking sprint"
+    "shot": "b3 slow-motion side tracking sprint",
+    "sec": 3.0
    },
    {
     "say": "Night falls. You're still holding it.",
-    "shot": "b4 night, rain, push-in to your face"
+    "shot": "b4 night, rain, push-in to your face",
+    "sec": 3.0
    },
    {
     "say": "Strangers start running behind him.",
-    "shot": "b5 night telephoto: three strangers running behind him"
+    "shot": "b5 night telephoto: three strangers running behind him",
+    "sec": 3.0
    },
    {
     "say": "Half the city is now sprinting to your door.",
-    "shot": "b6 high wide crane shot of the crowd at dawn"
+    "shot": "b6 high wide crane shot of the crowd at dawn",
+    "sec": 3.0
    },
    {
     "say": "He arrives. Barely alive.",
-    "shot": "b7 he reaches the door and falls flat on his face"
+    "shot": "b7 he reaches the door and falls flat on his face",
+    "sec": 3.0
    },
    {
     "say": "Thanks. No problem.",
-    "shot": "b8 eye-level two-shot; he bows, you nod"
+    "shot": "b8 eye-level two-shot; he bows, you nod",
+    "sec": 3.0
    },
    {
     "say": "Then he holds the next door open for you. From very far away.",
-    "shot": "b9 mirror of shot 1: he waves from a far door; now you are trapped"
+    "shot": "b9 mirror of shot 1: he waves from a far door; now you are trapped",
+    "sec": 3.0
    }
   ]
  }
