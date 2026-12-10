@@ -82,75 +82,121 @@
   "Teeth": "teeth_base",
   "Tongue": "tongue01",
   "rig": "default",
-  "curve_hair": [
-   "short_crown -> {'FINISHED'} ['Curves', 'short_crown']",
-   "wild_beard -> {'FINISHED'} ['wild_beard']"
-  ],
-  "hair_mat": {
-   "Curves": {},
-   "short_crown": {
-    "Group": [
-     [
-      "Color 1",
-      "(0.11699999868869781, 0.09300000220537186, 0.04699999839067459, 1.0)"
-     ],
-     [
-      "Color 2",
-      "(0.03099999949336052, 0.01600000075995922, 0.004000000189989805, 1.0)"
-     ],
-     [
-      "Darken root",
-      "0.5"
-     ],
-     [
-      "Root color length",
-      "0.5"
-     ],
-     [
-      "Random color",
-      "1.0"
-     ],
-     [
-      "Noise Scale",
-      "250.0"
-     ]
+  "eye_mat": {
+   "EnhancedEye": [
+    [
+     "Clearcoat",
+     "0.4000000059604645"
+    ],
+    [
+     "Clearcoat Roughness",
+     "0.0"
+    ],
+    [
+     "EyeWhiteColor",
+     "(1.0, 1.0, 1.0, 1.0)"
+    ],
+    [
+     "InnerLayerRoughness",
+     "0.05000000074505806"
+    ],
+    [
+     "IrisBumpStrength",
+     "0.30000001192092896"
+    ],
+    [
+     "IrisClockwiseMult",
+     "3.5"
+    ],
+    [
+     "IrisFeatureScale",
+     "16.899999618530273"
+    ],
+    [
+     "IrisMajorColor",
+     "(0.18447503447532654, 0.48514994978904724, 0.913098931312561, 1.0)"
+    ],
+    [
+     "IrisMinorColor",
+     "(0.1144353598356247, 0.15896086394786835, 0.4072403311729431, 1.0)"
+    ],
+    [
+     "IrisRadialMult",
+     "0.30000001192092896"
+    ],
+    [
+     "IrisSection1End",
+     "0.10000000149011612"
+    ],
+    [
+     "IrisSection2End",
+     "0.800000011920929"
+    ],
+    [
+     "IrisSection3End",
+     "0.8500000238418579"
+    ],
+    [
+     "IrisSection4Color",
+     "(0.056128498166799545, 0.05612850934267044, 0.11697070300579071, 1.0)"
+    ],
+    [
+     "IrisToEyeWhiteRelation",
+     "0.38999998569488525"
+    ],
+    [
+     "OuterLayerAlpha",
+     "1.0"
+    ],
+    [
+     "OuterLayerColor",
+     "(1.0, 1.0, 1.0, 1.0)"
+    ],
+    [
+     "OuterLayerIOR",
+     "1.3300000429153442"
+    ],
+    [
+     "OuterLayerRoughness",
+     "0.0"
+    ],
+    [
+     "OuterLayerTransmission",
+     "1.0"
+    ],
+    [
+     "PupilColor",
+     "(0.0, 0.0, 0.0, 1.0)"
+    ],
+    [
+     "PupilSize",
+     "0.30000001192092896"
     ]
-   },
-   "wild_beard": {
-    "Group": [
-     [
-      "Color 1",
-      "(0.11699999868869781, 0.09300000220537186, 0.04699999839067459, 1.0)"
-     ],
-     [
-      "Color 2",
-      "(0.03099999949336052, 0.01600000075995922, 0.004000000189989805, 1.0)"
-     ],
-     [
-      "Darken root",
-      "0.5"
-     ],
-     [
-      "Root color length",
-      "0.5"
-     ],
-     [
-      "Random color",
-      "1.0"
-     ],
-     [
-      "Noise Scale",
-      "250.0"
-     ]
-    ]
-   }
+   ]
   },
-  "hair_set": [],
-  "worn": [
-   "male_casualsuit03",
-   "shoes01"
+  "eye_set": [
+   "EnhancedEye.IrisMajorColor",
+   "EnhancedEye.IrisMinorColor",
+   "EnhancedEye.IrisSection4Color"
   ],
-  "secs": 8.3
+  "curve_hair": [
+   "short_hedgehog -> {'FINISHED'}",
+   "wild_beard -> {'FINISHED'}"
+  ],
+  "density_before": [],
+  "density_err": [
+   "this type doesn't support IDProperties",
+   "this type doesn't support IDProperties"
+  ],
+  "hair_set": [
+   "Group.Color 1",
+   "Group.Color 1"
+  ],
+  "worn": [
+   "male_casualsuit04",
+   "toigo_ankle_boots_male"
+  ],
+  "secs": 13.4
  },
  "woman_young": {
   "macro": {
@@ -168,19 +214,125 @@
     "african": 0.05
    }
   },
-  "skin": "young_caucasian_female2",
+  "skin": "young_caucasian_female",
   "Eyes": "high-poly",
   "Eyebrows": "eyebrow010",
   "Eyelashes": "eyelashes01",
   "Teeth": "teeth_base",
   "Tongue": "tongue01",
   "rig": "default",
+  "eye_mat": {
+   "EnhancedEye": [
+    [
+     "Clearcoat",
+     "0.4000000059604645"
+    ],
+    [
+     "Clearcoat Roughness",
+     "0.0"
+    ],
+    [
+     "EyeWhiteColor",
+     "(1.0, 1.0, 1.0, 1.0)"
+    ],
+    [
+     "InnerLayerRoughness",
+     "0.05000000074505806"
+    ],
+    [
+     "IrisBumpStrength",
+     "0.30000001192092896"
+    ],
+    [
+     "IrisClockwiseMult",
+     "3.5"
+    ],
+    [
+     "IrisFeatureScale",
+     "16.899999618530273"
+    ],
+    [
+     "IrisMajorColor",
+     "(0.18447503447532654, 0.48514994978904724, 0.913098931312561, 1.0)"
+    ],
+    [
+     "IrisMinorColor",
+     "(0.1144353598356247, 0.15896086394786835, 0.4072403311729431, 1.0)"
+    ],
+    [
+     "IrisRadialMult",
+     "0.30000001192092896"
+    ],
+    [
+     "IrisSection1End",
+     "0.10000000149011612"
+    ],
+    [
+     "IrisSection2End",
+     "0.800000011920929"
+    ],
+    [
+     "IrisSection3End",
+     "0.8500000238418579"
+    ],
+    [
+     "IrisSection4Color",
+     "(0.056128498166799545, 0.05612850934267044, 0.11697070300579071, 1.0)"
+    ],
+    [
+     "IrisToEyeWhiteRelation",
+     "0.38999998569488525"
+    ],
+    [
+     "OuterLayerAlpha",
+     "1.0"
+    ],
+    [
+     "OuterLayerColor",
+     "(1.0, 1.0, 1.0, 1.0)"
+    ],
+    [
+     "OuterLayerIOR",
+     "1.3300000429153442"
+    ],
+    [
+     "OuterLayerRoughness",
+     "0.0"
+    ],
+    [
+     "OuterLayerTransmission",
+     "1.0"
+    ],
+    [
+     "PupilColor",
+     "(0.0, 0.0, 0.0, 1.0)"
+    ],
+    [
+     "PupilSize",
+     "0.30000001192092896"
+    ]
+   ]
+  },
+  "eye_set": [
+   "EnhancedEye.IrisMajorColor",
+   "EnhancedEye.IrisMinorColor",
+   "EnhancedEye.IrisSection4Color"
+  ],
+  "curve_hair": [
+   "straight_hair_to_shoulder -> {'FINISHED'}"
+  ],
+  "density_before": [],
+  "density_err": [
+   "this type doesn't support IDProperties"
+  ],
+  "hair_set": [
+   "Group.Color 1"
+  ],
   "worn": [
-   "long01",
    "female_casualsuit02",
    "toigo_ankle_boots_female"
   ],
-  "secs": 4.1
+  "secs": 13.1
  },
  "old_man": {
   "macro": {
@@ -205,76 +357,122 @@
   "Teeth": "teeth_base",
   "Tongue": "tongue01",
   "rig": "default",
-  "curve_hair": [
-   "basic_short_hair -> {'FINISHED'} ['Curves.001', 'basic_short_hair']",
-   "wild_thick_beard -> {'FINISHED'} ['wild_thick_beard']"
-  ],
-  "hair_mat": {
-   "Curves.001": {},
-   "basic_short_hair": {
-    "Group": [
-     [
-      "Color 1",
-      "(0.11699999868869781, 0.09300000220537186, 0.04699999839067459, 1.0)"
-     ],
-     [
-      "Color 2",
-      "(0.03099999949336052, 0.01600000075995922, 0.004000000189989805, 1.0)"
-     ],
-     [
-      "Darken root",
-      "0.5"
-     ],
-     [
-      "Root color length",
-      "0.5"
-     ],
-     [
-      "Random color",
-      "1.0"
-     ],
-     [
-      "Noise Scale",
-      "250.0"
-     ]
+  "eye_mat": {
+   "EnhancedEye": [
+    [
+     "Clearcoat",
+     "0.4000000059604645"
+    ],
+    [
+     "Clearcoat Roughness",
+     "0.0"
+    ],
+    [
+     "EyeWhiteColor",
+     "(1.0, 1.0, 1.0, 1.0)"
+    ],
+    [
+     "InnerLayerRoughness",
+     "0.05000000074505806"
+    ],
+    [
+     "IrisBumpStrength",
+     "0.30000001192092896"
+    ],
+    [
+     "IrisClockwiseMult",
+     "3.5"
+    ],
+    [
+     "IrisFeatureScale",
+     "16.899999618530273"
+    ],
+    [
+     "IrisMajorColor",
+     "(0.18447503447532654, 0.48514994978904724, 0.913098931312561, 1.0)"
+    ],
+    [
+     "IrisMinorColor",
+     "(0.1144353598356247, 0.15896086394786835, 0.4072403311729431, 1.0)"
+    ],
+    [
+     "IrisRadialMult",
+     "0.30000001192092896"
+    ],
+    [
+     "IrisSection1End",
+     "0.10000000149011612"
+    ],
+    [
+     "IrisSection2End",
+     "0.800000011920929"
+    ],
+    [
+     "IrisSection3End",
+     "0.8500000238418579"
+    ],
+    [
+     "IrisSection4Color",
+     "(0.056128498166799545, 0.05612850934267044, 0.11697070300579071, 1.0)"
+    ],
+    [
+     "IrisToEyeWhiteRelation",
+     "0.38999998569488525"
+    ],
+    [
+     "OuterLayerAlpha",
+     "1.0"
+    ],
+    [
+     "OuterLayerColor",
+     "(1.0, 1.0, 1.0, 1.0)"
+    ],
+    [
+     "OuterLayerIOR",
+     "1.3300000429153442"
+    ],
+    [
+     "OuterLayerRoughness",
+     "0.0"
+    ],
+    [
+     "OuterLayerTransmission",
+     "1.0"
+    ],
+    [
+     "PupilColor",
+     "(0.0, 0.0, 0.0, 1.0)"
+    ],
+    [
+     "PupilSize",
+     "0.30000001192092896"
     ]
-   },
-   "wild_thick_beard": {
-    "Group": [
-     [
-      "Color 1",
-      "(0.11699999868869781, 0.09300000220537186, 0.04699999839067459, 1.0)"
-     ],
-     [
-      "Color 2",
-      "(0.03099999949336052, 0.01600000075995922, 0.004000000189989805, 1.0)"
-     ],
-     [
-      "Darken root",
-      "0.5"
-     ],
-     [
-      "Root color length",
-      "0.5"
-     ],
-     [
-      "Random color",
-      "1.0"
-     ],
-     [
-      "Noise Scale",
-      "250.0"
-     ]
-    ]
-   }
+   ]
   },
-  "hair_set": [],
+  "eye_set": [
+   "EnhancedEye.IrisMajorColor",
+   "EnhancedEye.IrisMinorColor",
+   "EnhancedEye.IrisSection4Color"
+  ],
+  "curve_hair": [
+   "basic_short_hair -> {'FINISHED'}",
+   "wild_moustache -> {'FINISHED'}"
+  ],
+  "density_before": [],
+  "density_err": [
+   "this type doesn't support IDProperties",
+   "this type doesn't support IDProperties"
+  ],
+  "hair_set": [
+   "Group.Color 1",
+   "Group.Color 1"
+  ],
   "worn": [
    "toigo_fisherman_sweater",
    "toigo_wool_pants",
    "shoes03"
   ],
-  "secs": 15.9
+  "secs": 17.6
  },
  "woman_african": {
   "macro": {
@@ -292,19 +490,125 @@
     "african": 0.93
    }
   },
-  "skin": "young_african_female",
+  "skin": "middleage_african_female",
   "Eyes": "high-poly",
   "Eyebrows": "eyebrow011",
   "Eyelashes": "eyelashes01",
   "Teeth": "teeth_base",
   "Tongue": "tongue01",
   "rig": "default",
-  "worn": [
-   "afro01",
-   "female_elegantsuit01",
-   "toigo_ankle_boots_female"
+  "eye_mat": {
+   "EnhancedEye": [
+    [
+     "Clearcoat",
+     "0.4000000059604645"
+    ],
+    [
+     "Clearcoat Roughness",
+     "0.0"
+    ],
+    [
+     "EyeWhiteColor",
+     "(1.0, 1.0, 1.0, 1.0)"
+    ],
+    [
+     "InnerLayerRoughness",
+     "0.05000000074505806"
+    ],
+    [
+     "IrisBumpStrength",
+     "0.30000001192092896"
+    ],
+    [
+     "IrisClockwiseMult",
+     "3.5"
+    ],
+    [
+     "IrisFeatureScale",
+     "16.899999618530273"
+    ],
+    [
+     "IrisMajorColor",
+     "(0.18447503447532654, 0.48514994978904724, 0.913098931312561, 1.0)"
+    ],
+    [
+     "IrisMinorColor",
+     "(0.1144353598356247, 0.15896086394786835, 0.4072403311729431, 1.0)"
+    ],
+    [
+     "IrisRadialMult",
+     "0.30000001192092896"
+    ],
+    [
+     "IrisSection1End",
+     "0.10000000149011612"
+    ],
+    [
+     "IrisSection2End",
+     "0.800000011920929"
+    ],
+    [
+     "IrisSection3End",
+     "0.8500000238418579"
+    ],
+    [
+     "IrisSection4Color",
+     "(0.056128498166799545, 0.05612850934267044, 0.11697070300579071, 1.0)"
+    ],
+    [
+     "IrisToEyeWhiteRelation",
+     "0.38999998569488525"
+    ],
+    [
+     "OuterLayerAlpha",
+     "1.0"
+    ],
+    [
+     "OuterLayerColor",
+     "(1.0, 1.0, 1.0, 1.0)"
+    ],
+    [
+     "OuterLayerIOR",
+     "1.3300000429153442"
+    ],
+    [
+     "OuterLayerRoughness",
+     "0.0"
+    ],
+    [
+     "OuterLayerTransmission",
+     "1.0"
+    ],
+    [
+     "PupilColor",
+     "(0.0, 0.0, 0.0, 1.0)"
+    ],
+    [
+     "PupilSize",
+     "0.30000001192092896"
+    ]
+   ]
+  },
+  "eye_set": [
+   "EnhancedEye.IrisMajorColor",
+   "EnhancedEye.IrisMinorColor",
+   "EnhancedEye.IrisSection4Color"
   ],
-  "secs": 6.0
+  "curve_hair": [
+   "short_ponnytail -> {'FINISHED'}"
+  ],
+  "density_before": [],
+  "density_err": [
+   "this type doesn't support IDProperties"
+  ],
+  "hair_set": [
+   "Group.Color 1"
+  ],
+  "worn": [
+   "toigo_female_suit",
+   "toigo_flats"
+  ],
+  "secs": 14.1
  },
  "bones": {
   "man_south_asian": [
@@ -557,10 +861,10 @@
   ]
  },
  "render_s": {
-  "lineup": 30.4,
-  "man_south_asian": 26.5,
-  "woman_young": 26.3,
-  "old_man": 27.5,
-  "woman_african": 26.7
+  "lineup": 33.0,
+  "man_south_asian": 29.6,
+  "woman_young": 29.9,
+  "old_man": 29.9,
+  "woman_african": 29.2
  }
 }
