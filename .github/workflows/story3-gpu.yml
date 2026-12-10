@@ -34,11 +34,12 @@ jobs:
           JOB=$(cat story3/gpu/current.txt | head -1 | tr -d '[:space:]')
           mkdir -p /tmp/k && cp story3/gpu/$JOB/kernel.py /tmp/k/kernel.py
           SLUG="story3-${JOB//_/-}"
+          KS=$(test -f story3/gpu/$JOB/kernels.txt && python3 -c "import json,sys;u=sys.argv[2];print(json.dumps([(l.strip() if '/' in l else u+'/'+l.strip()) for l in open(sys.argv[1]) if l.strip()]))" story3/gpu/$JOB/kernels.txt "$KAGGLE_USERNAME" || echo "[]")
           DS=$(test -f story3/gpu/$JOB/datasets.txt && python3 -c "import json,sys;u=sys.argv[2];print(json.dumps([(l.strip() if '/' in l else u+'/'+l.strip()) for l in open(sys.argv[1]) if l.strip()]))" story3/gpu/$JOB/datasets.txt "$KAGGLE_USERNAME" || echo "[]")
           cat > /tmp/k/kernel-metadata.json <<META
           {"id": "${KAGGLE_USERNAME}/${SLUG}", "title": "${SLUG}", "code_file": "kernel.py", "language": "python",
            "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
-           "machine_shape": "NvidiaTeslaT4", "dataset_sources": ${DS}, "competition_sources": [], "kernel_sources": []}
+           "machine_shape": "NvidiaTeslaT4", "dataset_sources": ${DS}, "competition_sources": [], "kernel_sources": ${KS}}
           META
           kaggle kernels push -p /tmp/k
           for i in $(seq 1 110); do
@@ -46,7 +47,10 @@ jobs:
             echo "$S" | grep -qiE 'complete|error|cancel' && break
           done
           mkdir -p previews/story3/gpu/$JOB
-          kaggle kernels output "${KAGGLE_USERNAME}/${SLUG}" -p previews/story3/gpu/$JOB || true
+          PAT=$(cat story3/gpu/$JOB/output_pattern.txt 2>/dev/null | head -1)
+          if [ -n "$PAT" ]; then kaggle kernels output "${KAGGLE_USERNAME}/${SLUG}" -p previews/story3/gpu/$JOB --file-pattern "$PAT" || true
+          else kaggle kernels output "${KAGGLE_USERNAME}/${SLUG}" -p previews/story3/gpu/$JOB || true; fi
+          find previews/story3/gpu/$JOB -type f -size +90M -print -delete
           ls -la previews/story3/gpu/$JOB
           find previews/story3/gpu/$JOB -name '*.log' -exec tail -c 6000 {} \;
       - name: Save

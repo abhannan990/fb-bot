@@ -5,6 +5,11 @@ import json, os, re, subprocess, time, urllib.request, urllib.parse
 W = '/kaggle/working'; T = '/kaggle/tmp'; P = T + '/packs'; os.makedirs(P, exist_ok=True)
 RAW = 'https://raw.githubusercontent.com/abhannan990/fb-bot/claude/explainer-shorts/'
 log = {}
+# shared download cache: output of the story3-asset-cache kernel (attached via kernels.txt)
+import glob as _g
+CACHE = next(iter(_g.glob('/kaggle/input/**/cache/manifest.json', recursive=True)), None)
+CACHE = os.path.dirname(CACHE) if CACHE else None
+log['cache'] = CACHE
 def sh(c): print('$', c, flush=True); return subprocess.run(c, shell=True, check=False, capture_output=True, text=True)
 def get(u):
     try: return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read().decode('utf-8', 'replace')
@@ -18,17 +23,17 @@ for mj, mn in reversed(vers):
     tars = sorted(set(re.findall(r'blender-[\d.]+-linux-x64\.tar\.xz', page)), key=lambda s: [int(x) for x in re.findall(r'\d+', s)])
     if tars: url = f'https://download.blender.org/release/Blender{mj}.{mn}/{tars[-1]}'; break
 log['blender'] = url
-sh(f'cd {T} && curl -sL -o b.tar.xz {url} && tar xf b.tar.xz && rm b.tar.xz')
+sh(f'cd {T} && tar xf {CACHE}/blender.tar.xz' if CACHE else f'cd {T} && curl -sL -o b.tar.xz {url} && tar xf b.tar.xz && rm b.tar.xz')
 BL = sh(f'ls -d {T}/blender-*/blender').stdout.strip()
 # MPFB2 from source -> extension zip
-sh(f'cd {T} && git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2 && cd mpfb2/src/mpfb && zip -qr {T}/mpfb.zip . -x "*__pycache__*"')
+sh(f'cp {CACHE}/mpfb.zip {T}/mpfb.zip' if CACHE else f'cd {T} && git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2 && cd mpfb2/src/mpfb && zip -qr {T}/mpfb.zip . -x "*__pycache__*"')
 log['mpfb_rev'] = sh(f'cd {T}/mpfb2 && git log -1 --format=%h_%cd').stdout.strip()
 # asset packs: find zip links on the MakeHuman asset pack pages
 WANT = ('system_assets', 'skin', 'hair', 'shirt', 'pant', 'jean', 'shoe', 'suit', 'sweater', 'dress', 'top', 'cloth', 'eyebrow', 'casual')
 pages = ['https://static.makehumancommunity.org/assets/assetpacks.html', 'https://static.makehumancommunity.org/asset_packs.html',
          'https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html']
 zips, pagelinks = {}, set()
-for pg in pages:
+for pg in ([] if CACHE else pages):
     html = get(pg)
     for href in re.findall(r'href="([^"]+)"', html):
         u = urllib.parse.urljoin(pg, href)
@@ -36,17 +41,18 @@ for pg in pages:
         elif 'assetpacks/' in u or 'asset_packs/' in u: pagelinks.add(u)
 log['pack_pages'] = sorted(pagelinks)[:300]
 lic = {}
-for pg in sorted(pagelinks):
+for pg in ([] if CACHE else sorted(pagelinks)):
     if not any(w in pg.lower() for w in WANT): continue
     html = get(pg)
     m = re.search(r'(?i)licen[sc]e[^<]{0,20}</[^>]+>\s*<[^>]+>([^<]{2,40})', html) or re.search(r'(?i)(CC0|CC-BY[^<\s]*|AGPL[^<\s]*)', html)
     for href in re.findall(r'href="([^"]+\.zip)"', html):
         u = urllib.parse.urljoin(pg, href); zips[os.path.basename(u)] = u; lic[os.path.basename(u)] = m.group(1) if m else '?'
 log['zips_found'] = zips; log['licence'] = lic
-he = get('https://static.makehumancommunity.org/assets/assetpacks/haireditor.html')
+he = '' if CACHE else get('https://static.makehumancommunity.org/assets/assetpacks/haireditor.html')
 he = re.sub(r'(?is)<(script|style|head)[^>]*>.*?</\1>', ' ', he)
 txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', he)); i = txt.lower().find('licen')
 log['haireditor_page'] = txt[max(0, i - 800):i + 800] if i >= 0 else txt[:2500]
+if CACHE: P = CACHE + '/packs'; zips = {}
 total = 0
 for name, u in sorted(zips.items(), key=lambda kv: (0 if 'system_assets' in kv[0] else 1, kv[0])):
     if not any(w in name.lower() for w in WANT): continue
@@ -74,7 +80,8 @@ def find_bvh(name):
                 if os.path.getsize(dst) > 1000: return dst
         except Exception as e: log.setdefault('bvh_err', []).append(f'{repo}: {e}')
     return None
-BV = find_bvh(os.environ.get('BVH_NAME', '02_01.bvh'))
+_bn = os.environ.get('BVH_NAME', '02_01.bvh')
+BV = f'{CACHE}/bvh/{_bn}' if CACHE and os.path.exists(f'{CACHE}/bvh/{_bn}') else find_bvh(_bn)
 log['bvh'] = BV
 if BV: log['bvh_head'] = open(BV).read(1500)
 t0 = time.time()
