@@ -55,22 +55,29 @@ LEAGUES = [("Pakistan Super League", 2), ("Indian Premier League", 2), ("Interna
            ("Lanka Premier League", 3)]
 U19 = ("under-19", "under 19", "u19", "u-19")
 U19_TEAMS = [t.strip() for t in os.environ.get("LIVE_U19_TEAMS", "Pakistan,India").split(",") if t.strip()]
+WOMEN = os.environ.get("LIVE_WOMEN", "1") != "0"   # Pakistan / India women's internationals too
 NOT_SENIOR = ("under-19", "under 19", "u19", "u-19", "women", " a ", " a)", "xi", "emerging", "academy", "legends")
 
 
 def priority(name, league_name):
-    """0 Pakistan international, 1 other international, 2 PSL/IPL, 3 other top leagues, 4 Pakistan/India U19,
+    """0 Pakistan or India international, 1 other international (and Pakistan/India women), 2 PSL/IPL, 3 other top leagues, 4 Pakistan/India U19,
     None = not ours."""
     text = f" {name} {league_name} ".lower()
     if U19_TEAMS and any(x in text for x in U19) and "women" not in text:
         sides = [x.strip().lower() for x in name.replace(" vs ", " v ").split(" v ")]
         if any(sd.split()[0:1] and any(sd.startswith(t.lower()) for t in U19_TEAMS) for sd in sides):
             return 4                                  # Pakistan / India under-19s: on air, lowest priority
+    sides = [x.strip() for x in name.replace(" vs ", " v ").split(" v ")]
+    if WOMEN and "women" in text and not any(x in text for x in NOT_SENIOR if x != "women"):
+        # women's internationals: only when Pakistan or India play (big Hindi/Urdu audience)
+        clean = [sd.lower().replace("women", "").strip() for sd in sides]
+        if len(clean) == 2 and all(any(c == n.lower() for n in NATIONS) for c in clean) and \
+                any(c in ("pakistan", "india") for c in clean):
+            return 1
     if any(x in text for x in NOT_SENIOR):
         return None
-    sides = [x.strip() for x in name.replace(" vs ", " v ").split(" v ")]
     if len(sides) == 2 and all(any(sd.lower() == n.lower() for n in NATIONS) for sd in sides):
-        return 0 if any(sd.lower() == "pakistan" for sd in sides) else 1
+        return 0 if any(sd.lower() in ("pakistan", "india") for sd in sides) else 1
     for lg, pr in LEAGUES:
         if lg.lower() in league_name.lower():
             return pr

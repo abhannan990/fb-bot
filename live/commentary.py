@@ -672,6 +672,9 @@ def _say_gemini(text, expert, excited, sample_rate):
 
 def say(text, expert=False, excited=False, sample_rate=48000):
     """One line -> raw 16-bit stereo PCM, with the silence at both ends cut off (or None)."""
+    if LANG != "en" and text and not _script_ok(text):
+        # a built-in English line (the AI was out of its free limit): never let the Hindi/Urdu voice read English
+        text = translate(text, LANG) or text
     if TTS == "gemini":
         pcm = _say_gemini(text, expert, excited, sample_rate)
         if pcm:
