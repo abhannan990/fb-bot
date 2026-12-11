@@ -16,7 +16,7 @@ YOU = Vector((-1.35, -0.85, 0.0))     # you stand at the open door's edge, looki
 def eevee(samples=16):
     sc = bpy.context.scene; sc.render.engine = 'BLENDER_EEVEE'; sc.render.use_motion_blur = False
     e = sc.eevee
-    for k, v in (('taa_render_samples', samples), ('use_raytracing', True), ('use_shadows', True), ('use_gtao', True)):
+    for k, v in (('taa_render_samples', samples), ('use_raytracing', False), ('use_shadows', True), ('use_gtao', True)):
         try: setattr(e, k, v)
         except Exception: pass
     sc.view_settings.exposure = 0.2
