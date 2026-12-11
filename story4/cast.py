@@ -1,6 +1,7 @@
 """Realistic cast for story4 scenes: MPFB2 people (CC0) built by story4-cast.yml into cast.blend (artifact cast-blend),
 each with the CMU-named mocap rig (cmu_mb). load(name) appends one person (rig + body + clothes, eyes, hair) to the scene."""
 import bpy, glob, os, time
+from mathutils import Vector
 
 NAMES = ['man_south_asian', 'man_runner', 'man_african', 'man_heavy', 'woman_young', 'woman_african', 'woman_asian', 'old_man']
 
@@ -53,17 +54,20 @@ def pin_unweighted(arm, objs):
         or next((b for b in bones if b.lower().endswith('head')), None)
     if not head: return []
     bpy.context.view_layer.update()
+    hb = arm.data.bones[head]; hpos = arm.matrix_world @ ((hb.head_local + hb.tail_local) / 2)
     out = []
     for o in objs:
         if o.type != 'MESH' or o is arm: continue
         mods = [m for m in o.modifiers if m.type == 'ARMATURE']
-        if not mods: continue
+        ctr = o.matrix_world @ (sum((Vector(c) for c in o.bound_box), Vector()) / 8)
+        near_head = (ctr - hpos).length < 0.3
+        face_part = near_head and (not mods or any(k in o.name.lower() for k in ('eye', 'high-poly', 'lash', 'brow', 'teeth', 'tongue')))
+        if not mods and not face_part: continue        # eyes/teeth often have NO armature modifier: rigid child of the rig object
         tot = {}
         for v in o.data.vertices:
             for e in v.groups: tot[e.group] = tot.get(e.group, 0) + e.weight
         top = sorted(tot.items(), key=lambda kv: -kv[1])[:3]
-        print('cast vg', o.name, [(o.vertex_groups[i].name, round(w)) for i, w in top], flush=True)
-        face_part = any(k in o.name.lower() for k in ('eye', 'lash', 'brow', 'teeth', 'tongue'))
+        print('cast vg', o.name, o.parent and o.parent.name, o.parent_type, len(mods), [(o.vertex_groups[i].name, round(w)) for i, w in top], flush=True)
         ok_idx = set() if face_part else {g.index for g in o.vertex_groups if g.name in bones}
         vs = o.data.vertices
         bound = sum(1 for v in vs if any(e.group in ok_idx and e.weight > 0.01 for e in v.groups))
