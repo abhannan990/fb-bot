@@ -553,7 +553,7 @@
    "male_elegantsuit01",
    "shoes02"
   ],
-  "secs": 11.6
+  "secs": 10.2
  },
  "man_runner": {
   "macro": {
@@ -732,7 +732,7 @@
    "male_casualsuit01",
    "shoes01"
   ],
-  "secs": 13.4
+  "secs": 13.3
  },
  "man_african": {
   "macro": {
@@ -903,7 +903,7 @@
    "male_casualsuit05",
    "shoes01"
   ],
-  "secs": 15.3
+  "secs": 15.2
  },
  "man_heavy": {
   "macro": {
@@ -1082,7 +1082,7 @@
    "male_casualsuit06",
    "shoes02"
   ],
-  "secs": 10.8
+  "secs": 11.1
  },
  "woman_young": {
   "macro": {
@@ -1263,7 +1263,7 @@
    "toigo_dress_with_tiered_skirt",
    "toigo_ballet_flats"
   ],
-  "secs": 25.3
+  "secs": 25.2
  },
  "woman_african": {
   "macro": {
@@ -1610,7 +1610,7 @@
    "female_casualsuit01",
    "shoes05"
   ],
-  "secs": 17.5
+  "secs": 17.8
  },
  "old_man": {
   "macro": {
@@ -1839,7 +1839,7 @@
  "crew_captain": {
   "macro": {
    "gender": 1.0,
-   "age": 0.63,
+   "age": 0.66,
    "muscle": 0.5,
    "weight": 0.55,
    "proportions": 0.5,
@@ -2013,7 +2013,7 @@
    "toigo_male_suit_tie_and_jacket",
    "shoes02"
   ],
-  "secs": 23.1
+  "secs": 23.6
  },
  "crew_fo": {
   "macro": {
@@ -2192,7 +2192,7 @@
    "toigo_male_suit_tie_and_jacket",
    "shoes02"
   ],
-  "secs": 24.4
+  "secs": 25.3
  },
  "crew_engineer": {
   "macro": {
@@ -2415,7 +2415,7 @@
    "toigo_male_suit_tie_and_jacket",
    "shoes02"
   ],
-  "secs": 26.9
+  "secs": 26.6
  },
  "crew_attendant": {
   "macro": {
@@ -2538,10 +2538,10 @@
    "EnhancedEye.IrisSection4Color"
   ],
   "curve_hair": [
-   "short_ponnytail -> {'FINISHED'}"
+   "hair_to_shoulder -> {'FINISHED'}"
   ],
   "mods": {
-   "short_ponnytail.001": [
+   "hair_to_shoulder.001": [
     [
      "Surface Deform",
      "NODES",
@@ -2553,14 +2553,24 @@
      "Set Hair Curve Profile.015"
     ],
     [
+     "Duplicate Hair Curves.001",
+     "NODES",
+     "Duplicate Hair Curves.012"
+    ],
+    [
      "Curl Hair Curves",
      "NODES",
      "Curl Hair Curves.014"
     ],
     [
-     "Hair Curves Noise",
+     "Hair Curves Noise.001",
      "NODES",
      "Hair Curves Noise.014"
+    ],
+    [
+     "Clump Hair Curves",
+     "NODES",
+     "Clump Hair Curves.014"
     ],
     [
      "Frizz Hair Curves",
@@ -2573,9 +2583,9 @@
      "Roll Hair Curves.014"
     ],
     [
-     "Clump Hair Curves",
+     "Hair Curves Noise",
      "NODES",
-     "Clump Hair Curves.014"
+     "Hair Curves Noise.014"
     ]
    ]
   },
@@ -2586,11 +2596,11 @@
    "toigo_female_suit",
    "toigo_flats"
   ],
-  "secs": 24.3
+  "secs": 40.7
  },
  "baked_sum": {
   "crew_attendant": 2.957,
-  "crew_captain": 3.037,
+  "crew_captain": 3.033,
   "crew_engineer": 2.971,
   "crew_fo": 3.137,
   "man_african": 3.248,
@@ -2894,6 +2904,11 @@
    "woman_young"
   ],
   [
+   "hair_to_shoulder.001",
+   "CURVES",
+   "crew_attendant"
+  ],
+  [
    "man_african",
    "MESH",
    "man_african.rig"
@@ -3132,11 +3147,6 @@
    "short_ponnytail",
    "CURVES",
    "woman_african"
-  ],
-  [
-   "short_ponnytail.001",
-   "CURVES",
-   "crew_attendant"
   ],
   [
    "straight_hair_to_shoulder",
@@ -3698,18 +3708,18 @@
   ]
  },
  "render_s": {
-  "lineup": 58.9,
-  "man_south_asian": 61.1,
-  "man_runner": 61.6,
-  "man_african": 60.9,
-  "man_heavy": 59.3,
-  "woman_young": 69.6,
-  "woman_african": 60.8,
-  "woman_asian": 63.5,
-  "old_man": 66.7,
-  "crew_captain": 62.5,
-  "crew_fo": 61.7,
-  "crew_engineer": 63.6,
-  "crew_attendant": 60.4
+  "lineup": 64.0,
+  "man_south_asian": 67.0,
+  "man_runner": 68.0,
+  "man_african": 66.7,
+  "man_heavy": 65.1,
+  "woman_young": 75.8,
+  "woman_african": 65.4,
+  "woman_asian": 69.0,
+  "old_man": 74.3,
+  "crew_captain": 67.8,
+  "crew_fo": 68.7,
+  "crew_engineer": 69.4,
+  "crew_attendant": 72.2
  }
 }
