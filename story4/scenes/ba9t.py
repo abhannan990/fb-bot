@@ -359,7 +359,7 @@ def cockpit_light():
 
 
 CAPTAIN, FO, ENGINEER, ATTENDANT = 'crew_captain', 'crew_fo', 'crew_engineer', 'crew_attendant'
-PAX = ['man_south_asian', 'man_runner', 'man_african', 'man_heavy', 'woman_young', 'woman_african', 'woman_asian', 'old_man']
+PAX = ['man_south_asian', 'woman_young', 'man_african', 'woman_asian', 'old_man', 'man_heavy']
 SEAT_C, SEAT_F, SEAT_E = (-0.6, -6.12, 2.5), (0.6, -6.12, 2.5), (0.78, -7.05, 2.5)
 
 
@@ -423,6 +423,19 @@ def real_passengers(frac, seed, rows=None):
         arm, new = crew.seated(nm, (0, 0, 0), math.pi / 2, 4, arms='lap', seed=10 + i, idle=0.0)
         objs = [o for o in bpy.data.objects if o not in before]
         hd = crew.head_pos(arm)
+        # seen only from behind, through haze: drop face parts, no subdivision, small textures (memory: 9 people OOM'd a runner)
+        for o in list(objs):
+            if o.type == 'MESH' and any(k in o.name.lower() for k in ('teeth', 'tongue', 'eyelash', 'eyebrow', 'high-poly', 'shoes')):
+                objs.remove(o); bpy.data.objects.remove(o, do_unlink=True); continue
+            for m in getattr(o, 'modifiers', []):
+                if m.type == 'SUBSURF': m.levels = 0; m.render_levels = 0
+        for o in objs:
+            for sl in getattr(o, 'material_slots', []):
+                if not sl.material or not sl.material.use_nodes: continue
+                for n in sl.material.node_tree.nodes:
+                    im = getattr(n, 'image', None)
+                    if im and im.size[0] > 1024 and not im.get('small'):
+                        k = 1024 / im.size[0]; im.scale(1024, max(1, int(im.size[1] * k))); im['small'] = 1
         col = bpy.data.collections.new('pax_' + nm)
         for o in objs:
             for c in list(o.users_collection): c.objects.unlink(o)
