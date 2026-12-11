@@ -1,50 +1,24 @@
-00:00.318  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast vg man_heavy.teeth_base man_heavy OBJECT 0 []
-cast vg man_heavy.eyelashes01 man_heavy OBJECT 0 []
-cast vg man_heavy.tongue01 man_heavy OBJECT 0 []
-cast vg man_heavy.eyebrow004 man_heavy OBJECT 0 []
-cast vg man_heavy.high-poly man_heavy OBJECT 0 []
-cast vg man_heavy.shoes02 man_heavy.rig OBJECT 1 [('LeftToeBase', 365), ('RightToeBase', 365), ('RightLeg', 318)]
-cast vg man_heavy man_heavy.rig OBJECT 1 [('body', 13380), ('Right', 8946), ('Left', 8946)]
-cast vg man_heavy.male_casualsuit06 man_heavy.rig OBJECT 1 [('LowerBack', 547), ('Spine', 466), ('Spine1', 448)]
-cast man_heavy 11 objects 3.0 s pinned to head: ['man_heavy.teeth_base', 'man_heavy.eyelashes01', 'man_heavy.tongue01', 'man_heavy.eyebrow004', 'man_heavy.high-poly']
-still 8 30 77.6 s
-cast vg man_heavy man_heavy.rig OBJECT 1 [('body', 13380), ('Right', 8946), ('Left', 8946)]
-cast vg man_heavy.high-poly man_heavy OBJECT 0 []
-cast vg man_heavy.shoes02 man_heavy.rig OBJECT 1 [('LeftToeBase', 365), ('RightToeBase', 365), ('RightLeg', 318)]
-cast vg man_heavy.eyebrow004 man_heavy OBJECT 0 []
-cast vg man_heavy.eyelashes01 man_heavy OBJECT 0 []
-cast vg man_heavy.tongue01 man_heavy OBJECT 0 []
-cast vg man_heavy.male_casualsuit06 man_heavy.rig OBJECT 1 [('LowerBack', 547), ('Spine', 466), ('Spine1', 448)]
-cast vg man_heavy.teeth_base man_heavy OBJECT 0 []
-cast man_heavy 11 objects 2.9 s pinned to head: ['man_heavy.high-poly', 'man_heavy.eyebrow004', 'man_heavy.eyelashes01', 'man_heavy.tongue01', 'man_heavy.teeth_base']
-cast vg man_runner.eyebrow001 man_runner OBJECT 0 []
-cast vg man_runner.shoes01 man_runner.rig OBJECT 1 [('LeftToeBase', 390), ('RightToeBase', 390), ('RightLeg', 349)]
-cast vg man_runner.tongue01 man_runner OBJECT 0 []
-cast vg man_runner.eyelashes01 man_runner OBJECT 0 []
-cast vg man_runner.male_casualsuit01 man_runner.rig OBJECT 1 [('RightLeg', 1324), ('RightUpLeg', 839), ('LeftLeg', 707)]
-cast vg man_runner.teeth_base man_runner OBJECT 0 []
-cast vg man_runner man_runner.rig OBJECT 1 [('body', 13380), ('Right', 8946), ('Left', 8946)]
-cast vg man_runner.high-poly man_runner OBJECT 0 []
-cast man_runner 11 objects 7.8 s pinned to head: ['man_runner.eyebrow001', 'man_runner.tongue01', 'man_runner.eyelashes01', 'man_runner.teeth_base', 'man_runner.high-poly']
-cast vg old_man.toigo_fisherman_sweater old_man.rig OBJECT 1 [('Spine1', 272), ('Spine', 271), ('LeftForeArm', 255)]
-cast vg old_man.eyebrow004 old_man OBJECT 0 []
-cast vg old_man.shoes03 old_man.rig OBJECT 1 [('LeftToeBase', 566), ('RightToeBase', 566), ('RightLeg', 408)]
-cast vg old_man.toigo_wool_pants old_man.rig OBJECT 1 [('LowerBack', 222), ('LeftUpLeg', 216), ('RightUpLeg', 216)]
-cast vg old_man.eyelashes01 old_man OBJECT 0 []
-cast vg old_man old_man.rig OBJECT 1 [('body', 13380), ('Right', 8946), ('Left', 8946)]
-cast vg old_man.high-poly old_man OBJECT 0 []
-cast vg old_man.teeth_base old_man OBJECT 0 []
-cast vg old_man.tongue01 old_man OBJECT 0 []
-cast old_man 13 objects 21.2 s pinned to head: ['old_man.eyebrow004', 'old_man.eyelashes01', 'old_man.high-poly', 'old_man.teeth_base', 'old_man.tongue01']
-still 3 100 148.6 s
-cast vg woman_young.high-poly woman_young OBJECT 0 []
-cast vg woman_young woman_young.rig OBJECT 1 [('body', 13380), ('Right', 8946), ('Left', 8946)]
-cast vg woman_young.toigo_ballet_flats woman_young.rig OBJECT 1 [('RightFoot', 1803), ('LeftFoot', 1802), ('LeftToeBase', 449)]
-cast vg woman_young.toigo_dress_with_tiered_skirt woman_young.rig OBJECT 1 [('RightUpLeg', 2040), ('LeftUpLeg', 2036), ('LowerBack', 1393)]
-cast vg woman_young.teeth_base woman_young OBJECT 0 []
-cast vg woman_young.eyebrow010 woman_young OBJECT 0 []
-cast vg woman_young.eyelashes01 woman_young OBJECT 0 []
-cast vg woman_young.tongue01 woman_young OBJECT 0 []
-cast woman_young 11 objects 7.6 s pinned to head: ['woman_young.high-poly', 'woman_young.teeth_base', 'woman_young.eyebrow010', 'woman_young.eyelashes01', 'woman_young.tongue01']
-still 4 30 120.9 s
+== 8 2.9 30 1280 536 32
+00:00.354  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast crew_captain 11 objects 8.6 s pinned to head: ['crew_captain.tongue01', 'crew_captain.high-poly', 'crew_captain.eyebrow001', 'crew_captain.eyelashes01', 'crew_captain.teeth_base']
+still 8 built in 24.2 s, RSS 1629 MB
+still 8 30 134.6 s (render 110.4 s)
+== 3 5.8 100 1280 536 32
+00:00.319  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast crew_captain 11 objects 8.8 s pinned to head: ['crew_captain.eyelashes01', 'crew_captain.teeth_base', 'crew_captain.tongue01', 'crew_captain.high-poly', 'crew_captain.eyebrow001']
+cast crew_fo 11 objects 19.0 s pinned to head: ['crew_fo.eyelashes01', 'crew_fo.teeth_base', 'crew_fo.eyebrow001', 'crew_fo.high-poly', 'crew_fo.tongue01']
+cast crew_engineer 12 objects 27.4 s pinned to head: ['crew_engineer.high-poly', 'crew_engineer.eyelashes01', 'crew_engineer.tongue01', 'crew_engineer.eyebrow004', 'crew_engineer.teeth_base']
+still 3 built in 102.9 s, RSS 3438 MB
+still 3 100 241.9 s (render 139.0 s)
+== 4 2.1 30 1280 536 32
+00:00.325  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast man_south_asian 12 objects 9.3 s pinned to head: ['man_south_asian.eyelashes01', 'man_south_asian.teeth_base', 'man_south_asian.eyebrow001', 'man_south_asian.high-poly', 'man_south_asian.tongue01']
+cast man_runner 11 objects 15.5 s pinned to head: ['man_runner.teeth_base', 'man_runner.tongue01', 'man_runner.eyelashes01', 'man_runner.eyebrow001', 'man_runner.high-poly']
+cast man_african 11 objects 20.5 s pinned to head: ['man_african.tongue01', 'man_african.eyelashes01', 'man_african.high-poly', 'man_african.teeth_base', 'man_african.eyebrow001']
+cast man_heavy 11 objects 24.9 s pinned to head: ['man_heavy.eyelashes01', 'man_heavy.teeth_base', 'man_heavy.eyebrow004', 'man_heavy.high-poly', 'man_heavy.tongue01']
+cast woman_young 11 objects 35.8 s pinned to head: ['woman_young.tongue01', 'woman_young.high-poly', 'woman_young.eyelashes01', 'woman_young.teeth_base', 'woman_young.eyebrow010']
+cast woman_african 11 objects 38.0 s pinned to head: ['woman_african.tongue01', 'woman_african.eyebrow011', 'woman_african.teeth_base', 'woman_african.high-poly', 'woman_african.eyelashes01']
+cast woman_asian 11 objects 44.4 s pinned to head: ['woman_asian.teeth_base', 'woman_asian.eyebrow010', 'woman_asian.eyelashes01', 'woman_asian.high-poly', 'woman_asian.tongue01']
+cast old_man 13 objects 53.0 s pinned to head: ['old_man.tongue01', 'old_man.eyebrow004', 'old_man.eyelashes01', 'old_man.teeth_base', 'old_man.high-poly']
+cast crew_attendant 11 objects 75.0 s pinned to head: ['crew_attendant.high-poly', 'crew_attendant.eyebrow010', 'crew_attendant.teeth_base', 'crew_attendant.eyelashes01', 'crew_attendant.tongue01']
+still FAILED/TIMEOUT 4 2.1 30 1280 536 32
