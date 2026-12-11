@@ -38,8 +38,8 @@ def grade(im, seed=0):
     return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
 
 
-def chunks(line, maxw=7):
-    """split a timeline line into subtitle chunks of <= maxw words at punctuation"""
+def chunks(line, maxw=9):
+    """split a timeline line into subtitle chunks of <= maxw words at sentence ends; never leave a 1-2 word orphan"""
     out, cur = [], []
     for w in line['words']:
         if w['w'] in '.,!?;:' and cur:
@@ -49,6 +49,11 @@ def chunks(line, maxw=7):
         cur.append(dict(w))
         if len(cur) >= maxw: out.append(cur); cur = []
     if cur: out.append(cur)
+    merged = []
+    for c in out:
+        if merged and (len(c) <= 2 or len(merged[-1]) <= 1) and len(merged[-1]) + len(c) <= 12: merged[-1] = merged[-1] + c
+        else: merged.append(c)
+    out = merged
     return [(c[0]['s'], c[-1]['e'] + 0.25, ' '.join(x['w'] for x in c)) for c in out]
 
 

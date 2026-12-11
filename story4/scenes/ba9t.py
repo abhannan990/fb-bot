@@ -496,17 +496,17 @@ def gauge_face(path, label, num, maxv=100, step=10):
 
 def lamp_face(path, text):
     from PIL import Image, ImageDraw, ImageFont
-    im = Image.new('RGB', (512, 192), (40, 20, 4)); d = ImageDraw.Draw(im)
-    d.text((256, 96), text, font=ImageFont.truetype(K.FONT, 80), fill=(255, 170, 40), anchor='mm'); im.save(path)
+    im = Image.new('RGB', (512, 192), (70, 26, 2)); d = ImageDraw.Draw(im)
+    d.text((256, 96), text, font=ImageFont.truetype(K.FONT, 92), fill=(255, 196, 90), anchor='mm'); im.save(path)
 
 
-def tex_plane(loc, size, path, emit=0.0, name='face', rough=0.35):
+def tex_plane(loc, size, path, emit=None, name='face', rough=0.35):
     bpy.ops.mesh.primitive_plane_add(size=1, location=loc, rotation=(math.radians(90), 0, 0)); p = bpy.context.object
     p.scale = (size[0], size[1], 1); p.name = name
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; pb = nt.nodes['Principled BSDF']
     t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(path, check_existing=True)
     nt.links.new(t.outputs['Color'], pb.inputs['Base Color']); pb.inputs['Roughness'].default_value = rough
-    if emit:
+    if emit is not None:
         nt.links.new(t.outputs['Color'], pb.inputs['Emission Color']); pb.inputs['Emission Strength'].default_value = emit
     p.data.materials.append(m)
     return p, pb
@@ -538,11 +538,8 @@ def s7(dur):   # 35.9 flight engineer: "I don't believe it. All four engines hav
             if row == 0:
                 lp = os.path.join(tmp, f'ba9_l{n}.png'); lamp_face(lp, f'ENG {n} FAIL')
                 lamp, pb = tex_plane((x, -0.012, 0.25), (0.16, 0.06), lp, emit=0.0, name=f'lamp{n}', rough=0.6)
-                for t, v in ((0, 0.0), (fall[n] + 0.3, 0.0), (fall[n] + 0.36, 6.0)):
+                for t, v in ((0, 0.0), (fall[n] + 0.3, 0.0), (fall[n] + 0.36, 2.5)):
                     pb.inputs['Emission Strength'].default_value = v; pb.inputs['Emission Strength'].keyframe_insert('default_value', frame=1 + int(t * K.FPS))
-                pl = K.point(f'lampl{n}', (x, -0.06, 0.25), 0, (1.0, 0.6, 0.15), r=0.03)
-                for t, v in ((0, 0.0), (fall[n] + 0.3, 0.0), (fall[n] + 0.36, 0.25)):
-                    pl.data.energy = v; pl.data.keyframe_insert('energy', frame=1 + int(t * K.FPS))
     K.area('flood', (-0.9, -1.2, 0.9), 0.6, 0.4, (1.0, 0.8, 0.55), tgt=(0, 0, 0))
     c = cam(40)
     K.path_cam(c, lambda u: ((0.12 - 0.18 * u, -1.55 + 0.4 * u, 0.1 - 0.04 * u), (0.0, 0.0, 0.04)), dur, shake=0.0015)
