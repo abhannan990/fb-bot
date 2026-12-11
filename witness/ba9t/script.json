@@ -1,0 +1,75 @@
+{
+ "title": "All Four Engines (pilot)",
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   0.92
+  ],
+  "captain": [
+   "b",
+   "bm_lewis",
+   0.95
+  ],
+  "fo": [
+   "b",
+   "bm_daniel",
+   1.0
+  ],
+  "engineer": [
+   "b",
+   "bm_fable",
+   1.05
+  ]
+ },
+ "fx": {
+  "radio": "highpass=f=400,lowpass=f=3000,acrusher=bits=10:mix=0.25,volume=1.4",
+  "pa": "highpass=f=250,lowpass=f=4500,aecho=0.8:0.6:35:0.25,volume=1.3"
+ },
+ "lines": [
+  {
+   "id": "p1a",
+   "who": "narrator",
+   "text": "I am a jumbo jet. My name is City of Edinburgh. And one night, all four of my engines stopped. At the same time. Over the ocean. In the dark.",
+   "pre": 1.0,
+   "post": 1.0
+  },
+  {
+   "id": "t1",
+   "who": "narrator",
+   "text": "Thirty-seven thousand feet. Two hundred and sixty-three people on board. Then my windscreen began to sparkle.",
+   "post": 1.2
+  },
+  {
+   "id": "t2",
+   "who": "narrator",
+   "text": "Blue fire on the glass. Smoke that smelled of sulphur. And my engines, glowing.",
+   "post": 1.0
+  },
+  {
+   "id": "t3",
+   "who": "narrator",
+   "text": "Engine number four died first. Then number two. Then one. And three.",
+   "post": 0.6
+  },
+  {
+   "id": "p2c",
+   "who": "engineer",
+   "text": "I don't believe it. All four engines have failed!",
+   "post": 1.8
+  },
+  {
+   "id": "p2i",
+   "who": "captain",
+   "fx": "pa",
+   "text": "Ladies and gentlemen, this is your captain speaking. We have a small problem. All four engines have stopped. We are doing our damnedest to get them going again.",
+   "post": 1.2
+  },
+  {
+   "id": "t5",
+   "who": "narrator",
+   "text": "A small problem. We had twenty-three minutes before we hit the water.",
+   "post": 3.0
+  }
+ ]
+}
