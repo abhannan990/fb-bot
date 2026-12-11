@@ -32,12 +32,14 @@ jobs:
               -e "s|{W} 720 900 64 GPU|{W} 540 675 24 CPU|" story3/gpu/person_asset/kernel.py > /tmp/kernel.py
           python3 /tmp/kernel.py 2>&1 | tail -40
           ls -la /tmp/kw
+          test -s /tmp/kw/cast.blend || { echo '::error::no cast.blend built'; exit 1; }
       - uses: actions/upload-artifact@v4
         with: { name: cast-blend, path: /tmp/kw/cast.blend, retention-days: 90, compression-level: 0 }
       - name: Save face previews
         if: always()
         run: |
           pip install -q pillow 2>/dev/null || pip install -q --break-system-packages pillow || true
+          ls /tmp/kw/*.png >/dev/null 2>&1 || exit 0     # build failed: keep the old previews
           mkdir -p previews/story4/cast && rm -f previews/story4/cast/*
           python3 -c "
           import glob, os

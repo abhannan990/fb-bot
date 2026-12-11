@@ -14,13 +14,17 @@ def get(u):
     try: return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read().decode('utf-8', 'replace')
     except Exception as e: log.setdefault('fetch_err', {})[u] = str(e); return ''
 log['gpu'] = sh('nvidia-smi --query-gpu=name,memory.total --format=csv,noheader').stdout.strip()
-idx = get('https://download.blender.org/release/')
-vers = sorted(set(re.findall(r'Blender(\d+)\.(\d+)/', idx)), key=lambda v: (int(v[0]), int(v[1])))
 url = None
-for mj, mn in reversed(vers):
-    page = get(f'https://download.blender.org/release/Blender{mj}.{mn}/')
-    tars = sorted(set(re.findall(r'blender-[\d.]+-linux-x64\.tar\.xz', page)), key=lambda s: [int(x) for x in re.findall(r'\d+', s)])
-    if tars: url = f'https://download.blender.org/release/Blender{mj}.{mn}/{tars[-1]}'; break
+# download.blender.org sometimes answers 403 to CI machines: fall back to official Blender mirrors
+for BASE in ('https://download.blender.org/release/', 'https://ftp.nluug.nl/pub/graphics/blender/release/',
+             'https://mirrors.dotsrc.org/blender/blender-release/', 'https://mirror.clarkson.edu/blender/release/'):
+    idx = get(BASE)
+    vers = sorted(set(re.findall(r'Blender(\d+)\.(\d+)/', idx)), key=lambda v: (int(v[0]), int(v[1])))
+    for mj, mn in reversed(vers):
+        page = get(f'{BASE}Blender{mj}.{mn}/')
+        tars = sorted(set(re.findall(r'blender-[\d.]+-linux-x64\.tar\.xz', page)), key=lambda s: [int(x) for x in re.findall(r'\d+', s)])
+        if tars: url = f'{BASE}Blender{mj}.{mn}/{tars[-1]}'; break
+    if url: break
 log['blender'] = url
 sh(f'cd {T} && tar xf {CACHE}/blender.tar.xz' if CACHE else f'cd {T} && curl -sL -o b.tar.xz {url} && tar xf b.tar.xz && rm b.tar.xz')
 BL = sh(f'ls -d {T}/blender-*/blender').stdout.strip()
