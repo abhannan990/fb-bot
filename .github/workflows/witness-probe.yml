@@ -25,7 +25,7 @@ jobs:
       - name: Realistic cast (latest cast-blend artifact)
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          ID=$(gh run list -R "$GITHUB_REPOSITORY" --workflow story4-cast.yml --status success -L 1 --json databaseId -q '.[0].databaseId')
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=cast-blend&per_page=5" -q '[.artifacts[] | select(.expired | not)][0].workflow_run.id')
           mkdir -p /tmp/cast && gh run download "$ID" -R "$GITHUB_REPOSITORY" -n cast-blend -D /tmp/cast && ls -la /tmp/cast
           echo "CAST_BLEND=/tmp/cast/cast.blend" >> $GITHUB_ENV
       - name: Render
