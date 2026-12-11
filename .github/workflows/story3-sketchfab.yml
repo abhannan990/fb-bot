@@ -23,7 +23,7 @@ jobs:
         if: ${{ !contains(github.event.head_commit.message, '[fetch]') }}
         run: |
           pip install -q pillow
-          python story3/tools/sketchfab.py search story3/chars/queries.txt previews/story3/chars
+          MAXFACES=600000 python story3/tools/sketchfab.py search story3/chars/queries.txt previews/story3/chars
       - name: Fetch picked models
         if: ${{ contains(github.event.head_commit.message, '[fetch]') }}
         env:

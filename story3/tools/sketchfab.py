@@ -37,7 +37,7 @@ def search(qfile, out):
         if not q or q.startswith("#"):
             continue
         params = {"type": "models", "q": q, "downloadable": "true", "count": 24, "sort_by": "-likeCount",
-                  "max_face_count": 150000}
+                  "max_face_count": int(os.environ.get("MAXFACES", 150000))}
         for lic in sorted(OK_LICENSES):
             url = f"{API}/search?" + urllib.parse.urlencode({**params, "license": lic})
             try:
