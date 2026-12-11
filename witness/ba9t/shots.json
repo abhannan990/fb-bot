@@ -1,0 +1,90 @@
+{
+ "story": "ba9t",
+ "res": [
+  1920,
+  804
+ ],
+ "fps": 24,
+ "end_card": 2.6,
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 5.0
+  },
+  {
+   "shot": 1,
+   "start": 5.0,
+   "dur": 7.6
+  },
+  {
+   "shot": 2,
+   "start": 12.6,
+   "dur": 5.7
+  },
+  {
+   "shot": 3,
+   "start": 18.3,
+   "dur": 5.8
+  },
+  {
+   "shot": 4,
+   "start": 24.1,
+   "dur": 2.1
+  },
+  {
+   "shot": 5,
+   "start": 26.2,
+   "dur": 3.4
+  },
+  {
+   "shot": 6,
+   "start": 29.6,
+   "dur": 6.3
+  },
+  {
+   "shot": 7,
+   "start": 35.9,
+   "dur": 5.1
+  },
+  {
+   "shot": 8,
+   "start": 41.0,
+   "dur": 5.6
+  },
+  {
+   "shot": 9,
+   "start": 46.6,
+   "dur": 6.2
+  },
+  {
+   "shot": 10,
+   "start": 52.8,
+   "dur": 8.4
+  }
+ ],
+ "titles": [
+  {
+   "t": 12.9,
+   "end": 17.6,
+   "text": "24 JUNE 1982  \u00b7  37,000 FEET  \u00b7  OVER THE INDIAN OCEAN",
+   "style": "tag"
+  },
+  {
+   "t": 15.4,
+   "end": 18.2,
+   "text": "263 PEOPLE ON BOARD",
+   "style": "tag2"
+  },
+  {
+   "t": 55.2,
+   "end": 61.2,
+   "text": "23 MINUTES",
+   "style": "big"
+  }
+ ],
+ "end_title": [
+  "WITNESS",
+  "Some machines saw everything."
+ ]
+}

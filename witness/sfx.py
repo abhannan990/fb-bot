@@ -1,0 +1,119 @@
+"""Synthesised sound design for WITNESS (no sample libraries: every sound is made here, so it is ours to use commercially).
+python -m witness.sfx SHOTS.json VOICE.(flac|wav) OUT.wav
+Layers: engine drone + fan whine (drop out one by one at each flame-out), air rush, St Elmo crackle, flame-out bangs,
+alert chime, PA ding-dong, low score (drone pad, pulse, final hit). Voice on top with ducking; whole mix -> -14 LUFS."""
+import json, sys, subprocess, os
+import numpy as np
+
+SR = 48000
+
+
+def t_axis(n): return np.arange(n) / SR
+
+
+def lowpass(x, fc):
+    a = np.exp(-2 * np.pi * fc / SR); y = np.empty_like(x); s = 0.0
+    for i in range(0, len(x), 4096):          # vectorised enough: one-pole via lfilter-free cumulative trick per block
+        blk = x[i:i + 4096]; out = np.empty_like(blk)
+        for j, v in enumerate(blk): s = (1 - a) * v + a * s; out[j] = s
+        y[i:i + 4096] = out
+    return y
+
+
+def lp(x, fc):
+    try:
+        from scipy.signal import butter, sosfilt
+        return sosfilt(butter(4, fc, 'low', fs=SR, output='sos'), x)
+    except Exception:
+        return lowpass(x, fc)
+
+
+def bp(x, lo, hi):
+    try:
+        from scipy.signal import butter, sosfilt
+        return sosfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), x)
+    except Exception:
+        return lowpass(x, hi) - lowpass(x, lo)
+
+
+def env(n, pts):
+    """piecewise-linear envelope from [(t, v)]"""
+    t = t_axis(n); ts, vs = zip(*pts); return np.interp(t, ts, vs)
+
+
+def build(shots, total, dies, rng=np.random.default_rng(3)):
+    n = int(total * SR); t = t_axis(n); out = np.zeros((n, 2))
+    cut = [b['start'] for b in shots['beats']]
+    # engines: four rumbles + whines, each spooling down from its flame-out
+    for k, td in enumerate(sorted(dies)):
+        g = np.ones(n); s = int(td * SR); dec = np.exp(-np.maximum(t - td, 0) / 1.6); g[s:] = dec[s:]
+        rum = lp(rng.normal(0, 1, n), 140) * 0.5 + lp(rng.normal(0, 1, n), 420) * 0.12
+        f = (950 + 40 * k) * (0.35 + 0.65 * g)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        whine = 0.035 * np.sin(ph) + 0.015 * np.sin(2.01 * ph)
+        lay = (rum + whine) * g * 0.22
+        pan = (-0.6, -0.2, 0.2, 0.6)[k]
+        out[:, 0] += lay * (1 - pan) / 2 * 2; out[:, 1] += lay * (1 + pan) / 2 * 2
+    # air rush: always there, louder and lonelier after the engines go quiet
+    air = bp(rng.normal(0, 1, n), 300, 2400) * 0.05
+    air *= env(n, [(0, 0.7), (30, 0.8), (35, 1.25), (total, 1.25)])
+    out += air[:, None]
+    # St Elmo's fire: dry electric crackle (cockpit shot loudest)
+    cr = np.zeros(n); t0, t1 = 19.9, 29.6
+    for _ in range(1400):
+        c = rng.uniform(t0, t1); i = int(c * SR); L = rng.integers(40, 400)
+        if i + L < n: cr[i:i + L] += rng.normal(0, 1, L) * np.exp(-np.arange(L) / (L / 4)) * rng.uniform(0.2, 1.0)
+    cr = bp(cr, 1500, 9000) * env(n, [(0, 0), (19.9, 0), (21, 0.5), (22.6, 1.0), (24.1, 0.35), (26.2, 0.6), (29.6, 0.5), (30.5, 0)])
+    out[:, 0] += cr * 0.16; out[:, 1] += np.roll(cr, 37) * 0.16
+    # flame-outs: deep thud + short roar burst
+    for td in dies:
+        i = int(td * SR); L = int(1.4 * SR); tt = np.arange(L) / SR
+        boom = np.sin(2 * np.pi * (55 - 20 * tt) * tt) * np.exp(-tt * 3.5) * 0.5
+        burst = lp(rng.normal(0, 1, L), 900) * np.exp(-tt * 5) * 0.35
+        if i + L < n: out[i:i + L] += (boom + burst)[:, None]
+    # warning chime (engineer's panel) and PA ding-dong
+    def tone(at, f, dur, amp):
+        i = int(at * SR); L = int(dur * SR); tt = np.arange(L) / SR
+        s = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 3.0) * amp
+        if i + L < n: out[i:i + L] += s[:, None]
+    for k in range(5): tone(35.95 + k * 0.9, 1150, 0.7, 0.07)
+    tone(40.55, 784, 1.4, 0.09); tone(41.0, 622, 1.8, 0.09)
+    # score: low drone pad that builds, cut to near silence on "I don't believe it", pulse under the PA, sad chord + hit at the end
+    def pad(freqs, a_env):
+        s = sum(np.sin(2 * np.pi * f * t + rng.uniform(0, 6)) * (0.6 if f < 100 else 0.25) for f in freqs)
+        s *= 1 + 0.15 * np.sin(2 * np.pi * 0.13 * t)
+        return lp(s, 900) * env(n, a_env)
+    score = pad([55, 82.4, 110, 130.8], [(0, 0), (2, 0.05), (18, 0.07), (29.6, 0.12), (35.5, 0.16), (35.9, 0.0), (41, 0.0), (46, 0.06), (53, 0.0)])
+    pulse = np.sin(2 * np.pi * 46 * t) * (np.maximum(0, np.sin(2 * np.pi * 0.9 * (t - 41))) ** 12) * env(n, [(0, 0), (41, 0), (42, 0.22), (52.5, 0.22), (53, 0)])
+    sad = pad([65.4, 98, 130.8, 155.6, 196], [(0, 0), (52.8, 0), (54, 0.1), (total - 3, 0.12), (total, 0)])
+    hit_i = int(55.2 * SR); L = int(4 * SR); tt = np.arange(L) / SR
+    hit = (np.sin(2 * np.pi * 41 * tt) * 0.6 + lp(rng.normal(0, 1, L), 200) * 0.4) * np.exp(-tt * 1.2) * 0.45
+    score[hit_i:hit_i + L] += hit[:max(0, min(L, n - hit_i))]
+    out += (score + pulse + sad)[:, None]
+    # everything outside the final fade
+    out *= env(n, [(0, 0), (0.6, 1), (total - 2.4, 1), (total - 0.2, 0), (total, 0)])[:, None]
+    return out
+
+
+def main(shots_p, voice, out_wav, dies_p=None):
+    shots = json.load(open(shots_p))
+    total = sum(b['dur'] for b in shots['beats']) + shots.get('end_card', 0)
+    s6 = next(b for b in shots['beats'] if b['shot'] == 6)['start']
+    dies = [s6 + v for v in (1.2, 2.9, 3.8, 4.6)]
+    bed = build(shots, total, dies)
+    bed = np.clip(bed, -1, 1)
+    import wave
+    tmp = '/tmp/witness_bed.wav'
+    with wave.open(tmp, 'wb') as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((bed * 32767 * 0.8).astype('<i2').tobytes())
+    # voice ducks the bed; then the whole mix to -14 LUFS
+    fc = ('[1:a]aresample=48000,pan=stereo|c0=c0|c1=c0,apad=whole_dur=%.2f,asplit=2[v][vk];'
+          '[0:a][vk]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400[bd];'
+          '[bd][v]amix=inputs=2:normalize=0:weights=1 1,loudnorm=I=-14:TP=-1.5:LRA=11[o]') % total
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-i', voice, '-filter_complex', fc, '-map', '[o]',
+                    '-ar', '48000', '-t', '%.2f' % total, out_wav], check=True)
+    print('wrote', out_wav, round(total, 2), 's')
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:4])

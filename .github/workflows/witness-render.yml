@@ -1,0 +1,121 @@
+name: WITNESS film render (Blender CPU on Actions, parallel)
+
+# Push witness/current.txt = "<story> <scene> [spp]"  (e.g. "ba9t ba9t 32")
+# -> Cycles frames (1920x804, 2.39:1) on free runners (keeps 4 job slots spare for live streams)
+# -> synthesised sound design + Kokoro voice (previews/witness/<story>/voice.flac) -> film look, subtitles, titles
+# -> previews/witness/<story>/film.mp4. Nothing is uploaded anywhere.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["witness/current.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency: { group: witness-render, cancel-in-progress: false }
+
+env:
+  MAXPARTS: "16"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      story: ${{ steps.v.outputs.story }}
+      scene: ${{ steps.v.outputs.scene }}
+      spp: ${{ steps.v.outputs.spp }}
+      parts: ${{ steps.slots.outputs.parts }}
+      plist: ${{ steps.slots.outputs.plist }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          read STORY SCENE SPP < witness/current.txt
+          echo "story=$STORY" >> $GITHUB_OUTPUT; echo "scene=$SCENE" >> $GITHUB_OUTPUT; echo "spp=${SPP:-32}" >> $GITHUB_OUTPUT
+      - name: Free runner slots (keep 4 spare for live streams)
+        id: slots
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          BUSY=0
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs?status=in_progress&per_page=100" --jq '.workflow_runs[].id'); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs?per_page=100" --jq '[.jobs[]|select(.status=="in_progress" or .status=="queued")]|length'); BUSY=$((BUSY+n))
+          done
+          P=$((20 - BUSY - 4)); [ $P -gt $MAXPARTS ] && P=$MAXPARTS; [ $P -lt 4 ] && P=4
+          echo "busy=$BUSY parts=$P"; echo "parts=$P" >> $GITHUB_OUTPUT
+          echo "plist=$(python3 -c "print(list(range($P)))")" >> $GITHUB_OUTPUT
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: { part: "${{ fromJSON(needs.plan.outputs.plist) }}" }
+    env:
+      STORY: ${{ needs.plan.outputs.story }}
+      SCENE: ${{ needs.plan.outputs.scene }}
+      SPP: ${{ needs.plan.outputs.spp }}
+      PARTS: ${{ needs.plan.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Install Blender (bpy)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libegl-mesa0 libgl1-mesa-dri libgbm1 > /dev/null || true
+          pip install -q "bpy==5.3.*" pillow || pip install -q bpy pillow
+      - name: Render every ${{ env.PARTS }}th frame
+        run: |
+          mkdir -p /tmp/frames
+          cat > /tmp/run_reel.py <<'PY'
+          import sys, os
+          sys.argv = ['blender', '--'] + sys.argv[1:]
+          __file__ = os.path.abspath('story4/reel.py')
+          exec(compile(open(__file__).read(), __file__, 'exec'))
+          PY
+          RES=$(python3 -c "import json;r=json.load(open('witness/$STORY/shots.json')).get('res',[1920,804]);print(r[0],r[1])")
+          read W H <<< "$RES"
+          timeout 285m python /tmp/run_reel.py witness/$STORY/shots.json $SCENE /tmp/frames $W $H $SPP CPU --part ${{ matrix.part }}/$PARTS 2>&1 | grep -E "^shot|Error|Traceback" || true
+          ls /tmp/frames | wc -l
+          mv /tmp/frames/render_log.json /tmp/frames/render_log_p${{ matrix.part }}.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "frames-${{ matrix.part }}", path: /tmp/frames, compression-level: 0 }
+
+  compose:
+    needs: [plan, render]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      STORY: ${{ needs.plan.outputs.story }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy scipy pillow
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", path: /tmp/frames, merge-multiple: true }
+      - name: Sound + compose
+        run: |
+          ls /tmp/frames | wc -l
+          D=previews/witness/$STORY; mkdir -p $D
+          python -m witness.sfx witness/$STORY/shots.json $D/voice.flac /tmp/mix.wav
+          python -m witness.post compose witness/$STORY/shots.json /tmp/frames $D/timeline.json /tmp/mix.wav $D/film.mp4
+          cp /tmp/frames/render_log_p*.json $D/ 2>/dev/null || true
+          ls -la $D
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: film, path: "previews/witness/${{ env.STORY }}/film.mp4" }
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/witness || true
+          git commit -qm "witness: film $STORY [skip ci]" && git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
