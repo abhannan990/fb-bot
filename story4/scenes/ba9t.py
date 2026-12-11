@@ -2,7 +2,7 @@
 Indian Ocean; St Elmo's fire on the windscreen, glowing engines, all four engines flame out, 23 minutes of gliding.
 Units: metres. Plane: story3/assets/sketchfab/b747_200b_hd.glb (Marco Aero, CC-BY), nose +Y, tail -71 m, livery
 repainted (witness/assets) so no airline branding. Timeline: witness/ba9t/shots.json (16:9)."""
-import bpy, math, os, random
+import bpy, math, os, random, time
 from mathutils import Vector, Matrix
 from story4 import kit as K
 from witness import crew
@@ -387,7 +387,7 @@ SEATX = [-2.45, -1.95, -0.95, -0.45, 0.05, 0.55, 1.95, 2.45]   # 2-4-2, aisles a
 CEIL = 0.62
 
 
-def cabin(haze=0.06, lights=1.0, warm=(1.0, 0.82, 0.6), people=0.85, seed=4, real_rows=None, cam_x=0.0, max_real=20):   # 40 OOM'd the runner
+def cabin(haze=0.06, lights=1.0, warm=(1.0, 0.82, 0.6), people=0.85, seed=4, real_seats=None, max_real=6):   # each is a full person: 6 = ~5 GB, 10 min build
     """inside the main deck: hull hidden, dim cabin light, smoke haze (smelled of sulphur), passengers seen from behind"""
     for nm in ('Object_18', 'Object_22', 'Object_20'):
         o = bpy.data.objects.get(nm)
@@ -410,7 +410,7 @@ def cabin(haze=0.06, lights=1.0, warm=(1.0, 0.82, 0.6), people=0.85, seed=4, rea
         for n in sm.node_tree.nodes:                            # and paint them out of the seat texture (plain seat backs)
             if n.type == 'TEX_IMAGE' and n.image and n.image.size[0] == 1024 and any(l.to_socket.name == 'Base Color' for l in n.outputs[0].links):
                 n.image = bpy.data.images.load(os.path.join(ART, 'b747_seats_base.png'))
-    near = [(x, y) for y in (real_rows or []) for x in SEATX][:max_real] if crew.cast.available() else []
+    near = [s_ for s_ in (real_seats or []) if s_[1] in ROWS][:max_real] if crew.cast.available() else []
     if near: real_passengers(near, seed)
     passengers(people, seed, skip=set(near))
 
@@ -420,7 +420,7 @@ def real_passengers(seats, seed):
     once (posed exactly like the crew); the other seats get LINKED duplicates (rig + meshes + hair duplicated together,
     sharing mesh data), so the deformation stays right and memory stays low."""
     rnd = random.Random(seed)
-    people = []
+    people, heads = [], []; t0 = time.time()
     for k, (x, y) in enumerate(seats):
         if k < len(PAX):
             arm, objs = crew.seated(PAX[k], (x, y + 0.1, -0.7), math.pi / 2, 6, arms='lap', seed=20 + k, idle=0.0)
@@ -443,12 +443,16 @@ def real_passengers(seats, seed):
             objs = [o for o in bpy.data.objects if o not in before]
             arm = next((o for o in objs if o.type == 'ARMATURE'), None)
             if arm is None: continue
-        bpy.context.view_layer.update()
-        hd = crew.head_pos(arm)
+        if k < len(PAX):
+            bpy.context.view_layer.update(); hd = crew.head_pos(arm)
+        else:
+            hd = heads[k % len(people)]          # a fresh duplicate sits exactly where its original was put (no update)
         tgt = Vector((x + rnd.uniform(-0.03, 0.03), y + 0.24, -0.1 + rnd.uniform(-0.04, 0.03)))
         R = Matrix.Translation(tgt) @ Matrix.Rotation(rnd.uniform(-0.15, 0.15), 4, 'Z') @ Matrix.Translation(-hd)
         for o in [o for o in objs if o.parent is None or o.parent not in objs]:
             o.matrix_world = R @ o.matrix_world
+        if k < len(PAX): heads.append(tgt.copy())
+        print('dbg pax', k, round(time.time() - t0, 1), 's', flush=True)
     print('dbg real passengers', len(seats), 'loaded', len(people), flush=True)
 
 
@@ -516,13 +520,13 @@ def attendant(dur, y0=-46.6, x=-1.4):
 
 
 def s4(dur):   # 24.1 "Smoke that smelled of sulphur" - haze drifting over the passengers
-    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.1, real_rows=ROWS[0:3], cam_x=-1.4)   # attendant() left out: MPFB walk retarget walks backwards into the lens (TODO)
+    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.13, real_seats=[(-1.95, ROWS[1]), (-0.95, ROWS[1]), (-0.45, ROWS[2]), (0.55, ROWS[1]), (-2.45, ROWS[2]), (0.05, ROWS[3])])   # attendant() left out: MPFB walk retarget walks backwards into the lens (TODO)
     c = cam(28)
     K.path_cam(c, lambda u: ((-1.4, -48.6 + 0.8 * u, 0.22), (-0.9, -30, -0.3)), dur, shake=0.004)
 
 
 def s8(dur):   # 41.0 captain's announcement: masks drop over the passengers
-    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.07, lights=0.8, real_rows=ROWS[7:10], cam_x=1.4); masks(dur, t_drop=0.5, rows=ROWS[6:12])
+    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.09, lights=0.8, real_seats=[(1.95, ROWS[8]), (0.55, ROWS[8]), (2.45, ROWS[9]), (0.05, ROWS[9]), (-0.45, ROWS[8]), (1.95, ROWS[10])]); masks(dur, t_drop=0.5, rows=ROWS[6:12])
     c = cam(30)
     K.path_cam(c, lambda u: ((1.4, -37.7 + 0.9 * u, 0.3), (0.8, -20, -0.3)), dur, shake=0.004)
 
