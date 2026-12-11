@@ -3,7 +3,7 @@ Indian Ocean; St Elmo's fire on the windscreen, glowing engines, all four engine
 Units: metres. Plane: story3/assets/sketchfab/b747_200b_hd.glb (Marco Aero, CC-BY), nose +Y, tail -71 m, livery
 repainted (witness/assets) so no airline branding. Timeline: witness/ba9t/shots.json (16:9)."""
 import bpy, math, os, random
-from mathutils import Vector
+from mathutils import Vector, Matrix
 from story4 import kit as K
 from witness import crew
 
@@ -415,7 +415,7 @@ def cabin(haze=0.06, lights=1.0, warm=(1.0, 0.82, 0.6), people=0.85, seed=4):
 
 
 def real_passengers(frac, seed, rows=None):
-    """realistic MPFB passengers seen from behind: each cast member is seated once, then instanced over the seats"""
+    """realistic MPFB passengers seen from behind: each cast member is seated once, frozen, then copied over the seats"""
     rnd = random.Random(seed)
     sc = bpy.context.scene; colls = []
     for i, nm in enumerate(PAX):
@@ -436,22 +436,44 @@ def real_passengers(frac, seed, rows=None):
                     im = getattr(n, 'image', None)
                     if im and im.size[0] > 1024 and not im.get('small'):
                         k = 1024 / im.size[0]; im.scale(1024, max(1, int(im.size[1] * k))); im['small'] = 1
-        col = bpy.data.collections.new('pax_' + nm); sc.collection.children.link(col)   # in scene: rigs evaluate
-        park = Vector((i * 3.0, 0, -200.0))
-        for o in [o for o in objs if o.parent is None]: o.location += park
-        bpy.context.view_layer.update(); hd = hd + park
-        for o in objs:
-            for c in list(o.users_collection): c.objects.unlink(o)
-            col.objects.link(o)
-        col.instance_offset = hd                                 # instance origin = base of the skull
-        colls.append(col)
+        colls.append(bake_static(objs, arm, hd))
     for y in (rows or ROWS):
         for x in SEATX:
             if rnd.random() > frac: continue
-            e = bpy.data.objects.new('pax', None); sc.collection.objects.link(e)
-            e.instance_type = 'COLLECTION'; e.instance_collection = rnd.choice(colls)
-            e.location = (x + rnd.uniform(-0.03, 0.03), y + 0.24 + rnd.uniform(-0.03, 0.03), -0.14 + rnd.uniform(-0.05, 0.04))
-            e.rotation_euler = (0, 0, rnd.uniform(-0.18, 0.18)); k = rnd.uniform(0.95, 1.04); e.scale = (k, k, k)
+            parts = rnd.choice(colls)
+            M = (Matrix.Translation((x + rnd.uniform(-0.03, 0.03), y + 0.24 + rnd.uniform(-0.03, 0.03), -0.14 + rnd.uniform(-0.05, 0.04)))
+                 @ Matrix.Rotation(rnd.uniform(-0.18, 0.18), 4, 'Z') @ Matrix.Scale(rnd.uniform(0.95, 1.04), 4))
+            for part, rel in parts:
+                c = part.copy(); sc.collection.objects.link(c); c.hide_render = False; c.hide_viewport = False
+                c.matrix_world = M @ rel
+
+
+def bake_static(objs, arm, hd):
+    """freeze a posed person into static meshes/curves (no rig): copies then share the data, so a full cabin of
+    passengers costs little memory and needs no rig evaluation. Returns [(object, matrix relative to the head)]."""
+    sc = bpy.context.scene; sc.frame_set(1); bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get(); out = []
+    for o in objs:
+        if o.type == 'MESH' and not o.hide_render:
+            me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+            b = bpy.data.objects.new(o.name + '_pax', me); b.matrix_world = o.matrix_world.copy()
+            out.append(b)
+        elif o.type == 'CURVES' and not o.hide_render:
+            try:
+                with bpy.context.temp_override(object=o, active_object=o, selected_objects=[o], selected_editable_objects=[o]):
+                    bpy.ops.object.convert(target='CURVES')
+                mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = mw; out.append(o); continue
+            except Exception as e: print('pax hair convert failed', o.name, e, flush=True)
+    keep = set(out)
+    for o in objs:
+        if o not in keep and o.name in bpy.data.objects: bpy.data.objects.remove(o, do_unlink=True)
+    T = Matrix.Translation(-hd)
+    res = []
+    for b in out:
+        if b.name not in bpy.context.scene.objects: pass
+        res.append((b, T @ b.matrix_world.copy()))
+        if b.users_collection: b.hide_render = True; b.hide_viewport = True      # the template itself stays hidden
+    return res
 
 
 def passengers(frac, seed):
@@ -509,6 +531,11 @@ def attendant(dur, y0=-46.6, x=-1.4):
     a = DR.person(ATTENDANT if crew.cast.available() else 'girl_red', (x, y0, 0), math.pi / 2, '02_01.bvh', int(dur * K.FPS) + 3, src_from=40, loop=True)
     for o in DR.ROOTS.get(a.name, []): o.location.z += FLOOR
     DR.show_all()
+    bpy.context.scene.frame_set(30); bpy.context.view_layer.update()
+    from story4 import mocap
+    tb = mocap.find_bones(a)
+    print('dbg attendant hips', tuple(round(v, 2) for v in a.matrix_world @ a.pose.bones[tb['hips']].head),
+          'head', tuple(round(v, 2) for v in a.matrix_world @ a.pose.bones[tb['head']].head), 'scale', tuple(round(v, 3) for v in a.matrix_world.to_scale()), flush=True)
     return a
 
 
