@@ -453,8 +453,21 @@ def masks(dur, t_drop=0.4, rows=None, f0=1, seed=9):
                 piv.rotation_euler = (a, a * 0.5, 0); piv.keyframe_insert('rotation_euler', frame=f0 + f)
 
 
+FLOOR = -1.52
+
+
+def attendant(dur, y0=-46.6, x=-1.4):
+    """a flight attendant walking away from camera down the smoky aisle (CMU walk mocap)"""
+    from story4.scenes import door as DR
+    DR.HIDDEN.clear()
+    a = DR.person(ATTENDANT if crew.cast.available() else 'girl_red', (x, y0, 0), math.pi / 2, '02_01.bvh', int(dur * K.FPS) + 3, src_from=40, loop=True)
+    for o in DR.ROOTS.get(a.name, []): o.location.z += FLOOR
+    DR.show_all()
+    return a
+
+
 def s4(dur):   # 24.1 "Smoke that smelled of sulphur" - haze drifting over the passengers
-    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.1)
+    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.1); attendant(dur)
     c = cam(28)
     K.path_cam(c, lambda u: ((-1.4, -48.6 + 0.8 * u, 0.22), (-0.9, -30, -0.3)), dur, shake=0.004)
 
@@ -575,16 +588,18 @@ def s10(dur):  # 52.8 "A small problem. We had twenty-three minutes before we hi
 
 
 
-def handset(hd):
-    """1980s cockpit PA handset: chunky grip, round mouthpiece at his mouth, coiled cord hanging down"""
+def handset(cap, hd):
+    """1980s cockpit PA handset held in the right hand, mouthpiece at his lips, coiled cord hanging down"""
+    from story4 import mocap
+    tb = mocap.find_bones(cap); hand = cap.matrix_world @ cap.pose.bones[tb['r_hand']].tail
+    mouth = hd + Vector((0.005, 0.112, -0.05))
     m = K.mat('handset', (0.025, 0.025, 0.027), 0.0, 0.42)
-    mouth = hd + Vector((0.03, 0.11, -0.075))
-    piv = K.empty(tuple(mouth), (math.radians(-20), math.radians(10), math.radians(25)), name='handset')
-    grip = K.cyl((0, -0.01, -0.09), 0.019, 0.17, m, name='grip'); grip.parent = piv
-    cap = K.cyl((0, 0.0, 0.0), 0.03, 0.028, m, rot=(math.radians(90), 0, 0), name='mouthpiece'); cap.parent = piv
-    key = K.box((0.0, 0.017, -0.08), (0.012, 0.01, 0.03), K.mat('ptt', (0.1, 0.1, 0.1), 0.0, 0.5), name='ptt'); key.parent = piv
-    pts = [(0.012 * math.cos(a), -0.01 + 0.012 * math.sin(a), -0.18 - a * 0.004) for a in [i * 0.5 for i in range(140)]]
-    cord = K.poly_curve(pts, 0.0028, m, name='cord'); cord.parent = piv
+    low = hand + Vector((0.0, 0.035, -0.02))
+    K.line(tuple(low), tuple(mouth + Vector((0, 0.02, -0.03))), 0.017, m, name='grip')
+    d = (mouth - low).normalized()
+    cap_ = K.cyl(tuple(mouth + Vector((0, 0.02, 0))), 0.028, 0.03, m, rot=(math.radians(90), 0, 0), name='mouthpiece')
+    pts = [tuple(low + Vector((0.012 * math.cos(i * 0.5), 0.012 * math.sin(i * 0.5), -0.004 * i * 0.5))) for i in range(140)]
+    K.poly_curve(pts, 0.0028, m, name='cord')
 
 
 def s_pa(dur):  # 41.0 the captain on the PA: "Ladies and gentlemen, this is your captain speaking."
@@ -597,7 +612,7 @@ def s_pa(dur):  # 41.0 the captain on the PA: "Ladies and gentlemen, this is you
     cap, _ = crew.seated(CAPTAIN, SEAT_C, math.pi / 2, int(dur * K.FPS) + 2, arms='pa', seed=1, idle=0.6)
     hd = crew.head_pos(cap)
     # handset in the right hand, at his mouth
-    handset(hd)
+    handset(cap, hd)
     K.area('face_key', tuple(hd + Vector((0.3, 0.7, -0.3))), 4, 0.35, (1.0, 0.85, 0.68), tgt=tuple(hd))
     K.area('face_blue', tuple(hd + Vector((-0.6, 0.9, 0.4))), 3, 0.6, ELMO, tgt=tuple(hd))
     c = cam(35)

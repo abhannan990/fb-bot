@@ -103,6 +103,9 @@ def seated(name, hips, face, frames, arms='yoke', tint=None, idle=1.0, seed=1, a
     for o in roots: o.matrix_world = Matrix.Rotation(turn, 4, 'Z') @ o.matrix_world      # glTF roots use quaternions
     bpy.context.view_layer.update()
     for pb in arm.pose.bones: pb.rotation_mode = 'QUATERNION'
+    # skin, clothes and strand hair re-evaluate on every pose update: hide them while posing (minutes -> seconds)
+    hidden = [o for o in new if o is not arm and o.type in ('MESH', 'CURVES', 'CURVE') and not o.hide_viewport]
+    for o in hidden: o.hide_viewport = True
     rnd = random.Random(seed)
     keys = arm_keys or [(1, arms)]
     step = 6
@@ -119,6 +122,7 @@ def seated(name, hips, face, frames, arms='yoke', tint=None, idle=1.0, seed=1, a
         pose(arm, tb, face, cur, jit)
         for r in roles + ['head']:
             if r in tb: arm.pose.bones[tb[r]].keyframe_insert('rotation_quaternion', frame=f)
+    for o in hidden: o.hide_viewport = False
     bpy.context.scene.frame_set(1); bpy.context.view_layer.update()
     d = Vector(hips) - P('hips')
     for o in roots: o.location += d

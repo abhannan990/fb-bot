@@ -155,7 +155,7 @@ def person(name, loc, face, bvh, frames, src_from=1, root=True, every=5, tint=No
     turn = face - math.atan2(fwd.y, fwd.x)
     for o in roots:
         o.scale = o.scale * k
-        o.rotation_euler.z += turn
+        o.rotation_mode = 'XYZ'; o.rotation_euler.z += turn      # glTF roots come in as quaternions
     bpy.context.view_layer.update()
     foot = min(P('l_toe').z, P('r_toe').z); c = (P('l_toe') + P('r_toe')) / 2
     for o in roots: o.location += Vector((loc[0] - c.x, loc[1] - c.y, -foot + 0.02))
