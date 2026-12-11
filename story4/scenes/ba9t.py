@@ -387,7 +387,7 @@ SEATX = [-2.45, -1.95, -0.95, -0.45, 0.05, 0.55, 1.95, 2.45]   # 2-4-2, aisles a
 CEIL = 0.62
 
 
-def cabin(haze=0.06, lights=1.0, warm=(1.0, 0.82, 0.6), people=0.85, seed=4, real_seats=None, max_real=6):   # each is a full person: 6 = ~5 GB, 10 min build
+def cabin(haze=0.06, lights=1.0, warm=(1.0, 0.82, 0.6), people=0.85, seed=4, real_seats=None, max_real=6, sphere_from=-99.0):   # each is a full person: 6 = ~5 GB, 10 min build
     """inside the main deck: hull hidden, dim cabin light, smoke haze (smelled of sulphur), passengers seen from behind"""
     for nm in ('Object_18', 'Object_22', 'Object_20'):
         o = bpy.data.objects.get(nm)
@@ -412,7 +412,7 @@ def cabin(haze=0.06, lights=1.0, warm=(1.0, 0.82, 0.6), people=0.85, seed=4, rea
                 n.image = bpy.data.images.load(os.path.join(ART, 'b747_seats_base.png'))
     near = [s_ for s_ in (real_seats or []) if s_[1] in ROWS][:max_real] if crew.cast.available() else []
     if near: real_passengers(near, seed)
-    passengers(people, seed, skip=set(near))
+    passengers(people, seed, skip=set(near), y_min=sphere_from if near else -99.0)   # near rows: real people or empty seats
 
 
 def real_passengers(seats, seed):
@@ -456,7 +456,7 @@ def real_passengers(seats, seed):
     print('dbg real passengers', len(seats), 'loaded', len(people), flush=True)
 
 
-def passengers(frac, seed, skip=()):
+def passengers(frac, seed, skip=(), y_min=-99.0):
     """backs of heads above the seat backs (no faces: we always film from behind)"""
     rnd = random.Random(seed)
     hairs = [K.mat(f'hair{i}', c, 0.0, 0.55, sss=0.0) for i, c in enumerate(((0.012, 0.009, 0.008), (0.05, 0.03, 0.018),
@@ -465,7 +465,7 @@ def passengers(frac, seed, skip=()):
     cloth = [K.mat(f'cl{i}', c, 0.0, 0.8) for i, c in enumerate(((0.05, 0.06, 0.09), (0.2, 0.2, 0.22), (0.3, 0.12, 0.08), (0.5, 0.48, 0.44)))]
     for y in ROWS:
         for x in SEATX:
-            if rnd.random() > frac or (x, y) in skip: continue
+            if rnd.random() > frac or (x, y) in skip or y < y_min: continue
             hx = x + rnd.uniform(-0.04, 0.04); hy = y + 0.2; hz = -0.03 + rnd.uniform(-0.06, 0.05)
             skin = rnd.choice(skins)
             h = K.sphere((hx, hy, hz), 0.1, skin, name='head'); h.scale = (0.85, 1.0, 1.15)
@@ -520,13 +520,13 @@ def attendant(dur, y0=-46.6, x=-1.4):
 
 
 def s4(dur):   # 24.1 "Smoke that smelled of sulphur" - haze drifting over the passengers
-    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.13, real_seats=[(-1.95, ROWS[1]), (-0.95, ROWS[1]), (-0.45, ROWS[2]), (0.55, ROWS[1]), (-2.45, ROWS[2]), (0.05, ROWS[3])])   # attendant() left out: MPFB walk retarget walks backwards into the lens (TODO)
+    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.13, real_seats=[(-1.95, ROWS[1]), (-0.95, ROWS[1]), (-0.45, ROWS[2]), (0.55, ROWS[1]), (-2.45, ROWS[2]), (0.05, ROWS[3])], sphere_from=ROWS[4])   # attendant() left out: MPFB walk retarget walks backwards into the lens (TODO)
     c = cam(28)
     K.path_cam(c, lambda u: ((-1.4, -48.6 + 0.8 * u, 0.22), (-0.9, -30, -0.3)), dur, shake=0.004)
 
 
 def s8(dur):   # 41.0 captain's announcement: masks drop over the passengers
-    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.09, lights=0.8, real_seats=[(1.95, ROWS[8]), (0.55, ROWS[8]), (2.45, ROWS[9]), (0.05, ROWS[9]), (-0.45, ROWS[8]), (1.95, ROWS[10])]); masks(dur, t_drop=0.5, rows=ROWS[6:12])
+    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.09, lights=0.8, real_seats=[(1.95, ROWS[8]), (0.55, ROWS[8]), (2.45, ROWS[9]), (0.05, ROWS[9]), (-0.45, ROWS[8]), (1.95, ROWS[10])], sphere_from=ROWS[11]); masks(dur, t_drop=0.5, rows=ROWS[6:12])
     c = cam(30)
     K.path_cam(c, lambda u: ((1.4, -37.7 + 0.9 * u, 0.3), (0.8, -20, -0.3)), dur, shake=0.004)
 
