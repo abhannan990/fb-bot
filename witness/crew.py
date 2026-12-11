@@ -4,7 +4,7 @@ stand-in, posed seated by aiming bones (works on any rig mocap.find_bones unders
     arm = crew.seated('man_heavy', hips=(-0.6, -6.15, 2.47), face=math.pi/2, frames=140, arms='yoke')
 """
 import bpy, math, os, random
-from mathutils import Vector, Matrix
+from mathutils import Vector, Matrix, Quaternion
 from story4 import mocap, cast
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -17,7 +17,7 @@ def _load(name, tint=None):
     real = name in cast.NAMES and cast.available()
     if real:
         arm, new = cast.load(name)
-        uniform(new)
+        if not name.startswith('crew_'): uniform(new)      # crew_* wear their own navy suit, white shirt and tie
     else:
         before = set(bpy.data.objects)
         bpy.ops.import_scene.gltf(filepath=os.path.join(CHARS, 'man_game.glb'))
@@ -69,9 +69,37 @@ POSES = {
                  ('l_fore', 'l_hand', (1, 0.3, 0.25)), ('r_fore', 'r_hand', (1, 0.35, 0.05))],
     'pa': [('l_arm', 'l_fore', (0.55, -0.05, -0.8)), ('r_arm', 'r_fore', (0.35, 0.3, -0.75)),
            ('l_fore', 'l_hand', (1, 0.3, 0.25)), ('r_fore', 'r_hand', (0.25, -0.45, 1))],
+    'lap': [('l_arm', 'l_fore', (0.3, -0.08, -1)), ('r_arm', 'r_fore', (0.3, 0.08, -1)),
+            ('l_fore', 'l_hand', (1, 0.15, -0.15)), ('r_fore', 'r_hand', (1, -0.15, -0.15))],
     'panel': [('l_arm', 'l_fore', (0.8, -0.1, -0.45)), ('r_arm', 'r_fore', (0.8, 0.1, -0.45)),
               ('l_fore', 'l_hand', (1, 0.2, 0.55)), ('r_fore', 'r_hand', (1, -0.2, 0.55))],
 }
+
+
+GRIPS = {'pa': 'r', 'yoke': 'lr', 'throttle': 'lr', 'panel': '', 'lap': '', 'base': ''}
+
+
+def grip(arm, side, amt=1.0):
+    """close the hand (MPFB cmu_mb rig: one finger chain + thumb). Curl axis found from the hand's own geometry (finger
+    direction x thumb side = palm normal), so it works whatever way the palm faces after posing. Returns the bones it moved."""
+    P, T = ('Right', 'RThumb') if side == 'r' else ('Left', 'LThumb')
+    bones = arm.pose.bones; names = [P + 'FingerBase', P + 'HandFinger1']
+    if not all(n in bones for n in names + [T]): return []
+    M = arm.matrix_world; fb = bones[names[0]]; th = bones[T]
+    d = (M @ fb.tail - M @ fb.head).normalized()
+    t = M @ th.tail - M @ fb.head; t = t - d * t.dot(d)
+    if t.length < 1e-5: return []
+    n = (t.cross(d) if side == 'r' else d.cross(t)).normalized()          # palm normal
+    axis = d.cross(n).normalized()
+    for nm, ang in ((names[0], 55), (names[1], 70)):
+        pb = bones[nm]
+        q = Quaternion(axis, math.radians(ang * amt)) @ (M @ pb.matrix).to_quaternion()
+        mocap._set_world_rot(arm, pb, q); bpy.context.view_layer.update()
+    td = (M @ th.tail - M @ th.head).normalized(); ax = td.cross(n)
+    if ax.length > 1e-5:
+        q = Quaternion(ax.normalized(), math.radians(30 * amt)) @ (M @ th.matrix).to_quaternion()
+        mocap._set_world_rot(arm, th, q); bpy.context.view_layer.update()
+    return names + [T]
 
 
 def _frame(face):
@@ -122,6 +150,9 @@ def seated(name, hips, face, frames, arms='yoke', tint=None, idle=1.0, seed=1, a
         pose(arm, tb, face, cur, jit)
         for r in roles + ['head']:
             if r in tb: arm.pose.bones[tb[r]].keyframe_insert('rotation_quaternion', frame=f)
+        for sd in 'lr':
+            moved = grip(arm, sd, 1.0 if sd in GRIPS.get(cur, '') else 0.25)    # relaxed half-curl otherwise
+            for nm in moved: arm.pose.bones[nm].keyframe_insert('rotation_quaternion', frame=f)
     for o in hidden: o.hide_viewport = False
     bpy.context.scene.frame_set(1); bpy.context.view_layer.update()
     d = Vector(hips) - P('hips')

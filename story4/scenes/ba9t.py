@@ -358,7 +358,8 @@ def cockpit_light():
     K.point('overhead', (0, -7.4, 3.55), 3, (1.0, 0.8, 0.55), r=0.3)
 
 
-CAPTAIN, FO, ENGINEER, ATTENDANT = 'man_heavy', 'man_runner', 'old_man', 'woman_young'
+CAPTAIN, FO, ENGINEER, ATTENDANT = 'crew_captain', 'crew_fo', 'crew_engineer', 'crew_attendant'
+PAX = ['man_south_asian', 'man_runner', 'man_african', 'man_heavy', 'woman_young', 'woman_african', 'woman_asian', 'old_man']
 SEAT_C, SEAT_F, SEAT_E = (-0.6, -6.12, 2.5), (0.6, -6.12, 2.5), (0.78, -7.05, 2.5)
 
 
@@ -404,8 +405,37 @@ def cabin(haze=0.06, lights=1.0, warm=(1.0, 0.82, 0.6), people=0.85, seed=4):
     nt.links.new(nz.outputs['Fac'], mr.inputs['Value']); nt.links.new(mr.outputs['Result'], vs.inputs['Density'])
     nt.links.new(vs.outputs[0], nt.nodes['Material Output'].inputs['Volume']); hz.data.materials.append(hm)
     sm = bpy.data.materials.get('747CabinSeats_Material')     # seat-back screens did not exist in 1982: switch them off
-    if sm: sm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 0.0
-    passengers(people, seed)
+    if sm:
+        sm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 0.0
+        for n in sm.node_tree.nodes:                            # and paint them out of the seat texture (plain seat backs)
+            if n.type == 'TEX_IMAGE' and n.image and n.image.size[0] == 1024 and any(l.to_socket.name == 'Base Color' for l in n.outputs[0].links):
+                n.image = bpy.data.images.load(os.path.join(ART, 'b747_seats_base.png'))
+    if crew.cast.available(): real_passengers(people, seed)
+    else: passengers(people, seed)
+
+
+def real_passengers(frac, seed, rows=None):
+    """realistic MPFB passengers seen from behind: each cast member is seated once, then instanced over the seats"""
+    rnd = random.Random(seed)
+    sc = bpy.context.scene; colls = []
+    for i, nm in enumerate(PAX):
+        before = set(bpy.data.objects)
+        arm, new = crew.seated(nm, (0, 0, 0), math.pi / 2, 4, arms='lap', seed=10 + i, idle=0.0)
+        objs = [o for o in bpy.data.objects if o not in before]
+        hd = crew.head_pos(arm)
+        col = bpy.data.collections.new('pax_' + nm)
+        for o in objs:
+            for c in list(o.users_collection): c.objects.unlink(o)
+            col.objects.link(o)
+        col.instance_offset = hd                                 # instance origin = base of the skull
+        colls.append(col)
+    for y in (rows or ROWS):
+        for x in SEATX:
+            if rnd.random() > frac: continue
+            e = bpy.data.objects.new('pax', None); sc.collection.objects.link(e)
+            e.instance_type = 'COLLECTION'; e.instance_collection = rnd.choice(colls)
+            e.location = (x + rnd.uniform(-0.03, 0.03), y + 0.24 + rnd.uniform(-0.03, 0.03), -0.14 + rnd.uniform(-0.05, 0.04))
+            e.rotation_euler = (0, 0, rnd.uniform(-0.18, 0.18)); k = rnd.uniform(0.95, 1.04); e.scale = (k, k, k)
 
 
 def passengers(frac, seed):
@@ -604,7 +634,7 @@ def handset(cap, hd):
 
 def s_pa(dur):  # 41.0 the captain on the PA: "Ladies and gentlemen, this is your captain speaking."
     night(moon_dir=(0.3, 1.0, 0.25), moon=0.3); cloud_sea(dur=dur); r = plane(windows=2.0); engines(r, 'dead', dur)
-    cockpit_light()
+    K.point('panel_glow', (0, -6.2, 2.6), 4, (1.0, 0.75, 0.45), r=0.6)     # dimmer than the other cockpit shots: blue mood
     for nm in ('Object_18', 'Object_22'):
         o = bpy.data.objects.get(nm)
         if o: o.hide_render = True
@@ -613,8 +643,10 @@ def s_pa(dur):  # 41.0 the captain on the PA: "Ladies and gentlemen, this is you
     hd = crew.head_pos(cap)
     # handset in the right hand, at his mouth
     handset(cap, hd)
-    K.area('face_key', tuple(hd + Vector((0.3, 0.7, -0.3))), 4, 0.35, (1.0, 0.85, 0.68), tgt=tuple(hd))
-    K.area('face_blue', tuple(hd + Vector((-0.6, 0.9, 0.4))), 3, 0.6, ELMO, tgt=tuple(hd))
+    # light from the St Elmo's fire on the windscreen (blue, from ahead and above), dim amber instrument glow from below
+    K.area('face_blue', tuple(hd + Vector((0.25, 0.9, 0.35))), 12, 0.7, ELMO, tgt=tuple(hd))
+    K.area('face_rim', tuple(hd + Vector((-0.5, 0.6, 0.5))), 3, 0.5, ELMO, tgt=tuple(hd))
+    K.area('face_panel', tuple(hd + Vector((0.2, 0.6, -0.45))), 0.8, 0.4, (1.0, 0.7, 0.42), tgt=tuple(hd))
     c = cam(35)
     K.path_cam(c, lambda u: (tuple(hd + Vector((0.5 - 0.04 * u, 0.45 - 0.05 * u, 0.06))), tuple(hd + Vector((0.0, 0.0, -0.02)))), dur, shake=0.0015)
 

@@ -3,7 +3,8 @@ each with the CMU-named mocap rig (cmu_mb). load(name) appends one person (rig +
 import bpy, glob, os, time
 from mathutils import Vector
 
-NAMES = ['man_south_asian', 'man_runner', 'man_african', 'man_heavy', 'woman_young', 'woman_african', 'woman_asian', 'old_man']
+NAMES = ['man_south_asian', 'man_runner', 'man_african', 'man_heavy', 'woman_young', 'woman_african', 'woman_asian', 'old_man',
+         'crew_captain', 'crew_fo', 'crew_engineer', 'crew_attendant']
 
 
 def path():
