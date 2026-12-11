@@ -497,7 +497,7 @@ def attendant(dur, y0=-46.6, x=-1.4):
 
 
 def s4(dur):   # 24.1 "Smoke that smelled of sulphur" - haze drifting over the passengers
-    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.1); attendant(dur)
+    night(moon=0.2); r = plane(windows=0.0); attendant(dur); cabin(haze=0.1)   # mocap first: instanced passengers slow every frame step
     c = cam(28)
     K.path_cam(c, lambda u: ((-1.4, -48.6 + 0.8 * u, 0.22), (-0.9, -30, -0.3)), dur, shake=0.004)
 
