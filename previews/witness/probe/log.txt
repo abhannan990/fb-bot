@@ -1,35 +1,35 @@
 == 4 2.1 30 1280 536 32
-00:00.302  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast man_south_asian 12 objects 6.4 s pinned to head: ['man_south_asian.eyelashes01', 'man_south_asian.high-poly', 'man_south_asian.teeth_base', 'man_south_asian.tongue01', 'man_south_asian.eyebrow001']
-dbg pax 0 18.1 s
-cast woman_young 11 objects 11.6 s pinned to head: ['woman_young.eyelashes01', 'woman_young.tongue01', 'woman_young.high-poly', 'woman_young.teeth_base', 'woman_young.eyebrow010']
-dbg pax 1 47.5 s
-cast man_african 11 objects 15.3 s pinned to head: ['man_african.high-poly', 'man_african.teeth_base', 'man_african.tongue01', 'man_african.eyelashes01', 'man_african.eyebrow001']
-dbg pax 2 74.6 s
-cast woman_asian 11 objects 21.1 s pinned to head: ['woman_asian.eyelashes01', 'woman_asian.tongue01', 'woman_asian.high-poly', 'woman_asian.teeth_base', 'woman_asian.eyebrow010']
-dbg pax 3 105.3 s
-cast old_man 13 objects 29.7 s pinned to head: ['old_man.high-poly', 'old_man.eyelashes01', 'old_man.teeth_base', 'old_man.eyebrow004', 'old_man.tongue01']
-dbg pax 4 152.5 s
-cast man_heavy 11 objects 36.6 s pinned to head: ['man_heavy.eyebrow004', 'man_heavy.tongue01', 'man_heavy.eyelashes01', 'man_heavy.high-poly', 'man_heavy.teeth_base']
-dbg pax 5 198.8 s
+00:00.425  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast man_south_asian 12 objects 9.4 s pinned to head: ['man_south_asian.tongue01', 'man_south_asian.eyebrow001', 'man_south_asian.eyelashes01', 'man_south_asian.teeth_base', 'man_south_asian.high-poly']
+dbg pax 0 26.6 s
+cast woman_young 11 objects 20.8 s pinned to head: ['woman_young.eyebrow010', 'woman_young.high-poly', 'woman_young.eyelashes01', 'woman_young.tongue01', 'woman_young.teeth_base']
+dbg pax 1 73.8 s
+cast man_african 11 objects 29.1 s pinned to head: ['man_african.eyebrow001', 'man_african.high-poly', 'man_african.teeth_base', 'man_african.tongue01', 'man_african.eyelashes01']
+dbg pax 2 120.6 s
+cast woman_asian 11 objects 35.9 s pinned to head: ['woman_asian.high-poly', 'woman_asian.eyelashes01', 'woman_asian.teeth_base', 'woman_asian.tongue01', 'woman_asian.eyebrow010']
+dbg pax 3 170.8 s
+cast old_man 13 objects 46.1 s pinned to head: ['old_man.eyebrow004', 'old_man.high-poly', 'old_man.tongue01', 'old_man.eyelashes01', 'old_man.teeth_base']
+dbg pax 4 242.7 s
+cast man_heavy 11 objects 52.5 s pinned to head: ['man_heavy.eyebrow004', 'man_heavy.tongue01', 'man_heavy.teeth_base', 'man_heavy.eyelashes01', 'man_heavy.high-poly']
+dbg pax 5 309.7 s
 dbg real passengers 6 loaded 6
-still 4 built in 253.8 s, RSS 5429 MB
-still 4 30 349.2 s (render 95.4 s)
+still 4 built in 381.8 s, RSS 5218 MB
+still 4 30 530.3 s (render 148.5 s)
 == 9 2.7 40 1280 536 32
-00:00.276  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast man_south_asian 12 objects 6.3 s pinned to head: ['man_south_asian.eyelashes01', 'man_south_asian.teeth_base', 'man_south_asian.tongue01', 'man_south_asian.eyebrow001', 'man_south_asian.high-poly']
-dbg pax 0 18.0 s
-cast woman_young 11 objects 11.1 s pinned to head: ['woman_young.tongue01', 'woman_young.teeth_base', 'woman_young.high-poly', 'woman_young.eyebrow010', 'woman_young.eyelashes01']
-dbg pax 1 47.2 s
-cast man_african 11 objects 14.1 s pinned to head: ['man_african.high-poly', 'man_african.teeth_base', 'man_african.tongue01', 'man_african.eyebrow001', 'man_african.eyelashes01']
-dbg pax 2 73.1 s
-cast woman_asian 11 objects 17.6 s pinned to head: ['woman_asian.eyebrow010', 'woman_asian.high-poly', 'woman_asian.eyelashes01', 'woman_asian.tongue01', 'woman_asian.teeth_base']
-dbg pax 3 100.3 s
-cast old_man 13 objects 24.0 s pinned to head: ['old_man.tongue01', 'old_man.eyebrow004', 'old_man.eyelashes01', 'old_man.teeth_base', 'old_man.high-poly']
-dbg pax 4 141.7 s
-cast man_heavy 11 objects 34.4 s pinned to head: ['man_heavy.tongue01', 'man_heavy.eyebrow004', 'man_heavy.eyelashes01', 'man_heavy.teeth_base', 'man_heavy.high-poly']
-dbg pax 5 185.9 s
+00:00.390  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast man_south_asian 12 objects 9.3 s pinned to head: ['man_south_asian.high-poly', 'man_south_asian.teeth_base', 'man_south_asian.eyelashes01', 'man_south_asian.tongue01', 'man_south_asian.eyebrow001']
+dbg pax 0 26.4 s
+cast woman_young 11 objects 20.8 s pinned to head: ['woman_young.high-poly', 'woman_young.teeth_base', 'woman_young.eyebrow010', 'woman_young.eyelashes01', 'woman_young.tongue01']
+dbg pax 1 73.6 s
+cast man_african 11 objects 29.4 s pinned to head: ['man_african.eyebrow001', 'man_african.high-poly', 'man_african.teeth_base', 'man_african.tongue01', 'man_african.eyelashes01']
+dbg pax 2 120.4 s
+cast woman_asian 11 objects 37.5 s pinned to head: ['woman_asian.tongue01', 'woman_asian.eyebrow010', 'woman_asian.high-poly', 'woman_asian.eyelashes01', 'woman_asian.teeth_base']
+dbg pax 3 172.3 s
+cast old_man 13 objects 45.3 s pinned to head: ['old_man.eyebrow004', 'old_man.tongue01', 'old_man.high-poly', 'old_man.eyelashes01', 'old_man.teeth_base']
+dbg pax 4 243.4 s
+cast man_heavy 11 objects 50.9 s pinned to head: ['man_heavy.eyebrow004', 'man_heavy.high-poly', 'man_heavy.teeth_base', 'man_heavy.eyelashes01', 'man_heavy.tongue01']
+dbg pax 5 308.8 s
 dbg real passengers 6 loaded 6
-still 9 built in 246.7 s, RSS 5544 MB
-still 9 40 344.7 s (render 98.0 s)
-== # r6
+still 9 built in 363.5 s, RSS 5204 MB
+still 9 40 520.9 s (render 157.4 s)
+== # r7
