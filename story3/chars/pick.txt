@@ -1,12 +1,8 @@
 # uid slug  (CC-BY: credit the author in every video description; credits.json is written on fetch)
-a69c8962f4a14ea89bf623d716a81411 man_game     # Free Cartoon Game Man Character (Rigged) - Canino3d
-92b4b22d14194be191c0df00f6e62b3d boy_hoodie   # Free Stylized Cartoon Game Boy Character - Canino3d
-dcaa822909ae4e04ad7eb85bc371a8c4 girl_red     # Free Stylized Cartoon Girl Rigged - Canino3d
-c92355c9f57d467a9dfca2d05e52d376 girl_pixar   # Pixar style girl (rigging) - Black vizual
-83d8d29ae74e4eb89775c9c0c7bc5e45 grandpa      # Grandpa - Kadre
-2c65f1af604847429f1ca44157ca4bfa kids_set     # Set of cartoon characters - Pavlov DR
-1aeed15974ab4fc2b819e30df6347334 henry        # Henry (Animated Cartoon Character) - Jungle Jim
-098da3465c9142948e912acfd80384ba old_man      # Old Man Character - logbitaher244
-9c89a438a5e940e59a0f9a07c22d6ade doctor       # Doctor - BrushDip
-972a7385a44f40179868adcad7055165 girl_toon    # Toon Girl Character - silentsheri
-db62a970abc549f58f8be3f53ac96f94 boy_asian    # cartoon Asian Boy - giyas3dartist
+# WITNESS #1 assets
+e36d53fd8322429b9a0232155f8fb5c9 b747_200_white   # Boeing 747 200 - zairiq-zairiq-123-pixar-cars-bfdi (by, 18207 faces)
+9da44b791c0a4781a40d4749ab63e3aa b747_200b_hd   # Boeing 747-200B - Marco Aero (by, 324724 faces)
+74c6aceed86b4a41aaad3b93afc3e262 turbofan_cutaway   # Turbine | Turbofan Engine | Jet Engine - blenderbirb (by, 235986 faces)
+4293edb2f4aa4cb3bac49c6afb8c0b86 cabin_pieces   # Airplane Cabin Pieces. - drspalumbo (by, 9870 faces)
+b40dfe1527ca429b8c136573a3969e95 a380_interior   # airbus a380 x-liner air with interior - Sakuri-Avlinear (by, 127771 faces)
+6e56e0105aca48c59ddff25d9c17f2c0 b747_untextured   # Boeing-747 (UNTEXTURED) - MIKErowaveoven (by-sa, 123776 faces)
