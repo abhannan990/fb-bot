@@ -553,7 +553,7 @@
    "male_elegantsuit01",
    "shoes02"
   ],
-  "secs": 6.5
+  "secs": 11.6
  },
  "man_runner": {
   "macro": {
@@ -732,7 +732,7 @@
    "male_casualsuit01",
    "shoes01"
   ],
-  "secs": 8.2
+  "secs": 13.4
  },
  "man_african": {
   "macro": {
@@ -903,7 +903,7 @@
    "male_casualsuit05",
    "shoes01"
   ],
-  "secs": 9.1
+  "secs": 15.3
  },
  "man_heavy": {
   "macro": {
@@ -1082,7 +1082,7 @@
    "male_casualsuit06",
    "shoes02"
   ],
-  "secs": 6.2
+  "secs": 10.8
  },
  "woman_young": {
   "macro": {
@@ -1263,7 +1263,7 @@
    "toigo_dress_with_tiered_skirt",
    "toigo_ballet_flats"
   ],
-  "secs": 15.2
+  "secs": 25.3
  },
  "woman_african": {
   "macro": {
@@ -1434,7 +1434,7 @@
    "female_elegantsuit01",
    "toigo_ankle_boots_female"
   ],
-  "secs": 11.4
+  "secs": 19.7
  },
  "woman_asian": {
   "macro": {
@@ -1610,7 +1610,7 @@
    "female_casualsuit01",
    "shoes05"
   ],
-  "secs": 10.2
+  "secs": 17.5
  },
  "old_man": {
   "macro": {
@@ -1834,9 +1834,765 @@
    "toigo_wool_pants",
    "shoes03"
   ],
-  "secs": 13.5
+  "secs": 24.2
+ },
+ "crew_captain": {
+  "macro": {
+   "gender": 1.0,
+   "age": 0.63,
+   "muscle": 0.5,
+   "weight": 0.55,
+   "proportions": 0.5,
+   "height": 0.55,
+   "cupsize": 0.5,
+   "firmness": 0.5,
+   "race": {
+    "asian": 0.03,
+    "caucasian": 0.94,
+    "african": 0.03
+   }
+  },
+  "skin": "middleage_caucasian_male",
+  "Eyes": "high-poly",
+  "Eyebrows": "eyebrow001",
+  "Eyelashes": "eyelashes01",
+  "Teeth": "teeth_base",
+  "Tongue": "tongue01",
+  "rig": "cmu_mb",
+  "eye_mat": {
+   "EnhancedEye": [
+    [
+     "Clearcoat",
+     "0.4000000059604645"
+    ],
+    [
+     "Clearcoat Roughness",
+     "0.0"
+    ],
+    [
+     "EyeWhiteColor",
+     "(1.0, 1.0, 1.0, 1.0)"
+    ],
+    [
+     "InnerLayerRoughness",
+     "0.05000000074505806"
+    ],
+    [
+     "IrisBumpStrength",
+     "0.30000001192092896"
+    ],
+    [
+     "IrisClockwiseMult",
+     "3.5"
+    ],
+    [
+     "IrisFeatureScale",
+     "16.899999618530273"
+    ],
+    [
+     "IrisMajorColor",
+     "(0.18447503447532654, 0.48514994978904724, 0.913098931312561, 1.0)"
+    ],
+    [
+     "IrisMinorColor",
+     "(0.1144353598356247, 0.15896086394786835, 0.4072403311729431, 1.0)"
+    ],
+    [
+     "IrisRadialMult",
+     "0.30000001192092896"
+    ],
+    [
+     "IrisSection1End",
+     "0.10000000149011612"
+    ],
+    [
+     "IrisSection2End",
+     "0.800000011920929"
+    ],
+    [
+     "IrisSection3End",
+     "0.8500000238418579"
+    ],
+    [
+     "IrisSection4Color",
+     "(0.056128498166799545, 0.05612850934267044, 0.11697070300579071, 1.0)"
+    ],
+    [
+     "IrisToEyeWhiteRelation",
+     "0.38999998569488525"
+    ],
+    [
+     "OuterLayerAlpha",
+     "1.0"
+    ],
+    [
+     "OuterLayerColor",
+     "(1.0, 1.0, 1.0, 1.0)"
+    ],
+    [
+     "OuterLayerIOR",
+     "1.3300000429153442"
+    ],
+    [
+     "OuterLayerRoughness",
+     "0.0"
+    ],
+    [
+     "OuterLayerTransmission",
+     "1.0"
+    ],
+    [
+     "PupilColor",
+     "(0.0, 0.0, 0.0, 1.0)"
+    ],
+    [
+     "PupilSize",
+     "0.30000001192092896"
+    ]
+   ]
+  },
+  "eye_set": [
+   "EnhancedEye.IrisMajorColor",
+   "EnhancedEye.IrisMinorColor",
+   "EnhancedEye.IrisSection4Color"
+  ],
+  "curve_hair": [
+   "basic_short_hair -> {'FINISHED'}"
+  ],
+  "mods": {
+   "basic_short_hair.003": [
+    [
+     "Surface Deform",
+     "NODES",
+     "Surface Deform.010"
+    ],
+    [
+     "GeometryNodes_basic_short",
+     "NODES",
+     "Duplicate Hair Curves.008"
+    ],
+    [
+     "Set Hair Curve Profile",
+     "NODES",
+     "Set Hair Curve Profile.011"
+    ],
+    [
+     "Curl Hair Curves",
+     "NODES",
+     "Curl Hair Curves.010"
+    ],
+    [
+     "Hair Curves Noise",
+     "NODES",
+     "Hair Curves Noise.010"
+    ],
+    [
+     "Frizz Hair Curves",
+     "NODES",
+     "Frizz Hair Curves.010"
+    ],
+    [
+     "Roll Hair Curves",
+     "NODES",
+     "Roll Hair Curves.010"
+    ],
+    [
+     "Clump Hair Curves",
+     "NODES",
+     "Clump Hair Curves.010"
+    ]
+   ]
+  },
+  "density_before": [
+   0.30000001192092896
+  ],
+  "hair_set": [
+   "Group.Color 1"
+  ],
+  "worn": [
+   "toigo_male_suit_tie_and_jacket",
+   "shoes02"
+  ],
+  "secs": 23.1
+ },
+ "crew_fo": {
+  "macro": {
+   "gender": 1.0,
+   "age": 0.56,
+   "muscle": 0.55,
+   "weight": 0.45,
+   "proportions": 0.5,
+   "height": 0.6,
+   "cupsize": 0.5,
+   "firmness": 0.5,
+   "race": {
+    "asian": 0.03,
+    "caucasian": 0.94,
+    "african": 0.03
+   }
+  },
+  "skin": "young_caucasian_male",
+  "Eyes": "high-poly",
+  "Eyebrows": "eyebrow001",
+  "Eyelashes": "eyelashes01",
+  "Teeth": "teeth_base",
+  "Tongue": "tongue01",
+  "rig": "cmu_mb",
+  "eye_mat": {
+   "EnhancedEye": [
+    [
+     "Clearcoat",
+     "0.4000000059604645"
+    ],
+    [
+     "Clearcoat Roughness",
+     "0.0"
+    ],
+    [
+     "EyeWhiteColor",
+     "(1.0, 1.0, 1.0, 1.0)"
+    ],
+    [
+     "InnerLayerRoughness",
+     "0.05000000074505806"
+    ],
+    [
+     "IrisBumpStrength",
+     "0.30000001192092896"
+    ],
+    [
+     "IrisClockwiseMult",
+     "3.5"
+    ],
+    [
+     "IrisFeatureScale",
+     "16.899999618530273"
+    ],
+    [
+     "IrisMajorColor",
+     "(0.18447503447532654, 0.48514994978904724, 0.913098931312561, 1.0)"
+    ],
+    [
+     "IrisMinorColor",
+     "(0.1144353598356247, 0.15896086394786835, 0.4072403311729431, 1.0)"
+    ],
+    [
+     "IrisRadialMult",
+     "0.30000001192092896"
+    ],
+    [
+     "IrisSection1End",
+     "0.10000000149011612"
+    ],
+    [
+     "IrisSection2End",
+     "0.800000011920929"
+    ],
+    [
+     "IrisSection3End",
+     "0.8500000238418579"
+    ],
+    [
+     "IrisSection4Color",
+     "(0.056128498166799545, 0.05612850934267044, 0.11697070300579071, 1.0)"
+    ],
+    [
+     "IrisToEyeWhiteRelation",
+     "0.38999998569488525"
+    ],
+    [
+     "OuterLayerAlpha",
+     "1.0"
+    ],
+    [
+     "OuterLayerColor",
+     "(1.0, 1.0, 1.0, 1.0)"
+    ],
+    [
+     "OuterLayerIOR",
+     "1.3300000429153442"
+    ],
+    [
+     "OuterLayerRoughness",
+     "0.0"
+    ],
+    [
+     "OuterLayerTransmission",
+     "1.0"
+    ],
+    [
+     "PupilColor",
+     "(0.0, 0.0, 0.0, 1.0)"
+    ],
+    [
+     "PupilSize",
+     "0.30000001192092896"
+    ]
+   ]
+  },
+  "eye_set": [
+   "EnhancedEye.IrisMajorColor",
+   "EnhancedEye.IrisMinorColor",
+   "EnhancedEye.IrisSection4Color"
+  ],
+  "curve_hair": [
+   "basic_short_hair -> {'FINISHED'}"
+  ],
+  "mods": {
+   "basic_short_hair.004": [
+    [
+     "Surface Deform",
+     "NODES",
+     "Surface Deform.011"
+    ],
+    [
+     "GeometryNodes_basic_short",
+     "NODES",
+     "Duplicate Hair Curves.009"
+    ],
+    [
+     "Set Hair Curve Profile",
+     "NODES",
+     "Set Hair Curve Profile.012"
+    ],
+    [
+     "Curl Hair Curves",
+     "NODES",
+     "Curl Hair Curves.011"
+    ],
+    [
+     "Hair Curves Noise",
+     "NODES",
+     "Hair Curves Noise.011"
+    ],
+    [
+     "Frizz Hair Curves",
+     "NODES",
+     "Frizz Hair Curves.011"
+    ],
+    [
+     "Roll Hair Curves",
+     "NODES",
+     "Roll Hair Curves.011"
+    ],
+    [
+     "Clump Hair Curves",
+     "NODES",
+     "Clump Hair Curves.011"
+    ]
+   ]
+  },
+  "density_before": [
+   0.30000001192092896
+  ],
+  "hair_set": [
+   "Group.Color 1"
+  ],
+  "worn": [
+   "toigo_male_suit_tie_and_jacket",
+   "shoes02"
+  ],
+  "secs": 24.4
+ },
+ "crew_engineer": {
+  "macro": {
+   "gender": 1.0,
+   "age": 0.7,
+   "muscle": 0.45,
+   "weight": 0.62,
+   "proportions": 0.5,
+   "height": 0.5,
+   "cupsize": 0.5,
+   "firmness": 0.5,
+   "race": {
+    "asian": 0.03,
+    "caucasian": 0.94,
+    "african": 0.03
+   }
+  },
+  "skin": "middleage_caucasian_male",
+  "Eyes": "high-poly",
+  "Eyebrows": "eyebrow004",
+  "Eyelashes": "eyelashes01",
+  "Teeth": "teeth_base",
+  "Tongue": "tongue01",
+  "rig": "cmu_mb",
+  "eye_mat": {
+   "EnhancedEye": [
+    [
+     "Clearcoat",
+     "0.4000000059604645"
+    ],
+    [
+     "Clearcoat Roughness",
+     "0.0"
+    ],
+    [
+     "EyeWhiteColor",
+     "(1.0, 1.0, 1.0, 1.0)"
+    ],
+    [
+     "InnerLayerRoughness",
+     "0.05000000074505806"
+    ],
+    [
+     "IrisBumpStrength",
+     "0.30000001192092896"
+    ],
+    [
+     "IrisClockwiseMult",
+     "3.5"
+    ],
+    [
+     "IrisFeatureScale",
+     "16.899999618530273"
+    ],
+    [
+     "IrisMajorColor",
+     "(0.18447503447532654, 0.48514994978904724, 0.913098931312561, 1.0)"
+    ],
+    [
+     "IrisMinorColor",
+     "(0.1144353598356247, 0.15896086394786835, 0.4072403311729431, 1.0)"
+    ],
+    [
+     "IrisRadialMult",
+     "0.30000001192092896"
+    ],
+    [
+     "IrisSection1End",
+     "0.10000000149011612"
+    ],
+    [
+     "IrisSection2End",
+     "0.800000011920929"
+    ],
+    [
+     "IrisSection3End",
+     "0.8500000238418579"
+    ],
+    [
+     "IrisSection4Color",
+     "(0.056128498166799545, 0.05612850934267044, 0.11697070300579071, 1.0)"
+    ],
+    [
+     "IrisToEyeWhiteRelation",
+     "0.38999998569488525"
+    ],
+    [
+     "OuterLayerAlpha",
+     "1.0"
+    ],
+    [
+     "OuterLayerColor",
+     "(1.0, 1.0, 1.0, 1.0)"
+    ],
+    [
+     "OuterLayerIOR",
+     "1.3300000429153442"
+    ],
+    [
+     "OuterLayerRoughness",
+     "0.0"
+    ],
+    [
+     "OuterLayerTransmission",
+     "1.0"
+    ],
+    [
+     "PupilColor",
+     "(0.0, 0.0, 0.0, 1.0)"
+    ],
+    [
+     "PupilSize",
+     "0.30000001192092896"
+    ]
+   ]
+  },
+  "eye_set": [
+   "EnhancedEye.IrisMajorColor",
+   "EnhancedEye.IrisMinorColor",
+   "EnhancedEye.IrisSection4Color"
+  ],
+  "curve_hair": [
+   "basic_short_hair -> {'FINISHED'}",
+   "wild_moustache -> {'FINISHED'}"
+  ],
+  "mods": {
+   "basic_short_hair.005": [
+    [
+     "Surface Deform",
+     "NODES",
+     "Surface Deform.012"
+    ],
+    [
+     "GeometryNodes_basic_short",
+     "NODES",
+     "Duplicate Hair Curves.010"
+    ],
+    [
+     "Set Hair Curve Profile",
+     "NODES",
+     "Set Hair Curve Profile.013"
+    ],
+    [
+     "Curl Hair Curves",
+     "NODES",
+     "Curl Hair Curves.012"
+    ],
+    [
+     "Hair Curves Noise",
+     "NODES",
+     "Hair Curves Noise.012"
+    ],
+    [
+     "Frizz Hair Curves",
+     "NODES",
+     "Frizz Hair Curves.012"
+    ],
+    [
+     "Roll Hair Curves",
+     "NODES",
+     "Roll Hair Curves.012"
+    ],
+    [
+     "Clump Hair Curves",
+     "NODES",
+     "Clump Hair Curves.012"
+    ]
+   ],
+   "wild_moustache.001": [
+    [
+     "Surface Deform",
+     "NODES",
+     "Surface Deform.013"
+    ],
+    [
+     "GeometryNodes",
+     "NODES",
+     "Duplicate Hair Curves.011"
+    ],
+    [
+     "Set Hair Curve Profile",
+     "NODES",
+     "Set Hair Curve Profile.014"
+    ],
+    [
+     "Curl Hair Curves",
+     "NODES",
+     "Curl Hair Curves.013"
+    ],
+    [
+     "Hair Curves Noise",
+     "NODES",
+     "Hair Curves Noise.013"
+    ],
+    [
+     "Frizz Hair Curves",
+     "NODES",
+     "Frizz Hair Curves.013"
+    ],
+    [
+     "Roll Hair Curves",
+     "NODES",
+     "Roll Hair Curves.013"
+    ],
+    [
+     "Clump Hair Curves",
+     "NODES",
+     "Clump Hair Curves.013"
+    ]
+   ]
+  },
+  "density_before": [
+   0.30000001192092896
+  ],
+  "hair_set": [
+   "Group.Color 1",
+   "Group.Color 1"
+  ],
+  "worn": [
+   "toigo_male_suit_tie_and_jacket",
+   "shoes02"
+  ],
+  "secs": 26.9
+ },
+ "crew_attendant": {
+  "macro": {
+   "gender": 0.0,
+   "age": 0.53,
+   "muscle": 0.45,
+   "weight": 0.45,
+   "proportions": 0.5,
+   "height": 0.5,
+   "cupsize": 0.5,
+   "firmness": 0.5,
+   "race": {
+    "asian": 0.04,
+    "caucasian": 0.93,
+    "african": 0.03
+   }
+  },
+  "skin": "young_caucasian_female",
+  "Eyes": "high-poly",
+  "Eyebrows": "eyebrow010",
+  "Eyelashes": "eyelashes01",
+  "Teeth": "teeth_base",
+  "Tongue": "tongue01",
+  "rig": "cmu_mb",
+  "eye_mat": {
+   "EnhancedEye": [
+    [
+     "Clearcoat",
+     "0.4000000059604645"
+    ],
+    [
+     "Clearcoat Roughness",
+     "0.0"
+    ],
+    [
+     "EyeWhiteColor",
+     "(1.0, 1.0, 1.0, 1.0)"
+    ],
+    [
+     "InnerLayerRoughness",
+     "0.05000000074505806"
+    ],
+    [
+     "IrisBumpStrength",
+     "0.30000001192092896"
+    ],
+    [
+     "IrisClockwiseMult",
+     "3.5"
+    ],
+    [
+     "IrisFeatureScale",
+     "16.899999618530273"
+    ],
+    [
+     "IrisMajorColor",
+     "(0.18447503447532654, 0.48514994978904724, 0.913098931312561, 1.0)"
+    ],
+    [
+     "IrisMinorColor",
+     "(0.1144353598356247, 0.15896086394786835, 0.4072403311729431, 1.0)"
+    ],
+    [
+     "IrisRadialMult",
+     "0.30000001192092896"
+    ],
+    [
+     "IrisSection1End",
+     "0.10000000149011612"
+    ],
+    [
+     "IrisSection2End",
+     "0.800000011920929"
+    ],
+    [
+     "IrisSection3End",
+     "0.8500000238418579"
+    ],
+    [
+     "IrisSection4Color",
+     "(0.056128498166799545, 0.05612850934267044, 0.11697070300579071, 1.0)"
+    ],
+    [
+     "IrisToEyeWhiteRelation",
+     "0.38999998569488525"
+    ],
+    [
+     "OuterLayerAlpha",
+     "1.0"
+    ],
+    [
+     "OuterLayerColor",
+     "(1.0, 1.0, 1.0, 1.0)"
+    ],
+    [
+     "OuterLayerIOR",
+     "1.3300000429153442"
+    ],
+    [
+     "OuterLayerRoughness",
+     "0.0"
+    ],
+    [
+     "OuterLayerTransmission",
+     "1.0"
+    ],
+    [
+     "PupilColor",
+     "(0.0, 0.0, 0.0, 1.0)"
+    ],
+    [
+     "PupilSize",
+     "0.30000001192092896"
+    ]
+   ]
+  },
+  "eye_set": [
+   "EnhancedEye.IrisMajorColor",
+   "EnhancedEye.IrisMinorColor",
+   "EnhancedEye.IrisSection4Color"
+  ],
+  "curve_hair": [
+   "short_ponnytail -> {'FINISHED'}"
+  ],
+  "mods": {
+   "short_ponnytail.001": [
+    [
+     "Surface Deform",
+     "NODES",
+     "Surface Deform.014"
+    ],
+    [
+     "Set Hair Curve Profile",
+     "NODES",
+     "Set Hair Curve Profile.015"
+    ],
+    [
+     "Curl Hair Curves",
+     "NODES",
+     "Curl Hair Curves.014"
+    ],
+    [
+     "Hair Curves Noise",
+     "NODES",
+     "Hair Curves Noise.014"
+    ],
+    [
+     "Frizz Hair Curves",
+     "NODES",
+     "Frizz Hair Curves.014"
+    ],
+    [
+     "Roll Hair Curves",
+     "NODES",
+     "Roll Hair Curves.014"
+    ],
+    [
+     "Clump Hair Curves",
+     "NODES",
+     "Clump Hair Curves.014"
+    ]
+   ]
+  },
+  "hair_set": [
+   "Group.Color 1"
+  ],
+  "worn": [
+   "toigo_female_suit",
+   "toigo_flats"
+  ],
+  "secs": 24.3
  },
  "baked_sum": {
+  "crew_attendant": 2.957,
+  "crew_captain": 3.037,
+  "crew_engineer": 2.971,
+  "crew_fo": 3.137,
   "man_african": 3.248,
   "man_heavy": 3.141,
   "man_runner": 3.139,
@@ -1847,6 +2603,10 @@
   "woman_young": 2.963
  },
  "baked_shapes": [
+  "crew_attendant",
+  "crew_captain",
+  "crew_engineer",
+  "crew_fo",
   "man_african",
   "man_heavy",
   "man_runner",
@@ -1872,6 +2632,201 @@
    "basic_short_hair.002",
    "CURVES",
    "old_man"
+  ],
+  [
+   "basic_short_hair.003",
+   "CURVES",
+   "crew_captain"
+  ],
+  [
+   "basic_short_hair.004",
+   "CURVES",
+   "crew_fo"
+  ],
+  [
+   "basic_short_hair.005",
+   "CURVES",
+   "crew_engineer"
+  ],
+  [
+   "crew_attendant",
+   "MESH",
+   "crew_attendant.rig"
+  ],
+  [
+   "crew_attendant.eyebrow010",
+   "MESH",
+   "crew_attendant"
+  ],
+  [
+   "crew_attendant.eyelashes01",
+   "MESH",
+   "crew_attendant"
+  ],
+  [
+   "crew_attendant.high-poly",
+   "MESH",
+   "crew_attendant"
+  ],
+  [
+   "crew_attendant.rig",
+   "ARMATURE",
+   null
+  ],
+  [
+   "crew_attendant.teeth_base",
+   "MESH",
+   "crew_attendant"
+  ],
+  [
+   "crew_attendant.toigo_female_suit",
+   "MESH",
+   "crew_attendant.rig"
+  ],
+  [
+   "crew_attendant.toigo_flats",
+   "MESH",
+   "crew_attendant.rig"
+  ],
+  [
+   "crew_attendant.tongue01",
+   "MESH",
+   "crew_attendant"
+  ],
+  [
+   "crew_captain",
+   "MESH",
+   "crew_captain.rig"
+  ],
+  [
+   "crew_captain.eyebrow001",
+   "MESH",
+   "crew_captain"
+  ],
+  [
+   "crew_captain.eyelashes01",
+   "MESH",
+   "crew_captain"
+  ],
+  [
+   "crew_captain.high-poly",
+   "MESH",
+   "crew_captain"
+  ],
+  [
+   "crew_captain.rig",
+   "ARMATURE",
+   null
+  ],
+  [
+   "crew_captain.shoes02",
+   "MESH",
+   "crew_captain.rig"
+  ],
+  [
+   "crew_captain.teeth_base",
+   "MESH",
+   "crew_captain"
+  ],
+  [
+   "crew_captain.toigo_male_suit_tie_and_jacket",
+   "MESH",
+   "crew_captain.rig"
+  ],
+  [
+   "crew_captain.tongue01",
+   "MESH",
+   "crew_captain"
+  ],
+  [
+   "crew_engineer",
+   "MESH",
+   "crew_engineer.rig"
+  ],
+  [
+   "crew_engineer.eyebrow004",
+   "MESH",
+   "crew_engineer"
+  ],
+  [
+   "crew_engineer.eyelashes01",
+   "MESH",
+   "crew_engineer"
+  ],
+  [
+   "crew_engineer.high-poly",
+   "MESH",
+   "crew_engineer"
+  ],
+  [
+   "crew_engineer.rig",
+   "ARMATURE",
+   null
+  ],
+  [
+   "crew_engineer.shoes02",
+   "MESH",
+   "crew_engineer.rig"
+  ],
+  [
+   "crew_engineer.teeth_base",
+   "MESH",
+   "crew_engineer"
+  ],
+  [
+   "crew_engineer.toigo_male_suit_tie_and_jacket",
+   "MESH",
+   "crew_engineer.rig"
+  ],
+  [
+   "crew_engineer.tongue01",
+   "MESH",
+   "crew_engineer"
+  ],
+  [
+   "crew_fo",
+   "MESH",
+   "crew_fo.rig"
+  ],
+  [
+   "crew_fo.eyebrow001",
+   "MESH",
+   "crew_fo"
+  ],
+  [
+   "crew_fo.eyelashes01",
+   "MESH",
+   "crew_fo"
+  ],
+  [
+   "crew_fo.high-poly",
+   "MESH",
+   "crew_fo"
+  ],
+  [
+   "crew_fo.rig",
+   "ARMATURE",
+   null
+  ],
+  [
+   "crew_fo.shoes02",
+   "MESH",
+   "crew_fo.rig"
+  ],
+  [
+   "crew_fo.teeth_base",
+   "MESH",
+   "crew_fo"
+  ],
+  [
+   "crew_fo.toigo_male_suit_tie_and_jacket",
+   "MESH",
+   "crew_fo.rig"
+  ],
+  [
+   "crew_fo.tongue01",
+   "MESH",
+   "crew_fo"
   ],
   [
    "Curves",
@@ -1912,6 +2867,26 @@
    "Curves.007",
    "CURVES",
    "old_man"
+  ],
+  [
+   "Curves.008",
+   "CURVES",
+   "crew_captain"
+  ],
+  [
+   "Curves.009",
+   "CURVES",
+   "crew_fo"
+  ],
+  [
+   "Curves.010",
+   "CURVES",
+   "crew_engineer"
+  ],
+  [
+   "Curves.011",
+   "CURVES",
+   "crew_attendant"
   ],
   [
    "hair_to_shoulder",
@@ -2159,6 +3134,11 @@
    "woman_african"
   ],
   [
+   "short_ponnytail.001",
+   "CURVES",
+   "crew_attendant"
+  ],
+  [
    "straight_hair_to_shoulder",
    "CURVES",
    "woman_asian"
@@ -2172,6 +3152,11 @@
    "wild_moustache",
    "CURVES",
    "man_heavy"
+  ],
+  [
+   "wild_moustache.001",
+   "CURVES",
+   "crew_engineer"
   ],
   [
    "wild_thick_beard",
@@ -2578,17 +3563,153 @@
    "RightLeg",
    "RightFoot",
    "RightToeBase"
+  ],
+  "crew_captain": [
+   "Hips",
+   "LHipJoint",
+   "LeftUpLeg",
+   "LeftLeg",
+   "LeftFoot",
+   "LeftToeBase",
+   "LowerBack",
+   "Spine",
+   "Spine1",
+   "LeftShoulder",
+   "LeftArm",
+   "LeftForeArm",
+   "LeftHand",
+   "LThumb",
+   "LeftFingerBase",
+   "LeftHandFinger1",
+   "Neck",
+   "Neck1",
+   "Head",
+   "RightShoulder",
+   "RightArm",
+   "RightForeArm",
+   "RightHand",
+   "RThumb",
+   "RightFingerBase",
+   "RightHandFinger1",
+   "RHipJoint",
+   "RightUpLeg",
+   "RightLeg",
+   "RightFoot",
+   "RightToeBase"
+  ],
+  "crew_fo": [
+   "Hips",
+   "LHipJoint",
+   "LeftUpLeg",
+   "LeftLeg",
+   "LeftFoot",
+   "LeftToeBase",
+   "LowerBack",
+   "Spine",
+   "Spine1",
+   "LeftShoulder",
+   "LeftArm",
+   "LeftForeArm",
+   "LeftHand",
+   "LThumb",
+   "LeftFingerBase",
+   "LeftHandFinger1",
+   "Neck",
+   "Neck1",
+   "Head",
+   "RightShoulder",
+   "RightArm",
+   "RightForeArm",
+   "RightHand",
+   "RThumb",
+   "RightFingerBase",
+   "RightHandFinger1",
+   "RHipJoint",
+   "RightUpLeg",
+   "RightLeg",
+   "RightFoot",
+   "RightToeBase"
+  ],
+  "crew_engineer": [
+   "Hips",
+   "LHipJoint",
+   "LeftUpLeg",
+   "LeftLeg",
+   "LeftFoot",
+   "LeftToeBase",
+   "LowerBack",
+   "Spine",
+   "Spine1",
+   "LeftShoulder",
+   "LeftArm",
+   "LeftForeArm",
+   "LeftHand",
+   "LThumb",
+   "LeftFingerBase",
+   "LeftHandFinger1",
+   "Neck",
+   "Neck1",
+   "Head",
+   "RightShoulder",
+   "RightArm",
+   "RightForeArm",
+   "RightHand",
+   "RThumb",
+   "RightFingerBase",
+   "RightHandFinger1",
+   "RHipJoint",
+   "RightUpLeg",
+   "RightLeg",
+   "RightFoot",
+   "RightToeBase"
+  ],
+  "crew_attendant": [
+   "Hips",
+   "LHipJoint",
+   "LeftUpLeg",
+   "LeftLeg",
+   "LeftFoot",
+   "LeftToeBase",
+   "LowerBack",
+   "Spine",
+   "Spine1",
+   "LeftShoulder",
+   "LeftArm",
+   "LeftForeArm",
+   "LeftHand",
+   "LThumb",
+   "LeftFingerBase",
+   "LeftHandFinger1",
+   "Neck",
+   "Neck1",
+   "Head",
+   "RightShoulder",
+   "RightArm",
+   "RightForeArm",
+   "RightHand",
+   "RThumb",
+   "RightFingerBase",
+   "RightHandFinger1",
+   "RHipJoint",
+   "RightUpLeg",
+   "RightLeg",
+   "RightFoot",
+   "RightToeBase"
   ]
  },
  "render_s": {
-  "lineup": 23.8,
-  "man_south_asian": 24.4,
-  "man_runner": 25.0,
-  "man_african": 23.9,
-  "man_heavy": 23.5,
-  "woman_young": 29.3,
-  "woman_african": 23.3,
-  "woman_asian": 25.6,
-  "old_man": 28.1
+  "lineup": 58.9,
+  "man_south_asian": 61.1,
+  "man_runner": 61.6,
+  "man_african": 60.9,
+  "man_heavy": 59.3,
+  "woman_young": 69.6,
+  "woman_african": 60.8,
+  "woman_asian": 63.5,
+  "old_man": 66.7,
+  "crew_captain": 62.5,
+  "crew_fo": 61.7,
+  "crew_engineer": 63.6,
+  "crew_attendant": 60.4
  }
 }
