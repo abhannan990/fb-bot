@@ -27,14 +27,16 @@ jobs:
       story: ${{ steps.v.outputs.story }}
       scene: ${{ steps.v.outputs.scene }}
       spp: ${{ steps.v.outputs.spp }}
+      only: ${{ steps.v.outputs.only }}
       parts: ${{ steps.slots.outputs.parts }}
       plist: ${{ steps.slots.outputs.plist }}
     steps:
       - uses: actions/checkout@v4
       - id: v
         run: |
-          read STORY SCENE SPP < witness/current.txt
+          read STORY SCENE SPP ONLY < witness/current.txt     # ONLY (optional) e.g. 3-9: render just those beats -> a cut
           echo "story=$STORY" >> $GITHUB_OUTPUT; echo "scene=$SCENE" >> $GITHUB_OUTPUT; echo "spp=${SPP:-32}" >> $GITHUB_OUTPUT
+          echo "only=$ONLY" >> $GITHUB_OUTPUT
       - name: Free runner slots (keep 4 spare for live streams)
         id: slots
         env: { GH_TOKEN: "${{ github.token }}" }
@@ -58,6 +60,7 @@ jobs:
       STORY: ${{ needs.plan.outputs.story }}
       SCENE: ${{ needs.plan.outputs.scene }}
       SPP: ${{ needs.plan.outputs.spp }}
+      ONLY: ${{ needs.plan.outputs.only }}
       PARTS: ${{ needs.plan.outputs.parts }}
     steps:
       - uses: actions/checkout@v4
@@ -84,7 +87,8 @@ jobs:
           PY
           RES=$(python3 -c "import json;r=json.load(open('witness/$STORY/shots.json')).get('res',[1920,804]);print(r[0],r[1])")
           read W H <<< "$RES"
-          timeout 285m python /tmp/run_reel.py witness/$STORY/shots.json $SCENE /tmp/frames $W $H $SPP CPU --part ${{ matrix.part }}/$PARTS 2>&1 | grep -E "^shot|Error|Traceback" || true
+          OPT=""; if [ -n "$ONLY" ]; then OPT="--only $(python3 -c "a,b='$ONLY'.split('-');print(','.join(map(str,range(int(a),int(b)+1))))")"; fi
+          timeout 285m python /tmp/run_reel.py witness/$STORY/shots.json $SCENE /tmp/frames $W $H $SPP CPU $OPT --part ${{ matrix.part }}/$PARTS 2>&1 | grep -E "^shot|Error|Traceback" || true
           ls /tmp/frames | wc -l
           mv /tmp/frames/render_log.json /tmp/frames/render_log_p${{ matrix.part }}.json || true
       - uses: actions/upload-artifact@v4
@@ -98,6 +102,7 @@ jobs:
     timeout-minutes: 40
     env:
       STORY: ${{ needs.plan.outputs.story }}
+      ONLY: ${{ needs.plan.outputs.only }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -115,10 +120,19 @@ jobs:
           python -m witness.sfx witness/$STORY/shots.json $D/voice.flac /tmp/mix.wav
           python -m witness.post compose witness/$STORY/shots.json /tmp/frames $D/timeline.json /tmp/mix.wav $D/film.mp4
           cp /tmp/frames/render_log_p*.json $D/ 2>/dev/null || true
+          if [ -n "$ONLY" ]; then       # cut: just the rendered beats, with fades
+            read T0 T1 <<< "$(python3 -c "
+          import json; b=json.load(open('witness/$STORY/shots.json'))['beats']; a,z='$ONLY'.split('-'); a,z=int(a),int(z)
+          print(b[a]['start'], b[z]['start']+b[z]['dur'])")"
+            L=$(python3 -c "print(round($T1-$T0,2))"); F=$(python3 -c "print(round($T1-$T0-1.2,2))")
+            ffmpeg -y -loglevel error -ss $T0 -i $D/film.mp4 -t $L -vf "fade=in:st=0:d=0.5,fade=out:st=$F:d=1.2" -af "afade=in:st=0:d=0.4,afade=out:st=$F:d=1.2" \
+              -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart $D/film-cut.mp4
+            rm $D/film.mp4
+          fi
           ls -la $D
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: film, path: "previews/witness/${{ env.STORY }}/film.mp4" }
+        with: { name: film, path: "previews/witness/${{ env.STORY }}/film*.mp4" }
       - name: Save
         if: always()
         run: |
