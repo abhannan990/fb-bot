@@ -23,7 +23,8 @@ def load(name):
     if not p: return None
     t0 = time.time()
     with bpy.data.libraries.load(p, link=False) as (src, dst):
-        dst.objects = list(src.objects)
+        # only this person's objects (+ any not named after another cast member): the 12-person file is big
+        dst.objects = [n for n in src.objects if n.split('.')[0] == name or n.split('.')[0] not in NAMES]
     objs = [o for o in dst.objects if o]
     body = next((o for o in objs if o.name.split('.')[0] == name and o.type == 'MESH'), None)
     if body is None: raise KeyError(f'cast: {name} not in {p}')
