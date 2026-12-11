@@ -436,7 +436,10 @@ def real_passengers(frac, seed, rows=None):
                     im = getattr(n, 'image', None)
                     if im and im.size[0] > 1024 and not im.get('small'):
                         k = 1024 / im.size[0]; im.scale(1024, max(1, int(im.size[1] * k))); im['small'] = 1
-        col = bpy.data.collections.new('pax_' + nm)
+        col = bpy.data.collections.new('pax_' + nm); sc.collection.children.link(col)   # in scene: rigs evaluate
+        park = Vector((i * 3.0, 0, -200.0))
+        for o in [o for o in objs if o.parent is None]: o.location += park
+        bpy.context.view_layer.update(); hd = hd + park
         for o in objs:
             for c in list(o.users_collection): c.objects.unlink(o)
             col.objects.link(o)
@@ -657,9 +660,12 @@ def s_pa(dur):  # 41.0 the captain on the PA: "Ladies and gentlemen, this is you
     # handset in the right hand, at his mouth
     handset(cap, hd)
     # light from the St Elmo's fire on the windscreen (blue, from ahead and above), dim amber instrument glow from below
-    K.area('face_blue', tuple(hd + Vector((0.25, 0.9, 0.35))), 12, 0.7, ELMO, tgt=tuple(hd))
-    K.area('face_rim', tuple(hd + Vector((-0.5, 0.6, 0.5))), 3, 0.5, ELMO, tgt=tuple(hd))
-    K.area('face_panel', tuple(hd + Vector((0.2, 0.6, -0.45))), 0.8, 0.4, (1.0, 0.7, 0.42), tgt=tuple(hd))
+    K.area('face_blue', tuple(hd + Vector((0.35, 0.8, 0.3))), 30, 0.6, ELMO, tgt=tuple(hd + Vector((0, 0.08, -0.05))))
+    K.area('face_rim', tuple(hd + Vector((-0.5, 0.5, 0.5))), 8, 0.5, ELMO, tgt=tuple(hd))
+    K.area('face_panel', tuple(hd + Vector((0.25, 0.55, -0.4))), 4, 0.4, (1.0, 0.7, 0.42), tgt=tuple(hd + Vector((0, 0.1, -0.1))))
+    from story4 import mocap
+    tb = mocap.find_bones(cap); hand = cap.matrix_world @ cap.pose.bones[tb['r_hand']].tail
+    print('dbg pa head', tuple(round(v, 3) for v in hd), 'hand-head', tuple(round(v, 3) for v in hand - hd), flush=True)
     c = cam(35)
     K.path_cam(c, lambda u: (tuple(hd + Vector((0.5 - 0.04 * u, 0.45 - 0.05 * u, 0.06))), tuple(hd + Vector((0.0, 0.0, -0.02)))), dur, shake=0.0015)
 

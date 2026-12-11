@@ -36,7 +36,7 @@ jobs:
           while read -r L; do [ -z "$L" ] && continue; echo "$L" > /tmp/one.txt; echo "== $L" >> /tmp/log.txt
             timeout 25m python -u -m witness.still $SCENE /tmp/one.txt previews/witness/probe >> /tmp/log.txt 2>&1 || echo "still FAILED/TIMEOUT $L" >> /tmp/log.txt
           done < /tmp/list.txt
-          grep -E "^==|^still|^cast [a-z_]+ [0-9]|Error|Traceback|rror" /tmp/log.txt | grep -v EGL | head -60 | tee previews/witness/probe/log.txt
+          grep -E "^==|^dbg|^still|^cast [a-z_]+ [0-9]|Error|Traceback|rror" /tmp/log.txt | grep -v EGL | head -60 | tee previews/witness/probe/log.txt
       - name: Save
         if: always()
         run: |
