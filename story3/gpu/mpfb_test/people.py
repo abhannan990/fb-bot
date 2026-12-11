@@ -121,7 +121,7 @@ CAST = [
          skin=['young_asian_female', 'middleage_asian_female'], hair=['long01', 'bob02'], brows='eyebrow010', chair=['straight_hair_to_shoulder'], hc1=(0.02, 0.015, 0.012), hc2=(0.005, 0.004, 0.003), iris=(0.06, 0.035, 0.02),
          wear=[['female_sportsuit01', 'female_casualsuit01'], ['shoes05', 'toigo_flats']]),
     # WITNESS flight crew, 1982 airline (fictional faces; navy suit + white shirt + tie as uniform)
-    dict(name='crew_captain', hthick=0.8, gender=1.0, age=0.63, muscle=0.5, weight=0.55, height=0.55, race=(0.03, 0.94, 0.03),
+    dict(name='crew_captain', hthick=0.8, gender=1.0, age=0.66, muscle=0.5, weight=0.55, height=0.55, race=(0.03, 0.94, 0.03),
          skin=['middleage_caucasian_male'], hair=['short02'], brows='eyebrow001', chair=['basic_short_hair'], hc1=(0.09, 0.07, 0.055), hc2=(0.03, 0.022, 0.018), iris=(0.2, 0.28, 0.35),
          wear=[['toigo_male_suit_tie_and_jacket'], ['shoes04', 'shoes02']]),
     dict(name='crew_fo', hthick=0.8, gender=1.0, age=0.56, muscle=0.55, weight=0.45, height=0.6, race=(0.03, 0.94, 0.03),
@@ -131,7 +131,7 @@ CAST = [
          skin=['middleage_caucasian_male', 'old_caucasian_male'], hair=['short03'], brows='eyebrow004', chair=['basic_short_hair'], hc1=(0.32, 0.3, 0.28), hc2=(0.12, 0.11, 0.1), iris=(0.25, 0.35, 0.45), beard=['wild_moustache'],
          wear=[['toigo_male_suit_tie_and_jacket'], ['shoes04', 'shoes02']]),
     dict(name='crew_attendant', gender=0.0, age=0.53, muscle=0.45, weight=0.45, height=0.5, race=(0.04, 0.93, 0.03),
-         skin=['young_caucasian_female2', 'young_caucasian_female'], hair=['ponytail01'], brows='eyebrow010', chair=['short_ponnytail'], hc1=(0.1, 0.06, 0.03), hc2=(0.03, 0.018, 0.01), iris=(0.15, 0.25, 0.3),
+         skin=['young_caucasian_female2', 'young_caucasian_female'], hair=['ponytail01'], brows='eyebrow010', chair=['hair_to_shoulder'], hc1=(0.1, 0.06, 0.03), hc2=(0.03, 0.018, 0.01), iris=(0.15, 0.25, 0.3),
          wear=[['toigo_female_suit', 'toigo_female_suit_2'], ['toigo_flats']]),
 ]
 BVH = os.environ.get('BVH', '')

@@ -17,7 +17,8 @@ def _load(name, tint=None):
     real = name in cast.NAMES and cast.available()
     if real:
         arm, new = cast.load(name)
-        if not name.startswith('crew_'): uniform(new)      # crew_* wear their own navy suit, white shirt and tie
+        if name.startswith('crew_'): airline_uniform(new)   # grey pinstripe suit + paisley tie -> navy airline uniform
+        else: uniform(new)
     else:
         before = set(bpy.data.objects)
         bpy.ops.import_scene.gltf(filepath=os.path.join(CHARS, 'man_game.glb'))
@@ -46,6 +47,42 @@ def uniform(objs):
             mix.inputs['B'].default_value = (0.09, 0.11, 0.2, 1); nt.links.remove(lk[0]); nt.links.new(src, mix.inputs['A']); nt.links.new(mix.outputs['Result'], p.inputs['Base Color'])
         else:
             p.inputs['Base Color'].default_value = (*NAVY, 1)
+
+
+def airline_uniform(objs, navy=(0.03, 0.04, 0.085), tie=(0.012, 0.014, 0.03)):
+    """MPFB suit textures -> 1982 airline uniform, by texture colour: white shirt kept, grey suit cloth -> navy (weave
+    detail kept), anything colourful (paisley tie, brooch) -> plain dark navy"""
+    mats = {sl.material for o in objs if o.type == 'MESH' and 'suit' in o.name.lower() for sl in o.material_slots if sl.material}
+    for m in mats:
+        if not m.use_nodes: continue
+        nt = m.node_tree; p = nt.nodes.get('Principled BSDF')
+        if not p: continue
+        lk = p.inputs['Base Color'].links
+        if not lk:
+            p.inputs['Base Color'].default_value = (*navy, 1); continue
+        src = lk[0].from_socket; nt.links.remove(lk[0])
+        sep = nt.nodes.new('ShaderNodeSeparateColor'); sep.mode = 'HSV'; nt.links.new(src, sep.inputs[0])
+        def ramp(sock, a, b):
+            r = nt.nodes.new('ShaderNodeMapRange'); r.interpolation_type = 'SMOOTHSTEP'; r.clamp = True
+            r.inputs['From Min'].default_value = a; r.inputs['From Max'].default_value = b; nt.links.new(sock, r.inputs['Value']); return r.outputs['Result']
+        def mul(a, b):
+            n = nt.nodes.new('ShaderNodeMath'); n.operation = 'MULTIPLY'; nt.links.new(a, n.inputs[0])
+            if isinstance(b, float): n.inputs[1].default_value = b
+            else: nt.links.new(b, n.inputs[1])
+            return n.outputs[0]
+        inv = nt.nodes.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0
+        nt.links.new(ramp(sep.outputs[1], 0.1, 0.2), inv.inputs[1])
+        shirt = mul(ramp(sep.outputs[2], 0.68, 0.82), inv.outputs[0])
+        tiem = ramp(sep.outputs[1], 0.22, 0.35)
+        cloth = nt.nodes.new('ShaderNodeMix'); cloth.data_type = 'RGBA'; cloth.blend_type = 'MULTIPLY'; cloth.inputs['Factor'].default_value = 1.0
+        bright = nt.nodes.new('ShaderNodeMapRange'); bright.inputs['From Min'].default_value = 0.0; bright.inputs['From Max'].default_value = 0.6
+        bright.inputs['To Min'].default_value = 0.55; bright.inputs['To Max'].default_value = 1.25; nt.links.new(sep.outputs[2], bright.inputs['Value'])
+        nt.links.new(bright.outputs['Result'], cloth.inputs['A']); cloth.inputs['B'].default_value = (*navy, 1)
+        m1 = nt.nodes.new('ShaderNodeMix'); m1.data_type = 'RGBA'; nt.links.new(shirt, m1.inputs['Factor'])
+        nt.links.new(cloth.outputs['Result'], m1.inputs['A']); nt.links.new(src, m1.inputs['B'])
+        m2 = nt.nodes.new('ShaderNodeMix'); m2.data_type = 'RGBA'; nt.links.new(tiem, m2.inputs['Factor'])
+        nt.links.new(m1.outputs['Result'], m2.inputs['A']); m2.inputs['B'].default_value = (*tie, 1)
+        nt.links.new(m2.outputs['Result'], p.inputs['Base Color'])
 
 
 def _aim(arm, tb, role, end_role, d):
