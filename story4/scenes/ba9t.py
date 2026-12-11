@@ -216,7 +216,7 @@ def engines(root, state='normal', dur=8.0, die=None, elmo_keys=((0, 1.0),), f0=1
     for n, (x, y, z) in ENG.items():
         td = die.get(n)
         if state == 'dead': inner, rim, ex = 0.0, 0.0, 0.0
-        elif state == 'glow': inner, rim, ex = 5.0, 1.0, 10.0
+        elif state == 'glow': inner, rim, ex = 5.0, 1.0, 2.5     # exhaust kept low: a bright disc read as a white ball from behind
         else: inner, rim, ex = 0.0, 0.0, 3.0
         def k3(v):
             if td is None: return [(0, v), (dur, v)]
@@ -247,23 +247,27 @@ def engines(root, state='normal', dur=8.0, die=None, elmo_keys=((0, 1.0),), f0=1
             bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, location=(x, y - NAC - 2.5, z + 0.2)); pf = bpy.context.object
             pf.name = f'puff{n}'; pf.parent = root; pf.visible_shadow = False
             pm = bpy.data.materials.new(f'puff{n}'); pm.use_nodes = True; nt = pm.node_tree; nt.nodes.remove(nt.nodes['Principled BSDF'])
-            vs = nt.nodes.new('ShaderNodeVolumePrincipled'); vs.inputs['Color'].default_value = (0.05, 0.045, 0.04, 1)
+            vs = nt.nodes.new('ShaderNodeVolumePrincipled'); vs.inputs['Color'].default_value = (0.16, 0.15, 0.14, 1)     # grey-brown smoke, not a black blob
             vs.inputs['Emission Color'].default_value = (1.0, 0.38, 0.08, 1)
-            tc = nt.nodes.new('ShaderNodeTexCoord'); nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 2.5
-            nz.inputs['Detail'].default_value = 5; nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+            tc = nt.nodes.new('ShaderNodeTexCoord'); nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 4.5
+            nz.inputs['Detail'].default_value = 8; nz.inputs['Roughness'].default_value = 0.65; nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
             gr = nt.nodes.new('ShaderNodeTexGradient'); gr.gradient_type = 'SPHERICAL'; nt.links.new(tc.outputs['Object'], gr.inputs['Vector'])
-            mm = nt.nodes.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'; nt.links.new(nz.outputs['Fac'], mm.inputs[0]); nt.links.new(gr.outputs['Fac'], mm.inputs[1])
-            dn = nt.nodes.new('ShaderNodeMath'); dn.operation = 'MULTIPLY'; dn.inputs[1].default_value = 3.0; nt.links.new(mm.outputs[0], dn.inputs[0])
+            mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.42; mr.inputs['From Max'].default_value = 0.78
+            nt.links.new(nz.outputs['Fac'], mr.inputs['Value'])     # ragged tongues of flame/smoke instead of a smooth egg
+            mm = nt.nodes.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'; nt.links.new(mr.outputs['Result'], mm.inputs[0]); nt.links.new(gr.outputs['Fac'], mm.inputs[1])
+            dn = nt.nodes.new('ShaderNodeMath'); dn.operation = 'MULTIPLY'; dn.inputs[1].default_value = 1.2; nt.links.new(mm.outputs[0], dn.inputs[0])
+            for t, v in ((0, 1.2), (td + 0.3, 1.2), (td + 1.6, 0.0)):     # smoke thins out as it trails away
+                dn.inputs[1].default_value = v; dn.inputs[1].keyframe_insert('default_value', frame=f0 + int(round(t * K.FPS)))
             nt.links.new(dn.outputs[0], vs.inputs['Density'])
             em = nt.nodes.new('ShaderNodeMath'); em.operation = 'MULTIPLY'; nt.links.new(mm.outputs[0], em.inputs[0])
             em.name = 'emk'; nt.links.new(em.outputs[0], vs.inputs['Emission Strength'])
             nt.links.new(vs.outputs[0], nt.nodes['Material Output'].inputs['Volume']); pf.data.materials.append(pm)
-            for t, v in ((0, 0.0), (td, 0.0), (td + 0.06, 90.0), (td + 0.35, 25.0), (td + 0.8, 0.0)):
+            for t, v in ((0, 0.0), (td, 0.0), (td + 0.05, 14.0), (td + 0.3, 0.0)):     # only a brief flicker: a long-lit volume read as a glowing egg
                 em.inputs[1].default_value = v; em.inputs[1].keyframe_insert('default_value', frame=f0 + int(round(t * K.FPS)))
             lin(nt)
-            for t, sc_ in ((0, 0.001), (td - 0.05, 0.001), (td, 0.5), (td + 0.25, 1.8), (td + 1.6, 3.6), (td + 1.65, 0.001)):
-                pf.scale = (sc_, sc_ * 1.8, sc_); pf.keyframe_insert('scale', frame=f0 + int(round(t * K.FPS)))
-                pf.location = (x, y - NAC - 1.2 - 2.2 * sc_, z + 0.2); pf.keyframe_insert('location', frame=f0 + int(round(t * K.FPS)))
+            for t, sc_ in ((0, 0.001), (td - 0.05, 0.001), (td, 0.4), (td + 0.25, 1.0), (td + 1.6, 3.0), (td + 1.65, 0.001)):
+                pf.scale = (sc_ * 0.8, sc_ * 3.5, sc_ * 0.8); pf.keyframe_insert('scale', frame=f0 + int(round(t * K.FPS)))
+                pf.location = (x, y - NAC - 1.2 - 3.6 * sc_, z + 0.2); pf.keyframe_insert('location', frame=f0 + int(round(t * K.FPS)))
             fl = K.point(f'flash{n}', (x, y - NAC - 2.5, z), 0, (1.0, 0.45, 0.12), r=1.0); fl.parent = root
             for t, v in ((0, 0), (td, 0), (td + 0.06, 30000), (td + 0.5, 0)):
                 fl.data.energy = v; fl.data.keyframe_insert('energy', frame=f0 + int(round(t * K.FPS)))
@@ -646,11 +650,15 @@ def handset(cap, hd):
     from story4 import mocap
     tb = mocap.find_bones(cap); hand = cap.matrix_world @ cap.pose.bones[tb['r_hand']].tail
     mouth = hd + Vector((0.005, 0.112, -0.05))
-    m = K.mat('handset', (0.025, 0.025, 0.027), 0.0, 0.42)
+    m = K.mat('handset', (0.045, 0.045, 0.05), 0.0, 0.55)       # dark grey plastic (pure black read as a ball)
+    grille = K.mat('grille', (0.12, 0.12, 0.13), 0.6, 0.35)
     low = hand + Vector((0.0, 0.035, -0.02))
-    K.line(tuple(low), tuple(mouth + Vector((0, 0.02, -0.03))), 0.017, m, name='grip')
+    K.line(tuple(low), tuple(mouth + Vector((0, 0.012, -0.03))), 0.016, m, name='grip')
     d = (mouth - low).normalized()
-    cap_ = K.cyl(tuple(mouth + Vector((0, 0.02, 0))), 0.028, 0.03, m, rot=(math.radians(90), 0, 0), name='mouthpiece')
+    # flat round mouthpiece held just below the lips, with a metal grille facing the mouth
+    K.cyl(tuple(mouth + Vector((0, 0.022, -0.012))), 0.021, 0.012, m, rot=(math.radians(90), 0, 0), name='mouthpiece')
+    K.cyl(tuple(mouth + Vector((0, 0.0155, -0.012))), 0.016, 0.002, grille, rot=(math.radians(90), 0, 0), name='grille')
+    K.box(tuple(low + Vector((-0.017, 0.02, 0.03))), (0.006, 0.014, 0.022), K.mat('ptt', (0.5, 0.06, 0.05), 0.0, 0.5), name='ptt')   # press-to-talk key
     pts = [tuple(low + Vector((0.012 * math.cos(i * 0.5), 0.012 * math.sin(i * 0.5), -0.004 * i * 0.5))) for i in range(140)]
     K.poly_curve(pts, 0.0028, m, name='cord')
 
