@@ -12,6 +12,9 @@ for line in open(lst):
     if len(p) < 6 or line.startswith('#'): continue
     shot, dur, fr, w, h, spp = int(p[0]), float(p[1]), int(p[2]), int(p[3]), int(p[4]), int(p[5])
     t = time.time(); sc = K.reset(); K.setup_render(sc, w, h, spp, gpu=False)
-    M.SHOTS[shot](dur); sc.frame_set(fr)
+    M.SHOTS[shot](dur); sc.frame_set(fr); tb = time.time()
+    try: rss = int(open('/proc/self/status').read().split('VmRSS:')[1].split()[0]) // 1024
+    except Exception: rss = -1
+    print('still', shot, 'built in', round(tb - t, 1), 's, RSS', rss, 'MB', flush=True)
     sc.render.filepath = os.path.join(out, f's{shot:02d}_f{fr:04d}.jpg'); bpy.ops.render.render(write_still=True)
-    print('still', shot, fr, round(time.time() - t, 1), 's', flush=True)
+    print('still', shot, fr, round(time.time() - t, 1), 's (render', round(time.time() - tb, 1), 's)', flush=True)
