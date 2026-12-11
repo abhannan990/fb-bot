@@ -1,9 +1,14 @@
-00:00.351  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast vg man_runner [('body', 13380), ('Right', 8946), ('Left', 8946)]
-cast vg man_runner.male_casualsuit01 [('RightLeg', 1324), ('RightUpLeg', 839), ('LeftLeg', 707)]
-cast vg man_runner.shoes01 [('LeftToeBase', 390), ('RightToeBase', 390), ('RightLeg', 349)]
-cast man_runner 11 objects 5.6 s pinned to head: []
-mocap man_runner 82_08.bvh 74 frames 1.7 s
+00:00.414  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast vg man_runner man_runner.rig OBJECT 1 [('body', 13380), ('Right', 8946), ('Left', 8946)]
+cast vg man_runner.male_casualsuit01 man_runner.rig OBJECT 1 [('RightLeg', 1324), ('RightUpLeg', 839), ('LeftLeg', 707)]
+cast vg man_runner.shoes01 man_runner.rig OBJECT 1 [('LeftToeBase', 390), ('RightToeBase', 390), ('RightLeg', 349)]
+cast vg man_runner.teeth_base man_runner OBJECT 0 []
+cast vg man_runner.eyelashes01 man_runner OBJECT 0 []
+cast vg man_runner.high-poly man_runner OBJECT 0 []
+cast vg man_runner.eyebrow001 man_runner OBJECT 0 []
+cast vg man_runner.tongue01 man_runner OBJECT 0 []
+cast man_runner 11 objects 9.2 s pinned to head: ['man_runner.teeth_base', 'man_runner.eyelashes01', 'man_runner.high-poly', 'man_runner.eyebrow001', 'man_runner.tongue01']
+mocap man_runner 82_08.bvh 74 frames 2.7 s
 Error: Could not allocate velocity geometry buffer. Only object and camera velocities will be used.
 Error: Could not allocate velocity geometry buffer. Only object and camera velocities will be used.
-shot 1 {'dur': 3.0, 'frames': 72, 'secs': 769.0}
+shot 1 {'dur': 3.0, 'frames': 72, 'secs': 1107.1}
