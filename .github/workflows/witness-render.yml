@@ -116,20 +116,7 @@ jobs:
       - name: Sound + compose
         run: |
           ls /tmp/frames | wc -l
-          D=previews/witness/$STORY; mkdir -p $D
-          python -m witness.sfx witness/$STORY/shots.json $D/voice.flac /tmp/mix.wav
-          python -m witness.post compose witness/$STORY/shots.json /tmp/frames $D/timeline.json /tmp/mix.wav $D/film.mp4
-          cp /tmp/frames/render_log_p*.json $D/ 2>/dev/null || true
-          if [ -n "$ONLY" ]; then       # cut: just the rendered beats, with fades
-            read T0 T1 <<< "$(python3 -c "
-          import json; b=json.load(open('witness/$STORY/shots.json'))['beats']; a,z='$ONLY'.split('-'); a,z=int(a),int(z)
-          print(b[a]['start'], b[z]['start']+b[z]['dur'])")"
-            L=$(python3 -c "print(round($T1-$T0,2))"); F=$(python3 -c "print(round($T1-$T0-1.2,2))")
-            ffmpeg -y -loglevel error -ss $T0 -i $D/film.mp4 -t $L -vf "fade=in:st=0:d=0.5,fade=out:st=$F:d=1.2" -af "afade=in:st=0:d=0.4,afade=out:st=$F:d=1.2" \
-              -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart $D/film-cut.mp4
-            rm $D/film.mp4
-          fi
-          ls -la $D
+          bash witness/compose.sh $STORY /tmp/frames "$ONLY"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: film, path: "previews/witness/${{ env.STORY }}/film*.mp4" }
