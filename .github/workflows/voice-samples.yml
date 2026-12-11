@@ -1,0 +1,26 @@
+name: Voice samples (Kokoro open-source TTS)
+# Push tools/voices/sample.txt -> one MP3 per Kokoro voice in previews/voices/. Nothing is uploaded anywhere.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["tools/voices/**"]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg > /dev/null
+          pip install -q "kokoro>=0.9" soundfile "misaki[en]" || pip install -q kokoro soundfile
+      - name: Make samples
+        run: rm -rf previews/voices && python tools/voices/make.py previews/voices && ls -la previews/voices
+      - name: Save
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/voices && git commit -qm "voices: Kokoro samples [skip ci]" && git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
