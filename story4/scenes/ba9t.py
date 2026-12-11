@@ -387,7 +387,7 @@ SEATX = [-2.45, -1.95, -0.95, -0.45, 0.05, 0.55, 1.95, 2.45]   # 2-4-2, aisles a
 CEIL = 0.62
 
 
-def cabin(haze=0.06, lights=1.0, warm=(1.0, 0.82, 0.6), people=0.85, seed=4, real_rows=None, cam_x=0.0, max_real=40):
+def cabin(haze=0.06, lights=1.0, warm=(1.0, 0.82, 0.6), people=0.85, seed=4, real_rows=None, cam_x=0.0, max_real=20):   # 40 OOM'd the runner
     """inside the main deck: hull hidden, dim cabin light, smoke haze (smelled of sulphur), passengers seen from behind"""
     for nm in ('Object_18', 'Object_22', 'Object_20'):
         o = bpy.data.objects.get(nm)
@@ -428,7 +428,7 @@ def real_passengers(seats, seed):
                 if o.type == 'MESH' and any(t in o.name.lower() for t in ('teeth', 'tongue', 'eyelash', 'eyebrow', 'high-poly')):
                     objs.remove(o); bpy.data.objects.remove(o, do_unlink=True); continue
                 for m in getattr(o, 'modifiers', []):
-                    if m.type == 'SUBSURF': m.render_levels = min(m.render_levels, 1); m.levels = 0
+                    if m.type == 'SUBSURF': m.render_levels = 0; m.levels = 0
             people.append((arm, objs))
         else:
             arm0, objs0 = people[k % len(people)]
@@ -516,13 +516,13 @@ def attendant(dur, y0=-46.6, x=-1.4):
 
 
 def s4(dur):   # 24.1 "Smoke that smelled of sulphur" - haze drifting over the passengers
-    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.1, real_rows=ROWS[0:5], cam_x=-1.4)   # attendant() left out: MPFB walk retarget walks backwards into the lens (TODO)
+    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.1, real_rows=ROWS[0:3], cam_x=-1.4)   # attendant() left out: MPFB walk retarget walks backwards into the lens (TODO)
     c = cam(28)
     K.path_cam(c, lambda u: ((-1.4, -48.6 + 0.8 * u, 0.22), (-0.9, -30, -0.3)), dur, shake=0.004)
 
 
 def s8(dur):   # 41.0 captain's announcement: masks drop over the passengers
-    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.07, lights=0.8, real_rows=ROWS[7:12], cam_x=1.4); masks(dur, t_drop=0.5, rows=ROWS[6:12])
+    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.07, lights=0.8, real_rows=ROWS[7:10], cam_x=1.4); masks(dur, t_drop=0.5, rows=ROWS[6:12])
     c = cam(30)
     K.path_cam(c, lambda u: ((1.4, -37.7 + 0.9 * u, 0.3), (0.8, -20, -0.3)), dur, shake=0.004)
 
