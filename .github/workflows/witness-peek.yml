@@ -1,0 +1,43 @@
+name: witness-peek
+# Push witness/peek.txt "<render run id> <story>" -> stills (film look) from finished frame parts -> previews/witness/<story>/peek/
+on:
+  push:
+    paths: [witness/peek.txt]
+permissions: { contents: write, actions: read }
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy pillow
+      - name: Frames from finished parts
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          read RUN STORY < witness/peek.txt; echo "STORY=$STORY" >> $GITHUB_ENV
+          mkdir -p /tmp/frames && gh run download "$RUN" -R "$GITHUB_REPOSITORY" -p "frames-*" -D /tmp/dl || true
+          find /tmp/dl -name 'b*_*.jpg' -exec mv {} /tmp/frames/ \; ; ls /tmp/frames | wc -l
+      - name: Stills
+        run: |
+          D=previews/witness/$STORY/peek; rm -rf $D; mkdir -p $D
+          python3 - <<'PY'
+          import json, os, glob, subprocess
+          st = os.environ['STORY']; sh = f'witness/{st}/shots.json'; tl = f'previews/witness/{st}/timeline.json'
+          beats = json.load(open(sh))['beats']; fps = json.load(open(sh)).get('fps', 24)
+          for i, b in enumerate(beats):
+              fs = sorted(glob.glob(f'/tmp/frames/b{i:02d}_*.jpg'))
+              if not fs: continue
+              for tag, f in (('a', fs[len(fs)//4]), ('b', fs[(3*len(fs))//4])):
+                  k = int(f[-8:-4]); t = b['start'] + k / fps
+                  subprocess.run(['python', '-m', 'witness.post', 'still', f, str(t), sh, tl,
+                                  f'previews/witness/{st}/peek/b{i:02d}{tag}.jpg'], check=True)
+          PY
+          ls -la $D
+      - name: Save
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/witness/$STORY/peek
+          git commit -qm "witness peek $STORY" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && break; sleep $((i*5)); done
