@@ -1,0 +1,20 @@
+name: WITNESS sound library (Sonniss GDC bundles)
+# Step 1 (probe): list the bundle download links into previews/witness/sfx/. Raw sounds never go in the public repo.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["witness/sfx/**", ".github/workflows/witness-sfx.yml"]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  sfx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        run: bash witness/sfx/probe.sh
+      - name: Save
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/witness/sfx && git commit -qm "witness: sfx probe [skip ci]" && git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
