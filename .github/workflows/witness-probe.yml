@@ -1,0 +1,41 @@
+name: WITNESS probe stills (realistic cast)
+
+# Push witness/probe.txt ("<scene>" on line 1, then "shot dur frame W H SPP" lines) -> previews/witness/probe/
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["witness/probe.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libegl-mesa0 libgl1-mesa-dri libgbm1 > /dev/null || true
+          pip install -q "bpy==5.3.*" pillow || pip install -q bpy pillow
+      - name: Realistic cast (latest cast-blend artifact)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ID=$(gh run list -R "$GITHUB_REPOSITORY" --workflow story4-cast.yml --status success -L 1 --json databaseId -q '.[0].databaseId')
+          mkdir -p /tmp/cast && gh run download "$ID" -R "$GITHUB_REPOSITORY" -n cast-blend -D /tmp/cast && ls -la /tmp/cast
+          echo "CAST_BLEND=/tmp/cast/cast.blend" >> $GITHUB_ENV
+      - name: Render
+        run: |
+          SCENE=$(head -1 witness/probe.txt); tail -n +2 witness/probe.txt > /tmp/list.txt
+          rm -rf previews/witness/probe && mkdir -p previews/witness/probe
+          timeout 80m python -u -m witness.still $SCENE /tmp/list.txt previews/witness/probe > /tmp/log.txt 2>&1 || true
+          grep -E "^still|^cast|Error|Traceback|rror" /tmp/log.txt | grep -v EGL | head -60 | tee previews/witness/probe/log.txt
+      - name: Save
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/witness/probe
+          git commit -qm "witness: probe stills [skip ci]" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true

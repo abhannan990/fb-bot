@@ -5,6 +5,7 @@ repainted (witness/assets) so no airline branding. Timeline: witness/ba9t/shots.
 import bpy, math, os, random
 from mathutils import Vector
 from story4 import kit as K
+from witness import crew
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GLB = os.path.join(ROOT, 'story3', 'assets', 'sketchfab', 'b747_200b_hd.glb')
@@ -321,7 +322,7 @@ def s2(dur):   # 12.6 "Thirty-seven thousand feet" - tiny jet high above the clo
     K.path_cam(c, lambda u: ((-330 + 40 * u, -260 + 30 * u, 90 - 10 * u), (0, -30 + 10 * u, -20)), dur)
 
 
-def cockpit_cam(dur, look=(0.0, 6.0, 2.85), lens=22):
+def cockpit_cam(dur, look=(0.0, -4.4, 2.55), lens=20):
     for nm in ('Object_18', 'Object_22'):     # outer hull + outer window glass hide the view from inside
         o = bpy.data.objects.get(nm)
         if o: o.hide_render = True
@@ -336,7 +337,7 @@ def cockpit_cam(dur, look=(0.0, 6.0, 2.85), lens=22):
         o = bpy.data.objects.get(nm)
         if o: o.data.materials.clear(); o.data.materials.append(gm)
     c = cam(lens)
-    K.path_cam(c, lambda u: ((0.15 - 0.15 * u, -7.35 + 0.25 * u, 3.22), (look[0] - 0.3 * u, look[1], look[2])), dur, shake=0.002)
+    K.path_cam(c, lambda u: ((0.05 - 0.1 * u, -7.0 + 0.2 * u, 3.48), (look[0] - 0.15 * u, look[1], look[2])), dur, shake=0.002)
     return c
 
 
@@ -357,9 +358,20 @@ def cockpit_light():
     K.point('overhead', (0, -7.4, 3.55), 3, (1.0, 0.8, 0.55), r=0.3)
 
 
+CAPTAIN, FO, ENGINEER, ATTENDANT = 'man_heavy', 'man_runner', 'old_man', 'woman_young'
+SEAT_C, SEAT_F, SEAT_E = (-0.6, -6.12, 2.5), (0.6, -6.12, 2.5), (0.78, -7.05, 2.5)
+
+
+def cockpit_crew(dur, captain_arms='yoke', keys=None):
+    n = int(dur * K.FPS) + 2
+    crew.seated(CAPTAIN, SEAT_C, math.pi / 2, n, arms=captain_arms, seed=1, arm_keys=keys)
+    crew.seated(FO, SEAT_F, math.pi / 2, n, arms='throttle', seed=2)
+    crew.seated(ENGINEER, SEAT_E, 0.15, n, arms='panel', seed=3)
+
+
 def s3(dur):   # 18.3 cockpit: "Then my windscreen began to sparkle" -> blue fire on the glass
     night(moon_dir=(0.3, 1.0, 0.25), moon=0.3); cloud_sea(dur=dur); r = plane(windows=2.0); engines(r, 'normal', dur)
-    cockpit_light(); cockpit_cam(dur)
+    cockpit_light(); cockpit_cam(dur); cockpit_crew(dur)
     t_on = 1.6
     windscreen_fire(dur, [(0, 0), (t_on, 0), (t_on + 0.15, 0.35), (t_on + 0.4, 0.1), (t_on + 0.8, 0.6), (4.3, 0.8), (dur, 1.0)])
     ash((0, -6.0, 2.9), (0, 1, -0.02), n=220, dur=dur, spread=(14, 6), depth=160, speed=240, size=0.03, stop=2.3)
@@ -562,4 +574,34 @@ def s10(dur):  # 52.8 "A small problem. We had twenty-three minutes before we hi
     K.path_cam(c, lambda u: ((70 - 20 * u, 420 - 30 * u, 30 - 6 * u), (0, -30, -8 - 14 * u)), dur)
 
 
-SHOTS = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10]
+
+def handset(hd):
+    """1980s cockpit PA handset: chunky grip, round mouthpiece at his mouth, coiled cord hanging down"""
+    m = K.mat('handset', (0.025, 0.025, 0.027), 0.0, 0.42)
+    mouth = hd + Vector((0.03, 0.11, -0.075))
+    piv = K.empty(tuple(mouth), (math.radians(-20), math.radians(10), math.radians(25)), name='handset')
+    grip = K.cyl((0, -0.01, -0.09), 0.019, 0.17, m, name='grip'); grip.parent = piv
+    cap = K.cyl((0, 0.0, 0.0), 0.03, 0.028, m, rot=(math.radians(90), 0, 0), name='mouthpiece'); cap.parent = piv
+    key = K.box((0.0, 0.017, -0.08), (0.012, 0.01, 0.03), K.mat('ptt', (0.1, 0.1, 0.1), 0.0, 0.5), name='ptt'); key.parent = piv
+    pts = [(0.012 * math.cos(a), -0.01 + 0.012 * math.sin(a), -0.18 - a * 0.004) for a in [i * 0.5 for i in range(140)]]
+    cord = K.poly_curve(pts, 0.0028, m, name='cord'); cord.parent = piv
+
+
+def s_pa(dur):  # 41.0 the captain on the PA: "Ladies and gentlemen, this is your captain speaking."
+    night(moon_dir=(0.3, 1.0, 0.25), moon=0.3); cloud_sea(dur=dur); r = plane(windows=2.0); engines(r, 'dead', dur)
+    cockpit_light()
+    for nm in ('Object_18', 'Object_22'):
+        o = bpy.data.objects.get(nm)
+        if o: o.hide_render = True
+    windscreen_fire(dur, [(0, 0.35), (dur, 0.3)])
+    cap, _ = crew.seated(CAPTAIN, SEAT_C, math.pi / 2, int(dur * K.FPS) + 2, arms='pa', seed=1, idle=0.6)
+    hd = crew.head_pos(cap)
+    # handset in the right hand, at his mouth
+    handset(hd)
+    K.area('face_key', tuple(hd + Vector((0.3, 0.7, -0.3))), 4, 0.35, (1.0, 0.85, 0.68), tgt=tuple(hd))
+    K.area('face_blue', tuple(hd + Vector((-0.6, 0.9, 0.4))), 3, 0.6, ELMO, tgt=tuple(hd))
+    c = cam(35)
+    K.path_cam(c, lambda u: (tuple(hd + Vector((0.5 - 0.04 * u, 0.45 - 0.05 * u, 0.06))), tuple(hd + Vector((0.0, 0.0, -0.02)))), dur, shake=0.0015)
+
+
+SHOTS = [s0, s1, s2, s3, s4, s5, s6, s7, s_pa, s8, s9, s10]

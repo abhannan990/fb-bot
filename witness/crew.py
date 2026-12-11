@@ -1,0 +1,130 @@
+"""Crew for WITNESS scenes: realistic MPFB people (story4 cast.blend on the runners) or the CC man_game model as a local
+stand-in, posed seated by aiming bones (works on any rig mocap.find_bones understands), with small idle motion.
+
+    arm = crew.seated('man_heavy', hips=(-0.6, -6.15, 2.47), face=math.pi/2, frames=140, arms='yoke')
+"""
+import bpy, math, os, random
+from mathutils import Vector, Matrix
+from story4 import mocap, cast
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CHARS = os.path.join(ROOT, 'story3', 'assets', 'sketchfab')
+UP = Vector((0, 0, 1))
+NAVY = (0.03, 0.04, 0.08)
+
+
+def _load(name, tint=None):
+    real = name in cast.NAMES and cast.available()
+    if real:
+        arm, new = cast.load(name)
+        uniform(new)
+    else:
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=os.path.join(CHARS, 'man_game.glb'))
+        new = [o for o in bpy.data.objects if o not in before]
+        for o in list(new):
+            if o.type == 'MESH' and o.name.lower().startswith('icosphere'): bpy.data.objects.remove(o, do_unlink=True); new.remove(o)
+        arm = [o for o in new if o.type == 'ARMATURE'][0]
+        from story4.scenes import door as DR
+        DR.retint(new, tint or {'lambert3SG': (1.3, 1.3, 1.35), 'lambert4': (0.12, 0.14, 0.25), 'Classic_Taper': (0.5, 0.45, 0.4)})
+    return arm, new, real
+
+
+def uniform(objs):
+    """MPFB clothes -> dark navy uniform (keeps the cloth texture detail)"""
+    mats = {sl.material for o in objs if o.type == 'MESH' for sl in o.material_slots if sl.material}
+    for m in mats:
+        n = m.name.lower()
+        if not any(k in n for k in ('suit', 'shirt', 'jacket', 'pants', 'trouser', 'casual', 'elegant', 'tshirt', 'jeans')): continue
+        if not m.use_nodes: continue
+        p = m.node_tree.nodes.get('Principled BSDF')
+        if not p: continue
+        lk = p.inputs['Base Color'].links
+        if lk:
+            nt = m.node_tree; src = lk[0].from_socket
+            mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'; mix.inputs['Factor'].default_value = 1.0
+            mix.inputs['B'].default_value = (0.09, 0.11, 0.2, 1); nt.links.remove(lk[0]); nt.links.new(src, mix.inputs['A']); nt.links.new(mix.outputs['Result'], p.inputs['Base Color'])
+        else:
+            p.inputs['Base Color'].default_value = (*NAVY, 1)
+
+
+def _aim(arm, tb, role, end_role, d):
+    pb = arm.pose.bones[tb[role]]; bpy.context.view_layer.update()
+    W = lambda r: arm.matrix_world @ arm.pose.bones[tb[r]].head
+    cur = W(end_role) - W(role)
+    if cur.length < 1e-6: return
+    q = cur.rotation_difference(Vector(d).normalized()) @ (arm.matrix_world @ pb.matrix).to_quaternion()
+    mocap._set_world_rot(arm, pb, q); bpy.context.view_layer.update()
+
+
+POSES = {
+    # role: (end role, direction as (forward, side(+ = character's right), up))
+    'base': [('spine0', 'spine1', (0.05, 0, 1)), ('spine1', 'spine2', (0.08, 0, 1)), ('spine2', 'neck', (0.1, 0, 1)), ('neck', 'head', (0.18, 0, 1)),
+             ('l_thigh', 'l_calf', (1, -0.12, 0.08)), ('r_thigh', 'r_calf', (1, 0.12, 0.08)),
+             ('l_calf', 'l_foot', (0.3, -0.03, -1)), ('r_calf', 'r_foot', (0.3, 0.03, -1)),
+             ('l_foot', 'l_toe', (1, 0, -0.3)), ('r_foot', 'r_toe', (1, 0, -0.3))],
+    'yoke': [('l_arm', 'l_fore', (0.55, -0.05, -0.8)), ('r_arm', 'r_fore', (0.55, 0.05, -0.8)),
+             ('l_fore', 'l_hand', (1, 0.3, 0.25)), ('r_fore', 'r_hand', (1, -0.3, 0.25))],
+    'throttle': [('l_arm', 'l_fore', (0.55, -0.05, -0.8)), ('r_arm', 'r_fore', (0.6, 0.12, -0.75)),
+                 ('l_fore', 'l_hand', (1, 0.3, 0.25)), ('r_fore', 'r_hand', (1, 0.35, 0.05))],
+    'pa': [('l_arm', 'l_fore', (0.55, -0.05, -0.8)), ('r_arm', 'r_fore', (0.35, 0.3, -0.75)),
+           ('l_fore', 'l_hand', (1, 0.3, 0.25)), ('r_fore', 'r_hand', (0.25, -0.45, 1))],
+    'panel': [('l_arm', 'l_fore', (0.8, -0.1, -0.45)), ('r_arm', 'r_fore', (0.8, 0.1, -0.45)),
+              ('l_fore', 'l_hand', (1, 0.2, 0.55)), ('r_fore', 'r_hand', (1, -0.2, 0.55))],
+}
+
+
+def _frame(face):
+    F = Vector((math.cos(face), math.sin(face), 0)); R = F.cross(UP)
+    return F, R
+
+
+def pose(arm, tb, face, arms, jitter=None):
+    F, R = _frame(face)
+    for role, end, (f, s, u) in POSES['base'] + POSES[arms]:
+        if role in tb and end in tb:
+            j = jitter.get(role, Vector()) if jitter else Vector()
+            _aim(arm, tb, role, end, F * f + R * s + UP * u + j)
+
+
+def seated(name, hips, face, frames, arms='yoke', tint=None, idle=1.0, seed=1, arm_keys=None):
+    """face = heading the person looks along (radians, 0 = +X, pi/2 = +Y). arm_keys: [(frame, arms pose name)] to change
+    what the hands do during the shot (poses blend over ~8 frames)."""
+    arm, new, real = _load(name, tint)
+    roots = [o for o in new if o.parent is None]
+    bpy.context.view_layer.update()
+    tb = mocap.find_bones(arm)
+    P = lambda r: arm.matrix_world @ arm.pose.bones[tb[r]].head
+    if not real:
+        h = P('head').z - min(P('l_toe').z, P('r_toe').z); k = 1.80 * 0.88 / max(h, 1e-4)
+        for o in roots: o.scale = o.scale * k
+    side = P('l_thigh') - P('r_thigh'); side.z = 0
+    fwd = side.normalized().cross(UP); turn = face - math.atan2(fwd.y, fwd.x)
+    for o in roots: o.matrix_world = Matrix.Rotation(turn, 4, 'Z') @ o.matrix_world      # glTF roots use quaternions
+    bpy.context.view_layer.update()
+    for pb in arm.pose.bones: pb.rotation_mode = 'QUATERNION'
+    rnd = random.Random(seed)
+    keys = arm_keys or [(1, arms)]
+    step = 6
+    roles = [r for r, _, _ in POSES['base'] + POSES['yoke']]
+    for f in range(1, frames + 1 + step, step):
+        cur = keys[0][1]
+        for kf, a in keys:
+            if f >= kf: cur = a
+        t = f / 24.0
+        jit = {'neck': Vector((0.04 * math.sin(t * 0.7 + seed), 0.05 * math.sin(t * 0.43 + seed * 2), 0)) * idle,
+               'spine2': Vector((0.015 * math.sin(t * 1.6 + seed), 0, 0)) * idle}
+        for pb in arm.pose.bones: pb.rotation_quaternion = (1, 0, 0, 0)
+        bpy.context.view_layer.update()
+        pose(arm, tb, face, cur, jit)
+        for r in roles + ['head']:
+            if r in tb: arm.pose.bones[tb[r]].keyframe_insert('rotation_quaternion', frame=f)
+    bpy.context.scene.frame_set(1); bpy.context.view_layer.update()
+    d = Vector(hips) - P('hips')
+    for o in roots: o.location += d
+    bpy.context.view_layer.update()
+    return arm, new
+
+
+def head_pos(arm):
+    tb = mocap.find_bones(arm); return arm.matrix_world @ arm.pose.bones[tb['head']].head
