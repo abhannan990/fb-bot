@@ -387,7 +387,7 @@ SEATX = [-2.45, -1.95, -0.95, -0.45, 0.05, 0.55, 1.95, 2.45]   # 2-4-2, aisles a
 CEIL = 0.62
 
 
-def cabin(haze=0.06, lights=1.0, warm=(1.0, 0.82, 0.6), people=0.85, seed=4):
+def cabin(haze=0.06, lights=1.0, warm=(1.0, 0.82, 0.6), people=0.85, seed=4, real_rows=None, cam_x=0.0, max_real=6):
     """inside the main deck: hull hidden, dim cabin light, smoke haze (smelled of sulphur), passengers seen from behind"""
     for nm in ('Object_18', 'Object_22', 'Object_20'):
         o = bpy.data.objects.get(nm)
@@ -410,73 +410,31 @@ def cabin(haze=0.06, lights=1.0, warm=(1.0, 0.82, 0.6), people=0.85, seed=4):
         for n in sm.node_tree.nodes:                            # and paint them out of the seat texture (plain seat backs)
             if n.type == 'TEX_IMAGE' and n.image and n.image.size[0] == 1024 and any(l.to_socket.name == 'Base Color' for l in n.outputs[0].links):
                 n.image = bpy.data.images.load(os.path.join(ART, 'b747_seats_base.png'))
-    if crew.cast.available(): real_passengers(people, seed)
-    else: passengers(people, seed)
+    near = [(x, y) for y in (real_rows or []) for x in SEATX if abs(x - cam_x) < 2.2][:max_real] if crew.cast.available() else []
+    if near: real_passengers(near, seed)
+    passengers(people, seed, skip=set(near))
 
 
-def real_passengers(frac, seed, rows=None):
-    """realistic MPFB passengers seen from behind: each cast member is seated once, frozen, then copied over the seats"""
+def real_passengers(seats, seed):
+    """realistic MPFB passengers (seen from behind) in the seats nearest the camera, posed exactly like the cockpit crew
+    (each one a real rigged person: proven path); farther seats keep the simple silhouettes in the haze"""
     rnd = random.Random(seed)
-    sc = bpy.context.scene; colls = []
-    for i, nm in enumerate(PAX):
-        before = set(bpy.data.objects)
-        arm, new = crew.seated(nm, (0, 0, 0), math.pi / 2, 4, arms='lap', seed=10 + i, idle=0.0)
-        objs = [o for o in bpy.data.objects if o not in before]
-        hd = crew.head_pos(arm)
-        # seen only from behind, through haze: drop face parts, no subdivision, small textures (memory: 9 people OOM'd a runner)
+    for k, (x, y) in enumerate(seats):
+        nm = PAX[k % len(PAX)]
+        arm, objs = crew.seated(nm, (x, y + 0.1, -0.7), math.pi / 2 + rnd.uniform(-0.12, 0.12), 6, arms='lap', seed=20 + k, idle=0.0)
+        bpy.context.view_layer.update()
+        d = Vector((x + rnd.uniform(-0.03, 0.03), y + 0.24, -0.14 + rnd.uniform(-0.04, 0.03))) - crew.head_pos(arm)
+        for o in [o for o in objs if o.parent is None]: o.location += d
+        # seen from behind through haze: no face parts, light subdivision (memory). Don't Image.scale() MPFB
+        # clothes textures: their alpha broke and the clothes vanished
         for o in list(objs):
-            if o.type == 'MESH' and any(k in o.name.lower() for k in ('teeth', 'tongue', 'eyelash', 'eyebrow', 'high-poly', 'shoes')):
-                objs.remove(o); bpy.data.objects.remove(o, do_unlink=True); continue
+            if o.type == 'MESH' and any(t in o.name.lower() for t in ('teeth', 'tongue', 'eyelash', 'eyebrow', 'high-poly')):
+                bpy.data.objects.remove(o, do_unlink=True); continue
             for m in getattr(o, 'modifiers', []):
-                if m.type == 'SUBSURF': m.levels = 0; m.render_levels = 0
-        for o in objs:
-            for sl in getattr(o, 'material_slots', []):
-                if not sl.material or not sl.material.use_nodes: continue
-                for n in sl.material.node_tree.nodes:
-                    im = getattr(n, 'image', None)
-                    if im and im.size[0] > 1024 and not im.get('small'):
-                        k = 1024 / im.size[0]; im.scale(1024, max(1, int(im.size[1] * k))); im['small'] = 1
-        colls.append(bake_static(objs, arm, hd))
-    for y in (rows or ROWS):
-        for x in SEATX:
-            if rnd.random() > frac: continue
-            parts = rnd.choice(colls)
-            M = (Matrix.Translation((x + rnd.uniform(-0.03, 0.03), y + 0.24 + rnd.uniform(-0.03, 0.03), -0.14 + rnd.uniform(-0.05, 0.04)))
-                 @ Matrix.Rotation(rnd.uniform(-0.18, 0.18), 4, 'Z') @ Matrix.Scale(rnd.uniform(0.95, 1.04), 4))
-            for part, rel in parts:
-                c = part.copy(); sc.collection.objects.link(c); c.hide_render = False; c.hide_viewport = False
-                c.matrix_world = M @ rel
+                if m.type == 'SUBSURF': m.render_levels = min(m.render_levels, 1); m.levels = 0
 
 
-def bake_static(objs, arm, hd):
-    """freeze a posed person into static meshes/curves (no rig): copies then share the data, so a full cabin of
-    passengers costs little memory and needs no rig evaluation. Returns [(object, matrix relative to the head)]."""
-    sc = bpy.context.scene; sc.frame_set(1); bpy.context.view_layer.update()
-    dg = bpy.context.evaluated_depsgraph_get(); out = []
-    for o in objs:
-        if o.type == 'MESH' and not o.hide_render:
-            me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
-            b = bpy.data.objects.new(o.name + '_pax', me); b.matrix_world = o.matrix_world.copy()
-            out.append(b)
-        elif o.type == 'CURVES' and not o.hide_render:
-            try:
-                with bpy.context.temp_override(object=o, active_object=o, selected_objects=[o], selected_editable_objects=[o]):
-                    bpy.ops.object.convert(target='CURVES')
-                mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = mw; out.append(o); continue
-            except Exception as e: print('pax hair convert failed', o.name, e, flush=True)
-    keep = set(out)
-    for o in objs:
-        if o not in keep and o.name in bpy.data.objects: bpy.data.objects.remove(o, do_unlink=True)
-    T = Matrix.Translation(-hd)
-    res = []
-    for b in out:
-        if b.name not in bpy.context.scene.objects: pass
-        res.append((b, T @ b.matrix_world.copy()))
-        if b.users_collection: b.hide_render = True; b.hide_viewport = True      # the template itself stays hidden
-    return res
-
-
-def passengers(frac, seed):
+def passengers(frac, seed, skip=()):
     """backs of heads above the seat backs (no faces: we always film from behind)"""
     rnd = random.Random(seed)
     hairs = [K.mat(f'hair{i}', c, 0.0, 0.55, sss=0.0) for i, c in enumerate(((0.012, 0.009, 0.008), (0.05, 0.03, 0.018),
@@ -485,7 +443,7 @@ def passengers(frac, seed):
     cloth = [K.mat(f'cl{i}', c, 0.0, 0.8) for i, c in enumerate(((0.05, 0.06, 0.09), (0.2, 0.2, 0.22), (0.3, 0.12, 0.08), (0.5, 0.48, 0.44)))]
     for y in ROWS:
         for x in SEATX:
-            if rnd.random() > frac: continue
+            if rnd.random() > frac or (x, y) in skip: continue
             hx = x + rnd.uniform(-0.04, 0.04); hy = y + 0.2; hz = -0.03 + rnd.uniform(-0.06, 0.05)
             skin = rnd.choice(skins)
             h = K.sphere((hx, hy, hz), 0.1, skin, name='head'); h.scale = (0.85, 1.0, 1.15)
@@ -540,13 +498,13 @@ def attendant(dur, y0=-46.6, x=-1.4):
 
 
 def s4(dur):   # 24.1 "Smoke that smelled of sulphur" - haze drifting over the passengers
-    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.1)   # attendant() left out: MPFB walk retarget walks backwards into the lens (TODO)
+    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.1, real_rows=ROWS[0:2], cam_x=-1.4)   # attendant() left out: MPFB walk retarget walks backwards into the lens (TODO)
     c = cam(28)
     K.path_cam(c, lambda u: ((-1.4, -48.6 + 0.8 * u, 0.22), (-0.9, -30, -0.3)), dur, shake=0.004)
 
 
 def s8(dur):   # 41.0 captain's announcement: masks drop over the passengers
-    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.07, lights=0.8); masks(dur, t_drop=0.5, rows=ROWS[6:12])
+    night(moon=0.2); r = plane(windows=0.0); cabin(haze=0.07, lights=0.8, real_rows=ROWS[7:9], cam_x=1.4); masks(dur, t_drop=0.5, rows=ROWS[6:12])
     c = cam(30)
     K.path_cam(c, lambda u: ((1.4, -37.7 + 0.9 * u, 0.3), (0.8, -20, -0.3)), dur, shake=0.004)
 
