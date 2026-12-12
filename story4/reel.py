@@ -35,6 +35,8 @@ for i, b in enumerate(beats):
     sc.render.use_persistent_data = os.environ.get('PERSIST', '1') == '1'   # keep BVH/textures between frames: same pixels, less sync time
     K.BEAT = b; K.TRACK.clear()                    # edited reels: shots sync to the beat's word times (b['wl']) and may track points
     mod.SHOTS[i](dur)
+    if os.environ.get('DETAIL', '0') == '1':           # 12 Dec test: detailed free models + photo sky/ground
+        from story4 import detail as _D; _D._cache.clear(); _D.apply()
     if os.environ.get('SMOOTH', '0') == '1':           # 12 Dec 'small boxes': rounded/smooth pass on every prop of every shot
         from story4.scenes import gunner as _G; _G.smooth_pass()
     try:                                       # WITNESS: mouths move on every spoken line (previews/witness/<story>/mouth.json)

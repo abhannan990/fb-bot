@@ -387,7 +387,8 @@ def s14(dur):
     for k, (dl, side) in enumerate(((0.0, 1), (0.55, 1))):
         piv, head = G.person(drive, (-0.1, 0.35, 1.2), face=math.radians(90), dur=dur, shake=0.3, seed=3 + k)
         a = t0 + 0.1 + dl; b = a + 0.6; c = b + 0.45; d = c + 0.35
-        for t, loc in ((0, (-0.1, 0.35, 1.2)), (a, (-0.1, 0.35, 1.2)), (b, (-0.1, 0.35, 2.05)), (c, (-0.1 + 0.3 * k, 1.5, 1.6)), (d, (-0.1 + 0.3 * k, 2.4, 0.2 - S.pose(0, x0)[0] + S.h(S.tank_x(0, x0), 2.4)))):
+        dz = 0.9 if os.environ.get('DETAIL', '0') == '1' else 0.0          # detailed Sherman is taller than our hull
+        for t, loc in ((0, (-0.1, 0.35, 1.2 + dz)), (a, (-0.1, 0.35, 1.2 + dz)), (b, (-0.1, 0.35, 2.05 + dz)), (c, (-0.1 + 0.3 * k, 1.5 + dz * 0.3, 1.6 + dz * 0.7)), (d, (-0.1 + 0.3 * k, 2.4, 0.2 - S.pose(0, x0)[0] + S.h(S.tank_x(0, x0), 2.4)))):
             piv.location = loc; piv.keyframe_insert('location', frame=F(t))
     for j in range(5):                                                       # light grey smoke from the engine deck: hit, but no fire
         sm = G.flat('wisp', (0.55, 0.55, 0.55), 1.0); W = P(x0, True)

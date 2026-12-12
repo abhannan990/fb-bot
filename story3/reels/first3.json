@@ -3514,5 +3514,565 @@
     ]
    }
   ]
+ },
+ "wet-detail": {
+  "channel": "military",
+  "title": "Why Did Tank Crews Keep Their Shells in Water?",
+  "edit": 1,
+  "scene": "wet",
+  "speed": 1.0,
+  "min_beat": 1.8,
+  "sources": [
+   "https://tankmuseum.org/article/the-sherman",
+   "https://www.tankarchives.com/2019/03/wet-ammo-rack-effectiveness.html"
+  ],
+  "beats": [
+   {
+    "shot": "x-ray tank: crew + shells glowing in blue water (frame 1 = hook)",
+    "say": "Why did tank crews keep their shells in water?",
+    "pre": 0.05,
+    "post": 0.15,
+    "rate": 1.05,
+    "mus": "tension",
+    "keys": [
+     "SHELLS",
+     "WATER"
+    ],
+    "stamps": [
+     [
+      "SHELLS IN WATER?",
+      0.0
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.35
+     ],
+     [
+      "bubbles",
+      0,
+      0.45
+     ],
+     [
+      "clank",
+      0.0,
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "behind our tank, enemy far ahead bracketed",
+    "say": "In 1944, they had a terrifying problem.",
+    "post": 0.1,
+    "rate": 1.08,
+    "mus": "drive",
+    "fx": {
+     "track": "ENEMY"
+    },
+    "keys": [
+     "TERRIFYING"
+    ],
+    "stamps": [
+     [
+      "1944",
+      "@1944"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.5
+     ],
+     [
+      "tracks",
+      0,
+      0.35
+     ],
+     [
+      "whoosh",
+      -0.1,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "x-ray: wall racks fill with shells one by one",
+    "say": "About a hundred shells were stacked all around them.",
+    "post": 0.15,
+    "rate": 1.1,
+    "mus": "drive",
+    "keys": [
+     "HUNDRED",
+     "SHELLS"
+    ],
+    "stamps": [
+     [
+      "100 SHELLS",
+      "@hundred"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.35
+     ],
+     [
+      "clank",
+      "@hundred",
+      0.5
+     ],
+     [
+      "clank",
+      "@stacked",
+      0.5
+     ],
+     [
+      "clank",
+      "@around",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "enemy turret swings to us, muzzle blast on 'fires'",
+    "say": "Then an enemy tank fires.",
+    "pre": 0.3,
+    "post": 0.35,
+    "rate": 1.0,
+    "mus": "tension",
+    "hit": "@fires",
+    "keys": [
+     "FIRES"
+    ],
+    "fx": {
+     "shake": [
+      [
+       "@fires",
+       0.7
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "servo",
+      0.0,
+      0.5,
+      1.0
+     ],
+     [
+      "blast",
+      "@fires",
+      0.9
+     ],
+     [
+      "whizz",
+      0.15,
+      0.0
+     ]
+    ]
+   },
+   {
+    "shot": "x-ray: tracer streaks in, hits the shell rack",
+    "say": "The round punches straight through the side.",
+    "post": 0.2,
+    "rate": 1.08,
+    "mus": "hit",
+    "hit": "@punches",
+    "keys": [
+     "PUNCHES"
+    ],
+    "fx": {
+     "flash": [
+      "@punches"
+     ],
+     "shake": [
+      [
+       "@punches",
+       0.9
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "whizz",
+      -0.2,
+      0.6
+     ],
+     [
+      "clank",
+      "@punches",
+      1.0
+     ],
+     [
+      "debris",
+      "@punches",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "close on the rack: glow + flames spread on each word",
+    "say": [
+     "One shell catches fire.",
+     0.15,
+     "Then the next.",
+     0.1,
+     "Then the next."
+    ],
+    "post": 0.2,
+    "rate": 1.08,
+    "mus": "tension",
+    "keys": [
+     "FIRE",
+     "NEXT"
+    ],
+    "fx": {
+     "shake": [
+      [
+       "@next",
+       0.3
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "hiss",
+      "@fire",
+      0.4,
+      2.5
+     ],
+     [
+      "heart",
+      0,
+      0.6
+     ],
+     [
+      "clunk",
+      "@next",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "gunner's face lit by fire behind him",
+    "say": "The crew had seconds to get out.",
+    "post": 0.3,
+    "rate": 1.0,
+    "mus": "tension",
+    "keys": [
+     "SECONDS"
+    ],
+    "stamps": [
+     [
+      "SECONDS",
+      "@seconds",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "heart",
+      0,
+      0.8
+     ],
+     [
+      "hiss",
+      0,
+      0.35
+     ]
+    ]
+   },
+   {
+    "shot": "ten tanks hit: eight catch fire one after another",
+    "say": "Up to eight in every ten hit tanks burned.",
+    "post": 0.45,
+    "rate": 1.02,
+    "mus": "tension",
+    "cut_music_at": -0.45,
+    "keys": [
+     "EIGHT",
+     "TEN",
+     "BURNED"
+    ],
+    "stamps": [
+     [
+      "60-80% BURNED",
+      "@eight",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "boom_far",
+      "@eight",
+      0.7
+     ],
+     [
+      "boom_far",
+      "@ten",
+      0.6
+     ],
+     [
+      "boom_far",
+      "@burned",
+      0.6
+     ],
+     [
+      "debris",
+      "@hit",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "fly in through the see-through hull to the racks",
+    "say": "So engineers tried something strange.",
+    "post": 0.05,
+    "rate": 1.02,
+    "mus": "build",
+    "keys": [
+     "STRANGE"
+    ],
+    "sfx": [
+     [
+      "riser",
+      0.0,
+      0.6,
+      "end"
+     ]
+    ]
+   },
+   {
+    "shot": "every shell slides down and stands in the floor rack on 'down'",
+    "say": [
+     "They moved the shells",
+     0.1,
+     "down to the floor."
+    ],
+    "post": 0.2,
+    "rate": 1.04,
+    "mus": "reveal",
+    "hit": "@down",
+    "keys": [
+     "FLOOR"
+    ],
+    "stamps": [
+     [
+      "LOW = SAFER",
+      "@floor"
+     ]
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      "@down",
+      0.6
+     ],
+     [
+      "clunk",
+      "@floor",
+      0.7
+     ]
+    ]
+   },
+   {
+    "shot": "blue water rises round them on 'water', bubbles",
+    "say": [
+     "And put every shell",
+     0.1,
+     "in a box of water."
+    ],
+    "post": 0.3,
+    "rate": 1.02,
+    "mus": "reveal",
+    "keys": [
+     "WATER"
+    ],
+    "stamps": [
+     [
+      "WATER",
+      "@water",
+      null,
+      "blue"
+     ]
+    ],
+    "sfx": [
+     [
+      "bubbles",
+      "@water",
+      0.6,
+      2.0
+     ],
+     [
+      "hiss",
+      "@water",
+      0.3,
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "same x-ray angle: tracer hits the water rack on 'hit'",
+    "say": [
+     "Same tank.",
+     0.25,
+     "Same hit."
+    ],
+    "pre": 0.2,
+    "post": 0.3,
+    "rate": 0.98,
+    "mus": "silence",
+    "hit": "@hit",
+    "keys": [
+     "SAME"
+    ],
+    "fx": {
+     "flash": [
+      "@hit"
+     ],
+     "shake": [
+      [
+       "@hit",
+       0.9
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "whizz",
+      -0.1,
+      0.0
+     ],
+     [
+      "clank",
+      "@hit",
+      1.0
+     ],
+     [
+      "debris",
+      "@hit",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "close: water sprays over the shells, steam, glow dies",
+    "say": [
+     "This time,",
+     0.1,
+     "the water pours over the shells."
+    ],
+    "post": 0.2,
+    "rate": 1.04,
+    "mus": "reveal",
+    "keys": [
+     "WATER",
+     "POURS"
+    ],
+    "sfx": [
+     [
+      "hiss",
+      0.0,
+      0.7,
+      1.8
+     ],
+     [
+      "bubbles",
+      0.2,
+      0.5,
+      2.0
+     ]
+    ]
+   },
+   {
+    "shot": "seven tanks hit: only one burns",
+    "say": "Burned tanks dropped to about one in seven.",
+    "post": 0.35,
+    "rate": 1.02,
+    "mus": "resolve",
+    "keys": [
+     "ONE",
+     "SEVEN"
+    ],
+    "stamps": [
+     [
+      "ONLY ~15%",
+      "@one",
+      null,
+      "green"
+     ]
+    ],
+    "sfx": [
+     [
+      "boom_far",
+      "@one",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "hatch opens, two crewmen climb out and jump down",
+    "say": "Enough time for the crew to climb out alive.",
+    "post": 0.3,
+    "rate": 1.02,
+    "mus": "resolve",
+    "keys": [
+     "ALIVE"
+    ],
+    "stamps": [
+     [
+      "ALIVE",
+      "@alive",
+      null,
+      "green"
+     ]
+    ],
+    "sfx": [
+     [
+      "clank",
+      0.3,
+      0.6
+     ],
+     [
+      "whoosh",
+      "@alive",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "drone rises: the x-ray tank rolls on, blue rack glowing",
+    "say": [
+     "A box of water",
+     0.2,
+     "saved them from their own shells."
+    ],
+    "post": 1.2,
+    "rate": 1.0,
+    "mus": "resolve",
+    "keys": [
+     "WATER",
+     "OWN"
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.3
+     ],
+     [
+      "tracks",
+      0,
+      0.2
+     ]
+    ]
+   }
+  ]
  }
 }
