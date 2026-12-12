@@ -1,77 +1,77 @@
 {
  "0": {
-  "dur": 1.919,
-  "frames": 46,
-  "secs": 9.1
+  "dur": 1.874,
+  "frames": 45,
+  "secs": 28.0
  },
  "1": {
   "dur": 2.87,
   "frames": 69,
-  "secs": 13.7
+  "secs": 36.3
  },
  "2": {
-  "dur": 1.818,
+  "dur": 1.825,
   "frames": 44,
-  "secs": 9.5
+  "secs": 24.9
  },
  "3": {
-  "dur": 2.209,
+  "dur": 2.222,
   "frames": 53,
-  "secs": 9.5
+  "secs": 30.7
  },
  "4": {
   "dur": 2.574,
   "frames": 62,
-  "secs": 13.5
+  "secs": 37.0
  },
  "5": {
   "dur": 2.06,
   "frames": 49,
-  "secs": 11.6
+  "secs": 34.1
  },
  "6": {
   "dur": 2.789,
   "frames": 67,
-  "secs": 21.3
+  "secs": 48.0
  },
  "7": {
   "dur": 2.807,
   "frames": 67,
-  "secs": 16.7
+  "secs": 39.3
  },
  "8": {
-  "dur": 2.715,
-  "frames": 65,
-  "secs": 20.0
+  "dur": 2.802,
+  "frames": 67,
+  "secs": 51.2
  },
  "9": {
   "dur": 2.693,
   "frames": 65,
-  "secs": 13.5
+  "secs": 37.5
  },
  "10": {
   "dur": 1.8,
   "frames": 43,
-  "secs": 8.9
+  "secs": 27.3
  },
  "11": {
   "dur": 2.241,
   "frames": 54,
-  "secs": 11.5
+  "secs": 30.4
  },
  "12": {
   "dur": 3.371,
   "frames": 81,
-  "secs": 16.6
+  "secs": 46.5
  },
  "13": {
-  "dur": 2.522,
+  "dur": 2.523,
   "frames": 61,
-  "secs": 10.5
+  "secs": 32.6
  },
  "14": {
   "dur": 3.111,
   "frames": 75,
-  "secs": 13.9
+  "secs": 39.6
  }
 }
