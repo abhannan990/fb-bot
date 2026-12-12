@@ -20,8 +20,39 @@ def dur(s):
     m = re.match(r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', s or '') or None
     return sum(int(g or 0) * k for g, k in zip(m.groups(), (3600, 60, 1))) if m else 0
 
+def channel(handle):
+    """every video of one channel: full title, description, tags, stats, length + transcript when YouTube gives one
+    -> research/channel/<handle>.json"""
+    H = {'Authorization': 'Bearer ' + token()}; API = 'https://www.googleapis.com/youtube/v3/'
+    c = requests.get(API + 'channels', headers=H, timeout=30, params={'part': 'snippet,statistics,contentDetails', 'forHandle': handle}).json()['items'][0]
+    pl = c['contentDetails']['relatedPlaylists']['uploads']; ids, page = [], ''
+    while True:
+        j = requests.get(API + 'playlistItems', headers=H, timeout=30, params={'part': 'contentDetails', 'playlistId': pl, 'maxResults': 50, **({'pageToken': page} if page else {})}).json()
+        ids += [x['contentDetails']['videoId'] for x in j.get('items', [])]; page = j.get('nextPageToken')
+        if not page or len(ids) >= 300: break
+    out = []
+    for i in range(0, len(ids), 50):
+        for v in requests.get(API + 'videos', headers=H, timeout=30, params={'part': 'snippet,statistics,contentDetails', 'id': ','.join(ids[i:i + 50])}).json().get('items', []):
+            s, st = v['snippet'], v.get('statistics', {})
+            out.append(dict(id=v['id'], title=s['title'], published=s['publishedAt'][:10], secs=dur(v['contentDetails'].get('duration')),
+                            views=int(st.get('viewCount', 0) or 0), likes=int(st.get('likeCount', 0) or 0), comments=int(st.get('commentCount', 0) or 0),
+                            desc=s.get('description', ''), tags=s.get('tags', [])))
+    try:
+        from youtube_transcript_api import YouTubeTranscriptApi as T
+        api = T()
+        for x in out:
+            try: x['transcript'] = ' '.join(t.text for t in api.fetch(x['id'], languages=['en', 'en-US', 'en-GB']))
+            except Exception as e: x['transcript_error'] = str(e)[:120]
+    except Exception as e: print('transcripts skipped', e)
+    os.makedirs('research/channel', exist_ok=True)
+    json.dump(dict(channel=c['snippet']['title'], subs=c['statistics'].get('subscriberCount'), videos=out),
+              open(f"research/channel/{handle.strip('@')}.json", 'w'), indent=1, ensure_ascii=False)
+    print('channel', c['snippet']['title'], c['statistics'].get('subscriberCount'), 'subs,', len(out), 'videos,', sum('transcript' in x for x in out), 'transcripts')
+
+
 def main():
     lines = [l.strip() for l in open('research/scan.txt') if l.strip() and not l.startswith('#')]
+    if lines[0].startswith('channel '): return channel(lines[0].split()[1])
     days, queries = int(lines[0].split()[0]), lines[1:]
     mode = lines[0].split()[1] if len(lines[0].split()) > 1 else 'short'
     OUT = 'research/claude' if mode != 'short' else 'research/shorts'
