@@ -346,7 +346,7 @@ def s11(dur):
 
 def spray(parent, pt, t0, n=60, seed=5):
     """water bursting out of the holed rack over the shells: blue drops + white steam puffs"""
-    rnd = random.Random(seed); dm = K.glow('drop', (0.05, 0.4, 1.0), 1.5); st = G.flat('steam', (0.92, 0.94, 0.96), 1.0)
+    rnd = random.Random(seed); dm = K.glow('drop', (0.05, 0.4, 1.0), 1.5); st = G.flat('steam', (0.92, 0.94, 0.96), 1.0); st.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.35   # see-through puffs, not ping-pong balls
     for j in range(n):
         d = K.sphere(pt, rnd.uniform(0.02, 0.045), dm, name='drop'); d.parent = parent; d['no_ink'] = 1
         v = Vector((rnd.uniform(-1.2, 1.2), rnd.uniform(0.6, 2.4), rnd.uniform(0.8, 2.6))); ts = t0 + rnd.uniform(0, 0.8)
