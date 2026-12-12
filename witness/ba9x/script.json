@@ -77,11 +77,12 @@
   {
    "id": "e4",
    "who": "engineer",
-   "text": "Three's gone! They've all gone!",
+   "text": "Number three! They've all gone!",
    "post": 1.6,
    "at": 12.025,
    "emo": 1.4,
-   "cfg": 0.2
+   "cfg": 0.2,
+   "seed": 11
   },
   {
    "id": "f1",
