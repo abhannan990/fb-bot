@@ -28,6 +28,12 @@ def _load(name, tint=None):
         arm = [o for o in new if o.type == 'ARMATURE'][0]
         from story4.scenes import door as DR
         DR.retint(new, tint or {'lambert3SG': (1.3, 1.3, 1.35), 'lambert4': (0.12, 0.14, 0.25), 'Classic_Taper': (0.5, 0.45, 0.4)})
+    if os.environ.get('WITNESS_DEFORM_BLUR', '0') != '1':     # deformation motion blur on rigged people is very costly in Cycles
+        for o in new:                                          # (camera/object blur stays); ~invisible on slow acting moves
+            for tgt in (getattr(o, 'cycles', None), o):
+                if tgt is not None and hasattr(tgt, 'use_deform_motion'):
+                    try: tgt.use_deform_motion = False
+                    except Exception: pass
     return arm, new, real
 
 

@@ -1,4 +1,4 @@
 ba9p
-0 8.6 100 1280 536 32
-3 7.0 80 1280 536 32
-# r9 ba9p cockpit panic + mayday with real crew
+0 8.6 100 1280 536 16
+3 7.0 80 1280 536 16
+# r10 FAST A/B: 1280x536, 16 spp, no deform blur (vs r9 32 spp + deform blur: 176 s / 170 s render)
