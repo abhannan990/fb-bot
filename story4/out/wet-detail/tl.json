@@ -1,0 +1,1409 @@
+{
+ "total": 40.72420833333334,
+ "lead": 0.0,
+ "edit": 1,
+ "beats": [
+  {
+   "shot": "x-ray tank: crew + shells glowing in blue water (frame 1 = hook)",
+   "say": "Why did tank crews keep their shells in water?",
+   "pre": 0.05,
+   "post": 0.15,
+   "rate": 1.05,
+   "mus": "tension",
+   "keys": [
+    "SHELLS",
+    "WATER"
+   ],
+   "stamps": [
+    [
+     "SHELLS IN WATER?",
+     0.0
+    ]
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.35
+    ],
+    [
+     "bubbles",
+     0,
+     0.45
+    ],
+    [
+     "clank",
+     0.0,
+     0.6
+    ]
+   ],
+   "i": 0,
+   "start": 0.0,
+   "words": [
+    [
+     "Why",
+     0.033,
+     0.143
+    ],
+    [
+     "did",
+     0.143,
+     0.298
+    ],
+    [
+     "tank",
+     0.298,
+     0.53
+    ],
+    [
+     "crews",
+     0.53,
+     0.962
+    ],
+    [
+     "keep",
+     1.05,
+     1.227
+    ],
+    [
+     "their",
+     1.238,
+     1.338
+    ],
+    [
+     "shells",
+     1.349,
+     1.67
+    ],
+    [
+     "in",
+     1.67,
+     1.747
+    ],
+    [
+     "water?",
+     1.758,
+     2.156
+    ]
+   ],
+   "dur": 2.409,
+   "wl": {
+    "water": 1.758,
+    "in": 1.67,
+    "shells": 1.349,
+    "their": 1.238,
+    "keep": 1.05,
+    "crews": 0.53,
+    "tank": 0.298,
+    "did": 0.143,
+    "why": 0.033
+   }
+  },
+  {
+   "shot": "behind our tank, enemy far ahead bracketed",
+   "say": "In 1944, they had a terrifying problem.",
+   "post": 0.1,
+   "rate": 1.08,
+   "mus": "drive",
+   "fx": {
+    "track": "ENEMY"
+   },
+   "keys": [
+    "TERRIFYING"
+   ],
+   "stamps": [
+    [
+     "1944",
+     1.051
+    ]
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.5
+    ],
+    [
+     "tracks",
+     0,
+     0.35
+    ],
+    [
+     "whoosh",
+     -0.1,
+     0.5
+    ]
+   ],
+   "i": 1,
+   "start": 2.409,
+   "words": [
+    [
+     "In",
+     2.392,
+     3.46
+    ],
+    [
+     "1944,",
+     3.46,
+     3.663
+    ],
+    [
+     "they",
+     3.663,
+     3.749
+    ],
+    [
+     "had",
+     3.749,
+     3.845
+    ],
+    [
+     "a",
+     3.845,
+     3.909
+    ],
+    [
+     "terrifying",
+     3.909,
+     4.497
+    ],
+    [
+     "problem.",
+     4.507,
+     4.945
+    ]
+   ],
+   "dur": 2.741,
+   "wl": {
+    "problem": 2.098,
+    "terrifying": 1.5,
+    "a": 1.436,
+    "had": 1.34,
+    "they": 1.254,
+    "1944": 1.051,
+    "in": -0.017
+   }
+  },
+  {
+   "shot": "x-ray: wall racks fill with shells one by one",
+   "say": "About a hundred shells were stacked all around them.",
+   "post": 0.15,
+   "rate": 1.1,
+   "mus": "drive",
+   "keys": [
+    "HUNDRED",
+    "SHELLS"
+   ],
+   "stamps": [
+    [
+     "100 SHELLS",
+     0.248
+    ]
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.35
+    ],
+    [
+     "clank",
+     0.248,
+     0.5
+    ],
+    [
+     "clank",
+     1.015,
+     0.5
+    ],
+    [
+     "clank",
+     1.761,
+     0.5
+    ]
+   ],
+   "i": 2,
+   "start": 5.15,
+   "words": [
+    [
+     "About",
+     5.136,
+     5.367
+    ],
+    [
+     "a",
+     5.367,
+     5.398
+    ],
+    [
+     "hundred",
+     5.398,
+     5.713
+    ],
+    [
+     "shells",
+     5.724,
+     6.071
+    ],
+    [
+     "were",
+     6.071,
+     6.165
+    ],
+    [
+     "stacked",
+     6.165,
+     6.585
+    ],
+    [
+     "all",
+     6.722,
+     6.9
+    ],
+    [
+     "around",
+     6.911,
+     7.184
+    ],
+    [
+     "them.",
+     7.184,
+     7.331
+    ]
+   ],
+   "dur": 2.421,
+   "wl": {
+    "them": 2.034,
+    "around": 1.761,
+    "all": 1.572,
+    "stacked": 1.015,
+    "were": 0.921,
+    "shells": 0.574,
+    "hundred": 0.248,
+    "a": 0.217,
+    "about": -0.014
+   }
+  },
+  {
+   "shot": "enemy turret swings to us, muzzle blast on 'fires'",
+   "say": "Then an enemy tank fires.",
+   "pre": 0.3,
+   "post": 0.35,
+   "rate": 1.0,
+   "mus": "tension",
+   "hit": 1.302,
+   "keys": [
+    "FIRES"
+   ],
+   "fx": {
+    "shake": [
+     [
+      1.302,
+      0.7
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "servo",
+     0.0,
+     0.5,
+     1.0
+    ],
+    [
+     "blast",
+     1.302,
+     0.9
+    ],
+    [
+     "whizz",
+     0.15,
+     0.0
+    ]
+   ],
+   "i": 3,
+   "start": 7.572,
+   "words": [
+    [
+     "Then",
+     7.855,
+     8.029
+    ],
+    [
+     "an",
+     8.121,
+     8.225
+    ],
+    [
+     "enemy",
+     8.237,
+     8.573
+    ],
+    [
+     "tank",
+     8.584,
+     8.862
+    ],
+    [
+     "fires.",
+     8.874,
+     9.487
+    ]
+   ],
+   "dur": 2.37,
+   "stamps": [],
+   "wl": {
+    "fires": 1.302,
+    "tank": 1.012,
+    "enemy": 0.665,
+    "an": 0.549,
+    "then": 0.283
+   }
+  },
+  {
+   "shot": "x-ray: tracer streaks in, hits the shell rack",
+   "say": "The round punches straight through the side.",
+   "post": 0.2,
+   "rate": 1.08,
+   "mus": "hit",
+   "hit": 0.318,
+   "keys": [
+    "PUNCHES"
+   ],
+   "fx": {
+    "flash": [
+     0.318
+    ],
+    "shake": [
+     [
+      0.318,
+      0.9
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "whizz",
+     -0.2,
+     0.6
+    ],
+    [
+     "clank",
+     0.318,
+     1.0
+    ],
+    [
+     "debris",
+     0.318,
+     0.6
+    ]
+   ],
+   "i": 4,
+   "start": 9.942,
+   "words": [
+    [
+     "The",
+     9.918,
+     9.971
+    ],
+    [
+     "round",
+     9.982,
+     10.26
+    ],
+    [
+     "punches",
+     10.26,
+     10.677
+    ],
+    [
+     "straight",
+     10.837,
+     11.307
+    ],
+    [
+     "through",
+     11.307,
+     11.457
+    ],
+    [
+     "the",
+     11.457,
+     11.51
+    ],
+    [
+     "side.",
+     11.51,
+     11.905
+    ]
+   ],
+   "dur": 2.27,
+   "stamps": [],
+   "wl": {
+    "side": 1.568,
+    "the": -0.024,
+    "through": 1.365,
+    "straight": 0.895,
+    "punches": 0.318,
+    "round": 0.04
+   }
+  },
+  {
+   "shot": "close on the rack: glow + flames spread on each word",
+   "say": [
+    "One shell catches fire.",
+    0.15,
+    "Then the next.",
+    0.1,
+    "Then the next."
+   ],
+   "post": 0.2,
+   "rate": 1.08,
+   "mus": "tension",
+   "keys": [
+    "FIRE",
+    "NEXT"
+   ],
+   "fx": {
+    "shake": [
+     [
+      1.784,
+      0.3
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "hiss",
+     0.989,
+     0.4,
+     2.5
+    ],
+    [
+     "heart",
+     0,
+     0.6
+    ],
+    [
+     "clunk",
+     1.784,
+     0.5
+    ]
+   ],
+   "i": 5,
+   "start": 12.212,
+   "words": [
+    [
+     "One",
+     12.197,
+     12.41
+    ],
+    [
+     "shell",
+     12.421,
+     12.763
+    ],
+    [
+     "catches",
+     12.774,
+     13.19
+    ],
+    [
+     "fire.",
+     13.201,
+     13.607
+    ],
+    [
+     "Then",
+     13.846,
+     13.932
+    ],
+    [
+     "the",
+     13.932,
+     13.985
+    ],
+    [
+     "next.",
+     13.996,
+     14.455
+    ],
+    [
+     "Then",
+     14.644,
+     14.729
+    ],
+    [
+     "the",
+     14.729,
+     14.783
+    ],
+    [
+     "next.",
+     14.793,
+     15.253
+    ]
+   ],
+   "dur": 3.341,
+   "stamps": [],
+   "wl": {
+    "next": 1.784,
+    "the": 1.72,
+    "then": 1.634,
+    "fire": 0.989,
+    "catches": 0.562,
+    "shell": 0.209,
+    "one": -0.015
+   }
+  },
+  {
+   "shot": "gunner's face lit by fire behind him",
+   "say": "The crew had seconds to get out.",
+   "post": 0.3,
+   "rate": 1.0,
+   "mus": "tension",
+   "keys": [
+    "SECONDS"
+   ],
+   "stamps": [
+    [
+     "SECONDS",
+     0.337,
+     null,
+     "red"
+    ]
+   ],
+   "sfx": [
+    [
+     "heart",
+     0,
+     0.8
+    ],
+    [
+     "hiss",
+     0,
+     0.35
+    ]
+   ],
+   "i": 6,
+   "start": 15.554,
+   "words": [
+    [
+     "The",
+     15.544,
+     15.59
+    ],
+    [
+     "crew",
+     15.59,
+     15.798
+    ],
+    [
+     "had",
+     15.798,
+     15.891
+    ],
+    [
+     "seconds",
+     15.891,
+     16.354
+    ],
+    [
+     "to",
+     16.354,
+     16.435
+    ],
+    [
+     "get",
+     16.435,
+     16.551
+    ],
+    [
+     "out.",
+     16.551,
+     16.828
+    ]
+   ],
+   "dur": 1.8,
+   "wl": {
+    "out": 0.997,
+    "get": 0.881,
+    "to": 0.8,
+    "seconds": 0.337,
+    "had": 0.244,
+    "crew": 0.036,
+    "the": -0.01
+   }
+  },
+  {
+   "shot": "ten tanks hit: eight catch fire one after another",
+   "say": "Up to eight in every ten hit tanks burned.",
+   "post": 0.45,
+   "rate": 1.02,
+   "mus": "tension",
+   "cut_music_at": -0.45,
+   "keys": [
+    "EIGHT",
+    "TEN",
+    "BURNED"
+   ],
+   "stamps": [
+    [
+     "60-80% BURNED",
+     0.304,
+     null,
+     "red"
+    ]
+   ],
+   "sfx": [
+    [
+     "boom_far",
+     0.304,
+     0.7
+    ],
+    [
+     "boom_far",
+     1.327,
+     0.6
+    ],
+    [
+     "boom_far",
+     2.065,
+     0.6
+    ],
+    [
+     "debris",
+     1.577,
+     0.4
+    ]
+   ],
+   "i": 7,
+   "start": 17.354,
+   "words": [
+    [
+     "Up",
+     17.34,
+     17.442
+    ],
+    [
+     "to",
+     17.442,
+     17.556
+    ],
+    [
+     "eight",
+     17.658,
+     17.908
+    ],
+    [
+     "in",
+     17.976,
+     18.181
+    ],
+    [
+     "every",
+     18.317,
+     18.681
+    ],
+    [
+     "ten",
+     18.681,
+     18.931
+    ],
+    [
+     "hit",
+     18.931,
+     19.135
+    ],
+    [
+     "tanks",
+     19.135,
+     19.419
+    ],
+    [
+     "burned.",
+     19.419,
+     19.738
+    ]
+   ],
+   "dur": 2.933,
+   "wl": {
+    "burned": 2.065,
+    "tanks": 1.781,
+    "hit": 1.577,
+    "ten": 1.327,
+    "every": 0.963,
+    "in": 0.622,
+    "eight": 0.304,
+    "to": 0.088,
+    "up": -0.014
+   }
+  },
+  {
+   "shot": "fly in through the see-through hull to the racks",
+   "say": "So engineers tried something strange.",
+   "post": 0.05,
+   "rate": 1.02,
+   "mus": "build",
+   "keys": [
+    "STRANGE"
+   ],
+   "sfx": [
+    [
+     "riser",
+     0.0,
+     0.6,
+     "end"
+    ]
+   ],
+   "i": 8,
+   "start": 20.286,
+   "words": [
+    [
+     "So",
+     20.272,
+     20.465
+    ],
+    [
+     "engineers",
+     20.465,
+     20.943
+    ],
+    [
+     "tried",
+     20.954,
+     21.306
+    ],
+    [
+     "something",
+     21.306,
+     21.613
+    ],
+    [
+     "strange.",
+     21.613,
+     22.238
+    ]
+   ],
+   "dur": 2.096,
+   "stamps": [],
+   "wl": {
+    "strange": 1.327,
+    "something": 1.02,
+    "tried": 0.668,
+    "engineers": 0.179,
+    "so": -0.014
+   }
+  },
+  {
+   "shot": "every shell slides down and stands in the floor rack on 'down'",
+   "say": [
+    "They moved the shells",
+    0.1,
+    "down to the floor."
+   ],
+   "post": 0.2,
+   "rate": 1.04,
+   "mus": "reveal",
+   "hit": 1.139,
+   "keys": [
+    "FLOOR"
+   ],
+   "stamps": [
+    [
+     "LOW = SAFER",
+     1.407
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     1.139,
+     0.6
+    ],
+    [
+     "clunk",
+     1.407,
+     0.7
+    ]
+   ],
+   "i": 9,
+   "start": 22.382,
+   "words": [
+    [
+     "They",
+     22.371,
+     22.438
+    ],
+    [
+     "moved",
+     22.438,
+     22.694
+    ],
+    [
+     "the",
+     22.694,
+     22.739
+    ],
+    [
+     "shells",
+     22.739,
+     23.331
+    ],
+    [
+     "down",
+     23.521,
+     23.666
+    ],
+    [
+     "to",
+     23.666,
+     23.722
+    ],
+    [
+     "the",
+     23.722,
+     23.789
+    ],
+    [
+     "floor.",
+     23.789,
+     24.191
+    ]
+   ],
+   "dur": 2.115,
+   "wl": {
+    "floor": 1.407,
+    "the": 0.312,
+    "to": 1.284,
+    "down": 1.139,
+    "shells": 0.357,
+    "moved": 0.056,
+    "they": -0.011
+   }
+  },
+  {
+   "shot": "blue water rises round them on 'water', bubbles",
+   "say": [
+    "And put every shell",
+    0.1,
+    "in a box of water."
+   ],
+   "post": 0.3,
+   "rate": 1.02,
+   "mus": "reveal",
+   "keys": [
+    "WATER"
+   ],
+   "stamps": [
+    [
+     "WATER",
+     1.812,
+     null,
+     "blue"
+    ]
+   ],
+   "sfx": [
+    [
+     "bubbles",
+     1.812,
+     0.6,
+     2.0
+    ],
+    [
+     "hiss",
+     1.812,
+     0.3,
+     0.6
+    ]
+   ],
+   "i": 10,
+   "start": 24.497,
+   "words": [
+    [
+     "And",
+     24.479,
+     24.592
+    ],
+    [
+     "put",
+     24.592,
+     24.797
+    ],
+    [
+     "every",
+     24.933,
+     25.172
+    ],
+    [
+     "shell",
+     25.183,
+     25.649
+    ],
+    [
+     "in",
+     25.82,
+     25.877
+    ],
+    [
+     "a",
+     25.877,
+     25.923
+    ],
+    [
+     "box",
+     25.923,
+     26.218
+    ],
+    [
+     "of",
+     26.229,
+     26.309
+    ],
+    [
+     "water.",
+     26.309,
+     26.673
+    ]
+   ],
+   "dur": 2.581,
+   "wl": {
+    "water": 1.812,
+    "of": 1.732,
+    "box": 1.426,
+    "a": 1.38,
+    "in": 1.323,
+    "shell": 0.686,
+    "every": 0.436,
+    "put": 0.095,
+    "and": -0.018
+   }
+  },
+  {
+   "shot": "same x-ray angle: tracer hits the water rack on 'hit'",
+   "say": [
+    "Same tank.",
+    0.25,
+    "Same hit."
+   ],
+   "pre": 0.2,
+   "post": 0.3,
+   "rate": 0.98,
+   "mus": "silence",
+   "hit": 1.418,
+   "keys": [
+    "SAME"
+   ],
+   "fx": {
+    "flash": [
+     1.418
+    ],
+    "shake": [
+     [
+      1.418,
+      0.9
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "whizz",
+     -0.1,
+     0.0
+    ],
+    [
+     "clank",
+     1.418,
+     1.0
+    ],
+    [
+     "debris",
+     1.418,
+     0.5
+    ]
+   ],
+   "i": 11,
+   "start": 27.078,
+   "words": [
+    [
+     "Same",
+     27.261,
+     27.521
+    ],
+    [
+     "tank.",
+     27.521,
+     27.922
+    ],
+    [
+     "Same",
+     28.26,
+     28.496
+    ],
+    [
+     "hit.",
+     28.496,
+     28.72
+    ]
+   ],
+   "dur": 1.985,
+   "stamps": [],
+   "wl": {
+    "hit": 1.418,
+    "same": 0.183,
+    "tank": 0.443
+   }
+  },
+  {
+   "shot": "close: water sprays over the shells, steam, glow dies",
+   "say": [
+    "This time,",
+    0.1,
+    "the water pours over the shells."
+   ],
+   "post": 0.2,
+   "rate": 1.04,
+   "mus": "reveal",
+   "keys": [
+    "WATER",
+    "POURS"
+   ],
+   "sfx": [
+    [
+     "hiss",
+     0.0,
+     0.7,
+     1.8
+    ],
+    [
+     "bubbles",
+     0.2,
+     0.5,
+     2.0
+    ]
+   ],
+   "i": 12,
+   "start": 29.063,
+   "words": [
+    [
+     "This",
+     29.045,
+     29.179
+    ],
+    [
+     "time,",
+     29.19,
+     29.558
+    ],
+    [
+     "the",
+     29.728,
+     29.795
+    ],
+    [
+     "water",
+     29.795,
+     30.164
+    ],
+    [
+     "pours",
+     30.164,
+     30.644
+    ],
+    [
+     "over",
+     30.644,
+     30.766
+    ],
+    [
+     "the",
+     30.777,
+     30.833
+    ],
+    [
+     "shells.",
+     30.833,
+     31.414
+    ]
+   ],
+   "dur": 2.642,
+   "stamps": [],
+   "wl": {
+    "shells": 1.77,
+    "the": 0.665,
+    "over": 1.581,
+    "pours": 1.101,
+    "water": 0.732,
+    "time": 0.127,
+    "this": -0.018
+   }
+  },
+  {
+   "shot": "seven tanks hit: only one burns",
+   "say": "Burned tanks dropped to about one in seven.",
+   "post": 0.35,
+   "rate": 1.02,
+   "mus": "resolve",
+   "keys": [
+    "ONE",
+    "SEVEN"
+   ],
+   "stamps": [
+    [
+     "ONLY ~15%",
+     1.433,
+     null,
+     "green"
+    ]
+   ],
+   "sfx": [
+    [
+     "boom_far",
+     1.433,
+     0.6
+    ]
+   ],
+   "i": 13,
+   "start": 31.705,
+   "words": [
+    [
+     "Burned",
+     31.695,
+     31.91
+    ],
+    [
+     "tanks",
+     31.91,
+     32.308
+    ],
+    [
+     "dropped",
+     32.388,
+     32.695
+    ],
+    [
+     "to",
+     32.695,
+     32.82
+    ],
+    [
+     "about",
+     32.831,
+     33.138
+    ],
+    [
+     "one",
+     33.138,
+     33.331
+    ],
+    [
+     "in",
+     33.331,
+     33.41
+    ],
+    [
+     "seven.",
+     33.41,
+     33.808
+    ]
+   ],
+   "dur": 2.555,
+   "wl": {
+    "seven": 1.705,
+    "in": 1.626,
+    "one": 1.433,
+    "about": 1.126,
+    "to": 0.99,
+    "dropped": 0.683,
+    "tanks": 0.205,
+    "burned": -0.01
+   }
+  },
+  {
+   "shot": "hatch opens, two crewmen climb out and jump down",
+   "say": "Enough time for the crew to climb out alive.",
+   "post": 0.3,
+   "rate": 1.02,
+   "mus": "resolve",
+   "keys": [
+    "ALIVE"
+   ],
+   "stamps": [
+    [
+     "ALIVE",
+     1.717,
+     null,
+     "green"
+    ]
+   ],
+   "sfx": [
+    [
+     "clank",
+     0.3,
+     0.6
+    ],
+    [
+     "whoosh",
+     1.717,
+     0.4
+    ]
+   ],
+   "i": 14,
+   "start": 34.26,
+   "words": [
+    [
+     "Enough",
+     34.238,
+     34.465
+    ],
+    [
+     "time",
+     34.465,
+     34.829
+    ],
+    [
+     "for",
+     34.84,
+     34.931
+    ],
+    [
+     "the",
+     34.943,
+     34.999
+    ],
+    [
+     "crew",
+     34.999,
+     35.397
+    ],
+    [
+     "to",
+     35.408,
+     35.511
+    ],
+    [
+     "climb",
+     35.522,
+     35.852
+    ],
+    [
+     "out",
+     35.863,
+     35.977
+    ],
+    [
+     "alive.",
+     35.977,
+     36.454
+    ]
+   ],
+   "dur": 2.595,
+   "wl": {
+    "alive": 1.717,
+    "out": 1.603,
+    "climb": 1.262,
+    "to": 1.148,
+    "crew": 0.739,
+    "the": 0.683,
+    "for": 0.58,
+    "time": 0.205,
+    "enough": -0.022
+   }
+  },
+  {
+   "shot": "drone rises: the x-ray tank rolls on, blue rack glowing",
+   "say": [
+    "A box of water",
+    0.2,
+    "saved them from their own shells."
+   ],
+   "post": 1.2,
+   "rate": 1.0,
+   "mus": "resolve",
+   "keys": [
+    "WATER",
+    "OWN"
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.3
+    ],
+    [
+     "tracks",
+     0,
+     0.2
+    ]
+   ],
+   "i": 15,
+   "start": 36.855,
+   "words": [
+    [
+     "A",
+     36.839,
+     36.874
+    ],
+    [
+     "box",
+     36.874,
+     37.163
+    ],
+    [
+     "of",
+     37.163,
+     37.233
+    ],
+    [
+     "water",
+     37.244,
+     37.615
+    ],
+    [
+     "saved",
+     37.912,
+     38.201
+    ],
+    [
+     "them",
+     38.201,
+     38.363
+    ],
+    [
+     "from",
+     38.375,
+     38.479
+    ],
+    [
+     "their",
+     38.479,
+     38.595
+    ],
+    [
+     "own",
+     38.606,
+     38.78
+    ],
+    [
+     "shells.",
+     38.78,
+     39.451
+    ]
+   ],
+   "dur": 3.869,
+   "stamps": [],
+   "wl": {
+    "shells": 1.925,
+    "own": 1.751,
+    "their": 1.624,
+    "from": 1.52,
+    "them": 1.346,
+    "saved": 1.057,
+    "water": 0.389,
+    "of": 0.308,
+    "box": 0.019,
+    "a": -0.016
+   }
+  }
+ ]
+}
