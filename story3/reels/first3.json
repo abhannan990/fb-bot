@@ -1003,5 +1003,744 @@
   "scene": "gunner",
   "speed": 1.08,
   "tier": 1
+ },
+ "gunner2": {
+  "channel": "military",
+  "title": "How Does a Tank Gunner Hit a Target While Bouncing at 50 km/h?",
+  "edit": 1,
+  "scene": "gunner2",
+  "speed": 1.0,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gun_stabilizer",
+   "https://en.wikipedia.org/wiki/M4_Sherman#Armament",
+   "https://en.wikipedia.org/wiki/Gyroscope"
+  ],
+  "beats": [
+   {
+    "shot": "scope POV, enemy jumping in and out of the reticle",
+    "say": "Hit that tank.",
+    "pre": 0.15,
+    "post": 0.1,
+    "min": 1.6,
+    "rate": 1.12,
+    "mus": "drive",
+    "fx": {
+     "scope": 1,
+     "track": "TARGET"
+    },
+    "keys": [
+     "TANK"
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.55
+     ],
+     [
+      "tracks",
+      0,
+      0.35
+     ],
+     [
+      "clank",
+      0.35,
+      0.6
+     ],
+     [
+      "clank",
+      1.1,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "high behind our tank, enemy far away bracketed",
+    "say": "Two kilometres away.",
+    "post": 0.1,
+    "rate": 1.1,
+    "mus": "drive",
+    "fx": {
+     "track": "ENEMY",
+     "line": "2 KM"
+    },
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.45
+     ],
+     [
+      "tracks",
+      0,
+      0.3
+     ],
+     [
+      "whoosh",
+      -0.15,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "low ground camera, our tank roars past over a bump",
+    "say": "From a tank bouncing over rocks at fifty kilometres an hour.",
+    "post": 0.15,
+    "rate": 1.14,
+    "mus": "drive",
+    "stamps": [
+     [
+      "50 KM/H",
+      "@fifty"
+     ]
+    ],
+    "keys": [
+     "BOUNCING",
+     "FIFTY"
+    ],
+    "pass": "@fifty",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.5
+     ],
+     [
+      "tracks",
+      0,
+      0.4
+     ],
+     [
+      "passby",
+      "@fifty",
+      0.9
+     ],
+     [
+      "clank",
+      "@rocks",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "x-ray inside: gunner thrown around at every bump",
+    "say": "Every bump throws the gunner around.",
+    "post": 0.1,
+    "rate": 1.12,
+    "mus": "drive",
+    "keys": [
+     "BUMP"
+    ],
+    "fx": {
+     "shake": [
+      [
+       "@bump",
+       0.6
+      ],
+      [
+       "@around",
+       0.5
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.4
+     ],
+     [
+      "rumble",
+      0,
+      0.45
+     ],
+     [
+      "clank",
+      "@bump",
+      0.9
+     ],
+     [
+      "clank",
+      "@around",
+      0.8
+     ]
+    ]
+   },
+   {
+    "shot": "scope whips to the sky on 'sky', to the dirt on 'dirt'",
+    "say": [
+     "His sight shows sky,",
+     0.12,
+     "then dirt."
+    ],
+    "post": 0.15,
+    "rate": 1.08,
+    "mus": "drive",
+    "fx": {
+     "scope": 1
+    },
+    "keys": [
+     "SKY",
+     "DIRT"
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.35
+     ],
+     [
+      "whoosh",
+      "@sky",
+      0.7
+     ],
+     [
+      "clank",
+      "@sky",
+      0.6
+     ],
+     [
+      "whoosh",
+      "@dirt",
+      0.7
+     ],
+     [
+      "clank",
+      "@dirt",
+      0.8
+     ]
+    ]
+   },
+   {
+    "shot": "enemy on the ridge: turret swings round to face us, push in to its barrel",
+    "say": "And that tank is aiming at him too.",
+    "pre": 0.5,
+    "post": 0.2,
+    "rate": 1.0,
+    "mus": "tension",
+    "hit": 0.0,
+    "keys": [
+     "AIMING"
+    ],
+    "stamps": [
+     [
+      "HE'S A TARGET TOO",
+      "@aiming",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "servo",
+      0.05,
+      0.5,
+      1.9
+     ],
+     [
+      "rumble",
+      0,
+      0.35
+     ],
+     [
+      "clunk",
+      "@too",
+      0.8
+     ]
+    ]
+   },
+   {
+    "shot": "gunner face, red light, sweat, slow push in",
+    "say": [
+     "Whoever hits first,",
+     0.4,
+     "lives."
+    ],
+    "post": 0.35,
+    "rate": 0.96,
+    "mus": "tension",
+    "keys": [
+     "FIRST",
+     "LIVES"
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.2
+     ],
+     [
+      "heart",
+      0,
+      0.8
+     ]
+    ]
+   },
+   {
+    "shot": "scope wild again",
+    "say": "So how can he hit anything?",
+    "post": 0.45,
+    "rate": 1.05,
+    "mus": "tension",
+    "cut_music_at": -0.45,
+    "fx": {
+     "scope": 1,
+     "track": "?"
+    },
+    "keys": [
+     "HOW"
+    ],
+    "stamps": [
+     [
+      "HOW?",
+      "@how"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.3
+     ],
+     [
+      "clank",
+      0.4,
+      0.5
+     ],
+     [
+      "clank",
+      1.2,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "camera flies into the see-through turret, toward a glow",
+    "say": "The answer is hidden in the turret.",
+    "post": 0.05,
+    "rate": 1.02,
+    "mus": "build",
+    "keys": [
+     "TURRET"
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.2
+     ],
+     [
+      "riser",
+      0.0,
+      0.6,
+      "end"
+     ]
+    ]
+   },
+   {
+    "shot": "close on the spinning gyroscope",
+    "say": "A gyroscope.",
+    "pre": 0.05,
+    "post": 0.45,
+    "rate": 0.98,
+    "mus": "reveal",
+    "hit": "@gyroscope",
+    "keys": [
+     "GYROSCOPE"
+    ],
+    "stamps": [
+     [
+      "GYROSCOPE",
+      "@gyroscope"
+     ]
+    ],
+    "sfx": [
+     [
+      "gyro",
+      0,
+      0.55
+     ]
+    ]
+   },
+   {
+    "shot": "side view: hull pitches, gyro axis stays level (level line)",
+    "say": "It spins so fast, it always stays level.",
+    "post": 0.15,
+    "rate": 1.05,
+    "mus": "reveal",
+    "keys": [
+     "LEVEL"
+    ],
+    "stamps": [
+     [
+      "ALWAYS LEVEL",
+      "@level"
+     ]
+    ],
+    "sfx": [
+     [
+      "gyro",
+      0,
+      0.35
+     ],
+     [
+      "engine",
+      0,
+      0.2
+     ]
+    ]
+   },
+   {
+    "shot": "gyro flashes red at every bump",
+    "say": "So it feels every bump.",
+    "post": 0.3,
+    "rate": 1.05,
+    "mus": "reveal",
+    "keys": [
+     "BUMP"
+    ],
+    "bleeps": 1,
+    "sfx": [
+     [
+      "gyro",
+      0,
+      0.3
+     ],
+     [
+      "engine",
+      0,
+      0.25
+     ]
+    ]
+   },
+   {
+    "shot": "side wide: gun motors, arrows",
+    "say": "Then motors push the gun the other way.",
+    "post": 0.1,
+    "rate": 1.05,
+    "mus": "reveal",
+    "keys": [
+     "OTHER",
+     "WAY"
+    ],
+    "stamps": [
+     [
+      "OPPOSITE WAY",
+      "@other"
+     ]
+    ],
+    "sfx": [
+     [
+      "servo",
+      0,
+      0.5
+     ],
+     [
+      "engine",
+      0,
+      0.25
+     ]
+    ]
+   },
+   {
+    "shot": "nose rises on 'up', gun dips on 'down'",
+    "say": [
+     "Nose up,",
+     0.2,
+     "gun down."
+    ],
+    "post": 0.15,
+    "rate": 1.0,
+    "mus": "reveal",
+    "keys": [
+     "UP",
+     "DOWN"
+    ],
+    "sfx": [
+     [
+      "servo",
+      "@gun",
+      0.6,
+      0.6
+     ],
+     [
+      "clank",
+      "@up",
+      0.5
+     ],
+     [
+      "engine",
+      0,
+      0.25
+     ]
+    ]
+   },
+   {
+    "shot": "nose dips on 'down', gun rises on 'up'",
+    "say": [
+     "Nose down,",
+     0.2,
+     "gun up."
+    ],
+    "post": 0.25,
+    "rate": 1.0,
+    "mus": "reveal",
+    "keys": [
+     "UP",
+     "DOWN"
+    ],
+    "sfx": [
+     [
+      "servo",
+      "@gun",
+      0.6,
+      0.6
+     ],
+     [
+      "clank",
+      "@down",
+      0.5
+     ],
+     [
+      "engine",
+      0,
+      0.25
+     ]
+    ]
+   },
+   {
+    "shot": "tracking: tank bucking hard, laser from the barrel dead still on the enemy",
+    "say": [
+     "The tank bucks like a wild horse,",
+     0.15,
+     "but the gun stays locked."
+    ],
+    "post": 0.1,
+    "rate": 1.08,
+    "mus": "build",
+    "keys": [
+     "WILD",
+     "HORSE",
+     "LOCKED"
+    ],
+    "stamps": [
+     [
+      "LOCKED ON",
+      "@locked",
+      null,
+      "green"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.5
+     ],
+     [
+      "tracks",
+      0,
+      0.4
+     ],
+     [
+      "clank",
+      0.5,
+      0.6
+     ],
+     [
+      "beep",
+      "@locked",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "scope: steady, enemy dead centre, bracket goes green",
+    "say": "Now the enemy sits perfectly still.",
+    "post": 0.1,
+    "rate": 1.0,
+    "mus": "build",
+    "fx": {
+     "scope": 1,
+     "track": "LOCKED",
+     "track_col": "green"
+    },
+    "keys": [
+     "STILL"
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.25
+     ],
+     [
+      "riser",
+      0.0,
+      0.7,
+      "end"
+     ],
+     [
+      "beep",
+      "@still",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "commander shouts, gunner grips the trigger",
+    "say": "",
+    "min": 2.1,
+    "radio": [
+     [
+      "Gunner! Fire!",
+      "am_michael",
+      0.15
+     ]
+    ],
+    "mus": "silence",
+    "stamps": [
+     [
+      "FIRE!",
+      0.75,
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.25
+     ],
+     [
+      "heart",
+      0,
+      0.7
+     ]
+    ]
+   },
+   {
+    "shot": "slow-motion muzzle blast",
+    "say": "",
+    "min": 2.4,
+    "radio": [
+     [
+      "On the way!",
+      "am_eric",
+      0.0
+     ]
+    ],
+    "fire": 0.75,
+    "mus": "hit",
+    "hit": 0.75,
+    "fx": {
+     "flash": [
+      0.75
+     ],
+     "shake": [
+      [
+       0.75,
+       1.0
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "blast",
+      0.75,
+      1.0
+     ],
+     [
+      "whizz",
+      1.0,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "the shell hits the enemy tank: fireball",
+    "say": "Direct hit.",
+    "pre": 0.75,
+    "post": 0.4,
+    "rate": 1.0,
+    "hitat": 0.3,
+    "mus": "hit",
+    "hit": 0.3,
+    "keys": [
+     "DIRECT",
+     "HIT"
+    ],
+    "stamps": [
+     [
+      "DIRECT HIT",
+      0.35
+     ]
+    ],
+    "fx": {
+     "flash": [
+      0.3
+     ],
+     "shake": [
+      [
+       0.3,
+       0.8
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "boom_far",
+      0.3,
+      0.9
+     ],
+     [
+      "debris",
+      0.45,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "drone rises: our tank rolls on past the burning wreck",
+    "say": [
+     "Tanks have fought like this since World War Two.",
+     0.25,
+     "Today, almost every tank has one."
+    ],
+    "post": 1.2,
+    "rate": 1.04,
+    "mus": "resolve",
+    "keys": [
+     "WORLD",
+     "WAR",
+     "TWO",
+     "EVERY"
+    ],
+    "stamps": [
+     [
+      "SINCE WW2",
+      "@world"
+     ],
+     [
+      "EVERY MODERN TANK",
+      "@every"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.3
+     ],
+     [
+      "tracks",
+      0,
+      0.2
+     ]
+    ]
+   }
+  ],
+  "min_beat": 1.8
  }
 }

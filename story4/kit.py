@@ -7,6 +7,15 @@ FONT = os.path.join(HERE, '..', 'assets', 'fonts', 'Anton-Regular.ttf')
 FPS = 24
 
 
+BEAT = {}        # the timeline beat being built (edited reels: 'wl' = word -> seconds into the beat)
+TRACK = []       # functions -> world points whose screen position is saved next to each frame
+
+
+def wl(word, default=0.0):
+    """seconds into the current beat where this word starts"""
+    return (BEAT.get('wl') or {}).get(word.lower(), default)
+
+
 LABELS = []      # 2D screen labels drawn on rendered frames: dict(text, t_in, t_out, y, col)
 
 

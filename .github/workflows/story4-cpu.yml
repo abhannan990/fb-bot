@@ -62,8 +62,9 @@ jobs:
           read SLUG SCENE < story4/current-cpu.txt
           echo "slug=$SLUG" >> $GITHUB_OUTPUT; echo "scene=$SCENE" >> $GITHUB_OUTPUT
           mkdir -p story4/out/$SLUG /tmp/s
-          python -c "import json,sys;d=json.load(open('story3/reels/first3.json'))[sys.argv[1]];json.dump({k:d[k] for k in ('beats','title','speed') if k in d},open('/tmp/s/story.json','w'))" $SLUG
-          python -m story.look_b /tmp/s/story.json --timeline /tmp/s/tl.json --timeline-only
+          python -c "import json,sys;d=json.load(open('story3/reels/first3.json'))[sys.argv[1]];json.dump(d if d.get('edit') else {k:d[k] for k in ('beats','title','speed') if k in d},open('/tmp/s/story.json','w'))" $SLUG
+          if grep -q '"edit"' /tmp/s/story.json; then python -m story4.edit /tmp/s/story.json --timeline /tmp/s/tl.json   # edited reel: per-line voice, pauses, score, cues
+          else python -m story.look_b /tmp/s/story.json --timeline /tmp/s/tl.json --timeline-only; fi
           cp /tmp/s/tl.json story4/out/$SLUG/tl.json
           git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
           git add story4/out/$SLUG/tl.json; git commit -qm "story4: timeline $SLUG [skip ci]" || true
@@ -119,7 +120,7 @@ jobs:
           W=${RES%x*}; H=${RES#*x}
           case "$SCENE" in door*) W=720; H=1280;; esac     # Tier 2 Eevee on CPU: 720p, compose upscales to 1080x1920
           case "$SCENE" in sub|stab) W=720; H=1280; SPP=16;; esac
-          case "$SCENE" in gunner) W=540; H=960; SPP=4;; esac   # flat low-poly look: 4 spp + denoise + upscale looks the same, ~3x faster
+          case "$SCENE" in gunner|gunner2) W=540; H=960; SPP=4;; esac   # flat low-poly look: 4 spp + denoise + upscale looks the same, ~3x faster
           # machine scenes build in seconds: interleave frames (every N-th) so heavy shots spread over all machines;
           # scenes with MPFB people (slow builds) use SPLIT=chunk
           case "$SCENE" in door|door2|stab) SPLIT=chunk;; *) SPLIT=part;; esac  # fast Tier 1 settings (A/B: 720p + upscale, 16 spp look the same)
@@ -158,8 +159,10 @@ jobs:
       - name: Compose
         run: |
           mkdir -p previews/story4; ls /tmp/frames | wc -l
-          STORY_CAP_WORDS=1 python -m story.look_a compose /tmp/s/tl.json --frames /tmp/frames --out /tmp/$SLUG.mp4
+          if grep -q '"edit": 1' /tmp/s/tl.json; then python -m story4.compose /tmp/s/tl.json /tmp/frames /tmp/$SLUG.mp4
+          else STORY_CAP_WORDS=1 python -m story.look_a compose /tmp/s/tl.json --frames /tmp/frames --out /tmp/$SLUG.mp4; fi
           ffmpeg -loglevel error -y -i /tmp/$SLUG.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k previews/story4/$SLUG.mp4
+          ffmpeg -loglevel error -y -i previews/story4/$SLUG.mp4 -vf scale=720:1280 -c:v libx264 -crf 23 -preset medium -c:a copy -movflags +faststart previews/story4/$SLUG-720.mp4
           cp /tmp/frames/render_log_p*.json /tmp/frames/kernel_log_p*.json previews/story4/ 2>/dev/null || true
           for f in previews/story4/render_log_p*.json previews/story4/kernel_log_p*.json; do if [ -f "$f" ]; then mv "$f" "previews/story4/$SLUG-$(basename $f)"; fi; done
       - name: Save

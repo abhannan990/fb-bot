@@ -33,6 +33,7 @@ for i, b in enumerate(beats):
     if mine is not None and not any(m[0] == i for m in mine): continue      # nothing of this beat in my block: skip the (slow) build
     t0 = time.time(); sc = K.reset(); K.setup_render(sc, W, H, SPP, gpu=(DEV == 'GPU'))
     sc.render.use_persistent_data = os.environ.get('PERSIST', '1') == '1'   # keep BVH/textures between frames: same pixels, less sync time
+    K.BEAT = b; K.TRACK.clear()                    # edited reels: shots sync to the beat's word times (b['wl']) and may track points
     mod.SHOTS[i](dur)
     try:                                       # WITNESS: mouths move on every spoken line (previews/witness/<story>/mouth.json)
         from witness import face; face.drive(os.path.basename(os.path.dirname(os.path.abspath(TL))), float(b.get('start', 0.0)), dur)
@@ -45,5 +46,11 @@ for i, b in enumerate(beats):
         if mine is not None and (i, k) not in mine: continue
         sc.frame_set(1 + k); sc.render.filepath = os.path.join(OUT, f'b{i:02d}_{k:04d}.jpg'); bpy.ops.render.render(write_still=True)
         K.draw_overlays(sc.render.filepath, k / K.FPS)
+        if K.TRACK:                                # screen position of tracked points -> sidecar json for the compose step
+            from bpy_extras.object_utils import world_to_camera_view
+            pts = []
+            for fn in K.TRACK:
+                v = world_to_camera_view(sc, sc.camera, fn()); pts.append([round(v.x, 4), round(1 - v.y, 4), round(v.z, 2)])
+            json.dump(pts, open(sc.render.filepath[:-4] + '.json', 'w'))
     log[i] = dict(dur=dur, frames=n, secs=round(time.time() - t0, 1)); print('shot', i, log[i], flush=True)
 json.dump(log, open(os.path.join(OUT, 'render_log.json'), 'w'), indent=1)

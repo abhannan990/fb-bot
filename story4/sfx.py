@@ -170,3 +170,69 @@ def apply(add, tl, total):
                 add(sig, x['start'] + off, g); print('sfx', name, round(x['start'] + off, 2), flush=True)
             except Exception as e:
                 print('sfx failed', name, e, flush=True)
+
+
+# ------------------------------------------------------------------ edit hits (story4/edit.py)
+def clank(sec=0.5):
+    """steel hull slamming on a bump: metal knock + low thud"""
+    t = _t(sec); x = _bpf(_noise(sec), 400, 3500) * np.exp(-t / 0.04)
+    for f in (310, 523, 887): x += np.sin(2 * np.pi * f * t) * np.exp(-t / 0.12) * 0.3
+    x += np.sin(2 * np.pi * (60 + 80 * np.exp(-t * 30)) * t) * np.exp(-t / 0.15) * 1.2
+    return _fade(_norm(x.astype(np.float32), 0.9), 0.001, 0.1)
+
+
+def whoosh(sec=0.45):
+    t = _t(sec); x = _bpf(_noise(sec), 300, 4000) * np.sin(np.pi * t / sec) ** 3
+    return _fade(_norm(x, 0.8))
+
+
+def passby(sec=2.0):
+    """tank roaring past the camera: engine swell + doppler drop + track clatter"""
+    t = _t(sec); c = sec * 0.4; g = 1 / (1 + ((t - c) / 0.25) ** 2)
+    f = 42 * np.where(t < c, 1.08, 0.92); ph = 2 * np.pi * np.cumsum(f) / SR
+    x = sum(np.sin(k * ph) / k for k in range(1, 7)) * g + _lpf(_noise(sec), 700) * g * 2
+    x += tracks(sec, 14) * g * 0.8
+    return _fade(_norm(x.astype(np.float32), 1.0), 0.05, 0.3)
+
+
+def heart(sec):
+    n = int(sec * SR); x = np.zeros(n, np.float32); k = 0.0
+    while k * SR < n:
+        for d, g in ((0, 1.0), (0.17, 0.6)):
+            i = int((k + d) * SR); ln = int(0.25 * SR); tt = _t(0.25)
+            b = np.sin(2 * np.pi * (40 + 40 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 14) * g
+            if i < n: x[i:i + ln] += b[:n - i]
+        k += 0.8
+    return _norm(x, 0.9)
+
+
+def clunk(sec=0.6):
+    """turret stopping: heavy mechanical clunk"""
+    t = _t(sec); x = np.sin(2 * np.pi * (90 + 60 * np.exp(-t * 40)) * t) * np.exp(-t / 0.12) + _bpf(_noise(sec), 200, 1500) * np.exp(-t / 0.03)
+    return _fade(_norm(x.astype(np.float32), 0.9), 0.001, 0.1)
+
+
+def riser(sec):
+    sec = min(max(sec, 0.6), 3.0); t = _t(sec); f = 180 * (6 ** (t / sec)); ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sin(ph) * 0.4 + _bpf(_noise(sec), 500, 6000) * 0.5
+    return _norm((x * (t / sec) ** 2).astype(np.float32), 0.7)
+
+
+def beep(sec=0.12):
+    t = _t(0.12); x = np.sin(2 * np.pi * 1760 * t) * (t < 0.09)
+    return _fade(_norm(x.astype(np.float32), 0.5), 0.003, 0.02)
+
+
+def debris(sec=1.5):
+    n = int(sec * SR); x = np.zeros(n, np.float32)
+    for _ in range(18):
+        i = int(RNG.uniform(0, sec - 0.1) * SR); c = clank(0.15) * RNG.uniform(0.1, 0.5); x[i:i + len(c)] += c[:n - i]
+    return _norm(x, 0.7)
+
+
+def make(name, length):
+    """one cue -> mono signal (None for unknown names)"""
+    if name in MAKE or name in ('heart', 'riser'): return {'heart': heart, 'riser': riser}.get(name, MAKE.get(name))(length)
+    if name in ONE: return ONE[name]()
+    f = {'clank': clank, 'whoosh': whoosh, 'passby': passby, 'clunk': clunk, 'beep': beep, 'debris': debris}.get(name)
+    return f() if f else None
