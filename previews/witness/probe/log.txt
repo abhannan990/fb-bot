@@ -1,49 +1,31 @@
 == 7 7.7 60 1280 536 8 jaw1
-00:00.440  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast crew_captain 11 objects 10.2 s pinned to head: ['crew_captain.eyelashes01', 'crew_captain.teeth_base', 'crew_captain.tongue01', 'crew_captain.high-poly', 'crew_captain.eyebrow001']
+00:00.328  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast crew_captain 11 objects 6.6 s pinned to head: ['crew_captain.tongue01', 'crew_captain.high-poly', 'crew_captain.eyebrow001', 'crew_captain.eyelashes01', 'crew_captain.teeth_base']
 dbg insignia crew_captain.rig rings 4 parts 15
 dbg lips slit crew_captain 0.0033 upper 147 reached 147 region 191 centre du [0.0044, 0.0044, 0.0043, 0.0036, 0.0036, 0.0033]
 dbg jawsel crew_captain n 1027 eval/data 30645 19158 z 1.491 1.605 fwd -0.104 0.016 mouth z 1.599 eyes z 1.674 keys [('Basis', 1.0), ('$md-$as-$ma-$yn', 0.02), ('$md-$ca-$ma-$yn', 0.64), ('$md-$ca-$ma-old', 0.29), ('$md-$af-$ma-$yn', 0.02), ('$md-universal-$ma-$yn-$av$mu-$av$wg', 0.61)] mods ['ARMATURE', 'MASK', 'NODES', 'MASK', 'MASK', 'SUBSURF']
-dbg jawsel crew_captain.teeth_base n 518 eval/data 3868 3868 z 1.573 1.599 fwd -0.078 -0.006 mouth z 1.599 eyes z 1.674 keys [] mods ['SUBSURF']
+dbg teeth islands crew_captain.teeth_base 33 lower verts 0 of 3868
 dbg jawsel crew_captain.toigo_male_suit_tie_and_jacket n 466 eval/data 9980 9980 z 1.491 1.555 fwd -0.105 -0.048 mouth z 1.599 eyes z 1.674 keys [] mods ['ARMATURE', 'SUBSURF']
 dbg jawsel crew_captain.tongue01 n 198 eval/data 226 226 z 1.585 1.608 fwd -0.082 -0.011 mouth z 1.599 eyes z 1.674 keys [] mods ['SUBSURF']
 dbg blink crew_captain.rig crew_captain 284 verts, eye r 0.0106
-dbg jaw crew_captain.rig meshes 4 mouth (0.0, -0.149, 1.599)
+dbg jaw crew_captain.rig meshes 3 mouth (0.0, -0.149, 1.599)
 dbg pa head (-0.596, -6.092, 3.179) hand-head (0.152, 0.166, -0.162)
 dbg lips ba9x lines 1
-still 7 built in 39.3 s, RSS 1578 MB
-still 7 60 95.2 s (render 56.0 s)
-== 0 6.9 100 1280 536 8 jaw1
-00:00.396  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast crew_captain 11 objects 10.1 s pinned to head: ['crew_captain.tongue01', 'crew_captain.high-poly', 'crew_captain.eyebrow001', 'crew_captain.eyelashes01', 'crew_captain.teeth_base']
+still 7 built in 26.9 s, RSS 1887 MB
+still 7 60 61.5 s (render 34.5 s)
+== 7 7.7 150 1280 536 8
+00:00.296  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast crew_captain 11 objects 6.5 s pinned to head: ['crew_captain.eyebrow001', 'crew_captain.tongue01', 'crew_captain.high-poly', 'crew_captain.eyelashes01', 'crew_captain.teeth_base']
 dbg insignia crew_captain.rig rings 4 parts 15
 dbg lips slit crew_captain 0.0033 upper 147 reached 147 region 191 centre du [0.0044, 0.0044, 0.0043, 0.0036, 0.0036, 0.0033]
 dbg jawsel crew_captain n 1027 eval/data 30645 19158 z 1.491 1.605 fwd -0.104 0.016 mouth z 1.599 eyes z 1.674 keys [('Basis', 1.0), ('$md-$as-$ma-$yn', 0.02), ('$md-$ca-$ma-$yn', 0.64), ('$md-$ca-$ma-old', 0.29), ('$md-$af-$ma-$yn', 0.02), ('$md-universal-$ma-$yn-$av$mu-$av$wg', 0.61)] mods ['ARMATURE', 'MASK', 'NODES', 'MASK', 'MASK', 'SUBSURF']
-dbg jawsel crew_captain.teeth_base n 518 eval/data 3868 3868 z 1.573 1.599 fwd -0.078 -0.006 mouth z 1.599 eyes z 1.674 keys [] mods ['SUBSURF']
+dbg teeth islands crew_captain.teeth_base 33 lower verts 0 of 3868
 dbg jawsel crew_captain.toigo_male_suit_tie_and_jacket n 466 eval/data 9980 9980 z 1.491 1.555 fwd -0.105 -0.048 mouth z 1.599 eyes z 1.674 keys [] mods ['ARMATURE', 'SUBSURF']
 dbg jawsel crew_captain.tongue01 n 198 eval/data 226 226 z 1.585 1.608 fwd -0.082 -0.011 mouth z 1.599 eyes z 1.674 keys [] mods ['SUBSURF']
 dbg blink crew_captain.rig crew_captain 284 verts, eye r 0.0106
-dbg jaw crew_captain.rig meshes 4 mouth (0.0, -0.149, 1.599)
-cast crew_fo 11 objects 19.2 s pinned to head: ['crew_fo.eyebrow001', 'crew_fo.eyelashes01', 'crew_fo.teeth_base', 'crew_fo.tongue01', 'crew_fo.high-poly']
-dbg insignia crew_fo.rig.001 rings 3 parts 13
-dbg lips slit crew_fo.001 0.003 upper 131 reached 131 region 176 centre du [0.0042, 0.0042, 0.0041, 0.0041, 0.0041, 0.003]
-dbg jawsel crew_fo.001 n 1012 eval/data 30645 19158 z 1.565 1.681 fwd -0.105 0.016 mouth z 1.674 eyes z 1.752 keys [('Basis', 1.0), ('$md-$as-$ma-$yn', 0.03), ('$md-$ca-$ma-$yn', 0.82), ('$md-$ca-$ma-old', 0.11), ('$md-$af-$ma-$yn', 0.03), ('$md-universal-$ma-$yn-$av$mu-min$wg', 0.08)] mods ['ARMATURE', 'MASK', 'NODES', 'MASK', 'MASK', 'SUBSURF']
-dbg jawsel crew_fo.teeth_base n 542 eval/data 3868 3868 z 1.648 1.674 fwd -0.079 -0.005 mouth z 1.674 eyes z 1.752 keys [] mods ['SUBSURF']
-dbg jawsel crew_fo.toigo_male_suit_tie_and_jacket n 421 eval/data 9980 9980 z 1.565 1.627 fwd -0.105 -0.054 mouth z 1.674 eyes z 1.752 keys [] mods ['ARMATURE', 'SUBSURF']
-dbg jawsel crew_fo.tongue01 n 198 eval/data 226 226 z 1.66 1.684 fwd -0.085 -0.011 mouth z 1.674 eyes z 1.752 keys [] mods ['SUBSURF']
-dbg blink crew_fo.rig.001 crew_fo.001 294 verts, eye r 0.0109
-dbg jaw crew_fo.rig.001 meshes 4 mouth (-0.0, -0.157, 1.674)
-dbg headset crew_fo.rig.001
-cast crew_engineer 12 objects 27.9 s pinned to head: ['crew_engineer.eyelashes01', 'crew_engineer.teeth_base', 'crew_engineer.tongue01', 'crew_engineer.eyebrow004', 'crew_engineer.high-poly']
-dbg insignia crew_engineer.rig.002 rings 3 parts 13
-dbg lips slit crew_engineer.002 0.0034 upper 155 reached 155 region 201 centre du [0.0045, 0.0043, 0.0043, 0.0038, 0.0038, 0.0034]
-dbg jawsel crew_engineer.002 n 1034 eval/data 30645 19158 z 1.441 1.555 fwd -0.105 0.017 mouth z 1.548 eyes z 1.623 keys [('Basis', 1.0), ('$md-$as-$ma-$yn', 0.02), ('$md-$as-$ma-old', 0.01), ('$md-$ca-$ma-$yn', 0.57), ('$md-$ca-$ma-old', 0.37), ('$md-$af-$ma-$yn', 0.02)] mods ['ARMATURE', 'MASK', 'NODES', 'MASK', 'MASK', 'SUBSURF']
-dbg jawsel crew_engineer.teeth_base n 493 eval/data 3868 3868 z 1.523 1.548 fwd -0.077 -0.006 mouth z 1.548 eyes z 1.623 keys [] mods ['SUBSURF']
-dbg jawsel crew_engineer.toigo_male_suit_tie_and_jacket n 522 eval/data 9980 9980 z 1.438 1.512 fwd -0.105 -0.044 mouth z 1.548 eyes z 1.623 keys [] mods ['ARMATURE', 'SUBSURF']
-dbg jawsel crew_engineer.tongue01 n 198 eval/data 226 226 z 1.535 1.558 fwd -0.08 -0.01 mouth z 1.548 eyes z 1.623 keys [] mods ['SUBSURF']
-dbg blink crew_engineer.rig.002 crew_engineer.002 276 verts, eye r 0.0104
-dbg jaw crew_engineer.rig.002 meshes 4 mouth (0.0, -0.145, 1.548)
-dbg lips ba9x lines 2
-still 0 built in 162.3 s, RSS 3366 MB
-still 0 100 251.4 s (render 89.1 s)
-== # r28 slit = upper lip edge from the flood (+3 mm above the teeth midline)
+dbg jaw crew_captain.rig meshes 3 mouth (0.0, -0.149, 1.599)
+dbg pa head (-0.596, -6.092, 3.179) hand-head (0.152, 0.166, -0.162)
+dbg lips ba9x lines 1
+still 7 built in 26.9 s, RSS 1868 MB
+still 7 150 61.8 s (render 34.9 s)
+== # r29 lower teeth move as whole islands (no fangs); PA angle 2 natural lip drive
