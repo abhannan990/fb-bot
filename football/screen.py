@@ -19,6 +19,7 @@ from bot.util import log
 from football.data import shape
 from football import photos
 from football.tracker import Tracker
+from football import live3d
 
 FL, FW = 105.0, 68.0
 
@@ -55,6 +56,8 @@ CARD_SECS = 9.0
 LAYOUT = os.environ.get("FOOTBALL_LAYOUT", "scenes")   # scenes: big data scenes + small tracker; pitch: big tracker
 TW, TH = RX1 - RX0, 420                                # the small tracker box (top right)
 SCENE_LEN = 11.0
+VIEW3D = os.environ.get("FOOTBALL_3D_VIEW", "1") != "0"         # 3D live pitch in the big area once its views exist
+LABEL3D = "3D LIVE VIEW · ball and player movement animated from live data · real events pinned where they happened"
 Y_TOP, Y_BOT = PY0 + 92, PY0 + PH - 26          # the pitch seen from a high broadcast camera
 WT, WB = PW * 0.66, PW - 30
 
@@ -268,6 +271,8 @@ class Screen:
         self.ticker = None
         self._pitch_layer()
         self._setup_lineups()
+        self.view3d = live3d.View(os.environ.get("FOOTBALL_3D_PLATES"), self.slots) if VIEW3D else None
+        self.small = None           # the data scenes, shrunk into the side box under the 3D view: (image, at)
         self.pcard = None           # player card: (image, start, duration)
         self.banner = None          # GOAL ELSEWHERE: (image, start, duration)
         self.board = []             # other scores [(home, away, score, label)]
@@ -1259,7 +1264,21 @@ class Screen:
         self._draw_real(stage, sg, t)
         self._draw_ball(stage, sg, t)
         self._draw_pitch_fx(stage, sg, t)
-        if LAYOUT == "scenes":
+        use3d = self.view3d is not None and self.view3d.ready()
+        if use3d:
+            # the new look: this match's stadium in 3D, big; the data scenes move into the side box
+            try:
+                self.view3d.draw(img, (PX0, PY0), t, tr, self.acc, self.anim, self._spot_field, self._shots3d())
+            except Exception as e:
+                log(f"3d view off: {str(e)[:160]}")
+                self.view3d = None
+                self._camera(img, stage, t)
+            g = ImageDraw.Draw(img, "RGBA")
+            self._scenes_small(img, t)
+            if not self._draw_callout(img, g, t):
+                self._phase_tag(img, g, t, label=LABEL3D)
+            self._hook(img, g, t)
+        elif LAYOUT == "scenes":
             self._camera(img, stage, t, box=(RX0, CY0, TW, TH))
             g = ImageDraw.Draw(img, "RGBA")
             self._mini_tag(g, t)
@@ -1269,7 +1288,8 @@ class Screen:
         else:
             self._camera(img, stage, t)
             g = ImageDraw.Draw(img, "RGBA")
-        if LAYOUT == "scenes":
+        scenes = use3d or LAYOUT == "scenes"
+        if scenes:
             self._draw_var(img, g, t)
             self._draw_led(img, t)
         else:
@@ -1279,7 +1299,7 @@ class Screen:
                     self._phase_tag(img, g, t)
             self._draw_var(img, g, t)
             self._draw_led(img, t)
-        if LAYOUT != "scenes":
+        if not scenes:
             self._draw_card(img, t)
         self._draw_score_fx(img, g, t)
         self._draw_momentum_fx(g, t)
@@ -1295,7 +1315,7 @@ class Screen:
         g.rounded_rectangle((RX1 - 128, 44, RX1 - 14, 80), 10, fill=RED)
         g.ellipse((RX1 - 116, 54, RX1 - 100, 70), fill=(255, 255, 255, int(255 * a)))
         g.text((RX1 - 54, 62), "LIVE", font=IK(22), fill=WHITE, anchor="mm")
-        self._runner(g, (RX0, CY0, RX1, CY0 + TH if LAYOUT == "scenes" else CY1), t, 7.0, CYAN)
+        self._runner(g, (RX0, CY0, RX1, CY0 + TH if scenes else CY1), t, 7.0, CYAN)
         self._runner(g, (PX0 - 8, PY0 - 8, PX0 + PW + 8, PY0 + PH + 8), t + 3, 11.0, self.acc[tr.side])
         self._draw_caption(img, g, t)
         if self.lower:
@@ -1308,7 +1328,7 @@ class Screen:
                 if k > dur - 0.35:
                     x = PX0 + 20 - int(ease((k - dur + 0.35) / 0.35) * 900)
                 img.paste(chip, (x, PY0 + PH - chip.height - 20), chip)
-        if LAYOUT == "scenes":
+        if scenes:
             self.pcard = None              # the big moment scene shows the player instead
         for attr, pos in (("pcard", "card"), ("banner", "banner")):
             item = getattr(self, attr)
@@ -1762,7 +1782,66 @@ class Screen:
             cx, cy = PX0 + 270, PY0 + 390
             g.ellipse((cx - r, cy - r, cx + r, cy + r), outline=c + (int(180 * (1 - ph)),), width=4)
 
-    def _phase_tag(self, img, g, t):
+    # ---------- the 3D live view (football/live3d) ----------
+    def _spot_field(self, ev):
+        return to_field(ev.get("side"), ev.get("x"), ev.get("y"))
+
+    def _shots3d(self):
+        out = []
+        for ev in self.state.get("shots") or []:
+            f = self._spot_field(ev)
+            if f:
+                si = 0 if ev.get("side") == "home" else 1
+                out.append((f[0], f[1], ev["kind"] in GOALS, ev.get("minute") or "", self.acc[si]))
+        return out[-8:]
+
+    def _scenes_small(self, img, t):
+        """The data scenes (stats, line-ups, table, chat, the real moment...) shrunk into the side box."""
+        if self.small is None or t - self.small[1] >= 0.08 or t < self.small[1]:
+            tmp = Image.new("RGB", (PX0 + PW, PY0 + PH), (10, 14, 32))
+            self._scenes(tmp, ImageDraw.Draw(tmp, "RGBA"), t)
+            box = tmp.resize((TW, TH), Image.BILINEAR, box=(PX0, PY0, PX0 + PW, PY0 + PH))
+            self.small = (box, t)
+        img.paste(self.small[0], (RX0, CY0))
+        ImageDraw.Draw(img).rectangle((RX0, CY0, RX0 + TW - 1, CY0 + TH - 1), outline=(70, 86, 140), width=2)
+
+    HOOK_LEN = 6.0
+
+    def _hook_lines(self):
+        a, b = [(x.get("abbr") or x["name"][:3]).upper() for x in self.teams]
+        lines = [("EVERY GOAL TODAY", "FULL 3D REPLAY RIGHT HERE ON THIS STREAM", GOLD),
+                 ("PREDICT THE SCORE", f"TYPE IT IN THE CHAT, E.G. {a} 2-1 {b}", CYAN)]
+        if self.chat_lines:
+            name, text = self.chat_lines[-1]
+            lines.append(("LIVE CHAT", f"{name[:18]}: {text[:46]}", CYAN))
+        lines.append(("REAL MATCH", "LIVE DATA FROM THE GROUND · 3D ANIMATION · NO MATCH VIDEO", WHITE))
+        return lines
+
+    def _hook(self, img, g, t):
+        """A strip at the bottom of the 3D view that keeps telling a new viewer why to stay."""
+        if self.lower or self.state.get("mode") in ("half_time", "full_time"):
+            return
+        lines = self._hook_lines()
+        n = int(t // self.HOOK_LEN)
+        tag, text, col = lines[n % len(lines)]
+        q = t % self.HOOK_LEN
+        s_in = ease(min(q / 0.4, 1.0))
+        s_out = ease((q - self.HOOK_LEN + 0.4) / 0.4) if q > self.HOOK_LEN - 0.4 else 0.0
+        f1, f2 = IK(24), IB(24)
+        w1 = f1.getlength(tag) + 30
+        w2 = min(f2.getlength(text) + 34, PW - 60 - w1)
+        x0 = PX0 + 22 - int((1 - s_in) * 60)
+        y0, y1 = PY0 + PH - 76, PY0 + PH - 32
+        a = int(235 * s_in * (1 - s_out))
+        if a < 8:
+            return
+        g.rounded_rectangle((x0, y0, x0 + w1 + w2, y1), 12, fill=(8, 12, 26, a), outline=col + (a,), width=2)
+        g.rounded_rectangle((x0, y0, x0 + w1, y1), 12, fill=col + (a,))
+        g.text((x0 + w1 / 2, (y0 + y1) / 2), tag, font=f1, fill=ink(col) + (a,), anchor="mm")
+        g.text((x0 + w1 + 16, (y0 + y1) / 2), text, font=fit(text, IB, 24, w2 - 30) if w2 < f2.getlength(text) + 34 else f2,
+               fill=(255, 255, 255, a), anchor="lm")
+
+    def _phase_tag(self, img, g, t, label="LIVE TRACKER · ball movement animated from live data"):
         """What is happening now, like a match tracker: BALL SAFE / ATTACK / DANGEROUS ATTACK, in team colours."""
         ph, si = self.tracker.phase(t)
         if ph is None or (self.banner and self.banner[1] <= t):     # GOAL ELSEWHERE uses that spot
@@ -1778,8 +1857,7 @@ class Screen:
         g.rounded_rectangle((x0, y0, x0 + w1, y1), 14, fill=c + (255,))
         g.text((x0 + w1 / 2, (y0 + y1) / 2), name, font=f1, fill=ink(c), anchor="mm")
         g.text((x0 + w1 + w2 / 2, (y0 + y1) / 2), ph, font=f2, fill=(GOLD if flash else WHITE), anchor="mm")
-        g.text((PX0 + PW - 14, PY0 + PH - 8), "LIVE TRACKER · ball movement animated from live data",
-               font=IM(14), fill=(200, 210, 230, 150), anchor="rd")
+        g.text((PX0 + PW - 14, PY0 + PH - 8), label, font=IM(14), fill=(200, 210, 230, 170), anchor="rd")
 
     def _runner(self, g, box, t, period, col):
         """A light running round a panel's edge."""

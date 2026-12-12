@@ -58,13 +58,25 @@ jobs:
       - if: steps.check.outputs.go == '1'
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          # 3.13 only for Blender (the 3D stadium views); 3.12, listed last, stays the default python
+          python-version: |
+            3.13
+            3.12
           cache: pip
       - name: Install
         if: steps.check.outputs.go == '1'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -r requirements.txt
+      - name: Start the 3D stadium views (in the background, ready a few minutes later)
+        if: steps.check.outputs.go == '1' && format('{0}', vars.FOOTBALL_3D_VIEW) != '0'
+        env:
+          LIVE3D_THREADS: "3"
+        run: |
+          sudo apt-get install -y -qq libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 >/dev/null || true
+          mkdir -p /tmp/live3d
+          nohup bash -c 'nice -n 15 python3.13 -m pip install -q bpy==5.3.1 pillow numpy requests pyyaml && nice -n 15 python3.13 -m football.live3d.plates --league "${{ matrix.match.league }}" --event "${{ matrix.match.event }}" /tmp/live3d' > /tmp/live3d.log 2>&1 &
+          echo "3D views are being made in the background (the stream switches to them when ready)"
       - name: Wait until 10 minutes before kick-off
         if: steps.check.outputs.go == '1'
         run: sleep ${{ steps.check.outputs.wait }}
@@ -83,6 +95,8 @@ jobs:
           FOOTBALL_QUIET: ${{ vars.FOOTBALL_QUIET || '4' }}
           FOOTBALL_LAYOUT: ${{ vars.FOOTBALL_LAYOUT || 'scenes' }}
           FOOTBALL_3D: ${{ vars.FOOTBALL_3D || '1' }}
+          FOOTBALL_3D_VIEW: ${{ vars.FOOTBALL_3D_VIEW || '1' }}
+          FOOTBALL_3D_PLATES: /tmp/live3d
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           LEFT=$(( 20700 - ${{ steps.check.outputs.wait }} ))
