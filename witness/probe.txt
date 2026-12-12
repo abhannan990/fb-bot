@@ -1,4 +1,4 @@
 ba9p ba9x
 7 7.7 60 1280 536 8 jaw1
-0 6.9 100 1280 536 8
-# r30 teeth rows split at the biggest height gap
+0 6.9 30 1280 536 8
+# r31 teeth rows by 2-means; engineer shouting frame
