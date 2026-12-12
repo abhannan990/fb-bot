@@ -1,0 +1,71 @@
+name: witness-kaggle
+# Push witness/kaggle.txt "<story> <scene> <spp> <beats e.g. 6,7,8,9> <kernels>" -> those beats rendered by Blender Cycles on
+# free Kaggle T4 GPUs (frames interleaved over the kernels) -> artifacts frames-k* (compose with witness-compose: "<gh run>,<this run> <story>").
+# The realistic cast (cast.blend, our own MakeHuman people) goes to a PRIVATE Kaggle dataset <user>/witness-cast. Nothing is published.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: [witness/kaggle.txt]
+permissions: { contents: read, actions: read }
+concurrency: { group: witness-kaggle, cancel-in-progress: false }
+env:
+  KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+  KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      parts: ${{ steps.v.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          read STORY SCENE SPP ONLY K < witness/kaggle.txt
+          echo "parts=$(python3 -c "print(list(range(${K:-2})))")" >> $GITHUB_OUTPUT
+      - run: pip install -q "kaggle>=1.8" six
+      - name: Cast to a private Kaggle dataset
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=cast-blend&per_page=5" -q '[.artifacts[] | select(.expired | not)][0].workflow_run.id')
+          mkdir -p /tmp/ds && gh run download "$ID" -R "$GITHUB_REPOSITORY" -n cast-blend -D /tmp/ds && ls -la /tmp/ds
+          cat > /tmp/ds/dataset-metadata.json <<META
+          {"title": "witness-cast", "id": "${KAGGLE_USERNAME}/witness-cast", "licenses": [{"name": "other"}], "isPrivate": true}
+          META
+          kaggle datasets version -p /tmp/ds -m "cast $ID" -r skip 2>&1 | tail -3 || true
+          kaggle datasets status "${KAGGLE_USERNAME}/witness-cast" 2>&1 | tail -1 | grep -qi ready || kaggle datasets create -p /tmp/ds -r skip 2>&1 | tail -3 || true
+          for i in $(seq 1 20); do S=$(kaggle datasets status "${KAGGLE_USERNAME}/witness-cast" 2>&1 | tail -1); echo "$i $S"; echo "$S" | grep -qi ready && break; sleep 30; done
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: { part: "${{ fromJSON(needs.plan.outputs.parts) }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q "kaggle>=1.8" six
+      - name: Render on a Kaggle T4
+        run: |
+          read STORY SCENE SPP ONLY K < witness/kaggle.txt; K=${K:-2}
+          RES=$(python3 -c "import json;r=json.load(open('witness/$STORY/shots.json')).get('res',[1920,804]);print(f'{r[0]}x{r[1]}')")
+          mkdir -p /tmp/k && sed -e "s|__REF__|$GITHUB_SHA|" -e "s|__STORY__|$STORY|" -e "s|__SCENE__|$SCENE|" -e "s|__RES__|$RES|" -e "s|__SPP__|$SPP|" \
+            -e "s|__ONLY__|$ONLY|" -e "s|__PART__|${{ matrix.part }}/$K|" witness/kaggle/kernel_template.py > /tmp/k/kernel.py
+          KSLUG="witness-${STORY}-k${{ matrix.part }}"
+          cat > /tmp/k/kernel-metadata.json <<META
+          {"id": "${KAGGLE_USERNAME}/${KSLUG}", "title": "${KSLUG}", "code_file": "kernel.py", "language": "python",
+           "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
+           "machine_shape": "NvidiaTeslaT4", "dataset_sources": ["${KAGGLE_USERNAME}/witness-cast"], "competition_sources": [], "kernel_sources": []}
+          META
+          kaggle kernels push -p /tmp/k
+          for i in $(seq 1 320); do
+            sleep 60; S=$(kaggle kernels status "${KAGGLE_USERNAME}/${KSLUG}" 2>&1 | tail -1); echo "$(date -u +%H:%M) $i $S"
+            echo "$S" | grep -qiE 'complete|error|cancel' && break
+          done
+          mkdir -p /tmp/out && kaggle kernels output "${KAGGLE_USERNAME}/${KSLUG}" -p /tmp/out || true
+          ls -la /tmp/out; cat /tmp/out/kernel_log.json || true; tail -c 3000 /tmp/out/blender_stdout.txt || true
+          mkdir -p /tmp/frames && cd /tmp/frames && unzip -q /tmp/out/frames.zip && mv render_log.json render_log_k${{ matrix.part }}.json || true
+          ls /tmp/frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "frames-k${{ matrix.part }}", path: /tmp/frames, compression-level: 0 }
