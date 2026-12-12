@@ -3,23 +3,33 @@ name: WITNESS voice track (Kokoro)
 on:
   push:
     branches: ["claude/explainer-shorts"]
-    paths: ["witness/*/script.json", "witness/voice.py"]
+    paths: ["witness/*/script.json", "witness/voice.py", "witness/emo_tts.py"]
   workflow_dispatch:
     inputs: { story: { description: "story folder", default: "ba9" } }
 permissions: { contents: write }
 jobs:
   voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
+      - uses: actions/setup-python@v5          # Chatterbox (expressive lines) gets its own 3.11 venv
+        id: py311
+        with: { python-version: "3.11" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg > /dev/null
           pip install -q "kokoro>=0.9" soundfile "misaki[en]" || pip install -q kokoro soundfile
+      - name: Chatterbox venv (only if the script has "emo" lines)
+        run: |
+          if grep -q '"emo"' witness/*/script.json; then
+            ${{ steps.py311.outputs.python-path }} -m venv /tmp/cb && /tmp/cb/bin/pip install -q --upgrade pip
+            /tmp/cb/bin/pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+            /tmp/cb/bin/pip install -q chatterbox-tts && echo "EMO_PY=/tmp/cb/bin/python" >> $GITHUB_ENV
+          fi
       - name: Voice
         run: |
           S="${{ github.event.inputs.story }}"
@@ -27,6 +37,7 @@ jobs:
           S=${S:-ba9}; echo "story $S"
           python -m witness.voice witness/$S/script.json /tmp/v
           mkdir -p previews/witness/$S && cp /tmp/v/voice.mp3 /tmp/v/voice.flac /tmp/v/timeline.json previews/witness/$S/
+          ls /tmp/v/emo_*_24k.wav >/dev/null 2>&1 && mkdir -p previews/witness/$S/lines && for f in /tmp/v/emo_*_24k.wav; do ffmpeg -loglevel error -y -i $f -b:a 128k previews/witness/$S/lines/$(basename $f _24k.wav).mp3; done || true
       - name: Save
         run: |
           git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
