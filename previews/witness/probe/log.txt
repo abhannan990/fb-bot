@@ -1,15 +1,29 @@
-== 0 8.6 100 1280 536 16
-00:00.369  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast crew_captain 11 objects 7.5 s pinned to head: ['crew_captain.eyebrow001', 'crew_captain.teeth_base', 'crew_captain.high-poly', 'crew_captain.eyelashes01', 'crew_captain.tongue01']
-cast crew_fo 11 objects 16.1 s pinned to head: ['crew_fo.eyebrow001', 'crew_fo.tongue01', 'crew_fo.high-poly', 'crew_fo.eyelashes01', 'crew_fo.teeth_base']
-cast crew_engineer 12 objects 24.5 s pinned to head: ['crew_engineer.eyelashes01', 'crew_engineer.eyebrow004', 'crew_engineer.teeth_base', 'crew_engineer.high-poly', 'crew_engineer.tongue01']
-still 0 built in 97.3 s, RSS 3317 MB
-still 0 100 185.5 s (render 88.3 s)
-== 3 7.0 80 1280 536 16
+== 0 6.9 20 1280 536 16
+00:00.395  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast crew_captain 11 objects 7.4 s pinned to head: ['crew_captain.eyebrow001', 'crew_captain.high-poly', 'crew_captain.eyelashes01', 'crew_captain.teeth_base', 'crew_captain.tongue01']
+cast crew_fo 11 objects 16.7 s pinned to head: ['crew_fo.eyelashes01', 'crew_fo.teeth_base', 'crew_fo.tongue01', 'crew_fo.high-poly', 'crew_fo.eyebrow001']
+cast crew_engineer 12 objects 24.7 s pinned to head: ['crew_engineer.eyelashes01', 'crew_engineer.eyebrow004', 'crew_engineer.teeth_base', 'crew_engineer.high-poly', 'crew_engineer.tongue01']
+still 0 built in 102.9 s, RSS 3364 MB
+still 0 20 189.8 s (render 86.9 s)
+== 0 6.9 63 1280 536 16
 00:00.308  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast crew_captain 11 objects 7.5 s pinned to head: ['crew_captain.eyebrow001', 'crew_captain.teeth_base', 'crew_captain.high-poly', 'crew_captain.eyelashes01', 'crew_captain.tongue01']
-cast crew_fo 11 objects 16.2 s pinned to head: ['crew_fo.tongue01', 'crew_fo.high-poly', 'crew_fo.eyebrow001', 'crew_fo.eyelashes01', 'crew_fo.teeth_base']
-cast crew_engineer 12 objects 24.1 s pinned to head: ['crew_engineer.high-poly', 'crew_engineer.eyelashes01', 'crew_engineer.tongue01', 'crew_engineer.eyebrow004', 'crew_engineer.teeth_base']
-still 3 built in 96.2 s, RSS 3452 MB
-still 3 80 182.5 s (render 86.3 s)
-== # r10 FAST A/B: 1280x536, 16 spp, no deform blur (vs r9 32 spp + deform blur: 176 s / 170 s render)
+cast crew_captain 11 objects 7.6 s pinned to head: ['crew_captain.eyelashes01', 'crew_captain.teeth_base', 'crew_captain.tongue01', 'crew_captain.high-poly', 'crew_captain.eyebrow001']
+cast crew_fo 11 objects 16.4 s pinned to head: ['crew_fo.tongue01', 'crew_fo.eyelashes01', 'crew_fo.high-poly', 'crew_fo.teeth_base', 'crew_fo.eyebrow001']
+cast crew_engineer 12 objects 24.7 s pinned to head: ['crew_engineer.eyelashes01', 'crew_engineer.teeth_base', 'crew_engineer.eyebrow004', 'crew_engineer.tongue01', 'crew_engineer.high-poly']
+still 0 built in 102.3 s, RSS 3530 MB
+still 0 63 191.4 s (render 89.1 s)
+== 0 6.9 120 1280 536 16
+00:00.306  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast crew_captain 11 objects 7.7 s pinned to head: ['crew_captain.eyebrow001', 'crew_captain.eyelashes01', 'crew_captain.teeth_base', 'crew_captain.tongue01', 'crew_captain.high-poly']
+cast crew_fo 11 objects 16.4 s pinned to head: ['crew_fo.teeth_base', 'crew_fo.high-poly', 'crew_fo.eyelashes01', 'crew_fo.eyebrow001', 'crew_fo.tongue01']
+cast crew_engineer 12 objects 24.8 s pinned to head: ['crew_engineer.teeth_base', 'crew_engineer.high-poly', 'crew_engineer.tongue01', 'crew_engineer.eyebrow004', 'crew_engineer.eyelashes01']
+still 0 built in 102.6 s, RSS 3283 MB
+still 0 120 192.9 s (render 90.3 s)
+== 5 3.8 40 1280 536 16
+00:00.310  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast crew_captain 11 objects 7.6 s pinned to head: ['crew_captain.eyelashes01', 'crew_captain.teeth_base', 'crew_captain.eyebrow001', 'crew_captain.tongue01', 'crew_captain.high-poly']
+cast crew_fo 11 objects 16.3 s pinned to head: ['crew_fo.eyelashes01', 'crew_fo.tongue01', 'crew_fo.eyebrow001', 'crew_fo.teeth_base', 'crew_fo.high-poly']
+cast crew_engineer 12 objects 24.3 s pinned to head: ['crew_engineer.eyebrow004', 'crew_engineer.high-poly', 'crew_engineer.tongue01', 'crew_engineer.eyelashes01', 'crew_engineer.teeth_base']
+still 5 built in 98.7 s, RSS 3344 MB
+still 5 40 189.1 s (render 90.4 s)
+== # r11 panic acting with the real crew (engineer spin, heads snap, captain + FO close-ups)
