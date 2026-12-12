@@ -119,7 +119,7 @@ jobs:
           FOOTBALL_SHORTS_PRIVACY: ${{ vars.FOOTBALL_SHORTS_PRIVACY || 'public' }}
           UPLOAD: ${{ github.event_name == 'workflow_dispatch' && '--upload' || '' }}
         run: |
-          pip install -q requests
+          pip install -q requests pyyaml
           mkdir -p short && python -m football.replay3d.short spec.json frames short/short.mp4 $UPLOAD
       - name: Test runs only - small preview onto the branch
         if: github.event_name == 'push'
