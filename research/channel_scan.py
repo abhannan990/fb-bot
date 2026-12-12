@@ -59,7 +59,9 @@ def scan(H, ref, kind):
             d.text((x + 3, y + th + 2), f"{v['views']:,} ({v['outlier']}x) {v['secs']}s", fill='black'); d.text((x + 3, y + th + 17), v['title'][:52], fill='black')
         sheet.save(out + '/sheet.jpg', quality=85)
     except Exception as e: print('sheet failed', e)
-    lines = [f"{name}: {subs:,} subs, {len(vids)} {kind} videos, median {int(med):,} views", ''] + \
+    cs = ch['statistics']; created = ch['snippet'].get('publishedAt', '')[:10]
+    lines = [f"{name}: {subs:,} subs, created {created}, total views {int(cs.get('viewCount', 0) or 0):,}, {len(vids)} {kind} videos, median {int(med):,} views",
+             'channel description: ' + ch['snippet'].get('description', '')[:600].replace('\n', ' | '), ''] + \
             [f"{v['views']:>12,}  {v['outlier']:>6}x  {v['secs']:>4}s  {v['published']}  {v['title']}" for v in vids[:60]]
     open(out + '/summary.txt', 'w').write('\n'.join(lines)); print('\n'.join(lines[:25]))
 
