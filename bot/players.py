@@ -118,6 +118,7 @@ SFACE_URL = ("https://github.com/opencv/opencv_zoo/raw/main/models/face_recognit
              "face_recognition_sface_2021dec.onnx")
 SFACE = os.path.join(os.path.expanduser("~"), ".cache", "face_recognition_sface_2021dec.onnx")
 SAME_PERSON = 0.30   # SFace cosine similarity; below this the photo shows someone else
+TWIN = 0.6           # a new photo this close to another player's saved face is the same man (strict: SFace is noisy)
 
 
 def _face_feature(img):
@@ -924,7 +925,7 @@ def get(name, team=None, refresh=False, fetch=True, ctx=None):
             if p.source == "web":
                 if mates is None:
                     mates = _teammate_faces(idx, s, team)
-                twin = next((m for m, f in mates if f and (same_person(f, p.img) or 0) >= SAME_PERSON + 0.1), None)
+                twin = next((m for m, f in mates if f and (same_person(f, p.img) or 0) >= TWIN), None)
                 if twin:
                     log(f"  {name}: web photo shows {twin} (already saved for him), skipped")
                     continue
