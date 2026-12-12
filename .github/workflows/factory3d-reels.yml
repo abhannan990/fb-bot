@@ -67,7 +67,9 @@ jobs:
             if [ "${{ github.event_name }}" = "schedule" ]; then MODES="queue"; else MODES="pages insights prep queue"; fi
           fi
           for m in $MODES; do
-            if [ "$m" = "scout" ]; then python scout.py || echo "scout failed"; else python autopost.py $m; fi
+            if [ "$m" = "scout" ]; then python scout.py || echo "scout failed";
+            elif [ "$m" = "scoutpk" ]; then python scout.py pk || echo "scout failed";
+            else python autopost.py $m; fi
           done
       - name: Upload test previews
         if: always()

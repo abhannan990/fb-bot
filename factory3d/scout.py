@@ -24,9 +24,17 @@ QUERIES = [
     "how it's made factory process", "factory mass production satisfying", "amazing factory process",
     "making process factory", "forging process factory", "manufacturing process satisfying",
 ]
+PK_QUERIES = [
+    "pakistani factory making process", "making process in pakistan", "amazing skills pakistan workshop",
+    "sialkot factory manufacturing", "gujranwala factory process", "lahore factory making", "karachi workshop restoration",
+    "pakistan old engine restoration", "pakistani mechanic restoration", "how it's made pakistan", "pakistani hands skills",
+    "truck art pakistan making", "pakistan steel factory process", "peshawar factory making", "pakistan forging process",
+    "faisalabad factory process", "pakistani craftsman making", "restoration pakistan rusty",
+]
 PER_QUERY = 40
 OUT = Path("status")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+PHONE = re.compile(r"(?:\+?92|0)3\d{2}[\s-]?\d{7}")
 
 
 def last_upload(channel_id):
@@ -45,10 +53,12 @@ def last_upload(channel_id):
 
 
 def main():
+    pk = "pk" in sys.argv[1:]
+    queries = PK_QUERIES if pk else QUERIES
     OUT.mkdir(parents=True, exist_ok=True)
     flat = YoutubeDL({"quiet": True, "extract_flat": True, "skip_download": True, "ignoreerrors": True})
     chans = {}
-    for q in QUERIES:
+    for q in queries:
         res = flat.extract_info(f"ytsearch{PER_QUERY}:{q}", download=False) or {}
         for e in res.get("entries") or []:
             if not e or not e.get("channel_id"):
@@ -81,6 +91,7 @@ def main():
             "median_recent_views": vids_views[len(vids_views) // 2] if vids_views else 0,
             "videos_seen": len(ents),
             "email_in_about": ", ".join(sorted(set(EMAIL.findall(desc))))[:120],
+            "phone_in_about": ", ".join(sorted(set(PHONE.findall(desc))))[:80],
             "mentions_facebook": "facebook.com" in desc.lower() or "fb.com" in desc.lower(),
             "found_by": "; ".join(sorted(c["queries"]))[:120],
         })
@@ -89,11 +100,12 @@ def main():
     if not rows:
         print("no channels found (YouTube may be blocking this server)")
         return
-    with open(OUT / "creators.csv", "w", newline="", encoding="utf-8") as f:
+    name = "creators_pk" if pk else "creators"
+    with open(OUT / f"{name}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
-    (OUT / "creators.json").write_text(json.dumps(rows, indent=1, default=str), encoding="utf-8")
+    (OUT / f"{name}.json").write_text(json.dumps(rows, indent=1, default=str), encoding="utf-8")
     print(f"saved {len(rows)} channels to {OUT.resolve()}")
 
 
