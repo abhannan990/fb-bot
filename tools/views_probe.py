@@ -12,7 +12,7 @@ if cid: out["ref_channel"] = g("channels", part="snippet,statistics,brandingSett
 out["ref_channel_recent"] = g("search", part="snippet", channelId=cid, order="date", maxResults=15, type="video") if cid else None
 me = g("channels", part="snippet,statistics,status,brandingSettings,contentDetails", mine="true")
 out["me"] = me
-bc = g("liveBroadcasts", part="snippet,status,contentDetails,statistics", mine="true", maxResults=25)
+bc = g("liveBroadcasts", part="snippet,status,contentDetails,statistics", mine="true", maxResults=50)
 out["my_broadcasts"] = bc
 ids = [b["id"] for b in bc.get("items", [])]
 if ids: out["my_videos"] = g("videos", part="snippet,statistics,status,liveStreamingDetails", id=",".join(ids))
