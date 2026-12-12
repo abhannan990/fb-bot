@@ -40,7 +40,7 @@ LIST_FILE = os.path.join(ROOT, "data", "players.txt")
 FONTS = os.path.join(ROOT, "assets", "fonts")
 
 OUT_W, OUT_H = 800, 1000          # saved headshot size (4:5)
-MIN_FACE = int(os.environ.get("PHOTO_MIN_FACE", "170"))   # face width in px: smaller crops look blurry when enlarged
+MIN_FACE = int(os.environ.get("PHOTO_MIN_FACE", "130"))   # face width in px: smaller crops look blurry when enlarged
 MIN_SIDE = 600                    # photos smaller than this are too small for a sharp headshot
 REFRESH_DAYS = 30                 # look for a newer photo once a month
 
@@ -176,7 +176,7 @@ OTHERS = re.compile(r"\b(and|with|vs|versus|against|dismiss\w*|bowl(ed|ing|s)? t
 NOT_PERSON = re.compile(r"\b(statue|bust|sculpture|bronze|mural|wax|painting|drawing|cartoon|poster)\b", re.I)
 
 
-FRONTAL = float(os.environ.get("PHOTO_MAX_TURN", "0.28"))   # how far the head may be turned (0 = straight on)
+FRONTAL = float(os.environ.get("PHOTO_MAX_TURN", "0.36"))   # how far the head may be turned (0 = straight on)
 
 
 def _turn(r):
@@ -203,7 +203,7 @@ def score(img, lead=False):
     big = [f for f in faces if f[2] >= max(60, img.width * 0.035) and f[4] >= 0.85]
     if not big:
         return 0, None, "no clear face"
-    if len(big) > 1 and big[1][2] > big[0][2] * (0.85 if lead else 0.5):
+    if len(big) > 1 and big[1][2] > big[0][2] * (0.85 if lead else 0.7):
         return 0, None, "more than one person"
     face = big[0][:4]
     turn = big[0][5] if len(big[0]) > 5 else 0.0
@@ -317,7 +317,7 @@ def _crowd_check(name, found):
     for k, f in have.items():
         out[k] = sum(1 for k2, f2 in have.items() if k2 != k and
                      f[0].match(f[1], f2[1], cv2.FaceRecognizerSF_FR_COSINE) >= SAME_PERSON + 0.05)
-    log(f"  {name}: no reference face, faces agreeing across results: {sorted(out.values(), reverse=True)}")
+    log(f"  {name}: faces agreeing across results: {sorted(out.values(), reverse=True)}")
     return out
 
 
@@ -550,7 +550,7 @@ IN_KIT = re.compile(r"batting|bowling|\bbats\b|\bbowls\b|celebrat|during|match|i
                     r"\bshot\b|\bodi\b|\bt20|test\b|psl|ipl|bbl|world cup|nets|practice|training|fielding|jersey|kit", re.I)
 
 
-def _web_latest(name, limit=8, ctx=None, team=None):
+def _web_latest(name, limit=14, ctx=None, team=None):
     """Normal image search (newest photos first): Google Images through SerpApi when SERPAPI_KEY is set,
     otherwise Bing Images. Stock-photo sites (watermarks) and social sites are skipped, and the result's
     title or page must name the player."""
@@ -658,14 +658,25 @@ def _espn_headshot(name):
     pid = CRICINFO_IDS.get(slug(name))
     if not pid:
         return None
-    try:
-        r = requests.get(f"https://a.espncdn.com/i/headshots/cricket/players/full/{pid}.png", timeout=20)
-        if r.status_code != 200 or not r.headers.get("content-type", "").startswith("image") or len(r.content) < 40000:
-            return None
-        return Image.open(io.BytesIO(r.content)).convert("RGBA")
+    urls = [f"https://a.espncdn.com/i/headshots/cricket/players/full/{pid}.png"]
+    try:   # the athlete page names its own headshot picture
+        j = requests.get(f"https://site.web.api.espn.com/apis/common/v3/sports/cricket/athletes/{pid}", timeout=20).json()
+        a = j.get("athlete") or j
+        h = (a.get("headshot") or {}).get("href")
+        if h and h not in urls:
+            urls.append(h)
     except Exception as e:
-        log(f"  {name}: ESPN headshot failed ({e})")
-        return None
+        log(f"  {name}: ESPN athlete page failed ({e})")
+    for u in urls:
+        try:
+            r = requests.get(u, timeout=20)
+            ok = r.status_code == 200 and r.headers.get("content-type", "").startswith("image") and len(r.content) >= 40000
+            log(f"  {name}: ESPN headshot {u.rsplit('/', 1)[-1]} -> {r.status_code}, {len(r.content)} bytes{'' if ok else ' (not used)'}")
+            if ok:
+                return Image.open(io.BytesIO(r.content)).convert("RGBA")
+        except Exception as e:
+            log(f"  {name}: ESPN headshot failed ({e})")
+    return None
 
 
 def _save_espn(name, team, im):
@@ -881,9 +892,9 @@ def get(name, team=None, refresh=False, fetch=True, ctx=None):
                 pass
     for group in ((lambda: [] if os.environ.get("PHOTO_FREE_ONLY") else _web_latest(name, ctx=ctx, team=team)), lambda: candidates(name)):
         found = group()
-        agree = _crowd_check(name, found) if ref is None else {}
+        agree = _crowd_check(name, found)
         for p in found:
-            if id(p) in agree:   # no Wikipedia face to compare with: the face must show up in other results too
+            if ref is None and id(p) in agree:   # no Wikipedia face to compare with: the face must show up in other results too
                 n = agree[id(p)]
                 if n == 0:
                     log(f"  {name}: web photo's face is in no other result (maybe someone else), skipped")
@@ -895,7 +906,10 @@ def get(name, team=None, refresh=False, fetch=True, ctx=None):
                     log(f"  {name}: web photo shows a man marked as not him, skipped")
                     continue
                 sim = same_person(ref, p.img)
-                if sim is not None and sim < SAME_PERSON:
+                if sim is not None and sim < SAME_PERSON and agree.get(id(p), 0) >= 3:
+                    log(f"  {name}: Wikipedia face differs ({sim:.2f}) but {agree[id(p)]} other results show this face: kept")
+                    p.kit = getattr(p, "kit", 0) + 4
+                elif sim is not None and sim < SAME_PERSON:
                     log(f"  {name}: web photo shows someone else (face match {sim:.2f}), skipped")
                     continue
             sc, face, why = score(p.img, lead=p.source == "wikimedia-lead")
