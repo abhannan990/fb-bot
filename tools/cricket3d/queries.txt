@@ -6,3 +6,9 @@ cricket ground
 cricket bat
 cricket helmet
 cricket stumps
+cricket bowling animation
+fast bowler
+bowling action
+throwing animation
+cricket umpire
+cricket fielder
