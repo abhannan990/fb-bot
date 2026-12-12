@@ -35,6 +35,8 @@ for i, b in enumerate(beats):
     sc.render.use_persistent_data = os.environ.get('PERSIST', '1') == '1'   # keep BVH/textures between frames: same pixels, less sync time
     K.BEAT = b; K.TRACK.clear()                    # edited reels: shots sync to the beat's word times (b['wl']) and may track points
     mod.SHOTS[i](dur)
+    if os.environ.get('SMOOTH', '0') == '1':           # 12 Dec 'small boxes': rounded/smooth pass on every prop of every shot
+        from story4.scenes import gunner as _G; _G.smooth_pass()
     try:                                       # WITNESS: mouths move on every spoken line (previews/witness/<story>/mouth.json)
         from witness import face; face.drive(os.path.basename(os.path.dirname(os.path.abspath(TL))), float(b.get('start', 0.0)), dur)
     except Exception as e: print('lips skipped', e, flush=True)

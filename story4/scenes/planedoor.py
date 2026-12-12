@@ -75,8 +75,10 @@ def legs(piv, col=(0.15, 0.17, 0.22)):
     """the crew figure is a bust: give it legs so it can stand"""
     m = flat('pants', col, 0.8); body = next(c for c in piv.children if c.name.startswith('body'))
     for sd in (-1, 1):
-        l = K.box((0, sd * 0.1, -0.42), (0.16, 0.15, 0.85), m, name='leg'); l.parent = body
-        s = K.box((-0.06, sd * 0.1, -0.86), (0.26, 0.14, 0.08), flat('shoe', (0.05, 0.05, 0.05), 0.6), name='shoe'); s.parent = body
+        l = K.cyl((0, sd * 0.09, -0.4), 0.075, 0.82, m, v=24, name='leg'); l.parent = body
+        kn = K.sphere((0, sd * 0.09, 0.0), 0.08, m, name='el'); kn.parent = body
+        s = K.sphere((-0.05, sd * 0.09, -0.83), 0.09, flat('shoe', (0.05, 0.05, 0.05), 0.6), name='shoe'); s.parent = body; s.scale = (1.5, 0.85, 0.55)
+    hip = K.sphere((0, 0, 0.04), 0.16, m, name='el'); hip.parent = body; hip.scale = (0.9, 1.1, 0.6)
 
 
 def passenger(loc, face, dur, talk=(), sweat=False, shirt=(0.1, 0.55, 0.35), seed=3, shake=0.2):

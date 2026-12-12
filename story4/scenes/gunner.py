@@ -50,15 +50,41 @@ def outline(o, w=0.025):
 def stylize(skip=('ground', 'sky', 'flash', 'tracer', 'blast', 'laser', 'reticle', 'tick', 'slit')):
     """after a shot is built: flat shading + palette remap on the tank parts, ink outlines on solid props"""
     remap = {'olive': PAL['olive'], 'glacis': PAL['olive'], 'track': PAL['track'], 'rub': PAL['track']}
+    smooth = os.environ.get('SMOOTH', '0') == '1'
+    if smooth: smooth_pass(skip)
     for o in list(bpy.data.objects):
         if o.type != 'MESH' or o.name.startswith(skip): continue
-        for p in o.data.polygons: p.use_smooth = False
+        if not smooth:
+            for p in o.data.polygons: p.use_smooth = False
         for i, sl in enumerate(o.material_slots):
             m = sl.material
             if m and m.name.split('.')[0] in remap and not m.get('styl'):
                 nm = flat('st_' + m.name, remap[m.name.split('.')[0]], 0.75); nm['styl'] = True; sl.material = nm
         if o.dimensions.length > 0.15 and not o.name.startswith(('dust', 'chunk', 'smoke', 'arw', 'gyro', 'rotor', 'spoke', 'gimbal', 'bubble')):
             outline(o, 0.02 if o.dimensions.length < 2 else 0.035)
+
+
+BLOBS = ('smk', 'dust', 'rock', 'cloudp', 'steam', 'bubble', 'drop', 'spark', 'chunk', 'smoke', 'wisp', 'blob', 'head', 'helmet', 'eye', 'pupil', 'hand', 'sweat', 'mouth', 'el')
+
+
+def smooth_pass(skip=()):
+    """SMOOTH=1 look (12 Dec, 'the video is like small boxes'): rounded, soft, toy-like instead of faceted boxes.
+    Boxes/cylinders get a 3-segment bevel with hardened normals (crisp but rounded edges, clean caps); blobby
+    icosphere shapes (smoke, rocks, clouds, heads) get subdivided; everything is smooth-shaded."""
+    for o in list(bpy.data.objects):
+        if o.type != 'MESH' or o.get('smoothed') or o.name.startswith(('ground', 'sky', 'deck', 'seam', 'pave', 'road', 'tarmac', 'bg')): continue
+        o['smoothed'] = 1; me = o.data
+        if me.users > 1 and not o.name.startswith(BLOBS): pass
+        for p in me.polygons: p.use_smooth = True
+        d = sorted(o.dimensions)
+        if (o.name.startswith(BLOBS) and d[2] < 2.0) or len(me.polygons) < 6:
+            if len(me.polygons) <= 80 and not any(m.type == 'SUBSURF' for m in o.modifiers):
+                sm = o.modifiers.new('round', 'SUBSURF'); sm.levels = 1; sm.render_levels = 2
+            continue
+        if len(me.vertices) > 4000 or d[2] < 1e-4: continue
+        w = max(0.004, min(0.12, 0.12 * max(d[0], 0.02)))
+        bv = o.modifiers.new('round', 'BEVEL'); bv.width = w; bv.segments = 3; bv.limit_method = 'ANGLE'
+        bv.angle_limit = math.radians(35); bv.harden_normals = True; bv.use_clamp_overlap = True
 
 
 def world():
@@ -72,7 +98,7 @@ def world():
     sc.view_settings.exposure = 0.0
     try: sc.view_settings.look = 'AgX - Punchy'
     except Exception: pass
-    sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 4.0; sun.color = (1.0, 0.9, 0.75); sun.angle = math.radians(0.6)
+    sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 4.0; sun.color = (1.0, 0.9, 0.75); sun.angle = math.radians(2.5 if os.environ.get('SMOOTH', '0') == '1' else 0.6)
     so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so); so.rotation_euler = (math.radians(50), 0, math.radians(130))
 
 
@@ -90,6 +116,8 @@ def ground(x0=-600, x1=80, y0=-80, y1=80, step=1.4):
     bm.to_mesh(me); bm.free()
     o = bpy.data.objects.new('ground', me); bpy.context.scene.collection.objects.link(o)
     me.materials.append(flat('g1', PAL['ground'], 0.95)); me.materials.append(flat('g2', PAL['ground2'], 0.95))
+    if os.environ.get('SMOOTH', '0') == '1':                                   # soft rolling sand, one tone
+        for p in me.polygons: p.use_smooth = True; p.material_index = 0
     rk = flat('rock', PAL['rock'], 0.9); sb = flat('scrub', (0.25, 0.3, 0.1), 0.9)
     for k in range(70):
         x = rnd.uniform(x0 + 20, x1 - 5); y = rnd.choice((-1, 1)) * rnd.uniform(5, 70)
@@ -128,21 +156,36 @@ def person(parent, loc, face=0.0, scale=1.0, talk=(), sweat=False, shake=1.0, du
     suit = flat('suit', PAL['suit']); skin = flat('skin', PAL['skin'], 0.6); helm = flat('helmet', PAL['helmet'], 0.7)
     black = flat('eyeb', (0.01, 0.01, 0.01), 0.3); white = flat('eyew', (0.95, 0.95, 0.95), 0.3)
     body = K.empty((0, 0, 0), name='body'); body.parent = piv
-    t = K.cyl((0, 0, 0.32), 0.2, 0.62, suit, v=8, name='torso'); t.parent = body; t.scale = (1.0, 0.75, 1.0)
-    head = K.empty((0, 0, 0.78), name='headpiv'); head.parent = body
+    # 12 Dec 'good animation quality': rounded toy figure (pill torso, neck, nose, brows, ears, two-part arms with
+    # elbows + mitten hands, rounded headset) instead of a peg with a ball head and stick arms
+    t = K.sphere((0, 0, 0.34), 0.2, suit, name='torso'); t.parent = body; t.scale = (1.0, 0.78, 1.55)
+    belt = K.cyl((0, 0, 0.13), 0.152, 0.045, flat('belt', (0.12, 0.1, 0.07), 0.6), v=32, name='belt'); belt.parent = body; belt.scale = (1.0, 0.8, 1.0)
+    for sx in (-1, 1):
+        pk = K.box((-0.17, sx * 0.08, 0.42), (0.03, 0.08, 0.07), flat('pocket', tuple(c * 0.8 for c in PAL['suit']), 0.8), name='pocket'); pk.parent = body
+    nk = K.cyl((0, 0, 0.66), 0.06, 0.1, skin, v=24, name='neck'); nk.parent = body
+    col = K.cyl((0, 0, 0.62), 0.11, 0.05, suit, v=32, name='collar'); col.parent = body
+    head = K.empty((0, 0, 0.82), name='headpiv'); head.parent = body
     hd = K.sphere((0, 0, 0.0), 0.15, skin, name='head'); hd.parent = head; hd.scale = (0.95, 1.0, 1.08)
-    hm = K.sphere((0, 0, 0.05), 0.168, helm, name='helmet'); hm.parent = head; hm.scale = (1.0, 1.05, 0.82)
+    hm = K.sphere((0.012, 0, 0.05), 0.166, helm, name='helmet'); hm.parent = head; hm.scale = (1.0, 1.04, 0.8)
+    hm2 = K.sphere((0.0, 0, 0.0), 0.12, helm, name='helmet'); hm2.parent = head; hm2.location = (0.06, 0, 0.0); hm2.scale = (0.9, 1.25, 1.0)
+    nose = K.sphere((-0.15, 0, -0.025), 0.024, skin, name='nose'); nose.parent = head; nose.scale = (1.0, 0.9, 1.2); nose['no_ink'] = 1
+    brow = flat('brow', (0.08, 0.05, 0.03), 0.6)
     for sx in (-1, 1):                                   # eyes look forward (-X of the piv = face direction after rotation)
-        e = K.sphere((-0.13, sx * 0.055, 0.01), 0.032, white, name='eye'); e.parent = head; e['no_ink'] = 1
-        p_ = K.sphere((-0.155, sx * 0.055, 0.008), 0.016, black, name='pupil'); p_.parent = head; p_['no_ink'] = 1
-        lid = K.box((-0.14, sx * 0.055, 0.04), (0.02, 0.075, 0.035), skin, name='lid'); lid.parent = head; lid['no_ink'] = 1
-        lid.location.z = 0.055; lid.keyframe_insert('location', index=2, frame=1)           # blink: lid drops over the eye
+        e = K.sphere((-0.125, sx * 0.055, 0.015), 0.032, white, name='eye'); e.parent = head; e['no_ink'] = 1
+        p_ = K.sphere((-0.152, sx * 0.055, 0.012), 0.017, black, name='pupil'); p_.parent = head; p_['no_ink'] = 1
+        hl = K.sphere((-0.166, sx * 0.055 - 0.006, 0.02), 0.005, white, name='pupil'); hl.parent = head; hl['no_ink'] = 1
+        bw = K.sphere((-0.142, sx * 0.058, 0.052), 0.028, brow, name='brow'); bw.parent = head; bw.scale = (0.35, 1.0, 0.25); bw['no_ink'] = 1
+        bw.rotation_euler = (sx * 0.15, 0, 0)
+        lid = K.sphere((-0.124, sx * 0.055, 0.017), 0.035, skin, name='lid'); lid.parent = head; lid['no_ink'] = 1
+        lid.scale = (1.0, 1.0, 0.02); lid.keyframe_insert('scale', index=2, frame=1)           # blink: skin lid closes over the eye
         tb = rnd.uniform(0.4, 1.5)
         while tb < dur:
-            for dt, z in ((0, 0.055), (0.05, 0.012), (0.13, 0.055)):
-                lid.location.z = z; lid.keyframe_insert('location', index=2, frame=1 + int((tb + dt) * K.FPS))
+            for dt, z in ((0, 0.02), (0.05, 1.0), (0.13, 0.02)):
+                lid.scale.z = z; lid.keyframe_insert('scale', index=2, frame=1 + int((tb + dt) * K.FPS))
             tb += rnd.uniform(2.2, 4.0)
-        ph = K.box((-0.12, sx * 0.13, -0.01), (0.07, 0.03, 0.1), black, name='earcup'); ph.parent = head
+        ear = K.sphere((0.0, sx * 0.148, -0.01), 0.035, skin, name='ear'); ear.parent = head; ear.scale = (0.7, 0.4, 1.0)
+        ph = K.sphere((-0.005, sx * 0.16, -0.0), 0.055, black, name='earcup'); ph.parent = head; ph.scale = (1.0, 0.45, 1.05)
+    mic = K.sphere((-0.15, 0.07, -0.08), 0.018, black, name='earcup'); mic.parent = head
     mo = K.sphere((-0.142, 0, -0.07), 0.035, black, name='mouth'); mo.parent = head; mo['no_ink'] = 1
     mo.scale = (0.4, 1.0, 0.18); mo.keyframe_insert('scale', frame=1)
     for t0, t1 in talk:                                   # chatter: mouth opens/closes ~6x a second while the line plays
@@ -158,10 +201,19 @@ def person(parent, loc, face=0.0, scale=1.0, talk=(), sweat=False, shake=1.0, du
             for tt in [i * 0.9 + k * 0.3 for i in range(int(dur / 0.9) + 1)]:
                 d.location.z = 0.09; d.keyframe_insert('location', index=2, frame=1 + int(tt * K.FPS))
                 d.location.z = -0.06; d.keyframe_insert('location', index=2, frame=1 + int((tt + 0.85) * K.FPS))
-    for sx in (-1, 1):                                    # arms reaching forward to the levers / sight handles
-        sh = K.empty((0, sx * 0.21, 0.58), name='shoulder'); sh.parent = body
-        a = K.cyl((-0.2, 0, -0.06), 0.055, 0.42, suit, rot=(0, math.radians(70 if arms == 'levers' else 55), 0), v=6, name='arm'); a.parent = sh
-        hnd = K.sphere((-0.4, 0, -0.14 if arms == 'levers' else -0.04), 0.06, skin, name='hand'); hnd.parent = sh
+    glove = flat('glove', (0.16, 0.12, 0.09), 0.7)
+    for sx in (-1, 1):                                    # two-part arms (upper arm, elbow, forearm) to a mitten hand
+        sh = K.empty((0, sx * 0.2, 0.56), name='shoulder'); sh.parent = body
+        ball = K.sphere((0, 0, 0), 0.06, suit, name='el'); ball.parent = sh
+        hand_at = Vector((-0.4, sx * 0.02, -0.16)) if arms == 'levers' else Vector((-0.42, sx * 0.03, -0.02))
+        elbow = Vector((-0.1, sx * 0.07, -0.26))
+        for p0, p1, r in ((Vector((0, 0, 0)), elbow, 0.058), (elbow, hand_at, 0.05)):
+            d = p1 - p0; c = K.cyl(tuple((p0 + p1) / 2), r, d.length, suit, v=20, name='arm')
+            c.rotation_mode = 'QUATERNION'; c.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d.normalized()); c.parent = sh
+        eb = K.sphere(tuple(elbow), 0.052, suit, name='el'); eb.parent = sh
+        cuff = K.sphere(tuple(hand_at + (elbow - hand_at).normalized() * 0.03), 0.054, suit, name='el'); cuff.parent = sh; cuff.scale = (1, 1, 0.7)
+        hnd = K.sphere(tuple(hand_at + Vector((-0.04, 0, 0))), 0.055, glove, name='hand'); hnd.parent = sh; hnd.scale = (1.25, 0.75, 1.0)
+        th = K.sphere(tuple(hand_at + Vector((-0.04, -sx * 0.045, 0.03))), 0.022, glove, name='hand'); th.parent = sh; th.scale = (1.3, 0.8, 0.8)
     n = int(dur * K.FPS) + 1                              # body shakes with the ride, head lags behind
     for f in range(0, n + 1, 2):
         tt = f / K.FPS

@@ -28,8 +28,8 @@ def shell(parent, loc, along_y=0, m=None, name='shell'):
     """one round: brass case + grey nose. along_y: +1/-1 lying across the hull (nose inward), 0 standing up"""
     piv = K.empty(loc, name='shellpiv'); piv.parent = parent
     m = m or G.flat('brass', (0.85, 0.6, 0.18), 0.4); nose = bpy.data.materials.get('shellnose') or G.flat('shellnose', (0.3, 0.32, 0.3), 0.5)
-    b = K.cyl((0, 0, -0.04), 0.045, 0.42, m, v=8, name='shell'); b.parent = piv; b['no_ink'] = 1
-    n = K.cone((0, 0, 0.25), 0.045, 0.0, 0.17, nose, v=8, name='shell'); n.parent = piv; n['no_ink'] = 1
+    b = K.cyl((0, 0, -0.04), 0.045, 0.42, m, v=20, name='shell'); b.parent = piv; b['no_ink'] = 1
+    n = K.cone((0, 0, 0.25), 0.045, 0.0, 0.17, nose, v=20, name='shell'); n.parent = piv; n['no_ink'] = 1
     piv.rotation_euler = (math.radians(90) * along_y, 0, 0) if along_y else (0, 0, 0)
     return piv
 

@@ -69,7 +69,7 @@ def skin_mat(name, col, xkeys=None):
 
 
 # ------------------------------------------------------------------ the tube (lying, nozzle toward -X)
-def loft(name, x0, x1, ry, rz, m, n=22, seg=20, parent=None):
+def loft(name, x0, x1, ry, rz, m, n=30, seg=40, parent=None):
     me = bpy.data.meshes.new(name); bm = bmesh.new(); rings = []
     for i in range(n + 1):
         u = i / n; x = x0 + (x1 - x0) * u
@@ -161,25 +161,30 @@ def brush(x0=-3.2, y=0.0, z=0.0):
     K.box((x0 - 2.6, y, z + 0.12), (4.2, 0.36, 0.16), hm, bevel=0.06, name='handle')
     K.box((x0, y, z + 0.12), (1.35, 0.42, 0.16), hm, bevel=0.06, name='head')
     for i in range(9):
-        for j in range(3):
-            K.cyl((x0 - 0.6 + 0.15 * i, y - 0.13 + 0.13 * j, z + 0.31), 0.04, 0.24, bm_ if (i + j) % 3 else bt, v=6, name='bristle')
+        for j in range(4):
+            K.cyl((x0 - 0.6 + 0.15 * i, y - 0.15 + 0.1 * j, z + 0.3), 0.032, 0.22, bm_ if (i + j) % 3 else bt, v=12, name='bristle')
     return Vector((x0, y, z + 0.47))
 
 
 def ribbon(start, end, t0, t1, n=20, r=0.13, seed=3):
-    """striped paste ribbon growing from start to end between t0 and t1: white blobs with three coloured stripes"""
+    """ONE smooth paste ribbon (curve tube) flowing from start to end between t0 and t1, gently coiling on the
+    bristles, with five coloured stripes running along it (12 Dec: no more separate blocks)"""
     wm = bpy.data.materials.get('pastew') or flat('pastew', (0.97, 0.97, 0.98), 0.35); rm = bpy.data.materials.get('paster') or flat('paster', RED, 0.35)
     bm2 = bpy.data.materials.get('pasteb') or flat('pasteb', (0.1, 0.45, 0.95), 0.35)
-    d = (Vector(end) - Vector(start)); L = d.length; step = L / n; rot = d.to_track_quat('Z', 'Y').to_euler(); objs = []
-    for k in range(n):
-        p = Vector(start) + d * ((k + 0.5) / n); g = K.empty(p, name='blob'); g.rotation_euler = rot
-        b = K.cyl((0, 0, 0), r, step * 1.25, wm, v=12, name='blob'); b.parent = g
-        for j, ang in enumerate((60, 120, 180, 240, 300)):
-            s = K.cyl((r * math.cos(math.radians(ang)) * 0.93, r * math.sin(math.radians(ang)) * 0.93, 0), r * 0.26, step * 1.26, rm if j % 2 == 0 else bm2, v=6, name='stripe'); s.parent = g
-        tk = t0 + (t1 - t0) * k / n; g.scale = (0.001,) * 3; g.keyframe_insert('scale', frame=max(1, F(tk) - 1))
-        g.scale = (1, 1, 1); g.keyframe_insert('scale', frame=F(tk) + 1); objs.append(g)
-    for o in objs:
-        for c in o.children_recursive: c['no_ink'] = 1
+    A, B = Vector(start), Vector(end); d = (B - A); side = d.cross(Vector((0, 0, 1))).normalized()
+    if side.length < 0.1: side = Vector((0, 1, 0))
+    up = side.cross(d).normalized(); N = 48
+    pts = [A + d * (k / N) + up * (0.03 * math.sin(k * 0.9)) + side * (0.025 * math.sin(k * 0.55)) for k in range(N + 1)]
+    objs = []
+    def tube(off_side, off_up, rad, m, nm):
+        cu = bpy.data.curves.new(nm, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = rad; cu.bevel_resolution = 4
+        cu.use_fill_caps = True; sp = cu.splines.new('NURBS'); sp.points.add(len(pts) - 1); sp.order_u = 4; sp.use_endpoint_u = True
+        for q, p_ in zip(sp.points, pts): q.co = (*(p_ + side * off_side + up * off_up), 1)
+        o = bpy.data.objects.new(nm, cu); bpy.context.scene.collection.objects.link(o); cu.materials.append(m); o['no_ink'] = 1
+        K.grow_curve(o, t0, t1); objs.append(o)
+    tube(0, 0, r, wm, 'paste')
+    for j, ang in enumerate((40, 90, 140)):
+        a_ = math.radians(ang); tube(math.cos(a_) * r * 0.86, math.sin(a_) * r * 0.86, r * 0.2, rm if j != 1 else bm2, 'pastestripe')
     return objs
 
 
