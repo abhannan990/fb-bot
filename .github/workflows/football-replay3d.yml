@@ -4,6 +4,8 @@ name: Football - 3D goal replay
 # the goal from the live data feed's facts (spot of the shot, scorer, assist, corner, header or penalty, line-ups,
 # kits) on several runners at once, then adds the real-data overlays. The stream downloads the artifact
 # replay3d-<id> and plays it. Off: variable FOOTBALL_3D = 0.
+# It also makes a vertical Short of the goal and uploads it to the football channel at a safe pace
+# (FOOTBALL_SHORTS_MAX a day, default 3; FOOTBALL_SHORTS_GAP minutes apart, default 60). Off: FOOTBALL_SHORTS = 0.
 on:
   workflow_dispatch:
     inputs:
@@ -32,7 +34,7 @@ jobs:
       - id: p
         env:
           SPEC: ${{ inputs.spec }}
-          N: ${{ inputs.shards || '10' }}
+          N: ${{ inputs.shards || (github.event_name == 'push' && '6') || '10' }}
         run: |
           if [ -n "$SPEC" ]; then printf '%s' "$SPEC" > spec.json; else cp football/replay3d/test-spec.json spec.json; fi
           python -c "import json;print('id='+json.load(open('spec.json'))['id'])" >> "$GITHUB_OUTPUT"
@@ -62,7 +64,7 @@ jobs:
           name: r3spec-${{ needs.plan.outputs.id }}
       - name: Install Blender (Python module) and a software OpenGL
         run: |
-          sudo apt-get update -qq
+          sudo apt-get update -qq || true
           sudo apt-get install -y -qq libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
           pip install -q bpy==5.3.1 pillow numpy
       - name: Render this runner's frames
@@ -97,7 +99,7 @@ jobs:
           path: frames
       - name: Overlays and video
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q pillow numpy
           mkdir -p out && python -m football.replay3d.compose spec.json frames out/clip.mp4
           ls -la out
@@ -106,6 +108,19 @@ jobs:
           name: replay3d-${{ needs.plan.outputs.id }}
           path: out/
           retention-days: 1
+      - name: Goal Short (vertical) - uploaded at a safe pace
+        if: format('{0}', vars.FOOTBALL_SHORTS) != '0'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_FOOTBALL_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_FOOTBALL_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_FOOTBALL_REFRESH_TOKEN }}
+          FOOTBALL_SHORTS_MAX: ${{ vars.FOOTBALL_SHORTS_MAX || '3' }}
+          FOOTBALL_SHORTS_GAP: ${{ vars.FOOTBALL_SHORTS_GAP || '60' }}
+          FOOTBALL_SHORTS_PRIVACY: ${{ vars.FOOTBALL_SHORTS_PRIVACY || 'public' }}
+          UPLOAD: ${{ github.event_name == 'workflow_dispatch' && '--upload' || '' }}
+        run: |
+          pip install -q requests
+          mkdir -p short && python -m football.replay3d.short spec.json frames short/short.mp4 $UPLOAD
       - name: Test runs only - small preview onto the branch
         if: github.event_name == 'push'
         env:
@@ -113,5 +128,6 @@ jobs:
         run: |
           mkdir -p previews/football/replay3d
           ffmpeg -loglevel error -y -i out/clip.mp4 -vf scale=1280:720 -c:v libx264 -crf 26 -preset slow previews/football/replay3d/test.mp4
+          [ -f short/short.mp4 ] && ffmpeg -loglevel error -y -i short/short.mp4 -vf scale=720:1280 -c:v libx264 -crf 26 -preset slow -c:a copy previews/football/replay3d/short.mp4
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add previews/football/replay3d/test.mp4 && git commit -qm "3D replay test preview" && git pull -q --rebase && git push -q
+          git add previews/football/replay3d/ && git commit -qm "3D replay test preview" && git pull -q --rebase && git push -q
