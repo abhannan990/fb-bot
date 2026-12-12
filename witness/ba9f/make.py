@@ -30,7 +30,7 @@ NEW = [
     (31, 6.0, [(0.8, 'engineer', "Number two's surging!", {'emo': 1.2})], None),
     (32, 6.0, [(0.5, 'captain', 'Shut it down. We go back down and we stay down.', {'emo': 0.7})], None),
     (33, 10.0, [], ('THREE ENGINES  ·  BELOW THE ASH', 1.0, 6.0, 'tag')),
-    (34, 9.0, [(1.0, 'captain', "I can't see a thing. It's like frosted glass.", {'emo': 0.7, 'seed': 7})], None),
+    (34, 9.0, [(1.0, 'captain', "I can't see a thing. It's like frosted glass.", {'emo': 0.7, 'seed': 3})], None),
     (35, 9.0, [(0.5, 'fo', "No glide slope. I'll call it out. Four miles. Thirteen hundred feet.", {'emo': 0.5, 'seed': 5})], None),
     (36, 7.0, [(0.5, 'fo', 'Three miles. One thousand.', {'emo': 0.5}), (3.0, 'captain', 'I can see the lights. Through the edge. Just.', {'emo': 0.6})], None),
     (37, 6.0, [(0.3, 'fo', 'Two miles. Seven hundred. One mile.', {'emo': 0.6})], None),
