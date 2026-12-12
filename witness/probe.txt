@@ -1,4 +1,3 @@
 ba9p ba9x
-7 7.7 100 1280 536 16
-0 6.9 100 1280 536 16 jaw1
-# r22 real lip drive on the PA line + 20 deg jaw forced (checks while the trailer renders)
+7 7.7 60 640 268 4 jaw1 jawdbg
+# r23 jaw debug: evaluated movement of the jaw key + jaw/lip bones on the rig

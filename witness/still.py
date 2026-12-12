@@ -38,6 +38,23 @@ for line in open(lst):
                                 except Exception: pass
                     kb.value = 1.0
     sc.frame_set(fr); tb = time.time()
+    if 'jawdbg' in flags:     # r23: does the jaw shape key move the evaluated face, and is there a jaw bone to use instead?
+        import numpy as np
+        for a in [o for o in bpy.data.objects if o.type == 'ARMATURE' and o.get('jaw_meshes')]:
+            print('dbg bones', a.name, [b.name for b in a.data.bones if any(k in b.name.lower() for k in ('jaw', 'lip', 'mouth', 'chin', 'tongue', 'oris'))][:20], flush=True)
+            for mn in a['jaw_meshes'].split(','):
+                o = bpy.data.objects.get(mn)
+                if not o: continue
+                kb = o.data.shape_keys.key_blocks['jaw']; v0 = kb.value; res = []
+                for val in (0.0, 1.0):
+                    kb.value = val; dg = bpy.context.evaluated_depsgraph_get(); dg.update(); ev = o.evaluated_get(dg); me = ev.to_mesh()
+                    res.append(np.array([tuple(o.matrix_world @ v.co) for v in me.vertices])); ev.to_mesh_clear()
+                kb.value = v0
+                n = min(len(res[0]), len(res[1])); d = np.linalg.norm(res[1][:n] - res[0][:n], axis=1); i = int(d.argmax())
+                vg = [o.vertex_groups[g.group].name for g in o.data.vertices[min(i, len(o.data.vertices) - 1)].groups][:5]
+                print('dbg jawmove', mn, 'eval n', len(res[0]), 'max', round(float(d.max()), 4), 'n>2mm', int((d > 0.002).sum()), 'at', tuple(round(float(x), 3) for x in res[0][i]), 'groups', vg, flush=True)
+            from story4 import mocap; hb = a.pose.bones.get('head') or a.pose.bones[mocap.find_bones(a)['head']]
+            print('dbg headpos', a.name, tuple(round(x, 3) for x in (a.matrix_world @ hb.head)), flush=True)
     if 'dbg' in flags:        # debug: flat bright light from the camera to see where things are
         cam = sc.camera; d = bpy.data.lights.new('dbg', 'SUN'); d.energy = 4.0; o = bpy.data.objects.new('dbg', d)
         sc.collection.objects.link(o); o.matrix_world = cam.matrix_world.copy()
