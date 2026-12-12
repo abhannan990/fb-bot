@@ -101,6 +101,34 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
     hit = (np.sin(2 * np.pi * 41 * tt) * 0.6 + lp(rng.normal(0, 1, L), 200) * 0.4) * np.exp(-tt * 1.2) * cue.get('hit_amp', 0.45)
     score[hit_i:hit_i + L] += hit[:max(0, min(L, n - hit_i))]
     out += (score + pulse + sad)[:, None]
+    # trailer suspense: BRAAAM hits (low brass-like chord, slow swell, long tail), heartbeat, riser, silence drops
+    def saw(f, tt): return 2 * ((f * tt) % 1.0) - 1
+    for bt, ba in cue.get('braams', []):
+        i = int(bt * SR); L = min(int(4.5 * SR), n - i)
+        if L <= 0: continue
+        tt = np.arange(L) / SR
+        ch = sum(w * saw(f * (1 + 0.003 * np.sin(tt * 5 + k)), tt) for k, (f, w) in enumerate(((36.7, 1.0), (55.0, 0.7), (73.4, 0.6), (110.0, 0.3), (146.8, 0.15))))
+        ch = np.tanh(lp(ch, 700) * 2.2)
+        e = np.minimum(1, tt / 0.06) * np.exp(-tt / 1.6)
+        sub = np.sin(2 * np.pi * 36.7 * tt) * np.exp(-tt / 2.2)
+        y = (ch * 0.75 + sub * 0.6) * e * ba
+        out[i:i + L, 0] += y; out[i:i + L, 1] += lp(y, 650)
+    for h0, h1, bpm in cue.get('heart', []):
+        per = 60.0 / bpm; tb = h0
+        while tb < h1 - 0.3:
+            for off, a in ((0.0, 1.0), (0.24, 0.7)):
+                i = int((tb + off) * SR); L = min(int(0.22 * SR), n - i)
+                if L > 0:
+                    tt = np.arange(L) / SR; out[i:i + L] += (np.sin(2 * np.pi * 48 * tt) * np.exp(-tt / 0.06) * 0.35 * a)[:, None]
+            tb += per
+    for r0, r1, ra in cue.get('riser', []):
+        i0, i1 = int(r0 * SR), min(n, int(r1 * SR)); tt = np.arange(i1 - i0) / SR; D = max(r1 - r0, 0.1); u = tt / D
+        f = 120 * (2 ** (u * 4)); ph = 2 * np.pi * np.cumsum(f) / SR
+        nz = bp(rng.normal(0, 1, i1 - i0), 900, 6000)
+        y = (np.sin(ph) * 0.4 + np.sin(ph * 1.5) * 0.2 + nz * 0.6 * u) * (u ** 2.2) * ra
+        out[i0:i1, 0] += y; out[i0:i1, 1] += y * 0.9
+    for q0, q1 in cue.get('silence', []):
+        out *= env(n, [(0, 1), (q0 - 0.03, 1), (q0, 0.0), (q1, 0.0), (q1 + 0.02, 1), (total, 1)])[:, None]
     # everything outside the final fade
     fi = cue.get('fade_in', 0.6)
     out *= env(n, [(0, 0), (fi, 1), (total - 2.4, 1), (total - 0.2, 0), (total, 0)])[:, None]
