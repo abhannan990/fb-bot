@@ -1,4 +1,6 @@
 ba9p
-0 8.6 100 1280 536 16
-3 7.0 80 1280 536 16
-# r10 FAST A/B: 1280x536, 16 spp, no deform blur (vs r9 32 spp + deform blur: 176 s / 170 s render)
+0 6.9 20 1280 536 16
+0 6.9 63 1280 536 16
+0 6.9 120 1280 536 16
+5 3.8 40 1280 536 16
+# r11 panic acting with the real crew (engineer spin, heads snap, captain + FO close-ups)
