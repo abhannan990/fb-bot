@@ -2302,5 +2302,427 @@
     ]
    }
   ]
+ },
+ "stripes": {
+  "channel": "factory",
+  "title": "How Do They Get the Stripes Into Toothpaste?",
+  "edit": 1,
+  "scene": "stripes",
+  "speed": 1.0,
+  "min_beat": 1.8,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Toothpaste",
+   "https://en.wikipedia.org/wiki/Toothpaste_tube"
+  ],
+  "beats": [
+   {
+    "shot": "macro: striped ribbon laying down on the brush",
+    "say": "How do they get the stripes into toothpaste?",
+    "pre": 0.05,
+    "post": 0.15,
+    "rate": 1.04,
+    "mus": "reveal",
+    "keys": [
+     "STRIPES"
+    ],
+    "stamps": [
+     [
+      "HOW?",
+      0.0
+     ]
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0.0,
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "hand squeezes the tube, ribbon comes out striped",
+    "say": "Squeeze the tube, and every bit comes out striped.",
+    "post": 0.15,
+    "rate": 1.06,
+    "mus": "drive",
+    "keys": [
+     "SQUEEZE",
+     "STRIPED"
+    ],
+    "sfx": [
+     [
+      "clunk",
+      "@squeeze",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "orbit; tube turns see-through on 'inside'",
+    "say": "So are the colours mixed up inside?",
+    "post": 0.35,
+    "rate": 1.0,
+    "mus": "tension",
+    "keys": [
+     "INSIDE"
+    ],
+    "stamps": [
+     [
+      "MIXED?",
+      "@mixed"
+     ]
+    ],
+    "sfx": [
+     [
+      "riser",
+      0.0,
+      0.5,
+      "end"
+     ]
+    ]
+   },
+   {
+    "shot": "x-ray: the white paste glows",
+    "say": [
+     "No.",
+     0.2,
+     "It's almost all plain white paste."
+    ],
+    "post": 0.15,
+    "rate": 1.04,
+    "mus": "reveal",
+    "hit": "@no",
+    "keys": [
+     "WHITE"
+    ],
+    "stamps": [
+     [
+      "MOSTLY WHITE",
+      "@white"
+     ]
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      "@white",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "push in on the red at the neck",
+    "say": "The coloured paste sits only up here, at the neck.",
+    "post": 0.15,
+    "rate": 1.05,
+    "mus": "reveal",
+    "keys": [
+     "NECK"
+    ],
+    "stamps": [
+     [
+      "STRIPE PASTE",
+      "@neck",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0.0,
+      0.4
+     ],
+     [
+      "beep",
+      "@neck",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "red turns see-through, pipe lights up gold",
+    "say": "And the trick is this tiny pipe.",
+    "post": 0.25,
+    "rate": 1.0,
+    "mus": "build",
+    "keys": [
+     "PIPE"
+    ],
+    "stamps": [
+     [
+      "THE PIPE",
+      "@pipe"
+     ]
+    ],
+    "sfx": [
+     [
+      "riser",
+      0.0,
+      0.5,
+      "end"
+     ],
+     [
+      "clunk",
+      "@pipe",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "macro on the pipe: holes flash",
+    "say": [
+     "Look closely.",
+     0.15,
+     "It has tiny holes in its sides."
+    ],
+    "post": 0.2,
+    "rate": 1.02,
+    "mus": "reveal",
+    "hit": "@holes",
+    "keys": [
+     "HOLES"
+    ],
+    "stamps": [
+     [
+      "HOLES",
+      "@holes"
+     ]
+    ],
+    "sfx": [
+     [
+      "beep",
+      "@holes",
+      0.5
+     ],
+     [
+      "beep",
+      "@sides",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "hand presses, white blobs race down the pipe",
+    "say": "Squeeze, and the white paste rushes down the pipe.",
+    "post": 0.1,
+    "rate": 1.08,
+    "mus": "drive",
+    "keys": [
+     "SQUEEZE",
+     "RUSHES"
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      "@rushes",
+      0.6
+     ],
+     [
+      "bubbles",
+      0.2,
+      0.3,
+      1.5
+     ]
+    ]
+   },
+   {
+    "shot": "red drops squeeze in through the holes",
+    "say": "The squeeze also pushes the coloured paste in through the holes,",
+    "post": 0.0,
+    "rate": 1.1,
+    "mus": "drive",
+    "keys": [
+     "HOLES"
+    ],
+    "sfx": [
+     [
+      "bubbles",
+      0.0,
+      0.4,
+      2.0
+     ]
+    ]
+   },
+   {
+    "shot": "out of the nozzle: striped ribbon onto the brush",
+    "say": "painting stripes onto the white as it comes out.",
+    "post": 0.3,
+    "rate": 1.06,
+    "mus": "reveal",
+    "keys": [
+     "STRIPES"
+    ],
+    "stamps": [
+     [
+      "STRIPES!",
+      "@stripes"
+     ]
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0.0,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "wide factory line, a worker watching",
+    "say": "But how do you fill a tube like that?",
+    "pre": 0.2,
+    "post": 0.3,
+    "rate": 1.02,
+    "mus": "tension",
+    "keys": [
+     "FILL"
+    ],
+    "stamps": [
+     [
+      "THE FACTORY",
+      0.1
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.25
+     ],
+     [
+      "clank",
+      0.4,
+      0.4
+     ],
+     [
+      "clank",
+      1.2,
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "tubes stand on their caps, open end up",
+    "say": [
+     "Backwards.",
+     0.25,
+     "The cap goes on first."
+    ],
+    "post": 0.2,
+    "rate": 1.02,
+    "mus": "reveal",
+    "hit": "@backwards",
+    "keys": [
+     "BACKWARDS",
+     "CAP"
+    ],
+    "stamps": [
+     [
+      "CAP FIRST",
+      "@cap"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.2
+     ],
+     [
+      "clunk",
+      "@cap",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "tube under the nozzle fills red, then white",
+    "say": "Coloured paste goes in first, then the white, through the open bottom.",
+    "post": 0.25,
+    "rate": 1.08,
+    "mus": "drive",
+    "keys": [
+     "FIRST",
+     "WHITE",
+     "BOTTOM"
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.2
+     ],
+     [
+      "servo",
+      "@first",
+      0.5,
+      0.6
+     ],
+     [
+      "bubbles",
+      "@first",
+      0.5,
+      2.5
+     ]
+    ]
+   },
+   {
+    "shot": "hot jaws slam the end flat, glow, steam",
+    "say": "Then hot jaws squeeze the end flat.",
+    "post": 0.4,
+    "rate": 1.02,
+    "mus": "hit",
+    "hit": "@jaws",
+    "keys": [
+     "HOT",
+     "FLAT"
+    ],
+    "fx": {
+     "shake": [
+      [
+       "@jaws",
+       0.5
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "clank",
+      "@jaws",
+      0.9
+     ],
+     [
+      "hiss",
+      "@flat",
+      0.5,
+      1.2
+     ]
+    ]
+   },
+   {
+    "shot": "studio: the tube turns, crimped end to camera",
+    "say": "That's why the end of your tube is flat.",
+    "post": 1.2,
+    "rate": 1.0,
+    "mus": "resolve",
+    "keys": [
+     "FLAT"
+    ],
+    "stamps": [
+     [
+      "NOW YOU KNOW",
+      "@flat",
+      null,
+      "green"
+     ]
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0.0,
+      0.3
+     ]
+    ]
+   }
+  ]
  }
 }
