@@ -302,6 +302,19 @@ def _saved_wrong_kit(path, team):
     return False
 
 
+def _teammate_faces(idx, me, team):
+    """(name, face fingerprint) of every other player of this team with a saved photo."""
+    out = []
+    for k, e in idx.items():
+        if k == me or not e.get("file") or (team and e.get("team") != team):
+            continue
+        try:
+            out.append((e.get("name", k), _face_feature(Image.open(os.path.join(LIB_DIR, e["file"])).convert("RGB"))))
+        except Exception:
+            pass
+    return out
+
+
 def _crowd_check(name, found):
     """When there is no reference photo: for each web photo, how many of the other results show the same face.
     The real player is the face that keeps coming back; a one-off face is usually someone else."""
@@ -890,6 +903,7 @@ def get(name, team=None, refresh=False, fetch=True, ctx=None):
                     not_him.append(ft)
             except Exception:
                 pass
+    mates = None   # teammates' saved faces: one man's photo must never be saved for another player
     for group in ((lambda: [] if os.environ.get("PHOTO_FREE_ONLY") else _web_latest(name, ctx=ctx, team=team)), lambda: candidates(name)):
         found = group()
         agree = _crowd_check(name, found)
@@ -901,6 +915,12 @@ def get(name, team=None, refresh=False, fetch=True, ctx=None):
                     continue
                 p.kit = getattr(p, "kit", 0) + 4 * min(n, 3)
             if p.source == "web":
+                if mates is None:
+                    mates = _teammate_faces(idx, s, team)
+                twin = next((m for m, f in mates if f and (same_person(f, p.img) or 0) >= SAME_PERSON + 0.1), None)
+                if twin:
+                    log(f"  {name}: web photo shows {twin} (already saved for him), skipped")
+                    continue
                 wrong = [w for w in not_him if (same_person(w, p.img) or 0) >= SAME_PERSON]
                 if wrong:
                     log(f"  {name}: web photo shows a man marked as not him, skipped")

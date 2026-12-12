@@ -480,14 +480,9 @@
   "team": "India Women"
  },
  "harry-wallace": {
-  "check": "ok, turn 0.14",
-  "checked": 1797068353,
-  "credit": "kiamapowerafl.com",
-  "ctx": "England Under-19s tour of Pakistan",
-  "file": "harry-wallace.jpg",
+  "checked": 0,
+  "file": null,
   "name": "Harry Wallace",
-  "score": 9.86,
-  "source": "web",
   "team": "England Under-19s"
  },
  "hasan-nawaz": {
@@ -799,14 +794,9 @@
   "team": "South Africa Women"
  },
  "liam-livingstone": {
-  "check": "ok, turn 0.13",
-  "checked": 1797068688,
-  "credit": "bbc.co.uk",
-  "ctx": "ILT20",
-  "file": "liam-livingstone.jpg",
+  "checked": 0,
+  "file": null,
   "name": "Liam Livingstone",
-  "score": 45.43,
-  "source": "web",
   "team": "Gulf Giants"
  },
  "litton-das": {
@@ -1146,14 +1136,9 @@
   "team": "Sharjah Warriorz"
  },
  "phil-salt": {
-  "check": "ok, turn 0.13",
-  "checked": 1797068473,
-  "credit": "bbc.co.uk",
-  "ctx": "ILT20",
-  "file": "phil-salt.jpg",
+  "checked": 0,
+  "file": null,
   "name": "Phil Salt",
-  "score": 49.43,
-  "source": "web",
   "team": "Dubai Capitals"
  },
  "quinton-de-kock": {
