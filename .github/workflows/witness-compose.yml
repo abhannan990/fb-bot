@@ -23,7 +23,7 @@ jobs:
         run: |
           read RUNS STORY ONLY < witness/compose.txt; echo "STORY=$STORY" >> $GITHUB_ENV; echo "ONLY=$ONLY" >> $GITHUB_ENV
           for RUN in ${RUNS//,/ }; do gh run download "$RUN" -R "$GITHUB_REPOSITORY" -p "frames-*" -D /tmp/dl/$RUN; done   # several runs = one film rendered in parts
-          mkdir -p /tmp/frames && find /tmp/dl -type f -exec mv {} /tmp/frames/ \; ; ls /tmp/frames | wc -l
+          mkdir -p /tmp/frames && for RUN in ${RUNS//,/ }; do find /tmp/dl/$RUN -type f -exec mv -f {} /tmp/frames/ \; ; done; ls /tmp/frames | wc -l   # later runs win (re-renders replace)
       - name: Sound + compose
         run: bash witness/compose.sh $STORY /tmp/frames "$ONLY"
       - name: Save
