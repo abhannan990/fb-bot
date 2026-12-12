@@ -19,7 +19,7 @@ from live import espn
 
 LEAD = int(os.environ.get("LIVE_LEAD", "10"))          # minutes before the start
 WINDOW = int(os.environ.get("LIVE_WINDOW", "40"))      # look this far ahead (the check runs every 10 minutes)
-MAX = int(os.environ.get("LIVE_MAX", "10"))           # streams at the same time
+MAX = int(os.environ.get("LIVE_MAX", "2"))            # streams at the same time (few big matches beat many small ones)
 MULTI_DAY = ("test", "first-class", "first class", "4-day", "5-day", "four-day", "multi-day")
 BREAK = ("stumps", "lunch", "tea", "dinner", "innings break", "rain", "bad light", "delay", "interrupted",
          "wet outfield", "abandoned", "no play", "end of day")
@@ -50,12 +50,13 @@ def on_break(info):
 NATIONS = ["Pakistan", "India", "Australia", "England", "South Africa", "New Zealand", "Sri Lanka",
            "Bangladesh", "Afghanistan", "West Indies", "Ireland", "Zimbabwe"]
 LEAGUES = [("Pakistan Super League", 2), ("Indian Premier League", 2), ("International League T20", 3),
-           ("ILT20", 3), ("Big Bash League", 3), ("SA20", 3), ("Caribbean Premier League", 3),
-           ("The Hundred", 3), ("Major League Cricket", 3), ("Bangladesh Premier League", 3),
-           ("Lanka Premier League", 3)]
+           ("ILT20", 3), ("Big Bash League", 3), ("SA20", 3)]
+# 12 Dec 2026 views check: lives without Pakistan/India (except ILT20/BBL) got 0-20 views, so other
+# internationals only go on air when both sides are big draws, and never as Tests.
+BIG = ["Australia", "England"]
 U19 = ("under-19", "under 19", "u19", "u-19")
-U19_TEAMS = [t.strip() for t in os.environ.get("LIVE_U19_TEAMS", "Pakistan,India").split(",") if t.strip()]
-WOMEN = os.environ.get("LIVE_WOMEN", "1") != "0"   # Pakistan / India women's internationals too
+U19_TEAMS = [t.strip() for t in os.environ.get("LIVE_U19_TEAMS", "").split(",") if t.strip()]   # off: 0-60 views
+WOMEN = os.environ.get("LIVE_WOMEN", "0") == "1"   # Pakistan / India women's internationals (off: few views)
 NOT_SENIOR = ("under-19", "under 19", "u19", "u-19", "women", " a ", " a)", "xi", "emerging", "academy", "legends")
 
 
@@ -77,7 +78,13 @@ def priority(name, league_name):
     if any(x in text for x in NOT_SENIOR):
         return None
     if len(sides) == 2 and all(any(sd.lower() == n.lower() for n in NATIONS) for sd in sides):
-        return 0 if any(sd.lower() in ("pakistan", "india") for sd in sides) else 1
+        if any(sd.lower() in ("pakistan", "india") for sd in sides):
+            return 0
+        if os.environ.get("LIVE_ALL_NATIONS") == "1":
+            return 1
+        big = all(any(sd.lower() == b.lower() for b in BIG) for sd in sides) or \
+            (any(sd.lower() in ("australia", "england") for sd in sides) and not any(x in text for x in MULTI_DAY + ("test",)))
+        return 1 if big else None
     for lg, pr in LEAGUES:
         if lg.lower() in league_name.lower():
             return pr
