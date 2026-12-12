@@ -63,7 +63,8 @@ jobs:
         run: |
           git config user.name "shorts-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -f data/shorts-posted.json previews/shorts 2>/dev/null || true
+          git add -f data/shorts-posted.json 2>/dev/null || true
+          git add -f previews/shorts 2>/dev/null || true
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then git reset -q previews/shorts 2>/dev/null || true; fi
           git diff --cached --quiet || git commit -qm "shorts: log"
           git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
