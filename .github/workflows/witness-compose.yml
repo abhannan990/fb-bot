@@ -1,5 +1,5 @@
 name: witness-compose
-# Push witness/compose.txt "<render run id> <story> [only a-z]" -> remake the film from that run's frames (no re-render)
+# Push witness/compose.txt "<run id>[,<run id>...] <story> [only a-z]" -> remake the film from that run's frames (no re-render)
 on:
   push:
     branches: ["claude/explainer-shorts"]
@@ -21,8 +21,8 @@ jobs:
       - name: Frames from the render run
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          read RUN STORY ONLY < witness/compose.txt; echo "STORY=$STORY" >> $GITHUB_ENV; echo "ONLY=$ONLY" >> $GITHUB_ENV
-          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -p "frames-*" -D /tmp/dl
+          read RUNS STORY ONLY < witness/compose.txt; echo "STORY=$STORY" >> $GITHUB_ENV; echo "ONLY=$ONLY" >> $GITHUB_ENV
+          for RUN in ${RUNS//,/ }; do gh run download "$RUN" -R "$GITHUB_REPOSITORY" -p "frames-*" -D /tmp/dl/$RUN; done   # several runs = one film rendered in parts
           mkdir -p /tmp/frames && find /tmp/dl -type f -exec mv {} /tmp/frames/ \; ; ls /tmp/frames | wc -l
       - name: Sound + compose
         run: bash witness/compose.sh $STORY /tmp/frames "$ONLY"

@@ -1,4 +1,4 @@
-ba9t
-8 2.9 30 1280 536 32
-6 6.3 94 1280 536 32
-# r8 handset + flame-out
+ba9p
+0 8.6 100 1280 536 32
+3 7.0 80 1280 536 32
+# r9 ba9p cockpit panic + mayday with real crew

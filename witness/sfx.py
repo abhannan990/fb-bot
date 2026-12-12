@@ -41,7 +41,9 @@ def env(n, pts):
     t = t_axis(n); ts, vs = zip(*pts); return np.interp(t, ts, vs)
 
 
-def build(shots, total, dies, rng=np.random.default_rng(3)):
+def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
+    """cue (shots.json 'sfx'): optional timings; defaults are the ba9t pilot's"""
+    cue = cue or {}
     n = int(total * SR); t = t_axis(n); out = np.zeros((n, 2))
     cut = [b['start'] for b in shots['beats']]
     # engines: four rumbles + whines, each spooling down from its flame-out
@@ -56,14 +58,15 @@ def build(shots, total, dies, rng=np.random.default_rng(3)):
         out[:, 0] += lay * (1 - pan) / 2 * 2; out[:, 1] += lay * (1 + pan) / 2 * 2
     # air rush: always there, louder and lonelier after the engines go quiet
     air = bp(rng.normal(0, 1, n), 300, 2400) * 0.05
-    air *= env(n, [(0, 0.7), (30, 0.8), (35, 1.25), (total, 1.25)])
+    air *= env(n, [tuple(p) for p in cue.get('air', [(0, 0.7), (30, 0.8), (35, 1.25)])] + [(total, 1.25)])
     out += air[:, None]
     # St Elmo's fire: dry electric crackle (cockpit shot loudest)
-    cr = np.zeros(n); t0, t1 = 19.9, 29.6
+    ce = [tuple(p) for p in cue.get('crackle', [(0, 0), (19.9, 0), (21, 0.5), (22.6, 1.0), (24.1, 0.35), (26.2, 0.6), (29.6, 0.5), (30.5, 0)])]
+    cr = np.zeros(n); t0, t1 = ce[0][0], ce[-1][0]
     for _ in range(1400):
         c = rng.uniform(t0, t1); i = int(c * SR); L = rng.integers(40, 400)
         if i + L < n: cr[i:i + L] += rng.normal(0, 1, L) * np.exp(-np.arange(L) / (L / 4)) * rng.uniform(0.2, 1.0)
-    cr = bp(cr, 1500, 9000) * env(n, [(0, 0), (19.9, 0), (21, 0.5), (22.6, 1.0), (24.1, 0.35), (26.2, 0.6), (29.6, 0.5), (30.5, 0)])
+    cr = bp(cr, 1500, 9000) * env(n, ce)
     out[:, 0] += cr * 0.16; out[:, 1] += np.roll(cr, 37) * 0.16
     # flame-outs: deep thud + short roar burst
     for td in dies:
@@ -76,17 +79,19 @@ def build(shots, total, dies, rng=np.random.default_rng(3)):
         i = int(at * SR); L = int(dur * SR); tt = np.arange(L) / SR
         s = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 3.0) * amp
         if i + L < n: out[i:i + L] += s[:, None]
-    for k in range(5): tone(35.95 + k * 0.9, 1150, 0.7, 0.07)
-    tone(40.55, 784, 1.4, 0.09); tone(41.0, 622, 1.8, 0.09)
+    for at in cue.get('chimes', [35.95 + k * 0.9 for k in range(5)]): tone(at, 1150, 0.7, 0.07)
+    pa = cue.get('pa', 40.55); tone(pa, 784, 1.4, 0.09); tone(pa + 0.45, 622, 1.8, 0.09)
     # score: low drone pad that builds, cut to near silence on "I don't believe it", pulse under the PA, sad chord + hit at the end
     def pad(freqs, a_env):
         s = sum(np.sin(2 * np.pi * f * t + rng.uniform(0, 6)) * (0.6 if f < 100 else 0.25) for f in freqs)
         s *= 1 + 0.15 * np.sin(2 * np.pi * 0.13 * t)
         return lp(s, 900) * env(n, a_env)
-    score = pad([55, 82.4, 110, 130.8], [(0, 0), (2, 0.05), (18, 0.07), (29.6, 0.12), (35.5, 0.16), (35.9, 0.0), (41, 0.0), (46, 0.06), (53, 0.0)])
-    pulse = np.sin(2 * np.pi * 46 * t) * (np.maximum(0, np.sin(2 * np.pi * 0.9 * (t - 41))) ** 12) * env(n, [(0, 0), (41, 0), (42, 0.22), (52.5, 0.22), (53, 0)])
-    sad = pad([65.4, 98, 130.8, 155.6, 196], [(0, 0), (52.8, 0), (54, 0.1), (total - 3, 0.12), (total, 0)])
-    hit_i = int(55.2 * SR); L = int(4 * SR); tt = np.arange(L) / SR
+    E = lambda k, d: [tuple(p) for p in cue.get(k, d)]
+    score = pad([55, 82.4, 110, 130.8], E('score', [(0, 0), (2, 0.05), (18, 0.07), (29.6, 0.12), (35.5, 0.16), (35.9, 0.0), (41, 0.0), (46, 0.06), (53, 0.0)]))
+    p0 = cue.get('pulse_from', 41)
+    pulse = np.sin(2 * np.pi * 46 * t) * (np.maximum(0, np.sin(2 * np.pi * 0.9 * (t - p0))) ** 12) * env(n, E('pulse', [(0, 0), (41, 0), (42, 0.22), (52.5, 0.22), (53, 0)]))
+    sad = pad([65.4, 98, 130.8, 155.6, 196], E('sad', [(0, 0), (52.8, 0), (54, 0.1)]) + [(total - 3, 0.12), (total, 0)])
+    hit_i = int(cue.get('hit', 55.2) * SR); L = int(4 * SR); tt = np.arange(L) / SR
     hit = (np.sin(2 * np.pi * 41 * tt) * 0.6 + lp(rng.normal(0, 1, L), 200) * 0.4) * np.exp(-tt * 1.2) * 0.45
     score[hit_i:hit_i + L] += hit[:max(0, min(L, n - hit_i))]
     out += (score + pulse + sad)[:, None]
@@ -98,9 +103,12 @@ def build(shots, total, dies, rng=np.random.default_rng(3)):
 def main(shots_p, voice, out_wav, dies_p=None):
     shots = json.load(open(shots_p))
     total = sum(b['dur'] for b in shots['beats']) + shots.get('end_card', 0)
-    s6 = next(b for b in shots['beats'] if b['shot'] == 6)['start']
-    dies = [s6 + v for v in (1.2, 2.9, 3.8, 4.6)]
-    bed = build(shots, total, dies)
+    cue = shots.get('sfx')
+    if cue and 'dies' in cue: dies = cue['dies']
+    else:
+        s6 = next(b for b in shots['beats'] if b['shot'] == 6)['start']
+        dies = [s6 + v for v in (1.2, 2.9, 3.8, 4.6)]
+    bed = build(shots, total, dies, cue=cue)
     bed = np.clip(bed, -1, 1)
     import wave
     tmp = '/tmp/witness_bed.wav'
