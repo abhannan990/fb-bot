@@ -1,0 +1,410 @@
+import os
+"""Military Tech Explained: How Does a Tank Gunner Hit a Target While Bouncing at 50 km/h?  (60 s story, STYLIZED)
+New rules (12 Dec research): stylized low-poly look (flat shading, bold palette, ink outlines, gradient sky) instead of
+photo-real; a human hero in danger (low-poly crew with faces that talk/blink/sweat); weird-question story;
+motion every 1-1.5 s (cuts inside beats, tracking, orbits, jolts); real sound design (story json 'sfx').
+Physics + tank rig reused from stab.py (ground h(x), hull pitch from the wheels, stabilised gun)."""
+import bpy, math, random
+from mathutils import Vector
+from story4 import kit as K
+from story4.scenes import stab as S
+from story4.scenes.sub import multi_cam, arrows
+
+YEL = (255, 214, 10)
+PAL = {   # flat palette
+    'olive': (0.3, 0.36, 0.14), 'olive_dk': (0.07, 0.09, 0.03), 'enemy': (0.22, 0.22, 0.24), 'enemy_dk': (0.08, 0.08, 0.09),
+    'track': (0.05, 0.05, 0.05), 'ground': (0.55, 0.38, 0.2), 'ground2': (0.42, 0.28, 0.14), 'rock': (0.35, 0.33, 0.32),
+    'skin': (0.78, 0.52, 0.36), 'suit': (0.22, 0.27, 0.12), 'helmet': (0.05, 0.06, 0.04), 'sky_top': (0.12, 0.35, 0.85),
+    'sky_low': (0.95, 0.72, 0.45), 'dust': (0.7, 0.55, 0.36), 'steel': (0.25, 0.26, 0.27)}
+
+
+def flat(name, col, rough=0.8, emit=None, es=0.0):
+    m = K.mat(name, col, 0.0, rough, emit=emit, es=es)
+    try: m.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0.15
+    except Exception: pass
+    return m
+
+
+def ink():
+    """outline material for the inverted-hull trick: black on back faces, invisible on front faces"""
+    m = bpy.data.materials.get('ink')
+    if m: return m
+    m = bpy.data.materials.new('ink'); m.use_nodes = True; nt = m.node_tree; out = nt.nodes['Material Output']
+    nt.nodes.remove(nt.nodes['Principled BSDF'])
+    geo = nt.nodes.new('ShaderNodeNewGeometry'); tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (0.01, 0.01, 0.012, 1); em.inputs['Strength'].default_value = 1.0
+    mx = nt.nodes.new('ShaderNodeMixShader'); nt.links.new(geo.outputs['Backfacing'], mx.inputs[0])
+    nt.links.new(em.outputs[0], mx.inputs[1]); nt.links.new(tr.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs['Surface'])
+    return m
+
+
+def outline(o, w=0.025):
+    """inverted hull: an outward shell with flipped normals, only its back faces show (black rim around the shape)"""
+    if o.type != 'MESH' or o.get('no_ink') or os.environ.get('NOINK', '1') == '1': return
+    if not o.data.materials: o.data.materials.append(flat('base_' + o.name, (0.5, 0.5, 0.5)))
+    o.data.materials.append(ink()); idx = len(o.data.materials) - 1
+    sd = o.modifiers.new('ink', 'SOLIDIFY'); sd.thickness = w; sd.offset = 1.0; sd.use_flip_normals = True
+    sd.material_offset = idx; sd.use_rim = False; sd.use_even_offset = True
+
+
+def stylize(skip=('ground', 'sky', 'flash', 'tracer', 'blast', 'laser', 'reticle', 'tick', 'slit')):
+    """after a shot is built: flat shading + palette remap on the tank parts, ink outlines on solid props"""
+    remap = {'olive': PAL['olive'], 'glacis': PAL['olive'], 'track': PAL['track'], 'rub': PAL['track']}
+    for o in list(bpy.data.objects):
+        if o.type != 'MESH' or o.name.startswith(skip): continue
+        for p in o.data.polygons: p.use_smooth = False
+        for i, sl in enumerate(o.material_slots):
+            m = sl.material
+            if m and m.name.split('.')[0] in remap and not m.get('styl'):
+                nm = flat('st_' + m.name, remap[m.name.split('.')[0]], 0.75); nm['styl'] = True; sl.material = nm
+        if o.dimensions.length > 0.15 and not o.name.startswith(('dust', 'chunk', 'smoke', 'arw', 'gyro', 'rotor', 'spoke', 'gimbal', 'bubble')):
+            outline(o, 0.02 if o.dimensions.length < 2 else 0.035)
+
+
+def world():
+    """stylized sky: warm horizon to deep blue, hard sun, no HDRI (fast, clean, readable)"""
+    sc = bpy.context.scene; w = bpy.data.worlds.new('sky'); sc.world = w; w.use_nodes = True; nt = w.node_tree
+    bg = nt.nodes['Background']; tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    nt.links.new(tc.outputs['Generated'], sep.inputs[0])          # world Generated = view direction: Z 0 at the horizon, 1 straight up
+    ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].position = 0.0; ramp.color_ramp.elements[0].color = (*PAL['sky_low'], 1)
+    ramp.color_ramp.elements[1].position = 0.35; ramp.color_ramp.elements[1].color = (*PAL['sky_top'], 1)
+    nt.links.new(sep.outputs['Z'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = 0.9
+    sc.view_settings.exposure = 0.0
+    try: sc.view_settings.look = 'AgX - Punchy'
+    except Exception: pass
+    sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 4.0; sun.color = (1.0, 0.9, 0.75); sun.angle = math.radians(0.6)
+    so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so); so.rotation_euler = (math.radians(50), 0, math.radians(130))
+
+
+def ground(x0=-600, x1=80, y0=-80, y1=80, step=1.4):
+    """faceted low-poly terrain following S.h (same physics), two-tone by facet, low-poly rocks + scrub"""
+    import bmesh
+    xs = [x0 + i * step for i in range(int((x1 - x0) / step) + 1)]
+    ys = sorted({*(y0 + i * 5.0 for i in range(int((y1 - y0) / 5.0) + 1)), *(i * 1.4 for i in range(-5, 6))})
+    rnd = random.Random(3)
+    me = bpy.data.meshes.new('ground'); bm = bmesh.new()
+    vs = [[bm.verts.new((x + (rnd.uniform(-0.3, 0.3) if abs(y) > 8 else 0), y, S.h(x, y) + (rnd.uniform(-0.15, 0.15) if abs(y) > 6 else 0))) for y in ys] for x in xs]
+    for i in range(len(xs) - 1):
+        for j in range(len(ys) - 1):
+            f = bm.faces.new((vs[i][j], vs[i + 1][j], vs[i + 1][j + 1], vs[i][j + 1])); f.material_index = rnd.random() < 0.35
+    bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new('ground', me); bpy.context.scene.collection.objects.link(o)
+    me.materials.append(flat('g1', PAL['ground'], 0.95)); me.materials.append(flat('g2', PAL['ground2'], 0.95))
+    rk = flat('rock', PAL['rock'], 0.9); sb = flat('scrub', (0.25, 0.3, 0.1), 0.9)
+    for k in range(70):
+        x = rnd.uniform(x0 + 20, x1 - 5); y = rnd.choice((-1, 1)) * rnd.uniform(5, 70)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=rnd.uniform(0.4, 2.2), location=(x, y, S.h(x, y)))
+        r = bpy.context.object; r.name = 'rock'; r.scale = (1.0, rnd.uniform(0.7, 1.3), rnd.uniform(0.5, 0.9))
+        r.rotation_euler = (0, 0, rnd.uniform(0, 6.3)); r.data.materials.append(rk if k % 3 else sb)
+    return o
+
+
+def lowpoly_dust(dur, x0, f0=1, every=0.16, seed=2):
+    """chunky low-poly dust puffs (flat tan icospheres) thrown up behind both tracks: fast to render"""
+    rnd = random.Random(seed); m = flat('dust', PAL['dust'], 1.0); life = 1.3; tb = -1.2
+    F = lambda t: f0 + int(round(t * K.FPS))
+    while tb < dur:
+        for side in (-1, 1):
+            x = S.tank_x(tb, x0) + 2.9 + rnd.uniform(-0.3, 0.3); y = side * (1.25 + rnd.uniform(-0.2, 0.3))
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.5, location=(x, y, S.h(x) + 0.3))
+            p = bpy.context.object; p.name = 'dust'; p.data.materials.append(m)
+            for age, sc in ((0.0, 0.3), (life * 0.4, 1.6), (life, 0.001)):
+                t = tb + age
+                if t < 0: continue
+                p.scale = (sc,) * 3; p.location = (x + age * 2.2, y + side * age * 1.4, S.h(x) + 0.3 + age * 1.3)
+                p.keyframe_insert('scale', frame=max(1, F(t))); p.keyframe_insert('location', frame=max(1, F(t)))
+            if tb > 0: p.scale = (0.001,) * 3; p.keyframe_insert('scale', frame=max(1, F(tb) - 1))
+        tb += every + rnd.uniform(-0.03, 0.03)
+
+
+S.dust = lowpoly_dust          # every tank_rig in this scene throws low-poly dust
+
+
+# ------------------------------------------------------------------ low-poly crew (faces that talk, blink, sweat)
+def person(parent, loc, face=0.0, scale=1.0, talk=(), sweat=False, shake=1.0, dur=4.0, arms='levers', seed=1):
+    """stylized tank crewman: coverall torso, round head, padded helmet, big eyes, mouth that opens on talk=[(t0,t1)]"""
+    rnd = random.Random(seed)
+    piv = K.empty(loc, rot=(0, 0, face), name='crew'); piv.parent = parent; piv.scale = (scale,) * 3
+    suit = flat('suit', PAL['suit']); skin = flat('skin', PAL['skin'], 0.6); helm = flat('helmet', PAL['helmet'], 0.7)
+    black = flat('eyeb', (0.01, 0.01, 0.01), 0.3); white = flat('eyew', (0.95, 0.95, 0.95), 0.3)
+    body = K.empty((0, 0, 0), name='body'); body.parent = piv
+    t = K.cyl((0, 0, 0.32), 0.2, 0.62, suit, v=8, name='torso'); t.parent = body; t.scale = (1.0, 0.75, 1.0)
+    head = K.empty((0, 0, 0.78), name='headpiv'); head.parent = body
+    hd = K.sphere((0, 0, 0.0), 0.15, skin, name='head'); hd.parent = head; hd.scale = (0.95, 1.0, 1.08)
+    hm = K.sphere((0, 0, 0.05), 0.168, helm, name='helmet'); hm.parent = head; hm.scale = (1.0, 1.05, 0.82)
+    for sx in (-1, 1):                                   # eyes look forward (-X of the piv = face direction after rotation)
+        e = K.sphere((-0.13, sx * 0.055, 0.01), 0.032, white, name='eye'); e.parent = head; e['no_ink'] = 1
+        p_ = K.sphere((-0.155, sx * 0.055, 0.008), 0.016, black, name='pupil'); p_.parent = head; p_['no_ink'] = 1
+        lid = K.box((-0.14, sx * 0.055, 0.04), (0.02, 0.075, 0.035), skin, name='lid'); lid.parent = head; lid['no_ink'] = 1
+        lid.location.z = 0.055; lid.keyframe_insert('location', index=2, frame=1)           # blink: lid drops over the eye
+        tb = rnd.uniform(0.4, 1.5)
+        while tb < dur:
+            for dt, z in ((0, 0.055), (0.05, 0.012), (0.13, 0.055)):
+                lid.location.z = z; lid.keyframe_insert('location', index=2, frame=1 + int((tb + dt) * K.FPS))
+            tb += rnd.uniform(2.2, 4.0)
+        ph = K.box((-0.12, sx * 0.13, -0.01), (0.07, 0.03, 0.1), black, name='earcup'); ph.parent = head
+    mo = K.sphere((-0.142, 0, -0.07), 0.035, black, name='mouth'); mo.parent = head; mo['no_ink'] = 1
+    mo.scale = (0.4, 1.0, 0.18); mo.keyframe_insert('scale', frame=1)
+    for t0, t1 in talk:                                   # chatter: mouth opens/closes ~6x a second while the line plays
+        f = t0
+        while f < t1:
+            for dt, s in ((0, 0.18), (0.07, 0.9 if rnd.random() > 0.3 else 0.6), (0.15, 0.25)):
+                mo.scale = (0.4, 1.0, s); mo.keyframe_insert('scale', frame=1 + int((f + dt) * K.FPS))
+            f += 0.17
+    if sweat:
+        sw = flat('sweat', (0.7, 0.85, 1.0), 0.05)
+        for k in range(3):
+            d = K.sphere((-0.12, 0.09 - k * 0.09, 0.08), 0.012, sw, name='sweat'); d.parent = head; d['no_ink'] = 1; d.scale = (1, 1, 1.6)
+            for tt in [i * 0.9 + k * 0.3 for i in range(int(dur / 0.9) + 1)]:
+                d.location.z = 0.09; d.keyframe_insert('location', index=2, frame=1 + int(tt * K.FPS))
+                d.location.z = -0.06; d.keyframe_insert('location', index=2, frame=1 + int((tt + 0.85) * K.FPS))
+    for sx in (-1, 1):                                    # arms reaching forward to the levers / sight handles
+        sh = K.empty((0, sx * 0.21, 0.58), name='shoulder'); sh.parent = body
+        a = K.cyl((-0.2, 0, -0.06), 0.055, 0.42, suit, rot=(0, math.radians(70 if arms == 'levers' else 55), 0), v=6, name='arm'); a.parent = sh
+        hnd = K.sphere((-0.4, 0, -0.14 if arms == 'levers' else -0.04), 0.06, skin, name='hand'); hnd.parent = sh
+    n = int(dur * K.FPS) + 1                              # body shakes with the ride, head lags behind
+    for f in range(0, n + 1, 2):
+        tt = f / K.FPS
+        body.location = (0.02 * shake * math.sin(tt * 21 + seed), 0.015 * shake * math.sin(tt * 17 + 2 * seed), 0.025 * shake * abs(math.sin(tt * 9.5 + seed)))
+        body.rotation_euler = (0.06 * shake * math.sin(tt * 7.3 + seed), 0.05 * shake * math.sin(tt * 9.1), 0)
+        head.rotation_euler = (0.08 * shake * math.sin(tt * 6.1 + 1 + seed), 0.07 * shake * math.sin(tt * 8.3 + 2), 0.05 * math.sin(tt * 1.3 + seed))
+        for o, dp in ((body, 'location'), (body, 'rotation_euler'), (head, 'rotation_euler')): o.keyframe_insert(dp, frame=1 + f)
+    return piv, head
+
+
+def xray_hull(drive):
+    """cut-away hull: the near side becomes see-through glass so the crew inside shows (explainer look)"""
+    g = bpy.data.materials.new('xray'); g.use_nodes = True; nt = g.node_tree; out = nt.nodes['Material Output']; nt.nodes.remove(nt.nodes['Principled BSDF'])
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent'); em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (0.35, 0.85, 1.0, 1)
+    em.inputs['Strength'].default_value = 0.9; lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.3
+    mx = nt.nodes.new('ShaderNodeMixShader'); nt.links.new(lw.outputs['Facing'], mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1])
+    nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs['Surface'])
+    for o in drive.children_recursive:
+        if o.type == 'MESH' and o.name.startswith(('hull', 'turret', 'glacis', 'hatch', 'fender')):
+            o.data.materials.clear(); o.data.materials.append(g); o['no_ink'] = 1
+    inside = flat('inside', (0.55, 0.57, 0.5), 0.7)                # pale interior floor + seats so the crew reads
+    for loc, size in (((-0.6, 0, 0.5), (4.6, 1.7, 0.06)), ((-1.95, -0.45, 0.62), (0.4, 0.4, 0.1)), ((-0.75, -0.42, 1.1), (0.35, 0.35, 0.08))):
+        b = K.box(loc, size, inside, name='floor'); b.parent = drive
+
+
+def battle_light(drive):
+    """inside the solid hull: red battle lamp on the gunner's face + a dim cool fill"""
+    for nm, loc, e, col in (('battle', (-1.2, 0.0, 1.75), 25, (1.0, 0.25, 0.12)), ('fill', (-0.4, 0.5, 1.6), 8, (0.6, 0.75, 1.0))):
+        L = bpy.data.lights.new(nm, 'POINT'); L.energy = e; L.color = col; L.shadow_soft_size = 0.15
+        o = bpy.data.objects.new(nm, L); bpy.context.scene.collection.objects.link(o); o.parent = drive; o.location = loc
+
+
+def crew_all(drive, dur, talk_cmd=(), talk_gun=(), sweat=False, shake=1.0):
+    d, _ = person(drive, (-1.95, -0.45, 0.62), dur=dur, shake=shake * 1.3, arms='levers', seed=2)
+    g, gh = person(drive, (-0.75, -0.42, 1.12), dur=dur, shake=shake, arms='sight', talk=talk_gun, sweat=sweat, seed=5)
+    c, ch = person(drive, (-0.1, 0.38, 1.62), dur=dur, shake=shake * 0.8, arms='sight', talk=talk_cmd, seed=8)
+    sight = K.box((-1.12, -0.42, 1.93), (0.2, 0.12, 0.12), flat('sightbox', PAL['steel'], 0.5), bevel=0.02, name='sightbox'); sight.parent = drive
+    ep = K.cyl((-1.0, -0.42, 1.93), 0.035, 0.06, K.mat('eyepiece', (1, 0.3, 0.1), 0, 0.3, emit=(1.0, 0.25, 0.08), es=6.0), rot=(0, math.radians(90), 0), name='eyepiece')
+    ep.parent = drive; ep['no_ink'] = 1
+    return d, g, c, gh
+
+
+def enemy(x=S.TARGET.x, y=S.TARGET.y, turn=None, dur=3.0, f0=1):
+    """enemy tank on the ridge (same hull, dark grey); turn=(t0,t1,a0,a1): turret swings toward us"""
+    before = set(bpy.data.objects); S.A.tank(t_glow=999.0); parts = [o for o in bpy.data.objects if o not in before]
+    root = K.empty((x, y, S.h(x, y)), rot=(0, 0, math.pi), name='enemy'); tur = K.empty((-0.35, 0, 1.68), name='enemy_turret'); tur.parent = root
+    dk = flat('enemy', PAL['enemy'], 0.7)
+    for o in parts:
+        if o.name.startswith('gedge'): o.hide_render = True; continue
+        if o.type == 'MESH':
+            for sl in o.material_slots:
+                if sl.material and sl.material.name.split('.')[0] in ('olive', 'glacis'): sl.material = dk
+        if o.parent is None:
+            if o.name.startswith(('turret', 'mantlet', 'barrel', 'hatch')): o.parent = tur; o.location = Vector(o.location) - Vector((-0.35, 0, 1.68))
+            else: o.parent = root
+    if turn:
+        t0, t1, a0, a1 = turn
+        for t, a in ((0, a0), (t0, a0), (t1, a1)):
+            tur.rotation_euler = (0, 0, math.radians(a)); tur.keyframe_insert('rotation_euler', frame=f0 + int(t * K.FPS))
+    return root, tur
+
+
+def cam(lens=30):
+    c = K.camera(lens, None); c.data.clip_start = 0.03; c.data.clip_end = 3000
+    bpy.context.scene.render.motion_blur_shutter = 0.15
+    return c
+
+
+def num(txt, t_in, t_out=None, y=0.17, col=YEL): K.overlay(txt, t_in, t_out, col=col, y=y)
+
+
+def base(dur, x0, **kw):
+    world(); ground(); en = enemy()
+    drive, gun, muzzle = S.tank_rig(dur, x0=x0, **kw)
+    return drive, gun, muzzle
+
+
+def TT(x0): return lambda t: Vector((S.tank_x(t, x0), 0, S.pose(t, x0)[0]))
+
+
+# ------------------------------------------------------------------ beats
+# 0 "This gunner must hit a tank two kilometres away, while his own tank bounces over rocks at fifty kilometres an hour."
+def s0(dur):
+    x0 = 0.0; drive, gun, _ = base(dur, x0); battle_light(drive); crew_all(drive, dur, sweat=True)
+    T = TT(x0)
+    A_ = lambda u, t: (S.hullpt(t, x0, (-1.28 + 0.04 * u, 0.02, 1.86)), S.hullpt(t, x0, (-0.86, -0.42, 1.88)))           # gunner's face at the sight
+    B_ = lambda u, t: ((-14.0, -4.8, S.h(-14, -4.8) + 0.5), (T(t).x - 1.0, 0, T(t).z + 1.3))                           # roars past a low camera
+    C_ = lambda u, t: ((T(t).x - 2.0 + 2 * u, -9.5 + 1.5 * u, T(t).z + 1.8), (T(t).x - 1.5, 0, T(t).z + 1.3))           # tracking car
+    stylize()
+    multi_cam([(0, dur * 0.33, A_, 20, 0.02), (dur * 0.33, dur * 0.62, B_, 16, 0.04), (dur * 0.62, dur, C_, 24, 0.05)], dur)
+    num('2 KM · 50 KM/H', dur * 0.62)
+
+
+# 1 "Every bump slams his body around. His sight swings from the sky to the dirt."
+def s1(dur):
+    x0 = -60.0; drive, gun, _ = base(dur, x0); xray_hull(drive); crew_all(drive, dur, shake=1.6)
+    T = TT(x0); split = dur * 0.5
+    A_ = lambda u, t: ((T(t).x - 1.0, -6.0 + 0.8 * u, T(t).z + 1.6), (T(t).x - 1.0, 0, T(t).z + 1.2))                   # x-ray side: all three crew thrown around
+    stylize()
+    c = multi_cam([(0, split, A_, 26, 0.04), (split, dur, A_, 26, 0.04)], dur)
+    n = int(round(dur * K.FPS))                                                                                     # second half: sight view, swinging (no stabiliser)
+    for f in range(int(split * K.FPS), n + 1):
+        t = f / K.FPS; z, p = S.pose(t, x0); x = S.tank_x(t, x0)
+        eye = Vector((x - 1.0, 0.45, z + 2.15)); el = 3.2 * (p - S.pose(0, x0)[1]) + 0.25 * math.sin(t * 9)
+        K.look_at(c, eye, eye + Vector((-math.cos(el), 0.0, math.sin(el))) * 100); c.data.lens = 90
+        for dp in ('location', 'rotation_euler'): c.keyframe_insert(dp, frame=1 + f)
+        c.data.keyframe_insert('lens', frame=1 + f)
+    reticle(c, split)
+    num('NO STABILISER', split, None, y=0.8, col=(255, 80, 60))
+
+
+def reticle(c, t_on, t_off=None):
+    xm = K.mat('reticle', (1.0, 0.35, 0.1), 0.0, 0.3, emit=(1.0, 0.3, 0.08), es=8.0)
+    parts = []
+    for size, loc in (((0.0006, 0.012, 0.0006), (0, 0, -0.9)), ((0.012, 0.0006, 0.0006), (0, 0, -0.9)), ((0.0045, 0.0004, 0.0004), (0, -0.002, -0.9))):
+        r = K.box((0, 0, 0), size, xm, name='reticle'); r.parent = c; r.location = loc; parts.append(r)
+    ring = bpy.data.objects.new('reticle_ring', None)
+    for r in parts:
+        for t, v in ((0, True), (t_on, False)) + (((t_off, True),) if t_off else ()):
+            r.hide_render = v; r.keyframe_insert('hide_render', frame=1 + int(round(t * K.FPS)))
+
+
+# 2 "And that enemy tank is aiming at him too. Whoever hits first, lives."
+def s2(dur):
+    world(); ground(); en, tur = enemy(turn=(0.2, dur * 0.8, 70, 0), dur=dur); stylize()
+    E = Vector((S.TARGET.x, S.TARGET.y, S.h(S.TARGET.x, S.TARGET.y)))
+    A_ = lambda u, t: (E + Vector((-14 + 3 * u, -7 + 2 * u, 1.2)), E + Vector((0, 0, 1.6)))                                  # low on the ridge, turret swinging round
+    B_ = lambda u, t: (E + Vector((9.0 - 2.5 * u, 0.6, 1.75)), E + Vector((0, 0, 1.7)))                                     # its barrel turns to camera: push in
+    multi_cam([(0, dur * 0.55, A_, 26, 0.01), (dur * 0.55, dur, B_, 32, 0.006)], dur, jolts=[(dur * 0.55, 0.03)])
+    num('WHO HITS FIRST?', dur * 0.5)
+
+
+# 3 "So how can he possibly hit anything?"
+def s3(dur):
+    x0 = -120.0; drive, gun, _ = base(dur, x0); battle_light(drive); crew_all(drive, dur, sweat=True, shake=1.4); stylize()
+    A_ = lambda u, t: (S.hullpt(t, x0, (-1.3 + 0.08 * u, 0.0, 1.85)), S.hullpt(t, x0, (-0.86, -0.42, 1.88)))
+    multi_cam([(0, dur, A_, 22, 0.03)], dur, jolts=[(0.4, 0.03), (1.1, 0.03)])
+
+
+# 4 "The answer is hidden in the turret. A gyroscope, spinning thousands of times a minute."
+def s4(dur):
+    x0 = -160.0; drive, gun, _ = base(dur, x0, ghost=True); stylize()
+    T = TT(x0)
+    def A_(u, t):
+        a = math.radians(-70 + 90 * u); r = 4.2 - 1.0 * u; c = T(t)
+        return (c.x - 0.25 + r * math.sin(a), -r * math.cos(a), c.z + 2.9 - 0.7 * u), (c.x - 0.25, 0, c.z + 1.78)
+    multi_cam([(0, dur, A_, 26, 0.02)], dur)
+    num('GYROSCOPE', 0.4)
+
+
+# 5 "A spinning gyroscope always points the same way. So it feels every bump instantly."
+def s5(dur):
+    x0 = -200.0; drive, gun, _ = base(dur, x0, ghost=True)
+    gy = bpy.data.objects.get('gyro')
+    if gy:                                                   # gyro axis held level in the world while the hull pitches around it
+        ax = K.cyl((0, 0, 0), 0.012, 1.4, K.mat('axis', (1, 0.85, 0.1), 0, 0.3, emit=(1, 0.8, 0.1), es=6), rot=(0, math.radians(90), 0), name='gyro_axis')
+        ax['no_ink'] = 1
+        n = int(round(dur * K.FPS))
+        for f in range(n + 1):
+            t = f / K.FPS; bpy.context.scene.frame_set(1 + f); ax.location = gy.matrix_world.translation
+            ax.keyframe_insert('location', frame=1 + f)
+    stylize(); T = TT(x0)
+    A_ = lambda u, t: ((T(t).x - 0.3, -4.6, T(t).z + 1.9), (T(t).x - 0.3, 0, T(t).z + 1.75))
+    multi_cam([(0, dur, A_, 30, 0.015)], dur)
+    num('ALWAYS LEVEL', 0.5)
+
+
+# 6 "It tells powerful motors to push the gun the other way. Nose up, gun down. Nose down, gun up."
+def s6(dur):
+    x0 = -240.0; drive, gun, _ = base(dur, x0, ghost=True)
+    hm = flat('arw_hull', (1.0, 0.15, 0.1), 0.3, emit=(1.0, 0.12, 0.08), es=4.0); gm = flat('arw_gun', (1.0, 0.8, 0.05), 0.3, emit=(1.0, 0.75, 0.05), es=4.0)
+    ah = K.cone((0, 0, 0), 0.5, 0.0, 0.9, hm, v=4, name='arw_hull'); ah.parent = drive; ah.location = (-2.9, -1.4, 1.7)
+    ag = K.cone((0, 0, 0), 0.4, 0.0, 0.75, gm, v=4, name='arw_gun'); ag.parent = gun; ag.location = (-2.0, 0, 0.5)
+    for f in range(int(round(dur * K.FPS)) + 1):
+        t = f / K.FPS; up = (S.pose(t + 0.02, x0)[1] - S.pose(t - 0.02, x0)[1]) > 0
+        ah.rotation_euler = (0, 0, 0) if up else (math.pi, 0, 0); ag.rotation_euler = (math.pi, 0, 0) if up else (0, 0, 0)
+        for o in (ah, ag): o.keyframe_insert('rotation_euler', frame=1 + f)
+    for o in (ah, ag):
+        for fc in K.fcurves(o):
+            for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+    stylize(); T = TT(x0); d3 = dur / 3
+    A_ = lambda u, t: ((T(t).x - 1.2, -10.0, T(t).z + 1.9), (T(t).x - 1.6, 0, T(t).z + 1.5))
+    B_ = lambda u, t: ((T(t).x - 14.0 + 2 * u, -3.0, T(t).z + 1.4), (T(t).x, 0, T(t).z + 1.5))
+    C_ = lambda u, t: ((T(t).x + 6.0, 6.0, T(t).z + 3.2), (T(t).x - 2.0, 0, T(t).z + 1.5))
+    multi_cam([(0, d3, A_, 30, 0.03), (d3, 2 * d3, B_, 28, 0.04), (2 * d3, dur, C_, 26, 0.04)], dur)
+    num('OPPOSITE WAY', 0.2, d3 * 1.2)
+    num('NOSE UP · GUN DOWN', d3 * 1.2)
+
+
+# 7 "So while the tank bucks like a wild horse, the gun barely moves."
+def s7(dur):
+    x0 = -280.0; drive, gun, muzzle = base(dur, x0); crew_all(drive, dur)
+    lm = K.mat('laser', (1.0, 0.1, 0.05), 0.0, 0.3, emit=(1.0, 0.08, 0.03), es=25.0)
+    las = K.cyl((0, 0, 0), 0.025, 1.0, lm, rot=(0, math.radians(90), 0), name='laser')
+    for f in range(int(round(dur * K.FPS)) + 1):
+        bpy.context.scene.frame_set(1 + f); m = muzzle(); d = S.TARGET - m
+        las.location = m + d / 2; las.scale = (1, 1, d.length); las.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
+        for dp in ('location', 'scale', 'rotation_euler'): las.keyframe_insert(dp, frame=1 + f)
+    stylize(); T = TT(x0)
+    A_ = lambda u, t: ((T(t).x - 2.0, 2.4, S.pose(t, x0)[0] + 2.3), (T(t).x - 12.0, 0, S.pose(t, x0)[0] + 1.8))
+    B_ = lambda u, t: ((T(t).x + 1.5, -7.5, T(t).z + 1.5), (T(t).x - 1.5, 0, T(t).z + 1.5))
+    multi_cam([(0, dur * 0.55, A_, 24, 0.0), (dur * 0.55, dur, B_, 34, 0.03)], dur)
+    num('LOCKED ON', 0.3)
+
+
+# 8 "In his sight, the enemy sits perfectly still."
+def s8(dur):
+    x0 = -310.0; drive, gun, _ = base(dur, x0); stylize()
+    c = cam(140); c.data.clip_start = 0.5
+    for f in range(int(round(dur * K.FPS)) + 1):
+        t = f / K.FPS; z, p = S.pose(t, x0); x = S.tank_x(t, x0); eye = Vector((x - 1.0, 0.45, z + 2.15)); el = S.gun_elev(t, x0)
+        K.look_at(c, eye, eye + Vector((-math.cos(el), 0.0, math.sin(el))) * 100)
+        for dp in ('location', 'rotation_euler'): c.keyframe_insert(dp, frame=1 + f)
+    reticle(c, 0.0)
+    num('STABILISER ON', 0.1, None, y=0.8, col=(90, 255, 120))
+
+
+# 9 "He fires on the move."   (radio: "Gunner! Fire!" ... "On the way!")
+def s9(dur):
+    x0 = -340.0; tf = 0.45
+    drive, gun, muzzle = base(dur, x0, fire_at=tf); battle_light(drive)
+    crew_all(drive, dur, talk_cmd=[(-0.9, -0.1)], talk_gun=[(0.0, 0.45)])
+    p = S.flash(muzzle, tf); S.shell_and_hit(p, tf, tf + 1.2)           # shell flight stretched: slow motion
+    stylize(); T = TT(x0)
+    A_ = lambda u, t: (S.hullpt(t, x0, (-1.3, 0.0, 1.85)), S.hullpt(t, x0, (-0.86, -0.42, 1.88)))                    # gunner: "On the way!"
+    B_ = lambda u, t: ((T(t).x - 10.0, -6.0, T(t).z + 1.6), (T(t).x - 3.0, 0, T(t).z + 1.7))                          # blast from the front quarter
+    multi_cam([(0, tf, A_, 22, 0.02), (tf, dur, B_, 22, 0.05)], dur, jolts=[(tf, 0.35)])
+    num('FIRE!', tf)
+
+
+# 10 "Direct hit. The first tanks with this trick fought in World War Two. Now almost every tank has it."
+def s10(dur):
+    x0 = -380.0; th = 0.05
+    world(); ground(); en, tur = enemy(); drive, gun, muzzle = S.tank_rig(dur, x0=x0)
+    S.shell_and_hit(Vector((S.TARGET.x + 80, S.TARGET.y, S.TARGET.z + 0.5)), th - 0.3 if th > 0.3 else 0.0, th + 0.1)
+    stylize(); T = TT(x0)
+    E = Vector((S.TARGET.x, S.TARGET.y, S.h(S.TARGET.x, S.TARGET.y)))
+    A_ = lambda u, t: (E + Vector((22 - 3 * u, -12 + 2 * u, 3.0)), E + Vector((0, 0, 1.5)))
+    B_ = lambda u, t: ((T(t).x + 14 + 12 * u, 9 + 9 * u, T(t).z + 3 + 18 * u), (T(t).x - 6, 0, T(t).z + 1))
+    multi_cam([(0, 1.6, A_, 40, 0.03), (1.6, dur, B_, 26, 0.02)], dur, jolts=[(0.15, 0.2)])
+    num('DIRECT HIT', 0.15, 1.6)
+    num('SINCE WORLD WAR 2', 1.7, dur * 0.7)
+    num('EVERY MODERN TANK', dur * 0.7)
+
+
+SHOTS = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10]
