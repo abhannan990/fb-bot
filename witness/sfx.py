@@ -90,9 +90,9 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
     score = pad([55, 82.4, 110, 130.8], E('score', [(0, 0), (2, 0.05), (18, 0.07), (29.6, 0.12), (35.5, 0.16), (35.9, 0.0), (41, 0.0), (46, 0.06), (53, 0.0)]))
     p0 = cue.get('pulse_from', 41)
     pulse = np.sin(2 * np.pi * 46 * t) * (np.maximum(0, np.sin(2 * np.pi * 0.9 * (t - p0))) ** 12) * env(n, E('pulse', [(0, 0), (41, 0), (42, 0.22), (52.5, 0.22), (53, 0)]))
-    sad = pad([65.4, 98, 130.8, 155.6, 196], E('sad', [(0, 0), (52.8, 0), (54, 0.1)]) + [(total - 3, 0.12), (total, 0)])
+    sad = pad([65.4, 98, 130.8, 155.6, 196], E('sad', [(0, 0), (52.8, 0), (54, 0.1)]) + [(total - 3, cue.get('sad_end', 0.12)), (total, 0)])
     hit_i = int(cue.get('hit', 55.2) * SR); L = int(4 * SR); tt = np.arange(L) / SR
-    hit = (np.sin(2 * np.pi * 41 * tt) * 0.6 + lp(rng.normal(0, 1, L), 200) * 0.4) * np.exp(-tt * 1.2) * 0.45
+    hit = (np.sin(2 * np.pi * 41 * tt) * 0.6 + lp(rng.normal(0, 1, L), 200) * 0.4) * np.exp(-tt * 1.2) * cue.get('hit_amp', 0.45)
     score[hit_i:hit_i + L] += hit[:max(0, min(L, n - hit_i))]
     out += (score + pulse + sad)[:, None]
     # everything outside the final fade
