@@ -22,7 +22,8 @@ from story import common as C
 W, H, FPS, RFPS = 1080, 1920, 30, 24
 FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'fonts', 'Anton-Regular.ttf')
 YEL, WHITE, RED, GREEN = (255, 214, 10), (255, 255, 255), (255, 70, 50), (90, 255, 120)
-COL = {'red': RED, 'green': GREEN, 'yellow': YEL, None: YEL}
+BLUE = (80, 190, 255)
+COL = {'red': RED, 'green': GREEN, 'yellow': YEL, 'blue': BLUE, None: YEL}
 CAP_Y = 1390
 _F = {}
 
