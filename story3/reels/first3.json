@@ -3132,5 +3132,387 @@
     ]
    }
   ]
+ },
+ "vault": {
+  "channel": "markets",
+  "title": "Why Is the World's Biggest Pile of Gold Hidden Under New York?",
+  "edit": 1,
+  "scene": "vault",
+  "speed": 1.0,
+  "min_beat": 1.8,
+  "sources": [
+   "https://www.newyorkfed.org/aboutthefed/goldvault"
+  ],
+  "beats": [
+   {
+    "shot": "glowing gold stacks in cages, slow push",
+    "say": "Why is the world's biggest pile of gold hidden under New York?",
+    "pre": 0.05,
+    "post": 0.15,
+    "rate": 1.06,
+    "mus": "tension",
+    "keys": [
+     "GOLD",
+     "HIDDEN"
+    ],
+    "stamps": [
+     [
+      "80 FT UNDERGROUND",
+      0.0
+     ]
+    ],
+    "sfx": [
+     [
+      "rumble",
+      0,
+      0.3
+     ]
+    ]
+   },
+   {
+    "shot": "from the street, sink straight down through the cut-away ground",
+    "say": "Under this street, eighty feet down,",
+    "post": 0.0,
+    "rate": 1.04,
+    "mus": "build",
+    "keys": [
+     "EIGHTY"
+    ],
+    "stamps": [
+     [
+      "80 FT",
+      "@eighty"
+     ]
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0.2,
+      0.6
+     ],
+     [
+      "riser",
+      0.0,
+      0.5,
+      "end"
+     ]
+    ]
+   },
+   {
+    "shot": "compartment after compartment of bars",
+    "say": "sit about half a million gold bars.",
+    "post": 0.2,
+    "rate": 1.04,
+    "mus": "reveal",
+    "hit": "@half",
+    "keys": [
+     "HALF",
+     "MILLION"
+    ],
+    "stamps": [
+     [
+      "507,000 BARS",
+      "@half"
+     ]
+    ],
+    "sfx": [
+     [
+      "clunk",
+      "@half",
+      0.6
+     ],
+     [
+      "whoosh",
+      0.0,
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "one compartment fills layer by layer",
+    "say": "That's over six thousand tonnes.",
+    "post": 0.25,
+    "rate": 1.0,
+    "mus": "reveal",
+    "keys": [
+     "SIX",
+     "THOUSAND"
+    ],
+    "stamps": [
+     [
+      "6,331 TONNES",
+      "@six"
+     ]
+    ],
+    "sfx": [
+     [
+      "clank",
+      "@six",
+      0.5
+     ],
+     [
+      "clank",
+      "@thousand",
+      0.5
+     ],
+     [
+      "clank",
+      "@tonnes",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "side cut: the vault sits on bedrock, rock lights up",
+    "say": [
+     "Why so deep?",
+     0.2,
+     "It sits right on Manhattan's solid bedrock."
+    ],
+    "post": 0.2,
+    "rate": 1.04,
+    "mus": "reveal",
+    "keys": [
+     "BEDROCK"
+    ],
+    "stamps": [
+     [
+      "BEDROCK",
+      "@bedrock"
+     ]
+    ],
+    "sfx": [
+     [
+      "rumble",
+      0,
+      0.4
+     ],
+     [
+      "clunk",
+      "@bedrock",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "the giant steel cylinder door",
+    "say": "And there's only one way in.",
+    "pre": 0.1,
+    "post": 0.2,
+    "rate": 1.0,
+    "mus": "tension",
+    "keys": [
+     "ONE",
+     "WAY"
+    ],
+    "sfx": [
+     [
+      "heart",
+      0,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "the cylinder turns to seal, a guard beside it",
+    "say": "A ninety-ton steel cylinder that turns to seal it shut.",
+    "post": 0.3,
+    "rate": 1.04,
+    "mus": "hit",
+    "hit": "@shut",
+    "keys": [
+     "NINETY-TON",
+     "SHUT"
+    ],
+    "stamps": [
+     [
+      "90 TONS",
+      "@ninety-ton"
+     ]
+    ],
+    "fx": {
+     "shake": [
+      [
+       "@shut",
+       0.6
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "servo",
+      "@turns",
+      0.6,
+      1.2
+     ],
+     [
+      "clank",
+      "@shut",
+      1.0
+     ]
+    ]
+   },
+   {
+    "shot": "slow push on a single bar",
+    "say": "Here's the strange part.",
+    "pre": 0.15,
+    "post": 0.35,
+    "rate": 0.98,
+    "mus": "silence",
+    "keys": [
+     "STRANGE"
+    ],
+    "sfx": [
+     [
+      "riser",
+      0.0,
+      0.4,
+      "end"
+     ]
+    ]
+   },
+   {
+    "shot": "high over the stacks",
+    "say": "None of this gold belongs to the bank guarding it.",
+    "post": 0.2,
+    "rate": 1.04,
+    "mus": "reveal",
+    "hit": "@none",
+    "keys": [
+     "NONE",
+     "BELONGS"
+    ],
+    "stamps": [
+     [
+      "NOT THEIRS",
+      "@none",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "clunk",
+      "@none",
+      0.7
+     ]
+    ]
+   },
+   {
+    "shot": "green owner tags pop up on the cages",
+    "say": "It belongs to countries and central banks around the world.",
+    "post": 0.15,
+    "rate": 1.08,
+    "mus": "reveal",
+    "keys": [
+     "COUNTRIES",
+     "WORLD"
+    ],
+    "sfx": [
+     [
+      "beep",
+      "@countries",
+      0.4
+     ],
+     [
+      "beep",
+      "@banks",
+      0.4
+     ],
+     [
+      "beep",
+      "@world",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "three workers pop in by a ladder under a flickering bulb",
+    "say": "Even to change a light bulb, three people must be there.",
+    "post": 0.2,
+    "rate": 1.06,
+    "mus": "drive",
+    "keys": [
+     "LIGHT",
+     "BULB",
+     "THREE"
+    ],
+    "stamps": [
+     [
+      "3 PEOPLE",
+      "@three"
+     ]
+    ],
+    "sfx": [
+     [
+      "beep",
+      "@three",
+      0.5
+     ],
+     [
+      "clunk",
+      "@people",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "a bar drops onto the scale",
+    "say": "Every bar is weighed, to a hundredth of an ounce.",
+    "post": 0.25,
+    "rate": 1.04,
+    "mus": "drive",
+    "keys": [
+     "HUNDREDTH"
+    ],
+    "stamps": [
+     [
+      "0.01 OZ",
+      "@hundredth",
+      null,
+      "green"
+     ]
+    ],
+    "sfx": [
+     [
+      "clank",
+      "@weighed",
+      0.7
+     ],
+     [
+      "beep",
+      "@hundredth",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "rise back up to the busy street",
+    "say": [
+     "The world's gold,",
+     0.2,
+     "under a busy street."
+    ],
+    "post": 1.2,
+    "rate": 1.0,
+    "mus": "resolve",
+    "keys": [
+     "GOLD",
+     "STREET"
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0.0,
+      0.5
+     ],
+     [
+      "engine",
+      0.5,
+      0.15
+     ]
+    ]
+   }
+  ]
  }
 }
