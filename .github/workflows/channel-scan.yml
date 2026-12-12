@@ -1,0 +1,20 @@
+name: Channel scan (public data of other channels)
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["research/channel.txt"]
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python tools/channel_scan.py research/channel.txt research/channels
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_FOOTBALL_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_FOOTBALL_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_FOOTBALL_REFRESH_TOKEN }}
+      - run: |
+          git config user.name "scan-bot"; git config user.email "actions@users.noreply.github.com"
+          git add research/channels && git commit -m "channel scan" && git push origin "HEAD:${GITHUB_REF_NAME}" || true
