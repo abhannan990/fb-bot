@@ -23,8 +23,8 @@ from live.tv import WHITE, GOLD, RED, POP, ease, back, fit, text_on
 
 BRAND = os.environ.get("LIVE_BRAND", "AH CRICKET")
 INK = (6, 10, 24)
-DEVA = next((p for p in ("/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
-                         os.path.join(ROOT, "assets", "fonts", "FreeSansBold.ttf")) if os.path.exists(p)), None)
+DEVA = next((p for p in (os.path.join(ROOT, "assets", "fonts", "FreeSansBold.ttf"),
+                         "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf") if os.path.exists(p)), None)
 HINDI = os.environ.get("LIVE_LANG", "en").lower() in ("hi", "ur")
 TOP_Y, TOP_H = 24, 60
 CARD_Y, CARD_B = 108, 860           # player cards
@@ -113,10 +113,41 @@ class T5(T4):
         return img
 
     # ---------- the people ----------
+    @staticmethod
+    def trusted(name):
+        """Only photos we know are this player: ESPN's own headshot (found by the player's id), the photo on the
+        player's Wikipedia page, or one we added by hand. A web search can return the wrong person, and a wrong
+        face on a big card is worse than none."""
+        try:
+            from bot import players as PL
+            if PL._own_photo(name):
+                return True
+            e = PL._index().get(PL.slug(name)) or {}
+            return e.get("source") in ("espn", "wikimedia-lead")
+        except Exception:
+            return False
+
+    def _initials(self, name, team, w, h):
+        """No trusted photo: the team colours, the flag or logo, and the player's initials, big."""
+        c, cd = self.tc(team, 0), self.tc(team, 1)
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        r = min(w, h) // 2 - 20
+        cx, cy = w // 2, h // 2 + 10
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=mix(c, (0, 0, 0), 0.25), outline=(255, 255, 255, 220), width=6)
+        ini = "".join(p[0] for p in (name or "?").split()[:2]).upper()
+        d.text((cx, cy), ini, font=A(int(r * 0.95)), fill=WHITE, anchor="mm")
+        fl = self._flag(team, int(r * 0.55))
+        if fl is not None:
+            im.alpha_composite(fl, (cx + int(r * 0.45), cy + int(r * 0.45)))
+        return im
+
     def _face(self, name, team, w, h, gray=False):
-        """Cut-out photo fitted into w x h (bottom aligned), or None."""
+        """Cut-out photo fitted into w x h (bottom aligned); team-colour initials when no trusted photo."""
         from bot import cutout
         im = None
+        if not self.trusted(name):
+            return self._initials(name, team, w, h)
         try:
             im = cutout.get(name)
         except Exception:
@@ -132,8 +163,11 @@ class T5(T4):
                 x = (im.width - w) // 2
                 im = im.crop((x, 0, x + w, im.height))
         else:
-            ph = self.photo(name, team, w, h)
-            im = ph.convert("RGBA")
+            from bot import players as PL
+            src, real = PL.photo_or_card(name, None, fetch=False)
+            if not real:
+                return self._initials(name, team, w, h)
+            im = ImageOps.fit(src, (w, h), centering=(0.5, 0.3)).convert("RGBA")
         if gray:
             a = im.getchannel("A")
             im = ImageOps.grayscale(im.convert("RGB")).convert("RGBA")
@@ -182,6 +216,13 @@ class T5(T4):
         if v.get("target"):
             need = max(0, v["target"] - v["runs"])
             return (f"{bt} NEED", f"{need} TO WIN", f"{left_w} WICKETS IN HAND   •   {v['overs']} OVERS")
+        proj = v.get("projected")
+        if not proj and v.get("balls", 0) >= 30:
+            fmt = f"{v.get('format', '')} {v.get('description', '')}".lower()
+            lim = v.get("limit") or (300 if "odi" in fmt or "one-day" in fmt else 120 if "t20" in fmt else 0)
+            proj = int(v["crr"] * lim / 6) if lim and v["balls"] < lim else None
+        if proj:
+            v = dict(v, projected=proj)
         if v.get("projected"):
             return (f"{bt} ARE HEADING FOR", str(v["projected"]),
                     f"RUN RATE {v['crr']:.2f}   •   {v['overs']} OVERS")
