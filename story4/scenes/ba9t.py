@@ -714,12 +714,13 @@ def s_pa(dur):  # 41.0 the captain on the PA: "Ladies and gentlemen, this is you
     print('dbg pa head', tuple(round(v, 3) for v in hd), 'hand-head', tuple(round(v, 3) for v in hand - hd), flush=True)
     K.area('face_fill', tuple(hd + Vector((-0.6, 0.7, 0.2))), 6, 0.6, (0.75, 0.8, 1.0), tgt=tuple(hd + Vector((0, 0.1, -0.04))))
     # front-left three-quarter: his lips are seen moving, the handset reads in profile across the right cheek
-    c = cam(28)
+    c = cam(28); c.data.clip_start = 0.3                 # r20: a seat edge 0.2 m from the lens filled the right third
     K.path_cam(c, lambda u: ((-0.86 + 0.02 * u, -5.6 - 0.04 * u, hd.z + 0.07), tuple(hd + Vector((0.02, 0.07, -0.01)))), dur, shake=0.0012)   # stays inside the cockpit (y > -5.55 is windscreen)
     # second angle after ~4 s (front right: the handset on his cheek, the sparkling windscreen behind) - cut by a camera marker
     if dur > 5.0:
         sc = bpy.context.scene; c2 = cam(32)
-        K.path_cam(c2, lambda u: ((-0.1 - 0.03 * u, -5.58 - 0.04 * u, hd.z + 0.08), tuple(hd + Vector((0.03, 0.05, -0.01)))), dur, shake=0.0012)
+        c2.data.clip_start = 0.2   # r18 angle 2 sat beside the FO's head: now just right of the captain's own face
+        K.path_cam(c2, lambda u: ((hd.x + 0.16 - 0.02 * u, hd.y + 0.46 - 0.03 * u, hd.z + 0.1), tuple(hd + Vector((0.04, 0.05, -0.03)))), dur, shake=0.0012)
         sc.camera = c
         m1 = sc.timeline_markers.new('pa_a', frame=1); m1.camera = c
         m2 = sc.timeline_markers.new('pa_b', frame=1 + int(4.0 * K.FPS)); m2.camera = c2

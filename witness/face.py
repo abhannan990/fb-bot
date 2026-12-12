@@ -218,9 +218,12 @@ def jaw_key(arm, objs):
                 if du > 0.004 or du < -0.11 or dep < -0.02 or lat > 0.085: continue
                 band = 0.004 + 0.03 * sm(lat, 0.02, 0.036)          # lips split, cheeks stretch
                 w = sm(-du, -0.0005, band) * (1 - sm(-du, 0.075, 0.11)) * sm(dep, -0.02, 0.02) * (1 - sm(lat, 0.06, 0.085))
-                if vg:
-                    try: w *= min(1.0, vg.weight(o.data.vertices[i].index) * 1.5)
-                    except RuntimeError: w = 0.0
+                if vg:                       # lip / chin skin is weighted to jaw / lip bones, not the head: use the best face weight
+                    fw = 0.0
+                    for g in o.data.vertices[i].groups:
+                        gn = o.vertex_groups[g.group].name.lower()
+                        if g.group == vg.index or any(k in gn for k in ('jaw', 'lip', 'chin', 'mouth', 'tongue', 'oris')): fw = max(fw, g.weight)
+                    w *= min(1.0, fw * 1.5)
             if w <= 0: continue
             nv = hinge + R @ (v - hinge)
             disp[i] = inv @ ((nv - v) * w)
@@ -269,7 +272,7 @@ def blink_key(arm, objs, fwd, up, left):
                 r = v - ec; d = r.length
                 if d > rad * 2.1 or r.dot(fwd) < -0.002: continue
                 h = r.dot(up)
-                if h < 0.0005: continue
+                if h < 0.0005 or h > rad * 1.35: continue
                 lat = abs(r.dot(left))
                 w = (1.0 if d < rad * 1.45 else max(0.0, (rad * 2.1 - d) / (rad * 0.65))) * min(1.0, h / 0.0025) * (1.0 if lat < rad * 1.1 else max(0.0, 1 - (lat - rad * 1.1) / (rad * 0.6)))
                 if w <= 0: continue
