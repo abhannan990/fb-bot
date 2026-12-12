@@ -34,6 +34,9 @@ for i, b in enumerate(beats):
     t0 = time.time(); sc = K.reset(); K.setup_render(sc, W, H, SPP, gpu=(DEV == 'GPU'))
     sc.render.use_persistent_data = os.environ.get('PERSIST', '1') == '1'   # keep BVH/textures between frames: same pixels, less sync time
     mod.SHOTS[i](dur)
+    try:                                       # WITNESS: mouths move on every spoken line (previews/witness/<story>/mouth.json)
+        from witness import face; face.drive(os.path.basename(os.path.dirname(os.path.abspath(TL))), float(b.get('start', 0.0)), dur)
+    except Exception as e: print('lips skipped', e, flush=True)
     n = max(1, int(round(dur * K.FPS)))
     sc.frame_start, sc.frame_end = 1, n
     for k in range(0, n, step):

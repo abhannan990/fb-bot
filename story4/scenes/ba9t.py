@@ -667,21 +667,31 @@ def s10(dur):  # 52.8 "A small problem. We had twenty-three minutes before we hi
 
 
 def handset(cap, hd):
-    """1980s cockpit PA handset held in the right hand, mouthpiece at his lips, coiled cord hanging down"""
+    """1980s cockpit PA/telephone handset, the classic shape anyone reads as 'a phone': earpiece cup at his right ear,
+    curved handle along the cheek, mouthpiece just off the lips (not covering them: the mouth must be seen speaking).
+    Parented to the head bone so it never drifts off the face."""
     from story4 import mocap
-    tb = mocap.find_bones(cap); hand = cap.matrix_world @ cap.pose.bones[tb['r_hand']].tail
-    mouth = hd + Vector((0.005, 0.112, -0.05))
-    m = K.mat('handset', (0.045, 0.045, 0.05), 0.0, 0.55)       # dark grey plastic (pure black read as a ball)
-    grille = K.mat('grille', (0.12, 0.12, 0.13), 0.6, 0.35)
-    low = hand + Vector((0.0, 0.035, -0.02))
-    K.line(tuple(low), tuple(mouth + Vector((0, 0.012, -0.03))), 0.016, m, name='grip')
-    d = (mouth - low).normalized()
-    # flat round mouthpiece held just below the lips, with a metal grille facing the mouth
-    K.cyl(tuple(mouth + Vector((0, 0.022, -0.012))), 0.021, 0.012, m, rot=(math.radians(90), 0, 0), name='mouthpiece')
-    K.cyl(tuple(mouth + Vector((0, 0.0155, -0.012))), 0.016, 0.002, grille, rot=(math.radians(90), 0, 0), name='grille')
-    K.box(tuple(low + Vector((-0.017, 0.02, 0.03))), (0.006, 0.014, 0.022), K.mat('ptt', (0.5, 0.06, 0.05), 0.0, 0.5), name='ptt')   # press-to-talk key
-    pts = [tuple(low + Vector((0.012 * math.cos(i * 0.5), 0.012 * math.sin(i * 0.5), -0.004 * i * 0.5))) for i in range(140)]
-    K.poly_curve(pts, 0.0028, m, name='cord')
+    tb = mocap.find_bones(cap)
+    m = K.mat('handset', (0.07, 0.07, 0.075), 0.0, 0.38)        # dark grey plastic with a sheen (reads against hair and dark cockpit)
+    grille = K.mat('grille', (0.22, 0.22, 0.23), 0.8, 0.3)
+    ear = hd + Vector((0.098, 0.012, 0.01))
+    mouth = hd + Vector((0.052, 0.112, -0.062))                 # beside and just below the lips
+    mid = (ear + mouth) / 2 + Vector((0.035, 0.0, -0.012))       # handle bows out from the cheek
+    parts = []
+    pts = [tuple(ear * (1 - t) ** 2 + mid * 2 * t * (1 - t) + mouth * t * t) for t in [i / 16 for i in range(17)]]
+    parts.append(K.poly_curve(pts, 0.012, m, name='handle'))
+    for c, dvec, nm in ((ear, Vector((1, -0.1, 0)), 'earcup'), (mouth, Vector((0.55, 0.8, 0.1)), 'mouthcup')):
+        d = dvec.normalized()
+        cup = K.cyl(tuple(c), 0.026, 0.024, m, name=nm)
+        cup.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); parts.append(cup)
+        g = K.cyl(tuple(c - d * 0.0125), 0.018, 0.002, grille, name=nm + '_grille')
+        g.rotation_euler = cup.rotation_euler; parts.append(g)
+    hand = cap.matrix_world @ cap.pose.bones[tb['r_hand']].tail
+    cpts = [tuple(mouth + Vector((0.012 * math.cos(i * 0.5), 0.012 * math.sin(i * 0.5), -0.0045 * i * 0.5 - 0.02))) for i in range(130)]
+    K.poly_curve(cpts, 0.0028, m, name='cord')
+    for o in parts:
+        if o is None: continue
+        mw = o.matrix_world.copy(); o.parent = cap; o.parent_type = 'BONE'; o.parent_bone = tb['head']; o.matrix_world = mw
 
 
 def s_pa(dur):  # 41.0 the captain on the PA: "Ladies and gentlemen, this is your captain speaking."
@@ -702,8 +712,10 @@ def s_pa(dur):  # 41.0 the captain on the PA: "Ladies and gentlemen, this is you
     from story4 import mocap
     tb = mocap.find_bones(cap); hand = cap.matrix_world @ cap.pose.bones[tb['r_hand']].tail
     print('dbg pa head', tuple(round(v, 3) for v in hd), 'hand-head', tuple(round(v, 3) for v in hand - hd), flush=True)
-    c = cam(35)
-    K.path_cam(c, lambda u: (tuple(hd + Vector((0.5 - 0.04 * u, 0.45 - 0.05 * u, 0.06))), tuple(hd + Vector((0.0, 0.0, -0.02)))), dur, shake=0.0015)
+    K.area('face_fill', tuple(hd + Vector((-0.6, 0.7, 0.2))), 6, 0.6, (0.75, 0.8, 1.0), tgt=tuple(hd + Vector((0, 0.1, -0.04))))
+    # front-left three-quarter: his lips are seen moving, the handset reads in profile across the right cheek
+    c = cam(40)
+    K.path_cam(c, lambda u: (tuple(hd + Vector((-0.3 + 0.02 * u, 0.62 - 0.06 * u, 0.04))), tuple(hd + Vector((0.03, 0.08, -0.035)))), dur, shake=0.0012)
 
 
 SHOTS = [s0, s1, s2, s3, s4, s5, s6, s7, s_pa, s8, s9, s10]

@@ -43,6 +43,18 @@ def setup_render(sc, w, h, spp, gpu=True, blur=True):
         cy.device = 'GPU'
 
 
+def eevee(sc, samples=32):
+    """switch a built scene to Eevee (Blender 4.2+ 'Next': ray-traced reflections, soft shadows, volumes)"""
+    sc.render.engine = 'BLENDER_EEVEE'; ev = sc.eevee
+    for k_, v_ in (('taa_render_samples', samples), ('use_raytracing', True), ('use_shadows', True), ('shadow_ray_count', 2),
+                   ('shadow_step_count', 8), ('volumetric_tile_size', '4'), ('volumetric_samples', 96), ('use_volumetric_shadows', True),
+                   ('fast_gi_method', 'GLOBAL_ILLUMINATION'), ('use_fast_gi', True)):
+        try: setattr(ev, k_, v_)
+        except Exception: pass
+    try: ev.ray_tracing_options.resolution_scale = '1'; ev.ray_tracing_options.use_denoise = True
+    except Exception: pass
+
+
 def mat(name, col, metal=0.0, rough=0.45, emit=None, es=0.0, coat=0.0, alpha=1.0, sss=0.0):
     m = bpy.data.materials.new(name); m.use_nodes = True; p = m.node_tree.nodes['Principled BSDF']
     p.inputs['Base Color'].default_value = (*col, 1); p.inputs['Metallic'].default_value = metal

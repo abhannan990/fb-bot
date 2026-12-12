@@ -30,13 +30,13 @@ jobs:
           echo "CAST_BLEND=/tmp/cast/cast.blend" >> $GITHUB_ENV
       - name: Render
         run: |
-          SCENE=$(head -1 witness/probe.txt); tail -n +2 witness/probe.txt > /tmp/list.txt
+          SCENE=$(head -1 witness/probe.txt | awk '{print $1}'); ST=$(head -1 witness/probe.txt | awk '{print $2}'); [ -n "$ST" ] && export WITNESS_STORY=$ST; tail -n +2 witness/probe.txt > /tmp/list.txt
           rm -rf previews/witness/probe && mkdir -p previews/witness/probe
           # one process per still (own 25 min limit) so one slow shot can't sink the others
           while read -r L; do [ -z "$L" ] && continue; echo "$L" > /tmp/one.txt; echo "== $L" >> /tmp/log.txt
             timeout 25m python -u -m witness.still $SCENE /tmp/one.txt previews/witness/probe >> /tmp/log.txt 2>&1 || echo "still FAILED/TIMEOUT $L" >> /tmp/log.txt
           done < /tmp/list.txt
-          grep -E "^==|^dbg|^still|^cast [a-z_]+ [0-9]|Error|Traceback|rror" /tmp/log.txt | grep -v EGL | head -60 | tee previews/witness/probe/log.txt
+          grep -E "^==|^dbg|^still|^lips|^cast [a-z_]+ [0-9]|Error|Traceback|rror" /tmp/log.txt | grep -v EGL | head -60 | tee previews/witness/probe/log.txt
       - name: Save
         if: always()
         run: |

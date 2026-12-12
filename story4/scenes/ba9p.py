@@ -66,7 +66,9 @@ def master_warning(t_on, dur, loc=(0, -5.55, 3.05), engineer=True):
 def panic_crew(dur, cap=(), fo=(), eng=(), cap_arms='yoke', fo_arms='throttle', eng_arms='panel'):
     n = int(dur * K.FPS) + 2
     crew.seated(B.CAPTAIN, B.SEAT_C, math.pi / 2, n, arms=cap_arms, seed=1, acts=list(cap), idle=1.4)
-    crew.seated(B.FO, B.SEAT_F, math.pi / 2, n, arms=fo_arms, seed=2, acts=list(fo), idle=1.4)
+    fo_arm, _ = crew.seated(B.FO, B.SEAT_F, math.pi / 2, n, arms=fo_arms, seed=2, acts=list(fo), idle=1.4)
+    if fo_arm.get('cast'):
+        from witness import face; face.headset(fo_arm)          # the FO talks on the radio: headset + boom mic
     crew.seated(B.ENGINEER, B.SEAT_E, 0.15, n, arms=eng_arms, seed=3, acts=list(eng), idle=1.4)
 
 
@@ -120,7 +122,7 @@ def p_mayday(dur):   # the first officer on the radio: "Mayday, mayday, mayday..
     master_warning(0.0, dur)
     panic_crew(dur,
         cap=[(0, {'lean': 0.25, 'yaw': 0, 'pitch': 6, 'shake': 0.7}), (2.6, {'yaw': -30}), (3.6, {'yaw': -30}), (4.0, {'yaw': 0}), (dur, {'lean': 0.3})],
-        fo=[(0, {'lean': 0.3, 'yaw': 0, 'pitch': 4, 'shake': 0.8, 'arms': 'pa'}), (1.5, {'pitch': 10}), (3.0, {'pitch': 0, 'lean': 0.36}),
+        fo=[(0, {'lean': 0.3, 'yaw': 0, 'pitch': 4, 'shake': 0.8, 'arms': 'throttle'}), (1.5, {'pitch': 10}), (3.0, {'pitch': 0, 'lean': 0.36}),
             (5.0, {'yaw': 10}), (dur, {'yaw': 0})],
         eng=[(0, {'lean': 0.3, 'yaw': 0, 'pitch': 12, 'body': 0.5, 'shake': 0.8}), (dur, {'yaw': 10})])
     cut_cam([(0.0, 3.6, (-0.15, -7.0, 3.42), (-0.12, -6.85, 3.42), (0.75, -5.3, 3.0), (0.75, -5.3, 3.0), 20, 0.004),
@@ -139,10 +141,45 @@ def p_negative(dur): # "Negative! All four engines!" shouted into the mic, close
     master_warning(0.0, dur)
     panic_crew(dur,
         cap=[(0, {'lean': 0.3, 'yaw': 0, 'shake': 0.8}), (dur, {'lean': 0.3})],
-        fo=[(0, {'lean': 0.25, 'yaw': 0, 'pitch': 0, 'shake': 1.0, 'arms': 'pa'}), (0.1, {'lean': 0.42, 'pitch': 12}), (0.6, {'pitch': -4}),
+        fo=[(0, {'lean': 0.25, 'yaw': 0, 'pitch': 0, 'shake': 1.0, 'arms': 'throttle'}), (0.1, {'lean': 0.42, 'pitch': 12}), (0.6, {'pitch': -4}),
             (1.0, {'pitch': 10}), (1.6, {'lean': 0.4, 'pitch': 0}), (dur, {'lean': 0.3, 'yaw': -15})],
         eng=[(0, {'lean': 0.3, 'yaw': 0, 'body': 0.5, 'shake': 0.8})])
     cut_cam([(0.0, dur, (0.27, -5.5, 3.16), (0.3, -5.58, 3.15), (0.6, -5.97, 3.12), (0.6, -5.97, 3.12), 27, 0.006)], dur, jolts=[(0.1, 0.02)])
 
 
-SHOTS = [p_panic_open, p_engines, p_gauges, p_mayday, p_wide, p_negative, B.s4, B.s_pa, B.s8, B.s10]
+def _seat_person(name, seat, face, dur, acts, head_to=None, arms='lap', seed=40):
+    """one seated cast member; head_to moves the whole person so the head lands exactly there (seat heights differ)"""
+    a, objs = crew.seated(name, seat, face, int(dur * K.FPS) + 2, arms=arms, seed=seed, idle=1.0, acts=acts)
+    if head_to is not None:
+        bpy.context.scene.frame_set(1); bpy.context.view_layer.update(); d = Vector(head_to) - crew.head_pos(a)
+        for o in [o for o in objs if o.parent is None or o.parent not in objs]: o.location += d
+    bpy.context.scene.frame_set(1); bpy.context.view_layer.update()
+    return a, crew.head_pos(a)
+
+
+def p_quiet(dur):    # cabin: a passenger asks "Why is it so quiet?" (her face), the attendant: "Please. Stay in your seat." (her face)
+    B.night(moon=0.2); B.plane(windows=0.0)
+    B.cabin(haze=0.11, lights=0.75, real_seats=[], sphere_from=99)
+    row = B.ROWS[8]
+    pre = ('head', 'hair', 'hairlong', 'ear', 'shoulders')     # sphere silhouettes show blank faces from the front: clear the near rows
+    for o in [o for o in bpy.data.objects if o.type == 'MESH' and o.name.split('.')[0] in pre and o.parent is None and row - 7 < o.location.y < row + 6.5]:
+        bpy.data.objects.remove(o)
+    # passenger (window side of the left aisle), looking up and around, frightened
+    _, ph = _seat_person(B.PAX[1], (-0.45, row + 0.1, -0.7), math.pi / 2, dur,
+                         [(0, {'lean': 0.1, 'yaw': -15, 'pitch': -6, 'shake': 0.3}), (0.6, {'yaw': 20, 'pitch': -10}), (2.0, {'yaw': -30, 'pitch': 0}), (dur, {'yaw': -40})],
+                         head_to=(-0.45, row + 0.24, -0.1))
+    _seat_person(B.PAX[2], (-0.95, row + 0.1, -0.7), math.pi / 2, dur, [(0, {'lean': 0.2, 'pitch': 15, 'shake': 0.3})], head_to=(-0.95, row + 0.24, -0.1), seed=41)
+    # the attendant on her jump seat at the front of the section, facing the passengers (aft), strapped in
+    jy = B.ROWS[11] + 1.6
+    _, ah = _seat_person(B.ATTENDANT, (-1.4, jy, -0.7), -math.pi / 2, dur,
+                         [(0, {'lean': 0.1, 'yaw': 10, 'pitch': 4, 'shake': 0.2}), (2.6, {'yaw': -8, 'pitch': 0, 'lean': 0.25}), (dur, {'lean': 0.28})],
+                         head_to=(-1.4, jy - 0.05, -0.02), seed=7)
+    K.point('att_fill', (-1.0, jy - 1.0, 0.45), 6, (1.0, 0.85, 0.65), r=0.3)
+    K.point('pax_fill', (-0.2, row + 1.2, 0.4), 5, (1.0, 0.85, 0.65), r=0.3)
+    cut = 2.75
+    cut_cam([(0.0, cut, (ph.x - 0.08, ph.y + 1.05, ph.z + 0.1), (ph.x - 0.06, ph.y + 0.98, ph.z + 0.09), tuple(ph + Vector((0, 0.05, -0.02))), tuple(ph + Vector((0, 0.05, -0.02))), 32, 0.002),
+             (cut, dur, (ah.x + 0.25, ah.y - 1.25, ah.z + 0.02), (ah.x + 0.22, ah.y - 1.12, ah.z + 0.02), tuple(ah + Vector((0, -0.06, -0.03))), tuple(ah + Vector((0, -0.06, -0.03))), 35, 0.002)], dur)
+    print('dbg quiet pax head', tuple(round(v, 2) for v in ph), 'attendant head', tuple(round(v, 2) for v in ah), flush=True)
+
+
+SHOTS = [p_panic_open, p_engines, p_gauges, p_mayday, p_wide, p_negative, p_quiet, B.s_pa, B.s8, B.s10]

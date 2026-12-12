@@ -37,6 +37,7 @@ jobs:
           S=${S:-ba9}; echo "story $S"
           python -m witness.voice witness/$S/script.json /tmp/v
           mkdir -p previews/witness/$S && cp /tmp/v/voice.mp3 /tmp/v/voice.flac /tmp/v/timeline.json previews/witness/$S/
+          pip install -q numpy && python -m witness.face mouth $S || true     # lip movement data for the renders
           ls /tmp/v/emo_*_24k.wav >/dev/null 2>&1 && mkdir -p previews/witness/$S/lines && for f in /tmp/v/emo_*_24k.wav; do ffmpeg -loglevel error -y -i $f -b:a 128k previews/witness/$S/lines/$(basename $f _24k.wav).mp3; done || true
       - name: Save
         run: |

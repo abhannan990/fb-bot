@@ -19,6 +19,13 @@ def _load(name, tint=None):
         arm, new = cast.load(name)
         if name.startswith('crew_'): airline_uniform(new)   # grey pinstripe suit + paisley tie -> navy airline uniform
         else: uniform(new)
+        arm['cast'] = name
+        from witness import face
+        try:
+            if name.startswith('crew_'): face.insignia(arm, new, face.RINGS.get(name, 0))
+            face.jaw_key(arm, new)
+        except Exception as e:                                # never lose a render over a badge or a mouth
+            import traceback; traceback.print_exc(); print('dbg face FAILED', name, e, flush=True)
     else:
         before = set(bpy.data.objects)
         bpy.ops.import_scene.gltf(filepath=os.path.join(CHARS, 'man_game.glb'))

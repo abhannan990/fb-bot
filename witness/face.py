@@ -1,0 +1,296 @@
+"""Faces and uniforms for the WITNESS cast (MPFB people on the runners).
+
+- insignia(arm, objs, rings): pilot sleeve rings (gold, on the jacket cuffs), wings badge, gold jacket buttons
+- jaw_key(arm, objs): a 'jaw' shape key built from the mesh itself (hinge behind the teeth, lower lip + chin + lower teeth
+  rotate down), so the mouth can open on every spoken line
+- drive(story, beat_start, dur): keys every speaking character's jaw from previews/witness/<story>/mouth.json
+- python3 -m witness.face mouth STORY   (outside Blender) writes mouth.json from voice.flac + timeline.json
+"""
+import json, math, os, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FPS = 24
+WHO = {'captain': 'crew_captain', 'fo': 'crew_fo', 'engineer': 'crew_engineer', 'attendant': 'crew_attendant',
+       'passenger': 'woman_young', 'passenger2': 'man_south_asian'}
+RINGS = {'crew_captain': 4, 'crew_fo': 3, 'crew_engineer': 3, 'crew_attendant': 0}
+JAW_DEG = 13.0
+
+
+# ------------------------------------------------------------------ outside Blender: mouth.json from the voice track
+def mouth_json(story):
+    import numpy as np
+    d = os.path.join(ROOT, 'previews', 'witness', story)
+    tl = json.load(open(os.path.join(d, 'timeline.json')))
+    sr = 16000
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.path.join(d, 'voice.flac'), '-ac', '1', '-ar', str(sr),
+                          '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, dtype='<f4')
+    hop = sr // FPS
+    rms = np.array([np.sqrt(np.mean(x[i:i + 2 * hop] ** 2) + 1e-12) for i in range(0, len(x), hop)])
+    g90 = np.percentile(rms[rms > 1e-3], 90) if (rms > 1e-3).any() else 1.0
+    out = []
+    for ln in tl['lines']:
+        a, b = int(ln['start'] * FPS), int(math.ceil(ln['end'] * FPS)) + 1
+        seg = rms[a:b]
+        if len(seg) < 2: continue
+        p90 = max(np.percentile(seg, 90), 1e-4)
+        v = np.clip((seg / p90 - 0.12) / 0.78, 0, 1) ** 0.85
+        v *= float(np.clip(p90 / g90, 0.65, 1.25))
+        sm = np.copy(v)                                         # fast open, slower close (jaw has mass)
+        for i in range(1, len(sm)): sm[i] = v[i] if v[i] > sm[i - 1] else sm[i - 1] * 0.55 + v[i] * 0.45
+        out.append({'id': ln['id'], 'who': ln['who'], 'start': round(a / FPS, 4), 'open': [round(float(s), 3) for s in sm]})
+    json.dump({'fps': FPS, 'lines': out}, open(os.path.join(d, 'mouth.json'), 'w'))
+    print('mouth.json', story, len(out), 'lines')
+
+
+# ------------------------------------------------------------------ inside Blender
+def _bpy():
+    import bpy
+    from mathutils import Vector, Matrix
+    return bpy, Vector, Matrix
+
+
+def _rest_verts(o):
+    """world positions of a mesh at load time (rest pose: armature deform is identity), shape-key mix included"""
+    bpy, Vector, Matrix = _bpy()
+    dg = bpy.context.evaluated_depsgraph_get(); ev = o.evaluated_get(dg); me = ev.to_mesh()
+    try:
+        if len(me.vertices) == len(o.data.vertices):
+            return [o.matrix_world @ v.co for v in me.vertices]
+        return [o.matrix_world @ v.co for v in o.data.vertices]
+    finally:
+        ev.to_mesh_clear()
+
+
+def _frame(arm, objs):
+    """forward / up / left of the character at rest, from the eyes relative to the head bone"""
+    bpy, Vector, Matrix = _bpy()
+    from story4 import mocap
+    tb = mocap.find_bones(arm)
+    hb = arm.data.bones[tb['head']]
+    head = arm.matrix_world @ hb.head_local
+    eyes = [o for o in objs if o.type == 'MESH' and ('high-poly' in o.name or 'eye' in o.name.lower()) and 'brow' not in o.name.lower() and 'lash' not in o.name.lower()]
+    up = Vector((0, 0, 1))
+    if eyes:
+        vs = _rest_verts(eyes[0]); c = sum(vs, Vector()) / len(vs)
+        f = c - head; f.z = 0
+        fwd = f.normalized() if f.length > 1e-4 else Vector((0, -1, 0))
+    else:
+        fwd = Vector((0, -1, 0))
+    return tb, head, fwd, up, up.cross(fwd).normalized()
+
+
+def _gold():
+    bpy, Vector, Matrix = _bpy()
+    m = bpy.data.materials.get('uniform_gold')
+    if m: return m
+    m = bpy.data.materials.new('uniform_gold'); m.use_nodes = True
+    p = m.node_tree.nodes['Principled BSDF']
+    p.inputs['Base Color'].default_value = (0.86, 0.64, 0.27, 1); p.inputs['Metallic'].default_value = 1.0; p.inputs['Roughness'].default_value = 0.3
+    return m
+
+
+def _parent_bone(o, arm, bone):
+    mw = o.matrix_world.copy(); o.parent = arm; o.parent_type = 'BONE'; o.parent_bone = bone; o.matrix_world = mw
+
+
+def _basis(o, a, b, c):
+    """rotation matrix whose local X, Y, Z are a, b, c"""
+    bpy, Vector, Matrix = _bpy()
+    return Matrix((a, b, c)).transposed().to_4x4()
+
+
+def insignia(arm, objs, rings):
+    bpy, Vector, Matrix = _bpy()
+    import bmesh
+    tb, head, fwd, up, left = _frame(arm, objs)
+    suit = [o for o in objs if o.type == 'MESH' and 'suit' in o.name.lower()]
+    if not suit:
+        print('dbg insignia: no suit mesh', [o.name for o in objs]); return
+    sv = [v for o in suit for v in _rest_verts(o)]
+    gold = _gold(); made = []
+    # sleeve rings near each cuff
+    for side in ('l', 'r'):
+        if rings <= 0 or f'{side}_fore' not in tb: continue
+        bone = arm.data.bones[tb[f'{side}_fore']]
+        h = arm.matrix_world @ bone.head_local; t = arm.matrix_world @ bone.tail_local
+        ax = (t - h).normalized(); L = (t - h).length
+        e1 = ax.cross(up if abs(ax.dot(up)) < 0.9 else fwd).normalized(); e2 = ax.cross(e1).normalized()
+        for j in range(rings):
+            c = t - ax * (0.06 + j * 0.017)
+            near = [v - c for v in sv if abs((v - c).dot(ax)) < 0.012 and ((v - c) - ax * (v - c).dot(ax)).length < 0.11]
+            if len(near) < 8: ra, rb = 0.055, 0.055
+            else:
+                pa = sorted(abs(v.dot(e1)) for v in near); pb = sorted(abs(v.dot(e2)) for v in near)
+                ra = pa[int(len(pa) * 0.9)] + 0.0025; rb = pb[int(len(pb) * 0.9)] + 0.0025
+            bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=1.0, depth=0.0085, end_fill_type='NOTHING', location=c)
+            o = bpy.context.object; o.name = f'ring_{side}{j}'
+            o.matrix_world = Matrix.Translation(c) @ _basis(o, e1, e2, ax) @ Matrix.Diagonal((ra, rb, 1.0, 1.0))
+            o.data.materials.append(gold); bpy.ops.object.shade_smooth()
+            _parent_bone(o, arm, bone.name); made.append(o)
+    # wings badge on the left chest, gold buttons down the jacket front: ray-cast onto the suit
+    from mathutils.bvhtree import BVHTree
+    tris = []; verts = []
+    for o in suit:
+        vs = _rest_verts(o); base = len(verts); verts += vs
+        tris += [[base + i for i in p.vertices] for p in o.data.polygons] if len(vs) == len(o.data.vertices) else []
+    if not tris: return
+    bvh = BVHTree.FromPolygons(verts, tris)
+    neck = arm.matrix_world @ arm.data.bones[tb.get('neck', tb['head'])].head_local
+    chest_bone = tb.get('spine2', tb.get('spine1', tb['head']))
+
+    def hit(lat, dz):
+        o = neck + left * lat + up * dz + fwd * 0.4
+        r = bvh.ray_cast(o, -fwd, 0.8)
+        return (r[0], r[1]) if r[0] is not None else (None, None)
+    p, n = hit(0.085, -0.15)
+    if p is not None:
+        n = n if n.dot(fwd) > 0 else -n
+        M = Matrix.Translation(p + n * 0.003) @ _basis(None, left, up, n)
+        for sx in (-1, 1):                         # two swept wings + centre crest
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=24, ring_count=12)
+            w = bpy.context.object; w.name = 'wing'
+            w.matrix_world = M @ Matrix.Translation((sx * 0.021, 0.002, 0)) @ Matrix.Rotation(sx * math.radians(8), 4, 'Z') @ Matrix.Diagonal((0.021, 0.0045, 0.0015, 1))
+            w.data.materials.append(gold); bpy.ops.object.shade_smooth(); _parent_bone(w, arm, chest_bone); made.append(w)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.0062, depth=0.002)
+        cr = bpy.context.object; cr.name = 'wing_crest'; cr.matrix_world = M @ Matrix.Translation((0, 0.001, 0.0008))
+        cr.data.materials.append(gold); _parent_bone(cr, arm, chest_bone); made.append(cr)
+    if rings > 0:
+        for dz in (-0.33, -0.43):
+            for lat in (-0.06, 0.06):
+                p, n = hit(lat, dz)
+                if p is None: continue
+                n = n if n.dot(fwd) > 0 else -n
+                bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.0085, depth=0.003)
+                b = bpy.context.object; b.name = 'button'
+                b.matrix_world = Matrix.Translation(p + n * 0.0015) @ _basis(None, left, up, n)
+                b.data.materials.append(gold); bpy.ops.object.shade_smooth(); _parent_bone(b, arm, chest_bone); made.append(b)
+    print('dbg insignia', arm.name, 'rings', rings, 'parts', len(made), flush=True)
+
+
+def jaw_key(arm, objs):
+    """'jaw' shape keys: lower lip, chin and lower teeth rotate down about a hinge behind the teeth"""
+    bpy, Vector, Matrix = _bpy()
+    tb, head, fwd, up, left = _frame(arm, objs)
+    teeth = [o for o in objs if o.type == 'MESH' and 'teeth' in o.name.lower()]
+    if not teeth:
+        print('dbg jaw: no teeth mesh on', arm.name); return
+    tv = _rest_verts(teeth[0])
+    zs = sorted(v.dot(up) for v in tv); mz = (zs[0] + zs[-1]) / 2
+    front = max(v.dot(fwd) for v in tv)
+    cen = sum(tv, Vector()) / len(tv)
+    mouth = cen + up * (mz - cen.dot(up)) + fwd * (front - cen.dot(fwd))
+    hinge = mouth - fwd * 0.085 + up * 0.03
+    ang = math.radians(JAW_DEG)
+    R = Matrix.Rotation(ang, 3, left)
+    if (R @ (fwd * 0.08)).dot(up) > 0: R = Matrix.Rotation(-ang, 3, left)
+
+    def sm(x, a, b):
+        t = min(1.0, max(0.0, (x - a) / (b - a))); return t * t * (3 - 2 * t)
+    keyed = 0
+    hg = tb['head']
+    for o in objs:
+        if o.type != 'MESH' or len(o.data.vertices) < 50: continue
+        nm = o.name.lower()
+        is_teeth, is_tongue = 'teeth' in nm, 'tongue' in nm
+        vg = o.vertex_groups.get(hg)
+        if not (is_teeth or is_tongue or vg): continue
+        if any(k in nm for k in ('eye', 'brow', 'lash', 'hair', 'high-poly')): continue
+        ws = _rest_verts(o); inv = o.matrix_world.inverted_safe().to_3x3()
+        disp = {}
+        for i, v in enumerate(ws):
+            rel = v - mouth; du = rel.dot(up); lat = abs(rel.dot(left)); dep = (v - hinge).dot(fwd)
+            if is_teeth: w = 1.0 if du < 0 else 0.0
+            elif is_tongue: w = 0.5 * sm(-du, -0.01, 0.01)
+            else:
+                if du > 0.004 or du < -0.11 or dep < -0.02 or lat > 0.085: continue
+                band = 0.004 + 0.03 * sm(lat, 0.02, 0.036)          # lips split, cheeks stretch
+                w = sm(-du, -0.0005, band) * (1 - sm(-du, 0.075, 0.11)) * sm(dep, -0.02, 0.02) * (1 - sm(lat, 0.06, 0.085))
+                if vg:
+                    try: w *= min(1.0, vg.weight(o.data.vertices[i].index) * 1.5)
+                    except RuntimeError: w = 0.0
+            if w <= 0: continue
+            nv = hinge + R @ (v - hinge)
+            disp[i] = inv @ ((nv - v) * w)
+        if not disp: continue
+        if not o.data.shape_keys: o.shape_key_add(name='Basis', from_mix=False)
+        k = o.shape_key_add(name='jaw', from_mix=False); k.value = 0.0
+        for i, d in disp.items(): k.data[i].co = k.data[i].co + d
+        keyed += 1
+    arm['jaw_meshes'] = ','.join(o.name for o in objs if o.type == 'MESH' and o.data.shape_keys and 'jaw' in o.data.shape_keys.key_blocks)
+    print('dbg jaw', arm.name, 'meshes', keyed, 'mouth', tuple(round(c, 3) for c in mouth), flush=True)
+
+
+def drive(story, beat_start, dur):
+    """key the 'jaw' shape key of every speaking cast member in the scene for this beat"""
+    bpy, Vector, Matrix = _bpy()
+    p = os.path.join(ROOT, 'previews', 'witness', story, 'mouth.json')
+    if not os.path.exists(p): return
+    M = json.load(open(p)); fps = M.get('fps', FPS)
+    arms = {}
+    for a in bpy.data.objects:
+        if a.type == 'ARMATURE' and a.get('cast') and a.get('jaw_meshes'): arms.setdefault(a['cast'], []).append(a)
+    n = 0
+    for ln in M['lines']:
+        who = WHO.get(ln['who'])
+        if who not in arms: continue
+        t0 = ln['start'] - beat_start; t1 = t0 + len(ln['open']) / fps
+        if t1 < 0 or t0 > dur: continue
+        for a in arms[who]:
+            for mn in a['jaw_meshes'].split(','):
+                o = bpy.data.objects.get(mn)
+                if not o or not o.data.shape_keys: continue
+                kb = o.data.shape_keys.key_blocks['jaw']
+                f_prev = None
+                for j, v in enumerate([0.0] + ln['open'] + [0.0]):
+                    f = 1 + int(round((t0 + (j - 1) / fps) * FPS))
+                    if f < -2 or f > dur * FPS + 3 or f == f_prev: continue
+                    kb.value = v; kb.keyframe_insert('value', frame=f); f_prev = f
+        n += 1
+    if n: print('dbg lips', story, 'lines', n, flush=True)
+
+
+def headset(arm):
+    """1980s pilot headset on the posed head (frame 1): band over the head, two ear cups, boom mic to the left of the
+    mouth. Parented to the head bone. Uses the eyes/teeth of the MPFB cast; skipped if they are missing."""
+    bpy, Vector, Matrix = _bpy()
+    from story4 import mocap
+    from story4 import kit as K
+    tb = mocap.find_bones(arm)
+    bpy.context.scene.frame_set(1); bpy.context.view_layer.update()
+    objs = [o for o in bpy.data.objects if o.type == 'MESH' and o.parent == arm]
+    eyes = [o for o in objs if 'high-poly' in o.name or ('eye' in o.name.lower() and 'brow' not in o.name.lower() and 'lash' not in o.name.lower())]
+    if not eyes:
+        print('dbg headset: no eyes on', arm.name); return
+    dg = bpy.context.evaluated_depsgraph_get()
+
+    def centre(o):
+        ev = o.evaluated_get(dg); me = ev.to_mesh(); c = sum((ev.matrix_world @ v.co for v in me.vertices), Vector()) / max(1, len(me.vertices)); ev.to_mesh_clear(); return c
+    ec = centre(eyes[0])
+    pb = arm.pose.bones[tb['head']]; Mh = arm.matrix_world @ pb.matrix; hb = Mh.translation
+    up = (Mh.to_3x3() @ Vector((0, 1, 0))).normalized()
+    f = ec - hb; f = (f - up * f.dot(up)).normalized()
+    left = up.cross(f).normalized()
+    c = ec - f * 0.085 + up * 0.015                              # middle of the skull
+    dark = K.mat('headset', (0.03, 0.03, 0.032), 0.0, 0.45); pad = K.mat('headset_pad', (0.015, 0.015, 0.016), 0.0, 0.8)
+    parts = []
+    band = [tuple(c + left * (0.092 * math.cos(t)) + up * (0.112 * math.sin(t))) for t in [math.pi * i / 24 for i in range(25)]]
+    parts.append(K.poly_curve(band, 0.006, dark, name='hs_band'))
+    for sx in (1, -1):
+        e = c + left * (sx * 0.088) - up * 0.035
+        cup = K.cyl(tuple(e), 0.036, 0.026, pad, name='hs_cup'); cup.rotation_euler = left.to_track_quat('Z', 'Y').to_euler(); parts.append(cup)
+    mouth = ec - up * 0.085 + f * 0.035
+    e0 = c + left * 0.1 - up * 0.04
+    mid = e0 + f * 0.07 - up * 0.035 + left * 0.01
+    tip = mouth + left * 0.028 + f * 0.012
+    boom = [tuple(e0 * (1 - t) ** 2 + mid * 2 * t * (1 - t) + tip * t * t) for t in [i / 14 for i in range(15)]]
+    parts.append(K.poly_curve(boom, 0.0032, dark, name='hs_boom'))
+    mic = K.sphere(tuple(tip), 0.011, pad, name='hs_mic'); mic.scale = (1.0, 1.0, 1.4); parts.append(mic)
+    for o in parts:
+        if o is None: continue
+        mw = o.matrix_world.copy(); o.parent = arm; o.parent_type = 'BONE'; o.parent_bone = tb['head']; o.matrix_world = mw
+    print('dbg headset', arm.name, flush=True)
+
+
+if __name__ == '__main__' and len(sys.argv) > 2 and sys.argv[1] == 'mouth':
+    mouth_json(sys.argv[2])

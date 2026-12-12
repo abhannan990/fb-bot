@@ -146,7 +146,7 @@ def f_altimeter(dur, ft0=26800, rate=-2200):   # the altimeter unwinding; card 2
 
 def f_radio(dur):            # FO on the radio: "Jakarta, Speedbird Nine, descending through two-six-zero."
     _cockpit(dur, fire=0.6, warning=0.0)
-    crew3(dur, cap=[k(0, **TENSE)], fo=[k(0, lean=0.3, pitch=4, shake=0.5, arms='pa'), k(3.0, pitch=10)],
+    crew3(dur, cap=[k(0, **TENSE)], fo=[k(0, lean=0.3, pitch=4, shake=0.5, arms='throttle'), k(3.0, pitch=10)],
           eng=[k(0, lean=0.3, pitch=12, body=0.5, shake=0.6)])
     P.cut_cam([(0, dur, (-0.15, -7.0, 3.42), (-0.1, -6.8, 3.42), (0.75, -5.3, 3.0), (0.7, -5.3, 3.0), 20, 0.004)], dur)
 
