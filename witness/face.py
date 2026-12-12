@@ -191,9 +191,12 @@ def _lower_parts(o, ws, mouth, up):
         if a != b: par[a] = b
     isl = {}
     for i in range(n): isl.setdefault(f(i), []).append(i)
+    cs = sorted((sum((ws[i] - mouth).dot(up) for i in vs) / len(vs), k) for k, vs in isl.items())
     low = set()
-    for vs in isl.values():
-        if sum((ws[i] - mouth).dot(up) for i in vs) / len(vs) < 0: low.update(vs)
+    if len(cs) > 1:                                   # two rows of teeth: split the islands at the biggest height gap
+        g = max(range(len(cs) - 1), key=lambda j: cs[j + 1][0] - cs[j][0])
+        for h, k in cs[:g + 1]: low.update(isl[k])
+        print('dbg teeth split gap', round(cs[g + 1][0] - cs[g][0], 4), 'at', round(cs[g][0], 4), flush=True)
     print('dbg teeth islands', o.name, len(isl), 'lower verts', len(low), 'of', n, flush=True)
     return low
 
