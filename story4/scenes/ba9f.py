@@ -289,21 +289,20 @@ def f_climb(dur):            # outside: all four alive, the jet climbs past
     B.engines(r, 'dead', dur, live={1: -5, 2: -5, 3: -5, 4: -5})
     B.bob(r, dur, amp=0.1, pitch=6.0)
     c = B.cam(28)
-    K.path_cam(c, lambda u: ((-30 + 50 * u, 40 - 120 * u, -10 + 8 * u), (0, -20 - 10 * u, -2)), dur)
+    K.path_cam(c, lambda u: ((-75 + 20 * u, 50 - 110 * u, -22 + 10 * u), (0, -25, 0)), dur)
 
 
 def f_cheer(dur):            # cabin: passengers cheering (faces, from the front)
     B.night(moon=0.2); B.plane(windows=0.0)
     B.cabin(haze=0.07, lights=0.9, real_seats=[], sphere_from=99); B.masks(dur, t_drop=-5.0, rows=B.ROWS[6:12])
-    seats = [(-0.95, B.ROWS[8]), (-0.45, B.ROWS[8]), (0.05, B.ROWS[8]), (-0.45, B.ROWS[9])]
+    seats = [(-0.95, B.ROWS[8]), (-0.45, B.ROWS[8]), (0.05, B.ROWS[8])]
     acts = [[k(0, lean=0.05, pitch=0), k(0.4, lean=-0.1, pitch=-14, arms='cheer'), k(dur, lean=-0.1)],
             [k(0, yaw=-30), k(0.7, yaw=-40, pitch=-6, arms='cheer')],
-            [k(0, pitch=10, lean=0.25), k(1.0, lean=-0.05, pitch=-10, arms='cheer')],
-            [k(0, pitch=4), k(0.6, pitch=-12, arms='cheer')]]
+            [k(0, pitch=10, lean=0.25), k(1.0, lean=-0.05, pitch=-10, arms='cheer')]]
     _pax(seats, acts)
     hy = B.ROWS[8] + 0.24
     c = B.cam(30)
-    K.path_cam(c, lambda u: ((-0.45 + 0.1 * u, hy + 1.35 - 0.1 * u, 0.1), (-0.45, hy - 0.4, -0.15)), dur, shake=0.002)
+    K.path_cam(c, lambda u: ((-0.45 + 0.1 * u, hy + 1.05 - 0.08 * u, 0.32), (-0.45, hy - 0.3, -0.2)), dur, shake=0.002)
 
 
 def f_pa_again(dur):         # captain PA, calm: "Ladies and gentlemen, we've managed to get the engines going again."

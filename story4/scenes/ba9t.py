@@ -536,10 +536,10 @@ def _relight(root, n, x, y, z, tl, dur, f0=1):
     for t, v in ((0, 0), (tl, 0), (tl + 0.08, 22000), (tl + 0.2, 4000), (tl + 0.32, 18000), (tl + 0.9, 0)):
         fl.data.energy = v; fl.data.keyframe_insert('energy', frame=fr(t))
     # flame tongue: stretched emissive cone that licks out twice and pulls back in
-    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.5, radius2=0.05, depth=1.0, location=(x, ye - 0.6, z + 0.25), rotation=(math.radians(90), 0, 0))
+    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.32, radius2=0.03, depth=1.0, location=(x, ye - 0.6, z + 0.25), rotation=(math.radians(90), 0, 0))
     cn = bpy.context.object; cn.name = f'tongue{n}'; cn.parent = root; cn.visible_shadow = False
-    cn.data.materials.append(glow_mat(f'tongue{n}', (1.0, 0.42, 0.1), 12.0, radial=False))
-    for t, L in ((0, 0.001), (tl, 0.001), (tl + 0.1, 5.0), (tl + 0.22, 1.5), (tl + 0.34, 4.0), (tl + 0.8, 0.001)):
+    cn.data.materials.append(glow_mat(f'tongue{n}', (1.0, 0.32, 0.06), 3.5, radial=True))
+    for t, L in ((0, 0.001), (tl, 0.001), (tl + 0.1, 2.6), (tl + 0.22, 0.8), (tl + 0.34, 2.0), (tl + 0.7, 0.001)):
         cn.scale = (1, 1, L); cn.location = (x, ye - 0.3 - L / 2, z + 0.25)
         cn.keyframe_insert('scale', frame=fr(t)); cn.keyframe_insert('location', frame=fr(t))
 
