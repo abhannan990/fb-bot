@@ -87,7 +87,7 @@ jobs:
           PY
           RES=$(python3 -c "import json;r=json.load(open('witness/$STORY/shots.json')).get('res',[1280,536]);print(r[0],r[1])")
           read W H <<< "$RES"
-          OPT=""; if [ -n "$ONLY" ]; then OPT="--only $(python3 -c "a,b='$ONLY'.split('-');print(','.join(map(str,range(int(a),int(b)+1))))")"; fi
+          OPT=""; if [ -n "$ONLY" ]; then OPT="--only $(python3 -c "s='$ONLY';print(s if ',' in s or '-' not in s else ','.join(map(str,range(int(s.split('-')[0]),int(s.split('-')[1])+1))))")"; fi
           timeout 285m python /tmp/run_reel.py witness/$STORY/shots.json $SCENE /tmp/frames $W $H $SPP CPU $OPT --chunk ${{ matrix.part }}/$PARTS 2>&1 | grep -E "^shot|Error|Traceback" || true
           ls /tmp/frames | wc -l
           mv /tmp/frames/render_log.json /tmp/frames/render_log_p${{ matrix.part }}.json || true
