@@ -287,9 +287,9 @@ class T5(T4):
         d = ImageDraw.Draw(im)
         res = g.result()
         names, what, when = g.last_win
-        if t - getattr(self, 'win_t', -99) < 9:          # the over just finished: who called it right
+        if t - getattr(self, 'pred_t', -99) < 9:          # the over just finished: who called it right
             d.text((30, 34), "PREDICTION RESULT", font=IK(26), fill=GOLD, anchor="lm")
-            d.text((w // 2, 100), what, font=A(64), fill=WHITE, anchor="mm")
+            d.text((w // 2, 100), what or "OVER DONE", font=A(64), fill=WHITE, anchor="mm")
             msg = ("SAHI CALL: " if HINDI else "CALLED IT: ") + ", ".join(names[:4]) + "  +1" if names else \
                 ("Is baar kisi ka sahi nahi!" if HINDI else "Nobody called it this time!")
             d.rounded_rectangle((30, 150, w - 30, 206), 16, fill=(0, 170, 90) if names else (90, 90, 110))
@@ -331,7 +331,7 @@ class T5(T4):
 
     def _make_chat(self, t):
         g = self._game()
-        if g is not None and g.q and (int(t // 8) % 2 == 1 or t - getattr(self, 'win_t', -99) < 9):
+        if g is not None and g.q and (int(t // 8) % 2 == 1 or t - getattr(self, 'pred_t', -99) < 9):
             return self._make_pred(t, g)
         w, h = MX1 - MX0, 284
         im = box((w, h), 24, (0, 0, 0), alpha=170)
@@ -541,7 +541,13 @@ class T5(T4):
             img.alpha_composite(dr, (MX0, 120))
         img.alpha_composite(L["win"], (MX0, 450))
         if self.chat_layer is None or t - self.chat_t > 2.0:
-            self.chat_layer, self.chat_t = self._make_chat(t), t
+            try:
+                self.chat_layer, self.chat_t = self._make_chat(t), t
+            except Exception as e:      # a panel must never stop the stream
+                print("t5 chat panel failed:", e, flush=True)
+                self.chat_t = t
+                if self.chat_layer is None:
+                    self.chat_layer = Image.new("RGBA", (MX1 - MX0, 284), (0, 0, 0, 0))
         img.alpha_composite(self.chat_layer, (MX0, 576))
         img.alpha_composite(L["bar"], (30, BAR_Y))
         self._chips(img, t)
@@ -705,7 +711,7 @@ class T5(T4):
             before = g.last_win[2]
             g.game_tick(up.view)
             if g.last_win[2] != before:
-                self.win_t = t
+                self.pred_t = t
                 self.chat_t = -99
         if up.kind in CALL and up.ev is not None and self.v is not None:
             try:
