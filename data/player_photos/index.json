@@ -149,9 +149,14 @@
   "team": "Perth Scorchers"
  },
  "azmatullah-omarzai": {
-  "checked": 1797068603,
-  "file": null,
+  "check": "ok, turn 0.16",
+  "checked": 1797055539,
+  "credit": "hindi.cricketnmore.com",
+  "ctx": "ILT20",
+  "file": "azmatullah-omarzai.jpg",
   "name": "Azmatullah Omarzai",
+  "score": 44.46,
+  "source": "web",
   "team": "Gulf Giants"
  },
  "babar-azam": {

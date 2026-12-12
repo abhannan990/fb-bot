@@ -1,0 +1,289 @@
+{
+ "id": "test0000003",
+ "kind": "goal",
+ "header": false,
+ "shot": [
+  32.55000000000001,
+  -8.840000000000003
+ ],
+ "target": [
+  -2.9,
+  2.0
+ ],
+ "foot": "left foot",
+ "where": "outside box",
+ "corner": "top right corner",
+ "minute": "65'",
+ "scorer": "Bukayo Saka",
+ "assist": "Martin Ødegaard",
+ "scorer_no": "7",
+ "assist_no": "8",
+ "home": {
+  "name": "Arsenal",
+  "abbr": "ARS",
+  "color": [
+   219,
+   0,
+   7
+  ]
+ },
+ "away": {
+  "name": "Chelsea",
+  "abbr": "CHE",
+  "color": [
+   3,
+   70,
+   148
+  ]
+ },
+ "att_side": "home",
+ "league": "Premier League",
+ "score_before": [
+  0,
+  0
+ ],
+ "score_after": [
+  1,
+  0
+ ],
+ "att": {
+  "abbr": "ARS",
+  "kit": {
+   "shirt": [
+    219,
+    0,
+    7
+   ],
+   "sleeve": [
+    219,
+    0,
+    7
+   ],
+   "shorts": [
+    255,
+    255,
+    255
+   ],
+   "socks": [
+    219,
+    0,
+    7
+   ],
+   "num": [
+    255,
+    255,
+    255
+   ]
+  },
+  "players": [
+   {
+    "no": "22",
+    "short": "Raya",
+    "name": "David Raya",
+    "d": 0.04,
+    "w": 0.0,
+    "gk": true
+   },
+   {
+    "no": "33",
+    "short": "Calafiori",
+    "name": "Riccardo Calafiori",
+    "d": 0.2,
+    "w": -0.76,
+    "gk": false
+   },
+   {
+    "no": "6",
+    "short": "Magalhaes",
+    "name": "Gabriel Magalhaes",
+    "d": 0.2,
+    "w": -0.253,
+    "gk": false
+   },
+   {
+    "no": "2",
+    "short": "Saliba",
+    "name": "William Saliba",
+    "d": 0.2,
+    "w": 0.253,
+    "gk": false
+   },
+   {
+    "no": "4",
+    "short": "White",
+    "name": "Ben White",
+    "d": 0.2,
+    "w": 0.76,
+    "gk": false
+   },
+   {
+    "no": "23",
+    "short": "Merino",
+    "name": "Mikel Merino",
+    "d": 0.56,
+    "w": -0.56,
+    "gk": false
+   },
+   {
+    "no": "8",
+    "short": "Ødegaard",
+    "name": "Martin Ødegaard",
+    "d": 0.56,
+    "w": 0.0,
+    "gk": false
+   },
+   {
+    "no": "41",
+    "short": "Rice",
+    "name": "Declan Rice",
+    "d": 0.56,
+    "w": 0.56,
+    "gk": false
+   },
+   {
+    "no": "11",
+    "short": "Martinelli",
+    "name": "Gabriel Martinelli",
+    "d": 0.92,
+    "w": -0.56,
+    "gk": false
+   },
+   {
+    "no": "29",
+    "short": "Havertz",
+    "name": "Kai Havertz",
+    "d": 0.92,
+    "w": 0.0,
+    "gk": false
+   },
+   {
+    "no": "7",
+    "short": "Saka",
+    "name": "Bukayo Saka",
+    "d": 0.92,
+    "w": 0.56,
+    "gk": false
+   }
+  ]
+ },
+ "def": {
+  "abbr": "CHE",
+  "kit": {
+   "shirt": [
+    3,
+    70,
+    148
+   ],
+   "sleeve": [
+    3,
+    70,
+    148
+   ],
+   "shorts": [
+    245,
+    245,
+    245
+   ],
+   "socks": [
+    3,
+    70,
+    148
+   ],
+   "num": [
+    255,
+    255,
+    255
+   ]
+  },
+  "players": [
+   {
+    "no": "1",
+    "short": "Sanchez",
+    "name": "Robert Sanchez",
+    "d": 0.04,
+    "w": 0.0,
+    "gk": true
+   },
+   {
+    "no": "3",
+    "short": "Cucurella",
+    "name": "Marc Cucurella",
+    "d": 0.2,
+    "w": -0.76,
+    "gk": false
+   },
+   {
+    "no": "6",
+    "short": "Colwill",
+    "name": "Levi Colwill",
+    "d": 0.2,
+    "w": -0.253,
+    "gk": false
+   },
+   {
+    "no": "29",
+    "short": "Fofana",
+    "name": "Wesley Fofana",
+    "d": 0.2,
+    "w": 0.253,
+    "gk": false
+   },
+   {
+    "no": "24",
+    "short": "James",
+    "name": "Reece James",
+    "d": 0.2,
+    "w": 0.76,
+    "gk": false
+   },
+   {
+    "no": "25",
+    "short": "Caicedo",
+    "name": "Moises Caicedo",
+    "d": 0.44,
+    "w": -0.36,
+    "gk": false
+   },
+   {
+    "no": "8",
+    "short": "Fernandez",
+    "name": "Enzo Fernandez",
+    "d": 0.44,
+    "w": 0.36,
+    "gk": false
+   },
+   {
+    "no": "19",
+    "short": "Sancho",
+    "name": "Jadon Sancho",
+    "d": 0.68,
+    "w": -0.56,
+    "gk": false
+   },
+   {
+    "no": "10",
+    "short": "Palmer",
+    "name": "Cole Palmer",
+    "d": 0.68,
+    "w": 0.0,
+    "gk": false
+   },
+   {
+    "no": "7",
+    "short": "Neto",
+    "name": "Pedro Neto",
+    "d": 0.68,
+    "w": 0.56,
+    "gk": false
+   },
+   {
+    "no": "15",
+    "short": "Jackson",
+    "name": "Nicolas Jackson",
+    "d": 0.92,
+    "w": 0.0,
+    "gk": false
+   }
+  ]
+ }
+}

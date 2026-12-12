@@ -19,7 +19,9 @@ from football import table as standings
 from football.commentary import Box, BIG
 from football.data import Match
 from football.elsewhere import Elsewhere
-from football.screen import Screen
+from football import replay3d
+from football.replay3d import spec as r3spec
+from football.screen import Screen, W as SW, H as SH
 from football.state import Game, GOALS
 
 FPS = 25
@@ -154,6 +156,9 @@ def run(args):
     brain = Brain(info)
     from live.stream import Mixer, Output
     mix = Mixer()
+    # 3D goal replays: rendered on other runners after each real goal, played here when ready
+    r3 = replay3d.Replays() if (not args.replay or os.environ.get("FOOTBALL_3D_IN_REPLAY") == "1") else None
+    clip = None
 
     # player photos (free licence, Wikidata) for everyone in the squads, fetched in the background
     names = [p["name"] for L in (info.get("lineups") or {}).values() for p in L.get("players", [])]
@@ -291,7 +296,13 @@ def run(args):
                 it = pending.pop(0)
                 ev = it.ev
                 mix.cut_chat()
+                before = tuple(game.score)
                 game.apply(ev)
+                if r3 is not None and r3.on and r3spec.wanted(ev):
+                    try:
+                        r3.request(r3spec.build(info, ev, before))
+                    except Exception as e:
+                        log(f"3d replay: {str(e)[:150]}")
                 if ev["kind"] == "second_half":
                     screen.clear_break()
                 screen.set_state(game.view())
@@ -321,6 +332,19 @@ def run(args):
                     if ev["kind"] in ("half_time", "full_time"):
                         next_due = t + max(dur + 3, 12)
             idle = not pending and not mix.busy() and t >= voice_end
+            if r3 is not None and clip is None and idle and n % FPS == 0 and game.mode not in ("full_time",):
+                meta = r3.take()
+                if meta:
+                    try:
+                        clip = replay3d.Player(meta, SW, SH, FPS)
+                        voice_end = t + meta["dur"] + 0.3
+                        last_talk = t
+                        chat_slot = None
+                        mix.cut_chat()
+                        idle = False
+                        log(f"playing 3D replay {meta.get('minute')} {meta.get('scorer')}")
+                    except Exception as e:
+                        log(f"3d replay: {str(e)[:150]}")
             if chat_slot is not None and idle:
                 if chat_slot.pcm:
                     mix.add_voice(chat_slot.pcm, chat=True)
@@ -360,7 +384,15 @@ def run(args):
                 except Exception as e:
                     log(f"other matches: {str(e)[:150]}")
             behind = (not args.replay) and (time.time() - t0) > t + 0.2
-            if frame_bytes is None or not behind:
+            cf = clip.next() if clip is not None else None
+            if clip is not None and cf is None:
+                clip = None
+            if cf is not None:
+                frame_bytes = cf
+                if clip.n == clip.goal_frame:
+                    mix.cheer(1.0, "six")
+                    mix.cheer(0.8, "hundred")
+            elif frame_bytes is None or not behind:
                 ck = replay_clock(clock_base, t - clock_t) if args.replay else clock(info, game)
                 if args.replay and game.mode in ("half_time", "full_time"):
                     ck = "HT" if game.mode == "half_time" else "FT"
@@ -379,6 +411,8 @@ def run(args):
         pass
     finally:
         stop.set()
+        if clip is not None:
+            clip.close()
         out.close()
         if yt_id:
             from live import ytlive
