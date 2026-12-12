@@ -124,7 +124,11 @@ class T5(T4):
             if PL._own_photo(name):
                 return True
             e = PL._index().get(PL.slug(name)) or {}
-            return e.get("source") in ("espn", "wikimedia-lead")
+            if e.get("source") in ("espn", "wikimedia-lead", "wikimedia", "bing-free"):
+                return True
+            # a web photo only when it passed our face checks (matched the Wikipedia face, or the same face
+            # showed up across several search results) and the kit check: those are saved with check "ok..."
+            return e.get("source") == "web" and str(e.get("check") or "").startswith("ok")
         except Exception:
             return False
 
