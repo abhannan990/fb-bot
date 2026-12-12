@@ -426,7 +426,7 @@ def prefetch_photos(items, stop=None, ctx=None):
             try:
                 path, _ = PL.get(nm, c.title() if c else team, ctx=ctx)
                 log(f"photo {'ready' if path else 'not found'}: {nm}")
-                if path and os.environ.get("LIVE_STYLE", "t4") in ("t3", "t4"):
+                if path and os.environ.get("LIVE_STYLE", "t4") in ("t3", "t4", "t5"):
                     from bot import cutout
                     cutout.get(nm, path, make_now=True)       # the player without the photo background
             except Exception as e:
@@ -630,6 +630,9 @@ def run(args):
     elif style == "tv":
         from live.tv import TV
         ren = TV(screen, match.info)
+    elif style == "t5":               # template 5: fan-first, big faces, drama line, chat, full-screen moments
+        from live.t5 import T5
+        ren = T5(screen, match.info)
     elif style == "t4":               # template 4: bright data wall, everything on screen, viewer comments
         from live.t4 import T4
         ren = T4(screen, match.info)
