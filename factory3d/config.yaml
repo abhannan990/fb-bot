@@ -1,6 +1,6 @@
 # ---- Reels Autopilot settings ----
 facebook:
-  page_id: "117119498076938"     # Factory 3D Page id (or set FB_REELS_PAGE_ID). Find it in status/pages.txt after the first run.
+  page_id: "100094501278348"     # Factory 3D Page id (or set FB_REELS_PAGE_ID). Find it in status/pages.txt after the first run.
   # The Page access token goes in the FB_PAGE_TOKEN environment variable, never in this file.
   graph_version: "v26.0"
   # draft  = upload to your Page as a draft; you press Publish in Meta Business Suite (safest, recommended to start)
