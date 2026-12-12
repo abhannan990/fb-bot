@@ -1,0 +1,106 @@
+name: Football - 3D goal replay
+
+# Started by the live football stream after each real goal (football/replay3d). Renders a ~9 second 3D replay of
+# the goal from the live data feed's facts (spot of the shot, scorer, assist, corner, header or penalty, line-ups,
+# kits) on several runners at once, then adds the real-data overlays. The stream downloads the artifact
+# replay3d-<id> and plays it. Off: variable FOOTBALL_3D = 0.
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "Replay spec (JSON from football.replay3d.spec.build)"
+        required: true
+      shards:
+        description: "Runners to render on"
+        default: "8"
+  push:
+    branches: ["claude/football**"]
+    paths: ["football/replay3d/test-spec.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      id: ${{ steps.p.outputs.id }}
+      shards: ${{ steps.p.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          SPEC: ${{ inputs.spec }}
+          N: ${{ inputs.shards || '8' }}
+        run: |
+          if [ -n "$SPEC" ]; then printf '%s' "$SPEC" > spec.json; else cp football/replay3d/test-spec.json spec.json; fi
+          python -c "import json;print('id='+json.load(open('spec.json'))['id'])" >> "$GITHUB_OUTPUT"
+          python -c "import json,os;print('shards='+json.dumps(list(range(int(os.environ['N'])))))" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r3spec-${{ steps.p.outputs.id }}
+          path: spec.json
+          retention-days: 1
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3spec-${{ needs.plan.outputs.id }}
+      - name: Install Blender (Python module) and a software OpenGL
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
+          pip install -q bpy==5.3.1 pillow numpy
+      - name: Render this runner's frames
+        run: python -m football.replay3d.render spec.json frames --shard ${{ matrix.shard }} --of ${{ strategy.job-total }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r3frames-${{ needs.plan.outputs.id }}-${{ matrix.shard }}
+          path: |
+            frames/*.png
+            frames/*.json
+          retention-days: 1
+
+  compose:
+    needs: [plan, render]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3spec-${{ needs.plan.outputs.id }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r3frames-${{ needs.plan.outputs.id }}-*
+          merge-multiple: true
+          path: frames
+      - name: Overlays and video
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q pillow numpy
+          mkdir -p out && python -m football.replay3d.compose spec.json frames out/clip.mp4
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: replay3d-${{ needs.plan.outputs.id }}
+          path: out/
+          retention-days: 1

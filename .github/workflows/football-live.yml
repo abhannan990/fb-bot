@@ -47,6 +47,9 @@ jobs:
     name: ${{ matrix.match.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 358
+    permissions:                  # actions: write lets the stream start a 3D goal replay render (football-replay3d.yml)
+      contents: read
+      actions: write
     steps:
       - uses: actions/checkout@v4
       - name: Still on?
@@ -79,6 +82,8 @@ jobs:
           FOOTBALL_FEED_TEXT: ${{ vars.FOOTBALL_FEED_TEXT || '1' }}
           FOOTBALL_QUIET: ${{ vars.FOOTBALL_QUIET || '4' }}
           FOOTBALL_LAYOUT: ${{ vars.FOOTBALL_LAYOUT || 'scenes' }}
+          FOOTBALL_3D: ${{ vars.FOOTBALL_3D || '1' }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           LEFT=$(( 20700 - ${{ steps.check.outputs.wait }} ))
           python -m football.stream --league "${{ matrix.match.league }}" --event "${{ matrix.match.event }}" --seconds "$LEFT"
