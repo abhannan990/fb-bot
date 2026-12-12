@@ -150,17 +150,50 @@ def _frame(face):
     return F, R
 
 
-def pose(arm, tb, face, arms, jitter=None):
-    F, R = _frame(face)
+def pose(arm, tb, face, arms, jitter=None, act=None):
+    """act (acting): lean = extra forward bend of the spine (0.3 = hunched toward the panel, -0.15 = pulled back),
+    yaw = head turn in degrees (+ = to the person's left), pitch = head tilt (+ = looking down), body = how much of the
+    turn the chest takes (0-1, the engineer swivelling in his seat)."""
+    F, R = _frame(face); act = act or {}
+    lean = act.get('lean', 0.0); yaw = math.radians(act.get('yaw', 0.0)); pitch = math.radians(act.get('pitch', 0.0))
+    body = act.get('body', 0.0)
+    Fb = Quaternion(UP, yaw * body) @ F if body else F; Rb = Fb.cross(UP)
+    LEAN = {'spine1': 0.35, 'spine2': 0.6, 'neck': 0.8}
     for role, end, (f, s, u) in POSES['base'] + POSES[arms]:
         if role in tb and end in tb:
             j = jitter.get(role, Vector()) if jitter else Vector()
-            _aim(arm, tb, role, end, F * f + R * s + UP * u + j)
+            upper = role in ('spine1', 'spine2', 'neck') or role.endswith(('_arm', '_fore'))
+            Fx, Rx = (Fb, Rb) if upper and body else (F, R)
+            _aim(arm, tb, role, end, Fx * (f + lean * LEAN.get(role, 0.0)) + Rx * s + UP * u + j)
+    for role, share in (('neck', 0.4), ('head', 0.6)):          # head turn: neck takes 40 %, head the rest
+        if role not in tb or not (yaw or pitch): continue
+        pb = arm.pose.bones[tb[role]]; bpy.context.view_layer.update()
+        y = yaw * (1 - body) * share; q = Quaternion(UP, y) @ Quaternion(Quaternion(UP, y) @ R, -pitch * share)
+        mocap._set_world_rot(arm, pb, q @ (arm.matrix_world @ pb.matrix).to_quaternion()); bpy.context.view_layer.update()
 
 
-def seated(name, hips, face, frames, arms='yoke', tint=None, idle=1.0, seed=1, arm_keys=None):
+def act_at(acts, t):
+    """acts = [(time s, {lean, yaw, pitch, body, arms, shake}), ...] -> values at t, eased between keys (arms: last key)."""
+    if not acts: return {}, None
+    out = {}; arms = None
+    for k in ('lean', 'yaw', 'pitch', 'body', 'shake'):
+        pts = [(tk, d[k]) for tk, d in acts if k in d]
+        if not pts: continue
+        if t <= pts[0][0]: out[k] = pts[0][1]; continue
+        v = pts[-1][1]
+        for (t0, v0), (t1, v1) in zip(pts, pts[1:]):
+            if t0 <= t <= t1:
+                u = (t - t0) / max(t1 - t0, 1e-6); u = u * u * (3 - 2 * u); v = v0 + (v1 - v0) * u; break
+        out[k] = v
+    for tk, d in acts:
+        if 'arms' in d and t >= tk: arms = d['arms']
+    return out, arms
+
+
+def seated(name, hips, face, frames, arms='yoke', tint=None, idle=1.0, seed=1, arm_keys=None, acts=None, step=None):
     """face = heading the person looks along (radians, 0 = +X, pi/2 = +Y). arm_keys: [(frame, arms pose name)] to change
-    what the hands do during the shot (poses blend over ~8 frames)."""
+    what the hands do during the shot (poses blend over ~8 frames). acts: acting keys, see act_at (keyed every 2 frames
+    so a startle can snap in ~0.1 s); 'shake' adds a fast tremble (fear, the jet shuddering)."""
     arm, new, real = _load(name, tint)
     roots = [o for o in new if o.parent is None]
     bpy.context.view_layer.update()
@@ -179,18 +212,23 @@ def seated(name, hips, face, frames, arms='yoke', tint=None, idle=1.0, seed=1, a
     for o in hidden: o.hide_viewport = True
     rnd = random.Random(seed)
     keys = arm_keys or [(1, arms)]
-    step = 6
+    step = step or (2 if acts else 6)
     roles = [r for r, _, _ in POSES['base'] + POSES['yoke']]
     for f in range(1, frames + 1 + step, step):
         cur = keys[0][1]
         for kf, a in keys:
             if f >= kf: cur = a
         t = f / 24.0
-        jit = {'neck': Vector((0.04 * math.sin(t * 0.7 + seed), 0.05 * math.sin(t * 0.43 + seed * 2), 0)) * idle,
-               'spine2': Vector((0.015 * math.sin(t * 1.6 + seed), 0, 0)) * idle}
+        a, aa = act_at(acts, (f - 1) / 24.0)
+        if aa: cur = aa
+        sh = a.get('shake', 0.0)
+        jit = {'neck': Vector((0.04 * math.sin(t * 0.7 + seed), 0.05 * math.sin(t * 0.43 + seed * 2), 0)) * idle
+                       + Vector((math.sin(t * 23 + seed), math.sin(t * 19 + seed * 3), 0)) * 0.03 * sh,
+               'spine2': Vector((0.015 * math.sin(t * 1.6 + seed), 0, 0)) * idle + Vector((math.sin(t * 17 + seed), 0, 0)) * 0.02 * sh,
+               'r_fore': Vector((0, 0, math.sin(t * 29 + seed))) * 0.04 * sh, 'l_fore': Vector((0, 0, math.sin(t * 31 + seed))) * 0.04 * sh}
         for pb in arm.pose.bones: pb.rotation_quaternion = (1, 0, 0, 0)
         bpy.context.view_layer.update()
-        pose(arm, tb, face, cur, jit)
+        pose(arm, tb, face, cur, jit, a)
         for r in roles + ['head']:
             if r in tb: arm.pose.bones[tb[r]].keyframe_insert('rotation_quaternion', frame=f)
         for sd in 'lr':

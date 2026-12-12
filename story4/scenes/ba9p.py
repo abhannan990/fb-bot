@@ -1,9 +1,10 @@
 """WITNESS BA9 pilot v2 (1 min, characters only, no narrator): cold open in the cockpit panic.
 Reuses the ba9t sets; timeline witness/ba9p/shots.json, voices witness/ba9p/script.json."""
-import bpy, math
+import bpy, math, random
 from mathutils import Vector
 from story4 import kit as K
 from story4.scenes import ba9t as B
+from witness import crew
 
 # engine flame-outs relative to the start of p_engines (voice: four at 2.2 s, two 9.6, one 12.0, three 13.75; shot starts 8.6)
 P_ENG_START = 8.6
@@ -18,9 +19,87 @@ def _cockpit_set(dur, fire_keys, engines='glow'):
     return r
 
 
-def p_open(dur):     # 0.0 black -> blue fire flares on the windscreen; "Engine failure! Number four!" "Shut it down. Fire drill."
+# ------------------------------------------------------------------ panic tools (cuts inside a shot, jolts, warnings)
+def cut_cam(segs, dur, jolts=()):
+    """segs: [(t0, t1, loc0, loc1, tgt0, tgt1, lens, shake)] -> one camera that CUTS between angles inside the beat
+    (constant keys at each cut so motion blur never smears across it). jolts: [(t, size)] turbulence kicks that decay."""
+    c = B.cam(segs[0][6]); n = int(round(dur * K.FPS)); rnd = random.Random(5); ph = [rnd.random() * 9 for _ in range(6)]
+    cuts = set()
+    for f in range(n + 1):
+        t = f / K.FPS
+        sg = next((g for g in segs if g[0] <= t < g[1]), segs[-1])
+        u = K.ease((t - sg[0]) / max(sg[1] - sg[0], 1e-6))
+        loc = Vector(sg[2]).lerp(Vector(sg[3]), u); tgt = Vector(sg[4]).lerp(Vector(sg[5]), u)
+        amp = sg[7] + sum(a * math.exp(-(t - tj) / 0.35) for tj, a in jolts if t >= tj)
+        loc += Vector((math.sin(t * 13.1 + ph[0]), math.sin(t * 11.3 + ph[1]), math.sin(t * 15.7 + ph[2]))) * amp
+        tgt += Vector((math.sin(t * 9.3 + ph[3]), math.sin(t * 10.9 + ph[4]), math.sin(t * 12.1 + ph[5]))) * amp * 0.6
+        K.look_at(c, loc, tgt); c.data.lens = sg[6]
+        for dp in ('location', 'rotation_euler'): c.keyframe_insert(dp, frame=1 + f)
+        c.data.keyframe_insert('lens', frame=1 + f)
+        nxt = next((g for g in segs if g[0] <= t + 1 / K.FPS < g[1]), segs[-1])
+        if nxt is not sg: cuts.add(1 + f)
+    for idb in (c, c.data):
+        for fc in K.fcurves(idb):
+            for kp in fc.keyframe_points:
+                if int(round(kp.co.x)) in cuts: kp.interpolation = 'CONSTANT'
+    return c
+
+
+def master_warning(t_on, dur, loc=(0, -5.55, 3.05), engineer=True):
+    """red MASTER WARNING lamps flashing from t_on (0.25 s on / 0.25 s off) + a red wash on the faces"""
+    lamps = [K.point('mw_glare', loc, 0, (1.0, 0.05, 0.02), r=0.08)]
+    if engineer: lamps.append(K.point('mw_eng', (1.35, -7.0, 3.1), 0, (1.0, 0.05, 0.02), r=0.1))
+    lm = K.mat('mw_lens', (0.2, 0.0, 0.0), 0.0, 0.3, emit=(1.0, 0.04, 0.02), es=0.0)
+    for x in (-0.45, 0.45):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(loc[0] + x, loc[1] + 0.02, loc[2] - 0.05)); o = bpy.context.object
+        o.scale = (0.05, 0.015, 0.022); o.data.materials.append(lm)
+    em = lm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+    for f in range(1, int(dur * K.FPS) + 2):
+        t = (f - 1) / K.FPS; on = t >= t_on and int((t - t_on) / 0.25) % 2 == 0
+        for i, L in enumerate(lamps): L.data.energy = (5 if i == 0 else 4) * on; L.data.keyframe_insert('energy', frame=f)
+        em.default_value = 25.0 * on; em.keyframe_insert('default_value', frame=f)
+    for idb in [L.data for L in lamps] + [lm.node_tree]:
+        for fc in K.fcurves(idb):
+            for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+
+
+def panic_crew(dur, cap=(), fo=(), eng=(), cap_arms='yoke', fo_arms='throttle', eng_arms='panel'):
+    n = int(dur * K.FPS) + 2
+    crew.seated(B.CAPTAIN, B.SEAT_C, math.pi / 2, n, arms=cap_arms, seed=1, acts=list(cap), idle=1.4)
+    crew.seated(B.FO, B.SEAT_F, math.pi / 2, n, arms=fo_arms, seed=2, acts=list(fo), idle=1.4)
+    crew.seated(B.ENGINEER, B.SEAT_E, 0.15, n, arms=eng_arms, seed=3, acts=list(eng), idle=1.4)
+
+
+def p_open(dur):     # v1 (calm, slow 2 s start) kept as p_open_v1
     _cockpit_set(dur, [(0, 0), (0.5, 0), (0.62, 0.5), (0.85, 0.15), (1.2, 0.8), (dur, 1.0)])
     B.cockpit_cam(dur); B.cockpit_crew(dur)
+
+
+p_open_v1 = p_open
+
+# panic cold open (ba9x timing: "Engine failure! Number four!" at 0.5 s, "Shut it down. Fire drill." ~3.5 s, beat 6.9 s)
+CAP_HEAD, FO_HEAD, ENG_HEAD = (-0.6, -6.12, 3.22), (0.6, -6.12, 3.22), (0.82, -7.02, 3.22)
+
+
+def p_panic_open(dur):
+    _cockpit_set(dur, [(0, 0.3), (0.12, 0.9), (0.3, 0.4), (0.5, 1.0), (dur, 1.0)])
+    B.cockpit_cam(0.1); bpy.data.objects.remove(bpy.context.scene.camera)       # only the cockpit prep (glass cut, gauges)
+    master_warning(0.5, dur)
+    panic_crew(dur,
+        cap=[(0, {'lean': 0, 'yaw': 0, 'pitch': 0, 'shake': 0.3}), (0.15, {'lean': -0.14, 'pitch': -14}),
+             (0.75, {'yaw': 0}), (0.95, {'yaw': -65, 'pitch': -4, 'lean': -0.05}), (2.6, {'yaw': -62}),
+             (2.95, {'yaw': 0, 'lean': 0.28, 'pitch': 8, 'shake': 0.8}), (3.3, {'arms': 'throttle'}), (dur, {'lean': 0.3})],
+        fo=[(0, {'lean': 0, 'yaw': 0, 'pitch': 0, 'shake': 0.3}), (0.15, {'lean': -0.12, 'pitch': -16}),
+            (0.9, {'yaw': 0}), (1.15, {'yaw': -55, 'pitch': -2}), (2.4, {'yaw': -50}),
+            (2.75, {'yaw': 0, 'lean': 0.32, 'pitch': -18, 'shake': 0.9}), (4.0, {'arms': 'panel'}), (dur, {'lean': 0.36})],
+        eng=[(0, {'lean': 0.1, 'yaw': 0, 'body': 0.5, 'shake': 0.5}), (0.3, {'yaw': 0}),
+             (0.55, {'yaw': 72, 'lean': 0.3, 'pitch': -6, 'shake': 1.2}), (2.3, {'yaw': 66}), (4.3, {'yaw': 66}),
+             (4.8, {'yaw': 0, 'lean': 0.32, 'pitch': 12}), (dur, {'yaw': -6})])
+    cut_cam([(0.0, 0.45, (0.05, -7.0, 3.48), (0.02, -6.75, 3.44), (0, -4.4, 2.6), (0, -4.4, 2.6), 20, 0.004),
+             (0.45, 2.05, (1.32, -6.5, 3.34), (1.24, -6.6, 3.3), (0.84, -7.0, 3.2), (0.84, -7.0, 3.2), 32, 0.006),
+             (2.05, 3.3, (0.12, -7.55, 3.5), (0.1, -7.35, 3.46), (0, -5.6, 3.05), (0, -5.6, 3.05), 22, 0.006),
+             (3.3, dur, (-0.05, -5.62, 3.36), (-0.12, -5.72, 3.32), (-0.6, -6.08, 3.18), (-0.6, -6.08, 3.2), 30, 0.005)],
+            dur, jolts=[(0.12, 0.03), (0.5, 0.02), (3.3, 0.015)])
 
 
 def p_engines(dur):  # 8.6 behind the jet: engines two, one, three flame out (four is already dark)
@@ -34,12 +113,17 @@ def p_gauges(dur):   # 15.0 the engineer's panel: every needle falls, every FAIL
     B.s7(dur)
 
 
-def p_mayday(dur):   # 17.6 the first officer on the radio: "Mayday, mayday, mayday..."
+def p_mayday(dur):   # the first officer on the radio: "Mayday, mayday, mayday..." (hand on the mic, hunched, shaking)
     _cockpit_set(dur, [(0, 1.0), (dur, 0.85)], engines='dead')
-    B.cockpit_cam(dur); B.cockpit_crew(dur)
-    c = bpy.context.scene.camera        # re-aim: over the captain's shoulder onto the first officer
-    c.animation_data_clear()
-    K.path_cam(c, lambda u: ((-0.2 + 0.05 * u, -7.0 + 0.12 * u, 3.42), (0.75, -5.3, 3.0)), dur, shake=0.002)
+    B.cockpit_cam(0.1); bpy.data.objects.remove(bpy.context.scene.camera)
+    master_warning(0.0, dur)
+    panic_crew(dur,
+        cap=[(0, {'lean': 0.25, 'yaw': 0, 'pitch': 6, 'shake': 0.7}), (2.6, {'yaw': -30}), (3.6, {'yaw': -30}), (4.0, {'yaw': 0}), (dur, {'lean': 0.3})],
+        fo=[(0, {'lean': 0.3, 'yaw': 0, 'pitch': 4, 'shake': 0.8, 'arms': 'pa'}), (1.5, {'pitch': 10}), (3.0, {'pitch': 0, 'lean': 0.36}),
+            (5.0, {'yaw': 10}), (dur, {'yaw': 0})],
+        eng=[(0, {'lean': 0.3, 'yaw': 0, 'pitch': 12, 'body': 0.5, 'shake': 0.8}), (dur, {'yaw': 10})])
+    cut_cam([(0.0, 3.6, (-0.15, -7.0, 3.42), (-0.12, -6.85, 3.42), (0.75, -5.3, 3.0), (0.75, -5.3, 3.0), 20, 0.004),
+             (3.6, dur, (1.08, -5.68, 3.34), (1.02, -5.78, 3.3), FO_HEAD, (0.6, -6.1, 3.2), 32, 0.005)], dur, jolts=[(1.2, 0.012), (4.6, 0.015)])
 
 
 def p_wide(dur):     # 24.6 tiny dark jet high over the clouds; Jakarta: "you have lost number four engine?"
@@ -48,9 +132,16 @@ def p_wide(dur):     # 24.6 tiny dark jet high over the clouds; Jakarta: "you ha
     K.path_cam(c, lambda u: ((-330 + 40 * u, -260 + 30 * u, 90 - 10 * u), (0, -30 + 10 * u, -20)), dur)
 
 
-def p_negative(dur): # 28.8 back in the cockpit: "Negative! All four engines!"
+def p_negative(dur): # "Negative! All four engines!" shouted into the mic, close on the first officer
     _cockpit_set(dur, [(0, 0.9), (dur, 0.8)], engines='dead')
-    B.cockpit_cam(dur, lens=24); B.cockpit_crew(dur)
+    B.cockpit_cam(0.1); bpy.data.objects.remove(bpy.context.scene.camera)
+    master_warning(0.0, dur)
+    panic_crew(dur,
+        cap=[(0, {'lean': 0.3, 'yaw': 0, 'shake': 0.8}), (dur, {'lean': 0.3})],
+        fo=[(0, {'lean': 0.25, 'yaw': 0, 'pitch': 0, 'shake': 1.0, 'arms': 'pa'}), (0.1, {'lean': 0.42, 'pitch': 12}), (0.6, {'pitch': -4}),
+            (1.0, {'pitch': 10}), (1.6, {'lean': 0.4, 'pitch': 0}), (dur, {'lean': 0.3, 'yaw': -15})],
+        eng=[(0, {'lean': 0.3, 'yaw': 0, 'body': 0.5, 'shake': 0.8})])
+    cut_cam([(0.0, dur, (1.02, -5.76, 3.32), (0.94, -5.86, 3.28), FO_HEAD, (0.6, -6.1, 3.2), 34, 0.006)], dur, jolts=[(0.1, 0.02)])
 
 
-SHOTS = [p_open, p_engines, p_gauges, p_mayday, p_wide, p_negative, B.s4, B.s_pa, B.s8, B.s10]
+SHOTS = [p_panic_open, p_engines, p_gauges, p_mayday, p_wide, p_negative, B.s4, B.s_pa, B.s8, B.s10]
