@@ -13,7 +13,7 @@ FPS = 24
 WHO = {'captain': 'crew_captain', 'fo': 'crew_fo', 'engineer': 'crew_engineer', 'attendant': 'crew_attendant',
        'passenger': 'woman_young', 'passenger2': 'man_south_asian'}
 RINGS = {'crew_captain': 4, 'crew_fo': 3, 'crew_engineer': 3, 'crew_attendant': 0}
-JAW_DEG = 13.0
+JAW_DEG = 20.0          # r21: 13 deg read as closed lips in the dim cockpit
 
 
 # ------------------------------------------------------------------ outside Blender: mouth.json from the voice track
@@ -318,7 +318,7 @@ def drive(story, beat_start, dur):
     # everyone blinks every 2.5-5 s (closing 3 frames, opening 4)
     import random
     for a in [o for o in bpy.data.objects if o.type == 'ARMATURE' and o.get('jaw_meshes')]:
-        rnd = random.Random(hash(a.name) & 0xffff); t = rnd.uniform(0.3, 2.0)
+        rnd = random.Random(__import__("zlib").crc32(a.name.encode())); t = rnd.uniform(0.3, 2.0)   # stable across render parts (str hash is randomised per process)
         keys = []
         while t < dur:
             f = 1 + int(t * FPS); keys += [(f - 1, 0.0), (f + 1, 1.0), (f + 2, 1.0), (f + 5, 0.0)]; t += rnd.uniform(2.5, 5.0)
