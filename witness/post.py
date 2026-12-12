@@ -54,12 +54,13 @@ def chunks(line, maxw=9):
         if merged and (len(c) <= 2 or len(merged[-1]) <= 1) and len(merged[-1]) + len(c) <= 12: merged[-1] = merged[-1] + c
         else: merged.append(c)
     out = merged
-    return [(c[0]['s'], c[-1]['e'] + 0.25, ' '.join(x['w'] for x in c)) for c in out]
+    who = line.get('who', 'narrator')
+    return [(c[0]['s'], c[-1]['e'] + 0.25, ' '.join(x['w'] for x in c), who) for c in out]
 
 
 def subs_at(subs, t):
-    for s, e, txt in subs:
-        if s - 0.05 <= t < e: return txt
+    for s, e, txt, who in subs:
+        if s - 0.05 <= t < e: return txt, who
     return None
 
 
@@ -94,8 +95,14 @@ def finish(im, t, shots, subs):
             text_c(d, (W / 2, H / 2), T['text'], font('BebasNeue-Regular.ttf', 150), (240, 236, 226, int(245 * a)), spacing=18)
     st = subs_at(subs, t)
     if st:
-        f = font('Inter-Medium.otf', 38)
-        d.text((W / 2, y0 + fh + (H - y0 - fh) / 2), st, font=f, fill=(238, 238, 238, 255), anchor='mm')
+        txt, who = st; f = font('Inter-Medium.otf', 38); yc = y0 + fh + (H - y0 - fh) / 2
+        if who == 'narrator':     # the aircraft's own voice: soft blue, slanted, so it never reads as a crew member
+            nl = Image.new('RGBA', (W, 120), (0, 0, 0, 0))
+            ImageDraw.Draw(nl).text((W / 2, 60), txt, font=f, fill=(172, 204, 238, 255), anchor='mm')
+            sh = 0.2; nl = nl.transform(nl.size, Image.AFFINE, (1, sh, -sh * 60, 0, 1, 0), Image.BICUBIC)
+            lay.alpha_composite(nl, (0, int(yc - 60)))
+        else:
+            d.text((W / 2, yc), txt, font=f, fill=(238, 238, 238, 255), anchor='mm')
     can.paste(lay, (0, 0), lay)
     return can
 
