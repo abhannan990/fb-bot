@@ -46,3 +46,9 @@ model sofa_02
 model modern_arm_chair_01
 hdri qwantani_dusk_2
 hdri kloofendal_48d_partly_cloudy_puresky
+hdri derelict_airfield_01
+hdri kloofendal_48d_partly_cloudy_puresky
+tex dry_ground_01
+tex muddy_tracks
+model namaqualand_rocks_01
+model dry_branches_medium_01
