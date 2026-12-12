@@ -26,7 +26,7 @@ for f in dict.fromkeys(FILES):
 cast = next(iter(glob.glob('/kaggle/input/**/cast.blend', recursive=True)), None); log['cast'] = cast
 env = dict(os.environ, CAST_BLEND=cast or '')
 w, h = RES.split('x'); t0 = time.time()
-cmd = f'{BL} -b -P {R}/story4/reel.py -- {R}/witness/{STORY}/shots.json {SCENE} {T}/frames {w} {h} {SPP} GPU --only {ONLY} --part {PART}'
+cmd = f'{BL} -b -P {R}/story4/reel.py -- {R}/witness/{STORY}/shots.json {SCENE} {T}/frames {w} {h} {SPP} GPU --only {ONLY} --chunk {PART}'
 print('$', cmd, flush=True)
 r = subprocess.run(cmd, shell=True, env=env, capture_output=True, text=True)
 log['render_s'] = round(time.time() - t0); log['frames'] = len(glob.glob(f'{T}/frames/*.jpg'))

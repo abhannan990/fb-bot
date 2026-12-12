@@ -88,7 +88,7 @@ jobs:
           RES=$(python3 -c "import json;r=json.load(open('witness/$STORY/shots.json')).get('res',[1920,804]);print(r[0],r[1])")
           read W H <<< "$RES"
           OPT=""; if [ -n "$ONLY" ]; then OPT="--only $(python3 -c "a,b='$ONLY'.split('-');print(','.join(map(str,range(int(a),int(b)+1))))")"; fi
-          timeout 285m python /tmp/run_reel.py witness/$STORY/shots.json $SCENE /tmp/frames $W $H $SPP CPU $OPT --part ${{ matrix.part }}/$PARTS 2>&1 | grep -E "^shot|Error|Traceback" || true
+          timeout 285m python /tmp/run_reel.py witness/$STORY/shots.json $SCENE /tmp/frames $W $H $SPP CPU $OPT --chunk ${{ matrix.part }}/$PARTS 2>&1 | grep -E "^shot|Error|Traceback" || true
           ls /tmp/frames | wc -l
           mv /tmp/frames/render_log.json /tmp/frames/render_log_p${{ matrix.part }}.json || true
       - uses: actions/upload-artifact@v4
