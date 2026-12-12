@@ -200,11 +200,8 @@ def _lip_slit(o, ws, mouth, up, fwd, left):
         for j in nb[i]:
             if j not in seen: seen.add(j); todo.append(j)
     cen = sorted((du(i) for i in seen if lat(i) < 0.006), reverse=True)
-    slit = cen[0] if cen else -0.008
-    for a, b in zip(cen, cen[1:]):                 # walk down the upper lip; a jump > 3 mm means we crossed into the lower lip
-        if a - b > 0.003: break
-        slit = b
-    if not (-0.016 < slit < 0.002): slit = -0.008
+    slit = cen[-1] if cen else 0.0                 # r27: the flood stops exactly at the upper lip's edge (lower lip is not connected)
+    if not (-0.016 < slit < 0.009): slit = 0.0
     upper = {i for i in seen if du(i) >= slit - 0.0004}
     print('dbg lips slit', o.name, round(slit, 4), 'upper', len(upper), 'reached', len(seen), 'region', len(R), 'centre du', [round(x, 4) for x in cen[-6:]], flush=True)
     return slit, upper
