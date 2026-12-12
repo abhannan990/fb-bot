@@ -1,2 +1,2 @@
 117119498076938  The Biker Guy  tasks: MANAGE,CREATE_CONTENT,MODERATE,MESSAGING,ADVERTISE,ANALYZE,MANAGE_LEADS,VIEW_MONETIZATION_INSIGHTS
-configured page 100094501278348: NO ACCESS (Unsupported get request. Object with ID '100094501278348' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api)
+configured page 117119498076938: The Biker Guy, can post: yes
