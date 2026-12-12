@@ -10,7 +10,7 @@ Jack (caller) and Ollie (expert) speak with the same Kokoro voices as the lives.
     python -m live.shorts auto [--upload]                                 # pick what is due, make it, post it
 
 Safe pace (new channel, spam rules): at most SHORTS_MAX a day (default 4), SHORTS_GAP minutes apart
-(default 90), never two Shorts for the same match and kind. SHORTS=0 turns posting off.
+(default 90), never two Shorts for the same match and kind. CRICKET_SHORTS=0 turns posting off.
 """
 import datetime as dt
 import json
@@ -514,8 +514,8 @@ def due(now=None):
 
 
 def run_auto(upload_it=False, out_dir="previews/shorts"):
-    if os.environ.get("SHORTS", "1") == "0":
-        log("Shorts are off (SHORTS=0)")
+    if os.environ.get("CRICKET_SHORTS", "1") == "0":
+        log("Cricket Shorts are off (CRICKET_SHORTS=0)")
         return
     rows = _load_log()
     now = time.time()

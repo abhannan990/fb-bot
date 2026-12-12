@@ -2,7 +2,7 @@ name: Cricket Shorts (preview before big matches, result after)
 
 # Started every 30 minutes by the Live watcher. Each run makes and posts at most ONE Short, and only when one is due:
 # a "who wins?" preview 1-5 hours before a big match we stream, or a result Short after it. At most SHORTS_MAX a day
-# (default 4), SHORTS_GAP minutes apart (default 90), never twice for the same match. Turn off: variable SHORTS = 0.
+# (default 4), SHORTS_GAP minutes apart (default 90), never twice for the same match. Turn off: variable CRICKET_SHORTS = 0.
 # A push to a claude/** branch that changes live/shorts.py renders two samples into previews/shorts/ (nothing posted).
 on:
   workflow_dispatch:
@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   shorts:
-    if: vars.SHORTS != '0'
+    if: vars.CRICKET_SHORTS != '0'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
