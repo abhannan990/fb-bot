@@ -210,6 +210,8 @@ class Stats:
 
 
 DEMO_NAMES = ["Rahul", "Ayesha", "Sameer K", "Priya", "Hamza", "Vikram", "Zainab", "Arjun", "Fatima", "Rohan"]
+DEMO_EN = ["what a shot!", "SIX coming this over", "great bowling", "OUT next ball, watch", "FOUR for sure",
+           "come on!!", "so tight now", "big over this", "4 please", "need a wicket"]
 DEMO_LINES = ["kya shot tha yaar", "SIX aayega is over", "bowler ne kamaal kar diya", "OUT hoga dekhna",
               "FOUR pakka", "come on!!", "match full tight hai", "ye over important hai", "4 lagega", "wicket chahiye"]
 
@@ -224,7 +226,8 @@ def demo():
             time.sleep(rnd.uniform(1.5, 4))
             i = rnd.randrange(len(DEMO_NAMES))
             who, name = f"demo{i}", DEMO_NAMES[i]
-            txt = rnd.choice(DEMO_LINES + ["FOUR", "SIX", "OUT"])
+            lines = DEMO_LINES if os.environ.get("LIVE_LANG", "en").lower() in ("hi", "ur") else DEMO_EN
+            txt = rnd.choice(lines + ["FOUR", "SIX", "OUT"])
             st.names[who] = name
             st._vote(who, txt)
             with st.lock:

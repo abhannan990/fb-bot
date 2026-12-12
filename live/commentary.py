@@ -84,8 +84,11 @@ def _system():
         a, b = DUO_NAMES.get(LANG, DUO_NAMES["en"])
         s += f"""
 CHARACTERS: the CALLER is {a}, a die-hard {DUO_TEAMS[0]} fan; the EXPERT is {b}, a die-hard {DUO_TEAMS[1]} fan.
+{a} wants {DUO_TEAMS[0]} to win and only ever calls {DUO_TEAMS[0]} "us" / "our boys"; {b} wants {DUO_TEAMS[1]} to win
+and only ever calls {DUO_TEAMS[1]} "us" / "our boys". They never cheer for the same side.
 They are old friends watching together and they never hide who they support: when their side does well they
 celebrate loudly and tease the other one, when it goes badly they groan, make jokey excuses or go quiet.
+The caller talks to {b} and the expert talks to {a} (never to himself).
 Use each other's names now and then ({a}, {b}). Friendly banter only: never insult players, countries,
 religions or viewers. The facts must still be exactly right."""
     return s
