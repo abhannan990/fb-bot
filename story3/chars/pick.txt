@@ -1,8 +1,2 @@
-# uid slug  (CC-BY: credit the author in every video description; credits.json is written on fetch)
-# WITNESS #1 assets
-e36d53fd8322429b9a0232155f8fb5c9 b747_200_white   # Boeing 747 200 - zairiq-zairiq-123-pixar-cars-bfdi (by, 18207 faces)
-9da44b791c0a4781a40d4749ab63e3aa b747_200b_hd   # Boeing 747-200B - Marco Aero (by, 324724 faces)
-74c6aceed86b4a41aaad3b93afc3e262 turbofan_cutaway   # Turbine | Turbofan Engine | Jet Engine - blenderbirb (by, 235986 faces)
-4293edb2f4aa4cb3bac49c6afb8c0b86 cabin_pieces   # Airplane Cabin Pieces. - drspalumbo (by, 9870 faces)
-b40dfe1527ca429b8c136573a3969e95 a380_interior   # airbus a380 x-liner air with interior - Sakuri-Avlinear (by, 127771 faces)
-6e56e0105aca48c59ddff25d9c17f2c0 b747_untextured   # Boeing-747 (UNTEXTURED) - MIKErowaveoven (by-sa, 123776 faces)
+# 12 Dec military detailed-model test (old list restored after fetch)
+098195c920b645e3af7ae7a744caeda2 panzer4   # Panzer IV (by, 244077 faces)
