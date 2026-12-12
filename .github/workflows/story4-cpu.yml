@@ -119,7 +119,7 @@ jobs:
           W=${RES%x*}; H=${RES#*x}
           case "$SCENE" in door*) W=720; H=1280;; esac     # Tier 2 Eevee on CPU: 720p, compose upscales to 1080x1920
           case "$SCENE" in sub|stab) W=720; H=1280; SPP=16;; esac
-          case "$SCENE" in gunner) W=720; H=1280; SPP=10;; esac
+          case "$SCENE" in gunner) W=540; H=960; SPP=4;; esac   # flat low-poly look: 4 spp + denoise + upscale looks the same, ~3x faster
           # machine scenes build in seconds: interleave frames (every N-th) so heavy shots spread over all machines;
           # scenes with MPFB people (slow builds) use SPLIT=chunk
           case "$SCENE" in door|door2|stab) SPLIT=chunk;; *) SPLIT=part;; esac  # fast Tier 1 settings (A/B: 720p + upscale, 16 spp look the same)
