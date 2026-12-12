@@ -1,0 +1,41 @@
+name: Cricket 3D - find models
+
+# queries.txt changed -> search Sketchfab for free commercial-use cricket models (CC0/BY/BY-SA), picture sheets
+# in previews/cricket3d/. pick.txt + "[fetch]" in the commit message -> download them into the run's artifact.
+on:
+  push:
+    branches: ["claude/cricket-3d"]
+    paths: ["tools/cricket3d/queries.txt", "tools/cricket3d/pick.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Search
+        if: ${{ !contains(github.event.head_commit.message, '[fetch]') }}
+        run: |
+          pip install -q pillow
+          MAXFACES=400000 python tools/cricket3d/sketchfab.py search tools/cricket3d/queries.txt previews/cricket3d
+      - name: Fetch picked models
+        if: ${{ contains(github.event.head_commit.message, '[fetch]') }}
+        env:
+          SKETCHFAB_TOKEN: ${{ secrets.SKETCHFAB_TOKEN }}
+        run: |
+          python tools/cricket3d/sketchfab.py fetch tools/cricket3d/pick.txt /tmp/models
+          find /tmp/models -size +90M -print -delete
+          du -sh /tmp/models/* || true
+      - uses: actions/upload-artifact@v4
+        if: ${{ contains(github.event.head_commit.message, '[fetch]') }}
+        with: { name: cricket3d-models, path: /tmp/models, retention-days: 90 }
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add previews/cricket3d 2>/dev/null || true
+          git commit -qm "cricket3d: model search [skip ci]" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true

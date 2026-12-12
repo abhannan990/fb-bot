@@ -1,0 +1,8 @@
+cricket player
+cricket batsman
+cricket bowler
+cricket stadium
+cricket ground
+cricket bat
+cricket helmet
+cricket stumps
