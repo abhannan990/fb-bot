@@ -1,7 +1,4 @@
 ba9f
-16 8.0 105 1280 536 16
-22 7.0 40 1280 536 16
-22 7.0 130 1280 536 16
 27 6.0 79 1280 536 16
 15 6.0 90 1280 536 16
-# r13 FO mask on nearest-head armature, start-again reaction shots, cheer/note cabin camera debug
+# r14 cabin: cheer camera higher/forward, note without raised arm

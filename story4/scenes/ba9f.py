@@ -178,10 +178,11 @@ def f_note(dur):             # cabin, masks hanging, haze: "I'm writing to my ki
     B.cabin(haze=0.1, lights=0.7, real_seats=[], sphere_from=99)
     B.masks(dur, t_drop=-5.0, rows=B.ROWS[6:12])
     near = [(-0.95, B.ROWS[8]), (-0.45, B.ROWS[8])]
-    _pax(near, [[k(0, lean=0.25, pitch=22, shake=0.3, arms='panel')], [k(0, lean=0.05, yaw=-25, pitch=4, shake=0.2), k(3.5, yaw=-35)]])
+    _pax(near, [[k(0, lean=0.25, pitch=22, shake=0.3)], [k(0, lean=0.05, yaw=-25, pitch=4, shake=0.2), k(3.5, yaw=-35)]])
     hy = B.ROWS[8] + 0.24
     c = B.cam(35)
     K.path_cam(c, lambda u: ((-0.55 + 0.05 * u, hy + 1.1 - 0.12 * u, 0.02), (-0.7, hy, -0.15)), dur, shake=0.002)
+    _debug_cam(c)
 
 
 def f_mask(dur):             # FO's oxygen mask is broken: "My mask... it's not working. I can't get any air!"
@@ -192,7 +193,7 @@ def f_mask(dur):             # FO's oxygen mask is broken: "My mask... it's not 
     bpy.context.scene.frame_set(1); bpy.context.view_layer.update()
     arms = [o for o in bpy.data.objects if o.type == 'ARMATURE']
     arm = min(arms, key=lambda a: (crew.head_pos(a) - Vector(FO_FACE)).length)   # the FO = head nearest the right seat
-    print('o2 mask on', arm.name, tuple(round(v, 2) for v in crew.head_pos(arm)))
+    print('dbg o2 mask on', arm.name, tuple(round(v, 2) for v in crew.head_pos(arm)))
     oxygen_mask(arm)
     cam_fo(dur, push=0.1, jolts=[(0.8, 0.008)])
 
@@ -307,7 +308,8 @@ def f_cheer(dur):            # cabin: passengers cheering (faces, from the front
     _pax(seats, acts)
     hy = B.ROWS[8] + 0.24
     c = B.cam(30)
-    K.path_cam(c, lambda u: ((-0.45 + 0.1 * u, hy + 1.05 - 0.08 * u, 0.32), (-0.45, hy - 0.3, -0.2)), dur, shake=0.002)
+    # high and further forward so raised arms never reach the lens (runner cast arms are longer than the local stand-in)
+    K.path_cam(c, lambda u: ((-0.42 + 0.08 * u, hy + 1.75 - 0.12 * u, 0.62), (-0.45, hy - 0.2, -0.15)), dur, shake=0.002)
     _debug_cam(c)
 
 
@@ -320,8 +322,8 @@ def _debug_cam(c):
         bb = [o.matrix_world @ Vector(v) for v in o.bound_box]
         lo = Vector([min(v[i] for v in bb) for i in range(3)]); hi = Vector([max(v[i] for v in bb) for i in range(3)])
         if all(lo[i] <= p[i] <= hi[i] for i in range(3)):
-            print('CAMDBG inside bbox of', o.name, tuple(round(v, 2) for v in lo), tuple(round(v, 2) for v in hi))
-    print('CAMDBG cam', tuple(round(v, 2) for v in p))
+            print('dbg cam inside bbox of', o.name, tuple(round(v, 2) for v in lo), tuple(round(v, 2) for v in hi))
+    print('dbg cam', tuple(round(v, 2) for v in p))
 
 
 def f_pa_again(dur):         # captain PA, calm: "Ladies and gentlemen, we've managed to get the engines going again."
