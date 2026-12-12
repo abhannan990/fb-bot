@@ -17,6 +17,15 @@ on:
       lang:
         description: "Commentary language: en, hi or ur"
         default: "en"
+      style:
+        description: "Screen template: t5, t4..."
+        default: "t5"
+      event:
+        description: "Exact match as league/event (overrides team). Team LIST = only list recent finished matches"
+        default: ""
+      demo_chat:
+        description: "1 = example viewer names in chat and the prediction league (samples only)"
+        default: "1"
   push:
     branches: ["claude/**"]
     paths: ["live/**", ".github/workflows/live-test.yml"]
@@ -27,7 +36,7 @@ permissions:
 jobs:
   replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -66,26 +75,41 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           LIVE_LANG: ${{ github.event.inputs.lang || 'en' }}
-          LIVE_STYLE: t4
+          LIVE_TTS: ${{ vars.LIVE_TTS || 'kokoro' }}   # same natural voices as the football show (Kokoro), never runs out
+          LIVE_STYLE: ${{ github.event.inputs.style || 't5' }}
+          LIVE_DEMO_CHAT: ${{ github.event.inputs.demo_chat || '1' }}
           LIVE_PREFETCH_WAIT: "1"
         run: |
           TEAM="${{ github.event.inputs.team || 'Dubai Capitals' }}"
           BALLS="${{ github.event.inputs.balls || '14' }}"
           SECS="${{ github.event.inputs.seconds || '180' }}"
+          EVENT="${{ github.event.inputs.event }}"
+          if [ "$TEAM" = "LIST" ]; then
+            mkdir -p previews && PYTHONPATH=. python tools/recent_matches.py 10 previews/recent-matches.json
+            git config user.name "live-test-bot"; git config user.email "actions@users.noreply.github.com"
+            git add previews/recent-matches.json && git commit -qm "live test: recent matches" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
+            exit 0
+          fi
+          if [ -n "$EVENT" ]; then
+            python -m live.stream --replay --league "${EVENT%/*}" --event "${EVENT#*/}" --from-ball "-$BALLS" --gap 16 --seconds "$SECS" --out replay.mp4
+            ls -la replay.mp4; exit 0
+          fi
           python -m live.stream --replay --team "$TEAM" --from-ball "-$BALLS" --gap 16 --seconds "$SECS" --out replay.mp4 \
           || python -m live.stream --replay --team "Pakistan" --from-ball "-$BALLS" --gap 16 --seconds "$SECS" --out replay.mp4 \
           || python -m live.stream --replay --team "Jersey,Canada,Nepal,Bhutan" --from-ball "-$BALLS" --gap 16 --seconds "$SECS" --out replay.mp4
           ls -la replay.mp4
       - name: Save a small preview in the repo (previews/)
+        if: ${{ github.event.inputs.team != 'LIST' }}
         run: |
           mkdir -p previews
-          ffmpeg -loglevel error -y -i replay.mp4 -vf scale=-2:720 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 96k previews/live-replay.mp4
+          ffmpeg -loglevel error -y -i replay.mp4 -vf scale=-2:720 -c:v libx264 -preset veryfast -crf 25 -c:a aac -b:a 128k previews/live-replay.mp4
           for s in 20 60 100 154; do ffmpeg -loglevel error -y -ss $s -i replay.mp4 -frames:v 1 -q:v 3 -strict unofficial previews/frame-$s.jpg || true; done
           git config user.name "live-test-bot"
           git config user.email "actions@users.noreply.github.com"
           git add previews assets/logos
           git commit -m "live test: replay preview" && git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" || true
       - uses: actions/upload-artifact@v4
+        if: ${{ github.event.inputs.team != 'LIST' }}
         with:
           name: live-replay
           path: replay.mp4

@@ -63,6 +63,11 @@ def photo(name, team):
     if PL._own_photo(name):
         return True
     if has and e.get("source") == "web":
+        if PL.CRICINFO_IDS.get(PL.slug(name)) and not e.get("espn_none"):
+            try:   # upgrade to ESPN's studio headshot once when ESPN has one
+                PL.get(name, team, refresh=False, ctx=e.get("ctx"))
+            except Exception:
+                pass
         return True
     try:
         path, _ = PL.get(name, team, refresh=True, ctx=CTX.get(team))
@@ -95,6 +100,7 @@ def main(argv=None):
         try:
             m = espn.Match(lg, ev)
             info = m.load_info()
+            PL.register_ids(info.get("roster_ids"))   # ESPN studio headshot by Cricinfo id: the surest photo
         except Exception as e:
             log(f"could not load {name}: {e}")
             continue
@@ -135,8 +141,12 @@ def main(argv=None):
             missing = []
             for n in names:
                 if n not in found and time.time() > deadline:
-                    missing.append(n + " (not searched yet)")
-                    continue
+                    e = PL._index().get(PL.slug(n)) or {}
+                    if PL._own_photo(n) or (e.get("file") and os.path.exists(os.path.join(PL.LIB_DIR, e["file"]))):
+                        found[n] = True   # out of time, but he already has a photo
+                    else:
+                        missing.append(n + " (not searched yet)")
+                        continue
                 if n not in found:
                     log(f"Player: {n} ({team})")
                     found[n] = photo(n, team)

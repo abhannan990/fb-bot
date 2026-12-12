@@ -154,7 +154,13 @@ def _pkt(iso):
 
 def make(info, score_line, players, out_path, label=None, channel="AH CRICKET", fetch=True, sub=None):
     """Thumbnail in the style set by THUMB_STYLE (v4 default: big cut-out faces, giant LIVE; v3: the old one)."""
-    if os.environ.get("THUMB_STYLE", "v4") == "v4":
+    style = os.environ.get("THUMB_STYLE", "v5")
+    if style == "v5":
+        try:
+            return make_v5(info, score_line, players, out_path, label, channel, fetch, sub)
+        except Exception as e:
+            print(f"thumb v5 failed ({e}), using v4")
+    if style in ("v4", "v5"):
         try:
             return make_v4(info, score_line, players, out_path, label, channel, fetch, sub)
         except Exception as e:
@@ -195,6 +201,135 @@ def _rim(im, color=(255, 255, 255), r=7):
     out.alpha_composite(rim)
     out.alpha_composite(im)
     return out
+
+
+def _figure(team_rgb, h, bowler=False):
+    """No photo: the 3D player figure from the live screen, as a team-colour silhouette."""
+    p = os.path.join(os.path.dirname(ASSETS), "assets", "figures", "bowler.png" if bowler else "batter_shot.png")
+    if not os.path.exists(p):
+        p = os.path.join(ASSETS, "figures", "bowler.png" if bowler else "batter_shot.png")
+    fig = Image.open(p).convert("RGBA")
+    fig = fig.resize((int(fig.width * h / fig.height), h), Image.LANCZOS)
+    a = fig.getchannel("A")
+    lum = ImageOps.autocontrast(ImageOps.grayscale(fig.convert("RGB")), cutoff=2)
+    dark = tuple(int(c * 0.22) for c in team_rgb)
+    mid = tuple(min(255, int(c * 0.85 + 30)) for c in team_rgb)
+    body = ImageOps.colorize(lum, black=dark, mid=mid, white=(255, 250, 235), midpoint=110).convert("RGBA")
+    body.putalpha(a)
+    return body
+
+
+def _burst(size, color, rays=18):
+    """Soft light rays from the centre (behind the players)."""
+    w, h = size
+    m = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(m)
+    import math
+    cx, cy = w // 2, int(h * 0.42)
+    for i in range(rays):
+        a0 = 2 * math.pi * i / rays
+        a1 = a0 + math.pi / rays * 0.55
+        R = w
+        d.polygon([(cx, cy), (cx + R * math.cos(a0), cy + R * math.sin(a0)), (cx + R * math.cos(a1), cy + R * math.sin(a1))], fill=70)
+    m = m.filter(ImageFilter.GaussianBlur(6))
+    glow = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(glow).ellipse((cx - 520, cy - 420, cx + 520, cy + 420), fill=200)
+    glow = glow.filter(ImageFilter.GaussianBlur(160))
+    from PIL import ImageChops
+    m = ImageChops.add(m, glow)
+    out = Image.new("RGBA", (w, h), color + (0,))
+    out.putalpha(m)
+    return out
+
+
+def make_v5(info, score_line, players, out_path, label=None, channel="AH CRICKET", fetch=True, sub=None):
+    """1920x1080, built to stop the scroll on a phone: two huge players with glowing team-colour rims facing off,
+    a light burst between them, one giant line "PAK vs IND", a red LIVE badge and one short label. No clutter,
+    no local time (international audience)."""
+    teams = info.get("teams", [])[:2]
+    c1, c2 = _rgb(teams[0]), _rgb(teams[1])
+    if sum(abs(a - b) for a, b in zip(c1, c2)) < 120:
+        c2 = SECOND.get((teams[1].get("name") or "").lower(), (200, 30, 50))
+    a1 = (teams[0].get("abbr") or teams[0]["name"][:3]).upper()
+    a2 = (teams[1].get("abbr") or teams[1]["name"][:3]).upper()
+    canvas = _bg(c1, c2)
+    canvas = Image.alpha_composite(canvas, Image.new("RGBA", (W, H), (0, 0, 0, 70)))
+    canvas.alpha_composite(_burst((W, H), (255, 236, 170)))
+    # a lightning seam between the two colours
+    d = ImageDraw.Draw(canvas)
+    seam = [(W * 0.56, 0), (W * 0.505, H * 0.38), (W * 0.535, H * 0.40), (W * 0.47, H * 0.75), (W * 0.50, H * 0.76), (W * 0.44, H)]
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(lay).line(seam, fill=(255, 255, 255, 255), width=10, joint="curve")
+    gl = lay.filter(ImageFilter.GaussianBlur(18))
+    canvas.alpha_composite(gl); canvas.alpha_composite(gl); canvas.alpha_composite(lay)
+
+    tags = []
+    for i, pl in enumerate(players[:2]):
+        name, team = pl[0], pl[1]
+        side = 0 if team == teams[0].get("name") else 1 if team == teams[1].get("name") else i
+        col = c1 if side == 0 else c2
+        cut = _cutout(name, team, 1000, fetch=fetch)
+        if cut is None:
+            cut = _figure(col, 980, bowler=(side == 1))
+        if cut.width > 900:
+            cut = cut.crop(((cut.width - 900) // 2, 0, (cut.width + 900) // 2, cut.height))
+        glowc = tuple(min(255, int(v * 0.4 + 160)) for v in col)
+        cut = _rim(cut, glowc, 10)
+        x = -40 if side == 0 else W - cut.width + 40
+        canvas.alpha_composite(cut, (x, H - cut.height + 10))
+        tags.append((side, name.split()[-1].upper(), (pl[2] if len(pl) > 2 else "") or ""))
+    d = ImageDraw.Draw(canvas)
+    cx = W // 2
+    # LIVE badge, top centre
+    f = font("anton", 120)
+    tw = d.textlength("LIVE", font=f)
+    bw, bh = tw + 150, 150
+    x0, y0 = cx - bw / 2, 40
+    badge = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(badge)
+    bd.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), 30, fill=(230, 20, 40, 255))
+    canvas.alpha_composite(badge.filter(ImageFilter.GaussianBlur(22)))
+    canvas.alpha_composite(badge)
+    d = ImageDraw.Draw(canvas)
+    d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), 30, outline=WHITE, width=6)
+    d.ellipse((x0 + 34, y0 + bh / 2 - 24, x0 + 82, y0 + bh / 2 + 24), fill=WHITE)
+    _text(d, (x0 + 105 + tw / 2, y0 + bh / 2 + 4), "LIVE", f, WHITE, anchor="mm")
+    # the one big line
+    big = f"{a1} vs {a2}"
+    fb = _fit(d, big, "anton", 300, 1250)
+    yb = H - 210
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).text((cx + 12, yb + 16), big, font=fb, fill=(0, 0, 0, 220), anchor="mm")
+    canvas.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+    d = ImageDraw.Draw(canvas)
+    _text(d, (cx, yb), big, fb, YELLOW, 16, (0, 0, 0), "mm")
+    # short label above it (match / state), white pill
+    lab = ((sub or score_line or label or info.get("description") or info.get("format") or "") + "").upper().strip()
+    if lab:
+        fl = _fit(d, lab, "anton", 70, 900)
+        lw = d.textlength(lab, font=fl) + 70
+        yl = yb - 205
+        d.rounded_rectangle((cx - lw / 2, yl - 50, cx + lw / 2, yl + 50), 50, fill=WHITE)
+        _text(d, (cx, yl + 2), lab, fl, (10, 10, 10), anchor="mm")
+    # player tags: small angled badges near the shoulders
+    for side, nm, tg in tags:
+        if not tg:
+            continue
+        txt = tg.upper()
+        ft = font("anton", 70)
+        tw = d.textlength(txt, font=ft) + 60
+        tag = Image.new("RGBA", (int(tw) + 20, 120), (0, 0, 0, 0))
+        td = ImageDraw.Draw(tag)
+        td.rounded_rectangle((10, 10, tw + 10, 110), 18, fill=YELLOW, outline=(0, 0, 0), width=6)
+        td.text(((tw + 20) / 2, 62), txt, font=ft, fill=(10, 10, 10), anchor="mm")
+        tag = tag.rotate(6 if side == 0 else -6, expand=True, resample=Image.BICUBIC)
+        canvas.alpha_composite(tag, (60 if side == 0 else W - tag.width - 60, 300))
+    d = ImageDraw.Draw(canvas)
+    _text(d, (W - 30, 50), channel, font("bold", 38), WHITE, 5, (0, 0, 0), "ra")
+    canvas.convert("RGB").save(out_path, quality=90, subsampling=0)
+    if os.path.getsize(out_path) > 1_900_000:
+        canvas.convert("RGB").save(out_path, quality=80)
+    return out_path
 
 
 def make_v4(info, score_line, players, out_path, label=None, channel="AH CRICKET", fetch=True, sub=None):

@@ -1,0 +1,5 @@
+FreeSansBold.ttf is from GNU FreeFont (https://www.gnu.org/software/freefont/).
+License: GNU General Public License v3 or later, with the font exception:
+"As a special exception, if you create a document which uses this font, and embed this font or unaltered
+portions of this font into the document, this font does not by itself cause the resulting document to be
+covered by the GNU General Public License." Used here only to draw Hindi (Devanagari) words on the stream.

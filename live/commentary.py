@@ -65,6 +65,35 @@ Rules:
 - No hashtags, emojis, quotes or stage directions.
 Answer only with JSON."""
 
+# Two fan characters instead of a neutral box (LIVE_DUO=0 turns it off): each backs one side, they celebrate,
+# groan and tease each other. Viewers come back for people, not for numbers.
+DUO = os.environ.get("LIVE_DUO", "1") != "0"
+DUO_NAMES = {"hi": ("Sameer", "Neha"), "ur": ("Sameer", "Neha"), "en": ("Jack", "Ollie")}
+DUO_TEAMS = []
+
+
+def set_duo(view):
+    """The caller backs the side that batted first, the expert the other side (set once per match)."""
+    if DUO and not DUO_TEAMS and view and view.get("bat_team") and view.get("bowl_team"):
+        DUO_TEAMS[:] = [view["bat_team"], view["bowl_team"]]
+
+
+def _system():
+    s = SYSTEM.format(lang=LANG_RULES.get(LANG, LANG_RULES["ur"]))
+    if DUO and DUO_TEAMS:
+        a, b = DUO_NAMES.get(LANG, DUO_NAMES["en"])
+        s += f"""
+CHARACTERS: the CALLER is {a}, a die-hard {DUO_TEAMS[0]} fan; the EXPERT is {b}, a die-hard {DUO_TEAMS[1]} fan.
+{a} wants {DUO_TEAMS[0]} to win and only ever calls {DUO_TEAMS[0]} "us" / "our boys"; {b} wants {DUO_TEAMS[1]} to win
+and only ever calls {DUO_TEAMS[1]} "us" / "our boys". They never cheer for the same side.
+They are old friends watching together and they never hide who they support: when their side does well they
+celebrate loudly and tease the other one, when it goes badly they groan, make jokey excuses or go quiet.
+The caller talks to {b} and the expert talks to {a} (never to himself).
+Use each other's names now and then ({a}, {b}). Friendly banter only: never insult players, countries,
+religions or viewers. The facts must still be exactly right."""
+    return s
+
+
 BALL_ASK = """BALL FACTS: {facts}
 MATCH: {match}
 RECENT: {recent}
@@ -103,6 +132,8 @@ CHAT_TOPICS = [
     "the last wicket and how it changed the match",
     "ask the viewers a question about who will win and invite them to comment, then answer it yourselves",
     "the fielding side's captaincy: field and bowling changes they might try",
+    "friendly banter: each of you says why your own team is going to win from here and teases the other",
+    "the chat prediction league: remind viewers to type FOUR, SIX or OUT in the chat before every over to score points",
 ]
 
 # ---------- built-in lines (used when the AI is not available) ----------
@@ -421,7 +452,7 @@ class Writer:
 
     def _groq(self, prompt):
         import requests
-        sysmsg = SYSTEM.format(lang=LANG_RULES.get(LANG, LANG_RULES["ur"]))
+        sysmsg = _system()
         for model in list(self.groq_models):
             if self.groq_off.get(model, 0) > time.time():
                 continue
@@ -469,7 +500,7 @@ class Writer:
         if self.client is True:              # no Gemini key: built-in lines
             return None
         for model in list(self.models):
-            cfg = {"system_instruction": SYSTEM.format(lang=LANG_RULES.get(LANG, LANG_RULES["ur"])),
+            cfg = {"system_instruction": _system(),
                    "temperature": 1.0, "max_output_tokens": 600, "response_mime_type": "application/json"}
             if self.no_think:
                 cfg["thinking_config"] = {"thinking_budget": 0}
@@ -498,6 +529,7 @@ class Writer:
     # ---------- per ball ----------
     def ball(self, ev, view):
         """[(text, is_expert, excited)] for this ball."""
+        set_duo(view)
         f = ev.facts()
         big = ev.kind in BIG
         out = []
@@ -560,6 +592,7 @@ class Writer:
     # ---------- between balls ----------
     def chat(self, view):
         """A short exchange to fill a pause: [(text, is_expert, excited)]."""
+        set_duo(view)
         if self.client and self._room(False):
             self.topic = (getattr(self, "topic", -1) + 1) % len(CHAT_TOPICS)
             topic = CHAT_TOPICS[self.topic]
@@ -575,6 +608,21 @@ class Writer:
                 return out[:4]
         s = self.stat(view)
         return [(s, True, False)] if s else []
+
+    def shout(self, names):
+        """Read out the viewers who called the last over right (prediction league)."""
+        who = ", ".join(names[:-1]) + (" और " if LANG in ("hi", "ur") else " and ") + names[-1] if len(names) > 1 else names[0]
+        if LANG in ("hi", "ur"):
+            opts = [f"Prediction League! {who}, आपकी prediction बिल्कुल सही निकली, आपको एक point मिला!",
+                    f"वाह {who}! आपने ये over पहले ही पकड़ लिया था। Leaderboard पर point मिल गया!",
+                    f"शाबाश {who}! एकदम सही call. अगले over के लिए chat में लिखिए FOUR, SIX या OUT."]
+        else:
+            opts = [f"Prediction League! {who}, you called that over right, one point to you!",
+                    f"Well played {who}! Spot on. Type FOUR, SIX or OUT for the next over."]
+        self.shout_i = getattr(self, "shout_i", -1) + 1
+        t = opts[self.shout_i % len(opts)]
+        self.recent.append(t)
+        return [(t, self.shout_i % 2 == 1, True)]
 
     def prematch(self, info, minutes_left=None):
         """Talk before the first ball: [(text, is_expert, excited)]."""
