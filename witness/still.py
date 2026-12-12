@@ -12,7 +12,7 @@ for line in open(lst):
     if len(p) < 6 or line.startswith('#'): continue
     shot, dur, fr, w, h, spp = int(p[0]), float(p[1]), int(p[2]), int(p[3]), int(p[4]), int(p[5])
     t = time.time(); sc = K.reset(); K.setup_render(sc, w, h, spp, gpu=False)
-    os.environ['FACE_INNER'] = '0' if 'inner0' in p[6:] else '1'
+    os.environ['FACE_INNER'] = '1' if 'inner1' in p[6:] else '0'
     M.SHOTS[shot](dur)
     try:                                      # mouths: story = $WITNESS_STORY or the scene name; beat start from its shots.json
         import json

@@ -13,6 +13,7 @@ FPS = 24
 WHO = {'captain': 'crew_captain', 'fo': 'crew_fo', 'engineer': 'crew_engineer', 'attendant': 'crew_attendant',
        'passenger': 'woman_young', 'passenger2': 'man_south_asian'}
 RINGS = {'crew_captain': 4, 'crew_fo': 3, 'crew_engineer': 3, 'crew_attendant': 0}
+JAW_GAIN, JAW_MAX = 0.3, 0.35   # r33: up to ~35% of the 20 deg key reads as natural speech; wider shows stretched inner lips
 JAW_DEG = 20.0          # r21: 13 deg read as closed lips in the dim cockpit
 
 
@@ -268,7 +269,7 @@ def jaw_key(arm, objs):
             rel = v - mouth; du = rel.dot(up); lat = abs(rel.dot(left)); dep = (v - hinge).dot(fwd)
             if body:
                 if i in upper: continue                                    # the upper lip never moves with the jaw
-                if os.environ.get('FACE_INNER', '1') == '1' and du >= slit - 0.0003 and lat < 0.026 and rel.dot(fwd) > -0.03: continue   # r31: inner upper-lip skin was pulled into 'fangs'
+                if os.environ.get('FACE_INNER', '0') == '1' and du >= slit - 0.0003 and lat < 0.026 and rel.dot(fwd) > -0.03: continue   # r31: inner upper-lip skin was pulled into 'fangs'
                 du -= (slit + 0.003) * (1 - sm(lat, 0.022, 0.034))        # lower lip's top edge (at the slit) gets full weight
             if is_teeth: w = 1.0 if i in low_teeth else 0.0           # r28: midline cut stretched the upper teeth into fangs
             elif is_tongue: w = 0.5 * sm(-du, -0.01, 0.01)
@@ -370,7 +371,7 @@ def drive(story, beat_start, dur):
                 for j, v in enumerate([0.0] + ln['open'] + [0.0]):
                     f = 1 + int(round((t0 + (j - 1) / fps) * FPS))
                     if f < -2 or f > dur * FPS + 3 or f == f_prev: continue
-                    kb.value = v; kb.keyframe_insert('value', frame=f); f_prev = f
+                    kb.value = min(JAW_MAX, v * JAW_GAIN); kb.keyframe_insert('value', frame=f); f_prev = f
         n += 1
     if n: print('dbg lips', story, 'lines', n, flush=True)
     # everyone blinks every 2.5-5 s (closing 3 frames, opening 4)

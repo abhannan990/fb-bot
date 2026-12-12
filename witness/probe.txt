@@ -1,5 +1,4 @@
 ba9p ba9x
-7 7.7 60 1280 536 8 jaw06
-7 7.7 60 1280 536 8 jaw06 inner0
-7 7.7 60 1280 536 8 jaw03 inner0
-# r33 A/B at 60% / 30% open: inner-lip rule on vs off
+7 7.7 150 1280 536 16
+0 6.9 30 1280 536 16
+# r34 natural speech with gain 0.3 cap 0.35 (PA angle 2 + engineer shout)
