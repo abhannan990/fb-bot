@@ -1,0 +1,69 @@
+name: Cricket Shorts (preview before big matches, result after)
+
+# Started every 30 minutes by the Live watcher. Each run makes and posts at most ONE Short, and only when one is due:
+# a "who wins?" preview 1-5 hours before a big match we stream, or a result Short after it. At most SHORTS_MAX a day
+# (default 4), SHORTS_GAP minutes apart (default 90), never twice for the same match. Turn off: variable SHORTS = 0.
+# A push to a claude/** branch that changes live/shorts.py renders two samples into previews/shorts/ (nothing posted).
+on:
+  workflow_dispatch:
+    inputs:
+      upload: { description: "Post to YouTube (1) or only make it (0)", default: "1" }
+  push:
+    branches: ["claude/**"]
+    paths: ["live/shorts.py", ".github/workflows/cricket-shorts.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cricket-shorts
+  cancel-in-progress: false
+
+jobs:
+  shorts:
+    if: vars.SHORTS != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get -qq install -y ffmpeg >/dev/null || true
+          pip install -q -r requirements.txt kokoro-onnx
+      - name: Samples (push)
+        if: github.event_name == 'push'
+        run: |
+          python -m live.shorts render 20921 1557468 result previews/shorts/sample-result.mp4
+          python - <<'PY'
+          import time, subprocess
+          from live import auto, espn
+          now = time.time()
+          for lg, ev, st, name, start in espn.matches(extra=True, keep=lambda n, ln: auto.priority(n, ln) is not None):
+              if st == "pre":
+                  subprocess.run(["python", "-m", "live.shorts", "render", lg, ev, "preview", "previews/shorts/sample-preview.mp4"], check=False)
+                  break
+          PY
+      - name: Make and post (watcher / button)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          SHORTS_MAX: ${{ vars.SHORTS_MAX || '4' }}
+          SHORTS_GAP: ${{ vars.SHORTS_GAP || '90' }}
+          SHORTS_PRIVACY: ${{ vars.SHORTS_PRIVACY }}
+          LIVE_MAX: ${{ vars.LIVE_MAX || '2' }}
+        run: python -m live.shorts auto ${{ inputs.upload == '0' && ' ' || '--upload' }}
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f data/shorts-posted.json previews/shorts 2>/dev/null || true
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then git reset -q previews/shorts 2>/dev/null || true; fi
+          git diff --cached --quiet || git commit -qm "shorts: log"
+          git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"

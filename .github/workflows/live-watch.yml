@@ -40,6 +40,9 @@ jobs:
             if [ $((n % 12)) -eq 1 ]; then
               gh api -X POST "repos/$REPO/actions/workflows/football-schedule.yml/dispatches" -f ref=main || true
             fi
+            if [ $((n % 6)) -eq 1 ]; then      # cricket Shorts: check every 30 minutes (posts only when one is due)
+              gh api -X POST "repos/$REPO/actions/workflows/cricket-shorts.yml/dispatches" -f ref=main || true
+            fi
             sleep 300
           done
       - name: Hand over to a new watcher
