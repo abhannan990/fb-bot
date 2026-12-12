@@ -1,6 +1,7 @@
 name: witness-kaggle
 # Push witness/kaggle.txt "<story> <scene> <spp> <beats e.g. 6,7,8,9> <kernels>" -> those beats rendered by Blender Cycles on
 # free Kaggle T4 GPUs (frames interleaved over the kernels) -> artifacts frames-k* (compose with witness-compose: "<gh run>,<this run> <story>").
+# Add a 6th word "fetch" to only collect the outputs of kernels that are still running / finished after the 5 h poll gave up.
 # The realistic cast (cast.blend, our own MakeHuman people) goes to a PRIVATE Kaggle dataset <user>/witness-cast. Nothing is published.
 on:
   push:
@@ -27,6 +28,7 @@ jobs:
       - name: Cast to a private Kaggle dataset
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
+          read STORY SCENE SPP ONLY K MODE < witness/kaggle.txt; [ "$MODE" = fetch ] && exit 0
           ID=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=cast-blend&per_page=5" -q '[.artifacts[] | select(.expired | not)][0].workflow_run.id')
           mkdir -p /tmp/ds && gh run download "$ID" -R "$GITHUB_REPOSITORY" -n cast-blend -D /tmp/ds && ls -la /tmp/ds
           cat > /tmp/ds/dataset-metadata.json <<META
@@ -48,7 +50,7 @@ jobs:
       - run: pip install -q "kaggle>=1.8" six
       - name: Render on a Kaggle T4
         run: |
-          read STORY SCENE SPP ONLY K < witness/kaggle.txt; K=${K:-2}
+          read STORY SCENE SPP ONLY K MODE < witness/kaggle.txt; K=${K:-2}
           RES=$(python3 -c "import json;r=json.load(open('witness/$STORY/shots.json')).get('res',[1280,536]);print(f'{r[0]}x{r[1]}')")
           mkdir -p /tmp/k && sed -e "s|__REF__|$GITHUB_SHA|" -e "s|__STORY__|$STORY|" -e "s|__SCENE__|$SCENE|" -e "s|__RES__|$RES|" -e "s|__SPP__|$SPP|" \
             -e "s|__ONLY__|$ONLY|" -e "s|__PART__|${{ matrix.part }}/$K|" witness/kaggle/kernel_template.py > /tmp/k/kernel.py
@@ -58,7 +60,7 @@ jobs:
            "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
            "machine_shape": "NvidiaTeslaT4", "dataset_sources": ["${KAGGLE_USERNAME}/witness-cast"], "competition_sources": [], "kernel_sources": []}
           META
-          kaggle kernels push -p /tmp/k
+          [ "$MODE" = fetch ] || kaggle kernels push -p /tmp/k
           for i in $(seq 1 320); do
             sleep 60; S=$(kaggle kernels status "${KAGGLE_USERNAME}/${KSLUG}" 2>&1 | tail -1); echo "$(date -u +%H:%M) $i $S"
             echo "$S" | grep -qiE 'complete|error|cancel' && break
