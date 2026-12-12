@@ -95,6 +95,13 @@ def do_pages(cfg):
         lines.append(f"{p['id']}  {p['name']}  tasks: {','.join(p.get('tasks', []))}")
     if not lines:
         lines.append("token works but manages no Pages")
+    pid = str(cfg["facebook"].get("page_id", ""))
+    if pid.isdigit():   # can the token act for the configured Page, even if it isn't listed above?
+        chk = requests.get(f"{g}/{pid}", params={"fields": "name,access_token", "access_token": token}, timeout=30).json()
+        if "error" in chk:
+            lines.append(f"configured page {pid}: NO ACCESS ({chk['error'].get('message')})")
+        else:
+            lines.append(f"configured page {pid}: {chk.get('name')}, can post: {'yes' if chk.get('access_token') else 'no'}")
     STATUS.mkdir(exist_ok=True)
     (STATUS / "pages.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     log("pages: " + " | ".join(lines))
