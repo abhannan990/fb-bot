@@ -12,8 +12,6 @@ import threading
 import time
 import zipfile
 
-import requests
-
 API = "https://api.github.com"
 WORKFLOW = "football-replay3d.yml"
 
@@ -38,6 +36,7 @@ class Replays:
         return {"Authorization": f"Bearer {self.token}", "Accept": "application/vnd.github+json"}
 
     def request(self, spec):
+        import requests
         if not self.on or spec["id"] in self.asked:
             return False
         self.asked.add(spec["id"])
@@ -56,6 +55,7 @@ class Replays:
         return True
 
     def _fetch(self, spec):
+        import requests
         name = f"replay3d-{spec['id']}"
         end = time.time() + self.wait
         time.sleep(240)

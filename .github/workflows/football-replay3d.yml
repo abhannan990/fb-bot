@@ -12,7 +12,7 @@ on:
         required: true
       shards:
         description: "Runners to render on"
-        default: "8"
+        default: "10"
   push:
     branches: ["claude/football**"]
     paths: ["football/replay3d/test-spec.json"]
@@ -32,7 +32,7 @@ jobs:
       - id: p
         env:
           SPEC: ${{ inputs.spec }}
-          N: ${{ inputs.shards || '8' }}
+          N: ${{ inputs.shards || '10' }}
         run: |
           if [ -n "$SPEC" ]; then printf '%s' "$SPEC" > spec.json; else cp football/replay3d/test-spec.json spec.json; fi
           python -c "import json;print('id='+json.load(open('spec.json'))['id'])" >> "$GITHUB_OUTPUT"
