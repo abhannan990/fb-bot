@@ -217,8 +217,50 @@ def jaw_key(arm, objs):
         k = o.shape_key_add(name='jaw', from_mix=False); k.value = 0.0
         for i, d in disp.items(): k.data[i].co = k.data[i].co + d
         keyed += 1
+    try: blink_key(arm, objs, fwd, up, left)
+    except Exception as e: print('dbg blink failed', e, flush=True)
     arm['jaw_meshes'] = ','.join(o.name for o in objs if o.type == 'MESH' and o.data.shape_keys and 'jaw' in o.data.shape_keys.key_blocks)
     print('dbg jaw', arm.name, 'meshes', keyed, 'mouth', tuple(round(c, 3) for c in mouth), flush=True)
+
+
+def blink_key(arm, objs, fwd, up, left):
+    """'blink' shape key: upper eyelid skin rolls down over each eyeball (rotation about the eye centre)"""
+    bpy, Vector, Matrix = _bpy()
+    eyes = [o for o in objs if o.type == 'MESH' and 'high-poly' in o.name]
+    if not eyes: return
+    ev = _rest_verts(eyes[0])
+    cx = sum(ev, Vector()) / len(ev)
+    centres = []
+    for sgn in (1, -1):
+        side = [v for v in ev if (v - cx).dot(left) * sgn > 0]
+        if side: centres.append(sum(side, Vector()) / len(side))
+    if len(centres) < 2: return
+    rad = max(0.010, min(0.016, sum(abs((v - centres[0]).dot(left)) for v in ev if (v - cx).dot(left) > 0) / max(1, len([v for v in ev if (v - cx).dot(left) > 0])) * 1.7))
+    hg = arm.data.bones[__import__('story4.mocap', fromlist=['x']).find_bones(arm)['head']].name
+    for o in objs:
+        if o.type != 'MESH' or len(o.data.vertices) < 500: continue
+        nm = o.name.lower()
+        if any(k in nm for k in ('eye', 'brow', 'lash', 'hair', 'high-poly', 'teeth', 'tongue')) or not o.vertex_groups.get(hg): continue
+        ws = _rest_verts(o); inv = o.matrix_world.inverted_safe().to_3x3(); disp = {}
+        for i, v in enumerate(ws):
+            for ec in centres:
+                r = v - ec; d = r.length
+                if d > rad * 2.1 or r.dot(fwd) < -0.002: continue
+                h = r.dot(up)
+                if h < 0.0005: continue
+                lat = abs(r.dot(left))
+                w = (1.0 if d < rad * 1.45 else max(0.0, (rad * 2.1 - d) / (rad * 0.65))) * min(1.0, h / 0.0025) * (1.0 if lat < rad * 1.1 else max(0.0, 1 - (lat - rad * 1.1) / (rad * 0.6)))
+                if w <= 0: continue
+                ang = math.radians(-58) * w
+                R = Matrix.Rotation(ang, 3, left)
+                if (R @ (fwd * 0.01)).dot(up) > 0: R = Matrix.Rotation(-ang, 3, left)
+                disp[i] = inv @ ((ec + R @ r) - v)
+                break
+        if not disp: continue
+        if not o.data.shape_keys: o.shape_key_add(name='Basis', from_mix=False)
+        k = o.shape_key_add(name='blink', from_mix=False); k.value = 0.0
+        for i, d in disp.items(): k.data[i].co = k.data[i].co + d
+        print('dbg blink', arm.name, o.name, len(disp), 'verts, eye r', round(rad, 4), flush=True)
 
 
 def drive(story, beat_start, dur):
@@ -248,6 +290,18 @@ def drive(story, beat_start, dur):
                     kb.value = v; kb.keyframe_insert('value', frame=f); f_prev = f
         n += 1
     if n: print('dbg lips', story, 'lines', n, flush=True)
+    # everyone blinks every 2.5-5 s (closing 3 frames, opening 4)
+    import random
+    for a in [o for o in bpy.data.objects if o.type == 'ARMATURE' and o.get('jaw_meshes')]:
+        rnd = random.Random(hash(a.name) & 0xffff); t = rnd.uniform(0.3, 2.0)
+        keys = []
+        while t < dur:
+            f = 1 + int(t * FPS); keys += [(f - 1, 0.0), (f + 1, 1.0), (f + 2, 1.0), (f + 5, 0.0)]; t += rnd.uniform(2.5, 5.0)
+        for mn in a['jaw_meshes'].split(','):
+            o = bpy.data.objects.get(mn)
+            if not o or not o.data.shape_keys or 'blink' not in o.data.shape_keys.key_blocks: continue
+            kb = o.data.shape_keys.key_blocks['blink']
+            for f, v in keys: kb.value = v; kb.keyframe_insert('value', frame=max(1, f))
 
 
 def headset(arm):
