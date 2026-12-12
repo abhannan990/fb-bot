@@ -54,7 +54,7 @@
   "team": "Australia"
  },
  "alexandra-candler": {
-  "checked": 1797069877,
+  "checked": 1797073079,
   "file": null,
   "name": "Alexandra Candler",
   "team": "South Africa Women"
@@ -169,9 +169,14 @@
   "team": "Pakistan"
  },
  "ben-manenti": {
-  "checked": 1797070761,
-  "file": null,
+  "check": "ok, turn 0.05, white kit 39%",
+  "checked": 1797074214,
+  "credit": "espncricinfo.com",
+  "ctx": "BBL",
+  "file": "ben-manenti.jpg",
   "name": "Ben Manenti",
+  "score": 5.52,
+  "source": "web",
   "team": "Melbourne Renegades"
  },
  "bjorn-fortuin": {
@@ -191,9 +196,14 @@
   "team": "Sharjah Warriorz"
  },
  "brendan-doggett": {
-  "checked": 1797070842,
-  "file": null,
+  "check": "ok, turn 0.28",
+  "checked": 1797074603,
+  "credit": "geelongadvertiser.com.au",
+  "ctx": "BBL",
+  "file": "brendan-doggett.jpg",
   "name": "Brendan Doggett",
+  "score": 15.780000000000001,
+  "source": "web",
   "team": "Melbourne Renegades"
  },
  "caitlin-wyngaard": {
@@ -208,9 +218,14 @@
   "team": "South Africa Women"
  },
  "callum-stow": {
-  "checked": 1797070920,
-  "file": null,
+  "check": "ok, turn 0.23",
+  "checked": 1797074912,
+  "credit": "heraldsun.com.au",
+  "ctx": "BBL",
+  "file": "callum-stow.jpg",
   "name": "Callum Stow",
+  "score": 54.6,
+  "source": "web",
   "team": "Melbourne Renegades"
  },
  "calvin-harrison": {
@@ -301,7 +316,7 @@
   "team": "Sharjah Warriorz"
  },
  "daryl-mitchell": {
-  "checked": 1797069592,
+  "checked": 1797072773,
   "file": null,
   "name": "Daryl Mitchell",
   "team": "New Zealand"
@@ -390,7 +405,7 @@
   "team": "Dubai Capitals"
  },
  "eliz-mari-marx": {
-  "checked": 1797069907,
+  "checked": 1797073086,
   "file": null,
   "name": "Eliz-Mari Marx",
   "team": "South Africa Women"
@@ -475,9 +490,14 @@
   "team": "Sharjah Warriorz"
  },
  "glenn-phillips": {
-  "checked": 1797069761,
-  "file": null,
+  "check": "ok, turn 0.16",
+  "checked": 1797072981,
+  "credit": "news18.com",
+  "ctx": "Test",
+  "file": "glenn-phillips.jpg",
   "name": "Glenn Phillips",
+  "score": 47.47,
+  "source": "web",
   "team": "New Zealand"
  },
  "gulbadin-naib": {
@@ -555,9 +575,14 @@
   "team": "India Women"
  },
  "harry-dixon": {
-  "checked": 1797070959,
-  "file": null,
+  "check": "ok, turn 0.35",
+  "checked": 1797075072,
+  "credit": "townsvillebulletin.com.au",
+  "ctx": "BBL",
+  "file": "harry-dixon.jpg",
   "name": "Harry Dixon",
+  "score": 45.8,
+  "source": "web",
   "team": "Melbourne Renegades"
  },
  "harry-wallace": {
@@ -687,7 +712,7 @@
   "team": "England Under-19s"
  },
  "jake-fraser-mcgurk": {
-  "checked": 1797070456,
+  "checked": 1797073980,
   "file": null,
   "name": "Jake Fraser-McGurk",
   "team": "Melbourne Renegades"
@@ -815,13 +840,13 @@
   "team": "South Africa"
  },
  "josh-brown": {
-  "checked": 1797070495,
+  "checked": 1797073973,
   "file": null,
   "name": "Josh Brown",
   "team": "Melbourne Renegades"
  },
  "josh-inglis": {
-  "checked": 1797069474,
+  "checked": 1797072638,
   "file": null,
   "name": "Josh Inglis",
   "team": "Australia"
@@ -878,7 +903,7 @@
   "team": "Bangladesh"
  },
  "kranti-gaud": {
-  "checked": 1797070412,
+  "checked": 1797073745,
   "file": null,
   "name": "Kranti Gaud",
   "team": "India Women"
@@ -1013,7 +1038,7 @@
   "team": "Dubai Capitals"
  },
  "matt-hennig": {
-  "checked": 1797070882,
+  "checked": 1797074746,
   "file": null,
   "name": "Matt Hennig",
   "team": "Melbourne Renegades"
@@ -1222,7 +1247,7 @@
   "team": "South Africa Women"
  },
  "nonkululeko-mlaba": {
-  "checked": 1797070103,
+  "checked": 1797073324,
   "file": null,
   "name": "Nonkululeko Mlaba",
   "team": "South Africa Women"
@@ -1591,7 +1616,7 @@
   "team": "India Women"
  },
  "sneh-rana": {
-  "checked": 1797070282,
+  "checked": 1797073527,
   "file": null,
   "name": "Sneh Rana",
   "team": "India Women"
@@ -1766,7 +1791,7 @@
   "team": "Dubai Capitals"
  },
  "tom-rogers": {
-  "checked": 1797070802,
+  "checked": 1797074380,
   "file": null,
   "name": "Tom Rogers",
   "team": "Melbourne Renegades"

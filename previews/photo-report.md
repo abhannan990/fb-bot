@@ -1,13 +1,13 @@
 # Photos and logos for upcoming matches
 
-Checked 2026-12-12 09:53 UTC. To fix a missing photo, put a picture named after the player (e.g. `finn-allen.jpg`) in `assets/players/`. To fix a missing logo, put `team-name.png` in `assets/logos/`.
+Checked 2026-12-12 10:45 UTC. To fix a missing photo, put a picture named after the player (e.g. `finn-allen.jpg`) in `assets/players/`. To fix a missing logo, put `team-name.png` in `assets/logos/`.
 
 ## Australia v New Zealand
 Starts 2026-12-09T02:20:00Z
 
 Missing logos: New Zealand tour of Australia 2026/27 (tournament)
 - Australia: 10/11 photos. Missing: Josh Inglis
-- New Zealand: 9/11 photos. Missing: Daryl Mitchell, Glenn Phillips
+- New Zealand: 10/11 photos. Missing: Daryl Mitchell
 
 ## South Africa Women v India Women
 Starts 2026-12-09T08:00:00Z
@@ -20,15 +20,15 @@ Missing logos: India Women tour of South Africa 2026/27 (tournament)
 Starts 2026-12-12T09:50:00Z
 
 Logos: all found
-- Melbourne Renegades: 4/12 photos. Missing: Jake Fraser-McGurk, Josh Brown, Ben Manenti, Tom Rogers, Brendan Doggett, Matt Hennig, Callum Stow, Harry Dixon
-- Perth Scorchers: 3/12 photos. Missing: Aneurin Donald, Cooper Connolly, Zak Crawley, Aaron Hardie, Ashton Turner, Will Malajczuk, Calvin Harrison, Lance Morris, Joel Curtis
+- Melbourne Renegades: 8/12 photos. Missing: Josh Brown, Jake Fraser-McGurk, Tom Rogers, Matt Hennig
+- Perth Scorchers: 0/12 photos. Missing: Joel Curtis (not searched yet), Aneurin Donald (not searched yet), Cooper Connolly (not searched yet), Zak Crawley (not searched yet), Aaron Hardie (not searched yet), Ashton Turner (not searched yet), Will Malajczuk (not searched yet), Ashton Agar (not searched yet), Calvin Harrison (not searched yet), Jhye Richardson (not searched yet), Lance Morris (not searched yet), Mitchell Marsh (not searched yet)
 
 ## Abu Dhabi Knight Riders v Desert Vipers
 Starts 2026-12-12T14:30:00Z
 
 Missing logos: Desert Vipers
-- Abu Dhabi Knight Riders: 8/12 photos. Missing: Alishan Sharafu, Andre Fletcher, Arab Gul, Jason Holder
-- Desert Vipers: 8/12 photos. Missing: Andries Gous, Mujeeb Ur Rahman, Sanjay Pahal, Tom Curran
+- Abu Dhabi Knight Riders: 0/12 photos. Missing: Alishan Sharafu (not searched yet), Amshi de Silva (not searched yet), Andre Fletcher (not searched yet), Andre Russell (not searched yet), Arab Gul (not searched yet), Colin Munro (not searched yet), Finn Allen (not searched yet), Gulbadin Naib (not searched yet), Jason Holder (not searched yet), Moeen Ali (not searched yet), Sunil Narine (not searched yet), Tahir Zaman (not searched yet)
+- Desert Vipers: 0/12 photos. Missing: Andries Gous (not searched yet), Babar Azam (not searched yet), David Payne (not searched yet), Ethan D'Souza (not searched yet), Hasan Nawaz (not searched yet), Joe Clarke (not searched yet), Mujeeb Ur Rahman (not searched yet), Nangeyalia Khan (not searched yet), Sanjay Pahal (not searched yet), Shadab Khan (not searched yet), Shimron Hetmyer (not searched yet), Tom Curran (not searched yet)
 
 ## South Africa v Bangladesh
 Starts 2026-12-12T16:00:00Z
@@ -69,7 +69,7 @@ Missing logos: Dubai Capitals
 Starts 2026-12-13T14:30:00Z
 
 Missing logos: Desert Vipers
-- Desert Vipers: 8/12 photos. Missing: Andries Gous, Mujeeb Ur Rahman, Sanjay Pahal, Tom Curran
+- Desert Vipers: 0/12 photos. Missing: Andries Gous (not searched yet), Babar Azam (not searched yet), David Payne (not searched yet), Ethan D'Souza (not searched yet), Hasan Nawaz (not searched yet), Joe Clarke (not searched yet), Mujeeb Ur Rahman (not searched yet), Nangeyalia Khan (not searched yet), Sanjay Pahal (not searched yet), Shadab Khan (not searched yet), Shimron Hetmyer (not searched yet), Tom Curran (not searched yet)
 - Gulf Giants: 0/11 photos. Missing: Alzarri Joseph (not searched yet), Azmatullah Omarzai (not searched yet), David Miller (not searched yet), Haider Razzaq (not searched yet), Heinrich Klaasen (not searched yet), Ibrahim Zadran (not searched yet), Imran Mir (not searched yet), Liam Livingstone (not searched yet), Sagar Kalyan (not searched yet), Shubham Ranjane (not searched yet), Wahidullah Zadran (not searched yet)
 
 ## South Africa v Bangladesh
