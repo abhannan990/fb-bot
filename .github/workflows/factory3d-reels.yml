@@ -56,7 +56,7 @@ jobs:
           ls -la assets/music
       - name: Run
         env:
-          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_REELS_TOKEN || secrets.FB_PAGE_TOKEN }}
           FB_REELS_PAGE_ID: ${{ vars.FB_REELS_PAGE_ID }}
         run: |
           MODES="${{ github.event.inputs.modes }}"

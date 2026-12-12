@@ -16,7 +16,7 @@ Fast restoration Reels for the Factory 3D Facebook Page. Separate from the sport
 - `config.yaml` -> `facebook.mode`: `draft` (you press Publish in Meta Business Suite) until you're happy, then `publish`.
 
 ## Settings
-- Token: the repo secret `FB_PAGE_TOKEN` (the fb_bot token; it is swapped for the Page's own token).
+- Token: the repo secret `FB_REELS_TOKEN` (falls back to `FB_PAGE_TOKEN`). A user token is swapped for the Page's own token.
 - Page: repo variable `FB_REELS_PAGE_ID`, or `facebook.page_id` in `config.yaml`. `status/pages.txt` lists
   the Pages the token can manage after a run.
 - Music: `assets/music/sources.txt` (CC BY tracks, downloaded each run; the credit goes into every caption).
