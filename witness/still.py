@@ -23,6 +23,20 @@ for line in open(lst):
     except Exception as e: print('dbg lips skipped', e, flush=True)
     flags = p[6:]
     if 'eevee' in flags: K.eevee(sc)
+    for kname in ('jaw', 'blink'):            # test flags: jaw1 / blink1 force the shape key fully on
+        if kname + '1' in flags:
+            for o in bpy.data.objects:
+                if o.type == 'MESH' and o.data.shape_keys and kname in o.data.shape_keys.key_blocks:
+                    kb = o.data.shape_keys.key_blocks[kname]
+                    try: kb.keyframe_delete('value')                       # drop only this key's animation
+                    except Exception: pass
+                    from story4 import kit as KK
+                    if True:
+                        for fc in KK.fcurves(o.data.shape_keys):
+                            if fc.data_path == f'key_blocks["{kname}"].value':
+                                try: fc.keyframe_points.clear()
+                                except Exception: pass
+                    kb.value = 1.0
     sc.frame_set(fr); tb = time.time()
     if 'dbg' in flags:        # debug: flat bright light from the camera to see where things are
         cam = sc.camera; d = bpy.data.lights.new('dbg', 'SUN'); d.energy = 4.0; o = bpy.data.objects.new('dbg', d)
