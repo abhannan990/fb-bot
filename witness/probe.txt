@@ -1,4 +1,4 @@
 ba9p ba9x
 7 7.7 150 1280 536 16
 0 6.9 30 1280 536 16
-# r34 natural speech with gain 0.3 cap 0.35 (PA angle 2 + engineer shout)
+# r34 natural speech with gain 0.6 cap 0.4 (PA angle 2 + engineer shout)

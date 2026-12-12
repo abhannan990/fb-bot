@@ -13,7 +13,7 @@ FPS = 24
 WHO = {'captain': 'crew_captain', 'fo': 'crew_fo', 'engineer': 'crew_engineer', 'attendant': 'crew_attendant',
        'passenger': 'woman_young', 'passenger2': 'man_south_asian'}
 RINGS = {'crew_captain': 4, 'crew_fo': 3, 'crew_engineer': 3, 'crew_attendant': 0}
-JAW_GAIN, JAW_MAX = 0.3, 0.35   # r33: up to ~35% of the 20 deg key reads as natural speech; wider shows stretched inner lips
+JAW_GAIN, JAW_MAX = 0.6, 0.4   # r33: up to ~35% of the 20 deg key reads as natural speech; wider shows stretched inner lips
 JAW_DEG = 20.0          # r21: 13 deg read as closed lips in the dim cockpit
 
 
