@@ -44,3 +44,5 @@ model modular_urban_apartments_facade
 model modular_electricity_poles
 model sofa_02
 model modern_arm_chair_01
+hdri qwantani_dusk_2
+hdri kloofendal_48d_partly_cloudy_puresky
