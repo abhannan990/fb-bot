@@ -1,0 +1,42 @@
+name: Military Tech - post next Short every 6 hours
+
+# Every 6 hours (00, 06, 12, 18 UTC) uploads the next reel from story4/post/military.json that is not on the channel yet
+# (matched by title), public, to the Military Tech channel (secret YT_MILITARY_REFRESH_TOKEN). Nothing queued = nothing posted.
+# Pause: Actions variable MILITARY_POST = off.  Add a reel: append {file, title, description, tags} to the queue.
+on:
+  schedule:
+    - cron: "0 0,6,12,18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: { group: military-post, cancel-in-progress: false }
+
+jobs:
+  post:
+    if: vars.MILITARY_POST != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/explainer-shorts }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements.txt
+      - name: Post the next queued reel
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_MILITARY_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_MILITARY_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_MILITARY_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, re
+          from explainer import upload as U
+          norm = lambda s: re.sub(r"\W+", " ", s.lower()).strip()
+          tok = U.token(); done = {norm(v["title"]) for v in U.history(tok)}
+          q = [m for m in json.load(open("story4/post/military.json")) if norm(m["title"][:100]) not in done]
+          if not q: print("Queue empty: every queued reel is already on the channel."); raise SystemExit
+          m = q[0]; vid, st = U.upload(m["file"], m, tok=tok)
+          print("POSTED https://youtube.com/shorts/" + vid, st.get("privacyStatus"), "| left in queue:", len(q) - 1)
+          PY
