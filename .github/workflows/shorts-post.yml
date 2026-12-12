@@ -1,0 +1,68 @@
+name: Shorts - post next reel every 5 hours (Military, How It's Made, AH MARKETS)
+
+# Runs every hour. For each channel it posts the next reel from story4/post/<queue>.json that is not on the channel yet
+# (matched by title), PUBLIC, but only when the channel's last upload is at least ~5 hours old. So uploads land 5 h apart.
+# Empty queue = nothing posted (a slot is skipped rather than filled with a weak reel).
+# Pause one channel: Actions variable POST_MILITARY / POST_FACTORY / POST_MARKETS = off.
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    strategy:
+      fail-fast: false
+      matrix:
+        ch: [MILITARY, FACTORY, MARKETS]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: { group: "shorts-post-${{ matrix.ch }}", cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/explainer-shorts, sparse-checkout: story4/post, sparse-checkout-cone-mode: false }
+      - name: Anything queued?
+        id: q
+        env: { CH: "${{ matrix.ch }}", OFF: "${{ vars[format('POST_{0}', matrix.ch)] }}" }
+        run: |
+          f=story4/post/$(echo "$CH" | tr A-Z a-z).json
+          if [ "$OFF" = "off" ]; then echo "Paused (POST_$CH=off)"; exit 0; fi
+          if [ ! -f "$f" ] || [ "$(python3 -c "import json;print(len(json.load(open('$f'))))")" = 0 ]; then echo "Queue empty: $f"; exit 0; fi
+          echo "go=1" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.q.outputs.go == '1'
+        with: { ref: claude/explainer-shorts }
+      - uses: actions/setup-python@v5
+        if: steps.q.outputs.go == '1'
+        with: { python-version: "3.12", cache: pip }
+      - if: steps.q.outputs.go == '1'
+        run: pip install -q -r requirements.txt
+      - name: Post the next queued reel (if the last upload is 5 h old)
+        if: steps.q.outputs.go == '1'
+        env:
+          CH: ${{ matrix.ch }}
+          GAP_H: ${{ vars.POST_GAP_HOURS || '5' }}
+          YT_CLIENT_ID: ${{ secrets[format('YT_{0}_CLIENT_ID', matrix.ch)] || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets[format('YT_{0}_CLIENT_SECRET', matrix.ch)] || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets[format('YT_{0}_REFRESH_TOKEN', matrix.ch)] }}
+        run: |
+          python - <<'PY'
+          import datetime as dt, json, os, re
+          from explainer import upload as U
+          if not os.environ.get("YT_REFRESH_TOKEN"): print("No refresh token for", os.environ["CH"]); raise SystemExit
+          norm = lambda s: re.sub(r"\W+", " ", re.sub(r"#\w+", " ", s.lower())).strip()
+          tok = U.token(); hist = U.history(tok, pages=2)
+          done = {norm(v["title"]) for v in hist}
+          q = [m for m in json.load(open(f"story4/post/{os.environ['CH'].lower()}.json")) if norm(m["title"][:100]) not in done]
+          if not q: print("Queue empty: every queued reel is already on the channel."); raise SystemExit
+          now = dt.datetime.now(dt.timezone.utc)
+          last = max([t for v in hist for t in (v["uploaded"], v["publish_at"]) if t and t <= now], default=None)
+          gap = float(os.environ["GAP_H"]) - 0.25          # hourly cron jitter
+          if last and (now - last).total_seconds() < gap * 3600:
+              print(f"Last upload {last:%H:%M} UTC, under {os.environ['GAP_H']} h ago: wait."); raise SystemExit
+          m = q[0]; vid, st = U.upload(m["file"], m, tok=tok)
+          print("POSTED https://youtube.com/shorts/" + vid, st.get("privacyStatus"), "| left in queue:", len(q) - 1)
+          PY
