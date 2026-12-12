@@ -62,7 +62,7 @@ jobs:
         run: |
           MODES="${{ github.event.inputs.modes }}"
           if [ -z "$MODES" ]; then
-            if [ "${{ github.event_name }}" = "schedule" ]; then MODES="queue"; else MODES="pages prep queue"; fi
+            if [ "${{ github.event_name }}" = "schedule" ]; then MODES="queue"; else MODES="pages insights prep queue"; fi
           fi
           python autopost.py $MODES
       - name: Upload test previews

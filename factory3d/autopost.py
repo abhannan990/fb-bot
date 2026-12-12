@@ -107,6 +107,53 @@ def do_pages(cfg):
     log("pages: " + " | ".join(lines))
 
 
+def do_insights(cfg):
+    """Read-only Page audit: followers, latest posts/reels and their views, written to status/insights.md."""
+    g = f"https://graph.facebook.com/{cfg['facebook']['graph_version']}"
+    pid = cfg["facebook"]["page_id"]
+    tok = post.page_token(cfg)
+    def get(path, **params):
+        params["access_token"] = tok
+        try:
+            return requests.get(f"{g}/{path}", params=params, timeout=30).json()
+        except Exception as e:
+            return {"error": {"message": str(e)}}
+    out = [f"# Page audit {dt.datetime.utcnow():%Y-%m-%d %H:%M} UTC", ""]
+    info = get(pid, fields="name,followers_count,fan_count,category,about,link,verification_status")
+    out.append("## Page\n```\n" + json.dumps(info, indent=2) + "\n```")
+    for metric in ["page_impressions_unique", "page_post_engagements", "page_follows", "page_daily_follows_unique",
+                   "page_video_views", "page_views_total"]:
+        r = get(f"{pid}/insights", metric=metric, period="day", date_preset="last_28d")
+        if "error" in r:
+            out.append(f"- {metric}: error {r['error'].get('message', '')[:120]}")
+        else:
+            vals = [v.get("value") for d in r.get("data", []) for v in d.get("values", [])]
+            nums = [v for v in vals if isinstance(v, (int, float))]
+            out.append(f"- {metric} (28 days): total {sum(nums)}, per day {nums}")
+    posts = get(f"{pid}/posts", fields="id,created_time,message,permalink_url,shares,"
+                "reactions.summary(total_count),comments.summary(total_count)", limit=25)
+    out.append("\n## Latest posts")
+    for p in posts.get("data", []):
+        msg = (p.get("message") or "").replace("\n", " ")[:90]
+        out.append(f"- {p.get('created_time', '')[:10]} | reactions {p.get('reactions', {}).get('summary', {}).get('total_count', 0)}"
+                   f" | comments {p.get('comments', {}).get('summary', {}).get('total_count', 0)}"
+                   f" | shares {p.get('shares', {}).get('count', 0)} | {msg} | {p.get('permalink_url', '')}")
+    if "error" in posts:
+        out.append(f"- error: {posts['error'].get('message')}")
+    vids = get(f"{pid}/videos", fields="id,created_time,title,description,length,views,permalink_url", limit=25)
+    out.append("\n## Latest videos / reels")
+    for v in vids.get("data", []):
+        ins = get(f"{v['id']}/video_insights", metric="total_video_views,total_video_avg_time_watched,blue_reels_play_count")
+        m = {d.get("name"): (d.get("values") or [{}])[0].get("value") for d in ins.get("data", [])}
+        out.append(f"- {v.get('created_time', '')[:10]} | {v.get('length', 0):.0f}s | views {v.get('views')} | {m} | "
+                   f"{(v.get('description') or v.get('title') or '').replace(chr(10), ' ')[:80]}")
+    if "error" in vids:
+        out.append(f"- error: {vids['error'].get('message')}")
+    STATUS.mkdir(exist_ok=True)
+    (STATUS / "insights.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    log("insights: written to status/insights.md")
+
+
 def do_prep(cfg):
     todo = [l.strip() for l in Path("prep.txt").read_text(encoding="utf-8").splitlines()
             if l.strip() and not l.startswith("#")] if Path("prep.txt").exists() else []
@@ -191,4 +238,4 @@ def do_queue(cfg):
 if __name__ == "__main__":
     cfg = cfg_load()
     for mode in sys.argv[1:] or ["queue"]:
-        {"pages": do_pages, "prep": do_prep, "queue": do_queue}[mode](cfg)
+        {"pages": do_pages, "insights": do_insights, "prep": do_prep, "queue": do_queue}[mode](cfg)
