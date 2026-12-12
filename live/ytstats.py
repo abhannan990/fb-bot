@@ -36,6 +36,12 @@ class Stats:
         self.voted = {}                   # author -> option (one vote each, latest wins)
         self.lock = threading.Lock()
         self.comments = []                # [(name, text)] newest last: real viewer comments for the screen
+        # chat prediction league: every over viewers call FOUR / SIX / OUT; right calls score a point
+        self.names = {}                   # author id -> display name
+        self.points = {}                  # author id -> points this stream
+        self.shout = []                   # lists of winner names the commentators read out (taken by the voice)
+        self.last_win = ([], None, 0.0)   # (names, outcome text, time) for the screen
+        self.game_over = None             # over number the open prediction is for
 
     def start(self):
         global LIVE
@@ -77,6 +83,60 @@ class Stats:
             self.votes = {o: 0 for o in options}
             self.voted = {}
 
+    # ---------- prediction league ----------
+    OPTS = ["FOUR", "SIX", "OUT"]
+
+    def game_tick(self, view):
+        """Called by the renderer with every new score: settles the finished over and opens the next one."""
+        try:
+            n, balls = view.get("this_over") or (None, [])
+            if n is None:
+                return
+            if self.game_over is None:
+                self.game_over = n
+                self.ask(f"over{n}", f"OVER {n + 1}", self.OPTS)
+                return
+            if n == self.game_over:
+                return
+            pn, pballs = view.get("last_over") or (None, [])
+            if pn == self.game_over:
+                self.settle(pballs)
+            self.game_over = n
+            self.ask(f"over{n}", f"OVER {n + 1}", self.OPTS)
+        except Exception as e:
+            log(f"prediction game: {str(e)[:120]}")
+
+    def settle(self, balls):
+        hit = set()
+        for b in balls or []:
+            b = str(b).upper()
+            if "W" in b and "WD" not in b:
+                hit.add("OUT")
+            if b.startswith("6") or b == "6":
+                hit.add("SIX")
+            if b.startswith("4") or b == "4":
+                hit.add("FOUR")
+        with self.lock:
+            won = [w for w, pick in self.voted.items() if pick in hit]
+            for w in won:
+                self.points[w] = self.points.get(w, 0) + 1
+            names = [self.names.get(w, "") for w in won]
+            names = [x for x in names if x]
+        what = " + ".join(o for o in self.OPTS if o in hit) or "NO BOUNDARY, NO WICKET"
+        self.last_win = (names, what, time.time())
+        if names:
+            self.shout.append(names[:4])
+        return names
+
+    def board(self, n=3):
+        with self.lock:
+            top = sorted(self.points.items(), key=lambda kv: -kv[1])[:n]
+            return [(self.names.get(w, "?"), p) for w, p in top]
+
+    def take_shout(self):
+        with self.lock:
+            return self.shout.pop(0) if self.shout else None
+
     def recent(self, n=6):
         with self.lock:
             return list(self.comments[-n:])
@@ -91,12 +151,14 @@ class Stats:
         if not self.q:
             return
         t = " " + re.sub(r"[^a-z0-9 ]", " ", text.lower()) + " "
+        alias = {"four": (" four ", " 4 ", " chauka ", " boundary "), "six": (" six ", " 6 ", " chakka ", " chhakka "),
+                 "out": (" out ", " wicket ", " wkt ", " w ")}
         opts = self.q[2]
         pick = None
         for o in opts:
             ol = o.lower()
             words = {"yes": (" yes ", " y ", " haan ", " han ", " ha ", " ji ", " yess ", " yup "),
-                     "no": (" no ", " nahi ", " nhi ", " nope ", " n ", " na ")}.get(ol, (f" {ol} ",))
+                     "no": (" no ", " nahi ", " nhi ", " nope ", " n ", " na "), **alias}.get(ol, (f" {ol} ",))
             if any(w in t for w in words):
                 if pick is not None:
                     return                      # names both: not counted
@@ -136,6 +198,8 @@ class Stats:
                     if txt and who:
                         self._vote(who, txt)
                     name = (m.get("authorDetails") or {}).get("displayName") or ""
+                    if who and _clean(name):
+                        self.names[who] = _clean(name).lstrip("@")[:22]
                     c = _clean(txt)
                     if c and _clean(name):
                         with self.lock:
@@ -143,3 +207,27 @@ class Stats:
             except Exception as e:
                 log(f"poll read: {str(e)[:150]}")
             time.sleep(every)
+
+
+DEMO_NAMES = ["Rahul", "Ayesha", "Sameer K", "Priya", "Hamza", "Vikram", "Zainab", "Arjun", "Fatima", "Rohan"]
+DEMO_LINES = ["kya shot tha yaar", "SIX aayega is over", "bowler ne kamaal kar diya", "OUT hoga dekhna",
+              "FOUR pakka", "come on!!", "match full tight hai", "ye over important hai", "4 lagega", "wicket chahiye"]
+
+
+def demo():
+    """Sample videos only (LIVE_DEMO_CHAT=1): example names voting and chatting, so the screen can be judged."""
+    st = Stats(None).start()
+
+    def run():
+        rnd = __import__("random").Random(7)
+        while True:
+            time.sleep(rnd.uniform(1.5, 4))
+            i = rnd.randrange(len(DEMO_NAMES))
+            who, name = f"demo{i}", DEMO_NAMES[i]
+            txt = rnd.choice(DEMO_LINES + ["FOUR", "SIX", "OUT"])
+            st.names[who] = name
+            st._vote(who, txt)
+            with st.lock:
+                st.comments = (st.comments + [(name, txt)])[-12:]
+    threading.Thread(target=run, daemon=True).start()
+    return st

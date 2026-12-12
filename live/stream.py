@@ -379,8 +379,10 @@ class Producer:
 
 
     def chat(self, cur):
-        """Commentators talk between balls (same screen, no pop-up)."""
-        lines = self.writer.chat(cur.view)
+        """Commentators talk between balls (same screen, no pop-up). Prediction winners are read out first."""
+        from live import ytstats
+        won = ytstats.LIVE.take_shout() if ytstats.LIVE else None
+        lines = self.writer.shout(won) if won else self.writer.chat(cur.view)
         pcm = speak_lines(lines) if lines else None
         return Update(cur.base, cur.view, "chat", None, None, pcm, None, cur.facts) if pcm else None
 
@@ -605,6 +607,9 @@ def run(args):
         if yt_id:   # viewer comments for the screen (template 4)
             from live import ytstats
             ytstats.Stats(yt_id).start()
+    if args.replay and os.environ.get("LIVE_DEMO_CHAT") == "1":   # samples: example chat + prediction votes
+        from live import ytstats
+        ytstats.demo()
     if yk and not yt_id:                        # fallback: the fixed stream key
         rtmp.append(YOUTUBE + yk)
     fb_id = None

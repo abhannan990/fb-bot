@@ -14,6 +14,7 @@ import math
 import os
 import random
 import re
+import time
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
@@ -271,7 +272,67 @@ class T5(T4):
             d.rounded_rectangle((x0, 56, mid, 82), 12, fill=bc)
         return im
 
+    @staticmethod
+    def _game():
+        try:
+            from live import ytstats
+            return ytstats.LIVE
+        except Exception:
+            return None
+
+    def _make_pred(self, t, g):
+        """Chat prediction league: FOUR / SIX / OUT for this over, live votes, the last over's winners, top 3."""
+        w, h = MX1 - MX0, 284
+        im = box((w, h), 24, (20, 8, 40), (0, 0, 0), alpha=200)
+        d = ImageDraw.Draw(im)
+        res = g.result()
+        names, what, when = g.last_win
+        if t - getattr(self, 'win_t', -99) < 9:          # the over just finished: who called it right
+            d.text((30, 34), "PREDICTION RESULT", font=IK(26), fill=GOLD, anchor="lm")
+            d.text((w // 2, 100), what, font=A(64), fill=WHITE, anchor="mm")
+            msg = ("SAHI CALL: " if HINDI else "CALLED IT: ") + ", ".join(names[:4]) + "  +1" if names else \
+                ("Is baar kisi ka sahi nahi!" if HINDI else "Nobody called it this time!")
+            d.rounded_rectangle((30, 150, w - 30, 206), 16, fill=(0, 170, 90) if names else (90, 90, 110))
+            d.text((w // 2, 178), msg, font=fit(d, msg, IK, 30, w - 90), fill=WHITE, anchor="mm")
+        else:
+            q = res[0] if res else "NEXT OVER"
+            d.text((30, 34), f"PREDICTION LEAGUE • {q}", font=IK(26), fill=GOLD, anchor="lm")
+            ask = "Chat mein likho:" if HINDI else "Type in chat:"
+            d.text((w - 30, 34), ask, font=IB(22), fill=(220, 210, 245), anchor="rm")
+            votes = res[2] if res else {}
+            tot = max(1, sum(votes.values()))
+            cols = {"FOUR": (0, 150, 255), "SIX": (160, 60, 255), "OUT": (230, 30, 50)}
+            pw = (w - 60 - 2 * 20) // 3
+            pulse = 0.5 + 0.5 * math.sin(t * 4)
+            for i, o in enumerate(("FOUR", "SIX", "OUT")):
+                x = 30 + i * (pw + 20)
+                c = cols[o]
+                d.rounded_rectangle((x, 64, x + pw, 196), 18, fill=mix(c, (0, 0, 0), 0.55),
+                                    outline=mix(c, WHITE, 0.3 * pulse), width=3)
+                d.text((x + pw // 2, 108), o, font=A(56), fill=WHITE, anchor="mm")
+                k = votes.get(o, 0) / tot
+                d.rounded_rectangle((x + 16, 156, x + pw - 16, 176), 10, fill=(0, 0, 0, 150))
+                if k > 0:
+                    d.rounded_rectangle((x + 16, 156, x + 16 + max(20, int((pw - 32) * k)), 176), 10, fill=c)
+        top = g.board(3)
+        y = 236
+        if top:
+            d.text((30, y), "TOP:", font=IK(24), fill=GOLD, anchor="lm")
+            x = 100
+            for i, (n, p) in enumerate(top):
+                lab = f"{i + 1}. {n[:12]}  {p}"
+                d.text((x, y), lab, font=IK(24), fill=WHITE, anchor="lm")
+                x += int(d.textlength(lab, font=IK(24))) + 34
+        else:
+            d.text((w // 2, y), "Har sahi call = 1 point. Leaderboard par naam aayega!" if HINDI else
+                   "Every right call = 1 point. Get your name on the leaderboard!", font=IB(24),
+                   fill=(220, 210, 245), anchor="mm")
+        return im
+
     def _make_chat(self, t):
+        g = self._game()
+        if g is not None and g.q and (int(t // 8) % 2 == 1 or t - getattr(self, 'win_t', -99) < 9):
+            return self._make_pred(t, g)
         w, h = MX1 - MX0, 284
         im = box((w, h), 24, (0, 0, 0), alpha=170)
         d = ImageDraw.Draw(im)
@@ -639,6 +700,13 @@ class T5(T4):
 
     def set(self, up, t):
         super().set(up, t)
+        g = self._game()
+        if g is not None and up.view and not up.view.get("prematch"):
+            before = g.last_win[2]
+            g.game_tick(up.view)
+            if g.last_win[2] != before:
+                self.win_t = t
+                self.chat_t = -99
         if up.kind in CALL and up.ev is not None and self.v is not None:
             try:
                 base = self._compose(t)

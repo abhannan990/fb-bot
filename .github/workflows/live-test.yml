@@ -20,6 +20,9 @@ on:
       style:
         description: "Screen template: t5, t4..."
         default: "t5"
+      demo_chat:
+        description: "1 = example viewer names in chat and the prediction league (samples only)"
+        default: "1"
   push:
     branches: ["claude/**"]
     paths: ["live/**", ".github/workflows/live-test.yml"]
@@ -30,7 +33,7 @@ permissions:
 jobs:
   replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -70,6 +73,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           LIVE_LANG: ${{ github.event.inputs.lang || 'en' }}
           LIVE_STYLE: ${{ github.event.inputs.style || 't5' }}
+          LIVE_DEMO_CHAT: ${{ github.event.inputs.demo_chat || '1' }}
           LIVE_PREFETCH_WAIT: "1"
         run: |
           TEAM="${{ github.event.inputs.team || 'Dubai Capitals' }}"
