@@ -63,10 +63,13 @@ jobs:
           TOKEN_SOURCE: ${{ secrets.FB_REELS_TOKEN != '' && 'FB_REELS_TOKEN' || 'FB_PAGE_TOKEN (old sports token)' }}
         run: |
           MODES="${{ github.event.inputs.modes }}"
+          if [ -z "$MODES" ] && grep -q '^modes:' RUN 2>/dev/null; then MODES="$(grep '^modes:' RUN | cut -d: -f2-)"; fi
           if [ -z "$MODES" ]; then
             if [ "${{ github.event_name }}" = "schedule" ]; then MODES="queue"; else MODES="pages insights prep queue"; fi
           fi
-          python autopost.py $MODES
+          for m in $MODES; do
+            if [ "$m" = "scout" ]; then python scout.py || echo "scout failed"; else python autopost.py $m; fi
+          done
       - name: Upload test previews
         if: always()
         uses: actions/upload-artifact@v4
