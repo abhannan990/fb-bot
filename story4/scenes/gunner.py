@@ -72,16 +72,16 @@ def smooth_pass(skip=()):
     Boxes/cylinders get a 3-segment bevel with hardened normals (crisp but rounded edges, clean caps); blobby
     icosphere shapes (smoke, rocks, clouds, heads) get subdivided; everything is smooth-shaded."""
     for o in list(bpy.data.objects):
-        if o.type != 'MESH' or o.get('smoothed') or o.name.startswith(('ground', 'sky', 'deck', 'seam', 'pave', 'road', 'tarmac', 'bg')): continue
+        if o.type != 'MESH' or o.get('smoothed') or o.name.startswith(('ground', 'sky', 'deck', 'seam', 'pave', 'road', 'tarmac', 'bg', 'dust', 'smk', 'smoke', 'steam', 'wisp', 'chunk', 'debris')): continue   # dust/smoke stay faceted (smooth = snowballs)
         o['smoothed'] = 1; me = o.data
         if me.users > 1 and not o.name.startswith(BLOBS): pass
         for p in me.polygons: p.use_smooth = True
         d = sorted(o.dimensions)
-        if (o.name.startswith(BLOBS) and d[2] < 2.0) or len(me.polygons) < 6:
+        if (o.name.startswith(BLOBS) and (d[2] < 2.0 or o.name.startswith('cloud'))) or len(me.polygons) < 6:
             if len(me.polygons) <= 80 and not any(m.type == 'SUBSURF' for m in o.modifiers):
                 sm = o.modifiers.new('round', 'SUBSURF'); sm.levels = 1; sm.render_levels = 2
             continue
-        if len(me.vertices) > 4000 or d[2] < 1e-4: continue
+        if len(me.vertices) > 300 or d[2] < 1e-4: continue          # already dense/curved (lofts, spheres): smooth shading is enough
         w = max(0.004, min(0.12, 0.12 * max(d[0], 0.02)))
         bv = o.modifiers.new('round', 'BEVEL'); bv.width = w; bv.segments = 3; bv.limit_method = 'ANGLE'
         bv.angle_limit = math.radians(35); bv.harden_normals = True; bv.use_clamp_overlap = True

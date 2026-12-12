@@ -18,6 +18,7 @@ concurrency: { group: story4-cpu, cancel-in-progress: false }
 
 env:
   MAXPARTS: "16"
+  SMOOTH: "1"   # 12 Dec: rounded smooth look on all story4 reels (person: "video is like small boxes")
   RES: "1080x1920"
   SPP: "24"   # A/B tested: no visible difference from 48 with the denoiser, half the time
 

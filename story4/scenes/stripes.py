@@ -94,13 +94,13 @@ def tube(xkeys=None, cap=True, inside=False, label=True):
     root = K.empty((0, 0, TZ), name='tuberoot'); body = skin_mat('tubeskin', WHITE, xkeys); band = skin_mat('tubeband', BLUE, xkeys)
     shell = [loft('tube', -1.6, 1.6, RY, RZ, body, parent=root)]
     if label: shell.append(loft('tubeband', -0.9, 0.5, lambda u: RY((u * 1.4 + 0.7) / 3.2) + 0.006, lambda u: RZ((u * 1.4 + 0.7) / 3.2) + 0.006, band, parent=root))
-    sh = K.cone((-1.7, 0, 0), 0.42, 0.16, 0.2, body, rot=ROT_MX, v=22, name='tube'); sh.parent = root; shell.append(sh)
-    nk = K.cyl((-1.875, 0, 0), 0.16, 0.15, body, rot=ROT_X, v=22, name='tube'); nk.parent = root; shell.append(nk)
+    sh = K.cone((-1.7, 0, 0), 0.42, 0.16, 0.2, body, rot=ROT_MX, v=48, name='tube'); sh.parent = root; shell.append(sh)
+    nk = K.cyl((-1.875, 0, 0), 0.16, 0.15, body, rot=ROT_X, v=48, name='tube'); nk.parent = root; shell.append(nk)
     cr = K.box((1.66, 0, 0), (0.14, 1.26, 0.07), body, name='tube'); cr.parent = root; shell.append(cr)
     for k in range(5):
         r = K.box((1.6 + 0.03 * k, 0, 0.037), (0.012, 1.24, 0.01), flat('ridge', (0.8, 0.8, 0.8)), name='tube'); r.parent = root; shell.append(r)
     if cap:
-        cp = K.cyl((-2.17, 0, 0), 0.25, 0.44, flat('cap', (0.95, 0.95, 0.97), 0.35), rot=ROT_X, v=24, name='cap'); cp.parent = root
+        cp = K.cyl((-2.17, 0, 0), 0.25, 0.44, flat('cap', (0.95, 0.95, 0.97), 0.35), rot=ROT_X, v=48, name='cap'); cp.parent = root
     out = dict(root=root, shell=shell)
     if inside:
         out['white'] = loft('whitepaste', -1.42, 1.5, lambda u: RY((u * 2.92 + 0.18) / 3.2) * 0.9, lambda u: RZ((u * 2.92 + 0.18) / 3.2) * 0.88,
@@ -127,16 +127,21 @@ def hand(loc, rot_z=0.0, name='hand'):
     thumb on the far side, sleeve going up and away (+Y, +Z)"""
     skin = bpy.data.materials.get('skinf') or flat('skinf', (0.86, 0.6, 0.45), 0.6); sl = bpy.data.materials.get('sleeve') or flat('sleeve', (0.15, 0.3, 0.6), 0.8)
     h = K.empty(loc, rot=(0, 0, rot_z), name=name)
-    pm = K.box((0, 0.05, 0.08), (0.62, 0.55, 0.16), skin, bevel=0.06, name='palm'); pm.parent = h
+    pm = K.sphere((0, 0.05, 0.08), 0.33, skin, name='palm'); pm.parent = h; pm.scale = (1.0, 0.88, 0.34)
     fingers = []
     for k in range(4):
         piv = K.empty((-0.24 + 0.16 * k, -0.22, 0.08), name='knuckle'); piv.parent = h
-        f = K.cyl((0, -0.19, 0), 0.068, 0.4, skin, rot=(math.radians(90), 0, 0), v=10, name='finger'); f.parent = piv
+        f = K.cyl((0, -0.17, 0), 0.066, 0.34, skin, rot=(math.radians(90), 0, 0), v=24, name='finger'); f.parent = piv
+        for yy in (0.0, -0.34):
+            tip = K.sphere((0, yy, 0), 0.066, skin, name='finger'); tip.parent = piv
         piv.rotation_euler = (math.radians(55), 0, 0); fingers.append(piv)
     tp = K.empty((0.28, 0.28, 0.06), name='thumb'); tp.parent = h
-    th = K.cyl((0, 0.17, 0), 0.075, 0.34, skin, rot=(math.radians(90), 0, 0), v=10, name='finger'); th.parent = tp; tp.rotation_euler = (math.radians(-50), 0, math.radians(-20))
+    th = K.cyl((0, 0.15, 0), 0.075, 0.3, skin, rot=(math.radians(90), 0, 0), v=24, name='finger'); th.parent = tp
+    tt_ = K.sphere((0, 0.3, 0), 0.075, skin, name='finger'); tt_.parent = tp; tp.rotation_euler = (math.radians(-50), 0, math.radians(-20))
     wr = K.empty((0.05, 0.3, 0.12), rot=(math.radians(-55), 0, 0), name='wrist'); wr.parent = h
-    sv = K.cyl((0, 0.7, 0), 0.24, 1.4, sl, rot=(math.radians(90), 0, 0), v=12, name='sleeve'); sv.parent = wr
+    sv = K.cyl((0, 0.7, 0), 0.24, 1.4, sl, rot=(math.radians(90), 0, 0), v=32, name='sleeve'); sv.parent = wr
+    cf = K.cyl((0, 0.03, 0), 0.25, 0.08, sl, rot=(math.radians(90), 0, 0), v=32, name='sleeve'); cf.parent = wr
+    wj = K.sphere((0, 0.0, 0), 0.2, skin, name='palm'); wj.parent = wr; wj.scale = (1.0, 0.6, 0.8)
     for o in h.children_recursive:
         if o.type == 'MESH': o['no_ink'] = 1
     return h, fingers, tp
@@ -160,9 +165,10 @@ def brush(x0=-3.2, y=0.0, z=0.0):
     hm = flat('handle', (0.1, 0.6, 0.85), 0.3); bm_ = flat('bristle', (0.96, 0.96, 0.98), 0.6); bt = flat('bristle2', (0.2, 0.75, 0.95), 0.6)
     K.box((x0 - 2.6, y, z + 0.12), (4.2, 0.36, 0.16), hm, bevel=0.06, name='handle')
     K.box((x0, y, z + 0.12), (1.35, 0.42, 0.16), hm, bevel=0.06, name='head')
-    for i in range(9):
+    for i in range(11):                                  # tufts with rounded tips (12 Dec: no more fence posts)
         for j in range(4):
-            K.cyl((x0 - 0.6 + 0.15 * i, y - 0.15 + 0.1 * j, z + 0.3), 0.032, 0.22, bm_ if (i + j) % 3 else bt, v=12, name='bristle')
+            m_ = bm_ if (i + j) % 3 else bt; x, yy = x0 - 0.6 + 0.12 * i, y - 0.15 + 0.1 * j
+            K.cyl((x, yy, z + 0.29), 0.042, 0.2, m_, v=24, name='bristle'); K.sphere((x, yy, z + 0.39), 0.042, m_, name='bristle')
     return Vector((x0, y, z + 0.47))
 
 
@@ -174,7 +180,7 @@ def ribbon(start, end, t0, t1, n=20, r=0.13, seed=3):
     A, B = Vector(start), Vector(end); d = (B - A); side = d.cross(Vector((0, 0, 1))).normalized()
     if side.length < 0.1: side = Vector((0, 1, 0))
     up = side.cross(d).normalized(); N = 48
-    pts = [A + d * (k / N) + up * (0.03 * math.sin(k * 0.9)) + side * (0.025 * math.sin(k * 0.55)) for k in range(N + 1)]
+    pts = [A + d * (k / N) + side * (0.03 * math.sin(k * 0.13)) + up * (0.02 * math.sin(k * 0.33)) for k in range(N + 1)]
     objs = []
     def tube(off_side, off_up, rad, m, nm):
         cu = bpy.data.curves.new(nm, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = rad; cu.bevel_resolution = 4
@@ -183,7 +189,7 @@ def ribbon(start, end, t0, t1, n=20, r=0.13, seed=3):
         o = bpy.data.objects.new(nm, cu); bpy.context.scene.collection.objects.link(o); cu.materials.append(m); o['no_ink'] = 1
         K.grow_curve(o, t0, t1); objs.append(o)
     tube(0, 0, r, wm, 'paste')
-    for j, ang in enumerate((40, 90, 140)):
+    for j, ang in enumerate((100, 145, 190)):              # faces the camera side (-side)
         a_ = math.radians(ang); tube(math.cos(a_) * r * 0.86, math.sin(a_) * r * 0.86, r * 0.2, rm if j != 1 else bm2, 'pastestripe')
     return objs
 
@@ -207,7 +213,7 @@ def mcam(dur, segs, jolts=()):
 # 0 "How do they get the stripes into toothpaste?"  - macro: the striped ribbon lays down on the brush (striking frame 1)
 def s0(dur):
     studio(); top = brush(x0=-0.2, y=0, z=0); T = tube(cap=False, label=True)
-    a, b = top + Vector((0.7, 0, 0.02)), top + Vector((-0.75, 0, 0.02)); t1 = dur * 0.95
+    a, b = top + Vector((0.7, 0, 0.09)), top + Vector((-0.75, 0, 0.09)); t1 = dur * 0.95
     T['root'].rotation_euler = (0, math.radians(-25), 0)
     for t in (0, t1):
         tip = a.lerp(b, t / t1); T['root'].location = tip + Vector((1.81 + 0.25, 0.25, 0.85 + 0.55)); T['root'].keyframe_insert('location', frame=F(t))
