@@ -187,9 +187,9 @@ def _lip_slit(o, ws, mouth, up, fwd, left):
     front = lambda i: (ws[i] - mouth).dot(fwd)
     du = lambda i: (ws[i] - mouth).dot(up)
     lat = lambda i: abs((ws[i] - mouth).dot(left))
-    R = {i for i in range(len(ws)) if lat(i) < 0.021 and -0.03 < du(i) < 0.022 and front(i) > 0.002}
+    R = {i for i in range(len(ws)) if lat(i) < 0.021 and -0.0125 < du(i) < 0.022 and front(i) > 0.002}   # stays above the chin
     seedc = [i for i in R if lat(i) < 0.006 and 0.006 < du(i) < 0.02]
-    if not seedc: print('dbg lips slit: no seed', o.name, flush=True); return -0.008
+    if not seedc: print('dbg lips slit: no seed', o.name, flush=True); return -0.008, set()
     nb = {i: [] for i in R}
     for e in o.data.edges:
         x, y = e.vertices
@@ -199,11 +199,15 @@ def _lip_slit(o, ws, mouth, up, fwd, left):
         i = todo.pop()
         for j in nb[i]:
             if j not in seen: seen.add(j); todo.append(j)
-    cen = [du(i) for i in seen if lat(i) < 0.006]
-    slit = min(cen) if cen else -0.008
+    cen = sorted((du(i) for i in seen if lat(i) < 0.006), reverse=True)
+    slit = cen[0] if cen else -0.008
+    for a, b in zip(cen, cen[1:]):                 # walk down the upper lip; a jump > 3 mm means we crossed into the lower lip
+        if a - b > 0.003: break
+        slit = b
     if not (-0.016 < slit < 0.002): slit = -0.008
-    print('dbg lips slit', o.name, round(slit, 4), 'upper', len(seen), 'region', len(R), flush=True)
-    return slit
+    upper = {i for i in seen if du(i) >= slit - 0.0004}
+    print('dbg lips slit', o.name, round(slit, 4), 'upper', len(upper), 'reached', len(seen), 'region', len(R), 'centre du', [round(x, 4) for x in cen[-6:]], flush=True)
+    return slit, upper
 
 def jaw_key(arm, objs):
     """'jaw' shape keys: lower lip, chin and lower teeth rotate down about a hinge behind the teeth"""
@@ -234,11 +238,14 @@ def jaw_key(arm, objs):
         if not (is_teeth or is_tongue or vg): continue
         if any(k in nm for k in ('eye', 'brow', 'lash', 'hair', 'high-poly')): continue
         ws = _rest_verts(o); inv = o.matrix_world.inverted_safe().to_3x3()
-        slit = _lip_slit(o, ws, mouth, up, fwd, left) if (o.data.shape_keys and not (is_teeth or is_tongue)) else 0.0
+        body = bool(o.data.shape_keys) and not (is_teeth or is_tongue)
+        slit, upper = _lip_slit(o, ws, mouth, up, fwd, left) if body else (0.0, set())
         disp = {}
         for i, v in enumerate(ws):
             rel = v - mouth; du = rel.dot(up); lat = abs(rel.dot(left)); dep = (v - hinge).dot(fwd)
-            if not (is_teeth or is_tongue): du -= slit * (1 - sm(lat, 0.022, 0.034))    # skin splits at the real lip slit (corners: midline)
+            if body:
+                if i in upper: continue                                    # the upper lip never moves with the jaw
+                du -= (slit + 0.003) * (1 - sm(lat, 0.022, 0.034))        # lower lip's top edge (at the slit) gets full weight
             if is_teeth: w = 1.0 if du < 0 else 0.0
             elif is_tongue: w = 0.5 * sm(-du, -0.01, 0.01)
             else:
