@@ -1,0 +1,29 @@
+name: Research - competitor Shorts scan
+# Push research/scan.txt -> most-viewed recent Shorts per query (titles, views, channel size, length, thumbnails)
+# -> research/shorts/. Read-only YouTube Data API calls (~100 quota units per query).
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["research/scan.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_EXPLAINER_CLIENT_ID: ${{ secrets.YT_EXPLAINER_CLIENT_ID }}
+          YT_EXPLAINER_CLIENT_SECRET: ${{ secrets.YT_EXPLAINER_CLIENT_SECRET }}
+          YT_EXPLAINER_REFRESH_TOKEN: ${{ secrets.YT_EXPLAINER_REFRESH_TOKEN }}
+        run: python research/shorts_scan.py
+      - run: |
+          git config user.name "research-bot"; git config user.email "actions@users.noreply.github.com"
+          git add research/shorts; git commit -qm "research: competitor Shorts scan [skip ci]" || true
+          git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
