@@ -1,0 +1,235 @@
+{
+  "style": "montage",
+  "title": "Broken axe restoration (fast)",
+  "voice": "en-US-AndrewNeural",
+  "voice_rate": "+12%",
+  "creator_voice": "keep",
+  "ambient_volume": 0.9,
+  "music": "Volatile Reaction.mp3",
+  "music_volume": 0.32,
+  "hook": [
+    "from this",
+    "*to THIS*"
+  ],
+  "end_text": [
+    "use it or",
+    "*hang it?*"
+  ],
+  "shots": [
+    {
+      "in": 8.5,
+      "dur": 0.9,
+      "focus_x": 0.45,
+      "zoom": "in"
+    },
+    {
+      "in": 594.6,
+      "dur": 1.1,
+      "focus_x": 0.5,
+      "zoom": "out",
+      "flash": true,
+      "sfx": "impact",
+      "sfx_vol": 0.8,
+      "zoom_amount": 0.12,
+      "mute": true
+    },
+    {
+      "in": 10.0,
+      "dur": 0.7,
+      "focus_x": 0.5,
+      "zoom": "in",
+      "speed": 2.5,
+      "sfx": "swish",
+      "sfx_vol": 0.35
+    },
+    {
+      "in": 20.0,
+      "dur": 0.7,
+      "focus_x": 0.5,
+      "zoom": "out",
+      "speed": 2.5
+    },
+    {
+      "in": 44.0,
+      "dur": 0.6,
+      "focus_x": 0.45,
+      "zoom": "in",
+      "tight": 1.22,
+      "focus_y": 0.15
+    },
+    {
+      "in": 87.5,
+      "dur": 0.7,
+      "focus_x": 0.5,
+      "zoom": "in",
+      "speed": 1.5,
+      "sfx": "swish",
+      "sfx_vol": 0.35
+    },
+    {
+      "in": 105.0,
+      "dur": 0.7,
+      "focus_x": 0.4,
+      "zoom": "out",
+      "speed": 2.0
+    },
+    {
+      "in": 114.0,
+      "dur": 0.8,
+      "focus_x": 0.5,
+      "zoom": "in",
+      "speed": 1.5
+    },
+    {
+      "in": 186.0,
+      "dur": 0.8,
+      "focus_x": 0.5,
+      "zoom": "in",
+      "sfx": "swish",
+      "sfx_vol": 0.35
+    },
+    {
+      "in": 199.5,
+      "dur": 0.8,
+      "focus_x": 0.45,
+      "zoom": "in",
+      "zoom_amount": 0.12
+    },
+    {
+      "in": 216.0,
+      "dur": 0.8,
+      "focus_x": 0.5,
+      "zoom": "out",
+      "speed": 1.5
+    },
+    {
+      "in": 268.2,
+      "dur": 0.7,
+      "focus_x": 0.4,
+      "zoom": "in",
+      "sfx": "swish",
+      "sfx_vol": 0.35
+    },
+    {
+      "in": 347.5,
+      "dur": 0.8,
+      "focus_x": 0.5,
+      "zoom": "in",
+      "speed": 1.3
+    },
+    {
+      "in": 361.5,
+      "dur": 0.8,
+      "focus_x": 0.35,
+      "zoom": "out",
+      "tight": 1.22,
+      "focus_y": 0.15
+    },
+    {
+      "in": 444.0,
+      "dur": 1.0,
+      "focus_x": 0.5,
+      "zoom": "in",
+      "speed": 1.5,
+      "sfx": "swish",
+      "sfx_vol": 0.35,
+      "mute": true
+    },
+    {
+      "in": 450.0,
+      "dur": 0.8,
+      "focus_x": 0.5,
+      "zoom": "out",
+      "mute": true
+    },
+    {
+      "in": 494.0,
+      "dur": 0.7,
+      "focus_x": 0.45,
+      "zoom": "in",
+      "speed": 2.0
+    },
+    {
+      "in": 500.0,
+      "dur": 0.7,
+      "focus_x": 0.5,
+      "zoom": "in",
+      "speed": 2.0,
+      "sfx": "swish",
+      "sfx_vol": 0.35,
+      "tight": 1.22,
+      "focus_y": 0.15
+    },
+    {
+      "in": 510.0,
+      "dur": 0.7,
+      "focus_x": 0.45,
+      "zoom": "out",
+      "speed": 2.0,
+      "tight": 1.22,
+      "focus_y": 0.15
+    },
+    {
+      "in": 570.0,
+      "dur": 0.7,
+      "focus_x": 0.55,
+      "zoom": "in",
+      "speed": 1.5,
+      "mute": true
+    },
+    {
+      "in": 576.0,
+      "dur": 1.6,
+      "focus_x": 0.5,
+      "zoom": "out",
+      "flash": true,
+      "sfx": "impact",
+      "sfx_vol": 0.8,
+      "zoom_amount": 0.12,
+      "mute": true
+    },
+    {
+      "in": 582.0,
+      "dur": 1.0,
+      "focus_x": 0.4,
+      "zoom": "in",
+      "mute": true
+    },
+    {
+      "in": 594.6,
+      "dur": 2.6,
+      "focus_x": 0.5,
+      "zoom": "in",
+      "zoom_amount": 0.12,
+      "mute": true
+    }
+  ],
+  "narration": [
+    {
+      "shot": 0,
+      "text": "This axe was broken in half."
+    },
+    {
+      "shot": 8,
+      "text": "Heated and hammered shut."
+    },
+    {
+      "shot": 14,
+      "text": "Then a bear, burned in by laser."
+    },
+    {
+      "shot": 20,
+      "text": "Would you use it, or hang it on the wall?"
+    }
+  ],
+  "description": "This double-bit axe was rusted solid with a crack straight through the middle. Sandblasted, 12 dents welded, the crack heated and hammered shut, hardened, oiled and laser engraved with a bear.",
+  "hashtags": [
+    "restoration",
+    "axe",
+    "satisfying",
+    "beforeandafter",
+    "asmr",
+    "metalwork"
+  ],
+  "hook_end": 1.95
+}

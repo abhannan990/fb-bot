@@ -1,0 +1,10 @@
+anthropic>=2.20
+gdown
+yt-dlp
+faster-whisper
+pydantic>=2
+pyyaml
+requests
+edge-tts
+numpy
+fonttools

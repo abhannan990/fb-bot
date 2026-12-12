@@ -1,0 +1,46 @@
+# ---- Reels Autopilot settings ----
+facebook:
+  page_id: "YOUR_PAGE_ID"     # Factory 3D Page id (or set FB_REELS_PAGE_ID). Find it in status/pages.txt after the first run.
+  # The Page access token goes in the FB_PAGE_TOKEN environment variable, never in this file.
+  graph_version: "v26.0"
+  # draft  = upload to your Page as a draft; you press Publish in Meta Business Suite (safest, recommended to start)
+  # publish = post live automatically
+  # schedule = post live at the next time in post_times below
+  mode: draft
+  post_times: ["12:00", "19:00"]   # local time, used when mode is schedule
+
+limits:
+  reels_per_run: 1
+  max_reels_per_day: 3        # Meta allows 30 per 24h; staying low looks natural
+  scan_latest_videos: 30      # how many recent uploads to look at per channel
+
+clip:
+  min_seconds: 25
+  max_seconds: 60
+  whisper_model: base
+  language: en                # spoken language of the source videos (stops Whisper guessing wrong)        # tiny / base / small / medium. Bigger = better captions, slower
+
+edit:
+  voiceover: true             # AI voice reads the hook over the first seconds (adds originality)
+  voice: en-US-AndrewNeural   # any edge-tts voice
+  caption_words_per_line: 3
+  frame_aspect: 1.3333        # crop 16:9 sources to 4:3 so the subject is bigger (1.7778 = no crop)
+  trim_pauses: true           # shorten silent gaps longer than max_pause seconds
+  max_pause: 2.0
+  punch_in_zoom: 1.12         # subtle zoom that switches on and off to keep the frame moving
+  punch_in_every: 3.5
+  caption_color: "&H00FFFFFF"     # white (ASS colour, &HAABBGGRR)
+  highlight_color: "&H0000E5FF"   # yellow for the word being spoken
+  font: "Arial Black"
+
+sound:
+  music: true                 # background music, ducked automatically under speech
+  music_volume: 0.18          # put royalty-free tracks in assets/music/ (else a soft built-in pad is used)
+  sfx: true                   # whoosh on zooms/cuts, pop on text, riser on hook, ding on end card
+  sfx_volume: 0.8
+  creator_voice: mute         # mute = remove the creator's speech but keep cooking sounds; off = no original sound; keep
+  ambient_volume: 0.7
+
+ai:
+  model: claude-opus-5-5
+  page_niche: "Factory 3D: restorations, how things are made, satisfying metalwork (US/UK audience)"

@@ -1,0 +1,8 @@
+# ONLY channels that gave you WRITTEN permission to repost on Facebook AND monetize.
+# The pipeline refuses any channel without permission_proof and facebook_monetization_ok: true.
+channels:
+  - name: "Example Kitchen"
+    url: "https://www.youtube.com/@examplekitchen"
+    credit: "@examplekitchen on YouTube"
+    permission_proof: ""            # e.g. "email 2026-12-10, saved in permissions/example-kitchen.pdf"
+    facebook_monetization_ok: false

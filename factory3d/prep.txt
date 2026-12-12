@@ -1,0 +1,3 @@
+# One video per line (YouTube link or a direct/Google Drive link). The bot downloads it and makes
+# contact sheets in prep/<id>/ so Claude can pick shots and write the edit plan.
+https://www.youtube.com/watch?v=fwHALgDYfH8
