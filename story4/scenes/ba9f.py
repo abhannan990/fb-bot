@@ -158,12 +158,12 @@ def f_glide_side(dur):       # outside: the dark jet sliding down the moonlit sk
     K.path_cam(c, lambda u: ((-60 + 18 * u, 10 - 40 * u, 4 - 8 * u), (0, -26, -2 - 3 * u)), dur)
 
 
-def _pax(seat_list, acts_list=None, face=math.pi / 2, seed=40, arms='lap'):
+def _pax(seat_list, acts_list=None, face=math.pi / 2, seed=40, arms='lap', names=None):
     """near passengers with faces (cast members), seated; acts per person"""
     from story4 import mocap
     out = []
     for i, (x, y) in enumerate(seat_list):
-        nm = B.PAX[i % len(B.PAX)]
+        nm = (names or B.PAX)[i % len(names or B.PAX)]
         a, objs = crew.seated(nm, (x, y + 0.1, -0.7), face, 400, arms=arms, seed=seed + i, idle=1.0,
                               acts=(acts_list[i] if acts_list else None))
         bpy.context.scene.frame_set(1); bpy.context.view_layer.update(); hd = crew.head_pos(a)
@@ -305,7 +305,8 @@ def f_cheer(dur):            # cabin: passengers cheering (faces, from the front
     acts = [[k(0, lean=0.05, pitch=0), k(0.4, lean=-0.1, pitch=-14, arms='cheer'), k(dur, lean=-0.1)],
             [k(0, yaw=-30), k(0.7, yaw=-40, pitch=-6, arms='cheer')],
             [k(0, pitch=10, lean=0.25), k(1.0, lean=-0.05, pitch=-10, arms='cheer')]]
-    _pax(seats, acts)
+    # man_south_asian's mesh blows up (1e12 m bbox) when his arms switch pose on the runner cast -> not in this shot
+    _pax(seats, acts, names=['woman_young', 'man_african', 'woman_asian'])
     hy = B.ROWS[8] + 0.24
     c = B.cam(30)
     # high and further forward so raised arms never reach the lens (runner cast arms are longer than the local stand-in)
