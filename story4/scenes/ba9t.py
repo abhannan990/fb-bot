@@ -182,12 +182,8 @@ def elmo_mat(name, es=14.0, scale=6.0, width=0.025, keys=((0, 1.0),), crawl=3.0,
 
 
 def lin(idblock):
-    ad = getattr(idblock, 'animation_data', None)
-    if not ad or not ad.action: return
-    try:
-        for fc in ad.action.fcurves:
-            for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
-    except Exception: pass
+    for fc in K.fcurves(idblock):
+        for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
 
 
 def glow_mat(name, col, es, keys=None, f0=1, radial=True):
@@ -209,11 +205,15 @@ def glow_mat(name, col, es, keys=None, f0=1, radial=True):
     return m
 
 
-def engines(root, state='normal', dur=8.0, die=None, elmo_keys=((0, 1.0),), f0=1):
+def engines(root, state='normal', dur=8.0, die=None, elmo_keys=((0, 1.0),), f0=1, live=None):
     """state: normal (faint warm exhaust), glow (ash burning inside: intake lit from within, blue fire on the lips),
-    dead (cold). die = {engine: t} flames out each engine at time t (brief orange puff, then dark)."""
-    die = die or {}
+    dead (cold). die = {engine: t} flames out each engine at time t (brief orange puff, then dark).
+    live = {engine: t}: a dead engine RELIGHTS at t (cough of flame, then a steady warm exhaust)."""
+    die = die or {}; live = live or {}
     for n, (x, y, z) in ENG.items():
+        tl = live.get(n)
+        if tl is not None:
+            _relight(root, n, x, y, z, tl, dur, f0); continue
         td = die.get(n)
         if state == 'dead': inner, rim, ex = 0.0, 0.0, 0.0
         elif state == 'glow': inner, rim, ex = 5.0, 1.0, 2.5     # exhaust kept low: a bright disc read as a white ball from behind
@@ -521,6 +521,27 @@ def attendant(dur, y0=-46.6, x=-1.4):
     print('dbg attendant hips', tuple(round(v, 2) for v in a.matrix_world @ a.pose.bones[tb['hips']].head),
           'head', tuple(round(v, 2) for v in a.matrix_world @ a.pose.bones[tb['head']].head), 'scale', tuple(round(v, 3) for v in a.matrix_world.to_scale()), flush=True)
     return a
+
+
+def _relight(root, n, x, y, z, tl, dur, f0=1):
+    """engine n comes back at tl: flash + short flame tongue out of the back, exhaust and nozzle glow spool up over ~2 s"""
+    ye = y - NAC; fr = lambda t: f0 + int(round(t * K.FPS))
+    bpy.ops.mesh.primitive_circle_add(vertices=40, radius=0.55, fill_type='NGON', location=(x, ye, z + 0.25), rotation=(math.radians(-90), 0, 0))
+    s = bpy.context.object; s.name = f'exh{n}'; s.parent = root; s.visible_shadow = False
+    keys = [(0, 0.0), (tl, 0.0), (tl + 0.25, 7.0), (tl + 0.9, 1.2), (tl + 2.2, 3.0), (dur, 3.0)]
+    s.data.materials.append(glow_mat(f'exh{n}', HOTC, 3.0, keys=keys, radial=False))
+    pe = K.point(f'eng{n}_ex', (x, ye - 1.5, z), 0, HOTC, r=0.6); pe.parent = root
+    for t, v in keys: pe.data.energy = v * 10; pe.data.keyframe_insert('energy', frame=fr(t))
+    fl = K.point(f'flash{n}', (x, ye - 2.5, z), 0, (1.0, 0.5, 0.15), r=1.0); fl.parent = root
+    for t, v in ((0, 0), (tl, 0), (tl + 0.08, 22000), (tl + 0.2, 4000), (tl + 0.32, 18000), (tl + 0.9, 0)):
+        fl.data.energy = v; fl.data.keyframe_insert('energy', frame=fr(t))
+    # flame tongue: stretched emissive cone that licks out twice and pulls back in
+    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.5, radius2=0.05, depth=1.0, location=(x, ye - 0.6, z + 0.25), rotation=(math.radians(90), 0, 0))
+    cn = bpy.context.object; cn.name = f'tongue{n}'; cn.parent = root; cn.visible_shadow = False
+    cn.data.materials.append(glow_mat(f'tongue{n}', (1.0, 0.42, 0.1), 12.0, radial=False))
+    for t, L in ((0, 0.001), (tl, 0.001), (tl + 0.1, 5.0), (tl + 0.22, 1.5), (tl + 0.34, 4.0), (tl + 0.8, 0.001)):
+        cn.scale = (1, 1, L); cn.location = (x, ye - 0.3 - L / 2, z + 0.25)
+        cn.keyframe_insert('scale', frame=fr(t)); cn.keyframe_insert('location', frame=fr(t))
 
 
 def s4(dur):   # 24.1 "Smoke that smelled of sulphur" - haze drifting over the passengers
