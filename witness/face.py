@@ -57,6 +57,18 @@ def _rest_verts(o):
     try:
         if len(me.vertices) == len(o.data.vertices):
             return [o.matrix_world @ v.co for v in me.vertices]
+        # evaluated mesh has a different vertex count (MASK / NODES modifiers): fall back to the DATA verts, but with the
+        # character's shape keys mixed in (MPFB body/face targets). r19 found the plain basis co sits ~10 cm off the shaped face,
+        # so the jaw key grabbed nose/eye verts and the blink key found only 4 lid verts.
+        sk = o.data.shape_keys
+        if sk and sk.use_relative and len(sk.key_blocks) > 1:
+            n = len(o.data.vertices); base = sk.key_blocks[0]
+            co = [Vector(base.data[i].co) for i in range(n)]
+            for kb in sk.key_blocks[1:]:
+                if kb.mute or kb.value == 0.0: continue
+                ref = kb.relative_key
+                for i in range(n): co[i] += (kb.data[i].co - ref.data[i].co) * kb.value
+            return [o.matrix_world @ c for c in co]
         return [o.matrix_world @ v.co for v in o.data.vertices]
     finally:
         ev.to_mesh_clear()

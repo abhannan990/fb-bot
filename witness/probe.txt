@@ -1,3 +1,6 @@
 ba9p ba9x
-0 6.9 100 1280 536 8 jaw1
-# r19 jaw selection debug (r18 jaw1 moved the nose/eye area instead of the chin; blink keyed only 4 verts)
+0 6.9 100 1280 536 16 jaw1
+0 6.9 100 1280 536 16 blink1
+0 6.9 40 1280 536 16
+7 7.7 60 1280 536 16
+# r20 jaw/blink from shape-key-mixed rest verts (r19: basis co was off the shaped face)
