@@ -1,0 +1,1294 @@
+{
+ "total": 37.50125,
+ "lead": 0.0,
+ "edit": 1,
+ "beats": [
+  {
+   "shot": "macro: striped ribbon laying down on the brush",
+   "say": "How do they get the stripes into toothpaste?",
+   "pre": 0.05,
+   "post": 0.15,
+   "rate": 1.04,
+   "mus": "reveal",
+   "keys": [
+    "STRIPES"
+   ],
+   "stamps": [
+    [
+     "HOW?",
+     0.0
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.4
+    ]
+   ],
+   "i": 0,
+   "start": 0.0,
+   "words": [
+    [
+     "How",
+     0.034,
+     0.079
+    ],
+    [
+     "do",
+     0.079,
+     0.135
+    ],
+    [
+     "they",
+     0.135,
+     0.224
+    ],
+    [
+     "get",
+     0.224,
+     0.324
+    ],
+    [
+     "the",
+     0.324,
+     0.391
+    ],
+    [
+     "stripes",
+     0.391,
+     0.838
+    ],
+    [
+     "into",
+     0.849,
+     0.96
+    ],
+    [
+     "toothpaste?",
+     0.96,
+     1.675
+    ]
+   ],
+   "dur": 1.919,
+   "wl": {
+    "toothpaste": 0.96,
+    "into": 0.849,
+    "stripes": 0.391,
+    "the": 0.324,
+    "get": 0.224,
+    "they": 0.135,
+    "do": 0.079,
+    "how": 0.034
+   }
+  },
+  {
+   "shot": "hand squeezes the tube, ribbon comes out striped",
+   "say": "Squeeze the tube, and every bit comes out striped.",
+   "post": 0.15,
+   "rate": 1.06,
+   "mus": "drive",
+   "keys": [
+    "SQUEEZE",
+    "STRIPED"
+   ],
+   "sfx": [
+    [
+     "clunk",
+     -0.015,
+     0.4
+    ]
+   ],
+   "i": 1,
+   "start": 1.919,
+   "words": [
+    [
+     "Squeeze",
+     1.904,
+     2.331
+    ],
+    [
+     "the",
+     2.331,
+     2.397
+    ],
+    [
+     "tube,",
+     2.397,
+     2.77
+    ],
+    [
+     "and",
+     3.11,
+     3.242
+    ],
+    [
+     "every",
+     3.34,
+     3.538
+    ],
+    [
+     "bit",
+     3.549,
+     3.768
+    ],
+    [
+     "comes",
+     3.779,
+     3.987
+    ],
+    [
+     "out",
+     3.987,
+     4.119
+    ],
+    [
+     "striped.",
+     4.119,
+     4.535
+    ]
+   ],
+   "dur": 2.87,
+   "stamps": [],
+   "wl": {
+    "striped": 2.2,
+    "out": 2.068,
+    "comes": 1.86,
+    "bit": 1.63,
+    "every": 1.421,
+    "and": 1.191,
+    "tube": 0.478,
+    "the": 0.412,
+    "squeeze": -0.015
+   }
+  },
+  {
+   "shot": "orbit; tube turns see-through on 'inside'",
+   "say": "So are the colours mixed up inside?",
+   "post": 0.35,
+   "rate": 1.0,
+   "mus": "tension",
+   "keys": [
+    "INSIDE"
+   ],
+   "stamps": [
+    [
+     "MIXED?",
+     0.54
+    ]
+   ],
+   "sfx": [
+    [
+     "riser",
+     0.0,
+     0.5,
+     "end"
+    ]
+   ],
+   "i": 2,
+   "start": 4.789,
+   "words": [
+    [
+     "So",
+     4.773,
+     4.866
+    ],
+    [
+     "are",
+     4.866,
+     4.924
+    ],
+    [
+     "the",
+     4.924,
+     4.993
+    ],
+    [
+     "colours",
+     4.993,
+     5.329
+    ],
+    [
+     "mixed",
+     5.329,
+     5.572
+    ],
+    [
+     "up",
+     5.572,
+     5.653
+    ],
+    [
+     "inside?",
+     5.653,
+     6.162
+    ]
+   ],
+   "dur": 1.818,
+   "wl": {
+    "inside": 0.864,
+    "up": 0.783,
+    "mixed": 0.54,
+    "colours": 0.204,
+    "the": 0.135,
+    "are": 0.077,
+    "so": -0.016
+   }
+  },
+  {
+   "shot": "x-ray: the white paste glows",
+   "say": [
+    "No.",
+    0.2,
+    "It's almost all plain white paste."
+   ],
+   "post": 0.15,
+   "rate": 1.04,
+   "mus": "reveal",
+   "hit": -0.011,
+   "keys": [
+    "WHITE"
+   ],
+   "stamps": [
+    [
+     "MOSTLY WHITE",
+     1.293
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     1.293,
+     0.5
+    ]
+   ],
+   "i": 3,
+   "start": 6.607,
+   "words": [
+    [
+     "No.",
+     6.596,
+     6.842
+    ],
+    [
+     "It's",
+     7.152,
+     7.23
+    ],
+    [
+     "almost",
+     7.23,
+     7.465
+    ],
+    [
+     "all",
+     7.476,
+     7.643
+    ],
+    [
+     "plain",
+     7.643,
+     7.889
+    ],
+    [
+     "white",
+     7.9,
+     8.123
+    ],
+    [
+     "paste.",
+     8.123,
+     8.57
+    ]
+   ],
+   "dur": 2.209,
+   "wl": {
+    "paste": 1.516,
+    "white": 1.293,
+    "plain": 1.036,
+    "all": 0.869,
+    "almost": 0.623,
+    "it's": 0.545,
+    "no": -0.011
+   }
+  },
+  {
+   "shot": "push in on the red at the neck",
+   "say": "The coloured paste sits only up here, at the neck.",
+   "post": 0.15,
+   "rate": 1.05,
+   "mus": "reveal",
+   "keys": [
+    "NECK"
+   ],
+   "stamps": [
+    [
+     "STRIPE PASTE",
+     1.944,
+     null,
+     "red"
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.4
+    ],
+    [
+     "beep",
+     1.944,
+     0.4
+    ]
+   ],
+   "i": 4,
+   "start": 8.816,
+   "words": [
+    [
+     "The",
+     8.802,
+     8.857
+    ],
+    [
+     "coloured",
+     8.857,
+     9.145
+    ],
+    [
+     "paste",
+     9.145,
+     9.477
+    ],
+    [
+     "sits",
+     9.477,
+     9.709
+    ],
+    [
+     "only",
+     9.753,
+     10.041
+    ],
+    [
+     "up",
+     10.041,
+     10.152
+    ],
+    [
+     "here,",
+     10.152,
+     10.45
+    ],
+    [
+     "at",
+     10.616,
+     10.683
+    ],
+    [
+     "the",
+     10.694,
+     10.749
+    ],
+    [
+     "neck.",
+     10.76,
+     11.18
+    ]
+   ],
+   "dur": 2.574,
+   "wl": {
+    "neck": 1.944,
+    "the": -0.014,
+    "at": 1.8,
+    "here": 1.336,
+    "up": 1.225,
+    "only": 0.937,
+    "sits": 0.661,
+    "paste": 0.329,
+    "coloured": 0.041
+   }
+  },
+  {
+   "shot": "red turns see-through, pipe lights up gold",
+   "say": "And the trick is this tiny pipe.",
+   "post": 0.25,
+   "rate": 1.0,
+   "mus": "build",
+   "keys": [
+    "PIPE"
+   ],
+   "stamps": [
+    [
+     "THE PIPE",
+     1.3
+    ]
+   ],
+   "sfx": [
+    [
+     "riser",
+     0.0,
+     0.5,
+     "end"
+    ],
+    [
+     "clunk",
+     1.3,
+     0.5
+    ]
+   ],
+   "i": 5,
+   "start": 11.391,
+   "words": [
+    [
+     "And",
+     11.372,
+     11.43
+    ],
+    [
+     "the",
+     11.43,
+     11.488
+    ],
+    [
+     "trick",
+     11.499,
+     11.812
+    ],
+    [
+     "is",
+     11.927,
+     12.055
+    ],
+    [
+     "this",
+     12.055,
+     12.252
+    ],
+    [
+     "tiny",
+     12.252,
+     12.68
+    ],
+    [
+     "pipe.",
+     12.691,
+     13.12
+    ]
+   ],
+   "dur": 2.06,
+   "wl": {
+    "pipe": 1.3,
+    "tiny": 0.861,
+    "this": 0.664,
+    "is": 0.536,
+    "trick": 0.108,
+    "the": 0.039,
+    "and": -0.019
+   }
+  },
+  {
+   "shot": "macro on the pipe: holes flash",
+   "say": [
+    "Look closely.",
+    0.15,
+    "It has tiny holes in its sides."
+   ],
+   "post": 0.2,
+   "rate": 1.02,
+   "mus": "reveal",
+   "hit": 1.466,
+   "keys": [
+    "HOLES"
+   ],
+   "stamps": [
+    [
+     "HOLES",
+     1.466
+    ]
+   ],
+   "sfx": [
+    [
+     "beep",
+     1.466,
+     0.5
+    ],
+    [
+     "beep",
+     1.943,
+     0.4
+    ]
+   ],
+   "i": 6,
+   "start": 13.451,
+   "words": [
+    [
+     "Look",
+     13.427,
+     13.541
+    ],
+    [
+     "closely.",
+     13.541,
+     14.086
+    ],
+    [
+     "It",
+     14.326,
+     14.372
+    ],
+    [
+     "has",
+     14.383,
+     14.508
+    ],
+    [
+     "tiny",
+     14.508,
+     14.917
+    ],
+    [
+     "holes",
+     14.917,
+     15.235
+    ],
+    [
+     "in",
+     15.235,
+     15.292
+    ],
+    [
+     "its",
+     15.292,
+     15.383
+    ],
+    [
+     "sides.",
+     15.394,
+     15.94
+    ]
+   ],
+   "dur": 2.789,
+   "wl": {
+    "sides": 1.943,
+    "its": 1.841,
+    "in": 1.784,
+    "holes": 1.466,
+    "tiny": 1.057,
+    "has": 0.932,
+    "it": 0.875,
+    "closely": 0.09,
+    "look": -0.024
+   }
+  },
+  {
+   "shot": "hand presses, white blobs race down the pipe",
+   "say": "Squeeze, and the white paste rushes down the pipe.",
+   "post": 0.1,
+   "rate": 1.08,
+   "mus": "drive",
+   "keys": [
+    "SQUEEZE",
+    "RUSHES"
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     1.715,
+     0.6
+    ],
+    [
+     "bubbles",
+     0.2,
+     0.3,
+     1.5
+    ]
+   ],
+   "i": 7,
+   "start": 16.24,
+   "words": [
+    [
+     "Squeeze,",
+     16.224,
+     16.865
+    ],
+    [
+     "and",
+     17.047,
+     17.122
+    ],
+    [
+     "the",
+     17.122,
+     17.207
+    ],
+    [
+     "white",
+     17.207,
+     17.581
+    ],
+    [
+     "paste",
+     17.592,
+     17.945
+    ],
+    [
+     "rushes",
+     17.955,
+     18.276
+    ],
+    [
+     "down",
+     18.286,
+     18.479
+    ],
+    [
+     "the",
+     18.479,
+     18.521
+    ],
+    [
+     "pipe.",
+     18.521,
+     18.842
+    ]
+   ],
+   "dur": 2.807,
+   "stamps": [],
+   "wl": {
+    "pipe": 2.281,
+    "the": 0.882,
+    "down": 2.046,
+    "rushes": 1.715,
+    "paste": 1.352,
+    "white": 0.967,
+    "and": 0.807,
+    "squeeze": -0.016
+   }
+  },
+  {
+   "shot": "red drops squeeze in through the holes",
+   "say": "The squeeze also pushes the coloured paste in through the holes,",
+   "post": 0.0,
+   "rate": 1.1,
+   "mus": "drive",
+   "keys": [
+    "HOLES"
+   ],
+   "sfx": [
+    [
+     "bubbles",
+     0.0,
+     0.4,
+     2.0
+    ]
+   ],
+   "i": 8,
+   "start": 19.047,
+   "words": [
+    [
+     "The",
+     19.043,
+     19.233
+    ],
+    [
+     "squeeze",
+     19.233,
+     19.56
+    ],
+    [
+     "also",
+     19.56,
+     19.785
+    ],
+    [
+     "pushes",
+     19.785,
+     20.078
+    ],
+    [
+     "the",
+     20.078,
+     20.267
+    ],
+    [
+     "coloured",
+     20.267,
+     20.63
+    ],
+    [
+     "paste",
+     20.63,
+     20.888
+    ],
+    [
+     "in",
+     20.888,
+     21.043
+    ],
+    [
+     "through",
+     21.043,
+     21.371
+    ],
+    [
+     "the",
+     21.371,
+     21.561
+    ],
+    [
+     "holes,",
+     21.561,
+     21.82
+    ]
+   ],
+   "dur": 2.715,
+   "stamps": [],
+   "wl": {
+    "holes": 2.514,
+    "the": -0.004,
+    "through": 1.996,
+    "in": 1.841,
+    "paste": 1.583,
+    "coloured": 1.22,
+    "pushes": 0.738,
+    "also": 0.513,
+    "squeeze": 0.186
+   }
+  },
+  {
+   "shot": "out of the nozzle: striped ribbon onto the brush",
+   "say": "painting stripes onto the white as it comes out.",
+   "post": 0.3,
+   "rate": 1.06,
+   "mus": "reveal",
+   "keys": [
+    "STRIPES"
+   ],
+   "stamps": [
+    [
+     "STRIPES!",
+     0.291
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.5
+    ]
+   ],
+   "i": 9,
+   "start": 21.762,
+   "words": [
+    [
+     "painting",
+     21.746,
+     22.053
+    ],
+    [
+     "stripes",
+     22.053,
+     22.525
+    ],
+    [
+     "onto",
+     22.612,
+     22.799
+    ],
+    [
+     "the",
+     22.799,
+     22.876
+    ],
+    [
+     "white",
+     22.887,
+     23.248
+    ],
+    [
+     "as",
+     23.369,
+     23.479
+    ],
+    [
+     "it",
+     23.479,
+     23.533
+    ],
+    [
+     "comes",
+     23.533,
+     23.797
+    ],
+    [
+     "out.",
+     23.808,
+     24.104
+    ]
+   ],
+   "dur": 2.693,
+   "wl": {
+    "out": 2.046,
+    "comes": 1.771,
+    "it": 1.717,
+    "as": 1.607,
+    "white": 1.125,
+    "the": 1.037,
+    "onto": 0.85,
+    "stripes": 0.291,
+    "painting": -0.016
+   }
+  },
+  {
+   "shot": "wide factory line, a worker watching",
+   "say": "But how do you fill a tube like that?",
+   "pre": 0.2,
+   "post": 0.3,
+   "rate": 1.02,
+   "mus": "tension",
+   "keys": [
+    "FILL"
+   ],
+   "stamps": [
+    [
+     "THE FACTORY",
+     0.1
+    ]
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.25
+    ],
+    [
+     "clank",
+     0.4,
+     0.4
+    ],
+    [
+     "clank",
+     1.2,
+     0.4
+    ]
+   ],
+   "i": 10,
+   "start": 24.455,
+   "words": [
+    [
+     "But",
+     24.637,
+     24.693
+    ],
+    [
+     "how",
+     24.693,
+     24.773
+    ],
+    [
+     "do",
+     24.773,
+     24.818
+    ],
+    [
+     "you",
+     24.818,
+     24.898
+    ],
+    [
+     "fill",
+     24.898,
+     25.057
+    ],
+    [
+     "a",
+     25.057,
+     25.102
+    ],
+    [
+     "tube",
+     25.114,
+     25.341
+    ],
+    [
+     "like",
+     25.352,
+     25.512
+    ],
+    [
+     "that?",
+     25.512,
+     25.796
+    ]
+   ],
+   "dur": 1.8,
+   "wl": {
+    "that": 1.057,
+    "like": 0.897,
+    "tube": 0.659,
+    "a": 0.602,
+    "fill": 0.443,
+    "you": 0.363,
+    "do": 0.318,
+    "how": 0.238,
+    "but": 0.182
+   }
+  },
+  {
+   "shot": "tubes stand on their caps, open end up",
+   "say": [
+    "Backwards.",
+    0.25,
+    "The cap goes on first."
+   ],
+   "post": 0.2,
+   "rate": 1.02,
+   "mus": "reveal",
+   "hit": -0.016,
+   "keys": [
+    "BACKWARDS",
+    "CAP"
+   ],
+   "stamps": [
+    [
+     "CAP FIRST",
+     0.912
+    ]
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.2
+    ],
+    [
+     "clunk",
+     0.912,
+     0.5
+    ]
+   ],
+   "i": 11,
+   "start": 26.255,
+   "words": [
+    [
+     "Backwards.",
+     26.239,
+     26.807
+    ],
+    [
+     "The",
+     27.133,
+     27.167
+    ],
+    [
+     "cap",
+     27.167,
+     27.337
+    ],
+    [
+     "goes",
+     27.337,
+     27.519
+    ],
+    [
+     "on",
+     27.519,
+     27.655
+    ],
+    [
+     "first.",
+     27.655,
+     28.201
+    ]
+   ],
+   "dur": 2.241,
+   "wl": {
+    "first": 1.4,
+    "on": 1.264,
+    "goes": 1.082,
+    "cap": 0.912,
+    "the": 0.878,
+    "backwards": -0.016
+   }
+  },
+  {
+   "shot": "tube under the nozzle fills red, then white",
+   "say": "Coloured paste goes in first, then the white, through the open bottom.",
+   "post": 0.25,
+   "rate": 1.08,
+   "mus": "drive",
+   "keys": [
+    "FIRST",
+    "WHITE",
+    "BOTTOM"
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.2
+    ],
+    [
+     "servo",
+     0.888,
+     0.5,
+     0.6
+    ],
+    [
+     "bubbles",
+     0.888,
+     0.5,
+     2.5
+    ]
+   ],
+   "i": 12,
+   "start": 28.496,
+   "words": [
+    [
+     "Coloured",
+     28.476,
+     28.733
+    ],
+    [
+     "paste",
+     28.743,
+     29.074
+    ],
+    [
+     "goes",
+     29.074,
+     29.299
+    ],
+    [
+     "in",
+     29.309,
+     29.384
+    ],
+    [
+     "first,",
+     29.384,
+     29.918
+    ],
+    [
+     "then",
+     30.121,
+     30.239
+    ],
+    [
+     "the",
+     30.239,
+     30.324
+    ],
+    [
+     "white,",
+     30.324,
+     30.666
+    ],
+    [
+     "through",
+     30.73,
+     30.869
+    ],
+    [
+     "the",
+     30.869,
+     30.955
+    ],
+    [
+     "open",
+     30.955,
+     31.168
+    ],
+    [
+     "bottom.",
+     31.168,
+     31.51
+    ]
+   ],
+   "dur": 3.371,
+   "stamps": [],
+   "wl": {
+    "bottom": 2.672,
+    "open": 2.459,
+    "the": 1.743,
+    "through": 2.234,
+    "white": 1.828,
+    "then": 1.625,
+    "first": 0.888,
+    "in": 0.813,
+    "goes": 0.578,
+    "paste": 0.247,
+    "coloured": -0.02
+   }
+  },
+  {
+   "shot": "hot jaws slam the end flat, glow, steam",
+   "say": "Then hot jaws squeeze the end flat.",
+   "post": 0.4,
+   "rate": 1.02,
+   "mus": "hit",
+   "hit": 0.314,
+   "keys": [
+    "HOT",
+    "FLAT"
+   ],
+   "fx": {
+    "shake": [
+     [
+      0.314,
+      0.5
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "clank",
+     0.314,
+     0.9
+    ],
+    [
+     "hiss",
+     1.678,
+     0.5,
+     1.2
+    ]
+   ],
+   "i": 13,
+   "start": 31.868,
+   "words": [
+    [
+     "Then",
+     31.853,
+     31.932
+    ],
+    [
+     "hot",
+     31.944,
+     32.182
+    ],
+    [
+     "jaws",
+     32.182,
+     32.659
+    ],
+    [
+     "squeeze",
+     32.671,
+     33.307
+    ],
+    [
+     "the",
+     33.307,
+     33.364
+    ],
+    [
+     "end",
+     33.364,
+     33.546
+    ],
+    [
+     "flat.",
+     33.546,
+     33.921
+    ]
+   ],
+   "dur": 2.522,
+   "stamps": [],
+   "wl": {
+    "flat": 1.678,
+    "end": 1.496,
+    "the": 1.439,
+    "squeeze": 0.803,
+    "jaws": 0.314,
+    "hot": 0.076,
+    "then": -0.015
+   }
+  },
+  {
+   "shot": "studio: the tube turns, crimped end to camera",
+   "say": "That's why the end of your tube is flat.",
+   "post": 1.2,
+   "rate": 1.0,
+   "mus": "resolve",
+   "keys": [
+    "FLAT"
+   ],
+   "stamps": [
+    [
+     "NOW YOU KNOW",
+     1.393,
+     null,
+     "green"
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.3
+    ]
+   ],
+   "i": 14,
+   "start": 34.39,
+   "words": [
+    [
+     "That's",
+     34.371,
+     34.463
+    ],
+    [
+     "why",
+     34.463,
+     34.556
+    ],
+    [
+     "the",
+     34.556,
+     34.648
+    ],
+    [
+     "end",
+     34.729,
+     34.926
+    ],
+    [
+     "of",
+     34.926,
+     34.972
+    ],
+    [
+     "your",
+     34.972,
+     35.065
+    ],
+    [
+     "tube",
+     35.065,
+     35.47
+    ],
+    [
+     "is",
+     35.678,
+     35.783
+    ],
+    [
+     "flat.",
+     35.783,
+     36.211
+    ]
+   ],
+   "dur": 3.111,
+   "wl": {
+    "flat": 1.393,
+    "is": 1.288,
+    "tube": 0.675,
+    "your": 0.582,
+    "of": 0.536,
+    "end": 0.339,
+    "the": 0.166,
+    "why": 0.073,
+    "that's": -0.019
+   }
+  }
+ ]
+}
