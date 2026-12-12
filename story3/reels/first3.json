@@ -765,5 +765,243 @@
   "scene": "stab",
   "speed": 1.12,
   "tier": 1
+ },
+ "gunner": {
+  "channel": "military",
+  "title": "How Does a Tank Gunner Hit a Target While Bouncing at 50 km/h?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gun_stabilizer",
+   "https://en.wikipedia.org/wiki/M4_Sherman#Armament",
+   "https://en.wikipedia.org/wiki/Gyroscope"
+  ],
+  "beats": [
+   {
+    "sec": 4.6,
+    "say": "This gunner must hit a tank two kilometres away, while his own tank bounces over rocks at fifty kilometres an hour.",
+    "shot": "gunner face at the sight shaking; tank roars past low camera",
+    "num": "2 KM · 50 KM/H",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.5
+     ],
+     [
+      "tracks",
+      0,
+      0.35
+     ]
+    ]
+   },
+   {
+    "sec": 3.6,
+    "say": "Every bump slams his body around. His sight swings from the sky to the dirt.",
+    "shot": "driver fighting levers; sight view swinging",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.4
+     ],
+     [
+      "tracks",
+      0,
+      0.3
+     ],
+     [
+      "rumble",
+      0,
+      0.4
+     ]
+    ]
+   },
+   {
+    "sec": 3.2,
+    "say": "And that enemy tank is aiming at him too. Whoever hits first, lives.",
+    "shot": "enemy turret swings toward camera",
+    "num": "WHO HITS FIRST?",
+    "sfx": [
+     [
+      "servo",
+      0.3,
+      0.35
+     ],
+     [
+      "rumble",
+      0,
+      0.3
+     ]
+    ]
+   },
+   {
+    "sec": 1.8,
+    "say": "So how can he possibly hit anything?",
+    "shot": "gunner close-up sweating",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.3
+     ]
+    ]
+   },
+   {
+    "sec": 3.6,
+    "say": "The answer is hidden in the turret. A gyroscope, spinning thousands of times a minute.",
+    "shot": "X-ray turret, gyro spins up",
+    "num": "GYROSCOPE",
+    "sfx": [
+     [
+      "gyro",
+      0,
+      0.4
+     ],
+     [
+      "engine",
+      0,
+      0.2
+     ]
+    ]
+   },
+   {
+    "sec": 3.4,
+    "say": "A spinning gyroscope always points the same way. So it feels every bump instantly.",
+    "shot": "gyro steady while hull pitches",
+    "sfx": [
+     [
+      "gyro",
+      0,
+      0.3
+     ],
+     [
+      "engine",
+      0,
+      0.2
+     ]
+    ]
+   },
+   {
+    "sec": 4.4,
+    "say": "It tells powerful motors to push the gun the other way. Nose up, gun down. Nose down, gun up.",
+    "shot": "hull arrow vs gun arrow, rhythm cuts",
+    "num": "OPPOSITE WAY",
+    "sfx": [
+     [
+      "servo",
+      0,
+      0.45
+     ],
+     [
+      "engine",
+      0,
+      0.3
+     ],
+     [
+      "tracks",
+      0,
+      0.25
+     ]
+    ]
+   },
+   {
+    "sec": 3.0,
+    "say": "So while the tank bucks like a wild horse, the gun barely moves.",
+    "shot": "barrel camera, laser locked",
+    "num": "LOCKED ON",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.45
+     ],
+     [
+      "tracks",
+      0,
+      0.35
+     ]
+    ]
+   },
+   {
+    "sec": 2.4,
+    "say": "In his sight, the enemy sits perfectly still.",
+    "shot": "sight view ON",
+    "sfx": [
+     [
+      "rumble",
+      0,
+      0.35
+     ],
+     [
+      "servo",
+      0,
+      0.2
+     ]
+    ]
+   },
+   {
+    "sec": 2.2,
+    "say": "He fires on the move.",
+    "shot": "muzzle blast slow-mo, shell",
+    "num": "FIRE!",
+    "sfx": [
+     [
+      "radio",
+      -0.9,
+      0.6,
+      null,
+      "Gunner! Fire!",
+      "am_michael"
+     ],
+     [
+      "radio",
+      0.0,
+      0.5,
+      null,
+      "On the way!",
+      "am_eric"
+     ],
+     [
+      "blast",
+      0.45,
+      1.0
+     ],
+     [
+      "whizz",
+      0.55,
+      0.45
+     ],
+     [
+      "engine",
+      0,
+      0.3
+     ]
+    ]
+   },
+   {
+    "sec": 5.0,
+    "say": "Direct hit. The first tanks with this trick fought in World War Two. Now almost every tank has it.",
+    "shot": "hit on enemy; drone rises behind",
+    "sfx": [
+     [
+      "boom_far",
+      0.0,
+      0.7
+     ],
+     [
+      "engine",
+      0,
+      0.35
+     ],
+     [
+      "tracks",
+      0,
+      0.25
+     ]
+    ]
+   }
+  ],
+  "scene": "gunner",
+  "speed": 1.08,
+  "tier": 1
  }
 }
