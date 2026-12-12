@@ -265,7 +265,15 @@ def s11(dur):
     K.box((0, 0, VZ + 1.03), (1.0, 0.7, 0.06), flat('pan', (0.8, 0.8, 0.82), 0.3), name='scale')
     K.box((0, -0.51, VZ + 0.65), (0.9, 0.04, 0.3), K.glow('lcd', (0.2, 1.0, 0.4), 2.0), name='lcd')
     L = bpy.data.lights.new('sl', 'AREA'); L.energy = 500; L.size = 3; o = bpy.data.objects.new('sl', L); bpy.context.scene.collection.objects.link(o); o.location = (0, -2, VZ + 3)
+    K.box((0, 4.0, VZ + 2.3), (30, 0.2, 4.6), flat('concrete', (0.42, 0.42, 0.44), 0.9), name='vwall')
+    K.box((0, 3.88, VZ + 1.0), (30, 0.04, 0.5), flat('band', (0.25, 0.35, 0.5), 0.7), name='band')
     tw = K.wl('weighed', 0.4); b = bar((0, 0, VZ + 2.2))
+    dm = K.glow('lcdtxt', (0.02, 0.15, 0.05), 0.5)                       # readout: 0.00 until the bar lands, then 400.00
+    for txt, t_on, t_off in (('0.00', 0.0, tw + 0.25), ('400.00', tw + 0.25, None)):
+        tx = K.text3d(txt, (0, -0.535, VZ + 0.65), 0.18, dm, extrude=0.005, name='lcdtxt'); tx.rotation_euler = (math.radians(90), 0, 0); tx['no_ink'] = 1
+        tx.scale = (1, 1, 1) if t_on == 0 else (0.001,) * 3; tx.keyframe_insert('scale', frame=1)
+        if t_on: tx.scale = (0.001,) * 3; tx.keyframe_insert('scale', frame=F(t_on) - 1); tx.scale = (1, 1, 1); tx.keyframe_insert('scale', frame=F(t_on))
+        if t_off: tx.scale = (1, 1, 1); tx.keyframe_insert('scale', frame=F(t_off) - 1); tx.scale = (0.001,) * 3; tx.keyframe_insert('scale', frame=F(t_off))
     for t, z in ((0, VZ + 2.2), (tw, VZ + 2.2), (tw + 0.25, VZ + 1.06), (tw + 0.3, VZ + 1.1), (tw + 0.35, VZ + 1.06)): b.location.z = z; b.keyframe_insert('location', index=2, frame=F(t))
     G.stylize()
     mcam(dur, [(0, dur, L3((1.0, -3.2, VZ + 1.8), (0.6, -2.6, VZ + 1.5)), L3((0, 0, VZ + 0.95), (0, 0, VZ + 0.9)), 28, 0.003)])
