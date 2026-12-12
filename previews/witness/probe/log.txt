@@ -1,35 +1,26 @@
-== 16 8.0 105 1280 536 16
-00:00.421  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast crew_captain 11 objects 11.6 s pinned to head: ['crew_captain.eyebrow001', 'crew_captain.tongue01', 'crew_captain.high-poly', 'crew_captain.eyelashes01', 'crew_captain.teeth_base']
-cast crew_fo 11 objects 22.3 s pinned to head: ['crew_fo.high-poly', 'crew_fo.eyelashes01', 'crew_fo.tongue01', 'crew_fo.eyebrow001', 'crew_fo.teeth_base']
-cast crew_engineer 12 objects 31.8 s pinned to head: ['crew_engineer.teeth_base', 'crew_engineer.high-poly', 'crew_engineer.eyelashes01', 'crew_engineer.tongue01', 'crew_engineer.eyebrow004']
-still 16 built in 128.0 s, RSS 3355 MB
-still 16 105 210.9 s (render 82.9 s)
-== 22 7.0 40 1280 536 16
-00:00.347  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast crew_captain 11 objects 11.8 s pinned to head: ['crew_captain.tongue01', 'crew_captain.high-poly', 'crew_captain.eyelashes01', 'crew_captain.teeth_base', 'crew_captain.eyebrow001']
-cast crew_fo 11 objects 21.9 s pinned to head: ['crew_fo.high-poly', 'crew_fo.tongue01', 'crew_fo.teeth_base', 'crew_fo.eyelashes01', 'crew_fo.eyebrow001']
-cast crew_engineer 12 objects 31.3 s pinned to head: ['crew_engineer.high-poly', 'crew_engineer.eyelashes01', 'crew_engineer.tongue01', 'crew_engineer.eyebrow004', 'crew_engineer.teeth_base']
-still 22 built in 111.4 s, RSS 3132 MB
-still 22 40 192.5 s (render 81.1 s)
-== 22 7.0 130 1280 536 16
-00:00.348  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast crew_captain 11 objects 12.7 s pinned to head: ['crew_captain.tongue01', 'crew_captain.high-poly', 'crew_captain.eyebrow001', 'crew_captain.eyelashes01', 'crew_captain.teeth_base']
-cast crew_fo 11 objects 22.1 s pinned to head: ['crew_fo.tongue01', 'crew_fo.eyebrow001', 'crew_fo.teeth_base', 'crew_fo.high-poly', 'crew_fo.eyelashes01']
-cast crew_engineer 12 objects 31.3 s pinned to head: ['crew_engineer.eyebrow004', 'crew_engineer.high-poly', 'crew_engineer.teeth_base', 'crew_engineer.eyelashes01', 'crew_engineer.tongue01']
-still 22 built in 112.9 s, RSS 3251 MB
-still 22 130 194.0 s (render 81.1 s)
 == 27 6.0 79 1280 536 16
-00:00.334  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast man_south_asian 12 objects 14.2 s pinned to head: ['man_south_asian.eyelashes01', 'man_south_asian.tongue01', 'man_south_asian.high-poly', 'man_south_asian.eyebrow001', 'man_south_asian.teeth_base']
-cast woman_young 11 objects 24.3 s pinned to head: ['woman_young.tongue01', 'woman_young.high-poly', 'woman_young.eyebrow010', 'woman_young.teeth_base', 'woman_young.eyelashes01']
-cast man_african 11 objects 33.5 s pinned to head: ['man_african.teeth_base', 'man_african.eyebrow001', 'man_african.tongue01', 'man_african.eyelashes01', 'man_african.high-poly']
-still 27 built in 308.8 s, RSS 3583 MB
-still 27 79 504.3 s (render 195.5 s)
+00:00.427  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast man_south_asian 12 objects 12.9 s pinned to head: ['man_south_asian.teeth_base', 'man_south_asian.high-poly', 'man_south_asian.eyelashes01', 'man_south_asian.tongue01', 'man_south_asian.eyebrow001']
+cast woman_young 11 objects 22.3 s pinned to head: ['woman_young.eyelashes01', 'woman_young.teeth_base', 'woman_young.high-poly', 'woman_young.eyebrow010', 'woman_young.tongue01']
+cast man_african 11 objects 29.6 s pinned to head: ['man_african.eyelashes01', 'man_african.teeth_base', 'man_african.tongue01', 'man_african.eyebrow001', 'man_african.high-poly']
+dbg cam inside bbox of man_south_asian (-889058295808.0, -571523661824.0, -4048325443584.0) (3066183024640.0, 54254505984.0, 384307298304.0)
+dbg cam inside bbox of Object_26 (-3.02, -55.72, -1.82) (3.02, -3.17, 2.97)
+dbg cam inside bbox of Object_28 (-3.13, -55.74, -1.51) (3.13, -3.69, 3.29)
+dbg cam inside bbox of Object_29 (-3.17, -53.82, -1.49) (3.1, -3.91, 2.73)
+dbg cam (-0.4, -33.54, 0.62)
+still 27 built in 288.1 s, RSS 3644 MB
+still 27 79 571.3 s (render 283.3 s)
 == 15 6.0 90 1280 536 16
-00:00.363  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast man_south_asian 12 objects 13.7 s pinned to head: ['man_south_asian.eyebrow001', 'man_south_asian.tongue01', 'man_south_asian.eyelashes01', 'man_south_asian.high-poly', 'man_south_asian.teeth_base']
-cast woman_young 11 objects 25.2 s pinned to head: ['woman_young.eyebrow010', 'woman_young.teeth_base', 'woman_young.eyelashes01', 'woman_young.tongue01', 'woman_young.high-poly']
-still 15 built in 208.1 s, RSS 3034 MB
-still 15 90 320.1 s (render 112.0 s)
-== # r13 FO mask on nearest-head armature, start-again reaction shots, cheer/note cabin camera debug
+00:00.332  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast man_south_asian 12 objects 12.6 s pinned to head: ['man_south_asian.teeth_base', 'man_south_asian.eyelashes01', 'man_south_asian.eyebrow001', 'man_south_asian.tongue01', 'man_south_asian.high-poly']
+cast woman_young 11 objects 22.5 s pinned to head: ['woman_young.eyelashes01', 'woman_young.tongue01', 'woman_young.high-poly', 'woman_young.teeth_base', 'woman_young.eyebrow010']
+dbg cam inside bbox of hair.057 (-0.55, -34.3, -0.1) (-0.29, -34.02, 0.17)
+dbg cam inside bbox of head.063 (-0.55, -34.28, -0.12) (-0.3, -34.02, 0.15)
+dbg cam inside bbox of Object_26 (-3.02, -55.72, -1.82) (3.02, -3.17, 2.97)
+dbg cam inside bbox of Object_28 (-3.13, -55.74, -1.51) (3.13, -3.69, 3.29)
+dbg cam inside bbox of Object_29 (-3.17, -53.82, -1.49) (3.1, -3.91, 2.73)
+dbg cam inside bbox of smoke (-3.0, -52.0, -1.4) (3.0, -8.0, 0.6)
+dbg cam (-0.54, -34.19, 0.02)
+still 15 built in 198.7 s, RSS 2844 MB
+still 15 90 284.6 s (render 85.9 s)
+== # r14 cabin: cheer camera higher/forward, note without raised arm
