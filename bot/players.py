@@ -302,16 +302,23 @@ def _saved_wrong_kit(path, team):
     return False
 
 
+_FACE_CACHE = {}
+
+
 def _teammate_faces(idx, me, team):
-    """(name, face fingerprint) of every other player of this team with a saved photo."""
+    """(name, face fingerprint) of every other player with a saved photo (any team: a photo found for
+    two different men is wrong for at least one of them). Cached for the run."""
     out = []
     for k, e in idx.items():
-        if k == me or not e.get("file") or (team and e.get("team") != team):
+        if k == me or not e.get("file"):
             continue
-        try:
-            out.append((e.get("name", k), _face_feature(Image.open(os.path.join(LIB_DIR, e["file"])).convert("RGB"))))
-        except Exception:
-            pass
+        key = (k, e["file"], e.get("checked"))
+        if key not in _FACE_CACHE:
+            try:
+                _FACE_CACHE[key] = _face_feature(Image.open(os.path.join(LIB_DIR, e["file"])).convert("RGB"))
+            except Exception:
+                _FACE_CACHE[key] = None
+        out.append((e.get("name", k), _FACE_CACHE[key]))
     return out
 
 
