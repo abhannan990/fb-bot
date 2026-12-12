@@ -1,6 +1,6 @@
 # Photos and logos for upcoming matches
 
-Checked 2026-12-11 09:11 UTC. To fix a missing photo, put a picture named after the player (e.g. `finn-allen.jpg`) in `assets/players/`. To fix a missing logo, put `team-name.png` in `assets/logos/`.
+Checked 2026-12-12 05:49 UTC. To fix a missing photo, put a picture named after the player (e.g. `finn-allen.jpg`) in `assets/players/`. To fix a missing logo, put `team-name.png` in `assets/logos/`.
 
 ## Australia v New Zealand
 Starts 2026-12-09T02:20:00Z
@@ -13,18 +13,11 @@ Missing logos: New Zealand tour of Australia 2026/27 (tournament)
 Starts 2026-12-09T08:00:00Z
 
 Missing logos: India Women tour of South Africa 2026/27 (tournament)
-- South Africa Women: 0/11 photos. Missing: Laura Wolvaardt, Alexandra Candler, Nondumiso Shangase, Sune Luus, Marizanne Kapp, Annerie Dercksen, Karabo Meso, Eliz-Mari Marx, Caitlin Wyngaard, Oluhle Siyo, Nonkululeko Mlaba
-- India Women: 3/11 photos. Missing: Shafali Verma, Yastika Bhatia, Jemimah Rodrigues, Harmanpreet Kaur, Deepti Sharma, Sneh Rana, Sayali Satghare, Kranti Gaud
-
-## Sharjah Warriorz v MI Emirates
-Starts 2026-12-11T14:30:00Z
-
-Logos: all found
-- Sharjah Warriorz: 10/15 photos. Missing: Adam Milne, Brandon McMullen, Farhan Khan, James Vince, Luqman Faisal
-- MI Emirates: squad not named yet
+- South Africa Women: 1/11 photos. Missing: Alexandra Candler, Nondumiso Shangase, Sune Luus, Marizanne Kapp, Annerie Dercksen, Karabo Meso, Eliz-Mari Marx, Caitlin Wyngaard, Oluhle Siyo, Nonkululeko Mlaba
+- India Women: 4/11 photos. Missing: Shafali Verma, Yastika Bhatia, Jemimah Rodrigues, Deepti Sharma, Sneh Rana, Sayali Satghare, Kranti Gaud
 
 ## Melbourne Renegades v Perth Scorchers
-Starts 2026-12-12T09:10:00Z
+Starts 2026-12-12T09:50:00Z
 
 Logos: all found
 - Melbourne Renegades: squad not named yet
@@ -55,7 +48,7 @@ Missing logos: Pakistan Women tour of West Indies 2026/27 (tournament)
 Starts 2026-12-13T04:30:00Z
 
 Missing logos: England Under-19s tour of Pakistan 2026/27 (tournament)
-- Pakistan Under-19s: 4/11 photos. Missing: Farhan Yousaf, Hammad Asif, Hammad Aziz, Hamza Zahoor, Hasnain Abbas Dar, Mohammad Sayyam, Usman Khan
+- Pakistan Under-19s: 5/11 photos. Missing: Farhan Yousaf, Hammad Aziz, Hamza Zahoor, Hasnain Abbas Dar, Mohammad Sayyam, Usman Khan
 - England Under-19s: 8/11 photos. Missing: Harry Wallace, Isaac Mohammed, Subhaan Ali
 
 ## India v Sri Lanka
@@ -64,4 +57,25 @@ Starts 2026-12-13T08:30:00Z
 Missing logos: Sri Lanka tour of India 2026/27 (tournament)
 - India: squad not named yet
 - Sri Lanka: squad not named yet
+
+## Dubai Capitals v MI Emirates
+Starts 2026-12-13T10:00:00Z
+
+Missing logos: Dubai Capitals
+- Dubai Capitals: 10/15 photos. Missing: Mark Adair, Muhammad Arfan, Phil Salt, Rovman Powell, Tom Moores
+- MI Emirates: squad not named yet
+
+## Desert Vipers v Gulf Giants
+Starts 2026-12-13T14:30:00Z
+
+Missing logos: Desert Vipers
+- Desert Vipers: 6/12 photos. Missing: Andries Gous, Ethan D'Souza, Hasan Nawaz, Mujeeb Ur Rahman, Sanjay Pahal, Tom Curran
+- Gulf Giants: 4/11 photos. Missing: Alzarri Joseph, David Miller, Imran Mir, Liam Livingstone, Sagar Kalyan, Shubham Ranjane, Wahidullah Zadran
+
+## South Africa v Bangladesh
+Starts 2026-12-13T16:00:00Z
+
+Missing logos: Bangladesh tour of South Africa 2026/27 (tournament)
+- South Africa: squad not named yet
+- Bangladesh: squad not named yet
 
