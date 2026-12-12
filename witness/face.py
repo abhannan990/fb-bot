@@ -180,6 +180,23 @@ def insignia(arm, objs, rings):
     print('dbg insignia', arm.name, 'rings', rings, 'parts', len(made), flush=True)
 
 
+def _lower_parts(o, ws, mouth, up):
+    """vertices of the mesh islands that sit below the mouth (lower teeth / gum): whole islands move, nothing stretches"""
+    n = len(ws); par = list(range(n))
+    def f(x):
+        while par[x] != x: par[x] = par[par[x]]; x = par[x]
+        return x
+    for e in o.data.edges:
+        a, b = f(e.vertices[0]), f(e.vertices[1])
+        if a != b: par[a] = b
+    isl = {}
+    for i in range(n): isl.setdefault(f(i), []).append(i)
+    low = set()
+    for vs in isl.values():
+        if sum((ws[i] - mouth).dot(up) for i in vs) / len(vs) < 0: low.update(vs)
+    print('dbg teeth islands', o.name, len(isl), 'lower verts', len(low), 'of', n, flush=True)
+    return low
+
 def _lip_slit(o, ws, mouth, up, fwd, left):
     """height of the real lip slit below the teeth midline. r24 showed the upper lip hangs ~8 mm below the midline
     (overbite) - cutting at the midline split the UPPER lip, so the mouth stretched shut instead of opening.
@@ -236,6 +253,7 @@ def jaw_key(arm, objs):
         if any(k in nm for k in ('eye', 'brow', 'lash', 'hair', 'high-poly')): continue
         ws = _rest_verts(o); inv = o.matrix_world.inverted_safe().to_3x3()
         body = bool(o.data.shape_keys) and not (is_teeth or is_tongue)
+        low_teeth = _lower_parts(o, ws, mouth, up) if is_teeth else set()
         slit, upper = _lip_slit(o, ws, mouth, up, fwd, left) if body else (0.0, set())
         disp = {}
         for i, v in enumerate(ws):
@@ -243,7 +261,7 @@ def jaw_key(arm, objs):
             if body:
                 if i in upper: continue                                    # the upper lip never moves with the jaw
                 du -= (slit + 0.003) * (1 - sm(lat, 0.022, 0.034))        # lower lip's top edge (at the slit) gets full weight
-            if is_teeth: w = 1.0 if du < 0 else 0.0
+            if is_teeth: w = 1.0 if i in low_teeth else 0.0           # r28: midline cut stretched the upper teeth into fangs
             elif is_tongue: w = 0.5 * sm(-du, -0.01, 0.01)
             else:
                 if du > 0.004 or du < -0.11 or dep < -0.02 or lat > 0.085: continue
