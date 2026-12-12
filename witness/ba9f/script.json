@@ -171,10 +171,11 @@
   {
    "id": "n3",
    "who": "captain",
-   "text": "Again.",
+   "text": "Again. Try it again.",
    "at": 69.7,
    "post": 0.2,
-   "emo": 0.6
+   "emo": 0.6,
+   "seed": 5
   },
   {
    "id": "n4",
@@ -196,10 +197,11 @@
   {
    "id": "n6",
    "who": "passenger",
-   "text": "I'm writing to my kids. Just in case.",
+   "text": "I'm just writing to my kids. Just in case.",
    "at": 86.7,
    "post": 0.2,
-   "emo": 0.8
+   "emo": 0.8,
+   "seed": 7
   },
   {
    "id": "n7",
@@ -244,10 +246,11 @@
   {
    "id": "n12",
    "who": "engineer",
-   "text": "Ditching? At night? In this swell?",
+   "text": "Into the sea? At night? In this swell?",
    "at": 125.6,
    "post": 0.2,
-   "emo": 1.0
+   "emo": 1.0,
+   "seed": 7
   },
   {
    "id": "n13",
@@ -284,10 +287,11 @@
   {
    "id": "n17",
    "who": "captain",
-   "text": "Yes!",
+   "text": "Yes! Come on!",
    "at": 163.6,
    "post": 0.2,
-   "emo": 1.2
+   "emo": 1.2,
+   "seed": 9
   },
   {
    "id": "n18",
@@ -308,10 +312,11 @@
   {
    "id": "n20",
    "who": "engineer",
-   "text": "Two! All four engines!",
+   "text": "Number two! All four engines!",
    "at": 172.3,
    "post": 0.2,
-   "emo": 1.3
+   "emo": 1.3,
+   "seed": 9
   },
   {
    "id": "n21",
@@ -358,7 +363,8 @@
    "text": "I can't see a thing. It's like frosted glass.",
    "at": 233.3,
    "post": 0.2,
-   "emo": 0.7
+   "emo": 0.7,
+   "seed": 7
   },
   {
    "id": "n27",
@@ -366,7 +372,8 @@
    "text": "No glide slope. I'll call it out. Four miles. Thirteen hundred feet.",
    "at": 241.8,
    "post": 0.2,
-   "emo": 0.5
+   "emo": 0.5,
+   "seed": 5
   },
   {
    "id": "n28",
