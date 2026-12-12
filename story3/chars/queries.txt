@@ -1,10 +1,8 @@
-# Military reels: realistic tank (exterior + crew interior), commercial-use licences only
-main battle tank
-modern tank
-tank interior
+# 12 Dec: military reels - detailed tanks, soldiers, WW2
+sherman tank
+ww2 tank
+t-34 tank
+tank low poly game ready
+soldier rigged
+ww2 soldier
 tank crew
-tank turret interior
-leopard 2
-t-72 tank
-abrams tank
-tank gunner
