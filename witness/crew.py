@@ -114,12 +114,14 @@ POSES = {
            ('l_fore', 'l_hand', (1, 0.3, 0.25)), ('r_fore', 'r_hand', (0.25, -0.45, 1))],
     'lap': [('l_arm', 'l_fore', (0.3, -0.08, -1)), ('r_arm', 'r_fore', (0.3, 0.08, -1)),
             ('l_fore', 'l_hand', (1, 0.15, -0.15)), ('r_fore', 'r_hand', (1, -0.15, -0.15))],
+    'cheer': [('l_arm', 'l_fore', (0.15, -0.35, 0.95)), ('r_arm', 'r_fore', (0.15, 0.35, 0.95)),
+              ('l_fore', 'l_hand', (0.1, -0.1, 1)), ('r_fore', 'r_hand', (0.1, 0.1, 1))],
     'panel': [('l_arm', 'l_fore', (0.8, -0.1, -0.45)), ('r_arm', 'r_fore', (0.8, 0.1, -0.45)),
               ('l_fore', 'l_hand', (1, 0.2, 0.55)), ('r_fore', 'r_hand', (1, -0.2, 0.55))],
 }
 
 
-GRIPS = {'pa': 'r', 'yoke': 'lr', 'throttle': 'lr', 'panel': '', 'lap': '', 'base': ''}
+GRIPS = {'cheer': 'lr', 'pa': 'r', 'yoke': 'lr', 'throttle': 'lr', 'panel': '', 'lap': '', 'base': ''}
 
 
 def grip(arm, side, amt=1.0):
