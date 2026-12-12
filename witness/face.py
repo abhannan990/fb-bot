@@ -268,7 +268,7 @@ def jaw_key(arm, objs):
             rel = v - mouth; du = rel.dot(up); lat = abs(rel.dot(left)); dep = (v - hinge).dot(fwd)
             if body:
                 if i in upper: continue                                    # the upper lip never moves with the jaw
-                if du >= slit - 0.0003 and lat < 0.026 and rel.dot(fwd) > -0.03: continue   # r31: inner upper-lip skin was pulled into 'fangs'
+                if os.environ.get('FACE_INNER', '1') == '1' and du >= slit - 0.0003 and lat < 0.026 and rel.dot(fwd) > -0.03: continue   # r31: inner upper-lip skin was pulled into 'fangs'
                 du -= (slit + 0.003) * (1 - sm(lat, 0.022, 0.034))        # lower lip's top edge (at the slit) gets full weight
             if is_teeth: w = 1.0 if i in low_teeth else 0.0           # r28: midline cut stretched the upper teeth into fangs
             elif is_tongue: w = 0.5 * sm(-du, -0.01, 0.01)

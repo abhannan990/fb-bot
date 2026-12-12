@@ -12,6 +12,7 @@ for line in open(lst):
     if len(p) < 6 or line.startswith('#'): continue
     shot, dur, fr, w, h, spp = int(p[0]), float(p[1]), int(p[2]), int(p[3]), int(p[4]), int(p[5])
     t = time.time(); sc = K.reset(); K.setup_render(sc, w, h, spp, gpu=False)
+    os.environ['FACE_INNER'] = '0' if 'inner0' in p[6:] else '1'
     M.SHOTS[shot](dur)
     try:                                      # mouths: story = $WITNESS_STORY or the scene name; beat start from its shots.json
         import json
@@ -24,7 +25,8 @@ for line in open(lst):
     flags = p[6:]
     if 'eevee' in flags: K.eevee(sc)
     for kname in ('jaw', 'blink'):            # test flags: jaw1 / blink1 force the shape key fully on
-        if kname + '1' in flags:
+        part = [f for f in flags if f.startswith(kname + '0') and f[len(kname):].isdigit()]     # e.g. jaw06 -> 0.6
+        if kname + '1' in flags or part:
             for o in bpy.data.objects:
                 if o.type == 'MESH' and o.data.shape_keys and kname in o.data.shape_keys.key_blocks:
                     kb = o.data.shape_keys.key_blocks[kname]
@@ -36,7 +38,7 @@ for line in open(lst):
                             if fc.data_path == f'key_blocks["{kname}"].value':
                                 try: fc.keyframe_points.clear()
                                 except Exception: pass
-                    kb.value = 1.0
+                    kb.value = float('0.' + part[0][len(kname) + 1:]) if part else 1.0
     sc.frame_set(fr); tb = time.time()
     if 'jawdbg' in flags:     # r23: does the jaw shape key move the evaluated face, and is there a jaw bone to use instead?
         import numpy as np
