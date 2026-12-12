@@ -141,8 +141,12 @@ def main(argv=None):
             missing = []
             for n in names:
                 if n not in found and time.time() > deadline:
-                    missing.append(n + " (not searched yet)")
-                    continue
+                    e = PL._index().get(PL.slug(n)) or {}
+                    if PL._own_photo(n) or (e.get("file") and os.path.exists(os.path.join(PL.LIB_DIR, e["file"]))):
+                        found[n] = True   # out of time, but he already has a photo
+                    else:
+                        missing.append(n + " (not searched yet)")
+                        continue
                 if n not in found:
                     log(f"Player: {n} ({team})")
                     found[n] = photo(n, team)

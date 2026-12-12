@@ -925,7 +925,10 @@ def get(name, team=None, refresh=False, fetch=True, ctx=None):
             if p.source == "web":
                 if mates is None:
                     mates = _teammate_faces(idx, s, team)
-                twin = next((m for m, f in mates if f and (same_person(f, p.img) or 0) >= TWIN), None)
+                pf = _face_feature(p.img)   # once per photo, then compared with every saved face (cheap)
+                import cv2
+                twin = next((m for m, f in mates if f and pf and
+                             f[0].match(f[1], pf[1], cv2.FaceRecognizerSF_FR_COSINE) >= TWIN), None) if pf else None
                 if twin:
                     log(f"  {name}: web photo shows {twin} (already saved for him), skipped")
                     continue
