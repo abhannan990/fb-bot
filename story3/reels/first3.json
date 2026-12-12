@@ -2724,5 +2724,413 @@
     ]
    }
   ]
+ },
+ "planedoor": {
+  "channel": "whatif",
+  "title": "What If You Tried to Open a Plane Door Mid-Flight?",
+  "edit": 1,
+  "scene": "planedoor",
+  "speed": 1.0,
+  "min_beat": 1.8,
+  "sources": [
+   "https://www.livescience.com/59750-can-you-open-plane-door-midflight.html",
+   "https://en.wikipedia.org/wiki/Plug_door"
+  ],
+  "beats": [
+   {
+    "shot": "passenger's hands on the big red door handle, sky in the window",
+    "say": "What if you tried to open a plane door mid-flight?",
+    "pre": 0.05,
+    "post": 0.15,
+    "rate": 1.04,
+    "mus": "tension",
+    "keys": [
+     "DOOR",
+     "MID-FLIGHT"
+    ],
+    "stamps": [
+     [
+      "36,000 FT",
+      0.0
+     ]
+    ],
+    "sfx": [
+     [
+      "rumble",
+      0,
+      0.35
+     ]
+    ]
+   },
+   {
+    "shot": "he leans back and heaves on 'pull'",
+    "say": [
+     "You grab the handle,",
+     0.15,
+     "and pull."
+    ],
+    "post": 0.2,
+    "rate": 1.04,
+    "mus": "tension",
+    "hit": "@pull",
+    "keys": [
+     "PULL"
+    ],
+    "sfx": [
+     [
+      "rumble",
+      0,
+      0.3
+     ],
+     [
+      "clunk",
+      "@pull",
+      0.6
+     ],
+     [
+      "clank",
+      0.5,
+      0.0
+     ]
+    ]
+   },
+   {
+    "shot": "close on his face, straining",
+    "say": [
+     "Nothing.",
+     0.25,
+     "Not even a wiggle."
+    ],
+    "post": 0.3,
+    "rate": 1.0,
+    "mus": "silence",
+    "keys": [
+     "NOTHING"
+    ],
+    "stamps": [
+     [
+      "STUCK",
+      "@nothing",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "rumble",
+      0,
+      0.3
+     ],
+     [
+      "heart",
+      0,
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "yellow arrows stream across the cabin, press the door",
+    "say": "Because the air inside the cabin is pushing this door outward,",
+    "post": 0.0,
+    "rate": 1.1,
+    "mus": "reveal",
+    "keys": [
+     "AIR",
+     "PUSHING"
+    ],
+    "sfx": [
+     [
+      "hiss",
+      0,
+      0.4,
+      3.0
+     ],
+     [
+      "rumble",
+      0,
+      0.25
+     ]
+    ]
+   },
+   {
+    "shot": "outside: the plane flies, the door glows red",
+    "say": "with about ten thousand kilos of force.",
+    "post": 0.3,
+    "rate": 1.04,
+    "mus": "reveal",
+    "hit": "@ten",
+    "keys": [
+     "TEN",
+     "THOUSAND"
+    ],
+    "stamps": [
+     [
+      "10,700 KG",
+      "@ten"
+     ]
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0.0,
+      0.5
+     ],
+     [
+      "clunk",
+      "@ten",
+      0.7
+     ],
+     [
+      "rumble",
+      0,
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "two elephants drop onto the door slab, tiny man underneath",
+    "say": "That's like lifting two elephants.",
+    "post": 0.4,
+    "rate": 1.02,
+    "mus": "hit",
+    "hit": "@elephants",
+    "keys": [
+     "TWO",
+     "ELEPHANTS"
+    ],
+    "stamps": [
+     [
+      "2 ELEPHANTS",
+      "@elephants"
+     ]
+    ],
+    "fx": {
+     "shake": [
+      [
+       "@elephants",
+       0.6
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "whoosh",
+      -0.3,
+      0.0
+     ],
+     [
+      "clank",
+      "@elephants",
+      0.9
+     ],
+     [
+      "debris",
+      "@elephants",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "flyby: plane swoops past",
+    "say": "And there's a second trick.",
+    "pre": 0.1,
+    "post": 0.15,
+    "rate": 1.0,
+    "mus": "build",
+    "keys": [
+     "SECOND"
+    ],
+    "sfx": [
+     [
+      "passby",
+      0.0,
+      0.8
+     ],
+     [
+      "riser",
+      0.0,
+      0.5,
+      "end"
+     ]
+    ]
+   },
+   {
+    "shot": "top view: the door is wider than its hole",
+    "say": [
+     "The door is a plug.",
+     0.15,
+     "It's bigger than its hole."
+    ],
+    "post": 0.2,
+    "rate": 1.02,
+    "mus": "reveal",
+    "keys": [
+     "PLUG",
+     "BIGGER"
+    ],
+    "stamps": [
+     [
+      "PLUG DOOR",
+      "@plug"
+     ]
+    ],
+    "sfx": [
+     [
+      "beep",
+      "@plug",
+      0.4
+     ],
+     [
+      "beep",
+      "@bigger",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "top view on the ground: the door slides into the cabin",
+    "say": "To open it, you must first pull it into the cabin.",
+    "post": 0.15,
+    "rate": 1.06,
+    "mus": "reveal",
+    "keys": [
+     "INTO"
+    ],
+    "stamps": [
+     [
+      "INWARD FIRST",
+      "@into"
+     ]
+    ],
+    "sfx": [
+     [
+      "clunk",
+      "@into",
+      0.5
+     ],
+     [
+      "whoosh",
+      "@into",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "top view in flight: it shudders, arrows hold it, red X",
+    "say": [
+     "Against all that pressure?",
+     0.3,
+     "Impossible."
+    ],
+    "post": 0.35,
+    "rate": 1.0,
+    "mus": "hit",
+    "hit": "@impossible",
+    "keys": [
+     "IMPOSSIBLE"
+    ],
+    "stamps": [
+     [
+      "IMPOSSIBLE",
+      "@impossible",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "clank",
+      0.3,
+      0.4
+     ],
+     [
+      "clank",
+      0.6,
+      0.4
+     ],
+     [
+      "clunk",
+      "@impossible",
+      0.9
+     ]
+    ]
+   },
+   {
+    "shot": "plane parked on the ground",
+    "say": "On the ground, the pressure is equal,",
+    "post": 0.0,
+    "rate": 1.04,
+    "mus": "resolve",
+    "keys": [
+     "GROUND",
+     "EQUAL"
+    ],
+    "stamps": [
+     [
+      "EQUAL PRESSURE",
+      "@equal",
+      null,
+      "green"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.15
+     ]
+    ]
+   },
+   {
+    "shot": "attendant pulls the door in, turns it, daylight",
+    "say": "so the crew opens it with one hand.",
+    "post": 0.4,
+    "rate": 1.04,
+    "mus": "resolve",
+    "keys": [
+     "ONE",
+     "HAND"
+    ],
+    "sfx": [
+     [
+      "clunk",
+      "@one",
+      0.6
+     ],
+     [
+      "whoosh",
+      "@hand",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "the plane climbs away into the clouds",
+    "say": [
+     "Up there,",
+     0.15,
+     "the sky itself keeps the door locked."
+    ],
+    "post": 1.2,
+    "rate": 1.0,
+    "mus": "resolve",
+    "keys": [
+     "SKY",
+     "LOCKED"
+    ],
+    "sfx": [
+     [
+      "rumble",
+      0,
+      0.3
+     ],
+     [
+      "whoosh",
+      0.2,
+      0.3
+     ]
+    ]
+   }
+  ]
  }
 }
