@@ -86,7 +86,7 @@ def do_pages(cfg):
     token = os.environ.get("FB_PAGE_TOKEN", "")
     r = requests.get(f"{g}/me/accounts", params={"fields": "id,name,tasks", "limit": 100, "access_token": token},
                      timeout=30).json()
-    lines = []
+    lines = [f"token used: {os.environ.get('TOKEN_SOURCE', '?')}"]
     if "error" in r:
         lines.append(f"Facebook error: {r['error'].get('message')}")
         me = requests.get(f"{g}/me", params={"fields": "id,name", "access_token": token}, timeout=30).json()
