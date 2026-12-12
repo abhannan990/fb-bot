@@ -94,6 +94,7 @@ jobs:
           OPENVERSE_CLIENT_SECRET: ${{ secrets.OPENVERSE_CLIENT_SECRET }}
           LIVE_HEIGHT: ${{ vars.LIVE_HEIGHT || '720' }}
           LIVE_LANG: ${{ vars.LIVE_LANG || 'en' }}   # commentary + search words: en (default, international), hi, ur
+          LIVE_TTS: ${{ vars.LIVE_TTS || 'kokoro' }}   # same natural voices as the football show (Kokoro), never runs out
         run: |
           LEFT=$(( 20700 - ${{ steps.check.outputs.wait }} ))
           python -m live.stream --league "${{ matrix.match.league }}" --event "${{ matrix.match.event }}" --seconds "$LEFT"

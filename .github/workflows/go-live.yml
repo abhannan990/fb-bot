@@ -59,6 +59,7 @@ jobs:
           FB_LIVE: ${{ vars.FB_LIVE }}
           YT_LIVE_PRIVACY: ${{ vars.YT_LIVE_PRIVACY }}
           LIVE_LANG: ${{ vars.LIVE_LANG || 'en' }}   # commentary + search words: en (default, international), hi, ur
+          LIVE_TTS: ${{ vars.LIVE_TTS || 'kokoro' }}   # same natural voices as the football show (Kokoro), never runs out
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           OPENVERSE_CLIENT_ID: ${{ secrets.OPENVERSE_CLIENT_ID }}
           OPENVERSE_CLIENT_SECRET: ${{ secrets.OPENVERSE_CLIENT_SECRET }}
