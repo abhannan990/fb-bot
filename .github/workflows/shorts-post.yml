@@ -1,9 +1,9 @@
-name: Shorts - post next reel every 5 hours (Military, How It's Made, AH MARKETS)
+name: Shorts - post next reel every 5 hours (Military, How It's Made, AH MARKETS, What If)
 
 # Runs every hour. For each channel it posts the next reel from story4/post/<queue>.json that is not on the channel yet
 # (matched by title), PUBLIC, but only when the channel's last upload is at least ~5 hours old. So uploads land 5 h apart.
 # Empty queue = nothing posted (a slot is skipped rather than filled with a weak reel).
-# Pause one channel: Actions variable POST_MILITARY / POST_FACTORY / POST_MARKETS = off.
+# Pause one channel: Actions variable POST_MILITARY / POST_FACTORY / POST_MARKETS / POST_WHATIF = off.
 on:
   schedule:
     - cron: "7 * * * *"
@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ch: [MILITARY, FACTORY, MARKETS]
+        ch: [MILITARY, FACTORY, MARKETS, WHATIF]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency: { group: "shorts-post-${{ matrix.ch }}", cancel-in-progress: false }
