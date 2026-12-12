@@ -213,6 +213,16 @@ def jaw_key(arm, objs):
             nv = hinge + R @ (v - hinge)
             disp[i] = inv @ ((nv - v) * w)
         if not disp: continue
+        try:                                  # debug (r19): where the keyed verts sit vs the mouth / eyes
+            dg = bpy.context.evaluated_depsgraph_get(); evm = o.evaluated_get(dg).to_mesh(); nev = len(evm.vertices); o.evaluated_get(dg).to_mesh_clear()
+            zz = sorted(ws[i].dot(up) for i in disp); ff = sorted((ws[i] - mouth).dot(fwd) for i in disp)
+            eyes_ = [e for e in objs if e.type == 'MESH' and 'high-poly' in e.name]
+            ez = (sum(_rest_verts(eyes_[0]), Vector()) / len(eyes_[0].data.vertices)).dot(up) if eyes_ else -1
+            sk = [(kb.name, round(kb.value, 2)) for kb in o.data.shape_keys.key_blocks][:6] if o.data.shape_keys else []
+            print('dbg jawsel', o.name, 'n', len(disp), 'eval/data', nev, len(o.data.vertices), 'z', round(zz[0], 3), round(zz[-1], 3),
+                  'fwd', round(ff[0], 3), round(ff[-1], 3), 'mouth z', round(mouth.dot(up), 3), 'eyes z', round(ez, 3), 'keys', sk,
+                  'mods', [m.type for m in o.modifiers], flush=True)
+        except Exception as e: print('dbg jawsel err', e, flush=True)
         if not o.data.shape_keys: o.shape_key_add(name='Basis', from_mix=False)
         k = o.shape_key_add(name='jaw', from_mix=False); k.value = 0.0
         for i, d in disp.items(): k.data[i].co = k.data[i].co + d

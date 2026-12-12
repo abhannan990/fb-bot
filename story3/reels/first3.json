@@ -548,5 +548,222 @@
   "scene": "sub",
   "speed": 1.12,
   "tier": 1
+ },
+ "stab": {
+  "channel": "military",
+  "title": "How a tank hits a target while racing over rocks",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gun_stabilizer",
+   "https://en.wikipedia.org/wiki/M4_Sherman#Armament"
+  ],
+  "beats": [
+   {
+    "sec": 2.6,
+    "say": "This tank is racing over rocks at fifty kilometres an hour.",
+    "shot": "tank roars past a low camera, then tracking car",
+    "num": "50 KM/H",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.5
+     ],
+     [
+      "tracks",
+      0,
+      0.35
+     ]
+    ]
+   },
+   {
+    "sec": 2.6,
+    "say": "The hull bounces like a boat in a storm. But look at the gun.",
+    "shot": "side tracking: hull pitches, barrel level",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.45
+     ],
+     [
+      "tracks",
+      0,
+      0.3
+     ],
+     [
+      "rumble",
+      1.3,
+      0.45
+     ]
+    ]
+   },
+   {
+    "sec": 2.2,
+    "say": "It doesn't move. It stays locked on the target.",
+    "shot": "camera on the barrel, laser to the target",
+    "num": "LOCKED ON",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.3
+     ],
+     [
+      "tracks",
+      0,
+      0.2
+     ],
+     [
+      "servo",
+      0,
+      0.25
+     ]
+    ]
+   },
+   {
+    "sec": 2.4,
+    "say": "Inside the turret, a gyroscope feels every bump.",
+    "shot": "see-through turret, spinning gyro",
+    "num": "GYROSCOPE",
+    "sfx": [
+     [
+      "gyro",
+      0,
+      0.35
+     ],
+     [
+      "engine",
+      0,
+      0.2
+     ]
+    ]
+   },
+   {
+    "sec": 3.0,
+    "say": "Then motors push the gun the opposite way, many times every second.",
+    "shot": "hull arrow vs gun arrow",
+    "num": "OPPOSITE WAY",
+    "sfx": [
+     [
+      "servo",
+      0,
+      0.4
+     ],
+     [
+      "gyro",
+      0,
+      0.18
+     ],
+     [
+      "engine",
+      0,
+      0.2
+     ]
+    ]
+   },
+   {
+    "sec": 2.4,
+    "say": "Nose up, gun down. Nose down, gun up.",
+    "shot": "rhythm cuts",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.45
+     ],
+     [
+      "tracks",
+      0,
+      0.35
+     ]
+    ]
+   },
+   {
+    "sec": 2.4,
+    "say": "So in the gunner's sight, the target barely moves.",
+    "shot": "sight view off vs on",
+    "sfx": [
+     [
+      "rumble",
+      0,
+      0.35
+     ],
+     [
+      "servo",
+      0.8,
+      0.2
+     ]
+    ]
+   },
+   {
+    "sec": 2.0,
+    "say": "And it fires, without stopping.",
+    "shot": "muzzle blast, hit",
+    "num": "FIRE!",
+    "sfx": [
+     [
+      "radio",
+      -0.8,
+      0.6,
+      null,
+      "Gunner! Fire!",
+      "am_michael"
+     ],
+     [
+      "radio",
+      0.02,
+      0.5,
+      null,
+      "On the way!",
+      "am_eric"
+     ],
+     [
+      "blast",
+      0.35,
+      1.0
+     ],
+     [
+      "whizz",
+      0.42,
+      0.45
+     ],
+     [
+      "boom_far",
+      0.82,
+      0.6
+     ],
+     [
+      "engine",
+      0,
+      0.3
+     ],
+     [
+      "tracks",
+      0,
+      0.2
+     ]
+    ]
+   },
+   {
+    "sec": 2.8,
+    "say": "This trick goes back to World War Two. Today, every modern tank has it.",
+    "shot": "drone rises behind",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.4
+     ],
+     [
+      "tracks",
+      0,
+      0.3
+     ]
+    ]
+   }
+  ],
+  "scene": "stab",
+  "speed": 1.12,
+  "tier": 1
  }
 }

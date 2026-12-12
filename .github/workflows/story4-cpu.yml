@@ -101,7 +101,7 @@ jobs:
           mkdir -p /tmp/person && gh run download "$ID" -R "$GITHUB_REPOSITORY" -n person-blend -D /tmp/person && ls -la /tmp/person
           echo "PERSON_BLEND=/tmp/person/person.blend" >> $GITHUB_ENV
       - name: Realistic cast (latest cast-blend artifact)
-        if: env.SCENE == 'door2' || env.SCENE == 'door'
+        if: env.SCENE == 'door2' || env.SCENE == 'door' || env.SCENE == 'stab'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           ID=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=cast-blend&per_page=5" -q '[.artifacts[] | select(.expired | not)][0].workflow_run.id')
@@ -118,10 +118,10 @@ jobs:
           PY
           W=${RES%x*}; H=${RES#*x}
           case "$SCENE" in door*) W=720; H=1280;; esac     # Tier 2 Eevee on CPU: 720p, compose upscales to 1080x1920
-          case "$SCENE" in sub) W=720; H=1280; SPP=16;; esac
+          case "$SCENE" in sub|stab) W=720; H=1280; SPP=16;; esac
           # machine scenes build in seconds: interleave frames (every N-th) so heavy shots spread over all machines;
           # scenes with MPFB people (slow builds) use SPLIT=chunk
-          case "$SCENE" in door|door2) SPLIT=chunk;; *) SPLIT=part;; esac  # fast Tier 1 settings (A/B: 720p + upscale, 16 spp look the same)
+          case "$SCENE" in door|door2|stab) SPLIT=chunk;; *) SPLIT=part;; esac  # fast Tier 1 settings (A/B: 720p + upscale, 16 spp look the same)
           timeout 285m python /tmp/run_reel.py story4/out/$SLUG/tl.json $SCENE /tmp/frames $W $H $SPP CPU --${SPLIT:-part} ${{ matrix.part }}/$PARTS 2>&1 | grep -E "^shot|Error|Traceback|person" || true
           ls /tmp/frames | wc -l
           mv /tmp/frames/render_log.json /tmp/frames/render_log_p${{ matrix.part }}.json || true

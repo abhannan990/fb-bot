@@ -63,6 +63,13 @@ def mix(vo, tl, total, lead, mood="tense"):
     for x in tl:
         if x.get("big") or x.get("crack"):
             add(sound.impact(0.8), x["start"] + 0.2, 0.45)
+    try:                                     # story4 reels: per-beat sound effects ("sfx" cues, story4/sfx.py)
+        from story4 import sfx as SFX
+        if any(x.get("sfx") for x in tl):
+            SFX.apply(add, tl, total)
+            fx = np.tanh(fx * 1.1) / 1.1     # soft limit so a gun blast never squashes the whole mix
+    except Exception as e:
+        print("sfx skipped", e)
     out += fx[:, None]
     f = int(SR * 0.6)
     out[-f:] *= np.linspace(1, 0, f)[:, None]
