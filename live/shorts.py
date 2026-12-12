@@ -76,6 +76,28 @@ def _players(summary):
     return out
 
 
+def _runs(score):
+    """'170/6 (19.2/20 ov, target 167)' -> (170, 6, chased?)  ('166' = all out -> wickets 10)."""
+    m = re.match(r"\s*(\d+)(?:/(\d+))?", score or "")
+    if not m:
+        return None
+    return int(m.group(1)), int(m.group(2)) if m.group(2) else 10, "target" in (score or "").lower()
+
+
+def _from_scores(teams, fallback):
+    """(winner team, 'X won by N wickets/runs') from the two final scores of a limited-overs match."""
+    r = [_runs(t.get("score")) for t in teams]
+    if len(teams) < 2 or not all(r) or r[0][0] == r[1][0]:
+        return None, fallback
+    wi = 0 if r[0][0] > r[1][0] else 1
+    w, l = teams[wi], teams[1 - wi]
+    if r[wi][2]:   # the side that chased won: by the wickets left
+        n = 10 - r[wi][1]
+        return w, f"{w['name']} won by {n} wicket{'s' if n != 1 else ''}"
+    n = r[wi][0] - r[1 - wi][0]
+    return w, f"{w['name']} won by {n} run{'s' if n != 1 else ''}"
+
+
 def facts(league, event):
     """Everything a Short needs, read from ESPN once."""
     m = espn.Match(league, event)
@@ -96,8 +118,10 @@ def facts(league, event):
                    key=lambda p: (-p[2].get("wickets", 0), p[2].get("conceded", 0)))
     f["bat"] = bats[0] if bats else None
     f["bowl"] = bowls[0] if bowls else None
-    # winner from the result line ("X won by 4 wickets")
+    # winner from the result line ("X won by 4 wickets"); ESPN often only says "Final", so work it out from the scores
     f["winner"] = next((t for t in f["teams"] if t["name"].lower() in f["result"].lower() and " won" in f["result"].lower()), None)
+    if f["state"] == "post" and not f["winner"] and info.get("limited", True):
+        f["winner"], f["result"] = _from_scores(f["teams"], f["result"])
     if f["state"] != "post":   # before the match: two faces (captains, else a squad player we have a photo of)
         faces = []
         try:

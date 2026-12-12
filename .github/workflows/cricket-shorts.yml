@@ -42,7 +42,7 @@ jobs:
           from live import auto, espn
           now = time.time()
           for lg, ev, st, name, start in espn.matches(extra=True, keep=lambda n, ln: auto.priority(n, ln) is not None):
-              if st == "pre":
+              if st == "pre" and auto.priority(name, espn.LEAGUE_NAMES.get(lg, "")) is not None:
                   subprocess.run(["python", "-m", "live.shorts", "render", lg, ev, "preview", "previews/shorts/sample-preview.mp4"], check=False)
                   break
           PY
