@@ -43,7 +43,7 @@
    "who": "engineer",
    "text": "Engine failure! Number four!",
    "post": 0.4,
-   "at": 2.2,
+   "at": 0.5,
    "emo": 0.9,
    "cfg": 0.25
   },
@@ -52,7 +52,7 @@
    "who": "captain",
    "text": "Shut it down. Fire drill.",
    "post": 1.6,
-   "at": 5.175,
+   "at": 3.475,
    "emo": 0.55,
    "cfg": 0.3
   },
@@ -61,7 +61,7 @@
    "who": "engineer",
    "text": "Number two's gone!",
    "post": 0.5,
-   "at": 9.55,
+   "at": 7.85,
    "emo": 0.95,
    "cfg": 0.25
   },
@@ -70,7 +70,7 @@
    "who": "engineer",
    "text": "Number one!",
    "post": 0.4,
-   "at": 12.0,
+   "at": 10.3,
    "emo": 1.0,
    "cfg": 0.25
   },
@@ -79,7 +79,7 @@
    "who": "engineer",
    "text": "Three! They've all gone!",
    "post": 1.6,
-   "at": 13.725,
+   "at": 12.025,
    "emo": 1.0,
    "cfg": 0.25
   },
@@ -89,7 +89,7 @@
    "fx": "radio",
    "text": "Mayday, mayday, mayday. Speedbird Nine. We have lost all four engines. Now leaving flight level three-seven-zero.",
    "post": 0.9,
-   "at": 17.375,
+   "at": 15.675,
    "emo": 0.7,
    "cfg": 0.3
   },
@@ -99,7 +99,7 @@
    "fx": "far",
    "text": "Speedbird Nine, you have lost number four engine?",
    "post": 0.5,
-   "at": 25.125
+   "at": 23.425
   },
   {
    "id": "f2",
@@ -107,7 +107,7 @@
    "fx": "radio",
    "text": "Negative! All four engines!",
    "post": 1.8,
-   "at": 28.895,
+   "at": 27.195,
    "emo": 0.85,
    "cfg": 0.25
   },
@@ -116,7 +116,7 @@
    "who": "passenger",
    "text": "Why is it so quiet?",
    "post": 0.6,
-   "at": 33.27,
+   "at": 31.57,
    "emo": 0.7,
    "cfg": 0.3
   },
@@ -125,7 +125,7 @@
    "who": "attendant",
    "text": "Please. Stay in your seat.",
    "post": 1.2,
-   "at": 36.145,
+   "at": 34.445,
    "emo": 0.6,
    "cfg": 0.3
   },
@@ -135,17 +135,17 @@
    "fx": "pa",
    "text": "Ladies and gentlemen, this is your captain speaking. We have a small problem. All four engines have stopped. We are doing our damnedest to get them going again. I trust you are not in too much distress.",
    "post": 3.2,
-   "at": 39.67
+   "at": 37.97
   },
   {
    "id": "c3",
    "who": "captain",
    "text": "Again. Restart drill.",
    "post": 3.0,
-   "at": 56.155,
+   "at": 54.455,
    "emo": 0.6,
    "cfg": 0.3
   }
  ],
- "duration": 61.83
+ "duration": 60.13
 }

@@ -81,6 +81,12 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
         if i + L < n: out[i:i + L] += s[:, None]
     for at in cue.get('chimes', [35.95 + k * 0.9 for k in range(5)]): tone(at, 1150, 0.7, 0.07)
     pa = cue.get('pa', 40.55); tone(pa, 784, 1.4, 0.09); tone(pa + 0.45, 622, 1.8, 0.09)
+    # fire bell (cue 'bell': [[start, end, amp]]): electric bell hammer ~15 strikes/s on an inharmonic metal tone
+    for b0, b1, ba in cue.get('bell', []):
+        i0, i1 = int(b0 * SR), min(n, int(b1 * SR)); tt = np.arange(i1 - i0) / SR
+        ring = sum(a * np.sin(2 * np.pi * 1180 * r * tt) for r, a in ((1.0, 1.0), (2.76, 0.5), (5.4, 0.25)))
+        strike = np.exp(-((tt * 15.0) % 1.0) / 15.0 * 40)
+        out[i0:i1] += (ring * strike * ba * np.minimum(1, (i1 - i0 - np.arange(i1 - i0)) / (0.05 * SR)))[:, None]
     # score: low drone pad that builds, cut to near silence on "I don't believe it", pulse under the PA, sad chord + hit at the end
     def pad(freqs, a_env):
         s = sum(np.sin(2 * np.pi * f * t + rng.uniform(0, 6)) * (0.6 if f < 100 else 0.25) for f in freqs)
@@ -96,7 +102,8 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
     score[hit_i:hit_i + L] += hit[:max(0, min(L, n - hit_i))]
     out += (score + pulse + sad)[:, None]
     # everything outside the final fade
-    out *= env(n, [(0, 0), (0.6, 1), (total - 2.4, 1), (total - 0.2, 0), (total, 0)])[:, None]
+    fi = cue.get('fade_in', 0.6)
+    out *= env(n, [(0, 0), (fi, 1), (total - 2.4, 1), (total - 0.2, 0), (total, 0)])[:, None]
     return out
 
 

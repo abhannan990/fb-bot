@@ -177,16 +177,23 @@ def move_cam(cam, keys, dur, focus=None, shake=0.0, f0=1):
             cam.data.dof.focus_distance = (Vector(fp) - loc).length; cam.data.keyframe_insert('dof.focus_distance', frame=f0 + f)
 
 
+def fcurves(idb):
+    """all F-curves of an ID's action (Blender 5 layered actions have no action.fcurves)"""
+    ad = getattr(idb, 'animation_data', None)
+    if not ad or not ad.action: return []
+    a = ad.action
+    if hasattr(a, 'fcurves'): return list(a.fcurves)
+    return [fc for L in a.layers for st in L.strips for cb in st.channelbags for fc in cb.fcurves]
+
+
 def key(o, path, frames_vals, f0=1, interp='BEZIER'):
     """frames_vals: [(t_seconds, value)]"""
     for t, v in frames_vals:
         setattr(o, path, v); o.keyframe_insert(path, frame=f0 + int(round(t * FPS)))
     ad = o.animation_data
     if ad and ad.action:
-        try:
-            for fc in ad.action.fcurves:
-                for kp in fc.keyframe_points: kp.interpolation = interp
-        except Exception: pass
+        for fc in fcurves(o):
+            for kp in fc.keyframe_points: kp.interpolation = interp
 
 
 def shake_impact(cam, t_hit, amp=0.02, f0=1, dur=0.35):
