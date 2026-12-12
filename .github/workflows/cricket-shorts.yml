@@ -21,7 +21,6 @@ concurrency:
 
 jobs:
   shorts:
-    if: vars.CRICKET_SHORTS != '0'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -57,6 +56,7 @@ jobs:
           SHORTS_GAP: ${{ vars.SHORTS_GAP || '90' }}
           SHORTS_PRIVACY: ${{ vars.SHORTS_PRIVACY }}
           LIVE_MAX: ${{ vars.LIVE_MAX || '2' }}
+          CRICKET_SHORTS: ${{ vars.CRICKET_SHORTS || '1' }}
         run: python -m live.shorts auto ${{ inputs.upload == '0' && ' ' || '--upload' }}
       - name: Save
         if: always()
