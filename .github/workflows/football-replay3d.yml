@@ -34,7 +34,7 @@ jobs:
       - id: p
         env:
           SPEC: ${{ inputs.spec }}
-          N: ${{ inputs.shards || '10' }}
+          N: ${{ inputs.shards || (github.event_name == 'push' && '6') || '10' }}
         run: |
           if [ -n "$SPEC" ]; then printf '%s' "$SPEC" > spec.json; else cp football/replay3d/test-spec.json spec.json; fi
           python -c "import json;print('id='+json.load(open('spec.json'))['id'])" >> "$GITHUB_OUTPUT"
@@ -64,7 +64,7 @@ jobs:
           name: r3spec-${{ needs.plan.outputs.id }}
       - name: Install Blender (Python module) and a software OpenGL
         run: |
-          sudo apt-get update -qq
+          sudo apt-get update -qq || true
           sudo apt-get install -y -qq libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
           pip install -q bpy==5.3.1 pillow numpy
       - name: Render this runner's frames
@@ -99,7 +99,7 @@ jobs:
           path: frames
       - name: Overlays and video
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q pillow numpy
           mkdir -p out && python -m football.replay3d.compose spec.json frames out/clip.mp4
           ls -la out
@@ -109,7 +109,7 @@ jobs:
           path: out/
           retention-days: 1
       - name: Goal Short (vertical) - uploaded at a safe pace
-        if: vars.FOOTBALL_SHORTS != '0'
+        if: format('{0}', vars.FOOTBALL_SHORTS) != '0'
         env:
           YT_CLIENT_ID: ${{ secrets.YT_FOOTBALL_CLIENT_ID || secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_FOOTBALL_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
