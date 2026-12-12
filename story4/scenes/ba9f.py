@@ -327,7 +327,7 @@ def f_surge(dur):            # outside: number two coughs fire and surges
     B.night(moon_dir=(0.6, -0.6, 0.3), moon=0.35); B.cloud_sea(z=-300, dur=dur); r = B.plane(windows=2.5); B.bob(r, dur, amp=0.12)
     B.engines(r, 'normal', dur, die={2: 1.2})
     c = B.cam(30)
-    K.path_cam(c, lambda u: ((-24.0 + 1.5 * u, -36.0 + 1.0 * u, -1.5), (-11.9, -28.0, -3.0)), dur, shake=0.008)
+    K.path_cam(c, lambda u: ((-15.0 + 1.0 * u, -50.0 + 2.0 * u, 2.5), (-11.9, -27.0, -3.0)), dur, shake=0.008)
 
 
 def f_shut_down(dur):        # captain: "Shut it down. We go back down and we stay down."
@@ -352,21 +352,21 @@ def ground_lights(dur, y0, z0, speed=70.0, sink=3.6, seed=3):
     """Jakarta at night ahead and below: runway edge lights, approach light bars, scattered city lights; all move toward
     the jet (it is fixed at the origin) and rise as it sinks"""
     rnd = random.Random(seed); root = K.empty((0, 0, 0), name='ground')
-    wm = K.mat('rwy', (1, 1, 1), emit=(1.0, 0.85, 0.6), es=40); gm = K.mat('appr', (1, 1, 1), emit=(1.0, 0.95, 0.85), es=60)
-    cm = [K.mat(f'city{i}', (1, 1, 1), emit=c, es=18) for i, c in enumerate(((1.0, 0.7, 0.35), (1.0, 0.85, 0.6), (0.8, 0.9, 1.0)))]
-    def dot(x, y, m, s=1.2):
+    wm = K.mat('rwy', (1, 1, 1), emit=(1.0, 0.85, 0.6), es=400); gm = K.mat('appr', (1, 1, 1), emit=(1.0, 0.95, 0.85), es=600)
+    cm = [K.mat(f'city{i}', (1, 1, 1), emit=c, es=120) for i, c in enumerate(((1.0, 0.7, 0.35), (1.0, 0.85, 0.6), (0.8, 0.9, 1.0)))]
+    def dot(x, y, m, s=0.35):
         o = K.sphere((x, y, 0), s, m, name='lamp'); o.parent = root; o.visible_shadow = False
     for i in range(70):                    # runway edges (3 km)
         y = y0 + i * 45
         dot(-23, y, wm); dot(23, y, wm)
     for i in range(1, 30):                 # approach lights + crossbars
-        y = y0 - i * 30; dot(0, y, gm, 1.6)
+        y = y0 - i * 30; dot(0, y, gm, 0.5)
         if i % 5 == 0:
-            for x in range(-15, 16, 5): dot(x, y, gm, 1.3)
+            for x in range(-15, 16, 5): dot(x, y, gm, 0.4)
     for i in range(900):                   # city
         x = rnd.uniform(-6000, 6000); y = y0 + rnd.uniform(-3500, 9000)
         if abs(x) < 300 and y0 - 1000 < y < y0 + 3500: continue
-        dot(x, y, rnd.choice(cm), rnd.uniform(1.5, 4.0))
+        dot(x, y, rnd.choice(cm), rnd.uniform(1.0, 3.0))
     gr = K.mat('ground', (0.01, 0.012, 0.01), 0.0, 0.9)
     bpy.ops.mesh.primitive_plane_add(size=40000, location=(0, y0 + 4000, -0.5)); g = bpy.context.object; g.data.materials.append(gr); g.parent = root
     for f in range(0, int(dur * K.FPS) + 1, 2):
@@ -378,14 +378,14 @@ def frosted_screen(clear_edge=True):
     """sandblasted windscreen: milky, scattering glass; a narrow clearer strip at the side edge"""
     m = bpy.data.materials.new('frosted'); m.use_nodes = True; nt = m.node_tree; L = nt.links.new
     nt.nodes.remove(nt.nodes['Principled BSDF']); out = nt.nodes['Material Output']
-    tr = nt.nodes.new('ShaderNodeBsdfTransparent'); tl = nt.nodes.new('ShaderNodeBsdfTranslucent')
-    tl.inputs['Color'].default_value = (0.85, 0.86, 0.9, 1)
+    tr = nt.nodes.new('ShaderNodeBsdfGlass'); tr.inputs['Roughness'].default_value = 0.22; tr.inputs['IOR'].default_value = 1.0
+    tl = nt.nodes.new('ShaderNodeBsdfTranslucent'); tl.inputs['Color'].default_value = (0.8, 0.8, 0.82, 1)
     mx = nt.nodes.new('ShaderNodeMixShader'); L(tr.outputs[0], mx.inputs[1]); L(tl.outputs[0], mx.inputs[2])
     tc = nt.nodes.new('ShaderNodeTexCoord'); nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 60; nz.inputs['Detail'].default_value = 10
     L(tc.outputs['Object'], nz.inputs['Vector'])
     sep = nt.nodes.new('ShaderNodeSeparateXYZ'); L(tc.outputs['Generated'], sep.inputs[0])
     edge = nt.nodes.new('ShaderNodeMapRange'); edge.inputs['From Min'].default_value = 0.0; edge.inputs['From Max'].default_value = 0.12
-    edge.inputs['To Min'].default_value = 0.45 if clear_edge else 0.9; edge.inputs['To Max'].default_value = 0.92
+    edge.inputs['To Min'].default_value = 0.15 if clear_edge else 0.75; edge.inputs['To Max'].default_value = 0.75
     L(sep.outputs['X'], edge.inputs['Value'])
     mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; L(edge.outputs['Result'], mul.inputs[0])
     mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.9; mr.inputs['To Max'].default_value = 1.05
@@ -403,6 +403,7 @@ def _approach_set(dur, y0, z0):
     B.engines(r, 'dead', dur, live={1: -5, 3: -5, 4: -5}); B.cockpit_light()
     B.cockpit_cam(0.1); bpy.data.objects.remove(bpy.context.scene.camera)
     frosted_screen(); ground_lights(dur, y0, z0)
+    K.point('frost_glow', (0, -3.6, 3.0), 30, (1.0, 0.82, 0.6), r=1.5)      # city glow scattered in the milky glass
     K.point('eng_fill', (0.35, -6.55, 3.35), 4, (1.0, 0.78, 0.55), r=0.25)
 
 
@@ -457,8 +458,13 @@ def f_touchdown(dur, t_td=5.0):   # outside, low by the runway: the wheels hit, 
             o.scale = (s_, s_ * 1.8, s_ * 0.8); o.location = (x, -26.0 + v * 0 + yy, zmin + 0.8)
             o.keyframe_insert('scale', frame=1 + int(t * K.FPS)); o.keyframe_insert('location', frame=1 + int(t * K.FPS))
     K.point('apron', (60, 0, zmin + 25), 60000, (1.0, 0.8, 0.55), r=6)
-    c = B.cam(35)
-    K.path_cam(c, lambda u: ((70, -40 + 90 * u, zmin + 3.0), (0, -60 + 160 * u, zmin + 4.0)), dur, eased=False)
+    c = B.cam(30)
+    for f in range(int(dur * K.FPS) + 1):          # camera by the runway edge, panning with the jet
+        t = f / K.FPS
+        y = v * (t - t_td) if t < t_td else v * (t - t_td) - 0.5 * 2.2 * (t - t_td) ** 2
+        z = max(0.0, (t_td - t) * 2.6)
+        K.look_at(c, (85, -10 + 0.15 * y, zmin + 2.5), (0, y - 22, z + 1.0))
+        c.keyframe_insert('location', frame=1 + f); c.keyframe_insert('rotation_euler', frame=1 + f)
 
 
 def f_applause(dur):         # cabin: a second of silence, then applause
