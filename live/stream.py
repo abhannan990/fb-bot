@@ -247,6 +247,25 @@ FB_GRAPH = "https://graph.facebook.com/" + os.environ.get("FB_GRAPH_VERSION", "v
 _PAGE_TOKEN = {}
 
 
+def fb_share(title, yt_id):
+    """Tell the Facebook page's followers the YouTube live has started (one post with the link).
+    Off with FB_SHARE=0. Never stops the stream."""
+    page, token = os.environ.get("FB_PAGE_ID"), os.environ.get("FB_PAGE_TOKEN")
+    if os.environ.get("FB_SHARE", "1") == "0" or not page or not token:
+        return
+    try:
+        import requests
+        link = f"https://youtu.be/{yt_id}"
+        name = re.sub(r"\s*\|.*$", "", re.sub(r"^\W*LIVE\s*", "", title)).strip()
+        msg = (f"🔴 LIVE NOW: {name}\n\nLive score, ball-by-ball commentary and the prediction game. "
+               f"Join the chat and call the next ball!\n{link}")
+        r = requests.post(f"{FB_GRAPH}/{page}/feed", timeout=30,
+                          data={"message": msg, "link": link, "access_token": fb_page_token(page, token)})
+        log(f"Facebook share: {r.status_code} {r.text[:150]}")
+    except Exception as e:
+        log(f"(Facebook share failed: {str(e)[:150]})")
+
+
 def fb_page_token(page, token):
     """The page's own token. FB_PAGE_TOKEN may be a system-user (or user) token: then ask Facebook for the
     page token with it (it never expires when the system-user token doesn't)."""
@@ -602,6 +621,7 @@ def run(args):
             from live import thumb
             tp = os.path.join(tempfile.gettempdir(), f"thumb-{event}.jpg")
             ytlive.set_thumbnail(yt_id, thumb.for_match(league, event, match.info, tp))
+            fb_share(title, yt_id)
         if url:
             rtmp.append(url)
         if yt_id:   # viewer comments for the screen (template 4)

@@ -88,6 +88,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_SHARE: ${{ vars.FB_SHARE || '1' }}   # post each YouTube live link on the Facebook page
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           OPENVERSE_CLIENT_ID: ${{ secrets.OPENVERSE_CLIENT_ID }}
