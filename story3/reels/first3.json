@@ -484,5 +484,69 @@
     "sec": 3.0
    }
   ]
+ },
+ "sub": {
+  "channel": "military",
+  "title": "How a submarine disappears in 60 seconds",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ballast_tank",
+   "https://en.wikipedia.org/wiki/Submarine#Buoyancy_and_trim"
+  ],
+  "beats": [
+   {
+    "sec": 2.4,
+    "say": "This submarine weighs eight thousand tonnes. Watch it vanish.",
+    "shot": "low dusk shot, sub on the surface",
+    "num": "8,000 TONNES"
+   },
+   {
+    "sec": 2.6,
+    "say": "No motor pulls it down. So how does it sink?",
+    "shot": "camera rises along the hull to the sail"
+   },
+   {
+    "sec": 2.6,
+    "say": "Between its two hulls are giant tanks, full of air.",
+    "shot": "cut-away: ballast tanks",
+    "num": "BALLAST TANKS"
+   },
+   {
+    "sec": 2.4,
+    "say": "Air makes it lighter than the water. So it floats.",
+    "shot": "cut-away wide, waterline",
+    "num": "AIR = FLOATS"
+   },
+   {
+    "sec": 2.4,
+    "say": "Now the crew opens the vents on top.",
+    "shot": "spray shoots out of the vents",
+    "num": "VENTS OPEN"
+   },
+   {
+    "sec": 2.8,
+    "say": "Air rushes out. Seawater floods in from below.",
+    "shot": "cut-away: blue water rising in the tanks",
+    "num": "FLOODING"
+   },
+   {
+    "sec": 2.8,
+    "say": "Now it's heavier than the water around it. And it slips under.",
+    "shot": "waves close over the sail"
+   },
+   {
+    "sec": 2.6,
+    "say": "To come back up, it blasts compressed air into the tanks.",
+    "shot": "underwater: bubbles pour out of the tanks",
+    "num": "BLOW!"
+   },
+   {
+    "sec": 2.4,
+    "say": "Water out. Air in. And it rises again.",
+    "shot": "sub bursts back up through the surface"
+   }
+  ],
+  "scene": "sub",
+  "speed": 1.12,
+  "tier": 1
  }
 }
