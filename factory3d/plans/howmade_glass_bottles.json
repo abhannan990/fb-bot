@@ -1,0 +1,166 @@
+{
+  "style": "stock",
+  "title": "How glass bottles are made",
+  "voice": "en-US-AndrewNeural",
+  "voice_rate": "+10%",
+  "music": "Volatile Reaction.mp3",
+  "music_volume": 0.3,
+  "ambient_volume": 0.6,
+  "hook_end": 2.6,
+  "hook": [
+    "sand becomes",
+    "*a bottle*"
+  ],
+  "end_text": [
+    "did you",
+    "*know?*"
+  ],
+  "scenes": [
+    {
+      "q": [
+        "molten glass",
+        "glowing hot glass"
+      ],
+      "dur": 1.6,
+      "zoom": "in",
+      "zoom_amount": 0.12
+    },
+    {
+      "q": [
+        "sand pouring",
+        "quartz sand"
+      ],
+      "dur": 1.3,
+      "flash": true,
+      "sfx": "impact",
+      "sfx_vol": 0.6
+    },
+    {
+      "q": [
+        "broken glass",
+        "glass recycling"
+      ],
+      "dur": 1.3,
+      "sfx": "swish",
+      "sfx_vol": 0.35
+    },
+    {
+      "q": [
+        "industrial furnace fire",
+        "furnace flames"
+      ],
+      "dur": 1.5,
+      "zoom": "out"
+    },
+    {
+      "q": [
+        "molten glass",
+        "glass furnace"
+      ],
+      "dur": 1.5,
+      "zoom": "in"
+    },
+    {
+      "q": [
+        "glass blowing",
+        "glassblower"
+      ],
+      "dur": 1.6,
+      "speed": 1.5,
+      "sfx": "swish",
+      "sfx_vol": 0.35
+    },
+    {
+      "q": [
+        "glass bottles conveyor",
+        "bottle factory conveyor"
+      ],
+      "dur": 1.6,
+      "zoom": "out"
+    },
+    {
+      "q": [
+        "bottle production line",
+        "bottling plant"
+      ],
+      "dur": 1.5,
+      "speed": 1.5,
+      "sfx": "swish",
+      "sfx_vol": 0.35
+    },
+    {
+      "q": [
+        "glass bottles factory",
+        "bottles production"
+      ],
+      "dur": 1.5
+    },
+    {
+      "q": [
+        "bottles quality control",
+        "factory inspection"
+      ],
+      "dur": 1.3,
+      "zoom": "out"
+    },
+    {
+      "q": [
+        "empty glass bottles",
+        "green glass bottles"
+      ],
+      "dur": 1.5,
+      "sfx": "swish",
+      "sfx_vol": 0.35
+    },
+    {
+      "q": [
+        "glass bottle close up",
+        "bottle rotating"
+      ],
+      "dur": 2.4,
+      "flash": true,
+      "sfx": "impact",
+      "sfx_vol": 0.7,
+      "zoom_amount": 0.12
+    }
+  ],
+  "narration": [
+    {
+      "shot": 0,
+      "text": "This is how sand turns into a glass bottle."
+    },
+    {
+      "shot": 1,
+      "text": "Sand, soda ash and limestone get mixed with crushed recycled glass."
+    },
+    {
+      "shot": 3,
+      "text": "A furnace melts it all at around fifteen hundred degrees."
+    },
+    {
+      "shot": 5,
+      "text": "Glowing blobs of glass drop into moulds and get blown into shape."
+    },
+    {
+      "shot": 7,
+      "text": "One machine can make hundreds of bottles every minute."
+    },
+    {
+      "shot": 9,
+      "text": "Then they cool down slowly, so they don't crack."
+    },
+    {
+      "shot": 11,
+      "text": "Did you know it all starts as sand?"
+    }
+  ],
+  "description": "Every glass bottle starts as sand \ud83c\udfed Sand, soda ash and limestone are mixed with recycled glass, melted at about 1,500\u00b0C, dropped into moulds as glowing blobs and blown into shape. Then the bottles cool slowly so they don't crack.",
+  "hashtags": [
+    "howitsmade",
+    "glass",
+    "factory",
+    "manufacturing",
+    "satisfying",
+    "factoryinside3d"
+  ]
+}

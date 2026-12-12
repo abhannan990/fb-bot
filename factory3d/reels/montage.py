@@ -86,6 +86,12 @@ def speech_gate(shot, speech, ramp=0.12, pad=0.06):
     return "*".join(parts) if parts else "1"
 
 
+def _has_audio(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
+                        "-of", "csv=p=0", str(path)], capture_output=True, text=True)
+    return bool(r.stdout.strip())
+
+
 def render_shot(src, shot, k, work, speech=None, creator_voice="mute"):
     """One full-screen 9:16 shot with a smooth zoom, light grade and its own sound."""
     d = float(shot["dur"])
@@ -112,7 +118,10 @@ def render_shot(src, shot, k, work, speech=None, creator_voice="mute"):
     af = (f"aresample=48000,{tempo},volume='{gate}':eval=frame,"
           f"afade=t=in:d=0.03,afade=t=out:st={max(d - 0.04, 0):.2f}:d=0.04")
     out = work / f"shot_{k:02d}.mp4"
-    _run(["ffmpeg", "-y", "-v", "error", "-ss", f"{shot['in']:.3f}", "-t", f"{d * sp + 0.1:.3f}", "-i", str(Path(src).resolve()),
+    inp = ["-ss", f"{shot['in']:.3f}", "-t", f"{d * sp + 0.1:.3f}", "-i", str(Path(src).resolve())]
+    if not _has_audio(src):   # silent stock clips: add a silent track so every shot has audio
+        inp += ["-f", "lavfi", "-t", f"{d * sp + 0.1:.3f}", "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a"]
+    _run(["ffmpeg", "-y", "-v", "error", *inp,
           "-vf", vf, "-af", af, "-frames:v", str(n),
           "-c:v", "libx264", "-preset", "veryfast", "-crf", "15", "-r", str(FPS),
           "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", str(out)])
@@ -262,7 +271,7 @@ def render(source, plan, cfg, work_dir, credit, source_words=None):
     print(f"  rendering {len(shots)} shots...")
     speech = [(w["start"], w["end"]) for w in (source_words or [])]
     cv = plan.get("creator_voice", cfg.get("sound", {}).get("creator_voice", "mute"))
-    files = [render_shot(source, s, k, work, speech, cv) for k, s in enumerate(shots)]
+    files = [render_shot(s.get("src") or source, s, k, work, speech, cv) for k, s in enumerate(shots)]
     (work / "list.txt").write_text("".join(f"file '{f.name}'\n" for f in files))
     _run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", "list.txt", "-c", "copy", "montage.mp4"], work)
 

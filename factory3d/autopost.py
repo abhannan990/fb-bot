@@ -184,6 +184,38 @@ def do_prep(cfg):
         log(f"prep {vid}: ok, {dur:.0f}s, {len(lines)} speech lines, sheets in prep/{vid}/")
 
 
+def finish(qf, item, reel, caption, cfg, test):
+    from reels import montage as m
+    result = {"reel_seconds": round(m._dur(reel), 1), "when": f"{dt.datetime.utcnow():%Y-%m-%d %H:%M} UTC"}
+    m.contact_sheet(reel, STATUS / f"{qf.stem}_check.jpg")
+    if test:
+        Path("previews").mkdir(exist_ok=True)
+        shutil.copy(reel, Path("previews") / f"{qf.stem}.mp4")   # workflow artifact, not committed
+        result["posted"] = "no (test)"
+    else:
+        result.update(post.post_reel(reel, caption, cfg))
+    item["result"], item["caption"] = result, caption
+    done = Path("queue") / "done" / qf.name
+    done.parent.mkdir(exist_ok=True)
+    done.write_text(json.dumps(item, indent=2), encoding="utf-8")
+    qf.unlink()
+    log(f"queue {qf.name}: done {result}")
+
+
+def stock_item(cfg, qf, item, plan, test):
+    from reels import stock
+    work = OUT / qf.stem
+    mplan, credits = stock.resolve(plan, work)
+    reel = montage.render(None, mplan, cfg, work / "render", "", [])
+    tags = " ".join("#" + t for t in plan.get("hashtags", []))
+    mc = (work / "render" / "music.txt").read_text(encoding="utf-8").strip() if (work / "render" / "music.txt").exists() else ""
+    caption = (plan.get("description", "") + "\n\nFootage: Pexels / Pixabay (free licence)"
+               + (f"\nMusic: {mc}" if mc else "") + f"\n\n{tags}")
+    STATUS.mkdir(exist_ok=True)
+    (STATUS / f"{qf.stem}_footage.json").write_text(json.dumps(credits, indent=2), encoding="utf-8")
+    finish(qf, item, reel, caption, cfg, test)
+
+
 def do_queue(cfg):
     items = sorted(p for p in Path("queue").glob("*.json"))
     if not items:
@@ -193,6 +225,14 @@ def do_queue(cfg):
     for qf in items[: cfg["limits"]["reels_per_run"]]:
         item = json.loads(qf.read_text(encoding="utf-8"))
         test = bool(item.get("test"))
+        plan = json.loads(Path(item["plan"]).read_text(encoding="utf-8"))
+        if plan.get("style") == "stock":       # free-licence footage: no creator permission needed
+            try:
+                stock_item(cfg, qf, item, plan, test)
+            except Exception as e:
+                log(f"queue {qf.name}: FAILED ({type(e).__name__}: {str(e)[:300]})")
+                traceback.print_exc()
+            continue
         ch = approved.get(str(item.get("channel", "")).lower())
         if not test and not ch:
             log(f"queue {qf.name}: SKIPPED, '{item.get('channel')}' has no written permission in approved_channels.yaml")
@@ -205,7 +245,6 @@ def do_queue(cfg):
             pw = Path("prep") / vid / "words.json"
             if pw.exists():
                 words = json.loads(pw.read_text(encoding="utf-8"))["words"]
-            plan = json.loads(Path(item["plan"]).read_text(encoding="utf-8"))
             creator = item.get("channel") or meta.get("uploader") or "the creator"
             out_dir = work / Path(item["plan"]).stem
             reel = montage.render(src, plan, cfg, out_dir, f"video: {creator} on youtube", words)
