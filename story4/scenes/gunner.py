@@ -245,9 +245,9 @@ def TT(x0): return lambda t: Vector((S.tank_x(t, x0), 0, S.pose(t, x0)[0]))
 # ------------------------------------------------------------------ beats
 # 0 "This gunner must hit a tank two kilometres away, while his own tank bounces over rocks at fifty kilometres an hour."
 def s0(dur):
-    x0 = 0.0; drive, gun, _ = base(dur, x0); battle_light(drive); crew_all(drive, dur, sweat=True)
+    x0 = 0.0; drive, gun, _ = base(dur, x0); battle_light(drive); xray_hull(drive); crew_all(drive, dur, sweat=True)
     T = TT(x0)
-    A_ = lambda u, t: (S.hullpt(t, x0, (-1.28 + 0.04 * u, 0.02, 1.86)), S.hullpt(t, x0, (-0.86, -0.42, 1.88)))           # gunner's face at the sight
+    A_ = lambda u, t: (S.hullpt(t, x0, (-0.55 - 0.3 * u, -3.6 + 0.5 * u, 2.05)), S.hullpt(t, x0, (-0.9, -0.42, 1.75)))           # gunner's face at the sight
     B_ = lambda u, t: ((-14.0, -4.8, S.h(-14, -4.8) + 0.5), (T(t).x - 1.0, 0, T(t).z + 1.3))                           # roars past a low camera
     C_ = lambda u, t: ((T(t).x - 2.0 + 2 * u, -9.5 + 1.5 * u, T(t).z + 1.8), (T(t).x - 1.5, 0, T(t).z + 1.3))           # tracking car
     stylize()
@@ -296,8 +296,8 @@ def s2(dur):
 
 # 3 "So how can he possibly hit anything?"
 def s3(dur):
-    x0 = -120.0; drive, gun, _ = base(dur, x0); battle_light(drive); crew_all(drive, dur, sweat=True, shake=1.4); stylize()
-    A_ = lambda u, t: (S.hullpt(t, x0, (-1.3 + 0.08 * u, 0.0, 1.85)), S.hullpt(t, x0, (-0.86, -0.42, 1.88)))
+    x0 = -120.0; drive, gun, _ = base(dur, x0); battle_light(drive); xray_hull(drive); crew_all(drive, dur, sweat=True, shake=1.4); stylize()
+    A_ = lambda u, t: (S.hullpt(t, x0, (-0.55 - 0.3 * u, -3.6 + 0.5 * u, 2.05)), S.hullpt(t, x0, (-0.9, -0.42, 1.75)))
     multi_cam([(0, dur, A_, 22, 0.03)], dur, jolts=[(0.4, 0.03), (1.1, 0.03)])
 
 
@@ -361,7 +361,7 @@ def s7(dur):
         las.location = m + d / 2; las.scale = (1, 1, d.length); las.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
         for dp in ('location', 'scale', 'rotation_euler'): las.keyframe_insert(dp, frame=1 + f)
     stylize(); T = TT(x0)
-    A_ = lambda u, t: ((T(t).x - 2.0, 2.4, S.pose(t, x0)[0] + 2.3), (T(t).x - 12.0, 0, S.pose(t, x0)[0] + 1.8))
+    A_ = lambda u, t: ((T(t).x - 5.0 - 1.5 * u, -9.5, T(t).z + 2.2), (T(t).x - 4.0, 0, T(t).z + 1.6))
     B_ = lambda u, t: ((T(t).x + 1.5, -7.5, T(t).z + 1.5), (T(t).x - 1.5, 0, T(t).z + 1.5))
     multi_cam([(0, dur * 0.55, A_, 24, 0.0), (dur * 0.55, dur, B_, 34, 0.03)], dur)
     num('LOCKED ON', 0.3)
@@ -370,10 +370,11 @@ def s7(dur):
 # 8 "In his sight, the enemy sits perfectly still."
 def s8(dur):
     x0 = -310.0; drive, gun, _ = base(dur, x0); stylize()
-    c = cam(140); c.data.clip_start = 0.5
+    c = cam(320); c.data.clip_start = 0.5
     for f in range(int(round(dur * K.FPS)) + 1):
-        t = f / K.FPS; z, p = S.pose(t, x0); x = S.tank_x(t, x0); eye = Vector((x - 1.0, 0.45, z + 2.15)); el = S.gun_elev(t, x0)
-        K.look_at(c, eye, eye + Vector((-math.cos(el), 0.0, math.sin(el))) * 100)
+        t = f / K.FPS; E = Vector((S.TARGET.x, S.TARGET.y, S.h(S.TARGET.x, S.TARGET.y)))
+        eye = E + Vector((70.0, -0.3, 3.2 + 0.03 * math.sin(t * 7)))          # sight view: stabilised, so the enemy holds dead still
+        K.look_at(c, eye, E + Vector((0.3, -0.3, 1.3)))
         for dp in ('location', 'rotation_euler'): c.keyframe_insert(dp, frame=1 + f)
     reticle(c, 0.0)
     num('STABILISER ON', 0.1, None, y=0.8, col=(90, 255, 120))
@@ -382,27 +383,68 @@ def s8(dur):
 # 9 "He fires on the move."   (radio: "Gunner! Fire!" ... "On the way!")
 def s9(dur):
     x0 = -340.0; tf = 0.45
-    drive, gun, muzzle = base(dur, x0, fire_at=tf); battle_light(drive)
+    drive, gun, muzzle = base(dur, x0, fire_at=tf); battle_light(drive); xray_hull(drive)
     crew_all(drive, dur, talk_cmd=[(-0.9, -0.1)], talk_gun=[(0.0, 0.45)])
-    p = S.flash(muzzle, tf); S.shell_and_hit(p, tf, tf + 1.2)           # shell flight stretched: slow motion
+    p = S.flash(muzzle, tf); S.shell_and_hit(p, tf, tf + 1.2)
+    for o in bpy.data.objects:
+        if o.name.startswith('smoke'):
+            for fc in K.fcurves(o):
+                for kp in fc.keyframe_points: kp.co[1] *= 0.45; kp.handle_left[1] *= 0.45; kp.handle_right[1] *= 0.45
+            for sl in o.material_slots:
+                n = sl.material.node_tree.nodes.get('Principled Volume') if sl.material else None
+                if n: n.inputs['Density'].default_value = 0.25           # shell flight stretched: slow motion
     stylize(); T = TT(x0)
-    A_ = lambda u, t: (S.hullpt(t, x0, (-1.3, 0.0, 1.85)), S.hullpt(t, x0, (-0.86, -0.42, 1.88)))                    # gunner: "On the way!"
+    A_ = lambda u, t: (S.hullpt(t, x0, (-0.55 - 0.3 * u, -3.6 + 0.5 * u, 2.05)), S.hullpt(t, x0, (-0.9, -0.42, 1.75)))                    # gunner: "On the way!"
     B_ = lambda u, t: ((T(t).x - 10.0, -6.0, T(t).z + 1.6), (T(t).x - 3.0, 0, T(t).z + 1.7))                          # blast from the front quarter
     multi_cam([(0, tf, A_, 22, 0.02), (tf, dur, B_, 22, 0.05)], dur, jolts=[(tf, 0.35)])
     num('FIRE!', tf)
 
 
+def burn(t0, dur):
+    """low-poly fire + rising black smoke on the hit tank (flat shapes, fast)"""
+    E = Vector((S.TARGET.x, S.TARGET.y, S.h(S.TARGET.x, S.TARGET.y) + 1.9)); rnd = random.Random(4)
+    fm = flat('fire', (1, 0.45, 0.1), 0.5, emit=(1.0, 0.3, 0.02), es=2.5); sm = flat('smk', (0.05, 0.05, 0.05), 1.0)
+    F = lambda t: 1 + int(round(t * K.FPS))
+    for j in range(7):
+        c = K.cone(E + Vector((rnd.uniform(-1.5, 1.5), rnd.uniform(-0.8, 0.8), 0)), 0.5, 0.0, 1.6, fm, v=5, name='fire'); c['no_ink'] = 1
+        c.scale = (0.001,) * 3; c.keyframe_insert('scale', frame=F(t0))
+        for k, t in enumerate([t0 + 0.1 + 0.12 * i for i in range(int((dur - t0) / 0.12))]):
+            v = 0.7 + 0.5 * rnd.random(); c.scale = (v, v, v * (1.2 + 0.6 * rnd.random())); c.keyframe_insert('scale', frame=F(t))
+    t = t0 + 0.2
+    while t < dur:
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.8, location=E); p = bpy.context.object; p.name = 'smk'; p.data.materials.append(sm)
+        x, y = rnd.uniform(-1, 1), rnd.uniform(-1, 1)
+        for age, sc in ((0, 0.001), (0.05, 0.6), (2.5, 2.8)):
+            p.scale = (sc,) * 3; p.location = E + Vector((x + age * 1.6, y, 0.5 + age * 3.2)); p.keyframe_insert('scale', frame=F(t + age)); p.keyframe_insert('location', frame=F(t + age))
+        if t > 0: p.scale = (0.001,) * 3; p.keyframe_insert('scale', frame=max(1, F(t) - 1))
+        t += 0.18
+
+
 # 10 "Direct hit. The first tanks with this trick fought in World War Two. Now almost every tank has it."
 def s10(dur):
-    x0 = -380.0; th = 0.05
+    x0 = -380.0; th = 0.35
     world(); ground(); en, tur = enemy(); drive, gun, muzzle = S.tank_rig(dur, x0=x0)
     S.shell_and_hit(Vector((S.TARGET.x + 80, S.TARGET.y, S.TARGET.z + 0.5)), th - 0.3 if th > 0.3 else 0.0, th + 0.1)
+    burn(th, dur)
+    bm = bpy.data.materials.get('blast')
+    if bm:
+        for n in bm.node_tree.nodes:
+            if n.type == 'BSDF_PRINCIPLED': n.inputs['Emission Strength'].default_value = 2.0; n.inputs['Emission Color'].default_value = (1.0, 0.35, 0.05, 1)
+        for n in bm.node_tree.nodes:
+            for k in ('Emission Color', 'Base Color', 'Color'):
+                if k in n.inputs and n.type != 'OUTPUT_MATERIAL':
+                    try: n.inputs[k].default_value = (1.0, 0.35, 0.05, 1)
+                    except Exception: pass
+    for o in bpy.data.objects:
+        if o.type == 'LIGHT' and o.name.startswith('blastL'):
+            for fc in K.fcurves(o.data):
+                for kp in fc.keyframe_points: kp.co[1] *= 0.08; kp.handle_left[1] *= 0.08; kp.handle_right[1] *= 0.08
     stylize(); T = TT(x0)
     E = Vector((S.TARGET.x, S.TARGET.y, S.h(S.TARGET.x, S.TARGET.y)))
     A_ = lambda u, t: (E + Vector((22 - 3 * u, -12 + 2 * u, 3.0)), E + Vector((0, 0, 1.5)))
     B_ = lambda u, t: ((T(t).x + 14 + 12 * u, 9 + 9 * u, T(t).z + 3 + 18 * u), (T(t).x - 6, 0, T(t).z + 1))
-    multi_cam([(0, 1.6, A_, 40, 0.03), (1.6, dur, B_, 26, 0.02)], dur, jolts=[(0.15, 0.2)])
-    num('DIRECT HIT', 0.15, 1.6)
+    multi_cam([(0, 1.9, A_, 40, 0.03), (1.9, dur, B_, 26, 0.02)], dur, jolts=[(th + 0.1, 0.2)])
+    num('DIRECT HIT', th + 0.1, 1.9)
     num('SINCE WORLD WAR 2', 1.7, dur * 0.7)
     num('EVERY MODERN TANK', dur * 0.7)
 
