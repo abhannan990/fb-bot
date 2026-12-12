@@ -1,4 +1,4 @@
 ba9p ba9x
 7 7.7 60 1280 536 8 jaw1
 0 6.9 100 1280 536 8 jaw1
-# r24 lip slit from topology (flood fill chin -> lower lip)
+# r25 lip slit flood: wider region (front > -8 mm), seed low on the chin, fallback when it fails

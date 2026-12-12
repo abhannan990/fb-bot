@@ -187,13 +187,13 @@ def _lip_split(o, ws, mouth, up, fwd, left):
     front = lambda i: (ws[i] - mouth).dot(fwd)
     du = lambda i: (ws[i] - mouth).dot(up)
     lat = lambda i: abs((ws[i] - mouth).dot(left))
-    R = {i for i in range(len(ws)) if lat(i) < 0.021 and -0.06 < du(i) < 0.022 and front(i) > 0.002}
+    R = {i for i in range(len(ws)) if lat(i) < 0.021 and -0.07 < du(i) < 0.022 and front(i) > -0.008}   # r24: > 0.002 cut the chin off the lower lip
     if not R: print('dbg lips split: empty region', o.name, flush=True); return None, None
     nb = {i: [] for i in R}
     for e in o.data.edges:
         a, b = e.vertices
         if a in R and b in R: nb[a].append(b); nb[b].append(a)
-    cand = [i for i in R if lat(i) < 0.006 and -0.035 < du(i) < -0.018]
+    cand = [i for i in R if lat(i) < 0.008 and du(i) < -0.04]
     if not cand: print('dbg lips split: no chin seed', o.name, flush=True); return None, None
     seed = max(cand, key=front); seen = {seed}; todo = [seed]
     while todo:
@@ -206,7 +206,7 @@ def _lip_split(o, ws, mouth, up, fwd, left):
     up_bot = min((du(i) for i in R - seen if lat(i) < 0.006), default=1)
     print('dbg lips split', o.name, 'region', len(R), 'lower', len(seen), 'upper', len(R - seen), 'leak', leak,
           'lower lip top du', round(lip_top, 4), 'upper lip bottom du', round(up_bot, 4), flush=True)
-    if leak: return None, None
+    if leak or lip_top < -0.012 or len(seen) < 20: return None, None       # flood failed: fall back to the smooth jaw weights
     return seen, R - seen
 
 
