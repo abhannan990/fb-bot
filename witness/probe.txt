@@ -1,13 +1,7 @@
 ba9f
-10 6.0 79 1280 536 16
-13 7.0 92 1280 536 16
 16 8.0 105 1280 536 16
-22 7.0 92 1280 536 16
-24 4.0 52 1280 536 16
+22 7.0 40 1280 536 16
+22 7.0 130 1280 536 16
 27 6.0 79 1280 536 16
-28 9.0 118 1280 536 16
-30 6.0 79 1280 536 16
-33 10.0 132 1280 536 16
-35 9.0 118 1280 536 16
-36 7.0 92 1280 536 16
-# r12 full-film cockpit shots with the real MPFB crew (mask, cheer, callouts, frosted edge)
+15 6.0 90 1280 536 16
+# r13 FO mask on nearest-head armature, start-again reaction shots, cheer/note cabin camera debug

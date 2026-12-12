@@ -197,7 +197,7 @@
   {
    "id": "n6",
    "who": "passenger",
-   "text": "I'm just writing to my kids. Just in case.",
+   "text": "Writing to my kids. Just in case.",
    "at": 86.7,
    "post": 0.2,
    "emo": 0.8,
@@ -287,11 +287,9 @@
   {
    "id": "n17",
    "who": "captain",
-   "text": "Yes! Come on!",
+   "text": "Yes! Yes!",
    "at": 163.6,
-   "post": 0.2,
-   "emo": 1.2,
-   "seed": 9
+   "post": 0.2
   },
   {
    "id": "n18",
@@ -371,9 +369,7 @@
    "who": "fo",
    "text": "No glide slope. I'll call it out. Four miles. Thirteen hundred feet.",
    "at": 241.8,
-   "post": 0.2,
-   "emo": 0.5,
-   "seed": 5
+   "post": 0.2
   },
   {
    "id": "n28",

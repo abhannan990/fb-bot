@@ -189,8 +189,10 @@ def f_mask(dur):             # FO's oxygen mask is broken: "My mask... it's not 
     crew3(dur, cap=[k(0, **TENSE), k(3.4, yaw=-45), k(dur, yaw=-45)],
           fo=[k(0, lean=0.2, pitch=0, shake=1.0, arms='pa'), k(0.8, lean=0.36, pitch=14, shake=1.4), k(2.0, yaw=-20, pitch=-6), k(3.0, yaw=10, pitch=10)],
           eng=[k(0, lean=0.3, pitch=12, body=0.5, shake=0.6)])
-    fo = [o for o in bpy.data.objects if o.type == 'ARMATURE' and B.FO.split('_')[1] in o.name.lower()]
-    arm = fo[0] if fo else [o for o in bpy.data.objects if o.type == 'ARMATURE'][1]
+    bpy.context.scene.frame_set(1); bpy.context.view_layer.update()
+    arms = [o for o in bpy.data.objects if o.type == 'ARMATURE']
+    arm = min(arms, key=lambda a: (crew.head_pos(a) - Vector(FO_FACE)).length)   # the FO = head nearest the right seat
+    print('o2 mask on', arm.name, tuple(round(v, 2) for v in crew.head_pos(arm)))
     oxygen_mask(arm)
     cam_fo(dur, push=0.1, jolts=[(0.8, 0.008)])
 
@@ -257,7 +259,10 @@ def f_start_again(dur):      # engineer close: "Starting number four... come on.
     _cockpit(dur, fire=0.4, warning=0.0)
     crew3(dur, cap=[k(0, lean=0.3, yaw=-30, pitch=4, shake=0.5)], fo=[k(0, lean=0.3, yaw=-25, pitch=4, shake=0.5)],
           eng=[k(0, lean=0.4, yaw=0, pitch=18, body=0.5, shake=1.0), k(dur, lean=0.45, pitch=20)])
-    cam_engineer(dur, push=0.1)
+    # reaction shots while the engineer (off screen) tries the start: captain's face, then the FO's
+    cut = min(3.6, dur * 0.5)
+    P.cut_cam([(0, cut, (-0.2, -5.5, 3.12), (-0.24, -5.56, 3.11), CAP_FACE, CAP_FACE, 30, 0.003),
+               (cut, dur, (0.27, -5.5, 3.16), (0.3, -5.56, 3.15), (0.6, -5.97, 3.12), (0.6, -5.97, 3.12), 27, 0.003)], dur)
 
 
 RELIGHT = {4: 1.6}
@@ -303,6 +308,20 @@ def f_cheer(dur):            # cabin: passengers cheering (faces, from the front
     hy = B.ROWS[8] + 0.24
     c = B.cam(30)
     K.path_cam(c, lambda u: ((-0.45 + 0.1 * u, hy + 1.05 - 0.08 * u, 0.32), (-0.45, hy - 0.3, -0.2)), dur, shake=0.002)
+    _debug_cam(c)
+
+
+def _debug_cam(c):
+    # runner diagnosis: which meshes enclose the camera (a black frame means the lens is inside something)
+    bpy.context.scene.frame_set(int(K.FPS * 2)); bpy.context.view_layer.update()
+    p = c.matrix_world.translation
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or o.hide_render: continue
+        bb = [o.matrix_world @ Vector(v) for v in o.bound_box]
+        lo = Vector([min(v[i] for v in bb) for i in range(3)]); hi = Vector([max(v[i] for v in bb) for i in range(3)])
+        if all(lo[i] <= p[i] <= hi[i] for i in range(3)):
+            print('CAMDBG inside bbox of', o.name, tuple(round(v, 2) for v in lo), tuple(round(v, 2) for v in hi))
+    print('CAMDBG cam', tuple(round(v, 2) for v in p))
 
 
 def f_pa_again(dur):         # captain PA, calm: "Ladies and gentlemen, we've managed to get the engines going again."
