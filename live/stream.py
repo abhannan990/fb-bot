@@ -428,7 +428,7 @@ def prefetch_photos(items, stop=None, ctx=None):
             try:
                 path, _ = PL.get(nm, c.title() if c else team, ctx=ctx)
                 log(f"photo {'ready' if path else 'not found'}: {nm}")
-                if path and os.environ.get("LIVE_STYLE", "t4") in ("t3", "t4", "t5"):
+                if path and os.environ.get("LIVE_STYLE", "t5") in ("t3", "t4", "t5"):
                     from bot import cutout
                     cutout.get(nm, path, make_now=True)       # the player without the photo background
             except Exception as e:
@@ -629,7 +629,7 @@ def run(args):
         return 1
     out = Output(args.out, rtmp, args.record, FPS)
     mix = Mixer()
-    style = os.environ.get("LIVE_STYLE") or "t4"
+    style = os.environ.get("LIVE_STYLE") or "t5"
     if style == "classic":
         ren = Renderer()
     elif style == "tv":
