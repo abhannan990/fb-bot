@@ -310,6 +310,18 @@ def frame(f, scene, st, t, T):
     im = _bg(c1, c2, T)
     a1, a2 = _abbr(t1), _abbr(t2)
     if scene == "hook":
+        k = ease((st - 0.5) / 0.4)
+        if k > 0:   # team badges fill the lower half
+            show = [f["winner"]] if f["kind"] == "result" and f.get("winner") else [t1, t2]
+            size = 420 if len(show) == 1 else 340
+            for i, t in enumerate(show):
+                lg = _logo(t, size)
+                if lg is None:
+                    continue
+                lg = lg.convert("RGBA").resize((size, size))
+                lg.putalpha(lg.getchannel("A").point(lambda v: int(v * k)))
+                x = VW // 2 - size // 2 if len(show) == 1 else (110 if i == 0 else VW - 110 - size)
+                im.alpha_composite(lg, (x, int(1250 + (1 - k) * 120)))
         if f["kind"] == "result" and f.get("winner"):
             _text(im, (VW / 2, 780), f"{_abbr(f['winner'])} WIN!", 260, YELLOW, 14, scale=pop(st / 0.45))
             _text(im, (VW / 2, 1010), f["comp"].upper(), 64, WHITE, 6, alpha=ease((st - 0.4) / 0.4))
