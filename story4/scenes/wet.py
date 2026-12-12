@@ -225,14 +225,15 @@ def enemy_flash(tur, tf):
     """muzzle flash + flat grey smoke at the enemy's barrel tip (no volumes: fast)"""
     bpy.context.scene.frame_set(F(tf)); p = tur.matrix_world @ (Vector((-4.45, 0, 1.70)) - Vector((-0.35, 0, 1.68)))
     d = (tur.matrix_world.to_3x3() @ Vector((-1, 0, 0))).normalized()
-    fb = K.sphere(p + d * 0.6, 0.55, K.glow('mflash', (1.0, 0.45, 0.1), 8.0), name='flash'); fb['no_ink'] = 1
-    for fr, s in ((F(tf) - 1, 0.001), (F(tf), 1.0), (F(tf) + 2, 1.5), (F(tf) + 4, 0.001)): fb.scale = (s,) * 3; fb.keyframe_insert('scale', frame=fr)
+    fb = K.sphere(p + d * 0.5, 0.32, K.glow('mflash', (1.0, 0.4, 0.05), 3.0), name='flash'); fb.rotation_mode = 'QUATERNION'; fb.rotation_quaternion = Vector((1, 0, 0)).rotation_difference(d); fb['no_ink'] = 1
+    for fr, s in ((F(tf) - 1, 0.001), (F(tf), 1.0), (F(tf) + 2, 1.3), (F(tf) + 4, 0.001)): fb.scale = (s * 1.8, s, s); fb.keyframe_insert('scale', frame=fr)
     L = bpy.data.lights.new('flashL', 'POINT'); o = bpy.data.objects.new('flashL', L); bpy.context.scene.collection.objects.link(o); o.location = p + d
     for fr, e in ((F(tf) - 1, 0), (F(tf), 2e4), (F(tf) + 3, 3e3), (F(tf) + 6, 0)): L.energy = e; L.keyframe_insert('energy', frame=fr)
-    sm = G.flat('gunsmoke', (0.62, 0.6, 0.56), 1.0); rnd = random.Random(3)
+    sm = G.flat('gunsmoke', (0.32, 0.3, 0.28), 1.0); rnd = random.Random(3)      # 12 Dec: small dark faceted puffs (big pale spheres read as a white ball)
     for j in range(7):
-        s = K.sphere(p + d * (0.6 + 0.5 * j), 0.5, sm, name='smoke'); s['no_ink'] = 1; v = Vector((rnd.uniform(-0.6, 0.6), rnd.uniform(-0.6, 0.6), rnd.uniform(0.2, 0.8)))
-        for fr, sc, a in ((F(tf) - 1, 0.001, 0), (F(tf) + 1, 0.8, 0.05), (F(tf) + 40, 2.4 + 0.3 * j, 1.6)):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.45, location=p + d * (0.6 + 0.5 * j)); s = bpy.context.object; s.name = 'smoke'
+        s.data.materials.append(sm); s['no_ink'] = 1; v = Vector((rnd.uniform(-0.6, 0.6), rnd.uniform(-0.6, 0.6), rnd.uniform(0.4, 1.0)))
+        for fr, sc, a in ((F(tf) - 1, 0.001, 0), (F(tf) + 1, 0.45, 0.05), (F(tf) + 40, 0.75 + 0.08 * j, 1.8)):
             s.scale = (sc,) * 3; s.location = p + d * (0.6 + 0.6 * j) + v * a * 1.5; s.keyframe_insert('scale', frame=fr); s.keyframe_insert('location', frame=fr)
     return p
 
@@ -241,8 +242,8 @@ def enemy_flash(tur, tf):
 def s3(dur):
     G.world(); G.ground(); tf = K.wl('fires', dur * 0.6)
     root, tur = G.enemy(turn=(0.0, max(0.3, tf - 0.25), 45, 0), dur=dur); enemy_flash(tur, tf); G.stylize()
-    A_ = lambda u, t: (E + Vector((10 - 2 * u, -4.5 + 1.2 * u, 3.2 - 0.4 * u)), E + Vector((1.5, 0, 1.5)))
-    multi_cam([(0, dur, A_, 32, 0.008)], dur, jolts=[(tf, 0.35)])
+    A_ = lambda u, t: (E + Vector((12 - 2 * u, -5.0 + 1.2 * u, 3.2 - 0.4 * u)), E + Vector((-1.0, 3.5, 1.2)))
+    multi_cam([(0, dur, A_, 26, 0.008)], dur, jolts=[(tf, 0.35)])
 
 
 def hit_shot(dur, x0, mode, hp, th, crew=True):
