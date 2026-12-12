@@ -108,8 +108,12 @@ def p_panic_open(dur):
 def p_engines(dur):  # 8.6 behind the jet: engines two, one, three flame out (four is already dark)
     B.night(moon_dir=(-0.4, -0.8, 0.35), moon=0.35); B.cloud_sea(dur=dur); r = B.plane(windows=3.0); B.bob(r, dur, amp=0.1)
     B.engines(r, 'glow', dur, die=DIE)
-    c = B.cam(28)
-    K.path_cam(c, lambda u: ((0.0, -96 + 6 * u, 13 - 1.5 * u), (0.0, -30, -3.2)), dur)
+    # three angles so each flame-out gets its own picture: behind the jet (two dies), under the left wing on number one,
+    # over the right wing on number three (B.ENG: intake centres in jet space; the jet sits at the origin, bobbing gently)
+    E1, E3 = Vector(B.ENG[1]), Vector(B.ENG[3])
+    cut_cam([(0.0, 2.2, (0.0, -96, 13), (0.0, -92, 12.4), (0.0, -30, -3.2), (0.0, -30, -3.2), 28, 0.003),
+             (2.2, 4.25, tuple(E1 + Vector((-9.0, -16.0, -2.4))), tuple(E1 + Vector((-8.2, -14.5, -2.2))), tuple(E1 + Vector((0, -2.0, 0))), tuple(E1 + Vector((0, -2.0, 0))), 35, 0.004),
+             (4.25, dur, tuple(E3 + Vector((-7.5, -22.0, -3.6))), tuple(E3 + Vector((-7.0, -20.5, -3.4))), tuple(E3 + Vector((1.0, -1.0, 0))), tuple(E3 + Vector((1.0, -1.0, 0))), 30, 0.004)], dur)
 
 
 def p_gauges(dur):   # 15.0 the engineer's panel: every needle falls, every FAIL lamp lights
