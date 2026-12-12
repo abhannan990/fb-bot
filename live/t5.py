@@ -143,12 +143,52 @@ class T5(T4):
             im.alpha_composite(fl, (cx + int(r * 0.45), cy + int(r * 0.45)))
         return im
 
-    def _face(self, name, team, w, h, gray=False):
+    def _figure(self, name, team, w, h, role="bat"):
+        """No trusted photo: a 3D player figure as a team-colour silhouette with a bright rim (clearly not a
+        photo of the man), his surname big behind it, and the flag. Better than plain initials on a big card."""
+        key = ("fig", role, team, w, h, name)
+        cache = self.__dict__.setdefault("_fig_cache", {})
+        if key in cache:
+            return cache[key]
+        c, cd = self.tc(team, 0), self.tc(team, 1)
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        sur = surname(name or "").upper()
+        if sur:
+            f = fit(d, sur, A, int(h * 0.30), w - 10, 40)
+            d.text((w // 2, int(h * 0.40)), sur, font=f, fill=mix(c, WHITE, 0.25) + (70,), anchor="mm")
+        p = os.path.join(ROOT, "assets", "figures", "bowler.png" if role == "bowl" else "batter_shot.png")
+        try:
+            fig = Image.open(p).convert("RGBA")
+            s = min(w * 0.95 / fig.width, h * 0.96 / fig.height)
+            fig = fig.resize((int(fig.width * s), int(fig.height * s)), Image.LANCZOS)
+            a = fig.getchannel("A")
+            lum = ImageOps.grayscale(fig.convert("RGB")).point(lambda v: int(60 + v * 0.75))
+            top, bot = mix(c, WHITE, 0.45), mix(cd if cd != c else c, (0, 0, 0), 0.55)
+            g = grad(fig.width, fig.height, top, bot, horiz=False).convert("RGB")
+            body = Image.composite(g, Image.new("RGB", fig.size, (0, 0, 0)), lum).convert("RGBA")
+            body.putalpha(a)
+            rim = Image.new("RGBA", fig.size, mix(c, WHITE, 0.8) + (255,))
+            edge = a.filter(ImageFilter.MaxFilter(7))
+            rim.putalpha(edge.point(lambda v: int(v * 0.9)))
+            x, y = (w - fig.width) // 2, h - fig.height
+            im.alpha_composite(rim, (x, y))
+            im.alpha_composite(body, (x, y))
+        except Exception as e:
+            print("t5 figure failed:", e, flush=True)
+            im = self._initials(name, team, w, h)
+        fl = self._flag(team, int(min(w, h) * 0.22))
+        if fl is not None:
+            im.alpha_composite(fl, (w - fl.width - 14, h - fl.height - 14))
+        cache[key] = im
+        return im
+
+    def _face(self, name, team, w, h, gray=False, role="bat"):
         """Cut-out photo fitted into w x h (bottom aligned); team-colour initials when no trusted photo."""
         from bot import cutout
         im = None
         if not self.trusted(name):
-            return self._initials(name, team, w, h)
+            return self._figure(name, team, w, h, role)
         try:
             im = cutout.get(name)
         except Exception:
@@ -167,7 +207,7 @@ class T5(T4):
             from bot import players as PL
             src, real = PL.photo_or_card(name, None, fetch=False)
             if not real:
-                return self._initials(name, team, w, h)
+                return self._figure(name, team, w, h, role)
             im = ImageOps.fit(src, (w, h), centering=(0.5, 0.3)).convert("RGBA")
         if gray:
             a = im.getchannel("A")
@@ -178,7 +218,7 @@ class T5(T4):
     def _card(self, name, team, role, big, small, sub, w, h, tag_gold=False):
         c, cd = self.tc(team, 0), self.tc(team, 1)
         im = box((w, h), 30, mix(c, (0, 0, 0), 0.15), mix(cd, (0, 0, 0), 0.6))
-        face = self._face(name, team, w - 20, h - 150)
+        face = self._face(name, team, w - 20, h - 150, role="bowl" if role == "BOWLING" else "bat")
         glow = Image.new("RGBA", (w, h), mix(c, WHITE, 0.35) + (0,))
         ga = Image.new("L", (w, h), 0)
         ga.paste(face.getchannel("A"), ((w - face.width) // 2, h - 150 - face.height))
