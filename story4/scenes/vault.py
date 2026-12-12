@@ -17,7 +17,7 @@ VZ = -24.0                                    # vault floor (80 ft = 24 m below 
 
 
 def gold_mat():
-    return bpy.data.materials.get('gold') or K.mat('gold', (0.95, 0.52, 0.04), 0.5, 0.22, emit=(1.0, 0.42, 0.02), es=0.35)
+    return bpy.data.materials.get('gold') or K.mat('gold', (1.0, 0.58, 0.06), 0.65, 0.28, emit=(1.0, 0.45, 0.02), es=0.18)
 
 
 def bar(loc, rot=0.0, m=None, name='bar'):
@@ -51,6 +51,10 @@ def vault_room(n_cages=8, light=True):
     """long vault room at VZ: concrete floor, cage compartments with numbers, bars inside"""
     con = flat('concrete', (0.42, 0.42, 0.44), 0.9); cage = flat('cage', (0.15, 0.16, 0.18), 0.5); num = K.glow('cagenum', (0.95, 0.95, 0.9), 1.5)
     K.box((0, 0, VZ - 0.1), (30, 14, 0.2), con, name='vfloor'); K.box((0, 0, VZ + 4.6), (30, 14, 0.2), con, name='vceil')
+    yl = flat('safety', (0.95, 0.75, 0.1), 0.6)                       # yellow safety lines + a wall band so rooms aren't flat grey
+    for sd in (-1, 1):
+        K.box((0, sd * 2.9, VZ + 0.005), (30, 0.12, 0.01), yl, name='safety')
+        K.box((0, sd * 6.88, VZ + 1.0), (30, 0.04, 0.5), flat('band', (0.25, 0.35, 0.5), 0.7), name='band')
     for sd in (-1, 1): K.box((0, sd * 7.0, VZ + 2.3), (30, 0.2, 4.6), con, name='vwall')
     rnd = random.Random(5)
     for k in range(n_cages):
@@ -62,16 +66,30 @@ def vault_room(n_cages=8, light=True):
             for j in range(9):
                 b = K.cyl((x - 1.4 + 0.35 * j, y - sd * 1.2, VZ + 1.4), 0.02, 2.8, cage, v=6, name='cage'); b['no_ink'] = 1
             t = K.text3d(f'{rnd.randint(10, 99)}', (x, y - sd * 1.22, VZ + 2.6), 0.28, num, name='cagenum'); t.rotation_euler = (math.radians(90), 0, 0 if sd > 0 else math.pi); t['no_ink'] = 1
-            stack((x - 0.9, y - 0.25, VZ), nx=4, ny=3, nz=5 + (k % 3))
+            stack((x - 0.9, y - 0.25, VZ), nx=4, ny=3, nz=11 + 2 * (k % 3))
     if light:
         for x in (-8, 0, 8):
-            L = bpy.data.lights.new('vl', 'AREA'); L.energy = 900; L.size = 4; L.color = (1.0, 0.93, 0.8)
+            L = bpy.data.lights.new('vl', 'AREA'); L.energy = 1600; L.size = 5; L.color = (1.0, 0.93, 0.8)
             o = bpy.data.objects.new('vl', L); bpy.context.scene.collection.objects.link(o); o.location = (x, 0, VZ + 4.3)
 
 
-def city(world=True):
-    """street level: low-poly towers, a road with cars, sky"""
+def city(world=True, narrow=False):
+    """street level: low-poly towers, a road with cars, sky. narrow: a diorama block x +-12, y -6..20 (cut-away shots)"""
     if world: G.world()
+    if narrow:
+        K.box((0, 7.0, -0.1), (24, 26, 0.2), flat('pave', (0.5, 0.5, 0.52), 0.9), name='pave')
+        K.box((0, -1.0, 0.005), (24, 10.0, 0.02), flat('road', (0.16, 0.16, 0.18), 0.9), name='road')
+        for x in (-8, -3, 2, 7):
+            K.box((x, -1.0, 0.02), (2.0, 0.25, 0.01), flat('lane', (0.95, 0.85, 0.2), 0.5), name='lane')
+        cols = [(0.55, 0.42, 0.35), (0.7, 0.66, 0.6), (0.35, 0.38, 0.45), (0.62, 0.52, 0.4)]
+        for k, (x, y, w, h) in enumerate(((-8.5, 14, 6, 34), (8.5, 15, 6, 46), (-2, 17, 5, 22), (3, 18, 5, 58))):
+            K.box((x, y, h / 2), (w, w, h), flat(f'bld{k % 4}', cols[k % 4], 0.8), name='bld')
+            for r in range(int(h / 3)):
+                K.box((x, y - w / 2 - 0.03, 2.0 + 3 * r), (w * 0.8, 0.05, 1.0), flat('bwin', (0.12, 0.13, 0.16), 0.4), name='bwin')
+        K.box((0, 8.0, 6), (12, 6, 12), flat('fed', (0.6, 0.52, 0.42), 0.85), name='bld')
+        for k in range(5):
+            K.box((-4 + 2 * k, 4.97, 6), (0.8, 0.06, 2.6), flat('bwin', (0.12, 0.13, 0.16), 0.4), name='bwin')
+        return
     K.box((0, 47.0, -0.1), (200, 106, 0.2), flat('pave', (0.5, 0.5, 0.52), 0.9), name='pave')
     K.box((0, -0.75, 0.005), (200, 10.5, 0.02), flat('road', (0.16, 0.16, 0.18), 0.9), name='road')
     rnd = random.Random(8); cols = [(0.55, 0.42, 0.35), (0.7, 0.66, 0.6), (0.35, 0.38, 0.45), (0.62, 0.52, 0.4)]
@@ -84,10 +102,13 @@ def city(world=True):
         K.box((-10 + 4 * k, 8.45, 6), (1.2, 0.1, 2.6), flat('bwin', (0.12, 0.13, 0.16), 0.4), name='bwin')
 
 
-def cars(dur, n=8, seed=3):
+def cars(dur, n=8, seed=3, narrow=False):
     rnd = random.Random(seed)
     for k in range(n):
-        y = -2.2 if k % 2 else 2.2; v = rnd.uniform(8, 14) * (1 if k % 2 else -1); x0 = rnd.uniform(-60, 60)
+        y = -3.0 if k % 2 else 1.0; v = rnd.uniform(8, 14) * (1 if k % 2 else -1); x0 = rnd.uniform(-60, 60)
+        if narrow:
+            if k >= 4: continue
+            v *= 0.35; x0 = (-8, 6, -2, 9)[k]
         c = K.empty((x0, y, 0.5), name='car'); col = rnd.choice([(0.9, 0.75, 0.05), (0.8, 0.1, 0.1), (0.1, 0.3, 0.8), (0.9, 0.9, 0.9)])
         b = K.box((0, 0, 0.1), (4.2, 1.8, 0.9), flat(f'car{k}', col, 0.4), bevel=0.15, name='carb'); b.parent = c
         t = K.box((0.2, 0, 0.8), (2.2, 1.6, 0.6), flat('carw', (0.12, 0.14, 0.2), 0.3), bevel=0.1, name='carb'); t.parent = c
@@ -96,21 +117,39 @@ def cars(dur, n=8, seed=3):
             for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
 
 
-def cutaway(dur):
-    """side cut through the ground: street on top, soil, wet layer, grey bedrock, the vault box sitting on the rock"""
-    soil = flat('soil', (0.45, 0.3, 0.18), 0.95); rock = flat('bedrock', (0.35, 0.36, 0.4), 0.9); water = K.glow('sealevel', (0.1, 0.45, 1.0), 1.2)
+def cutaway(dur, gold=True):
+    """12 Dec v2: a clean cross-section DIAGRAM (like a textbook cut): narrow slab of ground cut at y = -6, banded soil,
+    glowing sea-level line, dark bedrock with chunks, an elevator shaft from the street, the lit vault box full of gold,
+    and a person for scale. Narrow (x +-12) so it fills a portrait frame."""
+    s1_ = flat('soil', (0.52, 0.34, 0.2), 0.95); s2_ = flat('soil2', (0.42, 0.27, 0.16), 0.95)
+    rock = flat('bedrock', (0.3, 0.31, 0.36), 0.9); rock2 = flat('bedrock2', (0.42, 0.43, 0.48), 0.9)
+    water = K.glow('sealevel', (0.1, 0.55, 1.0), 3.0)
     def blk(x0, x1, y0, y1, z0, z1, m, nm):
         K.box(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), (x1 - x0, y1 - y0, z1 - z0), m, name=nm)
-    blk(-30, 30, -6, 24, -15, 0, soil, 'soil')                                  # everything is cut at y = -6 (diorama face)
-    vb0, vb1 = VZ - 0.2, VZ + 5.2
-    blk(-30, -9.15, -6, 24, -49, -15, rock, 'rock'); blk(9.15, 30, -6, 24, -49, -15, rock, 'rock')
-    blk(-9.15, 9.15, -6, 24, -49, vb0, rock, 'rock'); blk(-9.15, 9.15, -6, 24, vb1, -15, rock, 'rock'); blk(-9.15, 9.15, 6.2, 24, vb0, vb1, rock, 'rock')
-    w = K.box((0, -6.05, -15.2), (60, 0.1, 0.25), water, name='sealevel'); w['no_ink'] = 1
-    vb = flat('vaultbox', (0.12, 0.12, 0.14), 0.6)
-    K.box((0, 6.0, VZ + 2.5), (18, 0.4, 5.0), vb, name='vaultbox'); K.box((0, 0, VZ - 0.1), (18, 12, 0.2), vb, name='vaultbox'); K.box((0, 0, VZ + 5.1), (18, 12, 0.2), vb, name='vaultbox')
-    for sd in (-1, 1): K.box((sd * 9.0, 0, VZ + 2.5), (0.3, 12, 5.0), vb, name='vaultbox')
-    L = bpy.data.lights.new('vl', 'AREA'); L.energy = 3000; L.size = 10; o = bpy.data.objects.new('vl', L); bpy.context.scene.collection.objects.link(o); o.location = (0, -2, VZ + 4.8)
-    for i in range(5): stack((-7 + 3.0 * i, -3.0, VZ), nx=4, ny=4, nz=9)
+    X = 12.0; vb0, vb1 = VZ - 0.3, VZ + 5.3
+    for k, (z0, z1) in enumerate(((-4, 0), (-8, -4), (-12, -8), (-15, -12))):     # soil bands
+        blk(-X, X, -6, 20, z0, z1 - 0.02 * 0, s1_ if k % 2 == 0 else s2_, 'soil')
+    blk(-X, X, -6, 20, -40, -15, rock, 'rock')                                   # bedrock (vault box drawn in front of it)
+    rnd = random.Random(4)
+    for k in range(26):                                                          # lighter rock chunks on the cut face
+        x = rnd.uniform(-X + 1, X - 1); z = rnd.uniform(-39, -16)
+        if abs(x) < 9.6 and vb0 - 0.6 < z < vb1 + 0.6: continue
+        c = K.box((x, -6.05, z), (rnd.uniform(0.8, 2.2), 0.1, rnd.uniform(0.5, 1.2)), rock2, name='rockchip'); c.rotation_euler = (0, rnd.uniform(-0.4, 0.4), 0)
+    w = K.box((0, -6.95, -15.0), (2 * X + 0.4, 0.1, 0.22), water, name='sealevel'); w['no_ink'] = 1
+    sh = flat('shaft', (0.1, 0.1, 0.12), 0.6)                                    # elevator shaft street -> vault
+    K.box((-7.0, -6.08, (0 + vb1) / 2), (1.6, 0.1, -vb1), sh, name='shaft')
+    car = K.box((-7.0, -6.15, -6.0), (1.2, 0.1, 1.4), K.glow('lift', (1.0, 0.85, 0.4), 1.5), name='lift'); car['no_ink'] = 1
+    for t, z in ((0, -2.0), (dur, -20.0)): car.location.z = z; car.keyframe_insert('location', index=2, frame=F(t))
+    hole = flat('vaultin', (0.75, 0.74, 0.7), 0.8)                              # the vault: a bright room cut open
+    K.box((0, -6.2, (vb0 + vb1) / 2), (19.0, 0.2, vb1 - vb0), hole, name='vaultbox')
+    frame_m = flat('vaultframe', (0.08, 0.08, 0.1), 0.5)
+    for z in (vb0, vb1): K.box((0, -6.9, z), (19.4, 0.12, 0.4), frame_m, name='vaultframe')
+    for x in (-9.6, 9.6): K.box((x, -6.9, (vb0 + vb1) / 2), (0.4, 0.12, vb1 - vb0 + 0.4), frame_m, name='vaultframe')
+    L = bpy.data.lights.new('vl', 'AREA'); L.energy = 2500; L.size = 12; o = bpy.data.objects.new('vl', L); bpy.context.scene.collection.objects.link(o); o.location = (0, -9, VZ + 4.5)
+    if gold:
+        for i in range(6): stack((-8.0 + 2.9 * i, -6.55, VZ), nx=4, ny=1, nz=14)
+    p, _ = passenger((5.0, -6.9, VZ + 0.95), math.radians(90), dur, seed=7, shirt=(0.15, 0.2, 0.35))
+    return car
 
 
 # ------------------------------------------------------------------ shots
@@ -122,8 +161,8 @@ def s0(dur):
 
 # 1 "Under this street, eighty feet down,"  - from the street, the camera sinks straight down through the cut-away ground
 def s1(dur):
-    city(); cars(dur); cutaway(dur); G.stylize(); td = K.wl('eighty', dur * 0.4)
-    mcam(dur, [(0, dur, lambda u: Vector((-2.0, -40.0 + 14.0 * K.ease(u), 3.0 - 24.5 * K.ease(u))), lambda u: Vector((0.0, 0.0, 1.0 - (22.5) * K.ease(u))), 24, 0.004)])
+    city(narrow=True); cars(dur, narrow=True); cutaway(dur); G.stylize(); td = K.wl('eighty', dur * 0.4)
+    mcam(dur, [(0, dur, lambda u: Vector((0.0, -34.0 + 6.0 * K.ease(u), 4.0 - 22.0 * K.ease(u))), lambda u: Vector((0.0, 0.0, 0.0 - 21.5 * K.ease(u))), 26, 0.004)])
 
 
 # 2 "sit about half a million gold bars."  - inside: compartment after compartment
@@ -141,12 +180,12 @@ def s3(dur):
 
 # 4 "Why so deep? It sits right on Manhattan's solid bedrock."  - the side cut: rock layer lights up under the vault
 def s4(dur):
-    city(); cutaway(dur); G.stylize(); tb = K.wl('bedrock', dur * 0.7)
+    city(narrow=True); cars(dur, narrow=True); cutaway(dur); G.stylize(); tb = K.wl('bedrock', dur * 0.7)
     rm = bpy.data.materials.get('bedrock')
     if rm:
         p = rm.node_tree.nodes['Principled BSDF']; p.inputs['Emission Color'].default_value = (0.6, 0.75, 1.0, 1)
         K.pulse_emit(rm, [(0, 0.0), (tb - 0.05, 0.0), (tb + 0.15, 0.8), (tb + 0.6, 0.25)])
-    mcam(dur, [(0, dur, L3((-10.0, -34.0, -6.0), (-8.0, -30.0, -10.0)), L3((0.0, 0.0, -14.0), (0.0, 0.0, -17.0)), 26, 0.004)])
+    mcam(dur, [(0, dur, L3((-6.0, -62.0, -14.0), (-3.0, -58.0, -15.0)), L3((0.0, 0.0, -16.0), (0.0, 0.0, -16.5)), 30, 0.004)])
 
 
 def door(dur, t_turn=None):
@@ -199,7 +238,7 @@ def s9(dur):
         for sd in (-1, 1):
             t = K.box((x, sd * 3.3, VZ + 3.4), (1.6, 0.05, 0.5), tm, name='tag'); t['no_ink'] = 1; ti = tc + 0.12 * (k * 2 + (sd > 0))
             t.scale = (0.001,) * 3; t.keyframe_insert('scale', frame=max(1, F(ti) - 1)); t.scale = (1,) * 3; t.keyframe_insert('scale', frame=F(ti) + 2)
-    mcam(dur, [(0, dur, L3((2.0, 0.0, VZ + 2.4), (-0.5, 0.0, VZ + 2.2)), L3((-8.0, -1.0, VZ + 1.8), (-10.0, -1.0, VZ + 1.8)), 24, 0.004)])
+    mcam(dur, [(0, dur, L3((-0.5, -1.2, VZ + 2.6), (-3.0, -1.0, VZ + 2.4)), L3((-9.0, -3.6, VZ + 1.6), (-11.0, -3.4, VZ + 1.8)), 20, 0.004)])
 
 
 # 10 "Even to change a light bulb, three people must be there."  - three workers by a ladder, one bulb flickering
@@ -234,8 +273,8 @@ def s11(dur):
 
 # 12 "The world's gold, hidden under a busy street."  - rise back up to the street, cars pass, pull back
 def s12(dur):
-    city(); cars(dur); cutaway(dur); G.stylize()
-    mcam(dur, [(0, dur, lambda u: Vector((-2.0, -40.0 - 15 * K.ease(u), -25.0 + 40.0 * K.ease(u))), lambda u: Vector((0.0, 0.0, -24.0 + 26.0 * K.ease(u))), 24, 0.004)])
+    city(narrow=True); cars(dur, narrow=True); cutaway(dur); G.stylize()
+    mcam(dur, [(0, dur, lambda u: Vector((0.0, -26.0 - 34.0 * K.ease(u), -21.0 + 10.0 * K.ease(u))), lambda u: Vector((0.0, 0.0, -21.0 + 6.0 * K.ease(u))), 26, 0.004)])
 
 
 SHOTS = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12]
