@@ -1,5 +1,6 @@
 {
  "Abu Dhabi Knight Riders": [
+  "Abdullah Tarakhail",
   "Alishan Sharafu",
   "Amshi de Silva",
   "Andre Fletcher",
@@ -8,10 +9,13 @@
   "Colin Munro",
   "Finn Allen",
   "Gulbadin Naib",
+  "Ibrar Ahmad",
   "Jason Holder",
+  "Matthew Tromp",
   "Moeen Ali",
   "Sunil Narine",
-  "Tahir Zaman"
+  "Tahir Zaman",
+  "Usman Tariq"
  ],
  "Australia": [
   "Alex Carey",
@@ -26,11 +30,26 @@
   "Steven Smith",
   "Travis Head"
  ],
+ "Bangladesh": [
+  "Litton Das",
+  "Mustafizur Rahman",
+  "Nasum Ahmed",
+  "Parvez Hossain Emon",
+  "Ripon Mondol",
+  "Rishad Hossain",
+  "Saif Hassan",
+  "Shamim Hossain",
+  "Tanzid Hasan",
+  "Taskin Ahmed",
+  "Towhid Hridoy"
+ ],
  "Desert Vipers": [
   "Andries Gous",
   "Babar Azam",
   "David Payne",
   "Ethan D'Souza",
+  "Faheem Ashraf",
+  "Harry Tector",
   "Hasan Nawaz",
   "Joe Clarke",
   "Mujeeb Ur Rahman",
@@ -38,7 +57,8 @@
   "Sanjay Pahal",
   "Shadab Khan",
   "Shimron Hetmyer",
-  "Tom Curran"
+  "Tom Curran",
+  "Wali Muhammad"
  ],
  "Dubai Capitals": [
   "Dushmantha Chameera",
@@ -166,6 +186,19 @@
   "Tim Seifert",
   "Tom Banton",
   "Waqar Salamkheil"
+ ],
+ "South Africa": [
+  "Bjorn Fortuin",
+  "Connor Esterhuizen",
+  "Dewald Brevis",
+  "Donovan Ferreira",
+  "Eathan Bosch",
+  "Jordan Hermann",
+  "Nqobani Mokoena",
+  "Prenelan Subrayen",
+  "Sinethemba Qeshile",
+  "Tiaan van Vuuren",
+  "Tristan Stubbs"
  ],
  "South Africa Women": [
   "Alexandra Candler",
