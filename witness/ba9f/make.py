@@ -61,6 +61,15 @@ c['riser'] = c['riser'] + [[st[22], st[23] + 1.6, 0.16], [st[37], st[38] + 5.0, 
 c['silence'] = c['silence'] + [[st[38] + 6.2, st[38] + 7.4]]
 c['relight'] = [[st[23] + 1.6, 4], [st[25] + 1.0, 3], [st[25] + 3.4, 1], [st[25] + 5.0, 2]]
 c['touchdown'] = st[38] + 5.0
+c['dies_eng'] = [4, 2, 1, 3]
+c['shutdown'] = [[st[32] + 1.0, 2], [st[41] + 5.0, 1], [st[41] + 5.6, 3], [st[41] + 6.2, 4]]
+c['surge'] = [st[31] + 1.0]
+c['crank'] = [[st[10] + 0.8, 4.0], [st[22] + 0.8, 5.0]]
+c['cheer'] = [[st[27] + 0.2, st[27] + 6.0, 0.5]]
+c['applause'] = [[st[39] + 0.2, st[40] + 3.0, 0.55]]
+c['sad'] = [[0, 0], [51.7, 0], [52.7, 0.05], [150, 0.06], [st[23] + 1.6, 0], [st[31], 0], [st[31] + 2, 0.05], [st[38] + 5.0, 0.06], [st[38] + 5.3, 0]]
+c['sad_end'] = 0
+c['hope'] = [[0, 0], [st[23] + 1.6, 0], [st[23] + 4, 0.06], [st[31], 0.06], [st[31] + 0.5, 0], [st[38] + 7.4, 0], [st[38] + 9, 0.09], [t + 4, 0.09]]
 S['sfx'] = c
 SC = dict(XS); SC['title'] = 'All Four Engines (WITNESS, full film)'; SC['lines'] = lines; SC['duration'] = round(t, 2)
 SC['voices'] = dict(XS['voices']); SC['voices']['passenger2'] = ['b', 'bm_george', 1.0]

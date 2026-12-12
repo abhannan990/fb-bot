@@ -46,16 +46,48 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
     cue = cue or {}
     n = int(total * SR); t = t_axis(n); out = np.zeros((n, 2))
     cut = [b['start'] for b in shots['beats']]
-    # engines: four rumbles + whines, each spooling down from its flame-out
+    # engines: four rumbles + whines, each spooling down from its flame-out; optional relight/shutdown per engine
+    eng_of = cue.get('dies_eng', [1, 2, 3, 4])          # engine number of each flame-out, in time order
+    rel = {e: tr for tr, e in cue.get('relight', [])}
+    sd = {e: ts for ts, e in cue.get('shutdown', [])}
     for k, td in enumerate(sorted(dies)):
+        e = eng_of[k] if k < len(eng_of) else k + 1
         g = np.ones(n); s = int(td * SR); dec = np.exp(-np.maximum(t - td, 0) / 1.6); g[s:] = dec[s:]
+        if e in rel:
+            up = 1 - np.exp(-np.maximum(t - rel[e], 0) / 2.2); g = np.maximum(g, up * (t >= rel[e]))
+        if e in sd:
+            g = np.where(t >= sd[e], g * np.exp(-(t - sd[e]) / 1.8), g)
         rum = lp(rng.normal(0, 1, n), 140) * 0.5 + lp(rng.normal(0, 1, n), 420) * 0.12
-        f = (950 + 40 * k) * (0.35 + 0.65 * g)
+        f = (950 + 40 * e) * (0.35 + 0.65 * g)
         ph = 2 * np.pi * np.cumsum(f) / SR
         whine = 0.035 * np.sin(ph) + 0.015 * np.sin(2.01 * ph)
         lay = (rum + whine) * g * 0.22
-        pan = (-0.6, -0.2, 0.2, 0.6)[k]
+        pan = (-0.6, -0.2, 0.2, 0.6)[(e - 1) % 4]
         out[:, 0] += lay * (1 - pan) / 2 * 2; out[:, 1] += lay * (1 + pan) / 2 * 2
+    # relight: catch thump + roar burst as the fire comes back
+    for tr, e in cue.get('relight', []):
+        i = int(tr * SR); L = min(int(2.5 * SR), n - i)
+        if L > 0:
+            tt = np.arange(L) / SR
+            y = np.sin(2 * np.pi * (48 + 30 * tt) * tt) * np.exp(-tt * 2.5) * 0.45 + lp(rng.normal(0, 1, L), 1400) * np.minimum(1, tt / 0.15) * np.exp(-tt * 1.4) * 0.3
+            out[i:i + L] += y[:, None]
+    # starter cranking that does not catch: rising starter whine with a stutter
+    for c0, cd in cue.get('crank', []):
+        i = int(c0 * SR); L = min(int(cd * SR), n - i)
+        if L > 0:
+            tt = np.arange(L) / SR; u = tt / cd
+            f = 300 + 900 * np.sqrt(u); ph = 2 * np.pi * np.cumsum(f) / SR
+            y = (np.sin(ph) * 0.05 + bp(rng.normal(0, 1, L), 600, 3000) * 0.03) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * tt) ** 2)
+            y *= np.minimum(1, tt / 0.3) * np.minimum(1, (cd - tt) / 0.8)
+            out[i:i + L] += y[:, None]
+    # compressor surge: three sharp bangs with flame roar
+    for sg in cue.get('surge', []):
+        for j, off in enumerate((0.0, 0.55, 1.25)):
+            i = int((sg + off) * SR); L = min(int(0.9 * SR), n - i)
+            if L > 0:
+                tt = np.arange(L) / SR
+                y = (lp(rng.normal(0, 1, L), 2500) * np.exp(-tt * 9) * 0.9 + np.sin(2 * np.pi * 42 * tt) * np.exp(-tt * 5) * 0.6) * (1 - 0.15 * j)
+                out[i:i + L, 0] += y * 0.8; out[i:i + L, 1] += y * 0.45
     # air rush: always there, louder and lonelier after the engines go quiet
     air = bp(rng.normal(0, 1, n), 300, 2400) * 0.05
     air *= env(n, [tuple(p) for p in cue.get('air', [(0, 0.7), (30, 0.8), (35, 1.25)])] + [(total, 1.25)])
@@ -127,6 +159,41 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
         nz = bp(rng.normal(0, 1, i1 - i0), 900, 6000)
         y = (np.sin(ph) * 0.4 + np.sin(ph * 1.5) * 0.2 + nz * 0.6 * u) * (u ** 2.2) * ra
         out[i0:i1, 0] += y; out[i0:i1, 1] += y * 0.9
+    # hope: major pad after the engines come back
+    if cue.get('hope'):
+        out += pad([65.4, 98, 130.8, 164.8, 196], E('hope', [(0, 0)]))[:, None]
+    # touchdown: main-gear thump, tyre chirp, rumble of the roll-out (+ reverse-thrust roar)
+    if cue.get('touchdown') is not None:
+        td = cue['touchdown']; i = int(td * SR); L = min(int(14 * SR), n - i)
+        if L > 0:
+            tt = np.arange(L) / SR
+            y = np.sin(2 * np.pi * (60 - 25 * tt) * tt) * np.exp(-tt * 4) * 0.7
+            for off in (0.0, 0.18):
+                j = int(off * SR); m = int(0.35 * SR)
+                ch = bp(rng.normal(0, 1, m), 1800, 5200) * np.exp(-np.arange(m) / SR * 9) * 0.5
+                y[j:j + m] += ch[:max(0, min(m, L - j))]
+            y += lp(rng.normal(0, 1, L), 260) * np.minimum(1, tt / 0.2) * np.exp(-tt / 6) * 0.5
+            y += bp(rng.normal(0, 1, L), 150, 1400) * env(L, [(0, 0), (1.2, 0), (2.2, 0.45), (7, 0.3), (10, 0), (L / SR + 1, 0)]) * 0.6
+            out[i:i + L] += y[:, None]
+    # crowd: cheer (roaring vowel-ish noise with swells) and applause (many random claps)
+    for c0, c1, ca in cue.get('cheer', []):
+        i0, i1 = int(c0 * SR), min(n, int(c1 * SR)); L = i1 - i0
+        if L <= 0: continue
+        tt = np.arange(L) / SR; D = c1 - c0
+        y = sum(bp(rng.normal(0, 1, L), lo, hi) * w for lo, hi, w in ((350, 900, 1.0), (900, 2200, 0.6), (2400, 3600, 0.25)))
+        y *= (1 + 0.5 * np.sin(2 * np.pi * 1.3 * tt) * np.sin(2 * np.pi * 0.37 * tt)) * np.minimum(1, tt / 0.35) * np.minimum(1, (D - tt) / 1.2) * ca
+        out[i0:i1, 0] += y; out[i0:i1, 1] += np.roll(y, 211)
+    for a0, a1, aa in cue.get('applause', []):
+        i0, i1 = int(a0 * SR), min(n, int(a1 * SR)); L = i1 - i0
+        if L <= 0: continue
+        y = np.zeros((L, 2)); D = a1 - a0
+        for _ in range(int(D * 45)):
+            c = rng.uniform(0, D); j = int(c * SR); m = int(rng.uniform(0.008, 0.02) * SR)
+            if j + m >= L: continue
+            fc = rng.uniform(900, 2600); cl = bp(rng.normal(0, 1, m + 64), fc * 0.6, fc * 1.6)[:m] * np.exp(-np.arange(m) / (m / 3))
+            sh = min(1, c / 0.8) * min(1, (D - c) / 1.5) * rng.uniform(0.4, 1.0); pn = rng.uniform(0.2, 0.8)
+            y[j:j + m, 0] += cl * sh * (1 - pn); y[j:j + m, 1] += cl * sh * pn
+        out[i0:i1] += y * aa
     for q0, q1 in cue.get('silence', []):
         out *= env(n, [(0, 1), (q0 - 0.03, 1), (q0, 0.0), (q1, 0.0), (q1 + 0.02, 1), (total, 1)])[:, None]
     # everything outside the final fade
