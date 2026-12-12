@@ -178,6 +178,7 @@ def f_note(dur):             # cabin, masks hanging, haze: "I'm writing to my ki
     B.cabin(haze=0.1, lights=0.7, real_seats=[], sphere_from=99)
     B.masks(dur, t_drop=-5.0, rows=B.ROWS[6:12])
     near = [(-0.95, B.ROWS[8]), (-0.45, B.ROWS[8])]
+    _thin_silhouettes(B.ROWS[8])
     _pax(near, [[k(0, lean=0.25, pitch=22, shake=0.3)], [k(0, lean=0.05, yaw=-25, pitch=4, shake=0.2), k(3.5, yaw=-35)]])
     hy = B.ROWS[8] + 0.24
     c = B.cam(35)
@@ -302,16 +303,28 @@ def f_cheer(dur):            # cabin: passengers cheering (faces, from the front
     B.night(moon=0.2); B.plane(windows=0.0)
     B.cabin(haze=0.07, lights=0.9, real_seats=[], sphere_from=99); B.masks(dur, t_drop=-5.0, rows=B.ROWS[6:12])
     seats = [(-0.95, B.ROWS[8]), (-0.45, B.ROWS[8]), (0.05, B.ROWS[8])]
-    acts = [[k(0, lean=0.05, pitch=0), k(0.4, lean=-0.1, pitch=-14, arms='cheer'), k(dur, lean=-0.1)],
-            [k(0, yaw=-30), k(0.7, yaw=-40, pitch=-6, arms='cheer')],
-            [k(0, pitch=10, lean=0.25), k(1.0, lean=-0.05, pitch=-10, arms='cheer')]]
+    # no arm changes: the runner cast's arms tear when they switch pose (stretched sticks); relief is in heads and bodies
+    acts = [[k(0, lean=0.2, pitch=12, shake=0.3), k(0.5, lean=0.0, pitch=-12, shake=0.0), k(1.6, yaw=25, pitch=-4), k(dur, yaw=30)],
+            [k(0, lean=0.25, pitch=14, shake=0.3), k(0.7, lean=0.02, pitch=-16, shake=0.0), k(2.2, yaw=-20), k(dur, yaw=-25, pitch=-8)],
+            [k(0, lean=0.2, pitch=10, shake=0.2), k(1.0, lean=0.0, pitch=-14), k(dur, pitch=-10, yaw=10)]]
     # man_south_asian's mesh blows up (1e12 m bbox) when his arms switch pose on the runner cast -> not in this shot
     _pax(seats, acts, names=['woman_young', 'man_african', 'woman_asian'])
+    _thin_silhouettes(B.ROWS[8])
     hy = B.ROWS[8] + 0.24
     c = B.cam(30)
     # high and further forward so raised arms never reach the lens (runner cast arms are longer than the local stand-in)
     K.path_cam(c, lambda u: ((-0.42 + 0.08 * u, hy + 1.75 - 0.12 * u, 0.62), (-0.45, hy - 0.2, -0.15)), dur, shake=0.002)
     _debug_cam(c)
+
+
+def _thin_silhouettes(y_row, aft=7.0, fwd=2.5):
+    """front-facing cabin shots: the sphere silhouettes (made to be seen from behind) show blank faces, so clear them
+    from the rows near the camera; the far ones stay, soft in the haze"""
+    pre = ('head', 'hair', 'hairlong', 'ear', 'shoulders')
+    gone = [o for o in bpy.data.objects if o.type == 'MESH' and o.name.split('.')[0] in pre and o.parent is None
+            and y_row - aft < o.location.y < y_row + fwd and abs(o.location.z) < 1.0]
+    for o in gone: bpy.data.objects.remove(o)
+    print('dbg thinned silhouettes', len(gone))
 
 
 def _debug_cam(c):

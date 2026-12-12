@@ -1,4 +1,4 @@
 ba9f
 27 6.0 79 1280 536 16
-27 6.0 20 1280 536 16
-# r15 cheer without man_south_asian (exploded mesh)
+15 6.0 90 1280 536 16
+# r16 cabin: no arm switches, near silhouettes cleared
