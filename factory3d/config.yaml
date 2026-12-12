@@ -6,12 +6,12 @@ facebook:
   # draft  = upload to your Page as a draft; you press Publish in Meta Business Suite (safest, recommended to start)
   # publish = post live automatically
   # schedule = post live at the next time in post_times below
-  mode: draft
+  mode: publish
   post_times: ["12:00", "19:00"]   # local time, used when mode is schedule
 
 limits:
   reels_per_run: 1
-  max_reels_per_day: 3        # Meta allows 30 per 24h; staying low looks natural
+  max_reels_per_day: 6        # Meta allows 30 per 24h; staying low looks natural
   scan_latest_videos: 30      # how many recent uploads to look at per channel
 
 clip:
