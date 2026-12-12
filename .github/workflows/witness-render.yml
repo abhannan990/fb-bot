@@ -85,7 +85,7 @@ jobs:
           __file__ = os.path.abspath('story4/reel.py')
           exec(compile(open(__file__).read(), __file__, 'exec'))
           PY
-          RES=$(python3 -c "import json;r=json.load(open('witness/$STORY/shots.json')).get('res',[1920,804]);print(r[0],r[1])")
+          RES=$(python3 -c "import json;r=json.load(open('witness/$STORY/shots.json')).get('res',[1280,536]);print(r[0],r[1])")
           read W H <<< "$RES"
           OPT=""; if [ -n "$ONLY" ]; then OPT="--only $(python3 -c "a,b='$ONLY'.split('-');print(','.join(map(str,range(int(a),int(b)+1))))")"; fi
           timeout 285m python /tmp/run_reel.py witness/$STORY/shots.json $SCENE /tmp/frames $W $H $SPP CPU $OPT --chunk ${{ matrix.part }}/$PARTS 2>&1 | grep -E "^shot|Error|Traceback" || true

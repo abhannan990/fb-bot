@@ -49,7 +49,7 @@ jobs:
       - name: Render on a Kaggle T4
         run: |
           read STORY SCENE SPP ONLY K < witness/kaggle.txt; K=${K:-2}
-          RES=$(python3 -c "import json;r=json.load(open('witness/$STORY/shots.json')).get('res',[1920,804]);print(f'{r[0]}x{r[1]}')")
+          RES=$(python3 -c "import json;r=json.load(open('witness/$STORY/shots.json')).get('res',[1280,536]);print(f'{r[0]}x{r[1]}')")
           mkdir -p /tmp/k && sed -e "s|__REF__|$GITHUB_SHA|" -e "s|__STORY__|$STORY|" -e "s|__SCENE__|$SCENE|" -e "s|__RES__|$RES|" -e "s|__SPP__|$SPP|" \
             -e "s|__ONLY__|$ONLY|" -e "s|__PART__|${{ matrix.part }}/$K|" witness/kaggle/kernel_template.py > /tmp/k/kernel.py
           KSLUG="witness-${STORY}-k${{ matrix.part }}"
