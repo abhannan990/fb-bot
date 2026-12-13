@@ -42,7 +42,7 @@ COST = {5: 0.3, 7: 0.3}    # no actor in the skin slab and big cochlea shots (re
 for b_ in beats: b_['cost'] = COST.get(b_['shot'], 1.0)
 st = {b['shot']: b['start'] for b in beats}
 sfx = {   # studio mix: no engines, no air; a soft pad, risers into the reveals, a hit on "hears it as sound"
-    'dies': [], 'dies_eng': [],     # no jet engines in a studio reel (sfx.main falls back to 4 flame-outs without 'dies') 'air': [(0, 0), (t, 0)], 'crackle': [(0, 0), (1, 0)], 'chimes': [], 'pa': 999,
+    'dies': [], 'dies_eng': [], 'air': [(0, 0), (t, 0)], 'crackle': [(0, 0), (1, 0)], 'chimes': [], 'pa': 999,
     'score': [(0, 0.05), (st[3], 0.08), (st[6], 0.12), (st[9], 0.03)],
     'riser': [[st[2], st[3] + 0.2, 0.12], [st[5], st[6] + 0.2, 0.14]],
     'braams': [[st[8] + 0.1, 0.35]], 'hit': st[8] + 0.1, 'hit_amp': 0.15,
