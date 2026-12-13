@@ -65,6 +65,7 @@
   "Faf du Plessis",
   "Hassan Khan",
   "Karim Janat",
+  "Luke Wood",
   "Marcus Stoinis",
   "Mark Adair",
   "Muhammad Arfan",
@@ -75,16 +76,21 @@
   "Rovman Powell",
   "Sam Billings",
   "Sediqullah Atal",
+  "Siyam Khan",
   "Tom Moores"
  ],
  "England Under-19s": [
+  "Bertie Michael",
   "Charlie Taylor",
   "Farhan Ahmed",
   "Harry Wallace",
   "Isaac Mohammed",
   "Jack Nelson",
   "Joe Moores",
+  "Leo Selvey-Clinton",
+  "Luke Hands",
   "Luke Symington",
+  "Marley Simpson",
   "Ralphie Albert",
   "Robbie Bowman",
   "Subhaan Ali",
@@ -103,6 +109,19 @@
   "Shubham Ranjane",
   "Wahidullah Zadran"
  ],
+ "India": [
+  "Arshdeep Singh",
+  "Gurnoor Brar",
+  "Ishan Kishan",
+  "Jasprit Bumrah",
+  "KL Rahul",
+  "Kuldeep Yadav",
+  "Nitish Kumar Reddy",
+  "Ravindra Jadeja",
+  "Rohit Sharma",
+  "Shubman Gill",
+  "Virat Kohli"
+ ],
  "India Women": [
   "Deepti Sharma",
   "Harmanpreet Kaur",
@@ -115,6 +134,20 @@
   "Smriti Mandhana",
   "Sneh Rana",
   "Yastika Bhatia"
+ ],
+ "MI Emirates": [
+  "Chris Jordan",
+  "Fazalhaq Farooqi",
+  "Gudakesh Motie",
+  "Kieron Pollard",
+  "Kyle Mayers",
+  "Muhammad Waseem",
+  "Nicholas Pooran",
+  "Rashid Khan",
+  "Romario Shepherd",
+  "Sanjay Krishnamurthi",
+  "Sherfane Rutherford",
+  "Zahoor Khan"
  ],
  "Melbourne Renegades": [
   "Ben Manenti",
@@ -145,12 +178,15 @@
  ],
  "Pakistan Under-19s": [
   "Abdul Qadir",
+  "Asad Umar",
   "Farhan Yousaf",
   "Hammad Asif",
   "Hammad Aziz",
   "Hamza Zahoor",
   "Hasnain Abbas Dar",
   "Huzaifa Ahsan",
+  "Ibtisam Azhar",
+  "Mohammad Hassan Khan",
   "Mohammad Sayyam",
   "Niqab Shafiq",
   "Rizwanullah",
@@ -212,5 +248,18 @@
   "Nonkululeko Mlaba",
   "Oluhle Siyo",
   "Sune Luus"
+ ],
+ "Sri Lanka": [
+  "Asitha Fernando",
+  "Avishka Fernando",
+  "Dasun Shanaka",
+  "Dilshan Madushanka",
+  "Dunith Wellalage",
+  "Dushmantha Chameera",
+  "Janith Liyanage",
+  "Kusal Mendis",
+  "Pathum Nissanka",
+  "Pavan Rathnayake",
+  "Wanindu Hasaranga"
  ]
 }
