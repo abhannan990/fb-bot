@@ -107,11 +107,11 @@ def skin_detail(objs, pores=0.12, scale=900.0):
 def tissue(name, kind='muscle', scale=1.0, alpha=1.0):
     """organic, wet-looking tissue: cells/fibres in the colour, deep bump, glossy wet coat, light through it.
     kind: muscle (deep red, fibrous), fat (yellow lobules), bone (spongy off-white), skin (pores), cochlea (pink, see-through)"""
-    P = dict(muscle=((0.12, 0.008, 0.008), (0.62, 0.06, 0.045), 140, 0.55, (1.0, 0.2, 0.1)),
+    P = dict(muscle=((0.20, 0.006, 0.01), (0.85, 0.05, 0.05), 140, 0.55, (1.0, 0.2, 0.1)),
              fat=((0.30, 0.12, 0.01), (0.85, 0.55, 0.08), 45, 0.45, (1.0, 0.7, 0.2)),
              bone=((0.30, 0.20, 0.12), (0.78, 0.68, 0.50), 90, 0.7, (1.0, 0.8, 0.6)),
              skin=((0.30, 0.13, 0.08), (0.55, 0.30, 0.22), 400, 0.25, (1.0, 0.35, 0.2)),
-             cochlea=((0.25, 0.05, 0.05), (0.80, 0.38, 0.32), 70, 0.4, (1.0, 0.4, 0.3)))[kind]
+             cochlea=((0.30, 0.02, 0.03), (0.85, 0.22, 0.18), 70, 0.4, (1.0, 0.4, 0.3)))[kind]
     dark, light, sc_, bstr, rad = P
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes['Principled BSDF']
     tc = nt.nodes.new('ShaderNodeTexCoord')
@@ -557,11 +557,11 @@ def s_skin(dur):        # 5 "and beams them through his skin."  cut-away of the 
     hits = []
     for k in range(7):                                           # glowing energy waves: wobbly rings that fall through the layers
         t = 0.25 + k * 0.3
-        bpy.ops.mesh.primitive_torus_add(major_radius=0.09, minor_radius=0.0045, major_segments=96, location=(0, 0, top)); o = bpy.context.object; o.name = f'beam{k}'
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.09, minor_radius=0.0022, major_segments=96, location=(0, 0, top)); o = bpy.context.object; o.name = f'beam{k}'
         wv = o.modifiers.new('wave', 'DISPLACE'); tx = bpy.data.textures.new(f'bw{k}', 'WOOD'); tx.wood_type = 'RINGNOISE'; tx.noise_scale = 0.05
         wv.texture = tx; wv.strength = 0.012; wv.direction = 'Z'
-        m = K.glow(f'beam{k}', (0.35, 0.95, 1.0), 0.0); o.data.materials.append(m); o.visible_shadow = False
-        for tt, zz, e in ((t - 0.01, top, 0.0), (t, top, 14.0), (t + 0.34, rz + 0.012, 10.0), (t + 0.38, rz + 0.012, 0.0)):
+        m = K.glow(f'beam{k}', (0.1, 1.0, 0.45), 0.0); o.data.materials.append(m); o.visible_shadow = False
+        for tt, zz, e in ((t - 0.01, top, 0.0), (t, top, 8.0), (t + 0.34, rz + 0.012, 6.0), (t + 0.38, rz + 0.012, 0.0)):
             o.location.z = zz; o.keyframe_insert('location', frame=F(tt)); key_emit(m, [(tt, e)])
         hits.append(t + 0.34)
     key_emit(rxm, [(0, 0.0)] + sum([[(h - 0.02, 2.0), (h, 30.0)] for h in hits], []))
@@ -608,7 +608,7 @@ def s_wire(dur):        # 6 "A thin wire runs deep into his inner ear,"  X-ray h
 def s_cochlea(dur):     # 7 "and zaps the nerve at different spots."  big cochlea: contacts fire in turn, nerve fibres light up
     studio()
     C = Vector((0, 0, 1.25))
-    CO = cochlea(C, (0.25, -1, 0.35), 0.13, name='coch', electrodes=12, mat=tissue('coch_t', 'cochlea', 1.6, alpha=0.55))
+    CO = cochlea(C, (0.25, -1, 0.35), 0.13, name='coch', electrodes=12, mat=tissue('coch_t', 'cochlea', 1.6, alpha=0.82))
     bpy.context.scene.view_settings.exposure = -0.2
     fire_sequence(CO, 0.45, 0.17, dur)
     K.point('coch_glow', (0.2, -0.5, 1.5), 15.0, (1.0, 0.7, 0.5), r=0.1)
