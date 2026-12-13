@@ -142,12 +142,24 @@ def wobble(o, t0, t1, amt=0.08, hz=3.0, axis=None):
 
 
 # ------------------------------------------------------------------ people
+def outfit(name, top, waist_z, jeans=(0.03, 0.06, 0.16)):
+    """one-piece MPFB suit -> coloured tee above the waist, dark denim below (the suits read as pyjamas otherwise)"""
+    m = K.mat(name, top, 0.0, 0.8); nt = m.node_tree; bs = nt.nodes['Principled BSDF']
+    g = nt.nodes.new('ShaderNodeNewGeometry'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); gt = nt.nodes.new('ShaderNodeMath'); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = waist_z
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['A'].default_value = (*jeans, 1); mx.inputs['B'].default_value = (*top, 1)
+    nt.links.new(g.outputs['Position'], sp.inputs[0]); nt.links.new(sp.outputs['Z'], gt.inputs[0]); nt.links.new(gt.outputs[0], mx.inputs['Factor'])
+    nt.links.new(mx.outputs['Result'], bs.inputs['Base Color'])
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 400; bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.15
+    nt.links.new(nz.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], bs.inputs['Normal'])     # cloth weave
+    return m
+
+
 def person(name, hips, face, frames, tee, seed=4, acts=None):
     arm, new = crew.seated(name, hips=hips, face=face, frames=frames, arms='lap', idle=1.0, seed=seed, acts=acts)
     for o in new:
         if any(k in o.name.lower() for k in ('beard', 'moustache', 'mustache')): o.hide_render = True
         if o.type == 'MESH' and any(k in o.name.lower() for k in ('casualsuit', 'tshirt', 't-shirt', 'shirt', 'sportsuit')):
-            o.data.materials.clear(); o.data.materials.append(K.mat('tee_' + name, tee, 0.0, 0.8))
+            o.data.materials.clear(); o.data.materials.append(outfit('tee_' + name, tee, hips[2] + 0.12))
     C.skin_detail(new)
     return arm, new
 
@@ -157,7 +169,7 @@ def boy(dur, acts=None):
     return arm, new, C.head_frame(arm)
 
 
-MOM_POS = Vector((0.55, 0.75, 0.55))       # behind-right of the boy, looking at him
+MOM_POS = Vector((0.78, 0.30, 0.55))       # beside-right of the boy, a little behind, looking at him
 
 
 def mom(dur, acts=None):
@@ -243,10 +255,8 @@ def s_chew(dur):        # 0 "You just swallowed your gum."  boy chewing, pink gu
     jaw(arm, chew(0.0, gulp - 0.1) + [(gulp + 0.05, 0.0), (gulp + 0.5, 0.12), (dur, 0.12)])
     ec, f, up, R = H['ec'], H['f'], H['up'], H['R']
     mouth = ec - up * 0.075 + f * 0.035
-    gp = gum_piece(tuple(mouth + f * 0.008), 0.007, name='gum0'); gp.keyframe_insert('location', frame=1)
-    gp.keyframe_insert('location', frame=F(gulp - 0.1)); gp.location = mouth - f * 0.03 - up * 0.01; gp.keyframe_insert('location', frame=F(gulp + 0.1))
     cams([(0, gulp - 0.15, ec + f * 0.55 + R * 0.25 + up * 0.02, ec + f * 0.36 + R * 0.16, ec - up * 0.04, mouth, 85, 2.6, mouth, 0.0015),
-          (gulp - 0.15, dur + 1, ec + f * 0.30 - R * 0.10 - up * 0.10, ec + f * 0.24 - R * 0.06 - up * 0.13, ec - up * 0.13, ec - up * 0.15, 65, 2.8, ec - up * 0.13, 0.002)], dur)
+          (gulp - 0.15, dur + 1, ec + f * 0.42 - R * 0.12 - up * 0.16, ec + f * 0.30 - R * 0.08 - up * 0.12, ec - up * 0.03, ec - up * 0.04, 50, 2.6, ec, 0.003)], dur)
 
 
 def s_mom(dur):         # 1 "Your mom said it stays inside you for seven years."  mom warns (talking), glowing "7 YEARS" pops
@@ -256,10 +266,6 @@ def s_mom(dur):         # 1 "Your mom said it stays inside you for seven years."
     jaw(marm, talk(0.2, dur - 0.3, 0.3))
     seven = 0.3 + K.wl('seven', 2.2)
     cam_tgt = mh - Vector((0, 0, 0.02))
-    txt = K.text3d('7 YEARS', tuple(mh + Vector((-0.32, -0.15, 0.08))), 0.09, K.mat('seven', (1.0, 0.85, 0.2), 0.0, 0.3, emit=(1.0, 0.75, 0.1), es=3.0), 0.012, name='seven')
-    txt.rotation_euler = (math.pi / 2, 0, -0.35)
-    txt.scale = (0.001,) * 3; txt.keyframe_insert('scale', frame=F(seven) - 1)
-    txt.scale = (1.2,) * 3; txt.keyframe_insert('scale', frame=F(seven) + 4); txt.scale = (1,) * 3; txt.keyframe_insert('scale', frame=F(seven) + 8)
     ec = H['ec']
     over = ec + Vector((0.12, 0.10, 0.06))     # over the boy's shoulder
     cams([(0, 1.3, over + (over - mh).normalized() * 0.15, over, mh, mh, 60, 3.2, mh, 0.0015),
@@ -291,8 +297,8 @@ def s_gullet(dur):      # 3 "It slides down a tube right behind your heart,"  X-
     K.point('heartglow', tuple(O['heart'].location + T['fwd'] * 0.05), 2.0, (1.0, 0.2, 0.15), r=0.02)
     hz = K.wl('heart', 1.4)
     a = T['neck']; b = T['chest']
-    cams([(0, hz, a + T['fwd'] * 0.55 + T['left'] * -0.25, a + T['fwd'] * 0.45 + T['left'] * -0.2, a - T['up'] * 0.03, a - T['up'] * 0.08, 50, 5.0, None, 0.0015),
-          (hz, dur + 1, b + T['fwd'] * 0.34 + T['left'] * 0.18, b + T['fwd'] * 0.26 + T['left'] * 0.14, b + T['fwd'] * 0.02, b, 55, 5.0, None, 0.0015)], dur)
+    cams([(0, hz, a + T['fwd'] * 0.95 + T['left'] * -0.35, a + T['fwd'] * 0.8 + T['left'] * -0.3, a - T['up'] * 0.03, a - T['up'] * 0.08, 50, 5.0, None, 0.0015),
+          (hz, dur + 1, b + T['fwd'] * 0.62 + T['left'] * 0.25, b + T['fwd'] * 0.5 + T['left'] * 0.2, b + T['fwd'] * 0.02, b, 55, 5.0, None, 0.0015)], dur)
 
 
 def s_drop(dur):        # 4 "and drops into your stomach."  plop: ring flash + jolt

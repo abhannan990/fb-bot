@@ -145,10 +145,10 @@ CAST = [
          wear=[['toigo_male_suit_tie_and_jacket'], ['shoes04', 'shoes02']]),
     # Zack-style "you" reels: everyday family cast (fictional faces), one new cast per story
     dict(name='kid_boy', hthick=0.6, gender=1.0, age=0.19, muscle=0.45, weight=0.5, height=0.5, race=(0.15, 0.75, 0.10),
-         skin=['young_caucasian_male', 'young_caucasian_male2'], hair=['short02', 'short04'], brows='eyebrow001', chair=['short_hedgehog', 'basic_short_hair'], hc1=(0.12, 0.06, 0.025), hc2=(0.04, 0.02, 0.008), iris=(0.12, 0.07, 0.03),
+         skin=['young_caucasian_male', 'young_caucasian_male2'], hair=['short04'], brows='eyebrow001', chair=['basic_short_hair'], hc1=(0.12, 0.06, 0.025), hc2=(0.04, 0.02, 0.008), iris=(0.12, 0.07, 0.03),
          wear=[['male_casualsuit01', 'male_casualsuit02'], ['shoes01', 'shoes02']]),
-    dict(name='mom_gum', gender=0.0, age=0.47, muscle=0.45, weight=0.5, height=0.5, race=(0.15, 0.75, 0.10),
-         skin=['young_caucasian_female', 'young_caucasian_female2'], hair=['ponytail01', 'bob02'], brows='eyebrow010', chair=['hair_to_shoulder'], hc1=(0.1, 0.05, 0.02), hc2=(0.035, 0.018, 0.007), iris=(0.12, 0.07, 0.03),
+    dict(name='mom_gum', gender=0.0, age=0.62, muscle=0.45, weight=0.5, height=0.5, race=(0.15, 0.75, 0.10),
+         skin=['young_caucasian_female', 'young_caucasian_female2'], hair=['bob02'], brows='eyebrow010', chair=['short_ponnytail'], hc1=(0.1, 0.05, 0.02), hc2=(0.035, 0.018, 0.007), iris=(0.12, 0.07, 0.03),
          wear=[['female_casualsuit01', 'female_casualsuit02'], ['toigo_flats', 'shoes05']]),
 ]
 BVH = os.environ.get('BVH', '')
