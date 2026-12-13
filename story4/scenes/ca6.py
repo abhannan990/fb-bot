@@ -36,6 +36,9 @@ def day(sun_dir=(0.45, 0.6, 0.55), sun=3.2, sky=1.0):
 def day_clouds(z=CLOUD_TOP, dur=10.0, speed=B.SPEED, under=False):
     """sunlit cloud tops (or, under=True, the grey cloud base seen from below)"""
     o = B.cloud_sea(z=z, dur=dur, speed=speed)
+    if under:      # seen from below: don't let the cloud deck shadow the whole sky and the jet
+        for ob in ([o] if o else []) + [b for b in bpy.data.objects if 'cloud' in b.name.lower()]:
+            ob.visible_shadow = False
     m = bpy.data.materials.get('cloud')
     if m:
         p = m.node_tree.nodes['Principled BSDF']
@@ -214,7 +217,7 @@ def x_lean(dur):       # 2: high above sunlit cloud, the jet slowly banks right 
 def x_dive(dur):       # 4: she rolls past 60 degrees and the nose falls into the cloud tops
     day(sun_dir=(-0.4, 0.5, 0.6)); day_clouds(z=-260, dur=dur, speed=60)
     r = B.plane(windows=0.0); B.engines(r, 'dead', dur, live={1: -5, 2: -5, 3: -5})
-    fly(r, dur, [(0, 30, -3, 0), (1.5, 62, -14, -15), (3.5, 95, -38, -110), (dur, 110, -55, -300)])
+    fly(r, dur, [(0, 30, -3, 0), (1.5, 62, -14, -15), (3.5, 95, -38, -110), (dur, 105, -50, -170)])
     c = B.cam(28)
     n = int(round(dur * K.FPS))                  # fixed camera above the cloud tops: she falls away past it
     for f in range(n + 1):
@@ -224,13 +227,13 @@ def x_dive(dur):       # 4: she rolls past 60 degrees and the nose falls into th
 
 
 def x_breakout(dur):   # 7: out of the cloud base, the ocean close below, she pulls up hard (wings flexing)
-    day(sun_dir=(-0.3, 0.4, 0.7), sun=1.6, sky=0.6)
+    day(sun_dir=(-0.3, 0.4, 0.7), sun=2.6, sky=0.85)
     day_clouds(z=420, dur=dur, speed=80, under=True)
     ocean(-2900)
     r = B.plane(windows=0.0); B.engines(r, 'dead', dur, live={1: -5, 2: -5, 3: -5})
     fly(r, dur, [(0, 40, -35, 260), (2.0, 20, -18, 80), (4.0, 6, 2, 10), (dur, 0, 6, 20)])
     c = B.cam(32)
-    chase(c, r, dur, lambda u: (-38 + 4 * u, -55 + 20 * u, -10 + 8 * u), look_off=(0, -18, 0))
+    chase(c, r, dur, lambda u: (-85 + 15 * u, -45 + 25 * u, 26 - 8 * u), look_off=(0, -20, 0))     # above-left: the jet against the ocean
 
 
 def x_landed(dur):     # 9: San Francisco, the jet stopped on the runway; the camera finds the torn tail. ALL 274 SURVIVED
@@ -244,13 +247,13 @@ def x_landed(dur):     # 9: San Francisco, the jet stopped on the runway; the ca
     # torn tail: cut the outer parts off both horizontal stabilisers with jagged cutters
     tailp = [o for o in r.children_recursive if o.type == 'MESH' and any(m and 'HStab' in m.name for m in o.data.materials)]
     for i, sx in enumerate((-1, 1)):
-        bpy.ops.mesh.primitive_ico_sphere_add(radius=5.5, subdivisions=2, location=(sx * 13.5, -69.0, 3.0)); cut = bpy.context.object
+        bpy.ops.mesh.primitive_ico_sphere_add(radius=4.6, subdivisions=2, location=(sx * 10.8, -67.5, 1.9)); cut = bpy.context.object
         cut.name = f'tear{i}'; cut.display_type = 'WIRE'; cut.hide_render = True
         d = cut.modifiers.new('rough', 'DISPLACE'); tx = bpy.data.textures.new(f'tear{i}', 'CLOUDS'); tx.noise_scale = 0.8; d.texture = tx; d.strength = 1.6
         for o in tailp:
             bo = o.modifiers.new(f'tear{i}', 'BOOLEAN'); bo.operation = 'DIFFERENCE'; bo.object = cut; bo.solver = 'EXACT'
     c = B.cam(30)
-    K.path_cam(c, lambda u: ((-34 + 10 * u, -40 - 40 * u, zmin + 6 + 4 * u), (-6 * u, -45 - 22 * u, zmin + 6 + 2 * u)), dur, shake=0.001)
+    K.path_cam(c, lambda u: ((-34 + 22 * u, -40 - 58 * u, zmin + 6 + 7 * u), (-6 + 6 * u, -45 - 18 * u, zmin + 5 + 2 * u)), dur, shake=0.001)     # side -> behind/above the tail: both torn stabilisers
     print('dbg tail parts', [o.name for o in tailp], flush=True)
 
 
