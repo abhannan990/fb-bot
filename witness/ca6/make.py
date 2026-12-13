@@ -42,7 +42,7 @@ sfx = {
     'hope': [(0, 0), (st[9] + 3.5, 0), (st[9] + 5, 0.09), (t + 3, 0.09)],
     'fade_in': 0.3,
 }
-S = {'story': 'ca6', 'res': [960, 960], 'no_subs': True, 'fps': 24, 'end_card': 3.0, 'end_title': ['WITNESS', 'Would you have trusted the autopilot?'],
+S = {'story': 'ca6', 'res': [720, 1280], 'canvas': [1080, 1920], 'no_subs': True, 'fps': 24, 'end_card': 3.0, 'end_title': ['WITNESS', 'Would you have trusted the autopilot?'],
      'beats': beats, 'titles': titles, 'sfx': sfx}
 SC = {'title': 'The 747 That Fell Six Miles (WITNESS)', 'duration': round(t, 2), 'lines': lines,
       'voices': {'captain': ['a', 'am_onyx', 0.95], 'fo': ['a', 'am_liam', 1.0], 'engineer': ['a', 'am_eric', 1.05],

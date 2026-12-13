@@ -257,4 +257,28 @@ def x_landed(dur):     # 9: San Francisco, the jet stopped on the runway; the ca
     print('dbg tail parts', [o.name for o in tailp], flush=True)
 
 
-SHOTS = [c_calm, c_engine, x_lean, c_rolling, x_dive, c_gforce, c_blind, x_breakout, c_normal, x_landed]
+def _portrait(fn, zoom):
+    """9:16 frames: keep each camera's horizontal view (sensor fit HORIZONTAL) and zoom in by `zoom` (lens x zoom, keyed lenses too),
+    so faces fill the phone and the jet keeps its wings in frame with more sky/ocean above and below"""
+    def run(dur):
+        r = fn(dur)
+        sc = bpy.context.scene; c = sc.camera
+        if c is not None and sc.render.resolution_y > sc.render.resolution_x:
+            c.data.sensor_fit = 'HORIZONTAL'; c.data.lens *= zoom
+            ad = c.data.animation_data
+            if ad and ad.action:
+                fcs = getattr(ad.action, 'fcurves', None)
+                if fcs is None:      # Blender 5 layered actions
+                    fcs = [fc for l in ad.action.layers for st in l.strips for cb in st.channelbags for fc in cb.fcurves]
+                for fc in fcs:
+                    if fc.data_path == 'lens':
+                        for kp in fc.keyframe_points:
+                            kp.co[1] *= zoom; kp.handle_left[1] *= zoom; kp.handle_right[1] *= zoom
+        return r
+    run.__name__ = fn.__name__
+    return run
+
+
+ZOOM = {'x_lean': 1.25, 'x_dive': 1.4, 'x_breakout': 1.2, 'x_landed': 1.0}     # 9:16: exteriors keep the wings in frame
+SHOTS = [_portrait(f, ZOOM.get(f.__name__, 1.45))
+         for f in (c_calm, c_engine, x_lean, c_rolling, x_dive, c_gforce, c_blind, x_breakout, c_normal, x_landed)]

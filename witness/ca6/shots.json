@@ -1,8 +1,8 @@
 {
  "story": "ca6",
  "res": [
-  960,
-  960
+  720,
+  1280
  ],
  "fps": 24,
  "end_card": 3.0,
@@ -248,5 +248,9 @@
   ],
   "fade_in": 0.3
  },
- "no_subs": true
+ "no_subs": true,
+ "canvas": [
+  1080,
+  1920
+ ]
 }

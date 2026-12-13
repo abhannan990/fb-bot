@@ -17,7 +17,7 @@ permissions:
 concurrency: { group: witness-render, cancel-in-progress: false }
 
 env:
-  MAXPARTS: "16"
+  MAXPARTS: "20"
 
 jobs:
   plan:
@@ -45,7 +45,8 @@ jobs:
           for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs?status=in_progress&per_page=100" --jq '.workflow_runs[].id'); do
             n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs?per_page=100" --jq '[.jobs[]|select(.status=="in_progress" or .status=="queued")]|length'); BUSY=$((BUSY+n))
           done
-          P=$((20 - BUSY - 4)); [ $P -gt $MAXPARTS ] && P=$MAXPARTS; [ $P -lt 4 ] && P=4
+          RES_=$(cat witness/reserve.txt 2>/dev/null | tr -dc 0-9); RES_=${RES_:-4}     # witness/reserve.txt: runners kept free for lives (default 4; 0 when no match is on)
+          P=$((20 - BUSY - RES_)); [ $P -gt $MAXPARTS ] && P=$MAXPARTS; [ $P -lt 4 ] && P=4
           echo "busy=$BUSY parts=$P"; echo "parts=$P" >> $GITHUB_OUTPUT
           echo "plist=$(python3 -c "print(list(range($P)))")" >> $GITHUB_OUTPUT
 

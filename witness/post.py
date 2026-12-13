@@ -122,6 +122,8 @@ def end_card(t, shots, dur):
 
 def compose(shots_p, frames, tl_p, audio, out, tmp='/tmp/witness_frames'):
     shots = json.load(open(shots_p)); tl = json.load(open(tl_p)); fps = shots.get('fps', 24)
+    global W, H
+    if shots.get('canvas'): W, H = shots['canvas']      # e.g. [1080, 1920] for a full-frame vertical Short
     subs = [c for ln in tl['lines'] for c in chunks(ln)]
     os.makedirs(tmp, exist_ok=True); k = 0; last = None
     for b in shots['beats']:
