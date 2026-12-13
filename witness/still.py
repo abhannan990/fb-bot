@@ -24,6 +24,16 @@ for line in open(lst):
     except Exception as e: print('dbg lips skipped', e, flush=True)
     flags = p[6:]
     if 'eevee' in flags: K.eevee(sc)
+    if 'nohair' in flags:                     # speed probe: how much of a face shot's render time is strand hair?
+        for o in bpy.data.objects:
+            if o.type in ('CURVES', 'CURVE') or 'hair' in o.name.lower() or 'brow' in o.name.lower() or 'lash' in o.name.lower():
+                o.hide_render = True
+        print('dbg nohair', sum(1 for o in bpy.data.objects if o.hide_render), flush=True)
+    if 'nopersist' in flags: sc.render.use_persistent_data = False
+    for o in bpy.data.objects:                # speed probe: list the heaviest objects (strand/vert counts)
+        if 'objstat' in flags and o.type in ('MESH', 'CURVES') and o.visible_get():
+            n = len(o.data.vertices) if o.type == 'MESH' else len(o.data.points)
+            if n > 20000: print('dbg obj', o.type, o.name, n, [m.type for m in getattr(o, 'modifiers', [])], flush=True)
     for kname in ('jaw', 'blink'):            # test flags: jaw1 / blink1 force the shape key fully on
         part = [f for f in flags if f.startswith(kname + '0') and f[len(kname):].isdigit()]     # e.g. jaw06 -> 0.6
         if kname + '1' in flags or part:
