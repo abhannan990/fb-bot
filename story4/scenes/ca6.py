@@ -121,7 +121,7 @@ def c_engine(dur):     # engineer: "Number four is losing power!"  captain: "Aut
     F.crew3(dur, cap=[k(0, lean=0.05, pitch=2, shake=0.1), k(3.0, yaw=-20), k(5.0, yaw=-10)],
             fo=[k(0, lean=0.05, pitch=4, shake=0.1)],
             eng=[k(0, lean=0.2, yaw=0, pitch=12, body=0.4, shake=0.3), k(0.3, yaw=85, body=0.6, pitch=2), k(2.9, yaw=80), k(3.7, yaw=10, pitch=12)])
-    c = P.cut_cam([F.seg_eng(0, 3.35), F.seg_cap(3.35, dur)], dur)     # engineer speaks 0.4-3.3; c.data.clip_start = 0.1
+    c = P.cut_cam([F.seg_eng(0, 3.35), F.seg_cap(3.35, dur)], dur); c.data.clip_start = 0.3     # engineer speaks 0.4-3.3; r40: clip the panel corner near the cam
 
 
 def c_rolling(dur):    # FO: "Captain, we're rolling right!"  captain: "Autopilot off. I have control."
@@ -149,7 +149,7 @@ def c_normal(dur):     # captain (radio, calm): "San Francisco, condition normal
     cockpit(dur)
     F.crew3(dur, cap=[k(0, lean=0.1, pitch=2, shake=0.15)], fo=[k(0, lean=0.1, pitch=2, shake=0.2)],
             eng=[k(0, lean=0.3, yaw=0, pitch=14, body=0.5, shake=0.3), k(3.3, yaw=0, pitch=14), k(3.9, yaw=88, body=0.65, pitch=0), k(dur, yaw=88)])
-    c = P.cut_cam([F.seg_cap(0, 3.7, push=0.06), F.seg_eng(3.7, dur)], dur)     # captain 1.5-3.5, engineer 4.4-; c.data.clip_start = 0.1
+    c = P.cut_cam([F.seg_cap(0, 3.7, push=0.06), F.seg_eng(3.7, dur)], dur); c.data.clip_start = 0.3     # captain 1.5-3.5, engineer 4.4-
 
 
 # ------------------------------------------------------------------ cabin, daytime
