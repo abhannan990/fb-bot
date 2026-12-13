@@ -12,7 +12,7 @@ FACE = -math.pi / 2
 
 
 # ------------------------------------------------------------------ studio
-def studio(top=(0.10, 0.42, 0.62), bottom=(0.02, 0.10, 0.18)):
+def studio(top=(0.22, 0.72, 0.92), bottom=(0.05, 0.34, 0.52)):
     """seamless blue backdrop (curved cove) + soft key, fill and rim: the face is the only thing to look at"""
     w = bpy.context.scene.world or bpy.data.worlds.new('w'); bpy.context.scene.world = w; w.use_nodes = True
     w.node_tree.nodes['Background'].inputs['Color'].default_value = (*bottom, 1); w.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.4
@@ -29,6 +29,10 @@ def studio(top=(0.10, 0.42, 0.62), bottom=(0.02, 0.10, 0.18)):
     K.area('fill', (1.6, -1.4, 1.5), 25, 2.0, (0.85, 0.92, 1.0), tgt=(0, 0, 1.4))
     K.area('rim', (0.9, 1.1, 2.0), 180, 0.8, (0.8, 0.9, 1.0), tgt=(0, 0, 1.5))
     K.area('bg_glow', (0, 2.0, 0.6), 120, 3.0, (0.5, 0.8, 1.0), tgt=(0, 3.5, 1.5))
+    sc = bpy.context.scene
+    try: sc.view_settings.look = 'AgX - Punchy'
+    except Exception: pass
+    sc.view_settings.exposure = 0.25
 
 
 # ------------------------------------------------------------------ skin realism
@@ -76,7 +80,7 @@ def skin_detail(objs, pores=0.12, scale=900.0):
                 blot = nt.nodes.new('ShaderNodeMix'); blot.data_type = 'RGBA'; blot.blend_type = 'MULTIPLY'
                 nt.links.new(cn.outputs['Fac'], blot.inputs['Factor']); blot.inputs['Factor'].default_value = 0.5
                 nt.links.new(src, blot.inputs[6]); blot.inputs[7].default_value = (0.96, 0.86, 0.80, 1)
-                tone = nt.nodes.new('ShaderNodeHueSaturation'); tone.inputs['Saturation'].default_value = 0.92; tone.inputs['Value'].default_value = 0.97
+                tone = nt.nodes.new('ShaderNodeHueSaturation'); tone.inputs['Saturation'].default_value = 1.15; tone.inputs['Value'].default_value = 1.0
                 nt.links.new(blot.outputs[2], tone.inputs['Color']); nt.links.new(tone.outputs['Color'], bc)
             # uneven shine: T-zone oilier, cheeks drier
             rn = nt.nodes.new('ShaderNodeTexNoise'); rn.inputs['Scale'].default_value = 40
@@ -155,7 +159,7 @@ def actor(frames):
     for o in new:                     # bald, clean-shaven look; plain teal tee (our own colour)
         if any(k in o.name.lower() for k in ('beard', 'moustache', 'mustache')): o.hide_render = True
         if o.type == 'MESH' and any(k in o.name.lower() for k in ('casualsuit', 'tshirt', 't-shirt', 'shirt')):     # plain mustard tee, no printed logo
-            tm = K.mat('tee', (0.07, 0.10, 0.09), 0.0, 0.85)
+            tm = K.mat('tee', (0.80, 0.16, 0.03), 0.0, 0.8)
             o.data.materials.clear(); o.data.materials.append(tm)
     skin_detail(new)
     return arm, new
@@ -306,6 +310,9 @@ def key_carrier(e, H, keys):
         e.matrix_basis = Mw; e.keyframe_insert('location', frame=F(t)); e.keyframe_insert('rotation_euler', frame=F(t))
 
 
+ORBIT = 22.0      # degrees of orbit per camera angle: keeps every shot moving (Zack shots never sit still)
+
+
 def cams(segs, dur, focus_default=None):
     """segs: [(t0, t1, loc0, loc1, tgt0, tgt1, lens, fstop, focus_point or None, shake)] -> one camera that CUTS between
     angles inside the beat, with depth of field keyed per frame."""
@@ -316,6 +323,8 @@ def cams(segs, dur, focus_default=None):
         sg = next((g for g in segs if g[0] <= t < g[1]), segs[-1])
         u = K.ease((t - sg[0]) / max(sg[1] - sg[0], 1e-6)) * 0.7 + 0.3 * ((t - sg[0]) / max(sg[1] - sg[0], 1e-6))
         loc = Vector(sg[2]).lerp(Vector(sg[3]), u); tgt = Vector(sg[4]).lerp(Vector(sg[5]), u)
+        k = segs.index(sg); ang = math.radians(ORBIT) * (1 if k % 2 == 0 else -1) * (u - 0.5)
+        loc = tgt + Matrix.Rotation(ang, 3, 'Z') @ (loc - tgt)
         sh = sg[9]
         loc += Vector((math.sin(t * 2.1 + ph[0]), math.sin(t * 1.7 + ph[1]), math.sin(t * 2.5 + ph[2]))) * sh
         tgt += Vector((math.sin(t * 1.3 + ph[3]), math.sin(t * 1.9 + ph[4]), math.sin(t * 1.6 + ph[5]))) * sh * 0.6
@@ -529,7 +538,7 @@ def s_pulses(dur):      # 4 "turns it into tiny electric pulses,"  blue beads ra
 
 
 def s_skin(dur):        # 5 "and beams them through his skin."  cut-away of the scalp (wet skin, fat, muscle, bone): pulses cross the layers to the implant
-    studio((0.10, 0.42, 0.62), (0.02, 0.10, 0.18))
+    studio()
     Z = 1.15; W = 0.5
     layers = [('ci_epi', 0.022, 'skin'), ('ci_fat', 0.06, 'fat'), ('ci_mus', 0.065, 'muscle'), ('ci_bone', 0.06, 'bone')]
     z = Z; zs = {}
@@ -557,7 +566,7 @@ def s_skin(dur):        # 5 "and beams them through his skin."  cut-away of the 
         hits.append(t + 0.34)
     key_emit(rxm, [(0, 0.0)] + sum([[(h - 0.02, 2.0), (h, 30.0)] for h in hits], []))
     key_emit(ring_m, [(0, 4.0)] + sum([[(h - 0.36, 4.0), (h - 0.34, 30.0)] for h in hits], []))
-    bpy.context.scene.view_settings.exposure = -1.3
+    bpy.context.scene.view_settings.exposure = -0.8
     cams([(0, 1.25, (0.46, -0.70, Z + 0.22), (0.40, -0.62, Z + 0.18), (0.0, 0.02, Z - 0.07), (0.0, 0.02, Z - 0.08), 50, 8.0, (0.0, -0.02, Z - 0.06), 0.002),
           (1.25, dur + 1, (0.16, -0.48, Z - 0.03), (0.13, -0.42, Z - 0.04), (0.0, 0.0, Z - 0.075), (0.0, 0.0, Z - 0.08), 50, 11.0, (0.0, -0.01, Z - 0.07), 0.0012)], dur)
 
@@ -572,7 +581,7 @@ def _inner(H, D):
 
 
 def xray_head(dur, brain=False):
-    arm, new, H = scene_actor(dur, xr=True, top=(0.04, 0.16, 0.30), bottom=(0.005, 0.02, 0.05))
+    arm, new, H = scene_actor(dur, xr=True, top=(0.10, 0.42, 0.66), bottom=(0.01, 0.07, 0.14))
     D = device(H); pin(D['parts'], H)
     rx, co, wire = _inner(H, D)
     rxo = K.cyl(tuple(rx), 0.013, 0.004, K.mat('ci_rx_in', (0.9, 0.9, 0.92), 0.3, 0.3), name='rx_in'); orient(rxo, D['N'])
@@ -597,10 +606,10 @@ def s_wire(dur):        # 6 "A thin wire runs deep into his inner ear,"  X-ray h
 
 
 def s_cochlea(dur):     # 7 "and zaps the nerve at different spots."  big cochlea: contacts fire in turn, nerve fibres light up
-    studio((0.04, 0.16, 0.30), (0.005, 0.02, 0.05))
+    studio()
     C = Vector((0, 0, 1.25))
     CO = cochlea(C, (0.25, -1, 0.35), 0.13, name='coch', electrodes=12, mat=tissue('coch_t', 'cochlea', 1.6, alpha=0.55))
-    bpy.context.scene.view_settings.exposure = -0.6
+    bpy.context.scene.view_settings.exposure = -0.2
     fire_sequence(CO, 0.45, 0.17, dur)
     K.point('coch_glow', (0.2, -0.5, 1.5), 15.0, (1.0, 0.7, 0.5), r=0.1)
     cams([(0, 1.4, C + Vector((0.55, -1.05, 0.30)), C + Vector((0.40, -0.95, 0.25)), C, C + Vector((0, 0, 0.01)), 50, 5.6, C, 0.003),
@@ -631,7 +640,7 @@ def s_hear(dur):        # 9 woman: "Can you hear me?"  him: "Yes... I can!"  (li
     for o in new:
         if any(k in o.name.lower() for k in ('beard', 'moustache', 'mustache')): o.hide_render = True
         if o.type == 'MESH' and any(k in o.name.lower() for k in ('casualsuit', 'tshirt', 't-shirt', 'shirt')):
-            o.data.materials.clear(); o.data.materials.append(K.mat('tee', (0.07, 0.10, 0.09), 0.0, 0.85))
+            o.data.materials.clear(); o.data.materials.append(K.mat('tee', (0.80, 0.16, 0.03), 0.0, 0.8))
     skin_detail(new)
     H = head_frame(arm); D = device(H); pin(D['parts'], H)
     wpos = Vector((0.62, -0.95, 0.55)); wface = math.atan2(-wpos.y, -wpos.x)
