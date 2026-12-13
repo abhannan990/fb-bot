@@ -117,7 +117,7 @@ def f_no_light(dur):         # engineer: "Nothing. No light."  captain: "Again."
     _cockpit(dur, fire=0.7, warning=0.0)
     crew3(dur, cap=[k(0, **TENSE), k(2.6, yaw=-40), k(3.8, yaw=-40), k(4.3, yaw=0)],
           fo=[k(0, lean=0.3, pitch=8, shake=0.6)],
-          eng=[k(0, lean=0.34, yaw=0, pitch=14, body=0.5, shake=0.8), k(0.4, yaw=-55, pitch=4), k(3.0, yaw=-60, pitch=2), k(3.6, yaw=0, pitch=16)])
+          eng=[k(0, lean=0.34, yaw=0, pitch=14, body=0.5, shake=0.8), k(0.4, yaw=85, body=0.6, pitch=4), k(3.0, yaw=80, pitch=2), k(3.6, yaw=0, pitch=16)])
     c = P.cut_cam([seg_eng(0, 3.2), seg_cap(3.2, dur)], dur, jolts=[(0.6, 0.006)]); c.data.clip_start = 0.1
 
 
@@ -252,7 +252,7 @@ def f_ditch(dur):            # engineer: "Ditching? At night? In this swell?"  c
     _cockpit(dur, fire=0.5, warning=0.0)
     crew3(dur, cap=[k(0, **TENSE), k(3.6, yaw=-50), k(dur, yaw=-50)],
           fo=[k(0, lean=0.25, pitch=6, shake=0.4)],
-          eng=[k(0, lean=0.3, yaw=0, pitch=10, body=0.5, shake=0.8), k(0.4, yaw=-70, body=0.6, pitch=-2), k(dur, yaw=-72)])
+          eng=[k(0, lean=0.3, yaw=0, pitch=10, body=0.5, shake=0.8), k(0.4, yaw=100, body=0.7, pitch=-2), k(dur, yaw=98)])
     c = P.cut_cam([seg_eng(0, 4.0), seg_cap(4.0, dur, push=0.1)], dur); c.data.clip_start = 0.1
 
 
