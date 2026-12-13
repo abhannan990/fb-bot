@@ -32,6 +32,18 @@ def studio(top=(0.10, 0.42, 0.62), bottom=(0.02, 0.10, 0.18)):
 
 
 # ------------------------------------------------------------------ skin realism
+def _principled(tree, depth=0):
+    """(tree, Principled BSDF) in this node tree or in a node group inside it (MPFB skins wrap the BSDF in groups)"""
+    for x in tree.nodes:
+        if x.type == 'BSDF_PRINCIPLED': return tree, x
+    if depth < 3:
+        for x in tree.nodes:
+            if x.type == 'GROUP' and x.node_tree:
+                r = _principled(x.node_tree, depth + 1)
+                if r[1]: return r
+    return tree, None
+
+
 def skin_detail(objs, pores=0.18, scale=900.0):
     """pores + fine wrinkles as a micro bump on every skin material, uneven shine, more light through the skin"""
     done = set()
@@ -41,9 +53,10 @@ def skin_detail(objs, pores=0.18, scale=900.0):
             if not m or m.name in done or not m.use_nodes: continue
             n = (m.name + ' ' + o.name).lower()
             print('dbg mat', o.name, m.name, flush=True)
-            if not ('high-poly' in n or any(k in n for k in ('skin', 'body', 'human'))) or any(k in n for k in ('eye', 'teeth', 'tongue', 'hair', 'brow', 'lash', 'tee', 'shirt', 'jean', 'pant', 'shoe', 'cloth')): continue
-            nt = m.node_tree; bs = next((x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED'), None)
-            if not bs: continue
+            if not any(k in n for k in ('.body', '.ears', '.lips', 'high-poly', 'skin')) or any(k in n for k in ('eye', 'teeth', 'tongue', 'hair', 'brow', 'lash', 'suit', 'shirt', 'jean', 'pant', 'shoe', 'cloth', 'nail')): continue
+            nt, bs = _principled(m.node_tree)
+            if not bs:
+                print('dbg no principled', m.name, [x.type for x in m.node_tree.nodes], flush=True); continue
             done.add(m.name)
             tc = nt.nodes.new('ShaderNodeTexCoord')
             vor = nt.nodes.new('ShaderNodeTexVoronoi'); vor.inputs['Scale'].default_value = scale
@@ -90,7 +103,7 @@ def actor(frames):
     arm, new = crew.seated(ACTOR, hips=HIPS, face=FACE, frames=frames, arms='lap', idle=1.0, seed=4)
     for o in new:                     # bald, clean-shaven look; plain teal tee (our own colour)
         if any(k in o.name.lower() for k in ('beard', 'moustache', 'mustache')): o.hide_render = True
-        if o.type == 'MESH' and any(k in o.name.lower() for k in ('tee', 'shirt', 'top')):     # plain mustard tee, no printed logo
+        if o.type == 'MESH' and any(k in o.name.lower() for k in ('casualsuit', 'tshirt', 't-shirt', 'shirt')):     # plain mustard tee, no printed logo
             tm = K.mat('tee', (0.42, 0.26, 0.04), 0.0, 0.85)
             o.data.materials.clear(); o.data.materials.append(tm)
     skin_detail(new)

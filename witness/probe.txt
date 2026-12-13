@@ -1,4 +1,4 @@
 ci ci
 0 4.0 30 720 1280 32
 1 4.0 30 720 1280 32
-# r43 realism: skin detail on high-poly, warmer skin, softer key, plain tee
+# r44 realism: skin shader edits inside MPFB node groups
