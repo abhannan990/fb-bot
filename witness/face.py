@@ -11,7 +11,7 @@ import json, math, os, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 24
 WHO = {'captain': 'crew_captain', 'fo': 'crew_fo', 'engineer': 'crew_engineer', 'attendant': 'crew_attendant',
-       'passenger': 'woman_young', 'passenger2': 'man_south_asian'}
+       'passenger': 'woman_young', 'passenger2': 'man_south_asian', 'man': 'man_heavy', 'woman': 'woman_young'}
 RINGS = {'crew_captain': 4, 'crew_fo': 3, 'crew_engineer': 3, 'crew_attendant': 0,
          'crew_captain_tw': 4, 'crew_fo_tw': 3, 'crew_engineer_tw': 3}
 base = lambda n: n[:-3] if n and n.endswith('_tw') else n      # story variants of the crew speak as the same role

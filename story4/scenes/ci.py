@@ -2,7 +2,7 @@
 plain blue gradient backdrop, soft key/rim light, one realistic man in close-ups (skin pores, wet eyes, shallow depth of
 field), X-ray cut-aways and glowing graphics. This file starts with the realism probe shots (face, macro, wide)."""
 import bpy, math, random
-from mathutils import Vector
+from mathutils import Vector, Matrix
 from story4 import kit as K
 from witness import crew
 
@@ -44,7 +44,7 @@ def _principled(tree, depth=0):
     return tree, None
 
 
-def skin_detail(objs, pores=0.18, scale=900.0):
+def skin_detail(objs, pores=0.12, scale=900.0):
     """pores + fine wrinkles as a micro bump on every skin material, uneven shine, more light through the skin"""
     done = set()
     for o in objs:
@@ -53,7 +53,7 @@ def skin_detail(objs, pores=0.18, scale=900.0):
             if not m or m.name in done or not m.use_nodes: continue
             n = (m.name + ' ' + o.name).lower()
             print('dbg mat', o.name, m.name, flush=True)
-            if not any(k in n for k in ('.body', '.ears', '.lips', 'high-poly', 'skin')) or any(k in n for k in ('eye', 'teeth', 'tongue', 'hair', 'brow', 'lash', 'suit', 'shirt', 'jean', 'pant', 'shoe', 'cloth', 'nail')): continue
+            if not any(k in n for k in ('.body', '.ears', '.lips', 'skin')) or any(k in n for k in ('eye', 'teeth', 'tongue', 'hair', 'brow', 'lash', 'suit', 'shirt', 'jean', 'pant', 'shoe', 'cloth', 'nail', 'high-poly')): continue
             nt, bs = _principled(m.node_tree)
             if not bs:
                 print('dbg no principled', m.name, [x.type for x in m.node_tree.nodes], flush=True); continue
@@ -75,8 +75,8 @@ def skin_detail(objs, pores=0.18, scale=900.0):
                 nt.links.new(tc.outputs['Object'], cn.inputs['Vector'])
                 blot = nt.nodes.new('ShaderNodeMix'); blot.data_type = 'RGBA'; blot.blend_type = 'MULTIPLY'
                 nt.links.new(cn.outputs['Fac'], blot.inputs['Factor']); blot.inputs['Factor'].default_value = 0.5
-                nt.links.new(src, blot.inputs[6]); blot.inputs[7].default_value = (0.86, 0.62, 0.52, 1)
-                tone = nt.nodes.new('ShaderNodeHueSaturation'); tone.inputs['Saturation'].default_value = 1.15; tone.inputs['Value'].default_value = 0.82
+                nt.links.new(src, blot.inputs[6]); blot.inputs[7].default_value = (0.96, 0.86, 0.80, 1)
+                tone = nt.nodes.new('ShaderNodeHueSaturation'); tone.inputs['Saturation'].default_value = 0.92; tone.inputs['Value'].default_value = 0.97
                 nt.links.new(blot.outputs[2], tone.inputs['Color']); nt.links.new(tone.outputs['Color'], bc)
             # uneven shine: T-zone oilier, cheeks drier
             rn = nt.nodes.new('ShaderNodeTexNoise'); rn.inputs['Scale'].default_value = 40
@@ -84,9 +84,9 @@ def skin_detail(objs, pores=0.18, scale=900.0):
             nt.links.new(tc.outputs['Object'], rn.inputs['Vector']); nt.links.new(rn.outputs['Fac'], rr.inputs['Value'])
             if not bs.inputs['Roughness'].links: nt.links.new(rr.outputs['Result'], bs.inputs['Roughness'])
             try:
-                bs.inputs['Subsurface Weight'].default_value = max(bs.inputs['Subsurface Weight'].default_value, 0.35)
+                bs.inputs['Subsurface Weight'].default_value = max(bs.inputs['Subsurface Weight'].default_value, 0.25)
                 bs.inputs['Subsurface Radius'].default_value = (1.0, 0.35, 0.2)
-                bs.inputs['Subsurface Scale'].default_value = 0.012
+                bs.inputs['Subsurface Scale'].default_value = 0.004
                 bs.inputs['Specular IOR Level'].default_value = 0.45
                 bs.inputs['Coat Weight'].default_value = 0.08; bs.inputs['Coat Roughness'].default_value = 0.35
             except Exception as e: print('dbg sss', e, flush=True)
@@ -104,7 +104,7 @@ def actor(frames):
     for o in new:                     # bald, clean-shaven look; plain teal tee (our own colour)
         if any(k in o.name.lower() for k in ('beard', 'moustache', 'mustache')): o.hide_render = True
         if o.type == 'MESH' and any(k in o.name.lower() for k in ('casualsuit', 'tshirt', 't-shirt', 'shirt')):     # plain mustard tee, no printed logo
-            tm = K.mat('tee', (0.42, 0.26, 0.04), 0.0, 0.85)
+            tm = K.mat('tee', (0.07, 0.10, 0.09), 0.0, 0.85)
             o.data.materials.clear(); o.data.materials.append(tm)
     skin_detail(new)
     return arm, new
@@ -140,4 +140,449 @@ def p_wide(dur):        # medium shot in the studio
     dof_cam(50, (h.x - 0.4, h.y - 2.2, h.z - 0.1), (h.x, h.y, h.z - 0.3), 4.0, (h.x, h.y - 0.05, h.z))
 
 
-SHOTS = [p_face, p_macro, p_wide]
+
+# ================================================================== the reel
+# Beat times (s, from the voice timeline, relative to each beat): 0 "single"@1.49 | 1 "device"@0.97 | 2 "snaps"@0.40
+# "magnet"@1.67 | 3 "microphone"@0.46 "sound"@1.62 | 4 "electric"@1.47 "pulses"@1.97 | 5 "beams"@0.54 "skin"@1.44 |
+# 6 "wire"@0.77 "deep"@1.50 "ear"@2.42 | 7 "zaps"@0.50 "different"@1.40 | 8 "brain"@0.55 "hears"@0.94 |
+# 9 woman 0.06-0.9, man "Yes..."@0.97 "I can!"@1.56
+FPS = 24
+F = lambda t: 1 + int(round(t * FPS))
+
+
+def head_frame(arm):
+    """eye centre, forward, up, left (his left), skull centre, ear rim centre on his RIGHT side (camera-left side)"""
+    from story4 import mocap
+    tb = mocap.find_bones(arm); bpy.context.scene.frame_set(1); bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    kids = [o for o in bpy.data.objects if o.type == 'MESH' and (o.parent == arm or any(md.type == 'ARMATURE' and md.object == arm for md in o.modifiers))]
+    eyes = next((o for o in kids if 'high-poly' in o.name), None)
+    body = max(kids, key=lambda o: len(o.data.vertices))
+
+    def verts(o):
+        ev = o.evaluated_get(dg); me = ev.to_mesh(); vs = [ev.matrix_world @ v.co for v in me.vertices]; ev.to_mesh_clear(); return vs
+    pb = arm.pose.bones[tb['head']]; Mh = arm.matrix_world @ pb.matrix; hb = Mh.translation
+    up = (Mh.to_3x3() @ Vector((0, 1, 0))).normalized()
+    ev = verts(eyes) if eyes else [hb + up * 0.09 + Vector((math.cos(FACE), math.sin(FACE), 0)) * 0.09]     # local stand-in has no eye mesh
+    ec = sum(ev, Vector()) / len(ev)
+    f = ec - hb; f = (f - up * f.dot(up)).normalized(); left = up.cross(f).normalized(); R = -left
+    c = ec - f * 0.085 + up * 0.015
+    hv = [v for v in verts(body) if (v - c).length < 0.17 and (v - c).dot(up) > -0.07]
+    lat = sorted(hv, key=lambda v: (v - c).dot(R))
+    rim = lat[-max(8, len(lat) // 60):]
+    ear = sum(rim, Vector()) / len(rim) if rim else c + R * 0.078 - up * 0.02
+    print('dbg headframe ec', tuple(round(x, 3) for x in ec), 'ear', tuple(round(x, 3) for x in ear), 'lat', round((ear - c).dot(R), 3),
+          'n', len(hv), 'body', body.name, flush=True)
+    return dict(tb=tb, ec=ec, f=f, up=up, left=left, R=R, c=c, ear=ear, arm=arm, Mh=Mh)
+
+
+def surf(origin, direction):
+    dg = bpy.context.evaluated_depsgraph_get()
+    hit, loc, nor, *_ = bpy.context.scene.ray_cast(dg, Vector(origin), Vector(direction).normalized())
+    return (loc, nor) if hit else (None, None)
+
+
+def pin(objs, H):
+    """make objects follow the head (idle breathing / nods). They hang under one empty that sits at the world origin on
+    frame 1 and rides the head bone, so their own keys stay in frame-1 world coordinates."""
+    hs = H.get('hs')
+    if hs is None:
+        bpy.context.scene.frame_set(1); bpy.context.view_layer.update()
+        hs = K.empty((0, 0, 0), name='headspace'); hs.parent = H['arm']; hs.parent_type = 'BONE'; hs.parent_bone = H['tb']['head']
+        hs.matrix_world = Matrix.Identity(4); H['hs'] = hs
+    for o in objs:
+        if o.parent is None: o.parent = hs
+
+
+def orient(o, normal):
+    o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = Vector(normal).to_track_quat('Z', 'Y')
+
+
+def _bez(p0, p1, p2, p3, n=24):
+    p0, p1, p2, p3 = map(Vector, (p0, p1, p2, p3))
+    return [tuple((1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t * t * p2 + t ** 3 * p3) for t in [i / n for i in range(n + 1)]]
+
+
+def plastic(name='cip', col=(0.16, 0.16, 0.17)):
+    return K.mat(name, col, 0.0, 0.38, coat=0.3)
+
+
+def device(H):
+    """behind-the-ear sound processor (curved, with a mic port on top), thin cable, round coil held on by a magnet.
+    Built on his RIGHT side in its worn place. Returns dict of parts + key points."""
+    ear, f, up, R, c = H['ear'], H['f'], H['up'], H['R'], H['c']
+    o = ear - f * 0.038 + up * 0.050                      # coil spot on the skull (ray cast before the processor exists)
+    P, N = surf(o + R * 0.3, -R)
+    if P is None: P, N = o, R
+    print('dbg coil hit', tuple(round(x, 3) for x in P), 'n', tuple(round(x, 2) for x in N), flush=True)
+    E = ear - R * 0.010                                   # nestle just inside the rim, behind the ear
+    pts, rad = [], []
+    for i in range(19):
+        th = math.radians(-18 + i * (170 / 18))
+        pts.append(tuple(E + up * (0.033 * math.cos(th)) - f * (0.024 * math.sin(th) + 0.012)))
+        rad.append(0.45 + 0.55 * min(1.0, i / 7))
+    body = K.poly_curve(pts, 0.0072, plastic('proc', (0.13, 0.12, 0.12)), name='ci_proc')
+    body.data.use_fill_caps = True
+    for p, r in zip(body.data.splines[0].points, rad): p.radius = r
+    mic = Vector(pts[2]) + R * 0.0045 + up * 0.002
+    port = K.cyl(tuple(mic), 0.0018, 0.0012, K.mat('port', (0.01, 0.01, 0.01), 0.0, 0.6), name='ci_mic'); orient(port, R)
+    led = K.sphere(tuple(Vector(pts[12]) + R * 0.0066), 0.0011, K.glow('ci_led', (0.2, 1.0, 0.5), 0.0), name='ci_led')
+    coil = K.cyl(tuple(P + N * 0.0035), 0.0155, 0.0055, plastic('coil', (0.12, 0.12, 0.13)), name='ci_coil'); orient(coil, N)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.0118, minor_radius=0.0007, location=tuple(P + N * 0.0064)); rg = bpy.context.object
+    rg.name = 'ci_coilring'; rm = K.glow('ci_coilglow', (0.25, 0.75, 1.0), 0.0); rg.data.materials.append(rm); orient(rg, N)
+    a = Vector(pts[7]) + R * 0.004; b = P + N * 0.003 - (P - a).normalized() * 0.014
+    cab_pts = _bez(a, a + R * 0.012 + up * 0.006, b + R * 0.010, b, 20)
+    cable = K.poly_curve(cab_pts, 0.0011, plastic('cable', (0.10, 0.10, 0.11)), name='ci_cable')
+    parts = [body, port, led, coil, rg, cable]
+    for x in parts:
+        x.visible_shadow = True
+    return dict(parts=parts, mic=mic, P=P, N=N, coil=coil, ring=rg, ring_mat=rm, led=led, cable_pts=cab_pts, proc_pts=pts)
+
+
+def carrier(D, H, name='ci_carrier'):
+    """one empty that carries the whole device: lets it float beside the head, then fly onto it"""
+    e = K.empty(tuple(H['ear']), name=name)
+    for x in D['parts']:
+        mw = x.matrix_world.copy(); x.parent = e; x.matrix_world = mw
+    return e
+
+
+def key_carrier(e, H, keys):
+    """keys: [(t, offset Vector in world, spin deg about up)] -> keyed on the empty, in frame-1 world space (pin it first)"""
+    piv = H['ear']; pin([e], H)
+    for t, off, spin in keys:
+        Mw = Matrix.Translation(piv + off) @ Matrix.Rotation(math.radians(spin), 4, H['up'])
+        e.matrix_basis = Mw; e.keyframe_insert('location', frame=F(t)); e.keyframe_insert('rotation_euler', frame=F(t))
+
+
+def cams(segs, dur, focus_default=None):
+    """segs: [(t0, t1, loc0, loc1, tgt0, tgt1, lens, fstop, focus_point or None, shake)] -> one camera that CUTS between
+    angles inside the beat, with depth of field keyed per frame."""
+    c = K.camera(segs[0][6]); c.data.clip_start = 0.005; c.data.dof.use_dof = True
+    n = int(round(dur * FPS)); rnd = random.Random(9); ph = [rnd.random() * 9 for _ in range(6)]; cuts = set()
+    for fr in range(n + 1):
+        t = fr / FPS
+        sg = next((g for g in segs if g[0] <= t < g[1]), segs[-1])
+        u = K.ease((t - sg[0]) / max(sg[1] - sg[0], 1e-6)) * 0.7 + 0.3 * ((t - sg[0]) / max(sg[1] - sg[0], 1e-6))
+        loc = Vector(sg[2]).lerp(Vector(sg[3]), u); tgt = Vector(sg[4]).lerp(Vector(sg[5]), u)
+        sh = sg[9]
+        loc += Vector((math.sin(t * 2.1 + ph[0]), math.sin(t * 1.7 + ph[1]), math.sin(t * 2.5 + ph[2]))) * sh
+        tgt += Vector((math.sin(t * 1.3 + ph[3]), math.sin(t * 1.9 + ph[4]), math.sin(t * 1.6 + ph[5]))) * sh * 0.6
+        K.look_at(c, loc, tgt); c.data.lens = sg[6]; c.data.dof.aperture_fstop = sg[7]
+        fp = Vector(sg[8]) if sg[8] is not None else tgt
+        c.data.dof.focus_distance = max(0.01, (fp - loc).length)
+        for dp in ('location', 'rotation_euler'): c.keyframe_insert(dp, frame=1 + fr)
+        for dp in ('lens', 'dof.aperture_fstop', 'dof.focus_distance'): c.data.keyframe_insert(dp, frame=1 + fr)
+        nxt = next((g for g in segs if g[0] <= t + 1 / FPS < g[1]), segs[-1])
+        if nxt is not sg: cuts.add(1 + fr)
+    for idb in (c, c.data):
+        for fc in K.fcurves(idb):
+            for kp in fc.keyframe_points:
+                if int(round(kp.co.x)) in cuts: kp.interpolation = 'CONSTANT'
+    bpy.context.scene.camera = c
+    return c
+
+
+def jolt(c, t, amp=0.003, dur=0.25):
+    k0 = F(t); n = int(dur * FPS)
+    for i in range(n):
+        bpy.context.scene.frame_set(k0 + i); d = amp * (1 - i / n) * (1 if i % 2 else -1)
+        c.location.z += d; c.keyframe_insert('location', frame=k0 + i)
+
+
+def flash_ring(center, normal, t, r0, r1, col=(0.3, 0.8, 1.0), life=0.45, es=30.0, thick=0.04, name='fring'):
+    """a glowing ring that bursts out from center (snap / pulse / sound hit) and fades"""
+    bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=thick, location=tuple(center)); o = bpy.context.object; o.name = name
+    m = K.glow(name, col, 0.0); o.data.materials.append(m); orient(o, normal); o.visible_shadow = False
+    s = o.scale
+    for tt, r, e in ((t - 0.01, r0, 0.0), (t, r0, es), (t + life * 0.5, r0 + (r1 - r0) * 0.75, es * 0.5), (t + life, r1, 0.0)):
+        o.scale = (r, r, r); o.keyframe_insert('scale', frame=F(tt))
+        sk = m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']; sk.default_value = e; sk.keyframe_insert('default_value', frame=F(tt))
+    return o
+
+
+def pulse_train(path, t0, t1, n, col=(0.3, 0.9, 1.0), size=0.0016, es=60.0, travel=0.35, name='pulse'):
+    """n glowing beads running along path (list of points) between t0 and t1, each taking `travel` s"""
+    P = [Vector(p) for p in path]; L = [0.0]
+    for a, b in zip(P, P[1:]): L.append(L[-1] + (b - a).length)
+    def at(u):
+        d = u * L[-1]
+        for i in range(len(P) - 1):
+            if L[i + 1] >= d: return P[i].lerp(P[i + 1], (d - L[i]) / max(L[i + 1] - L[i], 1e-9))
+        return P[-1]
+    m = K.glow(name, col, es); out = []
+    for k in range(n):
+        ts = t0 + (t1 - t0 - travel) * k / max(1, n - 1)
+        b = K.sphere(tuple(P[0]), size, m, name=name); b.visible_shadow = False; b.scale = (0.001,) * 3
+        b.keyframe_insert('scale', frame=F(ts) - 1); b.scale = (1, 1, 1); b.keyframe_insert('scale', frame=F(ts))
+        for j in range(7):
+            u = j / 6; b.location = at(u); b.keyframe_insert('location', frame=F(ts + travel * u))
+        b.keyframe_insert('scale', frame=F(ts + travel)); b.scale = (0.001,) * 3; b.keyframe_insert('scale', frame=F(ts + travel) + 1)
+        out.append((b, ts + travel))
+    return out
+
+
+def key_emit(m, keys):
+    s = m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+    for t, v in keys: s.default_value = v; s.keyframe_insert('default_value', frame=F(t))
+
+
+def xray(objs, col=(0.35, 0.72, 1.0), edge=5.0, core=0.03, name='xray'):
+    """see-through glowing skin: bright at the silhouette, almost clear where the skin faces the camera"""
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial'); lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.45
+    pw = nt.nodes.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 1.6
+    mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = core
+    em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*col, 1); em.inputs['Strength'].default_value = edge
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent'); mx = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(lw.outputs['Facing'], pw.inputs[0]); nt.links.new(pw.outputs[0], mr.inputs['Value'])
+    nt.links.new(mr.outputs['Result'], mx.inputs['Fac']); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], out.inputs['Surface'])
+    for o in objs:
+        if o.type not in ('MESH', 'CURVES', 'CURVE'): continue
+        nm = o.name.lower()
+        if any(k in nm for k in ('lash', 'brow', 'tongue')): o.hide_render = True; continue
+        if o.type == 'MESH':
+            o.data.materials.clear(); o.data.materials.append(m)
+        o.visible_shadow = False
+    sc = bpy.context.scene; sc.cycles.transparent_max_bounces = 24
+    return m
+
+
+def cochlea(center, axis, r0, name='coch', turns=2.6, mat=None, electrodes=12, wire_turns=1.5):
+    """snail-shell spiral tube + 3 balance loops; electrode array along the inside; nerve fibres from each contact
+    into the centre and down the axis. Returns dict(contacts=[(obj, mat)], fibres=[(obj, mat)], path=[pts])"""
+    C = Vector(center); ax = Vector(axis).normalized()
+    q = ax.to_track_quat('Z', 'Y'); Rm = q.to_matrix()
+    th_max = turns * 2 * math.pi; b = math.log(4.0) / th_max
+    def sp(th, k=1.0):
+        r = r0 * math.exp(-b * th) * k
+        return C + Rm @ Vector((r * math.cos(th), r * math.sin(th), 0.55 * r0 * th / th_max))
+    n = 90
+    pts = [tuple(sp(th_max * i / n)) for i in range(n + 1)]
+    m = mat or K.mat(name + '_m', (0.85, 0.58, 0.52), 0.0, 0.35, alpha=0.42, sss=0.2)
+    tube = K.poly_curve(pts, r0 * 0.36, m, name=name); tube.data.use_fill_caps = True
+    for i, p in enumerate(tube.data.splines[0].points): p.radius = math.exp(-b * th_max * i / n) * (1.0 if i < n else 0.5)
+    tube.visible_shadow = False
+    # balance loops (semicircular canals) at the base
+    for k, (u, v) in enumerate(((1, 0), (0, 1), (0.7, 0.7))):
+        a = Rm @ Vector((u, v, 0)).normalized(); bb = ax.cross(a).normalized() if k < 2 else ax
+        cc = C + Rm @ Vector((-1.6 * r0, 0.2 * r0 * k, 0.4 * r0 * k))
+        lp = [tuple(cc + a * (0.75 * r0 * math.cos(t)) + bb * (0.75 * r0 * math.sin(t)) + a * 0.75 * r0) for t in [2 * math.pi * i / 40 for i in range(41)]]
+        o = K.poly_curve(lp, r0 * 0.10, m, name=name + '_loop'); o.visible_shadow = False
+    # electrode array: inside the tube, from the base to wire_turns
+    wn = int(n * wire_turns / turns)
+    wpts = [tuple(sp(th_max * i / n, 0.93)) for i in range(wn + 1)]
+    wm = K.mat(name + '_wire', (0.92, 0.92, 0.9), 0.3, 0.3)
+    wire = K.poly_curve(wpts, r0 * 0.07, wm, name=name + '_wire'); wire.visible_shadow = False
+    contacts, fibres = [], []
+    for k in range(electrodes):
+        i = int(wn * (k + 0.5) / electrodes); th = th_max * i / n
+        cm = K.glow(f'{name}_c{k}', (1.0, 0.85, 0.35), 0.4)
+        s = K.sphere(tuple(sp(th, 0.93)), r0 * 0.095, cm, name=f'{name}_c{k}'); s.visible_shadow = False
+        contacts.append((s, cm))
+        fm = K.glow(f'{name}_f{k}', (1.0, 0.45, 0.2), 0.0)
+        p0 = sp(th, 0.75); mid = C + Rm @ Vector((0, 0, 0.55 * r0 * th / th_max))
+        fp = [tuple(p0.lerp(mid, u)) for u in (0, 0.33, 0.66, 1.0)] + [tuple(C + Rm @ Vector((0.1 * r0, 0, -z * r0))) for z in (0.3, 0.8, 1.4, 2.2)]
+        fo = K.poly_curve(fp, r0 * 0.022, fm, name=f'{name}_f{k}'); fo.visible_shadow = False
+        fibres.append((fo, fm))
+    return dict(contacts=contacts, fibres=fibres, wire_end=Vector(wpts[0]), tube=tube, Rm=Rm)
+
+
+def fire_sequence(CO, t0, gap, t_end):
+    """contacts fire one after another (bright gold flash), and each lights its nerve fibre for a moment"""
+    for k, ((s, cm), (fo, fm)) in enumerate(zip(CO['contacts'], CO['fibres'])):
+        tk = t0 + k * gap
+        if tk > t_end: break
+        key_emit(cm, [(tk - 0.05, 0.4), (tk, 40.0), (tk + 0.25, 3.0)])
+        key_emit(fm, [(tk - 0.02, 0.0), (tk + 0.05, 25.0), (tk + 0.6, 6.0)])
+        fo.data.bevel_factor_end = 0.0; fo.data.keyframe_insert('bevel_factor_end', frame=F(tk))
+        fo.data.bevel_factor_end = 1.0; fo.data.keyframe_insert('bevel_factor_end', frame=F(tk + 0.3))
+
+
+def scene_actor(dur, xr=False, top=None, bottom=None):
+    if top: studio(top, bottom)
+    else: studio()
+    arm, new = actor(int(dur * FPS) + 2)
+    H = head_frame(arm)
+    if xr: xray(new)
+    return arm, new, H
+
+
+# ------------------------------------------------------------------ shots
+def s_hook(dur):        # 0 "This man can't hear a single sound."  face push-in, cut on "single" to the silent ear
+    arm, new, H = scene_actor(dur)
+    ec, f, up, R, ear = H['ec'], H['f'], H['up'], H['R'], H['ear']
+    a0 = ec + f * 0.80 + R * 0.30 + up * 0.05; a1 = ec + f * 0.58 + R * 0.22 + up * 0.04
+    b0 = ear + R * 0.36 - f * 0.12 + up * 0.03; b1 = ear + R * 0.28 - f * 0.08 + up * 0.02
+    cams([(0, 1.45, a0, a1, ec - up * 0.02, ec - up * 0.03, 85, 2.2, ec + R * 0.03, 0.0015),
+          (1.45, dur + 1, b0, b1, ear + up * 0.01, ear, 100, 2.8, ear, 0.001)], dur)
+
+
+def s_device(dur):      # 1 "But this little device"  the processor + coil float beside his head and turn slowly
+    arm, new, H = scene_actor(dur)
+    D = device(H); e = carrier(D, H)
+    off = H['R'] * 0.20 + H['f'] * 0.10 + H['up'] * 0.02
+    key_carrier(e, H, [(0, off, -40), (dur + 0.2, off + H['up'] * 0.01, 15)])
+    K.point('ci_devlight', tuple(H['ear'] + off + H['R'] * 0.12 + H['f'] * 0.05), 3.0, (0.6, 0.85, 1.0), r=0.03)
+    key_emit(D['ring_mat'], [(0, 2.0), (0.9, 2.0), (1.0, 25.0), (1.5, 6.0)])
+    key_emit(bpy.data.materials['ci_led'], [(0, 0.0), (0.95, 0.0), (1.0, 30.0)])
+    dc = H['ear'] + off
+    cams([(0, 0.95, dc + H['R'] * 0.55 + H['f'] * 0.38, dc + H['R'] * 0.48 + H['f'] * 0.33, dc - H['R'] * 0.05, dc - H['R'] * 0.06, 60, 2.8, dc, 0.001),
+          (0.95, dur + 1, dc + H['R'] * 0.24 + H['f'] * 0.10 + H['up'] * 0.04, dc + H['R'] * 0.20 + H['f'] * 0.08 + H['up'] * 0.03, dc, dc, 100, 4.0, dc, 0.0008)], dur)
+
+
+def s_snap(dur):        # 2 "snaps onto his head with a magnet."  it flies on, the coil SNAPS (flash + jolt) on "snaps"
+    arm, new, H = scene_actor(dur)
+    D = device(H); e = carrier(D, H)
+    off = H['R'] * 0.20 + H['f'] * 0.10 + H['up'] * 0.02
+    key_carrier(e, H, [(0, off * 0.55, 10), (0.30, H['R'] * 0.012, 0), (0.42, Vector((0, 0, 0)), 0)])
+    N = D['N']; P = D['P']
+    flash_ring(P + N * 0.006, N, 0.42, 0.012, 0.05, life=0.5, es=40.0, thick=0.05, name='snapring')
+    key_emit(D['ring_mat'], [(0, 1.0), (0.40, 1.0), (0.42, 40.0), (0.9, 6.0), (1.6, 6.0), (1.68, 30.0), (2.2, 8.0)])
+    flash_ring(P + N * 0.006, N, 1.68, 0.014, 0.035, life=0.6, es=20.0, thick=0.04, name='magring')
+    ear, R, f, up = H['ear'], H['R'], H['f'], H['up']
+    tgt = P * 0.6 + ear * 0.4
+    c = cams([(0, 1.6, tgt + R * 0.40 + f * 0.05 + up * 0.06, tgt + R * 0.34 + f * 0.04 + up * 0.05, tgt, tgt, 85, 3.2, tgt, 0.0008),
+              (1.6, dur + 1, P + N * 0.16 + f * 0.05 + up * 0.03, P + N * 0.13 + f * 0.04 + up * 0.02, P, P, 100, 4.0, P, 0.0006)], dur)
+    jolt(c, 0.42, 0.004)
+    pin([o for o in bpy.data.objects if o.name.startswith(('snapring', 'magring'))], H)
+
+
+def s_mic(dur):         # 3 "A microphone catches the sound,"  green sound rings sweep in from the front and hit the mic
+    arm, new, H = scene_actor(dur)
+    D = device(H); pin(D['parts'], H)
+    mic, R, f, up, ear = D['mic'], H['R'], H['f'], H['up'], H['ear']
+    src = mic + f * 0.45 + R * 0.10
+    for k in range(6):
+        t = 0.25 + k * 0.38
+        flash_ring(src, (mic - src).normalized(), t, 0.02, 0.5, col=(0.35, 1.0, 0.55), life=0.75, es=18.0, thick=0.012, name=f'snd{k}')
+    key_emit(bpy.data.materials['ci_led'], [(0, 0.0)] + [(0.25 + k * 0.38 + 0.45, 30.0) for k in range(6)])
+    pin([o for o in bpy.data.objects if o.name.startswith('snd')], H)
+    cams([(0, 1.1, ear + R * 0.42 + f * 0.30 + up * 0.04, ear + R * 0.36 + f * 0.26 + up * 0.04, ear + f * 0.06, ear + f * 0.05, 50, 2.8, mic, 0.001),
+          (1.1, dur + 1, mic + R * 0.12 + f * 0.09 + up * 0.03, mic + R * 0.10 + f * 0.07 + up * 0.025, mic, mic, 100, 4.0, mic, 0.0006)], dur)
+
+
+def s_pulses(dur):      # 4 "turns it into tiny electric pulses,"  blue beads race up the cable into the coil
+    arm, new, H = scene_actor(dur)
+    D = device(H); pin(D['parts'], H)
+    path = D['cable_pts']
+    beads = pulse_train(path, 0.35, dur, 9, travel=0.32)
+    pin([b for b, _ in beads], H)
+    key_emit(D['ring_mat'], [(0, 1.0)] + sum([[(te - 0.02, 3.0), (te, 30.0)] for _, te in beads], []))
+    key_emit(bpy.data.materials['ci_led'], [(0, 20.0)])
+    R, f, up = H['R'], H['f'], H['up']
+    mid = Vector(path[len(path) // 2]); P = D['P']
+    cams([(0, 1.45, Vector(path[0]) + R * 0.14 + f * 0.04 - up * 0.02, mid + R * 0.13 + f * 0.05, Vector(path[0]), mid, 100, 4.0, None, 0.0006),
+          (1.45, dur + 1, P + R * 0.12 - f * 0.06 + up * 0.05, P + R * 0.10 - f * 0.05 + up * 0.04, P, P, 100, 4.5, P, 0.0005)], dur)
+
+
+def s_skin(dur):        # 5 "and beams them through his skin."  cut-away slab of scalp: pulses cross the layers to the implant
+    studio((0.06, 0.26, 0.42), (0.01, 0.05, 0.10))
+    Z = 1.15; W = 0.5
+    layers = [('ci_epi', 0.012, (0.80, 0.55, 0.45)), ('ci_derm', 0.05, (0.78, 0.36, 0.32)), ('ci_fat', 0.07, (0.95, 0.80, 0.42)),
+              ('ci_bone', 0.06, (0.92, 0.88, 0.78))]
+    z = Z
+    for nm, th, col in layers:
+        m = K.mat(nm, col, 0.0, 0.55, sss=0.25 if nm != 'ci_bone' else 0.05)
+        K.box((0, 0, z - th / 2), (W, W, th), m, bevel=0.002, name=nm); z -= th
+    top = Z
+    coil = K.cyl((0, 0, top + 0.016), 0.11, 0.03, plastic('coil5', (0.12, 0.12, 0.13)), name='coil5')
+    rx = K.cyl((0, 0, Z - 0.012 - 0.05 - 0.035), 0.10, 0.022, K.mat('ci_rx', (0.85, 0.85, 0.86), 0.2, 0.3), name='rx5')
+    rxm = K.glow('ci_rxglow', (0.3, 0.8, 1.0), 0.0)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.08, minor_radius=0.006, location=(0, 0, Z - 0.012 - 0.05 - 0.022)); rr = bpy.context.object; rr.data.materials.append(rxm)
+    hits = []
+    for k in range(6):
+        t = 0.35 + k * 0.33
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.085, minor_radius=0.005, location=(0, 0, top)); o = bpy.context.object; o.name = f'beam{k}'
+        m = K.glow(f'beam{k}', (0.35, 0.85, 1.0), 0.0); o.data.materials.append(m); o.visible_shadow = False
+        for tt, zz, e in ((t - 0.01, top, 0.0), (t, top, 35.0), (t + 0.32, Z - 0.012 - 0.05 - 0.01, 35.0), (t + 0.36, Z - 0.012 - 0.05 - 0.01, 0.0)):
+            o.location.z = zz; o.keyframe_insert('location', frame=F(tt)); key_emit(m, [(tt, e)])
+        hits.append(t + 0.32)
+    key_emit(rxm, [(0, 0.0)] + sum([[(h - 0.02, 2.0), (h, 30.0)] for h in hits], []))
+    corner = Vector((W / 2, -W / 2, Z - 0.1))
+    cams([(0, 1.1, (0.55, -0.95, Z + 0.32), (0.48, -0.85, Z + 0.28), (0.02, -0.05, Z - 0.06), (0.02, -0.05, Z - 0.07), 50, 5.6, (0.1, -0.2, Z - 0.05), 0.002),
+          (1.1, dur + 1, (0.30, -0.60, Z - 0.02), (0.26, -0.52, Z - 0.03), (0.0, -0.18, Z - 0.05), (0.0, -0.18, Z - 0.06), 50, 4.0, (0.0, -0.25, Z - 0.05), 0.0015)], dur)
+
+
+def _inner(H, D):
+    """receiver under the skin, the wire's path to the cochlea, cochlea centre + axis (x-ray shots, slightly enlarged)"""
+    P, N, R, f, up, ear = D['P'], D['N'], H['R'], H['f'], H['up'], H['ear']
+    rx = P - N * 0.007
+    co = ear - R * 0.045 + f * 0.012 - up * 0.008
+    wire = _bez(rx - up * 0.012, rx - up * 0.045 - R * 0.004 + f * 0.01, co + up * 0.03 + R * 0.012 - f * 0.01, co + up * 0.006, 30)
+    return rx, co, wire
+
+
+def xray_head(dur, brain=False):
+    arm, new, H = scene_actor(dur, xr=True, top=(0.04, 0.16, 0.30), bottom=(0.005, 0.02, 0.05))
+    D = device(H); pin(D['parts'], H)
+    rx, co, wire = _inner(H, D)
+    rxo = K.cyl(tuple(rx), 0.013, 0.004, K.mat('ci_rx_in', (0.9, 0.9, 0.92), 0.3, 0.3), name='rx_in'); orient(rxo, D['N'])
+    rxg = K.glow('ci_rxg', (0.3, 0.85, 1.0), 6.0)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.011, minor_radius=0.0008, location=tuple(rx)); rg = bpy.context.object; rg.data.materials.append(rxg); orient(rg, D['N'])
+    wm = K.glow('ci_wireglow', (1.0, 0.75, 0.3), 8.0)
+    w = K.poly_curve(wire, 0.0009, wm, name='ci_wire')
+    CO = cochlea(co, H['R'] + H['f'] * 0.3, 0.0065, name='coch_in', electrodes=8)
+    parts = [rxo, rg, w, CO['tube']] + [o for o in bpy.data.objects if o.name.startswith('coch_in')]
+    pin(list(dict.fromkeys(parts)), H)
+    return arm, H, D, rx, co, w, wm, CO
+
+
+def s_wire(dur):        # 6 "A thin wire runs deep into his inner ear,"  X-ray head: the wire grows from the implant to the cochlea
+    arm, H, D, rx, co, w, wm, CO = xray_head(dur)
+    K.grow_curve(w, 0.5, 2.5)
+    key_emit(bpy.data.materials['ci_rxg'], [(0, 4.0), (0.45, 4.0), (0.55, 30.0), (1.0, 8.0)])
+    R, f, up, ear, c = H['R'], H['f'], H['up'], H['ear'], H['c']
+    mid = rx * 0.5 + co * 0.5
+    cams([(0, 1.5, c + R * 0.75 + f * 0.40 + up * 0.10, c + R * 0.62 + f * 0.33 + up * 0.08, c + R * 0.02, c + R * 0.03, 50, 4.0, mid, 0.0015),
+          (1.5, dur + 1, mid + R * 0.22 + f * 0.08 + up * 0.02, co + R * 0.17 + f * 0.07, mid, co, 85, 4.0, co, 0.0008)], dur)
+
+
+def s_cochlea(dur):     # 7 "and zaps the nerve at different spots."  big cochlea: contacts fire in turn, nerve fibres light up
+    studio((0.04, 0.16, 0.30), (0.005, 0.02, 0.05))
+    C = Vector((0, 0, 1.25))
+    CO = cochlea(C, (0.25, -1, 0.35), 0.13, name='coch', electrodes=12)
+    fire_sequence(CO, 0.45, 0.17, dur)
+    K.point('coch_glow', (0.2, -0.5, 1.5), 15.0, (1.0, 0.7, 0.5), r=0.1)
+    cams([(0, 1.4, C + Vector((0.55, -1.05, 0.30)), C + Vector((0.40, -0.95, 0.25)), C, C + Vector((0, 0, 0.01)), 50, 5.6, C, 0.003),
+          (1.4, dur + 1, C + Vector((-0.30, -0.62, 0.05)), C + Vector((-0.25, -0.52, 0.03)), C + Vector((0.05, 0, -0.03)), C + Vector((0.05, 0, -0.04)), 50, 4.0, C, 0.002)], dur)
+
+
+def s_brain(dur):       # 8 "His brain hears it as sound."  signal races up the nerve, the hearing part of the brain lights up; pull back
+    arm, H, D, rx, co, w, wm, CO = xray_head(dur)
+    fire_sequence(CO, 0.0, 0.06, 0.6)
+    R, f, up, c, left = H['R'], H['f'], H['up'], H['c'], H['left']
+    br = c + up * 0.045 + R * 0.035
+    nerve = _bez(co, co - up * 0.005 - R * 0.015, br - up * 0.03 + R * 0.01, br, 24)
+    nm = K.glow('ci_nerve', (1.0, 0.55, 0.25), 20.0)
+    nv = K.poly_curve(nerve, 0.0012, nm, name='ci_nerve'); K.grow_curve(nv, 0.25, 0.85)
+    bm = K.glow('ci_brain', (1.0, 0.6, 0.3), 0.0)
+    g = K.sphere(tuple(br), 0.025, bm, name='ci_brain'); g.scale = (1.0, 1.4, 0.8); g.visible_shadow = False
+    key_emit(bm, [(0, 0.0), (0.85, 0.0), (0.95, 14.0), (1.5, 6.0), (2.4, 9.0)])
+    for k in range(3):
+        flash_ring(br, R, 0.95 + k * 0.35, 0.02, 0.12, col=(1.0, 0.7, 0.35), life=0.7, es=10.0, thick=0.02, name=f'bring{k}')
+    pin([nv, g] + [o for o in bpy.data.objects if o.name.startswith('bring')], H)
+    cams([(0, dur + 1, c + R * 0.30 + f * 0.25 + up * 0.04, c + R * 0.85 + f * 0.75 + up * 0.10, br * 0.6 + co * 0.4, c, 50, 4.0, br, 0.001)], dur)
+
+
+def s_hear(dur):        # 9 woman: "Can you hear me?"  him: "Yes... I can!"  (lips on both)
+    studio()
+    arm, new = crew.seated(ACTOR, hips=HIPS, face=FACE, frames=int(dur * FPS) + 2, arms='lap', idle=1.0, seed=4,
+                           acts=[(0, {'pitch': 4, 'lean': 0.0}), (0.75, {'pitch': 4}), (0.95, {'pitch': -6, 'lean': 0.06, 'body': 0.2}), (dur, {'pitch': -4, 'lean': 0.08})])
+    for o in new:
+        if any(k in o.name.lower() for k in ('beard', 'moustache', 'mustache')): o.hide_render = True
+        if o.type == 'MESH' and any(k in o.name.lower() for k in ('casualsuit', 'tshirt', 't-shirt', 'shirt')):
+            o.data.materials.clear(); o.data.materials.append(K.mat('tee', (0.07, 0.10, 0.09), 0.0, 0.85))
+    skin_detail(new)
+    H = head_frame(arm); D = device(H); pin(D['parts'], H)
+    wpos = Vector((0.62, -0.95, 0.55)); wface = math.atan2(-wpos.y, -wpos.x)
+    warm, wnew = crew.seated('woman_young', hips=tuple(wpos), face=wface, frames=int(dur * FPS) + 2, arms='lap', idle=1.0, seed=8)
+    skin_detail(wnew)
+    wh = crew.head_pos(warm) + Vector((0, 0, 0.08))
+    ec = H['ec']
+    cams([(0, 0.95, ec + Vector((0.22, 0.30, 0.06)), ec + Vector((0.20, 0.26, 0.05)), wh, wh, 85, 2.8, wh, 0.001),
+          (0.95, dur + 1, wh + (ec - wh).normalized() * 0.25 + Vector((-0.05, 0, -0.02)), wh + (ec - wh).normalized() * 0.40 + Vector((-0.05, 0, -0.02)), ec - H['up'] * 0.02, ec - H['up'] * 0.02, 85, 2.4, ec, 0.0012)], dur)
+
+
+SHOTS = [s_hook, s_device, s_snap, s_mic, s_pulses, s_skin, s_wire, s_cochlea, s_brain, s_hear, p_face, p_macro, p_wide]

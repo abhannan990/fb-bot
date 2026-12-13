@@ -24,6 +24,20 @@ for shot, dur, ls, _ in BEATS:
     for off, who, text, ex in ls:
         n += 1; lines.append({'id': f'l{n}', 'who': who, 'text': text, 'at': round(t + off, 3), 'post': 0.1, **ex})
     t += dur
+script_t = t
+# the real voice runs longer than planned: once the timeline exists, every beat starts where its line starts (frame grid)
+TL = os.path.join(H, '..', '..', 'previews', 'witness', 'ci', 'timeline.json')
+if os.path.exists(TL):
+    tl = {l['id']: l for l in json.load(open(TL))['lines']}
+    first = {}; n = 0
+    for i, (shot, dur, ls, _) in enumerate(BEATS):
+        for _l in ls:
+            n += 1; first.setdefault(i, f'l{n}')
+    starts = [0.0] + [round(round((tl[first[i]]['start'] - 0.05) * 24) / 24, 4) for i in range(1, len(BEATS))]
+    end = round(round((tl[f'l{n}']['end'] + 0.65) * 24) / 24, 4)
+    for i, b in enumerate(beats):
+        b['start'] = starts[i]; b['dur'] = round((starts[i + 1] if i + 1 < len(beats) else end) - starts[i], 4)
+    t = end
 st = {b['shot']: b['start'] for b in beats}
 sfx = {   # studio mix: no engines, no air; a soft pad, risers into the reveals, a hit on "hears it as sound"
     'dies_eng': [], 'air': [(0, 0), (t, 0)], 'crackle': [(0, 0), (1, 0)], 'chimes': [], 'pa': 999,
@@ -37,7 +51,7 @@ sfx = {   # studio mix: no engines, no air; a soft pad, risers into the reveals,
 S = {'story': 'ci', 'res': [720, 1280], 'canvas': [1080, 1920], 'no_subs': True, 'fps': 24, 'end_card': 0.0,
      'end_title': ['', ''], 'beats': beats, 'titles': [], 'sfx': sfx}
 json.dump(S, open(os.path.join(H, 'shots.json'), 'w'), indent=1)
-script = {'title': 'How A Cochlear Implant Lets Deaf People Hear', 'duration': round(t, 2), 'lines': lines,
+script = {'title': 'How A Cochlear Implant Lets Deaf People Hear', 'duration': round(script_t, 2), 'lines': lines,
           'voices': {NARR: ['a', 'am_michael', 1.08], 'woman': ['a', 'af_heart', 1.0], 'man': ['a', 'am_adam', 0.95]},
           'fx': {}}
 json.dump(script, open(os.path.join(H, 'script.json'), 'w'), indent=1)
