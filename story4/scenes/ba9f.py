@@ -35,11 +35,11 @@ def cam_engineer(dur, push=0.06, jolts=()):
     P.cut_cam([(0, dur, (0.95, -6.25, 3.26), (0.96, -6.25 - push, 3.25), (0.9, -6.98, 3.18), (0.9, -6.98, 3.18), 30, 0.004)], dur, jolts=jolts)
 
 
-ENG_HEAD = (0.84, -7.0, 3.2)
+ENG_HEAD = (0.85, -6.99, 3.15)
 
 
-def seg_eng(t0, t1, push=0.04):     # the engineer's FACE, from his own panel side (the panel is clipped away: clip_start 0.3)
-    return (t0, t1, (1.45, -6.86, 3.27), (1.45 - push, -6.88, 3.26), ENG_HEAD, ENG_HEAD, 28, 0.003)
+def seg_eng(t0, t1, push=0.04):     # the engineer's FACE when he turns to the captain (yaw < 0 = towards the front); cam ahead of him
+    return (t0, t1, (0.82, -6.4, 3.3), (0.82, -6.4 - push, 3.29), ENG_HEAD, ENG_HEAD, 26, 0.003)
 
 
 def seg_cap(t0, t1, push=0.08):
@@ -117,8 +117,8 @@ def f_no_light(dur):         # engineer: "Nothing. No light."  captain: "Again."
     _cockpit(dur, fire=0.7, warning=0.0)
     crew3(dur, cap=[k(0, **TENSE), k(2.6, yaw=-40), k(3.8, yaw=-40), k(4.3, yaw=0)],
           fo=[k(0, lean=0.3, pitch=8, shake=0.6)],
-          eng=[k(0, lean=0.34, yaw=0, pitch=14, body=0.5, shake=0.8), k(1.0, pitch=20), k(2.3, yaw=35, pitch=0), k(3.6, yaw=0, pitch=16)])
-    c = P.cut_cam([seg_eng(0, 3.2), seg_cap(3.2, dur)], dur, jolts=[(0.6, 0.006)]); c.data.clip_start = 0.3
+          eng=[k(0, lean=0.34, yaw=0, pitch=14, body=0.5, shake=0.8), k(1.0, pitch=20), k(0.4, yaw=-55, pitch=4), k(3.0, yaw=-60, pitch=2), k(3.6, yaw=0, pitch=16)])
+    c = P.cut_cam([seg_eng(0, 3.2), seg_cap(3.2, dur)], dur, jolts=[(0.6, 0.006)]); c.data.clip_start = 0.1
 
 
 def altimeter_face(path):
@@ -252,8 +252,8 @@ def f_ditch(dur):            # engineer: "Ditching? At night? In this swell?"  c
     _cockpit(dur, fire=0.5, warning=0.0)
     crew3(dur, cap=[k(0, **TENSE), k(3.6, yaw=-50), k(dur, yaw=-50)],
           fo=[k(0, lean=0.25, pitch=6, shake=0.4)],
-          eng=[k(0, lean=0.3, yaw=0, pitch=10, body=0.5, shake=0.8), k(0.4, yaw=38, body=0.6, pitch=-2), k(dur, yaw=40)])
-    c = P.cut_cam([seg_eng(0, 4.0), seg_cap(4.0, dur, push=0.1)], dur); c.data.clip_start = 0.3
+          eng=[k(0, lean=0.3, yaw=0, pitch=10, body=0.5, shake=0.8), k(0.4, yaw=-70, body=0.6, pitch=-2), k(dur, yaw=-72)])
+    c = P.cut_cam([seg_eng(0, 4.0), seg_cap(4.0, dur, push=0.1)], dur); c.data.clip_start = 0.1
 
 
 def f_cabin_wide(dur):       # attendant (off): "Life jackets on. Don't inflate them inside the aircraft."
