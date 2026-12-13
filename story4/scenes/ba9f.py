@@ -35,6 +35,17 @@ def cam_engineer(dur, push=0.06, jolts=()):
     P.cut_cam([(0, dur, (0.95, -6.25, 3.26), (0.96, -6.25 - push, 3.25), (0.9, -6.98, 3.18), (0.9, -6.98, 3.18), 30, 0.004)], dur, jolts=jolts)
 
 
+ENG_HEAD = (0.84, -7.0, 3.2)
+
+
+def seg_eng(t0, t1, push=0.04):     # the engineer's FACE, from his own panel side (the panel is clipped away: clip_start 0.3)
+    return (t0, t1, (1.45, -6.86, 3.27), (1.45 - push, -6.88, 3.26), ENG_HEAD, ENG_HEAD, 28, 0.003)
+
+
+def seg_cap(t0, t1, push=0.08):
+    return (t0, t1, (-0.2, -5.5, 3.12), (-0.2 - 0.6 * push, -5.5 - push, 3.1), CAP_FACE, CAP_FACE, 30, 0.004)
+
+
 def cam_two(dur, jolts=()):
     P.cut_cam([(0, dur, (0.0, -5.38, 3.28), (0.0, -5.45, 3.26), (0, -6.1, 3.0), (0, -6.1, 3.0), 13, 0.005)], dur, jolts=jolts)
 
@@ -106,8 +117,8 @@ def f_no_light(dur):         # engineer: "Nothing. No light."  captain: "Again."
     _cockpit(dur, fire=0.7, warning=0.0)
     crew3(dur, cap=[k(0, **TENSE), k(2.6, yaw=-40), k(3.8, yaw=-40), k(4.3, yaw=0)],
           fo=[k(0, lean=0.3, pitch=8, shake=0.6)],
-          eng=[k(0, lean=0.34, yaw=0, pitch=14, body=0.5, shake=0.8), k(1.0, pitch=20), k(2.3, yaw=50, pitch=0), k(3.6, yaw=0, pitch=16)])
-    cam_engineer(dur, jolts=[(0.6, 0.006)])
+          eng=[k(0, lean=0.34, yaw=0, pitch=14, body=0.5, shake=0.8), k(1.0, pitch=20), k(2.3, yaw=35, pitch=0), k(3.6, yaw=0, pitch=16)])
+    c = P.cut_cam([seg_eng(0, 3.2), seg_cap(3.2, dur)], dur, jolts=[(0.6, 0.006)]); c.data.clip_start = 0.3
 
 
 def altimeter_face(path):
@@ -148,7 +159,7 @@ def f_radio(dur):            # FO on the radio: "Jakarta, Speedbird Nine, descen
     _cockpit(dur, fire=0.6, warning=0.0)
     crew3(dur, cap=[k(0, **TENSE)], fo=[k(0, lean=0.3, pitch=4, shake=0.5, arms='throttle'), k(3.0, pitch=10)],
           eng=[k(0, lean=0.3, pitch=12, body=0.5, shake=0.6)])
-    P.cut_cam([(0, dur, (-0.15, -7.0, 3.42), (-0.1, -6.8, 3.42), (0.75, -5.3, 3.0), (0.7, -5.3, 3.0), 20, 0.004)], dur)
+    cam_fo(dur, push=0.1, lens=30)
 
 
 def f_glide_side(dur):       # outside: the dark jet sliding down the moonlit sky (Jakarta: "...say again...")
@@ -181,8 +192,9 @@ def f_note(dur):             # cabin, masks hanging, haze: "I'm writing to my ki
     _thin_silhouettes(B.ROWS[8])
     _pax(near, [[k(0, lean=0.25, pitch=22, shake=0.3)], [k(0, lean=0.05, yaw=-25, pitch=4, shake=0.2), k(3.5, yaw=-35)]])
     hy = B.ROWS[8] + 0.24
+    K.point('pax_fill', (-0.3, hy + 1.1, 0.4), 6, (1.0, 0.85, 0.65), r=0.3)
     c = B.cam(35)
-    K.path_cam(c, lambda u: ((-0.55 + 0.05 * u, hy + 1.1 - 0.12 * u, 0.02), (-0.7, hy, -0.15)), dur, shake=0.002)
+    K.path_cam(c, lambda u: ((-0.55 + 0.08 * u, hy + 1.15 - 0.3 * u, 0.02), (-0.72, hy, -0.12)), dur, shake=0.003)
     _debug_cam(c)
 
 
@@ -240,16 +252,20 @@ def f_ditch(dur):            # engineer: "Ditching? At night? In this swell?"  c
     _cockpit(dur, fire=0.5, warning=0.0)
     crew3(dur, cap=[k(0, **TENSE), k(3.6, yaw=-50), k(dur, yaw=-50)],
           fo=[k(0, lean=0.25, pitch=6, shake=0.4)],
-          eng=[k(0, lean=0.3, yaw=0, pitch=10, body=0.5, shake=0.8), k(0.3, yaw=90, body=0.7, pitch=-4), k(dur, yaw=88)])
-    cam_engineer(dur, push=0.04)
+          eng=[k(0, lean=0.3, yaw=0, pitch=10, body=0.5, shake=0.8), k(0.4, yaw=38, body=0.6, pitch=-2), k(dur, yaw=40)])
+    c = P.cut_cam([seg_eng(0, 4.0), seg_cap(4.0, dur, push=0.1)], dur); c.data.clip_start = 0.3
 
 
 def f_cabin_wide(dur):       # attendant (off): "Life jackets on. Don't inflate them inside the aircraft."
     B.night(moon=0.2); B.plane(windows=0.0)
-    B.cabin(haze=0.12, lights=0.6, real_seats=[(-1.95, B.ROWS[1]), (-0.95, B.ROWS[1]), (0.55, B.ROWS[1]), (-0.45, B.ROWS[2]), (0.05, B.ROWS[2]), (-2.45, B.ROWS[2])], sphere_from=B.ROWS[3])
-    B.masks(dur, t_drop=-5.0)
-    c = B.cam(26)
-    K.path_cam(c, lambda u: ((1.4, -48.6 + 1.0 * u, 0.25), (0.4, -30, -0.35)), dur, shake=0.004)
+    B.cabin(haze=0.11, lights=0.75, real_seats=[], sphere_from=99)
+    jy = B.ROWS[11] + 1.6
+    _, ah = P._seat_person(B.ATTENDANT, (-1.4, jy, -0.7), -math.pi / 2, dur,
+                           [(0, {'lean': 0.2, 'yaw': -6, 'pitch': 2, 'shake': 0.3}), (2.4, {'yaw': 14, 'lean': 0.3}), (4.6, {'yaw': -10}), (dur, {'yaw': -12})],
+                           head_to=(-1.4, jy - 0.05, -0.02), seed=7)
+    K.point('att_fill', (-1.0, jy - 1.0, 0.45), 6, (1.0, 0.85, 0.65), r=0.3)
+    tg = tuple(ah + Vector((0, -0.06, -0.03)))
+    P.cut_cam([(0, dur, (ah.x + 0.3, ah.y - 1.4, ah.z + 0.03), (ah.x + 0.2, ah.y - 1.0, ah.z + 0.02), tg, tg, 32, 0.002)], dur)
 
 
 def f_glide_moon(dur):       # outside: the silent jet against the moon, still falling (card)
