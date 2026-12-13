@@ -30,6 +30,7 @@ for line in open(lst):
                 o.hide_render = True
         print('dbg nohair', sum(1 for o in bpy.data.objects if o.hide_render), flush=True)
     if 'nopersist' in flags: sc.render.use_persistent_data = False
+    camtries = [f for f in flags if f.startswith('cam:')]     # cam:x,y,z:lx,ly,lz:lens:clip -> one extra render per try (same build)
     for o in bpy.data.objects:                # speed probe: list the heaviest objects (strand/vert counts)
         if 'objstat' in flags and o.type in ('MESH', 'CURVES') and o.visible_get():
             n = len(o.data.vertices) if o.type == 'MESH' else len(o.data.points)
@@ -73,5 +74,20 @@ for line in open(lst):
     try: rss = int(open('/proc/self/status').read().split('VmRSS:')[1].split()[0]) // 1024
     except Exception: rss = -1
     print('still', shot, 'built in', round(tb - t, 1), 's, RSS', rss, 'MB', flush=True)
-    sc.render.filepath = os.path.join(out, f's{shot:02d}_f{fr:04d}{"".join("_" + x for x in flags)}.jpg'); bpy.ops.render.render(write_still=True)
-    print('still', shot, fr, round(time.time() - t, 1), 's (render', round(time.time() - tb, 1), 's)', flush=True)
+    if camtries:
+        from mathutils import Vector as _V
+        for a in [o for o in bpy.data.objects if o.type == 'ARMATURE']:
+            try:
+                from witness import crew as _cr; print('dbg head', a.name, tuple(round(v, 3) for v in _cr.head_pos(a)), flush=True)
+            except Exception as e: print('dbg head?', a.name, e, flush=True)
+        c = sc.camera; c.animation_data_clear(); c.data.animation_data_clear()
+        for i, ct in enumerate(camtries):
+            _, loc, look, lens, clip = ct.split(':')
+            loc = _V(tuple(map(float, loc.split(',')))); look = _V(tuple(map(float, look.split(','))))
+            c.location = loc; c.rotation_mode = 'XYZ'; c.rotation_euler = (look - loc).to_track_quat('-Z', 'Y').to_euler()
+            c.data.lens = float(lens); c.data.clip_start = float(clip); tb = time.time()
+            sc.render.filepath = os.path.join(out, f's{shot:02d}_f{fr:04d}_cam{i}.jpg'); bpy.ops.render.render(write_still=True)
+            print('still', shot, fr, 'cam', i, ct, 'render', round(time.time() - tb, 1), 's', flush=True)
+    else:
+        sc.render.filepath = os.path.join(out, f's{shot:02d}_f{fr:04d}{"".join("_" + x for x in flags)}.jpg'); bpy.ops.render.render(write_still=True)
+        print('still', shot, fr, round(time.time() - t, 1), 's (render', round(time.time() - tb, 1), 's)', flush=True)
