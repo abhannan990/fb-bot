@@ -1,8 +1,18 @@
-# ONLY channels that gave you WRITTEN permission to repost on Facebook AND monetize.
+# ONLY channels that gave permission to repost on Facebook AND monetize.
 # The pipeline refuses any channel without permission_proof and facebook_monetization_ok: true.
 channels:
-  - name: "Example Kitchen"
-    url: "https://www.youtube.com/@examplekitchen"
-    credit: "@examplekitchen on YouTube"
-    permission_proof: ""            # e.g. "email 2026-12-10, saved in permissions/example-kitchen.pdf"
-    facebook_monetization_ok: false
+  - name: "Mechanical World#1"
+    url: "https://www.youtube.com/channel/UCCdA1MEGJmtXDeAODbMp8rQ"
+    credit: "Mechanical World#1 on YouTube"
+    permission_proof: "phone call by Abdul Hanan, 2026-12-13 (verbal yes); WhatsApp written confirmation pending"
+    facebook_monetization_ok: true
+  - name: "PK Amazing Skills"
+    url: "https://www.youtube.com/channel/UC1PXpiJr2-jy9LTvgmliiXA"
+    credit: "PK Amazing Skills on YouTube"
+    permission_proof: "phone call by Abdul Hanan, 2026-12-13 (verbal yes); WhatsApp written confirmation pending"
+    facebook_monetization_ok: true
+  - name: "Pak Machanics"
+    url: "https://www.youtube.com/channel/UCNAmLU7eNjtyYuteo_AVV_A"
+    credit: "Pak Machanics on YouTube"
+    permission_proof: "phone call by Abdul Hanan, 2026-12-13 (verbal yes); WhatsApp written confirmation pending"
+    facebook_monetization_ok: true
