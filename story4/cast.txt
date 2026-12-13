@@ -1,1 +1,2 @@
-man_south_asian,man_runner,man_african,man_heavy,woman_young,woman_african,woman_asian,old_man,crew_captain,crew_fo,crew_engineer,crew_attendant,crew_captain_tw,crew_fo_tw,crew_engineer_tw
+crew_captain_tw,crew_fo_tw,crew_engineer_tw,man_south_asian,woman_young,man_african,woman_asian,old_man,man_heavy
+cast-blend-ca6
