@@ -242,6 +242,9 @@ def enemy_flash(tur, tf):
 def s3(dur):
     G.world(); G.ground(); tf = K.wl('fires', dur * 0.6)
     root, tur = G.enemy(turn=(0.0, max(0.3, tf - 0.25), 45, 0), dur=dur); enemy_flash(tur, tf); G.stylize()
+    if os.environ.get('MOTION', '0') == '1':          # 13 Dec: recoil: the whole enemy tank rocks back, barrel kicks
+        from story4 import motion as M
+        M.rock(root, 'rotation_euler', 1, tf, -0.06, freq=1.8, damp=2.8); M.rock(tur, 'location', 0, tf, 0.08, freq=2.5, damp=5.0)
     A_ = lambda u, t: (E + Vector((12 - 2 * u, -5.0 + 1.2 * u, 3.2 - 0.4 * u)), E + Vector((-1.0, 3.5, 1.2)))
     multi_cam([(0, dur, A_, 26, 0.008)], dur, jolts=[(tf, 0.35)])
 
@@ -250,6 +253,13 @@ def hit_shot(dur, x0, mode, hp, th, crew=True):
     drive, gun, R, cr = tank(dur, x0, mode=mode, crew=crew, own=(mode == 'dry'))
     W = P(x0); pt = lambda t: W(t, tuple(hp))
     tracer_in(pt, th); impact(pt, th)
+    if os.environ.get('MOTION', '0') == '1':          # 13 Dec: the hit has weight: hull rocks, crew flinch, spall flies inward
+        from story4 import motion as M
+        M.rock(drive, 'rotation_euler', 0, th, 0.07, freq=2.2, damp=3.0)
+        if cr:
+            for k, o in enumerate(cr[:3]): M.rock(o, 'rotation_euler', 0, th + 0.03 * k, 0.22, freq=1.6, damp=2.6)
+            M.rock(cr[3], 'rotation_euler', 1, th, -0.35, freq=1.4, damp=2.4)
+        M.spall(drive, Vector(hp), th, inward=(0, 1, 0.25))
     return drive, R
 
 

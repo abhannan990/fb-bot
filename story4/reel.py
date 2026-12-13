@@ -39,6 +39,8 @@ for i, b in enumerate(beats):
         from story4 import detail as _D; _D._cache.clear(); _D.apply()
     if os.environ.get('SMOOTH', '0') == '1':           # 12 Dec 'small boxes': rounded/smooth pass on every prop of every shot
         from story4.scenes import gunner as _G; _G.smooth_pass()
+    if os.environ.get('MOTION', '0') == '1':           # 13 Dec 'increase quality of animation': soft smoke, fireballs, handheld cam
+        from story4 import motion as _M; _M.apply()
     try:                                       # WITNESS: mouths move on every spoken line (previews/witness/<story>/mouth.json)
         from witness import face; face.drive(os.path.basename(os.path.dirname(os.path.abspath(TL))), float(b.get('start', 0.0)), dur)
     except Exception as e: print('lips skipped', e, flush=True)

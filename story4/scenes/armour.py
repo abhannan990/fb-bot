@@ -1,6 +1,6 @@
 """Military Machines 3D: Why is tank armour slanted?  (units: metres)
 Plates rest on the floor and tilt back around their front-bottom edge; the shell flies level along +X at height H."""
-import bpy, bmesh, math
+import os, bpy, bmesh, math
 from mathutils import Vector
 from story4 import kit as K
 
@@ -233,7 +233,48 @@ def tank(t_glow=0.6):
     K.box((-1.48, 0, 1.68), (0.25, 0.62, 0.42), olive, bevel=0.03, name='mantlet')
     K.cyl((-2.85, 0, 1.70), 0.06, 2.6, olive, rot=(0, math.radians(90), 0), name='barrel')
     K.cyl((-0.1, 0.35, 2.0), 0.28, 0.1, olive, name='hatch')
+    if os.environ.get('MOTION', '0') == '1': kit(olive, dark, g, fx, run)
     return fx + run / 2, (gz0 + gz1) / 2
+
+
+def kit(olive, dark, glacis, fx, run):
+    """13 Dec 'detailing is missing': the stowage + fittings a real tank carries (all low-poly, smooth-style)"""
+    steel = K.mat('kitsteel', (0.16, 0.16, 0.15), 0.7, 0.4); glass = K.mat('lamp', (0.9, 0.85, 0.6), 0.0, 0.1, emit=(1.0, 0.9, 0.6), es=0.6)
+    wood = K.mat('handle', (0.35, 0.22, 0.12), 0.0, 0.7)
+    for i in range(9):                                                        # engine deck grille
+        K.box((1.15 + i * 0.16, 0, 1.40), (0.07, 1.25, 0.04), steel, bevel=0.01, name='hullkit')
+    K.box((1.78, 0, 1.385), (1.5, 1.38, 0.02), steel, name='hullkit')
+    for y in (-0.62, 0.62):                                                   # jerry cans + exhausts on the rear plate
+        K.box((2.86, y, 0.98), (0.16, 0.34, 0.46), olive, bevel=0.03, name='hullkit')
+        K.cyl((2.83, y * 0.45, 0.62), 0.09, 0.24, steel, rot=(0, math.radians(90), 0), v=16, name='hullkit')
+    for side in (-1, 1):                                                      # fender stowage: tools + tow cable + track pins
+        y = side * 1.2
+        K.cyl((0.55, y, 1.06), 0.025, 1.15, wood, rot=(0, math.radians(90), 0), v=10, name='fenderkit')
+        K.box((1.2, y, 1.06), (0.22, 0.2, 0.03), steel, bevel=0.01, name='fenderkit')
+        K.cyl((-0.9, y, 1.06), 0.025, 0.9, wood, rot=(0, math.radians(90), 0), v=10, name='fenderkit')
+        K.box((-0.42, y, 1.06), (0.06, 0.42, 0.06), steel, bevel=0.01, name='fenderkit')
+        K.cyl((-1.9, y - side * 0.12, 1.05), 0.03, 1.6, steel, rot=(0, math.radians(90), 0), v=10, name='fenderkit')
+        for k in range(4): K.box((2.1 + k * 0.17, y, 1.05), (0.12, 0.3, 0.05), dark, bevel=0.01, name='fenderkit')
+        lamp = K.cyl((fx + run + 0.05, side * 0.75, 1.47), 0.09, 0.12, steel, rot=(0, math.radians(90), 0), v=16, name='hullkit')
+        K.cyl((fx + run - 0.02, side * 0.75, 1.47), 0.07, 0.02, glass, rot=(0, math.radians(90), 0), v=16, name='hullkit')
+    for k, (zz, yy) in enumerate(((-0.25, -0.45), (-0.25, -0.15), (-0.25, 0.15), (-0.25, 0.45), (0.05, -0.3), (0.05, 0.0), (0.05, 0.3))):
+        b = K.box((0, 0, 0), (0.05, 0.28, 0.13), dark, bevel=0.01, name='glaciskit'); b.parent = glacis; b.location = (-0.04, yy, zz)
+    K.cyl((0.25, -0.38, 2.08), 0.3, 0.2, olive, v=24, name='turretkit')             # commander's cupola, hatch, MG, periscopes
+    K.cyl((0.25, -0.38, 2.2), 0.24, 0.05, olive, v=24, name='turretkit')
+    K.box((0.25, -0.38, 2.36), (0.32, 0.09, 0.12), steel, bevel=0.01, name='turretkit')
+    K.cyl((-0.1, -0.38, 2.36), 0.03, 0.75, steel, rot=(0, math.radians(90), 0), v=10, name='turretkit')
+    for a in range(5):
+        ang = a * 2 * math.pi / 5
+        K.box((0.25 + 0.27 * math.cos(ang), -0.38 + 0.27 * math.sin(ang), 2.2), (0.08, 0.08, 0.08), steel, name='turretkit')
+    from mathutils import Matrix
+    ant = K.cyl((0.75, 0.55, 1.98), 0.012, 2.2, steel, v=6, name='turretkit_ant'); ant.data.transform(Matrix.Translation((0, 0, 1.1)))
+    ant.rotation_euler = (0.08, -0.12, 0)
+    for fc_i in (0, 1):                                                       # the aerial whips as the tank moves
+        ant.keyframe_insert('rotation_euler', index=fc_i, frame=1)
+    for fc in K.fcurves(ant):
+        m = fc.modifiers.new('NOISE'); m.scale = 6.0; m.strength = 0.12; m.phase = 2.0 + fc.array_index
+    for y in (-0.62, 0.62): K.box((0.45, y, 1.98), (0.4, 0.04, 0.04), steel, name='turretkit')   # grab rails
+    K.box((0.95, 0, 1.78), (0.35, 1.2, 0.3), olive, bevel=0.03, name='turretkit')                  # turret bustle box
 
 
 def s7(dur):
