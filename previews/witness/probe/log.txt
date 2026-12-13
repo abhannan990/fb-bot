@@ -1,6 +1,6 @@
 == 0 4.0 30 720 1280 32
-00:00.450  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast man_heavy 11 objects 5.9 s pinned to head: ['man_heavy.tongue01', 'man_heavy.eyelashes01', 'man_heavy.high-poly', 'man_heavy.teeth_base', 'man_heavy.eyebrow004']
+00:00.300  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast man_heavy 11 objects 3.6 s pinned to head: ['man_heavy.eyelashes01', 'man_heavy.high-poly', 'man_heavy.teeth_base', 'man_heavy.eyebrow004', 'man_heavy.tongue01']
 dbg lips slit man_heavy 0.0041 upper 164 reached 164 region 222 centre du [0.0051, 0.0048, 0.0048, 0.0044, 0.0044, 0.0041]
 dbg jawsel man_heavy n 1040 eval/data 34677 19158 z 1.373 1.487 fwd -0.104 0.015 mouth z 1.479 eyes z 1.553 keys [('Basis', 1.0), ('$md-$as-$ma-$yn', 0.15), ('$md-$as-$ma-old', 0.05), ('$md-$ca-$ma-$yn', 0.53), ('$md-$ca-$ma-old', 0.16), ('$md-$af-$ma-$yn', 0.08)] mods ['ARMATURE', 'MASK', 'NODES', 'MASK', 'MASK', 'SUBSURF']
 dbg jawsel man_heavy.male_casualsuit06 n 43 eval/data 3708 3708 z 1.369 1.417 fwd -0.102 -0.045 mouth z 1.479 eyes z 1.553 keys [] mods ['ARMATURE', 'SUBSURF']
@@ -11,25 +11,29 @@ dbg jawsel man_heavy.tongue01 n 193 eval/data 226 226 z 1.468 1.489 fwd -0.078 -
 dbg blink man_heavy.rig man_heavy 296 verts, eye r 0.0101
 dbg jaw man_heavy.rig meshes 4 mouth (0.0, -0.142, 1.479)
 dbg mat man_heavy man_heavy.body
+dbg skin detail man_heavy man_heavy.body
 dbg mat man_heavy man_heavy.nipple
 dbg mat man_heavy man_heavy.lips
+dbg skin detail man_heavy man_heavy.lips
 dbg mat man_heavy man_heavy.fingernails
 dbg mat man_heavy man_heavy.toenails
 dbg mat man_heavy man_heavy.ears
+dbg skin detail man_heavy man_heavy.ears
 dbg mat man_heavy man_heavy.genitals
 dbg mat man_heavy.eyebrow004 man_heavy.eyebrow004
 dbg mat man_heavy.eyelashes01 man_heavy.eyelashes01
 dbg mat man_heavy.high-poly man_heavy.high-poly
-dbg mat man_heavy.male_casualsuit06 man_heavy.male_casualsuit06
+dbg skin detail man_heavy.high-poly man_heavy.high-poly
+dbg mat man_heavy.male_casualsuit06 tee
 dbg mat man_heavy.shoes02 man_heavy.shoes02
-dbg mat man_heavy.teeth_base tee
+dbg mat man_heavy.teeth_base man_heavy.teeth_base
 dbg mat man_heavy.tongue01 man_heavy.tongue01
 dbg head (-0.005, -0.015, 1.2)
-still 0 built in 8.1 s, RSS 1035 MB
-still 0 30 69.0 s (render 60.9 s)
+still 0 built in 5.2 s, RSS 1016 MB
+still 0 30 53.0 s (render 47.8 s)
 == 1 4.0 30 720 1280 32
-00:00.395  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast man_heavy 11 objects 5.7 s pinned to head: ['man_heavy.high-poly', 'man_heavy.tongue01', 'man_heavy.teeth_base', 'man_heavy.eyelashes01', 'man_heavy.eyebrow004']
+00:00.278  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast man_heavy 11 objects 3.5 s pinned to head: ['man_heavy.eyebrow004', 'man_heavy.eyelashes01', 'man_heavy.tongue01', 'man_heavy.high-poly', 'man_heavy.teeth_base']
 dbg lips slit man_heavy 0.0041 upper 164 reached 164 region 222 centre du [0.0051, 0.0048, 0.0048, 0.0044, 0.0044, 0.0041]
 dbg jawsel man_heavy n 1040 eval/data 34677 19158 z 1.373 1.487 fwd -0.104 0.015 mouth z 1.479 eyes z 1.553 keys [('Basis', 1.0), ('$md-$as-$ma-$yn', 0.15), ('$md-$as-$ma-old', 0.05), ('$md-$ca-$ma-$yn', 0.53), ('$md-$ca-$ma-old', 0.16), ('$md-$af-$ma-$yn', 0.08)] mods ['ARMATURE', 'MASK', 'NODES', 'MASK', 'MASK', 'SUBSURF']
 dbg jawsel man_heavy.male_casualsuit06 n 43 eval/data 3708 3708 z 1.369 1.417 fwd -0.102 -0.045 mouth z 1.479 eyes z 1.553 keys [] mods ['ARMATURE', 'SUBSURF']
@@ -40,19 +44,23 @@ dbg jawsel man_heavy.tongue01 n 193 eval/data 226 226 z 1.468 1.489 fwd -0.078 -
 dbg blink man_heavy.rig man_heavy 296 verts, eye r 0.0101
 dbg jaw man_heavy.rig meshes 4 mouth (0.0, -0.142, 1.479)
 dbg mat man_heavy man_heavy.body
+dbg skin detail man_heavy man_heavy.body
 dbg mat man_heavy man_heavy.nipple
 dbg mat man_heavy man_heavy.lips
+dbg skin detail man_heavy man_heavy.lips
 dbg mat man_heavy man_heavy.fingernails
 dbg mat man_heavy man_heavy.toenails
 dbg mat man_heavy man_heavy.ears
+dbg skin detail man_heavy man_heavy.ears
 dbg mat man_heavy man_heavy.genitals
 dbg mat man_heavy.eyebrow004 man_heavy.eyebrow004
 dbg mat man_heavy.eyelashes01 man_heavy.eyelashes01
 dbg mat man_heavy.high-poly man_heavy.high-poly
-dbg mat man_heavy.male_casualsuit06 man_heavy.male_casualsuit06
+dbg skin detail man_heavy.high-poly man_heavy.high-poly
+dbg mat man_heavy.male_casualsuit06 tee
 dbg mat man_heavy.shoes02 man_heavy.shoes02
-dbg mat man_heavy.teeth_base tee
+dbg mat man_heavy.teeth_base man_heavy.teeth_base
 dbg mat man_heavy.tongue01 man_heavy.tongue01
-still 1 built in 7.9 s, RSS 1021 MB
-still 1 30 77.1 s (render 69.2 s)
-== # r43 realism: skin detail on high-poly, warmer skin, softer key, plain tee
+still 1 built in 5.1 s, RSS 1074 MB
+still 1 30 74.0 s (render 68.9 s)
+== # r44 realism: skin shader edits inside MPFB node groups
