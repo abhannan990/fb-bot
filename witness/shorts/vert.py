@@ -13,7 +13,7 @@ enc = subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','r
     '-map','0:v','-map','1:a','-af','apad','-c:v','libx264','-preset','medium','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',OUT], stdin=subprocess.PIPE)
 fa = lambda s: ImageFont.truetype(FA, s)
 def stroke_text(d, xy, s, f, fill, sw=8, anchor='mm'):
-    d.text(xy, s, font=f, fill=fill, stroke_width=sw, stroke_fill=(0, 0, 0), anchor=anchor)
+    d.text(xy, s, font=f, fill=fill, stroke_width=sw, stroke_fill=(0, 0, 0) + ((fill[3],) if len(fill) == 4 else ()), anchor=anchor)
 # static header/footer layer (config keys: head [white line, red line], tag, foot [title, sub])
 HD = TJ.get('head', ['ALL 4 ENGINES', 'FAILED']); TAG = TJ.get('tag', '37,000 FEET  ·  263 PEOPLE  ·  TRUE STORY')
 FT = TJ.get('foot', ['W I T N E S S', 'British Airways Flight 9  ·  24 June 1982'])
