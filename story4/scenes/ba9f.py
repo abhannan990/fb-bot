@@ -117,7 +117,7 @@ def f_no_light(dur):         # engineer: "Nothing. No light."  captain: "Again."
     _cockpit(dur, fire=0.7, warning=0.0)
     crew3(dur, cap=[k(0, **TENSE), k(2.6, yaw=-40), k(3.8, yaw=-40), k(4.3, yaw=0)],
           fo=[k(0, lean=0.3, pitch=8, shake=0.6)],
-          eng=[k(0, lean=0.34, yaw=0, pitch=14, body=0.5, shake=0.8), k(1.0, pitch=20), k(0.4, yaw=-55, pitch=4), k(3.0, yaw=-60, pitch=2), k(3.6, yaw=0, pitch=16)])
+          eng=[k(0, lean=0.34, yaw=0, pitch=14, body=0.5, shake=0.8), k(0.4, yaw=-55, pitch=4), k(3.0, yaw=-60, pitch=2), k(3.6, yaw=0, pitch=16)])
     c = P.cut_cam([seg_eng(0, 3.2), seg_cap(3.2, dur)], dur, jolts=[(0.6, 0.006)]); c.data.clip_start = 0.1
 
 
