@@ -175,7 +175,9 @@ MOM_POS = Vector((0.78, 0.30, 0.55))       # beside-right of the boy, a little b
 def mom(dur, acts=None):
     face = math.atan2(-MOM_POS.y, -MOM_POS.x) + 0.25
     arm, new = person(MOM, tuple(MOM_POS), face, int(dur * FPS) + 2, (0.10, 0.36, 0.85), seed=8, acts=acts)    # cobalt blue top
-    return arm, new, crew.head_pos(arm) + Vector((0, 0, 0.08))
+    mh = crew.head_pos(arm) + Vector((0, 0, 0.08)); fv = Vector((math.cos(face), math.sin(face), 0))
+    K.area('mom_key', tuple(mh + fv * 0.9 + Vector((0, 0, 0.35)) + fv.cross(Vector((0, 0, 1))) * -0.4), 45, 0.8, (1.0, 0.92, 0.85), tgt=tuple(mh))
+    return arm, new, mh
 
 
 def jaw(arm, keys):
