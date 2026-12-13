@@ -52,19 +52,23 @@ def fire_mat():
     m = bpy.data.materials.new('mfireball'); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; L = nt.links
     for n in list(N): N.remove(n)
     out = N.new('ShaderNodeOutputMaterial'); em = N.new('ShaderNodeEmission'); tr = N.new('ShaderNodeBsdfTransparent'); mix = N.new('ShaderNodeMixShader')
-    tc = N.new('ShaderNodeTexCoord'); nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 3.0; nz.inputs['Detail'].default_value = 5
+    tc = N.new('ShaderNodeTexCoord'); nz = N.new('ShaderNodeTexNoise'); nz.noise_dimensions = '4D'; nz.inputs['Scale'].default_value = 4.0; nz.inputs['Detail'].default_value = 5
     L.new(tc.outputs['Object'], nz.inputs['Vector'])
+    w = nz.inputs['W']; w.default_value = 0.0; w.keyframe_insert('default_value', frame=1)           # flames churn
+    w.default_value = 40.0; w.keyframe_insert('default_value', frame=1 + 20 * K.FPS)
+    for fc in K.fcurves(m.node_tree):
+        for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
     lw = N.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.45
     inv = N.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; L.new(lw.outputs['Facing'], inv.inputs[1])
     heat = N.new('ShaderNodeMath'); heat.operation = 'MULTIPLY'; L.new(inv.outputs[0], heat.inputs[0]); L.new(nz.outputs['Fac'], heat.inputs[1])
-    h2 = N.new('ShaderNodeMath'); h2.operation = 'MULTIPLY'; h2.inputs[1].default_value = 2.0; h2.use_clamp = True; L.new(heat.outputs[0], h2.inputs[0])
+    h2 = N.new('ShaderNodeMath'); h2.operation = 'MULTIPLY'; h2.inputs[1].default_value = 1.5; h2.use_clamp = True; L.new(heat.outputs[0], h2.inputs[0])
     rp = N.new('ShaderNodeValToRGB'); E = rp.color_ramp.elements
-    E[0].position = 0.0; E[0].color = (0.35, 0.03, 0.0, 1); E[1].position = 1.0; E[1].color = (1.0, 0.78, 0.4, 1)
-    e = E.new(0.45); e.color = (1.0, 0.35, 0.03, 1); e = E.new(0.75); e.color = (1.0, 0.7, 0.2, 1)
+    E[0].position = 0.0; E[0].color = (0.35, 0.03, 0.0, 1); E[1].position = 1.0; E[1].color = (1.0, 0.62, 0.18, 1)
+    e = E.new(0.45); e.color = (1.0, 0.35, 0.03, 1); e = E.new(0.75); e.color = (1.0, 0.5, 0.08, 1)
     L.new(h2.outputs[0], rp.inputs['Fac']); L.new(rp.outputs['Color'], em.inputs['Color'])
-    st = N.new('ShaderNodeMath'); st.operation = 'MULTIPLY_ADD'; st.inputs[1].default_value = 9.0; st.inputs[2].default_value = 1.5
+    st = N.new('ShaderNodeMath'); st.operation = 'MULTIPLY_ADD'; st.inputs[1].default_value = 5.0; st.inputs[2].default_value = 1.0
     L.new(h2.outputs[0], st.inputs[0]); L.new(st.outputs[0], em.inputs['Strength'])
-    al = N.new('ShaderNodeMath'); al.operation = 'MULTIPLY'; al.inputs[1].default_value = 2.2; al.use_clamp = True; L.new(heat.outputs[0], al.inputs[0])
+    al = N.new('ShaderNodeMath'); al.operation = 'MULTIPLY'; al.inputs[1].default_value = 1.6; al.use_clamp = True; L.new(heat.outputs[0], al.inputs[0])
     L.new(al.outputs[0], mix.inputs['Fac']); L.new(tr.outputs[0], mix.inputs[1]); L.new(em.outputs[0], mix.inputs[2])
     L.new(mix.outputs[0], out.inputs['Surface'])
     return m
@@ -111,16 +115,15 @@ def soften(o, kind, seed):
                     for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
                     fc.extrapolation = 'LINEAR'
     else:
-        if o.name.startswith('fire'):                     # flame tongue: shift a sphere up so it grows from its base
-            me = _puff_mesh('flame_r%.3f' % r, 3)
+        if o.name.startswith('fire'):                     # flame tongue: keep the pointed cone, round it + lumps (a sphere read as an egg)
+            sub = o.modifiers.new('sub', 'SUBSURF'); sub.levels = sub.render_levels = 2
+            o.data.materials.clear(); o.data.materials.append(fire_mat()); _lumpy(o, 0.6 * r, seed)
         else:
             me = _puff_mesh('ball_r%.3f' % r, 3)
-        if not me.get('scaled'):
-            from mathutils import Matrix
-            me.transform(Matrix.Scale(r * (0.6 if o.name.startswith('fire') else 1.0), 4))
-            if o.name.startswith('fire'): me.transform(Matrix.Translation((0, 0, r * 0.6)))
-            me['scaled'] = 1
-        o.data = me; o.data.materials.clear(); o.data.materials.append(fire_mat()); _lumpy(o, 0.6 * r, seed)
+            if not me.get('scaled'):
+                from mathutils import Matrix
+                me.transform(Matrix.Scale(r, 4)); me['scaled'] = 1
+            o.data = me; o.data.materials.clear(); o.data.materials.append(fire_mat()); _lumpy(o, 0.6 * r, seed)
     o.visible_shadow = False                      # soft smoke / fire must not cast hard black shadows
     o['motion_done'] = 1
 
@@ -146,7 +149,8 @@ def apply():
         if o.hide_render: continue
         nm = o.name.lower()
         if nm.startswith(SMOKE): soften(o, 'smoke', i)
-        elif nm.startswith(FIRE): soften(o, 'fire', i)
+        elif nm.startswith(FIRE) and not (nm.startswith('fire') and o.parent):   # flames inside x-ray hulls stay solid orange (washed out behind glass)
+            soften(o, 'fire', i)
     if sc.camera: handheld(sc.camera)
     detail()
 
