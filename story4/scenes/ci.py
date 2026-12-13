@@ -99,6 +99,57 @@ def skin_detail(objs, pores=0.12, scale=900.0):
                     except Exception: pass
 
 
+# ------------------------------------------------------------------ wet anatomy materials (cut-away look)
+def tissue(name, kind='muscle', scale=1.0, alpha=1.0):
+    """organic, wet-looking tissue: cells/fibres in the colour, deep bump, glossy wet coat, light through it.
+    kind: muscle (deep red, fibrous), fat (yellow lobules), bone (spongy off-white), skin (pores), cochlea (pink, see-through)"""
+    P = dict(muscle=((0.12, 0.008, 0.008), (0.62, 0.06, 0.045), 140, 0.55, (1.0, 0.2, 0.1)),
+             fat=((0.30, 0.12, 0.01), (0.85, 0.55, 0.08), 45, 0.45, (1.0, 0.7, 0.2)),
+             bone=((0.30, 0.20, 0.12), (0.78, 0.68, 0.50), 90, 0.7, (1.0, 0.8, 0.6)),
+             skin=((0.30, 0.13, 0.08), (0.55, 0.30, 0.22), 400, 0.25, (1.0, 0.35, 0.2)),
+             cochlea=((0.25, 0.05, 0.05), (0.80, 0.38, 0.32), 70, 0.4, (1.0, 0.4, 0.3)))[kind]
+    dark, light, sc_, bstr, rad = P
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    vor = nt.nodes.new('ShaderNodeTexVoronoi'); vor.inputs['Scale'].default_value = sc_ * scale
+    if kind == 'fat': vor.feature = 'SMOOTH_F1'
+    noi = nt.nodes.new('ShaderNodeTexNoise'); noi.inputs['Scale'].default_value = sc_ * scale * 0.3; noi.inputs['Detail'].default_value = 8; noi.inputs['Roughness'].default_value = 0.6
+    mp = nt.nodes.new('ShaderNodeMapping')
+    if kind == 'muscle': mp.inputs['Scale'].default_value = (1.0, 1.0, 4.0)      # fibres run sideways
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], vor.inputs['Vector']); nt.links.new(mp.outputs['Vector'], noi.inputs['Vector'])
+    # height: cell blobs (voronoi) + fine grain (noise); colour: cell centres light, gaps dark
+    inv = nt.nodes.new('ShaderNodeMapRange'); inv.inputs['From Min'].default_value = 0.0; inv.inputs['From Max'].default_value = 0.55
+    inv.inputs['To Min'].default_value = 1.0; inv.inputs['To Max'].default_value = 0.0
+    nt.links.new(vor.outputs['Distance'], inv.inputs['Value'])
+    grain = nt.nodes.new('ShaderNodeMapRange'); grain.inputs['From Min'].default_value = 0.35; grain.inputs['From Max'].default_value = 0.65
+    grain.inputs['To Min'].default_value = -0.25; grain.inputs['To Max'].default_value = 0.25
+    nt.links.new(noi.outputs['Fac'], grain.inputs['Value'])
+    h = nt.nodes.new('ShaderNodeMath'); h.operation = 'ADD'; h.use_clamp = True
+    nt.links.new(inv.outputs['Result'], h.inputs[0]); nt.links.new(grain.outputs['Result'], h.inputs[1])
+    ramp = nt.nodes.new('ShaderNodeValToRGB'); e = ramp.color_ramp.elements
+    e[0].position = 0.15; e[0].color = (*dark, 1); e[1].position = 0.9; e[1].color = (*light, 1)
+    nt.links.new(h.outputs[0], ramp.inputs[0]); nt.links.new(ramp.outputs[0], bs.inputs['Base Color'])
+    bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = min(1.0, bstr * 1.6); bump.inputs['Distance'].default_value = 0.004
+    nt.links.new(h.outputs[0], bump.inputs['Height']); nt.links.new(bump.outputs['Normal'], bs.inputs['Normal'])
+    bs.inputs['Roughness'].default_value = 0.6 if kind == 'bone' else 0.32
+    bs.inputs['Coat Weight'].default_value = 0.25 if kind == 'bone' else 0.9
+    bs.inputs['Coat Roughness'].default_value = 0.06
+    bs.inputs['Subsurface Weight'].default_value = 0.12; bs.inputs['Subsurface Radius'].default_value = rad; bs.inputs['Subsurface Scale'].default_value = 0.003
+    if alpha < 1:
+        bs.inputs['Alpha'].default_value = alpha
+        try: m.surface_render_method = 'BLENDED'
+        except Exception: pass
+    return m
+
+
+def lumpy(o, amt=0.004, scale=12.0, subdiv=5):
+    """organic surface: subdivide + noise displacement (a cut-away that looks sliced, not a plastic box)"""
+    s = o.modifiers.new('sub', 'SUBSURF'); s.levels = s.render_levels = subdiv; s.subdivision_type = 'SIMPLE'
+    t = bpy.data.textures.new(o.name + '_n', 'CLOUDS'); t.noise_scale = 1.0 / scale; t.noise_depth = 3
+    d = o.modifiers.new('disp', 'DISPLACE'); d.texture = t; d.strength = amt; d.mid_level = 0.5; d.texture_coords = 'GLOBAL'
+    return o
+
+
 def actor(frames):
     arm, new = crew.seated(ACTOR, hips=HIPS, face=FACE, frames=frames, arms='lap', idle=1.0, seed=4)
     for o in new:                     # bald, clean-shaven look; plain teal tee (our own colour)
@@ -477,32 +528,38 @@ def s_pulses(dur):      # 4 "turns it into tiny electric pulses,"  blue beads ra
           (1.45, dur + 1, P + R * 0.12 - f * 0.06 + up * 0.05, P + R * 0.10 - f * 0.05 + up * 0.04, P, P, 100, 22.0, P, 0.0005)], dur)
 
 
-def s_skin(dur):        # 5 "and beams them through his skin."  cut-away slab of scalp: pulses cross the layers to the implant
-    studio((0.06, 0.26, 0.42), (0.01, 0.05, 0.10))
+def s_skin(dur):        # 5 "and beams them through his skin."  cut-away of the scalp (wet skin, fat, muscle, bone): pulses cross the layers to the implant
+    studio((0.10, 0.42, 0.62), (0.02, 0.10, 0.18))
     Z = 1.15; W = 0.5
-    layers = [('ci_epi', 0.012, (0.55, 0.32, 0.24)), ('ci_derm', 0.05, (0.62, 0.16, 0.14)), ('ci_fat', 0.07, (0.92, 0.66, 0.12)),
-              ('ci_bone', 0.06, (0.90, 0.85, 0.74))]
-    z = Z
-    for nm, th, col in layers:
-        m = K.mat(nm, col, 0.0, 0.55, sss=0.04)
-        K.box((0, W / 2, z - th / 2), (W, W, th), m, bevel=0.002, name=nm); z -= th
+    layers = [('ci_epi', 0.022, 'skin'), ('ci_fat', 0.06, 'fat'), ('ci_mus', 0.065, 'muscle'), ('ci_bone', 0.06, 'bone')]
+    z = Z; zs = {}
+    for nm, th, kind in layers:
+        o = K.box((0, W / 2, z - th / 2), (W, W, th), tissue(nm, kind, 2.0), bevel=0.004, name=nm)
+        lumpy(o, amt=0.0035 if kind != 'skin' else 0.002, scale=14.0)
+        zs[kind] = (z, z - th); z -= th
     top = Z
-    coil = K.cyl((0, 0, top + 0.016), 0.11, 0.03, plastic('coil5', (0.12, 0.12, 0.13)), name='coil5')
-    rx = K.cyl((0, 0, Z - 0.012 - 0.05 - 0.035), 0.10, 0.022, K.mat('ci_rx', (0.85, 0.85, 0.86), 0.2, 0.3), name='rx5')
+    coil = K.cyl((0, 0, top + 0.017), 0.11, 0.026, plastic('coil5', (0.10, 0.10, 0.11)), bevel=0.008, name='coil5')
+    ring_m = K.glow('ci_coilring5', (0.4, 0.85, 1.0), 6.0)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.105, minor_radius=0.004, location=(0, 0, top + 0.031)); cr = bpy.context.object; cr.data.materials.append(ring_m)
+    rz = zs['muscle'][0] - 0.012                               # implant sits under the fat, on the muscle
+    rx = K.cyl((0, 0, rz), 0.10, 0.016, K.mat('ci_rx', (0.80, 0.80, 0.82), 0.6, 0.25), bevel=0.004, name='rx5')
     rxm = K.glow('ci_rxglow', (0.3, 0.8, 1.0), 0.0)
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.08, minor_radius=0.006, location=(0, 0, Z - 0.012 - 0.05 - 0.022)); rr = bpy.context.object; rr.data.materials.append(rxm)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.078, minor_radius=0.005, location=(0, 0, rz + 0.009)); rr = bpy.context.object; rr.data.materials.append(rxm)
     hits = []
-    for k in range(6):
-        t = 0.35 + k * 0.33
-        bpy.ops.mesh.primitive_torus_add(major_radius=0.085, minor_radius=0.005, location=(0, 0, top)); o = bpy.context.object; o.name = f'beam{k}'
-        m = K.glow(f'beam{k}', (0.35, 0.85, 1.0), 0.0); o.data.materials.append(m); o.visible_shadow = False
-        for tt, zz, e in ((t - 0.01, top, 0.0), (t, top, 35.0), (t + 0.32, Z - 0.012 - 0.05 - 0.01, 35.0), (t + 0.36, Z - 0.012 - 0.05 - 0.01, 0.0)):
+    for k in range(7):                                           # glowing energy waves: wobbly rings that fall through the layers
+        t = 0.25 + k * 0.3
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.09, minor_radius=0.0045, major_segments=96, location=(0, 0, top)); o = bpy.context.object; o.name = f'beam{k}'
+        wv = o.modifiers.new('wave', 'DISPLACE'); tx = bpy.data.textures.new(f'bw{k}', 'WOOD'); tx.wood_type = 'RINGNOISE'; tx.noise_scale = 0.05
+        wv.texture = tx; wv.strength = 0.012; wv.direction = 'Z'
+        m = K.glow(f'beam{k}', (0.35, 0.95, 1.0), 0.0); o.data.materials.append(m); o.visible_shadow = False
+        for tt, zz, e in ((t - 0.01, top, 0.0), (t, top, 14.0), (t + 0.34, rz + 0.012, 10.0), (t + 0.38, rz + 0.012, 0.0)):
             o.location.z = zz; o.keyframe_insert('location', frame=F(tt)); key_emit(m, [(tt, e)])
-        hits.append(t + 0.32)
+        hits.append(t + 0.34)
     key_emit(rxm, [(0, 0.0)] + sum([[(h - 0.02, 2.0), (h, 30.0)] for h in hits], []))
-    corner = Vector((W / 2, -W / 2, Z - 0.1))
-    cams([(0, 1.1, (0.55, -0.95, Z + 0.32), (0.48, -0.85, Z + 0.28), (0.02, 0.05, Z - 0.06), (0.02, 0.05, Z - 0.07), 50, 8.0, (0.0, 0.0, Z - 0.05), 0.002),
-          (1.1, dur + 1, (0.30, -0.60, Z - 0.02), (0.26, -0.52, Z - 0.03), (0.0, 0.0, Z - 0.06), (0.0, 0.0, Z - 0.07), 50, 8.0, (0.0, 0.0, Z - 0.06), 0.0015)], dur)
+    key_emit(ring_m, [(0, 4.0)] + sum([[(h - 0.36, 4.0), (h - 0.34, 30.0)] for h in hits], []))
+    bpy.context.scene.view_settings.exposure = -1.3
+    cams([(0, 1.25, (0.46, -0.70, Z + 0.22), (0.40, -0.62, Z + 0.18), (0.0, 0.02, Z - 0.07), (0.0, 0.02, Z - 0.08), 50, 8.0, (0.0, -0.02, Z - 0.06), 0.002),
+          (1.25, dur + 1, (0.16, -0.48, Z - 0.03), (0.13, -0.42, Z - 0.04), (0.0, 0.0, Z - 0.075), (0.0, 0.0, Z - 0.08), 50, 11.0, (0.0, -0.01, Z - 0.07), 0.0012)], dur)
 
 
 def _inner(H, D):
@@ -542,7 +599,8 @@ def s_wire(dur):        # 6 "A thin wire runs deep into his inner ear,"  X-ray h
 def s_cochlea(dur):     # 7 "and zaps the nerve at different spots."  big cochlea: contacts fire in turn, nerve fibres light up
     studio((0.04, 0.16, 0.30), (0.005, 0.02, 0.05))
     C = Vector((0, 0, 1.25))
-    CO = cochlea(C, (0.25, -1, 0.35), 0.13, name='coch', electrodes=12)
+    CO = cochlea(C, (0.25, -1, 0.35), 0.13, name='coch', electrodes=12, mat=tissue('coch_t', 'cochlea', 1.6, alpha=0.55))
+    bpy.context.scene.view_settings.exposure = -0.6
     fire_sequence(CO, 0.45, 0.17, dur)
     K.point('coch_glow', (0.2, -0.5, 1.5), 15.0, (1.0, 0.7, 0.5), r=0.1)
     cams([(0, 1.4, C + Vector((0.55, -1.05, 0.30)), C + Vector((0.40, -0.95, 0.25)), C, C + Vector((0, 0, 0.01)), 50, 5.6, C, 0.003),
