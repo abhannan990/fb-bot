@@ -1,13 +1,7 @@
 ci ci
-0 2.9583 20 720 1280 24
 1 2.0417 36 720 1280 24
 2 2.7917 14 720 1280 24
-3 2.7083 50 720 1280 24
-4 3.125 30 720 1280 24
-5 2.5417 22 720 1280 24
-6 3.3333 55 720 1280 24
+5 2.5417 24 720 1280 24
+6 3.3333 60 720 1280 24
 7 2.8333 45 720 1280 24
-8 2.4584 40 720 1280 24
-9 2.7916 12 720 1280 24
-9 2.7916 50 720 1280 24
-# r45 first look at all 10 reel shots (device, snap, mic, pulses, skin slab, x-ray wire, cochlea, brain, two-shot); skin less orange
+# r46 device carrier fix (was doubled offset), readable depth of field on macros, skin slab cut-away, wider x-ray + cochlea framing

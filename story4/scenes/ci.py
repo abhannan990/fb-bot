@@ -241,7 +241,7 @@ def device(H):
 
 def carrier(D, H, name='ci_carrier'):
     """one empty that carries the whole device: lets it float beside the head, then fly onto it"""
-    e = K.empty(tuple(H['ear']), name=name)
+    e = K.empty(tuple(H['ear']), name=name); bpy.context.view_layer.update()      # fresh matrix_world, else children double their offset
     for x in D['parts']:
         mw = x.matrix_world.copy(); x.parent = e; x.matrix_world = mw
     return e
@@ -416,7 +416,7 @@ def s_hook(dur):        # 0 "This man can't hear a single sound."  face push-in,
     a0 = ec + f * 0.80 + R * 0.30 + up * 0.05; a1 = ec + f * 0.58 + R * 0.22 + up * 0.04
     b0 = ear + R * 0.36 - f * 0.12 + up * 0.03; b1 = ear + R * 0.28 - f * 0.08 + up * 0.02
     cams([(0, 1.45, a0, a1, ec - up * 0.02, ec - up * 0.03, 85, 2.2, ec + R * 0.03, 0.0015),
-          (1.45, dur + 1, b0, b1, ear + up * 0.01, ear, 100, 2.8, ear, 0.001)], dur)
+          (1.45, dur + 1, b0, b1, ear + up * 0.01, ear, 100, 11.0, ear, 0.001)], dur)
 
 
 def s_device(dur):      # 1 "But this little device"  the processor + coil float beside his head and turn slowly
@@ -428,8 +428,8 @@ def s_device(dur):      # 1 "But this little device"  the processor + coil float
     key_emit(D['ring_mat'], [(0, 2.0), (0.9, 2.0), (1.0, 25.0), (1.5, 6.0)])
     key_emit(bpy.data.materials['ci_led'], [(0, 0.0), (0.95, 0.0), (1.0, 30.0)])
     dc = H['ear'] + off
-    cams([(0, 0.95, dc + H['R'] * 0.55 + H['f'] * 0.38, dc + H['R'] * 0.48 + H['f'] * 0.33, dc - H['R'] * 0.05, dc - H['R'] * 0.06, 60, 2.8, dc, 0.001),
-          (0.95, dur + 1, dc + H['R'] * 0.24 + H['f'] * 0.10 + H['up'] * 0.04, dc + H['R'] * 0.20 + H['f'] * 0.08 + H['up'] * 0.03, dc, dc, 100, 4.0, dc, 0.0008)], dur)
+    cams([(0, 0.95, dc + H['R'] * 0.55 + H['f'] * 0.38, dc + H['R'] * 0.48 + H['f'] * 0.33, dc - H['R'] * 0.05, dc - H['R'] * 0.06, 60, 8.0, dc, 0.001),
+          (0.95, dur + 1, dc + H['R'] * 0.24 + H['f'] * 0.10 + H['up'] * 0.04, dc + H['R'] * 0.20 + H['f'] * 0.08 + H['up'] * 0.03, dc, dc, 100, 22.0, dc, 0.0008)], dur)
 
 
 def s_snap(dur):        # 2 "snaps onto his head with a magnet."  it flies on, the coil SNAPS (flash + jolt) on "snaps"
@@ -443,8 +443,8 @@ def s_snap(dur):        # 2 "snaps onto his head with a magnet."  it flies on, t
     flash_ring(P + N * 0.006, N, 1.68, 0.014, 0.035, life=0.6, es=20.0, thick=0.04, name='magring')
     ear, R, f, up = H['ear'], H['R'], H['f'], H['up']
     tgt = P * 0.6 + ear * 0.4
-    c = cams([(0, 1.6, tgt + R * 0.40 + f * 0.05 + up * 0.06, tgt + R * 0.34 + f * 0.04 + up * 0.05, tgt, tgt, 85, 3.2, tgt, 0.0008),
-              (1.6, dur + 1, P + N * 0.16 + f * 0.05 + up * 0.03, P + N * 0.13 + f * 0.04 + up * 0.02, P, P, 100, 4.0, P, 0.0006)], dur)
+    c = cams([(0, 1.6, tgt + R * 0.40 + f * 0.05 + up * 0.06, tgt + R * 0.34 + f * 0.04 + up * 0.05, tgt, tgt, 85, 11.0, tgt, 0.0008),
+              (1.6, dur + 1, P + N * 0.16 + f * 0.05 + up * 0.03, P + N * 0.13 + f * 0.04 + up * 0.02, P, P, 100, 22.0, P, 0.0006)], dur)
     jolt(c, 0.42, 0.004)
     pin([o for o in bpy.data.objects if o.name.startswith(('snapring', 'magring'))], H)
 
@@ -459,8 +459,8 @@ def s_mic(dur):         # 3 "A microphone catches the sound,"  green sound rings
         flash_ring(src, (mic - src).normalized(), t, 0.02, 0.5, col=(0.35, 1.0, 0.55), life=0.75, es=18.0, thick=0.012, name=f'snd{k}')
     key_emit(bpy.data.materials['ci_led'], [(0, 0.0)] + [(0.25 + k * 0.38 + 0.45, 30.0) for k in range(6)])
     pin([o for o in bpy.data.objects if o.name.startswith('snd')], H)
-    cams([(0, 1.1, ear + R * 0.42 + f * 0.30 + up * 0.04, ear + R * 0.36 + f * 0.26 + up * 0.04, ear + f * 0.06, ear + f * 0.05, 50, 2.8, mic, 0.001),
-          (1.1, dur + 1, mic + R * 0.12 + f * 0.09 + up * 0.03, mic + R * 0.10 + f * 0.07 + up * 0.025, mic, mic, 100, 4.0, mic, 0.0006)], dur)
+    cams([(0, 1.1, ear + R * 0.42 + f * 0.30 + up * 0.04, ear + R * 0.36 + f * 0.26 + up * 0.04, ear + f * 0.06, ear + f * 0.05, 50, 8.0, mic, 0.001),
+          (1.1, dur + 1, mic + R * 0.12 + f * 0.09 + up * 0.03, mic + R * 0.10 + f * 0.07 + up * 0.025, mic, mic, 100, 22.0, mic, 0.0006)], dur)
 
 
 def s_pulses(dur):      # 4 "turns it into tiny electric pulses,"  blue beads race up the cable into the coil
@@ -473,19 +473,19 @@ def s_pulses(dur):      # 4 "turns it into tiny electric pulses,"  blue beads ra
     key_emit(bpy.data.materials['ci_led'], [(0, 20.0)])
     R, f, up = H['R'], H['f'], H['up']
     mid = Vector(path[len(path) // 2]); P = D['P']
-    cams([(0, 1.45, Vector(path[0]) + R * 0.14 + f * 0.04 - up * 0.02, mid + R * 0.13 + f * 0.05, Vector(path[0]), mid, 100, 4.0, None, 0.0006),
-          (1.45, dur + 1, P + R * 0.12 - f * 0.06 + up * 0.05, P + R * 0.10 - f * 0.05 + up * 0.04, P, P, 100, 4.5, P, 0.0005)], dur)
+    cams([(0, 1.45, Vector(path[0]) + R * 0.14 + f * 0.04 - up * 0.02, mid + R * 0.13 + f * 0.05, Vector(path[0]), mid, 100, 22.0, None, 0.0006),
+          (1.45, dur + 1, P + R * 0.12 - f * 0.06 + up * 0.05, P + R * 0.10 - f * 0.05 + up * 0.04, P, P, 100, 22.0, P, 0.0005)], dur)
 
 
 def s_skin(dur):        # 5 "and beams them through his skin."  cut-away slab of scalp: pulses cross the layers to the implant
     studio((0.06, 0.26, 0.42), (0.01, 0.05, 0.10))
     Z = 1.15; W = 0.5
-    layers = [('ci_epi', 0.012, (0.80, 0.55, 0.45)), ('ci_derm', 0.05, (0.78, 0.36, 0.32)), ('ci_fat', 0.07, (0.95, 0.80, 0.42)),
-              ('ci_bone', 0.06, (0.92, 0.88, 0.78))]
+    layers = [('ci_epi', 0.012, (0.72, 0.48, 0.38)), ('ci_derm', 0.05, (0.74, 0.30, 0.28)), ('ci_fat', 0.07, (0.96, 0.76, 0.28)),
+              ('ci_bone', 0.06, (0.90, 0.85, 0.74))]
     z = Z
     for nm, th, col in layers:
         m = K.mat(nm, col, 0.0, 0.55, sss=0.25 if nm != 'ci_bone' else 0.05)
-        K.box((0, 0, z - th / 2), (W, W, th), m, bevel=0.002, name=nm); z -= th
+        K.box((0, W / 2, z - th / 2), (W, W, th), m, bevel=0.002, name=nm); z -= th
     top = Z
     coil = K.cyl((0, 0, top + 0.016), 0.11, 0.03, plastic('coil5', (0.12, 0.12, 0.13)), name='coil5')
     rx = K.cyl((0, 0, Z - 0.012 - 0.05 - 0.035), 0.10, 0.022, K.mat('ci_rx', (0.85, 0.85, 0.86), 0.2, 0.3), name='rx5')
@@ -501,8 +501,8 @@ def s_skin(dur):        # 5 "and beams them through his skin."  cut-away slab of
         hits.append(t + 0.32)
     key_emit(rxm, [(0, 0.0)] + sum([[(h - 0.02, 2.0), (h, 30.0)] for h in hits], []))
     corner = Vector((W / 2, -W / 2, Z - 0.1))
-    cams([(0, 1.1, (0.55, -0.95, Z + 0.32), (0.48, -0.85, Z + 0.28), (0.02, -0.05, Z - 0.06), (0.02, -0.05, Z - 0.07), 50, 5.6, (0.1, -0.2, Z - 0.05), 0.002),
-          (1.1, dur + 1, (0.30, -0.60, Z - 0.02), (0.26, -0.52, Z - 0.03), (0.0, -0.18, Z - 0.05), (0.0, -0.18, Z - 0.06), 50, 4.0, (0.0, -0.25, Z - 0.05), 0.0015)], dur)
+    cams([(0, 1.1, (0.55, -0.95, Z + 0.32), (0.48, -0.85, Z + 0.28), (0.02, 0.05, Z - 0.06), (0.02, 0.05, Z - 0.07), 50, 8.0, (0.0, 0.0, Z - 0.05), 0.002),
+          (1.1, dur + 1, (0.30, -0.60, Z - 0.02), (0.26, -0.52, Z - 0.03), (0.0, 0.0, Z - 0.06), (0.0, 0.0, Z - 0.07), 50, 8.0, (0.0, 0.0, Z - 0.06), 0.0015)], dur)
 
 
 def _inner(H, D):
@@ -535,8 +535,8 @@ def s_wire(dur):        # 6 "A thin wire runs deep into his inner ear,"  X-ray h
     key_emit(bpy.data.materials['ci_rxg'], [(0, 4.0), (0.45, 4.0), (0.55, 30.0), (1.0, 8.0)])
     R, f, up, ear, c = H['R'], H['f'], H['up'], H['ear'], H['c']
     mid = rx * 0.5 + co * 0.5
-    cams([(0, 1.5, c + R * 0.75 + f * 0.40 + up * 0.10, c + R * 0.62 + f * 0.33 + up * 0.08, c + R * 0.02, c + R * 0.03, 50, 4.0, mid, 0.0015),
-          (1.5, dur + 1, mid + R * 0.22 + f * 0.08 + up * 0.02, co + R * 0.17 + f * 0.07, mid, co, 85, 4.0, co, 0.0008)], dur)
+    cams([(0, 1.5, c + R * 0.75 + f * 0.40 + up * 0.10, c + R * 0.62 + f * 0.33 + up * 0.08, c + R * 0.02, c + R * 0.03, 50, 8.0, mid, 0.0015),
+          (1.5, dur + 1, mid + R * 0.34 + f * 0.14 + up * 0.03, co + R * 0.28 + f * 0.12 + up * 0.01, mid, co, 50, 11.0, co, 0.0008)], dur)
 
 
 def s_cochlea(dur):     # 7 "and zaps the nerve at different spots."  big cochlea: contacts fire in turn, nerve fibres light up
@@ -546,7 +546,7 @@ def s_cochlea(dur):     # 7 "and zaps the nerve at different spots."  big cochle
     fire_sequence(CO, 0.45, 0.17, dur)
     K.point('coch_glow', (0.2, -0.5, 1.5), 15.0, (1.0, 0.7, 0.5), r=0.1)
     cams([(0, 1.4, C + Vector((0.55, -1.05, 0.30)), C + Vector((0.40, -0.95, 0.25)), C, C + Vector((0, 0, 0.01)), 50, 5.6, C, 0.003),
-          (1.4, dur + 1, C + Vector((-0.30, -0.62, 0.05)), C + Vector((-0.25, -0.52, 0.03)), C + Vector((0.05, 0, -0.03)), C + Vector((0.05, 0, -0.04)), 50, 4.0, C, 0.002)], dur)
+          (1.4, dur + 1, C + Vector((-0.42, -0.92, 0.10)), C + Vector((-0.36, -0.80, 0.07)), C + Vector((0.05, 0, -0.03)), C + Vector((0.05, 0, -0.04)), 50, 4.0, C, 0.002)], dur)
 
 
 def s_brain(dur):       # 8 "His brain hears it as sound."  signal races up the nerve, the hearing part of the brain lights up; pull back
