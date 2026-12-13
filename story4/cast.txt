@@ -1,2 +1,2 @@
-kid_boy,mom_gum,
+kid_boy,mom_gum
 cast-blend-gum
