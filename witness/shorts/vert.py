@@ -68,6 +68,12 @@ for i in range(n + HOLD):
         if alt is not None:
             ok = t >= TJ['relight']; LB = TJ.get('alt_labels', ['ENGINES BACK  ·  ', 'FALLING  ·  ']); col = (60, 230, 90) if ok else ((255, 45, 35) if int(t * 2) % 2 == 0 else (255, 120, 100))
             stroke_text(d, (W/2, 1560), (LB[0] if ok else LB[1]) + f'{int(alt) // 10 * 10:,} FT', fa(62), col, 6)
+    for tx in TJ.get('texts', []):   # timed overlays on the picture: [t0, t1, text, size, [r,g,b], y offset from the picture centre]
+        if tx[0] <= t <= tx[1]:
+            a = min(1.0, (t - tx[0]) / 0.12, (tx[1] - t) / 0.12)
+            ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+            stroke_text(od, (W/2, py + ph / 2 + (tx[5] if len(tx) > 5 else 0)), tx[2], fa(tx[3]), tuple(tx[4]) + (int(255 * a),), 9)
+            bg.paste(ov, (0, 0), ov)
     if t >= END:   # ending card over the picture (config 'end': [[text, size, colour, delay], ...]); a COMPLETE ending, never a cliffhanger
         ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
         od.rectangle((0, py + ph + 30, W, py + ph + 520), fill=(0, 0, 0, int(210 * min(1.0, (t - END) / 0.4))))
