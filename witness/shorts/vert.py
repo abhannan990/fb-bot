@@ -28,6 +28,11 @@ d.rectangle((b[0]-18, b[1]-10, b[2]+18, b[3]+12), fill=(255, 214, 0)); d.text((W
 if FT:
     stroke_text(d, (W/2, 1700), FT[0], ImageFont.truetype(FB, 64), (255, 255, 255), 4)
     stroke_text(d, (W/2, 1765), FT[1], ImageFont.truetype(FB, 40), (200, 200, 200), 3)
+SHADE = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+if TJ.get('shade'):
+    sa = np.zeros((H, W, 4), np.uint8); yy = np.arange(H)[:, None]
+    top_a = np.clip((640 - yy) / 640.0, 0, 1) * 170; bot_a = np.clip((yy - 1250) / 400.0, 0, 1) * 150
+    sa[..., 3] = np.maximum(top_a, bot_a).astype(np.uint8).repeat(W, 1); SHADE = Image.fromarray(sa, 'RGBA')
 PX0, PY0, PX1, PY1 = TJ.get('pic', [120, 138, 1800, 942])          # picture area of the 1920x1080 trailer (2.39:1 inside bars)
 pw = W; ph = int((PY1 - PY0) * W / (PX1 - PX0)); py = TJ.get('py', 640)
 cf = fa(78)
@@ -42,6 +47,7 @@ for i in range(n + HOLD):
     x0 = (bg.width - W) // 2; bg = bg.crop((x0, 0, x0 + W, H)).filter(ImageFilter.GaussianBlur(28)); bg = ImageEnhance.Brightness(bg).enhance(0.38)
     bg.paste(pic.resize((pw, ph), Image.LANCZOS), (0, py))
     d = ImageDraw.Draw(bg); d.line((0, py - 2, W, py - 2), fill=(255, 214, 0), width=4); d.line((0, py + ph + 1, W, py + ph + 1), fill=(255, 214, 0), width=4)
+    if TJ.get('shade'): bg.paste(SHADE, (0, 0), SHADE)     # full-frame Shorts: darken behind the header and captions
     bg.paste(top, (0, 0), top)
     ln = None if t >= END else next((l for l in lines if l['start'] - 0.1 <= t <= l['end'] + 0.35), None)
     if ln:   # big captions, 1-2 lines, the spoken word in yellow
@@ -55,7 +61,7 @@ for i in range(n + HOLD):
         for p_ in pages:
             if p_[0][0]['s'] - 0.05 <= t: pg = p_
         for r, row in enumerate(pg):
-            txt = [x['w'].upper() for x in row]; full = ' '.join(txt); x = (W - d.textlength(full, font=cf)) / 2; y = py + ph + TJ.get('cap_gap', 70) + r * 100
+            txt = [x['w'].upper() for x in row]; full = ' '.join(txt); x = (W - d.textlength(full, font=cf)) / 2; y = TJ.get('cap_y', py + ph + TJ.get('cap_gap', 70)) + r * 100
             for x_w, s in zip(row, txt):
                 col = (255, 214, 0) if x_w['s'] - 0.05 <= t <= x_w['e'] + 0.1 else (255, 255, 255)
                 d.text((x, y), s, font=cf, fill=col, stroke_width=7, stroke_fill=(0, 0, 0)); x += d.textlength(s + ' ', font=cf)
