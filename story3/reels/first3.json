@@ -4074,5 +4074,556 @@
     ]
    }
   ]
+ },
+ "sandbags": {
+  "channel": "military",
+  "title": "Why Did Tank Crews Cover Their Tanks in Sandbags?",
+  "edit": 1,
+  "scene": "sandbag",
+  "speed": 1.0,
+  "min_beat": 1.8,
+  "sources": [
+   "https://www.thearmorylife.com/up-armoring-the-m4-sherman/"
+  ],
+  "beats": [
+   {
+    "shot": "sandbagged Sherman, crewman slaps one more bag on",
+    "say": "Why did tank crews cover their tanks in sandbags?",
+    "pre": 0.05,
+    "post": 0.15,
+    "rate": 1.05,
+    "mus": "tension",
+    "keys": [
+     "SANDBAGS"
+    ],
+    "stamps": [
+     [
+      "SANDBAGS?",
+      0.0
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.3
+     ],
+     [
+      "clunk",
+      0.6,
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "tank rolls down a hedge lane, soldier hidden in hedge bracketed",
+    "say": "In late 1944, a new danger hid in every hedge.",
+    "post": 0.1,
+    "rate": 1.08,
+    "mus": "drive",
+    "fx": {
+     "track": "PANZERFAUST"
+    },
+    "keys": [
+     "DANGER",
+     "HEDGE"
+    ],
+    "stamps": [
+     [
+      "1944",
+      "@1944"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.5
+     ],
+     [
+      "tracks",
+      0,
+      0.35
+     ]
+    ]
+   },
+   {
+    "shot": "close on the soldier: lifts the tube, aims",
+    "say": [
+     "One soldier.",
+     0.15,
+     "One tube.",
+     0.15,
+     "One shot."
+    ],
+    "post": 0.25,
+    "rate": 1.0,
+    "mus": "tension",
+    "keys": [
+     "SOLDIER",
+     "TUBE",
+     "SHOT"
+    ],
+    "sfx": [
+     [
+      "heart",
+      0,
+      0.7
+     ],
+     [
+      "clank",
+      "@tube",
+      0.4
+     ],
+     [
+      "servo",
+      "@shot",
+      0.3,
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "he fires: backblast, warhead streaks to the tank",
+    "say": "It could punch through 200 millimetres of steel.",
+    "pre": 0.15,
+    "post": 0.15,
+    "rate": 1.06,
+    "mus": "hit",
+    "hit": 0.25,
+    "keys": [
+     "200"
+    ],
+    "stamps": [
+     [
+      "200 MM",
+      "@200"
+     ]
+    ],
+    "fx": {
+     "shake": [
+      [
+       0.25,
+       0.6
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "blast",
+      0.25,
+      0.8
+     ],
+     [
+      "whizz",
+      0.3,
+      0.6
+     ],
+     [
+      "clank",
+      1.2,
+      0.9
+     ]
+    ]
+   },
+   {
+    "shot": "hull side close, thin plate slab",
+    "say": "A Sherman's side was only 38.",
+    "post": 0.25,
+    "rate": 1.02,
+    "mus": "tension",
+    "keys": [
+     "38"
+    ],
+    "stamps": [
+     [
+      "38 MM",
+      "@38",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "clunk",
+      "@38",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "x-ray: jet stabs in past the crew",
+    "say": "A jet of hot metal sprays inside.",
+    "post": 0.25,
+    "rate": 1.04,
+    "mus": "hit",
+    "hit": "@jet",
+    "keys": [
+     "JET",
+     "INSIDE"
+    ],
+    "fx": {
+     "flash": [
+      "@jet"
+     ],
+     "shake": [
+      [
+       "@jet",
+       0.9
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "clank",
+      "@jet",
+      1.0
+     ],
+     [
+      "debris",
+      "@jet",
+      0.6
+     ],
+     [
+      "hiss",
+      "@sprays",
+      0.4,
+      1.0
+     ]
+    ]
+   },
+   {
+    "shot": "tank column, more and more burn",
+    "say": "Tank losses to these weapons more than tripled in two months.",
+    "post": 0.35,
+    "rate": 1.06,
+    "mus": "tension",
+    "keys": [
+     "TRIPLED"
+    ],
+    "stamps": [
+     [
+      "4% → 14%",
+      "@tripled",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "boom_far",
+      "@tripled",
+      0.7
+     ],
+     [
+      "boom_far",
+      "@two",
+      0.6
+     ],
+     [
+      "boom_far",
+      "@months",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "crew climbs out onto the stopped tank",
+    "say": "So crews got creative.",
+    "post": 0.05,
+    "rate": 1.02,
+    "mus": "build",
+    "keys": [
+     "CREATIVE"
+    ],
+    "sfx": [
+     [
+      "riser",
+      0.0,
+      0.6,
+      "end"
+     ],
+     [
+      "clank",
+      0.3,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "track links welded across the front, sparks",
+    "say": [
+     "First, spare track links,",
+     0.1,
+     "welded to the front."
+    ],
+    "post": 0.2,
+    "rate": 1.04,
+    "mus": "reveal",
+    "keys": [
+     "TRACK",
+     "WELDED"
+    ],
+    "stamps": [
+     [
+      "TRACK ARMOUR",
+      "@track"
+     ]
+    ],
+    "sfx": [
+     [
+      "clank",
+      "@spare",
+      0.6
+     ],
+     [
+      "clank",
+      "@links",
+      0.6
+     ],
+     [
+      "hiss",
+      "@welded",
+      0.5,
+      1.2
+     ],
+     [
+      "clank",
+      "@front",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "sandbags slap on everywhere",
+    "say": [
+     "Then sandbags.",
+     0.15,
+     "Up to 170 of them."
+    ],
+    "post": 0.3,
+    "rate": 1.04,
+    "mus": "reveal",
+    "keys": [
+     "SANDBAGS",
+     "170"
+    ],
+    "stamps": [
+     [
+      "170 BAGS",
+      "@170"
+     ]
+    ],
+    "sfx": [
+     [
+      "clunk",
+      "@sandbags",
+      0.6
+     ],
+     [
+      "clunk",
+      "@170",
+      0.6
+     ],
+     [
+      "clunk",
+      "@them",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "x-ray slow-mo: warhead hits bags, sand bursts, jet stops short",
+    "say": "The warhead now explodes in the sand, not on the steel.",
+    "post": 0.3,
+    "rate": 1.02,
+    "mus": "reveal",
+    "hit": "@explodes",
+    "keys": [
+     "SAND",
+     "STEEL"
+    ],
+    "stamps": [
+     [
+      "BOOM IN THE SAND",
+      "@sand",
+      null,
+      "green"
+     ]
+    ],
+    "fx": {
+     "flash": [
+      "@explodes"
+     ],
+     "shake": [
+      [
+       "@explodes",
+       0.6
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "blast",
+      "@explodes",
+      0.7
+     ],
+     [
+      "debris",
+      "@explodes",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "wide: he fires again, sand bursts off, tank rolls on",
+    "say": [
+     "Same hedge.",
+     0.25,
+     "Same shot."
+    ],
+    "pre": 0.2,
+    "post": 0.5,
+    "rate": 0.98,
+    "mus": "silence",
+    "hit": "@shot",
+    "keys": [
+     "SAME"
+    ],
+    "sfx": [
+     [
+      "blast",
+      "@shot",
+      0.7
+     ],
+     [
+      "debris",
+      "@shot",
+      0.5
+     ],
+     [
+      "engine",
+      0,
+      0.3
+     ]
+    ]
+   },
+   {
+    "shot": "sandbagged tanks roll past",
+    "say": [
+     "It didn't always work,",
+     0.15,
+     "but one unit said the bags saved at least eight tanks."
+    ],
+    "post": 0.3,
+    "rate": 1.06,
+    "mus": "resolve",
+    "keys": [
+     "EIGHT",
+     "SAVED"
+    ],
+    "stamps": [
+     [
+      "8 TANKS SAVED",
+      "@eight",
+      null,
+      "green"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.4
+     ],
+     [
+      "tracks",
+      0,
+      0.3
+     ]
+    ]
+   },
+   {
+    "shot": "hull sinks on its springs",
+    "say": "But all that sand weighed about three tons.",
+    "post": 0.25,
+    "rate": 1.02,
+    "mus": "tension",
+    "keys": [
+     "THREE",
+     "TONS"
+    ],
+    "stamps": [
+     [
+      "+3 TONS",
+      "@three",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "clunk",
+      "@three",
+      0.8
+     ]
+    ]
+   },
+   {
+    "shot": "engine deck smoking, crewman looks back",
+    "say": [
+     "General Patton hated it.",
+     0.15,
+     "It wore out engines."
+    ],
+    "post": 0.25,
+    "rate": 1.02,
+    "mus": "tension",
+    "keys": [
+     "PATTON",
+     "ENGINES"
+    ],
+    "sfx": [
+     [
+      "hiss",
+      "@engines",
+      0.4,
+      1.5
+     ],
+     [
+      "engine",
+      0,
+      0.3
+     ]
+    ]
+   },
+   {
+    "shot": "drone rises over sandbagged tank rolling on",
+    "say": [
+     "Still, many crews kept piling it on.",
+     0.2,
+     "Sand was better than nothing."
+    ],
+    "post": 1.2,
+    "rate": 1.0,
+    "mus": "resolve",
+    "keys": [
+     "SAND",
+     "NOTHING"
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.3
+     ],
+     [
+      "tracks",
+      0,
+      0.2
+     ]
+    ]
+   }
+  ]
  }
 }
