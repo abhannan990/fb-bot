@@ -8,8 +8,9 @@
    "text": "Number four is losing power!",
    "at": 5.4,
    "post": 0.2,
-   "emo": 1.0,
-   "seed": 7
+   "emo": 1.6,
+   "seed": 7,
+   "cfg": 0.2
   },
   {
    "id": "l2",
@@ -25,7 +26,8 @@
    "text": "Captain, we're rolling right!",
    "at": 16.3,
    "post": 0.2,
-   "emo": 1.1
+   "emo": 1.6,
+   "cfg": 0.2
   },
   {
    "id": "l4",
@@ -33,7 +35,8 @@
    "text": "Autopilot off. I have control.",
    "at": 18.7,
    "post": 0.2,
-   "emo": 0.8
+   "emo": 1.0,
+   "cfg": 0.25
   },
   {
    "id": "l5",
@@ -41,8 +44,9 @@
    "text": "What's happening to us?!",
    "at": 27.5,
    "post": 0.2,
-   "emo": 1.3,
-   "seed": 5
+   "emo": 1.7,
+   "seed": 5,
+   "cfg": 0.2
   },
   {
    "id": "l6",
@@ -50,7 +54,8 @@
    "text": "I can't tell which way is up!",
    "at": 32.3,
    "post": 0.2,
-   "emo": 1.3
+   "emo": 1.8,
+   "cfg": 0.2
   },
   {
    "id": "l7",
@@ -58,8 +63,9 @@
    "text": "Pull up! Pull up now!",
    "at": 35.3,
    "post": 0.2,
-   "emo": 1.3,
-   "seed": 9
+   "emo": 1.8,
+   "seed": 9,
+   "cfg": 0.2
   },
   {
    "id": "l8",
@@ -76,7 +82,8 @@
    "text": "Captain... the landing gear is down. We've lost a hydraulic system.",
    "at": 47.4,
    "post": 0.2,
-   "emo": 0.9
+   "emo": 1.2,
+   "cfg": 0.25
   }
  ],
  "voices": {

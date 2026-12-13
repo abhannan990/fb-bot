@@ -6,18 +6,18 @@ H = os.path.dirname(os.path.abspath(__file__))
 # (shot, dur, [(offset, who, text, extra)], [(title, t0, t1, style)])
 BEATS = [
     (0, 5.0, [], [('19 FEB 1985  ·  41,000 FT  ·  274 ON BOARD', 0.4, 4.7, 'tag')]),
-    (1, 6.0, [(0.4, 'engineer', 'Number four is losing power!', {'emo': 1.0, 'seed': 7}),
+    (1, 6.0, [(0.4, 'engineer', 'Number four is losing power!', {'emo': 1.6, 'cfg': 0.2, 'seed': 7}),
               (3.3, 'captain', "Autopilot is holding her. It's fine.", {'emo': 0.4})], []),
     (2, 5.0, [], [('THE AUTOPILOT WAS HIDING A ROLL', 0.5, 4.8, 'tag')]),
-    (3, 5.0, [(0.3, 'fo', "Captain, we're rolling right!", {'emo': 1.1}),
-              (2.7, 'captain', 'Autopilot off. I have control.', {'emo': 0.8})], []),
+    (3, 5.0, [(0.3, 'fo', "Captain, we're rolling right!", {'emo': 1.6, 'cfg': 0.2}),
+              (2.7, 'captain', 'Autopilot off. I have control.', {'emo': 1.0, 'cfg': 0.25})], []),
     (4, 6.0, [], [('IT ROLLED OVER AND DROPPED', 0.6, 5.6, 'tag')]),
-    (5, 5.0, [(0.5, 'passenger', "What's happening to us?!", {'emo': 1.3, 'seed': 5})], []),
-    (6, 6.0, [(0.3, 'fo', "I can't tell which way is up!", {'emo': 1.3}),
-              (3.3, 'captain', 'Pull up! Pull up now!', {'emo': 1.3, 'seed': 9})], []),
+    (5, 5.0, [(0.5, 'passenger', "What's happening to us?!", {'emo': 1.7, 'cfg': 0.2, 'seed': 5})], []),
+    (6, 6.0, [(0.3, 'fo', "I can't tell which way is up!", {'emo': 1.8, 'cfg': 0.2}),
+              (3.3, 'captain', 'Pull up! Pull up now!', {'emo': 1.8, 'cfg': 0.2, 'seed': 9})], []),
     (7, 6.0, [], [('41,000 FT  →  9,500 FT  IN TWO AND A HALF MINUTES', 1.0, 5.8, 'tag')]),
     (8, 7.0, [(0.5, 'captain', 'San Francisco, condition normal now.', {'fx': 'radio', 'emo': 0.3}),
-              (3.4, 'engineer', "Captain... the landing gear is down. We've lost a hydraulic system.", {'emo': 0.9})], []),
+              (3.4, 'engineer', "Captain... the landing gear is down. We've lost a hydraulic system.", {'emo': 1.2, 'cfg': 0.25})], []),
     (9, 7.0, [], [('WINGS BENT  ·  PARTS OF THE TAIL TORN OFF', 0.4, 3.6, 'tag'), ('ALL 274 PEOPLE SURVIVED', 3.8, 6.9, 'tag2')]),
 ]
 beats, lines, titles, t, n = [], [], [], 0.0, 0
