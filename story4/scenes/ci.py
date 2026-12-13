@@ -159,7 +159,7 @@ def actor(frames):
     for o in new:                     # bald, clean-shaven look; plain teal tee (our own colour)
         if any(k in o.name.lower() for k in ('beard', 'moustache', 'mustache')): o.hide_render = True
         if o.type == 'MESH' and any(k in o.name.lower() for k in ('casualsuit', 'tshirt', 't-shirt', 'shirt')):     # plain mustard tee, no printed logo
-            tm = K.mat('tee', (0.730, 0.084, 0.069), 0.0, 0.75)
+            tm = K.mat('tee', (0.62, 0.025, 0.006), 0.0, 0.8)
             o.data.materials.clear(); o.data.materials.append(tm)
     skin_detail(new)
     return arm, new
@@ -662,7 +662,7 @@ def s_hear(dur):        # 9 woman: "Can you hear me?"  him: "Yes... I can!"  (li
     for o in new:
         if any(k in o.name.lower() for k in ('beard', 'moustache', 'mustache')): o.hide_render = True
         if o.type == 'MESH' and any(k in o.name.lower() for k in ('casualsuit', 'tshirt', 't-shirt', 'shirt')):
-            o.data.materials.clear(); o.data.materials.append(K.mat('tee', (0.730, 0.084, 0.069), 0.0, 0.75))
+            o.data.materials.clear(); o.data.materials.append(K.mat('tee', (0.62, 0.025, 0.006), 0.0, 0.8))
     skin_detail(new)
     H = head_frame(arm); D = device(H); pin(D['parts'], H)
     wpos = Vector((0.62, -0.95, 0.55)); wface = math.atan2(-wpos.y, -wpos.x)
