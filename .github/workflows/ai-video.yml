@@ -1,0 +1,55 @@
+name: AI video test (Wan 2.2 on Kaggle GPU)
+# Push witness/ai/job.txt: line 1 "<image path in repo> <frames> <steps>", line 2 = prompt.
+# -> private Kaggle kernel on a free T4 runs Wan 2.2 TI2V-5B (Apache-2.0) image-to-video -> artifact ai-video (out.mp4, log.json)
+# and previews/ai/<name>.mp4 committed. Nothing is published.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: [witness/ai/job.txt]
+  workflow_dispatch:
+permissions: { contents: write, actions: read }
+concurrency: { group: ai-video, cancel-in-progress: false }
+env:
+  KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+  KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+jobs:
+  wan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q "kaggle>=1.8" six
+      - name: Run on a Kaggle GPU
+        run: |
+          read IMG FRAMES STEPS < <(head -1 witness/ai/job.txt); PROMPT=$(sed -n 2p witness/ai/job.txt | tr -d "'\\\\")
+          mkdir -p /tmp/k
+          python3 - "$IMG" "$FRAMES" "$STEPS" "$PROMPT" <<'PY'
+          import sys, os
+          img, fr, st, pr = sys.argv[1:5]
+          s = open('witness/ai/wan_kernel.py').read().replace('__REF__', os.environ['GITHUB_SHA']).replace('__IMG__', img)
+          s = s.replace('__FRAMES__', fr).replace('__STEPS__', st).replace('__PROMPT__', pr)
+          open('/tmp/k/kernel.py', 'w').write(s)
+          PY
+          KSLUG="ai-video-wan"
+          cat > /tmp/k/kernel-metadata.json <<META
+          {"id": "${KAGGLE_USERNAME}/${KSLUG}", "title": "${KSLUG}", "code_file": "kernel.py", "language": "python",
+           "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
+           "machine_shape": "NvidiaTeslaT4", "dataset_sources": [], "competition_sources": [], "kernel_sources": []}
+          META
+          kaggle kernels push -p /tmp/k
+          for i in $(seq 1 330); do
+            sleep 60; S=$(kaggle kernels status "${KAGGLE_USERNAME}/${KSLUG}" 2>&1 | tail -1); echo "$(date -u +%H:%M) $i $S"
+            echo "$S" | grep -qiE 'complete|error|cancel' && break
+          done
+          mkdir -p /tmp/out && kaggle kernels output "${KAGGLE_USERNAME}/${KSLUG}" -p /tmp/out || true
+          ls -la /tmp/out; cat /tmp/out/log.json || true; tail -c 4000 /tmp/out/*.log 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ai-video, path: /tmp/out }
+      - name: Save preview
+        if: always()
+        run: |
+          N=$(basename "$(head -1 witness/ai/job.txt | awk '{print $1}')" .jpg)
+          mkdir -p previews/ai && cp /tmp/out/out.mp4 previews/ai/$N.mp4 2>/dev/null && cp /tmp/out/log.json previews/ai/$N.json 2>/dev/null || exit 0
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/ai && git commit -qm "ai video test $N [skip ci]" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
