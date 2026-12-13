@@ -25,8 +25,8 @@ def studio(top=(0.10, 0.42, 0.62), bottom=(0.02, 0.10, 0.18)):
     ramp.color_ramp.elements[1].position = 1.0; ramp.color_ramp.elements[1].color = (*top, 1)
     nt.links.new(ramp.outputs[0], bs.inputs['Base Color']); bs.inputs['Roughness'].default_value = 0.9
     bd.data.materials.append(m); fl.data.materials.append(m)
-    K.area('key', (-1.3, -1.6, 2.1), 260, 1.6, (1.0, 0.95, 0.9), tgt=(0, 0, 1.45))
-    K.area('fill', (1.6, -1.4, 1.5), 70, 2.0, (0.85, 0.92, 1.0), tgt=(0, 0, 1.4))
+    K.area('key', (-1.3, -1.6, 2.1), 120, 1.2, (1.0, 0.9, 0.8), tgt=(0, 0, 1.45))
+    K.area('fill', (1.6, -1.4, 1.5), 25, 2.0, (0.85, 0.92, 1.0), tgt=(0, 0, 1.4))
     K.area('rim', (0.9, 1.1, 2.0), 180, 0.8, (0.8, 0.9, 1.0), tgt=(0, 0, 1.5))
     K.area('bg_glow', (0, 2.0, 0.6), 120, 3.0, (0.5, 0.8, 1.0), tgt=(0, 3.5, 1.5))
 
@@ -39,8 +39,9 @@ def skin_detail(objs, pores=0.18, scale=900.0):
         if o.type != 'MESH': continue
         for m in o.data.materials:
             if not m or m.name in done or not m.use_nodes: continue
-            n = m.name.lower()
-            if not any(k in n for k in ('skin', 'body', 'human')) or any(k in n for k in ('eye', 'teeth', 'tongue', 'hair', 'brow', 'lash')): continue
+            n = (m.name + ' ' + o.name).lower()
+            print('dbg mat', o.name, m.name, flush=True)
+            if not ('high-poly' in n or any(k in n for k in ('skin', 'body', 'human'))) or any(k in n for k in ('eye', 'teeth', 'tongue', 'hair', 'brow', 'lash', 'tee', 'shirt', 'jean', 'pant', 'shoe', 'cloth')): continue
             nt = m.node_tree; bs = next((x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED'), None)
             if not bs: continue
             done.add(m.name)
@@ -55,6 +56,15 @@ def skin_detail(objs, pores=0.18, scale=900.0):
             old = bs.inputs['Normal'].links[0].from_socket if bs.inputs['Normal'].links else None
             if old is not None: nt.links.new(old, bump.inputs['Normal'])
             nt.links.new(bump.outputs['Normal'], bs.inputs['Normal'])
+            bc = bs.inputs['Base Color']; src = bc.links[0].from_socket if bc.links else None
+            if src is not None:
+                cn = nt.nodes.new('ShaderNodeTexNoise'); cn.inputs['Scale'].default_value = 25; cn.inputs['Detail'].default_value = 4
+                nt.links.new(tc.outputs['Object'], cn.inputs['Vector'])
+                blot = nt.nodes.new('ShaderNodeMix'); blot.data_type = 'RGBA'; blot.blend_type = 'MULTIPLY'
+                nt.links.new(cn.outputs['Fac'], blot.inputs['Factor']); blot.inputs['Factor'].default_value = 0.5
+                nt.links.new(src, blot.inputs[6]); blot.inputs[7].default_value = (0.86, 0.62, 0.52, 1)
+                tone = nt.nodes.new('ShaderNodeHueSaturation'); tone.inputs['Saturation'].default_value = 1.15; tone.inputs['Value'].default_value = 0.82
+                nt.links.new(blot.outputs[2], tone.inputs['Color']); nt.links.new(tone.outputs['Color'], bc)
             # uneven shine: T-zone oilier, cheeks drier
             rn = nt.nodes.new('ShaderNodeTexNoise'); rn.inputs['Scale'].default_value = 40
             rr = nt.nodes.new('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.32; rr.inputs['To Max'].default_value = 0.55
@@ -80,6 +90,9 @@ def actor(frames):
     arm, new = crew.seated(ACTOR, hips=HIPS, face=FACE, frames=frames, arms='lap', idle=1.0, seed=4)
     for o in new:                     # bald, clean-shaven look; plain teal tee (our own colour)
         if any(k in o.name.lower() for k in ('beard', 'moustache', 'mustache')): o.hide_render = True
+        if o.type == 'MESH' and any(k in o.name.lower() for k in ('tee', 'shirt', 'top')):     # plain mustard tee, no printed logo
+            tm = K.mat('tee', (0.42, 0.26, 0.04), 0.0, 0.85)
+            o.data.materials.clear(); o.data.materials.append(tm)
     skin_detail(new)
     return arm, new
 
