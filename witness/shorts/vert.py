@@ -25,10 +25,11 @@ stroke_text(d, (W/2, 270), HD[0], fit(HD[0], 118), (255, 255, 255), 9)
 stroke_text(d, (W/2, 420), HD[1], fit(HD[1], 170), (255, 45, 35), 11)
 f = fit(TAG, 44, W - 140); b = d.textbbox((W/2, 545), TAG, font=f, anchor='mm')
 d.rectangle((b[0]-18, b[1]-10, b[2]+18, b[3]+12), fill=(255, 214, 0)); d.text((W/2, 545), TAG, font=f, fill=(0, 0, 0), anchor='mm')
-stroke_text(d, (W/2, 1700), FT[0], ImageFont.truetype(FB, 64), (255, 255, 255), 4)
-stroke_text(d, (W/2, 1765), FT[1], ImageFont.truetype(FB, 40), (200, 200, 200), 3)
+if FT:
+    stroke_text(d, (W/2, 1700), FT[0], ImageFont.truetype(FB, 64), (255, 255, 255), 4)
+    stroke_text(d, (W/2, 1765), FT[1], ImageFont.truetype(FB, 40), (200, 200, 200), 3)
 PX0, PY0, PX1, PY1 = TJ.get('pic', [120, 138, 1800, 942])          # picture area of the 1920x1080 trailer (2.39:1 inside bars)
-pw = W; ph = int((PY1 - PY0) * W / (PX1 - PX0)); py = 640
+pw = W; ph = int((PY1 - PY0) * W / (PX1 - PX0)); py = TJ.get('py', 640)
 cf = fa(78)
 last = None
 for i in range(n + HOLD):
@@ -54,7 +55,7 @@ for i in range(n + HOLD):
         for p_ in pages:
             if p_[0][0]['s'] - 0.05 <= t: pg = p_
         for r, row in enumerate(pg):
-            txt = [x['w'].upper() for x in row]; full = ' '.join(txt); x = (W - d.textlength(full, font=cf)) / 2; y = py + ph + 70 + r * 100
+            txt = [x['w'].upper() for x in row]; full = ' '.join(txt); x = (W - d.textlength(full, font=cf)) / 2; y = py + ph + TJ.get('cap_gap', 70) + r * 100
             for x_w, s in zip(row, txt):
                 col = (255, 214, 0) if x_w['s'] - 0.05 <= t <= x_w['e'] + 0.1 else (255, 255, 255)
                 d.text((x, y), s, font=cf, fill=col, stroke_width=7, stroke_fill=(0, 0, 0)); x += d.textlength(s + ' ', font=cf)
@@ -67,7 +68,7 @@ for i in range(n + HOLD):
                 if t0 <= t < t1: alt = a0 + (a1 - a0) * (t - t0) / max(t1 - t0, 1e-6)
         if alt is not None:
             ok = t >= TJ['relight']; LB = TJ.get('alt_labels', ['ENGINES BACK  ·  ', 'FALLING  ·  ']); col = (60, 230, 90) if ok else ((255, 45, 35) if int(t * 2) % 2 == 0 else (255, 120, 100))
-            stroke_text(d, (W/2, 1560), (LB[0] if ok else LB[1]) + f'{int(alt) // 10 * 10:,} FT', fa(62), col, 6)
+            stroke_text(d, (W/2, TJ.get('alt_y', 1560)), (LB[0] if ok else LB[1]) + f'{int(alt) // 10 * 10:,} FT', fa(62), col, 6)
     for tx in TJ.get('texts', []):   # timed overlays on the picture: [t0, t1, text, size, [r,g,b], y offset from the picture centre]
         if tx[0] <= t <= tx[1]:
             a = min(1.0, (t - tx[0]) / 0.12, (tx[1] - t) / 0.12)
@@ -76,12 +77,12 @@ for i in range(n + HOLD):
             bg.paste(ov, (0, 0), ov)
     if t >= END:   # ending card over the picture (config 'end': [[text, size, colour, delay], ...]); a COMPLETE ending, never a cliffhanger
         ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
-        od.rectangle((0, py + ph + 30, W, py + ph + 520), fill=(0, 0, 0, int(210 * min(1.0, (t - END) / 0.4))))
+        EY = TJ.get('end_y', py + ph + 30); od.rectangle((0, EY, W, EY + 490), fill=(0, 0, 0, int(210 * min(1.0, (t - END) / 0.4))))
         EL = TJ.get('end', [['BUT THE ASH HAD', 92, [255, 255, 255], 0], ['BLINDED THE WINDSCREEN', 80, [255, 255, 255], 0],
                             ['HE LANDED IT ALMOST BLIND', 76, [255, 214, 0], 1.6], ['ALL 263 PEOPLE SURVIVED', 76, [60, 230, 90], 3.0]])
         for k_, (txt, sz, col, dl) in enumerate(EL):
             a = min(1.0, max(0.0, (t - END - dl) / 0.4))
-            stroke_text(od, (W/2, py + ph + 115 + k_ * 105), txt, fa(sz), tuple(col) + (int(255 * a),), 8)
+            stroke_text(od, (W/2, EY + 85 + k_ * 105), txt, fa(sz), tuple(col) + (int(255 * a),), 8)
         bg.paste(ov, (0, 0), ov)
     enc.stdin.write(bg.tobytes())
 enc.stdin.close(); enc.wait(); print('ok', n)

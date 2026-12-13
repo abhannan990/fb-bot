@@ -80,20 +80,22 @@ def fade(t, t0, t1, k=0.4):
 
 def finish(im, t, shots, subs):
     """im: graded 2.39:1 frame (any size) -> 1920x1080 with bars, subtitles, titles"""
-    fh = int(round(W * im.height / im.width))
-    if im.size != (W, fh): im = im.resize((W, fh), Image.LANCZOS)
-    can = Image.new('RGB', (W, H), (0, 0, 0)); y0 = (H - fh) // 2; can.paste(im, (0, y0))
+    fh = int(round(W * im.height / im.width)); x0 = 0
+    if fh > H:       # square / tall frames (Shorts-first stories): fit the height, pillarbox
+        fw = int(round(H * im.width / im.height)); im = im.resize((fw, H), Image.LANCZOS); x0 = (W - fw) // 2; fh = H
+    elif im.size != (W, fh): im = im.resize((W, fh), Image.LANCZOS)
+    can = Image.new('RGB', (W, H), (0, 0, 0)); y0 = (H - fh) // 2; can.paste(im, (x0, y0))
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for T in shots.get('titles', []):
         a = fade(t, T['t'], T['end'])
         if a <= 0: continue
         if T['style'] in ('tag', 'tag2'):
             yy = y0 + fh - (110 if T['style'] == 'tag' else 62)
-            d.text((96, yy), T['text'], font=font('BebasNeue-Regular.ttf', 44), fill=(235, 232, 222, int(235 * a)), anchor='ls')
-            if T['style'] == 'tag': d.rectangle((96, yy + 12, 96 + 90, yy + 15), fill=(214, 168, 72, int(235 * a)))
+            d.text((x0 + (56 if x0 else 96), yy), T['text'], font=font('BebasNeue-Regular.ttf', 44), fill=(235, 232, 222, int(235 * a)), anchor='ls')
+            if T['style'] == 'tag': d.rectangle((x0 + (56 if x0 else 96), yy + 12, x0 + (56 if x0 else 96) + 90, yy + 15), fill=(214, 168, 72, int(235 * a)))
         elif T['style'] == 'big':
             text_c(d, (W / 2, H / 2), T['text'], font('BebasNeue-Regular.ttf', 150), (240, 236, 226, int(245 * a)), spacing=18)
-    st = subs_at(subs, t)
+    st = None if shots.get('no_subs') else subs_at(subs, t)     # no_subs: the vertical Short draws its own captions
     if st:
         txt, who = st; f = font('Inter-Medium.otf', 38); yc = y0 + fh + (H - y0 - fh) / 2
         if who == 'narrator':     # the aircraft's own voice: soft blue, slanted, so it never reads as a crew member

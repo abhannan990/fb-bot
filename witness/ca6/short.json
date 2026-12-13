@@ -347,10 +347,7 @@
   "FELL 6 MILES"
  ],
  "tag": "41,000 FEET  \u00b7  274 PEOPLE  \u00b7  TRUE STORY",
- "foot": [
-  "W I T N E S S",
-  "China Airlines Flight 006  \u00b7  19 February 1985"
- ],
+ "foot": null,
  "alt": [
   [
    5.0,
@@ -440,5 +437,15 @@
    ],
    380
   ]
- ]
+ ],
+ "pic": [
+  420,
+  0,
+  1500,
+  1080
+ ],
+ "py": 595,
+ "cap_gap": 45,
+ "alt_y": 675,
+ "end_y": 1175
 }
