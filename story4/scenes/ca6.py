@@ -232,7 +232,7 @@ def x_breakout(dur):   # 7: out of the cloud base, the ocean close below, she pu
     ocean(-2900)
     r = B.plane(windows=0.0); B.engines(r, 'dead', dur, live={1: -5, 2: -5, 3: -5})
     fly(r, dur, [(0, 40, -35, 260), (2.0, 20, -18, 80), (4.0, 6, 2, 10), (dur, 0, 6, 20)])
-    c = B.cam(32)
+    c = B.cam(42)
     chase(c, r, dur, lambda u: (-85 + 15 * u, -45 + 25 * u, 26 - 8 * u), look_off=(0, -20, 0))     # above-left: the jet against the ocean
 
 
