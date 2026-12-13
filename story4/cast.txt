@@ -1,2 +1,2 @@
-crew_captain_tw,crew_fo_tw,crew_engineer_tw,man_south_asian,woman_young,man_african,woman_asian,old_man,man_heavy
-cast-blend-ca6
+kid_boy,mom_gum
+cast-blend-gum
