@@ -219,9 +219,9 @@ def device(H):
     pts, rad = [], []
     for i in range(19):
         th = math.radians(-18 + i * (170 / 18))
-        pts.append(tuple(E + up * (0.033 * math.cos(th)) - f * (0.024 * math.sin(th) + 0.012)))
+        pts.append(tuple(E + up * (0.022 * math.cos(th)) - f * (0.015 * math.sin(th) + 0.008)))
         rad.append(0.45 + 0.55 * min(1.0, i / 7))
-    body = K.poly_curve(pts, 0.0072, plastic('proc', (0.13, 0.12, 0.12)), name='ci_proc')
+    body = K.poly_curve(pts, 0.0052, plastic('proc', (0.13, 0.12, 0.12)), name='ci_proc')
     body.data.use_fill_caps = True
     for p, r in zip(body.data.splines[0].points, rad): p.radius = r
     mic = Vector(pts[2]) + R * 0.0045 + up * 0.002
@@ -480,11 +480,11 @@ def s_pulses(dur):      # 4 "turns it into tiny electric pulses,"  blue beads ra
 def s_skin(dur):        # 5 "and beams them through his skin."  cut-away slab of scalp: pulses cross the layers to the implant
     studio((0.06, 0.26, 0.42), (0.01, 0.05, 0.10))
     Z = 1.15; W = 0.5
-    layers = [('ci_epi', 0.012, (0.72, 0.48, 0.38)), ('ci_derm', 0.05, (0.74, 0.30, 0.28)), ('ci_fat', 0.07, (0.96, 0.76, 0.28)),
+    layers = [('ci_epi', 0.012, (0.55, 0.32, 0.24)), ('ci_derm', 0.05, (0.62, 0.16, 0.14)), ('ci_fat', 0.07, (0.92, 0.66, 0.12)),
               ('ci_bone', 0.06, (0.90, 0.85, 0.74))]
     z = Z
     for nm, th, col in layers:
-        m = K.mat(nm, col, 0.0, 0.55, sss=0.25 if nm != 'ci_bone' else 0.05)
+        m = K.mat(nm, col, 0.0, 0.55, sss=0.04)
         K.box((0, W / 2, z - th / 2), (W, W, th), m, bevel=0.002, name=nm); z -= th
     top = Z
     coil = K.cyl((0, 0, top + 0.016), 0.11, 0.03, plastic('coil5', (0.12, 0.12, 0.13)), name='coil5')
