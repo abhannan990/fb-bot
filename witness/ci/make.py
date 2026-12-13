@@ -38,6 +38,8 @@ if os.path.exists(TL):
     for i, b in enumerate(beats):
         b['start'] = starts[i]; b['dur'] = round((starts[i + 1] if i + 1 < len(beats) else end) - starts[i], 4)
     t = end
+COST = {5: 0.3, 7: 0.3}    # no actor in the skin slab and big cochlea shots (render s/frame relative to the face shots)
+for b_ in beats: b_['cost'] = COST.get(b_['shot'], 1.0)
 st = {b['shot']: b['start'] for b in beats}
 sfx = {   # studio mix: no engines, no air; a soft pad, risers into the reveals, a hit on "hears it as sound"
     'dies_eng': [], 'air': [(0, 0), (t, 0)], 'crackle': [(0, 0), (1, 0)], 'chimes': [], 'pa': 999,
