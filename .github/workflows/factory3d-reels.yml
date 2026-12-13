@@ -24,7 +24,7 @@ permissions:
 jobs:
   reels:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     defaults:
       run:
         working-directory: factory3d
@@ -68,6 +68,7 @@ jobs:
           fi
           for m in $MODES; do
             if [ "$m" = "scout" ]; then python scout.py || echo "scout failed";
+            elif [ "$m" = "scoutpayoff" ]; then python scout.py payoff || echo "scout failed";
             elif [ "$m" = "scoutpk" ]; then python scout.py pk || echo "scout failed";
             else python autopost.py $m; fi
           done

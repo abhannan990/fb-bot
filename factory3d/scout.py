@@ -31,6 +31,13 @@ PK_QUERIES = [
     "truck art pakistan making", "pakistan steel factory process", "peshawar factory making", "pakistan forging process",
     "faisalabad factory process", "pakistani craftsman making", "restoration pakistan rusty",
 ]
+PAYOFF_QUERIES = [  # videos where something actually happens (rescue, crash repair, extreme load, transformation)
+    "truck accident recovery pakistan", "overturned truck lifting crane pakistan", "pakistani mechanic rebuild accident car",
+    "accident truck repair pakistan", "rusty engine rebuild pakistan", "crane recovery pakistan", "heavy load truck pakistan dangerous",
+    "broken crankshaft repair pakistan", "lathe machine amazing repair pakistan", "welding broken part pakistan",
+    "bus accident repair pakistan", "tractor restoration pakistan", "old car restoration pakistan", "damaged truck chassis repair",
+    "amazing repair skills pakistan", "dangerous truck recovery", "engine rebuild from scrap pakistan",
+]
 PER_QUERY = 40
 OUT = Path("status")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
@@ -53,8 +60,9 @@ def last_upload(channel_id):
 
 
 def main():
-    pk = "pk" in sys.argv[1:]
-    queries = PK_QUERIES if pk else QUERIES
+    payoff = "payoff" in sys.argv[1:]
+    pk = "pk" in sys.argv[1:] or payoff
+    queries = PAYOFF_QUERIES if payoff else (PK_QUERIES if pk else QUERIES)
     OUT.mkdir(parents=True, exist_ok=True)
     flat = YoutubeDL({"quiet": True, "extract_flat": True, "skip_download": True, "ignoreerrors": True})
     chans = {}
@@ -100,7 +108,7 @@ def main():
     if not rows:
         print("no channels found (YouTube may be blocking this server)")
         return
-    name = "creators_pk" if pk else "creators"
+    name = "creators_payoff" if payoff else ("creators_pk" if pk else "creators")
     with open(OUT / f"{name}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
