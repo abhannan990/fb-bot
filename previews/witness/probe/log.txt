@@ -1,6 +1,6 @@
 == 15 2.0 10 540 960 16
-00:00.380  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast kid_boy 11 objects 3.2 s pinned to head: ['kid_boy.high-poly', 'kid_boy.teeth_base', 'kid_boy.tongue01', 'kid_boy.eyebrow001', 'kid_boy.eyelashes01']
+00:00.316  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast kid_boy 11 objects 2.4 s pinned to head: ['kid_boy.eyebrow001', 'kid_boy.teeth_base', 'kid_boy.tongue01', 'kid_boy.eyelashes01', 'kid_boy.high-poly']
 dbg lips slit kid_boy 0.0057 upper 182 reached 182 region 241 centre du [0.0065, 0.0063, 0.0063, 0.006, 0.006, 0.0057]
 dbg jawsel kid_boy n 1113 eval/data 31797 19158 z 1.091 1.198 fwd -0.104 0.011 mouth z 1.189 eyes z 1.257 keys [('Basis', 1.0), ('$md-$as-$ma-$ch', 0.15), ('$md-$ca-$ma-$ch', 0.74), ('$md-$af-$ma-$ch', 0.1), ('$md-universal-$ma-$ch-min$mu-$av$wg', 0.1), ('$md-universal-$ma-$ch-$av$mu-$av$wg', 0.89)] mods ['ARMATURE', 'MASK', 'NODES', 'MASK', 'MASK', 'SUBSURF']
 dbg jawsel kid_boy.male_casualsuit02 n 38 eval/data 2136 2136 z 1.095 1.136 fwd -0.097 -0.055 mouth z 1.189 eyes z 1.257 keys [] mods ['ARMATURE', 'SUBSURF']
@@ -28,20 +28,20 @@ dbg mat kid_boy.shoes02 kid_boy.shoes02
 dbg mat kid_boy.teeth_base kid_boy.teeth_base
 dbg mat kid_boy.tongue01 kid_boy.tongue01
 dbg headframe ec (-0.007, -0.078, 1.222) ear (-0.083, -0.0, 1.177) lat 0.078 n 13232 body kid_boy
-still 15 built in 22.2 s, RSS 1368 MB
-still 15 10 57.8 s (render 35.7 s)
+still 15 built in 16.5 s, RSS 1169 MB
+still 15 10 41.7 s (render 25.2 s)
 == 16 2.0 10 540 960 16
-00:00.331  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast mom_gum 11 objects 5.2 s pinned to head: ['mom_gum.eyelashes01', 'mom_gum.high-poly', 'mom_gum.eyebrow010', 'mom_gum.teeth_base', 'mom_gum.tongue01']
-dbg lips slit mom_gum 0.0044 upper 175 reached 175 region 237 centre du [0.005, 0.0049, 0.0049, 0.0046, 0.0046, 0.0044]
-dbg jawsel mom_gum n 1095 eval/data 37877 19158 z 1.295 1.405 fwd -0.104 0.015 mouth z 1.397 eyes z 1.463 keys [('Basis', 1.0), ('$md-$as-$fe-$ch', 0.01), ('$md-$as-$fe-$yn', 0.13), ('$md-$ca-$fe-$ch', 0.07), ('$md-$ca-$fe-$yn', 0.67), ('$md-$af-$fe-$yn', 0.09)] mods ['ARMATURE', 'MASK', 'NODES', 'MASK', 'MASK', 'SUBSURF']
-dbg jawsel mom_gum.female_casualsuit02 n 12 eval/data 2876 2876 z 1.29 1.317 fwd -0.105 -0.06 mouth z 1.397 eyes z 1.463 keys [] mods ['ARMATURE', 'SUBSURF']
-dbg teeth 2-means 0.006 0.0113 islands low 14
+00:00.270  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast mom_gum 11 objects 0.8 s pinned to head: ['mom_gum.eyebrow010', 'mom_gum.eyelashes01', 'mom_gum.teeth_base', 'mom_gum.high-poly', 'mom_gum.tongue01']
+dbg lips slit mom_gum 0.0042 upper 179 reached 179 region 244 centre du [0.0051, 0.0047, 0.0047, 0.0044, 0.0044, 0.0042]
+dbg jawsel mom_gum n 1083 eval/data 37877 19158 z 1.317 1.429 fwd -0.104 0.015 mouth z 1.421 eyes z 1.487 keys [('Basis', 1.0), ('$md-$as-$fe-$yn', 0.11), ('$md-$as-$fe-old', 0.03), ('$md-$ca-$fe-$yn', 0.57), ('$md-$ca-$fe-old', 0.17), ('$md-$af-$fe-$yn', 0.08)] mods ['ARMATURE', 'MASK', 'NODES', 'MASK', 'MASK', 'SUBSURF']
+dbg jawsel mom_gum.female_casualsuit02 n 13 eval/data 2876 2876 z 1.321 1.34 fwd -0.105 -0.086 mouth z 1.421 eyes z 1.487 keys [] mods ['ARMATURE', 'SUBSURF']
+dbg teeth 2-means 0.0061 0.0115 islands low 14
 dbg teeth islands mom_gum.teeth_base 33 lower verts 882 of 3868
-dbg jawsel mom_gum.teeth_base n 882 eval/data 3868 3868 z 1.396 1.409 fwd -0.038 -0.004 mouth z 1.397 eyes z 1.463 keys [] mods ['SUBSURF']
-dbg jawsel mom_gum.tongue01 n 182 eval/data 226 226 z 1.388 1.407 fwd -0.077 -0.009 mouth z 1.397 eyes z 1.463 keys [] mods ['SUBSURF']
-dbg blink mom_gum.rig mom_gum 368 verts, eye r 0.0101
-dbg jaw mom_gum.rig meshes 4 mouth (-0.0, -0.13, 1.397)
+dbg jawsel mom_gum.teeth_base n 882 eval/data 3868 3868 z 1.42 1.433 fwd -0.038 -0.004 mouth z 1.421 eyes z 1.487 keys [] mods ['SUBSURF']
+dbg jawsel mom_gum.tongue01 n 182 eval/data 226 226 z 1.411 1.431 fwd -0.078 -0.009 mouth z 1.421 eyes z 1.487 keys [] mods ['SUBSURF']
+dbg blink mom_gum.rig mom_gum 366 verts, eye r 0.0101
+dbg jaw mom_gum.rig meshes 4 mouth (-0.0, -0.14, 1.421)
 dbg mat mom_gum mom_gum.body
 dbg skin detail mom_gum mom_gum.body
 dbg mat mom_gum mom_gum.nipple
@@ -59,11 +59,11 @@ dbg mat mom_gum.high-poly mom_gum.high-poly
 dbg mat mom_gum.shoes05 mom_gum.shoes05
 dbg mat mom_gum.teeth_base mom_gum.teeth_base
 dbg mat mom_gum.tongue01 mom_gum.tongue01
-still 16 built in 34.0 s, RSS 1487 MB
-still 16 10 93.6 s (render 59.6 s)
+still 16 built in 3.1 s, RSS 917 MB
+still 16 10 19.3 s (render 16.3 s)
 == 17 2.0 10 540 960 16
-00:00.339  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast kid_boy 11 objects 3.3 s pinned to head: ['kid_boy.eyelashes01', 'kid_boy.high-poly', 'kid_boy.eyebrow001', 'kid_boy.teeth_base', 'kid_boy.tongue01']
+00:00.257  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast kid_boy 11 objects 2.4 s pinned to head: ['kid_boy.eyebrow001', 'kid_boy.eyelashes01', 'kid_boy.high-poly', 'kid_boy.teeth_base', 'kid_boy.tongue01']
 dbg lips slit kid_boy 0.0057 upper 182 reached 182 region 241 centre du [0.0065, 0.0063, 0.0063, 0.006, 0.006, 0.0057]
 dbg jawsel kid_boy n 1113 eval/data 31797 19158 z 1.091 1.198 fwd -0.104 0.011 mouth z 1.189 eyes z 1.257 keys [('Basis', 1.0), ('$md-$as-$ma-$ch', 0.15), ('$md-$ca-$ma-$ch', 0.74), ('$md-$af-$ma-$ch', 0.1), ('$md-universal-$ma-$ch-min$mu-$av$wg', 0.1), ('$md-universal-$ma-$ch-$av$mu-$av$wg', 0.89)] mods ['ARMATURE', 'MASK', 'NODES', 'MASK', 'MASK', 'SUBSURF']
 dbg jawsel kid_boy.male_casualsuit02 n 38 eval/data 2136 2136 z 1.095 1.136 fwd -0.097 -0.055 mouth z 1.189 eyes z 1.257 keys [] mods ['ARMATURE', 'SUBSURF']
@@ -91,16 +91,16 @@ dbg mat kid_boy.shoes02 kid_boy.shoes02
 dbg mat kid_boy.teeth_base kid_boy.teeth_base
 dbg mat kid_boy.tongue01 kid_boy.tongue01
 dbg headframe ec (-0.007, -0.078, 1.222) ear (-0.083, -0.0, 1.177) lat 0.078 n 13232 body kid_boy
-cast mom_gum 11 objects 6.7 s pinned to head: ['mom_gum.high-poly', 'mom_gum.teeth_base', 'mom_gum.eyelashes01', 'mom_gum.eyebrow010', 'mom_gum.tongue01']
-dbg lips slit mom_gum.001 0.0044 upper 175 reached 175 region 237 centre du [0.005, 0.0049, 0.0049, 0.0046, 0.0046, 0.0044]
-dbg jawsel mom_gum.001 n 1095 eval/data 37877 19158 z 1.295 1.405 fwd -0.104 0.015 mouth z 1.397 eyes z 1.463 keys [('Basis', 1.0), ('$md-$as-$fe-$ch', 0.01), ('$md-$as-$fe-$yn', 0.13), ('$md-$ca-$fe-$ch', 0.07), ('$md-$ca-$fe-$yn', 0.67), ('$md-$af-$fe-$yn', 0.09)] mods ['ARMATURE', 'MASK', 'NODES', 'MASK', 'MASK', 'SUBSURF']
-dbg jawsel mom_gum.female_casualsuit02 n 12 eval/data 2876 2876 z 1.29 1.317 fwd -0.105 -0.06 mouth z 1.397 eyes z 1.463 keys [] mods ['ARMATURE', 'SUBSURF']
-dbg teeth 2-means 0.006 0.0113 islands low 14
+cast mom_gum 11 objects 2.7 s pinned to head: ['mom_gum.teeth_base', 'mom_gum.tongue01', 'mom_gum.high-poly', 'mom_gum.eyelashes01', 'mom_gum.eyebrow010']
+dbg lips slit mom_gum.001 0.0042 upper 179 reached 179 region 244 centre du [0.0051, 0.0047, 0.0047, 0.0044, 0.0044, 0.0042]
+dbg jawsel mom_gum.001 n 1083 eval/data 37877 19158 z 1.317 1.429 fwd -0.104 0.015 mouth z 1.421 eyes z 1.487 keys [('Basis', 1.0), ('$md-$as-$fe-$yn', 0.11), ('$md-$as-$fe-old', 0.03), ('$md-$ca-$fe-$yn', 0.57), ('$md-$ca-$fe-old', 0.17), ('$md-$af-$fe-$yn', 0.08)] mods ['ARMATURE', 'MASK', 'NODES', 'MASK', 'MASK', 'SUBSURF']
+dbg jawsel mom_gum.female_casualsuit02 n 13 eval/data 2876 2876 z 1.321 1.34 fwd -0.105 -0.086 mouth z 1.421 eyes z 1.487 keys [] mods ['ARMATURE', 'SUBSURF']
+dbg teeth 2-means 0.0061 0.0115 islands low 14
 dbg teeth islands mom_gum.teeth_base 33 lower verts 882 of 3868
-dbg jawsel mom_gum.teeth_base n 882 eval/data 3868 3868 z 1.396 1.409 fwd -0.038 -0.004 mouth z 1.397 eyes z 1.463 keys [] mods ['SUBSURF']
-dbg jawsel mom_gum.tongue01 n 182 eval/data 226 226 z 1.388 1.407 fwd -0.077 -0.009 mouth z 1.397 eyes z 1.463 keys [] mods ['SUBSURF']
-dbg blink mom_gum.rig.001 mom_gum.001 368 verts, eye r 0.0101
-dbg jaw mom_gum.rig.001 meshes 4 mouth (-0.0, -0.13, 1.397)
+dbg jawsel mom_gum.teeth_base n 882 eval/data 3868 3868 z 1.42 1.433 fwd -0.038 -0.004 mouth z 1.421 eyes z 1.487 keys [] mods ['SUBSURF']
+dbg jawsel mom_gum.tongue01 n 182 eval/data 226 226 z 1.411 1.431 fwd -0.078 -0.009 mouth z 1.421 eyes z 1.487 keys [] mods ['SUBSURF']
+dbg blink mom_gum.rig.001 mom_gum.001 366 verts, eye r 0.0101
+dbg jaw mom_gum.rig.001 meshes 4 mouth (-0.0, -0.14, 1.421)
 dbg mat mom_gum.001 mom_gum.body.001
 dbg skin detail mom_gum.001 mom_gum.body.001
 dbg mat mom_gum.001 mom_gum.nipple.001
@@ -118,11 +118,11 @@ dbg mat mom_gum.high-poly mom_gum.high-poly
 dbg mat mom_gum.shoes05 mom_gum.shoes05
 dbg mat mom_gum.teeth_base mom_gum.teeth_base
 dbg mat mom_gum.tongue01 mom_gum.tongue01
-still 17 built in 58.7 s, RSS 2061 MB
-still 17 10 105.7 s (render 47.0 s)
+still 17 built in 23.3 s, RSS 1436 MB
+still 17 10 45.0 s (render 21.6 s)
 == 0 2.0 20 540 960 12
-00:00.330  cycles           | WARNING CUEW initialization failed: Error opening the library
-cast kid_boy 11 objects 3.3 s pinned to head: ['kid_boy.high-poly', 'kid_boy.eyebrow001', 'kid_boy.eyelashes01', 'kid_boy.teeth_base', 'kid_boy.tongue01']
+00:00.266  cycles           | WARNING CUEW initialization failed: Error opening the library
+cast kid_boy 11 objects 2.5 s pinned to head: ['kid_boy.eyelashes01', 'kid_boy.high-poly', 'kid_boy.teeth_base', 'kid_boy.tongue01', 'kid_boy.eyebrow001']
 dbg lips slit kid_boy 0.0057 upper 182 reached 182 region 241 centre du [0.0065, 0.0063, 0.0063, 0.006, 0.006, 0.0057]
 dbg jawsel kid_boy n 1113 eval/data 31797 19158 z 1.091 1.198 fwd -0.104 0.011 mouth z 1.189 eyes z 1.257 keys [('Basis', 1.0), ('$md-$as-$ma-$ch', 0.15), ('$md-$ca-$ma-$ch', 0.74), ('$md-$af-$ma-$ch', 0.1), ('$md-universal-$ma-$ch-min$mu-$av$wg', 0.1), ('$md-universal-$ma-$ch-$av$mu-$av$wg', 0.89)] mods ['ARMATURE', 'MASK', 'NODES', 'MASK', 'MASK', 'SUBSURF']
 dbg jawsel kid_boy.male_casualsuit02 n 38 eval/data 2136 2136 z 1.095 1.136 fwd -0.097 -0.055 mouth z 1.189 eyes z 1.257 keys [] mods ['ARMATURE', 'SUBSURF']
