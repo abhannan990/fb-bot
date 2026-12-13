@@ -10,7 +10,7 @@
    "post": 0.05,
    "emo": 0.85,
    "cfg": 0.35,
-   "seed": 7
+   "seed": 21
   },
   {
    "id": "l2",
@@ -118,9 +118,9 @@
    "text": "Seven years? More like three days.",
    "at": 27.4,
    "post": 0.05,
-   "emo": 1.0,
-   "cfg": 0.3,
-   "seed": 7
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 23
   },
   {
    "id": "l13",

@@ -8,7 +8,7 @@ N = 'narrator'
 E = lambda emo=0.7, cfg=0.35, seed=7: {'emo': emo, 'cfg': cfg, 'seed': seed}
 # (shot, dur, [(offset, who, text, extra)])   shots live in story4/scenes/gum.py
 BEATS = [
-    (0, 2.0, [(0.1, N, 'You just swallowed your gum.', E(0.85))]),                      # boy chewing -> gulp, eyes wide
+    (0, 2.0, [(0.1, N, 'You just swallowed your gum.', E(0.85, 0.35, 21))]),                      # boy chewing -> gulp, eyes wide
     (1, 3.2, [(0.0, N, 'Your mom said it stays inside you for seven years.', E(0.8))]),  # mom wagging finger
     (2, 1.4, [(0.0, N, "Let's follow it.", E(0.9))]),                                  # camera dives into the mouth
     (3, 2.4, [(0.0, N, 'It slides down a tube right behind your heart,', E(0.7))]),    # x-ray: gum down the oesophagus, heart beating
@@ -19,7 +19,7 @@ BEATS = [
     (8, 3.8, [(0.0, N, 'So your stomach squeezes harder, and shoves it into eight metres of twisting intestine.', E(0.8))]),
     (9, 2.4, [(0.0, N, 'For two days it rides along with your food,', E(0.7))]),       # gum rides through the coils
     (10, 2.0, [(0.0, N, 'until it comes out the other end.', E(0.9))]),                 # boy on toilet door, flush
-    (11, 2.4, [(0.0, N, 'Seven years? More like three days.', E(1.0, 0.3))]),          # boy grins at mom
+    (11, 2.4, [(0.0, N, 'Seven years? More like three days.', E(0.9, 0.35, 23))]),          # boy grins at mom
     (12, 2.2, [(0.0, N, 'But swallow a whole pack every day,', E(0.7))]),               # boy stuffing many pieces
     (13, 3.0, [(0.0, N, 'and it can glue into one giant ball that blocks everything.', E(0.9))]),  # pieces merge, gut blocked
     (14, 3.2, [(0.0, N, 'Doctors have had to pull them out of kids.', E(0.9))]),        # gloved hands pull out the gum ball
