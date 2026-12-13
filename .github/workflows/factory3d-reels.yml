@@ -4,7 +4,7 @@ name: Factory 3D Reels
 # Only creators with written permission in factory3d/approved_channels.yaml are ever posted.
 on:
   schedule:
-    - cron: "7 */4 * * *"   # every 4 hours (6 Reels a day), only from creators with written permission
+    - cron: "7 */5 * * *"   # every 5 hours, only from creators who gave permission
   workflow_dispatch:
     inputs:
       modes:

@@ -247,13 +247,14 @@ def do_queue(cfg):
                 words = json.loads(pw.read_text(encoding="utf-8"))["words"]
             creator = item.get("channel") or meta.get("uploader") or "the creator"
             out_dir = work / Path(item["plan"]).stem
-            reel = montage.render(src, plan, cfg, out_dir, f"video: {creator} on youtube", words)
+            show_credit = cfg.get("edit", {}).get("show_credit", True)
+            reel = montage.render(src, plan, cfg, out_dir, f"video: {creator} on youtube" if show_credit else "", words)
             sheet = Path("status") / f"{qf.stem}_check.jpg"
             montage.contact_sheet(reel, sheet)
             tags = " ".join("#" + t for t in plan.get("hashtags", []))
             mc = (out_dir / "music.txt").read_text(encoding="utf-8").strip() if (out_dir / "music.txt").exists() else ""
             credit = (ch or {}).get("credit") or f"{creator} on YouTube"
-            caption = (f"{plan.get('description', '')}\n\nVideo: {credit}" + (" (shared with permission)" if ch else "")
+            caption = (f"{plan.get('description', '')}" + (f"\n\nVideo: {credit}" if show_credit else "")
                        + (f"\nMusic: {mc}" if mc else "") + f"\n\n{tags}")
             result = {"reel_seconds": round(montage._dur(reel), 1), "when": f"{dt.datetime.utcnow():%Y-%m-%d %H:%M} UTC"}
             if test:

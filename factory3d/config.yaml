@@ -21,6 +21,7 @@ clip:
   language: en                # spoken language of the source videos (stops Whisper guessing wrong)        # tiny / base / small / medium. Bigger = better captions, slower
 
 edit:
+  show_credit: false          # creators allowed use without credit (abdul, 2026-12-13)
   voiceover: true             # AI voice reads the hook over the first seconds (adds originality)
   voice: en-US-AndrewNeural   # any edge-tts voice
   caption_words_per_line: 3
