@@ -21,21 +21,22 @@ top = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(top)
 def fit(s, size, maxw=W - 90):
     while size > 30 and d.textlength(s, font=fa(size)) > maxw: size -= 4
     return fa(size)
-stroke_text(d, (W/2, 270), HD[0], fit(HD[0], 118), (255, 255, 255), 9)
-stroke_text(d, (W/2, 420), HD[1], fit(HD[1], 170), (255, 45, 35), 11)
-f = fit(TAG, 44, W - 140); b = d.textbbox((W/2, 545), TAG, font=f, anchor='mm')
-d.rectangle((b[0]-18, b[1]-10, b[2]+18, b[3]+12), fill=(255, 214, 0)); d.text((W/2, 545), TAG, font=f, fill=(0, 0, 0), anchor='mm')
+if not TJ.get('plain'):     # plain = explainer look: no header/tag, the picture is the whole screen
+    stroke_text(d, (W/2, 270), HD[0], fit(HD[0], 118), (255, 255, 255), 9)
+    stroke_text(d, (W/2, 420), HD[1], fit(HD[1], 170), (255, 45, 35), 11)
+    f = fit(TAG, 44, W - 140); b = d.textbbox((W/2, 545), TAG, font=f, anchor='mm')
+    d.rectangle((b[0]-18, b[1]-10, b[2]+18, b[3]+12), fill=(255, 214, 0)); d.text((W/2, 545), TAG, font=f, fill=(0, 0, 0), anchor='mm')
 if FT:
     stroke_text(d, (W/2, 1700), FT[0], ImageFont.truetype(FB, 64), (255, 255, 255), 4)
     stroke_text(d, (W/2, 1765), FT[1], ImageFont.truetype(FB, 40), (200, 200, 200), 3)
 SHADE = Image.new('RGBA', (W, H), (0, 0, 0, 0))
 if TJ.get('shade'):
     sa = np.zeros((H, W, 4), np.uint8); yy = np.arange(H)[:, None]
-    top_a = np.clip((640 - yy) / 640.0, 0, 1) * 170; bot_a = np.clip((yy - 1250) / 400.0, 0, 1) * 150
+    top_a = np.clip((640 - yy) / 640.0, 0, 1) * (0 if TJ.get('plain') else 170); bot_a = np.clip((yy - 1250) / 400.0, 0, 1) * 150
     sa[..., 3] = np.maximum(top_a, bot_a).astype(np.uint8).repeat(W, 1); SHADE = Image.fromarray(sa, 'RGBA')
 PX0, PY0, PX1, PY1 = TJ.get('pic', [120, 138, 1800, 942])          # picture area of the 1920x1080 trailer (2.39:1 inside bars)
 pw = W; ph = int((PY1 - PY0) * W / (PX1 - PX0)); py = TJ.get('py', 640)
-cf = fa(78)
+cf = fa(TJ.get('cap_size', 78)); CW = TJ.get('cap_words')
 last = None
 for i in range(n + HOLD):
     raw = dec.stdout.read(SW * SH * 3) if i < n else b''
@@ -49,14 +50,18 @@ for i in range(n + HOLD):
     d = ImageDraw.Draw(bg); d.line((0, py - 2, W, py - 2), fill=(255, 214, 0), width=4); d.line((0, py + ph + 1, W, py + ph + 1), fill=(255, 214, 0), width=4)
     if TJ.get('shade'): bg.paste(SHADE, (0, 0), SHADE)     # full-frame Shorts: darken behind the header and captions
     bg.paste(top, (0, 0), top)
-    ln = None if t >= END else next((l for l in lines if l['start'] - 0.1 <= t <= l['end'] + 0.35), None)
+    ln = None if t >= END else next((l for l in reversed(lines) if l['start'] - 0.1 <= t <= l['end'] + 0.35), None)
     if ln:   # big captions, 1-2 lines, the spoken word in yellow
-        words = ln['words']; rows = [[]]; 
+        words = [w for w in ln['words'] if w['w'].strip(' .,!?')]; rows = [[]]
+        if CW:   # short punchy captions: CW words at a time on ONE row
+            rows = [words[k:k + CW] for k in range(0, len(words), CW)]
+            if len(rows) > 1 and len(rows[-1]) == 1: last_ = rows.pop(); rows[-1] = rows[-1] + last_
+            words = []
         for w in words:
             test = ' '.join(x['w'] for x in rows[-1] + [w]).upper()
             if d.textlength(test, font=cf) > W - 120 and rows[-1]: rows.append([w])
             else: rows[-1].append(w)
-        pages = [rows[k:k + 2] for k in range(0, len(rows), 2)]
+        pages = [rows[k:k + 2] for k in range(0, len(rows), 2)] if not CW else [[r] for r in rows]
         pg = pages[0]
         for p_ in pages:
             if p_[0][0]['s'] - 0.05 <= t: pg = p_
