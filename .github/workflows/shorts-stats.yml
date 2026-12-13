@@ -1,0 +1,43 @@
+name: Shorts - per-video stats (why do some Shorts get no views?)
+# Push research/shorts-stats.txt to run. Writes research/stats/<CH>.json (title, views, status, upload time, flags).
+# ~5 quota units per channel.
+on:
+  push:
+    paths: [research/shorts-stats.txt]
+permissions: { contents: write }
+jobs:
+  stats:
+    strategy: { fail-fast: false, max-parallel: 1, matrix: { ch: [MILITARY, FACTORY, MARKETS, WHATIF] } }
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - env:
+          CH: ${{ matrix.ch }}
+          YT_CLIENT_ID: ${{ secrets[format('YT_{0}_CLIENT_ID', matrix.ch)] || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets[format('YT_{0}_CLIENT_SECRET', matrix.ch)] || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets[format('YT_{0}_REFRESH_TOKEN', matrix.ch)] }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from explainer import upload as U
+          tok = U.token(); ch = U._get("channels?part=contentDetails,snippet,statistics&mine=true", tok)["items"][0]
+          pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+          its = U._get(f"playlistItems?part=snippet&maxResults=25&playlistId={pl}", tok).get("items", [])
+          ids = ",".join(x["snippet"]["resourceId"]["videoId"] for x in its)
+          vs = U._get(f"videos?part=snippet,status,statistics,contentDetails&id={ids}", tok).get("items", []) if ids else []
+          out = dict(channel=ch["snippet"]["title"], subs=ch["statistics"].get("subscriberCount"), videos=[
+            dict(id=v["id"], title=v["snippet"]["title"], published=v["snippet"]["publishedAt"], cat=v["snippet"].get("categoryId"),
+                 tags=len(v["snippet"].get("tags", [])), lang=v["snippet"].get("defaultAudioLanguage"),
+                 views=v["statistics"].get("viewCount"), likes=v["statistics"].get("likeCount"), dur=v["contentDetails"]["duration"],
+                 status={k: v["status"].get(k) for k in ("privacyStatus", "uploadStatus", "madeForKids", "selfDeclaredMadeForKids", "containsSyntheticMedia", "license", "embeddable", "publicStatsViewable")})
+            for v in vs])
+          os.makedirs("research/stats", exist_ok=True); json.dump(out, open(f"research/stats/{os.environ['CH']}.json", "w"), indent=1)
+          print(json.dumps(out, indent=1)[:3000])
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/stats; git commit -qm "shorts stats ${{ matrix.ch }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
