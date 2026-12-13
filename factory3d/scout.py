@@ -78,12 +78,15 @@ def main():
             c["queries"].add(q)
         print(f"{q}: {len(chans)} channels so far", flush=True)
 
-    ranked = sorted(chans.values(), key=lambda c: -max(c["views"] or [0]))[:120]
+    ranked = sorted(chans.values(), key=lambda c: -max(c["views"] or [0]))[:80]
     rows = []
     today = dt.date.today()
+    name = "creators_payoff" if payoff else ("creators_pk" if pk else "creators")
+    chan_dl = YoutubeDL({"quiet": True, "extract_flat": True, "skip_download": True, "ignoreerrors": True,
+                         "playlistend": 30, "socket_timeout": 20})  # only the newest 30 videos: listing whole channels was too slow
     for i, c in enumerate(ranked):
         url = f"https://www.youtube.com/channel/{c['id']}/videos"
-        info = flat.extract_info(url, download=False)
+        info = chan_dl.extract_info(url, download=False)
         if not info:
             continue
         ents = [e for e in (info.get("entries") or []) if e][:30]
@@ -104,17 +107,22 @@ def main():
             "found_by": "; ".join(sorted(c["queries"]))[:120],
         })
         print(f"[{i + 1}/{len(ranked)}] {c['name']}: subs {info.get('channel_follower_count')}, last {last}", flush=True)
+        if len(rows) % 10 == 0:
+            save(rows, name)  # partial results survive a timeout
 
     if not rows:
         print("no channels found (YouTube may be blocking this server)")
         return
-    name = "creators_payoff" if payoff else ("creators_pk" if pk else "creators")
+    save(rows, name)
+    print(f"saved {len(rows)} channels to {OUT.resolve()}")
+
+
+def save(rows, name):
     with open(OUT / f"{name}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
     (OUT / f"{name}.json").write_text(json.dumps(rows, indent=1, default=str), encoding="utf-8")
-    print(f"saved {len(rows)} channels to {OUT.resolve()}")
 
 
 if __name__ == "__main__":
