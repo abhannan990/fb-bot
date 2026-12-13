@@ -133,6 +133,16 @@ CAST = [
     dict(name='crew_attendant', gender=0.0, age=0.53, muscle=0.45, weight=0.45, height=0.5, race=(0.04, 0.93, 0.03),
          skin=['young_caucasian_female2', 'young_caucasian_female'], hair=['ponytail01'], brows='eyebrow010', chair=['hair_to_shoulder'], hc1=(0.1, 0.06, 0.03), hc2=(0.03, 0.018, 0.01), iris=(0.15, 0.25, 0.3),
          wear=[['toigo_female_suit', 'toigo_female_suit_2'], ['toigo_flats']]),
+    # WITNESS crew of a 1985 Taiwanese airline (China Airlines 006 story): fictional East Asian faces, same uniform
+    dict(name='crew_captain_tw', hthick=0.8, gender=1.0, age=0.68, muscle=0.5, weight=0.55, height=0.5, race=(0.94, 0.04, 0.02),
+         skin=['middleage_asian_male'], hair=['short02'], brows='eyebrow001', chair=['basic_short_hair'], hc1=(0.03, 0.026, 0.024), hc2=(0.008, 0.007, 0.006), iris=(0.06, 0.035, 0.02),
+         wear=[['toigo_male_suit_tie_and_jacket'], ['shoes04', 'shoes02']]),
+    dict(name='crew_fo_tw', hthick=0.8, gender=1.0, age=0.5, muscle=0.55, weight=0.45, height=0.55, race=(0.94, 0.04, 0.02),
+         skin=['middleage_asian_male'], hair=['short01'], brows='eyebrow001', chair=['short_crown', 'basic_short_hair'], hc1=(0.018, 0.015, 0.013), hc2=(0.004, 0.0035, 0.003), iris=(0.05, 0.03, 0.02),
+         wear=[['toigo_male_suit_tie_and_jacket'], ['shoes04', 'shoes02']]),
+    dict(name='crew_engineer_tw', hthick=0.7, gender=1.0, age=0.6, muscle=0.45, weight=0.6, height=0.48, race=(0.94, 0.04, 0.02),
+         skin=['middleage_asian_male'], hair=['short03'], brows='eyebrow004', chair=['basic_short_hair'], hc1=(0.05, 0.045, 0.04), hc2=(0.015, 0.013, 0.012), iris=(0.06, 0.035, 0.02),
+         wear=[['toigo_male_suit_tie_and_jacket'], ['shoes04', 'shoes02']]),
 ]
 BVH = os.environ.get('BVH', '')
 if BVH: CAST = CAST[:1]

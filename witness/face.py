@@ -12,7 +12,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 24
 WHO = {'captain': 'crew_captain', 'fo': 'crew_fo', 'engineer': 'crew_engineer', 'attendant': 'crew_attendant',
        'passenger': 'woman_young', 'passenger2': 'man_south_asian'}
-RINGS = {'crew_captain': 4, 'crew_fo': 3, 'crew_engineer': 3, 'crew_attendant': 0}
+RINGS = {'crew_captain': 4, 'crew_fo': 3, 'crew_engineer': 3, 'crew_attendant': 0,
+         'crew_captain_tw': 4, 'crew_fo_tw': 3, 'crew_engineer_tw': 3}
+base = lambda n: n[:-3] if n and n.endswith('_tw') else n      # story variants of the crew speak as the same role
 JAW_GAIN, JAW_MAX = 0.6, 0.4   # r33: up to ~35% of the 20 deg key reads as natural speech; wider shows stretched inner lips
 JAW_DEG = 20.0          # r21: 13 deg read as closed lips in the dim cockpit
 
@@ -355,7 +357,7 @@ def drive(story, beat_start, dur):
     M = json.load(open(p)); fps = M.get('fps', FPS)
     arms = {}
     for a in bpy.data.objects:
-        if a.type == 'ARMATURE' and a.get('cast') and a.get('jaw_meshes'): arms.setdefault(a['cast'], []).append(a)
+        if a.type == 'ARMATURE' and a.get('cast') and a.get('jaw_meshes'): arms.setdefault(base(a['cast']), []).append(a)
     n = 0
     for ln in M['lines']:
         who = WHO.get(ln['who'])

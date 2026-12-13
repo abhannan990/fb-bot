@@ -4,7 +4,8 @@ import bpy, glob, os, time
 from mathutils import Vector
 
 NAMES = ['man_south_asian', 'man_runner', 'man_african', 'man_heavy', 'woman_young', 'woman_african', 'woman_asian', 'old_man',
-         'crew_captain', 'crew_fo', 'crew_engineer', 'crew_attendant']
+         'crew_captain', 'crew_fo', 'crew_engineer', 'crew_attendant',
+         'crew_captain_tw', 'crew_fo_tw', 'crew_engineer_tw']
 
 
 def path():
