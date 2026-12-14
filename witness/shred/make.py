@@ -10,17 +10,17 @@ H = os.path.dirname(os.path.abspath(__file__))
 N = 'narrator'
 E = lambda emo=0.7, cfg=0.35, seed=7: {'emo': emo, 'cfg': cfg, 'seed': seed}
 BEATS = [
-    (0, 2.6, [(0.1, N, 'Every year, America shreds five thousand tons of its own money.', E(0.85, 0.35, 21))]),
-    (1, 2.0, [(0.0, N, "Here's where your old dollar goes.", E(0.8))]),
-    (2, 3.0, [(0.0, N, 'At a Federal Reserve bank, every bill goes through a machine.', E(0.7))]),
-    (3, 2.6, [(0.0, N, 'Sensors check it for tears, holes, dirt, and writing.', E(0.75))]),
-    (4, 2.8, [(0.0, N, 'Fake bills get pulled out, and handed to experts.', E(0.85))]),
-    (5, 2.6, [(0.0, N, 'Too worn out? It gets shredded, right there on the spot.', E(0.9, 0.35, 23))]),
-    (6, 3.4, [(0.0, N, 'A one dollar bill lasts about six years. A hundred, about fifteen.', E(0.75))]),
-    (7, 3.0, [(0.0, N, 'And the shreds? In New Orleans, they became compost for gardens.', E(0.8))]),
-    (8, 2.4, [(0.0, N, 'In Boston, they were burned to make electricity.', E(0.8))]),
-    (9, 2.4, [(0.0, N, 'And in Salt Lake City, they helped make cement.', E(0.8))]),
-    (10, 3.4, [(0.0, N, 'So your dollar never really dies. It might just end up growing tomatoes.', E(0.9, 0.35, 23))]),
+    (0, 2.6, [(0.1, N, 'Every year, America shreds five thousand tons of its own money.', E(1.0, 0.3, 21))]),
+    (1, 2.0, [(0.0, N, "Here's where your old dollar goes.", E(0.95))]),
+    (2, 3.0, [(0.0, N, 'At a Federal Reserve bank, every bill goes through a machine.', E(0.9))]),
+    (3, 2.6, [(0.0, N, 'Sensors check it for tears, holes, dirt, and writing.', E(0.95))]),
+    (4, 2.8, [(0.0, N, 'Fake bills get pulled out, and handed to experts.', E(1.0))]),
+    (5, 2.6, [(0.0, N, 'Too worn out? It gets shredded, right there on the spot.', E(1.0, 0.3, 23))]),
+    (6, 3.4, [(0.0, N, 'A one dollar bill lasts about six years. A hundred, about fifteen.', E(0.95))]),
+    (7, 3.0, [(0.0, N, 'And the shreds? In New Orleans, they became compost for gardens.', E(0.95))]),
+    (8, 2.4, [(0.0, N, 'In Boston, they were burned to make electricity.', E(0.95))]),
+    (9, 2.4, [(0.0, N, 'And in Salt Lake City, they helped make cement.', E(0.95))]),
+    (10, 3.4, [(0.0, N, 'So your dollar never really dies. It might just end up growing tomatoes.', E(1.0, 0.3, 23))]),
 ]
 beats, lines, t, n = [], [], 0.0, 0
 for shot, dur, ls in BEATS:
