@@ -278,7 +278,7 @@ export function gauge() {
   const nm = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.15, 0.004), new THREE.MeshBasicMaterial({ color: 0xd11a1a })); nm.position.y = 0.06; needle.add(nm);
   const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.01, 20), std(0x222222)); hub.rotation.x = Math.PI / 2; needle.add(hub);
   // value 0..400 -> needle angle (canvas angle A measured clockwise from +x on a y-down canvas)
-  g.userData.set = v => { const a = Math.PI * 0.75 + v / 400 * Math.PI * 1.5; needle.rotation.z = -(a) - Math.PI / 2 + Math.PI; };
+  g.userData.set = v => { const a = Math.PI * 0.75 + v / 400 * Math.PI * 1.5; needle.rotation.z = -a - Math.PI / 2; };
   return shadowAll(g);
 }
 

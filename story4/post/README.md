@@ -7,3 +7,4 @@ The poster (shorts-post.yml) posts story4/post/<ch>.json with secret YT_<CH>_REF
 - whatif.json   -> posts to the **How It's Made** channel (YT_WHATIF_REFRESH_TOKEN)
 
 Put What If reels in factory.json and How It's Made reels in whatif.json (until the secrets are swapped).
+- cricket.json  -> posts to **AH CRICKET** (cooking reels; token YT_REFRESH_TOKEN, poster entry added in PR 57)
