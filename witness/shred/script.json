@@ -1,0 +1,124 @@
+{
+ "title": "What Happens to Worn-Out Money",
+ "duration": 30.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Every year, America shreds five thousand tons of its own money.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Here's where your old dollar goes.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "At a Federal Reserve bank, every bill goes through a machine.",
+   "at": 4.6,
+   "post": 0.05,
+   "emo": 0.7,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Sensors check it for tears, holes, dirt, and writing.",
+   "at": 7.6,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Fake bills get pulled out, and handed to experts.",
+   "at": 10.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Too worn out? It gets shredded, right there on the spot.",
+   "at": 13.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 23
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "A one dollar bill lasts about six years. A hundred, about fifteen.",
+   "at": 15.6,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And the shreds? In New Orleans, they became compost for gardens.",
+   "at": 19.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "In Boston, they were burned to make electricity.",
+   "at": 22.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "And in Salt Lake City, they helped make cement.",
+   "at": 24.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "So your dollar never really dies. It might just end up growing tomatoes.",
+   "at": 26.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
