@@ -62,6 +62,7 @@ function prepBoy() {
       if (/short0/i.test(o.name)) { const h = new THREE.MeshPhysicalMaterial({ map: m.map, alphaTest: 0.02, alphaToCoverage: true, side: THREE.DoubleSide, roughness: 0.55,
         sheen: 0.8, sheenColor: new THREE.Color(0.3, 0.22, 0.16), sheenRoughness: 0.4, specularIntensity: 0.4, color: new THREE.Color(0.52, 0.47, 0.44) }); h.name = m.name; o.material = h; } }
     if (/^Curves/.test(o.name)) o.visible = false;
+    if (QS.get('hide') && new RegExp(QS.get('hide'), 'i').test(o.name)) o.visible = false;
     if (/casualsuit|short0|shoes|jeans|shirt|pants/i.test(o.name)) { m.polygonOffset = true; if (m.alphaTest) m.alphaTest = 0.05; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -8; }
     if (/teeth|tongue/i.test(o.name)) {   // lower half of the teeth (and the tongue) drop with the jaw, so an open yawn shows a real mouth
       o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox, mid = (bb.min[up] + bb.max[up]) / 2 - (/tongue/i.test(o.name) ? 1 : 0), H = bb.max[up] - bb.min[up];
@@ -132,6 +133,7 @@ function prepBoy() {
 }
 
 // ---------------- face acting ----------------
+const JAWMAX = +(QS.get('jm') || 0.98);
 const pulse = (t, a, d) => Math.max(0, 1 - Math.abs(t - a) / d);
 // a yawn: slow inhale (jaw opens, eyes squeeze), short peak, quicker close. k in 0..1
 function yawnK(t, a, open = 1.0, hold = 0.55, close = 0.6) {
@@ -144,7 +146,7 @@ function face(o) {   // o: {yawn, smile, surprise, worry, blinkAt:[], look:[x,y]
   return {
     eyeBlinkLeft: Math.max(blink, 0.55 * y), eyeBlinkRight: Math.max(blink, 0.5 * y),
     eyeSquintLeft: 0.65 * y + 0.25 * s, eyeSquintRight: 0.6 * y + 0.25 * s,
-    jawOpen: 0.98 * y + 0.12 * su, mouthStretchLeft: 0.35 * y, mouthFunnel: 0.18 * y + 0.12 * su, noseSneerLeft: 0.3 * y, noseSneerRight: 0.3 * y,
+    jawOpen: JAWMAX * y + 0.12 * su, mouthStretchLeft: +(QS.get('ms') ?? 0) * y, mouthFunnel: 0.18 * y + 0.12 * su, noseSneerLeft: 0.3 * y, noseSneerRight: 0.3 * y,
     browInnerUp: 0.55 * y + 0.2 * s + 0.6 * w + 0.7 * su, browOuterUpLeft: 0.25 * y + 0.6 * su, browOuterUpRight: 0.25 * y + 0.6 * su,
     mouthShrugUpper: 0.15 * y, mouthSmileLeft: 0.65 * s, mouthPressLeft: 0.4 * w, mouthFrownLeft: 0.25 * w, eyeWideLeft: 0.7 * su, eyeWideRight: 0.7 * su,
     browDownLeft: 0.2 * w, browDownRight: 0.2 * w,
