@@ -1,0 +1,134 @@
+{
+ "title": "What Happens If You Hold In A Sneeze",
+ "duration": 29.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "You feel a sneeze coming, and you hold it in.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Bad idea.",
+   "at": 2.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 5
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A sneeze blasts air out at up to a hundred and sixty kilometres an hour.",
+   "at": 4.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "With your nose and mouth shut, it has nowhere to go.",
+   "at": 6.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So the pressure in your head shoots up, over twenty times higher.",
+   "at": 9.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "It pushes into your ears,",
+   "at": 11.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "and the tiny blood vessels in your eyes.",
+   "at": 14.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "In 2018, a man in England held in a sneeze...",
+   "at": 16.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "and tore a hole in the back of his throat.",
+   "at": 19.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "He could barely swallow, and spent a week in hospital.",
+   "at": 21.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "So next time, let it out.",
+   "at": 24.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "Into a tissue, or your elbow.",
+   "at": 26.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
