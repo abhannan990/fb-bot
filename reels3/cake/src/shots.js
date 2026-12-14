@@ -126,8 +126,9 @@ function s_batter({ makeStage }) {
       const on = u > 0 && u < 1; const s = streams[i]; s.visible = on;
       const top = BELT + 0.13, bot = BELT + 0.02 + 0.03 * u; s.scale.y = top - bot; s.position.set(tr.xs[i], (top + bot) / 2, 0);
     });
-    const k = smooth(t / D(2));
-    placeF(2.0, c, [lerp(0.55, 0.2, k), lerp(BELT + 0.4, BELT + 0.3, k), lerp(0.75, 0.55, k)], [lerp(0.15, -0.05, k), BELT + 0.07, 0]);
+    const k = smooth(t / D(2)), cut2 = D(2) * 0.5;
+    if (t < cut2) placeF(2.0, c, [lerp(0.55, 0.2, k), lerp(BELT + 0.4, BELT + 0.3, k), lerp(0.75, 0.55, k)], [lerp(0.15, -0.05, k), BELT + 0.07, 0]);
+    else { const k2 = smooth(range(t, cut2, D(2))); place(c, [lerp(-0.75, -0.6, k2), BELT + 0.12, lerp(0.35, 0.3, k2)], [0.1, BELT + 0.06, 0]); }   // low angle down the row of filling wells
     return { dof: { focus: c.position.distanceTo(V(0, BELT, 0)), aperture: 0.0018, maxblur: 0.008 } };
   } };
 }
@@ -165,6 +166,8 @@ function s_flip({ makeStage }) {
   const tr = tray(6, S); tr.position.y = -0.11; piv.add(tr);
   const cakes = tr.xs.map((x, i) => { const ck = snackCake(S, 20 + i); ck.bake(1); ck.position.set(x, 0.002, 0); tr.add(ck); return ck; });
   const steam = sparks(50, { speed: 0.15, spread: 1, gravity: 0.2, life: 1.5, color: [1, 1, 1], size: 0.02, seed: 6, dir: V(0, 1, 0) }); steam.position.set(0, BELT + 0.15, 0); scene.add(steam);
+  // the same cakes landed on the belt upside down (pale bottoms up) after the tray turns over and lifts away
+  const landed = tr.xs.map((x, i) => { const ck = snackCake(S, 20 + i); ck.bake(1); ck.dots.visible = false; ck.rotation.x = Math.PI; scene.add(ck); return [ck, x]; });
   const fl = W('flipped@l5', 4, 0.6) - 0.15;
   const c = cam(36);
   return { scene, camera: c, update(t) {
@@ -173,7 +176,10 @@ function s_flip({ makeStage }) {
     piv.rotation.x = -Math.PI * u;
     // cakes drop off the upside-down tray onto the belt, bottoms (pale) facing up
     const drop = easeIn(range(t, fl + 0.3, fl + 0.55));
-    cakes.forEach((ck, i) => { ck.position.y = 0.002 - drop * (0.08 + 0.0); ck.rotation.z = Math.sin(t * 5 + i) * 0.03 * drop; });
+    const land = t > fl + 0.3;
+    cakes.forEach(ck => { ck.visible = !land; });
+    landed.forEach(([ck, x], i) => { ck.visible = land; const b = Math.max(0, 1 - drop); ck.position.set(x, BELT + ck.H * 0.95 + 0.01 + b * 0.12, 0); ck.rotation.z = Math.sin(t * 9 + i) * 0.05 * b; });
+    piv.position.y = BELT + 0.12 + easeIn(range(t, fl + 0.4, fl + 0.9)) * 0.8;
     steam.update(t % 1.5);
     const k = smooth(t / D(4));
     placeF(1.9, c, [lerp(0.45, 0.3, k), BELT + lerp(0.45, 0.38, k), lerp(0.75, 0.6, k)], [0, BELT + 0.06, 0]);
@@ -271,7 +277,7 @@ function s_wrap({ makeStage }) {
     const k = smooth(t / D(9));
     placeF(1.7, c, [lerp(-0.6, -0.4, k), BELT + lerp(0.5, 0.42, k), lerp(1.05, 0.9, k)], [lerp(0.05, 0.2, k), BELT + 0.05, 0]);
     addShake(c, t, 1.0, 8);
-    return { dof: { focus: 1.0, aperture: 0.0012, maxblur: 0.006 } };
+    return { exposure: 0.85, bloom: 0.15, dof: { focus: 1.0, aperture: 0.0012, maxblur: 0.006 } };
   } };
 }
 
@@ -324,5 +330,5 @@ function s_dots({ makeStage }) {
 }
 
 const FN = [s_bite, s_noseam, s_batter, s_bake, s_flip, s_needles, s_xfill, s_cells, s_out, s_wrap, s_flipcake, s_dots];
-export const INCUTS = { 3: [D(3) * 0.5], 11: [W("that's@l12", 11, 0.55)] };
+export const INCUTS = { 2: [D(2) * 0.5], 3: [D(3) * 0.5], 11: [W("that's@l12", 11, 0.55)] };
 export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, build: FN[i], cuts: INCUTS[i] || [] }));
