@@ -1,12 +1,12 @@
 [
  {
-  "name": "cash_shock",
+  "name": "burn_usa",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "s": 19.1
+  "s": 17.5
  },
  {
-  "name": "cash_joy",
+  "name": "burn_jail",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "s": 18.7
+  "s": 17.3
  }
 ]
