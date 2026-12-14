@@ -21,12 +21,14 @@ for i, b in enumerate(bvhs):
     arm.animation_data.action = None
     acts.append([a.name, n])
 rep['clips'] = acts
-for o in bpy.data.objects: o.select_set(o in objs or o == arm)
+drop = [o for o in objs if o.type in ('CURVES', 'CURVE') or o.name == 'Curves']
+for o in bpy.data.objects: o.select_set((o in objs or o == arm) and o not in drop)
+rep['mods'] = {o.name: [m.type + ':' + m.name for m in o.modifiers] for o in objs if o.type == 'MESH'}
 bpy.context.view_layer.objects.active = arm
 os.makedirs('previews/mh', exist_ok=True)
 out = f'previews/mh/{name}.glb'
 bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', use_selection=True, export_animations=bool(bvhs), export_animation_mode='NLA_TRACKS',
-                          export_skins=True, export_morph=True, export_image_format='JPEG', export_jpeg_quality=85, export_yup=True)
+                          export_skins=True, export_morph=True, export_apply=True, export_image_format='JPEG', export_jpeg_quality=85, export_yup=True)
 rep['glb_mb'] = round(os.path.getsize(out) / 1e6, 2)
 json.dump(rep, open(f'previews/mh/{name}-report.json', 'w'), indent=1)
 print(json.dumps(rep)[:2000])
