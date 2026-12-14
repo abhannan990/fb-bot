@@ -269,7 +269,7 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
         if i >= n: continue
         D = ln or dict(kick=0.3, whistle=0.9, thud=0.4, gulp=0.35, plop=0.35, fizz=1.5, squelch=0.6, whoosh=0.45, pop=0.12, flush=1.6, stretch=0.7, ding=0.8,
                        whoomp=1.4, roar=2.0, boom=2.5, hiss=1.2, pour=1.0, click=0.08, clank=0.9, tick=1.5, beep=1.5, crack=2.6, zap=0.6, ekg=0.14, flat=1.6, rain=3.0, slam=0.5, sizzle=1.2,
-                       rip=0.45, chomp=0.2, tape=0.5, burp=0.6, kaching=1.2, woof=0.3, rustle=0.6, stamp=0.25).get(kind, 0.4)
+                       rip=0.45, chomp=0.2, tape=0.5, burp=0.6, kaching=1.2, woof=0.3, rustle=0.6, stamp=0.25, meow=0.7, purr=2.0).get(kind, 0.4)
         L = min(int(D * SR), n - i); tt = np.arange(L) / SR; nz = rng.normal(0, 1, L)
         if kind == 'gulp':
             f = 260 * np.exp(-tt * 6) + 70; y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 7) + lp(nz, 300) * np.exp(-tt * 12) * 0.6
@@ -368,6 +368,11 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
             y = bp(nz, 1800, 8000) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 9 * tt))) * np.sin(np.pi * tt / D) * 0.7
         elif kind == 'stamp':
             y = lp(nz, 400) * np.exp(-tt * 30) * 1.8 + np.sin(2 * np.pi * 110 * tt) * np.exp(-tt * 25) * 0.8
+        elif kind == 'meow':          # cartoon cat: pitch rises then falls, nasal harmonics
+            u = tt / D; f = 480 + 380 * np.sin(np.pi * np.minimum(1, u * 1.3)) ** 1.5 - 120 * u; ph = 2 * np.pi * np.cumsum(f) / SR
+            y = sum(np.sin(k * ph) / k ** 0.9 for k in range(1, 7)); y = bp(y, 500, 3500) * np.sin(np.pi * u) ** 0.6 * 0.45
+        elif kind == 'purr':          # ~26 Hz rumble pulses
+            y = lp(nz, 180) * (0.5 + 0.5 * np.sin(2 * np.pi * 26 * tt)) ** 2 * np.minimum(1, tt / 0.2) * np.minimum(1, (D - tt) / 0.3) * 2.2
         else:
             y = nz * 0
         out[i:i + L, 0] += y * g; out[i:i + L, 1] += y * g
