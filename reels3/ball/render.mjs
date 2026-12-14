@@ -34,7 +34,7 @@ const browser = await launch(BR).catch(e => {
 const page = await browser.newPage({ viewport: { width: 720, height: 1280 } });
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
 page.on('pageerror', e => console.log('[pageerror]', e.message));
-await page.goto(`http://127.0.0.1:${port}/index.html?render=1`);
+await page.goto(`http://127.0.0.1:${port}/index.html?render=1&layer=${process.env.LAYER || 'all'}`);
 await page.waitForFunction(() => window.renderAt && window.ready);
 // LAYER=base: picture only (no captions/labels); LAYER=text: captions/labels only on a transparent background
 const LAYER = process.env.LAYER || 'all';

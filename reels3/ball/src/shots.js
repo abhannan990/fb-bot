@@ -525,7 +525,9 @@ function s_climb({ makeStage }) {
   const out = new THREE.Group(); out.position.set(0, -3000, 0); scene.add(out);
   out.add(runway());
   const pb = bomber(); pb.position.set(0, 2.5, 0); out.add(pb);
-  const sp = sparks(140, { speed: 9, spread: 0.8, gravity: -9, life: 0.8, dir: V(0, 0.6, -1), size: 0.12, seed: 4 }); out.add(sp);
+  const SP = [0, 0.18, 0.36, 0.54].map((d, i) => { const s = sparks(220, { speed: 11, spread: 0.7, gravity: -9, life: 0.9, dir: V(0, 0.45, -1), size: 0.07, seed: 4 + i, color: [1, 0.7, 0.25] }); s.delay = d; out.add(s); return s; });
+  const dust = puffs(16, { color: 0x9a948a, size: 2.2, life: 1.4, dir: V(0, 0.3, -1), spread: 0.8, speed: 3, opacity: 0.7, seed: 6 }); out.add(dust);
+  const glowC = glow(0xffa040, 3); out.add(glowC);
   const c = cam(40);
   const cut = 0.7;
   return { scene, camera: c, update(t) {
@@ -547,12 +549,16 @@ function s_climb({ makeStage }) {
     }
     // outside: the empty ball slams into the concrete
     const lt = t - cut, T2 = pb.turret;
-    pb.spin(t); pb.position.z = -lt * 20;
+    pb.spin(t); pb.position.z = lt * 12;
     const squash = easeOut(range(lt, 0.05, 0.3));
-    T2.pitch.scale.set(1 + squash * 0.25, 1 - squash * 0.45, 1 + squash * 0.1);
+    T2.pitch.scale.set(1 + squash * 0.25, 1 - squash * 0.38, 1 + squash * 0.12); T2.pitch.position.y = -squash * 0.2;
+    pb.position.y = 2.5 - squash * 0.25 + Math.sin(lt * 40) * 0.04 * (1 - range(lt, 0.3, 1.2));
     pb.updateMatrixWorld(true);
-    const wp = T2.root.getWorldPosition(V()); sp.position.set(wp.x, 0.05, wp.z + 0.4); sp.update(lt - 0.05);
-    place(c, [wp.x + 3.2, -3000 + 0.7, wp.z + 5.0], [wp.x, -3000 + 0.9, wp.z]); c.fov = 38; c.far = 6000;
+    const wp = T2.root.getWorldPosition(V());
+    SP.forEach(s => { s.position.set(wp.x, 0.05, wp.z - 0.3); s.update((lt - 0.05 - s.delay) % 0.72); });
+    dust.position.set(wp.x, 0.4, wp.z - 0.5); dust.update(lt, range(lt, 0.05, 0.2));
+    glowC.position.set(wp.x, 0.15, wp.z); glowC.material.opacity = 0.9 * range(lt, 0.03, 0.08) * (0.7 + 0.3 * Math.sin(lt * 50));
+    place(c, [2.4, -3000 + 0.45, 6.5 + lt * 9], [wp.x, -3000 + 0.55, wp.z]); c.fov = 40; c.far = 6000;
     addShake(c, t, 6 * Math.exp(-lt * 3), 18);
     return { flash: lt < 0.1 ? [255, 200, 120, 0.5] : null, bloom: 1.2 };
   } };

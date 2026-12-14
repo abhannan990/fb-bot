@@ -121,6 +121,7 @@ window.renderAt = (t) => {
   let idx = SHOTS.findIndex(s => t >= s.start && t < s.end);
   if (idx < 0) idx = SHOTS.length - 1;
   const def = SHOTS[idx];
+  if (TEXT_ONLY) { drawText(t); return idx; }
   const shot = getShot(idx);
   const lt = t - def.start;
   const r = shot.update(lt, t) || {};
@@ -145,6 +146,14 @@ window.renderAt = (t) => {
   grade.uniforms.uTime.value = t;
   composer.render();
   cam.fov = baseFov;
+  drawText(t);
+  // colour flash: shot may return {flash:[r,g,b,a]}
+  flashEl.style.background = r.flash ? `rgba(${r.flash.join(',')})` : 'transparent';
+  hud.textContent = `t=${t.toFixed(2)} shot ${idx}`;
+  return idx;
+};
+const TEXT_ONLY = new URLSearchParams(location.search).get('layer') === 'text';
+function drawText(t) {
   // captions + fades
   const c = CAPTIONS.filter(c => t >= c[0]).pop();
   capEl.textContent = c && (c[2] == null || t < c[2]) ? c[1] : '';
@@ -159,11 +168,7 @@ window.renderAt = (t) => {
     labEl.textContent = L[2]; labEl.style.fontSize = (L[3] || 64) + 'px'; labEl.style.opacity = Math.min(1, b / 0.12);
     labEl.style.transform = `translateX(-50%) scale(${sc}) rotate(-3deg)`;
   } else labEl.style.opacity = 0;
-  // colour flash: shot may return {flash:[r,g,b,a]}
-  flashEl.style.background = r.flash ? `rgba(${r.flash.join(',')})` : 'transparent';
-  hud.textContent = `t=${t.toFixed(2)} shot ${idx}`;
-  return idx;
-};
+}
 
 // interactive preview: ?t=12.3 for a still, otherwise realtime playback
 const qs = new URLSearchParams(location.search);
