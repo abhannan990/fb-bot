@@ -83,8 +83,9 @@ function s_micro({ makeStage }) {
     const ang = m.userData.plate.rotation.y;
     const ip = m.localToWorld(m.userData.inside.clone());
     b.position.copy(ip).add(V(Math.cos(ang) * 0.05, 0.004, Math.sin(ang) * 0.05)); e.position.copy(b.position).add(V(0, 0.04, 0)); e.rotation.set(0, ang, Math.PI / 2);
-    relax(man, t, { spine: [0.2, 0, 0], chest: [0.08, 0, 0], neck: [0.12, 0, 0], lSh: [-0.3, 0, 0.3], rSh: [-0.3, 0, -0.3], lEl: [-1.2, 0, 0], rEl: [-1.2, 0, 0] });
-    man.setFace({ look: [0, -0.25], brow: 0.4, smile: 0.35, blink: blinkAt(t, [0.7]) });
+    const dg = range(t, ding, ding + 0.25);
+    relax(man, t, { spine: [0.2, 0, 0], chest: [0.08, 0, 0], neck: [0.12 - 0.12 * dg + 0.03 * Math.sin(t * 7), 0.08 * Math.sin(t * 1.7), 0.1 * Math.sin(t * 1.3) + 0.08 * dg], lSh: [-0.3, 0, 0.3], rSh: [-0.3, 0, -0.3], lEl: [-1.2, 0, 0], rEl: [-1.2, 0, 0] });
+    man.setFace({ look: [0.25 * Math.sin(t * 3.1), -0.25 + 0.1 * Math.sin(t * 2.3)], brow: 0.4 + 0.3 * Math.max(0, Math.sin(t * 4)) + 0.4 * dg, smile: lerp(0.3, 0.55, range(t, 0, ding)) + 0.4 * dg, wide: 0.5 * dg, blink: blinkAt(t, [0.7, ding + 0.35]) });
     if (t < cut) {   // through the window: the egg turning under the warm light
       const u = easeOut(t / cut);
       place(c, [MW.x - 0.06 + u * 0.03, MW.y + 0.13, MW.z + 0.55 - u * 0.2], [ip.x, ip.y + 0.04, ip.z]); c.fov = 36;
@@ -107,7 +108,8 @@ function s_lift({ makeStage }) {
   const c = cam(32);
   return { scene, camera: c, update(t) {
     relax(man, t, { spine: [0.55, 0, 0], chest: [0.2, 0, 0], neck: [0.2, 0.15 * Math.sin(t * 2), 0.1 * Math.sin(t * 1.6)] });
-    man.setFace({ look: [0, -0.7], brow: 0.5, smile: 0.15, blink: blinkAt(t, [0.9]) });
+    const sq = range(t, 0.2, 0.6) * (1 - range(t, 0.85, 1.1));
+    man.setFace({ look: [0.3 * Math.sin(t * 2.5), -0.7], brow: lerp(0.6, -0.6, sq) + 0.7 * range(t, 0.9, 1.2), smile: 0.15 + 0.25 * range(t, 1.0, 1.3), worry: 0.3 * sq, puff: 0.15 * sq, blink: blinkAt(t, [0.9]) });
     const k = easeInOut(t / D(1));
     const E = e.position;
     const hp = man.headPos();
@@ -155,9 +157,11 @@ function s_bang({ makeStage }) {
     const jump = range(t, bang + 0.02, bang + 0.25);
     relax(man, t, { spine: [0.4 - 0.6 * jump, 0, 0], neck: [0.35 - 0.6 * jump, 0, 0], lSh: [-0.7 * jump, 0, 0.5 * jump + 0.14], rSh: [-0.7 * jump, 0, -0.5 * jump - 0.14], lEl: [-1.9 * jump - 0.3, 0, 0], rEl: [-1.9 * jump - 0.3, 0, 0] });
     man.root.position.z = 0.6 + 0.15 * easeOut(jump);
-    man.setFace({ wide: jump, o: jump * 0.9, brow: jump, worry: 0.5 * jump, look: [0, -0.5 + 0.4 * jump], blink: t > bang && t < bang + 0.07 ? 1 : 0 });
+    const gr = range(t, bang + 0.5, bang + 0.8);
+    man.setFace({ wide: jump * (1 - 0.3 * gr), o: jump * 0.9 * (1 - gr), jaw: 0.25 * gr, brow: jump, worry: 0.5 * jump + 0.5 * gr, look: [0.3 * gr, -0.5 + 0.4 * jump], blink: t > bang && t < bang + 0.07 ? 1 : 0 });
     relax(fr, t, { spine: [-0.2 * jump, 0, 0], lSh: [-0.6 * jump, 0, 0.3], rSh: [-0.6 * jump, 0, -0.3], lEl: [-2.0 * jump - 0.3, 0, 0], rEl: [-2.0 * jump - 0.3, 0, 0] });
-    fr.setFace({ wide: jump, o: jump, brow: jump, look: [0.5, 0] });
+    const lol = range(t, bang + 0.7, bang + 1.0);
+    fr.setFace({ wide: jump * (1 - 0.7 * lol), o: jump * (1 - lol), smile: 0.95 * lol, jaw: 0.4 * lol * (0.6 + 0.4 * Math.sin(t * 22)), brow: jump, look: [0.5 - 0.3 * lol, 0], blink: blinkAt(t, [bang + 1.3]) });
     if (t < cut) {   // macro on the egg as it pops
       place(c, [E.x + 0.02, E.y + 0.04, E.z + 0.24], [E.x + 0.01, E.y + 0.02, E.z]); c.fov = 38;
       if (t > bang) addShake(c, t, 6 * Math.exp(-(t - bang) * 4), 3);
@@ -332,7 +336,8 @@ function s_heat({ makeStage }) {
     e.position.copy(man.j.rWr.localToWorld(V(0, -0.1, 0.02))); e.rotation.set(0, 0, 0.3);
     steam.position.copy(e.position); steam.userData.update(t, c, (lt * 0.8) % 1, 0.25, 0.05);
     const stop = range(lt, 0.55, 0.75);
-    man.setFace({ jaw: 0.5 * near * (1 - stop), wide: stop, brow: stop * 0.8, worry: stop * 0.6, look: [0, -0.4] });
+    const blow = range(lt, 0.9, 1.1) * (0.7 + 0.3 * Math.sin(lt * 18));
+    man.setFace({ jaw: 0.5 * near * (1 - stop), wide: stop * (1 - 0.5 * blow), brow: stop * 0.8, worry: stop * 0.6, puff: blow, o: 0.3 * blow, look: [0, -0.4], blink: blinkAt(lt, [0.6]) });
     place(c, [hp.x + 0.25, hp.y - 0.08, hp.z - 0.85], [hp.x + 0.03, hp.y - 0.12, hp.z]); c.fov = 34;
     return { dof: { focus: c.position.distanceTo(hp), aperture: 0.002, maxblur: 0.01 } };
   } };
@@ -362,8 +367,10 @@ function s_chop({ makeStage }) {
     const up = easeInOut(range(t, cut - 0.2, cut + 0.3)); relax(fr, t, { spine: [0.3 - 0.2 * up, 0, 0], neck: [0.35 - 0.35 * up, 0, 0] }); fr.root.updateMatrixWorld(true);
     const fh = fr.headPos();
     ikArm(fr, 'r', knife.position.clone().add(V(0, 0.03, 0.12)), fh.clone().add(V(-0.5, -0.6, 0.2)), V(0, 1, 0)); fr.setHand('r', 'fist');
-    fr.setFace({ smile: t > cut ? 0.8 : 0.3, look: t > cut ? [0.3, 0.1] : [0, -0.7], blink: blinkAt(t, [1.2, 2.4]) });
-    relax(man, t, { neck: [0.15, 0, 0] }); man.setFace({ smile: 0.7, look: [-0.5, -0.2], blink: blinkAt(t, [0.8]) });
+    const fl = Math.max(0, Math.sin((t - cut - 0.4) * 9)) * range(t, cut + 0.4, cut + 0.75) * (1 - range(t, cut + 0.75, cut + 0.8));
+    fr.setFace({ smile: t > cut ? 0.75 + 0.2 * range(t, cut + 0.3, cut + 0.8) : 0.3 + 0.1 * Math.sin(t * 5), look: t > cut ? [0.3 - 0.3 * range(t, cut + 0.2, cut + 0.5), 0.1] : [0.15 * Math.sin(t * 4), -0.7], brow: t > cut ? 0.3 + 0.7 * fl : 0, blink: blinkAt(t, [1.2, cut + 1.3]) });
+    if (t > cut) fr.j.neck && fr.j.neck.rotation && (fr.j.neck.rotation.x += 0.12 * Math.sin((t - cut) * 6) * range(t, cut + 0.9, cut + 1.2));
+    relax(man, t, { neck: [0.15 + 0.1 * Math.sin(t * 6), 0, 0.05 * Math.sin(t * 2)] }); man.setFace({ smile: 0.6 + 0.3 * Math.sin(t * 3) ** 2, jaw: 0.15 * Math.max(0, Math.sin(t * 9)), look: [-0.5, -0.2], blink: blinkAt(t, [0.8, 2.2]) });
     if (t < cut) {
       const P = V(-0.36, TOP + 0.03, 0.06); const u = easeOut(t / cut);
       place(c, [P.x - 0.24 + u * 0.04, P.y + 0.16, P.z + 0.22 - u * 0.04], [P.x, P.y + 0.01, P.z]); c.fov = 38;
