@@ -12,18 +12,52 @@ export const FADES = [];
 export const LABELS = [
   [0.2, 3.9, 'MAKEHUMAN', 70], [4.2, 7.9, 'MAKEHUMAN + OUR HEAD', 52], [8.2, 11.9, 'CURRENT', 70],
 ];
+const ARMDOWN = -0.95; // tuned after the first still
 const D = i => BEATS[i][1] - BEATS[i][0];
-const GLB = await new GLTFLoader().loadAsync('./assets/mom_gum.glb');
-const CLIP = GLB.animations.find(a => /02_01/.test(a.name)) || GLB.animations[0];
+const WHO = new URLSearchParams(location.search).get('who') || 'mom_gum';
+const GLB = await new GLTFLoader().loadAsync(`./assets/${WHO}.glb`);
+const CLIP = GLB.animations.find(a => /02_01/.test(a.name)) || GLB.animations[0] || null;
+const BOY = { kind: 'boy', skin: 0xe8b796, hair: 0x3a2418, hairStyle: 'tousled', shirt: 0x3b6fd1, trim: 0xffffff, pants: 0x2b3e5c, shoes: 0x333333, eyes: 0x4a3520, sleeves: 'short' };
 const WOMAN = { kind: 'woman', skin: 0xe0ac8a, hair: 0x5a3420, hairStyle: 'bob', shirt: 0x2f9e8f, trim: 0xffffff, pants: 0x2b3e5c, shoes: 0x333333, eyes: 0x3a6f4a, sleeves: 'short' };
 const studio = scene => { const u = scene.userData.sky.material.uniforms; u.top.value.set(0x0b78b4); u.mid.value.set(0x2fb0e6); u.horizon.value.set(0x9fe3f7); u.floorC.value.set(0xb4ecfa); };
 
 function mhPerson(scene) {
   const g = SkeletonUtils.clone(GLB.scene); scene.add(g);
-  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; if (o.material) o.material.side = THREE.FrontSide; } });
-  const mixer = new THREE.AnimationMixer(g); const act = mixer.clipAction(CLIP); act.play();
-  let head = null; g.traverse(o => { if (o.isBone && /^head$/i.test(o.name)) head = o; });
-  return { g, mixer, head };
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; if (o.material) { o.material.side = THREE.FrontSide; if (o.material.transparent) { o.material.transparent = false; o.material.alphaTest = 0.5; o.material.depthWrite = true; } } if (/^Curves/.test(o.name)) o.visible = false; } });
+  const B = {}; g.traverse(o => { if (o.isBone) B[o.name] = o; });
+  const R0 = {}; for (const k in B) R0[k] = B[k].quaternion.clone();
+  g.updateMatrixWorld(true);
+  g.traverse(o => { if (o.isMesh && /high-poly/i.test(o.name)) {
+    o.visible = false;
+    const pa = o.geometry.attributes.position, sides = { l: [], r: [] };
+    for (let i = 0; i < pa.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(pa, i).applyMatrix4(o.matrixWorld); (v.x > 0 ? sides.l : sides.r).push(v); }
+    const H = B.Head || B.head;
+    for (const k of ['l', 'r']) { const L = sides[k]; if (!L.length || !H) continue;
+      const bb = new THREE.Box3().setFromPoints(L), c = bb.getCenter(new THREE.Vector3()), r = (bb.max.y - bb.min.y) / 2;
+      const eg = new THREE.Group(); H.add(eg); eg.position.copy(H.worldToLocal(c.clone()));
+      const wh = new THREE.Mesh(new THREE.SphereGeometry(r * 0.9, 32, 24), new THREE.MeshPhysicalMaterial({ color: 0xf4f1ee, roughness: 0.15, clearcoat: 1 }));
+      const iris = new THREE.Mesh(new THREE.SphereGeometry(r * 0.91, 32, 24, 0, Math.PI * 2, 0, 0.6), new THREE.MeshPhysicalMaterial({ color: 0x4a6f3a, roughness: 0.2, clearcoat: 1 }));
+      const pup = new THREE.Mesh(new THREE.SphereGeometry(r * 0.92, 32, 24, 0, Math.PI * 2, 0, 0.28), new THREE.MeshStandardMaterial({ color: 0x060606, roughness: 0.2 }));
+      // face forward (+z world at rest) in head-bone space
+      const fwd = H.worldToLocal(c.clone().add(new THREE.Vector3(0, 0, 1))).sub(eg.position).normalize();
+      for (const m of [iris, pup]) m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), fwd);
+      eg.add(wh, iris, pup);
+    } } });
+  const head = B.Head || B.head || Object.values(B).find(b => /head/i.test(b.name));
+  // procedural walk on the CMU-named rig (no mocap clip): legs, knees, arm swing, hip bob
+  const rot = (n, x, y, z) => { const b = B[n]; if (!b) return; b.quaternion.copy(R0[n]).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z))); };
+  const mixer = { setTime(t) {
+    const ph = t * 6.0, sw = Math.sin(ph);
+    rot('LeftUpLeg', -0.42 * sw, 0, 0); rot('RightUpLeg', 0.42 * sw, 0, 0);
+    rot('LeftLeg', 0.75 * Math.max(0, sw), 0, 0); rot('RightLeg', 0.75 * Math.max(0, -sw), 0, 0);
+    rot('LeftArm', 0, 0, ARMDOWN); rot('RightArm', 0, 0, -ARMDOWN);
+    rot('LeftShoulder', 0, 0, 0); 
+    if (B.LeftArm) B.LeftArm.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0.35 * sw, 0, 0)));
+    if (B.RightArm) B.RightArm.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.35 * sw, 0, 0)));
+    rot('LeftForeArm', 0, 0, 0.25); rot('RightForeArm', 0, 0, -0.25);
+    rot('Spine1', 0, 0.06 * sw, 0); rot('Head', 0, -0.05 * sw, 0);
+  } };
+  return { g, mixer, head, B };
 }
 // root motion: keep the walker in place (cancel the hips' forward travel)
 function inPlace(P) { let hips = null; P.g.traverse(o => { if (o.isBone && /hips/i.test(o.name)) hips = hips || o; }); return () => { if (hips) { hips.position.x = 0; hips.position.z = 0; } }; }
@@ -44,7 +78,7 @@ function s_mh({ makeStage }) {
 function s_mix({ makeStage }) {
   const scene = makeStage({ shadowSize: 2 }); studio(scene);
   const P = mhPerson(scene); const fix = inPlace(P);
-  const toon = makePerson(WOMAN); const H = toon.j.head;
+  const toon = makePerson(WHO.startsWith('kid')?BOY:WOMAN); const H = toon.j.head;
   // hide the MakeHuman head (shrink the head bone), mount our cartoon head on it
   P.head.add(H); H.position.set(0, 0.0, 0.01); H.rotation.set(0, 0, 0);
   const c = cam(30);
@@ -62,7 +96,7 @@ function s_mix({ makeStage }) {
 }
 function s_toon({ makeStage }) {
   const scene = makeStage({ shadowSize: 2 }); studio(scene);
-  const p = makePerson(WOMAN); scene.add(p.root);
+  const p = makePerson(WHO.startsWith('kid')?BOY:WOMAN); scene.add(p.root);
   const c = cam(30);
   return { scene, camera: c, update(t) {
     const ph = t * 6.2, sw = Math.sin(ph);
