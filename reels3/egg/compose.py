@@ -12,27 +12,29 @@ W = lambda w, l, beat, fb=0.0: WORD.get(f'{w}@l{l}', B[beat] + fb)
 HF = os.path.join(REPO, 'previews/ai/hf')
 AI = [
     [os.path.join(HF, 'egg_crack.mp4'), 0.0, min(B[1], 2.45), 0.0],          # boy cracks the egg, capsule inside
-    [os.path.join(HF, 'egg_banned.mp4'), max(W('food', 13, 12, 4.0), DUR - 2.9), DUR, 0.0],   # boy's shocked reaction
+    [os.path.join(HF, 'egg_banned.mp4'), DUR - 1.5, DUR, 2.2],   # only the shock tail (the clip grins first); last frame held
 ]
 AI = [a for a in AI if os.path.exists(a[0])]
-TMP = '/tmp/egg_compose'; shutil.rmtree(TMP, ignore_errors=True); os.makedirs(TMP)
+TMP = '/tmp/egg_compose'
+REUSE = os.environ.get('REUSE') == '1' and os.path.exists(TMP + '/base.mp4')   # REUSE=1: keep the last base render, only redo the final mix
+if not REUSE: shutil.rmtree(TMP, ignore_errors=True); os.makedirs(TMP)
 env = dict(os.environ, GL=os.environ.get('GL', 'swiftshader'))
 FPS = 30
 # 1) base render in parallel parts
 cuts = [round(DUR * i / PARTS, 3) for i in range(PARTS + 1)]
-procs = [subprocess.Popen(['node', 'render.mjs', 'video', f'{TMP}/p{i}.mp4', str(FPS), str(cuts[i]), str(cuts[i + 1])], cwd=ROOT, env=env,
+procs = [] if REUSE else [subprocess.Popen(['node', 'render.mjs', 'video', f'{TMP}/p{i}.mp4', str(FPS), str(cuts[i]), str(cuts[i + 1])], cwd=ROOT, env=env,
                           stdout=subprocess.DEVNULL) for i in range(PARTS)]
 # 2) caption overlays for the AI moments
-ov = [subprocess.Popen(['node', 'render.mjs', 'overlay', f'{TMP}/ov{k}', str(FPS), str(a[1]), str(a[2])], cwd=ROOT, env=env, stdout=subprocess.DEVNULL)
+ov = [] if REUSE else [subprocess.Popen(['node', 'render.mjs', 'overlay', f'{TMP}/ov{k}', str(FPS), str(a[1]), str(a[2])], cwd=ROOT, env=env, stdout=subprocess.DEVNULL)
       for k, a in enumerate(AI)]
 for p in procs + ov: p.wait()
-open(f'{TMP}/list.txt', 'w').write(''.join(f"file '{TMP}/p{i}.mp4'\n" for i in range(PARTS)))
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{TMP}/list.txt', '-c', 'copy', f'{TMP}/base.mp4'], check=True)
+REUSE or open(f'{TMP}/list.txt', 'w').write(''.join(f"file '{TMP}/p{i}.mp4'\n" for i in range(PARTS)))
+REUSE or subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{TMP}/list.txt', '-c', 'copy', f'{TMP}/base.mp4'], check=True)
 # 3) AI clips (16 fps 480x832 from Wan) scaled to cover 720x1280, then the caption PNGs over them
 inputs, chain, last = ['-i', f'{TMP}/base.mp4'], [], '0:v'
 for k, (clip, t0, t1, skip) in enumerate(AI):
     inputs += ['-i', clip]
-    ci = len(inputs) // 2 - 1
+    ci = inputs.count('-i') - 1
     chain.append(f"[{ci}:v]trim=start={skip},setpts=PTS-STARTPTS,fps={FPS},scale=720:1280:force_original_aspect_ratio=increase:flags=lanczos,crop=720:1280,"
                  f"tpad=stop_mode=clone:stop_duration=3,setpts=PTS+{t0}/TB[a{k}]")
     chain.append(f"[{last}][a{k}]overlay=enable='between(t,{t0},{t1 - 0.001})'[v{k}a]")
