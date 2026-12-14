@@ -7,23 +7,23 @@ hotter than the surrounding water. python3 witness/mwegg/make.py"""
 import json, os
 H = os.path.dirname(os.path.abspath(__file__))
 N = 'narrator'
-E = lambda emo=0.7, cfg=0.35, seed=7: {'emo': emo, 'cfg': cfg, 'seed': seed}
+E = lambda emo=0.85, cfg=0.3, seed=7: {'emo': emo, 'cfg': cfg, 'seed': seed}
 # (shot, dur, [(offset, who, text, extra)])   shots live in reels3/mwegg/src/shots.js
 BEATS = [
-    (0, 2.4, [(0.1, N, 'You just reheated a boiled egg in the microwave.', E(0.8, 0.35, 21))]),   # egg spins in a bowl of water, ding
-    (1, 1.6, [(0.0, N, 'It looks totally normal.', E(0.6))]),                                   # he lifts it out, looks at it
-    (2, 1.8, [(0.0, N, 'But the moment you poke it,', E(0.75))]),                              # fork comes in slow
-    (3, 2.2, [(0.0, N, 'it can go off like a firecracker!', E(0.95, 0.35, 23))]),              # BANG: yolk spray, both jump
-    (4, 1.8, [(0.0, N, "Here's what was happening inside.", E(0.75))]),                         # dive into the egg (x-ray)
-    (5, 3.2, [(0.0, N, 'Tiny pockets of water in the yolk get hotter than boiling,', E(0.75))]),  # glowing pockets, gauge 100+
-    (6, 2.6, [(0.0, N, "but they can't bubble, because nothing sets them off.", E(0.7))]),       # pockets tremble, no bubbles
-    (7, 1.6, [(0.0, N, 'Your fork is the trigger.', E(0.85))]),                                 # tine enters the yolk
-    (8, 2.2, [(0.0, N, 'Every pocket flashes into steam at once,', E(0.85))]),                 # chain reaction of steam
-    (9, 1.8, [(0.0, N, 'and rips through the egg white.', E(0.9))]),                           # white splits open
-    (10, 2.4, [(0.0, N, 'Scientists microwaved almost a hundred eggs,', E(0.7))]),              # lab rows of eggs
-    (11, 2.6, [(0.0, N, 'and the loudest popped louder than a rock concert.', E(0.85))]),       # dB meter to 133
-    (12, 3.4, [(0.0, N, "But the real danger is the heat: the yolk can stay scalding hot.", E(0.8))]),  # x-ray yolk red hot, tongue
-    (13, 3.0, [(0.0, N, 'So chop it up before you heat it, or just eat it cold.', E(0.75, 0.35, 23))]),  # friend chops, both grin
+    (0, 2.4, [(0.1, N, 'You just reheated a boiled egg in the microwave.', E(1.0, 0.3, 21))]),   # egg spins in a bowl of water, ding
+    (1, 1.6, [(0.0, N, 'It looks totally normal.', E(0.8))]),                                   # he lifts it out, looks at it
+    (2, 1.8, [(0.0, N, 'But the moment you poke it,', E(0.95))]),                              # fork comes in slow
+    (3, 2.2, [(0.0, N, 'it can go off like a firecracker!', E(1.0, 0.3, 23))]),              # BANG: yolk spray, both jump
+    (4, 1.8, [(0.0, N, "Here's what was happening inside.", E(0.95))]),                         # dive into the egg (x-ray)
+    (5, 3.2, [(0.0, N, 'Tiny pockets of water in the yolk get hotter than boiling,', E(0.95))]),  # glowing pockets, gauge 100+
+    (6, 2.6, [(0.0, N, "but they can't bubble, because nothing sets them off.", E(0.9))]),       # pockets tremble, no bubbles
+    (7, 1.6, [(0.0, N, 'Your fork is the trigger.', E(1.0))]),                                 # tine enters the yolk
+    (8, 2.2, [(0.0, N, 'Every pocket flashes into steam at once,', E(1.0))]),                 # chain reaction of steam
+    (9, 1.8, [(0.0, N, 'and rips through the egg white.', E(1.0))]),                           # white splits open
+    (10, 2.4, [(0.0, N, 'Scientists microwaved almost a hundred eggs,', E(0.9))]),              # lab rows of eggs
+    (11, 2.6, [(0.0, N, 'and the loudest popped louder than a rock concert.', E(1.0))]),       # dB meter to 133
+    (12, 3.4, [(0.0, N, "But the real danger is the heat: the yolk can stay scalding hot.", E(1.0))]),  # x-ray yolk red hot, tongue
+    (13, 3.0, [(0.0, N, 'So chop it up before you heat it, or just eat it cold.', E(0.95, 0.3, 23))]),  # friend chops, both grin
 ]
 beats, lines, t, n = [], [], 0.0, 0
 for shot, dur, ls in BEATS:

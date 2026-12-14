@@ -9,8 +9,8 @@
    "text": "You just reheated a boiled egg in the microwave.",
    "at": 0.1,
    "post": 0.05,
-   "emo": 0.8,
-   "cfg": 0.35,
+   "emo": 1.0,
+   "cfg": 0.3,
    "seed": 21
   },
   {
@@ -19,8 +19,8 @@
    "text": "It looks totally normal.",
    "at": 2.4,
    "post": 0.05,
-   "emo": 0.6,
-   "cfg": 0.35,
+   "emo": 0.8,
+   "cfg": 0.3,
    "seed": 7
   },
   {
@@ -29,8 +29,8 @@
    "text": "But the moment you poke it,",
    "at": 4.0,
    "post": 0.05,
-   "emo": 0.75,
-   "cfg": 0.35,
+   "emo": 0.95,
+   "cfg": 0.3,
    "seed": 7
   },
   {
@@ -39,8 +39,8 @@
    "text": "it can go off like a firecracker!",
    "at": 5.8,
    "post": 0.05,
-   "emo": 0.95,
-   "cfg": 0.35,
+   "emo": 1.0,
+   "cfg": 0.3,
    "seed": 23
   },
   {
@@ -49,8 +49,8 @@
    "text": "Here's what was happening inside.",
    "at": 8.0,
    "post": 0.05,
-   "emo": 0.75,
-   "cfg": 0.35,
+   "emo": 0.95,
+   "cfg": 0.3,
    "seed": 7
   },
   {
@@ -59,8 +59,8 @@
    "text": "Tiny pockets of water in the yolk get hotter than boiling,",
    "at": 9.8,
    "post": 0.05,
-   "emo": 0.75,
-   "cfg": 0.35,
+   "emo": 0.95,
+   "cfg": 0.3,
    "seed": 7
   },
   {
@@ -69,8 +69,8 @@
    "text": "but they can't bubble, because nothing sets them off.",
    "at": 13.0,
    "post": 0.05,
-   "emo": 0.7,
-   "cfg": 0.35,
+   "emo": 0.9,
+   "cfg": 0.3,
    "seed": 7
   },
   {
@@ -79,8 +79,8 @@
    "text": "Your fork is the trigger.",
    "at": 15.6,
    "post": 0.05,
-   "emo": 0.85,
-   "cfg": 0.35,
+   "emo": 1.0,
+   "cfg": 0.3,
    "seed": 7
   },
   {
@@ -89,8 +89,8 @@
    "text": "Every pocket flashes into steam at once,",
    "at": 17.2,
    "post": 0.05,
-   "emo": 0.85,
-   "cfg": 0.35,
+   "emo": 1.0,
+   "cfg": 0.3,
    "seed": 7
   },
   {
@@ -99,8 +99,8 @@
    "text": "and rips through the egg white.",
    "at": 19.4,
    "post": 0.05,
-   "emo": 0.9,
-   "cfg": 0.35,
+   "emo": 1.0,
+   "cfg": 0.3,
    "seed": 7
   },
   {
@@ -109,8 +109,8 @@
    "text": "Scientists microwaved almost a hundred eggs,",
    "at": 21.2,
    "post": 0.05,
-   "emo": 0.7,
-   "cfg": 0.35,
+   "emo": 0.9,
+   "cfg": 0.3,
    "seed": 7
   },
   {
@@ -119,8 +119,8 @@
    "text": "and the loudest popped louder than a rock concert.",
    "at": 23.6,
    "post": 0.05,
-   "emo": 0.85,
-   "cfg": 0.35,
+   "emo": 1.0,
+   "cfg": 0.3,
    "seed": 7
   },
   {
@@ -129,8 +129,8 @@
    "text": "But the real danger is the heat: the yolk can stay scalding hot.",
    "at": 26.2,
    "post": 0.05,
-   "emo": 0.8,
-   "cfg": 0.35,
+   "emo": 1.0,
+   "cfg": 0.3,
    "seed": 7
   },
   {
@@ -139,8 +139,8 @@
    "text": "So chop it up before you heat it, or just eat it cold.",
    "at": 29.6,
    "post": 0.05,
-   "emo": 0.75,
-   "cfg": 0.35,
+   "emo": 0.95,
+   "cfg": 0.3,
    "seed": 23
   }
  ],
