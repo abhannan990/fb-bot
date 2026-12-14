@@ -8,8 +8,8 @@
    "text": "Footballers spit all the time. Gross? There's a reason.",
    "at": 0.1,
    "post": 0.05,
-   "emo": 0.9,
-   "cfg": 0.35,
+   "emo": 1.0,
+   "cfg": 0.3,
    "seed": 21
   },
   {
@@ -18,8 +18,8 @@
    "text": "When you sprint, your body flips into fight-or-flight mode.",
    "at": 2.4,
    "post": 0.05,
-   "emo": 0.85,
-   "cfg": 0.35,
+   "emo": 1.0,
+   "cfg": 0.3,
    "seed": 7
   },
   {
@@ -28,8 +28,8 @@
    "text": "Your mouth makes less watery spit, and more thick, sticky slime.",
    "at": 5.2,
    "post": 0.05,
-   "emo": 0.8,
-   "cfg": 0.35,
+   "emo": 1.0,
+   "cfg": 0.3,
    "seed": 7
   },
   {
@@ -38,8 +38,8 @@
    "text": "At the same time, you're gulping up to a hundred litres of air a minute,",
    "at": 8.2,
    "post": 0.05,
-   "emo": 0.8,
-   "cfg": 0.35,
+   "emo": 1.0,
+   "cfg": 0.3,
    "seed": 7
   },
   {
@@ -48,8 +48,8 @@
    "text": "and that dry air makes your airways pump out even more mucus.",
    "at": 11.0,
    "post": 0.05,
-   "emo": 0.8,
-   "cfg": 0.35,
+   "emo": 1.0,
+   "cfg": 0.3,
    "seed": 7
   },
   {
@@ -58,8 +58,8 @@
    "text": "Try swallowing while you gasp for breath.",
    "at": 13.8,
    "post": 0.05,
-   "emo": 0.85,
-   "cfg": 0.35,
+   "emo": 1.0,
+   "cfg": 0.3,
    "seed": 7
   },
   {
@@ -68,8 +68,8 @@
    "text": "Almost impossible.",
    "at": 16.2,
    "post": 0.05,
-   "emo": 0.9,
-   "cfg": 0.35,
+   "emo": 1.0,
+   "cfg": 0.3,
    "seed": 23
   },
   {
@@ -78,8 +78,8 @@
    "text": "So the fastest way to clear it...",
    "at": 17.8,
    "post": 0.05,
-   "emo": 0.8,
-   "cfg": 0.35,
+   "emo": 1.0,
+   "cfg": 0.3,
    "seed": 7
   },
   {
@@ -88,8 +88,8 @@
    "text": "is to spit it out.",
    "at": 20.2,
    "post": 0.05,
-   "emo": 0.95,
-   "cfg": 0.35,
+   "emo": 1.0,
+   "cfg": 0.3,
    "seed": 23
   },
   {
@@ -98,8 +98,8 @@
    "text": "And that is why the TV camera always catches them.",
    "at": 21.8,
    "post": 0.05,
-   "emo": 0.85,
-   "cfg": 0.35,
+   "emo": 1.0,
+   "cfg": 0.3,
    "seed": 7
   }
  ],
