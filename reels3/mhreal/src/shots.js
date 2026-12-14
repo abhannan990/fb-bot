@@ -172,11 +172,7 @@ function shot(i) { return ({ makeStage }) => {
     const M = mt(T); P.g.position.set(0, 0, 0);
     P.rig.pose(BV, M.t, T < 3.5 ? { from: M.from, face: 0 } : { from: M.from, face: 0, seat: { ref: MOCAP_FROM, y: P.seatY } });
     if (T >= 3.5) { P.g.position.copy(P.seg2); P.g.updateMatrixWorld(true); }
-    { // keep the hand on the chin, never inside the neck: push it forward (along the face direction) when it gets close
-      const hb = P.B.Head.getWorldPosition(V()), ey = P.eyes(); const fw = ey.length ? ey[0].getWorldPosition(V()).add(ey[1] ? ey[1].getWorldPosition(V()) : ey[0].getWorldPosition(V())).multiplyScalar(0.5).sub(hb) : V(0, 0, 1);
-      fw.y = 0; fw.normalize();
-      for (const n of ['LeftHand', 'RightHand']) { const h = P.B[n].getWorldPosition(V()), rel = h.clone().sub(hb), ahead = rel.dot(fw), dist = Math.hypot(rel.x, rel.z);
-        if (T >= 7.0 && h.y > hb.y - 0.28 && dist < 0.16 && ahead < 0.075) P.rig.reach(n, h.clone().add(fw.clone().multiplyScalar(0.075 - ahead))); } }
+    P.rig.guardHands(); P.rig.guardHands();
     if (QS.get('dbg')) { const hd0 = P.B.Head.getWorldPosition(V()), n1 = P.B.Neck1.getWorldPosition(V());
       console.error('DBG', T.toFixed(2), JSON.stringify(P.chairInfo), ['RightHand', 'LeftHand'].map(n => { const h = P.B[n].getWorldPosition(V()); return n + ' head ' + h.distanceTo(hd0).toFixed(3) + ' neck1 ' + h.distanceTo(n1).toFixed(3) + ' dy ' + (h.y - hd0.y).toFixed(3) + ' dz ' + (h.z - hd0.z).toFixed(3); }).join(' | ')); }
     R.setOn(lampOn(T)); R.dm.uniforms.uT.value = T;

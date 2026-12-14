@@ -109,5 +109,22 @@ export function makeRig(g, B) {
       const w = q.multiply(wq(b)); b.quaternion.copy(wq(b.parent).invert().multiply(w)); b.updateMatrixWorld(true);
     }
   }
-  return { pose, bind, order, reach };
+  // collision guard: hands may touch the face/neck but never sink in. Capsule neck (Neck1, r0) -> head centre (r1);
+  // any hand point inside is pushed straight out (continuous, so no pops), then the arm is re-solved with reach().
+  function guardHands(opt = {}) {
+    const r0 = opt.neck ?? 0.06, r1 = opt.head ?? 0.105, up = new THREE.Vector3(0, 1, 0);
+    const n = wp(B.Neck1), hq = wq(B.Head), hc = wp(B.Head).add(up.clone().applyQuaternion(hq).multiplyScalar(opt.lift ?? 0.08));
+    const seg = hc.clone().sub(n), L2 = seg.lengthSq();
+    for (const side of ['Left', 'Right']) {
+      const hand = B[side + 'Hand'], tips = [hand, B[side + 'FingerBase'], B[side + 'HandFinger1']].filter(Boolean);
+      let push = null;
+      for (const b of tips) {
+        const p = wp(b), u = Math.min(1, Math.max(0, p.clone().sub(n).dot(seg) / L2)), c = n.clone().addScaledVector(seg, u);
+        const r = r0 + (r1 - r0) * u, d = p.distanceTo(c);
+        if (d < r + 0.012) { const dir = d > 1e-4 ? p.clone().sub(c).normalize() : new THREE.Vector3(0, 0, 1); const v = dir.multiplyScalar(r + 0.012 - d); if (!push || v.length() > push.length()) push = v; }
+      }
+      if (push) reach(side + 'Hand', wp(hand).add(push));
+    }
+  }
+  return { pose, bind, order, reach, guardHands };
 }
