@@ -272,7 +272,7 @@ function s_rip({ makeStage }) {
 // ============ 10: scientists microwaved ~100 eggs ============
 function s_lab100({ makeStage }) {
   const scene = makeStage({ shadowSize: 2, sunDir: [-2, 5, 3], sun: 1.8 });
-  const bench = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.06, 1.4), new THREE.MeshStandardMaterial({ color: 0xdfe6ec, roughness: 0.3 })); bench.position.y = 0.87; bench.receiveShadow = true; scene.add(bench);
+  const bench = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.06, 1.4), new THREE.MeshStandardMaterial({ color: 0x3e5a72, roughness: 0.35 })); bench.position.y = 0.87; bench.receiveShadow = true; scene.add(bench);
   for (let i = 0; i < 4; i++) { const m = microwave(); m.position.set(-0.8 + i * 0.55, 0.9, -0.95); scene.add(m); m.userData.update(i, 0, true); }
   const eggs = [], pops = [];
   for (let i = 0; i < 100; i++) { const x = (i % 10 - 4.5) * 0.17, z = (Math.floor(i / 10) - 4.5) * 0.11; const e = egg(1.1); e.position.set(x, 0.93, z); e.rotation.z = Math.PI / 2; scene.add(e); eggs.push(e); }

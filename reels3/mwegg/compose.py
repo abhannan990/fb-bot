@@ -11,7 +11,7 @@ B = [b[0] for b in BEATS]; DUR = BEATS[-1][1]
 W = lambda w, l, beat, fb=0.0: WORD.get(f'{w}@l{l}', B[beat] + fb)
 HF = os.path.join(REPO, 'previews/ai/hf')
 AI = [
-    [os.path.join(HF, 'mwegg_man.mp4'), B[0] + 1.15, B[1], 0.5],      # he waits for the ding with an excited grin (skip the AI's first 0.5 s redesign)
+    [os.path.join(HF, 'mwegg_man.mp4'), B[0] + 1.15, B[1], 0.2],      # he waits for the ding with an excited grin (skip the AI's first 0.5 s redesign)
     [os.path.join(HF, 'mwegg_friend.mp4'), B[13] + 1.6, DUR, 0.5],    # her smug 'told you' look
 ]
 AI = [a for a in AI if os.path.exists(a[0])]
