@@ -29,7 +29,20 @@ const prop = (scene, n, pos, ry = 0, s = 1) => { const o = PH[n].clone(true); o.
 const size = o => new THREE.Box3().setFromObject(o).getSize(V());
 
 // ---------------- the boy (MakeHuman, face units as ARKit shape keys) ----------------
-const U = { jaw: { value: 0 } };   // lower teeth + tongue follow the jaw
+const U = { jaw: { value: 0 } };
+const HQ = !QS.has('lq'), BUZZ = HQ && !QS.has('cards');
+// tiny skin pores + oily/dry roughness variation (procedural, tiled over the body UVs)
+function poreMaps() { const N = 512, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), im = x.createImageData(N, N);
+  const r = document.createElement('canvas'); r.width = r.height = N; const y = r.getContext('2d'), ir = y.createImageData(N, N);
+  const h = new Float32Array(N * N); let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 9000; k++) { const px = rnd() * N | 0, py = rnd() * N | 0, rad = 1 + rnd() * 1.6; for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) { const d = Math.hypot(dx, dy); if (d < rad * 1.8) h[((py + dy + N) % N) * N + (px + dx + N) % N] -= Math.exp(-d * d / (rad * rad)) * 0.6; } }
+  for (let i = 0; i < N * N; i++) h[i] += (rnd() - 0.5) * 0.15;
+  for (let yy = 0; yy < N; yy++) for (let xx = 0; xx < N; xx++) { const i = yy * N + xx, dx = h[yy * N + (xx + 1) % N] - h[yy * N + (xx + N - 1) % N], dy = h[((yy + 1) % N) * N + xx] - h[((yy + N - 1) % N) * N + xx];
+    const nx = -dx * 2, ny = -dy * 2, nz = 1, l = Math.hypot(nx, ny, nz); im.data[i * 4] = (nx / l * 0.5 + 0.5) * 255; im.data[i * 4 + 1] = (ny / l * 0.5 + 0.5) * 255; im.data[i * 4 + 2] = (nz / l * 0.5 + 0.5) * 255; im.data[i * 4 + 3] = 255;
+    const g = 200 + h[i] * 60 + Math.sin(xx * 0.05) * Math.sin(yy * 0.043) * 25; ir.data[i * 4] = ir.data[i * 4 + 1] = ir.data[i * 4 + 2] = Math.max(0, Math.min(255, g)); ir.data[i * 4 + 3] = 255; }
+  x.putImageData(im, 0, 0); y.putImageData(ir, 0, 0);
+  const t1 = new THREE.CanvasTexture(c), t2 = new THREE.CanvasTexture(r); for (const t of [t1, t2]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(24, 24); t.anisotropy = 8; } return [t1, t2]; }
+const [PORES, PORER] = poreMaps();   // lower teeth + tongue follow the jaw
 function prepBoy() {
   const g = SkeletonUtils.clone(GLB.scene);
   let up = 'y';
@@ -37,11 +50,17 @@ function prepBoy() {
     if (/\.(body|ears|lips)$/.test(m0.name)) {
       const m = new THREE.MeshPhysicalMaterial({ name: m0.name, map: m0.map, normalMap: m0.normalMap, roughness: 0.52, metalness: 0, sheen: 0.7,
         sheenColor: new THREE.Color(1.0, 0.45, 0.35), sheenRoughness: 0.45, specularIntensity: 0.55, color: m0.color });
-      if (m0.normalMap) m.normalScale = new THREE.Vector2(1.2, 1.2); o.material = m;
+      if (m0.normalMap) m.normalScale = new THREE.Vector2(1.2, 1.2);
+      if (HQ) { m.normalMap = PORES; m.normalScale = new THREE.Vector2(0.12, 0.12); m.roughnessMap = PORER; m.roughness = 0.62; m.sheen = 0.45; m.specularIntensity = 0.45; m.clearcoat = 0.06; m.clearcoatRoughness = 0.35; }
+      o.material = m;
       if (/\.body$/.test(m0.name)) { o.geometry.computeBoundingBox(); const ex = o.geometry.boundingBox.getSize(V()); up = ex.y >= ex.z ? 'y' : 'z'; }
     } });
   g.traverse(o => { if (!o.isMesh) return; o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; const m = o.material; if (!m) return;
     m.side = THREE.FrontSide; if (m.transparent) { m.transparent = false; m.alphaTest = 0.5; m.depthWrite = true; }
+    if (HQ && /short0/i.test(o.name + m.name)) {   // soft strand edges: alpha-to-coverage on the MSAA target (no hard cut-out hairline)
+      m.alphaTest = 0.02; m.alphaToCoverage = true; m.side = THREE.DoubleSide;
+      if (/short0/i.test(o.name)) { const h = new THREE.MeshPhysicalMaterial({ map: m.map, alphaTest: 0.02, alphaToCoverage: true, side: THREE.DoubleSide, roughness: 0.55,
+        sheen: 0.8, sheenColor: new THREE.Color(0.3, 0.22, 0.16), sheenRoughness: 0.4, specularIntensity: 0.4, color: new THREE.Color(0.52, 0.47, 0.44) }); h.name = m.name; o.material = h; } }
     if (/^Curves/.test(o.name)) o.visible = false;
     if (/casualsuit|short0|shoes|jeans|shirt|pants/i.test(o.name)) { m.polygonOffset = true; if (m.alphaTest) m.alphaTest = 0.05; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -8; }
     if (/teeth|tongue/i.test(o.name)) {   // lower half of the teeth (and the tongue) drop with the jaw, so an open yawn shows a real mouth
@@ -80,6 +99,31 @@ function prepBoy() {
       for (const i of cand) { const d = (bp.getX(i) - x) ** 2 + (bp.getY(i) - y) ** 2 + (bp.getZ(i) - z) ** 2; if (d < best) { best = d; bi = i; } } near[v] = best < 0.0004 ? bi : -1; }
     o.geometry.morphAttributes.position = bm.map(a => { const arr = new Float32Array(gp.count * 3); for (let v = 0; v < gp.count; v++) if (near[v] >= 0) { arr[v * 3] = a.getX(near[v]); arr[v * 3 + 1] = a.getY(near[v]); arr[v * 3 + 2] = a.getZ(near[v]); } return new THREE.BufferAttribute(arr, 3); });
     o.geometry.morphTargetsRelative = true; o.updateMorphTargets(); o.morphTargetDictionary = { ...body.morphTargetDictionary }; o.morphTargetInfluences = new Array(keys.length).fill(0); });
+  // soft hairline: skin right under the hair edge is shaded towards the hair colour (short hairs / scalp shadow) instead of a cut-out edge
+  let hair = null; g.traverse(o => { if (o.isMesh && /short0/i.test(o.name)) hair = o; });
+  if (HQ && hair) { const hp = hair.geometry.attributes.position, hb = new THREE.Box3().setFromBufferAttribute(hp).expandByScalar(0.03), hw = new Float32Array(bp.count), CS = 0.01, grid = new Map();
+    for (let j = 0; j < hp.count; j++) { const k = `${Math.floor(hp.getX(j) / CS)},${Math.floor(hp.getY(j) / CS)},${Math.floor(hp.getZ(j) / CS)}`; (grid.get(k) || grid.set(k, []).get(k)).push(j); }
+    if (QS.has('bald')) hair.visible = false;
+    // where does the hair cover the head? map hair vertices to directions from the head centre (spherical grid), blur = soft hairline
+    const hc0 = new THREE.Box3().setFromBufferAttribute(hp).getCenter(V()); hc0.y -= 0.02;
+    const GN = +(QS.get('gn') || 40), cov = new Float32Array(GN * GN * GN), q = v => Math.min(GN - 1, Math.max(0, Math.floor((v * 0.5 + 0.5) * GN)));
+    const cell = (x, y, z) => { const d = V(x - hc0.x, y - hc0.y, z - hc0.z).normalize(); return (q(d.x) * GN + q(d.y)) * GN + q(d.z); };
+    { const ix = hair.geometry.index, T = ix ? ix.count / 3 : hp.count / 3, P0 = V(), P1 = V(), P2 = V(); let sd = 3; const rr = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+      for (let t3 = 0; t3 < T; t3++) { const i0 = ix ? ix.getX(t3 * 3) : t3 * 3, i1 = ix ? ix.getX(t3 * 3 + 1) : t3 * 3 + 1, i2 = ix ? ix.getX(t3 * 3 + 2) : t3 * 3 + 2;
+        P0.fromBufferAttribute(hp, i0); P1.fromBufferAttribute(hp, i1); P2.fromBufferAttribute(hp, i2); const area = P1.clone().sub(P0).cross(P2.clone().sub(P0)).length() / 2;
+        const n = Math.min(400, 1 + Math.ceil(area / 0.000009));
+        for (let k = 0; k < n; k++) { let u = rr(), v = rr(); if (u + v > 1) { u = 1 - u; v = 1 - v; } const p = P0.clone().addScaledVector(P1.clone().sub(P0), u).addScaledVector(P2.clone().sub(P0), v); cov[cell(p.x, p.y, p.z)] = 1; } } }
+    for (let pass = 0; pass < 2; pass++) { const tmp = cov.slice(); for (let a = 0; a < GN; a++) for (let b2 = 0; b2 < GN; b2++) for (let c2 = 0; c2 < GN; c2++) { let s2 = 0, n = 0;
+      for (let da = -1; da <= 1; da++) for (let db = -1; db <= 1; db++) for (let dc = -1; dc <= 1; dc++) { const A = a + da, B2 = b2 + db, C = c2 + dc; if (A < 0 || B2 < 0 || C < 0 || A >= GN || B2 >= GN || C >= GN) continue; const v = tmp[(A * GN + B2) * GN + C]; s2 += v; n++; }
+      cov[(a * GN + b2) * GN + c2] = s2 / n; } }
+    for (let i = 0; i < bp.count; i++) { const x = bp.getX(i), y = bp.getY(i), z = bp.getZ(i); if (!hb.containsPoint(V(x, y, z))) continue;
+      const c = cov[cell(x, y, z)]; hw[i] = QS.get('allhw') ? 1 : BUZZ ? smooth((c - +(QS.get('c0') || 0.12)) / 0.2) : 0.0; }
+    if (QS.get('dbg')) { let n = 0, on = 0; for (let i = 0; i < bp.count; i++) if (hw[i] > 0) on++; const hb0 = new THREE.Box3().setFromBufferAttribute(hp), bb0 = new THREE.Box3().setFromBufferAttribute(bp); console.error('HAIR', hp.count, JSON.stringify(hb0), 'BODY', JSON.stringify(bb0), 'on', on, 'covsum', cov.reduce((a, b) => a + b, 0).toFixed(0), 'hc', JSON.stringify(hc0)); }
+    body.geometry.setAttribute('hairw', new THREE.BufferAttribute(hw, 1));
+    const bm0 = body.material, ob = bm0.onBeforeCompile;
+    bm0.onBeforeCompile = sd => { sd.vertexShader = 'attribute float hairw; varying float vHairw;\n' + sd.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vHairw = hairw;');
+      sd.fragmentShader = 'varying float vHairw;\n' + sd.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.055, 0.04, 0.03) * (0.8 + 0.4 * fract(sin(dot(floor(vMapUv * 900.0), vec2(12.9898, 78.233))) * 43758.5)), vHairw);'); };
+    bm0.customProgramCacheKey = () => 'hairw'; }
   const morphs = []; g.traverse(o => { if (o.isMesh && o.morphTargetDictionary) morphs.push(o); });
   const setFace = vals => { for (const m of morphs) { const d = m.morphTargetDictionary; for (const k in d) m.morphTargetInfluences[d[k]] = 0; for (const k in vals) if (k in d) m.morphTargetInfluences[d[k]] = vals[k]; } };
   const meshes = []; g.traverse(o => { if (o.isMesh) meshes.push(o); });

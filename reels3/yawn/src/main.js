@@ -3,13 +3,14 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { SHOTS, CAPTIONS, DURATION, FADES, LABELS } from './shots.js';
 
 const W = 720, H = 1280;
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(1);
+renderer.setPixelRatio(window.devicePixelRatio || 1);
 renderer.setSize(W, H);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
@@ -79,8 +80,9 @@ export function makeStage({ shadowSize = 3, sunDir = [-3, 6, 4], sun = 2.3 } = {
 }
 
 // ---------- post ----------
-const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
-const composer = new EffectComposer(renderer, rt);
+const PR = window.devicePixelRatio || 1;
+const rt = new THREE.WebGLRenderTarget(W * PR, H * PR, { samples: 4, type: THREE.HalfFloatType });
+const composer = new EffectComposer(renderer, rt); composer.setPixelRatio(PR);
 const dummyScene = new THREE.Scene(), dummyCam = new THREE.PerspectiveCamera();
 const renderPass = new RenderPass(dummyScene, dummyCam);
 const bokeh = new BokehPass(dummyScene, dummyCam, { focus: 2, aperture: 0.002, maxblur: 0.01 });
@@ -97,6 +99,8 @@ const grade = new ShaderPass({
       gl_FragColor = c; }`,
 });
 composer.addPass(renderPass);
+const gtao = new GTAOPass(dummyScene, dummyCam, W, H); gtao.blendIntensity = 0.75; gtao.updateGtaoMaterial({ radius: 0.12, distanceExponent: 1.5, thickness: 1.0, scale: 1.0 });
+if (!new URLSearchParams(location.search).has('lq')) composer.addPass(gtao);
 composer.addPass(bokeh);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
@@ -132,7 +136,7 @@ window.renderAt = (t) => {
   cam.aspect = W / H; cam.updateProjectionMatrix();
   shot.scene.userData.sky.position.copy(cam.position);
   renderPass.scene = bokeh.scene = shot.scene;
-  renderPass.camera = bokeh.camera = cam;
+  renderPass.camera = bokeh.camera = cam; gtao.scene = shot.scene; gtao.camera = cam;
   const dof = r.dof || { focus: 3, aperture: 0, maxblur: 0 };
   bokeh.enabled = dof.aperture > 0;
   bokeh.uniforms.focus.value = dof.focus;
