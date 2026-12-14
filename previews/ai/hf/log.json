@@ -1,12 +1,12 @@
 [
  {
-  "name": "chips_open",
+  "name": "note_cashier",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "s": 30.5
+  "s": 17.8
  },
  {
-  "name": "chips_laugh",
+  "name": "note_customer",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "s": 34.2
+  "s": 18.3
  }
 ]
