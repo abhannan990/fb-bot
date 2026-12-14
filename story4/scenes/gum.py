@@ -293,7 +293,7 @@ def xray_kid(dur, top=(0.10, 0.42, 0.66), bottom=(0.01, 0.07, 0.14)):
 
 def s_gullet(dur):      # 3 "It slides down a tube right behind your heart,"  X-ray: gum slides down, heart beats in front
     arm, new, H, T, O = xray_kid(dur)
-    g = gum_piece(tuple(O['gul'][0]), 0.013 * O['s'], name='gum'); gum_mat().node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 3.0; ride(g, O['gul'], 0.1, dur, 0.0, 0.85)
+    g = gum_piece(tuple(O['gul'][0]), 0.02 * O['s'], name='gum'); gum_mat().node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 6.0; ride(g, O['gul'], 0.1, dur, 0.0, 0.85)
     beat(O['heart'], 0, dur + 0.5, 100, 0.1)
     K.point('heartglow', tuple(O['heart'].location + T['fwd'] * 0.05), 2.0, (1.0, 0.2, 0.15), r=0.02)
     hz = K.wl('heart', 1.4)
@@ -304,7 +304,7 @@ def s_gullet(dur):      # 3 "It slides down a tube right behind your heart,"  X-
 
 def s_drop(dur):        # 4 "and drops into your stomach."  plop: ring flash + jolt
     arm, new, H, T, O = xray_kid(dur)
-    g = gum_piece(tuple(O['gul'][-4]), 0.013 * O['s'], name='gum'); gum_mat().node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 3.0
+    g = gum_piece(tuple(O['gul'][-4]), 0.02 * O['s'], name='gum'); gum_mat().node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 6.0
     land = 0.25 + K.wl('stomach', 1.0)
     SP = O['SP']; bot = SP[len(SP) // 2]
     ride(g, O['gul'][-4:] + [bot], 0.0, land, 0.0, 1.0)
