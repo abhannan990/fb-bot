@@ -262,6 +262,52 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
         # fade the section edges a little so cuts between moods are clean
         fe = env(len(seg), [(0, 0), (0.04, 1), (len(seg) / SR - 0.08, 1), (len(seg) / SR, 0)])
         out[i0:i1] += seg * fe[:, None]
+    # taiko: sparse cinematic score (war-film feel, not a groove) [t0, t1, bpm, amp, root_hz, energy 0-2]
+    #   drone pad (always), koto-like plucks on the in-scale (energy>=1), taiko drum hits (energy>=1, heavy at 2)
+    INSEN = [0, 1, 5, 7, 10, 12, 13, 17]
+    for g0, g1, bpm, ga, root, en in cue.get('taiko', []):
+        beat = 60.0 / bpm; i0 = int(g0 * SR); i1 = min(n, int(g1 * SR)); L0 = i1 - i0
+        if L0 <= 0: continue
+        seg = np.zeros((L0, 2)); tt = np.arange(L0) / SR; prng = np.random.default_rng(int(g0 * 10) + 11)
+        dr = (np.sin(2 * np.pi * root / 2 * tt) + 0.6 * np.sin(2 * np.pi * root / 2 * 1.003 * tt + 1) + 0.35 * np.sin(2 * np.pi * root * 1.5 * tt)) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.25 * tt))
+        dr = lp(dr, 900) * ga * 0.55
+        seg[:, 0] += dr; seg[:, 1] += np.roll(dr, 240)
+        def put(t_rel, y, pan=0.5):
+            j = int(t_rel * SR); L = min(len(y), len(seg) - j)
+            if j < 0 or L <= 0: return
+            seg[j:j + L, 0] += y[:L] * (1 - pan) * 2; seg[j:j + L, 1] += y[:L] * pan * 2
+        nb = int((g1 - g0) / beat) + 1
+        for b in range(nb):
+            tb = b * beat
+            if en >= 1 and (b % 2 == 0 or prng.random() < 0.3):
+                f = root * 2 ** (INSEN[int(prng.integers(0, len(INSEN)))] / 12) * 2; L = int(1.2 * SR); t2 = np.arange(L) / SR
+                y = (np.sin(2 * np.pi * f * t2) + 0.5 * np.sin(2 * np.pi * 2 * f * t2) * np.exp(-t2 * 6) + 0.25 * np.sin(2 * np.pi * 3 * f * t2) * np.exp(-t2 * 12))
+                y *= np.exp(-t2 * 3.2) * (1 - np.exp(-t2 * 400)) * (1 + 0.004 * np.sin(2 * np.pi * 5 * t2))
+                put(tb + prng.uniform(0, 0.03), y * ga * 0.8, 0.3 + 0.4 * prng.random())
+            hit = (en >= 2 and b % 2 == 0) or (en >= 1 and b % 4 == 0)
+            if hit:
+                L = int(0.9 * SR); t2 = np.arange(L) / SR
+                body = np.sin(2 * np.pi * np.cumsum(55 + 70 * np.exp(-t2 * 18)) / SR) * np.exp(-t2 * 4.5)
+                skin = lp(rng.normal(0, 1, L), 1500) * np.exp(-t2 * 30) * 0.5
+                put(tb, (body + skin) * ga * (2.2 if b % 4 == 0 else 1.4), 0.5)
+                if en >= 2 and b % 4 == 3: put(tb + beat / 2, (body + skin) * ga * 1.0, 0.5)
+        fe = env(L0, [(0, 0), (0.06, 1), (L0 / SR - 0.1, 1), (L0 / SR, 0)])
+        out[i0:i1] += seg * fe[:, None]
+    # jungle ambience: insect drone + random bird chirps [t0, t1, amp]
+    for j0, j1, ja in cue.get('jungle', []):
+        i0, i1 = int(j0 * SR), min(n, int(j1 * SR)); L0 = i1 - i0
+        if L0 <= 0: continue
+        tt = np.arange(L0) / SR; prng = np.random.default_rng(int(j0 * 10) + 3)
+        ins = bp(rng.normal(0, 1, L0), 3800, 5200) * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * tt) ** 2) * 0.35
+        y = np.zeros((L0, 2)); y[:, 0] += ins; y[:, 1] += np.roll(ins, 900)
+        for _ in range(int((j1 - j0) * 1.6)):
+            c = prng.uniform(0, j1 - j0); k = int(c * SR); m = int(prng.uniform(0.08, 0.22) * SR)
+            if k + m >= L0: continue
+            t2 = np.arange(m) / SR; f0 = prng.uniform(2200, 4200); sw = prng.uniform(-0.5, 0.6)
+            ch = np.sin(2 * np.pi * np.cumsum(f0 * (1 + sw * t2 / t2[-1]) + 300 * np.sin(2 * np.pi * 28 * t2)) / SR) * np.sin(np.pi * t2 / t2[-1]) ** 2
+            pn = prng.random(); y[k:k + m, 0] += ch * (1 - pn) * 0.6; y[k:k + m, 1] += ch * pn * 0.6
+        fe = env(L0, [(0, 0), (0.3, 1), (L0 / SR - 0.3, 1), (L0 / SR, 0)])
+        out[i0:i1] += y * fe[:, None] * ja
     # foley: a sound on every action [t, kind, gain, len]
     for fx in cue.get('foley', []):
         ft, kind, g = fx[0], fx[1], fx[2]; ln = fx[3] if len(fx) > 3 else None
