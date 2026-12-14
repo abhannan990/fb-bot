@@ -1,10 +1,11 @@
-name: Shorts - post next reel every 4 hours (Military, How It's Made, AH MARKETS, What If)
+name: Shorts - post next reel every 4 hours (Military, How It's Made, AH MARKETS, What If, AH FOOTBALL)
 
 # Runs every hour. For each channel it posts the next reel from story4/post/<queue>.json that is not on the channel yet
 # (matched by title), PUBLIC, but only when the channel's last upload is at least ~4 hours old (GAP_H below). So uploads land 4 h apart.
 # GitHub's cron is unreliable (some days it fires only a few times), so live-watch.yml also starts this every hour.
 # Empty queue = nothing posted (a slot is skipped rather than filled with a weak reel).
-# Pause one channel: Actions variable POST_MILITARY / POST_FACTORY / POST_MARKETS / POST_WHATIF = off.
+# Pause one channel: Actions variable POST_MILITARY / POST_FACTORY / POST_MARKETS / POST_WHATIF / POST_FOOTBALL = off.
+# FOOTBALL = AH FOOTBALL channel (football Shorts only, story4/post/football.json, secret YT_FOOTBALL_REFRESH_TOKEN). Lives stay off.
 on:
   schedule:
     - cron: "7 * * * *"
@@ -18,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ch: [MILITARY, FACTORY, MARKETS, WHATIF]
+        ch: [MILITARY, FACTORY, MARKETS, WHATIF, FOOTBALL]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency: { group: "shorts-post-${{ matrix.ch }}", cancel-in-progress: false }
