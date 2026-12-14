@@ -1,2 +1,2 @@
-mom_gum,02_01.bvh,86_02.bvh
+mom_gum
 cast-blend-gum

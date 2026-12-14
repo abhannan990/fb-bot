@@ -4,7 +4,7 @@ job.txt line 1: name,bvh[,bvh...]  -> previews/mh/<name>.glb (one animation clip
 import bpy, os, sys, json
 sys.path.insert(0, os.getcwd())
 from story4 import cast, mocap
-job = open('story4/mh/job.txt').read().split('\n')[0].strip().split(',')
+job = [x for x in open('story4/mh/job.txt').read().split('\n')[0].strip().split(',') if x]
 name, bvhs = job[0], job[1:]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene; sc.render.fps = 30
@@ -25,7 +25,7 @@ for o in bpy.data.objects: o.select_set(o in objs or o == arm)
 bpy.context.view_layer.objects.active = arm
 os.makedirs('previews/mh', exist_ok=True)
 out = f'previews/mh/{name}.glb'
-bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', use_selection=True, export_animations=True, export_animation_mode='NLA_TRACKS',
+bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', use_selection=True, export_animations=bool(bvhs), export_animation_mode='NLA_TRACKS',
                           export_skins=True, export_morph=True, export_image_format='JPEG', export_jpeg_quality=85, export_yup=True)
 rep['glb_mb'] = round(os.path.getsize(out) / 1e6, 2)
 json.dump(rep, open(f'previews/mh/{name}-report.json', 'w'), indent=1)
