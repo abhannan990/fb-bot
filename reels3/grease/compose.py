@@ -11,7 +11,7 @@ B = [b[0] for b in BEATS]; DUR = BEATS[-1][1]
 W = lambda w, l, beat, fb=0.0: WORD.get(f'{w}@l{l}', B[beat] + fb)
 HF = os.path.join(REPO, 'previews/ai/hf')
 AI = [
-    [os.path.join(HF, 'grease_dad2.mp4'), B[0] + 0.95, B[1], 0.5],                     # dad recoils from the flames (skip the AI's first 0.5 s redesign)
+    # dropped 14 Dec (AI changed his hair/face): [os.path.join(HF, 'grease_dad2.mp4'), B[0] + 0.95, B[1], 0.5],                     # dad recoils from the flames (skip the AI's first 0.5 s redesign)
     [os.path.join(HF, 'grease_girl2.mp4'), W('carry', 15, 14, 0.8) + 0.8, DUR, 0.3],  # girl's stern 'no' look
 ]
 AI = [a for a in AI if os.path.exists(a[0])]
