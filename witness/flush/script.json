@@ -1,0 +1,144 @@
+{
+ "title": "The Submarine That Was Sunk by Its Own Toilet",
+ "duration": 32.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This German submarine was sunk by its own toilet.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "April nineteen forty-five. U-boat twelve-oh-six is hunting, sixty metres under the sea off Scotland.",
+   "at": 3.0,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Its brand new toilet works deep underwater, but only if every valve is turned in the right order.",
+   "at": 5.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The captain uses it, and something goes wrong.",
+   "at": 8.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "An engineer comes to help, and opens the wrong valve.",
+   "at": 10.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Seawater blasts into the boat!",
+   "at": 13.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Right under the floor are the batteries. Salt water hits them, and they start making poison gas.",
+   "at": 15.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Chlorine. The crew can barely breathe.",
+   "at": 18.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "The captain has no choice. He takes the boat up to the surface.",
+   "at": 20.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "British patrols spot them, and the bombs start falling.",
+   "at": 22.8,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "The crew sink their own boat and jump. Three men drown. Forty-six are captured.",
+   "at": 25.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "All because of one flush.",
+   "at": 28.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l13",
+   "who": "narrator",
+   "text": "Would you have known which valve to turn?",
+   "at": 30.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.06
+  ]
+ },
+ "fx": {}
+}
