@@ -1,0 +1,86 @@
+{
+ "name": "kid_boy",
+ "objects": [
+  "kid_boy",
+  "kid_boy.eyebrow001",
+  "kid_boy.eyelashes01",
+  "kid_boy.high-poly",
+  "kid_boy.male_casualsuit01",
+  "kid_boy.rig",
+  "kid_boy.shoes02",
+  "kid_boy.short02",
+  "kid_boy.teeth_base",
+  "kid_boy.tongue01"
+ ],
+ "bones": [
+  "Hips",
+  "LHipJoint",
+  "LeftUpLeg",
+  "LeftLeg",
+  "LeftFoot",
+  "LeftToeBase",
+  "LowerBack",
+  "Spine",
+  "Spine1",
+  "LeftShoulder",
+  "LeftArm",
+  "LeftForeArm",
+  "LeftHand",
+  "LThumb",
+  "LeftFingerBase",
+  "LeftHandFinger1",
+  "Neck",
+  "Neck1",
+  "Head",
+  "RightShoulder",
+  "RightArm",
+  "RightForeArm",
+  "RightHand",
+  "RThumb",
+  "RightFingerBase",
+  "RightHandFinger1",
+  "RHipJoint",
+  "RightUpLeg",
+  "RightLeg",
+  "RightFoot",
+  "RightToeBase"
+ ],
+ "clips": [],
+ "mods": {
+  "kid_boy": [
+   "ARMATURE:Armature",
+   "MASK:Hide helpers",
+   "MASK:Delete.male_casualsuit01",
+   "MASK:Delete.shoes02",
+   "SUBSURF:subd"
+  ],
+  "kid_boy.eyebrow001": [
+   "SUBSURF:Subdivision"
+  ],
+  "kid_boy.eyelashes01": [
+   "SUBSURF:Subdivision"
+  ],
+  "kid_boy.high-poly": [
+   "SUBSURF:Subdivision"
+  ],
+  "kid_boy.male_casualsuit01": [
+   "ARMATURE:Armature",
+   "SUBSURF:Subdivision"
+  ],
+  "kid_boy.shoes02": [
+   "ARMATURE:Armature",
+   "SUBSURF:Subdivision"
+  ],
+  "kid_boy.short02": [
+   "ARMATURE:Armature",
+   "SUBSURF:Subdivision"
+  ],
+  "kid_boy.teeth_base": [
+   "SUBSURF:Subdivision"
+  ],
+  "kid_boy.tongue01": [
+   "SUBSURF:Subdivision"
+  ]
+ },
+ "glb_mb": 20.48
+}
