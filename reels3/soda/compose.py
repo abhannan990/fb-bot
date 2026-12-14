@@ -12,7 +12,8 @@ W = lambda w, l, beat, fb=0.0: WORD.get(f'{w}@l{l}', B[beat] + fb)
 HF = os.path.join(REPO, 'previews/ai/hf')
 AI = [
     [os.path.join(HF, 'soda_open.mp4'), 0.0, min(B[1], 2.6), 0.0],                 # man cracks the can: surprise at the fizz
-    [os.path.join(HF, 'soda_warm.mp4'), W('explodes', 13, 12, 1.7) - 0.15, DUR, 0.0],  # warm can bursts in his face
+    # dropped (rule 14 Dec: AI clip must keep the code character's face; this one turns his eyes blank white)
+    # [os.path.join(HF, 'soda_warm.mp4'), W('explodes', 13, 12, 1.7) - 1.05, DUR, 0.0],  # warm can bursts in his face
 ]
 AI = [a for a in AI if os.path.exists(a[0])]
 TMP = '/tmp/soda_compose'

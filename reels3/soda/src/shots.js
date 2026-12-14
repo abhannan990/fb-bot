@@ -17,8 +17,8 @@ const W = (key, i, frac = 0.5) => (WORD[key] != null ? WORD[key] - BEATS[i][0] :
 const A = (key, i, frac) => BEATS[i][0] + W(key, i, frac);
 export const LABELS = [
   [A('sealed@l2', 1, 0.3), BEATS[2][0] - 0.05, 'NO BUBBLES?!', 70],
-  [A('cold@l3', 2, 0.6), BEATS[3][0] - 0.05, 'ICE COLD', 80],
-  [A('gas@l4', 3, 0.7), BEATS[4][0] - 0.05, 'COLD = MORE GAS', 54],
+  [A('flat@l3', 2, 0.6), BEATS[3][0] - 0.05, 'ICE COLD', 80],
+  [A('cold@l4', 3, 0.3), BEATS[4][0] - 0.05, 'COLD = MORE GAS', 54],
   [A('carbon@l5', 4, 0.3), BEATS[5][0] - 0.05, 'CO₂ GAS', 80],
   [A('two@l7', 6, 0.5), BEATS[7][0] - 0.05, '2,000 / MINUTE', 60],
   [A('sealed@l8', 7, 0.4), BEATS[8][0] - 0.05, 'SEALED', 84],
@@ -95,11 +95,12 @@ function s_xsealed({ makeStage }) {
   } };
 }
 
+const icy = (tk) => tk.traverse(o => { if (o.isMesh && o.material.opacity < 1) { o.material = o.material.clone(); o.material.color.set(0xbfe9ff); o.material.emissive = new THREE.Color(0x3aa0e0); o.material.emissiveIntensity = 0.35; o.material.opacity = 0.85; } });
 // ============ 2: flat drink, ice cold, in a big tank ============
 function s_tank({ makeStage }) {
   const scene = makeStage({ shadowSize: 3 }); ICE(scene); floor(scene, 0xd8e8f2);
-  const tk = tank(1.6, 0.5); scene.add(tk);
-  const tk2 = tank(1.6, 0.5); tk2.position.set(1.4, 0, -0.6); scene.add(tk2);
+  const tk = tank(1.6, 0.5); scene.add(tk); icy(tk);
+  const tk2 = tank(1.6, 0.5); tk2.position.set(1.4, 0, -0.6); scene.add(tk2); icy(tk2);
   const thermo = gauge(0.14, '°C'); thermo.position.set(0, 0.95, 0.51); scene.add(thermo);
   const fr = sparks(60, { speed: 0.15, spread: 1, gravity: -0.05, life: 2, color: [0.8, 0.95, 1], size: 0.03, seed: 5, dir: V(0, -1, 0.3) }); fr.position.set(0, 1.2, 0.6); scene.add(fr);
   const c = cam(36);
@@ -107,7 +108,7 @@ function s_tank({ makeStage }) {
     thermo.set(lerp(0.6, 0.12, smooth(range(t, 0.2, D(2) - 0.4))));
     fr.update(t % 2);
     const k = smooth(t / D(2));
-    place(c, [lerp(-0.9, -0.45, k), lerp(1.5, 1.2, k), lerp(3.6, 2.6, k)], [0.3, lerp(1.0, 0.95, k), 0.2]);
+    place(c, [lerp(-0.7, -0.25, k), lerp(1.3, 1.05, k), lerp(2.8, 1.6, k)], [0.1, 0.95, 0.3]);
     return { bloom: 0.4 };
   } };
 }
@@ -305,7 +306,8 @@ function s_warm({ makeStage }) {
   const m = makePerson(MAN); scene.add(m.root);
   const can = sodaCan(1.2); scene.add(can);
   const fm = foam(60, 0.02, 8); scene.add(fm);
-  const spray = sparks(120, { speed: 1.3, spread: 0.5, gravity: -3, life: 0.8, color: [0.95, 0.85, 0.6], size: 0.03, seed: 9, dir: V(0, 1, 0.5) }); scene.add(spray);
+  const spray = sparks(160, { speed: 1.6, spread: 0.45, gravity: -3, life: 0.9, color: [1, 0.97, 0.9], size: 0.035, seed: 9, dir: V(0, 1, 0.35) }); scene.add(spray);
+  const splat = foam(30, 0.012, 12); scene.add(splat);   // foam lands on his face
   const boom = W('explodes@l13', 12, 0.35);
   const c = cam(32);
   return { scene, camera: c, update(t) {
@@ -316,8 +318,16 @@ function s_warm({ makeStage }) {
     can.open(easeOut(range(t, boom - 0.12, boom)));
     const top = can.position.clone().add(V(0, can.H, 0));
     fm.position.copy(top); fm.set(easeOut(range(t, boom, boom + 0.6)) * 1.3);
-    spray.position.copy(top); spray.update(t > boom ? ((t - boom) % 0.8) : -1);
-    m.setFace({ wide: sh, o: sh * 0.7, brow: 0.3 + sh * 0.7, worry: sh, look: [0, -0.4 + sh * 0.4], blink: blinkAt(t, [0.4]) + sh * 0.2 });
+    spray.position.copy(top); spray.update(t > boom ? (t - boom < 1.2 ? (t - boom) % 0.9 : -1) : -1);
+    const fp = m.headPos().add(V(0, -0.06, 0.1)); splat.position.copy(fp); splat.set(t > boom + 0.12 ? 0.8 - 0.4 * range(t, boom + 1.3, boom + 3) : 0);
+    // face acts the moment: curious -> flinch (eyes squeezed) -> blinks foam away -> stunned -> sheepish grin
+    const tb = t - boom;
+    const squeeze = tb > 0 ? kf(tb, [[0, 0], [0.08, 1], [0.7, 1], [0.9, 0]]) : 0;
+    const stun = tb > 0.8 ? kf(tb, [[0.8, 0], [1.0, 1], [2.2, 1], [2.5, 0.3]]) : 0;
+    const grin = tb > 2.2 ? range(tb, 2.2, 2.6) : 0;
+    m.setFace({ wide: stun, o: stun * 0.6 + squeeze * 0.3, brow: t < boom ? 0.2 + 0.3 * Math.sin(t * 3) : 0.9 * stun - 0.5 * squeeze, worry: squeeze + stun * 0.5, puff: squeeze * 0.4,
+      smile: grin * 0.6 - squeeze * 0.3, jaw: squeeze * 0.1, look: [Math.sin(t * 1.7) * 0.15 * (1 - stun), t < boom ? -0.5 : 0],
+      blink: Math.max(squeeze, blinkAt(t, [0.4, boom + 1.3, boom + 1.55, boom + 2.9])) });
     const hp = m.headPos(), k = smooth(t / D(12));
     const wide = t > boom ? 1 : 0;   // in-shot cut on the burst: jump to a wider, lower angle
     place(c, [lerp(0.25, 0.08, k) - wide * 0.35, hp.y - 0.1 - wide * 0.2, hp.z + lerp(1.4, 1.2, k) + wide * 0.35], [hp.x, hp.y - 0.17 + wide * 0.05, hp.z]);
