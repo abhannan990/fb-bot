@@ -28771,6 +28771,30 @@
 "stacked"
 ]
 },
+"stadium_limestone_gravel_floor": {
+"cats": [
+"outdoor",
+"floor",
+"natural",
+"dirty"
+],
+"name": "Stadium Limestone Gravel Floor",
+"tags": [
+"gravel",
+"stones",
+"rough",
+"gravelly",
+"uneven",
+"stony",
+"limestone",
+"crushed stone",
+"rocks",
+"dirt",
+"rock",
+"gravelly ground",
+"scattered rocks"
+]
+},
 "stained_pine": {
 "cats": [
 "wood"
