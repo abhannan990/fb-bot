@@ -266,9 +266,9 @@ function s_truck({ makeStage }) {
 function s_breathe({ makeStage }) {
   const scene = makeStage({ shadowSize: 1.5 }); SUNNY(scene);
   const m = makePerson(GRANDPA); scene.add(m.root);
-  const pie = airPie(0.16); scene.add(pie);
+  const pie = airPie(0.065); scene.add(pie);
   const R = rng(21), N = [];
-  for (let i = 0; i < 14; i++) { const g = mol(i % 5 === 0 ? 'O2' : 'N2', 0.018); g.userData = { p: V((R() - 0.5) * 0.6, (R() - 0.5) * 0.4, 0.3 + R() * 0.3), ph: R() * 6 }; scene.add(g); N.push(g); }
+  for (let i = 0; i < 14; i++) { const g = mol(i % 5 === 0 ? 'O2' : 'N2', 0.018); const sd = i % 2 ? 1 : -1; g.userData = { p: V(sd * (0.2 + R() * 0.2), -0.15 - R() * 0.25, 0.25 + R() * 0.25), ph: R() * 6 }; scene.add(g); N.push(g); }   // they start beside/below the face, never over the eyes
   const c = cam(32);
   return { scene, camera: c, update(t) {
     const inh = easeInOut(range(t, 0.15, 1.2)), hold = range(t, 1.2, 1.6), exh = easeOut(range(t, 1.7, 2.3));
@@ -277,10 +277,11 @@ function s_breathe({ makeStage }) {
     m.setHand('l', 'open'); m.setHand('r', 'open');
     m.setFace({ puff: b * 0.8, o: inh * (1 - hold) * 0.4 * (1 - exh) + exh * 0.6 * (1 - range(t, 2.1, 2.4)), brow: 0.6 * b, blink: Math.max(b > 0.8 ? 0.8 : 0, blinkAt(t, [2.5])), smile: exh * 0.5, look: [0, 0.3 * b] });
     const hp = m.headPos(); const mp = m.mouthPos();
-    N.forEach(g => { const u = g.userData; const toward = inh * (1 - exh); g.position.lerpVectors(hp.clone().add(u.p), mp, toward * 0.85); g.scale.setScalar(1 - toward * 0.7); g.rotation.set(t + u.ph, 0, t); g.mood(0.5); });
-    pie.position.copy(hp).add(V(0.22, 0.05, 0.1)); pie.lookAt(c.position); pie.set(easeOut(range(t, W('nitrogen@l11', 10, 0.6) - 0.2, W('nitrogen@l11', 10, 0.6) + 0.3)));
+    N.forEach(g => { const u = g.userData; const toward = inh; g.position.lerpVectors(hp.clone().add(u.p), mp, toward); g.scale.setScalar(Math.max(0.001, 1 - toward * 1.05)); g.visible = toward < 0.95; g.rotation.set(t + u.ph, 0, t); g.mood(0.5); });   // sucked into the mouth, gone
+    pie.position.copy(hp).add(V(0.15, -0.08, 0.05)); pie.set(easeOut(range(t, W('nitrogen@l11', 10, 0.6) - 0.2, W('nitrogen@l11', 10, 0.6) + 0.3)));
     const k = smooth(t / D(10));
     place(c, [hp.x + lerp(0.25, 0.12, k), hp.y - 0.05, hp.z + lerp(1.2, 1.0, k)], [hp.x + 0.08, hp.y - 0.06, hp.z]);
+    pie.quaternion.copy(c.quaternion);   // face the camera
     return { bloom: 0.3, dof: { focus: c.position.distanceTo(hp), aperture: 0.001, maxblur: 0.006 } };
   } };
 }

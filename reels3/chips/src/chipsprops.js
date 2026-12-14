@@ -134,8 +134,8 @@ export function truck(s = 1) {
 // big "78%" style pie of air: ring segments (k fill)
 export function airPie(r = 0.3) {
   const g = new THREE.Group();
-  const n2 = new THREE.Mesh(new THREE.RingGeometry(r * 0.55, r, 64, 1, Math.PI / 2, -Math.PI * 2 * 0.78), new THREE.MeshBasicMaterial({ color: 0x3b7bff, toneMapped: false, side: THREE.DoubleSide })); g.add(n2);
-  const rest = new THREE.Mesh(new THREE.RingGeometry(r * 0.55, r, 64, 1, Math.PI / 2, Math.PI * 2 * 0.22), new THREE.MeshBasicMaterial({ color: 0xff3348, toneMapped: false, side: THREE.DoubleSide })); g.add(rest);
+  const n2 = new THREE.Mesh(new THREE.RingGeometry(r * 0.55, r, 64, 1, Math.PI / 2, Math.PI * 2 * 0.78), new THREE.MeshBasicMaterial({ color: 0x3b7bff, toneMapped: false, side: THREE.DoubleSide })); g.add(n2);
+  const rest = new THREE.Mesh(new THREE.RingGeometry(r * 0.55, r, 64, 1, Math.PI / 2 + Math.PI * 2 * 0.78, Math.PI * 2 * 0.22), new THREE.MeshBasicMaterial({ color: 0xff3348, toneMapped: false, side: THREE.DoubleSide })); g.add(rest);
   g.set = (k) => { g.scale.setScalar(Math.max(0.001, k)); g.rotation.z = (1 - k) * 1.5; };
   return g;
 }
