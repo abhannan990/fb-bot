@@ -14,8 +14,9 @@ for line in open(lst):
         t = time.time()
         try:
             c = Client(sp)
+            kw = dict(last_image=None) if sp.startswith('r3gm/') else {}     # r3gm's Space also takes an (optional) last frame
             r = c.predict(input_image=handle_file(img), prompt=prompt, steps=6, negative_prompt=NEG, duration_seconds=float(sec),
-                          guidance_scale=1, guidance_scale_2=1, seed=42, randomize_seed=False, api_name='/generate_video')
+                          guidance_scale=1, guidance_scale_2=1, seed=42, randomize_seed=False, api_name='/generate_video', **kw)
             v = r[0]['video'] if isinstance(r[0], dict) else r[0]
             shutil.copy(v, os.path.join(out, name + '.mp4')); ok = True
             log.append(dict(name=name, space=sp, s=round(time.time() - t, 1))); print('ok', name, sp, round(time.time() - t, 1), 's', flush=True)
