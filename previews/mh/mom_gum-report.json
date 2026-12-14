@@ -47,5 +47,38 @@
   "RightToeBase"
  ],
  "clips": [],
- "glb_mb": 18.05
+ "mods": {
+  "mom_gum": [
+   "ARMATURE:Armature",
+   "MASK:Hide helpers",
+   "NODES:Capture Rest Geometry",
+   "MASK:Delete.female_casualsuit02",
+   "MASK:Delete.shoes05",
+   "SUBSURF:subd"
+  ],
+  "mom_gum.eyebrow010": [
+   "SUBSURF:Subdivision"
+  ],
+  "mom_gum.eyelashes01": [
+   "SUBSURF:Subdivision"
+  ],
+  "mom_gum.female_casualsuit02": [
+   "ARMATURE:Armature",
+   "SUBSURF:Subdivision"
+  ],
+  "mom_gum.high-poly": [
+   "SUBSURF:Subdivision"
+  ],
+  "mom_gum.shoes05": [
+   "ARMATURE:Armature",
+   "SUBSURF:Subdivision"
+  ],
+  "mom_gum.teeth_base": [
+   "SUBSURF:Subdivision"
+  ],
+  "mom_gum.tongue01": [
+   "SUBSURF:Subdivision"
+  ]
+ },
+ "glb_mb": 15.96
 }
