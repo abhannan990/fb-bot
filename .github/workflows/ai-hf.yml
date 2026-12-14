@@ -1,22 +1,28 @@
 name: AI video via free Hugging Face GPU (Wan 2.2 I2V)
-# Push witness/ai/hf.txt (lines: image | seconds | prompt) -> previews/ai/hf/<image>.mp4 + log.json. Public ZeroGPU Spaces, no key.
+# Push witness/ai/hf.txt or your own witness/ai/hf-<reel>.txt (lines: image | seconds | prompt) -> previews/ai/hf/<image>.mp4 + log-<file>.json.
+# Only the request files changed in the push are run, so threads don't overwrite each other's requests. Public ZeroGPU Spaces, no key.
 on:
   push:
     branches: ["claude/explainer-shorts"]
-    paths: ["witness/ai/hf.txt"]
+    paths: ["witness/ai/hf*.txt"]
   workflow_dispatch:
 permissions: { contents: write }
-concurrency: { group: ai-hf, cancel-in-progress: false }
+concurrency: { group: "ai-hf-${{ github.sha }}", cancel-in-progress: false }   # per push, so a queued request is never dropped
 jobs:
   i2v:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q gradio_client
-      - run: python witness/ai/hf_run.py witness/ai/hf.txt previews/ai/hf
+      - name: Run the changed request files
+        run: |
+          F=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'witness/ai/hf*.txt' 2>/dev/null || true)
+          [ -z "$F" ] && F=witness/ai/hf.txt
+          for f in $F; do [ -f "$f" ] && python witness/ai/hf_run.py "$f" previews/ai/hf || true; done
       - name: Save
         if: always()
         run: |

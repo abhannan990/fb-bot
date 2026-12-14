@@ -3,7 +3,7 @@ python witness/ai/hf_run.py witness/ai/hf.txt OUTDIR ; hf.txt lines: image | sec
 import sys, os, shutil, time, json
 from gradio_client import Client, handle_file
 SPACES = ['zerogpu-aoti/wan2-2-fp8da-aoti-faster', 'r3gm/wan2-2-fp8da-aoti-preview']
-NEG = ('cartoon, 3d render, cgi, plastic skin, doll, deformed face, extra fingers, blurry, low quality, text, watermark, '
+NEG = ('plastic skin, deformed face, extra fingers, blurry, low quality, text, watermark, '
        'static, frozen, morphing')
 lst, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True); log = []
 for line in open(lst):
@@ -24,3 +24,4 @@ for line in open(lst):
         except Exception as e:
             log.append(dict(name=name, space=sp, err=str(e)[:300])); print('fail', name, sp, str(e)[:300], flush=True)
 json.dump(log, open(os.path.join(out, 'log.json'), 'w'), indent=1)
+json.dump(log, open(os.path.join(out, 'log-' + os.path.splitext(os.path.basename(lst))[0] + '.json'), 'w'), indent=1)
