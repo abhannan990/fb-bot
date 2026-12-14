@@ -1,7 +1,8 @@
-name: Shorts - post next reel every 5 hours (Military, How It's Made, AH MARKETS, What If)
+name: Shorts - post next reel every 4 hours (Military, How It's Made, AH MARKETS, What If)
 
 # Runs every hour. For each channel it posts the next reel from story4/post/<queue>.json that is not on the channel yet
-# (matched by title), PUBLIC, but only when the channel's last upload is at least ~5 hours old. So uploads land 5 h apart.
+# (matched by title), PUBLIC, but only when the channel's last upload is at least ~4 hours old (GAP_H below). So uploads land 4 h apart.
+# GitHub's cron is unreliable (some days it fires only a few times), so live-watch.yml also starts this every hour.
 # Empty queue = nothing posted (a slot is skipped rather than filled with a weak reel).
 # Pause one channel: Actions variable POST_MILITARY / POST_FACTORY / POST_MARKETS / POST_WHATIF = off.
 on:
@@ -35,16 +36,18 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.q.outputs.go == '1'
         with: { ref: claude/explainer-shorts }
+      - if: steps.q.outputs.go == '1'
+        run: git sparse-checkout disable && ls requirements.txt      # the first (sparse) checkout left only story4/post on disk
       - uses: actions/setup-python@v5
         if: steps.q.outputs.go == '1'
         with: { python-version: "3.12", cache: pip }
       - if: steps.q.outputs.go == '1'
         run: pip install -q -r requirements.txt
-      - name: Post the next queued reel (if the last upload is 5 h old)
+      - name: Post the next queued reel (if the last upload is 4 h old)
         if: steps.q.outputs.go == '1'
         env:
           CH: ${{ matrix.ch }}
-          GAP_H: ${{ vars.POST_GAP_HOURS || '5' }}
+          GAP_H: "4"      # person, 14 Dec: one reel every 4 hours per channel
           YT_CLIENT_ID: ${{ secrets[format('YT_{0}_CLIENT_ID', matrix.ch)] || secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets[format('YT_{0}_CLIENT_SECRET', matrix.ch)] || secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets[format('YT_{0}_REFRESH_TOKEN', matrix.ch)] }}

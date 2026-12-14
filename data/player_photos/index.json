@@ -21,6 +21,17 @@
   "source": "bing-free",
   "team": "Pakistan Under-19s"
  },
+ "abdullah-tarakhail": {
+  "check": "ok, turn 0.09",
+  "checked": 1797234752,
+  "credit": "cricinfo.com",
+  "ctx": "ILT20",
+  "file": "abdullah-tarakhail.jpg",
+  "name": "Abdullah Tarakhail",
+  "score": 20.560000000000002,
+  "source": "web",
+  "team": "Abu Dhabi Knight Riders"
+ },
  "abrar-ahmed": {
   "checked": 1796566043,
   "credit": "dailytimes.com.pk",
@@ -65,7 +76,7 @@
   "team": "South Africa Women"
  },
  "alishan-sharafu": {
-  "checked": 1797075672,
+  "checked": 1797234783,
   "file": null,
   "name": "Alishan Sharafu",
   "team": "Abu Dhabi Knight Riders"
@@ -93,22 +104,24 @@
   "team": "Abu Dhabi Knight Riders"
  },
  "andre-fletcher": {
-  "checked": 1797075684,
+  "checked": 1797234810,
   "file": null,
   "name": "Andre Fletcher",
   "team": "Abu Dhabi Knight Riders"
  },
  "andre-russell": {
-  "checked": 1796566340,
-  "credit": "khelnow.com",
+  "check": "espn studio headshot",
+  "checked": 1797113739,
+  "credit": "ESPN",
+  "ctx": null,
   "file": "andre-russell.jpg",
   "name": "Andre Russell",
-  "score": 20.79,
-  "source": "web",
-  "team": "West Indies"
+  "score": 99,
+  "source": "espn",
+  "team": "Abu Dhabi Knight Riders"
  },
  "andries-gous": {
-  "checked": 1797075730,
+  "checked": 1797169442,
   "file": null,
   "name": "Andries Gous",
   "team": "Desert Vipers"
@@ -136,10 +149,27 @@
   "team": "South Africa Women"
  },
  "arab-gul": {
-  "checked": 1797075704,
+  "checked": 1797234843,
   "file": null,
   "name": "Arab Gul",
   "team": "Abu Dhabi Knight Riders"
+ },
+ "arshdeep-singh": {
+  "checked": 1797168587,
+  "file": null,
+  "name": "Arshdeep Singh",
+  "team": "India"
+ },
+ "asad-umar": {
+  "check": "ok, turn 0.24",
+  "checked": 1797234652,
+  "credit": "pakistantoday.com.pk",
+  "ctx": "England Under-19s tour of Pakistan",
+  "file": "asad-umar.jpg",
+  "name": "Asad Umar",
+  "score": 40.05,
+  "source": "web",
+  "team": "Pakistan Under-19s"
  },
  "ashton-agar": {
   "check": "espn studio headshot",
@@ -163,6 +193,18 @@
   "source": "web",
   "team": "Perth Scorchers"
  },
+ "asitha-fernando": {
+  "checked": 1797168782,
+  "file": null,
+  "name": "Asitha Fernando",
+  "team": "Sri Lanka"
+ },
+ "avishka-fernando": {
+  "checked": 1797168628,
+  "file": null,
+  "name": "Avishka Fernando",
+  "team": "Sri Lanka"
+ },
  "azmatullah-omarzai": {
   "check": "ok, turn 0.16",
   "checked": 1797055539,
@@ -175,13 +217,15 @@
   "team": "Gulf Giants"
  },
  "babar-azam": {
-  "checked": 1796565849,
-  "credit": "sportscafe.in",
+  "check": "espn studio headshot",
+  "checked": 1797113423,
+  "credit": "ESPN",
+  "ctx": null,
   "file": "babar-azam.jpg",
   "name": "Babar Azam",
-  "score": 13.79,
-  "source": "web",
-  "team": "Pakistan"
+  "score": 99,
+  "source": "espn",
+  "team": "Desert Vipers"
  },
  "ben-manenti": {
   "check": "ok, turn 0.05, white kit 39%",
@@ -193,6 +237,17 @@
   "score": 5.52,
   "source": "web",
   "team": "Melbourne Renegades"
+ },
+ "bertie-michael": {
+  "check": "ok, turn 0.04",
+  "checked": 1797234668,
+  "credit": "somersetcountycc.co.uk",
+  "ctx": "England Under-19s tour of Pakistan",
+  "file": "bertie-michael.jpg",
+  "name": "Bertie Michael",
+  "score": 28.3,
+  "source": "web",
+  "team": "England Under-19s"
  },
  "bjorn-fortuin": {
   "check": "ok, white kit 55%",
@@ -285,6 +340,17 @@
   "source": "web",
   "team": "England Under-19s"
  },
+ "chris-jordan": {
+  "check": "espn studio headshot",
+  "checked": 1797169289,
+  "credit": "ESPN",
+  "ctx": "ILT20",
+  "file": "chris-jordan.jpg",
+  "name": "Chris Jordan",
+  "score": 99,
+  "source": "espn",
+  "team": "MI Emirates"
+ },
  "chris-lynn": {
   "check": "espn studio headshot",
   "checked": 1797070497,
@@ -306,6 +372,17 @@
   "score": 26.93,
   "source": "wikimedia-lead",
   "team": "Abu Dhabi Knight Riders"
+ },
+ "connor-esterhuizen": {
+  "check": "ok, turn 0.35, team kit 69%",
+  "checked": 1797112965,
+  "credit": "straitstimes.com",
+  "ctx": "T20I",
+  "file": "connor-esterhuizen.jpg",
+  "name": "Connor Esterhuizen",
+  "score": 61.94,
+  "source": "web",
+  "team": "South Africa"
  },
  "cooper-connolly": {
   "check": "ok, turn 0.13",
@@ -341,18 +418,20 @@
   "team": "Sharjah Warriorz"
  },
  "daryl-mitchell": {
-  "checked": 1797075267,
+  "checked": 1797112935,
   "file": null,
   "name": "Daryl Mitchell",
   "team": "New Zealand"
  },
  "dasun-shanaka": {
-  "checked": 1796566156,
-  "credit": "iplt20.com",
+  "check": "espn studio headshot",
+  "checked": 1797168710,
+  "credit": "ESPN",
+  "ctx": null,
   "file": "dasun-shanaka.jpg",
   "name": "Dasun Shanaka",
-  "score": 24.29,
-  "source": "web",
+  "score": 99,
+  "source": "espn",
   "team": "Sri Lanka"
  },
  "david-miller": {
@@ -408,6 +487,23 @@
   "source": "web",
   "team": "South Africa"
  },
+ "dilshan-madushanka": {
+  "checked": 1797168825,
+  "file": null,
+  "name": "Dilshan Madushanka",
+  "team": "Sri Lanka"
+ },
+ "donovan-ferreira": {
+  "check": "ok, turn 0.17, team kit 51%",
+  "checked": 1797112976,
+  "credit": "x.com",
+  "ctx": "T20I",
+  "file": "donovan-ferreira.jpg",
+  "name": "Donovan Ferreira",
+  "score": 65.97,
+  "source": "web",
+  "team": "South Africa"
+ },
  "duan-jansen": {
   "check": "ok, team kit 94%",
   "checked": 1796670401,
@@ -417,6 +513,12 @@
   "score": 37.45,
   "source": "web",
   "team": "South Africa"
+ },
+ "dunith-wellalage": {
+  "checked": 1797168747,
+  "file": null,
+  "name": "Dunith Wellalage",
+  "team": "Sri Lanka"
  },
  "dushmantha-chameera": {
   "check": "ok",
@@ -428,6 +530,12 @@
   "score": 37.66,
   "source": "web",
   "team": "Dubai Capitals"
+ },
+ "eathan-bosch": {
+  "checked": 1797169664,
+  "file": null,
+  "name": "Eathan Bosch",
+  "team": "South Africa"
  },
  "eliz-mari-marx": {
   "checked": 1797075304,
@@ -447,15 +555,26 @@
   "team": "Desert Vipers"
  },
  "faf-du-plessis": {
-  "check": "ok, white kit 38%",
-  "checked": 1796796631,
-  "credit": "Dave Morton / Public domain / Wikimedia Commons",
+  "check": "espn studio headshot",
+  "checked": 1797168827,
+  "credit": "ESPN",
   "ctx": "ILT20",
   "file": "faf-du-plessis.jpg",
   "name": "Faf du Plessis",
-  "score": 0.5,
-  "source": "wikimedia-lead",
+  "score": 99,
+  "source": "espn",
   "team": "Dubai Capitals"
+ },
+ "faheem-ashraf": {
+  "check": "espn studio headshot",
+  "checked": 1797113424,
+  "credit": "ESPN",
+  "ctx": "ILT20",
+  "file": "faheem-ashraf.jpg",
+  "name": "Faheem Ashraf",
+  "score": 99,
+  "source": "espn",
+  "team": "Desert Vipers"
  },
  "fakhar-zaman": {
   "checked": 1796567053,
@@ -494,6 +613,17 @@
   "source": "web",
   "team": "Pakistan Under-19s"
  },
+ "fazalhaq-farooqi": {
+  "check": "ok, turn 0.12",
+  "checked": 1797169404,
+  "credit": "Afghanistan Cricket Board Off… / CC BY 3.0 / Wikimedia Commons",
+  "ctx": "ILT20",
+  "file": "fazalhaq-farooqi.jpg",
+  "name": "Fazalhaq Farooqi",
+  "score": 31.67,
+  "source": "wikimedia-lead",
+  "team": "MI Emirates"
+ },
  "finn-allen": {
   "checked": 1796566330,
   "credit": "news18.com",
@@ -525,16 +655,28 @@
   "source": "web",
   "team": "New Zealand"
  },
+ "gudakesh-motie": {
+  "checked": 1797169364,
+  "file": null,
+  "name": "Gudakesh Motie",
+  "team": "MI Emirates"
+ },
  "gulbadin-naib": {
-  "check": "ok, turn 0.33",
-  "checked": 1797068024,
-  "credit": "cricket.one",
+  "check": "espn studio headshot",
+  "checked": 1797113779,
+  "credit": "ESPN",
   "ctx": "ILT20",
   "file": "gulbadin-naib.jpg",
   "name": "Gulbadin Naib",
-  "score": 51.84,
-  "source": "web",
+  "score": 99,
+  "source": "espn",
   "team": "Abu Dhabi Knight Riders"
+ },
+ "gurnoor-brar": {
+  "checked": 1797168548,
+  "file": null,
+  "name": "Gurnoor Brar",
+  "team": "India"
  },
  "haider-razzaq": {
   "check": "ok, turn 0.15",
@@ -559,13 +701,13 @@
   "team": "Pakistan Under-19s"
  },
  "hammad-aziz": {
-  "checked": 1797075806,
+  "checked": 1797234615,
   "file": null,
   "name": "Hammad Aziz",
   "team": "Pakistan Under-19s"
  },
  "hamza-zahoor": {
-  "checked": 1797075816,
+  "checked": 1797234608,
   "file": null,
   "name": "Hamza Zahoor",
   "team": "Pakistan Under-19s"
@@ -610,8 +752,19 @@
   "source": "web",
   "team": "Melbourne Renegades"
  },
+ "harry-tector": {
+  "check": "ok, turn 0.23",
+  "checked": 1797113463,
+  "credit": "Storm machine / CC BY-SA 4.0 / Wikimedia Commons",
+  "ctx": "ILT20",
+  "file": "harry-tector.jpg",
+  "name": "Harry Tector",
+  "score": 20.42,
+  "source": "wikimedia-lead",
+  "team": "Desert Vipers"
+ },
  "harry-wallace": {
-  "checked": 1797075860,
+  "checked": 1797113238,
   "file": null,
   "name": "Harry Wallace",
   "team": "England Under-19s"
@@ -628,7 +781,7 @@
   "team": "Desert Vipers"
  },
  "hasnain-abbas-dar": {
-  "checked": 1797075844,
+  "checked": 1797234550,
   "file": null,
   "name": "Hasnain Abbas Dar",
   "team": "Pakistan Under-19s"
@@ -688,6 +841,18 @@
   "source": "wikimedia-lead",
   "team": "Gulf Giants"
  },
+ "ibrar-ahmad": {
+  "checked": 1797234864,
+  "file": null,
+  "name": "Ibrar Ahmad",
+  "team": "Abu Dhabi Knight Riders"
+ },
+ "ibtisam-azhar": {
+  "checked": 1797234592,
+  "file": null,
+  "name": "Ibtisam Azhar",
+  "team": "Pakistan Under-19s"
+ },
  "imam-ul-haq": {
   "checked": 1796566047,
   "credit": "Dave Morton / Public domain / Wikimedia Commons",
@@ -698,7 +863,7 @@
   "team": "Pakistan"
  },
  "imran-mir": {
-  "checked": 1797075945,
+  "checked": 1797169562,
   "file": null,
   "name": "Imran Mir",
   "team": "Gulf Giants"
@@ -713,6 +878,17 @@
   "score": 24.51,
   "source": "web",
   "team": "England Under-19s"
+ },
+ "ishan-kishan": {
+  "check": "ok, turn 0.12",
+  "checked": 1797168438,
+  "credit": "Tata Ipl 2022 / CC BY 3.0 / Wikimedia Commons",
+  "ctx": "ODI",
+  "file": "ishan-kishan.jpg",
+  "name": "Ishan Kishan",
+  "score": 35.18,
+  "source": "wikimedia-lead",
+  "team": "India"
  },
  "jack-clayton": {
   "check": "ok",
@@ -758,19 +934,32 @@
   "name": "James Vince",
   "team": "Sharjah Warriorz"
  },
- "jason-holder": {
-  "checked": 1797075718,
+ "janith-liyanage": {
+  "checked": 1797168708,
   "file": null,
+  "name": "Janith Liyanage",
+  "team": "Sri Lanka"
+ },
+ "jason-holder": {
+  "check": "espn studio headshot",
+  "checked": 1797113819,
+  "credit": "ESPN",
+  "ctx": "ILT20",
+  "file": "jason-holder.jpg",
   "name": "Jason Holder",
+  "score": 99,
+  "source": "espn",
   "team": "Abu Dhabi Knight Riders"
  },
  "jasprit-bumrah": {
-  "checked": 1796566206,
-  "credit": "sportingnews.com",
+  "check": "espn studio headshot",
+  "checked": 1797168590,
+  "credit": "ESPN",
+  "ctx": null,
   "file": "jasprit-bumrah.jpg",
   "name": "Jasprit Bumrah",
-  "score": 18.060000000000002,
-  "source": "web",
+  "score": 99,
+  "source": "espn",
   "team": "India"
  },
  "jemimah-rodrigues": {
@@ -876,7 +1065,7 @@
   "team": "Melbourne Renegades"
  },
  "josh-inglis": {
-  "checked": 1797075249,
+  "checked": 1797112886,
   "file": null,
   "name": "Josh Inglis",
   "team": "Australia"
@@ -932,19 +1121,49 @@
   "source": "web",
   "team": "Bangladesh"
  },
+ "kieron-pollard": {
+  "checked": 1797169210,
+  "file": null,
+  "name": "Kieron Pollard",
+  "team": "MI Emirates"
+ },
+ "kl-rahul": {
+  "check": "espn studio headshot",
+  "checked": 1797168439,
+  "credit": "ESPN",
+  "ctx": "ODI",
+  "file": "kl-rahul.jpg",
+  "name": "KL Rahul",
+  "score": 99,
+  "source": "espn",
+  "team": "India"
+ },
  "kranti-gaud": {
   "checked": 1797075358,
   "file": null,
   "name": "Kranti Gaud",
   "team": "India Women"
  },
+ "kuldeep-yadav": {
+  "check": "espn studio headshot",
+  "checked": 1797168589,
+  "credit": "ESPN",
+  "ctx": "ODI",
+  "file": "kuldeep-yadav.jpg",
+  "name": "Kuldeep Yadav",
+  "score": 99,
+  "source": "espn",
+  "team": "India"
+ },
  "kusal-mendis": {
-  "checked": 1796566091,
-  "credit": "cricinfo.com",
+  "check": "espn studio headshot",
+  "checked": 1797168630,
+  "credit": "ESPN",
+  "ctx": null,
   "file": "kusal-mendis.jpg",
   "name": "Kusal Mendis",
-  "score": 15.37,
-  "source": "web",
+  "score": 99,
+  "source": "espn",
   "team": "Sri Lanka"
  },
  "kyle-jamieson": {
@@ -957,6 +1176,12 @@
   "score": 0.5,
   "source": "web",
   "team": "New Zealand"
+ },
+ "kyle-mayers": {
+  "checked": 1797169058,
+  "file": null,
+  "name": "Kyle Mayers",
+  "team": "MI Emirates"
  },
  "lance-morris": {
   "checked": 1797075652,
@@ -974,6 +1199,12 @@
   "score": 49.11,
   "source": "web",
   "team": "South Africa Women"
+ },
+ "leo-selvey-clinton": {
+  "checked": 1797234674,
+  "file": null,
+  "name": "Leo Selvey-Clinton",
+  "team": "England Under-19s"
  },
  "liam-livingstone": {
   "check": "ok, turn 0.35",
@@ -1007,6 +1238,17 @@
   "source": "web",
   "team": "Sharjah Warriorz"
  },
+ "luke-hands": {
+  "check": "ok, turn 0.13",
+  "checked": 1797234694,
+  "credit": "ecb.co.uk",
+  "ctx": "England Under-19s tour of Pakistan",
+  "file": "luke-hands.jpg",
+  "name": "Luke Hands",
+  "score": 50.870000000000005,
+  "source": "web",
+  "team": "England Under-19s"
+ },
  "luke-symington": {
   "check": "ok, turn 0.07",
   "checked": 1796982035,
@@ -1017,6 +1259,12 @@
   "score": 35.989999999999995,
   "source": "web",
   "team": "England Under-19s"
+ },
+ "luke-wood": {
+  "checked": 1797234940,
+  "file": null,
+  "name": "Luke Wood",
+  "team": "Dubai Capitals"
  },
  "lungi-ngidi": {
   "checked": 1796672369,
@@ -1072,6 +1320,12 @@
   "source": "web",
   "team": "Dubai Capitals"
  },
+ "marley-simpson": {
+  "checked": 1797234734,
+  "file": null,
+  "name": "Marley Simpson",
+  "team": "England Under-19s"
+ },
  "matt-hennig": {
   "checked": 1797075404,
   "file": null,
@@ -1099,6 +1353,17 @@
   "score": 13.799999999999997,
   "source": "web",
   "team": "Australia"
+ },
+ "matthew-tromp": {
+  "check": "ok, turn 0.10",
+  "checked": 1797234888,
+  "credit": "cricbuzz.com",
+  "ctx": "ILT20",
+  "file": "matthew-tromp.jpg",
+  "name": "Matthew Tromp",
+  "score": 52.07,
+  "source": "web",
+  "team": "Abu Dhabi Knight Riders"
  },
  "mehidy-hasan-miraz": {
   "check": "ok, team kit 97%",
@@ -1144,15 +1409,21 @@
   "team": "Australia"
  },
  "moeen-ali": {
-  "check": "ok, turn 0.23, white kit 79%",
-  "checked": 1796981304,
-  "credit": "www.davidmolloyphotography.co… / CC BY 2.0 / Wikimedia Commons",
+  "check": "espn studio headshot",
+  "checked": 1797113860,
+  "credit": "ESPN",
   "ctx": "ILT20",
   "file": "moeen-ali.jpg",
   "name": "Moeen Ali",
-  "score": 0.5,
-  "source": "wikimedia-lead",
+  "score": 99,
+  "source": "espn",
   "team": "Abu Dhabi Knight Riders"
+ },
+ "mohammad-hassan-khan": {
+  "checked": 1797234575,
+  "file": null,
+  "name": "Mohammad Hassan Khan",
+  "team": "Pakistan Under-19s"
  },
  "mohammad-nabi": {
   "check": "ok",
@@ -1196,10 +1467,16 @@
   "team": "Pakistan Under-19s"
  },
  "muhammad-arfan": {
-  "checked": 1797075893,
+  "checked": 1797234971,
   "file": null,
   "name": "Muhammad Arfan",
   "team": "Dubai Capitals"
+ },
+ "muhammad-waseem": {
+  "checked": 1797169096,
+  "file": null,
+  "name": "Muhammad Waseem",
+  "team": "MI Emirates"
  },
  "muhammad-zuhaib": {
   "check": "ok, white kit 69%",
@@ -1213,10 +1490,26 @@
   "team": "Dubai Capitals"
  },
  "mujeeb-ur-rahman": {
-  "checked": 1797075759,
-  "file": null,
+  "check": "espn studio headshot",
+  "checked": 1797113465,
+  "credit": "ESPN",
+  "ctx": "ILT20",
+  "file": "mujeeb-ur-rahman.jpg",
   "name": "Mujeeb Ur Rahman",
+  "score": 99,
+  "source": "espn",
   "team": "Desert Vipers"
+ },
+ "mustafizur-rahman": {
+  "check": "espn studio headshot",
+  "checked": 1797113086,
+  "credit": "ESPN",
+  "ctx": "T20I",
+  "file": "mustafizur-rahman.jpg",
+  "name": "Mustafizur Rahman",
+  "score": 99,
+  "source": "espn",
+  "team": "Bangladesh"
  },
  "najmul-hossain-shanto": {
   "check": "ok, team kit 95%",
@@ -1248,6 +1541,17 @@
   "source": "web",
   "team": "Pakistan"
  },
+ "nasum-ahmed": {
+  "check": "ok, turn 0.10, team kit 89%",
+  "checked": 1797113074,
+  "credit": "news18.com",
+  "ctx": "T20I",
+  "file": "nasum-ahmed.jpg",
+  "name": "Nasum Ahmed",
+  "score": 63.6,
+  "source": "web",
+  "team": "Bangladesh"
+ },
  "nathan-smith": {
   "check": "ok, turn 0.23",
   "checked": 1797067439,
@@ -1259,6 +1563,12 @@
   "source": "web",
   "team": "New Zealand"
  },
+ "nicholas-pooran": {
+  "checked": 1797169134,
+  "file": null,
+  "name": "Nicholas Pooran",
+  "team": "MI Emirates"
+ },
  "niqab-shafiq": {
   "check": "ok, turn 0.09",
   "checked": 1796981869,
@@ -1269,6 +1579,12 @@
   "score": 24.0,
   "source": "web",
   "team": "Pakistan Under-19s"
+ },
+ "nitish-kumar-reddy": {
+  "checked": 1797168485,
+  "file": null,
+  "name": "Nitish Kumar Reddy",
+  "team": "India"
  },
  "nondumiso-shangase": {
   "check": "ok, turn 0.17",
@@ -1297,6 +1613,12 @@
   "score": 33.980000000000004,
   "source": "web",
   "team": "Dubai Capitals"
+ },
+ "nqobani-mokoena": {
+  "checked": 1797169726,
+  "file": null,
+  "name": "Nqobani Mokoena",
+  "team": "South Africa"
  },
  "oluhle-siyo": {
   "check": "ok, turn 0.22",
@@ -1350,11 +1672,33 @@
   "source": "web",
   "team": "Sharjah Warriorz"
  },
- "phil-salt": {
-  "checked": 1797075907,
+ "pavan-rathnayake": {
+  "checked": 1797168668,
   "file": null,
+  "name": "Pavan Rathnayake",
+  "team": "Sri Lanka"
+ },
+ "phil-salt": {
+  "check": "ok, turn 0.10",
+  "checked": 1797234997,
+  "credit": "arabnews.com",
+  "ctx": "ILT20",
+  "file": "phil-salt.jpg",
   "name": "Phil Salt",
+  "score": 42.7,
+  "source": "web",
   "team": "Dubai Capitals"
+ },
+ "prenelan-subrayen": {
+  "check": "ok, turn 0.29",
+  "checked": 1797113003,
+  "credit": "cricinfo.com",
+  "ctx": "T20I",
+  "file": "prenelan-subrayen.jpg",
+  "name": "Prenelan Subrayen",
+  "score": 26.42,
+  "source": "web",
+  "team": "South Africa"
  },
  "quinton-de-kock": {
   "check": "ok, white kit 33%, team kit 97%",
@@ -1389,13 +1733,26 @@
   "team": "England Under-19s"
  },
  "rashid-khan": {
-  "checked": 1796566300,
-  "credit": "mid-day.com",
+  "check": "espn studio headshot",
+  "checked": 1797169250,
+  "credit": "ESPN",
+  "ctx": null,
   "file": "rashid-khan.jpg",
   "name": "Rashid Khan",
-  "score": 21.439999999999998,
-  "source": "web",
-  "team": "Afghanistan"
+  "score": 99,
+  "source": "espn",
+  "team": "MI Emirates"
+ },
+ "ravindra-jadeja": {
+  "check": "espn studio headshot",
+  "checked": 1797168445,
+  "credit": "ESPN",
+  "ctx": "ODI",
+  "file": "ravindra-jadeja.jpg",
+  "name": "Ravindra Jadeja",
+  "score": 99,
+  "source": "espn",
+  "team": "India"
  },
  "rehan-ahmed": {
   "check": "ok, turn 0.12",
@@ -1429,6 +1786,12 @@
   "source": "web",
   "team": "Bangladesh"
  },
+ "rishad-hossain": {
+  "checked": 1797169762,
+  "file": null,
+  "name": "Rishad Hossain",
+  "team": "Bangladesh"
+ },
  "rizwanullah": {
   "check": "ok, turn 0.24",
   "checked": 1796981892,
@@ -1452,16 +1815,24 @@
   "team": "England Under-19s"
  },
  "rohit-sharma": {
-  "checked": 1796566179,
-  "credit": "indiatvnews.com",
+  "check": "espn studio headshot",
+  "checked": 1797168399,
+  "credit": "ESPN",
+  "ctx": null,
   "file": "rohit-sharma.jpg",
   "name": "Rohit Sharma",
-  "score": 25.6,
-  "source": "web",
+  "score": 99,
+  "source": "espn",
   "team": "India"
  },
+ "romario-shepherd": {
+  "checked": 1797169287,
+  "file": null,
+  "name": "Romario Shepherd",
+  "team": "MI Emirates"
+ },
  "rovman-powell": {
-  "checked": 1797075926,
+  "checked": 1797235035,
   "file": null,
   "name": "Rovman Powell",
   "team": "Dubai Capitals"
@@ -1476,6 +1847,17 @@
   "score": 10.39,
   "source": "web",
   "team": "Gulf Giants"
+ },
+ "saif-hassan": {
+  "check": "ok, turn 0.17, team kit 73%",
+  "checked": 1797113034,
+  "credit": "divyabhaskar.co.in",
+  "ctx": "T20I",
+  "file": "saif-hassan.jpg",
+  "name": "Saif Hassan",
+  "score": 65.25,
+  "source": "web",
+  "team": "Bangladesh"
  },
  "saim-ayub": {
   "checked": 1796566866,
@@ -1496,18 +1878,24 @@
   "team": "Pakistan"
  },
  "sam-billings": {
-  "check": "ok",
-  "checked": 1796753897,
-  "credit": "skysports.com",
+  "check": "espn studio headshot",
+  "checked": 1797168870,
+  "credit": "ESPN",
   "ctx": null,
   "file": "sam-billings.jpg",
   "name": "Sam Billings",
-  "score": 37.18,
-  "source": "web",
+  "score": 99,
+  "source": "espn",
   "team": "Dubai Capitals"
  },
+ "sanjay-krishnamurthi": {
+  "checked": 1797169172,
+  "file": null,
+  "name": "Sanjay Krishnamurthi",
+  "team": "MI Emirates"
+ },
  "sanjay-pahal": {
-  "checked": 1797075770,
+  "checked": 1797169484,
   "file": null,
   "name": "Sanjay Pahal",
   "team": "Desert Vipers"
@@ -1555,13 +1943,15 @@
   "team": "Dubai Capitals"
  },
  "shadab-khan": {
-  "checked": 1796566011,
-  "credit": "hindi.sportskeeda.com",
+  "check": "espn studio headshot",
+  "checked": 1797113506,
+  "credit": "ESPN",
+  "ctx": null,
   "file": "shadab-khan.jpg",
   "name": "Shadab Khan",
-  "score": 13.98,
-  "source": "web",
-  "team": "Pakistan"
+  "score": 99,
+  "source": "espn",
+  "team": "Desert Vipers"
  },
  "shafali-verma": {
   "check": "ok, turn 0.17",
@@ -1592,6 +1982,18 @@
   "source": "web",
   "team": "Bangladesh"
  },
+ "shamim-hossain": {
+  "checked": 1797169800,
+  "file": null,
+  "name": "Shamim Hossain",
+  "team": "Bangladesh"
+ },
+ "sherfane-rutherford": {
+  "checked": 1797169247,
+  "file": null,
+  "name": "Sherfane Rutherford",
+  "team": "MI Emirates"
+ },
  "shimron-hetmyer": {
   "check": "ok, turn 0.10",
   "checked": 1796981673,
@@ -1604,18 +2006,20 @@
   "team": "Desert Vipers"
  },
  "shubham-ranjane": {
-  "checked": 1797075974,
+  "checked": 1797169600,
   "file": null,
   "name": "Shubham Ranjane",
   "team": "Gulf Giants"
  },
  "shubman-gill": {
-  "checked": 1796566191,
-  "credit": "skysports.com",
+  "check": "espn studio headshot",
+  "checked": 1797168400,
+  "credit": "ESPN",
+  "ctx": null,
   "file": "shubman-gill.jpg",
   "name": "Shubman Gill",
-  "score": 19.41,
-  "source": "web",
+  "score": 99,
+  "source": "espn",
   "team": "India"
  },
  "sikandar-raza": {
@@ -1638,6 +2042,12 @@
   "score": 0.5,
   "source": "web",
   "team": "South Africa"
+ },
+ "siyam-khan": {
+  "checked": 1797235042,
+  "file": null,
+  "name": "Siyam Khan",
+  "team": "Dubai Capitals"
  },
  "smriti-mandhana": {
   "check": "ok, turn 0.06",
@@ -1677,7 +2087,7 @@
   "team": "Australia"
  },
  "subhaan-ali": {
-  "checked": 1797075876,
+  "checked": 1797234710,
   "file": null,
   "name": "Subhaan Ali",
   "team": "England Under-19s"
@@ -1733,14 +2143,26 @@
   "source": "web",
   "team": "Bangladesh"
  },
+ "tanzid-hasan": {
+  "check": "ok, turn 0.12, team kit 65%",
+  "checked": 1797113044,
+  "credit": "rediff.com",
+  "ctx": "T20I",
+  "file": "tanzid-hasan.jpg",
+  "name": "Tanzid Hasan",
+  "score": 67.03999999999999,
+  "source": "web",
+  "team": "Bangladesh"
+ },
  "taskin-ahmed": {
-  "check": "ok, team kit 80%",
-  "checked": 1796670571,
-  "credit": "sangritoday.com",
+  "check": "espn studio headshot",
+  "checked": 1797113089,
+  "credit": "ESPN",
+  "ctx": null,
   "file": "taskin-ahmed.jpg",
   "name": "Taskin Ahmed",
-  "score": 28.53,
-  "source": "web",
+  "score": 99,
+  "source": "espn",
   "team": "Bangladesh"
  },
  "tiaan-van-vuuren": {
@@ -1787,9 +2209,14 @@
   "team": "New Zealand"
  },
  "tom-curran": {
-  "checked": 1797075794,
-  "file": null,
+  "check": "espn studio headshot",
+  "checked": 1797113507,
+  "credit": "ESPN",
+  "ctx": "ILT20",
+  "file": "tom-curran.jpg",
   "name": "Tom Curran",
+  "score": 99,
+  "source": "espn",
   "team": "Desert Vipers"
  },
  "tom-edwards": {
@@ -1888,13 +2315,21 @@
   "source": "web",
   "team": "Pakistan Under-19s"
  },
+ "usman-tariq": {
+  "checked": 1797234919,
+  "file": null,
+  "name": "Usman Tariq",
+  "team": "Abu Dhabi Knight Riders"
+ },
  "virat-kohli": {
-  "checked": 1796566169,
-  "credit": "storage.googleapis.com",
+  "check": "espn studio headshot",
+  "checked": 1797168400,
+  "credit": "ESPN",
+  "ctx": null,
   "file": "virat-kohli.jpg",
   "name": "Virat Kohli",
-  "score": 16.68,
-  "source": "web",
+  "score": 99,
+  "source": "espn",
   "team": "India"
  },
  "wahidullah-zadran": {
@@ -1907,6 +2342,12 @@
   "score": 32.69,
   "source": "web",
   "team": "Gulf Giants"
+ },
+ "wali-muhammad": {
+  "checked": 1797169522,
+  "file": null,
+  "name": "Wali Muhammad",
+  "team": "Desert Vipers"
  },
  "wanindu-hasaranga": {
   "checked": 1796566078,
@@ -1971,6 +2412,12 @@
   "score": 49.12,
   "source": "web",
   "team": "India Women"
+ },
+ "zahoor-khan": {
+  "checked": 1797169326,
+  "file": null,
+  "name": "Zahoor Khan",
+  "team": "MI Emirates"
  },
  "zak-crawley": {
   "check": "ok, turn 0.34",

@@ -1,7 +1,7 @@
 name: Live watcher
 
 # GitHub's own timer (cron) is not reliable: some days it fires only a few times. This watcher runs all the time
-# instead: it starts the automatic live check every 5 minutes (football every 10) for almost 6 hours, then starts a new copy of itself.
+# instead: it starts the automatic live check every 5 minutes (football every 10, Shorts poster every hour) for almost 6 hours, then starts a new copy of itself.
 # The cron below only restarts it if the chain ever breaks. To stop everything: variable LIVE_ENABLED = false.
 on:
   workflow_dispatch:
@@ -39,6 +39,10 @@ jobs:
             fi
             if [ $((n % 12)) -eq 1 ]; then
               gh api -X POST "repos/$REPO/actions/workflows/football-schedule.yml/dispatches" -f ref=main || true
+            fi
+            if [ $((n % 12)) -eq 1 ]; then      # Shorts poster every hour (it only posts when a channel's last upload is 4 h old)
+              gh api -X POST "repos/$REPO/actions/workflows/shorts-post.yml/dispatches" -f ref=main \
+                && echo "$(date -u +%H:%M) shorts poster started" || echo "$(date -u +%H:%M) could not start the shorts poster"
             fi
             if [ $((n % 6)) -eq 1 ]; then      # cricket Shorts: check every 30 minutes (posts only when one is due)
               gh api -X POST "repos/$REPO/actions/workflows/cricket-shorts.yml/dispatches" -f ref=main || true
