@@ -1,0 +1,153 @@
+{
+ "name": "real_dad",
+ "objects": [
+  "real_dad",
+  "real_dad.eyebrow001",
+  "real_dad.eyelashes01",
+  "real_dad.high-poly",
+  "real_dad.male_casualsuit01",
+  "real_dad.rig",
+  "real_dad.shoes06",
+  "real_dad.short02",
+  "real_dad.teeth_base",
+  "real_dad.tongue01"
+ ],
+ "bones": [
+  "Hips",
+  "LHipJoint",
+  "LeftUpLeg",
+  "LeftLeg",
+  "LeftFoot",
+  "LeftToeBase",
+  "LowerBack",
+  "Spine",
+  "Spine1",
+  "LeftShoulder",
+  "LeftArm",
+  "LeftForeArm",
+  "LeftHand",
+  "LThumb",
+  "LeftFingerBase",
+  "LeftHandFinger1",
+  "Neck",
+  "Neck1",
+  "Head",
+  "RightShoulder",
+  "RightArm",
+  "RightForeArm",
+  "RightHand",
+  "RThumb",
+  "RightFingerBase",
+  "RightHandFinger1",
+  "RHipJoint",
+  "RightUpLeg",
+  "RightLeg",
+  "RightFoot",
+  "RightToeBase"
+ ],
+ "clips": [],
+ "prep": {
+  "real_dad": {
+   "face_keys": 22,
+   "baked_mods": [
+    31177,
+    22
+   ]
+  },
+  "real_dad.eyebrow001": {
+   "baked_mods": [
+    438,
+    0
+   ]
+  },
+  "real_dad.eyelashes01": {
+   "baked_mods": [
+    864,
+    0
+   ]
+  },
+  "real_dad.high-poly": {
+   "baked_mods": [
+    4164,
+    0
+   ]
+  },
+  "real_dad.male_casualsuit01": {
+   "face_keys": 0,
+   "baked_mods": [
+    33527,
+    0
+   ]
+  },
+  "real_dad.shoes06": {
+   "face_keys": 0,
+   "baked_mods": [
+    6250,
+    0
+   ]
+  },
+  "real_dad.short02": {
+   "face_keys": 6,
+   "baked_mods": [
+    6853,
+    6
+   ]
+  },
+  "real_dad.teeth_base": {
+   "baked_mods": [
+    14824,
+    0
+   ]
+  },
+  "real_dad.tongue01": {
+   "baked_mods": [
+    898,
+    0
+   ]
+  }
+ },
+ "face_key_names": [
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "eyeWideLeft",
+  "eyeWideRight",
+  "eyeSquintLeft",
+  "eyeSquintRight",
+  "browDownLeft",
+  "browDownRight",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthPressLeft",
+  "mouthPucker",
+  "mouthFrownLeft",
+  "mouthShrugUpper",
+  "mouthStretchLeft",
+  "mouthFunnel",
+  "mouthRollLower",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "browInnerUp"
+ ],
+ "mods": {
+  "real_dad": [
+   "ARMATURE:Armature"
+  ],
+  "real_dad.eyebrow001": [],
+  "real_dad.eyelashes01": [],
+  "real_dad.high-poly": [],
+  "real_dad.male_casualsuit01": [
+   "ARMATURE:Armature"
+  ],
+  "real_dad.shoes06": [
+   "ARMATURE:Armature"
+  ],
+  "real_dad.short02": [
+   "ARMATURE:Armature"
+  ],
+  "real_dad.teeth_base": [],
+  "real_dad.tongue01": []
+ },
+ "glb_mb": 25.11
+}
