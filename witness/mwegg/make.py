@@ -17,12 +17,12 @@ BEATS = [
     (4, 1.8, [(0.0, N, "Here's what was happening inside.", E(0.95))]),                         # dive into the egg (x-ray)
     (5, 3.2, [(0.0, N, 'Tiny pockets of water in the yolk get hotter than boiling,', E(0.95))]),  # glowing pockets, gauge 100+
     (6, 2.6, [(0.0, N, "but they can't bubble, because nothing sets them off.", E(0.9))]),       # pockets tremble, no bubbles
-    (7, 1.6, [(0.0, N, 'Your fork is the trigger.', E(1.0))]),                                 # tine enters the yolk
+    (7, 1.6, [(0.0, N, 'Your fork is the trigger.', E(0.8, 0.4, 11))]),                                 # tine enters the yolk
     (8, 2.2, [(0.0, N, 'Every pocket flashes into steam at once,', E(1.0))]),                 # chain reaction of steam
     (9, 1.8, [(0.0, N, 'and rips through the egg white.', E(1.0))]),                           # white splits open
-    (10, 2.4, [(0.0, N, 'Scientists microwaved almost a hundred eggs,', E(0.9))]),              # lab rows of eggs
-    (11, 2.6, [(0.0, N, 'and the loudest popped louder than a rock concert.', E(1.0))]),       # dB meter to 133
-    (12, 3.4, [(0.0, N, "But the real danger is the heat: the yolk can stay scalding hot.", E(1.0))]),  # x-ray yolk red hot, tongue
+    (10, 2.4, [(0.0, N, 'Scientists microwaved almost a hundred eggs,', E(0.8, 0.4, 11))]),              # lab rows of eggs
+    (11, 2.6, [(0.0, N, 'and the loudest ones popped louder than a rock concert.', E(0.85, 0.4, 11))]),       # dB meter to 133
+    (12, 3.4, [(0.0, N, "But the real danger is the heat: the yolk can stay scalding hot.", E(0.75, 0.4, 11))]),  # x-ray yolk red hot, tongue
     (13, 3.0, [(0.0, N, 'So chop it up before you heat it, or just eat it cold.', E(0.95, 0.3, 23))]),  # friend chops, both grin
 ]
 beats, lines, t, n = [], [], 0.0, 0

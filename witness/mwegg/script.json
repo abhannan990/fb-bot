@@ -79,9 +79,9 @@
    "text": "Your fork is the trigger.",
    "at": 15.6,
    "post": 0.05,
-   "emo": 1.0,
-   "cfg": 0.3,
-   "seed": 7
+   "emo": 0.8,
+   "cfg": 0.4,
+   "seed": 11
   },
   {
    "id": "l9",
@@ -109,19 +109,19 @@
    "text": "Scientists microwaved almost a hundred eggs,",
    "at": 21.2,
    "post": 0.05,
-   "emo": 0.9,
-   "cfg": 0.3,
-   "seed": 7
+   "emo": 0.8,
+   "cfg": 0.4,
+   "seed": 11
   },
   {
    "id": "l12",
    "who": "narrator",
-   "text": "and the loudest popped louder than a rock concert.",
+   "text": "and the loudest ones popped louder than a rock concert.",
    "at": 23.6,
    "post": 0.05,
-   "emo": 1.0,
-   "cfg": 0.3,
-   "seed": 7
+   "emo": 0.85,
+   "cfg": 0.4,
+   "seed": 11
   },
   {
    "id": "l13",
@@ -129,9 +129,9 @@
    "text": "But the real danger is the heat: the yolk can stay scalding hot.",
    "at": 26.2,
    "post": 0.05,
-   "emo": 1.0,
-   "cfg": 0.3,
-   "seed": 7
+   "emo": 0.75,
+   "cfg": 0.4,
+   "seed": 11
   },
   {
    "id": "l14",
