@@ -11,7 +11,7 @@ B = [b[0] for b in BEATS]; DUR = BEATS[-1][1]
 W = lambda w, l, beat, fb=0.0: WORD.get(f'{w}@l{l}', B[beat] + fb)
 HF = os.path.join(REPO, 'previews/ai/hf')
 AI = [   # rule 14 Dec: keep a clip only if the face stays the code character's face
-    [os.path.join(HF, 'pencap_chew.mp4'), 0.0, min(B[1], 2.6), 0.0],          # girl chewing her cap, bored in class
+    [os.path.join(HF, 'pencap_chew.mp4'), 0.0, min(B[1], 1.25), 0.0],          # girl chewing her cap (clip face drifts after ~1.3 s, cut there)
     [os.path.join(HF, 'pencap_stop.mp4'), B[11] + (DUR - B[11]) * 0.3 + 0.45, DUR, 0.0],   # after the cap is out: sheepish grin
 ]
 AI = [a for a in AI if os.path.exists(a[0])]
