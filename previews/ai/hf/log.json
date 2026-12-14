@@ -2,6 +2,11 @@
  {
   "name": "ball_gunner",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "s": 23.6
+  "s": 19.4
+ },
+ {
+  "name": "fb_celebrate",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 24.5
  }
 ]
