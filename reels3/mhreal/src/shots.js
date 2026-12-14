@@ -8,14 +8,19 @@ import { lerp, easeInOut, range, V, cam, place } from './anim.js';
 import { loadBVH, makeRig } from './mocap.js';
 
 const QS = new URLSearchParams(location.search);
-const WHO = QS.get('who') || 'kid_boy';
+const WHO = QS.get('who') || 'kid_face';
 const ROOM = QS.get('room') || 'fireplace';
 export const DURATION = 10;
 export const CAPTIONS = [];
 export const FADES = [];
 export const LABELS = [];
 const gl = new GLTFLoader();
-const [GLB, HDR, BV] = await Promise.all([gl.loadAsync(`./assets/${WHO}.glb`), new RGBELoader().loadAsync(`./assets/ph/hdri/${ROOM}_2k.hdr`), loadBVH('./assets/bvh/13_04.bvh')]);
+const FACEGLB = QS.get('facefrom') || '';
+const [GLB, HDR, BV, FG] = await Promise.all([gl.loadAsync(`./assets/${WHO}.glb`), new RGBELoader().loadAsync(`./assets/ph/hdri/${ROOM}_2k.hdr`), loadBVH('./assets/bvh/13_04.bvh'), FACEGLB ? gl.loadAsync(`./assets/${FACEGLB}.glb`) : null]);
+// face shapes come from the rebuilt export (same mesh topology); the body itself stays the earlier export (its eyes/lids sit right)
+if (FG) { const src = {}; FG.scene.traverse(o => { if (o.isMesh && o.morphTargetDictionary) src[o.material.name + ':' + o.geometry.attributes.position.count] = o; });
+  GLB.scene.traverse(o => { if (!o.isMesh || o.morphTargetDictionary) return; const f = src[o.material.name + ':' + o.geometry.attributes.position.count]; if (!f) return;
+    o.geometry.morphAttributes.position = f.geometry.morphAttributes.position; o.geometry.morphTargetsRelative = true; o.updateMorphTargets(); o.morphTargetDictionary = { ...f.morphTargetDictionary }; o.morphTargetInfluences = new Array(f.morphTargetInfluences.length).fill(0); o.userData.faceFrom = 1; }); }
 HDR.mapping = THREE.EquirectangularReflectionMapping;
 const PH = {};
 for (const n of ['wooden_crate_01', 'WoodenTable_01', 'WoodenChair_01', 'desk_lamp_arm_01', 'wooden_bookshelf_worn', 'binder_notebook', 'ceramic_vase_03', 'mantel_clock_01', 'stationery_supplies']) PH[n] = (await gl.loadAsync(`./assets/ph/model/${n}/${n}.gltf`)).scene;
@@ -34,7 +39,7 @@ function mhPerson(scene) {
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; if (o.material) { o.material.side = THREE.FrontSide; if (o.material.transparent) { o.material.transparent = false; o.material.alphaTest = 0.5; o.material.depthWrite = true; } } if (/^Curves/.test(o.name)) o.visible = false; if (/\.body$/.test(o.material.name)) {   // body skin pokes through the shirt: sink the torso skin a few mm (only where clothes cover it)
         o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox, ex = bb.getSize(new THREE.Vector3());
         const up = ex.y >= ex.z ? 'y' : 'z', H = ex[up], lo = bb.min[up] + 0.46 * H, hi = bb.min[up] + 0.80 * H, cx = (bb.min.x + bb.max.x) / 2, wx = 0.11 * H;
-        const sh = (+(QS.get('shrink') || 0.006)) * H / 1.4;
+        const sh = (+(QS.get('shrink') || 0.0000001)) * H / 1.4;   // off: the export now cuts the skin hidden under clothes
         o.material.onBeforeCompile = sd => { sd.vertexShader = sd.vertexShader.replace('#include <skinning_vertex>', `#include <skinning_vertex>
           float hh = position.${up}; float k = smoothstep(${lo.toFixed(4)}, ${(lo + 0.03 * H).toFixed(4)}, hh) * (1.0 - smoothstep(${(hi - 0.03 * H).toFixed(4)}, ${hi.toFixed(4)}, hh)) * (1.0 - smoothstep(${(wx * 0.8).toFixed(4)}, ${wx.toFixed(4)}, abs(position.x - ${cx.toFixed(4)})));
           transformed -= normalize(objectNormal) * ${sh.toFixed(5)} * k;`); };
@@ -143,7 +148,8 @@ const env = (T, a, b, r = 0.25) => Math.min(1, Math.max(0, (T - a) / r)) * Math.
 function faceAt(T) {
   const blink = Math.max(...[1.2, 2.9, 4.4, 5.2, 7.6, 9.3].map(a => pulse(T, a, 0.09)));
   const think = env(T, 3.6, 5.85, 0.4), surp = env(T, 6.05, 7.4, 0.12), smile = env(T, 7.7, 10.5, 0.6), antic = pulse(T, 5.95, 0.12);
-  const f = { eyeBlinkLeft: Math.max(blink, antic * 0.5), eyeBlinkRight: Math.max(blink, antic * 0.5),
+  const LID = +(QS.get('lid') || 0) * (1 - surp);   // relaxed upper lids (the rebuilt face rests with the lids a bit too open)
+  const f = { eyeBlinkLeft: Math.max(blink, antic * 0.5, LID), eyeBlinkRight: Math.max(blink, antic * 0.5, LID),
     mouthPressLeft: 0.45 * think, browDownLeft: 0.25 * think, browDownRight: 0.25 * think, mouthRollLower: 0.2 * think,
     browInnerUp: 0.9 * surp + 0.15 * smile + 0.25 * think, browOuterUpLeft: 0.75 * surp, browOuterUpRight: 0.75 * surp, eyeWideLeft: 0.8 * surp, eyeWideRight: 0.8 * surp,
     jawOpen: (0.28 - 0.1 * Math.min(1, Math.max(0, T - 6.3))) * surp, mouthFunnel: 0.15 * surp,
@@ -170,11 +176,11 @@ function shot(i) { return ({ makeStage }) => {
       const hb = P.B.Head.getWorldPosition(V()), ey = P.eyes(); const fw = ey.length ? ey[0].getWorldPosition(V()).add(ey[1] ? ey[1].getWorldPosition(V()) : ey[0].getWorldPosition(V())).multiplyScalar(0.5).sub(hb) : V(0, 0, 1);
       fw.y = 0; fw.normalize();
       for (const n of ['LeftHand', 'RightHand']) { const h = P.B[n].getWorldPosition(V()), rel = h.clone().sub(hb), ahead = rel.dot(fw), dist = Math.hypot(rel.x, rel.z);
-        if (T >= 6.8 && h.y > hb.y - 0.28 && dist < 0.16 && ahead < 0.075) P.rig.reach(n, h.clone().add(fw.clone().multiplyScalar(0.075 - ahead))); } }
+        if (T >= 7.0 && h.y > hb.y - 0.28 && dist < 0.16 && ahead < 0.075) P.rig.reach(n, h.clone().add(fw.clone().multiplyScalar(0.075 - ahead))); } }
     if (QS.get('dbg')) { const hd0 = P.B.Head.getWorldPosition(V()), n1 = P.B.Neck1.getWorldPosition(V());
       console.error('DBG', T.toFixed(2), JSON.stringify(P.chairInfo), ['RightHand', 'LeftHand'].map(n => { const h = P.B[n].getWorldPosition(V()); return n + ' head ' + h.distanceTo(hd0).toFixed(3) + ' neck1 ' + h.distanceTo(n1).toFixed(3) + ' dy ' + (h.y - hd0.y).toFixed(3) + ' dz ' + (h.z - hd0.z).toFixed(3); }).join(' | ')); }
     R.setOn(lampOn(T)); R.dm.uniforms.uT.value = T;
-    const F = faceAt(T); P.setFace(QS.get('noface') ? {} : F.f); for (const e of P.eyes()) e.rotation.set(F.lx, F.ly, 0);
+    const F = faceAt(T); P.setFace(QS.get('noface') ? {} : QS.get('only') ? { [QS.get('only')]: +(QS.get('ov') || 1) } : F.f); for (const e of P.eyes()) e.rotation.set(F.lx, F.ly, 0);
     const hd = P.head.getWorldPosition(V()); R.cur = P.B.Hips.getWorldPosition(V());
     const k = S.cam(t, R, hd); c.fov = S.fov || 32; place(c, k.p, k.l);
     const focus = c.position.distanceTo(k.f ? hd : V(R.hip.x, 0.9, R.hip.z));
