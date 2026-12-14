@@ -1,22 +1,7 @@
 [
  {
-  "name": "fb_gasp",
+  "name": "ball_gunner",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "err": "You have exceeded your ZeroGPU quota (38s requested vs. 17s left). Try again in 4:35:04. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"
- },
- {
-  "name": "fb_gasp",
-  "space": "r3gm/wan2-2-fp8da-aoti-preview",
-  "err": "No value provided for required argument: last_image"
- },
- {
-  "name": "fb_celebrate",
-  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "err": "You have exceeded your ZeroGPU quota (46s requested vs. 17s left). Try again in 4:35:02. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"
- },
- {
-  "name": "fb_celebrate",
-  "space": "r3gm/wan2-2-fp8da-aoti-preview",
-  "err": "No value provided for required argument: last_image"
+  "s": 23.6
  }
 ]
