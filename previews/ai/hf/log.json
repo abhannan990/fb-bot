@@ -1,17 +1,12 @@
 [
  {
-  "name": "sneeze_hold",
+  "name": "fb_spit_gasp",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "s": 28.1
+  "s": 28.6
  },
  {
-  "name": "sneeze_elbow",
+  "name": "fb_spit_grin",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "err": "You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"
- },
- {
-  "name": "sneeze_elbow",
-  "space": "r3gm/wan2-2-fp8da-aoti-preview",
-  "err": "You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"
+  "s": 23.8
  }
 ]

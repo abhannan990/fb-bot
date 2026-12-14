@@ -1,0 +1,12 @@
+[
+ {
+  "name": "fb_spit_gasp",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 28.6
+ },
+ {
+  "name": "fb_spit_grin",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 23.8
+ }
+]
