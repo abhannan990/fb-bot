@@ -257,7 +257,7 @@ def s_chew(dur):        # 0 "You just swallowed your gum."  boy chewing, pink gu
     jaw(arm, chew(0.0, gulp - 0.1) + [(gulp + 0.05, 0.0), (gulp + 0.5, 0.12), (dur, 0.12)])
     ec, f, up, R = H['ec'], H['f'], H['up'], H['R']
     mouth = ec - up * 0.075 + f * 0.035
-    cams([(0, gulp - 0.15, ec + f * 0.55 + R * 0.25 + up * 0.02, ec + f * 0.36 + R * 0.16, ec - up * 0.04, mouth, 85, 2.6, mouth, 0.0015),
+    cams([(0, gulp - 0.15, ec + f * 0.80 + R * 0.30 + up * 0.02, ec + f * 0.55 + R * 0.20, ec - up * 0.03, ec - up * 0.05, 85, 2.6, ec, 0.0015),
           (gulp - 0.15, dur + 1, ec + f * 0.42 - R * 0.12 - up * 0.16, ec + f * 0.30 - R * 0.08 - up * 0.12, ec - up * 0.03, ec - up * 0.04, 50, 2.6, ec, 0.003)], dur)
 
 
@@ -277,10 +277,9 @@ def s_mom(dur):         # 1 "Your mom said it stays inside you for seven years."
 def s_dive(dur):        # 2 "Let's follow it."  mouth opens, camera dives in
     studio()
     arm, new, H = boy(dur, acts=[(0, {'pitch': 2}), (dur, {'pitch': -2})])
-    jaw(arm, [(0, 0.0), (0.35, 1.0), (dur, 1.0)])
+    jaw(arm, [(0, 0.0), (0.35, 0.7), (dur, 0.7)])
     ec, f, up = H['ec'], H['f'], H['up']; mouth = ec - up * 0.075 + f * 0.04
     cams([(0, dur + 1, mouth + f * 0.40 + up * 0.03, mouth + f * 0.035, mouth, mouth - f * 0.05, 50, 4.0, mouth, 0.001)], dur)
-    K.point('mouthglow', tuple(mouth - f * 0.03), 0.3, (1.0, 0.3, 0.5), r=0.01)
 
 
 def xray_kid(dur, top=(0.10, 0.42, 0.66), bottom=(0.01, 0.07, 0.14)):
@@ -294,7 +293,7 @@ def xray_kid(dur, top=(0.10, 0.42, 0.66), bottom=(0.01, 0.07, 0.14)):
 
 def s_gullet(dur):      # 3 "It slides down a tube right behind your heart,"  X-ray: gum slides down, heart beats in front
     arm, new, H, T, O = xray_kid(dur)
-    g = gum_piece(tuple(O['gul'][0]), 0.007 * O['s'], name='gum'); ride(g, O['gul'], 0.1, dur, 0.0, 0.85)
+    g = gum_piece(tuple(O['gul'][0]), 0.013 * O['s'], name='gum'); gum_mat().node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 3.0; ride(g, O['gul'], 0.1, dur, 0.0, 0.85)
     beat(O['heart'], 0, dur + 0.5, 100, 0.1)
     K.point('heartglow', tuple(O['heart'].location + T['fwd'] * 0.05), 2.0, (1.0, 0.2, 0.15), r=0.02)
     hz = K.wl('heart', 1.4)
@@ -305,7 +304,7 @@ def s_gullet(dur):      # 3 "It slides down a tube right behind your heart,"  X-
 
 def s_drop(dur):        # 4 "and drops into your stomach."  plop: ring flash + jolt
     arm, new, H, T, O = xray_kid(dur)
-    g = gum_piece(tuple(O['gul'][-4]), 0.007 * O['s'], name='gum')
+    g = gum_piece(tuple(O['gul'][-4]), 0.013 * O['s'], name='gum'); gum_mat().node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 3.0
     land = 0.25 + K.wl('stomach', 1.0)
     SP = O['SP']; bot = SP[len(SP) // 2]
     ride(g, O['gul'][-4:] + [bot], 0.0, land, 0.0, 1.0)
@@ -416,10 +415,10 @@ def s_flush(dur):       # 10 "until it comes out the other end."  boy's eyes go 
     studio()
     arm, new, H = boy(dur, acts=[(0, {'pitch': 0, 'yaw': 0}), (0.5, {'pitch': -4, 'yaw': -8, 'lean': -0.03}), (dur, {'pitch': -6, 'yaw': -10})])
     end = 0.2 + K.wl('end', 1.2)
-    jaw(arm, [(0, 0.0), (end - 0.1, 0.0), (end + 0.15, 0.55), (dur, 0.5)])
+    jaw(arm, [(0, 0.0), (end - 0.1, 0.0), (end + 0.15, 0.35), (dur, 0.3)])
     ec, f, up, R = H['ec'], H['f'], H['up'], H['R']
     cams([(0, end, ec + f * 0.9 - R * 0.2, ec + f * 0.7 - R * 0.15, ec - up * 0.05, ec - up * 0.05, 50, 2.8, ec, 0.0015),
-          (end, dur + 1, ec + f * 0.38 + R * 0.06, ec + f * 0.30 + R * 0.05, ec - up * 0.02, ec - up * 0.02, 85, 2.4, ec, 0.002)], dur)
+          (end, dur + 1, ec + f * 0.55 + R * 0.08, ec + f * 0.45 + R * 0.06, ec - up * 0.02, ec - up * 0.02, 85, 2.4, ec, 0.002)], dur)
 
 
 def s_laugh(dur):       # 11 "Seven years? More like three days."  two-shot: boy (front, pleased) and mom behind
