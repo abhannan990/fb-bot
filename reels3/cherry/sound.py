@@ -8,10 +8,10 @@ BEATS = json.loads(re.search(r'BEATS = (.*);', TJ).group(1)); WORD = json.loads(
 B = [b[0] for b in BEATS]; END = BEATS[-1][1]; D = lambda i: BEATS[i][1] - BEATS[i][0]
 W = lambda key, i, frac=0.5: WORD.get(key, B[i] + D(i) * frac)        # absolute word time (same keys as shots.js)
 # the same in-shot cut times as src/shots.js INCUTS
-incuts = [W('so@l3', 2, 0.5), W('belt@l5', 4, 0.6) - 0.15, W('white@l6', 5, 0.55) - 0.1, W('worker@l10', 9, 0.45) - 0.1]
+incuts = [B[13] + D(13) * 0.45, W('so@l3', 2, 0.5), W('belt@l5', 4, 0.6) - 0.15, W('white@l6', 5, 0.55) - 0.1, W('worker@l10', 9, 0.45) - 0.1]
 cuts = sorted(B[1:] + incuts)
 bite = W('bite@l1', 0, 0.45) + 0.12
-gush = W('gushes@l2', 1, 0.45)
+gush = B[1] + 0.25
 k0 = W('solid@l7', 6, 0.35) - 0.25; knocks = [k0, k0 + 0.27, k0 + 0.54]
 first = W('chops@l11', 10, 0.2) + 0.05; gap = max(0.28, (BEATS[10][1] - first - 0.4) / 6)
 chops = [first] + [first + 0.35 + i * gap * 0.8 for i in range(1, 7)]

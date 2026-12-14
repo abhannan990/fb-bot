@@ -11,8 +11,8 @@ B = [b[0] for b in BEATS]; DUR = BEATS[-1][1]
 W = lambda w, l, beat, fb=0.0: WORD.get(f'{w}@l{l}', B[beat] + fb)
 HF = os.path.join(REPO, 'previews/ai/hf')
 AI = [
-    [os.path.join(HF, 'cherry_dad.mp4'), B[0] + 0.95, B[1], 0.0],                      # dad recoils from the flames
-    [os.path.join(HF, 'cherry_girl.mp4'), W('carry', 15, 14, 0.8) + 0.8, DUR, 0.0],   # girl shakes her head: no
+    [os.path.join(HF, 'cherry_bite.mp4'), 0.0, B[1], 0.0],                     # girl bites, eyes go wide
+    [os.path.join(HF, 'cherry_grin.mp4'), max(B[13] + 1.2, DUR - 1.1), DUR, 1.9],  # her happy grin (calm part of the clip)
 ]
 AI = [a for a in AI if os.path.exists(a[0])]
 TMP = '/tmp/cherry_compose'; shutil.rmtree(TMP, ignore_errors=True); os.makedirs(TMP)
@@ -32,7 +32,7 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i
 inputs, chain, last = ['-i', f'{TMP}/base.mp4'], [], '0:v'
 for k, (clip, t0, t1, skip) in enumerate(AI):
     inputs += ['-i', clip]
-    ci = len(inputs) // 2 - 1
+    ci = inputs.count('-i') - 1
     chain.append(f"[{ci}:v]trim=start={skip},setpts=PTS-STARTPTS,fps={FPS},scale=720:1280:force_original_aspect_ratio=increase:flags=lanczos,crop=720:1280,"
                  f"tpad=stop_mode=clone:stop_duration=3,setpts=PTS+{t0}/TB[a{k}]")
     chain.append(f"[{last}][a{k}]overlay=enable='between(t,{t0},{t1 - 0.001})'[v{k}a]")

@@ -103,7 +103,7 @@ function s_gush({ makeStage }) {
   const drops = droplets(46, { speed: 0.8, spread: 0.9, gravity: -2.5, size: 0.007, seed: 8, dir: V(0.2, 0.9, 1) }); drops.position.set(0, 0.52, 0.06); scene.add(drops);
   const gl = glow(0xff3050, 0.5); gl.position.set(0, 0.5, 0.08); scene.add(gl);
   const c = cam(34);
-  const dur = D(1), out = W('gushes@l2', 1, 0.45);
+  const dur = D(1), out = 0.25;
   return { scene, camera: c, update(t) {
     drops.update((t - out + 0.15) * 0.7);
     const u = range(t, out - 0.1, dur);
@@ -145,7 +145,7 @@ function s_nohole({ makeStage }) {
     lens.visible = !x; lens.position.set(0.1 + Math.sin(a) * 0.08, 0.5 + Math.cos(a * 0.7) * 0.06, 0.2); lens.lookAt(c.position);
     q.position.set(0, 0.52, 0.05); q.scale.setScalar(x ? 0.5 + 0.1 * Math.sin(t * 10) : 0);
     if (!x) { const k = smooth(t / xcut); place(c, [lerp(0.35, 0.18, k), 0.62, lerp(0.8, 0.6, k)], [0, 0.53, 0]); }
-    else { const k = easeOut(range(t, xcut, dur)); place(c, [lerp(-0.15, -0.05, k), lerp(0.7, 0.6, k), lerp(0.55, 0.42, k)], [0, 0.52, 0]); }
+    else { const k = easeOut(range(t, xcut, dur)); place(c, [lerp(-0.25, -0.1, k), lerp(0.75, 0.66, k), lerp(0.85, 0.7, k)], [0, 0.52, 0]); }
     return { bloom: x ? 1.0 : 0.35, exposure: x ? 0.95 : 1.0 };
   } };
 }
@@ -349,7 +349,7 @@ function s_enzyme({ makeStage }) {
     gl.position.copy(hero.position); gl.scale.setScalar(0.25 * hs);
     X.ch.rotation.y = t * 0.3;
     if (t < heroT) { const k = smooth(t / heroT); lookFrom(c, V(0, 0, 0), lerp(1.5, 1.1, k), 0.6 - k * 0.4, 0.25, 34); }
-    else { const k = easeOut(range(t, heroT, dur)); lookFrom(c, hero.position, lerp(0.45, 0.32, k), 0.15, 0.12, 34); }
+    else { const k = easeOut(range(t, heroT, dur)); lookFrom(c, hero.position, lerp(0.62, 0.5, k), 0.15, 0.12, 34); }
     return { bloom: 1.1 };
   } };
 }
@@ -394,7 +394,7 @@ function s_melt({ makeStage }) {
   const dur = D(11), turn = W('turning@l12', 11, 0.55);
   const c = cam(34);
   return { scene, camera: c, update(t) {
-    const u = smooth(range(t, 0.2, turn + 0.6));
+    const u = smooth(range(t, 0.7, turn + 0.5));
     md.color.copy(white).lerp(red, u); md.roughness = lerp(0.55, 0.04, u); md.clearcoat = u; md.sheen = 1 - u;
     md.emissive = md.emissive || new THREE.Color(); md.emissive.set(0x7a0010); md.emissiveIntensity = u * 0.45;
     h.userData.midDisc.scale.setScalar(1 + 0.015 * Math.sin(t * 8) * u);
@@ -439,13 +439,14 @@ function s_grin({ makeStage }) {
     holdAt(g, 'r', mp.clone().add(V(0.03, -0.1, 0.14)));
     half.position.copy(g.j.rWr.localToWorld(V(0, -0.06, 0)).add(V(0, 0.034, 0))); half.rotation.set(-0.1, -0.2, 0); half.scale.setScalar(1.25);
     g.setFace({ smile: 1, wide: 0.15, brow: 0.5, look: [0, 0.0], blink: blinkAt(t, [0.9, 2.4]) });
-    const hp = g.headPos(), k = smooth(t / dur);
-    place(c, [lerp(-0.15, 0.1, k), hp.y - 0.12, hp.z + lerp(1.1, 0.85, k)], [hp.x + 0.07, hp.y - 0.14, hp.z]);
+    const hp = g.headPos(), k = smooth(t / dur), mid = dur * 0.45;
+    if (t < mid) place(c, [lerp(-0.2, -0.05, k), hp.y - 0.12, hp.z + lerp(1.15, 0.95, k)], [hp.x + 0.07, hp.y - 0.14, hp.z]);
+    else { const k2 = easeOut(range(t, mid, dur)); place(c, [hp.x + lerp(0.2, 0.16, k2), hp.y - 0.08, hp.z + lerp(0.86, 0.78, k2)], [hp.x + 0.05, hp.y - 0.09, hp.z]); }
     return { dof: { focus: c.position.distanceTo(hp), aperture: 0.0012, maxblur: 0.006 } };
   } };
 }
 
 const FN = [s_bite, s_gush, s_nohole, s_fly, s_belt, s_wrap, s_knock, s_enrobe, s_box, s_enzyme, s_chop, s_melt, s_calendar, s_grin];
 // in-shot cuts (local seconds): each gets a zoom punch + whoosh
-export const INCUTS = { 2: [W('so@l3', 2, 0.5)], 4: [W('belt@l5', 4, 0.6) - 0.15], 5: [W('white@l6', 5, 0.55) - 0.1], 9: [W('worker@l10', 9, 0.45) - 0.1] };
+export const INCUTS = { 13: [D(13) * 0.45], 2: [W('so@l3', 2, 0.5)], 4: [W('belt@l5', 4, 0.6) - 0.15], 5: [W('white@l6', 5, 0.55) - 0.1], 9: [W('worker@l10', 9, 0.45) - 0.1] };
 export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, build: FN[i], cuts: INCUTS[i] || [] }));
