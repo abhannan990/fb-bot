@@ -1,0 +1,134 @@
+{
+ "title": "Why So Many Goals Come in the Last 15 Minutes",
+ "duration": 30.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "You're a defender. It's the eighty-fifth minute.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "And this is when more goals go in than at any other time.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Why? Let's look inside your legs.",
+   "at": 5.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Your muscles run on a fuel called glycogen, packed into every fibre.",
+   "at": 7.4,
+   "post": 0.05,
+   "emo": 0.7,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "At kick-off, every tank is full.",
+   "at": 10.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "But you've run eleven kilometres,",
+   "at": 12.4,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "and sweated out two litres of water.",
+   "at": 14.8,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Now half of your muscle fibres are almost empty.",
+   "at": 17.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Your sprint slows down. Your brain gets foggy.",
+   "at": 20.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "You react a split second too late.",
+   "at": 22.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "That's why coaches bring on fresh legs,",
+   "at": 25.0,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "and why the last fifteen minutes are pure chaos.",
+   "at": 27.6,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
