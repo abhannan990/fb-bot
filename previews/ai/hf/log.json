@@ -1,12 +1,12 @@
 [
  {
-  "name": "burn_usa",
+  "name": "egg_crack",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "s": 17.5
+  "s": 24.6
  },
  {
-  "name": "burn_jail",
+  "name": "egg_banned",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "s": 17.3
+  "s": 29.7
  }
 ]
