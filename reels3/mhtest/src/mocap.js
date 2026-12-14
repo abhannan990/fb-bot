@@ -1,0 +1,90 @@
+// CMU BVH mocap -> MakeHuman (MPFB CMU-named rig) retarget, done live in three.js.
+// Method: pose the target into the source's rest (T-pose) by aligning bone directions, then
+// tgtWorld(t) = srcWorld(t) * tgtAlignedRestWorld (BVH rest rotations are identity). Feet are grounded per frame.
+import * as THREE from 'three';
+import { BVHLoader } from 'three/addons/loaders/BVHLoader.js';
+
+const KIDS = { LowerBack: 'Spine', Spine: 'Spine1', Spine1: 'Neck', Neck: 'Neck1', Neck1: 'Head',
+  LHipJoint: 'LeftUpLeg', LeftUpLeg: 'LeftLeg', LeftLeg: 'LeftFoot', LeftFoot: 'LeftToeBase',
+  RHipJoint: 'RightUpLeg', RightUpLeg: 'RightLeg', RightLeg: 'RightFoot', RightFoot: 'RightToeBase',
+  LeftShoulder: 'LeftArm', LeftArm: 'LeftForeArm', LeftForeArm: 'LeftHand',
+  RightShoulder: 'RightArm', RightArm: 'RightForeArm', RightForeArm: 'RightHand' };
+const NOALIGN = /^(LowerBack|Spine|Spine1|Neck|Neck1|LeftShoulder|RightShoulder|LHipJoint|RHipJoint)$/;   // trunk keeps its bind pose as rest (aligning it bunched the shirt)
+const cache = {};
+export async function loadBVH(url) {
+  if (!cache[url]) cache[url] = new BVHLoader().parse(await (await fetch(url)).text());
+  return cache[url];
+}
+const wq = o => o.getWorldQuaternion(new THREE.Quaternion());
+const wp = o => o.getWorldPosition(new THREE.Vector3());
+
+// B: target bones by name (inside group g, g must be at identity when called). Returns rig with pose(bvh, t, opt).
+export function makeRig(g, B) {
+  g.updateMatrixWorld(true);
+  const order = []; B.Hips.traverse(o => { if (o.isBone && B[o.name] === o) order.push(o.name); });
+  const bind = {}; for (const n of order) bind[n] = B[n].quaternion.clone();
+  const hipsBindPos = B.Hips.position.clone();
+  const PwInv = wq(B.Hips.parent).invert();  // g at identity here = model space
+  const parentScale = B.Hips.parent.getWorldScale(new THREE.Vector3()).y;
+  const legLen = ['LeftUpLeg', 'LeftLeg', 'LeftFoot'].reduce((s, n) => s + wp(B[n]).distanceTo(wp(B[KIDS[n]])), 0);
+  const toeRest = Math.min(wp(B.LeftToeBase).y, wp(B.LeftFoot).y);
+  const aligned = {};   // per source rest skeleton (cached by bvh object)
+  function align(src) {
+    const S = {}; src.skeleton.bones.forEach(b => S[b.name] = b);
+    const qs = src.skeleton.bones.map(b => b.quaternion.clone()), ps = src.skeleton.bones.map(b => b.position.clone());
+    src.skeleton.bones.forEach(b => b.quaternion.identity()); S.Hips.position.set(0, 0, 0); S.Hips.updateMatrixWorld(true);
+    const srcLeg = ['LeftUpLeg', 'LeftLeg', 'LeftFoot'].reduce((s, n) => s + wp(S[n]).distanceTo(wp(S[KIDS[n]])), 0);
+    for (const n of order) B[n].quaternion.copy(bind[n]);
+    B.Hips.position.copy(hipsBindPos); g.updateMatrixWorld(true);
+    for (const n of order) {
+      const k = KIDS[n]; if (NOALIGN.test(n)) continue; if (!k || !S[n] || !S[k] || !B[k]) continue;
+      const sd = wp(S[k]).sub(wp(S[n])).normalize(), td = wp(B[k]).sub(wp(B[n])).normalize();
+      const q = new THREE.Quaternion().setFromUnitVectors(td, sd);
+      const w = q.multiply(wq(B[n])); const pinv = wq(B[n].parent).invert();
+      B[n].quaternion.copy(pinv.multiply(w)); B[n].updateMatrixWorld(true);
+    }
+    const rest = {}; for (const n of order) rest[n] = wq(B[n]);
+    src.skeleton.bones.forEach((b, i) => { b.quaternion.copy(qs[i]); b.position.copy(ps[i]); });
+    const root = new THREE.Group(); root.add(S.Hips); const mixer = new THREE.AnimationMixer(root); mixer.clipAction(src.clip).play();
+    return { S, rest, scale: legLen / srcLeg, root, mixer, dur: src.clip.duration };
+  }
+  // opt: {yaw, from (s into clip), speed, loop, inPlace, travel scale}
+  function pose(src, t, opt = {}) {
+    const A = aligned[src.clip.uuid] || (aligned[src.clip.uuid] = align(src));
+    let ct = (opt.from || 0) + t * (opt.speed || 1);
+    ct = opt.loop ? ct % A.dur : Math.min(ct, A.dur - 1e-3);
+    A.mixer.setTime(ct); A.root.updateMatrixWorld(true);
+    let yaw = opt.yaw || 0;
+    if (opt.face !== undefined) {   // turn the clip so the body faces world angle opt.face (0 = +z, toward a camera on +z) at its start
+      if (A.f0 === undefined || A.f0k !== opt.from) { A.mixer.setTime(opt.from || 0); A.root.updateMatrixWorld(true);
+        const sd = wp(A.S.LeftUpLeg).sub(wp(A.S.RightUpLeg)); sd.y = 0; const f = sd.cross(new THREE.Vector3(0, 1, 0));
+        A.f0 = Math.atan2(f.x, f.z); A.f0k = opt.from; A.mixer.setTime(ct); A.root.updateMatrixWorld(true); }
+      yaw = opt.face - A.f0;
+    }
+    const Y = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+    const W = {};
+    for (const n of order) {
+      if (!A.S[n]) { continue; }
+      W[n] = Y.clone().multiply(wq(A.S[n])).multiply(A.rest[n]);
+    }
+    const gInv = wq(g).invert();
+    for (const n of order) {
+      const b = B[n]; if (!W[n]) { b.quaternion.copy(bind[n]); continue; }
+      const pm = gInv.clone().multiply(wq(b.parent));   // parent rotation in model space
+      b.quaternion.copy(pm.invert().multiply(W[n])); b.updateMatrixWorld(true);
+    }
+    // hips travel (model space) -> parent space
+    const sp = A.S.Hips.position.clone(); A.mixer.setTime(opt.from || 0); const s0 = A.S.Hips.position.clone(); A.mixer.setTime(ct);
+    const d = sp.sub(s0).multiplyScalar(A.scale * (opt.travel ?? 1)); d.y = 0; d.applyQuaternion(Y);
+    if (opt.inPlace) d.set(0, 0, 0);
+    const local = d.clone().applyQuaternion(PwInv).divideScalar(parentScale);
+    B.Hips.position.copy(hipsBindPos).add(local); g.updateMatrixWorld(true);
+    // ground the feet
+    const gy = g.getWorldPosition(new THREE.Vector3()).y;
+    const low = Math.min(...['LeftToeBase', 'RightToeBase', 'LeftFoot', 'RightFoot'].map(n => wp(B[n]).y)) - gy;
+    const lift = new THREE.Vector3(0, toeRest - low, 0).applyQuaternion(PwInv).divideScalar(parentScale);
+    B.Hips.position.add(lift); g.updateMatrixWorld(true);
+    return d;
+  }
+  return { pose, bind, order };
+}
