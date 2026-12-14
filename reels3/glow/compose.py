@@ -12,7 +12,7 @@ W = lambda w, l, beat, fb=0.0: WORD.get(f'{w}@l{l}', B[beat] + fb)
 HF = os.path.join(REPO, 'previews/ai/hf'); D11 = DUR - B[11]
 AI = [   # rule 14 Dec: keep a clip only if the face stays the code character's face
     [os.path.join(HF, 'glow_snap.mp4'), 0.0, min(B[1], W('crack', 1, 0, 1.0) - 0.1), 0.0],           # boy at night bends the stick (before the CRACK in the code shot)
-    [os.path.join(HF, 'glow_morning.mp4'), B[11] + 1.5, DUR, 0.0],     # morning: sees it still glowing, big grin
+    # glow_morning dropped (14 Dec): its grin stretched the face into a different, creepy design -> the code shot's own yawn + smile plays
 ]
 AI = [a for a in AI if os.path.exists(a[0])]
 TMP = '/tmp/glow_compose'

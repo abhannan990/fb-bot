@@ -246,8 +246,8 @@ function s_freezer({ makeStage }) {
   const c = cam(34);
   return { scene, camera: c, update(t) {
     const op = easeOut(range(t, 0.05, 0.5)); fz.open(op);
-    const ins = easeInOut(range(t, 0.5, D(9) - 0.2));
-    st.position.set(lerp(0.4, 0.0, ins), lerp(0.9, fz.shelfY + 0.03, ins), lerp(0.7, 0.0, ins)); st.rotation.set(0, 0, lerp(0.6, Math.PI / 2, ins));
+    const ins = easeInOut(range(t, 0.25, D(9) - 0.15));
+    st.position.set(lerp(0.08, 0.0, ins), lerp(0.75, fz.shelfY + 0.03, ins), lerp(0.75, 0.0, ins)); st.rotation.set(0, 0, lerp(0.6, Math.PI / 2, ins));
     frost.update(op > 0.2 ? (t % 1.2) : -1);
     const k = smooth(t / D(9));
     place(c, [lerp(0.35, 0.2, k), lerp(0.7, 0.55, k), lerp(1.5, 1.2, k)], [0, 0.42, 0]);
