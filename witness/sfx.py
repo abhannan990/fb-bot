@@ -88,6 +88,15 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
                 tt = np.arange(L) / SR
                 y = (lp(rng.normal(0, 1, L), 2500) * np.exp(-tt * 9) * 0.9 + np.sin(2 * np.pi * 42 * tt) * np.exp(-tt * 5) * 0.6) * (1 - 0.15 * j)
                 out[i:i + L, 0] += y * 0.8; out[i:i + L, 1] += y * 0.45
+    # radial piston engines (WWII bombers): [[t0, t1, amp]] low firing pulse + exhaust crackle
+    for r0, r1, ra in cue.get('radial', []):
+        i0, i1 = int(r0 * SR), min(int(r1 * SR), n)
+        if i1 <= i0: continue
+        tt = np.arange(i1 - i0) / SR; nz = rng.normal(0, 1, i1 - i0)
+        fire = 0.5 + 0.5 * np.sin(2 * np.pi * 37 * tt + 0.4 * np.sin(2 * np.pi * 0.3 * tt))
+        y = (lp(nz, 260) * fire ** 3 * 1.4 + np.sin(2 * np.pi * 74 * tt) * 0.18 + bp(nz, 900, 2600) * fire ** 6 * 0.12)
+        y *= np.minimum(1, tt / 0.3) * np.minimum(1, (tt[-1] - tt) / 0.3) * ra
+        out[i0:i1] += y[:, None]
     # air rush: always there, louder and lonelier after the engines go quiet
     air = bp(rng.normal(0, 1, n), 300, 2400) * 0.05
     air *= env(n, [tuple(p) for p in cue.get('air', [(0, 0.7), (30, 0.8), (35, 1.25)])] + [(total, 1.25)])
@@ -286,6 +295,17 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
             y = np.sin(2 * np.pi * 2750 * tt + 3 * np.sin(2 * np.pi * 26 * tt)) * tr * np.minimum(1, tt / 0.02) * np.minimum(1, (D - tt) / 0.05) * 0.35
         elif kind == 'thud':          # body hitting the grass / net rope
             y = lp(nz, 250) * np.exp(-tt * 14) * 1.8
+        elif kind == 'gun':      # machine-gun burst: ~13 rounds/s, each a sharp crack + low thump
+            y = np.zeros(L)
+            for k in range(int(D * 13)):
+                j = int(k / 13 * SR)
+                if j >= L: break
+                m = L - j; q = tt[:m]
+                y[j:] += (lp(nz[j:], 3500) * np.exp(-q * 70) * 0.9 + np.sin(2 * np.pi * 70 * q) * np.exp(-q * 30) * 0.8)
+        elif kind == 'scrape':   # metal grinding on concrete
+            y = bp(nz, 700, 5000) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * tt)) * np.minimum(1, tt / 0.03) * np.exp(-tt * 1.3) * 1.2 + lp(nz, 150) * np.exp(-tt * 3) * 0.8
+        elif kind == 'motor':    # electric turret motor whir
+            f = 180 + 120 * np.sin(np.pi * tt / D); y = (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.3 + bp(nz, 1500, 4000) * 0.15) * np.sin(np.pi * tt / D)
         elif kind == 'ding':
             y = (np.sin(2 * np.pi * 1320 * tt) + 0.5 * np.sin(2 * np.pi * 1980 * tt)) * np.exp(-tt * 5) * 0.5
         # kitchen kit (grease-fire reel): whoomp = fire flaring up, roar = steady fire bed, boom = fireball, hiss = steam,
