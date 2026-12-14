@@ -129,7 +129,7 @@ function s_pour({ makeStage }) {
   const scene = makeStage({ shadowSize: 2 });
   const belt = factory(scene);
   const tray = mouldTray(4, 0.08, 0.24); tray.position.set(0, 1.03, 0); scene.add(tray);
-  const fills = tray.cups.map(p => { const f = new THREE.Mesh(new THREE.CircleGeometry(0.083, 40), chocMat(0x5a2a10)); f.rotation.x = -Math.PI / 2; f.position.copy(p).add(tray.position); scene.add(f); return f; });
+  const fills = tray.cups.map(p => { const f = new THREE.Mesh(new THREE.CircleGeometry(0.083, 40), new THREE.MeshStandardMaterial({ color: 0x5a2a10, roughness: 0.55 })); f.rotation.x = -Math.PI / 2; f.position.copy(p).add(tray.position); scene.add(f); return f; });
   const streams = tray.cups.map(() => { const s = stream(0.01); scene.add(s); return s; });
   const steel = new THREE.MeshPhysicalMaterial({ color: 0xd9e0e8, metalness: 1, roughness: 0.2 });
   const head = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.12, 0.2), new THREE.MeshPhysicalMaterial({ color: 0x5d6670, metalness: 0.8, roughness: 0.35 })); head.position.set(0, 1.42, 0); head.castShadow = true; scene.add(head);
@@ -147,7 +147,7 @@ function s_pour({ makeStage }) {
     const k = smooth(t / dur);
     place(c, [lerp(-0.5, -0.35, k), lerp(1.5, 1.42, k), lerp(0.7, 0.58, k)], [lerp(-0.15, 0.05, k), 1.02, 0]);
     addShake(c, t, 0.5, 2);
-    return { dof: { focus: c.position.distanceTo(V(0, 1.0, 0)), aperture: 0.0012, maxblur: 0.006 } };
+    return { bloom: 0.1, exposure: 0.9, dof: { focus: c.position.distanceTo(V(0, 1.0, 0)), aperture: 0.0012, maxblur: 0.006 } };
   } };
 }
 
@@ -239,25 +239,28 @@ function s_plate({ makeStage }) {
   } };
 }
 
-// ============ 8: melts their edges for a second (macro) ============
+// ============ 8: melts their edges for a second (half lifts: glossy melted rim + drips) ============
 function s_melt({ makeStage }) {
   const scene = makeStage({ shadowSize: 1 }); FACT(scene);
-  const hp = hotPlate(1, 0.6); hp.position.set(0, 0, 0); scene.add(hp);
-  const h = eggHalf(0.12, 'top'); h.position.set(0, 0.012, 0); scene.add(h);
+  const hp = hotPlate(1, 0.6); hp.position.set(0, 0, 0); hp.heat(0); scene.add(hp);
+  const piv = new THREE.Group(); scene.add(piv);
+  const h = eggHalf(0.12, 'top'); h.rotation.x = 0; piv.add(h);
   const rimMat = h.userData.rim.material;
-  const drips = []; for (let i = 0; i < 10; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.008, 16, 12), chocMat(0x6b3215)); const a = i / 10 * Math.PI * 2; d.position.set(Math.cos(a) * 0.115, 0.012, Math.sin(a) * 0.115); scene.add(d); drips.push(d); }
-  const L = new THREE.PointLight(0xff6a20, 0.8, 1, 1.5); L.position.set(0, 0.05, 0.2); scene.add(L);
+  const drips = []; for (let i = 0; i < 12; i++) { const d = new THREE.Mesh(new THREE.CapsuleGeometry(0.006, 0.02, 6, 12), chocMat(0x6b3215)); const a = i / 12 * Math.PI * 2; d.position.set(Math.cos(a) * 0.112, -0.01, Math.sin(a) * 0.112); piv.add(d); drips.push(d); }
+  const glowRing = new THREE.Mesh(new THREE.RingGeometry(0.105, 0.125, 64), new THREE.MeshBasicMaterial({ color: 0xff7a2a, transparent: true, opacity: 0.0, toneMapped: false, side: THREE.DoubleSide })); glowRing.rotation.x = -Math.PI / 2; glowRing.position.y = 0.012; scene.add(glowRing);
   const m0 = W('melts@l9', 8, 0.25);
-  const c = cam(30);
+  const c = cam(32);
   return { scene, camera: c, update(t) {
-    hp.heat(0.2);
-    const u = smooth(range(t, m0, m0 + 0.8));
+    const heat = range(t, 0, m0 + 0.3);
+    glowRing.material.opacity = 0.8 * heat * (1 - range(t, m0 + 0.4, m0 + 0.7));
+    const u = smooth(range(t, m0, m0 + 0.5));
     rimMat.color.setHex(0x5c2e14).lerp(new THREE.Color(0x8a4520), u); rimMat.roughness = lerp(0.45, 0.05, u); rimMat.clearcoat = u;
-    h.userData.outer.scale.y = 1 - u * 0.04; h.position.y = 0.012 - u * 0.004;
-    drips.forEach((d, i) => { d.scale.set(1 + u * 0.6, 0.5 + u * (1 + Math.sin(i + t * 5) * 0.3), 1 + u * 0.6); d.visible = u > 0.05; });
+    const lift = easeInOut(range(t, m0 + 0.35, m0 + 1.0));
+    piv.position.set(0, 0.012 + lift * 0.13, -lift * 0.02); piv.rotation.x = -lift * 1.15;
+    drips.forEach((d, i) => { d.visible = u > 0.1; d.scale.set(1, 0.4 + u * (0.3 + 0.2 * Math.sin(i * 1.7)), 1); d.position.y = -0.01 - d.scale.y * 0.012; });
     const k = smooth(t / D(8));
-    place(c, [lerp(0.42, 0.32, k), lerp(0.14, 0.1, k), lerp(0.5, 0.4, k)], [0, 0.05, 0]);
-    return { bloom: 0.3 + u * 0.2, dof: { focus: c.position.distanceTo(V(0.06, 0.03, 0.08)), aperture: 0.0012, maxblur: 0.006 } };
+    place(c, [lerp(0.15, 0.08, k), lerp(0.42, 0.36, k), lerp(0.72, 0.62, k)], [0, lerp(0.05, 0.1, k), 0.0]);
+    return { bloom: 0.25, dof: { focus: c.position.distanceTo(piv.position), aperture: 0.001, maxblur: 0.005 } };
   } };
 }
 

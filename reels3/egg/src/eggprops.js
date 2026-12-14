@@ -68,7 +68,7 @@ export function mouldTray(n = 4, r = 0.1, s = 0.28) {
   const legs = new THREE.Mesh(new THREE.BoxGeometry(n * s, 0.09, 0.03), mat); legs.position.set(0, -0.02, 0); g.add(legs);
   const cups = [];
   for (let i = 0; i < n; i++) {
-    const c = new THREE.Mesh(eggGeo(r * 1.04, 'bot'), new THREE.MeshPhysicalMaterial({ color: 0x8fd0ff, roughness: 0.5, side: THREE.DoubleSide }));
+    const c = new THREE.Mesh(eggGeo(r * 1.04, 'bot'), new THREE.MeshStandardMaterial({ color: 0x2f7fc4, roughness: 0.8, side: THREE.DoubleSide }));
     c.position.set((i - (n - 1) / 2) * s, 0.03, 0); g.add(c); cups.push(c.position.clone());
   }
   g.cups = cups;

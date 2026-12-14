@@ -11,8 +11,8 @@ B = [b[0] for b in BEATS]; DUR = BEATS[-1][1]
 W = lambda w, l, beat, fb=0.0: WORD.get(f'{w}@l{l}', B[beat] + fb)
 HF = os.path.join(REPO, 'previews/ai/hf')
 AI = [
-    [os.path.join(HF, 'egg_dad.mp4'), B[0] + 0.95, B[1], 0.0],                      # dad recoils from the flames
-    [os.path.join(HF, 'egg_girl.mp4'), W('carry', 15, 14, 0.8) + 0.8, DUR, 0.0],   # girl shakes her head: no
+    [os.path.join(HF, 'egg_crack.mp4'), 0.0, min(B[1], 2.45), 0.0],          # boy cracks the egg, capsule inside
+    [os.path.join(HF, 'egg_banned.mp4'), max(W('food', 13, 12, 4.0), DUR - 2.9), DUR, 0.0],   # boy's shocked reaction
 ]
 AI = [a for a in AI if os.path.exists(a[0])]
 TMP = '/tmp/egg_compose'; shutil.rmtree(TMP, ignore_errors=True); os.makedirs(TMP)
