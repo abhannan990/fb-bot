@@ -1,0 +1,17 @@
+[
+ {
+  "name": "cake_bite",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 34.7
+ },
+ {
+  "name": "cake_dots",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "err": "No GPU was available after 60s. <a style=\"white-space: nowrap;text-underline-offset: 2px;color: var(--body-text-color)\" href=\"https://huggingface.co/join\">Create a free account</a> to get a higher priority in ZeroGPU queues."
+ },
+ {
+  "name": "cake_dots",
+  "space": "r3gm/wan2-2-fp8da-aoti-preview",
+  "err": "Generation blocked by guardrails: The resulting video may contain sensitive or explicit content."
+ }
+]
