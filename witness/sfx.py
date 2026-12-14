@@ -258,7 +258,7 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
         ft, kind, g = fx[0], fx[1], fx[2]; ln = fx[3] if len(fx) > 3 else None
         i = int(ft * SR)
         if i >= n: continue
-        D = ln or dict(gulp=0.35, plop=0.35, fizz=1.5, squelch=0.6, whoosh=0.45, pop=0.12, flush=1.6, stretch=0.7, ding=0.8,
+        D = ln or dict(kick=0.3, whistle=0.9, thud=0.4, gulp=0.35, plop=0.35, fizz=1.5, squelch=0.6, whoosh=0.45, pop=0.12, flush=1.6, stretch=0.7, ding=0.8,
                        whoomp=1.4, roar=2.0, boom=2.5, hiss=1.2, pour=1.0, click=0.08, clank=0.9, tick=1.5, beep=1.5).get(kind, 0.4)
         L = min(int(D * SR), n - i); tt = np.arange(L) / SR; nz = rng.normal(0, 1, L)
         if kind == 'gulp':
@@ -279,6 +279,13 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
             f = 90 + 60 * tt / D + 6 * np.sin(2 * np.pi * 7 * tt); ph = 2 * np.pi * np.cumsum(f) / SR
             y = (2 * ((ph / (2 * np.pi)) % 1.0) - 1) * np.sin(np.pi * tt / D) * 0.35
             y = lp(y, 1200)
+        elif kind == 'kick':          # boot on a football: low thump + leather slap
+            y = np.sin(2 * np.pi * (60 + 140 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 18) * 1.2 + bp(nz, 800, 4000) * np.exp(-tt * 60) * 0.5
+        elif kind == 'whistle':       # referee whistle: trilled ~2.7 kHz
+            tr = 0.75 + 0.25 * np.sign(np.sin(2 * np.pi * 26 * tt))
+            y = np.sin(2 * np.pi * 2750 * tt + 3 * np.sin(2 * np.pi * 26 * tt)) * tr * np.minimum(1, tt / 0.02) * np.minimum(1, (D - tt) / 0.05) * 0.35
+        elif kind == 'thud':          # body hitting the grass / net rope
+            y = lp(nz, 250) * np.exp(-tt * 14) * 1.8
         elif kind == 'ding':
             y = (np.sin(2 * np.pi * 1320 * tt) + 0.5 * np.sin(2 * np.pi * 1980 * tt)) * np.exp(-tt * 5) * 0.5
         # kitchen kit (grease-fire reel): whoomp = fire flaring up, roar = steady fire bed, boom = fireball, hiss = steam,
