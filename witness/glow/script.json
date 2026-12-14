@@ -1,0 +1,134 @@
+{
+ "title": "Why You Have to SNAP a Glow Stick",
+ "duration": 28.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "You bend a glow stick, hear a crack, and it lights up!",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 51
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "No battery. No plug. So where does the light come from?",
+   "at": 2.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Inside the plastic tube floats a thin glass tube.",
+   "at": 5.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The glass holds one chemical. The plastic holds another, mixed with a dye.",
+   "at": 7.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "At the factory, the glass vials are filled and sealed shut with a flame,",
+   "at": 9.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "then dropped into plastic tubes, which are filled and capped.",
+   "at": 12.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "When you snap it, the glass breaks, and the two liquids mix.",
+   "at": 14.6,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The reaction gives off energy, and the dye turns it into light.",
+   "at": 17.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "No heat. No fire. It's called chemiluminescence.",
+   "at": 19.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "And here's a trick: put it in the freezer.",
+   "at": 21.6,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "Cold slows the reaction down, so it glows for much longer.",
+   "at": 23.6,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "Next morning? Still glowing.",
+   "at": 26.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 53
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
