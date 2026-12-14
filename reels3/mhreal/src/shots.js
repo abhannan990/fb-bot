@@ -23,6 +23,7 @@ const prop = (scene, n, pos, ry = 0, s = 1) => { const o = PH[n].clone(true); o.
   o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); scene.add(o); return o; };
 const size = o => new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3());
 
+const ES = +(QS.get('es') || 0.9), EBACK = +(QS.get('eback') || 0);
 function mhPerson(scene) {
   const g = SkeletonUtils.clone(GLB.scene); scene.add(g);
   // skin: physical material with a soft red sheen at grazing angles (reads like light scattering under real skin)
@@ -49,10 +50,10 @@ function mhPerson(scene) {
     const H = B.Head || B.head;
     for (const k of ['l', 'r']) { const L = sides[k]; if (!L.length || !H) continue;
       const bb = new THREE.Box3().setFromPoints(L), c = bb.getCenter(new THREE.Vector3()), r = (bb.max.y - bb.min.y) / 2;
-      const eg = new THREE.Group(); H.add(eg); eg.position.copy(H.worldToLocal(c.clone()));
-      const wh = new THREE.Mesh(new THREE.SphereGeometry(r * 0.9, 32, 24), new THREE.MeshPhysicalMaterial({ color: 0xf4f1ee, roughness: 0.15, clearcoat: 1 }));
-      const iris = new THREE.Mesh(new THREE.SphereGeometry(r * 0.91, 32, 24, 0, Math.PI * 2, 0, 0.6), new THREE.MeshPhysicalMaterial({ color: 0x5a3a22, roughness: 0.2, clearcoat: 1 }));
-      const pup = new THREE.Mesh(new THREE.SphereGeometry(r * 0.92, 32, 24, 0, Math.PI * 2, 0, 0.28), new THREE.MeshStandardMaterial({ color: 0x060606, roughness: 0.2 }));
+      const eg = new THREE.Group(); H.add(eg); eg.position.copy(H.worldToLocal(c.clone().add(new THREE.Vector3(0, 0, -EBACK))));
+      const wh = new THREE.Mesh(new THREE.SphereGeometry(r * ES, 32, 24), new THREE.MeshPhysicalMaterial({ color: 0xf4f1ee, roughness: 0.15, clearcoat: 1 }));
+      const iris = new THREE.Mesh(new THREE.SphereGeometry(r * (ES + 0.01), 32, 24, 0, Math.PI * 2, 0, 0.6), new THREE.MeshPhysicalMaterial({ color: 0x5a3a22, roughness: 0.2, clearcoat: 1 }));
+      const pup = new THREE.Mesh(new THREE.SphereGeometry(r * (ES + 0.02), 32, 24, 0, Math.PI * 2, 0, 0.28), new THREE.MeshStandardMaterial({ color: 0x060606, roughness: 0.2 }));
       // face forward (+z world at rest) in head-bone space
       const fwd = H.worldToLocal(c.clone().add(new THREE.Vector3(0, 0, 1))).sub(eg.position).normalize();
       for (const m of [iris, pup]) m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), fwd);
@@ -61,7 +62,21 @@ function mhPerson(scene) {
   const head = B.Head || B.head || Object.values(B).find(b => /head/i.test(b.name));
   const mixer = null;
   const rig = makeRig(g, B);
+  // eyebrows/eyelashes came without face shapes: copy each body morph onto them from the nearest body vertex
+  let body = null; g.traverse(o => { if (o.isMesh && o.morphTargetDictionary && o.material && /\.body$/.test(o.material.name)) body = o; });
+  if (body) {
+    const bp = body.geometry.attributes.position, bm = body.geometry.morphAttributes.position, keys = Object.keys(body.morphTargetDictionary);
+    const cand = []; for (let i = 0; i < bp.count; i++) { let any = false; for (const a of bm) if (Math.abs(a.getX(i)) + Math.abs(a.getY(i)) + Math.abs(a.getZ(i)) > 1e-5) { any = true; break; } if (any) cand.push(i); }
+    g.traverse(o => { if (!o.isMesh || o.morphTargetDictionary || !/eyebrow|eyelash/i.test(o.name + (o.material && o.material.name))) return;
+      const gp = o.geometry.attributes.position, near = new Int32Array(gp.count);
+      for (let v = 0; v < gp.count; v++) { let best = 1e9, bi = -1; const x = gp.getX(v), y = gp.getY(v), z = gp.getZ(v);
+        for (const i of cand) { const d = (bp.getX(i) - x) ** 2 + (bp.getY(i) - y) ** 2 + (bp.getZ(i) - z) ** 2; if (d < best) { best = d; bi = i; } } near[v] = best < 0.0004 ? bi : -1; }
+      o.geometry.morphAttributes.position = bm.map(a => { const arr = new Float32Array(gp.count * 3); for (let v = 0; v < gp.count; v++) if (near[v] >= 0) { arr[v * 3] = a.getX(near[v]); arr[v * 3 + 1] = a.getY(near[v]); arr[v * 3 + 2] = a.getZ(near[v]); } return new THREE.BufferAttribute(arr, 3); });
+      o.geometry.morphTargetsRelative = true; o.updateMorphTargets(); o.morphTargetDictionary = { ...body.morphTargetDictionary }; o.morphTargetInfluences = new Array(keys.length).fill(0);
+      o.userData.near = near.filter(x => x >= 0).length; });
+  }
   const morphs = []; g.traverse(o => { if (o.isMesh && o.morphTargetDictionary) morphs.push(o); });
+  if (QS.get('dbg')) console.error('MORPHS', morphs.map(m => m.name + ':' + Object.keys(m.morphTargetDictionary).length + ':' + (m.userData.near ?? '')).join(' '));
   const setFace = (vals) => { for (const m of morphs) { const d = m.morphTargetDictionary; for (const k in d) m.morphTargetInfluences[d[k]] = 0; for (const k in vals) if (k in d) m.morphTargetInfluences[d[k]] = vals[k]; } };
   const eyes = () => (B.Head || {}).userData?.eyes || [];
   return { g, mixer, head, B, rig, setFace, eyes, morphs };
@@ -129,10 +144,10 @@ function faceAt(T) {
   const blink = Math.max(...[1.2, 2.9, 4.4, 5.2, 7.6, 9.3].map(a => pulse(T, a, 0.09)));
   const think = env(T, 3.6, 5.85, 0.4), surp = env(T, 6.05, 7.4, 0.12), smile = env(T, 7.7, 10.5, 0.6), antic = pulse(T, 5.95, 0.12);
   const f = { eyeBlinkLeft: Math.max(blink, antic * 0.5), eyeBlinkRight: Math.max(blink, antic * 0.5),
-    mouthPressLeft: 0.35 * think, mouthPressRight: 0.35 * think, browDownLeft: 0.25 * think, browDownRight: 0.25 * think, mouthRollLower: 0.2 * think,
-    browInnerUp: 0.85 * surp + 0.15 * smile, browOuterUpLeft: 0.75 * surp, browOuterUpRight: 0.75 * surp, eyeWideLeft: 0.8 * surp, eyeWideRight: 0.8 * surp,
+    mouthPressLeft: 0.45 * think, browDownLeft: 0.25 * think, browDownRight: 0.25 * think, mouthRollLower: 0.2 * think,
+    browInnerUp: 0.9 * surp + 0.15 * smile + 0.25 * think, browOuterUpLeft: 0.75 * surp, browOuterUpRight: 0.75 * surp, eyeWideLeft: 0.8 * surp, eyeWideRight: 0.8 * surp,
     jawOpen: (0.28 - 0.1 * Math.min(1, Math.max(0, T - 6.3))) * surp, mouthFunnel: 0.15 * surp,
-    mouthSmileLeft: 0.55 * smile, mouthSmileRight: 0.5 * smile, cheekSquintLeft: 0.35 * smile, cheekSquintRight: 0.3 * smile, eyeSquintLeft: 0.2 * smile, eyeSquintRight: 0.2 * smile };
+    mouthSmileLeft: 0.6 * smile, eyeSquintLeft: 0.2 * smile, eyeSquintRight: 0.2 * smile };
   // eye darts (saccades): quick jumps between held looks
   const looks = [[0, 0.15, -0.05], [2.2, -0.12, 0], [4.0, 0.08, -0.08], [5.0, -0.05, 0.02], [6.0, 0.0, 0.06], [7.8, 0.18, 0.0], [9.0, 0.05, -0.02]];
   let ly = 0, lx = 0; for (const [a, y, x] of looks) if (T >= a) { const k = Math.min(1, (T - a) / 0.05); ly = ly + (y - ly) * k; lx = lx + (x - lx) * k; }
@@ -159,7 +174,7 @@ function shot(i) { return ({ makeStage }) => {
     if (QS.get('dbg')) { const hd0 = P.B.Head.getWorldPosition(V()), n1 = P.B.Neck1.getWorldPosition(V());
       console.error('DBG', T.toFixed(2), JSON.stringify(P.chairInfo), ['RightHand', 'LeftHand'].map(n => { const h = P.B[n].getWorldPosition(V()); return n + ' head ' + h.distanceTo(hd0).toFixed(3) + ' neck1 ' + h.distanceTo(n1).toFixed(3) + ' dy ' + (h.y - hd0.y).toFixed(3) + ' dz ' + (h.z - hd0.z).toFixed(3); }).join(' | ')); }
     R.setOn(lampOn(T)); R.dm.uniforms.uT.value = T;
-    const F = faceAt(T); P.setFace(F.f); for (const e of P.eyes()) e.rotation.set(F.lx, F.ly, 0);
+    const F = faceAt(T); P.setFace(QS.get('noface') ? {} : F.f); for (const e of P.eyes()) e.rotation.set(F.lx, F.ly, 0);
     const hd = P.head.getWorldPosition(V()); R.cur = P.B.Hips.getWorldPosition(V());
     const k = S.cam(t, R, hd); c.fov = S.fov || 32; place(c, k.p, k.l);
     const focus = c.position.distanceTo(k.f ? hd : V(R.hip.x, 0.9, R.hip.z));

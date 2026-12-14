@@ -2,6 +2,7 @@
 Runs on Actions (mh-export.yml): cast.blend from the artifact named in story4/mh/job.txt line 2.
 job.txt line 1: name,bvh[,bvh...]  -> previews/mh/<name>.glb (one animation clip per bvh) + report.json"""
 import bpy, os, sys, json, re
+import numpy as np
 sys.path.insert(0, os.getcwd())
 from story4 import cast, mocap
 job = [x for x in open('story4/mh/job.txt').read().split('\n')[0].strip().split(',') if x]
@@ -41,15 +42,34 @@ for o in objs:
         basis.data.foreach_set('co', mc); me.vertices.foreach_set('co', mc)
         for k in [k for k in kb[1:] if k not in face]: o.shape_key_remove(k)
         info['face_keys'] = [k.name for k in me.shape_keys.key_blocks[1:]] if me.shape_keys else []
-    for m in list(o.modifiers):
-        if m.type == 'MASK' and m.vertex_group in o.vertex_groups:
-            gi = o.vertex_groups[m.vertex_group].index
-            inside = {v.index for v in me.vertices if any(g.group == gi and g.weight > m.threshold for g in v.groups)}
-            bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
-            kill = [v for v in bm.verts if (v.index in inside) == bool(m.invert_vertex_group)]
-            bmesh.ops.delete(bm, geom=kill, context='VERTS'); bm.to_mesh(me); bm.free(); info.setdefault('masked', []).append([m.name, len(kill)])
-            o.modifiers.remove(m)
-        elif m.type in ('SUBSURF', 'MASK'): o.modifiers.remove(m)
+    # bake masks + subdivision (smooth eyelids/lips) into the mesh, per face key: evaluate the mesh with each key at 1
+    extra = [m for m in o.modifiers if m.type in ('MASK', 'SUBSURF')]
+    if extra:
+        for m in o.modifiers:
+            if m.type == 'ARMATURE': m.show_viewport = False
+        for m in o.modifiers:
+            if m.type == 'SUBSURF': m.levels = 1
+        names = [k.name for k in me.shape_keys.key_blocks[1:]] if me.shape_keys else []
+        def ev():
+            dg = bpy.context.evaluated_depsgraph_get(); return bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+        for k in names: me.shape_keys.key_blocks[k].value = 0.0
+        base = ev(); cos = {}
+        for k in names:
+            me.shape_keys.key_blocks[k].value = 1.0; m2 = ev(); a2 = np.empty(len(m2.vertices) * 3); m2.vertices.foreach_get('co', a2); cos[k] = a2
+            me.shape_keys.key_blocks[k].value = 0.0; bpy.data.meshes.remove(m2)
+        for m in extra: o.modifiers.remove(m)
+        for m in o.modifiers:
+            if m.type == 'ARMATURE': m.show_viewport = True
+        o.data = base; info['baked_mods'] = [len(base.vertices), len(names)]
+        if names:
+            o.shape_key_add(name='Basis', from_mix=False)
+            for k in names:
+                kb2 = o.shape_key_add(name=k, from_mix=False)
+                if len(cos[k]) == len(base.vertices) * 3: kb2.data.foreach_set('co', cos[k])
+            info['face_keys'] = names
+    else:
+        for m in list(o.modifiers):
+            if m.type in ('SUBSURF', 'MASK'): o.modifiers.remove(m)
     rep.setdefault('prep', {})[o.name] = {k: (v if k != 'face_keys' else len(v)) for k, v in info.items()}
     if info.get('face_keys'): rep.setdefault('face_key_names', info['face_keys'])
 for o in bpy.data.objects: o.select_set((o in objs or o == arm) and o not in drop)
