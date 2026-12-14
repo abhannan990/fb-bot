@@ -37,6 +37,23 @@ const CREW = [
 ];
 
 const blinkAt = (t, list) => list.reduce((b, x) => Math.max(b, clamp(1 - Math.abs(t - x) / 0.07)), 0);
+
+// living face: eye darts (held, then snap), brow twitches, regular blinks, breath in the jaw (no talking)
+function live(f, t, seed = 0, k = 1) {
+  const step = Math.floor(t * 2.2 + seed), fr = t * 2.2 + seed - step;
+  const h = n => (Math.sin(n * 12.9898 + seed * 78.233) * 43758.5453) % 1;
+  const ease = Math.min(1, fr / 0.12);
+  const lx = lerp(h(step - 1) * 0.9, h(step) * 0.9, ease), ly = lerp(h(step + 7) * 0.35, h(step + 8) * 0.35, ease);
+  const look = f.look || [0, 0];
+  const blinkPh = (t + seed * 0.37) % 1.4;
+  return { ...f,
+    look: [look[0] + lx * k, look[1] + ly * k],
+    brow: (f.brow || 0) + 0.25 * k * Math.max(0, Math.sin(t * 3.1 + seed)) ** 3,
+    worry: (f.worry || 0) + 0.15 * k * Math.sin(t * 1.7 + seed),
+    jaw: (f.jaw || 0) + 0.035 * k * (0.5 + 0.5 * Math.sin(t * 4.4 + seed)),
+    blink: Math.max(f.blink || 0, clamp(1 - Math.abs(blinkPh - 0.7) / 0.07)),
+  };
+}
 const breathe = t => Math.sin(t * 2.2) * 0.02;
 const addShake = (c, t, amp, seed = 0) => { const s = shake(t, amp, seed); c.position.x += s[0]; c.position.y += s[1]; c.position.z += s[2]; };
 function lookFrom(c, target, dist, yaw, pitch, fov) {
@@ -192,7 +209,7 @@ function s_below({ makeStage }) {
     });
     coneM.opacity = 0.5 * range(t, blind - 0.1, blind + 0.2) * (0.8 + 0.2 * Math.sin(t * 10));
     wg.setPose({ ...RELAX, neck: [0, Math.sin(t * 3) * 0.6, 0], rSh: [-1.3, 0, -0.2], rEl: [-0.6, 0, 0] });
-    wg.setFace({ brow: 0.5, worry: 0.6, look: [Math.sin(t * 3) * 0.8, 0], blink: blinkAt(t, [2.4]) });
+    wg.setFace(live({ brow: 0.5, worry: 0.6, look: [Math.sin(t * 3) * 0.8, 0], blink: blinkAt(t, [2.4]) }, t, 8));
     if (t < cut) { // from below, looking up at the belly: nobody watches here
       const k = t / cut;
       place(c, [lerp(16, 10, k), lerp(-42, -36, k), lerp(-40, -30, k)], [0, -4, 0]); c.fov = 46;
@@ -280,7 +297,7 @@ function s_smallest({ makeStage }) {
     const st = range(t, sm + 0.2, sm + 0.5);
     small.setPose({ ...RELAX, chest: [breathe(t), 0, 0], neck: [-0.15 * st, 0, 0], lSh: [0.05, 0, 0.14 + 0.3 * st], rSh: [0.05, 0, -0.14 - 0.3 * st] });
     small.setHand('l', 'open'); small.setHand('r', 'open');
-    small.setFace({ wide: st * 0.7, o: st * 0.3, brow: st * 0.8, worry: 0.4, blink: blinkAt(t, [0.4]) });
+    small.setFace(live({ wide: st * 0.7, o: st * 0.3, brow: st * 0.8, worry: 0.4, blink: blinkAt(t, [0.4]) }, t, 1));
     if (t < sq) {
       // dolly down the line, tall to small
       const k = smooth(range(t, 0, sq));
@@ -297,7 +314,7 @@ function s_smallest({ makeStage }) {
       lHip: [lerp(-1.4, -2.35, u), 0, 0.35], rHip: [lerp(-1.4, -2.35, u), 0, -0.35], lKn: [lerp(1.4, 2.5, u), 0, 0], rKn: [lerp(1.4, 2.5, u), 0, 0],
       lSh: [-1.2, 0, 0.2], rSh: [-1.2, 0, -0.2], lEl: [-1.0, 0, 0], rEl: [-1.0, 0, 0] });
     P.root.position.set(0, lerp(0.15, -0.22, u), -0.36);
-    P.setFace({ brow: 0.6, worry: 0.8, puff: 0.3 * (1 - u), blink: blinkAt(t, [sq + 1.3]) });
+    P.setFace(live({ brow: 0.6, worry: 0.8, puff: 0.3 * (1 - u), blink: blinkAt(t, [sq + 1.3]) }, t, 2));
     X.T.pitch.rotation.x = 0.1; X.T.yaw.rotation.y = 0;
     const wp = X.T.root.getWorldPosition(V());
     lookFrom(c, wp.clone().add(V(0, -0.05, 0)), lerp(2.6, 2.25, range(t, sq, sq + 1.6)), 1.25, 0.12, 34);
@@ -334,7 +351,7 @@ function s_parachute({ makeStage }) {
     X.scale.setScalar(pop * (1.25 - 0.25 * range(t, no + 0.12, no + 0.25))); X.visible = pop > 0 && t < left;
     pack.rotation.z = Math.sin(t * 7) * 0.03 * (1 - pop);
     curl(B.p, t, { neck: [-0.3, 0, 0], head: [-0.25 - 0.15 * range(t, left, left + 0.4), 0, 0] });
-    B.p.setFace({ worry: 0.9, brow: 0.6, look: [0.3, 0.6], blink: blinkAt(t, [left + 0.9]) });
+    B.p.setFace(live({ worry: 0.9, brow: 0.6, look: [0.3, 0.6], blink: blinkAt(t, [left + 0.9]) }, t, 3));
     if (t < left) {
       const k = easeOut(t / Math.max(left, 0.1));
       const pp = pack.getWorldPosition(V());
@@ -372,7 +389,7 @@ function s_cold({ makeStage }) {
     curl(p, t, { neck: [-0.35, Math.sin(t * 1.3) * 0.2, 0] });
     const shiver = Math.sin(t * 40) * 0.015;
     p.root.rotation.z = shiver;
-    p.setFace({ brow: 0.7, worry: 1, jaw: 0.08 + Math.abs(Math.sin(t * 30)) * 0.06, blink: blinkAt(t, [1.1, 2.6]) });
+    p.setFace(live({ brow: 0.7, worry: 1, jaw: 0.08 + Math.abs(Math.sin(t * 30)) * 0.06, blink: blinkAt(t, [1.1, 2.6]) }, t, 4));
     breath.update(t, 1);
     frostM.opacity = 0.9 * easeOut(range(t, 0.1, cut));
     b.updateMatrixWorld(true);
@@ -435,7 +452,7 @@ function s_hunt({ makeStage }) {
     const toF = fp.clone().sub(tp0); const yawT = Math.atan2(toF.x, toF.z), pitT = Math.atan2(-toF.y, Math.hypot(toF.x, toF.z));
     const spin = t < cut ? t * 3.2 : yawT;
     T.yaw.rotation.y = spin; T.pitch.rotation.x = t < cut ? 0.4 + Math.sin(t * 2) * 0.2 : pitT;
-    curl(p, t); p.setFace({ brow: -0.6, look: [0, 0.1], blink: blinkAt(t, [0.6]), jaw: t > cut ? 0.1 : 0 });
+    curl(p, t); p.setFace(live({ brow: -0.6, look: [0, 0.1], blink: blinkAt(t, [0.6]), jaw: t > cut ? 0.1 : 0 }, t, 5));
     fire(t, t > cut && t < hit + 0.5);
     const tp = T.pitch.localToWorld(V(0, 0, 0));
     if (t < cut) {
@@ -539,7 +556,7 @@ function s_climb({ makeStage }) {
       P.root.rotation.x = lerp(-0.9, 0, u);
       P.setPose({ ...RELAX, drop: -0.95, spine: [lerp(0.45, 0.1, u), 0, 0], lHip: [lerp(-2.35, -0.6, u), 0, 0.2], rHip: [lerp(-2.35, -0.4, u), 0, -0.2], lKn: [lerp(2.5, 1.0, u), 0, 0], rKn: [lerp(2.5, 0.8, u), 0, 0], lSh: [-2.6, 0, 0.3], rSh: [-2.6, 0, -0.3], lEl: [-0.3, 0, 0], rEl: [-0.3, 0, 0] });
       P.setHand('l', 'hold'); P.setHand('r', 'hold');
-      P.setFace({ brow: 0.9, worry: 1, jaw: 0.3, o: 0.4, look: [0, 0.7] });
+      P.setFace(live({ brow: 0.9, worry: 1, jaw: 0.3, o: 0.4, look: [0, 0.7] }, t, 6));
       helper.setPose({ ...RELAX, spine: [0.6, 0, 0], neck: [0.4, 0, 0], lSh: [-1.6, 0, 0.1], rSh: [-1.6, 0, -0.1], lEl: [-0.4 - u * 0.6, 0, 0], rEl: [-0.4 - u * 0.6, 0, 0] });
       helper.setFace({ brow: -0.6, jaw: 0.4, o: 0.3, look: [0, -0.6] });
       const hp = P.headPos();
@@ -575,7 +592,7 @@ function s_lonely({ makeStage }) {
     b.spin(t); fly(t, 60);
     T.yaw.rotation.y = -0.6 + t * 0.05; T.pitch.rotation.x = 0.15;
     curl(p, t, { neck: [-0.3, -0.2, 0] });
-    p.setFace({ worry: 0.5, brow: 0.2, smile: -0.2, look: [-0.3, 0.1], blink: blinkAt(t, [1.2]) });
+    p.setFace(live({ worry: 0.5, brow: 0.2, smile: -0.2, look: [-0.3, 0.1], blink: blinkAt(t, [1.2]) }, t, 7));
     b.updateMatrixWorld(true);
     const tp = T.pitch.localToWorld(V(0, 0.05, 0.1));
     const D = BEATS[12][1] - BEATS[12][0];
