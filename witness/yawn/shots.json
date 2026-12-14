@@ -1,0 +1,88 @@
+{
+ "story": "yawn",
+ "res": [
+  720,
+  1280
+ ],
+ "canvas": [
+  1080,
+  1920
+ ],
+ "no_subs": true,
+ "fps": 24,
+ "end_card": 0.0,
+ "end_title": [
+  "",
+  ""
+ ],
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 2.3,
+   "cost": 1.0
+  },
+  {
+   "shot": 1,
+   "start": 2.3,
+   "dur": 2.6,
+   "cost": 1.0
+  },
+  {
+   "shot": 2,
+   "start": 4.9,
+   "dur": 3.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 3,
+   "start": 7.9,
+   "dur": 2.6,
+   "cost": 1.0
+  },
+  {
+   "shot": 4,
+   "start": 10.5,
+   "dur": 2.8,
+   "cost": 1.0
+  },
+  {
+   "shot": 5,
+   "start": 13.3,
+   "dur": 3.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 6,
+   "start": 16.3,
+   "dur": 3.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 7,
+   "start": 19.3,
+   "dur": 2.8,
+   "cost": 1.0
+  },
+  {
+   "shot": 8,
+   "start": 22.1,
+   "dur": 2.6,
+   "cost": 1.0
+  },
+  {
+   "shot": 9,
+   "start": 24.7,
+   "dur": 3.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 10,
+   "start": 27.7,
+   "dur": 2.8,
+   "cost": 1.0
+  }
+ ],
+ "titles": [],
+ "sfx": {}
+}

@@ -1,0 +1,124 @@
+{
+ "title": "Why Is Yawning Contagious",
+ "duration": 30.5,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Don't yawn while you watch this.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Because yawns spread, like a virus.",
+   "at": 2.3,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "See someone yawn, and about half of all adults yawn too.",
+   "at": 4.9,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Even reading the word yawn can do it.",
+   "at": 7.9,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "One idea? A yawn is your brain's cooling fan.",
+   "at": 10.5,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The giant breath and jaw stretch push cooler blood up to your brain.",
+   "at": 13.3,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "In tests, people with a cold pack on their neck caught fewer yawns.",
+   "at": 16.3,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Another idea is empathy. We catch yawns most from family.",
+   "at": 19.3,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Little kids under four barely catch them at all.",
+   "at": 22.1,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "And dogs? Twenty-one of twenty-nine dogs yawned after watching a human yawn!",
+   "at": 24.7,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 5
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "So be honest. Did you yawn? Tell me in the comments.",
+   "at": 27.7,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
