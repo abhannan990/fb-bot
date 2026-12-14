@@ -1,0 +1,134 @@
+{
+ "title": "Why Do Prices End in 99",
+ "duration": 30.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This dress sold MORE after the price went up!",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Scientists from MIT and Northwestern tested it with a clothing catalog.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "At thirty four dollars, it sold okay.",
+   "at": 5.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "At thirty nine dollars, sales jumped by about a third!",
+   "at": 7.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "And at forty four? No better than thirty four.",
+   "at": 10.6,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So why does a nine make us buy?",
+   "at": 13.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Our brains read prices from left to right,",
+   "at": 15.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "so four ninety nine feels like four dollars, not five.",
+   "at": 17.6,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "It's called the left digit effect.",
+   "at": 20.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "One tiny penny, and your brain sees a bargain.",
+   "at": 22.8,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "Shops have used this trick for over a hundred years.",
+   "at": 25.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "So next time you see point ninety nine, just round it up!",
+   "at": 28.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
