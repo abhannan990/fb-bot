@@ -1,0 +1,71 @@
+{
+ "kind": "youtube#videoListResponse",
+ "etag": "uf7o6qhRJXWVvV34YnlJ0KqQ6xk",
+ "items": [
+  {
+   "kind": "youtube#video",
+   "etag": "dKaeYCt-PE1Yh1223DlbTQuT-js",
+   "id": "6w_6iDnvrrw",
+   "snippet": {
+    "publishedAt": "2026-12-01T21:06:37Z",
+    "channelId": "UCn-HIyX9weY-wQw-rYdj98g",
+    "title": "Why Your Game Characters Look Like AI Slop (And How to Fix It)",
+    "description": "Why do AI-made game characters look like slop, and what actually fixes it?\n\nI had Fable 5.2 build the same knight twice from one prompt. Once with only code, and once with the tools game developers already use, like MakeHuman, Blender and Godot. One came out as a toy made of spheres. The other has a real body, face, armour and animation.\n\nThis video breaks down why, part by part: body, face, clothing and animation. For each one you'll see what Fable did with code alone, what changed with MakeHuman, and the problems it had to work around along the way.\n\nWASD Engine is the open source game harness used: https://wasdengine.com/\n\nFull comparison of the two games: https://youtu.be/eoORzbfSe9w?si=k1uAuqk4Ore8pDM8\n\nLet me know in the comments what you'd like me to break down next!\nSubscribe for more AI game dev breakdowns like this!",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/6w_6iDnvrrw/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/6w_6iDnvrrw/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/6w_6iDnvrrw/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/6w_6iDnvrrw/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/6w_6iDnvrrw/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "WASD Engine",
+    "categoryId": "22",
+    "liveBroadcastContent": "none",
+    "defaultLanguage": "en",
+    "localized": {
+     "title": "Why Your Game Characters Look Like AI Slop (And How to Fix It)",
+     "description": "Why do AI-made game characters look like slop, and what actually fixes it?\n\nI had Fable 5.2 build the same knight twice from one prompt. Once with only code, and once with the tools game developers already use, like MakeHuman, Blender and Godot. One came out as a toy made of spheres. The other has a real body, face, armour and animation.\n\nThis video breaks down why, part by part: body, face, clothing and animation. For each one you'll see what Fable did with code alone, what changed with MakeHuman, and the problems it had to work around along the way.\n\nWASD Engine is the open source game harness used: https://wasdengine.com/\n\nFull comparison of the two games: https://youtu.be/eoORzbfSe9w?si=k1uAuqk4Ore8pDM8\n\nLet me know in the comments what you'd like me to break down next!\nSubscribe for more AI game dev breakdowns like this!"
+    }
+   },
+   "contentDetails": {
+    "duration": "PT5M48S",
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "false",
+    "licensedContent": false,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "statistics": {
+    "viewCount": "641",
+    "likeCount": "13",
+    "favoriteCount": "0",
+    "commentCount": "6"
+   }
+  }
+ ],
+ "pageInfo": {
+  "totalResults": 1,
+  "resultsPerPage": 1
+ }
+}
