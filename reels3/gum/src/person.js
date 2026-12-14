@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { torsoShell, TORSO_SX, TORSO_SZ, torsoR } from './human.js';
 import { fabricTexture, skinTexture } from './textures.js';
+import { sdfHead, sdfHair, HAIR } from './sdfhead.js';
 
 let FAB = null, SKN = null;
 function std(color, o = {}) { return new THREE.MeshStandardMaterial({ color, roughness: 0.85, ...o }); }
@@ -50,21 +51,12 @@ function buildHead(M, o) {
   const jaw = new THREE.Group(); jaw.position.set(0, 0.05, 0.0); head.add(jaw);
   const P = {};
   const fem = o.kind === 'woman' || o.kind === 'girl', kid = o.kind === 'boy' || o.kind === 'girl';
-  head.add(sph(0.1, M.skin, [0, 0.098, 0], [0.9, 1.08, 1.0], 48));                      // skull
-  head.add(sph(0.08, M.skin, [0, 0.062, 0.02], [1.04, 0.86, 1.0], 40));                 // cheeks mass
-  P.cheekL = sph(0.04, M.skin, [-0.05, 0.05, 0.05]); head.add(P.cheekL);                // puff balls (hidden at rest)
-  P.cheekR = sph(0.04, M.skin, [0.05, 0.05, 0.05]); head.add(P.cheekR);
-  jaw.add(sph(0.066, M.skin, [0, -0.012, 0.02], [fem ? 0.98 : 1.06, 0.74, 1.0], 32));  // jaw
-  jaw.add(sph(0.04, M.skin, [0, -0.036, 0.062], [fem ? 0.9 : 1.0, 0.85, 0.85], 32));    // chin
-  head.add(sph(0.014, M.skin, [0, 0.09, 0.1], [0.8, 1.8, 1.0]));                        // nose bridge
-  head.add(sph(kid ? 0.016 : 0.018, M.skin, [0, 0.07, 0.108], [1.2, 0.95, 1.05]));      // nose tip
-  for (const s of [-1, 1]) head.add(sph(0.008, M.skin, [s * 0.013, 0.067, 0.1]));
-  for (const s of [-1, 1]) head.add(sph(0.024, M.skin, [s * 0.088, 0.096, -0.004], [0.4, 1, 0.72]));   // ears
-  for (const s of [-1, 1]) head.add(sph(0.016, M.blush, [s * 0.05, 0.07, 0.086], [1.2, 0.55, 0.3]));    // blush
-  const ER = kid ? 0.022 : 0.02;
+  const skinMesh = sdfHead(o.kind, o.skin, o.lip, o.res || 88); head.add(skinMesh); P.skinMesh = skinMesh;
+  P.cheekL = new THREE.Object3D(); P.cheekR = new THREE.Object3D();
+  const ER = kid ? 0.0235 : 0.021;
   P.eyes = [];
   for (const s of [-1, 1]) {
-    const eg = new THREE.Group(); eg.position.set(s * 0.037, 0.112, 0.08); head.add(eg);
+    const eg = new THREE.Group(); eg.position.set(s * 0.037, 0.112, 0.076); head.add(eg);
     eg.add(sph(ER, M.eyeWhite, [0, 0, 0], [1, 1.1, 0.8]));
     const ball = new THREE.Group(); eg.add(ball);
     ball.add(sph(ER * 0.6, M.iris, [0, 0, ER * 0.66], [1, 1, 0.45]));
@@ -81,38 +73,20 @@ function buildHead(M, o) {
     P.eyes.push({ s, eg, ball, up, lo, brow, lash });
   }
   // mouth: thin dark line (closed) that curves into a smile/frown, or a dark opening with teeth/tongue
-  const mg = new THREE.Group(); mg.position.set(0, 0.036, 0.097); head.add(mg); P.mg = mg;
+  const mg = new THREE.Group(); mg.position.set(0, 0.035, 0.094); head.add(mg); P.mg = mg;
   P.hole = sph(0.022, M.mouth, [0, -0.006, -0.004], [1, 0.3, 0.45]); mg.add(P.hole);
   P.tongue = sph(0.015, M.tongue, [0, -0.012, -0.002], [1.1, 0.4, 0.55]); mg.add(P.tongue);
   P.teethU = sph(0.018, M.teeth, [0, 0.0, -0.001], [1.1, 0.26, 0.45]); mg.add(P.teethU);
   P.teethL = sph(0.016, M.teeth, [0, -0.012, -0.002], [1.05, 0.22, 0.45]); mg.add(P.teethL);
   P.line = new THREE.Mesh(new THREE.BufferGeometry(), M.mouth); mg.add(P.line);
-  P.lipL = sph(0.017, M.lip, [0, -0.008, -0.003], [1.0, 0.3, 0.45]); mg.add(P.lipL);
+  P.lipL = new THREE.Object3D(); mg.add(P.lipL);
   P.grin = new THREE.Mesh(new THREE.BufferGeometry(), M.mouth); mg.add(P.grin);
   P.grinT = new THREE.Mesh(new THREE.BufferGeometry(), M.teeth); mg.add(P.grinT);
-  P.lipU = sph(0.015, M.lip, [0, 0.005, -0.004], [1.0, 0.16, 0.4]); mg.add(P.lipU); P.lipU.visible = fem;
-  // hair
+  P.lipU = new THREE.Object3D(); mg.add(P.lipU);
+  // hair: one smooth sculpted mass per style
   const H = new THREE.Group(); head.add(H);
-  const capG = new THREE.SphereGeometry(0.106, 48, 24, 0, Math.PI * 2, 0, 1.5);
-  const hcap = new THREE.Mesh(capG, M.hair); hcap.scale.set(0.94, 1.08, 1.04); hcap.position.set(0, 0.106, -0.008); hcap.rotation.x = -0.5; H.add(hcap);
-  const style = o.hairStyle;
-  if (style === 'tousled') {             // boy: messy tufts + fringe
-    const tufts = [[0, 0.205, 0.03, 0.045, -0.3], [-0.045, 0.195, 0.045, 0.04, 0.4], [0.045, 0.198, 0.04, 0.042, -0.6], [-0.02, 0.2, -0.04, 0.05, 0.2], [0.035, 0.19, -0.06, 0.045, -0.2], [-0.07, 0.16, 0.0, 0.04, 0.9], [0.072, 0.16, 0.0, 0.04, -0.9]];
-    for (const [x, y, z, r, rz] of tufts) { const t = sph(r, M.hair, [x, y, z], [1.0, 0.62, 1.15]); t.rotation.z = rz; H.add(t); }
-    for (let i = 0; i < 5; i++) { const f = sph(0.024, M.hair, [-0.05 + i * 0.025, 0.168 - Math.abs(i - 2) * 0.004, 0.078], [1.1, 0.75, 0.7]); f.rotation.x = 0.6; H.add(f); }
-    for (const s of [-1, 1]) H.add(sph(0.022, M.hair, [s * 0.083, 0.122, 0.0], [0.4, 1.2, 0.9]));
-  } else if (style === 'bob') {          // woman: chin bob with side part
-    const bob = new THREE.Mesh(new THREE.SphereGeometry(0.118, 48, 28, Math.PI * 0.62, Math.PI * 1.76, 0.0, 2.1), M.hair);
-    bob.scale.set(0.98, 1.1, 1.0); bob.position.set(0, 0.1, -0.02); H.add(bob);
-    const sw = sph(0.07, M.hair, [0.028, 0.19, 0.05], [1.25, 0.5, 0.85]); sw.rotation.z = -0.35; H.add(sw);
-    const sw2 = sph(0.05, M.hair, [-0.06, 0.18, 0.04], [0.8, 0.55, 0.9]); sw2.rotation.z = 0.5; H.add(sw2);
-    for (const s of [-1, 1]) { const l = sph(0.045, M.hair, [s * 0.094, 0.04, -0.005], [0.5, 1.35, 0.9]); l.rotation.z = s * 0.12; H.add(l); }
-  } else if (style === 'bun') {
-    H.add(sph(0.055, M.hair, [0, 0.2, -0.07], [1, 0.9, 0.9]));
-  } else if (style === 'short') {
-    H.add(sph(0.07, M.hair, [0.01, 0.19, 0.035], [1.1, 0.5, 0.9]));
-    for (const s of [-1, 1]) H.add(sph(0.02, M.hair, [s * 0.083, 0.118, -0.002], [0.32, 1.3, 0.9]));
-  }
+  const hs = HAIR[o.hairStyle] || HAIR.short;
+  H.add(sdfHair(hs.blobs, o.hair, { cut: hs.cut }));
   shadowAll(head);
   P.H = H;
 
@@ -132,6 +106,7 @@ function buildHead(M, o) {
     const jawO = f.jaw || 0, smile = f.smile || 0, wide = f.wide || 0, blink = f.blink || 0, brow = f.brow || 0;
     const worry = f.worry || 0, puff = f.puff || 0, oo = f.o || 0, look = f.look || [0, 0];
     const open = Math.max(jawO, oo);
+    P.skinMesh.build({ jaw: open, smile, puff, o: oo });
     jaw.rotation.x = open * 0.28;
     const grin = Math.max(0, smile - 0.5) * 2;               // big smile opens into a toothy grin
     const hw = 1 - oo * 0.35;
@@ -231,19 +206,19 @@ export function makePerson(opts = {}) {
   for (const s of [1, -1]) {
     const k = s > 0 ? 'l' : 'r';
     const sh = new THREE.Group(); sh.position.set(s * 0.2 * bscale[0], 0.26, -0.005); chest.add(sh);
-    sh.add(sph(0.068, M.shirt, [0, -0.01, 0]));
+    sh.add(sph(0.075, M.shirt, [0, -0.01, 0]));
     if (o.sleeves === 'long') { sh.add(cap(0.056, 0.24, M.shirt)); }
-    else { const sl = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.07, 0.13, 24), M.shirt); sl.position.y = -0.065; sh.add(sl); sh.add(cap(0.045, 0.24, M.skin)); }
+    else { const sl = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.074, 0.13, 24), M.shirt); sl.position.y = -0.065; sh.add(sl); sh.add(cap(0.054, 0.24, M.skin)); }
     const el = new THREE.Group(); el.position.y = -0.3; sh.add(el);
     const am = o.sleeves === 'long' ? M.shirt : M.skin;
-    el.add(sph(0.044, am)); el.add(cap(0.04, 0.21, am));
+    el.add(sph(0.05, am)); el.add(cap(0.047, 0.21, am));
     const wr = new THREE.Group(); wr.position.y = -0.27; el.add(wr);
-    const hd = hand(M, M.skin, s); wr.add(hd.g); hands[k] = hd;
+    const hd = hand(M, M.skin, s); hd.g.scale.setScalar(1.3); wr.add(hd.g); hands[k] = hd;
     j[k + 'Sh'] = sh; j[k + 'El'] = el; j[k + 'Wr'] = wr;
     const hip = new THREE.Group(); hip.position.set(s * 0.095, -0.06, 0); pelvis.add(hip);
-    hip.add(cap(0.08, 0.34, M.pants));
+    hip.add(cap(0.088, 0.34, M.pants));
     const kn = new THREE.Group(); kn.position.y = -0.44; hip.add(kn);
-    kn.add(sph(0.062, M.pants)); kn.add(cap(0.058, 0.36, M.pants));
+    kn.add(sph(0.07, M.pants)); kn.add(cap(0.066, 0.36, M.pants));
     const an = new THREE.Group(); an.position.y = -0.45; kn.add(an);
     const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.064, 0.066, 0.05, 20), M.pants); cuff.position.y = 0.04; an.add(cuff);
     an.add(sph(0.058, M.shoe, [0, -0.035, 0.045], [1.0, 0.7, 2.0]));
@@ -251,7 +226,7 @@ export function makePerson(opts = {}) {
     j[k + 'Hip'] = hip; j[k + 'Kn'] = kn; j[k + 'An'] = an;
   }
   shadowAll(root);
-  if (kid) { body.scale.set(0.74, 0.7, 0.74); }
+  if (kid) { body.scale.set(0.8, 0.68, 0.8); }
   const person = {
     root, j, kid, M, head: Hd,
     headPos: () => { root.updateMatrixWorld(true); return Hd.head.localToWorld(new THREE.Vector3(0, 0.08, 0.02)); },

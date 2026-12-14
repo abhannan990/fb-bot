@@ -89,7 +89,7 @@ function s_mom({ makeStage }) {
     m.setHand('r', 'point'); m.setHand('l', 'fist');
     { const hp = m.headPos(); m.root.updateMatrixWorld(true);
       const fwd = V(0, 0, -1), side = V(-1, 0, 0);            // mom faces -z; her right hand is on -x
-      const tgt = hp.clone().addScaledVector(fwd, 0.32).addScaledVector(side, 0.24).add(V(0, -0.16 + Math.sin(t * 15) * 0.015 * range(t, 0.25, 0.45), 0));
+      const tgt = hp.clone().addScaledVector(fwd, 0.3).addScaledVector(side, 0.3).add(V(0, -0.2 + Math.sin(t * 15) * 0.015 * range(t, 0.25, 0.45), 0));
       ikArm(m, 'r', tgt, hp.clone().addScaledVector(side, 0.6).add(V(0, -0.5, 0)), V(0, 1, 0), 0.3, 0.335);
       m.j.rWr.rotation.set(0, 0, wag * 1.5); }
     m.setFace({ brow: -1, smile: -0.5, look: [0, -0.5], blink: blinkAt(t, [1.6]) });
