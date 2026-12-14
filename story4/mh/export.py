@@ -1,11 +1,12 @@
 """Export one MPFB (MakeHuman) cast member as a rigged, animated GLB for the three.js reels.
 Runs on Actions (mh-export.yml): cast.blend from the artifact named in story4/mh/job.txt line 2.
 job.txt line 1: name,bvh[,bvh...]  -> previews/mh/<name>.glb (one animation clip per bvh) + report.json"""
+import os
 import bpy, os, sys, json, re
 import numpy as np
 sys.path.insert(0, os.getcwd())
 from story4 import cast, mocap
-job = [x for x in open('story4/mh/job.txt').read().split('\n')[0].strip().split(',') if x]
+job = [x for x in (os.environ.get('MH_JOB') or open('story4/mh/job.txt').read().split('\n')[0]).strip().split(',') if x]
 name, bvhs = job[0], job[1:]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene; sc.render.fps = 30
