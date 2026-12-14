@@ -1,0 +1,34 @@
+{
+ "title": "flush boat re-roll",
+ "duration": 10.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The captain has no choice. He takes the boat up to the surface.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 13
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The captain has no choice. He takes the boat up to the surface.",
+   "at": 5.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 57
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.06
+  ]
+ },
+ "fx": {}
+}
