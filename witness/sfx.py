@@ -258,7 +258,8 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
         ft, kind, g = fx[0], fx[1], fx[2]; ln = fx[3] if len(fx) > 3 else None
         i = int(ft * SR)
         if i >= n: continue
-        D = ln or dict(gulp=0.35, plop=0.35, fizz=1.5, squelch=0.6, whoosh=0.45, pop=0.12, flush=1.6, stretch=0.7, ding=0.8).get(kind, 0.4)
+        D = ln or dict(gulp=0.35, plop=0.35, fizz=1.5, squelch=0.6, whoosh=0.45, pop=0.12, flush=1.6, stretch=0.7, ding=0.8,
+                       whoomp=1.4, roar=2.0, boom=2.5, hiss=1.2, pour=1.0, click=0.08, clank=0.9, tick=1.5, beep=1.5).get(kind, 0.4)
         L = min(int(D * SR), n - i); tt = np.arange(L) / SR; nz = rng.normal(0, 1, L)
         if kind == 'gulp':
             f = 260 * np.exp(-tt * 6) + 70; y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 7) + lp(nz, 300) * np.exp(-tt * 12) * 0.6
@@ -280,6 +281,26 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
             y = lp(y, 1200)
         elif kind == 'ding':
             y = (np.sin(2 * np.pi * 1320 * tt) + 0.5 * np.sin(2 * np.pi * 1980 * tt)) * np.exp(-tt * 5) * 0.5
+        # kitchen kit (grease-fire reel): whoomp = fire flaring up, roar = steady fire bed, boom = fireball, hiss = steam,
+        # pour = tap water, click = stove knob, clank = metal lid, tick = timer, beep = smoke alarm
+        elif kind == 'whoomp':
+            y = (lp(nz, 260) * 2.2 + bp(nz, 300, 2500) * np.minimum(1, tt / 0.08) * 0.6) * np.minimum(1, tt / 0.03) * np.exp(-tt * 2.2)
+        elif kind == 'roar':
+            y = (lp(nz, 500) * 1.3 + bp(nz, 1500, 6000) * (rng.random(L) > 0.985) * 1.5) * np.minimum(1, tt / 0.2) * np.minimum(1, (D - tt) / 0.3)
+        elif kind == 'boom':
+            f = 55 * np.exp(-tt * 1.5) + 30; y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 1.4) * 1.2 + lp(nz, 700) * np.exp(-tt * 1.8) * 1.8
+        elif kind == 'hiss':
+            y = bp(nz, 2500, 10000) * np.minimum(1, tt / 0.02) * np.exp(-tt * 1.6) * 1.1
+        elif kind == 'pour':
+            y = bp(nz, 600, 5000) * (0.7 + 0.3 * np.sin(2 * np.pi * 11 * tt)) * np.minimum(1, tt / 0.05) * np.minimum(1, (D - tt) / 0.15) * 0.7
+        elif kind == 'click':
+            y = (np.sin(2 * np.pi * 2400 * tt) * np.exp(-tt * 120) + nz * np.exp(-tt * 400) * 0.5) * 0.9
+        elif kind == 'clank':
+            y = sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt * d) for f, d in ((523, 6), (1210, 9), (2270, 14), (3390, 20))) * 0.35 + nz * np.exp(-tt * 200) * 0.4
+        elif kind == 'tick':
+            y = sum(np.where((tt >= k * 0.125) & (tt < k * 0.125 + 0.01), np.sin(2 * np.pi * 3200 * (tt - k * 0.125)), 0) for k in range(int(D / 0.125) + 1)) * 0.5
+        elif kind == 'beep':
+            y = np.sin(2 * np.pi * 3100 * tt) * ((tt * 4) % 1 < 0.5) * 0.35
         else:
             y = nz * 0
         out[i:i + L, 0] += y * g; out[i:i + L, 1] += y * g
