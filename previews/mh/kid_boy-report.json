@@ -46,41 +46,81 @@
   "RightToeBase"
  ],
  "clips": [],
+ "prep": {
+  "kid_boy": {
+   "face_keys": 22,
+   "masked": [
+    [
+     "Hide helpers",
+     5778
+    ],
+    [
+     "Delete.male_casualsuit01",
+     3294
+    ],
+    [
+     "Delete.shoes02",
+     2246
+    ]
+   ]
+  },
+  "kid_boy.eyebrow001": {},
+  "kid_boy.eyelashes01": {},
+  "kid_boy.high-poly": {},
+  "kid_boy.male_casualsuit01": {
+   "face_keys": 0
+  },
+  "kid_boy.shoes02": {
+   "face_keys": 0
+  },
+  "kid_boy.short02": {
+   "face_keys": 6
+  },
+  "kid_boy.teeth_base": {},
+  "kid_boy.tongue01": {}
+ },
+ "face_key_names": [
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "eyeWideLeft",
+  "eyeWideRight",
+  "eyeSquintLeft",
+  "eyeSquintRight",
+  "browDownLeft",
+  "browDownRight",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthPressLeft",
+  "mouthPucker",
+  "mouthFrownLeft",
+  "mouthShrugUpper",
+  "mouthStretchLeft",
+  "mouthFunnel",
+  "mouthRollLower",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "browInnerUp"
+ ],
  "mods": {
   "kid_boy": [
-   "ARMATURE:Armature",
-   "MASK:Hide helpers",
-   "MASK:Delete.male_casualsuit01",
-   "MASK:Delete.shoes02",
-   "SUBSURF:subd"
+   "ARMATURE:Armature"
   ],
-  "kid_boy.eyebrow001": [
-   "SUBSURF:Subdivision"
-  ],
-  "kid_boy.eyelashes01": [
-   "SUBSURF:Subdivision"
-  ],
-  "kid_boy.high-poly": [
-   "SUBSURF:Subdivision"
-  ],
+  "kid_boy.eyebrow001": [],
+  "kid_boy.eyelashes01": [],
+  "kid_boy.high-poly": [],
   "kid_boy.male_casualsuit01": [
-   "ARMATURE:Armature",
-   "SUBSURF:Subdivision"
+   "ARMATURE:Armature"
   ],
   "kid_boy.shoes02": [
-   "ARMATURE:Armature",
-   "SUBSURF:Subdivision"
+   "ARMATURE:Armature"
   ],
   "kid_boy.short02": [
-   "ARMATURE:Armature",
-   "SUBSURF:Subdivision"
+   "ARMATURE:Armature"
   ],
-  "kid_boy.teeth_base": [
-   "SUBSURF:Subdivision"
-  ],
-  "kid_boy.tongue01": [
-   "SUBSURF:Subdivision"
-  ]
+  "kid_boy.teeth_base": [],
+  "kid_boy.tongue01": []
  },
- "glb_mb": 20.48
+ "glb_mb": 18.63
 }
