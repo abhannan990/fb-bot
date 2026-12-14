@@ -268,7 +268,8 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
         i = int(ft * SR)
         if i >= n: continue
         D = ln or dict(kick=0.3, whistle=0.9, thud=0.4, gulp=0.35, plop=0.35, fizz=1.5, squelch=0.6, whoosh=0.45, pop=0.12, flush=1.6, stretch=0.7, ding=0.8,
-                       whoomp=1.4, roar=2.0, boom=2.5, hiss=1.2, pour=1.0, click=0.08, clank=0.9, tick=1.5, beep=1.5, crack=2.6, zap=0.6, ekg=0.14, flat=1.6, rain=3.0, slam=0.5, sizzle=1.2).get(kind, 0.4)
+                       whoomp=1.4, roar=2.0, boom=2.5, hiss=1.2, pour=1.0, click=0.08, clank=0.9, tick=1.5, beep=1.5, crack=2.6, zap=0.6, ekg=0.14, flat=1.6, rain=3.0, slam=0.5, sizzle=1.2,
+                       rip=0.45, chomp=0.2, tape=0.5, burp=0.6, kaching=1.2, woof=0.3, rustle=0.6, stamp=0.25).get(kind, 0.4)
         L = min(int(D * SR), n - i); tt = np.arange(L) / SR; nz = rng.normal(0, 1, L)
         if kind == 'gulp':
             f = 260 * np.exp(-tt * 6) + 70; y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 7) + lp(nz, 300) * np.exp(-tt * 12) * 0.6
@@ -346,6 +347,27 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
             y = lp(nz, 900) * np.exp(-tt * 18) * 1.6 + np.sin(2 * np.pi * 70 * tt) * np.exp(-tt * 12)
         elif kind == 'sizzle':
             y = bp(nz, 4000, 11000) * (0.4 + 0.6 * (rng.random(L) > 0.97)) * np.minimum(1, tt / 0.02) * np.exp(-tt * 1.8) * 0.9
+        # money kit (AH MARKETS cash reel): rip = paper tearing, chomp = dog bite, tape = sticky tape pulled, burp = dog burp,
+        # kaching = cash register, woof = big dog bark, rustle = bills shuffled, stamp = rubber stamp on paper
+        elif kind == 'rip':
+            cr = (rng.random(L) > 0.93) * 1.0; y = bp(nz * (0.4 + cr), 1200, 7000) * np.minimum(1, tt / 0.01) * np.minimum(1, (D - tt) / 0.05) * 1.1
+        elif kind == 'chomp':
+            y = (lp(nz, 700) * np.exp(-tt * 25) * 1.6 + np.sin(2 * np.pi * 140 * tt) * np.exp(-tt * 30) * 0.8 + bp(nz, 2500, 6000) * np.exp(-tt * 60) * 0.4)
+        elif kind == 'tape':
+            cr = (rng.random(L) > 0.85) * 1.0; y = bp(nz * cr, 2000, 9000) * np.minimum(1, tt / 0.02) * np.minimum(1, (D - tt) / 0.04) * 0.9
+        elif kind == 'burp':
+            f = 85 + 25 * np.sin(2 * np.pi * 6 * tt) - 20 * tt / D; ph = 2 * np.pi * np.cumsum(f) / SR
+            y = lp(np.tanh(3 * np.sin(ph)) + lp(nz, 400) * 0.6, 900) * np.minimum(1, tt / 0.04) * np.sin(np.pi * np.minimum(1, tt / D)) * 1.4
+        elif kind == 'kaching':
+            y = (sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt * d) for f, d in ((2093, 3), (2637, 4), (3136, 5))) * 0.35 +
+                 np.where(tt < 0.08, nz * np.exp(-tt * 60), 0) * 0.5)
+        elif kind == 'woof':
+            env1 = np.exp(-((tt - 0.06) / 0.05) ** 2); f = 220 + 160 * np.exp(-tt * 12); ph = 2 * np.pi * np.cumsum(f) / SR
+            y = lp(np.tanh(4 * np.sin(ph)) * 0.8 + bp(nz, 500, 2500) * 0.5, 2500) * env1 * 1.5
+        elif kind == 'rustle':
+            y = bp(nz, 1800, 8000) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 9 * tt))) * np.sin(np.pi * tt / D) * 0.7
+        elif kind == 'stamp':
+            y = lp(nz, 400) * np.exp(-tt * 30) * 1.8 + np.sin(2 * np.pi * 110 * tt) * np.exp(-tt * 25) * 0.8
         else:
             y = nz * 0
         out[i:i + L, 0] += y * g; out[i:i + L, 1] += y * g
