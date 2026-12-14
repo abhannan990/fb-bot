@@ -1,12 +1,7 @@
 [
  {
-  "name": "nine_shock",
+  "name": "stripes_sailor",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "s": 22.2
- },
- {
-  "name": "nine_smirk",
-  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "s": 23.2
+  "s": 23.0
  }
 ]
