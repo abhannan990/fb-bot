@@ -36,8 +36,10 @@ page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') co
 page.on('pageerror', e => console.log('[pageerror]', e.message));
 await page.goto(`http://127.0.0.1:${port}/index.html?render=1${process.env.Q || ""}`);
 await page.waitForFunction(() => window.renderAt && window.ready);
+if (process.env.LAYER === 'base') await page.addStyleTag({ content: '#cap,#lab{display:none !important}' });
+if (process.env.LAYER === 'text') await page.addStyleTag({ content: 'canvas,#hud{visibility:hidden !important} html,body,#stage{background:transparent !important}' });
 await page.evaluate(() => window.ready);
-const shot = () => page.screenshot({ clip: { x: 0, y: 0, width: 720, height: 1280 }, type: 'png' });
+const shot = () => page.screenshot({ clip: { x: 0, y: 0, width: 720, height: 1280 }, type: 'png', omitBackground: process.env.LAYER === 'text' });
 
 const [mode, a, b, c, d, e] = process.argv.slice(2);
 if (mode === 'stills') {
@@ -48,6 +50,10 @@ if (mode === 'stills') {
     fs.writeFileSync(path.join(b, `t_${t.toFixed(2)}.png`), await shot());
     console.log('still', t, Date.now() - t0, 'ms');
   }
+} else if (mode === 'frames') {          // node render.mjs frames out_dir fps from to -> f_<globalframe>.png
+  fs.mkdirSync(a, { recursive: true });
+  const fps = Number(b), n0 = Math.round(Number(c) * fps), n1 = Math.round(Number(d) * fps);
+  for (let n = n0; n < n1; n++) { await page.evaluate(t => window.renderAt(t), n / fps); fs.writeFileSync(path.join(a, `f_${String(n).padStart(5, '0')}.png`), await shot()); }
 } else {
   const fps = Number(b || 30), dur = await page.evaluate(() => window.DURATION);
   const from = Number(c || 0), to = Math.min(Number(d || dur), dur);

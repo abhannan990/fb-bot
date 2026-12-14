@@ -10,7 +10,7 @@ for l in tl['lines']:
     for w in l.get('words', []): WT.setdefault((w['w'].strip('.,?!').lower(), l['id']), w['s'])
 W = lambda word, lid, i, frac=0.4: WT.get((word, lid), B[i] + DU[i] * frac)
 
-slip = W('slips', 'l1', 0, 0.35)
+slip = 1.32
 land = B[11] + min(DU[11] - 0.7, 1.6)
 shut = W('shut', 'l13', 12, 0.8)
 cuts = sorted(B[1:])

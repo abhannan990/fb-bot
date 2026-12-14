@@ -58,7 +58,7 @@ function s_slip({ makeStage }) {
   const bal = balcony(2.2); scene.add(bal);
   const { h, R, cat } = heldCat(scene, { seed: 3 });
   h.rotation.y = Math.PI / 2;
-  const slip = w('slips', 'l1', 0, 0.35);
+  const slip = 1.32, cut0 = 1.25;   // AI clip (walking, uh-oh glance) plays before cut0
   const c = cam(34);
   return { scene, camera: c, update(t) {
     const walkK = t < slip ? 1 : 0;
@@ -71,7 +71,7 @@ function s_slip({ makeStage }) {
     cat.set({ t, walk: walkK * 0.8, head: [0.1 * walkK, 0, -0.3 * range(f, 0.1, 0.5)], ...(f > 0 ? AFRAID : { blink: blinkAt(t, [0.5]) }), tuckF: 0, spread: 0.35 * range(f, 0.05, 0.3), tailUp: f > 0 ? 1.2 : 0.3, tailCurl: f > 0 ? -0.5 : 0.2 });
     const p = h.position;
     const u = easeOut(range(t, 0, D(0)));
-    const fk = range(f, 0, 0.25); const cp0 = V(lerp(0.9, 0.7, u), bal.railY + 0.05, lerp(2.0, 1.6, u)), cp1 = p.clone().add(V(0.75, 0.25, 1.5)); const cp = cp0.lerp(cp1, fk); place(c, [cp.x, cp.y, cp.z], [p.x - 0.05, lerp(bal.railY + 0.15, p.y, fk), p.z - 0.1]);
+    const fk = range(f, 0, 0.25); const cp0 = t < cut0 ? V(lerp(0.9, 0.7, u), bal.railY + 0.05, lerp(2.0, 1.6, u)) : V(0.85, bal.railY - 0.02, 1.95), cp1 = p.clone().add(V(0.75, 0.25, 1.5)); const cp = cp0.lerp(cp1, fk); place(c, [cp.x, cp.y, cp.z], [p.x - 0.05, lerp(bal.railY + 0.15, p.y, fk), p.z - 0.1]);
     if (f > 0) addShake(c, t, 1.2, 1);
     return { dof: { focus: c.position.distanceTo(p), aperture: 0.0009, maxblur: 0.006 } };
   } };
@@ -388,5 +388,5 @@ function s_window({ makeStage }) {
 }
 
 const FN = [s_slip, s_watch, s_head, s_bend, s_back, s_feet, s_para, s_speed, s_study, s_survive, s_floors, s_relax, s_window];
-export const INCUTS = { 8: [D(8) * 0.32, D(8) * 0.62], 12: [w('keep', 'l13', 12, 0.6) - 0.35] };
+export const INCUTS = { 0: [1.25], 8: [D(8) * 0.32, D(8) * 0.62], 12: [w('keep', 'l13', 12, 0.6) - 0.35] };
 export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, build: FN[i], cuts: INCUTS[i] || [] }));
