@@ -194,6 +194,55 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
             sh = min(1, c / 0.8) * min(1, (D - c) / 1.5) * rng.uniform(0.4, 1.0); pn = rng.uniform(0.2, 0.8)
             y[j:j + m, 0] += cl * sh * (1 - pn); y[j:j + m, 1] += cl * sh * pn
         out[i0:i1] += y * aa
+    # playful music: marimba-like plucks on a pentatonic scale (Zack-style curious/playful bed); [t0, t1, bpm, amp, root_hz]
+    for m0, m1, bpm, ma, root in cue.get('pluck', []):
+        st_ = 60.0 / bpm / 2; tb = m0; k = 0; prng = np.random.default_rng(int(m0 * 100) + 1)
+        scale = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2, 9 / 4, 5 / 2]
+        while tb < m1:
+            if k % 8 in (0, 2, 3, 5, 6) or prng.random() < 0.3:
+                f = root * scale[int(prng.integers(0, len(scale)))]; i = int(tb * SR); L = min(int(0.45 * SR), n - i)
+                if L > 0:
+                    tt = np.arange(L) / SR
+                    y = (np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(2 * np.pi * 4 * f * tt) * np.exp(-tt * 30)) * np.exp(-tt * 9) * ma * (1.0 if k % 4 == 0 else 0.7)
+                    pn = 0.5 + 0.3 * np.sin(k); out[i:i + L, 0] += y * (1 - pn) * 2; out[i:i + L, 1] += y * pn * 2
+            tb += st_; k += 1
+        # soft bass on every beat
+        tb = m0
+        while tb < m1:
+            i = int(tb * SR); L = min(int(0.3 * SR), n - i)
+            if L > 0:
+                tt = np.arange(L) / SR; out[i:i + L] += (np.sin(2 * np.pi * root / 4 * tt) * np.exp(-tt * 10) * ma * 0.9)[:, None]
+            tb += 2 * st_
+    # foley: a sound on every action [t, kind, gain, len]
+    for fx in cue.get('foley', []):
+        ft, kind, g = fx[0], fx[1], fx[2]; ln = fx[3] if len(fx) > 3 else None
+        i = int(ft * SR)
+        if i >= n: continue
+        D = ln or dict(gulp=0.35, plop=0.35, fizz=1.5, squelch=0.6, whoosh=0.45, pop=0.12, flush=1.6, stretch=0.7, ding=0.8).get(kind, 0.4)
+        L = min(int(D * SR), n - i); tt = np.arange(L) / SR; nz = rng.normal(0, 1, L)
+        if kind == 'gulp':
+            f = 260 * np.exp(-tt * 6) + 70; y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 7) + lp(nz, 300) * np.exp(-tt * 12) * 0.6
+        elif kind == 'plop':
+            f = 380 + 900 * np.minimum(1, tt / 0.07); y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 18) + bp(nz, 1500, 6000) * np.exp(-tt * 14) * 0.25
+        elif kind == 'fizz':
+            y = bp(nz, 3000, 9000) * (0.6 + 0.4 * (rng.random(L) > 0.995)) * np.minimum(1, tt / 0.05) * np.minimum(1, (D - tt) / 0.4) * 0.8
+        elif kind == 'squelch':
+            y = lp(nz, 900) * (0.5 + 0.5 * np.sin(2 * np.pi * (18 + 10 * tt) * tt)) * np.exp(-tt * 3) * 1.6
+        elif kind == 'whoosh':
+            u = tt / D; y = bp(nz, 400, 3500) * np.sin(np.pi * u) ** 2 * 0.9
+        elif kind == 'pop':
+            y = np.sin(2 * np.pi * 900 * tt) * np.exp(-tt * 40) + nz * np.exp(-tt * 300) * 0.3
+        elif kind == 'flush':
+            y = lp(nz, 1400) * (0.6 + 0.4 * np.sin(2 * np.pi * 3 * tt)) * np.minimum(1, tt / 0.1) * np.exp(-tt * 1.2)
+        elif kind == 'stretch':
+            f = 90 + 60 * tt / D + 6 * np.sin(2 * np.pi * 7 * tt); ph = 2 * np.pi * np.cumsum(f) / SR
+            y = (2 * ((ph / (2 * np.pi)) % 1.0) - 1) * np.sin(np.pi * tt / D) * 0.35
+            y = lp(y, 1200)
+        elif kind == 'ding':
+            y = (np.sin(2 * np.pi * 1320 * tt) + 0.5 * np.sin(2 * np.pi * 1980 * tt)) * np.exp(-tt * 5) * 0.5
+        else:
+            y = nz * 0
+        out[i:i + L, 0] += y * g; out[i:i + L, 1] += y * g
     for q0, q1 in cue.get('silence', []):
         out *= env(n, [(0, 1), (q0 - 0.03, 1), (q0, 0.0), (q1, 0.0), (q1 + 0.02, 1), (total, 1)])[:, None]
     # everything outside the final fade
