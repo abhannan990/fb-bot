@@ -9,16 +9,16 @@ N = 'narrator'
 E = lambda emo=0.7, cfg=0.35, seed=7: {'emo': emo, 'cfg': cfg, 'seed': seed}
 # (shot, dur, [(offset, who, text, extra)])   shots live in reels3/spit/src/shots.js
 BEATS = [
-    (0, 2.4, [(0.1, N, "Footballers spit all the time. Gross? There's a reason.", E(0.9, 0.35, 21))]),     # player spits, camera catches it
-    (1, 2.8, [(0.0, N, 'When you sprint, your body flips into fight-or-flight mode.', E(0.85))]),          # x-ray runner, heart pounds, red pulse
-    (2, 3.0, [(0.0, N, 'Your mouth makes less watery spit, and more thick, sticky slime.', E(0.8))]),       # inside the mouth: glands squeeze goo
-    (3, 2.8, [(0.0, N, "At the same time, you're gulping up to a hundred litres of air a minute,", E(0.8))]),  # lungs pump, litre counter
-    (4, 2.8, [(0.0, N, 'and that dry air makes your airways pump out even more mucus.', E(0.8))]),         # airway tube, goo builds up
-    (5, 2.4, [(0.0, N, 'Try swallowing while you gasp for breath.', E(0.85))]),                              # player gasps, throat jams
-    (6, 1.6, [(0.0, N, 'Almost impossible.', E(0.9, 0.35, 23))]),
-    (7, 2.4, [(0.0, N, 'So the fastest way to clear it...', E(0.8))]),                                        # slow-mo wind-up
-    (8, 1.6, [(0.0, N, 'is to spit it out.', E(0.95, 0.35, 23))]),                                            # spit flies in slow-mo
-    (9, 3.0, [(0.0, N, 'And that is why the TV camera always catches them.', E(0.85))]),                     # broadcast frame, player caught
+    (0, 2.4, [(0.1, N, "Footballers spit all the time. Gross? There's a reason.", E(1.0, 0.3, 21))]),     # player spits, camera catches it
+    (1, 2.8, [(0.0, N, 'When you sprint, your body flips into fight-or-flight mode.', E(1.0, 0.3))]),          # x-ray runner, heart pounds, red pulse
+    (2, 3.0, [(0.0, N, 'Your mouth makes less watery spit, and more thick, sticky slime.', E(1.0, 0.3))]),       # inside the mouth: glands squeeze goo
+    (3, 2.8, [(0.0, N, "At the same time, you're gulping up to a hundred litres of air a minute,", E(1.0, 0.3))]),  # lungs pump, litre counter
+    (4, 2.8, [(0.0, N, 'and that dry air makes your airways pump out even more mucus.', E(1.0, 0.3))]),         # airway tube, goo builds up
+    (5, 2.4, [(0.0, N, 'Try swallowing while you gasp for breath.', E(1.0, 0.3))]),                              # player gasps, throat jams
+    (6, 1.6, [(0.0, N, 'Almost impossible.', E(1.0, 0.3, 23))]),
+    (7, 2.4, [(0.0, N, 'So the fastest way to clear it...', E(1.0, 0.3))]),                                        # slow-mo wind-up
+    (8, 1.6, [(0.0, N, 'is to spit it out.', E(1.0, 0.3, 23))]),                                            # spit flies in slow-mo
+    (9, 3.0, [(0.0, N, 'And that is why the TV camera always catches them.', E(1.0, 0.3))]),                     # broadcast frame, player caught
 ]
 beats, lines, t, n = [], [], 0.0, 0
 for shot, dur, ls in BEATS:

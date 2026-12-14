@@ -104,9 +104,9 @@ function s_open({ makeStage }) {
     }
     // close-up: wipes his mouth, looking at us
     const hp = d.headPos();
-    place(c, [hp.x + 0.25, hp.y - 0.05, hp.z + 0.95], [hp.x, hp.y - 0.08, hp.z]); c.fov = 32;
+    const pk = easeOut(range(t, cut, cut + 2.0)); place(c, [hp.x + lerp(0.35, 0.15, pk), hp.y - 0.05, hp.z + lerp(1.15, 0.75, pk)], [hp.x, hp.y - 0.08, hp.z]); c.fov = 32;
     pose(d, t, { ...RELAX, rSh: [-1.6, 0.4, -0.3], rEl: [-1.9, 0, 0], neck: [0.05, 0, 0] }, 0.6);
-    d.setFace({ jaw: 0.15, smile: 0.2, brow: -0.2, look: [0, 0] });
+    d.setFace({ jaw: 0.15, smile: 0.7 * range(t, cut + 0.9, cut + 1.3), brow: -0.2 + 0.6 * range(t, cut + 0.9, cut + 1.3), look: [0, 0], blink: blinkAt(t, [cut + 0.5]) });
     addShake(c, t, 1.2, 4);
     return { bloom: 0.6, dof: { focus: 1.0, aperture: 0.0015, maxblur: 0.008 } };
   } };
@@ -150,7 +150,7 @@ function s_mouth({ makeStage }) {
     const a = (i / 11 - 0.5) * 2.4, th = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, 0.16, 6, 12), toothM);
     th.position.set(Math.sin(a) * 1.05, y * 0.8, 1.0 - (1 - Math.cos(a)) * 1.0); th.rotation.z = 0; scene.add(th);
   }
-  const lamp = new THREE.PointLight(0xffd0c0, 14, 8, 1.5); lamp.position.set(0, 0.2, 2.2); scene.add(lamp);
+  const lamp = new THREE.PointLight(0xffd0c0, 4, 8, 1.5); lamp.position.set(0, 0.1, 0.6); scene.add(lamp);
   // watery drops (blue) and thick strings (white, stretchy)
   const wet = []; for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), new THREE.MeshPhysicalMaterial({ color: 0x8fd8ff, roughness: 0.02, transparent: true, opacity: 0.75, clearcoat: 1, emissive: 0x2a8fd0, emissiveIntensity: 0.4 })); scene.add(m); wet.push(m); }
   const strings = []; for (let i = 0; i < 7; i++) { const s = streak(0xf6f2e8); s.material.blending = THREE.NormalBlending; s.material.opacity = 0.95; scene.add(s); const blob = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 12), goo); scene.add(blob); strings.push([s, blob]); }
@@ -180,7 +180,7 @@ function s_lungs({ makeStage }) {
   const lm = new THREE.MeshPhysicalMaterial({ color: 0xff8fa8, roughness: 0.4, emissive: 0xc03060, emissiveIntensity: 0.5, transparent: true, opacity: 0.9, clearcoat: 0.6 });
   const lungs = [-1, 1].map(s => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.07, 32, 24), lm); m.scale.set(0.8, 1.35, 0.7); scene.add(m); return [m, s]; });
   const air = []; for (let i = 0; i < 26; i++) { const s = streak(0x9ff0ff); scene.add(s); air.push(s); }
-  const counter = textPlane('0 L', { w: 0.9, h: 0.3, color: '#ffd400', font: '900 150px sans-serif' }); scene.add(counter);
+  const counter = textPlane('0 L', { w: 0.9, h: 0.3, color: '#ffd400', font: '900 150px sans-serif' }); // counter dropped: the yellow 100 L / MIN label says it
   const c = cam(34);
   const tH = at(w('hundred', 'l4', B(3) + 1.6), 3);
   return { scene, camera: c, update(t) {
@@ -194,9 +194,9 @@ function s_lungs({ makeStage }) {
       const p0 = m.clone().add(V(Math.cos(a) * 0.35 * (1 - u), 0.05 + Math.sin(a) * 0.2 * (1 - u), 0.6 * (1 - u)));
       const p1 = p0.clone().lerp(m, 0.25); s.set(p0, p1, 0.004, 0.8 * Math.sin(u * Math.PI)); });
     const n = Math.round(100 * easeOut(range(t, 0.2, tH + 0.2)));
-    if (counter.userData.n !== n) { counter.userData.n = n; counter.material.map.dispose?.(); const tp = textPlane(n + ' L', { w: 0.9, h: 0.3, color: '#ffd400', font: '900 150px sans-serif' }); counter.material.map = tp.material.map; counter.material.needsUpdate = true; }
+    if (false) { counter.userData.n = n; counter.material.map.dispose?.(); const tp = textPlane(n + ' L', { w: 0.9, h: 0.3, color: '#ffd400', font: '900 150px sans-serif' }); counter.material.map = tp.material.map; counter.material.needsUpdate = true; }
     const hp = d.headPos();
-    counter.position.copy(hp).add(V(-0.45, 0.25, 0)); counter.lookAt(c.position);
+    
     const k = smooth(t / 2.8);
     place(c, [ch.x + lerp(0.9, 0.7, k), ch.y + 0.15, ch.z + lerp(1.4, 1.0, k)], [ch.x - 0.1, ch.y + 0.18, ch.z]); c.fov = 40;
     return { bloom: 0.9 };
