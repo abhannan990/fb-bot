@@ -2,21 +2,11 @@
  {
   "name": "glow_snap",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "err": "You have exceeded your ZeroGPU quota (50s requested vs. 5s left). Try again in 6:09:39. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"
- },
- {
-  "name": "glow_snap",
-  "space": "r3gm/wan2-2-fp8da-aoti-preview",
-  "err": "You have exceeded your ZeroGPU quota (58s requested vs. -24s left). Try again in 6:09:37. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"
+  "s": 34.4
  },
  {
   "name": "glow_morning",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "err": "You have exceeded your ZeroGPU quota (50s requested vs. 5s left). Try again in 6:09:35. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"
- },
- {
-  "name": "glow_morning",
-  "space": "r3gm/wan2-2-fp8da-aoti-preview",
-  "err": "You have exceeded your ZeroGPU quota (58s requested vs. -24s left). Try again in 6:09:34. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"
+  "s": 25.1
  }
 ]
