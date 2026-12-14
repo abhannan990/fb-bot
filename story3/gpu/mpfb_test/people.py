@@ -195,6 +195,13 @@ for i, c in enumerate(CAST):
         if not p: info.setdefault('missing', []).append(atype); continue
         try: HS.add_mhclo_asset(p, h, asset_type=atype, material_type='MAKESKIN'); info.setdefault('worn', []).append(base(p))
         except Exception as e: info.setdefault('worn_err', []).append(f'{base(p)}: {e}')
+    if os.environ.get('FACE_KEYS'):   # ARKit face units (52) + Meta visemes as zero-weight shape keys, for expressions / lip shapes
+        try:
+            FS = di('mpfb.services.faceservice', 'FaceService')
+            FS.load_targets(h, load_microsoft_visemes=False, load_meta_visemes=True, load_arkit_faceunits=True)
+            info['face_keys'] = len(h.data.shape_keys.key_blocks) if h.data.shape_keys else 0
+            FS.interpolate_targets(h); info['face_interp'] = True
+        except Exception as e: info['face_err'] = str(e)[:300]
     sub = h.modifiers.new('subd', 'SUBSURF'); sub.levels = 1; sub.render_levels = 2
     info['secs'] = round(time.time() - t0, 1)
     report[c['name']] = info

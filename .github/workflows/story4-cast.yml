@@ -24,6 +24,7 @@ jobs:
         env:
           CAST_ONLY: ""
           RIG: cmu_mb
+          FACE_KEYS: "1"
           SAVE_BLEND: /tmp/kw/cast.blend
         run: |
           export CAST_LIST="$(head -1 story4/cast.txt | tr -d ' \n')"; echo "cast: $CAST_LIST"

@@ -52,3 +52,21 @@ tex dry_ground_01
 tex muddy_tracks
 model namaqualand_rocks_01
 model dry_branches_medium_01
+# indoor home set (MakeHuman realism test, 14 Dec)
+hdri fireplace
+hdri lythwood_room
+hdri old_room
+hdri small_empty_room_3
+hdri warm_restaurant_night
+model WoodenTable_01
+model WoodenChair_01
+model desk_lamp_arm_01
+model wooden_bookshelf_worn
+model mantel_clock_01
+model binder_notebook
+model stationery_supplies
+model ceramic_vase_03
+model wooden_bowl_01
+model Sofa_01
+tex laminate_floor_02
+tex wood_floor_deck

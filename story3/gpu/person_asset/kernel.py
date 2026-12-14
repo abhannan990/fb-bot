@@ -32,7 +32,7 @@ BL = sh(f'ls -d {T}/blender-*/blender').stdout.strip()
 sh(f'cp {CACHE}/mpfb.zip {T}/mpfb.zip' if CACHE else f'cd {T} && git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2 && cd mpfb2/src/mpfb && zip -qr {T}/mpfb.zip . -x "*__pycache__*"')
 log['mpfb_rev'] = sh(f'cd {T}/mpfb2 && git log -1 --format=%h_%cd').stdout.strip()
 # asset packs: find zip links on the MakeHuman asset pack pages
-WANT = ('system_assets', 'skin', 'hair', 'shirt', 'pant', 'jean', 'shoe', 'suit', 'sweater', 'dress', 'top', 'cloth', 'eyebrow', 'casual')
+WANT = ('system_assets', 'skin', 'hair', 'shirt', 'pant', 'jean', 'shoe', 'suit', 'sweater', 'dress', 'top', 'cloth', 'eyebrow', 'casual', 'faceunit', 'viseme')
 pages = ['https://static.makehumancommunity.org/assets/assetpacks.html', 'https://static.makehumancommunity.org/asset_packs.html',
          'https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html']
 zips, pagelinks = {}, set()
