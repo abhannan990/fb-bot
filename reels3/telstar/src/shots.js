@@ -162,8 +162,13 @@ function s_room({ makeStage }) {
     R.glowL.intensity = 2.6 + 0.6 * Math.sin(t * 23) * Math.sin(t * 7);
     if (t < cut) { const k = smooth(t / cut);                  // from behind the TV: two lit faces
       place(c, [lerp(1.0, 0.8, k), 1.2, lerp(2.9, 2.5, k)], [0, 1.0, -0.9]); c.fov = 44; return { bloom: 0.6 }; }
+    if (t > 3.4) {                                             // kid's face, lit by the flickering screen
+      const hp = R.kid.headPos(), k2 = smooth(range(t, 3.4, 5.4));
+      place(c, [hp.x - 0.15, hp.y - 0.05, hp.z + lerp(0.9, 0.7, k2)], [hp.x, hp.y - 0.04, hp.z]); c.fov = 32;
+      return { bloom: 0.7 };
+    }
     const k = smooth(range(t, cut, cut + 1.6));                // over the dad's shoulder onto the screen
-    place(c, [-0.55, 1.25, lerp(-1.1, -0.6, k)], [0, 0.72, 1.9]); c.fov = 34;
+    place(c, [0.02, 1.45, lerp(-1.45, -1.25, k)], [0, 0.72, 1.9]); c.fov = lerp(36, 28, k);
     return { bloom: 0.7 };
   } };
 }
@@ -222,7 +227,7 @@ function s_build({ makeStage }) {
   const tN = at(w('thirtytwo', 'l4', B(3) + 1.6), 3);
   return { scene, camera: c, update(t) {
     all.forEach((p, i) => { const s = start[i], u = easeOut(range(t, 0.1 + s.d * 1.3, 0.6 + s.d * 1.3));
-      p.position.copy(s.off).multiplyScalar((1 - u) / 0.55); p.rotation.set(0, 0, 0); p.quaternion.copy(s.q); p.rotateZ((1 - u) * 6); });
+      p.position.copy(s.off).multiplyScalar((1 - u) * 0.7); p.rotation.set(0, 0, 0); p.quaternion.copy(s.q); p.rotateZ((1 - u) * 6); });
     core.visible = t > 1.4;
     b.rotation.set(0.3, t * 0.9, 0.1);
     b.scale.setScalar(0.55 * (1 + 0.08 * Math.max(0, 1 - Math.abs(t - tN) / 0.2)));
@@ -334,5 +339,5 @@ function s_icon({ makeStage }) {
 
 const FN = [s_room, s_tvgrey, s_squint, s_build, s_count, s_tvspin, s_found, s_sat, s_icon];
 // in-shot cuts (local seconds): each gets a zoom punch + whoosh
-export const INCUTS = { 0: [1.5] };
+export const INCUTS = { 0: [1.5, 3.4] };
 export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, build: FN[i], cuts: INCUTS[i] || [] }));
