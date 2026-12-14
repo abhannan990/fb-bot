@@ -49,35 +49,62 @@
  "prep": {
   "kid_boy": {
    "face_keys": 22,
-   "masked": [
-    [
-     "Hide helpers",
-     5778
-    ],
-    [
-     "Delete.male_casualsuit01",
-     3294
-    ],
-    [
-     "Delete.shoes02",
-     2246
-    ]
+   "baked_mods": [
+    31177,
+    22
    ]
   },
-  "kid_boy.eyebrow001": {},
-  "kid_boy.eyelashes01": {},
-  "kid_boy.high-poly": {},
+  "kid_boy.eyebrow001": {
+   "baked_mods": [
+    438,
+    0
+   ]
+  },
+  "kid_boy.eyelashes01": {
+   "baked_mods": [
+    864,
+    0
+   ]
+  },
+  "kid_boy.high-poly": {
+   "baked_mods": [
+    4164,
+    0
+   ]
+  },
   "kid_boy.male_casualsuit01": {
-   "face_keys": 0
+   "face_keys": 0,
+   "baked_mods": [
+    33527,
+    0
+   ]
   },
   "kid_boy.shoes02": {
-   "face_keys": 0
+   "face_keys": 0,
+   "baked_mods": [
+    6250,
+    0
+   ]
   },
   "kid_boy.short02": {
-   "face_keys": 6
+   "face_keys": 6,
+   "baked_mods": [
+    6853,
+    6
+   ]
   },
-  "kid_boy.teeth_base": {},
-  "kid_boy.tongue01": {}
+  "kid_boy.teeth_base": {
+   "baked_mods": [
+    14824,
+    0
+   ]
+  },
+  "kid_boy.tongue01": {
+   "baked_mods": [
+    898,
+    0
+   ]
+  }
  },
  "face_key_names": [
   "eyeBlinkLeft",
@@ -122,5 +149,5 @@
   "kid_boy.teeth_base": [],
   "kid_boy.tongue01": []
  },
- "glb_mb": 18.63
+ "glb_mb": 24.9
 }
