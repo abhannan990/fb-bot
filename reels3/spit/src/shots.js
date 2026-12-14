@@ -30,6 +30,13 @@ const STRIKER = { ...player(KIT.blue), skin: SKIN.brown, hair: 0x111111, hairSty
 const SUB = { ...player(KIT.red), skin: SKIN.light, hair: 0xb07a2a, hairStyle: 'tousled', eyes: 0x3d6db5 };
 const MID = { ...player(KIT.green), skin: SKIN.light, hair: 0x6a3a1a, hairStyle: 'tousled', eyes: 0x2f6a3a };   // the spitter (#8)
 const blinkAt = (t, list) => list.reduce((b, x) => Math.max(b, clamp(1 - Math.abs(t - x) / 0.07)), 0);
+// living face: periodic blinks, small eye darts, brow micro-motion on top of each shot's expression
+function face(p, t, f = {}) {
+  const bl = Math.max(f.blink || 0, clamp(1 - Math.abs(((t + 0.7) % 2.6) - 1.3) / 0.07));
+  const dart = Math.floor(t * 1.7), dx = Math.sin(dart * 12.9898) * 0.18, dy = Math.sin(dart * 78.233) * 0.08;
+  const look = f.look ? [f.look[0] + dx * 0.4, f.look[1] + dy * 0.4] : [dx, dy];
+  p.setFace({ ...f, blink: bl, look, brow: (f.brow || 0) + 0.12 * Math.sin(t * 3.1), worry: (f.worry || 0) + 0.08 * Math.max(0, Math.sin(t * 1.9)) });
+}
 const breathe = (t, k = 1, f = 2.2) => Math.sin(t * f) * 0.02 * k;
 function pose(p, t, extra = {}, pant = 0) {
   const o = { ...RELAX, ...extra };
@@ -95,7 +102,7 @@ function s_open({ makeStage }) {
     const k = easeInOut(range(t, 0.1, tS)) * (1 - 0.6 * range(t, tS + 0.4, 1.1));
     pose(d, t, { ...runPose(t * 6, 0.25, 0.1), ...SPIT_POSE(k) }, 0.6);
     d.root.position.set(0, 0, t * 0.6);
-    d.setFace({ jaw: t < tS ? 0.1 : 0.25, o: t < tS ? 0.8 * k : 0, puff: t < tS - 0.1 ? 0.7 * k : 0, worry: 0.3, blink: blinkAt(t, [0.2]) });
+    face(d, t, { jaw: t < tS ? 0.1 : 0.25, o: t < tS ? 0.8 * k : 0, puff: t < tS - 0.1 ? 0.7 * k : 0, worry: 0.3, blink: blinkAt(t, [0.2]) });
     const m = d.mouthPos();
     jet((t - tS) * 0.6, m, V(2.4, 1.1, 0.4));
     if (t < cut) {                                              // side 3/4: he turns his head and spits past camera-left
@@ -106,7 +113,7 @@ function s_open({ makeStage }) {
     const hp = d.headPos();
     const pk = easeOut(range(t, cut, cut + 2.0)); place(c, [hp.x + lerp(0.35, 0.15, pk), hp.y - 0.05, hp.z + lerp(1.15, 0.75, pk)], [hp.x, hp.y - 0.08, hp.z]); c.fov = 32;
     pose(d, t, { ...RELAX, rSh: [-1.6, 0.4, -0.3], rEl: [-1.9, 0, 0], neck: [0.05, 0, 0] }, 0.6);
-    d.setFace({ jaw: 0.15, smile: 0.7 * range(t, cut + 0.9, cut + 1.3), brow: -0.2 + 0.6 * range(t, cut + 0.9, cut + 1.3), look: [0, 0], blink: blinkAt(t, [cut + 0.5]) });
+    face(d, t, { jaw: 0.15, smile: 0.7 * range(t, cut + 0.9, cut + 1.3), brow: -0.2 + 0.6 * range(t, cut + 0.9, cut + 1.3), look: [0, 0], blink: blinkAt(t, [cut + 0.5]) });
     addShake(c, t, 1.2, 4);
     return { bloom: 0.6, dof: { focus: 1.0, aperture: 0.0015, maxblur: 0.008 } };
   } };
@@ -186,7 +193,7 @@ function s_lungs({ makeStage }) {
   return { scene, camera: c, update(t) {
     pose(d, t, runPose(t * 12, 0.7, 0.2), 1);
     d.root.position.z = t * 3.5; d.root.updateMatrixWorld(true);
-    d.setFace({ jaw: 0.6 + 0.25 * Math.sin(t * 14), worry: 0.6 });
+    face(d, t, { jaw: 0.6 + 0.25 * Math.sin(t * 14), worry: 0.6 });
     const ch = d.j.chest.localToWorld(V(0, 0.06, 0.02)), m = d.mouthPos();
     const br = 0.5 + 0.5 * Math.sin(t * 9);
     lungs.forEach(([l, s]) => { l.position.copy(ch).add(V(s * 0.075, 0, 0)); l.scale.set(0.8 + 0.25 * br, 1.35 + 0.2 * br, 0.7 + 0.2 * br); });
@@ -243,7 +250,7 @@ function gaspShot(variant) {
       const pant = Math.abs(Math.sin(t * 7));
       pose(d, t, { ...TIRED(pant * 0.02), spine: [0.25, 0, 0], neck: [-0.25, 0, 0], head: [-0.15, 0, 0], lSh: [-0.4, 0, 0.2], rSh: [-0.4, 0, -0.2] }, 1);
       const gulp = variant ? 0 : range(t, 0.8, 1.2) * (1 - range(t, 1.4, 1.8));
-      d.setFace({ jaw: variant ? 0.55 + 0.3 * pant : (0.55 + 0.3 * pant) * (1 - gulp), puff: gulp * 0.5, worry: 1, brow: 0.6, wide: variant ? 0.6 : gulp, blink: blinkAt(t, [0.4]) });
+      face(d, t, { jaw: variant ? 0.55 + 0.3 * pant : (0.55 + 0.3 * pant) * (1 - gulp), puff: gulp * 0.5, worry: 1, brow: 0.6, wide: variant ? 0.6 : gulp, blink: blinkAt(t, [0.4]) });
       const hp = d.headPos(); sw(hp, t);
       const throat = hp.clone().add(V(0, -0.16, 0.035));
       ballG.position.copy(throat).add(V(0, 0.02 * Math.sin(t * 7), 0)); ballG.visible = false;
@@ -268,7 +275,7 @@ function spitShot(fly) {
       const slow = 0.35;                                       // slow motion
       const k = fly ? 1 : easeInOut(range(t, 0.2, 2.2));
       pose(d, t * slow, { ...SPIT_POSE(fly ? 1 - 0.4 * range(t, 0.1, 0.6) : -0.6 * k), neck: fly ? [0.4, 0.3, 0] : [-0.35 * k, 0.3, 0] }, 0.3);
-      d.setFace({ puff: fly ? Math.max(0, 0.9 - t * 4) : 0.9 * k, o: fly ? Math.max(0, 0.9 - t * 3) : 0.4 * k, jaw: 0.05, brow: 0.3, worry: 0.2 });
+      face(d, t, { puff: fly ? Math.max(0, 0.9 - t * 4) : 0.9 * k, o: fly ? Math.max(0, 0.9 - t * 3) : 0.4 * k, jaw: 0.05, brow: 0.3, worry: 0.2 });
       const m = d.mouthPos();
       if (fly) jet(t * slow * 1.4, m, V(2.6, 1.4, 0.5));
       const hp = d.headPos();
@@ -296,7 +303,7 @@ function s_tv({ makeStage }) {
   return { scene, camera: c, update(t) {
     const k = easeInOut(range(t, 0.05, tS)), look = range(t, 1.3, 1.7);
     pose(d, t, { ...SPIT_POSE(k * (1 - range(t, tS + 0.3, 1.1))), ...(t > 1.2 ? { neck: [0, -0.35 * look, 0], head: [0, -0.15 * look, 0] } : {}) }, 0.6);
-    d.setFace({ puff: t < tS ? k * 0.7 : 0, jaw: 0.1, smile: 0.9 * range(t, 1.6, 2.0), brow: 0.3 * look, look: [-0.6 * look, 0], blink: blinkAt(t, [2.4]) });
+    face(d, t, { puff: t < tS ? k * 0.7 : 0, jaw: 0.1, smile: 0.9 * range(t, 1.6, 2.0), brow: 0.3 * look, look: [-0.6 * look, 0], blink: blinkAt(t, [2.4]) });
     jet((t - tS) * 0.6, d.mouthPos(), V(2.4, 1.1, 0.4));
     const hp = d.headPos(), z = easeInOut(range(t, 0.9, 1.5));   // TV zoom in once he has spat
     place(c, [hp.x - 1.4, hp.y + 0.1, hp.z + 3.2], [hp.x + 0.25 * (1 - z), hp.y - lerp(0.35, 0.12, z), hp.z]); c.fov = lerp(26, 11, z);
