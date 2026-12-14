@@ -6,7 +6,7 @@ Narrator = Chatterbox emo on a Kokoro reference voice.  python3 witness/cake/mak
 import json, os
 H = os.path.dirname(os.path.abspath(__file__))
 N = 'narrator'
-E = lambda emo=0.7, cfg=0.35, seed=7: {'emo': emo, 'cfg': cfg, 'seed': seed}
+E = lambda emo=0.7, cfg=0.35, seed=7: {'emo': min(1.0, emo + 0.2), 'cfg': 0.3, 'seed': seed}   # rule 14 Dec: more emotional narrator
 BEATS = [
     (0, 2.4, [(0.1, N, 'You bite into a snack cake, and cream squirts out of the middle.', E(0.85, 0.35, 21))]),  # girl bites, cream
     (1, 2.6, [(0.0, N, 'But the cake has no cut and no seam. So how did the cream get in?', E(0.85))]),         # magnifier on the cake
