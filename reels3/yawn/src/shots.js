@@ -283,7 +283,7 @@ function ageGfx(t, dur) {
 }
 const paw = lit => `<svg width="62" height="62" viewBox="0 0 62 62"><g fill="${lit ? '#ffd84a' : '#4a5263'}" stroke="#111" stroke-width="3.5"><ellipse cx="31" cy="40" rx="14" ry="12"/><circle cx="14" cy="25" r="6.5"/><circle cx="24" cy="13" r="6.5"/><circle cx="38" cy="13" r="6.5"/><circle cx="48" cy="25" r="6.5"/></g></svg>`;
 function dogGfx(t, dur) {
-  const op = clamp(t / 0.15) * clamp((dur - t) / 0.15), n = Math.min(21, Math.floor(clamp((t - 0.35) / 1.5) * 21 + 0.001));
+  const op = clamp(t / 0.15) * clamp((dur - t) / 0.15), n = Math.min(21, Math.floor(clamp((t - 0.6) / 2.0) * 21 + 0.001));
   let cells = ''; for (let i = 0; i < 29; i++) cells += `<div style="display:inline-block;margin:3px;transform:scale(${(0.3 + 0.7 * pop(t, i * 0.02, 0.2)).toFixed(3)})${i < n ? ' rotate(-8deg)' : ''}">${paw(i < n)}</div>`;
   return `<div class="pan chip" style="top:170px;width:600px;text-align:center;opacity:${op}"><div class="mid" style="font-size:42px;margin-bottom:8px">🐕 DOGS WHO YAWNED</div>${cells}
     <div class="big" style="margin-top:10px">${n} / 29</div></div>`;
@@ -295,7 +295,7 @@ function commentGfx(t) {
     <div class="mid" style="font-size:44px">DID YOU YAWN? 👇</div></div></div>`;
 }
 function label(t, a, text, top = 190, col = '#ffd84a', size = 74) { const s = pop(t, a, 0.16); if (s <= 0) return '';
-  return `<div class="pan big" style="top:${top}px;font-size:${size}px;color:${col};transform:translateX(-50%) scale(${s.toFixed(3)}) rotate(-3deg)">${text}</div>`; }
+  return `<div class="pan big" style="text-align:center;top:${top}px;font-size:${size}px;color:${col};transform:translateX(-50%) scale(${s.toFixed(3)}) rotate(-3deg)">${text}</div>`; }
 
 // ---------------- shots ----------------
 const D = i => BEATS[i][1] - BEATS[i][0];
@@ -313,7 +313,7 @@ const SPEC = [
     cam: (t, w) => { const k = easeInOut(t / D(1)); return { p: [w.hip.x + lerp(1.2, 0.85, k), lerp(1.0, 1.2, k), w.hip.z + lerp(2.6, 2.25, k)], l: [w.hip.x, 1.05, w.hip.z + 0.38], fov: 36, f: 1 }; },
   },
   { // 2 grid of 10 adults; behind it he catches a yawn
-    pose: ['stand', 0.4, 0.8],
+    pose: ['stand', 0.4, 0.6],
     act: t => ({ y: yawnK(t, 1.2, 0.8, 0.5, 0.55) * 0.8, gfx: gridGfx(t, D(2)), blinkAt: [0.5, 2.6], look: [[0, -0.1, 0], [1.0, 0.12, 0.03]] }),
     cam: (t, w, H) => ({ p: [H.c.x - 0.3 + 0.06 * t, H.c.y - 0.05, H.c.z + 1.05], l: [H.c.x, H.c.y + 0.13, H.c.z], fov: 32, f: 1, ap: 0.02 }),
     dark: 0.55,
@@ -340,25 +340,27 @@ const SPEC = [
   { // 6 cold pack on the neck: a yawn starts... and fizzles
     pose: ['sit', 24.3, 0.5], pack: 1,
     act: t => ({ y: yawnK(t, 0.9, 0.7, 0.1, 0.5) * 0.35, worry: clamp((t - 0.05) / 0.3) * 0.6 * (1 - clamp((t - 1.0) / 0.4)), shiver: t < 0.8 ? 1 - t / 0.8 : 0, blinkAt: [0.35, 2.4],
-      gfx: label(t, 1.75, 'COLD NECK = FEWER YAWNS', 180, '#9fe2ff', 48) }),
+      gfx: label(t, 1.75, 'COLD NECK =<br>FEWER YAWNS', 170, '#9fe2ff', 62) }),
     cam: (t, w, H) => { const a = lerp(-0.75, -0.95, easeInOut(t / D(6))); return { p: [H.c.x + Math.sin(a) * 0.66, H.c.y - 0.07, H.c.z + Math.cos(a) * 0.66], l: [H.c.x, H.c.y - 0.1, H.c.z], fov: 32, f: 1 }; },
   },
   { // 7 empathy: warm smile, family bars
-    pose: ['sit', 25.4, 0.5],
-    act: t => ({ smile: clamp((t - 0.3) / 0.6), gfx: familyGfx(t, D(7)), blinkAt: [1.1, 2.4], look: [[0, -0.15, 0.02]], tilt: -0.05 }),
-    cam: (t, w, H) => { const k = easeInOut(t / D(7)); return { p: [H.c.x - lerp(0.55, 0.42, k), H.c.y - 0.03, H.c.z + lerp(1.0, 0.88, k)], l: [H.c.x, H.c.y + 0.14, H.c.z], fov: 32, f: 1, ap: 0.02 }; },
+    pose: ['sit', 5.6, 0.4], cuts: [2.0],
+    act: t => ({ smile: clamp((t - 0.3) / 0.6), gfx: t < 2.0 ? familyGfx(t, 2.0) : label(t, 2.05, '❤ FAMILY', 190, '#ff6b8b', 80), blinkAt: [1.1, 2.4], look: [[0, -0.15, 0.02]], tilt: -0.05 }),
+    cam: (t, w, H) => { if (t >= 2.0) { const k = easeInOut((t - 2) / (D(7) - 2)); return { p: [H.c.x - 0.12, H.c.y - 0.05, H.c.z + lerp(0.62, 0.52, k)], l: [H.c.x, H.c.y - 0.04, H.c.z], fov: 30, f: 1 }; }
+      const k = easeInOut(t / 2.0); return { p: [H.c.x - lerp(0.55, 0.42, k), H.c.y - 0.03, H.c.z + lerp(1.0, 0.88, k)], l: [H.c.x, H.c.y + 0.14, H.c.z], fov: 32, f: 1, ap: 0.02 }; },
     dark: 0.5,
   },
   { // 8 little kids: age bar, crane down on the room
-    pose: ['stand', 0.9, 0.7],
+    pose: ['stand', 0.9, 0.6],
     act: t => ({ gfx: ageGfx(t, D(8)), blinkAt: [0.8, 2.0], look: [[0, 0.1, 0]] }),
     cam: (t, w) => { const k = easeInOut(t / D(8)); return { p: [w.hip.x - 0.4, lerp(1.9, 1.45, k), w.hip.z + 2.4], l: [w.hip.x + 0.1, lerp(0.8, 0.95, k), w.hip.z], fov: 38, f: 1, ap: 0.012 }; },
     dark: 0.55,
   },
   { // 9 dogs 21/29: he grins at the number
-    pose: ['sit', 3.9, 0.5],
-    act: t => ({ smile: clamp((t - 1.6) / 0.4), surprise: clamp((t - 1.1) / 0.2) * (1 - clamp((t - 1.7) / 0.3)), gfx: dogGfx(t, D(9)), blinkAt: [0.4, 2.5], look: [[0, 0.08, -0.04]] }),
-    cam: (t, w, H) => { const k = easeInOut(t / D(9)); return { p: [H.c.x + 0.25, H.c.y - 0.03, H.c.z + lerp(1.05, 0.92, k)], l: [H.c.x, H.c.y + 0.12, H.c.z], fov: 32, f: 1, ap: 0.02 }; },
+    pose: ['sit', 3.9, 0.5], cuts: [3.0],
+    act: t => ({ front: t >= 3.0 ? 1 : 0, smile: clamp((t - 2.9) / 0.4), surprise: clamp((t - 2.4) / 0.2) * (1 - clamp((t - 3.0) / 0.3)), gfx: t < 3.0 ? dogGfx(t, 3.0) : label(t, 3.05, '21 / 29 🐕', 190, '#ffd84a', 96), blinkAt: [0.4, 2.5, 3.6], look: [[0, 0.08, -0.04]] }),
+    cam: (t, w, H) => { if (t >= 3.0) { const k = easeInOut((t - 3) / (D(9) - 3)); return { p: [H.c.x + 0.1, H.c.y - 0.04, H.c.z + lerp(0.6, 0.5, k)], l: [H.c.x, H.c.y - 0.03, H.c.z], fov: 30, f: 1 }; }
+      const k = easeInOut(t / 3.0); return { p: [H.c.x + 0.25, H.c.y - 0.03, H.c.z + lerp(1.05, 0.92, k)], l: [H.c.x, H.c.y + 0.12, H.c.z], fov: 32, f: 1, ap: 0.02 }; },
     dark: 0.5,
   },
   { // 10 ending: straight to camera, catches one more yawn, then grins
@@ -388,7 +390,7 @@ function shot(i) { return ({ makeStage }) => {
     const dk = S.dark ?? 1; w.spot.intensity = 10 * (S.xray ? 0.25 : 1); w.bulb.intensity = 1.2; w.scene.environmentIntensity = S.xray ? 0.05 : 0.24; w.scene.backgroundIntensity = S.xray ? 0.05 : 0.14;
     const H = w.hd();
     // face fill for the frontal close-ups (brightest spot stays on his face)
-    w.face.intensity = A.front || i === 0 ? 2.2 : 0; w.face.position.copy(H.c).add(V(0.5, 0.25, 1.0)); w.face.target.position.copy(H.c);
+    w.face.intensity = A.front || i === 0 ? 2.2 : [2, 7, 8, 9].includes(i) ? 1.6 : 0; w.face.position.copy(H.c).add(V(0.5, 0.25, 1.0)); w.face.target.position.copy(H.c);
     const k = S.cam(t, w, H); const hs = shake(T, 0.6, i);
     c.fov = k.fov || 32; place(c, [k.p[0] + hs[0], k.p[1] + hs[1], k.p[2] + hs[2]], k.l);
     const fp = k.fp || H.c;

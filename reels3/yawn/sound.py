@@ -10,7 +10,7 @@ for l in tl['lines']:
     for w in l.get('words', []): WT.setdefault((w['w'].strip('.,?!').lower(), l['id']), w['s'])
 W = lambda word, lid, i, frac=0.4: WT.get((word, lid), B[i] + DU[i] * frac)
 
-cuts = sorted(B[1:]) + [B[3] + 1.15]
+cuts = sorted(B[1:]) + [B[3] + 1.15, B[7] + 2.0, B[9] + 3.0]
 foley = [[c - 0.12, 'whoosh', 0.18, 0.3] for c in cuts]
 foley += [
     [0.05, 'whoosh', 0.25, 1.3],                                                   # the hook yawn's long inhale
@@ -23,7 +23,7 @@ foley += [
     [B[6] + 0.02, 'thud', 0.3], [B[6] + 0.05, 'hiss', 0.3, 1.0], [B[6] + 1.75, 'pop', 0.3],
     *[[B[7] + 0.35 + k * 0.3, 'pop', 0.18] for k in range(3)],
     *[[B[8] + 0.2 + k * 0.14, 'tick', 0.12] for k in range(10)], [B[8] + 1.2, 'ding', 0.25],
-    *[[B[9] + 0.35 + k * 1.5 / 21, 'tick', 0.1] for k in range(21)], [B[9] + 1.85, 'ding', 0.35], [B[9] + 0.5, 'woof', 0.3], [B[9] + 1.9, 'woof', 0.25],
+    *[[B[9] + 0.6 + k * 2.0 / 21, 'tick', 0.1] for k in range(21)], [B[9] + 2.6, 'ding', 0.35], [B[9] + 0.3, 'woof', 0.3], [B[9] + 2.7, 'woof', 0.25],
     [B[10] + 0.9, 'pop', 0.35],
 ]
 G = [  # [t0, t1, bpm, amp, root, mode, energy]: sleepy lullaby -> curious -> science pulse -> warm -> bouncy dogs -> sleepy end
@@ -39,8 +39,8 @@ sfx = {
     'sad': [[0, 0], [1, 0]], 'sad_end': 0.0, 'hope': [], 'fade_in': 0.05,
     'pluck': [], 'groove': G, 'foley': foley,
     'score': [[0, 0.0], [B[4], 0.035], [B[7], 0.0], [END, 0.0]],
-    'riser': [[B[8], B[9] + 0.2, 0.08]],
-    'braams': [[B[4] + 0.05, 0.12]], 'hit': B[9] + 1.85, 'hit_amp': 0.08,
+    'riser': [[B[9], B[9] + 2.6, 0.07]],
+    'braams': [[B[4] + 0.05, 0.12]], 'hit': B[9] + 2.6, 'hit_amp': 0.08,
     'heart': [], 'silence': [],
 }
 cfg = dict(shots); cfg['sfx'] = sfx
