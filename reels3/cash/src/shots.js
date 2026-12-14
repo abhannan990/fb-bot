@@ -203,7 +203,7 @@ function s_yard({ makeStage }) {
   const m = makePerson(MAN); m.root.position.set(0.0, 0, -0.75); m.root.rotation.y = 0.15; scene.add(m.root); gloveUp(m);
   const bag = poopBag(); scene.add(bag);
   const stink = [];
-  for (let i = 0; i < 5; i++) { const s = glow(0x8bd640, 0.18); scene.add(s); stink.push(s); }
+  for (let i = 0; i < 5; i++) { const s = glow(0x8bd640, 0.07); scene.add(s); stink.push(s); }
   const c = cam(34);
   const cut = D(3) * 0.5;
   return { scene, camera: c, update(t) {
@@ -218,7 +218,7 @@ function s_yard({ makeStage }) {
     const bp = t < cut ? local(m, -0.15, 1.1 + Math.sin(t * 4) * 0.01, 0.62) : local(m, -0.07, 1.42 + Math.sin(t * 4) * 0.01, 0.5); reach(m, 'r', bp, 0.6); m.setHand('r', 'pinch');
     bag.position.copy(bp).add(V(0, -0.13, 0)); bag.rotation.z = Math.sin(t * 5) * 0.2;
     m.setFace({ worry: 0.5, smile: -0.8, brow: -0.7, puff: 0.35, look: t < cut ? [-0.5, -0.4] : [-0.6, -0.1], blink: blinkAt(t, [1.4]) });
-    stink.forEach((s, i) => { const u = (t * 0.6 + i / 5) % 1; s.position.copy(bag.position).add(V(Math.sin(u * 9 + i) * 0.05, 0.08 + u * 0.35, 0)); s.material.opacity = Math.sin(u * Math.PI) * 0.8; });
+    stink.forEach((s, i) => { const u = (t * 0.6 + i / 5) % 1; s.position.copy(bag.position).add(V(Math.sin(u * 9 + i) * 0.03, 0.06 + u * 0.12, 0.04)); s.material.opacity = Math.sin(u * Math.PI) * 0.6; });
     if (t < cut) {      // wide: proud dog trotting past, owners behind
       const k = easeOut(t / cut);
       place(c, [lerp(2.3, 2.1, k), 1.05, 3.3], [0.0, 0.85, -0.3]); c.fov = 34;
@@ -254,7 +254,7 @@ function s_wash({ makeStage }) {
       b.s.rotation.z = t * 1.5 + b.p;
     }
     if (t < cut) { place(c, [0.0, K.topY + 0.75, 0.42], [0, wy, 0.0]); c.fov = 38; }
-    else { const k = easeOut(range(t, cut, D(4))); place(c, [0.28, K.topY + 0.28 - k * 0.04, 0.35], [0.02, wy + 0.01, 0]); c.fov = 32; }
+    else { const k = easeOut(range(t, cut, D(4))); place(c, [0.04, wy + lerp(0.4, 0.32, k), 0.1], [-0.02, wy, -0.02]); c.fov = 34; }
     addShake(c, t, 0.8, 4);
     return { dof: { focus: c.position.distanceTo(V(0, wy, 0)), aperture: 0.0015, maxblur: 0.01 } };
   } };
@@ -345,14 +345,14 @@ function s_meter({ makeStage }) {
   const pieces = puzzleBill(9, 6, 3);
   pieces.sort((a, b) => a.home.x - b.home.x); pieces.forEach(p => g.add(p.m));
   const M = meter(); M.position.set(0, 0.86, 0); M.scale.setScalar(0.5); scene.add(M);
-  const chk = glow(0x29e07a, 0.25); chk.position.set(0.18, 0.86, 0); scene.add(chk);
+  const chk = glow(0x29e07a, 0.25); chk.position.set(0.18, 0.86, 0); chk.scale.setScalar(0.001);
   const c = cam(30);
   const n = pieces.length, T = D(7);
   return { scene, camera: c, update(t) {
     const v = clamp(t / (T * 0.8)) * 0.62;               // fills to 62%
     pieces.forEach((p, i) => { const on = (i + 1) / n <= v + 0.001; const u = easeOut(range(t, (i / n / 0.62) * T * 0.8, (i / n / 0.62) * T * 0.8 + 0.2)); p.m.visible = on || u > 0 && (i / n) < v; p.m.position.set(p.home.x, p.home.y + (1 - u) * 0.05, 0.0005); p.m.scale.setScalar(0.5 + 0.5 * u); });
     M.set(v / 1, v > 0.5 ? 0x29e07a : 0xffb020);
-    chk.visible = v > 0.5; chk.material.opacity = 0.6 + 0.4 * Math.sin(t * 12);
+    chk.visible = false;
     const k = easeOut(t / T);
     place(c, [lerp(0.1, 0.0, k), 1.0, lerp(1.2, 1.05, k)], [0, 1.0, 0]);
     return { bloom: 1.1, flash: v > 0.5 ? [40, 255, 120, 0.25 * Math.max(0, 1 - (t - T * 0.65) * 4)] : null };
@@ -447,7 +447,7 @@ function s_lab({ makeStage }) {
     ex.j.rSh.visible = t < cut || t >= T * 0.72; ex.setFace({ brow: 0.2, look: [0, -0.8], blink: blinkAt(t, [1.2, 2.9]), smile: 0.1 });
     if (t < cut) { const k = easeOut(t / cut); place(c, [lerp(1.5, 1.3, k), 1.75, 1.5], [0, 1.1, -0.25]); c.fov = 36; }
     else if (t < T * 0.72) { const k = easeOut(range(t, cut, T * 0.72)); place(c, [mp.x + 0.05, mp.y + lerp(0.5, 0.42, k), mp.z + lerp(0.5, 0.42, k)], [mp.x, LT.topY + 0.02, mp.z - 0.02]); c.fov = 34; }
-    else { const k = easeOut(range(t, T * 0.72, T)); place(c, [lerp(-0.75, -0.6, k), LT.topY + 0.16, 0.55], [0.0, LT.topY + 0.05, -0.1]); c.fov = 34; ex.j.rSh.visible = true; }
+    else { const k = easeOut(range(t, T * 0.72, T)); place(c, [lerp(0.75, 0.62, k), LT.topY + 0.28, 0.5], [0.15, LT.topY, 0.05]); c.fov = 34; ex.j.rSh.visible = true; }
     return { dof: { focus: t < cut ? 2.0 : t < T * 0.72 ? 0.45 : 0.8, aperture: 0.001, maxblur: 0.008 }, bloom: 0.2, exposure: 0.85 };
   } };
 }
