@@ -195,12 +195,30 @@ for i, c in enumerate(CAST):
         if not p: info.setdefault('missing', []).append(atype); continue
         try: HS.add_mhclo_asset(p, h, asset_type=atype, material_type='MAKESKIN'); info.setdefault('worn', []).append(base(p))
         except Exception as e: info.setdefault('worn_err', []).append(f'{base(p)}: {e}')
-    if os.environ.get('FACE_KEYS'):   # ARKit face units (52) + Meta visemes as zero-weight shape keys, for expressions / lip shapes
+    if os.environ.get('FACE_KEYS'):   # face expression units bundled with MPFB (MakeHuman CC0 targets) as zero-weight shape keys,
+        # named with ARKit names so FaceService.interpolate_targets copies them onto eyebrows/eyelashes/teeth
         try:
-            FS = di('mpfb.services.faceservice', 'FaceService')
-            FS.load_targets(h, load_microsoft_visemes=False, load_meta_visemes=True, load_arkit_faceunits=True)
-            info['face_keys'] = len(h.data.shape_keys.key_blocks) if h.data.shape_keys else 0
-            FS.interpolate_targets(h); info['face_interp'] = True
+            import numpy as np
+            mp = os.path.dirname(sys.modules[[m for m in sys.modules if m.endswith('mpfb') or m.endswith('.mpfb')][0]].__file__)
+            ud = os.path.join(mp, 'data', 'targets', 'expression', 'units', 'caucasian')
+            MAP = {'eye-left-closure': 'eyeBlinkLeft', 'eye-right-closure': 'eyeBlinkRight', 'eye-left-opened-up': 'eyeWideLeft', 'eye-right-opened-up': 'eyeWideRight',
+                   'eye-left-slit': 'eyeSquintLeft', 'eye-right-slit': 'eyeSquintRight', 'eyebrows-left-down': 'browDownLeft', 'eyebrows-right-down': 'browDownRight',
+                   'eyebrows-left-extern-up': 'browOuterUpLeft', 'eyebrows-right-extern-up': 'browOuterUpRight', 'mouth-open': 'jawOpen',
+                   'mouth-corner-puller': 'mouthSmileLeft', 'mouth-compression': 'mouthPressLeft', 'mouth-pursing': 'mouthPucker', 'mouth-depression': 'mouthFrownLeft',
+                   'mouth-elevation': 'mouthShrugUpper', 'mouth-retraction': 'mouthStretchLeft', 'mouth-protusion': 'mouthFunnel', 'mouth-eversion': 'mouthRollLower',
+                   'nose-left-elevation': 'noseSneerLeft', 'nose-right-elevation': 'noseSneerRight', 'eyebrows-left-inner-up': '_biL', 'eyebrows-right-inner-up': '_biR'}
+            for f, n in MAP.items():
+                fp = os.path.join(ud, f + '.target.gz')
+                if os.path.exists(fp): TS.load_target(h, fp, weight=0.0, name=n)
+                else: info.setdefault('face_missing', []).append(f)
+            kb = h.data.shape_keys.key_blocks
+            if '_biL' in kb and '_biR' in kb:   # one browInnerUp from both inner-brow units
+                nv = len(h.data.vertices); b0 = np.empty(nv * 3); kb[0].data.foreach_get('co', b0)
+                l = np.empty(nv * 3); r = np.empty(nv * 3); kb['_biL'].data.foreach_get('co', l); kb['_biR'].data.foreach_get('co', r)
+                k = h.shape_key_add(name='browInnerUp', from_mix=False); k.data.foreach_set('co', b0 + (l - b0) + (r - b0)); k.value = 0.0
+                h.shape_key_remove(kb['_biL']); h.shape_key_remove(h.data.shape_keys.key_blocks['_biR'])
+            info['face_keys'] = [k.name for k in h.data.shape_keys.key_blocks if k.name in MAP.values() or k.name == 'browInnerUp']
+            FS = di('mpfb.services.faceservice', 'FaceService'); FS.interpolate_targets(h); info['face_interp'] = True
         except Exception as e: info['face_err'] = str(e)[:300]
     sub = h.modifiers.new('subd', 'SUBSURF'); sub.levels = 1; sub.render_levels = 2
     info['secs'] = round(time.time() - t0, 1)
