@@ -268,7 +268,7 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
         i = int(ft * SR)
         if i >= n: continue
         D = ln or dict(kick=0.3, whistle=0.9, thud=0.4, gulp=0.35, plop=0.35, fizz=1.5, squelch=0.6, whoosh=0.45, pop=0.12, flush=1.6, stretch=0.7, ding=0.8,
-                       whoomp=1.4, roar=2.0, boom=2.5, hiss=1.2, pour=1.0, click=0.08, clank=0.9, tick=1.5, beep=1.5).get(kind, 0.4)
+                       whoomp=1.4, roar=2.0, boom=2.5, hiss=1.2, pour=1.0, click=0.08, clank=0.9, tick=1.5, beep=1.5, crack=2.6, zap=0.6, ekg=0.14, flat=1.6, rain=3.0, slam=0.5, sizzle=1.2).get(kind, 0.4)
         L = min(int(D * SR), n - i); tt = np.arange(L) / SR; nz = rng.normal(0, 1, L)
         if kind == 'gulp':
             f = 260 * np.exp(-tt * 6) + 70; y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 7) + lp(nz, 300) * np.exp(-tt * 12) * 0.6
@@ -328,6 +328,24 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
             y = sum(np.where((tt >= k * 0.125) & (tt < k * 0.125 + 0.01), np.sin(2 * np.pi * 3200 * (tt - k * 0.125)), 0) for k in range(int(D / 0.125) + 1)) * 0.5
         elif kind == 'beep':
             y = np.sin(2 * np.pi * 3100 * tt) * ((tt * 4) % 1 < 0.5) * 0.35
+        elif kind == 'crack':      # thunder: sharp crack then long rolling rumble
+            y = bp(nz, 1500, 9000) * np.exp(-tt * 25) * 1.4 + lp(nz, 180) * (0.5 + 0.5 * np.sin(2 * np.pi * 3 * tt + np.sin(2 * np.pi * 0.7 * tt))) * np.minimum(1, tt / 0.04) * np.exp(-tt * 1.3) * 2.4
+        elif kind == 'zap':        # electric buzz / arc
+            ph = 2 * np.pi * np.cumsum(120 + 40 * np.sin(2 * np.pi * 9 * tt)) / SR
+            y = np.sign(np.sin(ph)) * 0.35 * (0.5 + 0.5 * (rng.random(L) > 0.6)) + bp(nz, 2500, 8000) * 0.4
+            y = y * np.minimum(1, tt / 0.01) * np.minimum(1, (D - tt) / 0.1)
+        elif kind == 'ekg':        # heart monitor beep
+            y = np.sin(2 * np.pi * 1000 * tt) * np.minimum(1, tt / 0.005) * np.minimum(1, (D - tt) / 0.02) * 0.5
+        elif kind == 'flat':       # flatline tone
+            y = np.sin(2 * np.pi * 1000 * tt) * np.minimum(1, tt / 0.01) * np.minimum(1, (D - tt) / 0.2) * 0.45
+        elif kind == 'rain':       # rain bed
+            y = bp(nz, 1200, 7000) * 0.5 * np.minimum(1, tt / 0.3) * np.minimum(1, (D - tt) / 0.3) + (rng.random(L) > 0.9985) * 1.0 * 0.4
+        elif kind == 'thud':
+            f = 120 * np.exp(-tt * 10) + 45; y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 9) + lp(nz, 400) * np.exp(-tt * 20) * 0.5
+        elif kind == 'slam':
+            y = lp(nz, 900) * np.exp(-tt * 18) * 1.6 + np.sin(2 * np.pi * 70 * tt) * np.exp(-tt * 12)
+        elif kind == 'sizzle':
+            y = bp(nz, 4000, 11000) * (0.4 + 0.6 * (rng.random(L) > 0.97)) * np.minimum(1, tt / 0.02) * np.exp(-tt * 1.8) * 0.9
         else:
             y = nz * 0
         out[i:i + L, 0] += y * g; out[i:i + L, 1] += y * g
