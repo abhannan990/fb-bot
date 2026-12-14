@@ -1,0 +1,134 @@
+{
+ "title": "He Kept Fighting World War 2 for 29 Years After It Ended",
+ "duration": 32.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "World War Two ended in nineteen forty-five. This soldier kept fighting until nineteen seventy-four.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "December nineteen forty-four. Hiroo Onoda lands on a small island in the Philippines.",
+   "at": 3.0,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "His orders: never surrender. Never take your own life.",
+   "at": 5.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "A year later, planes drop leaflets. The war is over.",
+   "at": 8.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He reads them, and decides they are an enemy trick.",
+   "at": 10.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So he stays in the jungle. Rain, heat, bananas, and stolen rice.",
+   "at": 13.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "His men are gone, one by one. By nineteen seventy-two, he is alone.",
+   "at": 15.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Then a young traveller from Japan walks into the jungle, looking for him.",
+   "at": 18.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Onoda says he will only stop if his commander orders it.",
+   "at": 21.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "So Japan flies his old commander to the island.",
+   "at": 23.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "He reads the order out loud. And Onoda finally lowers his rifle.",
+   "at": 26.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "Twenty-nine years, fighting a war that was already over.",
+   "at": 29.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.0
+  ]
+ },
+ "fx": {}
+}
