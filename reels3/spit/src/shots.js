@@ -280,6 +280,11 @@ function spitShot(fly) {
       if (fly) jet(t * slow * 1.4, m, V(2.6, 1.4, 0.5));
       const hp = d.headPos();
       if (!fly) { place(c, [hp.x - 0.45, hp.y - 0.04, hp.z + lerp(1.2, 0.85, k)], [hp.x, hp.y - 0.06, hp.z]); c.fov = 32; return { bloom: 0.6, dof: { focus: 0.8, aperture: 0.002, maxblur: 0.01 } }; }
+      if (t > 1.15) {                                          // in-cut: ground level as it splats on the grass
+        const u = 0.74, lx = m.x + 2.6 * u, lz = m.z + 0.5 * u;
+        place(c, [lx - 0.7, 0.18, lz + 1.0], [lx, 0.05, lz]); c.fov = 38;
+        return { bloom: 0.8, dof: { focus: 1.2, aperture: 0.002, maxblur: 0.01 } };
+      }
       // low side angle, the spit arcs across frame toward the grass
       place(c, [hp.x + 0.25, 1.15, hp.z + 3.0], [hp.x + 0.35, 1.0, hp.z]); c.fov = 42;
       return { bloom: 0.8 };
@@ -318,5 +323,5 @@ function s_tv({ makeStage }) {
 
 const FN = [s_open, s_fight, s_mouth, s_lungs, s_airway, gaspShot(false), gaspShot(true), spitShot(false), spitShot(true), s_tv];
 // in-shot cuts (local seconds): each gets a zoom punch + whoosh
-export const INCUTS = { 0: [1.15] };
+export const INCUTS = { 0: [1.15], 8: [1.15] };
 export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, build: FN[i], cuts: INCUTS[i] || [] }));

@@ -11,7 +11,7 @@ for l in TL['lines']:
     for x in l.get('words', []): WD.setdefault((l['id'], re.sub(r"[^\w']", '', x['w'].lower())), x['s'])
 W = lambda line, word, fb: WD.get((line, word), fb)
 # in-shot cuts, same as src/shots.js INCUTS
-incuts = [B[0] + 1.15]
+incuts = [B[0] + 1.15, B[8] + 1.15]
 cuts = sorted(B[1:] + incuts)
 foley = [[c - 0.12, 'whoosh', 0.22, 0.3] for c in cuts]
 SPIT = B[8] + 0.05
