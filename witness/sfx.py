@@ -308,6 +308,39 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
             pn = prng.random(); y[k:k + m, 0] += ch * (1 - pn) * 0.6; y[k:k + m, 1] += ch * pn * 0.6
         fe = env(L0, [(0, 0), (0.3, 1), (L0 / SR - 0.3, 1), (L0 / SR, 0)])
         out[i0:i1] += y * fe[:, None] * ja
+    # pressure: submarine-thriller score [t0, t1, bpm, amp, root_hz, energy 0-2]
+    #   low detuned drone + filtered pulse on every beat (energy>=1) + high tense string cluster that swells (energy 2)
+    for g0, g1, bpm, ga, root, en in cue.get('pressure', []):
+        i0 = int(g0 * SR); i1 = min(n, int(g1 * SR)); L0 = i1 - i0
+        if L0 <= 0: continue
+        tt = np.arange(L0) / SR; seg = np.zeros((L0, 2)); beat = 60.0 / bpm
+        dr = sum(np.sign(np.sin(2 * np.pi * root / 2 * f * tt + ph)) for f, ph in ((1, 0), (1.004, 1.3), (0.996, 2.1))) / 3
+        dr = lp(dr, 220) * ga * 0.9
+        seg[:, 0] += dr; seg[:, 1] += np.roll(dr, 300)
+        if en >= 1:
+            ph = (tt % beat) / beat; pulse = np.sin(2 * np.pi * root / 4 * tt) * np.exp(-ph * 7) * ga * 1.6
+            seg += pulse[:, None]
+        if en >= 2:
+            sw = np.clip(tt / max(0.5, (g1 - g0)), 0, 1) ** 1.5
+            st = sum(np.sin(2 * np.pi * root * 4 * r_ * tt + r_) for r_ in (1, 1.059, 1.122, 1.189)) / 4
+            st = st * (0.6 + 0.4 * np.sin(2 * np.pi * 6 * tt)) * sw * ga * 0.5
+            seg[:, 0] += st; seg[:, 1] += np.roll(st, 120)
+        fe = env(L0, [(0, 0), (0.05, 1), (L0 / SR - 0.08, 1), (L0 / SR, 0)])
+        out[i0:i1] += seg * fe[:, None]
+    # sonar pings [t, amp] and klaxon alarm [t0, t1, amp]
+    for pt, pa in cue.get('sonar', []):
+        i = int(pt * SR); L = min(int(2.2 * SR), n - i)
+        if L <= 0: continue
+        t2 = np.arange(L) / SR; y = np.sin(2 * np.pi * 1180 * t2) * np.exp(-t2 * 2.2) * (1 - np.exp(-t2 * 300))
+        ech = np.zeros(L); d = int(0.35 * SR); ech[d:] = y[:-d] * 0.35
+        out[i:i + L, 0] += (y + ech) * pa; out[i:i + L, 1] += (y * 0.8 + ech * 1.2) * pa
+    for k0, k1, ka in cue.get('klaxon', []):
+        i0, i1 = int(k0 * SR), min(n, int(k1 * SR)); L0 = i1 - i0
+        if L0 <= 0: continue
+        t2 = np.arange(L0) / SR; on = (np.sin(2 * np.pi * 1.6 * t2) > 0).astype(float)
+        y = np.tanh(3 * np.sign(np.sin(2 * np.pi * 440 * t2)) * 0.4 + np.sin(2 * np.pi * 554 * t2) * 0.4) * on
+        y = bp(y, 300, 2500) * ka
+        out[i0:i1, 0] += y; out[i0:i1, 1] += y
     # foley: a sound on every action [t, kind, gain, len]
     for fx in cue.get('foley', []):
         ft, kind, g = fx[0], fx[1], fx[2]; ln = fx[3] if len(fx) > 3 else None

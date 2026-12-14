@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>zach-d-films</title>
+<style>
+  @font-face { font-family: 'Cap'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 720px; height: 1280px; }
+  canvas { display: block; }
+  #cap {
+    position: absolute; left: 50%; top: 975px; transform: translateX(-50%); text-align: center; white-space: nowrap;
+    font: 800 40px/1.15 'Cap', sans-serif; color: #f4f4f0; letter-spacing: 0.2px; padding: 8px 18px 10px; border-radius: 6px;
+    background: rgba(8,10,12,0.72); box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  }
+  #cap:empty { display: none; }
+  @font-face { font-family: 'Lab'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2') format('woff2'); font-weight: 900; }
+  #lab { position: absolute; left: 50%; top: 200px; white-space: nowrap; transform-origin: 50% 50%;
+    font: 900 64px/1 'Lab', 'Cap', sans-serif; color: #111; padding: 12px 24px 14px; letter-spacing: 3px;
+    background: repeating-linear-gradient(135deg, #f2c21a 0 26px, #e8b40e 26px 52px); border: 5px solid #111;
+    box-shadow: 0 8px 30px rgba(0,0,0,.5); opacity: 0; }
+  #flash { position: absolute; inset: 0; pointer-events: none; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+  #hud { position: fixed; left: 730px; top: 10px; color: #aaa; font: 13px monospace; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"><div id="flash"></div><div id="fade"></div><div id="lab"></div><div id="cap"></div></div>
+<div id="hud"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
