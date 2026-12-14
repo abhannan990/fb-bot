@@ -213,6 +213,46 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
             if L > 0:
                 tt = np.arange(L) / SR; out[i:i + L] += (np.sin(2 * np.pi * root / 4 * tt) * np.exp(-tt * 10) * ma * 0.9)[:, None]
             tb += 2 * st_
+    # groove: real background music with sections [t0, t1, bpm, amp, root_hz, mode, energy]
+    #   mode 'major' (playful) / 'minor' (tense); energy 0 = plucks only, 1 = + bass + hats, 2 = + kick + clap
+    PROG = {'major': [(0, [0, 4, 7]), (9, [9, 12, 16]), (5, [5, 9, 12]), (7, [7, 11, 14])],
+            'minor': [(0, [0, 3, 7]), (8, [8, 12, 15]), (3, [3, 7, 10]), (10, [10, 14, 17])]}
+    for g0, g1, bpm, ga, root, mode, en in cue.get('groove', []):
+        beat = 60.0 / bpm; i0 = int(g0 * SR); i1 = min(n, int(g1 * SR)); seg = np.zeros((i1 - i0, 2))
+        nb = int((g1 - g0) / beat) + 1; prng = np.random.default_rng(int(g0 * 10) + 7)
+        def put(t_rel, y, pan=0.5):
+            j = int(t_rel * SR); L = min(len(y), len(seg) - j)
+            if j < 0 or L <= 0: return
+            seg[j:j + L, 0] += y[:L] * (1 - pan) * 2; seg[j:j + L, 1] += y[:L] * pan * 2
+        for b in range(nb):
+            tb = b * beat; bar = b // 4; br, ch = PROG[mode][bar % 4]
+            hz = lambda semi, o=0: root * 2 ** ((semi + 12 * o) / 12.0)
+            # arpeggio: 2 notes per beat, chord tones up an octave, marimba-ish
+            for h in range(2):
+                if h == 1 and prng.random() < 0.35: continue
+                note = ch[(b * 2 + h) % 3] + (12 if (b + h) % 5 == 0 else 0)
+                f = hz(note, 1); L = int(0.4 * SR); tt = np.arange(L) / SR
+                y = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * 4 * f * tt) * np.exp(-tt * 30)) * np.exp(-tt * (10 if mode == 'major' else 7))
+                put(tb + h * beat / 2, y * ga * (1.0 if h == 0 else 0.7), 0.35 + 0.3 * ((b + h) % 2))
+            if en >= 1:
+                # bass on 1 and the "and" of 2, hats on off-beats
+                for off, semi in ((0, br), (1.5 * beat, br + (7 if b % 4 == 3 else 0))):
+                    if b % 2 == 0 or off == 0:
+                        L = int(0.32 * SR); tt = np.arange(L) / SR; f = hz(semi, -1)
+                        y = np.tanh(2.2 * np.sin(2 * np.pi * f * tt)) * np.exp(-tt * 6) * 0.9
+                        put(tb + off, y * ga, 0.5)
+                L = int(0.05 * SR); nz = rng.normal(0, 1, L); hat = bp(nz, 6000, 12000) * np.exp(-np.arange(L) / SR * 90)
+                put(tb + beat / 2, hat * ga * 0.5, 0.65)
+            if en >= 2:
+                L = int(0.25 * SR); tt = np.arange(L) / SR
+                kick = np.sin(2 * np.pi * np.cumsum(50 + 110 * np.exp(-tt * 35)) / SR) * np.exp(-tt * 9)
+                put(tb, kick * ga * 1.6, 0.5)
+                if b % 2 == 1:
+                    L = int(0.14 * SR); nz = rng.normal(0, 1, L); clap = bp(nz, 900, 4000) * np.exp(-np.arange(L) / SR * 28)
+                    put(tb, clap * ga * 0.8, 0.5)
+        # fade the section edges a little so cuts between moods are clean
+        fe = env(len(seg), [(0, 0), (0.04, 1), (len(seg) / SR - 0.08, 1), (len(seg) / SR, 0)])
+        out[i0:i1] += seg * fe[:, None]
     # foley: a sound on every action [t, kind, gain, len]
     for fx in cue.get('foley', []):
         ft, kind, g = fx[0], fx[1], fx[2]; ln = fx[3] if len(fx) > 3 else None

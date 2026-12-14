@@ -186,7 +186,8 @@ function s_gullet({ makeStage }) {
     const beat = Math.pow(Math.max(0, Math.sin(t * 2 * Math.PI * 1.6)), 6);
     X.heart.scale.setScalar(0.62 * (1 + 0.14 * beat + 0.1 * range(t, hb - 0.1, hb + 0.1) * (1 - range(t, hb + 0.3, hb + 0.6))));
     const tgt = p.clone().lerp(X.heart.position, 0.25 * range(t, 1.2, 2.2));
-    lookFrom(c, tgt, lerp(0.62, 0.48, smooth(t / 2.9)), 0.55 - t * 0.12, 0.08, 30);
+    if (t < 1.45) lookFrom(c, tgt, lerp(0.62, 0.52, t / 1.45), 0.55 - t * 0.1, 0.08, 30);
+    else lookFrom(c, tgt, lerp(0.34, 0.28, range(t, 1.45, 2.9)), -0.75 + (t - 1.45) * 0.15, 0.18, 30);
     return { bloom: 1.2, exposure: 1.05, dof: { focus: c.position.distanceTo(tgt), aperture: 0.002, maxblur: 0.008 } };
   } };
 }
@@ -241,7 +242,7 @@ function s_acid({ makeStage }) {
   const R = stomachRoom(scene);
   const bub = bubbles(90, { area: 2.4, rise: 0.5, size: 0.045, y0: -0.6, seed: 3 }); scene.add(bub);
   const n = nail(); n.scale.setScalar(1.6); scene.add(n);
-  const fizz = bubbles(60, { area: 0.12, rise: 0.35, size: 0.022, y0: -0.58, seed: 8, life: 0.5, color: 0xeaffc0 }); scene.add(fizz);
+  const fizz = bubbles(60, { area: 0.12, rise: 0.35, size: 0.014, y0: -0.58, seed: 8, life: 0.5, color: 0xeaffc0 }); scene.add(fizz);
   const gl = glow(0x9cff40, 0.6); scene.add(gl);
   const c = cam(45);
   return { scene, camera: c, update(t) {
@@ -254,7 +255,8 @@ function s_acid({ makeStage }) {
     fizz.position.set(0.05, 0, 0.1); fizz.visible = t > 0.6;
     gl.position.set(0.05, -0.5, 0.1); gl.material.opacity = 0.4 + 0.3 * Math.sin(t * 20) * range(t, 0.6, 0.9);
     const k = smooth(t / 3);
-    place(c, [lerp(0.9, 0.55, k), lerp(-0.05, -0.2, k), lerp(1.4, 0.95, k)], [0.05, -0.3, 0.1]);
+    if (t < 1.5) place(c, [lerp(0.9, 0.6, k), lerp(-0.05, -0.18, k), lerp(1.4, 1.0, k)], [0.05, -0.3, 0.1]);
+    else place(c, [lerp(-0.3, -0.2, range(t, 1.5, 3)), -0.15, lerp(1.0, 0.85, range(t, 1.5, 3))], [0.05, -0.4, 0.1]);
     addShake(c, t, 0.6, 7);
     return { bloom: 0.45, exposure: 0.9, dof: { focus: c.position.distanceTo(V(0.05, -0.3, 0.1)), aperture: 0.004, maxblur: 0.01 } };
   } };
@@ -322,7 +324,8 @@ function s_rubber({ makeStage }) {
     const wob = t > snap ? Math.sin((t - snap) * 30) * Math.exp(-(t - snap) * 5) * 0.25 : 0;
     base.scale.set(1 + st * 2.4 + wob, 1 - st * 0.45 - wob * 0.4, 1 - st * 0.35);
     const k = smooth(t / 3.38);
-    place(c, [lerp(-0.25, 0.2, k), lerp(0.32, 0.27, k), lerp(0.85, 0.7, k)], [0, 0.25, 0]);
+    if (t < burst + 0.5) place(c, [lerp(-0.25, -0.1, range(t, 0, burst + 0.5)), 0.32, lerp(0.85, 0.65, range(t, 0, burst + 0.5))], [0, 0.25, 0]);
+    else place(c, [lerp(0.7, 0.5, range(t, burst + 0.5, 3.38)), 0.2, lerp(1.55, 1.35, range(t, burst + 0.5, 3.38))], [0, 0.25, 0]);
     if (t > snap) addShake(c, t, 2.5 * Math.exp(-(t - snap) * 4), 4);
     return { bloom: 0.5 };
   } };
@@ -352,7 +355,7 @@ function s_squeeze({ makeStage }) {
     // camera: tight on the stomach, then pulls back to the whole belly
     const k = smooth(range(t, shove - 0.3, eight + 0.4));
     const tgt = X.st.clone().lerp(X.S.clone().add(V(0, 0.04, 0)), k);
-    lookFrom(c, tgt, lerp(0.42, 0.95, k), 0.35 - k * 0.3, 0.12, 30);
+    lookFrom(c, tgt, t < shove ? lerp(0.42, 0.36, t / shove) : lerp(0.45, 0.95, k), t < shove ? 0.35 + t * 0.05 : -0.6 + k * 0.5, t < shove ? 0.12 : 0.2, 30);
     if (t > sq && t < shove + 0.3) addShake(c, t, 1.2 * pulse, 2);
     return { bloom: 1.2, dof: { focus: c.position.distanceTo(tgt), aperture: 0.0015, maxblur: 0.006 } };
   } };
@@ -423,7 +426,8 @@ function s_laugh({ makeStage }) {
     b.setFace({ smile: 1, wide: 0.2, brow: 0.5, look: [0.4, 0.5], blink: blinkAt(t, [1.2]) });
     const sur = range(t, 0.1, 0.3), laugh = range(t, three, three + 0.25);
     relax(m, t, { neck: [0.35, 0.25, 0], chest: [0.2, 0, 0], drop: -0.04, head: [0.1, 0, laugh * Math.sin(t * 14) * 0.05], spine: [-sur * 0.06 + laugh * 0.08, 0, 0], rSh: [0.05 - laugh * 0.6, 0, -0.14 - laugh * 0.2], rEl: [-0.3 - laugh * 1.6, 0, 0] });
-    m.setFace({ wide: sur * (1 - laugh), o: sur * 0.45 * (1 - laugh), brow: 0.8 * sur * (1 - laugh) + laugh * 0.3, smile: laugh, blink: laugh * 0.65, look: [-0.4, -0.4] });
+    m.setFace({ wide: sur * (1 - laugh), o: sur * 0.45 * (1 - laugh), brow: 0.8 * sur * (1 - laugh) + laugh * 0.3, smile: laugh, blink: laugh * 0.25, look: [-0.4, -0.4] });
+    if (t >= three) { const mh2 = m.headPos(); place(c, [mh2.x - 0.5, mh2.y - 0.1, mh2.z + 0.75], [mh2.x, mh2.y - 0.1, mh2.z]); return { dof: { focus: 0.9, aperture: 0.0015, maxblur: 0.008 } }; }
     const k = smooth(t / 2.29), bh = b.headPos(), mh = m.headPos();
     const mid = bh.clone().lerp(mh, 0.5);
     place(c, [mid.x + lerp(-0.3, 0.1, k), mid.y - 0.05, mid.z + lerp(1.85, 1.6, k)], [mid.x, mid.y - 0.04, mid.z]);
@@ -492,7 +496,8 @@ function s_ball({ makeStage }) {
     const al = range(t, blocks - 0.1, blocks + 0.1);
     alarm.scale.setScalar(0.2 + al * (0.25 + 0.12 * Math.sin(t * 18)));
     const k = smooth(range(t, 0, ballW));
-    lookFrom(c, mp.clone().lerp(X.S, 0.4 * (1 - k)), lerp(0.95, 0.45, k), 0.4 - k * 0.25, 0.12, 30);
+    if (t < ballW) lookFrom(c, mp.clone().lerp(X.S, 0.4 * (1 - k)), lerp(0.95, 0.5, k), 0.4 - k * 0.25, 0.12, 30);
+    else lookFrom(c, mp, lerp(0.42, 0.36, range(t, ballW, 4.04)), -0.3, 0.65, 30);
     if (t > blocks) addShake(c, t, 2.5 * Math.exp(-(t - blocks) * 3), 3);
     return { bloom: 1.3, flash: t > blocks ? [255, 0, 20, 0.22 * (0.5 + 0.5 * Math.sin(t * 16)) * Math.exp(-(t - blocks) * 1.5)] : null, dof: { focus: c.position.distanceTo(mp), aperture: 0.0015, maxblur: 0.006 } };
   } };
@@ -534,4 +539,6 @@ function s_doctor({ makeStage }) {
 }
 
 const FN = [s_chew, s_mom, s_dive, s_gullet, s_drop, s_acid, s_attack, s_rubber, s_squeeze, s_ride, s_flush, s_laugh, s_pack, s_ball, s_doctor];
-export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, build: FN[i] }));
+// in-shot cuts (local seconds): each gets a zoom punch + whoosh
+export const INCUTS = { 1: [at(4.25, 1)], 2: [0.62], 3: [1.45], 5: [1.5], 7: [at(16.84, 7) + 0.5], 8: [at(21.74, 8)], 11: [at(30.11, 11)], 13: [at(34.98, 13)] };
+export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, build: FN[i], cuts: INCUTS[i] || [] }));

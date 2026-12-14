@@ -123,6 +123,11 @@ window.renderAt = (t) => {
   const lt = t - def.start;
   const r = shot.update(lt, t) || {};
   const cam = shot.camera;
+  // editing: every cut (shot start + in-shot cuts) lands with a quick zoom punch that settles
+  const cuts = [0, ...(def.cuts || [])].filter(x => x <= lt);
+  const since = lt - cuts[cuts.length - 1];
+  const baseFov = cam.fov;
+  cam.fov = baseFov * (1 - 0.1 * Math.exp(-since * 9));
   cam.aspect = W / H; cam.updateProjectionMatrix();
   shot.scene.userData.sky.position.copy(cam.position);
   renderPass.scene = bokeh.scene = shot.scene;
@@ -137,6 +142,7 @@ window.renderAt = (t) => {
   renderer.toneMappingExposure = r.exposure ?? 1.0;
   grade.uniforms.uTime.value = t;
   composer.render();
+  cam.fov = baseFov;
   // captions + fades
   const c = CAPTIONS.filter(c => t >= c[0]).pop();
   capEl.textContent = c && (c[2] == null || t < c[2]) ? c[1] : '';
