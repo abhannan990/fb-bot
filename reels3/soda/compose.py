@@ -11,8 +11,8 @@ B = [b[0] for b in BEATS]; DUR = BEATS[-1][1]
 W = lambda w, l, beat, fb=0.0: WORD.get(f'{w}@l{l}', B[beat] + fb)
 HF = os.path.join(REPO, 'previews/ai/hf')
 AI = [
-    [os.path.join(HF, 'soda_crack.mp4'), 0.0, min(B[1], 2.45), 0.0],          # boy cracks the soda, capsule inside
-    [os.path.join(HF, 'soda_banned.mp4'), max(W('food', 13, 12, 4.0), DUR - 2.9), DUR, 0.0],   # boy's shocked reaction
+    [os.path.join(HF, 'soda_open.mp4'), 0.0, min(B[1], 2.6), 0.0],                 # man cracks the can: surprise at the fizz
+    [os.path.join(HF, 'soda_warm.mp4'), W('explodes', 13, 12, 1.7) - 0.15, DUR, 0.0],  # warm can bursts in his face
 ]
 AI = [a for a in AI if os.path.exists(a[0])]
 TMP = '/tmp/soda_compose'
