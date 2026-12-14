@@ -11,8 +11,8 @@ B = [b[0] for b in BEATS]; DUR = BEATS[-1][1]
 W = lambda w, l, beat, fb=0.0: WORD.get(f'{w}@l{l}', B[beat] + fb)
 HF = os.path.join(REPO, 'previews/ai/hf')
 AI = [   # rule 14 Dec: keep a clip only if the face stays the code character's face
-    [os.path.join(HF, 'chips_bite.mp4'), 0.0, min(B[1], 2.6), 0.0],                     # girl bites, cream squirts out
-    [os.path.join(HF, 'chips_dots.mp4'), W("that's", 12, 11, 2.0) - 0.1, DUR, 0.0],       # girl's amazed grin at the end
+    [os.path.join(HF, 'chips_open.mp4'), 0.0, min(B[1], 2.8), 0.0],          # grandpa pops the bag, peers in, grumpy
+    [os.path.join(HF, 'chips_laugh.mp4'), B[11] + 0.1, DUR, 0.0],             # grandpa laughs and crunches a chip
 ]
 AI = [a for a in AI if os.path.exists(a[0])]
 TMP = '/tmp/chips_compose'
