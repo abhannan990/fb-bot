@@ -18,13 +18,18 @@ const gl = new GLTFLoader();
 const [GLB, HDR, BV] = await Promise.all([gl.loadAsync(`./assets/${WHO}.glb`), new RGBELoader().loadAsync(`./assets/ph/hdri/${ROOM}_2k.hdr`), loadBVH('./assets/bvh/13_04.bvh')]);
 HDR.mapping = THREE.EquirectangularReflectionMapping;
 const PH = {};
-for (const n of ['WoodenTable_01', 'WoodenChair_01', 'desk_lamp_arm_01', 'wooden_bookshelf_worn', 'binder_notebook', 'ceramic_vase_03', 'mantel_clock_01', 'stationery_supplies']) PH[n] = (await gl.loadAsync(`./assets/ph/model/${n}/${n}.gltf`)).scene;
+for (const n of ['wooden_crate_01', 'WoodenTable_01', 'WoodenChair_01', 'desk_lamp_arm_01', 'wooden_bookshelf_worn', 'binder_notebook', 'ceramic_vase_03', 'mantel_clock_01', 'stationery_supplies']) PH[n] = (await gl.loadAsync(`./assets/ph/model/${n}/${n}.gltf`)).scene;
 const prop = (scene, n, pos, ry = 0, s = 1) => { const o = PH[n].clone(true); o.position.set(...pos); o.rotation.y = ry; o.scale.setScalar(s);
   o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); scene.add(o); return o; };
 const size = o => new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3());
 
 function mhPerson(scene) {
   const g = SkeletonUtils.clone(GLB.scene); scene.add(g);
+  // skin: physical material with a soft red sheen at grazing angles (reads like light scattering under real skin)
+  g.traverse(o => { if (o.isMesh && o.material && /\.(body|ears|lips)$/.test(o.material.name)) { const m0 = o.material;
+    const m = new THREE.MeshPhysicalMaterial({ name: m0.name, map: m0.map, normalMap: m0.normalMap, roughness: 0.52, metalness: 0,
+      sheen: +(QS.get('sheen') || 0.7), sheenColor: new THREE.Color(1.0, 0.45, 0.35), sheenRoughness: 0.45, specularIntensity: 0.55, color: m0.color });
+    if (m0.normalMap) m.normalScale = new THREE.Vector2(1.2, 1.2); o.material = m; } });
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; if (o.material) { o.material.side = THREE.FrontSide; if (o.material.transparent) { o.material.transparent = false; o.material.alphaTest = 0.5; o.material.depthWrite = true; } } if (/^Curves/.test(o.name)) o.visible = false; if (/\.body$/.test(o.material.name)) {   // body skin pokes through the shirt: sink the torso skin a few mm (only where clothes cover it)
         o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox, ex = bb.getSize(new THREE.Vector3());
         const up = ex.y >= ex.z ? 'y' : 'z', H = ex[up], lo = bb.min[up] + 0.46 * H, hi = bb.min[up] + 0.80 * H, cx = (bb.min.x + bb.max.x) / 2, wx = 0.11 * H;
@@ -73,12 +78,19 @@ function room(scene, P) {
   // floor that catches shadows (the photo floor is the background)
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.ShadowMaterial({ color: 0x000000, opacity: 0.55 })); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.001; fl.receiveShadow = true; scene.add(fl);
   // seat the boy: chair under his hips (pose at t=0)
-  // segment 1 (sit down) ends where segment 2 (chin in hand) must continue: shift segment 2 so the hips line up
+  // segment 1 (sit down, feet grounded) ends seated; the chair is fitted under his hips at that moment;
+  // segment 2 (chin in hand) keeps the hips on the seat (no feet correction while seated)
+  P.g.position.set(0, 0, 0);
   let M = mt(3.49); P.rig.pose(BV, M.t, { from: M.from, face: 0 }); const hip = P.B.Hips.getWorldPosition(V());
-  M = mt(3.5); P.rig.pose(BV, M.t, { from: M.from, face: 0 }); const h2 = P.B.Hips.getWorldPosition(V());
-  P.seg2 = V(hip.x - h2.x, 0, hip.z - h2.z);
-  const ch = prop(scene, 'WoodenChair_01', [0, 0, 0], +(QS.get('chr') || 0)); const cs = size(ch);
-  ch.scale.setScalar(0.8); ch.position.set(hip.x, 0, hip.z - 0.1);
+  M = mt(3.5); P.rig.pose(BV, M.t, { from: M.from, face: 0, seat: { ref: MOCAP_FROM, y: hip.y } }); const h2 = P.B.Hips.getWorldPosition(V());
+  P.seg2 = V(hip.x - h2.x, 0, hip.z - h2.z); P.seatY = hip.y;
+  // low seat (the actor sat on a low step-stool): an old wooden crate, scaled so its lid is right under him
+  const ch = prop(scene, 'wooden_crate_01', [0, 0, 0], 0.15); ch.updateMatrixWorld(true);
+  const cb = new THREE.Box3().setFromObject(ch), cc = cb.getCenter(V()), seatH = cb.max.y;
+  const sc = (hip.y - 0.075) / seatH; ch.scale.set(Math.min(1.1, Math.max(sc, 0.8)), sc, Math.min(1.1, Math.max(sc, 0.8)));
+  ch.position.set(hip.x - cc.x * ch.scale.x, 0, hip.z - 0.04 - cc.z * ch.scale.z);
+  prop(scene, 'WoodenChair_01', [hip.x - 1.0, 0, hip.z - 0.9], 0.5).scale.setScalar(0.85);
+  P.chairInfo = { seatH, sc };
   const tb = prop(scene, 'WoodenTable_01', [hip.x + 0.85, 0, hip.z - 0.05], Math.PI / 2); const ts = size(tb);
   const top = ts.y;
   const lamp = prop(scene, 'desk_lamp_arm_01', [hip.x + 0.75, top, hip.z - 0.25], -2.3);
@@ -136,7 +148,16 @@ function shot(i) { return ({ makeStage }) => {
   const P = mhPerson(scene); const R = room(scene, P); const S = SPEC[i];
   const c = cam(S.fov || 32);
   return { scene, camera: c, update(t, T) {
-    const M = mt(T); P.g.position.set(0, 0, 0); P.rig.pose(BV, M.t, { from: M.from, face: 0 }); if (T >= 3.5) { P.g.position.copy(P.seg2); P.g.updateMatrixWorld(true); }
+    const M = mt(T); P.g.position.set(0, 0, 0);
+    P.rig.pose(BV, M.t, T < 3.5 ? { from: M.from, face: 0 } : { from: M.from, face: 0, seat: { ref: MOCAP_FROM, y: P.seatY } });
+    if (T >= 3.5) { P.g.position.copy(P.seg2); P.g.updateMatrixWorld(true); }
+    { // keep the hand on the chin, never inside the neck: push it forward (along the face direction) when it gets close
+      const hb = P.B.Head.getWorldPosition(V()), ey = P.eyes(); const fw = ey.length ? ey[0].getWorldPosition(V()).add(ey[1] ? ey[1].getWorldPosition(V()) : ey[0].getWorldPosition(V())).multiplyScalar(0.5).sub(hb) : V(0, 0, 1);
+      fw.y = 0; fw.normalize();
+      for (const n of ['LeftHand', 'RightHand']) { const h = P.B[n].getWorldPosition(V()), rel = h.clone().sub(hb), ahead = rel.dot(fw), dist = Math.hypot(rel.x, rel.z);
+        if (T >= 6.8 && h.y > hb.y - 0.28 && dist < 0.16 && ahead < 0.075) P.rig.reach(n, h.clone().add(fw.clone().multiplyScalar(0.075 - ahead))); } }
+    if (QS.get('dbg')) { const hd0 = P.B.Head.getWorldPosition(V()), n1 = P.B.Neck1.getWorldPosition(V());
+      console.error('DBG', T.toFixed(2), JSON.stringify(P.chairInfo), ['RightHand', 'LeftHand'].map(n => { const h = P.B[n].getWorldPosition(V()); return n + ' head ' + h.distanceTo(hd0).toFixed(3) + ' neck1 ' + h.distanceTo(n1).toFixed(3) + ' dy ' + (h.y - hd0.y).toFixed(3) + ' dz ' + (h.z - hd0.z).toFixed(3); }).join(' | ')); }
     R.setOn(lampOn(T)); R.dm.uniforms.uT.value = T;
     const F = faceAt(T); P.setFace(F.f); for (const e of P.eyes()) e.rotation.set(F.lx, F.ly, 0);
     const hd = P.head.getWorldPosition(V()); R.cur = P.B.Hips.getWorldPosition(V());

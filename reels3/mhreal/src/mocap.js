@@ -48,25 +48,32 @@ export function makeRig(g, B) {
     const root = new THREE.Group(); root.add(S.Hips); const mixer = new THREE.AnimationMixer(root); mixer.clipAction(src.clip).play();
     return { S, rest, scale: legLen / srcLeg, root, mixer, dur: src.clip.duration };
   }
-  // opt: {yaw, from (s into clip), speed, loop, inPlace, travel scale}
+  // opt: {yaw|face, from (s into clip), speed, loop, inPlace, travel, smooth (s, averages the mocap over +-smooth to remove tremor),
+  //       ground (default true: feet on the floor), seat: {ref (clip time), y (world hips height at ref)} -> hips height follows the clip relative to ref}
+  const qAvg = qs => { const r = new THREE.Quaternion(0, 0, 0, 0), q0 = qs[0];
+    for (const q of qs) { const s = q.dot(q0) < 0 ? -1 : 1; r.x += q.x * s; r.y += q.y * s; r.z += q.z * s; r.w += q.w * s; } return r.normalize(); };
   function pose(src, t, opt = {}) {
     const A = aligned[src.clip.uuid] || (aligned[src.clip.uuid] = align(src));
-    let ct = (opt.from || 0) + t * (opt.speed || 1);
-    ct = opt.loop ? ct % A.dur : Math.min(ct, A.dur - 1e-3);
-    A.mixer.setTime(ct); A.root.updateMatrixWorld(true);
+    const clampT = x => opt.loop ? ((x % A.dur) + A.dur) % A.dur : Math.min(Math.max(x, 0), A.dur - 1e-3);
+    const ct = clampT((opt.from || 0) + t * (opt.speed || 1));
     let yaw = opt.yaw || 0;
     if (opt.face !== undefined) {   // turn the clip so the body faces world angle opt.face (0 = +z, toward a camera on +z) at its start
       if (A.f0 === undefined || A.f0k !== opt.from) { A.mixer.setTime(opt.from || 0); A.root.updateMatrixWorld(true);
         const sd = wp(A.S.LeftUpLeg).sub(wp(A.S.RightUpLeg)); sd.y = 0; const f = sd.cross(new THREE.Vector3(0, 1, 0));
-        A.f0 = Math.atan2(f.x, f.z); A.f0k = opt.from; A.mixer.setTime(ct); A.root.updateMatrixWorld(true); }
+        A.f0 = Math.atan2(f.x, f.z); A.f0k = opt.from; }
       yaw = opt.face - A.f0;
     }
     const Y = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
-    const W = {};
-    for (const n of order) {
-      if (!A.S[n]) { continue; }
-      W[n] = Y.clone().multiply(wq(A.S[n])).multiply(A.rest[n]);
+    const sm = opt.smooth ?? 0.06, K = sm > 0 ? 7 : 1;
+    const acc = {}, hp = [];
+    for (let k = 0; k < K; k++) {
+      const tt = clampT(ct + (K > 1 ? (k / (K - 1) - 0.5) * 2 * sm : 0));
+      A.mixer.setTime(tt); A.root.updateMatrixWorld(true);
+      for (const n of order) if (A.S[n]) (acc[n] = acc[n] || []).push(wq(A.S[n]));
+      hp.push(A.S.Hips.position.clone());
     }
+    const W = {};
+    for (const n of order) if (acc[n]) W[n] = Y.clone().multiply(qAvg(acc[n])).multiply(A.rest[n]);
     const gInv = wq(g).invert();
     for (const n of order) {
       const b = B[n]; if (!W[n]) { b.quaternion.copy(bind[n]); continue; }
@@ -74,17 +81,33 @@ export function makeRig(g, B) {
       b.quaternion.copy(pm.invert().multiply(W[n])); b.updateMatrixWorld(true);
     }
     // hips travel (model space) -> parent space
-    const sp = A.S.Hips.position.clone(); A.mixer.setTime(opt.from || 0); const s0 = A.S.Hips.position.clone(); A.mixer.setTime(ct);
-    const d = sp.sub(s0).multiplyScalar(A.scale * (opt.travel ?? 1)); d.y = 0; d.applyQuaternion(Y);
+    const sp = hp.reduce((a, v) => a.add(v), new THREE.Vector3()).divideScalar(hp.length);
+    A.mixer.setTime(opt.from || 0); const s0 = A.S.Hips.position.clone();
+    let yRef = null; if (opt.seat) { A.mixer.setTime(opt.seat.ref); yRef = A.S.Hips.position.y; }
+    const d = sp.clone().sub(s0).multiplyScalar(A.scale * (opt.travel ?? 1)); d.y = 0; d.applyQuaternion(Y);
     if (opt.inPlace) d.set(0, 0, 0);
     const local = d.clone().applyQuaternion(PwInv).divideScalar(parentScale);
     B.Hips.position.copy(hipsBindPos).add(local); g.updateMatrixWorld(true);
-    // ground the feet
     const gy = g.getWorldPosition(new THREE.Vector3()).y;
-    const low = Math.min(...['LeftToeBase', 'RightToeBase', 'LeftFoot', 'RightFoot'].map(n => wp(B[n]).y)) - gy;
-    const lift = new THREE.Vector3(0, toeRest - low, 0).applyQuaternion(PwInv).divideScalar(parentScale);
-    B.Hips.position.add(lift); g.updateMatrixWorld(true);
+    let lift;
+    if (opt.seat) {      // seated: hips height from the chair, plus the clip's own small up/down moves (no feet correction = no jitter)
+      const want = opt.seat.y + (sp.y - yRef) * A.scale, now = wp(B.Hips).y;
+      lift = new THREE.Vector3(0, want - now, 0);
+    } else if (opt.ground !== false) {
+      const low = Math.min(...['LeftToeBase', 'RightToeBase', 'LeftFoot', 'RightFoot'].map(n => wp(B[n]).y)) - gy;
+      lift = new THREE.Vector3(0, toeRest - low, 0);
+    } else lift = new THREE.Vector3();
+    B.Hips.position.add(lift.applyQuaternion(PwInv).divideScalar(parentScale)); g.updateMatrixWorld(true);
     return d;
   }
-  return { pose, bind, order };
+  // two-bone CCD nudge: move the end bone's joint (e.g. RightHand) to a world target using the two parent bones
+  function reach(endName, target, iters = 6) {
+    const end = B[endName], mid = end.parent, root = mid.parent;
+    for (let i = 0; i < iters; i++) for (const b of [mid, root]) {
+      const bp = wp(b), e = wp(end).sub(bp).normalize(), tv = target.clone().sub(bp).normalize();
+      const q = new THREE.Quaternion().setFromUnitVectors(e, tv);
+      const w = q.multiply(wq(b)); b.quaternion.copy(wq(b.parent).invert().multiply(w)); b.updateMatrixWorld(true);
+    }
+  }
+  return { pose, bind, order, reach };
 }
