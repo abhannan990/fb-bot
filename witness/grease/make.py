@@ -59,7 +59,7 @@ sfx = {   # base keys for witness.sfx; the real cues (groove, foley) are added b
 S = {'story': 'grease', 'res': [720, 1280], 'canvas': [1080, 1920], 'no_subs': True, 'fps': 24, 'end_card': 0.0,
      'end_title': ['', ''], 'beats': beats, 'titles': [], 'sfx': sfx}
 json.dump(S, open(os.path.join(H, 'shots.json'), 'w'), indent=1)
-script = {'title': 'Why You Never Throw Water On A Grease Fire', 'duration': round(script_t, 2), 'lines': lines,
+script = {'title': 'Why You Never Throw Water On A Grease Fire', 'channel': 'AH CRICKET', 'duration': round(script_t, 2), 'lines': lines,
           'voices': {N: ['a', 'am_michael', 1.08]}, 'fx': {}}
 json.dump(script, open(os.path.join(H, 'script.json'), 'w'), indent=1)
 print('reel', round(t, 2), 's', len(beats), 'beats', len(lines), 'lines')
