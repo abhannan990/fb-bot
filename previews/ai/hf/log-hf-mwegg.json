@@ -1,0 +1,17 @@
+[
+ {
+  "name": "mwegg_man",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 24.5
+ },
+ {
+  "name": "mwegg_friend",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "err": "You have exceeded your ZeroGPU quota (57s requested vs. 56s left). Try again in 4:07:00. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"
+ },
+ {
+  "name": "mwegg_friend",
+  "space": "r3gm/wan2-2-fp8da-aoti-preview",
+  "err": "You have exceeded your ZeroGPU quota (62s requested vs. 25s left). Try again in 4:06:59. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"
+ }
+]
