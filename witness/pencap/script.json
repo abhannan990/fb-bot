@@ -1,0 +1,134 @@
+{
+ "title": "That Tiny Hole in Your Pen Cap Could Save Your Life",
+ "duration": 28.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "You chew on your pen cap in class. Everyone does it.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 41
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "But look closer. Why is there a tiny hole in the top?",
+   "at": 2.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It's not for decoration, and it's not to stop the ink drying out.",
+   "at": 4.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Every year, some kids breathe in a pen cap by accident.",
+   "at": 7.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It can get stuck in the windpipe and block the air.",
+   "at": 9.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So pen makers punched a hole right through the cap.",
+   "at": 12.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Even when it gets stuck, air can still squeeze through,",
+   "at": 14.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "buying precious minutes to get help.",
+   "at": 16.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "There's even an international safety rule for pen caps.",
+   "at": 19.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "And that little hole in the side of the pen?",
+   "at": 21.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "It lets air in as the ink flows out, so the pen keeps writing.",
+   "at": 23.6,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "So maybe... stop chewing it.",
+   "at": 26.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 43
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
