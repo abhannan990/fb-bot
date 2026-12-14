@@ -1,12 +1,12 @@
 [
  {
-  "name": "note_cashier",
+  "name": "pencap_chew",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "s": 17.8
+  "s": 24.5
  },
  {
-  "name": "note_customer",
+  "name": "pencap_stop",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "s": 18.3
+  "s": 23.4
  }
 ]

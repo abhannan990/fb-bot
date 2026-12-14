@@ -1,0 +1,12 @@
+[
+ {
+  "name": "pencap_chew",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 24.5
+ },
+ {
+  "name": "pencap_stop",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 23.4
+ }
+]
