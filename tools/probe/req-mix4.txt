@@ -1,0 +1,4 @@
+# mix 4: low res fits the anonymous quota. Pose Retarget = the photo person does our mocap motion (full photoreal body)
+animate.py nightface tools/probe/in/night-face.mp4 previews/probe/mix1/ref-nightface.png swap 2 Low_Res
+animate.py mompose tools/probe/in/mom-talk.mp4 previews/probe/mix3/ref-momtalk.png pose 2 Low_Res
+animate.py nightpose tools/probe/in/night-face.mp4 previews/probe/mix1/ref-nightface.png pose 2 Low_Res
