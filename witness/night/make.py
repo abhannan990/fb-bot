@@ -6,7 +6,8 @@ H = os.path.dirname(os.path.abspath(__file__))
 N = 'narrator'
 E = lambda emo=0.75, cfg=0.35, seed=7: {'emo': emo, 'cfg': cfg, 'seed': seed}
 BEATS = [
-    (0, 2.2, [(0.1, N, 'Every night at three oh seven...', E(0.7, 0.3, 21))]),          # phone on nightstand lights 3:07, flash
+    (23, 3.2, [(0.1, N, 'I asked Claude: what if your phone took a photo of you every night... by itself?', E(0.6, 0.35, 3))]),   # guy at his PC typing to Claude
+    (0, 2.2, [(0.0, N, 'Every night at three oh seven...', E(0.7, 0.3, 21))]),          # phone on nightstand lights 3:07, flash
     (1, 1.8, [(0.0, N, 'his phone took a photo. By itself.', E(0.8))]),                  # boy asleep, flash pops
     (2, 2.2, [(0.0, N, 'He found them every morning.', E(0.7))]),                        # boy sits up on bed edge, phone glow
     (3, 2.2, [(0.0, N, 'Dozens of photos. All the same.', E(0.75))]),                     # POV phone gallery grid
