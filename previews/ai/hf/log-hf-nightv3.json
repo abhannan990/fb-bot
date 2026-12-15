@@ -1,0 +1,17 @@
+[
+ {
+  "name": "night_sleep",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 22.7
+ },
+ {
+  "name": "night_phone",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 18.0
+ },
+ {
+  "name": "night_turn",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 18.7
+ }
+]

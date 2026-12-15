@@ -1,12 +1,17 @@
 [
  {
-  "name": "wash_dad",
+  "name": "night_sleep",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "s": 21.3
+  "s": 22.7
  },
  {
-  "name": "wash_girl",
+  "name": "night_phone",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "s": 17.4
+  "s": 18.0
+ },
+ {
+  "name": "night_turn",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 18.7
  }
 ]
