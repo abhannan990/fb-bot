@@ -13,6 +13,22 @@ const smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); };
 const gl = new GLTFLoader();
 const GLBS = {};
 let IDLE = null;
+
+// procedural iris: pupil, radial fibres, lighter collarette, dark limbal ring (uv.y = 1 at the pupil centre, 0 at the limbus)
+const _irisCache = {};
+function irisTex(hex) { if (_irisCache[hex]) return _irisCache[hex];
+  const W = 256, Hh = 128, cv = document.createElement('canvas'); cv.width = W; cv.height = Hh; const x = cv.getContext('2d'), im = x.createImageData(W, Hh);
+  const R = ((hex >> 16) & 255) * 1.25, G = ((hex >> 8) & 255) * 1.25, Bc = (hex & 255) * 1.25; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const fib = new Float32Array(W); for (let u = 0; u < W; u++) fib[u] = rnd(); for (let k = 0; k < 2; k++) for (let u = 0; u < W; u++) fib[u] = (fib[u] + fib[(u + 1) % W]) / 2;
+  for (let yy = 0; yy < Hh; yy++) { const rad = yy / (Hh - 1);   // 0 = centre (canvas top), 1 = limbus
+    for (let u = 0; u < W; u++) { let k;
+      const pupil = 1 - THREE.MathUtils.smoothstep(rad, 0.4, 0.46);
+      const coll = Math.exp(-((rad - 0.55) ** 2) / 0.004) * 0.5, limb = THREE.MathUtils.smoothstep(rad, 0.8, 0.98);
+      const f = 0.75 + 0.5 * fib[u] + 0.25 * Math.sin(u * 0.9 + rad * 9) * fib[(u * 7) % W];
+      k = f * (1 + coll) * (1 - limb * 0.7);
+      const i = (yy * W + u) * 4; im.data[i] = (R * k) * (1 - pupil) + 6 * pupil; im.data[i + 1] = (G * k) * (1 - pupil) + 5 * pupil; im.data[i + 2] = (Bc * k) * (1 - pupil) + 5 * pupil; im.data[i + 3] = 255; } }
+  x.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return (_irisCache[hex] = t); }
+
 export async function loadCast(names) {
   IDLE = await loadBVH('./assets/bvh/56_07.bvh');
   for (const n of names) if (!GLBS[n]) GLBS[n] = await gl.loadAsync(`./assets/${n}.glb`);
@@ -52,6 +68,18 @@ export function makeReal(opts = {}) {
       const HB = +(QS.get('hbias') || 1.8);   // softer strand edges: alpha from a blurrier mip level (alpha-to-coverage turns it into a soft fade)
       h.onBeforeCompile = sd => { sd.fragmentShader = sd.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
         diffuseColor.a = min(diffuseColor.a, texture2D(map, vMapUv, ${HB.toFixed(2)}).a * 1.15);`); }; h.customProgramCacheKey = () => 'hairsoft' + HB; } });
+  // soft edges (Zack-level hairline, brows, lashes): solid core pass + a blended pass for the thin wispy ends, instead of a hard cut-out
+  if (!QS.get('nosoft')) { const add = [];
+    g.traverse(o => { if (!o.isMesh || !o.material || !o.material.map) return; const n = o.name + ' ' + o.material.name;
+      const isHair = !!o.userData.hair, isBrow = /eyebrow/i.test(n), isLash = /eyelash/i.test(n); if (!isHair && !isBrow && !isLash) return;
+      const core = o.material; core.alphaToCoverage = false; core.alphaTest = isHair ? +(QS.get('hcore') || 0.95) : 0.75;
+      if (isBrow || isLash) { core.color = new THREE.Color(isBrow ? 0x3a2a20 : 0x1a120e); }
+      const soft = core.clone(); soft.alphaTest = 0.01; soft.transparent = true; soft.depthWrite = false; soft.alphaToCoverage = false;
+      if (isBrow || isLash) soft.opacity = isBrow ? 0.8 : 0.7;
+      if (core.onBeforeCompile) { soft.onBeforeCompile = core.onBeforeCompile; soft.customProgramCacheKey = () => core.customProgramCacheKey() + 'soft'; }
+      const c = o.clone(); c.material = soft; c.renderOrder = isHair ? 1 : 2; c.castShadow = false; c.userData = { softOf: o }; add.push([o.parent, c]);
+      if (isLash || isBrow) { o.userData.softTwin = c; } });
+    for (const [p, c] of add) p.add(c); }
   const B = {}; g.traverse(o => { if (o.isBone) B[o.name] = o; });
   g.updateMatrixWorld(true);
   // own eyes on the Head bone (can look around)
@@ -63,8 +91,20 @@ export function makeReal(opts = {}) {
       const bb = new THREE.Box3().setFromPoints(L), c = bb.getCenter(V()), r = (bb.max.y - bb.min.y) / 2;
       const eg = new THREE.Group(); H.add(eg); eg.position.copy(H.worldToLocal(c.clone()));
       const wh = new THREE.Mesh(new THREE.SphereGeometry(r * 0.9, 32, 24), new THREE.MeshPhysicalMaterial({ color: 0xf4f1ee, roughness: 0.15, clearcoat: 1 }));
-      const iris = new THREE.Mesh(new THREE.SphereGeometry(r * 0.91, 32, 24, 0, Math.PI * 2, 0, 0.57), new THREE.MeshPhysicalMaterial({ color: opts.iris ?? 0x4a3322, roughness: 0.2, clearcoat: 1 }));
-      const pup = new THREE.Mesh(new THREE.SphereGeometry(r * 0.92, 32, 24, 0, Math.PI * 2, 0, 0.28), new THREE.MeshStandardMaterial({ color: 0x060606, roughness: 0.2 }));
+      const real = !QS.get('oldeyes');
+      const iris = new THREE.Mesh(new THREE.SphereGeometry(r * 0.91, 48, 24, 0, Math.PI * 2, 0, real ? 0.6 : 0.57), real ? new THREE.MeshPhysicalMaterial({ map: irisTex(opts.iris ?? 0x4a3322), roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.05 }) : new THREE.MeshPhysicalMaterial({ color: opts.iris ?? 0x4a3322, roughness: 0.2, clearcoat: 1 }));
+      const pup = new THREE.Mesh(new THREE.SphereGeometry(r * 0.92, 32, 24, 0, Math.PI * 2, 0, 0.28), new THREE.MeshStandardMaterial({ color: 0x060606, roughness: 0.2 })); pup.visible = !real;
+      if (real) { wh.material.color.set(0xece3dc); wh.material.roughness = 0.12;
+        // lid shadow: a still shell (does not turn with the eye), dark at the top and the corners, like the upper lid and lashes shading a real eye
+        const sg = new THREE.SphereGeometry(r * 0.935, 40, 30), sp = sg.attributes.position, col = new Float32Array(sp.count * 4);
+        for (let i = 0; i < sp.count; i++) { const y = sp.getY(i) / r, x = sp.getX(i) / r, z = sp.getZ(i) / r;
+          const top = THREE.MathUtils.smoothstep(y, -0.05, 0.55), side = THREE.MathUtils.smoothstep(Math.abs(x), 0.35, 0.8), bot = THREE.MathUtils.smoothstep(-y, 0.35, 0.8);
+          col[i * 4 + 3] = Math.min(0.85, top * 0.8 + side * 0.4 + bot * 0.2) * (z > -0.2 ? 1 : 0); }
+        sg.setAttribute('color', new THREE.BufferAttribute(col, 4));
+        const sh = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ color: 0x1a0d08, vertexColors: true, transparent: true, depthWrite: false }));
+        const shp = new THREE.Group(); H.add(shp); shp.position.copy(eg.position); shp.add(sh); sh.renderOrder = 3;
+        const fz = H.worldToLocal(c.clone().add(V(0, 0, 1))).sub(eg.position).normalize(), fy = H.worldToLocal(c.clone().add(V(0, 1, 0))).sub(eg.position).normalize();
+        shp.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V().crossVectors(fy, fz).normalize(), fy, fz)); (H.userData.shells = H.userData.shells || []).push(shp); }
       const fwd = H.worldToLocal(c.clone().add(V(0, 0, 1))).sub(eg.position).normalize();
       for (const m of [iris, pup]) m.quaternion.setFromUnitVectors(V(0, 1, 0), fwd);
       eg.add(wh, iris, pup); (H.userData.eyes = H.userData.eyes || []).push(eg);
@@ -82,6 +122,12 @@ export function makeReal(opts = {}) {
         for (const i of cand) { const d = (bp.getX(i) - x) ** 2 + (bp.getY(i) - y) ** 2 + (bp.getZ(i) - z) ** 2; if (d < best) { best = d; bi = i; } } near[v] = best < 0.0004 ? bi : -1; }
       o.geometry.morphAttributes.position = bm.map(a => { const arr = new Float32Array(gp.count * 3); for (let v = 0; v < gp.count; v++) if (near[v] >= 0) { arr[v * 3] = a.getX(near[v]); arr[v * 3 + 1] = a.getY(near[v]); arr[v * 3 + 2] = a.getZ(near[v]); } return new THREE.BufferAttribute(arr, 3); });
       o.geometry.morphTargetsRelative = true; o.updateMorphTargets(); o.morphTargetDictionary = { ...body.morphTargetDictionary }; o.morphTargetInfluences = new Array(keys.length).fill(0); });
+    // teeth: warm ivory enamel, soft sheen, darker toward the back of the mouth (not the cold grey of the default material)
+    g.traverse(o => { if (!o.isMesh || !o.material || !/teeth/i.test(o.name + o.material.name)) return;
+      const m = new THREE.MeshPhysicalMaterial({ map: o.material.map || null, color: new THREE.Color(QS.get('tc') || 0xfff3df), roughness: 0.32, clearcoat: 0.5, clearcoatRoughness: 0.2, sheen: 0.3, sheenColor: new THREE.Color(1, 0.9, 0.8) });
+      o.geometry.computeBoundingBox(); const zb = o.geometry.boundingBox, zmin = zb.min.z, zmax = zb.max.z, pa = o.geometry.attributes.position, col = new Float32Array(pa.count * 3);
+      for (let i = 0; i < pa.count; i++) { const k = 0.35 + 0.65 * THREE.MathUtils.smoothstep((pa.getZ(i) - zmin) / (zmax - zmin), 0.2, 0.85); col[i * 3] = k; col[i * 3 + 1] = k * 0.97; col[i * 3 + 2] = k * 0.93; }
+      o.geometry.setAttribute('color', new THREE.BufferAttribute(col, 3)); m.vertexColors = true; m.name = o.material.name; o.material = m; o.castShadow = false; });
     // lower teeth + tongue drop with the jaw (lesson 15 Dec: an open mouth must never show still lower teeth)
     const jk = body.morphTargetDictionary.jawOpen;
     if (jk !== undefined && !QS.get('nojawteeth')) { const ja = bm[jk];
@@ -93,11 +139,16 @@ export function makeReal(opts = {}) {
         const par = new Int32Array(gp.count).map((_, i) => i), f = i => { while (par[i] !== i) i = par[i] = par[par[i]]; return i; };
         const ix = o.geometry.index; if (ix) for (let t = 0; t < ix.count; t += 3) { const r0 = f(ix.getX(t)); par[f(ix.getX(t + 1))] = r0; par[f(ix.getX(t + 2))] = r0; }
         const isl = new Map(); for (let v = 0; v < gp.count; v++) { const r = f(v); if (!isl.has(r)) isl.set(r, []); isl.get(r).push(v); }
+        let ylo = 1e9, yhi = -1e9; for (const vs of isl.values()) { let y = 0; for (const v of vs) y += gp.getY(v); y /= vs.length; ylo = Math.min(ylo, y); yhi = Math.max(yhi, y); }
+        const split = (ylo + yhi) / 2 + +(QS.get('tsp') || -0.001);   // between the lower and upper rows (bbox centre is skewed by the gums)
         for (const vs of isl.values()) { let cx = 0, cy = 0, cz = 0; for (const v of vs) { cx += gp.getX(v); cy += gp.getY(v); cz += gp.getZ(v); } cx /= vs.length; cy /= vs.length; cz /= vs.length;
-          if (!tg && cy > mid) continue;
-          let best = 1e9, bi = -1; for (const i of jc) { if (bp.getY(i) > cy + 0.005) continue; const d = (bp.getX(i) - cx) ** 2 * 4 + (bp.getY(i) - cy) ** 2 + (bp.getZ(i) - cz) ** 2; if (d < best) { best = d; bi = i; } }
-          if (bi < 0) continue; const k = (tg ? 0.6 : 1) * +(QS.get('tk') || 0.85);
-          for (const v of vs) { A[v * 3 + 1] = ja.getY(bi) * k; A[v * 3 + 2] = ja.getZ(bi) * k; } }
+          if (QS.get('dbg') && !tg) console.error('TI', vs.length, cx.toFixed(3), cy.toFixed(3), cz.toFixed(3), 'mid', mid.toFixed(3));
+          if (!tg && cy > split) { const uy = +(QS.get('uy') || 0.006), uz = +(QS.get('uz') || 0.001); for (const v of vs) { A[v * 3 + 1] = -uy; A[v * 3 + 2] = uz; } continue; }   // upper row peeks below the lip when the mouth opens
+          // rigid: follow the lower-lip/chin vertex that drops the most near this island's x
+          let best = -1, bi = -1; for (const i of jc) { if (Math.abs(bp.getX(i) - cx) > 0.01 || bp.getY(i) > cy + 0.01) continue; const m = -ja.getY(i); if (m > best) { best = m; bi = i; } }
+          if (bi < 0) continue; const k = (tg ? +(QS.get('tgk') || 1.05) : 1) * +(QS.get('tk') || 0.8);
+          if (QS.get('dbg')) console.error('ISL', o.name, vs.length, cy.toFixed(3), 'dy', ja.getY(bi).toFixed(4), ja.getZ(bi).toFixed(4));
+          for (const v of vs) { A[v * 3 + 1] = ja.getY(bi) * k - (tg ? 0.003 : 0); A[v * 3 + 2] = ja.getZ(bi) * k - (tg ? 0.006 : 0); } }
         if (QS.get('dbg')) console.error('TEETH', o.name, isl.size, 'islands');
         o.geometry.morphAttributes.position = arrs.map(a => new THREE.BufferAttribute(a, 3));
         o.geometry.morphTargetsRelative = true; o.updateMorphTargets(); o.morphTargetDictionary = { ...body.morphTargetDictionary }; o.morphTargetInfluences = new Array(keys.length).fill(0); }); }
@@ -131,6 +182,7 @@ export function makeReal(opts = {}) {
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(${hcol.r.toFixed(3)}, ${hcol.g.toFixed(3)}, ${hcol.b.toFixed(3)}) * (0.8 + 0.4 * fract(sin(dot(floor(vMapUv * 900.0), vec2(12.9898, 78.233))) * 43758.5)), vHairw);`); };
       body.material.customProgramCacheKey = () => 'hairw' + opts.who; }
   }
+  if (QS.get('hide')) g.traverse(o => { if (o.isMesh && new RegExp(QS.get('hide'), 'i').test(o.name + ' ' + (o.material && o.material.name))) o.visible = false; });
   const morphs = []; g.traverse(o => { if (o.isMesh && o.morphTargetDictionary) morphs.push(o); });
   const meshes = []; g.traverse(o => { if (o.isMesh) meshes.push(o); });
   // size: scale so the top of the head is at opts.height (cartoon framings stay valid)
@@ -162,7 +214,7 @@ export function makeReal(opts = {}) {
       const jaw = f.jaw || 0, o = f.o || 0, wide = f.wide || 0, brow = f.brow || 0, sm = f.smile || 0, bl = f.blink || 0, worry = f.worry || 0, puff = f.puff || 0;
       look = f.look || [0, 0];
       const v = { jawOpen: clamp(jaw * 0.85 + o * 0.35), mouthFunnel: o * 0.6 + puff * 0.2, mouthPucker: puff * 0.5,
-        eyeWideLeft: wide * 0.8, eyeWideRight: wide * 0.8, eyeBlinkLeft: Math.max(bl, sm > 0.5 ? (sm - 0.5) * 0.4 : 0), eyeBlinkRight: Math.max(bl, sm > 0.5 ? (sm - 0.5) * 0.4 : 0),
+        eyeWideLeft: wide * +(QS.get('ew') || 0.25), eyeWideRight: wide * +(QS.get('ew') || 0.25), eyeBlinkLeft: Math.max(bl, sm > 0.5 ? (sm - 0.5) * 0.4 : 0), eyeBlinkRight: Math.max(bl, sm > 0.5 ? (sm - 0.5) * 0.4 : 0),
         browInnerUp: Math.max(0, brow) * 0.8 + worry * 0.6, browOuterUpLeft: Math.max(0, brow) * 0.6 + wide * 0.3, browOuterUpRight: Math.max(0, brow) * 0.6 + wide * 0.3,
         browDownLeft: Math.max(0, -brow) * 0.9, browDownRight: Math.max(0, -brow) * 0.9,
         mouthSmileLeft: Math.max(0, sm) * 0.75, mouthFrownLeft: Math.max(0, -sm) * 0.8 + worry * 0.25, mouthPressLeft: Math.max(0, -brow) * 0.3,
@@ -180,7 +232,7 @@ export function makeReal(opts = {}) {
         float fr = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 2.2);
         gl_FragColor = vec4(vec3(${c.r.toFixed(3)}, ${c.g.toFixed(3)}, ${c.b.toFixed(3)}) * (0.6 + fr * 1.4), 0.05 + fr * 0.85);`); };
       for (const m of meshes) { m.material = xm; m.castShadow = false; m.renderOrder = 2; if (/teeth|tongue/i.test(m.name)) m.visible = false; }
-      for (const e of B.Head.userData.eyes || []) e.visible = false;
+      for (const e of B.Head.userData.eyes || []) e.visible = false; for (const e of B.Head.userData.shells || []) e.visible = false;
       return xm;
     },
   };
