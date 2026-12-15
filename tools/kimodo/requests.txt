@@ -6,3 +6,5 @@ look_corner | 5 | A person stands still, slowly turns the head and upper body to
 tape_camera | 6 | A person stands at a desk, picks up a small object with both hands and presses it carefully with the thumbs.
 walk_in | 6 | A person walks into a room, stops, and looks around slowly.
 laptop_type | 6 | A person sits at a desk and types on a laptop, then stops and leans toward the screen.
+coin_look | 6 | A person stands holding a small object in the right hand, raises it close to the face and looks at it closely, turns it slowly, then looks up and smiles.
+coin_feel | 5 | A person stands with eyes closed, rubbing a small object between the fingers of the right hand held at chest height, head tilted slightly, concentrating.
