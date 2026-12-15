@@ -1,0 +1,738 @@
+{
+ "named_endpoints": {
+  "/animate_scene": {
+   "parameters": [
+    {
+     "label": "Input Video",
+     "parameter_name": "input_video",
+     "parameter_has_default": false,
+     "parameter_default": null,
+     "type": {
+      "$defs": {
+       "FileDataMeta": {
+        "properties": {
+         "_type": {
+          "const": "gradio.FileData",
+          "title": "Type",
+          "type": "string"
+         }
+        },
+        "required": [
+         "_type"
+        ],
+        "title": "FileDataMeta",
+        "type": "object"
+       }
+      },
+      "properties": {
+       "path": {
+        "title": "Path",
+        "type": "string"
+       },
+       "url": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Url"
+       },
+       "size": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Size"
+       },
+       "orig_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Orig Name"
+       },
+       "mime_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Mime Type"
+       },
+       "is_stream": {
+        "default": false,
+        "title": "Is Stream",
+        "type": "boolean"
+       },
+       "meta": {
+        "$ref": "#/$defs/FileDataMeta"
+       }
+      },
+      "required": [
+       "path"
+      ],
+      "title": "FileData",
+      "type": "object",
+      "additional_description": "The FileData class is a subclass of the GradioModel class that represents a file object within a Gradio interface. It is used to store file data and metadata when a file is uploaded.\n\nAttributes:\n    path: The server file path where the file is stored.\n    url: The normalized server URL pointing to the file.\n    size: The size of the file in bytes.\n    orig_name: The original filename before upload.\n    mime_type: The MIME type of the file.\n    is_stream: Indicates whether the file is a stream.\n    meta: Additional metadata used internally (should not be changed)."
+     },
+     "python_type": {
+      "type": "filepath",
+      "description": "The FileData class is a subclass of the GradioModel class that represents a file object within a Gradio interface. It is used to store file data and metadata when a file is uploaded.\n\nAttributes:\n    path: The server file path where the file is stored.\n    url: The normalized server URL pointing to the file.\n    size: The size of the file in bytes.\n    orig_name: The original filename before upload.\n    mime_type: The MIME type of the file.\n    is_stream: Indicates whether the file is a stream.\n    meta: Additional metadata used internally (should not be changed)."
+     },
+     "component": "Video",
+     "example_input": {
+      "path": "https://github.com/gradio-app/gradio/raw/main/gradio/media_assets/videos/world.mp4",
+      "meta": {
+       "_type": "gradio.FileData"
+      },
+      "orig_name": "world.mp4",
+      "url": "https://github.com/gradio-app/gradio/raw/main/gradio/media_assets/videos/world.mp4"
+     }
+    },
+    {
+     "label": "Max Duration",
+     "parameter_name": "max_duration_s",
+     "parameter_has_default": true,
+     "parameter_default": 2,
+     "type": {
+      "type": "number",
+      "description": "numeric value between 2 and 20"
+     },
+     "python_type": {
+      "type": "float",
+      "description": ""
+     },
+     "component": "Slider",
+     "example_input": 2
+    },
+    {
+     "label": "Ref Image",
+     "parameter_name": "edited_frame",
+     "parameter_has_default": false,
+     "parameter_default": null,
+     "type": {
+      "properties": {
+       "path": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Path to a local file",
+        "title": "Path"
+       },
+       "url": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Publicly available url or base64 encoded image",
+        "title": "Url"
+       },
+       "size": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Size of image in bytes",
+        "title": "Size"
+       },
+       "orig_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Original filename",
+        "title": "Orig Name"
+       },
+       "mime_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "mime type of image",
+        "title": "Mime Type"
+       },
+       "is_stream": {
+        "default": false,
+        "description": "Can always be set to False",
+        "title": "Is Stream",
+        "type": "boolean"
+       },
+       "meta": {
+        "additionalProperties": true,
+        "default": {
+         "_type": "gradio.FileData"
+        },
+        "title": "Meta",
+        "type": "object"
+       }
+      },
+      "title": "ImageData",
+      "type": "object",
+      "additional_description": "A local filepath or publicly available URL."
+     },
+     "python_type": {
+      "type": "filepath",
+      "description": "A local filepath or publicly available URL."
+     },
+     "component": "Image",
+     "example_input": {
+      "path": "https://raw.githubusercontent.com/gradio-app/gradio/main/test/test_files/bus.png",
+      "meta": {
+       "_type": "gradio.FileData"
+      },
+      "orig_name": "bus.png",
+      "url": "https://raw.githubusercontent.com/gradio-app/gradio/main/test/test_files/bus.png"
+     }
+    },
+    {
+     "label": "parameter_18",
+     "parameter_name": "rc_str",
+     "parameter_has_default": true,
+     "parameter_default": "Character Swap",
+     "type": {
+      "type": "string"
+     },
+     "python_type": {
+      "type": "str",
+      "description": ""
+     },
+     "component": "Radioanimated",
+     "example_input": "<p>Hello</p>"
+    },
+    {
+     "label": "parameter_7",
+     "parameter_name": "resolution_choice",
+     "parameter_has_default": true,
+     "parameter_default": "Low Res",
+     "type": {
+      "type": "string"
+     },
+     "python_type": {
+      "type": "str",
+      "description": ""
+     },
+     "component": "Radioanimated",
+     "example_input": "<p>Hello</p>"
+    }
+   ],
+   "returns": [
+    {
+     "label": "Edited Video",
+     "type": {
+      "$defs": {
+       "FileDataMeta": {
+        "properties": {
+         "_type": {
+          "const": "gradio.FileData",
+          "title": "Type",
+          "type": "string"
+         }
+        },
+        "required": [
+         "_type"
+        ],
+        "title": "FileDataMeta",
+        "type": "object"
+       }
+      },
+      "properties": {
+       "path": {
+        "title": "Path",
+        "type": "string"
+       },
+       "url": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Url"
+       },
+       "size": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Size"
+       },
+       "orig_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Orig Name"
+       },
+       "mime_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Mime Type"
+       },
+       "is_stream": {
+        "default": false,
+        "title": "Is Stream",
+        "type": "boolean"
+       },
+       "meta": {
+        "$ref": "#/$defs/FileDataMeta"
+       }
+      },
+      "required": [
+       "path"
+      ],
+      "title": "FileData",
+      "type": "object",
+      "additional_description": "The FileData class is a subclass of the GradioModel class that represents a file object within a Gradio interface. It is used to store file data and metadata when a file is uploaded.\n\nAttributes:\n    path: The server file path where the file is stored.\n    url: The normalized server URL pointing to the file.\n    size: The size of the file in bytes.\n    orig_name: The original filename before upload.\n    mime_type: The MIME type of the file.\n    is_stream: Indicates whether the file is a stream.\n    meta: Additional metadata used internally (should not be changed)."
+     },
+     "python_type": {
+      "type": "filepath",
+      "description": ""
+     },
+     "component": "Video"
+    },
+    {
+     "label": "Pose Video",
+     "type": {
+      "$defs": {
+       "FileDataMeta": {
+        "properties": {
+         "_type": {
+          "const": "gradio.FileData",
+          "title": "Type",
+          "type": "string"
+         }
+        },
+        "required": [
+         "_type"
+        ],
+        "title": "FileDataMeta",
+        "type": "object"
+       }
+      },
+      "properties": {
+       "path": {
+        "title": "Path",
+        "type": "string"
+       },
+       "url": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Url"
+       },
+       "size": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Size"
+       },
+       "orig_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Orig Name"
+       },
+       "mime_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Mime Type"
+       },
+       "is_stream": {
+        "default": false,
+        "title": "Is Stream",
+        "type": "boolean"
+       },
+       "meta": {
+        "$ref": "#/$defs/FileDataMeta"
+       }
+      },
+      "required": [
+       "path"
+      ],
+      "title": "FileData",
+      "type": "object",
+      "additional_description": "The FileData class is a subclass of the GradioModel class that represents a file object within a Gradio interface. It is used to store file data and metadata when a file is uploaded.\n\nAttributes:\n    path: The server file path where the file is stored.\n    url: The normalized server URL pointing to the file.\n    size: The size of the file in bytes.\n    orig_name: The original filename before upload.\n    mime_type: The MIME type of the file.\n    is_stream: Indicates whether the file is a stream.\n    meta: Additional metadata used internally (should not be changed)."
+     },
+     "python_type": {
+      "type": "filepath",
+      "description": ""
+     },
+     "component": "Video"
+    },
+    {
+     "label": "Background Video",
+     "type": {
+      "$defs": {
+       "FileDataMeta": {
+        "properties": {
+         "_type": {
+          "const": "gradio.FileData",
+          "title": "Type",
+          "type": "string"
+         }
+        },
+        "required": [
+         "_type"
+        ],
+        "title": "FileDataMeta",
+        "type": "object"
+       }
+      },
+      "properties": {
+       "path": {
+        "title": "Path",
+        "type": "string"
+       },
+       "url": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Url"
+       },
+       "size": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Size"
+       },
+       "orig_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Orig Name"
+       },
+       "mime_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Mime Type"
+       },
+       "is_stream": {
+        "default": false,
+        "title": "Is Stream",
+        "type": "boolean"
+       },
+       "meta": {
+        "$ref": "#/$defs/FileDataMeta"
+       }
+      },
+      "required": [
+       "path"
+      ],
+      "title": "FileData",
+      "type": "object",
+      "additional_description": "The FileData class is a subclass of the GradioModel class that represents a file object within a Gradio interface. It is used to store file data and metadata when a file is uploaded.\n\nAttributes:\n    path: The server file path where the file is stored.\n    url: The normalized server URL pointing to the file.\n    size: The size of the file in bytes.\n    orig_name: The original filename before upload.\n    mime_type: The MIME type of the file.\n    is_stream: Indicates whether the file is a stream.\n    meta: Additional metadata used internally (should not be changed)."
+     },
+     "python_type": {
+      "type": "filepath",
+      "description": ""
+     },
+     "component": "Video"
+    },
+    {
+     "label": "Mask Video",
+     "type": {
+      "$defs": {
+       "FileDataMeta": {
+        "properties": {
+         "_type": {
+          "const": "gradio.FileData",
+          "title": "Type",
+          "type": "string"
+         }
+        },
+        "required": [
+         "_type"
+        ],
+        "title": "FileDataMeta",
+        "type": "object"
+       }
+      },
+      "properties": {
+       "path": {
+        "title": "Path",
+        "type": "string"
+       },
+       "url": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Url"
+       },
+       "size": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Size"
+       },
+       "orig_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Orig Name"
+       },
+       "mime_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Mime Type"
+       },
+       "is_stream": {
+        "default": false,
+        "title": "Is Stream",
+        "type": "boolean"
+       },
+       "meta": {
+        "$ref": "#/$defs/FileDataMeta"
+       }
+      },
+      "required": [
+       "path"
+      ],
+      "title": "FileData",
+      "type": "object",
+      "additional_description": "The FileData class is a subclass of the GradioModel class that represents a file object within a Gradio interface. It is used to store file data and metadata when a file is uploaded.\n\nAttributes:\n    path: The server file path where the file is stored.\n    url: The normalized server URL pointing to the file.\n    size: The size of the file in bytes.\n    orig_name: The original filename before upload.\n    mime_type: The MIME type of the file.\n    is_stream: Indicates whether the file is a stream.\n    meta: Additional metadata used internally (should not be changed)."
+     },
+     "python_type": {
+      "type": "filepath",
+      "description": ""
+     },
+     "component": "Video"
+    },
+    {
+     "label": "Face Video",
+     "type": {
+      "$defs": {
+       "FileDataMeta": {
+        "properties": {
+         "_type": {
+          "const": "gradio.FileData",
+          "title": "Type",
+          "type": "string"
+         }
+        },
+        "required": [
+         "_type"
+        ],
+        "title": "FileDataMeta",
+        "type": "object"
+       }
+      },
+      "properties": {
+       "path": {
+        "title": "Path",
+        "type": "string"
+       },
+       "url": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Url"
+       },
+       "size": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Size"
+       },
+       "orig_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Orig Name"
+       },
+       "mime_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Mime Type"
+       },
+       "is_stream": {
+        "default": false,
+        "title": "Is Stream",
+        "type": "boolean"
+       },
+       "meta": {
+        "$ref": "#/$defs/FileDataMeta"
+       }
+      },
+      "required": [
+       "path"
+      ],
+      "title": "FileData",
+      "type": "object",
+      "additional_description": "The FileData class is a subclass of the GradioModel class that represents a file object within a Gradio interface. It is used to store file data and metadata when a file is uploaded.\n\nAttributes:\n    path: The server file path where the file is stored.\n    url: The normalized server URL pointing to the file.\n    size: The size of the file in bytes.\n    orig_name: The original filename before upload.\n    mime_type: The MIME type of the file.\n    is_stream: Indicates whether the file is a stream.\n    meta: Additional metadata used internally (should not be changed)."
+     },
+     "python_type": {
+      "type": "filepath",
+      "description": ""
+     },
+     "component": "Video"
+    }
+   ],
+   "description": "Generate a video based on the input video and edited frame."
+  }
+ },
+ "unnamed_endpoints": {}
+}
