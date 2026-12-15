@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/runner/work/fb-bot/fb-bot/tools/probe/common.py", line 17, in timed
+    try: r = f(*a, **k); print('ok', round(time.time() - t, 1), 's'); return r
+             ^^^^^^^^^^
+  File "/home/runner/work/fb-bot/fb-bot/tools/probe/qedit.py", line 5, in <lambda>
+    tries = [('linoyts/Qwen-Image-Edit-2511-Fast', lambda c: c.predict([{"image": handle_file(img), "caption": None}], prompt, 42, False, 1.0, 4, None, None, False, 1, api_name='/infer')),
+                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gradio_client.exceptions.AppError: The upstream Gradio app has raised an exception but has not enabled verbose error reporting. To enable, set show_error=True in launch().
+Traceback (most recent call last):
+  File "/home/runner/work/fb-bot/fb-bot/tools/probe/common.py", line 17, in timed
+    try: r = f(*a, **k); print('ok', round(time.time() - t, 1), 's'); return r
+             ^^^^^^^^^^
+  File "/home/runner/work/fb-bot/fb-bot/tools/probe/qedit.py", line 6, in <lambda>
+    ('multimodalart/Qwen-Image-Edit-Fast', lambda c: c.predict(handle_file(img), prompt, 42, False, 1.0, 8, False, api_name='/infer'))]
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gradio_client.exceptions.AppError: RuntimeError
+FAIL 0.3 s AppError('The upstream Gradio app has raised an exception but has not enabled verbose error reporting. To enable, set show_error=True in launch().')
+FAIL 4.8 s AppError('RuntimeError')
