@@ -151,7 +151,7 @@ CAST = [
          skin=['young_caucasian_female', 'young_caucasian_female2'], hair=['bob02', 'long01'], brows='eyebrow010', chair=['hair_to_shoulder'], hc1=(0.1, 0.05, 0.02), hc2=(0.035, 0.018, 0.007), iris=(0.12, 0.07, 0.03),
          wear=[['female_casualsuit01', 'female_casualsuit02'], ['toigo_flats', 'shoes05']]),
     # REAL cast library (15 Dec): card hair only (chair=[]; strand hair cannot export to glb -> bald), face units on, reused across reels
-    dict(name='real_girl', gender=0.0, age=0.2, muscle=0.4, weight=0.45, height=0.5, race=(0.2, 0.7, 0.1),
+    dict(name='real_girl', gender=0.0, age=0.16, muscle=0.4, weight=0.45, height=0.5, race=(0.2, 0.7, 0.1),
          skin=['young_caucasian_female', 'young_caucasian_female2'], hair=['ponytail01', 'bob02'], brows='eyebrow010', chair=[], hc1=(0.1, 0.06, 0.03), hc2=(0.03, 0.018, 0.01), iris=(0.1, 0.06, 0.03),
          wear=[['female_casualsuit01', 'female_sportsuit01'], ['shoes05', 'toigo_flats']]),
     dict(name='real_teen', gender=1.0, age=0.32, muscle=0.5, weight=0.45, height=0.6, race=(0.5, 0.3, 0.2),
@@ -160,14 +160,14 @@ CAST = [
     dict(name='real_dad', gender=1.0, age=0.52, muscle=0.55, weight=0.6, height=0.55, race=(0.55, 0.3, 0.15),
          skin=['middleage_asian_male', 'toigo_light_skin_male_bronze'], hair=['short02', 'short03'], brows='eyebrow001', chair=[], hc1=(0.03, 0.025, 0.02), hc2=(0.008, 0.006, 0.005), iris=(0.07, 0.04, 0.02),
          wear=[['male_casualsuit04', 'male_casualsuit01'], ['shoes02', 'shoes06']]),
-    dict(name='real_mom', gender=0.0, age=0.5, muscle=0.45, weight=0.5, height=0.5, race=(0.4, 0.45, 0.15),
-         skin=['young_caucasian_female2', 'middleage_asian_female'], hair=['long01', 'ponytail01'], brows='eyebrow010', chair=[], hc1=(0.05, 0.03, 0.02), hc2=(0.015, 0.01, 0.006), iris=(0.09, 0.05, 0.03),
+    dict(name='real_mom', gender=0.0, age=0.62, muscle=0.45, weight=0.58, height=0.5, race=(0.55, 0.3, 0.15),
+         skin=['middleage_asian_female', 'middleage_caucasian_female'], hair=['braid01', 'ponytail01'], brows='eyebrow010', chair=[], hc1=(0.05, 0.03, 0.02), hc2=(0.015, 0.01, 0.006), iris=(0.09, 0.05, 0.03),
          wear=[['female_casualsuit02', 'female_casualsuit01'], ['toigo_flats', 'shoes05']]),
     dict(name='real_grandpa', gender=1.0, age=0.9, muscle=0.4, weight=0.55, height=0.48, race=(0.1, 0.85, 0.05),
-         skin=['old_caucasian_male', 'onlytheghosts_old_eurasian_male'], hair=['short03', 'short01'], brows='eyebrow004', chair=[], hc1=(0.55, 0.53, 0.5), hc2=(0.25, 0.24, 0.23), iris=(0.25, 0.35, 0.45),
+         skin=['old_caucasian_male', 'onlytheghosts_old_eurasian_male'], hair=['short02', 'short01'], brows='eyebrow004', chair=[], hc1=(0.55, 0.53, 0.5), hc2=(0.25, 0.24, 0.23), iris=(0.25, 0.35, 0.45),
          wear=[['toigo_fisherman_sweater'], ['toigo_wool_pants'], ['shoes03', 'shoes06']]),
     dict(name='real_grandma', gender=0.0, age=0.9, muscle=0.35, weight=0.6, height=0.45, race=(0.1, 0.85, 0.05),
-         skin=['old_caucasian_female', 'middleage_caucasian_female', 'young_caucasian_female'], hair=['bob01', 'bob02'], brows='eyebrow010', chair=[], hc1=(0.6, 0.58, 0.55), hc2=(0.3, 0.29, 0.28), iris=(0.2, 0.25, 0.3),
+         skin=['old_caucasian_female', 'middleage_caucasian_female', 'young_caucasian_female'], hair=['ponytail01', 'braid01'], brows='eyebrow010', chair=[], hc1=(0.6, 0.58, 0.55), hc2=(0.3, 0.29, 0.28), iris=(0.2, 0.25, 0.3),
          wear=[['female_casualsuit02', 'female_elegantsuit01'], ['toigo_flats', 'shoes05']]),
 ]
 BVH = os.environ.get('BVH', '')
