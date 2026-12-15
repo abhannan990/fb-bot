@@ -273,6 +273,8 @@ function wrap(x, s, w) { const out = []; let cur = ''; for (const wd of s.split(
 // ======================= photoreal close-ups (Z-Image Turbo stills) shown as a camera-locked card =======================
 // slow push + drift + light flicker; the swipe/grade/grain post chain still runs on top, so they cut like the 3D shots
 const AI = {}; for (const n of ['sleep', 'phone', 'turn', 'desk', 'stare']) { if (QS.has('noai')) break; try { const t = await TL.loadAsync(`./assets/ai/${n}.png`); t.colorSpace = THREE.SRGBColorSpace; AI[n] = t; } catch (e) {} }
+// Wan 2.2 I2V clips of those stills (16 fps frame sequences, face checked stable) -> the card plays them
+const AIV = {}; for (const [n, N] of [['sleep', 33], ['phone', 33], ['turn', 33]]) { if (QS.has('noai')) break; try { AIV[n] = []; for (let i = 1; i <= N; i++) { const t = await TL.loadAsync(`./assets/ai/${n}/f_${String(i).padStart(2, '0')}.jpg`); t.colorSpace = THREE.SRGBColorSpace; AIV[n].push(t); } } catch (e) { delete AIV[n]; } }
 const card = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ toneMapped: false, depthTest: false, depthWrite: false }));
 card.renderOrder = 999; card.frustumCulled = false; card.visible = false; scene.add(card);
 function photoShot(name, t, T, o = {}) {   // o: z0/z1 zoom, x0/x1 y0/y1 pan (frame fractions), flick (light flicker amount), glow tint
@@ -280,7 +282,7 @@ function photoShot(name, t, T, o = {}) {   // o: z0/z1 zoom, x0/x1 y0/y1 pan (fr
   CAM.fov = 40; CAM.position.set(0, 40, 0); CAM.up.set(0, 1, 0); CAM.lookAt(0, 40, -1); CAM.updateProjectionMatrix();
   const d = 0.5, h = 2 * d * Math.tan(THREE.MathUtils.degToRad(20)), w = h * 720 / 1280;
   card.position.copy(CAM.position).add(V(lerp(o.x0 ?? 0, o.x1 ?? 0, k) * w, lerp(o.y0 ?? 0, o.y1 ?? 0, k) * h, -d)).add(hand(t, 0.25)); card.quaternion.copy(CAM.quaternion); card.scale.set(w * z, h * z, 1);
-  card.material.map = AI[name]; const fl = (1 - (o.flick || 0) * (0.5 + 0.5 * Math.sin(t * 23) * Math.sin(t * 7.3))) * (o.bright ?? 0.82); card.material.color.setRGB(fl * 0.86, fl * 0.92, fl * 1.05); card.material.needsUpdate = true; card.visible = true;   // night grade: cooler + darker
+  card.material.map = (AIV[name] && !o.still) ? AIV[name][Math.min(AIV[name].length - 1, Math.floor(t * 16 * (o.speed ?? 1)))] : AI[name]; const fl = (1 - (o.flick || 0) * (0.5 + 0.5 * Math.sin(t * 23) * Math.sin(t * 7.3))) * (o.bright ?? 0.82); card.material.color.setRGB(fl * 0.86, fl * 0.92, fl * 1.05); card.material.needsUpdate = true; card.visible = true;   // night grade: cooler + darker
   return { exposure: 1.0, bloom: 0.25 }; }
 // ======================= cameras / helpers =======================
 const CAM = new THREE.PerspectiveCamera(40, 720 / 1280, 0.02, 60);
@@ -368,8 +370,8 @@ const FN = [
   (t, T) => { if (AI.desk) { base(t); return photoShot('desk', t, T, { z0: 1.0, z1: 1.08, bright: 0.85 }); } base(t, { lamp: 0.2, moon: 1.6, hemi: 0.5 }); const P = photos(); deskChair.visible = true; boySeated(t, V(0.98, 0, -0.95), Math.PI / 2, { from: 5.0, neck: [0.2, 0, 0], seatY: 0.47 });
     face(BOY, { brow: 0.3, look: [0, -0.1], blink: t > 1.2 && t < 1.3 ? 1 : 0 });
     laptop.L.intensity = 0.25; uiLaptop(laptop.x, 'play', P, { clock: '00:00:00', prog: 0.02 }); laptop.t.needsUpdate = true;
-    const hp = BOY.headPos(); faceKey.position.copy(scrW()).add(V(0, 0.05, 0.1)); faceKey.target.position.copy(hp); faceKey.intensity = 0.35;
-    shotCam(hp.clone().add(V(0.55, -0.02, 0.45)), hp.clone().add(V(0, -0.04, 0)), 32, -0.03); return { exposure: 1.0, dof: { focus: 0.7, aperture: 0.003, maxblur: 0.01 } }; },
+    const hp = BOY.headPos(), sc = scrW(); faceKey.intensity = 0;
+    shotCam(hp.clone().add(V(-0.4, 0.3, -0.42)).lerp(hp.clone().add(V(-0.3, 0.22, -0.3)), smooth(t / T.dur)), sc.clone().lerp(hp, 0.25), 34, 0.03); return { exposure: 1.0, dof: { focus: 0.7, aperture: 0.003, maxblur: 0.01 } }; },
   // 15 playback 03:06 nothing (over his shoulder at the desk)
   (t, T) => { base(t, { lamp: 0.2, moon: 1.4 }); const P = photos(); deskChair.visible = true; boySeated(t, V(0.98, 0, -0.95), Math.PI / 2, { from: 5.3, neck: [0.25, 0, 0], seatY: 0.47 });
     laptop.L.intensity = 0.3; uiLaptop(laptop.x, 'play', P, { clock: '03:06:' + String(40 + Math.floor(t * 8)).padStart(2, '0'), prog: 0.62 + t * 0.01 }); laptop.t.needsUpdate = true;
@@ -398,6 +400,7 @@ const FN = [
   // 23 end: he stares at the corner, the lamp flickers out... the phone on the nightstand lights up 3:07 (loops to the start)
   (t, T) => { const off = t > 1.0 ? (t < 1.5 ? (Math.sin(t * 47) > 0.2 ? 0.7 : 0.05) : 0) : 0.8;
     base(t, { lamp: off }); const k = smooth(range(t, 0.1, 0.7));
+    if (t < 1.9 && !AI.stare && AI.turn) return photoShot('turn', t, { dur: 1.9 }, { still: 1, z0: 1.35, z1: 1.55, x0: 0.06, x1: 0.08, y0: -0.12, y1: -0.14, flick: t > 1.0 && t < 1.5 ? 0.6 : 0, bright: t > 1.5 ? 0.3 : 0.78 });
     if (t < 1.9 && AI.stare) return photoShot('stare', t, { dur: 1.9 }, { z0: 1.0, z1: 1.12, flick: t > 1.0 && t < 1.5 ? 0.6 : 0, bright: t > 1.5 ? 0.35 : 0.8 });
     if (t < 1.9) { boySeated(t, BOYSEAT, Math.PI / 2, { from: 5.8, neck: [0.0, -0.8 * k, 0], head: [0, -0.55 * k, 0] }); face(BOY, { wide: 0.5 * k, brow: 0.7 * k, worry: 0.5, look: [-0.7 * k, 0] }); phone.g.visible = false;
       const hp = BOY.headPos(); faceKey.position.copy(hp).add(V(-0.4, 0.1, -0.5)); faceKey.target.position.copy(hp); faceKey.intensity = 0.25 + off * 0.8;
