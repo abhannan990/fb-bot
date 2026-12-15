@@ -7,6 +7,8 @@ on:
     branches: ["claude/explainer-shorts"]
     paths: ["tools/probe/req-*.txt"]
 permissions: { contents: write }
+env:
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}   # free HF account token: 5 GPU-min/day + queue priority (anonymous = 2 min, often no GPU)
 concurrency: { group: "tools-probe-${{ github.sha }}", cancel-in-progress: false }
 jobs:
   plan:

@@ -1,7 +1,7 @@
 import os, shutil, json, time, traceback
 from gradio_client import Client, handle_file
 def client(space):
-    c = Client(space, verbose=False)
+    c = Client(space, verbose=False, token=os.environ.get('HF_TOKEN') or None)
     return c
 def api_dump(c, out, tag):
     try:
