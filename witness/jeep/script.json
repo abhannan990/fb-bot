@@ -1,0 +1,104 @@
+{
+ "title": "Why WW2 Jeeps Had a Steel Pole on the Front",
+ "duration": 29.5,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why did this jeep have a steel pole sticking up from the front?",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Summer, 1944. Two American soldiers race down a French country road.",
+   "at": 3.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Their windshield is folded flat, so the glass can not flash in the sun and give them away.",
+   "at": 6.5,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But the enemy had a nasty trick.",
+   "at": 10.5,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "A thin steel wire, pulled tight across the road, right at neck height.",
+   "at": 13.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "At full speed, it could kill the men in the front seats.",
+   "at": 16.5,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So mechanics welded a tall iron post to the front bumper.",
+   "at": 19.5,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "It hits the wire first, and the hook at the top snaps it.",
+   "at": 23.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Would you have spotted that wire in time? Tell me in the comments.",
+   "at": 26.5,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_onyx",
+   1.05
+  ]
+ },
+ "fx": {}
+}

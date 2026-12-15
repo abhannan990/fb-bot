@@ -27,3 +27,5 @@ mt_strike | 4 | A man stands and makes one quick striking motion with his right 
 ck_drink | 6 | A man stands, grabs a glass from the table in front of him with his right hand, raises it to his mouth and drinks fast in big gulps with his head tilted back, then lowers it.
 st_duck | 6 | A soldier stands in a deep hole, looks around nervously, then suddenly ducks down fast as if a loud explosion went off nearby, hunches his shoulders and covers the top of his head with both hands, then slowly straightens up again.
 st_peek | 6 | A soldier stands low and tense, slowly raises his head to peek forward, looks left, then right, then back forward, breathing heavily.
+jp_ride | 6 | A man sits upright on a car seat as a passenger with his hands resting on his thighs, his body bouncing gently over a bumpy road, he looks left at the fields, then forward, then right.
+jp_drive | 6 | A man sits upright on a car seat driving, both hands holding a steering wheel in front of his chest, turning it slightly left and right, his body bouncing gently over a bumpy road.
