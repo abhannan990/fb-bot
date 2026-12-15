@@ -1,0 +1,6 @@
+aw_pinball | 6 | A person stands at a waist-high table, both hands resting on its front corners, presses buttons with both hands rapidly, leans left and right with the game, then pumps one fist.
+aw_paranoid | 5 | A tired person stands, slowly turns the head to look over the left shoulder, then quickly over the right shoulder, nervous, rubbing the arms.
+aw_write | 5 | A tired person stands facing a wall, writes slowly with the right hand at head height, stops, lowers the hand and stares blankly, swaying slightly.
+aw_rubeyes | 5 | A very tired person sits on the edge of a bed, rubs both eyes with the hands, then slaps both cheeks to stay awake and sits up straight.
+aw_collapse | 5 | An exhausted person sits on the edge of a bed, sways, then slowly lies down sideways onto the bed and stays still.
+aw_shuffle | 5 | A very tired person walks slowly forward, dragging the feet, shoulders slumped, head drooping, swaying.
