@@ -540,7 +540,7 @@ function s_doctor({ makeStage }) {
     fc.position.copy(bp).add(V(0, 0.07, 0)); fc.open(0.2); fc.rotation.x = 0.0;
     gR.position.copy(bp).add(V(0.02, 0.31, 0)); gR.rotation.set(Math.PI, 0, 0.1);
     gL.position.set(-0.22, 0.66 + lift * 0.05, 0.1); gL.rotation.set(-0.4, 0, -0.6);
-    if (doc.real) { gL.visible = gR.visible = false; fc.visible = false; hat.visible = false; arm(doc, 'r', bp.clone().add(V(0.02, 0.075, 0.01))); }
+    if (doc.real) { gL.visible = gR.visible = false; fc.visible = false; hat.visible = false; mask.visible = !!QS.get('mask'); arm(doc, 'r', bp.clone().add(V(0.02, 0.075, 0.01))); }
     strands.forEach(([s, x]) => {
       const a = V(x, 0.615, 0.04), bb = bp.clone().add(V(x * 0.8, -0.06, 0));
       const L = a.distanceTo(bb); s.visible = lift > 0.02 && lift < 0.95;
