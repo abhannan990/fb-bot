@@ -1,0 +1,5 @@
+ch_wash | 6 | A woman stands at a sink, holds something in both hands under running water and rubs it, turning it over and over.
+ch_shock | 5 | A woman stands, looks down at her hands, recoils in disgust, shakes her hands and steps back.
+ch_wipe | 6 | A woman stands at a counter and wipes the surface in big circles with her right hand.
+ch_pat | 5 | A woman stands at a counter and gently pats something flat on the table with both hands, then nods.
+ch_ask | 5 | A woman stands facing forward, raises her eyebrows, puts one hand on her hip and points at the viewer with the other hand, smiling.
