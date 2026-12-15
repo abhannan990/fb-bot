@@ -24,3 +24,4 @@ ck_relief | 6 | A man stands bent forward with his hands on his knees, then stra
 ck_ask | 5 | A man stands facing forward, shrugs, opens both palms toward the viewer and tilts his head as if asking a question, then points forward.
 mt_lookbox | 5 | A man stands holding a small box in his left hand at chest height, looks down at it, tilts his head curiously, then looks up and smiles.
 mt_strike | 4 | A man stands and makes one quick striking motion with his right hand across his left hand held at chest height, then pulls the right hand back and up.
+ck_drink | 6 | A man stands, grabs a glass from the table in front of him with his right hand, raises it to his mouth and drinks fast in big gulps with his head tilted back, then lowers it.
