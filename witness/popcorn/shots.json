@@ -19,73 +19,73 @@
   {
    "shot": 0,
    "start": 0.0,
-   "dur": 2.4,
+   "dur": 2.9167,
    "cost": 1.0
   },
   {
    "shot": 1,
-   "start": 2.4,
-   "dur": 2.4,
+   "start": 2.9167,
+   "dur": 3.1666,
    "cost": 1.0
   },
   {
    "shot": 2,
-   "start": 4.8,
-   "dur": 2.4,
+   "start": 6.0833,
+   "dur": 2.75,
    "cost": 1.0
   },
   {
    "shot": 3,
-   "start": 7.2,
-   "dur": 2.6,
+   "start": 8.8333,
+   "dur": 2.25,
    "cost": 1.0
   },
   {
    "shot": 4,
-   "start": 9.8,
-   "dur": 2.6,
+   "start": 11.0833,
+   "dur": 3.0834,
    "cost": 1.0
   },
   {
    "shot": 5,
-   "start": 12.4,
-   "dur": 2.4,
+   "start": 14.1667,
+   "dur": 1.7916,
    "cost": 1.0
   },
   {
    "shot": 6,
-   "start": 14.8,
-   "dur": 1.6,
+   "start": 15.9583,
+   "dur": 0.375,
    "cost": 1.0
   },
   {
    "shot": 7,
-   "start": 16.4,
-   "dur": 2.8,
+   "start": 16.3333,
+   "dur": 4.0417,
    "cost": 1.0
   },
   {
    "shot": 8,
-   "start": 19.2,
-   "dur": 2.6,
+   "start": 20.375,
+   "dur": 2.5833,
    "cost": 1.0
   },
   {
    "shot": 9,
-   "start": 21.8,
-   "dur": 2.6,
+   "start": 22.9583,
+   "dur": 2.8334,
    "cost": 1.0
   },
   {
    "shot": 10,
-   "start": 24.4,
-   "dur": 2.8,
+   "start": 25.7917,
+   "dur": 3.0833,
    "cost": 1.0
   },
   {
    "shot": 11,
-   "start": 27.2,
-   "dur": 3.2,
+   "start": 28.875,
+   "dur": 3.1667,
    "cost": 1.0
   }
  ],
