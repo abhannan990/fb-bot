@@ -133,10 +133,10 @@ function ballAt(p, spin = 0, axis = V(1, 0, 0)) { ball.g.position.copy(p); ball.
 // breath vapour: puffs from the mouth every ~1.7 s (it's freezing)
 const PUFF = Array.from({ length: 14 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: softDot, transparent: true, depthWrite: false, opacity: 0, color: 0xf2f6ff })); scene.add(s); return s; });
 function breath(P, t, every = 1.7, k = 1) {
-  const mp = P.mouthPos(), q = P.B.Head.getWorldQuaternion(new THREE.Quaternion()), fwd = V(0, -0.25, 1).applyQuaternion(q).normalize();
+  const mp = P.mouthPos(), q = P.B.Head.getWorldQuaternion(new THREE.Quaternion()), fwd = V(0, 0.05, 1).applyQuaternion(q).normalize();
   PUFF.forEach((s, i) => { const ph = (t + i * every / PUFF.length * 3) % (every * 3), puff = Math.floor(ph / every), a = ph - puff * every;
     if (a > 1.2 || puff > 0) { s.material.opacity = 0; return; } const age = a + (i % 5) * 0.06, spread = V(Math.sin(i * 7.1), Math.sin(i * 3.3) * 0.5 + 0.2, Math.cos(i * 5.7)).multiplyScalar(0.05 * age);
-    s.position.copy(mp).addScaledVector(fwd, 0.04 + age * 0.32).add(spread); s.scale.setScalar(0.05 + age * 0.22); s.material.opacity = k * 0.32 * Math.sin(clamp(age / 1.2) * Math.PI) * (0.6 + 0.4 * ((i * 13) % 7) / 7); }); }
+    s.position.copy(mp).addScaledVector(fwd, 0.04 + age * 0.32).add(spread); s.scale.setScalar(0.03 + age * 0.13); s.material.opacity = k * 0.2 * Math.sin(clamp(age / 1.2) * Math.PI) * (0.6 + 0.4 * ((i * 13) % 7) / 7); }); }
 const noBreath = () => PUFF.forEach(s => (s.material.opacity = 0));
 
 // ======================= the x-ray ball set (high above the park) =======================
@@ -261,13 +261,13 @@ function boy(t, clip, o = {}) { BOY.root.visible = true; BOY.tick(t); BOY.root.p
 const handsMid = () => { const l = BOY.B.LeftHand.getWorldPosition(V()), r = BOY.B.RightHand.getWorldPosition(V()); return [l.clone().add(r).multiplyScalar(0.5), l.distanceTo(r)]; };
 const chestFwd = () => { const q = BOY.B.Spine1.getWorldQuaternion(new THREE.Quaternion()); const f = V(0, 0, 1).applyQuaternion(BOY.root.quaternion); return f; };
 // kick contact: the moment the right toe moves fastest (found from the clip itself)
-const KICK = (() => { let best = 0, bt = 1, prev = null; const d = 1 / 30;
+const KICK = (() => { let best = 0, bt = 1, prev = null; const d = 1 / 60;
   for (let t = 0.3; t < 3.8; t += d) { BOY.tick(t); BOY.root.position.set(0, 0, 0); BOY.root.rotation.set(0, 0, 0); BOY.setPose({ clip: CL['kimodo/fb_kick'], from: 0, speed: 1, travel: true });
-    const p = BOY.B.RightToeBase ? BOY.B.RightToeBase.getWorldPosition(V()) : BOY.B.RightFoot.getWorldPosition(V()); if (prev) { const v = p.distanceTo(prev) / d; if (v > best) { best = v; bt = t; } } prev = p; }
+    const p = BOY.B.RightToeBase ? BOY.B.RightToeBase.getWorldPosition(V()) : BOY.B.RightFoot.getWorldPosition(V()); if (prev && p.y < 0.12) { const v = p.distanceTo(prev) / d; if (v > best) { best = v; bt = t; } } prev = p; }
   BOY.tick(bt); BOY.setPose({ clip: CL['kimodo/fb_kick'], from: 0, speed: 1, travel: true }); const toe = (BOY.B.RightToeBase || BOY.B.RightFoot).getWorldPosition(V());
   const hips = BOY.B.Hips.getWorldPosition(V()); return { t: bt, toe, dir: V(toe.x - hips.x, 0, toe.z - hips.z).length() > 0.05 ? V(0, 0, 1) : V(0, 0, 1) }; })();
-const BALL0 = V(KICK.toe.x, R, KICK.toe.z + 0.06);
-function deadRoll(a) { const k = 1.7, v0 = 3.4, d = a <= 0 ? 0 : v0 / k * (1 - Math.exp(-k * a)); return d; }   // the "dead" cold kick: short, heavy, stops
+const BALL0 = V(KICK.toe.x, R, KICK.toe.z + 0.1);
+function deadRoll(a) { const k = 2.4, v0 = 2.6, d = a <= 0 ? 0 : v0 / k * (1 - Math.exp(-k * a)); return d; }   // the "dead" cold kick: short, heavy, stops
 // bounce clip: ball in the hands while they are close together; free fall + bounce when they open (found from the clip)
 const BOUNCE = (() => { const d = 1 / 30, sam = [];
   for (let t = 0; t < 6; t += d) { BOY.tick(t); BOY.root.position.set(0, 0, 0); BOY.root.rotation.set(0, 0, 0); BOY.setPose({ clip: CL['kimodo/fb_bounce'], from: 0, speed: 1 }); const [m, w] = handsMid(); sam.push({ t, m, w }); }
@@ -296,15 +296,15 @@ const FN = [
     const ct = kt0 + t * 0.95; boy(t, CL['kimodo/fb_kick'], { from: kt0, speed: 0.95, travel: true, face: { brow: -0.2, blink: blink(t) } }); breath(BOY, t + 0.8, 1.6);
     const a = ct - KICK.t, d = deadRoll(a); ballAt(BALL0.clone().add(V(0, 0, d)), d / R); ball.frost(0.3);
     if (t < cut) { const hp = BOY.headPos(); key(hp.clone().add(V(1.5, 0.4, 2)), hp, 0.8);
-      shotCam(L3(V(1.9, 0.55, BALL0.z + 1.6), V(1.7, 0.6, BALL0.z + 1.3), t / cut).add(hand(t)), V(0.15, 0.75, BALL0.z - 0.1), 40, 0.04); return { exposure: 1.0, bloom: 0.35 }; }
+      const hz = BOY.B.Hips.getWorldPosition(V()).z, lz = lerp(hz, BALL0.z, 0.5); shotCam(L3(V(1.25, 0.75, BALL0.z + 2.6), V(1.1, 0.7, BALL0.z + 2.3), t / cut).add(hand(t)), V(-0.15, 0.7, lz), 40, 0.04); return { exposure: 1.0, bloom: 0.35 }; }
     const bp = ball.g.position; shotCam(V(bp.x + 0.5, 0.12, bp.z + 1.25 - (t - cut) * 0.05), V(bp.x, 0.09, bp.z), 30, -0.03);
     return { exposure: 1.0, bloom: 0.3, dof: { focus: 1.3, aperture: 0.006, maxblur: 0.014 } }; },
   // 1 "Is it flat? No. Not a single bit of air got out."
   (t, T) => { base(t); boy(t, CL['kimodo/fb_squeeze'], { from: 0.3, speed: 0.9, face: { brow: 0.35 + 0.25 * smooth(range(t, 1.2, 0.5)), worry: 0.2, look: [0, -0.35] } }); breath(BOY, t, 1.8, 0.8);
-    const [m] = handsMid(); ballAt(m.clone().add(V(0, 0.0, 0.07)), 0.4); const sq = Math.max(0, Math.sin(t * 5.2)) * 0.12 * (t < 2.2 ? 1 : 0); ball.shape(0, sq, V(-0.3, 0.2, 1)); ball.frost(0.25);
+    const [m] = handsMid(); ballAt(m.clone().add(V(0, 0.03, 0.1)), 0.4); const sq = Math.max(0, Math.sin(t * 5.2)) * 0.12 * (t < 2.2 ? 1 : 0); ball.shape(0, sq, V(-0.3, 0.2, 1)); ball.frost(0.25);
     const hp = BOY.headPos(); key(hp.clone().add(V(0.8, 0.3, 1.6)), hp, 1);
-    shotCam(L3(hp.clone().add(V(0.35, -0.2, 1.25)), hp.clone().add(V(0.3, -0.22, 1.0)), smooth(t / T.dur)).add(hand(t)), hp.clone().lerp(m, 0.45), 34, 0.02);
-    return { exposure: 1.02, dof: { focus: 1.05, aperture: 0.003, maxblur: 0.01 } }; },
+    shotCam(L3(hp.clone().add(V(0.4, -0.3, 1.6)), hp.clone().add(V(0.33, -0.3, 1.3)), smooth(t / T.dur)).add(hand(t)), hp.clone().lerp(m, 0.5), 36, 0.02);
+    return { exposure: 1.02, dof: { focus: 1.35, aperture: 0.003, maxblur: 0.01 } }; },
   // 2 "Inside, the ball is packed with air molecules, flying around."
   (t, T) => { base(t, { xr: true }); molecules(t + 1, () => 1.7, 1, { hits: 0.4 }); xfrost.material.opacity = 0;
     const c2 = T.dur * 0.5, k = smooth(t / c2);
@@ -349,19 +349,15 @@ const FN = [
     base(t, { xr: true }); const a = t - cut, heat = smooth(a / 0.7); molecules(a + 9, tt => lerp(0.45, 1.8, smooth(tt - 9)), heat, { hits: 0.8 }); xfrost.material.opacity = 0.55 * (1 - heat);
     if (shellM.userData.sd) shellM.userData.sd.uniforms.uTint.value.copy(new THREE.Color(0xd8f0ff)).lerp(new THREE.Color(0xffc89a), heat);
     pressureArrows(0.3 + 0.7 * heat, heat); shotCam(XR.clone().add(V(1.2, 0.5, 2.4 + a * 0.1)), XR, 42, 0.02); return { exposure: 1.0, bloom: 0.8 }; },
-  // 8 "Same ball, same air. And the bounce is back."
-  (t, T) => { base(t, { frost: 0 }); const from = Math.max(0, (BOUNCE.rel ? BOUNCE.rel.t : 1.5) - 1.0), ct = from + t;
-    boy(t, CL['kimodo/fb_bounce'], { from, speed: 1, face: { smile: smooth(range(t, 1.2, 0.4)) * 0.9, brow: 0.2, blink: blink(t + 0.3) } }); breath(BOY, t + 0.5, 1.8, 0.6);
-    let bpos; const [m] = handsMid(); const rel = BOUNCE.rel, cat = BOUNCE.cat;
-    if (rel && cat && ct > rel.t && ct < cat.t) { const a = ct - rel.t, D = cat.t - rel.t, y0 = rel.m.y, y1 = cat.m.y, g = 9.8;
-      const t1 = D * 0.42; // fall to the ground, then rise lively to the catch
-      if (a < t1) { const v0 = (R - y0 + 0.5 * g * t1 * t1) / t1; bpos = L3(rel.m, V(rel.m.x, 0, rel.m.z), 0).setY(Math.max(R, y0 + v0 * a - 0.5 * g * a * a)); }
-      else { const b = a - t1, D2 = D - t1, vup = (y1 - R + 0.5 * g * D2 * D2) / D2; bpos = L3(rel.m, cat.m, b / D2).setY(R + vup * b - 0.5 * g * b * b); }
-      const sq = Math.abs(a - t1) < 0.05 ? 0.12 * (1 - Math.abs(a - t1) / 0.05) : 0; ball.shape(sq, 0); bpos.add(V(0, 0, 0.07)); }
-    else bpos = m.clone().add(V(0, 0, 0.07));
-    if (rel && ct > rel.t && ct < (cat ? cat.t : 99)) bpos.copy(bpos); ballAt(bpos, ct * 2);
+  // 8 "Same ball, same air. And the bounce is back." — the warm ball comes down in front of him and bounces high; he grins, fist pump
+  (t, T) => { base(t, { frost: 0 }); const from = 0.9;
+    boy(t, CL['kimodo/fb_bounce'], { from, speed: 0.95, face: { smile: smooth(range(t, 1.0, 0.5)) * 0.95, brow: 0.25, blink: blink(t + 0.3), look: [0, -0.25 * (1 - smooth(range(t, 2.2, 0.4)))] } }); breath(BOY, t + 0.5, 1.8, 0.5);
+    const g = 9.8, e = 0.78, h0 = 1.25; let tt = t + 0.15, y = 0, sq = 0, h = h0, tf = Math.sqrt(2 * h0 / g);   // dropped from above frame, lively bounces
+    if (tt < tf) y = h0 - 0.5 * g * tt * tt; else { tt -= tf; let v = Math.sqrt(2 * g * h0) * e;
+      for (let k = 0; k < 8; k++) { const dur = 2 * v / g; if (tt < 0.05) { sq = 0.18 * Math.sin(tt / 0.05 * Math.PI) * (v / 4); y = 0; break; } tt -= 0.05; if (tt < dur) { y = v * tt - 0.5 * g * tt * tt; break; } tt -= dur; v *= e; } }
+    ballAt(V(0.05, R + Math.max(0, y) - sq * R, 0.5), t * 3); ball.shape(clamp(sq, 0, 0.2), 0);
     const hp = BOY.headPos(); key(hp.clone().add(V(0.9, 0.4, 1.8)), hp, 1);
-    shotCam(L3(V(0.55, 1.05, 2.6), V(0.45, 1.1, 2.3), smooth(t / T.dur)).add(hand(t)), V(0.0, 0.85, 0.1), 40, 0.02); return { exposure: 1.02, bloom: 0.35 }; },
+    shotCam(L3(V(0.55, 1.0, 2.7), V(0.45, 1.05, 2.4), smooth(t / T.dur)).add(hand(t)), V(0.0, 0.8, 0.2), 42, 0.02); return { exposure: 1.02, bloom: 0.35 }; },
 ];
 // labels (times are global, from the beats)
 { const b = BEATS; const W = (i, f) => b[i][0] + (b[i][1] - b[i][0]) * f;
