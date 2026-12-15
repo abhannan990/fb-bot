@@ -34,6 +34,14 @@ jobs:
                  views=v["statistics"].get("viewCount"), likes=v["statistics"].get("likeCount"), dur=v["contentDetails"]["duration"],
                  status={k: v["status"].get(k) for k in ("privacyStatus", "uploadStatus", "madeForKids", "selfDeclaredMadeForKids", "containsSyntheticMedia", "license", "embeddable", "publicStatsViewable")})
             for v in vs])
+          # retention per video (YouTube Analytics; needs the yt-analytics scope on the token, else the error is recorded)
+          import datetime as dt, requests
+          try:
+              r = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", headers={"Authorization": f"Bearer {tok}"}, timeout=30, params=dict(
+                  ids="channel==MINE", startDate="2026-12-01", endDate=dt.date.today().isoformat(), dimensions="video", sort="-views", maxResults=50,
+                  metrics="views,engagedViews,averageViewDuration,averageViewPercentage,likes,subscribersGained"))
+              out["analytics"] = r.json() if r.status_code < 300 else {"error": r.status_code, "text": r.text[:300]}
+          except Exception as e: out["analytics"] = {"error": str(e)[:300]}
           os.makedirs("research/stats", exist_ok=True); json.dump(out, open(f"research/stats/{os.environ['CH']}.json", "w"), indent=1)
           print(json.dumps(out, indent=1)[:3000])
           PY
