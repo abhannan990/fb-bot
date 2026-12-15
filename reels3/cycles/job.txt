@@ -1,0 +1,3 @@
+w=1080 h=1920 spp=64 dur=5 mb=1
+30
+boy-shock-test1
