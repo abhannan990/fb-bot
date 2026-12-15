@@ -53,6 +53,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { pattern: "fr-*", path: /tmp/all }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - run: |
           mkdir -p previews/lab
           for n in $(grep -v '^#' lab/blender/jobs.txt | cut -d'|' -f1 | tr -d ' '); do

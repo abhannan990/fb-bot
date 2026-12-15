@@ -1,0 +1,28 @@
+name: Lab - join Blender frames
+# Push lab/blender/join.txt (line 1 = run id of a "Lab - Blender sim render" run) -> previews/lab/<name>.mp4
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["lab/blender/join.txt"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - id: r
+        run: echo "id=$(head -1 lab/blender/join.txt | tr -d ' ')" >> $GITHUB_OUTPUT
+      - uses: actions/download-artifact@v4
+        with: { pattern: "fr-*", path: /tmp/all, run-id: "${{ steps.r.outputs.id }}", github-token: "${{ github.token }}" }
+      - run: |
+          mkdir -p previews/lab; ls /tmp/all
+          for n in $(grep -v '^#' lab/blender/jobs.txt | cut -d'|' -f1 | tr -d ' '); do
+            mkdir -p /tmp/j/$n && cp /tmp/all/fr-$n-*/f_*.png /tmp/j/$n/ && cp /tmp/all/fr-$n-0/track.json previews/lab/$n.track.json || true
+            ffmpeg -v error -y -framerate 30 -pattern_type glob -i "/tmp/j/$n/f_*.png" -vf scale=1080:1920:flags=lanczos -c:v libx264 -crf 18 -pix_fmt yuv420p previews/lab/$n.mp4 && echo ok $n
+          done
+          git config user.name "lab-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/lab; git commit -qm "lab: joined blender renders [skip ci]" || true
+          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
