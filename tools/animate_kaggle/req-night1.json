@@ -1,0 +1,5 @@
+{"pose": "previews/probe/mix5/anim-nightface-pose.mp4", "face": "previews/probe/mix5/anim-nightface-face.mp4",
+ "bg": "previews/probe/mix5/anim-nightface-bg.mp4", "mask": "previews/probe/mix5/anim-nightface-mask.mp4",
+ "ref": "previews/probe/mix1/ref-nightface.png",
+ "prompt": "a real teenage boy in a dark bedroom at night looks up, worried, his face lit by cool phone light and a warm lamp behind, natural skin, film grain",
+ "mode": "replace", "w": 480, "h": 832, "steps": 6}

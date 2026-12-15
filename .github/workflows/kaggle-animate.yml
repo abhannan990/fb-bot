@@ -1,0 +1,67 @@
+name: kaggle-animate
+# Real-face pass on free Kaggle T4 GPUs (30 h/week): push tools/animate_kaggle/req-<tag>.json
+# {"pose","face","bg","mask","ref": repo paths, "prompt", optional "mode":"replace"|"animate", "w","h","steps","gguf","max_frames"}
+# -> Wan2.2-Animate 14B GGUF in headless ComfyUI (kernel_template.py) -> previews/kaggle-anim/<tag>.mp4 (16 fps) + log.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["tools/animate_kaggle/req-*.json"]
+permissions: { contents: write }
+concurrency: { group: "kaggle-animate-${{ github.sha }}", cancel-in-progress: false }
+env:
+  KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+  KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { tags: "${{ steps.p.outputs.tags }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: p
+        run: |
+          F=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'tools/animate_kaggle/req-*.json' 2>/dev/null || true)
+          python3 -c "import sys,json,os;print('tags='+json.dumps([os.path.basename(f)[4:-5] for f in sys.argv[1:] if os.path.exists(f)]))" $F >> $GITHUB_OUTPUT
+  run:
+    needs: plan
+    if: needs.plan.outputs.tags != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: { tag: "${{ fromJSON(needs.plan.outputs.tags) }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q "kaggle>=1.8" six
+      - name: Kaggle T4 run
+        run: |
+          TAG=${{ matrix.tag }}; mkdir -p /tmp/k
+          python3 - "$TAG" <<'PY'
+          import sys, json, os
+          tag = sys.argv[1]; req = open(f'tools/animate_kaggle/req-{tag}.json').read()
+          json.loads(req)
+          s = open('tools/animate_kaggle/kernel_template.py').read().replace('__REF__', os.environ['GITHUB_SHA']).replace('__TAG__', tag).replace('__REQ__', req)
+          open('/tmp/k/kernel.py', 'w').write(s)
+          PY
+          KSLUG="anim-$(echo $TAG | tr '_' '-' | cut -c1-40)"
+          cat > /tmp/k/kernel-metadata.json <<META
+          {"id": "${KAGGLE_USERNAME}/${KSLUG}", "title": "${KSLUG}", "code_file": "kernel.py", "language": "python",
+           "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
+           "machine_shape": "NvidiaTeslaT4", "dataset_sources": [], "competition_sources": [], "kernel_sources": []}
+          META
+          kaggle kernels push -p /tmp/k
+          for i in $(seq 1 300); do
+            sleep 60; S=$(kaggle kernels status "${KAGGLE_USERNAME}/${KSLUG}" 2>&1 | tail -1); echo "$(date -u +%H:%M) $i $S"
+            echo "$S" | grep -qiE 'complete|error|cancel' && break
+          done
+          mkdir -p /tmp/out && kaggle kernels output "${KAGGLE_USERNAME}/${KSLUG}" -p /tmp/out || true
+          ls -la /tmp/out; cat /tmp/out/kernel_log.json || true; tail -c 4000 /tmp/out/comfy_tail.txt || true
+          mkdir -p previews/kaggle-anim && cp /tmp/out/*.mp4 previews/kaggle-anim/ 2>/dev/null || true
+          cp /tmp/out/kernel_log.json previews/kaggle-anim/log-$TAG.json 2>/dev/null || true; cp /tmp/out/comfy_tail.txt previews/kaggle-anim/comfy-$TAG.txt 2>/dev/null || true
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/kaggle-anim && git commit -qm "kaggle-animate: ${{ matrix.tag }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5 6; do git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((i*7)); done; exit 1
