@@ -1,0 +1,4 @@
+# retry 2: fixed input formats
+animate.py nightface tools/probe/in/night-face.mp4 previews/probe/mix1/ref-nightface.png swap 2 Medium_Res
+qedit.py nightface tools/probe/in/night-face.png Turn_this_3D_render_into_a_real_photograph_of_a_real_teenage_boy._Keep_the_exact_pose,_framing,_clothes,_hair_and_lighting._Natural_skin_pores,_real_hair,_film_grain.
+animate.py momtalk tools/probe/in/mom-talk.mp4 zimage:photo_of_a_35_year_old_woman_with_brown_hair_in_a_bun,_blue_t-shirt_and_jeans,_standing_in_a_grey_photo_studio,_talking_with_her_hands,_soft_daylight,_real_skin_texture,_full_body,_35mm_photo swap 2 Low_Res
