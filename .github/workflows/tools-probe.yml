@@ -1,0 +1,58 @@
+name: tools-probe
+# Free-tool tests (Z-Image Turbo, Qwen-Image-Edit, TRELLIS.2, Wan2.2-Animate ...) through public Hugging Face Spaces.
+# Push tools/probe/req-<name>.txt; each non-comment line = one job: "<script.py> <args...>" (run as python tools/probe/<script.py> OUT args).
+# Each line runs in its own job (own runner IP -> own free ZeroGPU quota). Results -> previews/probe/<name>/ + artifact probe-<name>.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["tools/probe/req-*.txt"]
+permissions: { contents: write }
+concurrency: { group: "tools-probe-${{ github.sha }}", cancel-in-progress: false }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { jobs: "${{ steps.p.outputs.jobs }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: p
+        run: |
+          F=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'tools/probe/req-*.txt' 2>/dev/null || true)
+          python3 - "$F" <<'PY' >> $GITHUB_OUTPUT
+          import sys, json, os
+          J = []
+          for f in sys.argv[1].split():
+              if not os.path.exists(f): continue
+              name = os.path.basename(f)[4:-4]
+              for i, l in enumerate(x.strip() for x in open(f)):
+                  if l and not l.startswith('#'): J.append({'name': name, 'i': len(J), 'cmd': l})
+          print('jobs=' + json.dumps(J))
+          PY
+  run:
+    needs: plan
+    if: needs.plan.outputs.jobs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: { job: "${{ fromJSON(needs.plan.outputs.jobs) }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q gradio_client pillow numpy
+      - name: Run
+        run: |
+          OUT=previews/probe/${{ matrix.job.name }}; mkdir -p $OUT
+          set -- ${{ matrix.job.cmd }}; S=$1; shift
+          python tools/probe/$S "$OUT" "$@" 2>&1 | tee "$OUT/log-${{ matrix.job.i }}.txt" || true
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/probe && git commit -qm "probe: ${{ matrix.job.name }} ${{ matrix.job.i }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5 6; do git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((i*7)); done; exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "probe-${{ matrix.job.name }}-${{ matrix.job.i }}", path: "previews/probe/${{ matrix.job.name }}", if-no-files-found: ignore }
