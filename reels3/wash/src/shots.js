@@ -21,8 +21,8 @@ export const LABELS = [
   [Wd('fabric', 'l5', B(4) + 0.9), B(5) - 0.05, 'FABRIC!', 96, 22],
   [Wd('fibers', 'l6', B(5) + 1.6), B(6) - 0.05, 'RED + BLUE FIBERS', 54, 22],
   [Wd('folds', 'l7', B(6) + 1.6), B(7) - 0.05, '4,000 FOLDS', 80, 22],
-  [Wd('worth', 'l9', B(8) + 0.5), B(9) - 0.05, 'STILL $20', 88, 22],
-  [Wd('laundering', 'l10', B(9) + 1.5), B(10) - 0.05, 'MONEY LAUNDERING', 56, 22],
+  [Wd('worth', 'l9', B(8) + 0.5), B(9) - 0.05, 'STILL $20', 88, 12],
+  [Wd('laundering', 'l10', B(9) + 1.5), B(10) - 0.05, 'MONEY LAUNDERING', 56, 12],
 ];
 
 const DAD = () => makeReal({ who: 'real_dad', height: 1.8, idle: [0.5, 0.3], iris: 0x3a2a1a });
@@ -142,7 +142,7 @@ function s_fibre({ makeStage }) {
     ring.add(A, Bm); ring.rotation.y = Math.sin(t * 1.2) * 0.15;
     L1.scale.setScalar(Math.max(0.001, kf(t, [[0.6, 0], [0.8, 1.15], [0.95, 1]]))); L2.scale.setScalar(Math.max(0.001, kf(t, [[1.6, 0], [1.8, 1.15], [1.95, 1]])));
     cp.rotation.y = Math.sin(t * 0.8) * 0.1; fp.rotation.z = Math.sin(t * 2.0) * 0.03;
-    const k = easeInOut(t / T); place(c, [lerp(-0.2, 0.15, k), 1.0, lerp(3.2, 2.9, k)], [0, 0.95, 0]);
+    const k = easeInOut(t / T); place(c, [lerp(-0.08, 0.1, k), 1.0, lerp(3.2, 2.9, k)], [0, 0.95, 0]);
     return { bloom: 0.45, exposure: 1.0 };
   } };
 }
@@ -188,8 +188,8 @@ function s_fold({ makeStage }) {
   const ph = t => t * (5 + t * 6);  // speeds up
   return { scene, camera: c, update(t) {
     const cu = u => 0.85 * (0.5 - 0.5 * Math.cos(u));
-    b.bend(cu(ph(t)), 0, t); b.position.set(0, 0, 0); b.rotation.set(0, 0, 0);
-    ghosts.forEach((g, i) => { g.bend(cu(ph(Math.max(0, t - 0.03 * (i + 1)))), 0, t); g.position.set(0, 0, -0.002 * (i + 1)); g.visible = t > 0.8; });
+    b.bend(cu(ph(t)), 0, t); b.position.set(0, 0, 0); b.rotation.set(0.35, -0.95, 0);
+    ghosts.forEach((g, i) => { g.bend(cu(ph(Math.max(0, t - 0.03 * (i + 1)))), 0, t); g.position.set(0, 0, -0.002 * (i + 1)); g.rotation.set(0.35, -0.95, 0); g.visible = t > 0.8; });
     const k = easeInOut(t / T); place(c, [lerp(0.05, -0.05, k), 0.08, lerp(1.0, 0.85, k)], [0, 0.02, 0.05]);
     if (t > 1.6) addShake(c, t, 1.2, 6);
     return { bloom: 0.4, exposure: 1.0 };
@@ -227,7 +227,7 @@ function s_worth({ makeStage }) {
     b.position.copy(hp).add(V(0, 0.05, 0.03)); b.rotation.set(0, -0.2, Math.sin(t * 4) * 0.04); b.bend(0, 0, t);
     ck.position.copy(b.position).add(V(0.1, 0.06, 0.03)); ck.scale.setScalar(Math.max(0.001, kf(t, [[0.4, 0], [0.6, 1.25], [0.75, 1]])));
     kd(); live(d, { smile: 1.0, brow: 0.6, look: [0.1, 0.1] }, t, 8); live(g, { smile: 0.8, brow: 0.4, wide: 0.2, look: [-0.5, 0.25] }, t, 9);
-    const h = d.headPos(), k = easeOut(t / T); place(c, [h.x + 0.2, h.y - 0.28, h.z + lerp(2.3, 2.1, k)], [h.x + 0.18, h.y - 0.36, h.z]);
+    const h = d.headPos(), k = easeOut(t / T); place(c, [h.x + 0.2, h.y - 0.1, h.z + lerp(2.3, 2.1, k)], [h.x + 0.18, h.y - 0.2, h.z]);
     return { bloom: 0.5, exposure: 1.05 };
   } };
 }
