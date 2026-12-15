@@ -1,0 +1,114 @@
+{
+ "title": "Why Is American Money Green?",
+ "duration": 21.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why is American money green... and not blue, or red?",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It started in eighteen sixty-one, during the Civil War.",
+   "at": 2.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The new paper dollars got a nickname: greenbacks.",
+   "at": 4.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Back then, crooks copied money with cameras.",
+   "at": 6.4,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But old cameras only saw black and white.",
+   "at": 8.4,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So the green turned into dull gray on the fakes.",
+   "at": 10.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And you couldn't scrub the green off without wrecking the black ink.",
+   "at": 12.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "In nineteen twenty-nine, dollars got smaller, and the green stayed.",
+   "at": 14.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Green ink was easy to get, tough, and it looked strong and stable.",
+   "at": 16.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "If you could pick a new color for money, what would it be? Tell me below.",
+   "at": 19.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
