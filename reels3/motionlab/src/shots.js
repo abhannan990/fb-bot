@@ -21,6 +21,13 @@ const PROGRAM = [
   ['real_teen', Q + 'Dance_Loop', 'NEW: DANCE', { loop: 1, face: 0.2, sub: 'Quaternius UAL (CC0)' }],
 ];
 const only = QS.get('only'); const LIST = only != null ? only.split(',').map(i => PROGRAM[+i]) : PROGRAM;
+const KIM = [
+  ['real_teen', 'kimodo/yawn_00', 'AI MOTION: YAWN', { face: 0.3, sub: 'typed: yawns, rubs eyes' }],
+  ['real_teen', 'kimodo/scared', 'AI MOTION: SCARED', { face: 0.4, sub: 'typed: looks at phone, gets scared, steps back' }],
+  ['real_dad', 'kimodo/sneak', 'AI MOTION: SNEAK', { face: 0.9, inPlace: 1, sub: 'typed: tiptoes, looks around nervously' }],
+  ['real_mom', 'kimodo/explain', 'AI MOTION: EXPLAIN', { face: 0.3, cam: 'mid', sub: 'typed: talks excitedly, points forward' }],
+];
+if (QS.get('kimodo')) { LIST.length = 0; LIST.push(...KIM); }
 if (QS.get('clips')) {   // ?clips=a,b&who=real_teen -> quick audition of any clips
   LIST.length = 0; for (const c of QS.get('clips').split(',')) LIST.push([QS.get('who') || 'real_teen', c, c.replace(/^.*\//, '').replace(/^q_/, ''), { loop: 1, face: 0.4 }]);
 }
