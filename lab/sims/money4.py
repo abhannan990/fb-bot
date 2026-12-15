@@ -226,7 +226,7 @@ def frame(t):
     vals = values(t); lead = max(vals, key=vals.get)
     for i, k in enumerate(ORDER):
         y0 = LANE_Y0 + i * LANE_H; col = COL[k]
-        appear = ease((t + 0.12 - 0.04 * i) / 0.22)
+        appear = 1.0
         if appear <= 0: continue
         c.save(); c.translate(0, (1 - appear) * 60)
         c.set_source_rgba(*col, 0.07); rrect(c, 28, y0 + 10, W - 56, LANE_H - 24, 26); c.fill()
