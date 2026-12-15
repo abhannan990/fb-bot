@@ -79,15 +79,15 @@ const duvet = (() => {
   const mat = new THREE.Mesh(new RoundedBoxGeometry(BED.w, 0.16, BED.z1 - BED.z0, 4, 0.06), new THREE.MeshStandardMaterial({ color: 0xe9e7e2, roughness: 0.9 })); mat.position.set(BED.x, 0.42, (BED.z0 + BED.z1) / 2); mat.receiveShadow = mat.castShadow = true; scene.add(mat);
   const pil = new THREE.Mesh(new RoundedBoxGeometry(0.6, 0.12, 0.36, 5, 0.06), new THREE.MeshStandardMaterial({ color: 0xdfe3ea, roughness: 0.95 })); pil.position.set(BED.x, 0.55, BED.z0 + 0.25); pil.rotation.x = -0.12; pil.castShadow = pil.receiveShadow = true; scene.add(pil);
   // duvet: draped grid, folded at the top, soft noise wrinkles; height map follows the sleeper when he is in bed
-  const geo = new THREE.PlaneGeometry(BED.w + 0.24, 1.75, 60, 90); geo.rotateX(-Math.PI / 2);
-  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x41557a, roughness: 0.95, side: THREE.DoubleSide })); m.position.set(BED.x, 0, BED.z1 - 0.85); m.castShadow = m.receiveShadow = true; scene.add(m);
+  const geo = new THREE.PlaneGeometry(BED.w + 0.24, 1.8, 60, 90); geo.rotateX(-Math.PI / 2);
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x41557a, roughness: 0.95, side: THREE.DoubleSide })); m.position.set(BED.x, 0, BED.z1 - 0.88); m.castShadow = m.receiveShadow = true; scene.add(m);
   const base = geo.attributes.position.array.slice();
   m.userData.shape = (body) => { const p = geo.attributes.position;
     for (let i = 0; i < p.count; i++) { const x = base[i * 3], z = base[i * 3 + 2], ax = Math.abs(x), hw = BED.w / 2;
       let y = BED.top + 0.03 + Math.sin(x * 13 + z * 7) * 0.006 + Math.sin(z * 21 - x * 5) * 0.005;
       if (ax > hw) y -= (ax - hw) * 2.4;                             // hangs over the sides
-      if (body) { const bz = z + (BED.z1 - 0.85); const along = THREE.MathUtils.smoothstep(bz, BED.z0 + 0.36, BED.z0 + 0.52) * (1 - THREE.MathUtils.smoothstep(bz, BED.z1 - 0.25, BED.z1));
-        y += (Math.exp(-(x * x) / 0.06) * 0.2 + 0.05) * along; }                 // a body under it
+      if (body) { const bz = z + (BED.z1 - 0.88); const along = THREE.MathUtils.smoothstep(bz, BED.z0 + 0.36, BED.z0 + 0.46) * (1 - THREE.MathUtils.smoothstep(bz, BED.z1 - 0.25, BED.z1));
+        const cx = x - 0.03; y += (Math.exp(-(cx * cx) / 0.1) * 0.28 + 0.08 + 0.05 * Math.sin(bz * 7 + x * 4) * Math.exp(-(cx * cx) / 0.09)) * along; }                 // a body under it
       p.setY(i, y); }
     p.needsUpdate = true; geo.computeVertexNormals(); };
   m.userData.shape(false);
@@ -104,7 +104,7 @@ const lamp = (() => { const g = new THREE.Group(); g.position.set(NS.x - 0.06, 0
   const shadeM = new THREE.MeshStandardMaterial({ color: 0xf3e2c4, emissive: 0xffb56b, emissiveIntensity: 1.2, side: THREE.DoubleSide, roughness: 0.9 });
   const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.13, 0.16, 32, 1, true), shadeM); shade.position.y = 0.3; g.add(shade);
   const L = new THREE.PointLight(0xffb070, 1.6, 4, 2); L.position.y = 0.28; L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.bias = -0.002; g.add(L);
-  scene.add(g); return { g, L, shadeM, set(k) { L.intensity = 1.6 * k; shadeM.emissiveIntensity = 1.2 * k; } }; })();
+  scene.add(g); return { g, L, shadeM, show(v) { base.visible = v; shade.visible = v; }, set(k) { L.intensity = 1.6 * k; shadeM.emissiveIntensity = 1.2 * k; } }; })();
 // corner chair (the "photographer"), desk + laptop on the right wall, bookshelf
 const CHAIR0 = { pos: V(1.45, 0, 1.35), ry: -2.3 }, CHAIR_BED = { pos: V(-0.18, 0, -0.55), ry: -1.35 };
 const chair = prop('WoodenChair_01', [CHAIR0.pos.x, 0, CHAIR0.pos.z], CHAIR0.ry, 1); scene.add(chair);
@@ -163,11 +163,22 @@ const MAN = makeReal({ who: QS.get('man') || 'real_dad', clip: '13_04', idle: [3
 let tNow = 0;
 function face(p, f) { p.setFace(f); }
 // boy states: lying in bed / seated on bed edge / seated at desk / out of the room
-function boyLying(t) { BOY.root.visible = true; BOY.tick(t * 0.6);
-  BOY.root.position.set(BED.x - 0.03, BED.top - 0.02, BED.z0 + 0.2 + 1.46); BOY.setFace({ blink: 1 }); BOY.root.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2 + 0.1, 0, 0.0));
-  BOY.root.position.y += 0.0; BOY.setPose({}); duvet.userData.shape(true); }
-// lying: the root's local up (head) points along +y; rotate -90 about x -> head toward -z (headboard). Hips at the root, so shift so the head is on the pillow
-function boySeated(t, at, ry, opt = {}) { BOY.root.visible = true; BOY.tick(t);
+// natural sleep: curled on his side facing the room, knees bent, hands tucked in front of his chest, duvet up to the neck
+const _q = new THREE.Quaternion(), _p = new THREE.Quaternion();
+function rotW(bone, ax, ang) { if (!bone) return; bone.parent.getWorldQuaternion(_p); const la = V(...ax).applyQuaternion(_p.invert()); bone.quaternion.premultiply(_q.setFromAxisAngle(la.normalize(), ang)); bone.updateMatrixWorld(true); }
+const HEAD_ON_PILLOW = V(BED.x - 0.02, 0.69, BED.z0 + 0.33);
+function boyLying(t) { const B = BOY.B; BOY.root.visible = true; BOY.tick(t * 0.6);
+  BOY.root.position.set(0, 0, 0); BOY.root.quaternion.identity(); BOY.setPose({ from: 0.3, speed: 0.05 }); BOY.root.updateMatrixWorld(true);
+  const br = 0.012 * Math.sin(t * 1.6);                                     // slow breathing
+  rotW(B.Spine, [1, 0, 0], 0.28 + br); rotW(B.Spine1, [1, 0, 0], 0.12); rotW(B.Neck1, [1, 0, 0], 0.15); rotW(B.Head, [1, 0, 0], 0.1);
+  for (const [sd, k] of [['Left', 1], ['Right', -1]]) {
+    rotW(B[sd + 'UpLeg'], [1, 0, 0], sd === 'Left' ? -1.25 : -0.95); rotW(B[sd + 'Leg'], [1, 0, 0], sd === 'Left' ? 1.5 : 1.25);
+    rotW(B[sd + 'Arm'], [1, 0, 0], -0.9); rotW(B[sd + 'Arm'], [0, 0, 1], 0.35 * k); rotW(B[sd + 'ForeArm'], [1, 0, 0], -1.9); B[sd + 'Arm'].scale.setScalar(0.04); }
+  BOY.root.quaternion.setFromAxisAngle(V(0, 0, 1), -Math.PI / 2).multiply(_q.setFromAxisAngle(V(1, 0, 0), -Math.PI / 2)); BOY.root.updateMatrixWorld(true);
+  const hp = B.Head.getWorldPosition(V()); BOY.root.position.copy(HEAD_ON_PILLOW).sub(hp); BOY.root.updateMatrixWorld(true);
+  BOY.setFace({ blink: 1 }); duvet.userData.shape(true); }
+function armsBack() { for (const sd of ['Left', 'Right']) BOY.B[sd + 'Arm'].scale.setScalar(1); }
+function boySeated(t, at, ry, opt = {}) { armsBack(); BOY.root.visible = true; BOY.tick(t);
   BOY.root.position.copy(at); BOY.root.quaternion.setFromEuler(new THREE.Euler(0, ry, 0));
   BOY.setPose({ clip: '13_04', from: opt.from ?? 3.8, speed: opt.speed ?? 0.45, seat: { ref: 4.0, y: opt.seatY ?? 0.5 }, neck: opt.neck, head: opt.head, spine: opt.spine }); duvet.userData.shape(false); }
 function boyGone() { BOY.root.visible = false; duvet.userData.shape(false); }
@@ -205,7 +216,7 @@ const PHOTOS = {};
 const corner = V(1.5, 1.7, 1.55);
 function photos() { if (PHOTOS.far) return PHOTOS;
   PHOTOS.far = snap({ state: () => { boyLying(2.0); chairAt(0); }, cam: corner, look: V(BED.x + 0.1, 0.55, -1.1), fov: 58 });
-  PHOTOS.close = snap({ state: () => { boyLying(2.0); chairAt(0); }, cam: V(-0.2, 1.15, -0.45), look: V(BED.x, 0.6, -1.4), fov: 60 });
+  PHOTOS.close = snap({ state: () => { boyLying(2.0); chairAt(0); }, cam: V(-0.25, 1.35, -0.9), look: V(BED.x - 0.05, 0.62, -1.45), fov: 50 });
   PHOTOS.empty = snap({ state: () => { boyGone(); chairAt(1); }, cam: V(1.2, 1.6, 1.2), look: V(BED.x + 0.2, 0.45, -1.0), fov: 56 });
   PHOTOS.room = snap({ state: () => { boyLying(2.0); chairAt(0); }, cam: V(1.45, 1.12, -0.95), look: V(BED.x, 0.6, -0.9), fov: 70, flash: 0.4, lamp: 0.25 });
   PHOTOS.roomChair = snap({ state: () => { boyLying(2.0); chairAt(1); }, cam: V(1.45, 1.12, -0.95), look: V(BED.x, 0.6, -0.9), fov: 70, flash: 0.4, lamp: 0.25 });
@@ -264,7 +275,7 @@ const CAM = new THREE.PerspectiveCamera(40, 720 / 1280, 0.02, 60);
 function shotCam(pos, look, fov = 40, roll = 0) { CAM.fov = fov; CAM.position.copy(pos); CAM.up.set(Math.sin(roll), Math.cos(roll), 0); CAM.lookAt(look); CAM.updateProjectionMatrix(); }
 const hand = (t, k = 1) => V(Math.sin(t * 1.3) * 0.004 * k, Math.sin(t * 1.9 + 1) * 0.003 * k, 0);      // hand-held drift
 function base(t, o = {}) {   // default night state each frame
-  if (window.__R) photos(); BOY.root.visible = false; deskChair.visible = false;
+  if (window.__R) photos(); lamp.show(true); BOY.root.visible = false; deskChair.visible = false;
   tNow = t; lamp.set(o.lamp ?? 0.9); flash.intensity = 0; faceKey.intensity = 0; laptop.L.intensity = 0; phone.on(0); phone.tape.visible = !!o.tape; phone.fl.material.color.setScalar(1); chairAt(o.chair || 0);
   phone.g.visible = true; dust.rotation.y = t * 0.01; moon.intensity = (o.moon ?? 1.1) * 1.6; hemi.intensity = (o.hemi ?? 0.35) * 2.2; rim.intensity = o.rim ?? 1.2; }
 function phoneOnStand(face = true) { phone.g.position.set(NS.x + 0.1, 0.505, NS.z + 0.05); phone.g.rotation.set(face ? -Math.PI / 2 : Math.PI / 2, 0, 0.3); }
@@ -285,18 +296,19 @@ const FN = [
     if (t < 1.5) shotCam(V(0.45, 1.25, 8 + 0.75).add(hand(t)), V(0.0, 1.0, 8 - 0.4), 38, 0.04);
     else { MAN.root.visible = false; shotCam(V(0.0, monitor.top + 0.37, 8 - 0.62 + 0.9 - (t - 1.5) * 0.08).add(hand(t)), V(0.0, monitor.top + 0.36, 8 - 0.62), 32, 0.0); }
     return { exposure: 1.1, bloom: 0.5 }; },
-  // 1 phone on nightstand wakes at 3:07, flash at the end
-  (t, T) => { base(t, { lamp: 0 }); boyLying(T); phoneOnStand(true); const wake = smooth(range(t, 0.25, 0.2)); phone.on(0.05 + wake);
+  // 1 phone on the nightstand wakes at 3:07 (lamp mesh hidden: it blew out the top of the frame)
+  (t, T) => { base(t, { lamp: 0 }); lamp.show(false); boyLying(t); phoneOnStand(true); const wake = smooth(range(t, 0.25, 0.2)); phone.on(0.05 + wake);
     draw(x => uiLock(x, t < 0.9 ? '3:06' : '3:07'));
     shotCam(V(NS.x + 0.36, 0.86, NS.z + 0.34).lerp(V(NS.x + 0.28, 0.76, NS.z + 0.26), smooth(t / T.dur)), V(NS.x + 0.12, 0.5, NS.z + 0.08), 34, -0.06);
     return { exposure: 1.0, bloom: 0.8, dof: { focus: 0.4, aperture: 0.004, maxblur: 0.012 } }; },
-  // 2 asleep; flash pops from the corner
-  (t, T) => { base(t, { lamp: 0 }); boyLying(T + t); phoneOnStand(false); face(BOY, { blink: 1 });
-    const f = flashAt(t, 0.5); flash.position.copy(corner); flash.intensity = f * 9;
-    shotCam(V(BED.x + 0.75, 0.95, BED.z0 + 0.75).add(hand(t)), BOY.headPos().add(V(0, -0.02, 0)), 34, 0.08);
-    return { exposure: 1.0, flash: f > 0.05 ? [255, 255, 255, (f * 0.5).toFixed(3)] : null, dof: { focus: 0.8, aperture: 0.003, maxblur: 0.01 } }; },
+  // 2 asleep (slow push on his face) -> FLASH -> the corner's view of him (where the photos come from)
+  (t, T) => { base(t, { lamp: 0 }); boyLying(t); phoneOnStand(true); const ft = 1.3, f = flashAt(t, ft); flash.position.copy(corner); flash.intensity = f * 9;
+    const h = BOY.B.Head.getWorldPosition(V());
+    if (t < ft + 0.06) shotCam(L3(V(-0.25, 1.35, -0.9), V(-0.4, 1.15, -1.05), smooth(t / ft)).add(hand(t, 0.5)), V(BED.x + 0.02, 0.66, -1.47), 30, 0.0);
+    else shotCam(L3(corner.clone().add(V(-0.1, -0.05, -0.1)), corner.clone().add(V(-0.25, -0.12, -0.25)), smooth((t - ft) / 1.6)), V(BED.x + 0.1, 0.6, -1.2), 46, -0.03);
+    return { exposure: 1.1, flash: f > 0.05 ? [255, 255, 255, (f * 0.6).toFixed(3)] : null, dof: t < ft ? { focus: 0.55, aperture: 0.003, maxblur: 0.01 } : null }; },
   // 3 sits on the bed edge, phone glow on his face
-  (t, T) => { base(t, { lamp: 0.6, moon: 1.4 }); boySeated(t, BOYSEAT, Math.PI / 2, { from: 4.2, neck: [0.45, 0, 0] }); face(BOY, { brow: 0.3, worry: 0.3, look: [0, -0.6], blink: t > 1.4 && t < 1.5 ? 1 : 0 });
+  (t, T) => { base(t, { lamp: 0.6, moon: 1.4 }); boySeated(t, BOYSEAT, Math.PI / 2, { from: 4.2, neck: [-0.5, 0, 0], head: [-0.3, 0, 0] }); face(BOY, { brow: 0.3, worry: 0.3, look: [0, -0.7], blink: t > 1.4 && t < 1.5 ? 1 : 0 });
     const hp = BOY.headPos(); phone.g.position.copy(hp).add(V(0.26, -0.3, 0.02)); phone.g.lookAt(hp); phone.on(1); draw(x => uiGallery(x, photos(), { time: '7:42' }));
     faceKey.position.copy(phone.g.position); faceKey.target.position.copy(hp); faceKey.intensity = 0.8;
     shotCam(hp.clone().add(V(0.95, 0.05, 0.55)).lerp(hp.clone().add(V(0.7, 0.02, 0.4)), smooth(t / T.dur)), hp.clone().add(V(0, -0.08, 0)), 32, 0.03);
@@ -309,23 +321,25 @@ const FN = [
   (t, T) => { base(t, { lamp: 0.6 }); boyGone(); const P = photos();
     shotCam(V(-0.4, 1.05, -0.5).add(hand(t)), V(0.6, 0.9, -0.45), 40); phoneInFront(0.155 - smooth(t / T.dur) * 0.02, 0.0, t); phone.on(1); draw(x => uiPhoto(x, P.far, {}));
     return { exposure: 1.0, dof: { focus: 0.15, aperture: 0.006, maxblur: 0.014 } }; },
-  // 6 he turns his head to the corner (over the shoulder)
-  (t, T) => { base(t, { lamp: 0.6 }); const k = smooth(range(t, 0.3, 1.0)); boySeated(t, BOYSEAT, Math.PI / 2, { from: 4.6, neck: [0.1, -0.9 * k, 0], head: [0, -0.7 * k, 0] });
-    face(BOY, { wide: 0.4 * k, brow: 0.5 * k, look: [-0.8 * k, 0] }); phone.g.visible = false;
-    const hp = BOY.headPos(); shotCam(hp.clone().add(V(-0.35, 0.12, -0.45)).add(hand(t)), V(1.4, 1.0, 1.3), 34, -0.04);
-    return { exposure: 1.0, dof: { focus: 2.4, aperture: 0.002, maxblur: 0.008 } }; },
+  // 6 he slowly turns his head toward the corner (3/4 front, face lit by the phone) -> his POV of the dark corner
+  (t, T) => { base(t, { lamp: 0.6 }); const k = smooth(range(t, 0.2, 1.0));
+    if (t < 1.5) { boySeated(t, BOYSEAT, Math.PI / 2, { from: 4.6, neck: [-0.3 + 0.3 * k, -0.9 * k, 0], head: [0, -0.6 * k, 0] }); face(BOY, { wide: 0.35 * k, brow: 0.45 * k, worry: 0.3, look: [-0.8 * k, 0] }); phone.g.visible = false;
+      const hp = BOY.headPos(); faceKey.position.copy(hp).add(V(0.3, -0.35, 0.05)); faceKey.target.position.copy(hp); faceKey.intensity = 0.7;
+      shotCam(hp.clone().add(V(0.62, 0.0, -0.32)).add(hand(t)), hp.clone().add(V(0, -0.03, 0.03)), 30, 0.03); return { exposure: 1.05, dof: { focus: 0.7, aperture: 0.003, maxblur: 0.01 } }; }
+    boyGone(); const q = smooth((t - 1.5) / (T.dur - 1.5)); shotCam(L3(V(-0.4, 1.12, -0.45), V(-0.1, 1.1, -0.15), q).add(hand(t, 1.5)), V(1.45, 0.75, 1.3), 36, 0.02);
+    return { exposure: 1.2 }; },
   // 7 slow push into the dark corner
-  (t, T) => { base(t, { lamp: 0.5 }); boyGone(); const k = smooth(t / T.dur);
-    shotCam(L3(V(-0.2, 1.3, -0.2), V(0.6, 1.2, 0.5), k), V(1.45, 0.75, 1.3), 38, 0.02 * Math.sin(t)); return { exposure: 0.95 }; },
-  // 8 the chair, dust in the moonbeam
-  (t, T) => { base(t, { lamp: 0.4, moon: 1.5 }); boyGone();
-    shotCam(V(0.95 - t * 0.03, 0.75, 0.75), V(1.45, 0.55, 1.35), 30, 0.03); return { exposure: 1.0, dof: { focus: 0.85, aperture: 0.003, maxblur: 0.01 } }; },
+  (t, T) => { base(t, { lamp: 0.5, moon: 1.6, rim: 2.2 }); boyGone(); const k = smooth(t / T.dur);
+    shotCam(L3(V(-0.2, 1.3, -0.2), V(0.6, 1.2, 0.5), k), V(1.45, 0.75, 1.3), 38, 0.02 * Math.sin(t)); return { exposure: 1.25 }; },
+  // 8 the old chair in the moonbeam, low angle, slow push, dust drifting
+  (t, T) => { base(t, { lamp: 0.4, moon: 1.9, rim: 2.6 }); boyGone(); const q = smooth(t / T.dur);
+    shotCam(L3(V(0.35, 0.42, 0.2), V(0.6, 0.45, 0.48), q), V(1.45, 0.62, 1.35), 34, 0.03); return { exposure: 1.35, dof: { focus: 1.2, aperture: 0.002, maxblur: 0.008 } }; },
   // 9 tape over the camera (phone face down on the nightstand)
-  (t, T) => { base(t, { lamp: 0.8, tape: 1 }); boyLying(T); phoneOnStand(false);
+  (t, T) => { base(t, { lamp: 0.8, tape: 1 }); lamp.show(false); boyLying(t); phoneOnStand(false);
     shotCam(V(NS.x + 0.34, 0.86, NS.z + 0.3).lerp(V(NS.x + 0.24, 0.74, NS.z + 0.2), smooth(t / T.dur)), V(NS.x + 0.08, 0.505, NS.z + 0.05), 32, 0.1);
     return { exposure: 1.1, dof: { focus: 0.16, aperture: 0.005, maxblur: 0.012 } }; },
   // 10 3:07 — flash fires anyway (wide)
-  (t, T) => { base(t, { lamp: 0, tape: 1 }); boyLying(T); phoneOnStand(false); const f = flashAt(t, 0.7); flash.position.copy(corner); flash.intensity = f * 9;
+  (t, T) => { base(t, { lamp: 0, tape: 1 }); boyLying(t); phoneOnStand(false); const f = flashAt(t, 0.7); flash.position.copy(corner); flash.intensity = f * 9;
     shotCam(V(0.6, 1.7, 1.2), V(BED.x, 0.5, -1.0), 44, -0.05); return { exposure: 1.0, flash: f > 0.05 ? [255, 255, 255, (f * 0.5).toFixed(3)] : null }; },
   // 11 lock screen: new photo notification
   (t, T) => { base(t, { lamp: 0 }); boyGone(); shotCam(V(-0.4, 1.05, -0.5).add(hand(t)), V(0.6, 0.85, -0.45), 40); phoneInFront(0.2, 0.05, t); phone.on(1);
@@ -334,7 +348,7 @@ const FN = [
   (t, T) => { base(t, { lamp: 0 }); boyGone(); const P = photos(); shotCam(V(-0.4, 1.05, -0.5).add(hand(t)), V(0.6, 0.9, -0.45), 40);
     phoneInFront(0.17 - smooth(t / T.dur) * 0.035, 0.0, t); phone.on(1); draw(x => uiPhoto(x, P.close, { sub: '3:07 AM' })); return { exposure: 1.0 }; },
   // 13 laptop set to record
-  (t, T) => { base(t, { lamp: 0.3 }); boyLying(T); const P = photos(); laptop.L.intensity = 0.8; uiLaptop(laptop.x, 'rec', P, { blink: (t * 2) % 1, clock: '23:58:41' }); laptop.t.needsUpdate = true;
+  (t, T) => { base(t, { lamp: 0.3 }); boyLying(t); const P = photos(); laptop.L.intensity = 0.8; uiLaptop(laptop.x, 'rec', P, { blink: (t * 2) % 1, clock: '23:58:41' }); laptop.t.needsUpdate = true;
     { const s = scrW(); shotCam(s.clone().add(V(-0.8, 0.25, 0.5)).lerp(s.clone().add(V(-0.55, 0.15, 0.25)), smooth(t / T.dur)), s.clone().add(V(0, -0.03, 0)), 34, 0.05); } return { exposure: 1.0, bloom: 0.5, dof: { focus: 0.7, aperture: 0.003, maxblur: 0.01 } }; },
   // 14 morning: he presses play (seated at the desk, face lit by the screen)
   (t, T) => { base(t, { lamp: 0.2, moon: 1.6, hemi: 0.5 }); const P = photos(); deskChair.visible = true; boySeated(t, V(0.98, 0, -0.95), Math.PI / 2, { from: 5.0, neck: [0.2, 0, 0], seatY: 0.47 });
@@ -342,15 +356,16 @@ const FN = [
     laptop.L.intensity = 0.25; uiLaptop(laptop.x, 'play', P, { clock: '00:00:00', prog: 0.02 }); laptop.t.needsUpdate = true;
     const hp = BOY.headPos(); faceKey.position.copy(scrW()).add(V(0, 0.05, 0.1)); faceKey.target.position.copy(hp); faceKey.intensity = 0.35;
     shotCam(hp.clone().add(V(0.55, -0.02, 0.45)), hp.clone().add(V(0, -0.04, 0)), 32, -0.03); return { exposure: 1.0, dof: { focus: 0.7, aperture: 0.003, maxblur: 0.01 } }; },
-  // 15 playback 03:06 nothing
-  (t, T) => { base(t, { lamp: 0.2 }); boyGone(); const P = photos(); laptop.L.intensity = 1; uiLaptop(laptop.x, 'play', P, { clock: '03:06:' + String(40 + Math.floor(t * 8)).padStart(2, '0'), prog: 0.62 + t * 0.01 }); laptop.t.needsUpdate = true;
-    { const s = scrW(); shotCam(s.clone().add(V(-0.62 + t * 0.04, 0.06, 0.0)).add(hand(t)), s, 34); } return { exposure: 1.0, bloom: 0.4 }; },
+  // 15 playback 03:06 nothing (over his shoulder at the desk)
+  (t, T) => { base(t, { lamp: 0.2, moon: 1.4 }); const P = photos(); deskChair.visible = true; boySeated(t, V(0.98, 0, -0.95), Math.PI / 2, { from: 5.3, neck: [0.25, 0, 0], seatY: 0.47 });
+    laptop.L.intensity = 0.3; uiLaptop(laptop.x, 'play', P, { clock: '03:06:' + String(40 + Math.floor(t * 8)).padStart(2, '0'), prog: 0.62 + t * 0.01 }); laptop.t.needsUpdate = true;
+    const hp = BOY.headPos(), sc = scrW(); shotCam(hp.clone().add(V(-0.62, 0.16, 0.42)).lerp(hp.clone().add(V(-0.5, 0.12, 0.34)), smooth(t / T.dur)), sc.clone().lerp(hp, 0.35), 38, -0.02); return { exposure: 1.05, bloom: 0.4, dof: { focus: 0.6, aperture: 0.003, maxblur: 0.01 } }; },
   // 16 playback 03:07 flash
   (t, T) => { base(t, { lamp: 0.2 }); boyGone(); const P = photos(); const f = flashAt(t, 0.35); laptop.L.intensity = 1 + f * 3;
     uiLaptop(laptop.x, 'play', P, { clock: '03:07:00', prog: 0.66, flash: f }); laptop.t.needsUpdate = true; { const s = scrW(); shotCam(s.clone().add(V(-0.55, 0.05, 0.02)).add(hand(t, 2)), s, 32); } return { exposure: 1.0, bloom: 0.6 }; },
   // 17 playback: the chair is facing his bed
   (t, T) => { base(t, { lamp: 0.2 }); boyGone(); const P = photos(); laptop.L.intensity = 1; uiLaptop(laptop.x, 'play', P, { img: 'roomChair', clock: '03:07:02', prog: 0.67 }); laptop.t.needsUpdate = true;
-    { const s = scrW(); shotCam(s.clone().add(V(-0.6 + smooth(t / T.dur) * 0.2, 0.04, -0.01)), s.clone().add(V(0, -0.01, -0.02)), 30); } return { exposure: 1.0, bloom: 0.4 }; },
+    { const s = scrW(); shotCam(s.clone().add(V(-0.66 + smooth(t / T.dur) * 0.16, 0.04, 0.0)), s.clone().add(V(0, 0.0, -0.02)), 30); } return { exposure: 1.0, bloom: 0.4 }; },
   // 18 he opens his photos one last time (POV scroll)
   (t, T) => { base(t, { lamp: 0.6 }); boyGone(); const P = photos(); shotCam(V(-0.4, 1.05, -0.5).add(hand(t)), V(0.6, 0.85, -0.45), 40); phoneInFront(0.2, 0.06, t); phone.on(1);
     draw(x => uiGallery(x, P, { scroll: 260 - smooth(t / T.dur) * 260, time: '3:04', sub: '44 photos' })); return { exposure: 1.0 }; },
@@ -360,21 +375,21 @@ const FN = [
   // 20 dated tonight 3:07
   (t, T) => { base(t, { lamp: 0.6 }); boyGone(); const P = photos(); shotCam(V(-0.4, 1.05, -0.5).add(hand(t)), V(0.6, 0.9, -0.45), 40); phoneInFront(0.165, 0.0, t); phone.on(1);
     draw(x => uiPhoto(x, P.empty, { title: 'Tonight', sub: '3:07 AM', info: smooth(range(t, 0.2, 0.3)) })); return { exposure: 1.0 }; },
-  // 21 it's 3:05 now (lock screen clock in his hand)
-  (t, T) => { base(t, { lamp: 0.6 }); boySeated(t, BOYSEAT, Math.PI / 2, { from: 5.4, neck: [0.4, 0, 0] }); face(BOY, { wide: 0.5, brow: 0.6, worry: 0.6, look: [0, -0.6] });
-    const hp = BOY.headPos(); phone.g.position.copy(hp).add(V(0.22, -0.28, 0.0)); phone.g.lookAt(hp); phone.on(1); draw(x => uiLock(x, '3:05'));
-    faceKey.position.copy(phone.g.position); faceKey.target.position.copy(hp); faceKey.intensity = 0.8;
-    shotCam(hp.clone().add(V(0.12, 0.25, -0.35)), phone.g.position, 30, 0.05); return { exposure: 1.0, dof: { focus: 0.45, aperture: 0.004, maxblur: 0.012 } }; },
+  // 21 it's 3:05 now (POV: lock screen, the hand shakes)
+  (t, T) => { base(t, { lamp: 0.6 }); boyGone(); shotCam(V(-0.4, 1.05, -0.5).add(hand(t, 2.5)), V(0.6, 0.8, -0.45), 40); phoneInFront(0.2 - smooth(t / T.dur) * 0.03, 0.05, t); phone.on(1);
+    draw(x => uiLock(x, '3:05')); return { exposure: 1.0 }; },
   // 22 the photo: his bed is empty
   (t, T) => { base(t, { lamp: 0.6 }); boyGone(); const P = photos(); shotCam(V(-0.4, 1.05, -0.5).add(hand(t, 2)), V(0.6, 0.9, -0.45), 40); phoneInFront(0.15 - smooth(t / T.dur) * 0.03, 0.0, t); phone.on(1);
     draw(x => uiPhoto(x, P.empty, { title: 'Tonight', sub: '3:07 AM' })); return { exposure: 1.0 }; },
-  // 23 end: he stares at the corner, the lamp dies, the phone lights up 3:07 (loop to the start)
-  (t, T) => { const dying = t > 1.2 ? (Math.sin(t * 40) > 0.3 && t < 1.6 ? 0.5 : t > 1.6 ? 0 : 0.9) : 0.9;
-    base(t, { lamp: dying }); const k = smooth(range(t, 0.1, 0.8)); boySeated(t, BOYSEAT, Math.PI / 2, { from: 5.8, neck: [0.05, -0.8 * k, 0], head: [0, -0.6 * k, 0] });
-    face(BOY, { wide: 0.6 * k, brow: 0.8 * k, worry: 0.5, o: 0.25 * k, look: [-0.7 * k, 0] }); phoneOnStand(false); phone.on(t > 2.0 ? 1 : 0); draw(x => uiLock(x, '3:07'));
-    const hp = BOY.headPos(); shotCam(hp.clone().add(V(0.6, 0.02, 0.25)).lerp(hp.clone().add(V(0.42, 0.0, 0.16)), smooth(t / T.dur)), hp, 30, 0.04);
-    if (t > 1.6) { faceKey.position.copy(phone.g.position).add(V(0, 0.2, 0)); faceKey.target.position.copy(hp); faceKey.intensity = t > 2.0 ? 1.5 : 0; }
-    return { exposure: 1.0, dof: { focus: 0.62, aperture: 0.003, maxblur: 0.01 } }; },
+  // 23 end: he stares at the corner, the lamp flickers out... the phone on the nightstand lights up 3:07 (loops to the start)
+  (t, T) => { const off = t > 1.0 ? (t < 1.5 ? (Math.sin(t * 47) > 0.2 ? 0.7 : 0.05) : 0) : 0.8;
+    base(t, { lamp: off }); const k = smooth(range(t, 0.1, 0.7));
+    if (t < 1.9) { boySeated(t, BOYSEAT, Math.PI / 2, { from: 5.8, neck: [0.0, -0.8 * k, 0], head: [0, -0.55 * k, 0] }); face(BOY, { wide: 0.5 * k, brow: 0.7 * k, worry: 0.5, look: [-0.7 * k, 0] }); phone.g.visible = false;
+      const hp = BOY.headPos(); faceKey.position.copy(hp).add(V(-0.4, 0.1, -0.5)); faceKey.target.position.copy(hp); faceKey.intensity = 0.25 + off * 0.8;
+      shotCam(hp.clone().add(V(0.6, 0.02, 0.25)).lerp(hp.clone().add(V(0.45, 0.0, 0.18)), smooth(t / 1.9)), hp, 30, 0.04); return { exposure: 1.05, dof: { focus: 0.55, aperture: 0.003, maxblur: 0.01 } }; }
+    lamp.show(false); boyGone(); phoneOnStand(true); const w = smooth(range(t, 2.1, 0.15)); phone.on(0.05 + w); draw(x => uiLock(x, '3:07'));
+    shotCam(V(NS.x + 0.32, 0.8, NS.z + 0.3).lerp(V(NS.x + 0.24, 0.7, NS.z + 0.22), smooth((t - 1.9) / (T.dur - 1.9))), V(NS.x + 0.12, 0.5, NS.z + 0.08), 34, -0.06);
+    return { exposure: 1.0, bloom: 0.6 }; },
 ];
 // beat order from the script: first beat is the Claude intro, then story beats 0..22
 const ORDER = [0, ...Array.from({ length: 23 }, (_, i) => i + 1)];
