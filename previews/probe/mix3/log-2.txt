@@ -1,0 +1,8 @@
+ok 5.9 s
+saved previews/probe/mix3/ref-momtalk.png 956198
+ok 62.6 s
+saved previews/probe/mix3/anim-momtalk-out.mp4 459093
+saved previews/probe/mix3/anim-momtalk-pose.mp4 78653
+saved previews/probe/mix3/anim-momtalk-bg.mp4 60918
+saved previews/probe/mix3/anim-momtalk-mask.mp4 4857
+saved previews/probe/mix3/anim-momtalk-face.mp4 92572
