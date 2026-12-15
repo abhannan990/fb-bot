@@ -1,12 +1,12 @@
 [
  {
-  "name": "glow_snap",
+  "name": "bank_grandma",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "s": 34.4
+  "s": 20.3
  },
  {
-  "name": "glow_morning",
+  "name": "bank_teller",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "s": 25.1
+  "s": 19.0
  }
 ]
