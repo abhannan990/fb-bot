@@ -23,7 +23,7 @@ export const LABELS = [
   [Wd('red', 'l5', B(4) + 1.0), B(5) - 0.05, 'RED PHOSPHORUS', 62, 14],
   [Wd('friction', 'l6', B(5) + 1.0), B(6) - 0.05, 'FRICTION = FIRE', 62, 14],
   [Wd('1844', 'l9', B(8) + 0.6), B(9) - 0.05, '1844', 110, 14],
-  [Wd('half', 'l11', B(10) + 1.2), B(11) - 0.05, "IT'S HALF THE MATCH", 54, 14],
+  [Wd('half', 'l11', B(10) + 1.2), B(11) - 0.05, "IT'S HALF THE MATCH", 54, 56],
 ];
 const DAD = () => makeReal({ who: 'real_dad', height: 1.8, idle: [0.5, 0.3], iris: 0x3a2a1a });
 const blinkAt = (t, list) => list.reduce((b, x) => Math.max(b, clamp(1 - Math.abs(t - x) / 0.07)), 0);
@@ -64,10 +64,10 @@ function s_strike({ makeStage }) {
   const scene = dark(makeStage); table(scene);
   const bx = matchbox(2); bx.position.set(0, 0.012, 0); bx.rotation.y = 0.3; bx.open(0.3); scene.add(bx);
   const m = match(1.6); scene.add(m); const sp = sparkBurst(scene, 26);
-  const c = cam(30); const T = D(1), hit = 0.3;
+  const c = cam(30); const T = D(1), hit = clamp(Wd('whoosh', 'l2', B(1) + 1.2) - B(1) - 0.05, 0.3, T - 0.4);
   return { scene, camera: c, update(t) {
     bx.updateMatrixWorld(true); const s0 = bx.localToWorld(V(-bx.Lx / 2, 0, bx.W / 2 + 0.003)), s1 = bx.localToWorld(V(bx.Lx / 2, 0, bx.W / 2 + 0.003));
-    const u = easeIn(range(t, 0.0, hit)); const pos = s0.clone().lerp(s1, u).add(V(0, t > hit ? easeOut(range(t, hit, hit + 0.5)) * 0.05 : 0, t > hit ? easeOut(range(t, hit, hit + 0.5)) * 0.03 : 0));
+    const u = easeIn(range(t, hit - 0.35, hit)); const pos = s0.clone().lerp(s1, u).add(V(0, t > hit ? easeOut(range(t, hit, hit + 0.5)) * 0.05 : 0, t > hit ? easeOut(range(t, hit, hit + 0.5)) * 0.03 : 0));
     m.position.copy(pos).add(V(0, -m.L * 0.9, 0)); m.rotation.set(0.3, 0, -0.2);
     m.light(easeOut(range(t, hit, hit + 0.18)) * (1 + 0.6 * Math.exp(-(t - hit) * 6) * (t > hit ? 1 : 0)), t); sp(m.head.getWorldPosition(V()), t, hit);
     { const hh = m.head.getWorldPosition(V()); place(c, [hh.x + 0.1, hh.y + 0.05, hh.z + lerp(0.26, 0.2, easeOut(t / T))], [hh.x * 0.6, hh.y * 0.7 + 0.01, hh.z * 0.6]); }
@@ -166,9 +166,9 @@ function s_1844({ makeStage }) {
   const gl = glow(0xffb060, 0.05); scene.add(gl);
   const c = cam(30); const T = D(8);
   return { scene, camera: c, update(t) {
-    const k = easeInOut(range(t, 0.4, 1.3)); bx.strips.forEach(s => { s.scale.x = Math.max(0.001, k); s.visible = k > 0.01; });
+    const k = easeInOut(range(t, 0.4, T - 0.6)); bx.rotation.y = -0.5 + t * 0.12; bx.strips.forEach(s => { s.scale.x = Math.max(0.001, k); s.visible = k > 0.01; });
     bx.updateMatrixWorld(true); gl.position.copy(bx.localToWorld(V(-bx.Lx / 2 + bx.Lx * k, 0, bx.W / 2 + 0.003))); gl.material.opacity = k < 1 ? 0.9 : 0;
-    PL(c, [0.08, 0.03, 0.22], [0, 0.018, 0.02], lerp(1.5, 1.3, easeOut(t / T)));
+    PL(c, [lerp(0.12, 0.03, easeInOut(t / T)), lerp(0.08, 0.03, easeInOut(t / T)), 0.22], [0, 0.018, 0.02], lerp(1.6, 1.2, easeOut(t / T)));
     return { bloom: 0.45, exposure: 1.05, grade: 'sepia' };
   } };
 }

@@ -13,7 +13,8 @@ CF = {}
 cuts = sorted(B[1:])
 foley = [[c - 0.12, 'whoosh', 0.2, 0.3] for c in cuts]
 foley += [[0.4, 'scrape', 0.4, 0.35], [0.95, 'scrape', 0.35, 0.3], [1.4, 'scrape', 0.4, 0.3], [w('nothing@l1', 0, 0.75), 'flat', 0.15, 0.4]]   # scrape, scrape... nothing
-foley += [[B[1] + 0.05, 'scrape', 0.45, 0.25], [B[1] + 0.3, 'whoomp', 0.6], [B[1] + 0.32, 'crack', 0.3], [B[1] + 0.4, 'sizzle', 0.2, DU[1] - 0.4]]   # whoosh!
+hw = w('whoosh@l2', 1, 0.6) - 0.05
+foley += [[hw - 0.3, 'scrape', 0.45, 0.25], [hw, 'whoomp', 0.6], [hw + 0.02, 'crack', 0.3], [hw + 0.1, 'sizzle', 0.2, B[2] - hw - 0.1]]   # whoosh!
 foley += [[B[2] + 0.2, 'rustle', 0.15, 0.6], [w('half@l3', 2, 0.4), 'ding', 0.3]]
 foley += [[B[3] + 0.4, 'pop', 0.3], [B[3] + 0.9, 'pop', 0.3], [B[3] + 0.2, 'hiss', 0.06, DU[3] - 0.3]]            # grains appear
 foley += [[B[4] + 0.5, 'pop', 0.3], [B[4] + 1.2, 'click', 0.3], [B[4] + 0.2, 'hiss', 0.06, DU[4] - 0.3]]
@@ -33,8 +34,8 @@ G = [  # [t0, t1, bpm, amp, root, mode, energy]  dark warm blues-y A minor -> br
 ]
 sfx = dict(shots['sfx']); sfx.update({
     'pluck': [], 'groove': G, 'foley': foley, 'score': [[0, 0.0], [END, 0.0]],
-    'riser': [[B[1] - 0.6, B[1] + 0.3, 0.09]],
-    'braams': [], 'hit': B[1] + 0.3, 'hit_amp': 0.08,
+    'riser': [[hw - 0.8, hw, 0.09]],
+    'braams': [], 'hit': hw, 'hit_amp': 0.08,
     'heart': [], 'silence': [],
 })
 cfg = dict(shots); cfg['sfx'] = sfx
