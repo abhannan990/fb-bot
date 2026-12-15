@@ -51,11 +51,11 @@ def channel(handle):
 
 
 def main():
-    lines = [l.strip() for l in open('research/scan.txt') if l.strip() and not l.startswith('#')]
+    lines = [l.strip() for l in open(os.environ.get('SCAN_FILE','research/scan.txt')) if l.strip() and not l.startswith('#')]
     if lines[0].startswith('channel '): return channel(lines[0].split()[1])
     days, queries = int(lines[0].split()[0]), lines[1:]
     mode = lines[0].split()[1] if len(lines[0].split()) > 1 else 'short'
-    OUT = 'research/claude' if mode != 'short' else 'research/shorts'
+    OUT = os.environ.get('SCAN_OUT') or ('research/claude' if mode != 'short' else 'research/shorts')
     H = {'Authorization': 'Bearer ' + token()}
     after = (datetime.datetime.utcnow() - datetime.timedelta(days=days)).strftime('%Y-%m-%dT00:00:00Z')
     API = 'https://www.googleapis.com/youtube/v3/'
