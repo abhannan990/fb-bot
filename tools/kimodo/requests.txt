@@ -8,3 +8,8 @@ walk_in | 6 | A person walks into a room, stops, and looks around slowly.
 laptop_type | 6 | A person sits at a desk and types on a laptop, then stops and leans toward the screen.
 coin_look | 6 | A person stands holding a small object in the right hand, raises it close to the face and looks at it closely, turns it slowly, then looks up and smiles.
 coin_feel | 5 | A person stands with eyes closed, rubbing a small object between the fingers of the right hand held at chest height, head tilted slightly, concentrating.
+fb_kick | 4 | A person stands still, takes two short steps forward and kicks a ball on the ground hard with the right foot, then stops and watches it.
+fb_squeeze | 6 | A person stands holding a ball in front of the chest with both hands, squeezes it twice with the fingers, then tilts the head with a puzzled look.
+fb_shrug | 4 | A person stands with hands in pockets, then lifts both shoulders and opens both hands outward in a big shrug.
+fb_coldhands | 5 | A person stands shivering in the cold, rubs both hands together quickly, then blows warm air into the cupped hands.
+fb_bounce | 6 | A person stands holding a ball with both hands, drops it to bounce it on the floor, catches it, then pumps one fist in excitement.
