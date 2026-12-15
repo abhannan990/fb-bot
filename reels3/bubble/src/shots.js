@@ -1,277 +1,269 @@
-// "Why Money Survives the Washing Machine" — AH MARKETS Short. Real MakeHuman cast (dad + daughter) with CMU mocap
-// idles; sunny mint laundry room, drum macro, cotton/linen donut, fibre macro, fold test, clothesline payoff.
+// "Bubble Wrap Was Meant to Be Wallpaper" — How It's Made (Factory Inside 3D). Real MakeHuman woman moved ONLY by mocap
+// (Kimodo typed clips / Quaternius), retro sepia 1957 story -> bright clean factory -> x-ray cushion -> loop question.
 import * as THREE from 'three';
-import { RELAX } from './person.js';
 import { loadCast, makeReal } from './realperson.js';
-import { laundryRoom, washer, jeans, receipt, cottonPlant, flaxPlant, fibreMat, towel, clothesline, clothespin, basket, check, glow, textPlate, canvasTex, bill, BILL_W, BILL_H } from './washprops.js';
+import { bubbleSheet, curtain, retroRoom, greenhouse, mainframe, crate, extruder, holeDrum, rollers, roll, filmMat, std, glow } from './bubbleprops.js';
+import { check } from './washprops.js';
 import { kf, lerp, easeOut, easeIn, easeInOut, range, clamp, V, cam, place, shake } from './anim.js';
 import { BEATS, CAPS, WORD } from './timing.js';
-import { rng } from './textures.js';
 
-await loadCast(['real_dad', 'real_girl']);
-const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.8, ...o });
+// mocap: Kimodo typed clips when they exist, else the closest Quaternius loop
+const WANT = { shake: ['kimodo/bw_headshake', 'quaternius/q_Idle_Talking_Loop'], lap: ['kimodo/bw_lappop', 'quaternius/q_Sitting_Talking_Loop'], look: ['kimodo/bw_look', 'quaternius/q_Interact'] };
+await loadCast(['real_mom'], []);
+const CL = {};
+for (const k in WANT) for (const c of WANT[k]) { try { await loadCast([], [c]); CL[k] = c; break; } catch (e) { /* not made yet */ } }
+
 export const DURATION = BEATS[BEATS.length - 1][1];
 export const CAPTIONS = CAPS;
 export const FADES = [];
 const B = i => BEATS[i][0], D = i => BEATS[i][1] - BEATS[i][0];
 const Wd = (w, lid, fb) => WORD[w + '@' + lid] ?? fb;
 export const LABELS = [
-  [Wd('ruined', 'l1', 2.0), B(1) - 0.05, 'RUINED?', 90, 22],
-  [Wd('paper', 'l3', B(2) + 0.8), B(3) - 0.05, 'NOT PAPER', 80, 22],
-  [Wd('fabric', 'l5', B(4) + 0.9), B(5) - 0.05, 'FABRIC!', 96, 22],
-  [Wd('fibers', 'l6', B(5) + 1.6), B(6) - 0.05, 'RED + BLUE FIBERS', 54, 22],
-  [Wd('folds', 'l7', B(6) + 1.6), B(7) - 0.05, '4,000 FOLDS', 80, 22],
-  [Wd('worth', 'l9', B(8) + 0.5), B(9) - 0.05, 'STILL $20', 88, 12],
-  [Wd('laundering', 'l10', B(9) + 1.5), B(10) - 0.05, 'MONEY LAUNDERING', 56, 12],
+  [Wd('1957', 'l2', B(1) + 0.4), B(2) - 0.05, '1957', 110, 14],
+  [Wd('wallpaper', 'l3', B(2) + 1.0), B(3) - 0.05, 'WALLPAPER?!', 84, 14],
+  [Wd('flop', 'l5', B(4) + 1.4), B(5) - 0.05, 'FLOP', 110, 14],
+  [Wd('perfect', 'l7', B(6) + 0.8), B(7) - 0.05, 'PERFECT!', 96, 14],
+  [Wd('drum', 'l9', B(8) + 1.0), B(9) - 0.05, 'VACUUM DRUM', 70, 14],
+  [Wd('cushion', 'l11', B(10) + 1.4), B(11) - 0.05, 'AIR CUSHION', 76, 14],
 ];
 
-const DAD = () => makeReal({ who: 'real_dad', height: 1.8, idle: [0.5, 0.3], iris: 0x3a2a1a });
-const GIRL = () => makeReal({ who: 'real_girl', height: 1.42, idle: [1.2, 0.3], iris: 0x5a3a20 });
-
+const MOM = () => makeReal({ who: 'real_mom', height: 1.66, idle: [0.3, 0.35], iris: 0x4a3020 });
 const blinkAt = (t, list) => list.reduce((b, x) => Math.max(b, clamp(1 - Math.abs(t - x) / 0.07)), 0);
-const breathe = t => Math.sin(t * 2.2) * 0.02;
-function relax(p, t, extra = {}) { p.tick(t); const o = { ...RELAX, ...extra }; o.chest = [(extra.chest?.[0] || 0) + breathe(t), extra.chest?.[1] || 0, extra.chest?.[2] || 0]; p.setPose(o); }
+// face motion: eye darts, blinks, small brow life on top of the acted values
 function live(p, f, t, seed = 1) {
   const R = s => Math.sin(t * (1.3 + s) + seed * 7.1) * Math.sin(t * (0.7 + s * 0.4) + seed);
-  const dart = Math.floor(t * 1.4 + seed) % 3;
-  const lk = f.look || [0, 0];
-  p.setFace({ ...f, look: [lk[0] + (dart - 1) * 0.06, lk[1] + R(0.4) * 0.04], brow: (f.brow || 0) + R(1.1) * 0.1, blink: Math.max(f.blink || 0, blinkAt((t + seed * 0.37) % 2.9, [2.5])) });
+  const dart = Math.floor(t * 1.4 + seed) % 3, lk = f.look || [0, 0];
+  p.setFace({ ...f, look: [lk[0] + (dart - 1) * 0.05, lk[1] + R(0.4) * 0.04], brow: (f.brow || 0) + R(1.1) * 0.1, blink: Math.max(f.blink || 0, blinkAt((t + seed * 0.37) % 2.9, [2.5])) });
 }
+// place the camera, pushed f times farther from what it looks at (portrait frames need room)
+const PL = (c, pos, look, f = 1) => { const L = V(...look), P = V(...pos).sub(L).multiplyScalar(f).add(L); place(c, [P.x, P.y, P.z], look); };
 const addShake = (c, t, amp, seed = 0) => { const s = shake(t, amp, seed); c.position.x += s[0]; c.position.y += s[1]; c.position.z += s[2]; };
-const local = (p, x, y, z) => { p.root.updateMatrixWorld(true); return p.root.localToWorld(V(x, y, z)); };
 function skyTo(scene, top, mid, hor, fl) { const u = scene.userData.sky.material.uniforms; u.top.value.set(top); u.mid.value.set(mid); u.horizon.value.set(hor); u.floorC.value.set(fl); }
 function hideShadowFloor(scene) { const f = scene.children.find(o => o.isMesh && o.material?.isShadowMaterial); if (f) f.visible = false; }
-const faceKey = (scene, p, i = 2.5) => { const l = new THREE.PointLight(0xfff0e0, i, 2.5, 1.6); scene.add(l); return () => { const h = p.headPos(); l.position.set(h.x + 0.3, h.y + 0.25, h.z + 0.9 * Math.cos(p.root.rotation.y)); }; };
-const two = (A, Bs, cut) => ({ get scene() { return this._t < cut ? A.scene : Bs.scene; }, get camera() { return this._t < cut ? A.camera : Bs.camera; }, _t: 0,
-  update(t) { this._t = t; return t < cut ? A.update(t) : Bs.update(t - cut); } });
-// a bill that faces the camera, gently waving; 20 dollar note
-const note = () => { const b = bill(20); return b; };
-// water drips that fall from a moving point
-function drips(scene, n = 6) {
-  const m = new THREE.MeshPhysicalMaterial({ color: 0x9fd8ff, roughness: 0.02, clearcoat: 1, transparent: true, opacity: 0.45 });
-  const D_ = []; for (let i = 0; i < n; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.0035, 10, 8), m); d.scale.y = 1.6; scene.add(d); D_.push(d); }
-  return (src, t, on = 1) => D_.forEach((d, i) => { const u = (t * 1.6 + i / n) % 1; d.visible = on > 0.5; d.position.copy(src).add(V((i % 3 - 1) * 0.03, -u * u * 0.9, 0)); });
+const faceKey = (scene, p, i = 2.0, col = 0xfff0e0) => { const l = new THREE.PointLight(col, i, 2.5, 1.6); scene.add(l); return () => { const h = p.headPos(); l.position.set(h.x + 0.35, h.y + 0.2, h.z + 0.8); }; };
+const floorPlane = (scene, col) => { const f = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), std(col, { roughness: 0.6 })); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; scene.add(f); return f; };
+// motes in a light beam
+function motes(scene, n = 90, box = [2, 1.6, 1.5], c = [0, 1.2, 0]) {
+  const geo = new THREE.BufferGeometry(); const p = new Float32Array(n * 3); let s = 11; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) { p[i * 3] = c[0] + (rnd() - 0.5) * box[0]; p[i * 3 + 1] = c[1] + (rnd() - 0.5) * box[1]; p[i * 3 + 2] = c[2] + (rnd() - 0.5) * box[2]; }
+  geo.setAttribute('position', new THREE.BufferAttribute(p, 3)); const p0 = p.slice();
+  const cv = document.createElement('canvas'); cv.width = cv.height = 32; const x = cv.getContext('2d'); const g = x.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32);
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.012, map: new THREE.CanvasTexture(cv), transparent: true, opacity: 0.55, depthWrite: false, color: 0xfff2d0 })); scene.add(pts);
+  pts.update = t => { for (let i = 0; i < n; i++) { p[i * 3] = p0[i * 3] + Math.sin(t * 0.3 + i) * 0.03; p[i * 3 + 1] = p0[i * 3 + 1] + Math.sin(t * 0.2 + i * 1.3) * 0.04; } geo.attributes.position.needsUpdate = true; };
+  return pts;
 }
+// warm 1950s studio light setup (sepia shots)
+function retroStage(makeStage) { const scene = makeStage({ shadowSize: 3, sunDir: [2.5, 5, 4], sun: 1.6 }); hideShadowFloor(scene); skyTo(scene, 0x3a2a20, 0x5a4030, 0x6a4a38, 0x2a1e18); scene.environmentIntensity = 0.55; return scene; }
+function factoryStage(makeStage) { const scene = makeStage({ shadowSize: 4, sunDir: [-2, 7, 4], sun: 2.0 }); hideShadowFloor(scene); skyTo(scene, 0x9fd0f0, 0xcfe8f8, 0xf0f8ff, 0xdfe8f0); floorPlane(scene, 0xd8dde4); return scene; }
 
-function roomScene(makeStage) {
-  const scene = makeStage({ shadowSize: 3, sunDir: [2, 6, 3], sun: 1.0 }); hideShadowFloor(scene); skyTo(scene, 0xa8d8d0, 0xa8d8d0, 0xa8d8d0, 0xe8eef2);
-  laundryRoom(scene);
-  const Wm = washer(); Wm.position.set(-0.55, 0, -0.85); scene.add(Wm);
-  const Wm2 = washer(); Wm2.position.set(-1.18, 0, -0.85); scene.add(Wm2);
-  const bs = basket(); bs.position.set(0.75, 0, -0.7); scene.add(bs);
-  return { scene, Wm };
-}
-
-// ============ 0: hook — dad pulls a soaked $20 from his jeans pocket, then his worried face ============
+// ============ 0: hook macro — bubbles pop one after another under the light ============
 function s_hook({ makeStage }) {
-  const T = D(0), cut = T * 0.45;
-  const { scene, Wm } = roomScene(makeStage);
-  const d = DAD(); d.root.position.set(0.05, 0, -0.15); d.root.rotation.y = -0.35; scene.add(d.root);
-  const J = jeans(); J.position.set(-0.5, 0.62, -0.5); J.rotation.set(Math.PI / 2 - 0.15, 0, 0.12); scene.add(J);
-  const b = note(); scene.add(b); const drop = drips(scene);
-  const wet = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.5), new THREE.MeshBasicMaterial({ color: 0x0a1a3a, transparent: true, opacity: 0.25, depthWrite: false }));
-  const key = faceKey(scene, d, 2.0);
-  const c = cam(32);
+  const scene = makeStage({ shadowSize: 1, sunDir: [1.5, 4, 2], sun: 2.6 }); hideShadowFloor(scene); skyTo(scene, 0xf4efe6, 0xf4efe6, 0xf4efe6, 0xf4efe6);
+  const tab = floorPlane(scene, 0x6a4a32);
+  const sh = bubbleSheet(16, 22, 0.014); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.002; scene.add(sh);
+  const order = [137, 138, 121, 154, 120, 155, 136, 139, 104, 170];
+  const c = cam(30); const T = D(0);
   return { scene, camera: c, update(t) {
-    Wm.open(1); Wm.spin(0);
-    relax(d, t, { neck: [0.2, 0.15, 0] }); d.root.position.x = 0.15;
-    J.updateMatrixWorld(true); const pk = J.localToWorld(V(0.13, 0.03, -0.1));
-    const pull = easeOut(range(t, 0.15, 0.9)); b.position.copy(pk).add(V(0, 0.03 + pull * 0.04, 0.012)); b.rotation.set(-0.15, 0, Math.PI / 2 + 0.25 + Math.sin(t * 3) * 0.04); b.bend(0.05, 0.6, t);
-    drop(b.position.clone().add(V(0, -0.02, 0.01)), t);
+    sh.reset(); order.forEach((k, i) => { const at = 0.35 + i * 0.22; sh.pop(k, easeOut(range(t, at, at + 0.06))); }); sh.update();
+    const k = easeInOut(t / T); PL(c, [lerp(0.05, 0.02, k), lerp(0.22, 0.14, k), lerp(0.2, 0.12, k)], [0, 0, 0], 1.6);
+    addShake(c, t, 0.25, 2);
+    return { bloom: 0.35, exposure: 1.0, dof: { focus: c.position.length(), aperture: 0.004, maxblur: 0.012 } };
+  } };
+}
+
+// ============ 1: 1957 — two shower curtains pressed together, bubbles of air trapped ============
+function s_curtains({ makeStage }) {
+  const scene = retroStage(makeStage); floorPlane(scene, 0x5a4636);
+  const bench = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.05, 0.8), std(0x8a6a48)); bench.position.y = 0.7; bench.receiveShadow = true; scene.add(bench);
+  const A = curtain('#bfe8e0', 1), Bc = curtain('#f6c6c6', 3); scene.add(A, Bc);
+  const sh = bubbleSheet(14, 20, 0.0125); scene.add(sh); sh.rotation.x = -Math.PI / 2;
+  const lamp = new THREE.PointLight(0xffd8a0, 2.5, 3, 1.5); lamp.position.set(0.3, 1.4, 0.5); scene.add(lamp);
+  const mo = motes(scene, 70, [1.4, 1, 1], [0, 1.1, 0.2]);
+  const c = cam(32); const T = D(1);
+  return { scene, camera: c, update(t) {
+    const fall = easeInOut(range(t, 0.1, 1.1));
+    A.position.set(0, 0.73 + 0.0, 0); A.rotation.x = -Math.PI / 2; A.wave(t, 1 - fall * 0.8);
+    Bc.position.set(0, lerp(1.25, 0.745, fall), lerp(-0.1, 0, fall)); Bc.rotation.x = lerp(-0.4, -Math.PI / 2, fall); Bc.wave(t + 1, 1 - fall * 0.7);
+    const grow = easeOut(range(t, 1.1, 2.0)); sh.position.set(0, 0.74, 0); sh.visible = grow > 0.01; sh.reset(); sh.update(grow); sh.mat.opacity = 0.5 * grow;
+    Bc.material.opacity = lerp(0.92, 0.55, grow);
+    mo.update(t);
+    const k = easeInOut(t / T); PL(c, [lerp(0.55, 0.25, k), lerp(1.25, 1.02, k), lerp(0.85, 0.5, k)], [0, 0.76, 0], 2.2);
+    return { bloom: 0.3, exposure: 1.05, grade: 'sepia' };
+  } };
+}
+
+// ============ 2: wallpaper — a 1950s room with shiny bubble walls ============
+function s_wall({ makeStage }) {
+  const scene = retroStage(makeStage); const room = retroRoom(scene, true);
+  const mo = motes(scene, 120, [2.4, 1.8, 1.6], [0, 1.2, -0.3]);
+  const c = cam(34); const T = D(2);
+  return { scene, camera: c, update(t) {
+    room.wall.update(); mo.update(t);
+    const k = easeInOut(t / T); place(c, [lerp(1.2, 0.5, k), lerp(1.45, 1.35, k), lerp(3.4, 2.6, k)], [lerp(-0.2, -0.1, k), 1.0, -1.0]);
+    return { bloom: 0.45, exposure: 1.1, grade: 'sepia' };
+  } };
+}
+
+// ============ 3: nobody wanted it — she looks at the bubble wall, shakes her head (mocap) ============
+function s_nope({ makeStage }) {
+  const scene = retroStage(makeStage); const room = retroRoom(scene, true);
+  const p = MOM(); scene.add(p.root); p.root.position.set(0.15, 0, -0.35); p.root.rotation.y = 0.35;
+  const key = faceKey(scene, p, 2.4, 0xffe0c0);
+  const c = cam(30); const T = D(3);
+  return { scene, camera: c, update(t) {
+    room.wall.update(); p.tick(t);
+    p.setPose({ clip: CL.shake, from: CL.shake.includes('kimodo') ? 1.0 : 0.5, speed: 0.9 });
+    live(p, { brow: -0.6, smile: -0.6, look: [-0.2, 0.05] }, t, 3);
     key();
-    if (t < cut) { const k = easeOut(range(t, 0, cut)); place(c, [pk.x + 0.06, pk.y + 0.04, pk.z + lerp(0.62, 0.5, k)], [pk.x, pk.y + 0.02, pk.z]);
-      return { bloom: 0.4, exposure: 0.95, dof: { focus: 0.55, aperture: 0.002, maxblur: 0.01 } }; }
-    live(d, { worry: 0.9, brow: 0.9, o: 0.35, wide: 0.3, look: [0.25, 0.15] }, t, 1);
-    const h = d.headPos(), kk = easeOut(range(t, cut, T)); place(c, [h.x - 0.12, h.y - 0.05, h.z + lerp(1.0, 0.85, kk)], [h.x, h.y - 0.08, h.z]);
-    return { bloom: 0.4, exposure: 1.05, dof: { focus: 0.9, aperture: 0.0015, maxblur: 0.008 } };
+    const h = p.headPos(), k = easeOut(t / T); PL(c, [h.x + 0.25, h.y - 0.05, h.z + lerp(1.05, 0.85, k)], [h.x, h.y - 0.1, h.z], 1.15);
+    return { bloom: 0.35, exposure: 1.05, grade: 'sepia', dof: { focus: c.position.distanceTo(h), aperture: 0.0015, maxblur: 0.008 } };
   } };
 }
 
-// ============ 1: normal paper (a receipt) turns to mush in the drum ============
-function s_mush({ makeStage }) {
-  const { scene, Wm } = roomScene(makeStage);
-  const r = receipt(); r.position.set(0.02, 0.0, 0.16); r.scale.setScalar(1.8); Wm.drumG.add(r);
-  const bub = []; const R = rng(9); for (let i = 0; i < 24; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.006 + R() * 0.01, 10, 8), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.05, transparent: true, opacity: 0.45, clearcoat: 1 })); s.userData = { x: (R() - 0.5) * 0.36, o: R(), z: 0.05 + R() * 0.12 }; Wm.drumG.add(s); bub.push(s); }
-  
-  const c = cam(34); const T = D(1);
-  return { scene, camera: c, update(t) {
-    Wm.open(0.15); Wm.spin(t * 0.6);
-    const k = easeInOut(range(t, 0.3, T * 0.9)); r.set(k, t); r.rotation.z = t * 0.8;
-    bub.forEach(s => { const u = (t * 0.4 + s.userData.o) % 1; s.position.set(s.userData.x, -0.2 + u * 0.4, s.userData.z); });
-    const kk = easeOut(t / T); place(c, [-0.55 + 0.03, 0.45, -0.85 + lerp(1.25, 1.0, kk)], [-0.55, 0.4, -0.85]);
-    return { bloom: 0.25, exposure: 0.85 };
-  } };
-}
-
-// ============ 2: but money isn't paper — the $20 comes out of the drum whole ============
-function s_whole({ makeStage }) {
-  const { scene, Wm } = roomScene(makeStage);
-  const b = note(); scene.add(b); const ck = check(true, 0.05); scene.add(ck);
-  const g = glow(0xfff2b0, 0.35); scene.add(g);
-  const c = cam(32); const T = D(2);
-  return { scene, camera: c, update(t) {
-    Wm.open(1); Wm.spin(0);
-    const k = easeOut(range(t, 0.0, 0.7)); const p = V(-0.55 + lerp(0.0, 0.08, k), lerp(0.4, 0.55, k), -0.85 + lerp(0.15, 0.6, k));
-    b.position.copy(p); b.rotation.set(lerp(-1.2, 0, k), lerp(1.5, 0, k), Math.sin(t * 2) * 0.05); b.bend(lerp(0.4, 0, k), 0.4, t);
-    g.position.copy(p).add(V(0, 0, -0.03)); g.scale.setScalar(0.4 + easeOut(range(t, 0.5, 0.9)) * 0.6);
-    ck.position.copy(p).add(V(0.04, 0.06, 0.02)); ck.scale.setScalar(Math.max(0.001, kf(t, [[0.8, 0], [1.0, 1.25], [1.15, 1]])));
-    place(c, [p.x + 0.02, p.y + 0.02, p.z + 0.42], [p.x, p.y, p.z]);
-    return { bloom: 0.45, exposure: 0.9 };
-  } };
-}
-
-// ============ 3: 75% cotton + 25% linen (donut chart, cotton + flax plants) ============
-function arc(r, tube, from, len, mat) { const m = new THREE.Mesh(new THREE.TorusGeometry(r, tube, 16, 80, len), mat); m.rotation.z = from; return m; }
-function s_fibre({ makeStage }) {
-  const scene = makeStage({ shadowSize: 3, sunDir: [3, 6, 4], sun: 2.2 }); hideShadowFloor(scene); skyTo(scene, 0x7ac4ff, 0xbfe4ff, 0xf2f8e8, 0xc8b888);
-  const fl = new THREE.Mesh(new THREE.CircleGeometry(4, 64), std(0xc8b888, { roughness: 1 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; scene.add(fl);
-  const cp = cottonPlant(); cp.position.set(-0.36, 0, -0.6); cp.scale.setScalar(1.2); scene.add(cp);
-  const fp = flaxPlant(); fp.position.set(0.36, 0, -0.6); fp.scale.setScalar(1.2); scene.add(fp);
-  const ring = new THREE.Group(); ring.position.set(0, 1.25, 0); scene.add(ring);
-  const A = arc(0.26, 0.055, Math.PI / 2, 0.001, new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.6, sheen: 1 }));
-  const Bm = arc(0.26, 0.055, 0, 0.001, new THREE.MeshPhysicalMaterial({ color: 0x9ad860, roughness: 0.6, sheen: 1 })); ring.add(A, Bm);
-  const b = note(); b.position.set(0, 0, 0.02); b.scale.setScalar(1.6); ring.add(b);
-  const L1 = textPlate('75% COTTON', 0.38, 0.09, '#2a2a2a', '#ffffff'), L2 = textPlate('25% LINEN', 0.34, 0.09, '#fff', '#5a9a2a'); scene.add(L1, L2);
-  L1.position.set(-0.12, 0.84, 0.3); L2.position.set(0.12, 0.72, 0.35);
-  const c = cam(34); const T = D(3);
-  return { scene, camera: c, update(t) {
-    const k1 = easeOut(range(t, 0.15, 1.1)), k2 = easeOut(range(t, 1.3, 2.0));
-    ring.remove(A, Bm); A.geometry.dispose(); Bm.geometry.dispose();
-    A.geometry = new THREE.TorusGeometry(0.26, 0.055, 16, 80, Math.max(0.001, Math.PI * 1.5 * k1)); A.rotation.z = Math.PI / 2;
-    Bm.geometry = new THREE.TorusGeometry(0.26, 0.055, 16, 80, Math.max(0.001, Math.PI * 0.5 * k2)); Bm.rotation.z = Math.PI / 2 + Math.PI * 1.5;
-    ring.add(A, Bm); ring.rotation.y = Math.sin(t * 1.2) * 0.15;
-    L1.scale.setScalar(Math.max(0.001, kf(t, [[0.6, 0], [0.8, 1.15], [0.95, 1]]))); L2.scale.setScalar(Math.max(0.001, kf(t, [[1.6, 0], [1.8, 1.15], [1.95, 1]])));
-    cp.rotation.y = Math.sin(t * 0.8) * 0.1; fp.rotation.z = Math.sin(t * 2.0) * 0.03;
-    const k = easeInOut(t / T); place(c, [lerp(-0.08, 0.1, k), 1.0, lerp(3.2, 2.9, k)], [0, 0.95, 0]);
-    return { bloom: 0.45, exposure: 1.0 };
-  } };
-}
-
-// ============ 4: basically fabric, like your jeans — the bill on the jeans, same weave ============
-function s_jeans({ makeStage }) {
-  const { scene, Wm } = roomScene(makeStage);
-  const J = jeans(); J.position.set(-0.55, 0.86, -0.85); J.rotation.y = Math.PI / 2; scene.add(J);
-  const b = note(); scene.add(b);
+// ============ 4: greenhouse — the plant wilts under the bubble film ============
+function s_green({ makeStage }) {
+  const scene = retroStage(makeStage); skyTo(scene, 0x6a8ab0, 0xb0c4d8, 0xe0d0b0, 0x5a4a30); scene.environmentIntensity = 0.8; floorPlane(scene, 0x6a5a3a);
+  const gh = greenhouse(); scene.add(gh);
+  const sun = new THREE.PointLight(0xfff0c0, 4, 6, 1.4); sun.position.set(1.2, 2.2, 2); scene.add(sun);
   const c = cam(34); const T = D(4);
   return { scene, camera: c, update(t) {
-        const k = easeOut(range(t, 0.1, 0.8)); b.position.set(-0.55 + lerp(-0.05, 0.08, k), 0.885, -0.85 + lerp(-0.1, 0.05, k)); b.rotation.set(-Math.PI / 2, 0, lerp(0.6, 0.15, k)); b.bend(0, 0.2, t);
-    const kk = easeInOut(t / T); place(c, [-0.5, lerp(1.4, 1.28, kk), -0.66], [-0.52, 0.86, -0.86]);
-    return { bloom: 0.3, exposure: 0.9 };
+    gh.droop(easeInOut(range(t, 0.4, T - 0.2)));
+    const k = easeInOut(t / T); place(c, [lerp(1.2, 0.5, k), lerp(1.3, 0.9, k), lerp(3.6, 2.4, k)], [0, lerp(0.6, 0.45, k), 0.1]);
+    return { bloom: 0.35, exposure: 1.05, grade: 'sepia' };
   } };
 }
 
-// ============ 5: tiny red and blue fibres (macro under a lens) ============
-function s_macro({ makeStage }) {
-  const scene = makeStage({ shadowSize: 2 }); hideShadowFloor(scene); skyTo(scene, 0x0e1a24, 0x14283a, 0x1d3a50, 0x0e1a24);
-  const F = fibreMat(0.8); scene.add(F);
-  const key = new THREE.PointLight(0xffffff, 1.2, 3, 1.2); key.position.set(0.3, 0.3, 0.7); scene.add(key);
-  const ringT = canvasTex(256, 256, (g, w, h) => { g.strokeStyle = '#fff'; g.lineWidth = 10; g.beginPath(); g.arc(w / 2, h / 2, 118, 0, 7); g.stroke(); });
-  const lens = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.34), new THREE.MeshBasicMaterial({ map: ringT, transparent: true, toneMapped: false, depthTest: false })); scene.add(lens);
-  const c = cam(30); const T = D(5);
+// ============ 5: a computer company needed to ship its new computer — cabinet gets wrapped in the crate ============
+function s_ship({ makeStage }) {
+  const scene = retroStage(makeStage); floorPlane(scene, 0x4a4038); scene.environmentIntensity = 0.7;
+  const mf = mainframe(); scene.add(mf); const cr = crate(); scene.add(cr);
+  const sheets = []; for (const [x, z, ry] of [[0.37, 0, Math.PI / 2], [-0.37, 0, -Math.PI / 2], [0, 0.3, 0]]) { const s = bubbleSheet(ry ? 18 : 24, 48, 0.0135); s.position.set(x, 0.78, z); s.rotation.y = ry; scene.add(s); sheets.push(s); }
+  const lamp = new THREE.PointLight(0xffe0b0, 3, 4, 1.5); lamp.position.set(0.6, 1.8, 1.2); scene.add(lamp);
+  const c = cam(34); const T = D(5);
   return { scene, camera: c, update(t) {
-    const pulse = easeOut(range(t, 1.0, 1.5));
-    F.reds.forEach((f, i) => { f.material.emissive = f.material.emissive || new THREE.Color(); f.material.emissive.set(f.material.color).multiplyScalar(0.25 + pulse * (0.4 + 0.4 * Math.sin(t * 5 + i))); });
-    const k = easeInOut(t / T); const cx = lerp(-0.12, 0.1, k), cy = lerp(-0.08, 0.06, k);
-    place(c, [cx, cy, lerp(0.75, 0.55, k)], [cx, cy, 0]);
-    lens.position.set(cx, cy, 0.05); lens.visible = t > 0.2;
-    return { bloom: 0.5, exposure: 0.8 };
+    mf.update(t);
+    sheets.forEach((s, i) => { const a = easeOut(range(t, 0.5 + i * 0.4, 1.0 + i * 0.4)); s.visible = a > 0.01; s.scale.set(1, a, 1); s.position.y = 0.78 * a + 0.02; s.update(); });
+    const k = easeInOut(t / T); place(c, [lerp(-1.6, 1.3, k), lerp(1.6, 1.3, k), lerp(3.6, 3.8, k)], [0, 0.9, 0]);
+    return { bloom: 0.35, exposure: 1.05, grade: t < T * 0.6 ? 'sepia' : 'sepia' };
   } };
 }
 
-// ============ 6: about 4,000 folds to tear one (folding faster and faster) ============
-function s_fold({ makeStage }) {
-  const scene = makeStage({ shadowSize: 2 }); hideShadowFloor(scene); skyTo(scene, 0xffd25a, 0xffe08a, 0xfff2c8, 0xffd25a);
-  const b = note(); b.scale.setScalar(2.2); scene.add(b);
-  const ghosts = []; for (let i = 0; i < 3; i++) { const g = note(); g.scale.setScalar(2.2); g.material = g.material.clone(); g.material.transparent = true; g.material.opacity = 0.25 - i * 0.07; scene.add(g); ghosts.push(g); }
-  const key = new THREE.PointLight(0xffffff, 2.5, 3, 1.2); key.position.set(0.3, 0.4, 0.8); scene.add(key);
-  const c = cam(32); const T = D(6);
-  const ph = t => t * (5 + t * 6);  // speeds up
+// ============ 6: perfect! — the crate bumps on a truck, bubbles squash, the computer is fine ============
+function s_bump({ makeStage }) {
+  const scene = makeStage({ shadowSize: 3, sunDir: [3, 6, 3], sun: 2.2 }); hideShadowFloor(scene); skyTo(scene, 0x5aa0e0, 0xa8d4f0, 0xf0f4f0, 0x6a6a6a);
+  const road = floorPlane(scene, 0x5a5a5e);
+  const truck = new THREE.Group(); scene.add(truck);
+  const bed = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.12, 1.5), std(0x2a6a4a, { roughness: 0.5 })); bed.position.y = 0.7; bed.castShadow = true; truck.add(bed);
+  for (const x of [-0.7, 0.7]) for (const z of [-0.78, 0.78]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.2, 32), std(0x1a1a1a)); w.rotation.x = Math.PI / 2; w.position.set(x, 0.3, z); truck.add(w); }
+  const load = new THREE.Group(); load.position.y = 0.76; truck.add(load);
+  const mf = mainframe(); load.add(mf); const cr = crate(); load.add(cr);
+  const front = bubbleSheet(24, 48, 0.0135); front.position.set(0, 0.78, 0.3); load.add(front);
+  const ck = check(true, 0.22); scene.add(ck);
+  const c = cam(36); const T = D(6), hit = 0.35;
   return { scene, camera: c, update(t) {
-    const cu = u => 0.85 * (0.5 - 0.5 * Math.cos(u));
-    b.bend(cu(ph(t)), 0, t); b.position.set(0, 0, 0); b.rotation.set(0.35, -0.95, 0);
-    ghosts.forEach((g, i) => { g.bend(cu(ph(Math.max(0, t - 0.03 * (i + 1)))), 0, t); g.position.set(0, 0, -0.002 * (i + 1)); g.rotation.set(0.35, -0.95, 0); g.visible = t > 0.8; });
-    const k = easeInOut(t / T); place(c, [lerp(0.05, -0.05, k), 0.08, lerp(1.0, 0.85, k)], [0, 0.02, 0.05]);
-    if (t > 1.6) addShake(c, t, 1.2, 6);
-    return { bloom: 0.4, exposure: 1.0 };
+    mf.update(t);
+    const b = kf(t, [[0, 0], [hit, 0.12], [hit + 0.12, -0.03], [hit + 0.3, 0.02], [hit + 0.5, 0]]);
+    truck.position.y = b; load.position.y = 0.76 + Math.max(0, b * 0.6); truck.position.x = -t * 0.3;
+    const sq = Math.exp(-Math.max(0, t - hit - 0.1) * 6) * (t > hit + 0.1 ? 1 : 0); front.squash(V(0, -0.1, 0), 0.6, sq); front.update();
+    ck.position.set(truck.position.x + 0.55, 2.3, 0.5); ck.scale.setScalar(Math.max(0.001, kf(t, [[0.8, 0], [1.0, 1.25], [1.15, 1]])));
+    PL(c, [truck.position.x + 1.5, 1.7, 3.0], [truck.position.x, 1.4, 0], 1.35);
+    if (t > hit + 0.08) addShake(c, t, 3 * Math.exp(-(t - hit) * 6), 4);
+    return { bloom: 0.35, exposure: 1.0 };
   } };
 }
 
-// ============ 7: so dad lets it dry flat — on a towel on the washer, sunshine ============
-function s_dry({ makeStage }) {
-  const { scene } = roomScene(makeStage);
-  const tw = towel(0xf4a0b4); tw.position.set(-0.55, 0.858, -0.85); scene.add(tw);
-  const b = note(); scene.add(b);
-  const sunK = new THREE.SpotLight(0xffe8b0, 6, 3, 0.5, 0.6); sunK.position.set(0.2, 2.0, -0.6); sunK.target.position.set(-0.55, 0.86, -0.85); scene.add(sunK, sunK.target);
-  const wisps = []; for (let i = 0; i < 6; i++) { const w = glow(0xffffff, 0.06); w.material.opacity = 0.25; scene.add(w); wisps.push(w); }
+// ============ 7: today — plastic beads melted into a thin film ============
+function s_extrude({ makeStage }) {
+  const scene = factoryStage(makeStage); const ex = extruder(); scene.add(ex);
   const c = cam(34); const T = D(7);
   return { scene, camera: c, update(t) {
-    const k = easeInOut(range(t, 0.0, 1.0)); const bp = V(-0.55, lerp(1.02, 0.868, k), -0.85);
-    b.position.copy(bp); b.rotation.set(-Math.PI / 2, 0, lerp(0.8, 0.2, k)); b.bend(lerp(0.3, 0, k), lerp(0.6, 0, k), t);
-    wisps.forEach((w, i) => { const u = (t * 0.5 + i / 6) % 1; w.position.set(bp.x + (i - 2.5) * 0.025 + Math.sin(t * 2 + i) * 0.01, bp.y + 0.02 + u * 0.15, bp.z); w.visible = t > 0.9; w.material.opacity = 0.25 * (1 - u); });
-    const kk = easeOut(t / T); place(c, [-0.55, lerp(1.32, 1.22, kk), -0.72], [-0.55, 0.86, -0.86], kk * 0.3);
-    return { bloom: 0.45, exposure: 0.85 };
+    ex.update(t);
+    const k = easeInOut(t / T); PL(c, [lerp(-0.9, 0.9, k), lerp(1.9, 1.5, k), lerp(1.4, 1.6, k)], [lerp(-0.5, 0.9, k), lerp(1.3, 0.9, k), 0], 1.5);
+    return { bloom: 0.25, exposure: 1.0 };
   } };
 }
 
-// ============ 8: still worth twenty dollars — dad + daughter, crisp dry bill, check ============
-function s_worth({ makeStage }) {
-  const { scene } = roomScene(makeStage);
-  const d = DAD(); d.root.position.set(-0.05, 0, -0.15); d.root.rotation.y = -0.2; scene.add(d.root);
-  const g = GIRL(); g.root.position.set(0.3, 0, 0.35); g.root.rotation.y = -0.45; scene.add(g.root);
-  const b = note(); scene.add(b); const ck = check(true, 0.07); scene.add(ck);
-  const kd = faceKey(scene, d, 1.8);
+// ============ 8: the vacuum drum full of holes — bubbles form ============
+function s_drum({ makeStage }) {
+  const scene = factoryStage(makeStage); const dr = holeDrum(); dr.position.set(0, 0.9, 0); scene.add(dr);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.9, 1.3), std(0x3a6ad8, { roughness: 0.4 })); frame.position.set(0, 0.45, 0); scene.add(frame);
+  const g1 = glow(0x9fd8ff, 0.5); g1.position.set(0.3, 1.35, 0.3); scene.add(g1);
   const c = cam(32); const T = D(8);
   return { scene, camera: c, update(t) {
-    relax(d, t, { neck: [0.05, 0.15, 0] }); relax(g, t, { neck: [-0.1, 0.3, 0] });
-    const up = kf(t, [[0, 0], [0.3, 1.1], [0.5, 1]], easeOut); const hp = local(d, 0.12, lerp(1.0, 1.32, up), 0.42); d.reach('r', hp);
-    b.position.copy(hp).add(V(0, 0.05, 0.03)); b.rotation.set(0, -0.2, Math.sin(t * 4) * 0.04); b.bend(0, 0, t);
-    ck.position.copy(b.position).add(V(0.1, 0.06, 0.03)); ck.scale.setScalar(Math.max(0.001, kf(t, [[0.4, 0], [0.6, 1.25], [0.75, 1]])));
-    kd(); live(d, { smile: 1.0, brow: 0.6, look: [0.1, 0.1] }, t, 8); live(g, { smile: 0.8, brow: 0.4, wide: 0.2, look: [-0.5, 0.25] }, t, 9);
-    const h = d.headPos(), k = easeOut(t / T); place(c, [h.x + 0.2, h.y - 0.1, h.z + lerp(2.3, 2.1, k)], [h.x + 0.18, h.y - 0.2, h.z]);
-    return { bloom: 0.5, exposure: 1.05 };
+    dr.update(t);
+    const k = easeInOut(t / T);
+    if (t < T * 0.5) place(c, [lerp(1.6, 1.2, k), lerp(1.7, 1.5, k), lerp(1.4, 1.0, k)], [0, 1.1, 0]);
+    else { const kk = easeOut(range(t, T * 0.5, T)); place(c, [lerp(0.6, 0.45, kk), lerp(1.42, 1.38, kk), lerp(0.55, 0.4, kk)], [0.2, 1.3, 0.1]); }
+    return { bloom: 0.3, exposure: 1.0 };
   } };
 }
+export const INCUTS = { 8: [0.5] };   // in-shot cut ratio list is turned into seconds below
 
-// ============ 9: yes, he just did real money laundering — bill pegged on a clothesline, girl rolls her eyes ============
-function s_joke({ makeStage }) {
-  const { scene } = roomScene(makeStage);
-  const L = clothesline(1.6); L.position.set(0.1, 1.75, -0.55); scene.add(L);
-  const b = note(); b.rotation.x = 0; scene.add(b);
-  const p1 = clothespin(), p2 = clothespin(); scene.add(p1, p2);
-  const socks = []; const cols = [0xe8392b, 0x2a8aff, 0xf2c230]; for (let i = 0; i < 3; i++) { const s = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.18, 0.01), std(cols[i], { roughness: 1 })); s.position.set(-0.5 + i * 0.22 + (i > 1 ? 0.55 : 0), 1.66, -0.55); s.castShadow = true; scene.add(s); socks.push(s); }
-  const d = DAD(); d.root.position.set(-0.15, 0, 0.0); d.root.rotation.y = 0.25; scene.add(d.root);
-  const g = GIRL(); g.root.position.set(0.2, 0, 0.4); g.root.rotation.y = -0.4; scene.add(g.root);
-  const kd = faceKey(scene, d, 1.6);
+// ============ 9: a second sheet seals the air in (rollers) ============
+function s_seal({ makeStage }) {
+  const scene = factoryStage(makeStage); const rl = rollers(1.0); rl.position.set(0, 0.95, 0); scene.add(rl);
+  const sh = bubbleSheet(30, 28, 0.016); sh.rotation.x = -Math.PI / 2; scene.add(sh);
+  const top = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.8), filmMat({ opacity: 0.3 })); scene.add(top);
+  const out = bubbleSheet(30, 28, 0.016); out.rotation.x = -Math.PI / 2; scene.add(out);
+  const r = roll(0.22, 0.95); r.position.set(1.15, 1.17, 0); scene.add(r);
   const c = cam(34); const T = D(9);
   return { scene, camera: c, update(t) {
-    relax(d, t, { neck: [0, 0.1, 0.05] }); relax(g, t, { neck: [-0.15, -0.2, 0.1] });
-    const sw = Math.sin(t * 2.2) * 0.08; const bp = V(0.02, 1.7, -0.55);
-    b.position.copy(bp).add(V(0, -BILL_H * 0.6, 0)); b.rotation.set(sw * 0.4, 0, 0); b.bend(0, 0.4, t);
-    p1.position.copy(bp).add(V(-BILL_W * 0.35, 0, 0.005)); p2.position.copy(bp).add(V(BILL_W * 0.35, 0, 0.005));
-    socks.forEach((s, i) => { s.rotation.x = Math.sin(t * 2.2 + i) * 0.08; });
-    kd();
-    live(d, { smile: 1.0, brow: kf(t, [[0, 0.3], [0.6, 1.0], [1.2, 0.5]]), blink: kf(t, [[0.9, 0], [1.0, 1], [1.25, 1], [1.35, 0]]), look: [0.1, 0.1] }, t, 10);
-    live(g, { smile: 0.35, brow: 0.9, look: [-0.2, kf(t, [[0, 0], [0.8, 0.8], [1.6, 0.8], [2.0, 0.2]])] }, t, 11);
-    const k = easeInOut(t / T); place(c, [lerp(0.02, 0.08, k), 1.55, lerp(2.5, 2.35, k)], [0.0, 1.5, -0.2]);
-    return { bloom: 0.45, exposure: 1.05 };
+    rl.update(t); const v = 0.25;
+    sh.position.set(-0.6 + (t * v) % 0.04, 0.95, 0); sh.update();
+    top.position.set(-0.25, 1.2, 0); top.rotation.set(-Math.PI / 2 + 0.6, 0, 0);
+    out.position.set(0.55 + (t * v) % 0.04, 0.95, 0); out.update(); out.mat.opacity = 0.6;
+    r.mesh.rotation.y = t * 1.2;
+    const k = easeInOut(t / T); PL(c, [lerp(-0.5, 0.25, k), lerp(1.55, 1.4, k), lerp(1.3, 1.0, k)], [lerp(-0.2, 0.3, k), 0.98, 0], 1.8);
+    return { bloom: 0.3, exposure: 1.0 };
   } };
 }
 
-// ============ 10: what's the most you've found in your pockets? (girl to camera) ============
-function s_end({ makeStage }) {
-  const { scene } = roomScene(makeStage);
-  const g = GIRL(); g.root.position.set(0.1, 0, -0.1); scene.add(g.root);
-  const key = faceKey(scene, g, 1.8);
-  const c = cam(32); const T = D(10);
+// ============ 10: x-ray — a heavy box drops, every bubble becomes a little cushion ============
+function s_cushion({ makeStage }) {
+  const scene = makeStage({ shadowSize: 2 }); hideShadowFloor(scene); skyTo(scene, 0x020814, 0x041228, 0x08204a, 0x020814); scene.environmentIntensity = 0.3;
+  const sh = bubbleSheet(20, 20, 0.03, { mat: { color: 0x7fe8ff, emissive: 0x2aa8ff, emissiveIntensity: 0.6, opacity: 0.6 } }); sh.rotation.x = -Math.PI / 2; scene.add(sh);
+  const bx = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.35, 0.6), new THREE.MeshStandardMaterial({ color: 0xffb84a, transparent: true, opacity: 0.35, emissive: 0xff8a2a, emissiveIntensity: 0.4, depthWrite: false })); scene.add(bx);
+  const edge = new THREE.LineSegments(new THREE.EdgesGeometry(bx.geometry), new THREE.LineBasicMaterial({ color: 0xffd08a })); bx.add(edge);
+  const c = cam(34); const T = D(10), hit = 0.55;
   return { scene, camera: c, update(t) {
-    relax(g, t, { neck: [0.05, 0, 0.12 * Math.sin(t * 1.5)] });
-    key(); live(g, { smile: kf(t, [[0, 0.3], [1.2, 0.4], [1.8, 0.85]]), brow: kf(t, [[0, 0.3], [0.8, 1.0], [1.6, 0.4]]), look: [0, 0] }, t, 12);
-    const h = g.headPos(), k = easeOut(t / T); place(c, [h.x + 0.06, h.y - 0.05, h.z + lerp(0.95, 0.8, k)], [h.x, h.y - 0.12, h.z]);
-    return { bloom: 0.4, exposure: 1.05 };
+    const y = t < hit ? lerp(1.2, 0.2, easeIn(range(t, 0, hit))) : 0.2 - 0.05 * Math.exp(-(t - hit) * 4) * Math.cos((t - hit) * 18) + 0.0;
+    const press = t < hit ? 0 : 0.6 * Math.exp(-(t - hit) * 2.5) + 0.25;
+    bx.position.set(0, y + 0.03 - press * 0.03, 0);
+    sh.squash(V(0, 0, 0), 0.5, press); sh.update(); sh.mat.emissiveIntensity = 0.6 + press * 1.5;
+    const k = easeInOut(t / T); PL(c, [lerp(0.9, 0.7, k), lerp(0.8, 0.5, k), lerp(1.2, 0.9, k)], [0, 0.25, 0], 2.3);
+    if (t > hit) addShake(c, t, 2.5 * Math.exp(-(t - hit) * 7), 6);
+    return { bloom: 0.6, exposure: 1.0 };
   } };
 }
 
-const BUILD = [s_hook, s_mush, s_whole, s_fibre, s_jeans, s_macro, s_fold, s_dry, s_worth, s_joke, s_end];
-export const SHOTS = BUILD.map((build, i) => ({ start: B(i), end: B(i) + D(i), build, cuts: [] }));
-export const CUTF = { 0: [0.45] };
-for (const k in CUTF) SHOTS[k].cuts = CUTF[k].map(f => D(+k) * f);
+// ============ 11: end — she sits with a sheet on her lap, pops bubbles, laughs; question for the comments ============
+function s_end({ makeStage }) {
+  const scene = makeStage({ shadowSize: 3, sunDir: [2, 5, 4], sun: 1.6 }); hideShadowFloor(scene); skyTo(scene, 0xffe8d0, 0xffe0c8, 0xffd8c0, 0xd8c0a8);
+  const room = retroRoom(scene, true); room.sofa.position.set(0, 0.06, -0.6);
+  const p = MOM(); scene.add(p.root); p.root.position.set(0, 0, -0.55);
+  const sh = bubbleSheet(14, 10, 0.014); scene.add(sh);
+  const key = faceKey(scene, p, 2.6, 0xfff0e0);
+  const seatY = 0.53, isK = CL.lap.includes('kimodo');
+  const c = cam(30); const T = D(11);
+  const L = [], R = [];
+  return { scene, camera: c, update(t) {
+    room.wall.update(); p.tick(t);
+    p.setPose({ clip: CL.lap, from: isK ? 0.5 : 0.3, speed: isK ? 0.9 : 0.6, seat: { ref: isK ? 0.5 : 0.3, y: seatY } });
+    p.root.updateMatrixWorld(true);
+    const lk = p.B.LeftLeg.getWorldPosition(V()), rk = p.B.RightLeg.getWorldPosition(V()), hp = p.B.Hips.getWorldPosition(V());
+    const mid = lk.clone().add(rk).multiplyScalar(0.5).lerp(hp, 0.45); sh.position.copy(mid).add(V(0, 0.07, 0)); sh.rotation.set(-Math.PI / 2 + 0.15, 0, 0);
+    // pop the bubble under each hand when the hand dips to the sheet
+    sh.updateMatrixWorld(true);
+    for (const hb of [p.B.LeftHand, p.B.RightHand]) { const w = hb.getWorldPosition(V()); const loc = sh.worldToLocal(w.clone()); if (Math.abs(loc.z) < 0.06 && Math.abs(loc.x) < sh.W / 2 && Math.abs(loc.y) < sh.H / 2) sh.pop(sh.nearest(V(loc.x, loc.y, 0)), 1); }
+    sh.update();
+    const laugh = range(t, T * 0.45, T * 0.65);
+    live(p, { smile: 0.35 + laugh * 0.6, jaw: laugh * 0.25, brow: 0.3 + laugh * 0.3, look: [0.1, -0.35 + laugh * 0.4] }, t, 5);
+    key();
+    const h = p.headPos(), k = easeInOut(t / T);
+    place(c, [h.x + lerp(0.5, 0.2, k), h.y - lerp(0.15, 0.1, k), h.z + lerp(2.3, 1.5, k)], [h.x, h.y - lerp(0.4, 0.25, k), h.z]);
+    return { bloom: 0.35, exposure: 1.05, dof: { focus: c.position.distanceTo(h), aperture: 0.0012, maxblur: 0.006 } };
+  } };
+}
+
+const FN = [s_hook, s_curtains, s_wall, s_nope, s_green, s_ship, s_bump, s_extrude, s_drum, s_seal, s_cushion, s_end];
+export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, build: FN[i], cuts: (INCUTS[i] || []).map(f => (b - a) * f) }));
