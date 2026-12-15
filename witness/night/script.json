@@ -1,0 +1,244 @@
+{
+ "title": "His Phone Took a Photo Every Night",
+ "duration": 50.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Every night at three oh seven...",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.7,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "his phone took a photo. By itself.",
+   "at": 2.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He found them every morning.",
+   "at": 4.0,
+   "post": 0.05,
+   "emo": 0.7,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Dozens of photos. All the same.",
+   "at": 6.2,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Him. Sleeping.",
+   "at": 8.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.3,
+   "seed": 5
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Taken from the corner of his room.",
+   "at": 10.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "But there's nothing in that corner.",
+   "at": 12.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Just an old chair.",
+   "at": 15.2,
+   "post": 0.05,
+   "emo": 0.7,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "So he covered his camera with tape.",
+   "at": 17.0,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "Three oh seven.",
+   "at": 19.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "A new photo.",
+   "at": 21.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "This time... closer.",
+   "at": 23.4,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l13",
+   "who": "narrator",
+   "text": "The next night, he set his laptop to record.",
+   "at": 25.4,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l14",
+   "who": "narrator",
+   "text": "In the morning, he pressed play.",
+   "at": 28.0,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l15",
+   "who": "narrator",
+   "text": "Three oh six. Nothing.",
+   "at": 30.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l16",
+   "who": "narrator",
+   "text": "Three oh seven.",
+   "at": 32.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 13
+  },
+  {
+   "id": "l17",
+   "who": "narrator",
+   "text": "The chair was facing his bed.",
+   "at": 34.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l18",
+   "who": "narrator",
+   "text": "He opened his photos one last time.",
+   "at": 36.2,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l19",
+   "who": "narrator",
+   "text": "One photo he'd never seen.",
+   "at": 38.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l20",
+   "who": "narrator",
+   "text": "Dated tonight. Three oh seven.",
+   "at": 40.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l21",
+   "who": "narrator",
+   "text": "It's three oh five now.",
+   "at": 42.8,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 17
+  },
+  {
+   "id": "l22",
+   "who": "narrator",
+   "text": "And in the photo... his bed is empty.",
+   "at": 44.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 19
+  },
+  {
+   "id": "l23",
+   "who": "narrator",
+   "text": "Where is he at three oh seven? Tell me in the comments.",
+   "at": 47.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.0
+  ]
+ },
+ "fx": {}
+}
