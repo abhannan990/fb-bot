@@ -1,0 +1,134 @@
+{
+ "title": "Why Matches Only Light on Their Own Box",
+ "duration": 28.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Strike this match on a wall... Nothing!",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 41
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "But on its own box? Whoosh!",
+   "at": 2.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 43
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "That's because half the fire isn't in the match at all.",
+   "at": 3.8,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The head holds potassium chlorate and sulfur.",
+   "at": 6.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The strip on the box holds red phosphorus and crushed glass.",
+   "at": 8.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Rub them together, and friction turns a speck of phosphorus into fire.",
+   "at": 11.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 41
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Why split them up? Old matches had it all in the head.",
+   "at": 14.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "They lit on anything, and the fumes hurt the workers who made them.",
+   "at": 16.6,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "So in 1844, a Swedish chemist moved the phosphorus onto the box.",
+   "at": 19.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "Today, machines dip millions of tiny wooden sticks every day.",
+   "at": 21.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "So the box isn't just packaging. It's half the match!",
+   "at": 24.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 43
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "Did you know that? Tell me below.",
+   "at": 26.4,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

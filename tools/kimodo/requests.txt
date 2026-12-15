@@ -22,3 +22,5 @@ ck_fan | 6 | A man stands in panic, quickly fans his open mouth with his right h
 ck_cough | 5 | A man stands, suddenly coughs hard and bends forward, one hand on his chest, then straightens up gasping.
 ck_relief | 6 | A man stands bent forward with his hands on his knees, then straightens up slowly, exhales in relief, drops his shoulders and wipes his forehead with the back of his hand.
 ck_ask | 5 | A man stands facing forward, shrugs, opens both palms toward the viewer and tilts his head as if asking a question, then points forward.
+mt_lookbox | 5 | A man stands holding a small box in his left hand at chest height, looks down at it, tilts his head curiously, then looks up and smiles.
+mt_strike | 4 | A man stands and makes one quick striking motion with his right hand across his left hand held at chest height, then pulls the right hand back and up.
