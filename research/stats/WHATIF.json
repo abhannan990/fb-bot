@@ -1,7 +1,175 @@
 {
  "channel": "Factory Inside 3D",
- "subs": "0",
+ "subs": "3",
  "videos": [
+  {
+   "id": "-3cUqV3fKxU",
+   "title": "Why You Have to SNAP a Glow Stick \u26a1 #shorts",
+   "published": "2026-12-15T14:32:03Z",
+   "cat": "27",
+   "tags": 10,
+   "lang": "en",
+   "views": "0",
+   "likes": "0",
+   "dur": "PT45S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "myX1PjkG67E",
+   "title": "That Tiny Hole in Your Pen Cap Could Save Your Life \u270f\ufe0f #shorts",
+   "published": "2026-12-15T09:48:22Z",
+   "cat": "27",
+   "tags": 10,
+   "lang": "en",
+   "views": "1327",
+   "likes": "15",
+   "dur": "PT37S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "xedS7XLujiE",
+   "title": "The Real Reason Chip Bags Are Half Air \ud83e\udd54 #shorts",
+   "published": "2026-12-15T06:02:23Z",
+   "cat": "27",
+   "tags": 10,
+   "lang": "en",
+   "views": "1163",
+   "likes": "13",
+   "dur": "PT43S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "KySd1ce1YDI",
+   "title": "Flip Your Snack Cake Over. See the 3 Dots? \ud83e\uddc1 #shorts",
+   "published": "2026-12-15T02:00:00Z",
+   "cat": "27",
+   "tags": 10,
+   "lang": "en",
+   "views": "1110",
+   "likes": "9",
+   "dur": "PT40S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "oOVTQDdhy3Q",
+   "title": "Why a Sealed Soda Can Feels Rock Hard \ud83e\udd64 #shorts",
+   "published": "2026-12-14T22:13:53Z",
+   "cat": "27",
+   "tags": 10,
+   "lang": "en",
+   "views": "0",
+   "likes": "0",
+   "dur": "PT41S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "g-_VX9lsBPo",
+   "title": "This Chocolate Egg Is Banned in America \ud83e\udd5a #shorts",
+   "published": "2026-12-14T18:27:38Z",
+   "cat": "27",
+   "tags": 10,
+   "lang": "en",
+   "views": "8",
+   "likes": "0",
+   "dur": "PT41S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "A7yUw5OHMqM",
+   "title": "How do they get a TOY inside a chocolate egg? \ud83e\udd5a #shorts",
+   "published": "2026-12-14T13:53:22Z",
+   "cat": "27",
+   "tags": 10,
+   "lang": "en",
+   "views": "1257",
+   "likes": "15",
+   "dur": "PT41S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "Dt7apMAv3j0",
+   "title": "How do they get LIQUID inside a chocolate cherry? \ud83c\udf52 #shorts",
+   "published": "2026-12-14T09:44:30Z",
+   "cat": "27",
+   "tags": 9,
+   "lang": "en",
+   "views": "1659",
+   "likes": "7",
+   "dur": "PT40S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
   {
    "id": "a3fTzOfeBko",
    "title": "How does the lead get INSIDE a pencil? \u270f\ufe0f",
@@ -9,7 +177,7 @@
    "cat": "1",
    "tags": 7,
    "lang": "en-US",
-   "views": "1430",
+   "views": "1431",
    "likes": "10",
    "dur": "PT25S",
    "status": {
@@ -23,5 +191,9 @@
     "publicStatsViewable": true
    }
   }
- ]
+ ],
+ "analytics": {
+  "error": 403,
+  "text": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 114906022618 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=114906022618 then retry. If you enabled this"
+ }
 }
