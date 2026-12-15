@@ -25,3 +25,5 @@ ck_ask | 5 | A man stands facing forward, shrugs, opens both palms toward the vi
 mt_lookbox | 5 | A man stands holding a small box in his left hand at chest height, looks down at it, tilts his head curiously, then looks up and smiles.
 mt_strike | 4 | A man stands and makes one quick striking motion with his right hand across his left hand held at chest height, then pulls the right hand back and up.
 ck_drink | 6 | A man stands, grabs a glass from the table in front of him with his right hand, raises it to his mouth and drinks fast in big gulps with his head tilted back, then lowers it.
+st_duck | 6 | A soldier stands in a deep hole, looks around nervously, then suddenly ducks down fast as if a loud explosion went off nearby, hunches his shoulders and covers the top of his head with both hands, then slowly straightens up again.
+st_peek | 6 | A soldier stands low and tense, slowly raises his head to peek forward, looks left, then right, then back forward, breathing heavily.
