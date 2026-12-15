@@ -83,7 +83,7 @@ export function biplane({ enemy = false } = {}) {
   else { const c = ironCross(0.5); c.rotation.y = Math.PI / 2; c.position.set(0.03, 0.05, -3.95); g.add(c); const c2 = c.clone(); c2.rotation.y = -Math.PI / 2; c2.position.x = -0.03; g.add(c2); }
   const tp = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.05, 0.7), [wingUnder, wingUnder, wingTop, wingUnder, wingUnder, wingUnder]); tp.position.set(0, -0.2, -3.9); g.add(tp);
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  g.spin = t => { pb.rotation.z = t * 37; rot.rotation.z = t * 21; disc.material.opacity = 0.16; };
+  g.spin = t => { pb.rotation.z = t * 37; pb.visible = false; rot.rotation.z = t * 21; disc.material.opacity = 0.3; };   // at speed a prop is a blur disc, a frozen blade looks like a stick
   return g;
 }
 
@@ -115,9 +115,12 @@ export function tracers(n = 10) { const g = new THREE.Group(); const m = new THR
     g.children.forEach((b, i) => { if (b === fl) return; const s = ((t * 6 + i / n) % 1); b.position.copy(from).addScaledVector(dir, 3 + s * 60); b.lookAt(b.position.clone().add(dir)); b.rotateX(Math.PI / 2); }); };
   return g; }
 // oil droplets thrown back from the engine
-export function oilSpray(n = 120) { const pos = new Float32Array(n * 3); const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const tex = glowTexture('rgba(60,40,10,1)', 'rgba(60,40,10,0)');
-  const pts = new THREE.Points(geo, new THREE.PointsMaterial({ map: tex, color: 0x6a4a14, size: 0.05, transparent: true, depthWrite: false, opacity: 0.9 })); pts.frustumCulled = false; const r = rng(9), seeds = [...Array(n)].map(() => [r(), r(), r()]);
-  pts.update = (t, from, to, k = 1) => { for (let i = 0; i < n; i++) { const [a, b, c] = seeds[i]; const u = (t * (1.3 + a) + b) % 1; const p = from.clone().lerp(to, u); p.x += (c - 0.5) * 0.5 * u; p.y += Math.sin(a * 30 + t * 3) * 0.12 * u; pos[i * 3] = p.x; pos[i * 3 + 1] = p.y; pos[i * 3 + 2] = p.z; }
-    geo.attributes.position.needsUpdate = true; pts.material.opacity = 0.9 * k; };
-  return pts; }
+export function oilSpray(n = 120) {   // glossy amber droplets stretched along their flight = a stream of oil, not pepper dots
+  const geo = new THREE.SphereGeometry(1, 10, 8); const mat = new THREE.MeshStandardMaterial({ color: 0x3e2408, roughness: 0.15, metalness: 0.1, emissive: 0x120800, transparent: true, opacity: 0.85 });
+  const im = new THREE.InstancedMesh(geo, mat, n); im.frustumCulled = false; const r = rng(9), seeds = [...Array(n)].map(() => [r(), r(), r(), r()]);
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1);
+  im.update = (t, from, to, k = 1) => { const dir = to.clone().sub(from).normalize(); Q.setFromUnitVectors(Z, dir);
+    for (let i = 0; i < n; i++) { const [a, b, c, d] = seeds[i]; const u = 0.25 + 0.75 * ((t * (1.3 + a) + b) % 1); const p = from.clone().lerp(to, u); p.x += (c - 0.5) * 0.5 * u; p.y += Math.sin(a * 30 + t * 3) * 0.12 * u;
+      const w = (0.0016 + 0.0022 * d) * k; S.set(w, w, w * (10 + 12 * a)); M.compose(p, Q, S); im.setMatrixAt(i, M); }
+    im.instanceMatrix.needsUpdate = true; };
+  return im; }

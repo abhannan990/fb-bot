@@ -56,7 +56,7 @@ function pose(C, t, { yaw = 0, pitch = 0, lean = 0 } = {}) {
   const p = C.p; p.tick(t);
   p.setPose({ ...RELAX, spine: [0, yaw * 0.25, 0], chest: [Math.sin(t * 2.2) * 0.02, yaw * 0.35, lean], neck: [pitch * 0.6, yaw * 0.9, 0], head: [pitch * 0.6, yaw * 0.9, 0] });
 }
-function wind(C, t, amp = 1) { if (!C.sc) return; C.plane.updateMatrixWorld(true); const back = V(0, 0, -1).transformDirection(C.plane.matrixWorld); back.y += 0.06; back.x += 0.15; C.sc.tail.flutter(t, back, amp); }
+function wind(C, t, amp = 1) { return; if (!C.sc) return; C.plane.updateMatrixWorld(true); const back = V(0, 0, -1).transformDirection(C.plane.matrixWorld); back.y += 0.06; back.x += 0.15; C.sc.tail.flutter(t, back, amp); }
 
 // sky world: golden afternoon, farmland far below, cloud sprites; the plane stays near the origin and the world streams past
 function skyWorld(makeStage, { sun = [-30, 18, 40], golden = 1 } = {}) {
@@ -78,7 +78,7 @@ function skyWorld(makeStage, { sun = [-30, 18, 40], golden = 1 } = {}) {
 
 // ============ 0: hook - close on the pilot, scarf streaming; cut wide to the plane in the clouds ============
 function s_hook({ makeStage }) {
-  const { scene, streak } = skyWorld(makeStage); const C = crew(); scene.add(C.plane); scene.add(C.sc.tail);
+  const { scene, streak } = skyWorld(makeStage); const C = crew(); scene.add(C.plane); 
   const c = cam(30), cut = Wd('scarves', 'l1', 1.3) - 0.1;
   return { scene, camera: c, update(t) {
     streak(t); C.plane.spin(t); C.plane.rotation.z = Math.sin(t * 0.8) * 0.05; C.plane.position.y = Math.sin(t * 1.1) * 0.15;
@@ -94,7 +94,7 @@ function s_hook({ makeStage }) {
 
 // ============ 1: the enemy you never see - out of the sun, behind and above ============
 function s_enemy({ makeStage }) {
-  const { scene, streak } = skyWorld(makeStage); const C = crew(); scene.add(C.plane); scene.add(C.sc.tail);
+  const { scene, streak } = skyWorld(makeStage); const C = crew(); scene.add(C.plane); 
   const E = biplane({ enemy: true }); scene.add(E);
   const c = cam(38);
   return { scene, camera: c, update(t) {
@@ -108,7 +108,7 @@ function s_enemy({ makeStage }) {
 
 // ============ 2: left, right, behind, up - again and again ============
 function s_scan({ makeStage }) {
-  const { scene, streak } = skyWorld(makeStage); const C = crew(); scene.add(C.plane); scene.add(C.sc.tail);
+  const { scene, streak } = skyWorld(makeStage); const C = crew(); scene.add(C.plane); 
   const c = cam(32), b0 = B(2);
   const tl = Wd('left', 'l3', b0 + 1.6) - b0, tr = Wd('right', 'l3', b0 + 2.2) - b0, tb = Wd('behind', 'l3', b0 + 2.8) - b0, tu = Wd('up', 'l3', b0 + 3.4) - b0, ta = Wd('again', 'l3', b0 + 3.9) - b0;
   const keys = [[0.1, 0.25, 0], [tl - 0.15, 0.85, 0], [tr - 0.15, -0.85, 0.05], [tb - 0.2, 1.35, 0.1, 0.55], [tu - 0.15, 0.1, -0.55], [ta, -0.6, 0], [ta + 0.55, 0.7, 0.05], [ta + 1.1, -0.4, -0.2], [ta + 1.6, 0.6, 0]];
@@ -142,7 +142,7 @@ function s_raw({ makeStage }) {
 
 // ============ 4: silk is smooth - it slides ============
 function s_silk({ makeStage }) {
-  const { scene, streak } = skyWorld(makeStage); const C = crew(); scene.add(C.plane); scene.add(C.sc.tail);
+  const { scene, streak } = skyWorld(makeStage); const C = crew(); scene.add(C.plane); 
   const c = cam(28);
   return { scene, camera: c, update(t) {
     streak(t); C.plane.spin(t); C.plane.position.y = Math.sin(t * 1.1) * 0.1;
@@ -156,7 +156,7 @@ function s_silk({ makeStage }) {
 
 // ============ 5: the rotary engine throws castor oil back onto his goggles ============
 function s_oil({ makeStage }) {
-  const { scene, streak } = skyWorld(makeStage); const C = crew(); scene.add(C.plane); scene.add(C.sc.tail);
+  const { scene, streak } = skyWorld(makeStage); const C = crew(); scene.add(C.plane); 
   const O = oilSpray(160); scene.add(O);
   const c = cam(34), cut = Wd('goggles', 'l6', B(5) + D(5) * 0.7) - B(5) - 0.25;
   return { scene, camera: c, update(t) {
@@ -164,6 +164,7 @@ function s_oil({ makeStage }) {
     pose(C, t, { yaw: 0.05, pitch: -0.05 }); C.gg.set(0); wind(C, t);
     C.plane.updateMatrixWorld(true); const eng = V(0, -0.1, 2.0).applyMatrix4(C.plane.matrixWorld), h = C.p.headPos();
     O.update(t, eng, h.clone().add(V(0, 0.02, 0.05)), 1);
+    O.visible = t < cut;   // in the goggle close-up the nearest drops would fill the lens as glass blades
     C.gg.oil(clamp(range(t, 0.4, cut + 0.6)));
     live(C.p, { brow: -0.5, look: [0, 0] }, t, 6);
     if (t < cut) { const k = easeInOut(range(t, 0, cut)); place(c, [lerp(0.12, 0.05, k), lerp(0.85, 0.72, k), lerp(2.2, 1.85, k)], [0, 0.38, 0]); addShake(c, t, 3, 7); return { exposure: 1.0, bloom: 0.6 }; }
@@ -172,29 +173,50 @@ function s_oil({ makeStage }) {
   } };
 }
 
-// ============ 6: one wipe with the scarf ============
+// ============ 6: one wipe with the scarf - his POV through oily goggles, the silk sweeps across, clear sky ============
+function ctex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 function s_wipe({ makeStage }) {
-  const { scene, streak } = skyWorld(makeStage); const C = crew(); scene.add(C.plane); scene.add(C.sc.tail);
-  const cg = new THREE.SphereGeometry(0.045, 32, 20); { const P = cg.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i); const f = 1 + 0.18 * Math.sin(x * 140 + y * 60) + 0.12 * Math.sin(z * 120); P.setXYZ(i, x * f * 1.3, y * f * 0.8, z * f * 0.6); } cg.computeVertexNormals(); }
-  const cloth = new THREE.Mesh(cg, C.sc.mat); scene.add(cloth);
-  const c = cam(30), w0 = Wd('scarf', 'l7', B(6) + 0.9) - B(6) - 0.3;
+  const { scene, streak } = skyWorld(makeStage); const C = crew(); scene.add(C.plane);
+  const E = biplane({ enemy: false }); E.scale.setScalar(1); scene.add(E);   // wingman ahead, seen once the lens is clean
+  const c = cam(55); scene.add(c);
+  // goggle mask: dark leather with two soft round openings
+  const mask = new THREE.Mesh(new THREE.PlaneGeometry(0.0315, 0.056), new THREE.MeshBasicMaterial({ transparent: true, depthTest: false, map: ctex(360, 600, (x, w, h) => {
+    x.fillStyle = '#120b06'; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'destination-out';
+    { const cx = w * 0.5, cy = h * 0.47, r = w * 0.49; x.save(); x.translate(cx, cy); x.scale(1, 1.45); const g = x.createRadialGradient(0, 0, r * 0.82, 0, 0, r); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill();
+    x.globalCompositeOperation = 'source-over'; x.strokeStyle = 'rgba(150,115,60,0.85)'; x.lineWidth = 5; x.beginPath(); x.arc(0, 0, r * 0.97, 0, 7); x.stroke(); x.restore(); } }) }));
+  mask.position.set(0, 0, -0.05); mask.renderOrder = 10; c.add(mask);
+  const R = (seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647)(7);
+  const oil = new THREE.Mesh(new THREE.PlaneGeometry(0.0315, 0.056), new THREE.MeshBasicMaterial({ transparent: true, depthTest: false, map: ctex(360, 600, (x, w, h) => {
+    x.filter = 'blur(6px)';
+    for (let i = 0; i < 70; i++) { const px = R() * w, py = R() * h, rad = 10 + R() * 38; const g = x.createRadialGradient(px, py, 0, px, py, rad);
+      g.addColorStop(0, 'rgba(70,44,10,0.85)'); g.addColorStop(0.55, 'rgba(115,76,20,0.5)'); g.addColorStop(1, 'rgba(115,76,20,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2);
+      const len = 40 + R() * 110, lg = x.createLinearGradient(px, py, px, py + len); lg.addColorStop(0, 'rgba(80,52,12,0.55)'); lg.addColorStop(1, 'rgba(80,52,12,0)');
+      x.fillStyle = lg; x.beginPath(); x.moveTo(px - rad * 0.35, py); x.lineTo(px + rad * 0.35, py); x.lineTo(px + 1, py + len); x.lineTo(px - 1, py + len); x.fill(); }
+    x.filter = 'none'; x.fillStyle = 'rgba(120,85,30,0.25)'; x.fillRect(0, 0, w, h); }) }));
+  oil.position.set(0, 0, -0.051); oil.renderOrder = 9; c.add(oil);
+  // the silk: a big soft white fold sweeping across right -> left
+  const sg = new THREE.PlaneGeometry(0.035, 0.07, 20, 30); { const P = sg.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i); P.setZ(i, Math.sin(x * 160 + y * 40) * 0.003 + Math.sin(y * 90) * 0.002); } sg.computeVertexNormals(); }
+  const silkM = new THREE.MeshBasicMaterial({ color: 0xd8d0c2, depthTest: false, side: THREE.DoubleSide, map: ctex(64, 256, (x, w, h) => { for (let i = 0; i < h; i++) { const v = 200 + 40 * Math.sin(i * 0.15) + 15 * Math.sin(i * 0.6); x.fillStyle = `rgb(${v},${v - 6},${v - 16})`; x.fillRect(0, i, w, 1); } }) });
+  const silk = new THREE.Mesh(sg, silkM); silk.renderOrder = 11; c.add(silk);
+  const w0 = Wd('scarf', 'l7', B(6) + 0.9) - B(6) - 0.35;
   return { scene, camera: c, update(t) {
-    streak(t); C.plane.spin(t); C.plane.position.y = Math.sin(t * 1.1) * 0.1;
-    pose(C, t, { yaw: 0.05, pitch: 0 }); C.gg.set(0); wind(C, t);
-    const h = C.p.headPos();
-    const sweep = easeInOut(clamp((t - w0) / 0.6)), F = C.gg.F;
-    cloth.visible = t > w0 - 0.15 && t < w0 + 0.75;
-    cloth.position.copy(h).add(V(lerp(0.16, -0.16, sweep), -0.06 + 0.012 * Math.sin(sweep * 9), 0.11)); cloth.rotation.set(0.3, 0, 0.5 * Math.sin(sweep * 6));
-    C.gg.oil(1 - easeInOut(range(t, w0 + 0.15, w0 + 0.75)));
-    live(C.p, { brow: -0.3 + 0.6 * range(t, w0 + 0.7, w0 + 1.1), look: [0, 0] }, t, 7);
-    const k = easeOut(range(t, 0, D(6))); place(c, [h.x - 0.05, h.y - 0.05, h.z + lerp(0.85, 0.75, k)], [h.x, h.y - 0.07, h.z]); addShake(c, t, 1.8, 9);
-    return { exposure: 1.05, bloom: 0.5, dof: { focus: 0.65, aperture: 0.0025, maxblur: 0.012 } };
+    streak(t); C.plane.spin(t); E.spin(t + 0.2); C.plane.position.y = Math.sin(t * 1.1) * 0.08; C.plane.rotation.z = Math.sin(t * 0.7) * 0.04;
+    pose(C, t, { yaw: 0, pitch: 0 }); C.gg.set(0); C.p.root.visible = false;   // POV: we are the pilot
+    C.plane.prop.children[0].visible = false;   // a spinning prop reads as a blur disc to the eye, not a frozen blade
+    E.position.set(-7 + Math.sin(t * 0.5) * 0.5, 2.5 + Math.sin(t * 0.9) * 0.4, 38); E.rotation.z = Math.sin(t * 0.6) * 0.08;
+    C.plane.updateMatrixWorld(true);
+    const eye = V(0, 0.3, 0.17).applyMatrix4(C.plane.matrixWorld), fwd = V(0, -0.08, 1).transformDirection(C.plane.matrixWorld);
+    c.position.copy(eye); c.up.set(0, 1, 0).applyQuaternion(C.plane.quaternion); c.lookAt(eye.clone().add(fwd)); addShake(c, t, 2.5, 9);
+    const sw = easeInOut(clamp((t - w0) / 0.55));
+    silk.visible = t > w0 - 0.05 && t < w0 + 0.6; silk.position.set(lerp(0.04, -0.04, sw), 0.004 * Math.sin(sw * 6), -0.045); silk.rotation.z = 0.25 - 0.4 * sw;
+    oil.material.opacity = 1 - clamp((sw - 0.15) / 0.6);
+    return { exposure: 1.05, bloom: 0.6 };
   } };
 }
 
 // ============ 7: just in time - check your six! (whip round, enemy right behind, break hard) ============
 function s_six({ makeStage }) {
-  const { scene, streak } = skyWorld(makeStage); const C = crew(); scene.add(C.plane); scene.add(C.sc.tail);
+  const { scene, streak } = skyWorld(makeStage); const C = crew(); scene.add(C.plane); 
   const E = biplane({ enemy: true }); scene.add(E); const T = tracers(12); scene.add(T);
   const c = cam(34), cut = Wd('check', 'l8', B(7) + 1.0) - B(7) - 0.05;
   return { scene, camera: c, update(t) {
@@ -214,7 +236,7 @@ function s_six({ makeStage }) {
 
 // ============ 8: would you last one mission? ============
 function s_end({ makeStage }) {
-  const { scene, streak } = skyWorld(makeStage); const C = crew(); scene.add(C.plane); scene.add(C.sc.tail);
+  const { scene, streak } = skyWorld(makeStage); const C = crew(); scene.add(C.plane); 
   const c = cam(30);
   return { scene, camera: c, update(t) {
     streak(t); C.plane.spin(t); C.plane.rotation.z = Math.sin(t * 0.6) * 0.05; C.plane.position.y = Math.sin(t * 1.1) * 0.1;
