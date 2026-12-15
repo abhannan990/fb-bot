@@ -6,7 +6,7 @@ import sys, math, json, subprocess, os, random
 import numpy as np
 
 W, H, FPS = 1080, 1920, 30
-CX, CY = W / 2, H * 0.53
+CX, CY = W / 2, H * 0.52
 DT = 1 / 480
 G = 1900.0
 BR = 15.0                      # ball radius
@@ -161,8 +161,8 @@ def render(seed, out):
         c.text_path(sub); c.set_source_rgb(0, 0, 0); c.set_line_width(8); c.stroke_preserve()
         hr, hg, hb = HUES[min(ring, NR - 1)] if left else (1, 0.85, 0.2)
         c.set_source_rgb(min(1, hr + pop), min(1, hg + pop), min(1, hb + pop)); c.fill()
-        c.select_font_face('Archivo Black'); c.set_font_size(50); g2 = 'GUESS THE SONG'
-        te = c.text_extents(g2); c.move_to((W - te.width) / 2 - te.x_bearing, 1720); c.text_path(g2)
+        c.select_font_face('Archivo Black'); c.set_font_size(44); g2 = 'GUESS THE SONG'
+        te = c.text_extents(g2); c.move_to((W - te.width) / 2 - te.x_bearing, 430); c.text_path(g2)
         c.set_source_rgb(0, 0, 0); c.set_line_width(8); c.stroke_preserve(); c.set_source_rgba(1, 1, 1, 0.92); c.fill()
         fl = max(0, 1 - (t - br[-1][1]) / 0.35) if t >= br[-1][1] else 0
         if fl: c.set_source_rgba(1, 1, 1, 0.55 * fl); c.paint()

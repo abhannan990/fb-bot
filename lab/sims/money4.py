@@ -10,7 +10,7 @@ W, H, FPS = 1080, 1920, 30
 T_INTRO, YR, T_YEARS = 2.2, 0.6, 30
 T_END = T_INTRO + YR * T_YEARS             # 20.2
 DUR = T_END + 3.6
-LANE_Y0, LANE_H = 372, 366
+LANE_Y0, LANE_H = 318, 306
 COL = dict(saver=(0.3, 0.7, 1.0), spender=(1.0, 0.35, 0.65), gambler=(1.0, 0.82, 0.15), investor=(0.3, 1.0, 0.45))
 ORDER = ['saver', 'spender', 'gambler', 'investor']
 NAMES = dict(saver='SAVER', spender='SPENDER', gambler='GAMBLER', investor='INVESTOR')
@@ -130,7 +130,7 @@ def lane_spender(c, t, gy, col):
         figure(c, 170, gy, col, pose)
         # rain cloud
         if a > 0.5:
-            cx, cy = 175, gy - 260
+            cx, cy = 175, gy - 215
             c.set_source_rgba(0.6, 0.62, 0.7, 0.9 * a)
             for dx, r in ((-38, 26), (-8, 36), (28, 28), (52, 20)): c.arc(cx + dx, cy, r, 0, 2 * math.pi); c.fill()
             c.set_source_rgba(0.5, 0.7, 1.0, 0.8 * a); c.set_line_width(4)
@@ -182,7 +182,8 @@ def lane_gambler(c, t, gy, col):
         a = ease((y - 5.3) / 0.8)
         figure(c, 190 + 40 * a, gy - 6, col, dict(lie=-1.45 * a, la1=0.9 * a, ra1=-0.9 * a))
         if a > 0.9:
-            c.save(); c.translate(430, gy - 250); c.rotate(-0.18)
+            c.save(); c.translate(430, gy - 205); c.rotate(-0.12)
+            c.set_source_rgba(0.12, 0.02, 0.04, 0.92); rrect(c, -95, -38, 190, 70, 10); c.fill()
             c.set_source_rgba(1, 0.2, 0.25, 0.95); c.set_line_width(7); rrect(c, -95, -38, 190, 70, 10); c.stroke()
             text(c, 'BROKE', 0, 20, 52, col=(1, 0.25, 0.3), stroke=0)
             c.restore()
@@ -193,10 +194,10 @@ def lane_investor(c, t, gy, col):
     v = 1000 * 1.08 ** y
     # tree: trunk height + crown grow with log(value)
     g = math.log(v / 1000) / math.log(10.06)          # 0..1
-    tx = 450; th = 40 + 150 * g
+    tx = 420; th = 30 + 110 * g
     c.set_source_rgb(0.45, 0.28, 0.12); c.set_line_width(10 + 12 * g); c.move_to(tx, gy); c.line_to(tx, gy - th); c.stroke()
     if t > T_INTRO:
-        cr = 18 + 95 * g
+        cr = 16 + 60 * g
         c.set_source_rgba(0.2, 0.75, 0.3, 0.95); c.arc(tx, gy - th - cr * 0.5, cr, 0, 2 * math.pi); c.fill()
         n = int(2 + 30 * g * g)
         rng = np.random.default_rng(7)
@@ -213,7 +214,7 @@ def lane_investor(c, t, gy, col):
             text(c, 'z', 250 + 30 * f + k * 6, gy - 70 - 90 * f, 26 + 14 * f, col=(0.8, 1, 0.85), stroke=0, alpha=1 - f)
     else:                          # wakes up and celebrates
         j = abs(math.sin(t * 9))
-        figure(c, 200, gy - 34 * j, col, dict(la1=2.8, la2=0.2, ra1=-2.8, ra2=-0.2, ll1=0.4 * j, rl1=-0.4 * j))
+        figure(c, 200, gy - 14 * j, col, dict(la1=2.8, la2=0.2, ra1=-2.8, ra2=-0.2, ll1=0.4 * j, rl1=-0.4 * j))
 
 
 LANES = dict(saver=lane_saver, spender=lane_spender, gambler=lane_gambler, investor=lane_investor)
@@ -237,22 +238,22 @@ def frame(t):
         LANES[k](c, t, gy, col)
         c.restore()
         # name + money
-        text(c, NAMES[k], 820, y0 + 88, 40, col=col, stroke=6)
+        text(c, NAMES[k], 740, y0 + 78, 38, col=col, stroke=6)
         v = vals[k]
         bump = 0
         if k == 'gambler':
             for yy, _ in GAMBLE[1:]:
                 tt = T_INTRO + yy * YR
                 if 0 <= t - tt < 0.25: bump = 1 - (t - tt) / 0.25
-        text(c, money(v), 820, y0 + 196, 74 + 16 * bump, col=(1, 1, 1) if v > 0 else (1, 0.35, 0.35), stroke=9)
+        text(c, money(v), 740, y0 + 170, 70 + 14 * bump, col=(1, 1, 1) if v > 0 else (1, 0.35, 0.35), stroke=9)
         if k == 'saver' and year(t) > 3:
             real = 1000 / 1.03 ** year(t)
-            text(c, f'real value {money(real)}', 820, y0 + 252, 30, col=(1, 0.55, 0.5), stroke=5, font='Archivo Black')
+            text(c, f'real value {money(real)}', 740, y0 + 222, 28, col=(1, 0.55, 0.5), stroke=5, font='Archivo Black')
         if k == 'investor' and t > T_INTRO:
-            text(c, '8% a year, average', 820, y0 + 252, 28, col=(0.7, 1, 0.75), stroke=5)
+            text(c, '8% a year, average', 740, y0 + 222, 26, col=(0.7, 1, 0.75), stroke=5)
         if t > T_INTRO and k == lead and vals[k] > 1000:
             # crown on the leader's lane
-            cx, cy = 980, y0 + 70
+            cx, cy = 590, y0 + 62
             c.set_source_rgb(1, 0.82, 0.1)
             c.move_to(cx - 34, cy + 18); c.line_to(cx - 34, cy - 14); c.line_to(cx - 17, cy + 2); c.line_to(cx, cy - 22); c.line_to(cx + 17, cy + 2); c.line_to(cx + 34, cy - 14); c.line_to(cx + 34, cy + 18); c.close_path(); c.fill()
         c.restore()
@@ -266,17 +267,17 @@ def frame(t):
     # header
     if t < T_INTRO:
         a = 1.0
-        text(c, '4 FRIENDS GET $1,000', W / 2, 160, 72, alpha=a, stroke=10)
-        text(c, "WHO'S RICHEST IN 30 YEARS?", W / 2, 262, 54, col=(1, 0.85, 0.2), alpha=a, stroke=9)
+        text(c, '4 FRIENDS GET $1,000', W / 2, 140, 70, alpha=a, stroke=10)
+        text(c, "WHO'S RICHEST IN 30 YEARS?", W / 2, 240, 52, col=(1, 0.85, 0.2), alpha=a, stroke=9)
     elif t < T_END + 0.4:
         yy = int(year(t))
-        text(c, f'YEAR {yy}', W / 2, 190, 110, stroke=12)
+        text(c, f'YEAR {yy}', W / 2, 170, 100, stroke=12)
         # progress bar
-        c.set_source_rgba(1, 1, 1, 0.15); rrect(c, 140, 250, W - 280, 22, 11); c.fill()
-        c.set_source_rgb(1, 0.85, 0.2); rrect(c, 140, 250, max(22, (W - 280) * year(t) / T_YEARS), 22, 11); c.fill()
+        c.set_source_rgba(1, 1, 1, 0.15); rrect(c, 140, 222, W - 280, 20, 10); c.fill()
+        c.set_source_rgb(1, 0.85, 0.2); rrect(c, 140, 222, max(20, (W - 280) * year(t) / T_YEARS), 22, 11); c.fill()
     else:
         a = ease((t - T_END - 0.4) / 0.3)
-        text(c, 'WHICH ONE ARE YOU?', W / 2, 210, 80, col=(1, 0.85, 0.2), alpha=a, stroke=11)
+        text(c, 'WHICH ONE ARE YOU?', W / 2, 200, 78, col=(1, 0.85, 0.2), alpha=a, stroke=11)
     if t > T_END:   # confetti over the investor lane
         rng = np.random.default_rng(3); y0 = LANE_Y0 + 3 * LANE_H
         for k in range(160):

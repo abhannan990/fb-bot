@@ -5,7 +5,7 @@ import numpy as np
 import cairo
 
 W, H, FPS = 1080, 1920, 30
-SEGS = [('soft0', '0% SOFT', 'STUCK', (1, 0.25, 0.3)), ('soft15', '15% SOFT', 'SQUEEZED THROUGH', (0.3, 1, 0.45)),
+SEGS = [('soft0', '0% SOFT', 'STUCK', (1, 0.25, 0.3)), ('soft15', '15% SOFT', 'THROUGH!', (0.3, 1, 0.45)),
         ('soft50', '50% SOFT', 'EASY', (0.3, 1, 0.45)), ('soft100', '100% SOFT', 'SPLAT', (1, 0.8, 0.2))]
 TRAY_TOP, GAP_Z = -2.175, 1.0
 
@@ -48,14 +48,14 @@ def main(ind, out):
             arr = np.frombuffer(buf, np.uint8).reshape(H, W, 4).copy()
             s = cairo.ImageSurface.create_for_data(memoryview(arr), cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
             pop = min(1, n / 6)
-            text(c, label, W / 2, 330, 100 * (0.7 + 0.3 * pop), stroke=14)
+            text(c, label, W / 2, 200, 100 * (0.7 + 0.3 * pop), stroke=14)
             if si == 0 and n < 50:
                 a = 1 if n < 42 else (50 - n) / 8
-                text(c, 'HOW SOFT DOES IT', W / 2, 1520, 70, stroke=11, alpha=a)
-                text(c, 'NEED TO BE?', W / 2, 1610, 70, col=(1, 0.85, 0.2), stroke=11, alpha=a)
+                text(c, 'HOW SOFT DOES IT', W / 2, 1290, 70, stroke=11, alpha=a)
+                text(c, 'NEED TO BE?', W / 2, 1380, 70, col=(1, 0.85, 0.2), stroke=11, alpha=a)
             if n >= res_f:
                 p = min(1, (n - res_f) / 5); sc = 1.25 - 0.25 * p
-                c.save(); c.translate(W / 2, 1560); c.scale(sc, sc)
+                c.save(); c.translate(W / 2, 1330); c.scale(sc, sc)
                 c.select_font_face('Archivo Black'); c.set_font_size(76); te = c.text_extents(result)
                 c.set_source_rgba(*rcol, 0.95); w = te.width + 70
                 c.new_sub_path(); c.arc(w / 2 - 50, -30, 50, -math.pi / 2, math.pi / 2); c.arc(-w / 2 + 50, -30, 50, math.pi / 2, 3 * math.pi / 2); c.close_path(); c.fill()
@@ -63,7 +63,7 @@ def main(ind, out):
                 c.restore()
                 if n == res_f: sound.append(('result', (total + n - 1) / FPS, si))
             if si == len(SEGS) - 1 and n > res_f + 20:
-                text(c, 'WHICH WAS MOST SATISFYING?', W / 2, 1760, 52, stroke=9)
+                text(c, 'WHICH WAS MOST SATISFYING?', W / 2, 520, 52, stroke=9)
             ff.stdin.write(arr.tobytes())
         total += n
     ff.stdin.close(); ff.wait()
