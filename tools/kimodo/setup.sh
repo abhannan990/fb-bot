@@ -12,5 +12,5 @@ for d in ['/tmp/hf/mntp', '/tmp/hf/sup']:
     p = d + '/adapter_config.json'; c = json.load(open(p)); c['base_model_name_or_path'] = '/tmp/hf/llama3'; json.dump(c, open(p, 'w'), indent=1)
 snapshot_download('nvidia/Kimodo-SOMA-RP-v1.1')
 PY
-F=$(python -c "import kimodo.model.load_model as m;print(m.__file__)")
+F=$(python -c "import importlib.util as u;print(u.find_spec('kimodo.model.load_model').origin)")
 sed -i 's#"McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp-supervised"#"/tmp/hf/sup"#; s#"McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp"#"/tmp/hf/mntp"#' "$F"

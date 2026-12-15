@@ -1,3 +1,4 @@
+# setup fixed 15 Dec 18:15 UTC
 # Typed mocap for reels. Push this file (add lines) -> workflow kimodo.yml makes reels3/lib/mocap/kimodo/<name>.bvh (skips names that exist).
 # name | seconds | prompt   (describe one person's body motion in plain English; 2-10 s; Kimodo-SOMA-RP, NVIDIA Open Model License = commercial OK)
 wake_phone | 6 | A person lying in bed on their back slowly reaches to the side, picks up a phone and holds it above the face.
