@@ -527,7 +527,7 @@ function s_doctor({ makeStage }) {
   const doc = makePerson({ kind: 'man', skin: SKIN.brown, hair: 0x111111, hairStyle: 'short', shirt: 0x2bb3a0, trim: 0x2bb3a0, pants: 0x2bb3a0, shoes: 0xffffff, sleeves: 'short' });
   doc.root.position.set(0.05, -0.62, -0.55); scene.add(doc.root);
   if (doc.real) doc.meshes.forEach(o => { if (/casualsuit|suit/i.test(o.name) && o.material) { o.material = o.material.clone(); o.material.color = new THREE.Color(0x3fd0b8); } });
-  const mask = new THREE.Mesh(new THREE.SphereGeometry(0.075, 24, 16, 0, Math.PI * 2, 0.6, 1.4), new THREE.MeshStandardMaterial({ color: 0x8fd6ff, side: THREE.DoubleSide })); if (doc.real) { mask.position.set(0, -0.005, 0.075); mask.scale.set(0.85, 0.7, 0.8); } else { mask.position.set(0, 0.04, 0.035); mask.scale.set(1.25, 1, 1.25); } doc.head.head.add(mask);
+  const mask = new THREE.Mesh(new THREE.SphereGeometry(0.075, 24, 16, 0, Math.PI * 2, 0.6, 1.4), new THREE.MeshStandardMaterial({ color: 0x8fd6ff, side: THREE.DoubleSide })); if (doc.real) { mask.position.set(0, +(QS.get('my') || -0.045), +(QS.get('mz') || 0.06)); mask.scale.set(0.85, 0.75, 0.8); } else { mask.position.set(0, 0.04, 0.035); mask.scale.set(1.25, 1, 1.25); } doc.head.head.add(mask);
   const hat = new THREE.Mesh(new THREE.SphereGeometry(0.115, 24, 16, 0, Math.PI * 2, 0, 1.5), new THREE.MeshStandardMaterial({ color: 0x2bb3a0 })); if (doc.real) { hat.position.set(0, 0.085, -0.01); hat.scale.setScalar(0.82); } else hat.position.y = 0.11; doc.head.head.add(hat);
   const pull = at(37.89, 14);
   const c = cam(34);
@@ -540,6 +540,7 @@ function s_doctor({ makeStage }) {
     fc.position.copy(bp).add(V(0, 0.07, 0)); fc.open(0.2); fc.rotation.x = 0.0;
     gR.position.copy(bp).add(V(0.02, 0.31, 0)); gR.rotation.set(Math.PI, 0, 0.1);
     gL.position.set(-0.22, 0.66 + lift * 0.05, 0.1); gL.rotation.set(-0.4, 0, -0.6);
+    if (doc.real) { gL.visible = gR.visible = false; fc.visible = false; hat.visible = false; arm(doc, 'r', bp.clone().add(V(0.02, 0.075, 0.01))); }
     strands.forEach(([s, x]) => {
       const a = V(x, 0.615, 0.04), bb = bp.clone().add(V(x * 0.8, -0.06, 0));
       const L = a.distanceTo(bb); s.visible = lift > 0.02 && lift < 0.95;

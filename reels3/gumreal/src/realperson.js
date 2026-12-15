@@ -82,6 +82,25 @@ export function makeReal(opts = {}) {
         for (const i of cand) { const d = (bp.getX(i) - x) ** 2 + (bp.getY(i) - y) ** 2 + (bp.getZ(i) - z) ** 2; if (d < best) { best = d; bi = i; } } near[v] = best < 0.0004 ? bi : -1; }
       o.geometry.morphAttributes.position = bm.map(a => { const arr = new Float32Array(gp.count * 3); for (let v = 0; v < gp.count; v++) if (near[v] >= 0) { arr[v * 3] = a.getX(near[v]); arr[v * 3 + 1] = a.getY(near[v]); arr[v * 3 + 2] = a.getZ(near[v]); } return new THREE.BufferAttribute(arr, 3); });
       o.geometry.morphTargetsRelative = true; o.updateMorphTargets(); o.morphTargetDictionary = { ...body.morphTargetDictionary }; o.morphTargetInfluences = new Array(keys.length).fill(0); });
+    // lower teeth + tongue drop with the jaw (lesson 15 Dec: an open mouth must never show still lower teeth)
+    const jk = body.morphTargetDictionary.jawOpen;
+    if (jk !== undefined && !QS.get('nojawteeth')) { const ja = bm[jk];
+      const jc = []; for (const i of cand) if (Math.abs(ja.getY(i)) + Math.abs(ja.getZ(i)) > 0.002) jc.push(i);
+      g.traverse(o => { if (!o.isMesh || o.morphTargetDictionary || !/teeth|tongue/i.test(o.name + o.material.name)) return;
+        const gp = o.geometry.attributes.position, tg = /tongue/i.test(o.name + o.material.name); o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox, mid = (bb.min.y + bb.max.y) / 2;
+        const arrs = bm.map(() => new Float32Array(gp.count * 3)), A = arrs[jk];
+        // islands (union-find over triangles): each lower island moves rigidly, so nothing stretches between the rows
+        const par = new Int32Array(gp.count).map((_, i) => i), f = i => { while (par[i] !== i) i = par[i] = par[par[i]]; return i; };
+        const ix = o.geometry.index; if (ix) for (let t = 0; t < ix.count; t += 3) { const r0 = f(ix.getX(t)); par[f(ix.getX(t + 1))] = r0; par[f(ix.getX(t + 2))] = r0; }
+        const isl = new Map(); for (let v = 0; v < gp.count; v++) { const r = f(v); if (!isl.has(r)) isl.set(r, []); isl.get(r).push(v); }
+        for (const vs of isl.values()) { let cx = 0, cy = 0, cz = 0; for (const v of vs) { cx += gp.getX(v); cy += gp.getY(v); cz += gp.getZ(v); } cx /= vs.length; cy /= vs.length; cz /= vs.length;
+          if (!tg && cy > mid) continue;
+          let best = 1e9, bi = -1; for (const i of jc) { if (bp.getY(i) > cy + 0.005) continue; const d = (bp.getX(i) - cx) ** 2 * 4 + (bp.getY(i) - cy) ** 2 + (bp.getZ(i) - cz) ** 2; if (d < best) { best = d; bi = i; } }
+          if (bi < 0) continue; const k = (tg ? 0.6 : 1) * +(QS.get('tk') || 0.85);
+          for (const v of vs) { A[v * 3 + 1] = ja.getY(bi) * k; A[v * 3 + 2] = ja.getZ(bi) * k; } }
+        if (QS.get('dbg')) console.error('TEETH', o.name, isl.size, 'islands');
+        o.geometry.morphAttributes.position = arrs.map(a => new THREE.BufferAttribute(a, 3));
+        o.geometry.morphTargetsRelative = true; o.updateMorphTargets(); o.morphTargetDictionary = { ...body.morphTargetDictionary }; o.morphTargetInfluences = new Array(keys.length).fill(0); }); }
     // soft hairline: scalp under the hair cards shaded dark (hair-card coverage in a 3D direction grid around the head)
     let hair = null; g.traverse(o => { if (o.isMesh && o.userData.hair) hair = o; }); if (QS.get('dbg')) console.error('HAIR?', !!hair, body.material.name);
     if (hair) { const hp = hair.geometry.attributes.position, hb = new THREE.Box3().setFromBufferAttribute(hp).expandByScalar(0.03), hw = new Float32Array(bp.count);
