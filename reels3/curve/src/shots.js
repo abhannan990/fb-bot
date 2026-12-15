@@ -18,7 +18,7 @@ export const CAPTIONS = CAPS;
 export const FADES = [];
 export const LABELS = [];
 
-const CLIPN = ['kimodo/fb_freekick', 'kimodo/fb_celebrate', 'kimodo/fb_point', 'kimodo/fb_holdgrin'];
+const CLIPN = ['kimodo/fb_kick', 'kimodo/fb_celebrate', 'kimodo/fb_point', 'kimodo/fb_holdgrin'];
 const MISSING = [];
 const CL = {}; for (const c of CLIPN) { const ok = (await fetch(`./assets/lib/${c}.bvh`, { method: 'HEAD' })).ok; CL[c] = ok ? c : 'quaternius/q_Idle_Loop'; if (!ok) MISSING.push(c); }
 window.__missing = MISSING;
@@ -106,7 +106,7 @@ const ball = makeBall(R); scene.add(ball.g);
 const SPIN_AX = V(0, 1, 0);   // curling spin: around the vertical axis
 function ballAt(p, spin = 0, axis = SPIN_AX) { ball.g.position.copy(p); ball.g.quaternion.setFromAxisAngle(axis, spin); ball.g.visible = true; }
 // the curved free kick: quadratic Bezier from the spot, out past the wall's right end, back into the top corner
-const P0 = V(0, R, 0), P1 = V(4.6, 2.3, 10), P2 = V(-2.75, 2.05, GOALZ + 0.1), FLIGHT = 1.05;
+const P0 = V(0, R, 0), P1 = V(4.6, 2.3, 10), P2 = V(-2.75, 2.05, GOALZ + 0.1), FLIGHT = 1.3;
 const path = s => { const a = (1 - s) * (1 - s), b = 2 * s * (1 - s), c = s * s; return V(P0.x * a + P1.x * b + P2.x * c, P0.y * a + P1.y * b + P2.y * c, P0.z * a + P1.z * b + P2.z * c); };
 const trail = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0xffe26a, transparent: true, opacity: 0.9, fog: false })); trail.frustumCulled = false; scene.add(trail);
 function showTrail(s1, k = 1, rad = 0.035) { trail.visible = k > 0.01 && s1 > 0.02; if (!trail.visible) return; trail.material.opacity = 0.9 * k; trail.geometry.dispose();
@@ -183,7 +183,7 @@ const board = (() => { const g = new THREE.Group(); g.position.copy(BOARD); scen
   return { g, H, start, set(k, ks) { tube.geometry.setDrawRange(0, Math.floor(n * k / 6) * 6); const s = k; dot.position.copy(pts[Math.min(79, Math.floor(s * 79))]).add(V(0, 0.5, 0)); straight.visible = ks > 0.01; straight.material.opacity = 0.45 * ks; } }; })();
 
 // ======================= people =======================
-const BOY = makeReal({ who: QS.get('boy') || 'real_teen', clip: CL['kimodo/fb_freekick'], idle: [0, 1] }); scene.add(BOY.root);
+const BOY = makeReal({ who: QS.get('boy') || 'real_teen', clip: CL['kimodo/fb_kick'], idle: [0, 1] }); scene.add(BOY.root);
 BOY.root.traverse(o => { if (o.isMesh && /suit|shirt|sweater/i.test(o.name)) { o.material = o.material.clone(); o.material.color = new THREE.Color(0xc8222a); } });   // red training top
 const blinkT = [0.6, 2.3, 3.9, 5.2];
 const blink = t => blinkT.some(b => t > b && t < b + 0.12) ? 1 : 0;
@@ -191,10 +191,13 @@ function boy(t, clip, o = {}) { BOY.root.visible = true; BOY.tick(t); BOY.root.p
   BOY.setPose({ clip, from: o.from ?? 0, speed: o.speed ?? 1, travel: o.travel, neck: o.neck, head: o.head }); BOY.setFace({ blink: blink(t), ...(o.face || {}) }); }
 // contact time + where the kicker must stand so his right foot meets the ball at P0
 const KICK = (() => { let best = 0, bt = 1, prev = null; const d = 1 / 60;
-  for (let t = 0.2; t < 4.8; t += d) { BOY.tick(t); BOY.root.position.set(0, 0, 0); BOY.root.rotation.set(0, 0, 0); BOY.setPose({ clip: CL['kimodo/fb_freekick'], from: 0, speed: 1, travel: true });
+  for (let t = 0.2; t < 4.8; t += d) { BOY.tick(t); BOY.root.position.set(0, 0, 0); BOY.root.rotation.set(0, 0, 0); BOY.setPose({ clip: CL['kimodo/fb_kick'], from: 0, speed: 1, travel: true });
     const p = (BOY.B.RightToeBase || BOY.B.RightFoot).getWorldPosition(V()); if (prev && p.y < 0.14) { const v = p.distanceTo(prev) / d; if (v > best) { best = v; bt = t; } } prev = p; }
-  BOY.tick(bt); BOY.setPose({ clip: CL['kimodo/fb_freekick'], from: 0, speed: 1, travel: true }); const toe = (BOY.B.RightToeBase || BOY.B.RightFoot).getWorldPosition(V());
+  BOY.tick(bt); BOY.setPose({ clip: CL['kimodo/fb_kick'], from: 0, speed: 1, travel: true }); const toe = (BOY.B.RightToeBase || BOY.B.RightFoot).getWorldPosition(V());
   return { t: bt, off: V(P0.x - toe.x - 0.05, 0, P0.z - toe.z - 0.1) }; })();
+window.__kick = [KICK.t, KICK.off.x, KICK.off.z]; const OFF = {}; function offFor(from) { const k = from.toFixed(3); if (OFF[k]) return OFF[k];
+  BOY.tick(KICK.t - from); BOY.root.position.set(0, 0, 0); BOY.root.rotation.set(0, 0, 0); BOY.setPose({ clip: CL['kimodo/fb_kick'], from, speed: 1, travel: true });
+  const toe = (BOY.B.RightToeBase || BOY.B.RightFoot).getWorldPosition(V()); return (OFF[k] = V(P0.x - toe.x - 0.05, 0, P0.z - toe.z - 0.1)); }
 console.log('kick contact', KICK.t.toFixed(2), KICK.off.toArray().map(v => v.toFixed(2)).join(','));
 
 // ======================= cameras / helpers =======================
@@ -208,15 +211,16 @@ function base(t, o = {}) {
   sun.intensity = xr ? 0 : 3.0; hemi.intensity = xr ? 0 : 1.0; spinRing.visible = false; airArrow.visible = ballArrow.visible = false; trLines.visible = xr; }
 const key = (pos, look, k = 1) => { faceKey.position.copy(pos); faceKey.target.position.copy(look); faceKey.intensity = 3.0 * k; };
 const lab = (t0, t1, s, size, top) => LABELS.push([t0, t1, s, size, top]);
-const kt0 = Math.max(0, KICK.t - 1.25);   // contact lands ~1.25 s in (on "shoots")
+const kt0 = Math.max(0, KICK.t - 0.9);   // contact lands ~0.9 s in (between "shoots" and "wall")
 
 // ======================= shots (one per voice line) =======================
 const FN = [
   // 0 "He shoots straight at the wall... and the ball bends right around it."
-  (t, T) => { base(t); const cut = T.dur * 0.5, ct = kt0 + t, a = ct - KICK.t;
-    boy(t, CL['kimodo/fb_freekick'], { from: kt0, speed: 1, travel: true, at: KICK.off, face: { brow: -0.3, blink: blink(t) } }); const s = flight(a);
+  (t, T) => { base(t); const cut = T.dur * 0.48, ct = kt0 + t, a = ct - KICK.t;
+    boy(t, CL['kimodo/fb_kick'], { from: kt0, speed: 1, travel: true, at: offFor(kt0), face: { brow: -0.3, blink: blink(t) } }); const s = flight(a);
     if (t < cut) { const hp = BOY.headPos(); key(hp.clone().add(V(-1, 0.6, -2)), hp, 0.6);
-      shotCam(L3(V(-1.0, 1.5, -4.2), V(-0.8, 1.6, -3.6), smooth(t / cut)).add(hand(t)), V(0.6, 1.0, 9), 40, -0.02); return { exposure: 1.0, bloom: 0.3 }; }
+      if (a < 0.04) shotCam(L3(V(-4.4, 0.95, -0.8), V(-4.1, 0.95, -0.65), smooth(t / 0.9)).add(hand(t)), V(0, 0.8, -0.55), 40, -0.02);
+      else shotCam(V(-0.35, 1.35, -3.4).add(hand(t)), V(0.9, 1.1, 9), 38, -0.02); return { exposure: 1.0, bloom: 0.3 }; }
     // reverse angle from behind the goal: the ball comes round the wall into the top corner
     shotCam(V(-4.6, 1.7, GOALZ + 5.2), L3(V(1.6, 1.6, 10), V(-2.6, 1.9, GOALZ), smooth(range(t - cut, 0, Math.max(0.3, (KICK.t + FLIGHT - kt0) - cut)))), 34, 0.03); showTrail(s, 0.0);
     return { exposure: 1.0, bloom: 0.3 }; },
@@ -225,12 +229,13 @@ const FN = [
     shotCam(p.clone().add(V(-dir.z, 0, dir.x).multiplyScalar(-0.75)).add(V(0, 0.12, 0)).addScaledVector(dir, -0.25), p, 30, 0.04); showTrail(s, 0.6);
     return { exposure: 1.0, bloom: 0.35, dof: { focus: 0.8, aperture: 0.006, maxblur: 0.012 } }; },
   // 2 "Hit the ball off-centre, and it spins as it flies." — low close on the strike, slowed down
-  (t, T) => { base(t); const ct = KICK.t - 0.35 + t * 0.32, a = ct - KICK.t; boy(t, CL['kimodo/fb_freekick'], { from: KICK.t - 0.35, speed: 0.32, travel: true, at: KICK.off });
+  (t, T) => { base(t); const ct = KICK.t - 0.35 + t * 0.32, a = ct - KICK.t; const f2 = KICK.t - 0.35; boy(t * 0.32, CL['kimodo/fb_kick'], { from: f2, speed: 1, travel: true, at: offFor(f2) });
     if (a < 0) ballAt(P0, 0); else ballAt(path(a / FLIGHT * 0.3 * 1), a * 55 * 0.6);
-    shotCam(V(-0.75, 0.22, -0.55 + t * 0.05), V(0.0, 0.14, 0.15), 34, -0.03); return { exposure: 1.0, bloom: 0.3, dof: { focus: 0.9, aperture: 0.004, maxblur: 0.01 } }; },
+    shotCam(V(-1.0, 0.3, -0.25 + t * 0.04), V(0.05, 0.16, 0.05), 34, -0.03); return { exposure: 1.0, bloom: 0.3, dof: { focus: 0.9, aperture: 0.004, maxblur: 0.01 } }; },
   // 3 "One side spins with the air rushing past. The other side spins against it." — wind tunnel, top view, green fast side / orange slow side
   (t, T) => { base(t, { xr: true }); bigBall.rotation.y = t * 2.4; flow(t + 3, GAM, smooth(range(t, 0.6, 0.8))); spinRing.visible = true; spinRing.rotation.y = -t * 0.8;
-    const k = smooth(t / T.dur); shotCam(XR.clone().add(L3(V(0.0, 6.2, 0.3), V(0.0, 5.4, 0.25), k)), XR, 40, 0); CAM.up.set(0, 0, -1); CAM.lookAt(XR);
+    const c2 = T.dur * 0.5; if (t < c2) { const k = smooth(t / c2); shotCam(XR.clone().add(L3(V(0.0, 6.2, 0.3), V(0.0, 5.4, 0.25), k)), XR, 40, 0); CAM.up.set(0, 0, -1); CAM.lookAt(XR); }
+    else { const k = smooth((t - c2) / (T.dur - c2)); shotCam(XR.clone().add(L3(V(-3.2, 2.6, 3.4), V(-2.7, 2.2, 2.8), k)), XR.clone().add(V(0, -0.2, 0)), 40, -0.03); }
     return { exposure: 1.0, bloom: 0.5 }; },
   // 4 "So the air gets flung off the back, to one side." — behind the ball, the wake bends away
   (t, T) => { base(t, { xr: true }); bigBall.rotation.y = (t + 3) * 2.4; flow(t + 6, GAM, 1); arrowsAt(smooth(range(t, 0.6, 0.6)), 0);
@@ -242,15 +247,17 @@ const FN = [
     base(t); const a = (t - cut) * 0.8; const s = flight(a * 1.0 + 0.05); showTrail(s, 1, 0.09);
     shotCam(V(2.4, 14, 6), V(0.6, 0, 10), 48, 0); return { exposure: 1.0, bloom: 0.3 }; },
   // 6 "Scientists call it the Magnus effect." — ball whips past a low camera in slow motion
-  (t, T) => { base(t); const s = 0.52 + 0.18 * (t / T.dur); ballAt(path(s), t * 10); showTrail(s, 0.5);
-    const p = path(0.62); shotCam(p.clone().add(V(-1.2, -0.25, 0.6)), path(s).lerp(p, 0.5), 32, -0.05); return { exposure: 1.0, bloom: 0.4, dof: { focus: 1.3, aperture: 0.004, maxblur: 0.01 } }; },
+  (t, T) => { base(t); const s = 0.53 + 0.12 * (t / T.dur); ballAt(path(s), t * 10); showTrail(s, 0.5);
+    const p = path(0.6); shotCam(p.clone().add(V(-2.4, -0.35, 0.3)), path(s), 30, -0.04); return { exposure: 1.0, bloom: 0.35 }; },
   // 7 "Roberto Carlos used it in 1997 to bend a free kick from thirty-five metres." — top-down board, the path draws itself
-  (t, T) => { base(t, { board: true }); const k = smooth(range(t, 0.3, T.dur * 0.7)); board.set(k, smooth(range(t, 0.2, 0.4)) * (1 - smooth(range(t, 1.6, 0.5))));
+  (t, T) => { const c2 = T.dur * 0.56; if (t >= c2) { base(t); const a = (t - c2) * 0.9 - 0.1; const sf = flight(a); showTrail(sf, 1, 0.07);
+      shotCam(L3(V(-3.5, 6.5, -6), V(-3.0, 6.0, -4.8), smooth((t - c2) / (T.dur - c2))), V(0.8, 0.5, 11), 42, 0.02); return { exposure: 1.0, bloom: 0.3 }; }
+    base(t, { board: true }); const k = smooth(range(t, 0.3, c2 * 0.75)); board.set(k, smooth(range(t, 0.2, 0.4)) * (1 - smooth(range(t, 1.6, 0.5))));
     const h = 58 - 6 * smooth(t / T.dur), c0 = BOARD.clone().add(V(6, 0, -20)); shotCam(c0.clone().add(V(0, h, 0.01)), c0, 44, 0); CAM.up.set(0, 0, -1); CAM.lookAt(c0);
     return { exposure: 1.0, bloom: 0.45 }; },
   // 8 "Could you bend one like that? Tell me below." — the kicker, ball under his arm, grins at us
   (t, T) => { base(t); boy(t, CL['kimodo/fb_holdgrin'], { from: 0.6, speed: 0.9, at: V(0, 0, 2), ry: Math.PI, face: { smile: 0.3 + 0.6 * smooth(range(t, 0.4, 0.6)), brow: 0.25, blink: blink(t + 0.4) } });
-    const hip = BOY.B.RightHand.getWorldPosition(V()); ballAt(hip.clone().add(V(0.02, 0.1, -0.08)), 0.3);
+    const rf = (BOY.B.RightToeBase || BOY.B.RightFoot).getWorldPosition(V()); ballAt(V(rf.x - 0.12, R, rf.z - 0.2), 0.3);
     const hp = BOY.headPos(); key(hp.clone().add(V(0.5, 0.5, -1.8)), hp, 1);
     shotCam(L3(hp.clone().add(V(0.25, -0.15, -1.9)), hp.clone().add(V(0.22, -0.18, -1.55)), smooth(t / T.dur)).add(hand(t)), hp.clone().add(V(0, -0.2, 0)), 38, 0.02);
     return { exposure: 1.02, dof: { focus: 1.7, aperture: 0.003, maxblur: 0.01 } }; },
@@ -262,7 +269,7 @@ const FN = [
   lab(W(4, 0.4), b[4][1], 'AIR FLUNG SIDEWAYS', 46);
   lab(W(5, 0.25), W(5, 0.55), 'PUSH = PUSH BACK', 54);
   lab(W(6, 0.15), b[6][1], 'MAGNUS EFFECT', 60);
-  lab(W(7, 0.45), b[7][1], '1997 · 35 METRES', 52);
+  lab(W(7, 0.3), W(7, 0.56), '1997 · 35 METRES', 52);
   lab(W(8, 0.4), b[8][1], 'COULD YOU? 👇', 60); }
 export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, cuts: [], build: () => {
   const T = { dur: b - a };
