@@ -1,12 +1,12 @@
 [
  {
-  "name": "bank_grandma",
+  "name": "wash_dad",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "s": 20.3
+  "s": 21.3
  },
  {
-  "name": "bank_teller",
+  "name": "wash_girl",
   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-  "s": 19.0
+  "s": 17.4
  }
 ]
