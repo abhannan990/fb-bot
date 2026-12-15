@@ -10,15 +10,15 @@ N = 'narrator'
 E = lambda emo=0.7, cfg=0.35, seed=7: {'emo': emo, 'cfg': cfg, 'seed': seed}
 BEATS = [
     (0, 2.2, [(0.1, N, 'Why is there a pyramid... on your dollar bill?', E(1.0, 0.3, 21))]),
-    (1, 2.4, [(0.0, N, "It's the back of America's Great Seal, from 1782.", E(0.95))]),
+    (1, 2.4, [(0.0, N, "It's the back of America's Great Seal, from seventeen eighty-two.", E(0.95))]),
     (2, 2.0, [(0.0, N, 'And for over a hundred fifty years, almost nobody used it.', E(0.9))]),
-    (3, 2.6, [(0.0, N, 'Then in 1934, Henry Wallace showed it to President Roosevelt.', E(1.0, 0.3, 23))]),
+    (3, 2.6, [(0.0, N, 'Then in nineteen thirty-four, Henry Wallace showed it to President Roosevelt.', E(1.0, 0.3, 23))]),
     (4, 1.8, [(0.0, N, 'A year later, it was on the dollar.', E(1.0, 0.3, 21))]),
     (5, 2.2, [(0.0, N, 'Thirteen steps, one for each original state.', E(0.95))]),
     (6, 2.0, [(0.0, N, "It's unfinished, because the country was still growing.", E(0.95))]),
-    (7, 1.8, [(0.0, N, 'And at the bottom? 1776, in Roman numerals.', E(1.0, 0.3, 23))]),
+    (7, 1.8, [(0.0, N, 'And at the bottom? Seventeen seventy-six, in Roman numerals.', E(1.0, 0.3, 23))]),
     (8, 2.4, [(0.0, N, 'Grab a dollar and look. Did you ever notice it? Tell me below.', E(0.95))]),
-
+]
 beats, lines, t, n = [], [], 0.0, 0
 for shot, dur, ls in BEATS:
     beats.append({'shot': shot, 'start': round(t, 3), 'dur': dur})

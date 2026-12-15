@@ -1,0 +1,104 @@
+{
+ "title": "Why Is There a Pyramid on the Dollar?",
+ "duration": 19.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why is there a pyramid... on your dollar bill?",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It's the back of America's Great Seal, from seventeen eighty-two.",
+   "at": 2.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "And for over a hundred fifty years, almost nobody used it.",
+   "at": 4.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then in nineteen thirty-four, Henry Wallace showed it to President Roosevelt.",
+   "at": 6.6,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "A year later, it was on the dollar.",
+   "at": 9.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Thirteen steps, one for each original state.",
+   "at": 11.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It's unfinished, because the country was still growing.",
+   "at": 13.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And at the bottom? Seventeen seventy-six, in Roman numerals.",
+   "at": 15.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Grab a dollar and look. Did you ever notice it? Tell me below.",
+   "at": 17.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
