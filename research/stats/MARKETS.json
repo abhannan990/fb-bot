@@ -1,7 +1,175 @@
 {
  "channel": "AH MARKETS",
- "subs": "0",
+ "subs": "6",
  "videos": [
+  {
+   "id": "Hluf2lV__fQ",
+   "title": "Why Money Survives the Washing Machine \ud83e\uddfa #shorts",
+   "published": "2026-12-15T16:32:16Z",
+   "cat": "27",
+   "tags": 8,
+   "lang": "en",
+   "views": "136",
+   "likes": "3",
+   "dur": "PT31S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "jv5mnr3PAlk",
+   "title": "Where Does Your Bank Put Your Savings? \ud83c\udfe6 #shorts",
+   "published": "2026-12-15T12:31:37Z",
+   "cat": "27",
+   "tags": 9,
+   "lang": "en",
+   "views": "824",
+   "likes": "17",
+   "dur": "PT35S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "0DZ4yZk-QE8",
+   "title": "Can You Spot a Fake $100 Bill? \ud83d\udd0d #shorts",
+   "published": "2026-12-15T07:45:25Z",
+   "cat": "27",
+   "tags": 8,
+   "lang": "en",
+   "views": "1271",
+   "likes": "22",
+   "dur": "PT34S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "52GLhnXzXNo",
+   "title": "America Paid Almost 4 Cents for Every Penny \ud83e\ude99 #shorts",
+   "published": "2026-12-15T03:01:24Z",
+   "cat": "27",
+   "tags": 9,
+   "lang": "en",
+   "views": "1348",
+   "likes": "34",
+   "dur": "PT42S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "kg4DUovLg84",
+   "title": "Why Do Prices End in .99? \ud83e\udde0 #shorts",
+   "published": "2026-12-14T22:20:36Z",
+   "cat": "27",
+   "tags": 10,
+   "lang": "en",
+   "views": "1122",
+   "likes": "7",
+   "dur": "PT36S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "mtxNFbi-HO8",
+   "title": "What Happens to Worn-Out Money? \ud83d\udcb5 #shorts",
+   "published": "2026-12-14T18:28:07Z",
+   "cat": "27",
+   "tags": 10,
+   "lang": "en",
+   "views": "1336",
+   "likes": "33",
+   "dur": "PT40S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "UTFZUGUAKX8",
+   "title": "Is It Illegal to Burn Your Own Money? \ud83d\udd25 #shorts",
+   "published": "2026-12-14T13:53:18Z",
+   "cat": "27",
+   "tags": 10,
+   "lang": "en",
+   "views": "788",
+   "likes": "18",
+   "dur": "PT40S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "26zWTuwiX-Y",
+   "title": "What Happens If Your Dog Eats Your Cash? \ud83d\ude33 #shorts",
+   "published": "2026-12-14T09:41:25Z",
+   "cat": "27",
+   "tags": 10,
+   "lang": "en",
+   "views": "1316",
+   "likes": "31",
+   "dur": "PT39S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
   {
    "id": "LH0EiMkQ8_E",
    "title": "Bitcoin Live $48,178 | Crypto, Gold, Forex & Oil Prices 24/7, Live Charts, Market News",
@@ -135,7 +303,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1202",
+   "views": "1204",
    "likes": "18",
    "dur": "PT34S",
    "status": {
@@ -198,7 +366,7 @@
    "cat": "27",
    "tags": 16,
    "lang": "en",
-   "views": "275",
+   "views": "276",
    "likes": "0",
    "dur": "PT39S",
    "status": {
@@ -233,5 +401,9 @@
     "publicStatsViewable": true
    }
   }
- ]
+ ],
+ "analytics": {
+  "error": 403,
+  "text": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 114906022618 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=114906022618 then retry. If you enabled this"
+ }
 }
