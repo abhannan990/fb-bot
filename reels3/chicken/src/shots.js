@@ -31,8 +31,9 @@ export const LABELS = [
 
 // ---- Kimodo clips for this reel (fallbacks keep the engine running until they land) ----
 const WANT = { wash: 'kimodo/ch_wash', shock: 'kimodo/ch_shock', wipe: 'kimodo/ch_wipe', pat: 'kimodo/ch_pat', ask: 'kimodo/ch_ask' };
-const FALL = { wash: 'kimodo/explain', shock: 'kimodo/scared', wipe: 'kimodo/explain', pat: 'kimodo/explain', ask: 'kimodo/explain' };
+const FALL = { wash: 'kimodo/fb_coldhands', shock: 'kimodo/scared', wipe: 'kimodo/explain', pat: 'kimodo/explain', ask: 'kimodo/explain' };
 const CL = {};
+WANT.wash = 'kimodo/fb_coldhands';   // ch_wash never finished on the runner; rubbing-hands clip + forward lean reads as washing
 for (const k in WANT) { const ok = await fetch(`./assets/lib/${WANT[k]}.bvh`, { method: 'HEAD' }).then(r => r.ok).catch(() => false); CL[k] = ok ? WANT[k] : FALL[k]; }
 await loadCast(['real_mom'], [...new Set(Object.values(CL))]);
 const TL = new THREE.TextureLoader();
@@ -101,29 +102,33 @@ const L = {};   // lights (normal + uv)
   for (const px of [-0.55, 0.45]) { const pend = new THREE.Group(); const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.7, 6), std(0x111111)); cord.position.y = 0.42; pend.add(cord);
     const dome = new THREE.Mesh(new THREE.SphereGeometry(0.15, 32, 16, 0, 6.29, 0, 1.25), std(0xc9a24f, { metalness: 0.9, roughness: 0.3, side: THREE.DoubleSide })); dome.position.y = 0.05; pend.add(dome);
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.04, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffe2b0 })); bulb.position.y = -0.01; pend.add(bulb);
-    pend.position.set(px, 2.0, 0.65); s.add(pend);
-    const pl = new THREE.SpotLight(0xffc98a, 14, 4, 0.9, 0.6, 1.5); pl.position.set(px, 1.95, 0.65); pl.target.position.set(px * 0.6, 0.9, 0.5); pl.castShadow = true; pl.shadow.mapSize.set(1024, 1024); pl.shadow.bias = -0.0006; s.add(pl, pl.target);
+    pend.position.set(px, 2.2, 0.55); s.add(pend);
+    const pl = new THREE.SpotLight(0xffc98a, 5, 4, 0.8, 0.7, 1.5); pl.position.set(px, 2.15, 0.55); pl.target.position.set(px * 0.6, TOP, 0.55); pl.castShadow = true; pl.shadow.mapSize.set(1024, 1024); pl.shadow.bias = -0.0006; s.add(pl, pl.target);
     L.pend.push({ pl, bm: bulb.material }); }
   // island with a sink (white quartz top, navy base)
-  const quartz = (() => { const [c, x] = canvas(512, 512); x.fillStyle = '#ecebe6'; x.fillRect(0, 0, 512, 512); const q = rngS(13);
+  const quartz = (() => { const [c, x] = canvas(512, 512); x.fillStyle = '#cfccc5'; x.fillRect(0, 0, 512, 512); const q = rngS(13);
     for (let i = 0; i < 3000; i++) { x.fillStyle = `rgba(${120 + q() * 60},${120 + q() * 60},${125 + q() * 60},${q() * 0.15})`; x.fillRect(q() * 512, q() * 512, 1 + q() * 3, 1 + q() * 3); }
     for (let i = 0; i < 8; i++) { x.strokeStyle = `rgba(150,150,160,${0.08 + q() * 0.12})`; x.lineWidth = 1 + q() * 2; x.beginPath(); let a = q() * 512, b = q() * 512; x.moveTo(a, b); for (let k = 0; k < 20; k++) { a += (q() - 0.3) * 40; b += (q() - 0.5) * 30; x.lineTo(a, b); } x.stroke(); }
-    return new THREE.MeshPhysicalMaterial({ map: ctex(c, [1.5, 1]), roughness: 0.22, clearcoat: 0.6, clearcoatRoughness: 0.15 }); })();
-  const isl = new THREE.Mesh(new RoundedBoxGeometry(1.7, 0.86, 0.66, 2, 0.01), cabM); isl.position.set(0, 0.43, 0.66); s.add(sh(isl));
+    return new THREE.MeshPhysicalMaterial({ map: ctex(c, [1.5, 1]), roughness: 0.35, clearcoat: 0.4, clearcoatRoughness: 0.25 }); })();
+  const isl = new THREE.Mesh(new RoundedBoxGeometry(1.7, 0.68, 0.66, 2, 0.01), cabM); isl.position.set(0, 0.34, 0.66); s.add(sh(isl));   // body stops below the sink basin
+  for (const [w, d, x, z] of [[1.7, 0.02, 0, 0.98], [1.7, 0.02, 0, 0.34], [0.02, 0.66, -0.84, 0.66], [0.02, 0.66, 0.84, 0.66]]) { const pn = new THREE.Mesh(new THREE.BoxGeometry(w, 0.2, d), cabM); pn.position.set(x, 0.77, z); s.add(sh(pn)); }
   // top in 4 pieces around the sink hole
   const hw = 0.27, hd2 = 0.19, X0 = -0.925, X1 = 0.925, Z0 = 0.27, Z1 = 1.05;
   const piece = (x0, x1, z0, z1) => { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, 0.05, z1 - z0), quartz); m.position.set((x0 + x1) / 2, TOP - 0.025, (z0 + z1) / 2); s.add(sh(m)); };
   piece(X0, SINK.x - hw, Z0, Z1); piece(SINK.x + hw, X1, Z0, Z1); piece(SINK.x - hw, SINK.x + hw, Z0, SINK.z - hd2); piece(SINK.x - hw, SINK.x + hw, SINK.z + hd2, Z1);
-  const steel = std(0xc9ced4, { metalness: 1, roughness: 0.25, side: THREE.DoubleSide });
-  const basin = new THREE.Mesh(new THREE.BoxGeometry(hw * 2, 0.2, hd2 * 2, 1, 1, 1), steel); basin.geometry.groups.splice(2, 1); basin.position.set(SINK.x, TOP - 0.1, SINK.z); s.add(basin);
+  const steel = std(0xd9dde2, { metalness: 0.75, roughness: 0.35, side: THREE.DoubleSide });
+  const bM = std(0x8a9098, { metalness: 0.8, roughness: 0.3, side: THREE.DoubleSide }), noM = new THREE.MeshBasicMaterial({ visible: false });
+  const basin = new THREE.Mesh(new THREE.BoxGeometry(hw * 2, 0.2, hd2 * 2, 1, 1, 1), [bM, bM, noM, bM, bM, bM]); basin.position.set(SINK.x, TOP - 0.1, SINK.z); s.add(basin); const sl = new THREE.PointLight(0xffe0c0, 0.5, 0.8, 1.5); sl.position.set(SINK.x, TOP - 0.02, SINK.z + 0.05); s.add(sl); L.sinkL = sl;
+  for (const [w, d, x, z] of [[hw * 2 + 0.03, 0.015, 0, -hd2 - 0.0075], [hw * 2 + 0.03, 0.015, 0, hd2 + 0.0075], [0.015, hd2 * 2, -hw - 0.0075, 0], [0.015, hd2 * 2, hw + 0.0075, 0]]) {
+    const lip = new THREE.Mesh(new THREE.BoxGeometry(w, 0.008, d), std(0xe6e9ec, { metalness: 0.9, roughness: 0.2 })); lip.position.set(SINK.x + x, TOP + 0.003, SINK.z + z); s.add(lip); }
   const drain = new THREE.Mesh(new THREE.CircleGeometry(0.03, 24), std(0x333333, { metalness: 1 })); drain.rotation.x = -Math.PI / 2; drain.position.set(SINK.x, TOP - 0.198, SINK.z); s.add(drain);
   // tap at the back edge of the sink, spout toward the camera
-  const tap = new THREE.Group(); const post = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.022, 0.3, 16), steel); post.position.y = 0.15; tap.add(post);
-  const arc = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.013, 10, 24, Math.PI), steel); arc.rotation.y = -Math.PI / 2; arc.position.set(0, 0.3, 0.1); tap.add(arc);
+  const tap = new THREE.Group(); const post = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.022, 0.2, 16), steel); post.position.y = 0.1; tap.add(post);
+  const arc = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.013, 10, 24, Math.PI), steel); arc.rotation.y = Math.PI / 2; arc.position.set(0, 0.2, 0.1); tap.add(arc);
   tap.position.set(SINK.x, TOP, SINK.z - hd2 - 0.04); s.add(sh(tap));
-  L.spout = V(SINK.x, TOP + 0.29, SINK.z - hd2 - 0.04 + 0.2);
+  L.spout = V(SINK.x, TOP + 0.19, SINK.z - hd2 - 0.04 + 0.2);
   // light rig: warm pendants + cool dusk fill + soft key on the face; UV = violet tubes
-  const key = new THREE.SpotLight(0xffe7d0, 7, 8, 0.55, 0.8, 1.4); key.position.set(1.1, 2.2, 2.4); key.target.position.set(-0.1, 1.4, 0); s.add(key, key.target);
+  const key = new THREE.SpotLight(0xffe7d0, 4.5, 8, 0.55, 0.8, 1.4); key.position.set(1.1, 2.2, 2.4); key.target.position.set(-0.1, 1.4, 0); s.add(key, key.target);
   const fill = new THREE.DirectionalLight(0x6f8cff, 0.6); fill.position.set(-2, 1.6, 2.5); s.add(fill);
   const hemi = new THREE.HemisphereLight(0x8aa0d0, 0x3a2a20, 0.45); s.add(hemi);
   const uv1 = new THREE.PointLight(0x7a3cff, 0, 5, 1.2); uv1.position.set(-0.6, 2.1, 1.0); const uv2 = new THREE.PointLight(0x6a2cff, 0, 5, 1.2); uv2.position.set(0.8, 2.0, 1.6); s.add(uv1, uv2);
@@ -157,11 +162,11 @@ const salad = bowl(0.62, 0.62); props.add(salad);
 const sponge = (() => { const g = new THREE.Group(); const y = new THREE.Mesh(new RoundedBoxGeometry(0.1, 0.03, 0.065, 3, 0.008), std(0xf2c230, { roughness: 0.9 })); g.add(y);
   const gr = new THREE.Mesh(new RoundedBoxGeometry(0.1, 0.01, 0.065, 2, 0.003), std(0x2f7a3a, { roughness: 0.95 })); gr.position.y = 0.02; g.add(gr); g.position.set(-0.52, TOP + 0.015, 0.45); g.rotation.y = 0.3; return sh(g); })(); props.add(sponge);
 const towel = (() => { const g = new THREE.PlaneGeometry(0.22, 0.24, 20, 20); const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 40) * 0.003 + Math.sin(p.getY(i) * 33) * 0.002); g.computeVertexNormals();
-  const m = new THREE.Mesh(g, std(0xfbfaf5, { roughness: 1, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.set(0.32, TOP + 0.035, 0.48); m.visible = false; props.add(m); return m; })();
+  const m = new THREE.Mesh(g, std(0xd8d6d0, { roughness: 1, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.set(0.32, TOP + 0.035, 0.48); m.visible = false; props.add(m); return m; })();
 // running water (scrolling streak texture) + splash droplets
 const stream = (() => { const [c, x] = canvas(64, 256); x.clearRect(0, 0, 64, 256); for (let i = 0; i < 40; i++) { x.fillStyle = `rgba(255,255,255,${0.2 + Math.random() * 0.5})`; x.fillRect(Math.random() * 64, Math.random() * 256, 2 + Math.random() * 4, 20 + Math.random() * 60); }
-  const t = ctex(c, [1, 2], true); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.012, 0.3, 16, 1, true), new THREE.MeshPhysicalMaterial({ map: t, color: 0xdff2ff, transparent: true, opacity: 0.55, roughness: 0.05, depthWrite: false }));
-  m.position.copy(L.spout).add(V(0, -0.15, 0)); KIT.add(m); return { m, t }; })();
+  const t = ctex(c, [1, 2], true); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.012, 0.36, 16, 1, true), new THREE.MeshPhysicalMaterial({ map: t, color: 0xdff2ff, transparent: true, opacity: 0.55, roughness: 0.05, depthWrite: false }));
+  m.position.copy(L.spout).add(V(0, -0.18, 0)); KIT.add(m); return { m, t }; })();
 const DROPS = []; { const q = rngS(21);
   for (let i = 0; i < 90; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.0045, 10, 8), new THREE.MeshPhysicalMaterial({ color: 0xdff2ff, roughness: 0.02, transparent: true, opacity: 0.7, emissive: 0x000000 })); m.visible = false; KIT.add(m);
     const a = q() * 6.28, sp = 0.6 + q() * 1.4, up = 1.2 + q() * 1.6; DROPS.push({ m, a, sp, up, t0: q() }); } }
@@ -170,24 +175,24 @@ function splash(t, k = 1, uv = 0, slow = 1) {   // droplets bursting out of the 
     d.m.position.set(SINK.x + Math.cos(d.a) * d.sp * tt * 0.5, TOP + 0.03 + d.up * tt * 0.45 - 4.9 * tt * tt * 0.45, SINK.z + Math.sin(d.a) * d.sp * tt * 0.5);
     d.m.material.emissive.copy(GREEN).multiplyScalar(uv * 2.2); d.m.material.color.setRGB(lerp(0.87, 0.55, uv), lerp(0.95, 1, uv), lerp(1, 0.35, uv)); } }
 // germ splatter that glows under UV: instanced dots on the island top, around the sink, out to ~1 m (3 ft)
-const GERM = (() => { const N = 1400, q = rngS(33); const im = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 14), new THREE.MeshBasicMaterial({ color: GREEN, toneMapped: false, transparent: true, opacity: 0.95, depthWrite: false }), N);
+const GERM = (() => { const N = 2600, q = rngS(33); const im = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 14), new THREE.MeshBasicMaterial({ color: GREEN, toneMapped: false, transparent: true, opacity: 0.95, depthWrite: false }), N);
   const D_ = []; const M = new THREE.Matrix4();
-  for (let i = 0; i < N; i++) { const a = q() * 6.28, r = Math.pow(q(), 0.7) * 1.0; let x = SINK.x + Math.cos(a) * r, z = SINK.z + Math.sin(a) * r * 0.85;
+  for (let i = 0; i < N; i++) { const a = q() * 6.28, r = i < 500 ? q() * 0.2 : Math.pow(q(), 0.7) * 1.0; let x = SINK.x + Math.cos(a) * r, z = SINK.z + Math.sin(a) * r * 0.85;
     const inSink = Math.abs(x - SINK.x) < 0.27 && Math.abs(z - SINK.z) < 0.19; const onIsl = x > -0.92 && x < 0.92 && z > 0.27 && z < 1.05; const onBack = z < BACKZ + 0.66 && z > BACKZ;
     let y = inSink ? TOP - 0.19 : onIsl ? TOP + 0.002 : onBack ? TOP + 0.002 : 0.005; if (!inSink && !onIsl && !onBack) { y = 0.004; }
-    D_.push({ x, y, z, r, s: 0.003 + q() * 0.008 * (1 - r * 0.5) }); }
+    D_.push({ x, y, z, r, s: 0.0015 + q() * 0.0035 * (1 - r * 0.4) }); }
   im.frustumCulled = false; KIT.add(im);
   return { im, D_, show(k, rmax = 1.0) { let n = 0; for (const d of D_) { const on = d.r <= rmax; M.compose(V(d.x, d.y, d.z), new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0)), V(1, 1, 1).multiplyScalar(on ? d.s : 0.00001)); im.setMatrixAt(n++, M); }
       im.instanceMatrix.needsUpdate = true; im.material.opacity = k; im.visible = k > 0.01; } }; })();
 // glow layers on the sponge, salad and sink walls (green emissive shells)
-const glowM = new THREE.MeshBasicMaterial({ color: GREEN, toneMapped: false, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+const glowM = new THREE.MeshBasicMaterial({ color: GREEN, toneMapped: false, transparent: true, opacity: 0, depthWrite: false });
 const sGlow = new THREE.Mesh(new RoundedBoxGeometry(0.106, 0.036, 0.071, 3, 0.01), glowM); sGlow.position.copy(sponge.position); sGlow.rotation.copy(sponge.rotation); KIT.add(sGlow);
 const saladGlow = (() => { const g = new THREE.Group(); const q = rngS(41); for (let i = 0; i < 40; i++) { const d = new THREE.Mesh(new THREE.CircleGeometry(0.004 + q() * 0.006, 10), glowM); const a = q() * 6.28, r = q() * 0.08;
   d.position.set(Math.cos(a) * r, 0.1 + q() * 0.02, Math.sin(a) * r); d.rotation.x = -Math.PI / 2 + (q() - 0.5); g.add(d); } g.position.copy(salad.position); KIT.add(g); return g; })();
 function uvMode(k) {   // 0 = warm evening, 1 = black-light
-  L.key.intensity = 7 * (1 - k); L.fill.intensity = 0.6 * (1 - k) + 0.1 * k; L.hemi.intensity = 0.45 * (1 - k);
-  for (const p of L.pend) { p.pl.intensity = 14 * (1 - k); p.bm.color.setRGB(lerp(1, 0.2, k), lerp(0.89, 0.1, k), lerp(0.69, 0.35, k)); }
-  L.uv1.intensity = 6 * k; L.uv2.intensity = 5 * k; L.uvA.intensity = 1.2 * k; L.ledM.color.setRGB(lerp(1, 0.45, k), lerp(0.85, 0.2, k), lerp(0.63, 1, k));
+  L.key.intensity = 4.5 * (1 - k); L.fill.intensity = 0.6 * (1 - k) + 0.1 * k; L.hemi.intensity = 0.45 * (1 - k);
+  for (const p of L.pend) { p.pl.intensity = 5 * (1 - k); p.bm.color.setRGB(lerp(1, 0.2, k), lerp(0.89, 0.1, k), lerp(0.69, 0.35, k)); }
+  L.sinkL.color.setRGB(lerp(1, 0.55, k), lerp(0.88, 0.3, k), lerp(0.75, 1, k)); L.sinkL.intensity = 0.5 + 0.6 * k; L.uv1.intensity = 6 * k; L.uv2.intensity = 5 * k; L.uvA.intensity = 1.2 * k; L.ledM.color.setRGB(lerp(1, 0.45, k), lerp(0.85, 0.2, k), lerp(0.63, 1, k));
   L.out.material.color.setScalar(1 - 0.7 * k); }
 
 // --- the real mom (Kimodo motion), behind the island sink facing the camera ---
@@ -197,6 +202,12 @@ const blinkAt = (t, list) => list.reduce((b, x) => Math.max(b, clamp(1 - Math.ab
 function live(f, t, seed = 1) { const R = s => Math.sin(t * (1.3 + s) + seed * 7.1) * Math.sin(t * (0.7 + s * 0.4) + seed);
   const dart = Math.floor(t * 1.4 + seed) % 3, lk = f.look || [0, 0];
   MOM.setFace({ ...f, look: [lk[0] + (dart - 1) * 0.05, lk[1] + R(0.4) * 0.03], brow: (f.brow || 0) + R(1.1) * 0.08, blink: Math.max(f.blink || 0, blinkAt((t + seed * 0.37) % 2.7, [2.3])) }); }
+function wash(t) {   // lean over the sink, hands brought down into the stream by IK, rubbing the chicken in small circles
+  mom(t, 'wash', 1.0 + 1.1 * (1 - Math.cos(t * 0.8)), 0.0001, { spine: [0.35, 0, 0], neck: [0.45, 0, 0] });
+  const c = V(SINK.x + 0.01 * Math.sin(t * 7), TOP + 0.1 + 0.015 * Math.sin(t * 5.3), SINK.z - 0.06 + 0.012 * Math.cos(t * 7));
+  for (let k = 0; k < 3; k++) { MOM.reach('r', c.clone().add(V(-0.055, 0, 0.01))); MOM.reach('l', c.clone().add(V(0.055, 0, 0.01))); }
+  MOM.root.updateMatrixWorld(true); const a = MOM.B.RightHand.getWorldPosition(V()), b = MOM.B.LeftHand.getWorldPosition(V());
+  if (chick.parent !== KIT) KIT.attach(chick); chick.position.copy(a).add(b).multiplyScalar(0.5).add(V(0, -0.055, 0.05)); chick.rotation.set(0.25 * Math.sin(t * 3), t * 0.6, 0.3 * Math.sin(t * 2.3)); }
 function mom(t, clip, from, speed = 1, o = {}) { MOM.root.visible = true; MOM.tick(t); MOM.root.position.set(o.x ?? SINK.x, 0, o.z ?? MOMZ); MOM.root.rotation.set(0, o.ry ?? 0, 0);
   MOM.setPose({ clip: CL[clip], from, speed, neck: o.neck, head: o.head, spine: o.spine }); }
 const HO = (QS.get('ho') || '0,0.07,-0.05').split(',').map(Number), HR = (QS.get('hr') || '0,0,0').split(',').map(Number), FC = (QS.get('fc') || '1.0,0,0').split(',').map(Number);
@@ -272,27 +283,27 @@ function water(t, on = 1) { stream.m.visible = on > 0; stream.t.offset.y = -t * 
 function mac(t, r = {}) { env(MAC, 0.3); return { scene: MAC, camera: MCAM, r: { exposure: 1.0, bloom: 0.55, ...r } }; }
 const FN = [
   // 0 she rinses raw chicken under the tap (warm evening, medium close over the island)
-  (t, T) => { const o = kit(t); mom(t, 'wash', 0.5, 0.9); inHand(chick); water(t); splash(t, 1, 0); live({ look: [0, -0.6], brow: 0.1, smile: 0.15 }, t, 1);
-    const hp = MOM.headPos(); cam(KCAM, V(SINK.x + 0.35, 1.38, 1.75).lerp(V(SINK.x + 0.28, 1.34, 1.5), smooth(t / T.dur)).add(hand(t)), V(SINK.x, 1.12, 0.35), 34, 0.02); o.r.dof = { focus: 1.3, aperture: 0.002, maxblur: 0.01 }; return o; },
+  (t, T) => { const o = kit(t); wash(t); water(t); splash(t, 1, 0); live({ look: [0, -0.6], brow: 0.1, smile: 0.15 }, t, 1);
+    const hp = MOM.headPos(); cam(KCAM, V(SINK.x + 0.55, 1.5, 1.7).lerp(V(SINK.x + 0.45, 1.46, 1.45), smooth(t / T.dur)).add(hand(t)), V(SINK.x, 1.12, 0.3), 34, 0.02); o.r.dof = { focus: 1.3, aperture: 0.002, maxblur: 0.01 }; return o; },
   // 1 UV light on: the room snaps to violet, green specks appear
-  (t, T) => { const k = t < 0.45 ? 0 : t < 0.55 ? (Math.sin(t * 90) > 0 ? 1 : 0.2) : 1; const o = kit(t, k); mom(t + 1.6, 'wash', 0.5, 0.9); inHand(chick); water(t + 1.6); splash(t + 1.6, 1, k); GERM.show(k * 0.9, 0.35 * smooth(range(t, 0.55, 1.2)));
+  (t, T) => { const k = t < 0.45 ? 0 : t < 0.55 ? (Math.sin(t * 90) > 0 ? 1 : 0.2) : 1; const o = kit(t, k); wash(t + 1.6); water(t + 1.6); splash(t + 1.6, 1, k); GERM.show(k * 0.9, 0.35 * smooth(range(t, 0.55, 1.2)));
     live({ look: [0, -0.5], brow: 0.3 * k, wide: 0.3 * k }, t, 2); cam(KCAM, V(SINK.x - 0.55, 1.55, 1.55).lerp(V(SINK.x - 0.45, 1.5, 1.35), smooth(t / T.dur)).add(hand(t)), V(SINK.x, 1.0, 0.45), 36, -0.03); return o; },
   // 2 every splash carries bacteria: low macro of the sink rim, glowing drops flying at the lens (slow motion)
-  (t, T) => { const o = kit(t, 1); mom(t * 0.3 + 2.5, 'wash', 0.5, 0.9); inHand(chick); water(t * 0.3); splash(t, 1, 1, 0.25); GERM.show(0.9, 0.5);
-    cam(KCAM, V(SINK.x + 0.18, TOP + 0.08, SINK.z + 0.42).lerp(V(SINK.x + 0.14, TOP + 0.1, SINK.z + 0.34), smooth(t / T.dur)).add(hand(t, 0.4)), V(SINK.x, TOP + 0.05, SINK.z), 38, 0.04); o.r.dof = { focus: 0.4, aperture: 0.004, maxblur: 0.012 }; o.r.bloom = 1.0; return o; },
+  (t, T) => { const o = kit(t, 1); wash(t * 0.3 + 2.5); water(t * 0.3); splash(t, 1, 1, 0.25); GERM.show(0.9, 0.5);
+    cam(KCAM, V(SINK.x + 0.18, TOP + 0.08, SINK.z + 0.42).lerp(V(SINK.x + 0.14, TOP + 0.1, SINK.z + 0.34), smooth(t / T.dur)).add(hand(t, 0.4)), V(SINK.x, TOP + 0.1, SINK.z - 0.06), 38, 0.04); o.r.dof = { focus: 0.45, aperture: 0.004, maxblur: 0.012 }; o.r.bloom = 1.0; return o; },
   // 3 up to three feet: top-down crane, the green ring of specks spreads out to ~1 m
-  (t, T) => { const o = kit(t, 1); mom(t + 3, 'wash', 0.5, 0.9); inHand(chick); water(t); splash(t, 1, 1); const k = smooth(range(t, 0.1, T.dur - 0.5)); GERM.show(0.95, 0.35 + 0.65 * k);
+  (t, T) => { const o = kit(t, 1); wash(t + 3); water(t); splash(t, 1, 1); const k = smooth(range(t, 0.1, T.dur - 0.5)); GERM.show(0.95, 0.35 + 0.65 * k);
     cam(KCAM, V(SINK.x + 0.05, 3.0 + k * 0.5, SINK.z + 0.55), V(SINK.x, TOP, SINK.z + 0.05), 50, 0.0); return o; },
   // 4 onto the counter, the sponge... her salad (in-shot cuts: sponge macro -> salad macro)
-  (t, T) => { const o = kit(t, 1); mom(t + 4, 'wash', 0.5, 0.9); inHand(chick); GERM.show(0.95, 1.0); const a = T.dur / 3; glowM.opacity = 0.55 + 0.25 * Math.sin(t * 6); saladGlow.visible = true;
+  (t, T) => { const o = kit(t, 1); wash(t + 4); GERM.show(0.95, 1.0); const a = T.dur / 3; glowM.opacity = 0.55 + 0.25 * Math.sin(t * 6); saladGlow.visible = true;
     if (t < a) cam(KCAM, V(SINK.x - 0.05, TOP + 0.35, SINK.z + 0.6).add(hand(t)), V(SINK.x - 0.2, TOP, SINK.z + 0.1), 40, 0.05);
-    else if (t < 2 * a) cam(KCAM, sponge.position.clone().add(V(0.12, 0.14, 0.22)).add(hand(t, 0.5)), sponge.position.clone(), 34, -0.05);
+    else if (t < 2 * a) cam(KCAM, sponge.position.clone().add(V(0.2, 0.22, 0.34)).add(hand(t, 0.5)), sponge.position.clone(), 34, -0.05);
     else cam(KCAM, salad.position.clone().add(V(-0.1, 0.24, 0.26)).lerp(salad.position.clone().add(V(-0.08, 0.2, 0.2)), smooth((t - 2 * a) / a)).add(hand(t, 0.5)), salad.position.clone().add(V(0, 0.08, 0)), 34, 0.03);
     o.r.dof = t >= a ? { focus: 0.3, aperture: 0.005, maxblur: 0.012 } : null; o.r.bloom = 0.9; return o; },
   // 5 USDA: 60% left germs in the sink — down into the glowing sink, she recoils (shock)
   (t, T) => { const o = kit(t, 1); const h = T.dur * 0.5; GERM.show(0.95, 1.0); glowM.opacity = 0.6;
-    if (t < h) { mom(t, 'wash', 3.5, 0.6); inHand(chick); cam(KCAM, V(SINK.x, TOP + 0.55, SINK.z + 0.45).lerp(V(SINK.x, TOP + 0.4, SINK.z + 0.3), smooth(t / h)), V(SINK.x, TOP - 0.18, SINK.z - 0.02), 40, 0.02); return o; }
-    mom(t - h, 'shock', 0.4, 1.0); chick.visible = false; live({ wide: 1, brow: 0.9, jaw: 0.35, worry: 0.6, look: [0, -0.4] }, t, 3); const hp = MOM.headPos();
+    if (t < h) { wash(t); cam(KCAM, V(SINK.x, TOP + 0.55, SINK.z + 0.45).lerp(V(SINK.x, TOP + 0.4, SINK.z + 0.3), smooth(t / h)), V(SINK.x, TOP - 0.18, SINK.z - 0.02), 40, 0.02); return o; }
+    mom(t - h, 'shock', 0.2, 1.0); chick.visible = false; live({ wide: 1, brow: 0.9, jaw: 0.35, worry: 0.6, look: [0, -0.4] }, t, 3); const hp = MOM.headPos();
     cam(KCAM, hp.clone().add(V(0.08, -0.12, 0.85)).add(hand(t)), hp.clone().add(V(0, -0.12, 0)), 32, 0.03); o.r.dof = { focus: 0.85, aperture: 0.003, maxblur: 0.01 }; return o; },
   // 6 one salad in four: four bowls in a row (warm light), then UV: one glows
   (t, T) => { const k = t < 0.8 ? 0 : 1; const o = kit(t, k); salad.visible = false; MOM.root.visible = false; chick.visible = false; ROW.forEach((R, i) => { R.b.visible = true; R.g.visible = i === 2 && k > 0; });
@@ -302,19 +313,19 @@ const FN = [
   // 8 the water didn't even clean the chicken: chicken skin macro, water streaming over, bacteria hold on
   (t, T) => { const o = mac(t); bacteria(t, { skin: true, flow: 1 }); cam(MCAM, V(3, 3.6, 7).lerp(V(2, 3.0, 5.5), smooth(t / T.dur)).add(V(Math.sin(t * 30) * 0.02, 0, 0)), V(0, 0.4, -1), 40, -0.04); return o; },
   // 9 only heat kills them: hob glows, pan sizzles (wide) -> macro: bacteria shrivel in orange heat
-  (t, T) => { const h = T.dur * 0.45; if (t < h) { const o = kit(t, 0); MOM.root.visible = false; fry.g.visible = true; L.ring.material.opacity = 0.8; fry.m.color.setRGB(1, 0.85, 0.7); steamAt(fry.g.position.clone().add(V(0, 0.05, 0)), t, 1);
+  (t, T) => { const h = T.dur * 0.45; if (t < h) { const o = kit(t, 0); MOM.root.visible = false; fry.g.visible = true; L.ring.material.opacity = 0.8; fry.m.color.setRGB(0.95, 0.68, 0.38); steamAt(fry.g.position.clone().add(V(0, 0.05, 0)), t, 1);
       cam(KCAM, fry.g.position.clone().add(V(-0.2, 0.32, 0.5)).add(hand(t, 0.5)), fry.g.position.clone().add(V(0, 0.02, 0)), 34, 0.04); o.r.dof = { focus: 0.6, aperture: 0.003, maxblur: 0.01 }; o.r.bloom = 0.5; return o; }
     const o = mac(t); bacteria(t, { skin: true, die: smooth(range(t, h, T.dur - h - 0.1)) }); cam(MCAM, V(1, 4, 7.5), V(0, 0.3, -1), 40, 0.02); o.r.bloom = 0.8; return o; },
   // 10 cook until the inside hits 74 C: probe in the pan, display counts up, turns green
-  (t, T) => { const o = kit(t, 0); MOM.root.visible = false; fry.g.visible = true; L.ring.material.opacity = 0.8; fry.m.color.setRGB(1, 0.72, 0.45); steamAt(fry.g.position.clone().add(V(0, 0.05, 0)), t, 1);
+  (t, T) => { const o = kit(t, 0); MOM.root.visible = false; fry.g.visible = true; L.ring.material.opacity = 0.8; fry.m.color.setRGB(0.9, 0.6, 0.3); steamAt(fry.g.position.clone().add(V(0, 0.05, 0)), t, 1);
     thermo.g.visible = true; thermo.g.position.copy(fry.g.position).add(V(-0.04, 0.12, 0.01)); thermo.g.rotation.set(0.3, 0.3, -0.2); thermo.set(lerp(38, 74, smooth(range(t, 0.2, T.dur - 0.9))));
-    cam(KCAM, thermo.g.position.clone().add(V(-0.05, 0.08, 0.3)).lerp(thermo.g.position.clone().add(V(-0.04, 0.07, 0.22)), smooth(t / T.dur)).add(hand(t, 0.4)), thermo.g.position.clone().add(V(0, 0.04, 0)), 34, 0.03); o.r.dof = { focus: 0.24, aperture: 0.004, maxblur: 0.012 }; return o; },
+    cam(KCAM, thermo.g.position.clone().add(V(-0.08, 0.14, 0.52)).lerp(thermo.g.position.clone().add(V(-0.06, 0.12, 0.42)), smooth(t / T.dur)).add(hand(t, 0.4)), thermo.g.position.clone().add(V(0, 0.04, 0)), 34, 0.03); o.r.dof = { focus: 0.45, aperture: 0.003, maxblur: 0.01 }; return o; },
   // 11 skip the rinse, pat it dry, wash your hands: she pats the chicken with a paper towel
-  (t, T) => { const o = kit(t, 0); mom(t, 'pat', 0.3, 0.9, { x: 0.32 }); towel.visible = true; chick.visible = false; live({ smile: 0.3, brow: 0.2, look: [0, -0.5] }, t, 4);
+  (t, T) => { const o = kit(t, 0); mom(t, 'pat', 0.6, 0.9, { x: 0.32 }); towel.visible = true; chick.visible = false; live({ smile: 0.3, brow: 0.2, look: [0, -0.5] }, t, 4);
     const hp = MOM.headPos(); cam(KCAM, V(0.55, 1.45, 1.6).lerp(V(0.5, 1.42, 1.35), smooth(t / T.dur)).add(hand(t)), V(0.32, 1.15, 0.3), 34, -0.03); o.r.dof = { focus: 1.3, aperture: 0.002, maxblur: 0.01 }; return o; },
   // 12 the question to camera
   (t, T) => { const o = kit(t, 0); mom(t, 'ask', 0.3, 0.9); chick.visible = false; live({ smile: 0.5, brow: 0.5, look: [0, 0] }, t, 5);
-    const hp = MOM.headPos(); cam(KCAM, V(SINK.x, 1.48, 1.45).lerp(V(SINK.x, 1.5, 1.15), smooth(t / T.dur)).add(hand(t)), hp.clone().add(V(0, -0.22, 0)), 34); o.r.dof = { focus: 1.2, aperture: 0.002, maxblur: 0.01 }; return o; },
+    const hp = MOM.headPos(); cam(KCAM, V(SINK.x + 0.6, 1.5, 1.45).lerp(V(SINK.x + 0.52, 1.52, 1.18), smooth(t / T.dur)).add(hand(t)), hp.clone().add(V(0, -0.22, 0)), 34); o.r.dof = { focus: 1.2, aperture: 0.002, maxblur: 0.01 }; return o; },
 ];
 const INCUTS = { 4: [D(4) / 3, 2 * D(4) / 3], 5: [D(5) * 0.5], 6: [0.8], 9: [D(9) * 0.45] };
 export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, cuts: INCUTS[i] || [], build: () => {
