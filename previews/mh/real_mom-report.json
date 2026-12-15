@@ -8,8 +8,8 @@
   "real_mom.high-poly",
   "real_mom.ponytail01",
   "real_mom.rig",
+  "real_mom.shoes05",
   "real_mom.teeth_base",
-  "real_mom.toigo_flats",
   "real_mom.tongue01"
  ],
  "bones": [
@@ -50,7 +50,7 @@
   "real_mom": {
    "face_keys": 22,
    "baked_mods": [
-    42887,
+    34109,
     22
    ]
   },
@@ -86,16 +86,16 @@
     2
    ]
   },
-  "real_mom.teeth_base": {
+  "real_mom.shoes05": {
+   "face_keys": 0,
    "baked_mods": [
-    14824,
+    6250,
     0
    ]
   },
-  "real_mom.toigo_flats": {
-   "face_keys": 0,
+  "real_mom.teeth_base": {
    "baked_mods": [
-    115208,
+    14824,
     0
    ]
   },
@@ -143,11 +143,11 @@
   "real_mom.ponytail01": [
    "ARMATURE:Armature"
   ],
-  "real_mom.teeth_base": [],
-  "real_mom.toigo_flats": [
+  "real_mom.shoes05": [
    "ARMATURE:Armature"
   ],
+  "real_mom.teeth_base": [],
   "real_mom.tongue01": []
  },
- "glb_mb": 39.92
+ "glb_mb": 22.93
 }
