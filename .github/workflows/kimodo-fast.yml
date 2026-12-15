@@ -14,10 +14,10 @@ jobs:
     outputs: { lines: "${{ steps.l.outputs.lines }}" }
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 2 }
+        with: { fetch-depth: 0 }
       - id: l
         run: |
-          F="${{ github.event.inputs.file }}"; [ -n "$F" ] || F=$(git diff --name-only HEAD~1 HEAD -- 'tools/kimodo/fast-*.txt' | tr '\n' ' ')
+          F="${{ github.event.inputs.file }}"; [ -n "$F" ] || F=$(git diff --name-only "${{ github.event.before }}" HEAD -- 'tools/kimodo/fast-*.txt' 2>/dev/null | tr '\n' ' '); [ -n "$F" ] || F=$(git diff --name-only HEAD~1 HEAD -- 'tools/kimodo/fast-*.txt' | tr '\n' ' ')
           python3 - $F <<'PY' >> "$GITHUB_OUTPUT"
           import sys, os, json
           L = []
