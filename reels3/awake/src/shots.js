@@ -277,9 +277,9 @@ const book = (() => { const [c, x] = canvas(900, 1200); const t = tx(c);
   const cover = new THREE.Mesh(new RoundedBoxGeometry(0.46, 0.32, 0.03, 2, 0.006), new THREE.MeshStandardMaterial({ color: 0x1d2a4a, roughness: 0.6 })); cover.position.z = -0.016; g.add(cover);
   const pg = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.3), new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 })); g.add(pg);
   function set(k) { x.fillStyle = '#f5efe0'; x.fillRect(0, 0, 900, 1200); x.fillStyle = '#e9dfc8'; x.fillRect(448, 0, 4, 1200);
-    x.fillStyle = '#222'; x.font = `800 44px Georgia, serif`; x.fillText('BOOK OF RECORDS', 40, 80); x.font = `700 38px Georgia, serif`; x.fillText('Longest time awake', 40, 170);
-    x.font = `400 28px Georgia, serif`; for (const [i, s] of ['264 hours (11 days)', 'Randy Gardner, 17', 'San Diego, Jan 1964', '', 'Records in this', 'category are no', 'longer tracked.'].entries()) x.fillText(s, 40, 240 + i * 44);
-    if (k > 0) { const sc = k < 1 ? 2.2 - 1.2 * k : 1; x.save(); x.translate(670, 520); x.rotate(-0.25); x.scale(sc, sc); x.globalAlpha = Math.min(1, k * 1.5); x.strokeStyle = '#c0281c'; x.lineWidth = 10; x.strokeRect(-200, -70, 400, 140); x.fillStyle = '#c0281c'; x.font = `900 56px ${FONT}`; x.textAlign = 'center'; x.fillText('NO LONGER', 0, -8); x.fillText('TRACKED', 0, 50); x.restore(); x.textAlign = 'left'; }
+    x.fillStyle = '#222'; x.font = `800 44px Georgia, serif`; x.fillText('BOOK OF RECORDS', 120, 80); x.font = `700 38px Georgia, serif`; x.fillText('Longest time awake', 120, 170);
+    x.font = `400 28px Georgia, serif`; for (const [i, s] of ['264 hours (11 days)', 'Randy Gardner, 17', 'San Diego, Jan 1964', '', 'Records in this', 'category are no', 'longer tracked.'].entries()) x.fillText(s, 120, 240 + i * 44);
+    if (k > 0) { const sc = k < 1 ? 2.2 - 1.2 * k : 1; x.save(); x.translate(430, 640); x.rotate(-0.2); x.scale(sc, sc); x.globalAlpha = Math.min(1, k * 1.5); x.strokeStyle = '#c0281c'; x.lineWidth = 10; x.strokeRect(-200, -70, 400, 140); x.fillStyle = '#c0281c'; x.font = `900 56px ${FONT}`; x.textAlign = 'center'; x.fillText('NO LONGER', 0, -8); x.fillText('TRACKED', 0, 50); x.restore(); x.textAlign = 'left'; }
     t.needsUpdate = true; }
   set(0); return { g, set }; })();
 // hallucination shadow figure on the wall (a tall soft silhouette that slides behind him)
