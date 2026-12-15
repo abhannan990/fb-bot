@@ -13,3 +13,6 @@ fb_squeeze | 6 | A person stands holding a ball in front of the chest with both 
 fb_shrug | 4 | A person stands with hands in pockets, then lifts both shoulders and opens both hands outward in a big shrug.
 fb_coldhands | 5 | A person stands shivering in the cold, rubs both hands together quickly, then blows warm air into the cupped hands.
 fb_bounce | 6 | A person stands holding a ball with both hands, drops it to bounce it on the floor, catches it, then pumps one fist in excitement.
+bw_headshake | 5 | A woman stands looking at a wall, frowns, slowly shakes her head no and folds her arms.
+bw_lappop | 6 | A woman sits on a chair with something flat on her lap, presses it with both thumbs again and again, then laughs and leans back.
+bw_look | 5 | A woman stands still, leans forward a little to look closely at something at chest height, then straightens up surprised.
