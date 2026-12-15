@@ -87,7 +87,8 @@ function s_curtains({ makeStage }) {
     const grow = easeOut(range(t, 1.1, 2.0)); sh.position.set(0, 0.74, 0); sh.visible = grow > 0.01; sh.reset(); sh.update(grow); sh.mat.opacity = 0.5 * grow;
     Bc.material.opacity = lerp(0.92, 0.55, grow);
     mo.update(t);
-    const k = easeInOut(t / T); PL(c, [lerp(0.55, 0.25, k), lerp(1.25, 1.02, k), lerp(0.85, 0.5, k)], [0, 0.76, 0], 2.2);
+    const k = easeInOut(t / T), ang = lerp(0.9, -0.5, k), dist = lerp(1.9, 0.35, easeIn(range(t, 1.4, T)));
+    place(c, [Math.sin(ang) * dist, 0.76 + lerp(0.9, 0.18, k), Math.cos(ang) * dist], [0, 0.75, 0]);
     return { bloom: 0.3, exposure: 1.05, grade: 'sepia' };
   } };
 }
@@ -202,18 +203,20 @@ export const INCUTS = { 8: [0.5] };   // in-shot cut ratio list is turned into s
 // ============ 9: a second sheet seals the air in (rollers) ============
 function s_seal({ makeStage }) {
   const scene = factoryStage(makeStage); const rl = rollers(1.0); rl.position.set(0, 0.95, 0); scene.add(rl);
-  const sh = bubbleSheet(30, 28, 0.016); sh.rotation.x = -Math.PI / 2; scene.add(sh);
-  const top = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.8), filmMat({ opacity: 0.3 })); scene.add(top);
-  const out = bubbleSheet(30, 28, 0.016); out.rotation.x = -Math.PI / 2; scene.add(out);
-  const r = roll(0.22, 0.95); r.position.set(1.15, 1.17, 0); scene.add(r);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.2, 0.06), std(0x3a6ad8)); frame.position.set(0, 0.6, -0.55); scene.add(frame);
+  const inS = bubbleSheet(40, 26, 0.016); inS.rotation.x = -Math.PI / 2; scene.add(inS);
+  const outS = bubbleSheet(40, 26, 0.016); outS.rotation.x = -Math.PI / 2; scene.add(outS); outS.mat.opacity = 0.65;
+  const topF = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.9), filmMat({ opacity: 0.35 })); scene.add(topF);
+  const r = roll(0.2, 0.95); r.position.set(1.35, 1.17, 0); scene.add(r);
+  const glint = glow(0xffffff, 0.12); scene.add(glint);
   const c = cam(34); const T = D(9);
   return { scene, camera: c, update(t) {
-    rl.update(t); const v = 0.25;
-    sh.position.set(-0.6 + (t * v) % 0.04, 0.95, 0); sh.update();
-    top.position.set(-0.25, 1.2, 0); top.rotation.set(-Math.PI / 2 + 0.6, 0, 0);
-    out.position.set(0.55 + (t * v) % 0.04, 0.95, 0); out.update(); out.mat.opacity = 0.6;
-    r.mesh.rotation.y = t * 1.2;
-    const k = easeInOut(t / T); PL(c, [lerp(-0.5, 0.25, k), lerp(1.55, 1.4, k), lerp(1.3, 1.0, k)], [lerp(-0.2, 0.3, k), 0.98, 0], 1.8);
+    rl.update(t); const v = 0.3, step = inS.W / 40 * 2;
+    inS.position.set(-0.85 + (t * v) % step, 0.935, 0); inS.update();
+    outS.position.set(0.72 + (t * v) % step, 0.935, 0); outS.update();
+    topF.position.set(-0.35, 1.2, 0); topF.rotation.set(-Math.PI / 2, 0.55, 0, 'YXZ'); topF.rotation.set(0, 0, 0); topF.lookAt(0, 0.95, 0); topF.rotateX(-Math.PI / 2);
+    r.mesh.rotation.y = t * 1.5; glint.position.set(0, 0.88, 0.5); glint.material.opacity = 0.6 + 0.3 * Math.sin(t * 8);
+    const k = easeInOut(t / T); place(c, [lerp(-1.0, 0.9, k), lerp(2.0, 1.8, k), lerp(3.2, 2.8, k)], [lerp(-0.1, 0.5, k), 0.95, 0]);
     return { bloom: 0.3, exposure: 1.0 };
   } };
 }
