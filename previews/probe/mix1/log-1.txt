@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/runner/work/fb-bot/fb-bot/tools/probe/common.py", line 17, in timed
+    try: r = f(*a, **k); print('ok', round(time.time() - t, 1), 's'); return r
+             ^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gradio_client/client.py", line 606, in predict
+    ).result()
+      ^^^^^^^^
+gradio_client.exceptions.AppError: You have exceeded your ZeroGPU quota (60s requested vs. 22s left). Try again in 14:40:31. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+FAIL 0.2 s AppError('You have exceeded your ZeroGPU quota (60s requested vs. 22s left). Try again in 14:40:31. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens')
+Traceback (most recent call last):
+  File "/home/runner/work/fb-bot/fb-bot/tools/probe/animate.py", line 11, in <module>
+    g = r[0]; item = g[0] if isinstance(g, list) else g
+        ~^^^
+TypeError: 'NoneType' object is not subscriptable
