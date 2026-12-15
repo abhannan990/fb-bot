@@ -13,7 +13,7 @@ if ref.startswith('zimage:'):
     ref = save(item, os.path.join(out, f'ref-{tag}.png'))
 for sp in ['alexnasa/Wan2.2-Animate-ZEROGPU']:
     c = client(sp); api_dump(c, out, 'animate')
-    r = timed(c.predict, {"video": handle_file(drv)}, secs, handle_file(ref), mode, 'Low Res', api_name='/animate_scene')
+    r = timed(c.predict, {"video": handle_file(drv)}, secs, handle_file(ref), mode, (sys.argv[7] if len(sys.argv) > 7 else 'Low Res').replace('_', ' '), api_name='/animate_scene')
     if r:
         names = ['out', 'pose', 'bg', 'mask', 'face']
         for n, v in zip(names, r):
