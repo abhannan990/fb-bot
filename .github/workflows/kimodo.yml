@@ -7,11 +7,14 @@ on:
     paths: ["tools/kimodo/requests.txt"]
   workflow_dispatch:
 permissions: { contents: write }
-concurrency: { group: kimodo, cancel-in-progress: false }
+concurrency: { group: kimodo, cancel-in-progress: false }   # a newer push waits; lines already done are skipped
 jobs:
   gen:
     runs-on: ubuntu-latest
     timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2, 3] }   # missing moves split over 4 free runners (each loads the model once, ~10 min)
     steps:
       - uses: actions/checkout@v4
       - name: Free disk + 20 GB swap (Llama-3-8B text encoder is 16 GB)
@@ -23,7 +26,7 @@ jobs:
         with: { python-version: "3.11" }
       - run: bash tools/kimodo/setup.sh
       - name: Generate
-        env: { TEXT_ENCODER_MODE: local, TEXT_ENCODER_DEVICE: cpu, HF_HUB_OFFLINE: "1" }
+        env: { TEXT_ENCODER_MODE: local, TEXT_ENCODER_DEVICE: cpu, HF_HUB_OFFLINE: "1", SHARD: "${{ matrix.shard }}/4" }
         run: python tools/kimodo/batch.py tools/kimodo/requests.txt reels3/lib/mocap/kimodo 2>&1 | grep -vE "it/s\]|s/it\]" | tail -60
       - name: Save
         if: always()

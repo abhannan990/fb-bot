@@ -11,9 +11,11 @@ def cached(*a, **k):
     return cache[key]
 G.load_model = cached
 here = os.path.dirname(os.path.abspath(__file__))
-for line in open(reqs):
-    line = line.strip()
-    if not line or line.startswith('#'): continue
+k, n = [int(x) for x in os.environ.get('SHARD', '0/1').split('/')]
+lines = [l.strip() for l in open(reqs) if l.strip() and not l.strip().startswith('#')]
+lines = [l for l in lines if not os.path.exists(os.path.join(out, l.split('|')[0].strip() + '.bvh'))]   # only missing moves get sharded
+for i, line in enumerate(lines):
+    if i % n != k: continue
     name, sec, prompt = [x.strip() for x in line.split('|', 2)]
     dst = os.path.join(out, name + '.bvh')
     if os.path.exists(dst): print('skip (exists)', name); continue
