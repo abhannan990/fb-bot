@@ -1,0 +1,8 @@
+# Typed mocap for reels. Push this file (add lines) -> workflow kimodo.yml makes reels3/lib/mocap/kimodo/<name>.bvh (skips names that exist).
+# name | seconds | prompt   (describe one person's body motion in plain English; 2-10 s; Kimodo-SOMA-RP, NVIDIA Open Model License = commercial OK)
+wake_phone | 6 | A person lying in bed on their back slowly reaches to the side, picks up a phone and holds it above the face.
+sit_shock | 6 | A person sits on the edge of a bed looking at a phone in the right hand, then flinches back in shock and covers the mouth with the left hand.
+look_corner | 5 | A person stands still, slowly turns the head and upper body to the left to look at something, then freezes.
+tape_camera | 6 | A person stands at a desk, picks up a small object with both hands and presses it carefully with the thumbs.
+walk_in | 6 | A person walks into a room, stops, and looks around slowly.
+laptop_type | 6 | A person sits at a desk and types on a laptop, then stops and leans toward the screen.
