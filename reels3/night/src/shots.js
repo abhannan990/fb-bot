@@ -23,7 +23,7 @@ const gl = new GLTFLoader();
 const PH = {};
 for (const n of ['WoodenChair_01', 'WoodenTable_01', 'wooden_bookshelf_worn', 'desk_lamp_arm_01', 'binder_notebook', 'ceramic_vase_03'])
   PH[n] = (await gl.loadAsync(`./assets/ph/model/${n}/${n}.gltf`)).scene;
-await loadCast([QS.get('boy') || 'real_teen', QS.get('man') || 'real_dad'], ['13_04']);
+await loadCast([QS.get('boy') || 'real_teen', QS.get('man') || 'real_dad'], ['13_04', 'kimodo/sitphone', 'kimodo/scared']);
 const TL = new THREE.TextureLoader();
 const tex = (p, rep = 1, srgb = false) => { const t = TL.load(p); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
 const pbr = (n, rep, o = {}) => new THREE.MeshStandardMaterial({ map: tex(`./assets/ph/tex/${n}/Diffuse.jpg`, rep, true), normalMap: tex(`./assets/ph/tex/${n}/nor_gl.jpg`, rep),
@@ -180,7 +180,7 @@ function boyLying(t) { const B = BOY.B; BOY.root.visible = true; BOY.tick(t * 0.
 function armsBack() { for (const sd of ['Left', 'Right']) BOY.B[sd + 'Arm'].scale.setScalar(1); }
 function boySeated(t, at, ry, opt = {}) { armsBack(); BOY.root.visible = true; BOY.tick(t);
   BOY.root.position.copy(at); BOY.root.quaternion.setFromEuler(new THREE.Euler(0, ry, 0));
-  BOY.setPose({ clip: '13_04', from: opt.from ?? 3.8, speed: opt.speed ?? 0.45, seat: { ref: 4.0, y: opt.seatY ?? 0.5 }, neck: opt.neck, head: opt.head, spine: opt.spine }); duvet.userData.shape(false); }
+  BOY.setPose({ clip: opt.clip || '13_04', from: opt.from ?? 3.8, speed: opt.speed ?? 0.45, seat: { ref: opt.ref ?? 4.0, y: opt.seatY ?? 0.5 }, neck: opt.neck, head: opt.head, spine: opt.spine }); duvet.userData.shape(false); }
 function boyGone() { BOY.root.visible = false; duvet.userData.shape(false); }
 function chairAt(k) { chair.position.lerpVectors(CHAIR0.pos, CHAIR_BED.pos, k); chair.rotation.y = lerp(CHAIR0.ry, CHAIR_BED.ry, k); }
 
@@ -270,12 +270,24 @@ function uiChat(x, typed, reply) {   // dark theme, one centred column that fits
   if (reply) { x.fillStyle = '#d97757'; x.beginPath(); x.arc(500, 640, 18, 0, 7); x.fill(); x.fillStyle = '#e8e6dc'; x.font = `500 46px ${FONT}`; wrap(x, reply, 560).forEach((l, i) => x.fillText(l, 535, 656 + i * 58)); } }
 function wrap(x, s, w) { const out = []; let cur = ''; for (const wd of s.split(' ')) { const t = cur ? cur + ' ' + wd : wd; if (x.measureText(t).width > w && cur) { out.push(cur); cur = wd; } else cur = t; } out.push(cur); return out; }
 
+// ======================= photoreal close-ups (Z-Image Turbo stills) shown as a camera-locked card =======================
+// slow push + drift + light flicker; the swipe/grade/grain post chain still runs on top, so they cut like the 3D shots
+const AI = {}; for (const n of ['sleep', 'phone', 'turn', 'desk', 'stare']) { const t = TL.load(`./assets/ai/${n}.png`, undefined, undefined, () => {}); t.colorSpace = THREE.SRGBColorSpace; AI[n] = t; }
+const card = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ toneMapped: false, depthTest: false, depthWrite: false }));
+card.renderOrder = 999; card.frustumCulled = false; card.visible = false; scene.add(card);
+function photoShot(name, t, T, o = {}) {   // o: z0/z1 zoom, x0/x1 y0/y1 pan (frame fractions), flick (light flicker amount), glow tint
+  const k = smooth(t / T.dur), z = lerp(o.z0 ?? 1.0, o.z1 ?? 1.08, k);
+  CAM.fov = 40; CAM.position.set(0, 40, 0); CAM.up.set(0, 1, 0); CAM.lookAt(0, 40, -1); CAM.updateProjectionMatrix();
+  const d = 0.5, h = 2 * d * Math.tan(THREE.MathUtils.degToRad(20)), w = h * 720 / 1280;
+  card.position.copy(CAM.position).add(V(lerp(o.x0 ?? 0, o.x1 ?? 0, k) * w, lerp(o.y0 ?? 0, o.y1 ?? 0, k) * h, -d)).add(hand(t, 0.25)); card.quaternion.copy(CAM.quaternion); card.scale.set(w * z, h * z, 1);
+  card.material.map = AI[name]; const fl = 1 - (o.flick || 0) * (0.5 + 0.5 * Math.sin(t * 23) * Math.sin(t * 7.3)); card.material.color.setScalar(fl * (o.bright ?? 1)); card.material.needsUpdate = true; card.visible = true;
+  return { exposure: 1.0, bloom: 0.25 }; }
 // ======================= cameras / helpers =======================
 const CAM = new THREE.PerspectiveCamera(40, 720 / 1280, 0.02, 60);
 function shotCam(pos, look, fov = 40, roll = 0) { CAM.fov = fov; CAM.position.copy(pos); CAM.up.set(Math.sin(roll), Math.cos(roll), 0); CAM.lookAt(look); CAM.updateProjectionMatrix(); }
 const hand = (t, k = 1) => V(Math.sin(t * 1.3) * 0.004 * k, Math.sin(t * 1.9 + 1) * 0.003 * k, 0);      // hand-held drift
 function base(t, o = {}) {   // default night state each frame
-  if (window.__R) photos(); lamp.show(true); BOY.root.visible = false; deskChair.visible = false;
+  if (window.__R) photos(); card.visible = false; lamp.show(true); BOY.root.visible = false; deskChair.visible = false;
   tNow = t; lamp.set(o.lamp ?? 0.9); flash.intensity = 0; faceKey.intensity = 0; laptop.L.intensity = 0; phone.on(0); phone.tape.visible = !!o.tape; phone.fl.material.color.setScalar(1); chairAt(o.chair || 0);
   phone.g.visible = true; dust.rotation.y = t * 0.01; moon.intensity = (o.moon ?? 1.1) * 1.6; hemi.intensity = (o.hemi ?? 0.35) * 2.2; rim.intensity = o.rim ?? 1.2; }
 function phoneOnStand(face = true) { phone.g.position.set(NS.x + 0.1, 0.505, NS.z + 0.05); phone.g.rotation.set(face ? -Math.PI / 2 : Math.PI / 2, 0, 0.3); }
@@ -308,7 +320,7 @@ const FN = [
     else shotCam(L3(corner.clone().add(V(-0.1, -0.05, -0.1)), corner.clone().add(V(-0.25, -0.12, -0.25)), smooth((t - ft) / 1.6)), V(BED.x + 0.1, 0.6, -1.2), 46, -0.03);
     return { exposure: 1.1, flash: f > 0.05 ? [255, 255, 255, (f * 0.6).toFixed(3)] : null, dof: t < ft ? { focus: 0.55, aperture: 0.003, maxblur: 0.01 } : null }; },
   // 3 sits on the bed edge, phone glow on his face
-  (t, T) => { base(t, { lamp: 0.6, moon: 1.4 }); boySeated(t, BOYSEAT, Math.PI / 2, { from: 4.2, neck: [-0.5, 0, 0], head: [-0.3, 0, 0] }); face(BOY, { brow: 0.3, worry: 0.3, look: [0, -0.7], blink: t > 1.4 && t < 1.5 ? 1 : 0 });
+  (t, T) => { base(t, { lamp: 0.6, moon: 1.4 }); boySeated(t, BOYSEAT, Math.PI / 2, { clip: 'kimodo/sitphone', from: 1.5, speed: 0.8, ref: 1.5 }); face(BOY, { brow: 0.3, worry: 0.3, look: [0, -0.7], blink: t > 1.4 && t < 1.5 ? 1 : 0 });
     const hp = BOY.headPos(); phone.g.position.copy(hp).add(V(0.26, -0.3, 0.02)); phone.g.lookAt(hp); phone.on(1); draw(x => uiGallery(x, photos(), { time: '7:42' }));
     faceKey.position.copy(phone.g.position); faceKey.target.position.copy(hp); faceKey.intensity = 0.8;
     shotCam(hp.clone().add(V(0.95, 0.05, 0.55)).lerp(hp.clone().add(V(0.7, 0.02, 0.4)), smooth(t / T.dur)), hp.clone().add(V(0, -0.08, 0)), 32, 0.03);

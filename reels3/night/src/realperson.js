@@ -32,7 +32,7 @@ function irisTex(hex) { if (_irisCache[hex]) return _irisCache[hex];
 const CLIPS = {};
 export async function loadCast(names, clips = []) {
   IDLE = await loadBVH('./assets/bvh/56_07.bvh'); CLIPS['56_07'] = IDLE;
-  for (const c of clips) if (!CLIPS[c]) CLIPS[c] = await loadBVH(`./assets/bvh/${c}.bvh`);
+  for (const c of clips) if (!CLIPS[c]) CLIPS[c] = await loadBVH(c.includes("/") ? `./assets/lib/${c}.bvh` : `./assets/bvh/${c}.bvh`);
   for (const n of names) if (!GLBS[n]) GLBS[n] = await gl.loadAsync(`./assets/${n}.glb`);
 }
 
