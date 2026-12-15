@@ -2,6 +2,12 @@
 import sys, os
 from common import *
 out, tag, img = sys.argv[1:4]
+if img.startswith('zimage:'):
+    z = client('Tongyi-MAI/Z-Image-Turbo')
+    r = timed(z.predict, img[7:].replace('_', ' '), '1024x1024 ( 1:1 )', 42, 8, 3.0, False, [], api_name='/generate')
+    g = r[0]; item = g[0] if isinstance(g, list) else g
+    if isinstance(item, dict) and 'image' in item: item = item['image']
+    img = save(item, os.path.join(out, f'trellis-in-{tag}.png'))
 c = client('microsoft/TRELLIS.2'); api_dump(c, out, 'trellis')
 p = timed(c.predict, handle_file(img), api_name='/preprocess_image')
 src = p if p else img
