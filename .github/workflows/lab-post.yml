@@ -1,0 +1,48 @@
+name: Lab - post trend tests on How It's Made channel
+# Person's choice 15 Dec: lab trend tests go to the How It's Made channel (YT_WHATIF_* secrets = that channel, tokens are swapped).
+# Hourly: posts the next reel from lab/post/queue.json that is not on the channel yet, only when the channel's last upload
+# is at least LAB_GAP_HOURS (default 2.5) old AND that last upload was not a lab test (so lab tests sit between the
+# channel's own reels and never run back to back). Pause: Actions variable POST_LAB = off.
+on:
+  schedule:
+    - cron: "37 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: "shorts-post-WHATIF", cancel-in-progress: false }
+jobs:
+  post:
+    if: vars.POST_LAB != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/explainer-shorts }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements.txt
+      - env:
+          GAP_H: ${{ vars.LAB_GAP_HOURS || '2.5' }}
+          YT_CLIENT_ID: ${{ secrets.YT_WHATIF_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_WHATIF_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_WHATIF_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import datetime as dt, json, os, re
+          from explainer import upload as U
+          if not os.environ.get("YT_REFRESH_TOKEN"): print("No refresh token"); raise SystemExit
+          norm = lambda s: re.sub(r"\W+", " ", re.sub(r"#\w+", " ", s.lower())).strip()
+          lab = json.load(open("lab/post/queue.json")); labt = {norm(m["title"][:100]) for m in lab}
+          tok = U.token(); hist = U.history(tok, pages=2)
+          done = {norm(v["title"]) for v in hist}
+          q = [m for m in lab if norm(m["title"][:100]) not in done]
+          if not q: print("Lab queue empty."); raise SystemExit
+          now = dt.datetime.now(dt.timezone.utc)
+          past = sorted([(max(ts), v) for v in hist for ts in [[t for t in (v['uploaded'], v['publish_at']) if t and t <= now]] if ts], key=lambda x: x[0])
+          if past:
+              last, lv = past[-1]
+              if norm(lv["title"]) in labt: print("Last upload was a lab test: wait for the channel's own reel."); raise SystemExit
+              if (now - last).total_seconds() < (float(os.environ["GAP_H"]) - 0.25) * 3600: print(f"Last upload {last:%H:%M} UTC: too recent."); raise SystemExit
+          m = q[0]; vid, st = U.upload(m["file"], m, tok=tok)
+          print("POSTED https://youtube.com/shorts/" + vid, st.get("privacyStatus"), "| lab left:", len(q) - 1)
+          PY
