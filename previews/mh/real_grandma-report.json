@@ -2,14 +2,14 @@
  "name": "real_grandma",
  "objects": [
   "real_grandma",
-  "real_grandma.bob02",
+  "real_grandma.braid01",
   "real_grandma.eyebrow010",
   "real_grandma.eyelashes01",
   "real_grandma.female_elegantsuit01",
   "real_grandma.high-poly",
   "real_grandma.rig",
-  "real_grandma.shoes05",
   "real_grandma.teeth_base",
+  "real_grandma.toigo_flats",
   "real_grandma.tongue01"
  ],
  "bones": [
@@ -50,15 +50,15 @@
   "real_grandma": {
    "face_keys": 22,
    "baked_mods": [
-    34625,
+    43643,
     22
    ]
   },
-  "real_grandma.bob02": {
-   "face_keys": 17,
+  "real_grandma.braid01": {
+   "face_keys": 0,
    "baked_mods": [
-    5529,
-    17
+    14429,
+    0
    ]
   },
   "real_grandma.eyebrow010": {
@@ -86,16 +86,16 @@
     0
    ]
   },
-  "real_grandma.shoes05": {
-   "face_keys": 0,
-   "baked_mods": [
-    6250,
-    0
-   ]
-  },
   "real_grandma.teeth_base": {
    "baked_mods": [
     14824,
+    0
+   ]
+  },
+  "real_grandma.toigo_flats": {
+   "face_keys": 0,
+   "baked_mods": [
+    115208,
     0
    ]
   },
@@ -134,7 +134,7 @@
   "real_grandma": [
    "ARMATURE:Armature"
   ],
-  "real_grandma.bob02": [
+  "real_grandma.braid01": [
    "ARMATURE:Armature"
   ],
   "real_grandma.eyebrow010": [],
@@ -143,11 +143,11 @@
    "ARMATURE:Armature"
   ],
   "real_grandma.high-poly": [],
-  "real_grandma.shoes05": [
+  "real_grandma.teeth_base": [],
+  "real_grandma.toigo_flats": [
    "ARMATURE:Armature"
   ],
-  "real_grandma.teeth_base": [],
   "real_grandma.tongue01": []
  },
- "glb_mb": 20.49
+ "glb_mb": 38.18
 }
