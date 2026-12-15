@@ -1,0 +1,6 @@
+ck_bite | 6 | A man stands, lifts his right hand to his mouth, takes a quick bite and chews, then freezes with his shoulders up in shock.
+ck_fan | 6 | A man stands in panic, quickly fans his open mouth with his right hand, bounces from foot to foot and stamps one foot.
+ck_cough | 5 | A man stands, suddenly coughs hard and bends forward, one hand on his chest, then straightens up gasping.
+ck_relief | 6 | A man stands bent forward with his hands on his knees, then straightens up slowly, exhales in relief, drops his shoulders and wipes his forehead with the back of his hand.
+ck_ask | 5 | A man stands facing forward, shrugs, opens both palms toward the viewer and tilts his head as if asking a question, then points forward.
+ck_drink | 6 | A man stands, grabs a glass from the table in front of him with his right hand, raises it to his mouth and drinks fast in big gulps with his head tilted back, then lowers it.
