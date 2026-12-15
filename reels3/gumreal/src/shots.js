@@ -8,13 +8,17 @@ import { kf, lerp, smooth, easeOut, easeIn, easeInOut, range, clamp, V, cam, pla
 import { BEATS, CAPS, VO_END } from './timing.js';
 import { rng } from './textures.js';
 const QS = new URLSearchParams(location.search);
-const WHO = { boy: QS.get('boy') || 'kid_face', mom: QS.get('mom') || 'kid_face', man: QS.get('man') || 'kid_face' };
+const WHO = { boy: QS.get('boy') || 'kid_face', mom: QS.get('mom') || 'real_mom', man: QS.get('man') || 'real_dad' };
 await loadCast([...new Set(Object.values(WHO))]);
 // real MakeHuman cast in place of the cartoon people (same API); heights keep the old framings
 function makePerson(o) {
   if (QS.has('toon')) return makeToon(o);
   if (o.kind === 'boy') return makeReal({ who: WHO.boy, height: +(QS.get('bh') || 1.32), idle: [0.3, 0.35], iris: 0x4a3322 });
-  if (o.kind === 'woman') return makeReal({ who: WHO.mom, height: +(QS.get('mh') || 1.62), idle: [0.8, 0.3], iris: 0x5a3a20 });
+  if (o.kind === 'woman') { const p = makeReal({ who: WHO.mom, height: +(QS.get('mh') || 1.62), idle: [0.8, 0.3], iris: 0x5a3a20 });
+    p.meshes.forEach(m => { if (!m.material) return; const n = m.name + m.material.name;   // mom must not look like the girl: plum top, darker hair
+      if (/suit/i.test(n)) { m.material = m.material.clone(); m.material.color = new THREE.Color(QS.get('momc') || 0xb04a6a); }
+      if (/ponytail|braid|bob|long/i.test(n)) { m.material.color = new THREE.Color(0.45, 0.36, 0.32); } });
+    return p; }
   return makeReal({ who: WHO.man, height: 1.75, idle: [0.5, 0.3] });
 }
 const arm = (p, side, tgt, ...rest) => p.reach ? p.reach(side, tgt) : ikArm(p, side, tgt, ...rest);
