@@ -293,6 +293,35 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
                 if en >= 2 and b % 4 == 3: put(tb + beat / 2, (body + skin) * ga * 1.0, 0.5)
         fe = env(L0, [(0, 0), (0.06, 1), (L0 / SR - 0.1, 1), (L0 / SR, 0)])
         out[i0:i1] += seg * fe[:, None]
+    # cinematic string ostinato (adventure/air-combat feel): [t0, t1, bpm, amp, root, energy 0-2]
+    # staccato saw 16ths over a minor arpeggio, sustained low pad, snare rolls at energy 2
+    for o0, o1, bpm, oa, root, en in cue.get('ostinato', []):
+        i0, i1 = int(o0 * SR), min(n, int(o1 * SR)); L0 = i1 - i0
+        if L0 <= 0: continue
+        seg = np.zeros(L0); st = 60.0 / bpm / 4; nsteps = int((o1 - o0) / st) + 1
+        pat = [0, 7, 12, 7, 3, 7, 12, 15] if en < 2 else [0, 7, 12, 15, 12, 7, 3, 7]
+        chords = [0, 0, -4, -2]   # i - i - VI - VII
+        for k in range(nsteps):
+            bar = int(k // 16) % 4; semi = pat[k % 8] + chords[bar]; f = root * 2 ** (semi / 12.0)
+            j = int(k * st * SR); Ln = min(int(st * 0.8 * SR), L0 - j)
+            if Ln <= 0: continue
+            tt = np.arange(Ln) / SR; saw = 2 * ((tt * f) % 1) - 1 + 0.5 * (2 * ((tt * f * 1.003) % 1) - 1)
+            acc = 1.0 if k % 4 == 0 else 0.65
+            seg[j:j + Ln] += lp(saw, 1800 + 900 * en) * np.exp(-tt * 14) * acc * 0.5
+        tt = np.arange(L0) / SR; bar_len = st * 16
+        bari = (tt // bar_len).astype(int) % 4; fpad = root / 2 * 2 ** (np.array(chords)[bari] / 12.0)
+        pad = np.sin(2 * np.pi * np.cumsum(fpad) / SR) * 0.6 + np.sin(2 * np.pi * np.cumsum(fpad * 1.5) / SR) * 0.25
+        seg += lp(pad, 600) * (0.35 + 0.15 * en)
+        if en >= 1:   # timpani on each bar
+            for b in range(int((o1 - o0) / bar_len) + 1):
+                j = int(b * bar_len * SR); Ln = min(int(0.8 * SR), L0 - j)
+                if Ln <= 0: continue
+                t2 = np.arange(Ln) / SR; seg[j:j + Ln] += np.sin(2 * np.pi * (root / 2) * t2 * (1 + 0.1 * np.exp(-t2 * 20))) * np.exp(-t2 * 4) * 0.9
+        if en >= 2:   # snare roll swelling into each bar
+            nz = rng.normal(0, 1, L0); ph = (tt % bar_len) / bar_len
+            seg += bp(nz, 1500, 6000) * (0.5 + 0.5 * np.sin(2 * np.pi * 24 * tt)) * ph ** 2 * 0.25
+        fe = np.minimum(1, np.minimum(tt / 0.25, (tt[-1] - tt) / 0.25 + 0.001))
+        out[i0:i1] += (seg * fe * oa)[:, None]
     # jungle ambience: insect drone + random bird chirps [t0, t1, amp]
     for j0, j1, ja in cue.get('jungle', []):
         i0, i1 = int(j0 * SR), min(n, int(j1 * SR)); L0 = i1 - i0
