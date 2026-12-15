@@ -322,7 +322,9 @@ const FN = [
     const hp = BOY.headPos(); phone.g.position.copy(hp).add(V(0.26, -0.3, 0.02)); phone.g.lookAt(hp); phone.on(1); draw(x => uiBattery(x, 23, { bolt: 1, time: '11:48', line1: 'Charging' }));
     cable.to([V(-1.75, 0.05, -1.0), V(-1.0, 0.02, -0.4), V(BOYSEAT.x + 0.3, 0.3, BOYSEAT.z + 0.05), phone.g.position.clone().add(V(0, -0.08, 0))]);
     faceKey.position.copy(phone.g.position); faceKey.target.position.copy(hp); faceKey.intensity = 0.8;
-    shotCam(hp.clone().add(V(1.05, 0.0, 0.5)).lerp(hp.clone().add(V(0.9, -0.02, 0.42)), smooth(t / T.dur)), hp.clone().add(V(0, 0.0, 0)), 24, 0.03); rim.intensity = 0.4;
+    const h2 = T.dur * 0.5; rim.intensity = 0.4;
+    if (t < h2) shotCam(hp.clone().add(V(1.05, 0.0, 0.5)).lerp(hp.clone().add(V(0.9, -0.02, 0.42)), smooth(t / h2)), hp.clone().add(V(0, 0.0, 0)), 24, 0.03);
+    else shotCam(L3(V(BOYSEAT.x + 1.7, 1.25, BOYSEAT.z + 1.2), V(BOYSEAT.x + 1.45, 1.15, BOYSEAT.z + 1.0), smooth((t - h2) / (T.dur - h2))).add(hand(t)), hp.clone().add(V(0, -0.3, -0.1)), 34, -0.02);
     return { exposure: 1.05, dof: { focus: 0.85, aperture: 0.004, maxblur: 0.01 } }; },
   // 3 POV: battery hits 100% and the current stops
   (t, T) => { base(t, { lamp: 0.7 }); POVPHONE(t); phoneInFront(0.21 - 0.02 * smooth(t / T.dur), 0.05, t); phone.on(1); cable.to([V(-1.7, 0.05, -0.9), V(-0.6, 0.6, -0.6), phone.g.position.clone().add(V(0, -0.12, 0.02))]);
@@ -359,7 +361,7 @@ const FN = [
   (t, T) => { const cut = T.dur - 0.55;
     if (t > cut) { base(t, { therm: 1, lamp: 0 }); lamp.show(false); boyLying(t); phoneUnderPillow(); heatAt(0.85); shotCam(V(-0.7, 2.35, -0.55), V(-1.0, 0.5, -1.4), 46, 0.0); return { exposure: 1.0, bloom: 0.25, therm: 1, gfx: hud(41.2) }; }
     base(t, { lamp: 0, morning: 1 }); phoneOnStand(true); phone.on(1); draw(x => uiBattery(x, 100, { day: 1, time: '6:45', line1: 'Charged', l1c: '#34c759' }));
-    BOY.root.visible = true; BOY.tick(t); armsBack(); duvet.userData.shape(false); BOY.root.position.set(0.15, 0, -0.95); BOY.root.rotation.set(0, 0.35, 0); BOY.setPose({ clip: '56_07', from: 4.35, speed: 0.6 }); face(BOY, { smile: 0.25, blink: t % 2.4 < 0.1 ? 1 : 0 });
+    BOY.root.visible = true; BOY.tick(t); armsBack(); duvet.userData.shape(false); BOY.root.position.set(0.15, 0, -0.95); BOY.root.rotation.set(0, 0.35, 0); BOY.setPose({ clip: '56_07', from: 4.35, speed: 0.4 }); face(BOY, { smile: 0.25, blink: t % 2.4 < 0.1 ? 1 : 0 });
     const hp = BOY.headPos(); faceKey.position.copy(hp).add(V(0.6, 0.2, 1.0)); faceKey.target.position.copy(hp); faceKey.color.set(0xffd2a0); faceKey.intensity = 0.9;
     shotCam(L3(hp.clone().add(V(0.55, -0.15, 1.9)), hp.clone().add(V(0.4, -0.12, 1.5)), smooth(t / cut)), hp.clone().add(V(0, -0.25, 0)), 38, 0.02);
     return { exposure: 1.05, bloom: 0.4 }; },

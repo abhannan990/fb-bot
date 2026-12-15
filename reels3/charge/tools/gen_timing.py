@@ -28,6 +28,8 @@ for l in lines:
     if cur: caps.append([round(cur[0]['s'], 3), ' '.join(x['w'] for x in cur).upper(), round(cur[-1]['e'], 3)])
     end = l['end']
 FIX = {'THREE A M.': '3 AM.', 'THREE A': '3 AM.'}
+for i in range(len(caps) - 2, -1, -1):
+    if caps[i + 1][1] == 'A M.': caps[i] = [caps[i][0], caps[i][1].replace('THREE', '3') + ' AM', caps[i + 1][2]]; del caps[i + 1]
 for c in caps: c[1] = c[1].rstrip(',')
 for i in range(len(caps) - 1): caps[i][2] = max(caps[i][2], min(caps[i + 1][0], caps[i][2] + 0.25))
 open(os.path.join(R, 'src/timing.js'), 'w').write(
