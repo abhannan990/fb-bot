@@ -1,0 +1,64 @@
+name: Lab - Blender sim render
+# Push lab/blender/jobs.txt: "name | soft.py args (SOFT NF RES SPP) | parts" per line -> previews/lab/<name>.mp4 (silent, 2x upscaled)
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["lab/blender/jobs.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { m: "${{ steps.p.outputs.m }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - >> $GITHUB_OUTPUT <<'PY'
+          import json
+          m = []
+          for l in open('lab/blender/jobs.txt'):
+              if not l.strip() or l.startswith('#'): continue
+              name, args, parts = [x.strip() for x in l.split('|')]
+              a = args.split(); nf = int(a[1]); n = int(parts)
+              for p in range(n):
+                  fs, fe = 1 + p * nf // n, (p + 1) * nf // n
+                  m.append(dict(name=name, args=args, frames=','.join(str(f) for f in range(fs, fe + 1)), part=p))
+          print('m=' + json.dumps(m))
+          PY
+  render:
+    needs: plan
+    strategy: { fail-fast: false, matrix: { job: "${{ fromJson(needs.plan.outputs.m) }}" } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 > /dev/null || true
+          pip install -q "bpy==5.3.*"
+      - run: |
+          set -- ${{ matrix.job.args }}
+          python lab/sims/soft.py $1 /tmp/fr $2 $3 $4 "${{ matrix.job.frames }}" 2>&1 | grep -E "^track|Error|Traceback" | cut -c1-400
+          ls /tmp/fr | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "fr-${{ matrix.job.name }}-${{ matrix.job.part }}", path: /tmp/fr, retention-days: 3 }
+  join:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "fr-*", path: /tmp/all }
+      - run: |
+          mkdir -p previews/lab
+          for n in $(grep -v '^#' lab/blender/jobs.txt | cut -d'|' -f1 | tr -d ' '); do
+            mkdir -p /tmp/j/$n && cp /tmp/all/fr-$n-*/f_*.png /tmp/j/$n/ && cp /tmp/all/fr-$n-0/track.json previews/lab/$n.track.json || true
+            ffmpeg -v error -y -framerate 30 -pattern_type glob -i "/tmp/j/$n/f_*.png" -vf scale=1080:1920:flags=lanczos -c:v libx264 -crf 18 -pix_fmt yuv420p previews/lab/$n.mp4 && echo ok $n
+          done
+          git config user.name "lab-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/lab; git commit -qm "lab: blender renders [skip ci]" || true
+          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
