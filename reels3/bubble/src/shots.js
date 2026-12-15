@@ -113,7 +113,7 @@ function s_nope({ makeStage }) {
   const c = cam(30); const T = D(3);
   return { scene, camera: c, update(t) {
     room.wall.update(); p.tick(t);
-    p.setPose({ clip: CL.shake, from: CL.shake.includes('kimodo') ? 1.0 : 0.5, speed: 0.9 });
+    p.setPose({ clip: CL.shake, from: CL.shake.includes('kimodo') ? 1.8 : 0.5, speed: 1.2 });
     live(p, { brow: -0.6, smile: -0.6, look: [-0.2, 0.05] }, t, 3);
     key();
     const h = p.headPos(), k = easeOut(t / T); PL(c, [h.x + 0.25, h.y - 0.05, h.z + lerp(1.05, 0.85, k)], [h.x, h.y - 0.1, h.z], 1.15);
@@ -254,10 +254,10 @@ function s_end({ makeStage }) {
     p.setPose({ clip: CL.lap, from: isK ? 0.5 : 0.3, speed: isK ? 0.9 : 0.6, seat: { ref: isK ? 0.5 : 0.3, y: seatY } });
     p.root.updateMatrixWorld(true);
     const lk = p.B.LeftLeg.getWorldPosition(V()), rk = p.B.RightLeg.getWorldPosition(V()), hp = p.B.Hips.getWorldPosition(V());
-    const mid = lk.clone().add(rk).multiplyScalar(0.5).lerp(hp, 0.45); sh.position.copy(mid).add(V(0, 0.07, 0)); sh.rotation.set(-Math.PI / 2 + 0.15, 0, 0);
+    const lh = p.B.LeftHand.getWorldPosition(V()), rh = p.B.RightHand.getWorldPosition(V()); const mid = lh.clone().add(rh).multiplyScalar(0.5); sh.position.copy(mid).add(V(0, -0.03, 0.02)); sh.rotation.set(-0.9, 0, 0);
     // pop the bubble under each hand when the hand dips to the sheet
     sh.updateMatrixWorld(true);
-    for (const hb of [p.B.LeftHand, p.B.RightHand]) { const w = hb.getWorldPosition(V()); const loc = sh.worldToLocal(w.clone()); if (Math.abs(loc.z) < 0.06 && Math.abs(loc.x) < sh.W / 2 && Math.abs(loc.y) < sh.H / 2) sh.pop(sh.nearest(V(loc.x, loc.y, 0)), 1); }
+    for (const hb of [p.B.LeftHand, p.B.RightHand]) { const w = hb.getWorldPosition(V()); const loc = sh.worldToLocal(w.clone()); if (Math.abs(loc.z) < 0.05 && (t * 2.6 + (hb === p.B.LeftHand ? 0.5 : 0)) % 1 < 0.2 && Math.abs(loc.x) < sh.W / 2 && Math.abs(loc.y) < sh.H / 2) sh.pop(sh.nearest(V(loc.x, loc.y, 0)), 1); }
     sh.update();
     const laugh = range(t, T * 0.45, T * 0.65);
     live(p, { smile: 0.35 + laugh * 0.6, jaw: laugh * 0.25, brow: 0.3 + laugh * 0.3, look: [0.1, -0.35 + laugh * 0.4] }, t, 5);
