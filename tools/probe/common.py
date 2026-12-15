@@ -1,5 +1,6 @@
 import os, shutil, json, time, traceback
 from gradio_client import Client, handle_file
+print('HF_TOKEN set:', bool(os.environ.get('HF_TOKEN')), flush=True)
 def client(space):
     c = Client(space, verbose=False, token=os.environ.get('HF_TOKEN') or None)
     return c
