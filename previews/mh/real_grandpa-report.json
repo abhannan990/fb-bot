@@ -6,8 +6,8 @@
   "real_grandpa.eyelashes01",
   "real_grandpa.high-poly",
   "real_grandpa.rig",
-  "real_grandpa.shoes03",
-  "real_grandpa.short03",
+  "real_grandpa.shoes06",
+  "real_grandpa.short02",
   "real_grandpa.teeth_base",
   "real_grandpa.toigo_fisherman_sweater",
   "real_grandpa.toigo_wool_pants",
@@ -73,18 +73,18 @@
     0
    ]
   },
-  "real_grandpa.shoes03": {
+  "real_grandpa.shoes06": {
    "face_keys": 0,
    "baked_mods": [
-    8562,
+    6250,
     0
    ]
   },
-  "real_grandpa.short03": {
-   "face_keys": 9,
+  "real_grandpa.short02": {
+   "face_keys": 6,
    "baked_mods": [
-    3943,
-    9
+    6853,
+    6
    ]
   },
   "real_grandpa.teeth_base": {
@@ -145,10 +145,10 @@
   "real_grandpa.eyebrow004": [],
   "real_grandpa.eyelashes01": [],
   "real_grandpa.high-poly": [],
-  "real_grandpa.shoes03": [
+  "real_grandpa.shoes06": [
    "ARMATURE:Armature"
   ],
-  "real_grandpa.short03": [
+  "real_grandpa.short02": [
    "ARMATURE:Armature"
   ],
   "real_grandpa.teeth_base": [],
@@ -160,5 +160,5 @@
   ],
   "real_grandpa.tongue01": []
  },
- "glb_mb": 21.44
+ "glb_mb": 24.17
 }
