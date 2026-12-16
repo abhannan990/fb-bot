@@ -1,4 +1,4 @@
-import { conformGear, skinBind } from './clipcheck.js';
+import { conformGear, skinBind, conformSkinned, smoothGridDisp } from './clipcheck.js';
 // "The Real Reason Fighter Pilots Wore Silk Scarves" - Military sample with a REAL MakeHuman pilot (15 Dec 2026).
 // Look: golden late-afternoon sky over farmland, WWI biplane, warm sun as the key light, haze + cloud sprites, film grade.
 import * as THREE from 'three';
@@ -50,9 +50,14 @@ function crew({ scarf = true, raw = false, enemy = false } = {}) {
   p.meshes.forEach(m => { if (m.material && /suit/i.test(m.name + m.material.name)) { m.material = m.material.clone(); m.material.color = new THREE.Color(0xd09a68); } });
   flyingHelmet(p); const gg = goggles(p);
   const sc = scarf ? silkScarf(p) : null; const rn = raw ? rawNeck(p) : null;
-  { const clr = o => (o.material && o.material.opacity === 0 && o.material.transparent) ? null : (o.parent === p.B.Neck1 || o.parent?.parent === p.B.Neck1 ? 0.006 : 0.0045);
-    gg.set(0); conformGear(p.root, clr); gg.set(1); conformGear(p.root, clr); conformGear(p.root, clr); }
-  if (sc) { let body = null; p.root.traverse(o => { if (o.isSkinnedMesh && /\.body$/.test(o.material?.name || '')) body = o; }); sc.tube = skinBind(sc.tube, body); sc.knot.visible = false; }
+  const NOC = new URLSearchParams(location.search).get('noconf');
+  { const clr = o => o.userData.conform ? 0.0045 : null;   /* only goggle rims/pads + goggle straps; shells/eyes/ear cups are fitted at the source */
+    if (NOC !== '1') { gg.set(0); conformGear(p.root, clr); gg.set(1); conformGear(p.root, clr); conformGear(p.root, clr); } }
+  if (sc) { let body = null; p.root.traverse(o => { if (o.isSkinnedMesh && /\.body$/.test(o.material?.name || '')) body = o; }); sc.tube = skinBind(sc.tube, body, [161, 17]); sc.knot.visible = false;
+    const PS = []; for (const y of [-1.3, -0.8, -0.4, 0, 0.4, 0.8, 1.3]) for (const pt of [-0.35, 0, 0.35]) PS.push([y, pt]);
+    const poseK = k => p.setPose({ neck: [PS[k][1] * 0.6, PS[k][0] * 0.9, 0], head: [PS[k][1] * 0.6, PS[k][0] * 0.9, 0], chest: [0, PS[k][0] * 0.35, 0] });
+    const o0 = sc.tube.geometry.attributes.position.array.slice();
+    if (NOC !== '2') { conformSkinned(sc.tube, body, poseK, PS.length, 0.005); smoothGridDisp(sc.tube.geometry, o0, 161, 17, 3, 5); conformSkinned(sc.tube, body, poseK, PS.length, 0.0035); } p.setPose({}); }
   p.root.position.set(0, PIL_Y, -0.05); plane.add(p.root);
   return { plane, p, gg, sc, rn };
 }

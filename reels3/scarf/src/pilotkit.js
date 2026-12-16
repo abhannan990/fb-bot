@@ -57,7 +57,7 @@ export function skinShell(p, pick, { off = 0.006, mat, bone = 'Head', bulge = nu
       if (loop.length < 12) continue; const raw = loop.map(i => V().fromBufferAttribute(P, i)), nL = raw.length, Wn = 6;
       const sm = raw.map((_, k) => { const c = V(); let cnt = 0; for (let d = -Wn; d <= Wn; d++) { const j = cur === s0 ? (k + d + nL) % nL : Math.min(nL - 1, Math.max(0, k + d)); c.add(raw[j]); cnt++; } return c.multiplyScalar(1 / cnt); });
       const pts = sm.filter((_, k) => k % 3 === 0);
-      const tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, cur === s0), pts.length * 3, piping.r, 8, cur === s0); const tm = new THREE.Mesh(tg, piping.mat); tm.castShadow = true; Bn.add(tm); } }
+      const tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, cur === s0), pts.length * 3, piping.r, 8, cur === s0); const tm = new THREE.Mesh(tg, piping.mat); tm.castShadow = true; tm.userData.conform = 1; Bn.add(tm); } }
   const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; Bn.add(m);
   return m;
 }
@@ -101,13 +101,14 @@ export function flyingHelmet(p, { col = '#4e321e' } = {}) {
   const F = headFrame(p);
   const pick = l => (l.y > 0.042) || (l.z < -0.045 && l.y > -0.10) || (Math.abs(l.x) > 0.05 && l.z < 0.0 && l.y > -0.075);
   const bulge = l => 0.004 * Math.max(0, Math.min(1, (l.y - 0.02) / 0.06));
-  const lm = leatherMat(col); const shell = skinShell(p, pick, { off: 0.0075, mat: lm, bulge, smoothRim: 40, piping: { r: 0.0045, mat: lm } });
+  const lm = leatherMat(col); const shell = skinShell(p, pick, { off: 0.0075, mat: lm, bulge, smoothRim: 40, piping: { r: 0.0045, mat: lm } }); shell.userData.conform = 1;
   // ear cups over the ear holes (from the hidden ear mesh's position)
   const H = p.B.Head; H.updateMatrixWorld(true); const inv = H.matrixWorld.clone().invert();
   for (const m of p.meshes) if (/\.ears$/.test(m.material?.name || '')) { const pa = m.geometry.attributes.position, sides = { l: [], r: [] }, v = V();
     for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i); m.applyBoneTransform ? m.applyBoneTransform(i, v) : 0; const w = v.clone().applyMatrix4(m.matrixWorld); (F.local(w).x > 0 ? sides.l : sides.r).push(w); }
     for (const k of ['l', 'r']) { const L = sides[k]; if (!L.length) continue; const c = new THREE.Box3().setFromPoints(L).getCenter(V()); const sx = k === 'l' ? 1 : -1;
       const cup = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), lm); cup.scale.set(0.022, 0.036, 0.03); cup.castShadow = true;
+      cup.userData.noClip = true;   /* 16 Dec: intended overlap - the padded ear cup is pressed over the ear; its hidden inner half sits under the skin and is never seen */
       const w = c.clone().addScaledVector(F.right, sx * -0.006); cup.position.copy(w.applyMatrix4(inv));
       const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(F.right, F.up, F.fwd)); cup.quaternion.copy(H.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q)); H.add(cup);
       } }
@@ -143,7 +144,7 @@ export function goggles(p) {
   // freeze the two placements (in the creation pose the head-local frames are what we want)
   place(1); const P1 = g.position.clone(), Q1 = g.quaternion.clone(); place(0); const P0 = g.position.clone(), Q0 = g.quaternion.clone();
   const strap = (y0, y1) => { const sc = skinCurve(p, a => { const aa = Math.abs(Math.atan2(Math.sin(a), Math.cos(a))); return y0 - (y0 - y1) * Math.max(0, (aa - 0.6) / 2.5); }, { from: 0.5, to: 2 * Math.PI - 0.5, steps: 60, off: 0.0175, centre: [0, -0.08], out3d: [0, -0.01, -0.08], win: 0.1 });
-    const st = new THREE.Mesh(new THREE.TubeGeometry(sc, 120, 0.006, 8, false), QS_DBG ? std(0xff0000) : leatherMat('#24160c')); st.castShadow = true; H.add(st); return st; };
+    const st = new THREE.Mesh(new THREE.TubeGeometry(sc, 120, 0.006, 8, false), QS_DBG ? std(0xff0000) : leatherMat('#24160c')); st.castShadow = true; st.userData.conform = 1; H.add(st); return st; };
   const sUp = strap(0.066, 0.016), sDown = strap(0.004, 0.0);
   g.set = k => { g.position.lerpVectors(P0, P1, k); g.quaternion.slerpQuaternions(Q0, Q1, k); sUp.visible = k > 0.5; sDown.visible = k <= 0.5; };
   // castor-oil splats on the lenses
@@ -152,6 +153,7 @@ export function goggles(p) {
     x.strokeStyle = 'rgba(80,50,10,0.6)'; x.lineWidth = 2 + r() * 3; x.beginPath(); x.moveTo(px, py); x.lineTo(px - 10 - r() * 30, py + (r() - 0.5) * 8); x.stroke(); } });
   const oils = lenses.map(l => { const o = new THREE.Mesh(new THREE.CircleGeometry(0.0232, 32), new THREE.MeshPhysicalMaterial({ map: oilTex, transparent: true, opacity: 0, roughness: 0.1, clearcoat: 1, depthWrite: false })); o.position.copy(l.position); o.position.z += 0.0085; l.parent.add(o); return o; });
   g.oil = k => { for (const o of oils) o.material.opacity = k; };
+  inner.traverse(o => { if (o.isMesh && o !== bridge && !lenses.includes(o)) o.userData.conform = 1; });
   g.set(1); g.lenses = lenses; g.F = F;
   return g;
 }
@@ -161,9 +163,20 @@ export function silkScarf(p) {
   const mat = silkMat();
   const pick = l => l.y < -0.125 && l.y > -0.19 && Math.hypot(l.x, l.z + 0.035) < 0.085;
   const bulge = l => { const a = Math.atan2(l.x, l.z); return 0.006 + 0.004 * Math.sin(a * 4 + l.y * 30); };
-  const curve = skinCurve(p, a => -0.138 - 0.008 * Math.cos(a), { tol: 0.015, from: 0, to: 2 * Math.PI, steps: 48, off: 0.012, centre: [0, -0.035], bone: 'Neck1', closed: true, win: 0.12, pickMin: true });
-  const tg = new THREE.TubeGeometry(curve, 160, 0.016, 16, true); { const P = tg.attributes.position, c = V(); // soft folds: radius varies around and along
-    for (let i = 0; i < P.count; i++) { const u = Math.floor(i / 17) / 160, j = i % 17; const pt = curve.getPointAt(u % 1); c.fromBufferAttribute(P, i).sub(pt); c.multiplyScalar(1 + 0.12 * Math.sin(u * 30 + j * 0.9) + 0.08 * Math.sin(u * 11) + 0.07 * Math.sin(u * 95 + j * 2.1) * Math.sin(j * 0.8 + u * 20)); c.y *= 1.4; P.setXYZ(i, pt.x + c.x, pt.y + c.y, pt.z + c.z); } tg.computeVertexNormals(); }
+  // 16 Dec: clean ring OUTSIDE the neck: per angle, the widest skin radius in a 4 cm band, + tube radius + 3 mm; low-frequency folds only
+  const R0 = 0.013, body = bodyMesh(p), F0 = headFrame(p), bpa = body.geometry.attributes.position, vv = V(), LL = [];
+  for (let i = 0; i < bpa.count; i++) { vv.fromBufferAttribute(bpa, i); body.applyBoneTransform(i, vv); vv.applyMatrix4(body.matrixWorld); const l = F0.local(vv); if (l.y < -0.09 && l.y > -0.2 && Math.hypot(l.x, l.z + 0.035) < 0.11) LL.push(l); }
+  const NA = 72, yAt = a => -0.14 - 0.008 * Math.cos(a), rad = new Array(NA).fill(0);
+  for (const l of LL) { const a = Math.atan2(l.x, l.z + 0.035); for (let k = 0; k < NA; k++) { const ak = k / NA * Math.PI * 2; const d = Math.abs(Math.atan2(Math.sin(a - ak), Math.cos(a - ak))); if (d > 0.09 || Math.abs(l.y - yAt(ak)) > 0.022) continue; rad[k] = Math.max(rad[k], Math.hypot(l.x, l.z + 0.035)); } }
+  for (let k = 0; k < NA; k++) if (!rad[k]) { let a = 1, b = 1; while (!rad[(k - a + NA) % NA] && a < NA) a++; while (!rad[(k + b) % NA] && b < NA) b++; rad[k] = Math.max(rad[(k - a + NA) % NA], rad[(k + b) % NA]); }
+  const rs = rad.map((_, k) => { let m = 0; for (let d = -4; d <= 4; d++) m = Math.max(m, rad[(k + d + NA) % NA]); return m; });
+  const rsm = rs.map((_, k) => { let t = 0; for (let d = -3; d <= 3; d++) t += rs[(k + d + NA) % NA]; return t / 7; });
+  const Nn = p.B.Neck1; Nn.updateMatrixWorld(true); const invN = Nn.matrixWorld.clone().invert();
+  const ring = rsm.map((r, k) => { const a = k / NA * Math.PI * 2, rr = Math.max(r, rs[k]) + R0 * 0.6 + 0.003; const lx = Math.sin(a) * rr, lz = Math.cos(a) * rr - 0.035, ly = yAt(a);
+    return F0.E.clone().addScaledVector(F0.right, lx).addScaledVector(F0.up, ly).addScaledVector(F0.fwd, lz).applyMatrix4(invN); });
+  const curve = new THREE.CatmullRomCurve3(ring, true);
+  const tg = new THREE.TubeGeometry(curve, 160, R0, 16, true); { const P = tg.attributes.position, c = V(); // soft low-frequency folds
+    for (let i = 0; i < P.count; i++) { const u = Math.floor(i / 17) / 160, j = i % 17; const pt = curve.getPointAt(u % 1); c.fromBufferAttribute(P, i).sub(pt); c.multiplyScalar(1 + 0.1 * Math.sin(u * Math.PI * 2 * 5 + j * 0.4) + 0.06 * Math.sin(u * Math.PI * 2 * 9)); { const dd = pt.clone().setY(0).normalize(), radl = c.dot(dd); c.addScaledVector(dd, radl * -0.45); } c.y *= 1.6; P.setXYZ(i, pt.x + c.x, pt.y + c.y, pt.z + c.z); } tg.computeVertexNormals(); }
   const tube = new THREE.Mesh(tg, mat); tube.castShadow = true; p.B.Neck1.add(tube);
   const F = headFrame(p), N = p.B.Neck1; N.updateMatrixWorld(true); const inv = N.matrixWorld.clone().invert();
   const knotW = F.E.clone().addScaledVector(F.up, -0.165).addScaledVector(F.fwd, 0.035).addScaledVector(F.right, 0.02);
