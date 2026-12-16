@@ -19,7 +19,7 @@ function windowsTex(seed) {
   const c = document.createElement('canvas'); c.width = 128; c.height = 256; const g = c.getContext('2d'); const r = rng(seed);
   g.fillStyle = '#000'; g.fillRect(0, 0, 128, 256);
   for (let y = 8; y < 250; y += 22) for (let x = 8; x < 120; x += 20) {
-    const on = r() < 0.28; g.fillStyle = on ? (r() < 0.5 ? '#ffcf7a' : '#ffe9b8') : '#0b0d12'; g.fillRect(x, y, 12, 14);
+    const on = r() < 0.13; g.fillStyle = on ? (r() < 0.5 ? '#ffcf7a' : '#ffe9b8') : '#090a0e'; if (on) { const bl = (r() * 9) | 0; g.fillRect(x, y + bl, 12, 14 - bl); } else if (r() < 0.5) g.fillRect(x, y, 12, 14);
   }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
@@ -42,7 +42,7 @@ export function nightSet(scene, { lamps = true } = {}) {
   const u = scene.userData.sky.material.uniforms;
   u.top.value.set(0x05070f); u.mid.value.set(0x0c1428); u.horizon.value.set(0x24304e); u.floorC.value.set(0x0b0d14);
   scene.environmentIntensity = 0.25;
-  scene.fog = new THREE.Fog(0x0d1426, 16, 60);
+  scene.fog = new THREE.Fog(0x0d1426, 12, 48);
   scene.children.filter(o => o.isHemisphereLight).forEach(h => { h.intensity = 0.35; h.color.set(0x7d95c8); h.groundColor.set(0x2a2018); });
   const key = scene.userData.key; key.intensity = 0.55; key.color.set(0x9db4ff); key.position.set(-6, 12, 6);
   const tex = asphaltTex(); tex.repeat.set(10, 10);
@@ -67,7 +67,7 @@ export function nightSet(scene, { lamps = true } = {}) {
   const r = rng(11);
   const bld = (x, z, w, d, h, seed) => {
     const wt = windowsTex(seed); wt.wrapS = wt.wrapT = THREE.RepeatWrapping; wt.repeat.set(Math.max(1, Math.round(w / 3)), Math.max(1, Math.round(h / 5)));
-    const m = new THREE.MeshStandardMaterial({ color: 0x1a1d26, roughness: 0.9, emissiveMap: wt, emissive: 0xffffff, emissiveIntensity: 0.9 });
+    const m = new THREE.MeshStandardMaterial({ color: 0x1a1d26, roughness: 0.9, emissiveMap: wt, emissive: 0xffffff, emissiveIntensity: 0.7 });
     const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, h / 2, z); scene.add(b);
   };
   for (let z = 4; z < 44; z += 9) { bld(11 + r() * 2, z, 8, 7, 6 + r() * 10, 3 + z); bld(-11 - r() * 2, z, 8, 7, 6 + r() * 10, 5 + z); }

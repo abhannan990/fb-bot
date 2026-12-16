@@ -15,12 +15,12 @@ export const LABELS = [
   [-0.3, BEATS[0][1] - 0.05, 'HOW DID IT KNOW?', 62],
   [BEATS[1][0] + 0.1, BEATS[1][1] - 0.05, 'NO CAMERA?', 76],
   [A('copper', 'l4', 3, 0.6), BEATS[3][1] - 0.05, 'COPPER WIRE', 76],
-  [A('thousands', 'l5', 4, 0.5), BEATS[4][1] - 0.05, '1000s OF TIMES A SECOND', 48],
+  [A('thousands', 'l5', 4, 0.5), BEATS[4][1] - 0.05, '1000s PER SECOND', 60],
   [A('magnetic', 'l6', 5, 0.3), BEATS[5][1] - 0.05, 'MAGNETIC FIELD', 66],
   [A('jumps', 'l7', 6, 0.8), BEATS[6][1] - 0.05, 'SIGNAL JUMPS', 72],
   [BEATS[7][0] + 0.1, BEATS[7][1] - 0.05, 'DETECTOR', 76],
   [A('little', 'l10', 9, 0.3), BEATS[9][1] - 0.05, 'TOO LITTLE METAL', 60],
-  [A('symbol', 'l11', 10, 0.6), BEATS[10][1] - 0.05, 'STOP HERE, BIKES', 60],
+  [A('symbol', 'l11', 10, 0.6), BEATS[10][1] - 0.05, 'BIKES STOP HERE', 60],
 ];
 
 const addShake = (c, t, amp, seed = 0) => { const s = shake(t, amp, seed); c.position.x += s[0]; c.position.y += s[1]; c.position.z += s[2]; };

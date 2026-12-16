@@ -156,7 +156,7 @@ window.renderAt = (t) => {
   if (L) {
     const a = t - L[0], b = L[1] - t;
     const sc = a < 0.12 ? 0.3 + a / 0.12 * 0.95 : a < 0.22 ? 1.25 - (a - 0.12) / 0.1 * 0.25 : 1;
-    labEl.textContent = L[2]; labEl.style.fontSize = (L[3] || 64) + 'px'; labEl.style.opacity = Math.min(1, b / 0.12);
+    labEl.textContent = L[2]; labEl.style.fontSize = (L[3] || 64) + 'px'; { const w = labEl.scrollWidth; if (w > 540) labEl.style.fontSize = Math.floor((L[3] || 64) * 540 / w) + 'px'; } labEl.style.opacity = Math.min(1, b / 0.12);
     labEl.style.transform = `translateX(-50%) scale(${sc}) rotate(-3deg)`;
   } else labEl.style.opacity = 0;
   // colour flash: shot may return {flash:[r,g,b,a]}
