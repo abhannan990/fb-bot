@@ -1,0 +1,4 @@
+blob 31806b539b-38a84d3d-r previews/reels3/leather-v1.mp4
+{"file": "leather-v1.mp4", "dur": 20.5, "fps": 30.0, "frames": 615, "res_med": -0.74, "soft_frac": 0.0, "luma_med": 73.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.71, "noisy_frac": 0.216, "still_run_s": 0.53, "first_s_motion": 12.68, "first_s_cut": false, "shots": 8, "avg_shot_s": 2.56, "flicker_max": 51.7, "ui_text_frac": 0.024, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -15.5, "pass": true}
+PASS leather-v1.mp4
+  - warn FLICKER: brightness jump 51.7 without a cut

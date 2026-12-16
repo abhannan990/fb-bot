@@ -17,6 +17,7 @@
 | factory.json | charge-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW |
 | factory.json | awake-v1 | FAIL | SOFT/BLURRY; DARK; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 39.97 s |
 | factory.json | knuckle-v2 | FAIL | STORY NOT CONFIRMED |
+| factory.json | hiccup-v1 | PASS |  |
 | football.json | lategoals-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 43% of frames (words/banners run off screen); NO BLUNDER REVIEW |
 | football.json | spit-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 53% of frames (words/banners run off screen); NO BLUNDER REVIEW |
 | football.json | telstar-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW |
@@ -24,6 +25,7 @@
 | football.json | curve-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW |
 | football.json | cramp-v2 | FAIL | STORY NOT CONFIRMED |
 | football.json | spray-v1 | FAIL | STORY NOT CONFIRMED |
+| football.json | leather-v1 | PASS |  |
 | markets.json | cash-v2 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 38.12 s |
 | markets.json | burn-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 39.0 s |
 | markets.json | shred-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 7% of frames (words/banners run off screen); NO BLUNDER REVIEW; LENGTH 39.0 s |
