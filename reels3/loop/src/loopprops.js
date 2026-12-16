@@ -142,10 +142,11 @@ export function car(color = 0xd23a2a) {
   });
   const hl = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff2d0, emissiveIntensity: 4 });
   const tl = new THREE.MeshStandardMaterial({ color: 0x330000, emissive: 0xff1a10, emissiveIntensity: 3 });
+  const heads = [];
   [-0.6, 0.6].forEach(x => {
     const h = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.14, 0.06, 2, 0.03), hl); h.position.set(x, 0.72, -2.2); g.add(h);
     const t = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.12, 0.06, 2, 0.03), tl); t.position.set(x, 0.74, 2.2); g.add(t);
-    const s = new THREE.SpotLight(0xfff0d0, 40, 25, 0.45, 0.5, 1.2); s.position.set(x, 0.72, -2.25); s.target.position.set(x * 1.5, 0, -12); g.add(s, s.target);
+    const s = new THREE.SpotLight(0xfff0d0, 40, 25, 0.45, 0.5, 1.2); s.position.set(x, 0.72, -2.25); s.target.position.set(x * 1.5, 0, -12); g.add(s, s.target); heads.push(s);
   });
   // steel underbody: engine block + frame rails, shown in x-ray
   const steel = new THREE.Group(); g.add(steel);
@@ -159,6 +160,7 @@ export function car(color = 0xd23a2a) {
   g.userData.roll = (dist) => wheels.forEach(w => { w.rotation.x = -dist / 0.34; });
   g.userData.xray = (k) => {   // 0 = paint, 1 = see-through shell with steel inside
     steel.visible = k > 0.02;
+    hl.emissiveIntensity = 4 - 3.6 * k; heads.forEach(s => { s.intensity = 40 * (1 - 0.9 * k); });
     for (const m of [paint, glass]) { m.transparent = k > 0; m.opacity = 1 - 0.85 * k; m.depthWrite = k < 0.5; }
   };
   return g;

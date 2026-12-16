@@ -9,7 +9,7 @@ import cairo
 W, H, FPS = 1080, 1920, 30
 SPEED = 760.0          # px/s of water front at full flow
 Q = 1.0
-T_Q = 3.0              # question + countdown before the tap opens
+T_Q = 0.5              # tap opens almost at once (hook: motion in the first second)
 
 # ---- layout -------------------------------------------------------------------------
 TAP = (540, 422)
@@ -152,10 +152,34 @@ def background(cr):
 
 
 WATER = (0.18, 0.66, 1.0)
+CAM = {'x': 540.0, 'y': 572.0}
 
 
 def draw(cr, s, t, win, t_win):
     background(cr)
+    # slow push-in on the whole rig (keeps every frame moving); scaled so all of it sits above the Shorts title zone
+    # camera: z 1.3 keeps the whole width of the rig on screen; it follows the leading water front up/down,
+    # never lets the tap climb under the title, and ends framed on the glasses so the % labels read on a phone
+    fy = TAP[1] + 200
+    fronts = [partial(p, s.f[i])[-1] for i, (p, tg) in enumerate(EDGES) if 0 < s.f[i] < LEN[i]]
+    if fronts: fy = max(q[1] for q in fronts)
+    elif any(v > 0 for v in s.v.values()): fy = 1300
+    if t >= t_win - 1.0: fy = 1300
+    CAM['y'] += (fy - CAM['y']) * 0.06
+    z = 1.12
+    sy = 900; cx = 506 + 5 * math.sin(t * 0.9); cy = CAM['y']
+    top = sy + (TAP[1] - 100 - cy) * z            # screen y of the tap's top
+    if top < 330: cy -= (330 - top) / z
+    # finish: title makes way, camera pushes in on the glasses
+    fin = min(1.0, max(0.0, (t - (t_win - 1.0)) / 0.8)); fin = fin * fin * (3 - 2 * fin)
+    z = z + (1.25 - z) * fin; cy = cy + (1290 - cy) * fin; sy = sy + (1000 - sy) * fin
+    sx = 540; cy += 6 * math.sin(t * 1.3)
+    cr.save(); cr.translate(sx, sy); cr.rotate(0.006 * math.sin(t * 0.7)); cr.scale(z, z); cr.translate(-cx, -cy)
+    # blueprint grid behind the rig (world space, moves with the camera)
+    cr.set_line_width(1.2); cr.set_source_rgba(0.45, 0.65, 1.0, 0.10)
+    for gx in range(-200, 1300, 36): cr.move_to(gx, -200); cr.line_to(gx, 1900)
+    for gy in range(-200, 1900, 36): cr.move_to(-200, gy); cr.line_to(1300, gy)
+    cr.stroke()
     cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_join(cairo.LINE_JOIN_ROUND)
     # pipes: outline, glass tube
     for p, tg in EDGES:
@@ -217,19 +241,22 @@ def draw(cr, s, t, win, t_win):
         cr.arc(x, y1 + 52, 33, 0, 2 * math.pi)
         cr.set_source_rgb(*((1, 0.8, 0.15) if gold else (0.95, 0.97, 1))); cr.fill()
         text_c(cr, k, x, y1 + 70, 48, fill=(0.08, 0.1, 0.2), stroke=0)
+    cr.restore()
     # text
-    text_c(cr, 'WHICH GLASS', 540, 150, 104, fill=(1, 1, 1), stroke=12)
-    text_c(cr, 'FILLS FIRST?', 540, 262, 104, fill=(1, 0.82, 0.2), stroke=12)
-    if t < T_Q:
-        n = 3 - int(t)
-        sc = 1 + 0.25 * max(0, 1 - (t % 1) * 4)
-        text_c(cr, 'GUESS NOW', 500, 1532, 64, fill=(1, 1, 1), stroke=8)
-        cr.save(); cr.translate(690, 1510); cr.scale(sc, sc)
-        cr.arc(0, 0, 40, 0, 2 * math.pi); cr.set_source_rgba(1, 0.3, 0.3, 0.95); cr.fill()
-        text_c(cr, str(n), 0, 22, 60, fill=(1, 1, 1), stroke=0); cr.restore()
+    ta = 1 - min(1.0, max(0.0, (t - (t_win - 1.0)) / 0.4))
+    if ta > 0:
+        text_c(cr, 'WHICH GLASS', 540, 150, 104, fill=(1, 1, 1), stroke=12, alpha=ta)
+        text_c(cr, 'FILLS FIRST?', 540, 262, 104, fill=(1, 0.82, 0.2), stroke=12, alpha=ta)
+    if t < 2.6:
+        al = min(1, (2.6 - t) * 3)
+        cr.save(); cr.set_source_rgba(0.02, 0.03, 0.08, 0.85 * al)
+        x0, y0, w0, h0, r0 = 300, 1362, 480, 92, 30
+        cr.new_sub_path(); cr.arc(x0 + w0 - r0, y0 + r0, r0, -math.pi / 2, 0); cr.arc(x0 + w0 - r0, y0 + h0 - r0, r0, 0, math.pi / 2)
+        cr.arc(x0 + r0, y0 + h0 - r0, r0, math.pi / 2, math.pi); cr.arc(x0 + r0, y0 + r0, r0, math.pi, 3 * math.pi / 2); cr.close_path(); cr.fill(); cr.restore()
+        text_c(cr, 'GUESS NOW!', 540, 1436, 74, fill=(1, 1, 1), stroke=9, alpha=al)
     if t >= t_win:
         a = min(1, (t - t_win) * 4)
-        text_c(cr, f'{win} WINS!', 540, 1535, 72, fill=(1, 0.82, 0.2), stroke=10, alpha=a)
+        text_c(cr, f'{win} WINS!', 540, 300, 150, fill=(1, 0.82, 0.2), stroke=10, alpha=a)
 
 
 def render(out, stills=False):
@@ -242,7 +269,7 @@ def render(out, stills=False):
     ff = None
     if not stills:
         ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                               '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', '/tmp/pipes/v.mp4'], stdin=subprocess.PIPE)
+                               '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '12', '-preset', 'slow', '-tune', 'animation', '/tmp/pipes/v.mp4'], stdin=subprocess.PIPE)
     nf = int(T_END * FPS); flows = []
     for fi in range(nf):
         t = fi / FPS
@@ -273,7 +300,7 @@ def audio(ev, dur, t_win, out, sr=44100):
         i = int(t0 * sr); m = min(len(sig), n - i)
         if m > 0: a[i:i + m] += sig[:m]
     tt = lambda d: np.arange(int(d * sr)) / sr
-    for k in range(3):                         # countdown ticks
+    for k in range(0):                         # (countdown removed)
         x = tt(0.08); add(0.5 * np.sin(2 * np.pi * 1500 * x) * np.exp(-x * 60), k)
     x = tt(0.35); add(0.35 * rng.standard_normal(len(x)) * np.exp(-x * 9), T_Q)   # tap squeak/whoosh
     # running water: band-limited noise with gurgle

@@ -43,7 +43,7 @@ def cam(t):
     def cy(j): return MS[j][1] * 0.5
     x = cx(a) * (1 - f) + cx(b) * f; y = math.exp(math.log(cy(a)) * (1 - f) + math.log(cy(b)) * f)
     # intro: slow push on the person
-    if t < T0: span *= 1 + 0.15 * (1 - t / T0)
+    if t < T0: span *= 1 + 2.2 * (1 - t / T0) ** 2   # fast push-in on the person (hook)
     return span, x, y, i
 
 
@@ -290,11 +290,11 @@ def main():
         return
     tmp = out + '.v.mp4'
     ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
+                           '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '12', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
     for i in range(int(DUR * FPS)): ff.stdin.write(frame(i / FPS, stars).tobytes())
     ff.stdin.close(); ff.wait()
     audio(out + '.wav')
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', tmp, '-i', out + '.wav', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', out], check=True)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', tmp, '-i', out + '.wav', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5', '-c:a', 'aac', '-b:a', '192k', '-shortest', out], check=True)
     print('done', out, DUR)
 
 

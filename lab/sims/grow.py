@@ -6,11 +6,11 @@ import numpy as np
 import cairo
 
 W, H, FPS = 1080, 1920, 30
-CX, CY, RR = 540.0, 905.0, 400.0     # arena
-R0, GROW = 32.0, 1.045
+CX, CY, RR = 540.0, 860.0, 400.0     # arena
+R0, GROW = 70.0, 1.055
 G = 1500.0
 DT = 1 / 600
-T_INTRO = 1.0
+T_INTRO = 0.0
 HOLD = 2.6
 PENTA = [0, 2, 4, 7, 9]
 
@@ -78,16 +78,21 @@ def render(seed, out, stills=None):
     ff = None
     if not stills:
         ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                               '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', '/tmp/grow/v.mp4'], stdin=subprocess.PIPE)
+                               '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '12', '-preset', 'slow', '-tune', 'animation', '/tmp/grow/v.mp4'], stdin=subprocess.PIPE)
     trail = []
     full_i = n_intro + len(frames) - 1
     for i, (ts, p, r, k) in enumerate(seq):
         t = i / FPS
         trail.append((p.copy(), r, k)); trail = trail[-10:]
         # background
-        g = cairo.LinearGradient(0, 0, 0, H); g.add_color_stop_rgb(0, 0.04, 0.03, 0.09); g.add_color_stop_rgb(1, 0.01, 0.01, 0.03)
+        g = cairo.LinearGradient(0, 0, 0, H); g.add_color_stop_rgb(0, 0.13, 0.07, 0.26); g.add_color_stop_rgb(1, 0.04, 0.02, 0.10)
         cr.set_source(g); cr.paint()
         col = hue(k)
+        # opening: camera starts tight on the ball and pulls out to the whole circle (hook)
+        oz = 1.0 + 1.6 * (1 - min(1.0, t / 1.3)) ** 2
+        cr.save(); cr.translate(p[0], p[1]); cr.scale(oz, oz); cr.translate(-p[0] + (CX - p[0]) * 0 , -p[1])
+        if oz > 1.0:
+            k_ = (oz - 1.0) / 1.6; cr.translate((CX - p[0]) * (1 - k_) * 0, 0)
         # arena glow + ring
         rg = cairo.RadialGradient(CX, CY, RR * 0.6, CX, CY, RR * 1.25)
         rg.add_color_stop_rgba(0, *col, 0.0); rg.add_color_stop_rgba(0.8, *col, 0.10); rg.add_color_stop_rgba(1, *col, 0.0)
@@ -107,15 +112,16 @@ def render(seed, out, stills=None):
         bg.add_color_stop_rgb(0, min(1, col[0] + .45), min(1, col[1] + .45), min(1, col[2] + .45)); bg.add_color_stop_rgb(1, col[0] * .75, col[1] * .75, col[2] * .75)
         cr.arc(p[0], p[1], r, 0, 2 * math.pi); cr.set_source(bg); cr.fill()
         cr.arc(p[0], p[1], r, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, 0.9); cr.set_line_width(max(3, r * 0.04)); cr.stroke()
+        cr.restore()
         # HUD
         text_c(cr, 'IT GROWS EVERY BOUNCE', 540, 165, 84, fill=(1, 1, 1), stroke=11)
         text_c(cr, 'HOW MANY TO FILL IT?', 540, 265, 84, fill=(1, 0.82, 0.2), stroke=11)
         pct = int(min(100, (r * r) / (RR * RR) * 100))
         if i >= full_i: pct = 100
         sc = 1 + 0.18 * flash
-        cr.save(); cr.translate(540, 1462); cr.scale(sc, sc)
+        cr.save(); cr.translate(540, 1400); cr.scale(sc, sc)
         text_c(cr, f'{k}', 0, 0, 120, fill=(1, 1, 1), stroke=12); cr.restore()
-        text_c(cr, 'BOUNCES', 540, 1522, 44, fill=(0.8, 0.85, 1), stroke=7)
+        text_c(cr, 'BOUNCES', 540, 1450, 44, fill=(0.8, 0.85, 1), stroke=7)
         # fill bar under the title
         bx, by, bw, bh = 290, 312, 500, 22
         cr.rectangle(bx, by, bw, bh); cr.set_source_rgba(1, 1, 1, 0.15); cr.fill()

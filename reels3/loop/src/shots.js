@@ -223,7 +223,7 @@ function s_jump({ makeStage }) {
     for (let i = 0; i < 2; i++) H.scr.draw(t, lv, t > tJ ? 'CAR!' : 'LOOP SIGNAL', t > tJ ? '#ffd23d' : '#4dffa6');
     const u = easeInOut(t / D(9));
     lookAt(c, lerpV([-2.8, 2.3, -4.6], [-2.4, 2.6, -5.4], u), V(1.5, 1.2, 2.0));
-    H.p.position.set(-0.4, 2.3, 0.6); H.p.lookAt(c.position);
+    H.p.position.set(1.2, 2.15, 1.0); H.p.lookAt(c.position);
     if (t > tJ) addShake(c, t, 2 * Math.exp(-(t - tJ) * 4), 9);
     return { bloom: 1.4, exposure: 1.2 };
   } };
@@ -345,7 +345,7 @@ function s_end({ makeStage }) {
     const g = 0.5 + 0.5 * Math.sin(t * 5);
     W.cuts.userData.tar.emissive.setRGB(0.1 * g, 0.55 * g, 1.0 * g);
     const u = easeInOut(t / D(16));
-    lookAt(c, lerpV([2.9, 0.6, 4.4], [4.6, 5.2, 8.4], u), lerpV([LOOP.x, 0, LOOP.z], [1.2, 0.4, -2], u));
+    lookAt(c, lerpV([2.6, 0.6, 4.4], [2.4, 5.0, 8.6], u), lerpV([LOOP.x, 0, LOOP.z], [1.4, 0.2, -1], u));
     return { bloom: 1.5, exposure: 1.1 };
   } };
 }
