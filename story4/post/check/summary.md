@@ -28,6 +28,7 @@
 | football.json | cramp-v2 | FAIL | NO CLIP SCAN; STORY NOT CONFIRMED |
 | football.json | spray-v1 | FAIL | NO CLIP SCAN |
 | football.json | leather-v1 | FAIL | NO CLIP SCAN |
+| football.json | mow-v1 | PASS |  |
 | markets.json | cash-v2 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 38.12 s |
 | markets.json | burn-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.0 s |
 | markets.json | shred-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 7% of frames (words/banners run off screen); NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.0 s |
