@@ -1,0 +1,104 @@
+{
+ "title": "Why Do Bricks Have Holes",
+ "duration": 18.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why do bricks have holes in them?",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "First: a solid brick is heavy.",
+   "at": 1.8,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Holes save clay and weight.",
+   "at": 3.8,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Second: in the kiln, a solid brick stays raw in the middle.",
+   "at": 5.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Holes let the heat in, so it bakes evenly.",
+   "at": 8.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Third: wet mortar squeezes into the holes and sets like pins.",
+   "at": 10.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The wall locks together!",
+   "at": 12.6,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 33
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Factories push clay through a die with rods, then wire-cut it.",
+   "at": 14.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "So next time you see a brick, ask:",
+   "at": 16.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 31
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
