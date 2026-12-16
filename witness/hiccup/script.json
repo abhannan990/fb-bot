@@ -1,0 +1,84 @@
+{
+ "title": "He Hiccupped for 68 Years",
+ "duration": 16.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "In nineteen twenty two, a farmer started hiccupping. For sixty eight years.",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "A three hundred fifty pound hog fell on him.",
+   "at": 3.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Twenty to forty hiccups a minute. Day and night.",
+   "at": 5.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Over four hundred thirty million hiccups.",
+   "at": 7.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Four thousand letters with cures. None worked.",
+   "at": 9.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Each hic is your diaphragm jerking, then your vocal cords slamming shut.",
+   "at": 11.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Then one morning in nineteen ninety... they stopped.",
+   "at": 14.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 9
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.1
+  ]
+ },
+ "fx": {}
+}

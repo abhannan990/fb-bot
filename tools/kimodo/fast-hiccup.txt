@@ -1,0 +1,4 @@
+hc_hiccup | 5 | An old man stands and hiccups repeatedly, his chest and shoulders jerking up sharply about once a second, he puts a hand over his mouth, annoyed.
+hc_fall | 4 | A man bends down and lifts something very heavy with both arms, staggers, then falls backward onto the ground and lies there.
+hc_read | 5 | An old man stands holding a letter in both hands in front of his chest, reads it, then shakes his head and drops his hands.
+hc_relief | 5 | An old man stands still, waits, slowly takes a deep breath, his shoulders relax and he smiles with relief.
