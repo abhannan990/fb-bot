@@ -1,0 +1,11 @@
+# cramp-v2 blunder review (Claude, 16 Dec, from the full reelcheck sheet + stills at phone size)
+- 0.0-0.9 player going down, calf glowing red, hook "WHY DOES IT LOCK?" top 5%: OK (fixed: hook was 72 px and ran off both edges; now 54 px, moved above his head).
+- 0.9-2.3 low close on calf + face: OK (fixed: hook covered his eyes; camera pulled back, label moved to top 5%).
+- 2.3-3.1 holding the calf on the grass "THAT'S A CRAMP": OK.
+- 3.1-6.5 x-ray muscle fibres + nerve, label NERVE -> FIBRES: OK, named by the label + voice.
+- 6.5-10.2 tired player bent over, then jumpy nerve pulses, TIRED NERVES: OK (swipe blur at the cut only).
+- 10.2-12.2 fibres lock red and tremble, CAN'T LET GO: OK.
+- 12.2-14.6 water drops + salt cubes leave the muscle, WATER + SALT LOST: OK, labelled.
+- 14.6-17.9 sitting stretch, toes up, then fibres relax, STRETCH IT / MUSCLE LETS GO: OK.
+- 17.9-19.8 sprinting again, loops into frame 1: OK. Mouths closed/neutral, no teeth issues, no props poking through.
+- Removed from v1: sweat drops (read as acne), outro "tell me below" (comment question moved to the description).
