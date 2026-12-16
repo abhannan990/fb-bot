@@ -15,7 +15,8 @@ BEATS = [   # growth rules: 18-25 s, strangest moment first, last line loops int
     (2, 2.4, [(0.0, N, 'The Bank of England calls it a Titan. The million-pound ones are Giants.', E(0.95))]),
     (3, 2.2, [(0.0, N, 'Six banks in Scotland and Northern Ireland print their own pound notes.', E(0.95))]),
     (4, 1.8, [(0.0, N, 'Every pound they print must be backed, pound for pound.', E(0.95))]),
-    (5, 1.8, [(0.0, N, 'And part of that backing is giant notes... like this one.', E(1.0, 0.3, 21))]),
+    (5, 2.2, [(0.0, N, 'And part of that backing is giant notes, locked in a vault.', E(0.95))]),
+    (6, 2.4, [(0.0, N, "That's why a Scottish fiver is as safe as an English one... because of notes like this.", E(1.0, 0.3, 21))]),
 ]
 beats, lines, t, n = [], [], 0.0, 0
 for shot, dur, ls in BEATS:

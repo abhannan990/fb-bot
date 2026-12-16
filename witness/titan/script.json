@@ -1,6 +1,6 @@
 {
  "title": "The 100 Million Pound Banknote",
- "duration": 11.6,
+ "duration": 14.4,
  "lines": [
   {
    "id": "l1",
@@ -55,8 +55,18 @@
   {
    "id": "l6",
    "who": "narrator",
-   "text": "And part of that backing is giant notes... like this one.",
+   "text": "And part of that backing is giant notes, locked in a vault.",
    "at": 9.8,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's why a Scottish fiver is as safe as an English one... because of notes like this.",
+   "at": 12.0,
    "post": 0.05,
    "emo": 1.0,
    "cfg": 0.3,
