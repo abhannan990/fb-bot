@@ -28,6 +28,10 @@ jobs:
           print("SNIPPET", d["snippet"]["title"], "| cat", d["snippet"].get("categoryId"), "| dur", d["contentDetails"]["duration"], "| lang", d["snippet"].get("defaultAudioLanguage"))
           print("PROC", json.dumps(d.get("processingDetails", {})))
           for h in U.history(tok, pages=1)[:12]: print("HIST", h.get("uploaded"), h.get("views"), h.get("title", "")[:60])
+          if j.get("title"):
+              sn = d["snippet"]; body = {"id": v, "snippet": {"title": j["title"], "description": sn.get("description", ""), "tags": sn.get("tags", []), "categoryId": sn.get("categoryId", "27"), "defaultLanguage": sn.get("defaultLanguage", "en")}}
+              r = requests.put("https://www.googleapis.com/youtube/v3/videos?part=snippet", headers={"Authorization": f"Bearer {tok}"}, json=body, timeout=60)
+              print("TITLE", r.status_code, r.text[:200])
           if j.get("thumb"):
               r = requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={v}",
                                 headers={"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"}, data=open(j["thumb"], "rb").read(), timeout=60)
