@@ -17,7 +17,7 @@ BEATS = [   # growth rules: 18-25 s, strangest moment first, last line runs into
     (5, 1.8, [(0.0, N, 'Everyone copied it.', E(1.0, 0.3, 31))]),                               # shelf boxes flip to yellow
     (6, 2.4, [(0.0, N, 'Today, about three out of four pencils sold in America are yellow.', E(0.9))]),   # 4 pencils, 3 yellow
     (7, 2.2, [(0.0, N, 'Lead goes in a wood sandwich, gets cut, then painted yellow.', E(0.9))]),        # factory
-    (8, 2.0, [(0.0, N, 'So next time you grab one, ask:', E(1.0, 0.3, 31))]),                   # girl writing, looks at pencil
+    (8, 3.0, [(0.0, N, 'So that yellow pencil in your bag is still copying a royal pencil from the 1890s.', E(1.0, 0.3, 31))]),                   # girl writing, looks at pencil
 ]
 beats, lines, t, n = [], [], 0.0, 0
 for shot, dur, ls in BEATS:
