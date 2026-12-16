@@ -1,11 +1,11 @@
 {
  "title": "Sent to Police for a $2 Bill",
- "duration": 14.2,
+ "duration": 21.2,
  "lines": [
   {
    "id": "l1",
    "who": "narrator",
-   "text": "She paid for lunch with this...",
+   "text": "She tried to buy lunch with this two-dollar bill...",
    "at": 0.0,
    "post": 0.05,
    "emo": 1.0,
@@ -16,7 +16,7 @@
    "id": "l2",
    "who": "narrator",
    "text": "and got sent to the police.",
-   "at": 1.6,
+   "at": 2.2,
    "post": 0.05,
    "emo": 1.0,
    "cfg": 0.3,
@@ -25,8 +25,8 @@
   {
    "id": "l3",
    "who": "narrator",
-   "text": "The school said it was fake.",
-   "at": 3.2,
+   "text": "The lunch line said it was fake.",
+   "at": 3.8,
    "post": 0.05,
    "emo": 0.95,
    "cfg": 0.35,
@@ -35,8 +35,8 @@
   {
    "id": "l4",
    "who": "narrator",
-   "text": "It was a real nineteen fifty-three note from her grandma.",
-   "at": 4.8,
+   "text": "It was a nineteen fifty-three note from her grandma.",
+   "at": 5.6,
    "post": 0.05,
    "emo": 0.95,
    "cfg": 0.35,
@@ -45,28 +45,48 @@
   {
    "id": "l5",
    "who": "narrator",
-   "text": "Two-dollar bills paused from sixty-six to seventy-six,",
-   "at": 7.4,
-   "post": 0.05,
-   "emo": 0.9,
-   "cfg": 0.35,
-   "seed": 7
-  },
-  {
-   "id": "l6",
-   "who": "narrator",
-   "text": "and so few get spent, new ones are printed only every few years.",
-   "at": 9.8,
+   "text": "An officer traced it to a corner shop, then took it to a bank.",
+   "at": 8.2,
    "post": 0.05,
    "emo": 0.95,
    "cfg": 0.35,
    "seed": 7
   },
   {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The bank's verdict? Real money.",
+   "at": 11.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 25
+  },
+  {
    "id": "l7",
    "who": "narrator",
+   "text": "Two-dollar bills are still printed, but so few get spent, people think they're fake.",
+   "at": 13.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The officer brought the bill back... but she never got her lunch.",
+   "at": 16.6,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 27
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
    "text": "So when a kid pays with one...",
-   "at": 12.6,
+   "at": 19.6,
    "post": 0.05,
    "emo": 1.0,
    "cfg": 0.3,

@@ -7,3 +7,4 @@
 - 5 US $20 eaten vs 50% meter (3 angles): OK. Fixed: the bill was eaten over half while the meter said over half left -> eat 30%; tick removed (it covered the caption, then the label) - the green meter says it.
 - 6 fresh bundle drops into the trunk, lid swings toward shut -> loops to the opening: OK.
 Captions: every word present, none under the Shorts UI. Generic notes only (no copy of a real rupee design). No AI clips, no people.
+- Story complete: why would termites eat his life savings? -> notes are cotton and termites eat plant fibre (5 lakh gone) -> a bank offered to pay him back, and in the US a bill with over half left is swapped free. Re-watched 16 Dec 11:20 UTC under rule 0: the arc closes before the loop line.

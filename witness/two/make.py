@@ -10,14 +10,16 @@ import json, os
 H = os.path.dirname(os.path.abspath(__file__))
 N = 'narrator'
 E = lambda emo=0.7, cfg=0.35, seed=7: {'emo': emo, 'cfg': cfg, 'seed': seed}
-BEATS = [   # 16 Dec growth rules: 18-25 s, hook on the strangest moment, last line loops into the first
-    (0, 1.6, [(0.0, N, 'She paid for lunch with this...', E(1.0, 0.3, 21))]),
+BEATS = [   # 16 Dec rule 0: complete story (question -> answer -> payoff -> loop), ~86 words, hook on the strangest moment
+    (0, 2.2, [(0.0, N, 'She tried to buy lunch with this two-dollar bill...', E(1.0, 0.3, 21))]),
     (1, 1.6, [(0.0, N, 'and got sent to the police.', E(1.0, 0.3, 23))]),
-    (2, 1.6, [(0.0, N, 'The school said it was fake.', E(0.95))]),
-    (3, 2.6, [(0.0, N, 'It was a real nineteen fifty-three note from her grandma.', E(0.95))]),
-    (4, 2.4, [(0.0, N, 'Two-dollar bills paused from sixty-six to seventy-six,', E(0.9))]),
-    (5, 2.8, [(0.0, N, 'and so few get spent, new ones are printed only every few years.', E(0.95))]),
-    (6, 1.6, [(0.0, N, 'So when a kid pays with one...', E(1.0, 0.3, 21))]),
+    (2, 1.8, [(0.0, N, 'The lunch line said it was fake.', E(0.95))]),
+    (3, 2.6, [(0.0, N, 'It was a nineteen fifty-three note from her grandma.', E(0.95))]),
+    (4, 3.0, [(0.0, N, 'An officer traced it to a corner shop, then took it to a bank.', E(0.95))]),
+    (5, 1.8, [(0.0, N, "The bank's verdict? Real money.", E(1.0, 0.3, 25))]),
+    (6, 3.6, [(0.0, N, "Two-dollar bills are still printed, but so few get spent, people think they're fake.", E(0.95))]),
+    (7, 3.0, [(0.0, N, 'The officer brought the bill back... but she never got her lunch.', E(1.0, 0.3, 27))]),
+    (8, 1.6, [(0.0, N, 'So when a kid pays with one...', E(1.0, 0.3, 21))]),
 ]
 beats, lines, t, n = [], [], 0.0, 0
 for shot, dur, ls in BEATS:
