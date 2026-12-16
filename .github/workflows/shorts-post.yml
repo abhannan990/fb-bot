@@ -88,6 +88,6 @@ jobs:
           q = [m for m in q if os.path.exists(m["file"]) and m["file"] not in done_files]
           pick = next((m for m in q if passes(m)), None)
           if not pick: print("No queued reel passed the reel check: nothing posted this slot."); raise SystemExit
-          m = pick; vid, st = U.upload(m["file"], m, tok=tok)
+          m = pick; vid, st = U.upload(m["file"], m, cover=m.get("thumb"), tok=tok)   # "thumb": custom JPG (long 16:9 videos)
           print("POSTED https://youtube.com/shorts/" + vid, st.get("privacyStatus"), "| left in queue:", len(q) - 1)
           PY
