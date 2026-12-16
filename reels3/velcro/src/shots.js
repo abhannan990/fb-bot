@@ -4,7 +4,8 @@
 import * as THREE from 'three';
 import { loadCast, makeReal } from './realperson.js';
 import { strip, burr, alps, study, calendar, loomLine, strapPair, std, glow, seed, textPlate } from './velcroprops.js';
-import { kf, lerp, easeOut, easeIn, easeInOut, range, clamp, V, cam, place, shake } from './anim.js';
+import { kf, lerp, easeOut, easeIn, easeInOut, range, clamp, V, cam, place as place0, shake } from './anim.js';
+const place = (c, pos, look, roll = 0) => { c.userData.look = look; place0(c, pos, look, roll); };
 import { BEATS, CAPS, WORD } from './timing.js';
 
 const WANT = {
@@ -25,12 +26,12 @@ export const FADES = [];
 const B = i => BEATS[i][0], D = i => BEATS[i][1] - BEATS[i][0];
 const Wd = (w, lid, fb) => WORD[w + '@' + lid] ?? fb;
 export const LABELS = [
-  [Wd('1941', 'l2', B(1) + 0.3), B(2) - 0.05, '1941', 110, 50],
-  [Wd('burrs', 'l3', B(2) + 1.2), B(3) - 0.05, 'BURRS', 100, 52],
-  [Wd('hooks', 'l6', B(5) + 0.9), B(6) - 0.05, 'TINY HOOKS!', 80, 12],
-  [Wd('ten', 'l8', B(7) + 0.7), B(8) - 0.05, '10 YEARS', 100, 52],
-  [Wd('nylon', 'l9', B(8) + 1.2), B(9) - 0.05, 'NYLON LOOPS', 74, 12],
-  [Wd('thousands', 'l10', B(9) + 1.2), B(10) - 0.05, 'GRAB!', 110, 12],
+  [0, B(1) - 0.05, 'COPIED FROM A WEED?', 50, 12],
+  [Wd('1941', 'l2', B(1) + 0.1), B(2) - 0.05, '1941', 110, 50],
+  [Wd('burrs', 'l3', B(2) + 1.0), B(3) - 0.05, 'BURRS', 100, 52],
+  [Wd('hooks', 'l5', B(4) + 0.3), B(5) - 0.05, 'TINY HOOKS!', 80, 12],
+  [Wd('nylon', 'l7', B(6) + 0.8), B(7) - 0.05, 'NYLON LOOPS', 74, 12],
+  [Wd('thousands', 'l8', B(7) + 0.6), B(8) - 0.05, 'GRAB!', 110, 12],
 ];
 
 const DAD = () => makeReal({ who: 'real_dad', height: 1.78, idle: [0.3, 0.35], iris: 0x3a2a1a });
@@ -80,10 +81,10 @@ function s_hook({ makeStage }) {
   const P = pair(scene, 0.4, 0.14, 700, 0.02, 0x1a3f9a, 0x8fc8ff, { seed: 5 }); P.lo.position.y = 0.004;
   const c = hi(cam(30)); const T = D(0);
   return { scene, camera: c, update(t) {
-    const peel = 0.3 * easeOut(range(t, 0.45, T - 0.1));
+    const peel = 0.3 * easeOut(range(t, 0.08, T - 0.05));
     P.set(1, peel, t); P.hinge.position.y += 0.004;
     const k = easeInOut(t / T); place(c, [lerp(0.12, 0.08, k), lerp(0.1, 0.085, k), lerp(0.46, 0.38, k)], [lerp(0.08, 0.05, k), lerp(0.045, 0.055, k), 0]);
-    if (t > 0.45) addShake(c, t, 0.5 * Math.exp(-(t - 0.45) * 3), 2);
+    if (t > 0.08) addShake(c, t, 0.5 * Math.exp(-(t - 0.08) * 3), 2);
     return { bloom: 0.15, exposure: 1.0, dof: { focus: c.position.distanceTo(V(0, 0.04, 0)), aperture: 0.0012, maxblur: 0.005 } };
   } };
 }
@@ -105,7 +106,7 @@ function s_walk({ makeStage }) {
     const ang = lerp(0.35, 2.7, k), dist = lerp(3.4, 2.0, k);
     place(c, [h.x + Math.sin(ang) * dist, h.y + lerp(0.2, -0.15, k), h.z + Math.cos(ang) * dist], [h.x, h.y - lerp(0.35, 0.3, k), h.z - 0.2]);
     return { bloom: 0.2, exposure: 1.05 };
-  } };
+  }, alt(t) { const h = p.headPos(); place(c, [h.x + 0.9, h.y - 0.05, h.z - 1.9], [h.x, h.y - 0.4, h.z]); } };
 }
 
 // ============ 2: back home his trousers are covered in burrs (he picks at them) ============
@@ -130,7 +131,7 @@ function s_burrs({ makeStage }) {
     const hp = p.B.Hips.getWorldPosition(V()), k = easeInOut(t / T);
     place(c, [hp.x + lerp(0.6, 0.45, k), hp.y + lerp(0.3, 0.1, k), hp.z + lerp(3.0, 2.3, k)], [hp.x, hp.y + lerp(0.15, -0.05, k), hp.z]);
     return { bloom: 0.25, exposure: 1.1, dof: { focus: c.position.distanceTo(hp), aperture: 0.0015, maxblur: 0.008 } };
-  } };
+  }, alt(t) { const hp = p.B.Hips.getWorldPosition(V()); place(c, [hp.x + 0.75, 0.62, hp.z + 1.25], [hp.x, 0.5, hp.z]); } };
 }
 
 // ============ 3: why did they stick? — one burr hooked into his wool trousers, macro orbit ============
@@ -139,7 +140,7 @@ function s_why({ makeStage }) {
   seed(21); const wool = strip('loop', 0.6, 0.6, 1600, 0.022, 0x6a6458, { baseMat: std(0x5a554a, { roughness: 1 }) }); scene.add(wool);
   const b = burr(0.06); b.position.set(0, 0.05, 0); scene.add(b);
   const rim = new THREE.PointLight(0xffe0a8, 1.4, 1.2, 1.5); rim.position.set(-0.2, 0.25, -0.2); scene.add(rim);
-  const c = hi(cam(30)); const T = D(3);
+  const c = hi(cam(30)); const T = D(0);
   return { scene, camera: c, update(t) {
     b.rotation.y = t * 0.2; b.position.y = 0.05 + Math.sin(t * 9) * 0.002 * range(t, 0.8, 1.6);   // tug: it won't come off
     const k = easeInOut(t / T), ang = lerp(-0.6, 0.7, k);
@@ -155,10 +156,10 @@ function s_scope({ makeStage }) {
   const key = faceKey(scene, p, 2.4, 0xffd8a0);
   const lampL = new THREE.PointLight(0xffd08a, 1.5, 2.2, 1.6); lampL.position.set(-0.35, 1.15, 0.0); scene.add(lampL);
   const isK = CL.scope.includes('kimodo');
-  const c = hi(cam(32)); const T = D(4);
+  const c = hi(cam(32)); const T = D(3);
   return { scene, camera: c, update(t) {
     p.tick(t); p.setPose({ clip: CL.scope, from: isK ? 0.4 : 0.3, speed: 1.0, seat: { ref: isK ? 0.4 : 0.3, y: 0.5 } });
-    live(p, { brow: lerp(0, 0.8, range(t, D(4) * 0.6, D(4))), look: [0, -0.5] }, t, 6); key();
+    live(p, { brow: lerp(0, 0.8, range(t, D(3) * 0.6, D(3))), look: [0, -0.5] }, t, 6); key();
     p.root.updateMatrixWorld(true);
     const h = p.headPos();
     // microscope eyepiece follows his head (it sits just under his eye), on the desk top
@@ -180,7 +181,7 @@ function s_micro({ makeStage }) {
   seed(31); const wool = strip('loop', 0.5, 0.5, 900, 0.03, 0x8a8070, { baseMat: std(0x7a7060, { roughness: 1 }) }); scene.add(wool);
   seed(32); const hooks = strip('hook', 0.5, 0.5, 110, 0.05, 0x9a8a3a, { r: 0.04, baseMat: std(0x6a5a2a, { roughness: 1 }) }); hooks.rotation.x = Math.PI; scene.add(hooks);
   const c = cam(34); scene.add(c); scopeRing(c); hi(c, 120);
-  const T = D(5);
+  const T = D(4);
   return { scene, camera: c, update(t) {
     const g = easeInOut(range(t, 0.2, 1.4)); hooks.position.y = lerp(0.1, 0.055, g);
     hooks.set((i, b) => ({ s: 1, tilt: Math.sin(i * 1.3 + t * 6) * 0.08 * (1 - g) }));
@@ -198,7 +199,7 @@ function s_copy({ makeStage }) {
   hk.position.set(-0.1, 0.8, 0.3); lo.position.set(0.1, 0.8, 0.3); scene.add(hk, lo);
   const pH = textPlate('HOOKS', 0.12, 0.035, '#ffffff', '#2a6ad8'), pL = textPlate('LOOPS', 0.12, 0.035, '#ffffff', '#e0702a'); scene.add(pH, pL);
   const tagH = glow(0x7fb8ff, 0.12), tagL = glow(0xffb07a, 0.12); scene.add(tagH, tagL);
-  const c = hi(cam(30)); const T = D(6);
+  const c = hi(cam(30)); const T = D(5);
   return { scene, camera: c, update(t) {
     const m = easeInOut(range(t, T * 0.55, T * 0.85));
     hk.position.set(lerp(-0.1, 0, m), 0.8 + m * 0.03, 0.3); hk.rotation.z = m * Math.PI; lo.position.set(lerp(0.1, 0, m), 0.8, 0.3);
@@ -218,7 +219,7 @@ function s_years({ makeStage }) {
   const { scene } = studyStage(makeStage);
   const cal = calendar(); cal.position.set(-0.3, 1.45, -0.94); scene.add(cal);
   const lampL = new THREE.PointLight(0xffd08a, 1.2, 2.4, 1.6); lampL.position.set(-0.3, 1.5, -0.4); scene.add(lampL);
-  const c = hi(cam(32)); const T = D(7);
+  const c = hi(cam(32)); const T = D(0);
   return { scene, camera: c, update(t) {
     const yrs = clamp((t - 0.1) / (T - 0.4)) * 10, y = Math.floor(yrs), f = yrs - y;
     cal.set(1941 + Math.min(10, y), y >= 10 ? 0 : f);
@@ -233,7 +234,7 @@ function s_loom({ makeStage }) {
   floorPlane(scene, 0x30343c);
   seed(51); const ln = loomLine(2.4); scene.add(ln);
   const sp = glow(0xffc070, 0.08); scene.add(sp);
-  const c = hi(cam(32)); const T = D(8);
+  const c = hi(cam(32)); const T = D(6);
   return { scene, camera: c, update(t) {
     ln.update(t);
     sp.position.set(0.15, 0.89, Math.sin(t * 13) * 0.2); sp.material.opacity = 0.4 + 0.5 * Math.max(0, Math.sin(t * 10));
@@ -243,13 +244,12 @@ function s_loom({ makeStage }) {
     return { bloom: 0.3, exposure: 1.05 };
   } };
 }
-export const INCUTS = { 8: [0.45] };
 
 // ============ 9: x-ray — press them together, thousands of hooks grab on ============
 function s_press({ makeStage }) {
   const scene = xrayStage(makeStage);
   const P = pair(scene, 0.5, 0.3, 500, 0.05, 0x7fe8ff, 0xffa84a, { seed: 61, hook: { mat: xMat(0x7fe8ff, 0x2aa8ff), baseMat: xMat(0x2a6aa8, 0x0a3a7a) }, loop: { mat: xMat(0xffb070, 0xff6a1a), baseMat: xMat(0x8a4a2a, 0x5a2a0a) } });
-  const c = hi(cam(32)); const T = D(9), hit = 0.7;
+  const c = hi(cam(32)); const T = D(7), hit = 0.7;
   return { scene, camera: c, update(t) {
     const press = easeIn(range(t, 0.05, hit));
     P.set(press, 0, t); P.hinge.position.y += (1 - press) * 0.05;
@@ -265,7 +265,7 @@ function s_rip({ makeStage }) {
   const scene = xrayStage(makeStage);
   const P = pair(scene, 0.5, 0.3, 500, 0.05, 0x7fe8ff, 0xffa84a, { seed: 61, hook: { mat: xMat(0x7fe8ff, 0x2aa8ff), baseMat: xMat(0x2a6aa8, 0x0a3a7a) }, loop: { mat: xMat(0xffb070, 0xff6a1a), baseMat: xMat(0x8a4a2a, 0x5a2a0a) } });
   const sparks = []; for (let i = 0; i < 6; i++) { const s = glow(0xffffff, 0.05); scene.add(s); sparks.push(s); }
-  const c = hi(cam(32)); const T = D(10);
+  const c = hi(cam(32)); const T = D(8);
   return { scene, camera: c, update(t) {
     const peel = easeInOut(range(t, 0.2, T - 0.1));
     P.set(1, peel, t);
@@ -285,7 +285,7 @@ function s_end({ makeStage }) {
   const sp = strapPair(0.26, 0.08); scene.add(sp);
   const key = faceKey(scene, p, 2.2, 0xffd8b0);
   const isK = CL.rip.includes('kimodo');
-  const c = hi(cam(32)); const T = D(11);
+  const c = hi(cam(32)); const T = D(9);
   let d0 = null;
   return { scene, camera: c, update(t) {
     p.tick(t); p.setPose({ clip: CL.rip, from: isK ? 0.3 : 0.5, speed: 1.0 });
@@ -307,5 +307,18 @@ function s_end({ makeStage }) {
   } };
 }
 
-const FN = [s_hook, s_walk, s_burrs, s_why, s_scope, s_micro, s_copy, s_years, s_loom, s_press, s_rip, s_end];
-export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, build: FN[i], cuts: (INCUTS[i] || []).map(f => (b - a) * f) }));
+const FN = [s_hook, s_walk, s_burrs, s_scope, s_micro, s_copy, s_loom, s_press, s_rip, s_end];
+// growth rules: a cut every ~1 s. Shots over 1.5 s get a real in-shot cut at half: the camera jumps to a closer,
+// rotated angle on the same subject (works for every shot because place() records what the camera looks at).
+const CUTF = i => (i === 6 ? null : BEATS[i][1] - BEATS[i][0] > 1.5 ? 0.5 : null);
+export const SHOTS = BEATS.map(([a, b], i) => {
+  const f = CUTF(i), ct = f ? (b - a) * f : null, ang = { 1: -0.7, 5: 0.0 }[i] ?? (i % 2 ? 0.45 : -0.45);
+  return { start: a, end: b, cuts: ct ? [ct] : i === 6 ? [(b - a) * 0.45] : [], build(arg) {
+    const sh = FN[i](arg), up = sh.update, c = sh.camera;
+    sh.update = t => { const r = up(t) || {};
+      if (ct !== null && t >= ct && sh.alt) sh.alt(t);
+      else if (ct !== null && t >= ct && c.userData.look) { const L = V(...c.userData.look), off = c.position.clone().sub(L);
+        off.applyAxisAngle(V(0, 1, 0), ang).multiplyScalar(0.72); c.position.copy(L).add(off); c.lookAt(L); if (r.dof) r.dof = { ...r.dof, focus: r.dof.focus * 0.72 }; }
+      return r; };
+    return sh; } };
+});
