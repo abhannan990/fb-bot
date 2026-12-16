@@ -1,0 +1,84 @@
+{
+ "title": "Why Old Footballs Hurt in the Rain",
+ "duration": 14.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Heading this ball in the rain really hurt.",
+   "at": 0.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Old footballs were leather, stitched around a rubber bladder.",
+   "at": 1.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 31
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "And leather is like a sponge.",
+   "at": 4.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "In the rain, it soaked up water, and the ball got much heavier.",
+   "at": 6.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Today's balls have plastic-coated panels, so water can't soak in.",
+   "at": 8.6,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Same weight, rain or shine.",
+   "at": 11.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "But back then, one header...",
+   "at": 13.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

@@ -1,0 +1,2 @@
+fb_header | 5 | A person stands, looks up, takes a small jump and heads a ball with the forehead, then lands and staggers back holding the forehead with one hand in pain.
+fb_headrub | 5 | A person stands and rubs the forehead with the right hand, wincing, shaking the head slowly.
