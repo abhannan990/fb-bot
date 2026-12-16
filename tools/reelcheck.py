@@ -35,7 +35,7 @@ T = dict(
     flicker=18.0,
     ui_text_frac=0.15,   # bottom zone starts at 77% height (Shorts title/channel/description), right 13% buttons
     lufs_lo=-17.0, lufs_hi=-11.0,
-    dur_min=0.0, dur_max=28.0,   # growth rules 16 Dec: explainers 18-25 s (hard 28 s); story profile 55-90 s
+    dur_min=0.0, dur_max=35.0,   # 16 Dec: explainers 18-35 s (complete story first); story profile 55-90 s
 )
 
 
@@ -232,8 +232,10 @@ def check(path, sheet=None, strict=False):
     rv = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "story4", "post", "check", os.path.splitext(m["file"])[0] + ".review.md")
     if REQUIRE_REVIEW and not os.path.exists(rv):
         fails.append(f"NO BLUNDER REVIEW: write story4/post/check/{os.path.splitext(m['file'])[0]}.review.md (see growth-rules)")
+    elif REQUIRE_REVIEW and "story complete" not in open(rv).read().lower():
+        fails.append("STORY NOT CONFIRMED: review.md needs a line 'Story complete: <question> -> <answer> -> <payoff>' (person 16 Dec: 21 s reels felt cut off)")
     if lufs is None or not (T["lufs_lo"] <= lufs <= T["lufs_hi"]): fails.append(f"LOUDNESS {lufs} LUFS (want -14)")
-    if not (T["dur_min"] <= m["dur"] <= T["dur_max"]): fails.append(f"LENGTH {m['dur']} s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone")
+    if not (T["dur_min"] <= m["dur"] <= T["dur_max"]): fails.append(f"LENGTH {m['dur']} s: explainers 18-35 s, story reels 55-90 s (--profile story); 36-54 s is the dead zone")
     m["fails"] = fails; m["warns"] = warns; m["pass"] = not fails
     # per-second worst spots for the human/Claude review
     worst = []
