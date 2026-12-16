@@ -43,7 +43,9 @@ REQUIRE_REVIEW = True   # --no-review to skip (local checks while building)
 
 # lab physics/race sims: one continuous shot on a dark background is the format, so relax those rules
 PROFILES = dict(sim=dict(dark_frac=1.01, still_run_s=4.0, first_motion=0.6, shot_max_s=999, dur_max=60.0),
-                story=dict(dur_min=55.0, dur_max=90.0, shot_max_s=3.5))
+                story=dict(dur_min=55.0, dur_max=90.0, shot_max_s=3.5),
+                # wide 16:9 long videos (Military, 16 Dec): no Shorts UI zones, 5-15 min, slower edit allowed
+                long=dict(dur_min=300.0, dur_max=900.0, shot_max_s=8.0, first_motion=0.0, ui_text_frac=1.01, wide=True))
 
 
 def frames(path):
@@ -161,9 +163,9 @@ def check(path, sheet=None, strict=False):
         h, w = f.shape[:2]
         g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
         small = cv2.resize(g, (w // 2, h // 2), interpolation=cv2.INTER_AREA)
-        g1080 = g if w >= 1080 else cv2.resize(g, (1080, 1920), interpolation=cv2.INTER_LANCZOS4)
+        g1080 = g if min(w, h) >= 1080 else cv2.resize(g, (1920, 1080) if w > h else (1080, 1920), interpolation=cv2.INTER_LANCZOS4)
         res = hf_ratio(g1080) if i % 6 == 0 else None
-        phone = cv2.resize(g, (360, 640), interpolation=cv2.INTER_AREA)
+        phone = cv2.resize(g, (640, 360) if w > h else (360, 640), interpolation=cv2.INTER_AREA)
         luma = float(g.mean()); p95 = float(np.percentile(phone, 95))
         # noise: high-pass std in flat areas of the half-res frame
         blur = cv2.GaussianBlur(small, (0, 0), 1.5)
@@ -176,13 +178,13 @@ def check(path, sheet=None, strict=False):
         hist /= hist.sum() + 1e-9
         cut = bool(prevhist is not None and 0.5 * np.abs(hist - prevhist).sum() > 0.45)
         flick = abs(luma - prevl) if (prevl is not None and not cut) else 0.0
-        ui = float(ui_hit(phone)) if i % 3 == 0 else None
+        ui = float(ui_hit(phone)) if (i % 3 == 0 and not T.get("wide")) else (0.0 if i % 3 == 0 else None)
         cutx = float(edge_cut(phone)) if i % 3 == 0 else None
         rows.append(dict(t=i / fps, res=res, luma=luma, p95=p95, noise=noise, motion=motion,
                          cut=cut, flicker=flick, ui=ui, cutx=cutx))
         prev, prevhist, prevl = phone, hist, luma
-        if sheet and (i % max(1, int(round(fps / 2))) == 0):
-            thumbs.append((i / fps, cv2.resize(f, (216, 384), interpolation=cv2.INTER_AREA)))
+        if sheet and (i % max(1, int(round(fps * (3 if T.get("wide") else 0.5)))) == 0):
+            thumbs.append((i / fps, cv2.resize(f, (384, 216) if w > h else (216, 384), interpolation=cv2.INTER_AREA)))
     if not rows:
         return None
     n = len(rows); dur = n / fps
@@ -247,17 +249,18 @@ def check(path, sheet=None, strict=False):
         if why: worst.append([s, why])
     m["bad_seconds"] = worst
     if sheet and thumbs:
-        cols = 10
+        th0, tw0 = thumbs[0][1].shape[:2]
+        cols = 10 if tw0 < th0 else 6
         rows_n = math.ceil(len(thumbs) / cols)
-        H, W = 384 + 22, 216
+        H, W = th0 + 22, tw0
         img = np.full((rows_n * H, cols * W, 3), 24, np.uint8)
         bad = {s: w for s, w in worst}
         for k, (t, th) in enumerate(thumbs):
             r, c = divmod(k, cols)
-            img[r * H:r * H + 384, c * W:c * W + 216] = th
+            img[r * H:r * H + th0, c * W:c * W + tw0] = th
             tag = f"{t:4.1f}s " + ",".join(bad.get(int(t), []))
             col = (60, 60, 255) if int(t) in bad else (200, 200, 200)
-            cv2.putText(img, tag, (c * W + 4, r * H + 400), cv2.FONT_HERSHEY_SIMPLEX, 0.45, col, 1, cv2.LINE_AA)
+            cv2.putText(img, tag, (c * W + 4, r * H + th0 + 16), cv2.FONT_HERSHEY_SIMPLEX, 0.45, col, 1, cv2.LINE_AA)
         cv2.imwrite(sheet, img, [cv2.IMWRITE_JPEG_QUALITY, 80])
     return m
 
