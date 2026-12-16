@@ -4,6 +4,7 @@ name: Shorts - post next reel every 4 hours (Military, How It's Made, AH MARKETS
 # (matched by title), PUBLIC, but only when the channel's last upload is at least ~4 hours old (GAP_H below). So uploads land 4 h apart.
 # GitHub's cron is unreliable (some days it fires only a few times), so live-watch.yml also starts this every hour.
 # Empty queue = nothing posted (a slot is skipped rather than filled with a weak reel).
+# Reel check (16 Dec): a queued reel that fails tools/reelcheck.py is skipped; the next passing one is posted.
 # Pause one channel: Actions variable POST_MILITARY / POST_FACTORY / POST_MARKETS / POST_WHATIF / POST_CRICKET / POST_FOOTBALL = off.
 # CRICKET = AH CRICKET channel (cooking reels, story4/post/cricket.json); it uses the original cricket token YT_REFRESH_TOKEN.
 # FOOTBALL = AH FOOTBALL channel (football Shorts only, story4/post/football.json, secret YT_FOOTBALL_REFRESH_TOKEN). Lives stay off.
@@ -50,6 +51,7 @@ jobs:
         env:
           CH: ${{ matrix.ch }}
           GAP_H: "4"      # person, 14 Dec: one reel every 4 hours per channel
+          REEL_GATE: ${{ vars.REEL_GATE || 'block' }}
           YT_CLIENT_ID: ${{ secrets[format('YT_{0}_CLIENT_ID', matrix.ch)] || secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets[format('YT_{0}_CLIENT_SECRET', matrix.ch)] || secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets[format('YT_{0}_REFRESH_TOKEN', matrix.ch)] || (matrix.ch == 'CRICKET' && secrets.YT_REFRESH_TOKEN) || '' }}
@@ -68,6 +70,21 @@ jobs:
           gap = float(os.environ["GAP_H"]) - 0.25          # hourly cron jitter
           if last and (now - last).total_seconds() < gap * 3600:
               print(f"Last upload {last:%H:%M} UTC, under {os.environ['GAP_H']} h ago: wait."); raise SystemExit
-          m = q[0]; vid, st = U.upload(m["file"], m, tok=tok)
+          # 16 Dec: every reel must pass tools/reelcheck.py (all frames: 1080p sharpness, dark/black/frozen frames,
+          # first-second hook, captions under the Shorts title/buttons, loudness). Failing reels are skipped, never posted.
+          # Actions variable REEL_GATE: block (default) | warn (log only) | off.
+          import subprocess
+          gate = os.environ.get("REEL_GATE") or "block"
+          def passes(m):
+              if gate == "off": return True
+              r = subprocess.run(["python3", "-I", "tools/reelcheck.py", m["file"]], capture_output=True, text=True)
+              print(r.stdout[-2000:] + r.stderr[-500:])
+              if r.returncode == 0: return True
+              print(("WARN (posting anyway, REEL_GATE=warn): " if gate == "warn" else "BLOCKED by reel check: ") + m["file"])
+              return gate == "warn"
+          q = [m for m in q if os.path.exists(m["file"])]
+          pick = next((m for m in q if passes(m)), None)
+          if not pick: print("No queued reel passed the reel check: nothing posted this slot."); raise SystemExit
+          m = pick; vid, st = U.upload(m["file"], m, tok=tok)
           print("POSTED https://youtube.com/shorts/" + vid, st.get("privacyStatus"), "| left in queue:", len(q) - 1)
           PY
