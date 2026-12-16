@@ -19,7 +19,6 @@
 | football.json | telstar-v1 | FAIL |  |
 | football.json | cold-v1 | FAIL |  |
 | football.json | curve-v1 | FAIL |  |
-| football.json | cramp-v1 | FAIL |  |
 | markets.json | cash-v2 | FAIL |  |
 | markets.json | burn-v1 | FAIL |  |
 | markets.json | shred-v1 | FAIL |  |
@@ -50,6 +49,5 @@
 | whatif.json | velcro-v1 | FAIL |  |
 | queue.json | money-race | FAIL |  |
 | queue.json | ball-escape | FAIL |  |
-| queue.json | red-light-loop | FAIL |  |
 | queue.json | glass-puzzle | FAIL |  |
 | queue.json | grow-bounce | FAIL |  |
