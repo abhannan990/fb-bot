@@ -14,11 +14,13 @@
 | factory.json | night-v2 | FAIL | SOFT/BLURRY; DARK; BLACK FRAMES; TEXT UNDER SHORTS BUTTONS; LENGTH 54.53 s |
 | factory.json | charge-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; LENGTH 32.63 s |
 | factory.json | awake-v1 | FAIL | SOFT/BLURRY; DARK; TEXT UNDER SHORTS BUTTONS; LENGTH 39.97 s |
+| factory.json | knuckle-v2 | PASS |  |
 | football.json | lategoals-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 33.03 s |
 | football.json | spit-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 29.97 s |
 | football.json | telstar-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 28.53 s |
 | football.json | cold-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 30.83 s |
 | football.json | curve-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 30.83 s |
+| football.json | cramp-v2 | PASS |  |
 | markets.json | cash-v2 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 38.12 s |
 | markets.json | burn-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 39.0 s |
 | markets.json | shred-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 39.0 s |
@@ -46,8 +48,9 @@
 | whatif.json | glow-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; LENGTH 44.0 s |
 | whatif.json | match-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 40.0 s |
 | whatif.json | bubble-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; LENGTH 36.0 s |
-| whatif.json | velcro-v1 | FAIL | LENGTH 35.33 s |
+| whatif.json | velcro-v1 | PASS |  |
 | queue.json | money-race | FAIL | WEAK HOOK; LOUDNESS -20.3 LUFS (want -14) |
 | queue.json | ball-escape | FAIL | LOUDNESS -18.3 LUFS (want -14) |
 | queue.json | glass-puzzle | PASS |  |
 | queue.json | grow-bounce | PASS |  |
+| queue.json | red-light-22 | PASS |  |

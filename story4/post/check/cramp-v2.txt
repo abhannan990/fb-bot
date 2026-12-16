@@ -1,0 +1,4 @@
+blob 0574a71486-544bd2f9 previews/reels3/cramp-v2.mp4
+{"file": "cramp-v2.mp4", "dur": 19.73, "fps": 30.0, "frames": 592, "res_med": -0.77, "soft_frac": 0.0, "luma_med": 78.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.78, "noisy_frac": 0.0, "still_run_s": 0.07, "first_s_motion": 8.45, "first_s_cut": false, "shots": 11, "avg_shot_s": 1.79, "flicker_max": 35.1, "ui_text_frac": 0.005, "lufs": -13.9, "start_db": -14.9, "pass": true}
+PASS cramp-v2.mp4
+  - warn FLICKER: brightness jump 35.1 without a cut
