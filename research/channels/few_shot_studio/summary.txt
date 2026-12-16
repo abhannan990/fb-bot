@@ -1,0 +1,46 @@
+Few Shot Studio: 8,240 subs, created 2026-09-29, total views 1,941,242, 43 shorts videos, median 1,594 views
+channel description: The answer your interviewer wants to hear, animated. |  | Few Shot Studio turns tech into short animated explainers: the system design questions interviewers actually ask, what's new in AI, and the tech news worth understanding. Every episode takes one question and builds the answer step by step, on screen. |  | New episodes every week, in Hinglish and English. | Built by a software engineer. | 
+
+     514,177   322.6x   139s  2026-11-25  Platform khaali hai, phir train outer pe kyun ruki? | Isse Kehte Hain 009
+     399,073   250.4x   151s  2026-12-14  The toll gate opens before you pay. Why? | System Design 044
+     294,770   184.9x   176s  2026-12-08  The ball never reached the stumps. So how was it OUT? | Isse Kehte Hain 012
+     246,782   154.8x   173s  2026-12-11  VERIFIED in 2 seconds. Did it really check 145 crore thumbs? | System Design 042
+     125,721    78.9x   114s  2026-11-18  Pehle tumne dabaya, lift ruki kyun nahi? Elevator algorithm | Lift kaise chalti hai
+     108,778    68.2x    93s  2026-11-10  Ticket pe RAC kyun aata hai? IRCTC RAC ka system design, Reservation Against Cancellation
+      61,780    38.8x   161s  2026-11-26  Raat 11 baje Buy Now, kal delivery. Ek raat mein kaise? | System Design 036
+      46,540    29.2x   163s  2026-12-01  ₹360 on iPhone, ₹310 on Android for the same cab? | System Design 039
+      46,221    29.0x   170s  2026-12-12  240 km/h, 90 metres to stop: how a jet lands on INS Vikrant | Isse Kehte Hain 014
+      30,741    19.3x   158s  2026-11-16  Croro saal ka kaam, Maps ne 6 second mein kaise kiya? Google Maps shortest route | Dijkstra
+      17,228    10.8x   167s  2026-09-29  Not My Fault — the AI's music video about your vague prompts
+       9,233     5.8x   165s  2026-11-19  Binance se $6.3B gayab, ab Microsoft band: kya ye bhi hack hai? | Tech News 001
+       7,152     4.5x    99s  2026-12-15  Every key is smaller than your thumb. So how do you type right? | Isse Kehte Hain 013
+       6,635     4.2x   159s  2026-11-10  BGMI mein headshot count kaun karta hai, phone ya server? Multiplayer game system design
+       6,354     4.0x   140s  2026-11-24  ATM se paisa nikla nahi, par 10,000 kat gaye. Paisa gaya kahan? | System Design 034
+       6,033     3.8x   142s  2026-11-20  Delete for everyone ke baad bhi Mummy ne padha kaise? | System Design 033
+       3,954     2.5x   131s  2026-11-28  ₹30 lakh loan approved, but where did ₹50,000 go? | Isse Kehte Hain 010
+       3,481     2.2x   167s  2026-11-13  Card tap karte hi Approved kaise? Tap to pay kaise kaam karta hai | NFC aur cryptogram
+       3,083     1.9x   164s  2026-11-12  Netflix Play dabate hi kaise chal jaata hai? Netflix CDN ka system design, Open Connect
+       2,963     1.9x   155s  2026-11-30  Stop-loss hit at ₹400, but the chart never went below ₹401? | Isse Kehte Hain 011
+       1,892     1.2x   164s  2026-10-11  IRCTC Tatkal jaisa booking system kaise banao? | System Design 007
+       1,594     1.0x   150s  2026-11-05  Android kaunsa app band karta hai? Close all se phone fast nahi hota | Android RAM system design
+       1,365     0.9x   154s  2026-11-03  Crush ke phone pe naam aaya "Farji Dost" | Truecaller system design | CNAP
+       1,352     0.8x   157s  2026-10-30  UPI karte hi dabba kaise bol padta hai? UPI soundbox kaise kaam karta hai | soundbox system design
+       1,243     0.8x   163s  2026-11-02  Ek tap mein flight ka kiraya kaise badha? Flight booking system design | Skyscanner, fare bucket
+       1,127     0.7x   161s  2026-10-26  10 minute mein delivery kaise hoti hai? Quick commerce system design | Dark store, geofence
+         928     0.6x   153s  2026-10-23  No Service mein bhi blue dot kaise chalta hai? GPS kaise kaam karta hai | GPS without internet
+         923     0.6x   161s  2026-10-28  Lakhon logon ki rank turant kaise badle? Real-time leaderboard system design | Redis sorted set
+         884     0.6x   156s  2026-10-21  OTP late kyun aata hai? Microsoft ka OTP system design sawaal
+         816     0.5x   150s  2026-10-19  Ek second mein photo London kaise pahunchti hai? Internet kaise kaam karta hai | OSI model
+         640     0.4x   147s  2026-10-22  Instagram ko kaise pata chala? Meta ka Reels recommendation system sawaal
+         640     0.4x   145s  2026-10-16  Google Maps ko jam ka pata tumse pehle kaise chala? Maps traffic system design | System Design 011
+         578     0.4x   177s  2026-10-05  Why a paid order can get cancelled in a flash sale | System Design 001
+         577     0.4x   160s  2026-10-08  IPL final, crore log live: sirf autoscaling kaafi nahi | System Design 004
+         546     0.3x   157s  2026-10-15  IRCTC pe paise kate, ticket nahi bana? Payment pending ka system design | System Design 010
+         515     0.3x   156s  2026-10-17  Paas wali car app bhejta kyun nahi? Uber jaisi cab booking system design | System Design 012
+         485     0.3x   155s  2026-10-12  WhatsApp jaisa chat app kaise banao? Groups, retry, idempotency | System Design 008
+         375     0.2x   113s  2026-10-14  ChatGPT ne kaise samjha "isko" matlab mail? Self-attention | Isse Kehte Hain 002
+         357     0.2x   164s  2026-10-09  ChatGPT jaisa app banao: WhatsApp ka design kaam nahi karega | System Design 005
+         353     0.2x   167s  2026-10-10  Amazon Rufus jaisa AI box kaise banao? Agentic RAG | System Design 006
+         337     0.2x   158s  2026-10-06  Swiggy jaisa app: kaunsa database? Ek naam bola to fas gaye | System Design 002
+         333     0.2x    29s  2026-09-29  When the prompt is just "make it viral"
+         290     0.2x   155s  2026-10-07  Cache laga diya, phir bhi database down? Cache stampede | System Design 003
