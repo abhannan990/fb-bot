@@ -1,4 +1,4 @@
-blob 36e3386fc6-b465fbfd previews/reels3/pilot-scarf.mp4
+blob 36e3386fc6-fbcc6cb8 previews/reels3/pilot-scarf.mp4
 {"file": "pilot-scarf.mp4", "dur": 34.33, "fps": 24.0, "frames": 824, "res_med": -1.34, "soft_frac": 0.993, "luma_med": 128.8, "dark_frac": 0.001, "black_run_s": 0.0, "noise_med": 0.85, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 4.86, "first_s_cut": false, "shots": 11, "avg_shot_s": 3.12, "flicker_max": 38.6, "ui_text_frac": 0.927, "text_cut_frac": 0.0, "lufs": -13.9, "start_db": -15.7, "pass": false}
 FAIL pilot-scarf.mp4
   - FAIL SOFT/BLURRY: 99% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)

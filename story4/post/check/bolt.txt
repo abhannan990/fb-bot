@@ -1,4 +1,4 @@
-blob d153abcff7-b465fbfd previews/reels3/bolt.mp4
+blob d153abcff7-fbcc6cb8 previews/reels3/bolt.mp4
 {"file": "bolt.mp4", "dur": 39.27, "fps": 30.0, "frames": 1178, "res_med": -1.2, "soft_frac": 0.706, "luma_med": 140.3, "dark_frac": 0.037, "black_run_s": 0.0, "noise_med": 0.76, "noisy_frac": 0.0, "still_run_s": 0.1, "first_s_motion": 4.52, "first_s_cut": false, "shots": 25, "avg_shot_s": 1.57, "flicker_max": 28.1, "ui_text_frac": 0.936, "text_cut_frac": 0.0, "lufs": -14.8, "start_db": -14.7, "pass": false}
 FAIL bolt.mp4
   - FAIL SOFT/BLURRY: 71% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)

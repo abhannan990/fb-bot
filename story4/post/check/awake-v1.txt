@@ -1,4 +1,4 @@
-blob 8c2e840eed-b465fbfd previews/reels3/awake-v1.mp4
+blob 8c2e840eed-fbcc6cb8 previews/reels3/awake-v1.mp4
 {"file": "awake-v1.mp4", "dur": 39.97, "fps": 30.0, "frames": 1199, "res_med": -0.98, "soft_frac": 0.37, "luma_med": 34.9, "dark_frac": 0.465, "black_run_s": 0.0, "noise_med": 0.81, "noisy_frac": 0.0, "still_run_s": 0.03, "first_s_motion": 6.38, "first_s_cut": false, "shots": 11, "avg_shot_s": 3.63, "flicker_max": 22.9, "ui_text_frac": 0.787, "text_cut_frac": 0.0, "lufs": -15.0, "start_db": -17.1, "pass": false}
 FAIL awake-v1.mp4
   - FAIL SOFT/BLURRY: 37% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)

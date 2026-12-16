@@ -1,4 +1,4 @@
-blob 9b728f1688-b465fbfd previews/reels3/cash-v2.mp4
+blob 9b728f1688-fbcc6cb8 previews/reels3/cash-v2.mp4
 {"file": "cash-v2.mp4", "dur": 38.12, "fps": 24.0, "frames": 915, "res_med": -1.5, "soft_frac": 0.935, "luma_med": 134.6, "dark_frac": 0.014, "black_run_s": 0.0, "noise_med": 1.1, "noisy_frac": 0.0, "still_run_s": 0.25, "first_s_motion": 16.01, "first_s_cut": false, "shots": 23, "avg_shot_s": 1.66, "flicker_max": 16.1, "ui_text_frac": 0.852, "text_cut_frac": 0.003, "lufs": -14.9, "start_db": -14.2, "pass": false}
 FAIL cash-v2.mp4
   - FAIL SOFT/BLURRY: 94% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)

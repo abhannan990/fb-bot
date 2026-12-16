@@ -1,4 +1,4 @@
-blob 9bc1709cd2-b465fbfd previews/reels3/chips-v1.mp4
+blob 9bc1709cd2-fbcc6cb8 previews/reels3/chips-v1.mp4
 {"file": "chips-v1.mp4", "dur": 42.43, "fps": 30.0, "frames": 1273, "res_med": -1.3, "soft_frac": 0.92, "luma_med": 133.1, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.69, "noisy_frac": 0.0, "still_run_s": 0.53, "first_s_motion": 4.42, "first_s_cut": false, "shots": 12, "avg_shot_s": 3.54, "flicker_max": 38.4, "ui_text_frac": 0.179, "text_cut_frac": 0.002, "lufs": -14.1, "start_db": -15.6, "pass": false}
 FAIL chips-v1.mp4
   - FAIL SOFT/BLURRY: 92% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)

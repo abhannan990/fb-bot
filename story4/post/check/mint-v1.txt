@@ -1,4 +1,4 @@
-blob be23fd023f-b465fbfd previews/reels3/mint-v1.mp4
+blob be23fd023f-fbcc6cb8 previews/reels3/mint-v1.mp4
 {"file": "mint-v1.mp4", "dur": 41.5, "fps": 24.0, "frames": 996, "res_med": -1.44, "soft_frac": 0.873, "luma_med": 70.4, "dark_frac": 0.013, "black_run_s": 0.0, "noise_med": 0.6, "noisy_frac": 0.0, "still_run_s": 0.62, "first_s_motion": 19.95, "first_s_cut": true, "shots": 33, "avg_shot_s": 1.26, "flicker_max": 30.9, "ui_text_frac": 0.913, "text_cut_frac": 0.012, "lufs": -14.1, "start_db": -15.1, "pass": false}
 FAIL mint-v1.mp4
   - FAIL SOFT/BLURRY: 87% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)

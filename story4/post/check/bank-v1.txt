@@ -1,4 +1,4 @@
-blob 455453cf5c-b465fbfd previews/reels3/bank-v1.mp4
+blob 455453cf5c-fbcc6cb8 previews/reels3/bank-v1.mp4
 {"file": "bank-v1.mp4", "dur": 34.75, "fps": 24.0, "frames": 834, "res_med": -1.55, "soft_frac": 1.0, "luma_med": 116.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.88, "noisy_frac": 0.0, "still_run_s": 0.21, "first_s_motion": 6.82, "first_s_cut": false, "shots": 11, "avg_shot_s": 3.16, "flicker_max": 12.4, "ui_text_frac": 0.899, "text_cut_frac": 0.0, "lufs": -15.0, "start_db": -17.7, "pass": false}
 FAIL bank-v1.mp4
   - FAIL SOFT/BLURRY: 100% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)

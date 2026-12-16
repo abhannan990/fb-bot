@@ -1,4 +1,4 @@
-blob 7cf1fc513e-b465fbfd previews/reels3/jeep-wire-cutter.mp4
+blob 7cf1fc513e-fbcc6cb8 previews/reels3/jeep-wire-cutter.mp4
 {"file": "jeep-wire-cutter.mp4", "dur": 29.58, "fps": 24.0, "frames": 710, "res_med": -1.42, "soft_frac": 0.983, "luma_med": 112.1, "dark_frac": 0.006, "black_run_s": 0.12, "noise_med": 1.42, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 11.63, "first_s_cut": false, "shots": 11, "avg_shot_s": 2.69, "flicker_max": 40.6, "ui_text_frac": 0.865, "text_cut_frac": 0.008, "lufs": -15.4, "start_db": -16.7, "pass": false}
 FAIL jeep-wire-cutter.mp4
   - FAIL SOFT/BLURRY: 98% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)

@@ -1,4 +1,4 @@
-blob 95cd256216-b465fbfd previews/reels3/pyramid-v1.mp4
+blob 95cd256216-fbcc6cb8 previews/reels3/pyramid-v1.mp4
 {"file": "pyramid-v1.mp4", "dur": 32.5, "fps": 24.0, "frames": 780, "res_med": -1.57, "soft_frac": 0.962, "luma_med": 141.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.23, "noisy_frac": 0.0, "still_run_s": 0.62, "first_s_motion": 2.01, "first_s_cut": false, "shots": 10, "avg_shot_s": 3.25, "flicker_max": 24.8, "ui_text_frac": 0.812, "text_cut_frac": 0.019, "lufs": -14.8, "start_db": -16.0, "pass": false}
 FAIL pyramid-v1.mp4
   - FAIL SOFT/BLURRY: 96% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)

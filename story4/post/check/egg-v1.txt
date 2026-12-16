@@ -1,4 +1,4 @@
-blob 039deb4924-b465fbfd previews/reels3/egg-v1.mp4
+blob 039deb4924-fbcc6cb8 previews/reels3/egg-v1.mp4
 {"file": "egg-v1.mp4", "dur": 40.5, "fps": 30.0, "frames": 1215, "res_med": -1.29, "soft_frac": 0.828, "luma_med": 149.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.7, "noisy_frac": 0.0, "still_run_s": 0.63, "first_s_motion": 3.77, "first_s_cut": false, "shots": 19, "avg_shot_s": 2.13, "flicker_max": 26.5, "ui_text_frac": 0.195, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -20.1, "pass": false}
 FAIL egg-v1.mp4
   - FAIL SOFT/BLURRY: 83% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)

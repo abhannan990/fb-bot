@@ -1,4 +1,4 @@
-blob dec196a0e8-b465fbfd previews/reels3/popcorn-v1.mp4
+blob dec196a0e8-fbcc6cb8 previews/reels3/popcorn-v1.mp4
 {"file": "popcorn-v1.mp4", "dur": 31.93, "fps": 30.0, "frames": 958, "res_med": -1.07, "soft_frac": 0.537, "luma_med": 100.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.59, "noisy_frac": 0.0, "still_run_s": 0.03, "first_s_motion": 1.1, "first_s_cut": false, "shots": 16, "avg_shot_s": 2.0, "flicker_max": 29.2, "ui_text_frac": 0.856, "text_cut_frac": 0.003, "lufs": -14.2, "start_db": -16.9, "pass": false}
 FAIL popcorn-v1.mp4
   - FAIL SOFT/BLURRY: 54% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)

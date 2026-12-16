@@ -1,4 +1,4 @@
-blob 9926a5029a-b465fbfd previews/reels3/soda-v1.mp4
+blob 9926a5029a-fbcc6cb8 previews/reels3/soda-v1.mp4
 {"file": "soda-v1.mp4", "dur": 40.8, "fps": 30.0, "frames": 1224, "res_med": -1.32, "soft_frac": 1.0, "luma_med": 132.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.78, "noisy_frac": 0.0, "still_run_s": 0.07, "first_s_motion": 1.5, "first_s_cut": false, "shots": 12, "avg_shot_s": 3.4, "flicker_max": 21.7, "ui_text_frac": 0.093, "text_cut_frac": 0.0, "lufs": -13.3, "start_db": -23.2, "pass": false}
 FAIL soda-v1.mp4
   - FAIL SOFT/BLURRY: 100% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)

@@ -1,4 +1,4 @@
-blob 2ddc1a9d79-b465fbfd previews/reels3/yawn-v2.mp4
+blob 2ddc1a9d79-fbcc6cb8 previews/reels3/yawn-v2.mp4
 {"file": "yawn-v2.mp4", "dur": 38.73, "fps": 30.0, "frames": 1162, "res_med": -1.07, "soft_frac": 0.536, "luma_med": 38.0, "dark_frac": 0.301, "black_run_s": 0.0, "noise_med": 0.9, "noisy_frac": 0.0, "still_run_s": 0.2, "first_s_motion": 6.26, "first_s_cut": false, "shots": 8, "avg_shot_s": 4.84, "flicker_max": 30.6, "ui_text_frac": 0.845, "text_cut_frac": 0.0, "lufs": -15.0, "start_db": -18.3, "pass": false}
 FAIL yawn-v2.mp4
   - FAIL SOFT/BLURRY: 54% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)

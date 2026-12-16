@@ -1,4 +1,4 @@
-blob 6aeca91523-b465fbfd previews/reels3/lategoals-v1.mp4
+blob 6aeca91523-fbcc6cb8 previews/reels3/lategoals-v1.mp4
 {"file": "lategoals-v1.mp4", "dur": 33.03, "fps": 30.0, "frames": 991, "res_med": -1.36, "soft_frac": 0.928, "luma_med": 108.9, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.15, "noisy_frac": 0.021, "still_run_s": 0.73, "first_s_motion": 4.87, "first_s_cut": false, "shots": 16, "avg_shot_s": 2.06, "flicker_max": 43.1, "ui_text_frac": 0.958, "text_cut_frac": 0.429, "lufs": -14.1, "start_db": -12.6, "pass": false}
 FAIL lategoals-v1.mp4
   - FAIL SOFT/BLURRY: 93% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
