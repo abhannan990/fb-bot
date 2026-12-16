@@ -104,12 +104,12 @@ export function makeReal(opts = {}) {
           col[i * 4 + 3] = Math.min(0.85, top * 0.8 + side * 0.4 + bot * 0.2) * (z > -0.2 ? 1 : 0); }
         sg.setAttribute('color', new THREE.BufferAttribute(col, 4));
         const sh = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ color: 0x1a0d08, vertexColors: true, transparent: true, depthWrite: false }));
-        const shp = new THREE.Group(); H.add(shp); shp.position.copy(eg.position); shp.add(sh); sh.renderOrder = 3;
+        const shp = new THREE.Group(); H.add(shp); shp.position.copy(eg.position); shp.add(sh); sh.renderOrder = 3; sh.userData.noClip = true;
         const fz = H.worldToLocal(c.clone().add(V(0, 0, 1))).sub(eg.position).normalize(), fy = H.worldToLocal(c.clone().add(V(0, 1, 0))).sub(eg.position).normalize();
         shp.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V().crossVectors(fy, fz).normalize(), fy, fz)); (H.userData.shells = H.userData.shells || []).push(shp); }
       const fwd = H.worldToLocal(c.clone().add(V(0, 0, 1))).sub(eg.position).normalize();
       for (const m of [iris, pup]) m.quaternion.setFromUnitVectors(V(0, 1, 0), fwd);
-      eg.add(wh, iris, pup); (H.userData.eyes = H.userData.eyes || []).push(eg);
+      eg.add(wh, iris, pup); wh.userData.noClip = iris.userData.noClip = pup.userData.noClip = true;   // eyeballs sit behind the lids by design (clipscan) (H.userData.eyes = H.userData.eyes || []).push(eg);
     } } });
   const rig = makeRig(g, B);
   // brows/lashes get the face shapes from the nearest body vertex

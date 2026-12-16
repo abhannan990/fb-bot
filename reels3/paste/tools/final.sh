@@ -5,6 +5,7 @@ export DPR=${DPR:-1.5}   # clarity_patch: real 1080x1920 render, no upscale
 export DPR=${DPR:-1.5}   # clarity_patch: real 1080x1920 render, no upscale
 export DPR=${DPR:-1.5}   # clarity_patch: real 1080x1920 render, no upscale
 export DPR=${DPR:-1.5}   # clarity_patch: real 1080x1920 render, no upscale
+export DPR=${DPR:-1.5}   # clarity_patch: real 1080x1920 render, no upscale
 cd "$(dirname "$0")/.."; REPO=../..; O=/tmp/pastefin; rm -rf $O; mkdir -p $O
 END=$(python3 -c "import json;b=json.load(open('../../witness/paste/shots.json'))['beats'][-1];print(b['start']+b['dur'])"); P=4; S=$(python3 -c "print($END/$P)")
 for i in $(seq 0 $((P-1))); do

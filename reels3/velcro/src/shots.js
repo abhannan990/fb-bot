@@ -13,6 +13,7 @@ const WANT = {
   burrs: ['kimodo/coin_look', 'quaternius/q_Idle_Loop'],
   scope: ['kimodo/aw_write', 'quaternius/q_Sitting_Idle_Loop'],
   rip: ['kimodo/vc_rip', 'kimodo/fb_squeeze', 'quaternius/q_Idle_Talking_Loop'],
+  talk: ['kimodo/explain', 'quaternius/q_Idle_Talking_Loop'],
 };
 await document.fonts.load('900 40px Lab');
 await loadCast(['real_dad'], []);
@@ -283,24 +284,15 @@ function s_end({ makeStage }) {
   const scene = makeStage({ shadowSize: 4, sunDir: [-4, 2.5, 3], sun: 2.4 }); hideShadowFloor(scene); skyTo(scene, 0x4a70b8, 0xf0a870, 0xffd8a0, 0x5f9a3a); alps(scene);
   scene.fog.color.set(0xf4d0a8);
   const p = DAD(); scene.add(p.root); p.root.position.set(0.1, 0, 0); p.root.rotation.y = 0.15;
-  const sp = strapPair(0.26, 0.08); scene.add(sp);
+  // no held strap here: Kimodo hands can't grip, the strap went through his fingers/belly (clipscan). The rip is shown in beat 8.
   const bu = burr(0.042); scene.add(bu);   // payoff: one burr still stuck to his jeans (third angle)
   const key = faceKey(scene, p, 2.2, 0xffd8b0);
-  const isK = CL.rip.includes('kimodo');
+  const isK = CL.talk.includes('kimodo');
   const c = hi(cam(32)); const T = D(9);
   let d0 = null;
   return { scene, camera: c, update(t) {
-    p.tick(t); p.setPose({ clip: CL.rip, from: isK ? 0.3 : 0.5, speed: 1.0 });
+    p.tick(t); p.setPose({ clip: CL.talk, from: isK ? 0.4 : 0.3, speed: 1.0 });
     p.root.updateMatrixWorld(true);
-    const lh = p.B.LeftHand.getWorldPosition(V()), rh = p.B.RightHand.getWorldPosition(V()); const mid = lh.clone().add(rh).multiplyScalar(0.5);
-    const dist = lh.distanceTo(rh); d0 = 0.3;
-    const sep = clamp((dist - d0) / 0.2), ax = rh.clone().sub(lh).normalize();
-    // each half rides in one hand once they pull apart; closed = one strap between the hands
-    for (const [half, hand, sg] of [[sp.a, lh, 1], [sp.b, rh, -1]]) {
-      const end = hand.clone().add(ax.clone().multiplyScalar(sg * 0.12));
-      half.position.copy(mid.clone().lerp(end, sep)).sub(sp.position); half.position.y += (sg > 0 ? 0.005 : -0.005) * (1 - sep);
-      half.quaternion.setFromUnitVectors(V(1, 0, 0), ax); half.rotateX(sg * sep * 0.5);
-    }
     { const P0 = p.B.LeftUpLeg.getWorldPosition(V()), P1 = p.B.LeftLeg.getWorldPosition(V()), q = P0.lerp(P1, 0.6);
       bu.position.copy(q).add(V(Math.sin(p.root.rotation.y + 0.3), 0, Math.cos(p.root.rotation.y + 0.3)).multiplyScalar(0.105)); bu.rotation.set(1.1, 0.4, 0); }
     const grin = range(t, T * 0.35, T * 0.6);

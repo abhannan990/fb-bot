@@ -12,4 +12,5 @@ Story complete: why is velcro copied from a weed? -> 1941 a Swiss engineer found
 9 end (20.3-22.8 s): FIXED - strap halves floated off-frame past his hands; now one half held in each hand on a wider 3/4 angle, face lit, he is moving (no static end face). Last line "...remember:" runs into line 1 (loop).
 Checked for: rod/blob hands, toy objects, glowing eyes, cut text, floating props, back-of-head shots, tiny text, dark frames. reelcheck PASS (soft 9.9%, text cut 1.1%, LUFS -14.9).
 end (20.4-25.7 s): FIXED - old last line "So every time you hear that rip, remember:" felt cut off -> full payoff line; end beat now 3 angles (rip, wide, close-up of a real burr stuck on his jeans + FROM A WEED) so no static 2.5 s+ shot. Hook label full size on frame 1.
-reelcheck: PASS (25.6 s, text_cut 0.5%, LUFS -14.7).
+end (clip gate 16 Dec 12:50 UTC): FIXED - Kimodo hands cannot grip, so the strap halves ran through his fingers and belly or floated beside his hands -> held strap removed from the end shot (the rip itself is the close-up in beat 8); he now talks with his hands (kimodo/explain), then cuts to the burr on his jeans. clipscan PASS (velcro-v1.clip.json).
+reelcheck: PASS (25.6 s, LUFS -14.7).
