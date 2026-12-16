@@ -1,11 +1,7 @@
-blob fa68b8d640 previews/reels3/curve-v1.mp4
-", "-nostdin", "-hide_banner", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 548, in run
-    with Popen(*popenargs, **kwargs) as process:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1026, in __init__
-    self._execute_child(args, executable, preexec_fn, close_fds,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1955, in _execute_child
-    raise child_exception_type(errno_num, err_msg, err_filename)
-FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
+blob fa68b8d640-544bd2f9 previews/reels3/curve-v1.mp4
+{"file": "curve-v1.mp4", "dur": 30.83, "fps": 30.0, "frames": 925, "res_med": -1.29, "soft_frac": 0.942, "luma_med": 103.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.78, "noisy_frac": 0.0, "still_run_s": 0.67, "first_s_motion": 10.1, "first_s_cut": true, "shots": 13, "avg_shot_s": 2.37, "flicker_max": 21.3, "ui_text_frac": 0.783, "lufs": -14.2, "start_db": -20.6, "pass": false}
+FAIL curve-v1.mp4
+  - FAIL SOFT/BLURRY: 94% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
+  - FAIL TEXT UNDER SHORTS BUTTONS: 78% of frames
+  - FAIL LENGTH 30.83 s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone
+  - warn FLICKER: brightness jump 21.3 without a cut

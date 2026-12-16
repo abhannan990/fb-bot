@@ -1,11 +1,5 @@
-blob c04afece2a previews/reels3/spicy-v2.mp4
-", "-nostdin", "-hide_banner", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 548, in run
-    with Popen(*popenargs, **kwargs) as process:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1026, in __init__
-    self._execute_child(args, executable, preexec_fn, close_fds,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1955, in _execute_child
-    raise child_exception_type(errno_num, err_msg, err_filename)
-FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
+blob c04afece2a-544bd2f9 previews/reels3/spicy-v2.mp4
+{"file": "spicy-v2.mp4", "dur": 37.43, "fps": 30.0, "frames": 1123, "res_med": -0.72, "soft_frac": 0.0, "luma_med": 150.1, "dark_frac": 0.001, "black_run_s": 0.03, "noise_med": 1.23, "noisy_frac": 0.0, "still_run_s": 0.03, "first_s_motion": 3.75, "first_s_cut": false, "shots": 18, "avg_shot_s": 2.08, "flicker_max": 24.6, "ui_text_frac": 0.0, "lufs": -14.2, "start_db": -16.9, "pass": false}
+FAIL spicy-v2.mp4
+  - FAIL LENGTH 37.43 s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone
+  - warn FLICKER: brightness jump 24.6 without a cut

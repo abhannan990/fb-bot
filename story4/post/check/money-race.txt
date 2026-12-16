@@ -1,11 +1,5 @@
-blob 2464f9c5c1 previews/lab/money-race.mp4
-", "-nostdin", "-hide_banner", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 548, in run
-    with Popen(*popenargs, **kwargs) as process:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1026, in __init__
-    self._execute_child(args, executable, preexec_fn, close_fds,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1955, in _execute_child
-    raise child_exception_type(errno_num, err_msg, err_filename)
-FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
+blob 2464f9c5c1-544bd2f9 previews/lab/money-race.mp4
+{"file": "money-race.mp4", "dur": 23.8, "fps": 30.0, "frames": 714, "res_med": -0.33, "soft_frac": 0.0, "luma_med": 47.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.23, "noisy_frac": 0.0, "still_run_s": 2.2, "first_s_motion": 0.08, "first_s_cut": false, "shots": 1, "avg_shot_s": 23.8, "flicker_max": 3.5, "ui_text_frac": 0.008, "lufs": -20.3, "start_db": -17.1, "pass": false}
+FAIL money-race.mp4
+  - FAIL WEAK HOOK: first second barely moves
+  - FAIL LOUDNESS -20.3 LUFS (want -14)

@@ -1,11 +1,7 @@
-blob e2254362c0 previews/reels3/mwegg-v1.mp4
-", "-nostdin", "-hide_banner", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 548, in run
-    with Popen(*popenargs, **kwargs) as process:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1026, in __init__
-    self._execute_child(args, executable, preexec_fn, close_fds,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1955, in _execute_child
-    raise child_exception_type(errno_num, err_msg, err_filename)
-FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
+blob e2254362c0-544bd2f9 previews/reels3/mwegg-v1.mp4
+{"file": "mwegg-v1.mp4", "dur": 37.33, "fps": 30.0, "frames": 1120, "res_med": -1.28, "soft_frac": 0.909, "luma_med": 106.2, "dark_frac": 0.004, "black_run_s": 0.0, "noise_med": 0.66, "noisy_frac": 0.0, "still_run_s": 0.07, "first_s_motion": 3.68, "first_s_cut": false, "shots": 26, "avg_shot_s": 1.44, "flicker_max": 39.7, "ui_text_frac": 0.917, "lufs": -14.3, "start_db": -17.0, "pass": false}
+FAIL mwegg-v1.mp4
+  - FAIL SOFT/BLURRY: 91% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
+  - FAIL TEXT UNDER SHORTS BUTTONS: 92% of frames
+  - FAIL LENGTH 37.33 s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone
+  - warn FLICKER: brightness jump 39.7 without a cut

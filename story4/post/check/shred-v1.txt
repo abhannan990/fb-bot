@@ -1,11 +1,7 @@
-blob 09cb7080bf previews/reels3/shred-v1.mp4
-", "-nostdin", "-hide_banner", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 548, in run
-    with Popen(*popenargs, **kwargs) as process:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1026, in __init__
-    self._execute_child(args, executable, preexec_fn, close_fds,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1955, in _execute_child
-    raise child_exception_type(errno_num, err_msg, err_filename)
-FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
+blob 09cb7080bf-544bd2f9 previews/reels3/shred-v1.mp4
+{"file": "shred-v1.mp4", "dur": 39.0, "fps": 24.0, "frames": 936, "res_med": -1.43, "soft_frac": 0.994, "luma_med": 129.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.02, "noisy_frac": 0.0, "still_run_s": 0.33, "first_s_motion": 3.0, "first_s_cut": false, "shots": 18, "avg_shot_s": 2.17, "flicker_max": 19.3, "ui_text_frac": 0.913, "lufs": -14.6, "start_db": -18.4, "pass": false}
+FAIL shred-v1.mp4
+  - FAIL SOFT/BLURRY: 99% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
+  - FAIL TEXT UNDER SHORTS BUTTONS: 91% of frames
+  - FAIL LENGTH 39.0 s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone
+  - warn FLICKER: brightness jump 19.3 without a cut

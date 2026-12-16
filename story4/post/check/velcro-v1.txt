@@ -1,11 +1,5 @@
-blob 64ac8f72f6 previews/reels3/velcro-v1.mp4
-", "-nostdin", "-hide_banner", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 548, in run
-    with Popen(*popenargs, **kwargs) as process:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1026, in __init__
-    self._execute_child(args, executable, preexec_fn, close_fds,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1955, in _execute_child
-    raise child_exception_type(errno_num, err_msg, err_filename)
-FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
+blob 64ac8f72f6-544bd2f9 previews/reels3/velcro-v1.mp4
+{"file": "velcro-v1.mp4", "dur": 35.33, "fps": 24.0, "frames": 848, "res_med": -0.82, "soft_frac": 0.056, "luma_med": 101.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.93, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 4.5, "first_s_cut": false, "shots": 13, "avg_shot_s": 2.72, "flicker_max": 25.6, "ui_text_frac": 0.042, "lufs": -15.0, "start_db": -19.7, "pass": false}
+FAIL velcro-v1.mp4
+  - FAIL LENGTH 35.33 s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone
+  - warn FLICKER: brightness jump 25.6 without a cut

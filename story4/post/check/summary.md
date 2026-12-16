@@ -1,53 +1,53 @@
 | queue | reel | result | fails |
 |---|---|---|---|
-| cricket.json | grease-v1 | FAIL |  |
-| cricket.json | mwegg-v1 | FAIL |  |
-| cricket.json | onion-v1 | FAIL |  |
-| cricket.json | spicy-v2 | FAIL |  |
-| cricket.json | chicken-v1 | FAIL |  |
-| cricket.json | popcorn-v1 | FAIL |  |
-| factory.json | gum-v3 | FAIL |  |
-| factory.json | bolt | FAIL |  |
-| factory.json | sneeze | FAIL |  |
-| factory.json | catland | FAIL |  |
-| factory.json | yawn-v2 | FAIL |  |
-| factory.json | night-v2 | FAIL |  |
-| factory.json | charge-v1 | FAIL |  |
-| factory.json | awake-v1 | FAIL |  |
-| football.json | lategoals-v1 | FAIL |  |
-| football.json | spit-v1 | FAIL |  |
-| football.json | telstar-v1 | FAIL |  |
-| football.json | cold-v1 | FAIL |  |
-| football.json | curve-v1 | FAIL |  |
-| markets.json | cash-v2 | FAIL |  |
-| markets.json | burn-v1 | FAIL |  |
-| markets.json | shred-v1 | FAIL |  |
-| markets.json | nine-v1 | FAIL |  |
-| markets.json | mint-v1 | FAIL |  |
-| markets.json | note-v1 | FAIL |  |
-| markets.json | bank-v1 | FAIL |  |
-| markets.json | wash-v1 | FAIL |  |
-| markets.json | coins-v1 | FAIL |  |
-| markets.json | pyramid-v1 | FAIL |  |
-| markets.json | green-v1 | FAIL |  |
-| markets.json | two-v1 | FAIL |  |
-| military.json | invasion-stripes | FAIL |  |
-| military.json | onoda-29-years | FAIL |  |
-| military.json | u1206-toilet | FAIL |  |
-| military.json | pilot-scarf | FAIL |  |
-| military.json | helmet-strap | FAIL |  |
-| military.json | jeep-wire-cutter | FAIL |  |
-| whatif.json | cherry-v1 | FAIL |  |
-| whatif.json | egg-v1 | FAIL |  |
-| whatif.json | soda-v1 | FAIL |  |
-| whatif.json | cake-v1 | FAIL |  |
-| whatif.json | chips-v1 | FAIL |  |
-| whatif.json | pencap-v1 | FAIL |  |
-| whatif.json | glow-v1 | FAIL |  |
-| whatif.json | match-v1 | FAIL |  |
-| whatif.json | bubble-v1 | FAIL |  |
-| whatif.json | velcro-v1 | FAIL |  |
-| queue.json | money-race | FAIL |  |
-| queue.json | ball-escape | FAIL |  |
-| queue.json | glass-puzzle | FAIL |  |
-| queue.json | grow-bounce | FAIL |  |
+| cricket.json | grease-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 34.93 s |
+| cricket.json | mwegg-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 37.33 s |
+| cricket.json | onion-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 41.73 s |
+| cricket.json | spicy-v2 | FAIL | LENGTH 37.43 s |
+| cricket.json | chicken-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 38.2 s |
+| cricket.json | popcorn-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; LENGTH 31.93 s |
+| factory.json | gum-v3 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 39.7 s |
+| factory.json | bolt | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 39.27 s |
+| factory.json | sneeze | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 33.77 s |
+| factory.json | catland | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 42.27 s |
+| factory.json | yawn-v2 | FAIL | SOFT/BLURRY; DARK; TEXT UNDER SHORTS BUTTONS; LENGTH 38.73 s |
+| factory.json | night-v2 | FAIL | SOFT/BLURRY; DARK; BLACK FRAMES; TEXT UNDER SHORTS BUTTONS; LENGTH 54.53 s |
+| factory.json | charge-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; LENGTH 32.63 s |
+| factory.json | awake-v1 | FAIL | SOFT/BLURRY; DARK; TEXT UNDER SHORTS BUTTONS; LENGTH 39.97 s |
+| football.json | lategoals-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 33.03 s |
+| football.json | spit-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 29.97 s |
+| football.json | telstar-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 28.53 s |
+| football.json | cold-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 30.83 s |
+| football.json | curve-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 30.83 s |
+| markets.json | cash-v2 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 38.12 s |
+| markets.json | burn-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 39.0 s |
+| markets.json | shred-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 39.0 s |
+| markets.json | nine-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 35.29 s |
+| markets.json | mint-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 41.5 s |
+| markets.json | note-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 33.5 s |
+| markets.json | bank-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 34.75 s |
+| markets.json | wash-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 30.12 s |
+| markets.json | coins-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 39.75 s |
+| markets.json | pyramid-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 32.5 s |
+| markets.json | green-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 35.08 s |
+| markets.json | two-v1 | FAIL | LENGTH 36.0 s |
+| military.json | invasion-stripes | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 43.53 s |
+| military.json | onoda-29-years | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 49.7 s |
+| military.json | u1206-toilet | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; LENGTH 48.53 s |
+| military.json | pilot-scarf | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 34.33 s |
+| military.json | helmet-strap | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 36.17 s |
+| military.json | jeep-wire-cutter | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 29.58 s |
+| whatif.json | cherry-v1 | FAIL | SOFT/BLURRY; LENGTH 39.43 s |
+| whatif.json | egg-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 40.5 s |
+| whatif.json | soda-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; LENGTH 40.8 s |
+| whatif.json | cake-v1 | FAIL | SOFT/BLURRY; LENGTH 39.33 s |
+| whatif.json | chips-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 42.43 s |
+| whatif.json | pencap-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; LENGTH 36.7 s |
+| whatif.json | glow-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; LENGTH 44.0 s |
+| whatif.json | match-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 40.0 s |
+| whatif.json | bubble-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; LENGTH 36.0 s |
+| whatif.json | velcro-v1 | FAIL | LENGTH 35.33 s |
+| queue.json | money-race | FAIL | WEAK HOOK; LOUDNESS -20.3 LUFS (want -14) |
+| queue.json | ball-escape | FAIL | LOUDNESS -18.3 LUFS (want -14) |
+| queue.json | glass-puzzle | PASS |  |
+| queue.json | grow-bounce | PASS |  |

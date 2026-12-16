@@ -1,11 +1,7 @@
-blob a49f71c17e previews/reels3/cake-v1.mp4
-", "-nostdin", "-hide_banner", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 548, in run
-    with Popen(*popenargs, **kwargs) as process:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1026, in __init__
-    self._execute_child(args, executable, preexec_fn, close_fds,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1955, in _execute_child
-    raise child_exception_type(errno_num, err_msg, err_filename)
-FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
+blob a49f71c17e-544bd2f9 previews/reels3/cake-v1.mp4
+{"file": "cake-v1.mp4", "dur": 39.33, "fps": 30.0, "frames": 1180, "res_med": -1.34, "soft_frac": 0.777, "luma_med": 159.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.85, "noisy_frac": 0.0, "still_run_s": 0.2, "first_s_motion": 2.48, "first_s_cut": false, "shots": 13, "avg_shot_s": 3.03, "flicker_max": 33.4, "ui_text_frac": 0.076, "lufs": -14.3, "start_db": -14.8, "pass": false}
+FAIL cake-v1.mp4
+  - FAIL SOFT/BLURRY: 78% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
+  - FAIL LENGTH 39.33 s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone
+  - warn SLOW EDIT: average shot 3.03 s
+  - warn FLICKER: brightness jump 33.4 without a cut

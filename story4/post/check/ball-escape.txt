@@ -1,11 +1,4 @@
-blob 764644a8b5 previews/lab/ball-escape.mp4
-", "-nostdin", "-hide_banner", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 548, in run
-    with Popen(*popenargs, **kwargs) as process:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1026, in __init__
-    self._execute_child(args, executable, preexec_fn, close_fds,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1955, in _execute_child
-    raise child_exception_type(errno_num, err_msg, err_filename)
-FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
+blob 764644a8b5-544bd2f9 previews/lab/ball-escape.mp4
+{"file": "ball-escape.mp4", "dur": 27.6, "fps": 30.0, "frames": 828, "res_med": -0.8, "soft_frac": 0.0, "luma_med": 45.8, "dark_frac": 0.577, "black_run_s": 0.0, "noise_med": 0.4, "noisy_frac": 0.0, "still_run_s": 0.33, "first_s_motion": 0.72, "first_s_cut": false, "shots": 8, "avg_shot_s": 3.45, "flicker_max": 12.4, "ui_text_frac": 0.0, "lufs": -18.3, "start_db": -19.4, "pass": false}
+FAIL ball-escape.mp4
+  - FAIL LOUDNESS -18.3 LUFS (want -14)

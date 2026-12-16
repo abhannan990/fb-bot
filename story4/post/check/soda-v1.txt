@@ -1,11 +1,8 @@
-blob 9926a5029a previews/reels3/soda-v1.mp4
-", "-nostdin", "-hide_banner", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 548, in run
-    with Popen(*popenargs, **kwargs) as process:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1026, in __init__
-    self._execute_child(args, executable, preexec_fn, close_fds,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1955, in _execute_child
-    raise child_exception_type(errno_num, err_msg, err_filename)
-FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
+blob 9926a5029a-544bd2f9 previews/reels3/soda-v1.mp4
+{"file": "soda-v1.mp4", "dur": 40.8, "fps": 30.0, "frames": 1224, "res_med": -1.32, "soft_frac": 1.0, "luma_med": 132.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.78, "noisy_frac": 0.0, "still_run_s": 0.07, "first_s_motion": 1.5, "first_s_cut": false, "shots": 12, "avg_shot_s": 3.4, "flicker_max": 21.7, "ui_text_frac": 0.108, "lufs": -13.3, "start_db": -23.2, "pass": false}
+FAIL soda-v1.mp4
+  - FAIL SOFT/BLURRY: 100% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
+  - FAIL WEAK HOOK: first second barely moves
+  - FAIL LENGTH 40.8 s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone
+  - warn SLOW EDIT: average shot 3.4 s
+  - warn FLICKER: brightness jump 21.7 without a cut

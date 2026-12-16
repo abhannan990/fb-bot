@@ -1,11 +1,7 @@
-blob e56c169f35 previews/reels3/chicken-v1.mp4
-", "-nostdin", "-hide_banner", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 548, in run
-    with Popen(*popenargs, **kwargs) as process:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1026, in __init__
-    self._execute_child(args, executable, preexec_fn, close_fds,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1955, in _execute_child
-    raise child_exception_type(errno_num, err_msg, err_filename)
-FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
+blob e56c169f35-544bd2f9 previews/reels3/chicken-v1.mp4
+{"file": "chicken-v1.mp4", "dur": 38.2, "fps": 30.0, "frames": 1146, "res_med": -1.14, "soft_frac": 0.754, "luma_med": 121.5, "dark_frac": 0.001, "black_run_s": 0.0, "noise_med": 0.92, "noisy_frac": 0.0, "still_run_s": 0.03, "first_s_motion": 4.5, "first_s_cut": false, "shots": 19, "avg_shot_s": 2.01, "flicker_max": 19.5, "ui_text_frac": 0.798, "lufs": -14.4, "start_db": -17.2, "pass": false}
+FAIL chicken-v1.mp4
+  - FAIL SOFT/BLURRY: 75% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
+  - FAIL TEXT UNDER SHORTS BUTTONS: 80% of frames
+  - FAIL LENGTH 38.2 s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone
+  - warn FLICKER: brightness jump 19.5 without a cut
