@@ -1,0 +1,3 @@
+pm_stir | 5 | A woman stands at a stove stirring a pot slowly with a wooden spoon in her right hand, looking down into the pot
+pm_back | 4 | A woman standing at a stove suddenly steps back in surprise with both hands raised, eyebrows up, then laughs
+pm_lay | 4 | A woman standing at a stove leans forward and gently lays a long spoon across the top of a pot with her right hand, then nods
