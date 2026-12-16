@@ -1,6 +1,6 @@
 {
  "title": "This Fruit Eats You Back",
- "duration": 17.2,
+ "duration": 19.4,
  "lines": [
   {
    "id": "l1",
@@ -85,7 +85,7 @@
   {
    "id": "l9",
    "who": "narrator",
-   "text": "But a fresh one?",
+   "text": "But fresh pineapple keeps chewing on you, until you swallow it.",
    "at": 16.2,
    "post": 0.05,
    "emo": 0.9,

@@ -15,7 +15,7 @@ BEATS = [
     (5, 2.2, [(0.0, N, 'The outside pulls. The inside won\'t budge.', E(0.9, 0.3, 5))]),
     (6, 0.8, [(0.0, N, 'CRACK!', E(1.0, 0.3, 11))]),
     (7, 3.2, [(0.0, N, 'Cloudy ice breaks even faster. Its air bubbles are weak spots.', E(0.8))]),
-    (8, 1.6, [(0.0, N, 'And that is exactly why...', E(0.85, 0.3, 21))]),
+    (8, 3.2, [(0.0, N, "That's why bars use clear ice, and why your drink goes crack.", E(0.85, 0.3, 21))]),
 ]
 beats, lines, t, n = [], [], 0.0, 0
 for shot, dur, ls in BEATS:
@@ -29,7 +29,7 @@ if os.path.exists(TL):   # real voice timing -> every beat starts where its line
     tl = {l['id']: l for l in json.load(open(TL))['lines']}
     starts = [0.0] + [round(round((tl[f'l{i + 1}']['start'] - 0.05) * 24) / 24, 4) for i in range(1, len(BEATS))]
     CUT = any(l.get('dropped') for l in tl.values())   # tools/cutvoice.py short re-cut (16 Dec growth rules)
-    end = round(round((max(l['end'] for l in tl.values() if not l.get('dropped')) + (0.35 if CUT else 0.8)) * 24) / 24, 4)
+    end = round(round((max(l['end'] for l in tl.values() if not l.get('dropped')) + 0.35) * 24) / 24, 4)
     drop = [tl[f'l{i + 1}'].get('dropped', False) for i in range(len(BEATS))]
     starts = [end if all(drop[i:]) else min(x, end) for i, x in enumerate(starts)]
     for i, b in enumerate(beats):

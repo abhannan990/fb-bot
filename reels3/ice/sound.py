@@ -7,7 +7,7 @@ TJ = open(os.path.join(ROOT, 'src/timing.js')).read()
 BEATS = json.loads(re.search(r'BEATS = (.*);', TJ).group(1)); WORD = json.loads(re.search(r'WORD = (.*);', TJ).group(1))
 B = [b[0] for b in BEATS]; END = BEATS[-1][1]; D = lambda i: BEATS[i][1] - BEATS[i][0]
 W = lambda w, l, beat, fb=0.0: WORD.get(f'{w}@l{l}', B[beat] + fb)
-incuts = [B[2] + D(2) * 0.5]   # same as src/shots.js INCUTS
+incuts = [B[2] + D(2) * 0.5, B[8] + min(1.6, D(8) * 0.5)]   # same as src/shots.js INCUTS
 cuts = sorted(B[1:] + incuts)
 foley = [[c - 0.1, 'whoosh', 0.18, 0.24] for c in cuts]
 foley += [

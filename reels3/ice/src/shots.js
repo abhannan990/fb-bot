@@ -441,10 +441,12 @@ const FN = [
     const cr = smooth(range(t, 0.9, 0.6)); cubeState(C1, { pos: V(2.6, 6, 0), rot: [0.3, 0.5, 0.1], t }); cubeState(C2, { pos: V(-2.6, 6, 0), rot: [0.3, 0.7, 0.1], crack: cr, split: smooth(range(t, 1.6, 0.6)) * 0.6, shake: cr > 0 && cr < 1 ? 1 : 0, t });
     cam(MCAM, V(0, 9, 15).lerp(V(-1.2, 8, 12), smooth(t / T.dur)), V(0, 6, 0), 38, 0); return o; },
   // 8 "and that is exactly why..." the teen leans in to look at his glass (loops to the crack)
-  (t, T) => { const o = kit2(t); mom(t, 'look', 0.8, 1.0, { x: GL.x, z: 0.0 }); live({ look: [0, -0.5], brow: 0.6, smile: 0.1 }, t, 4);
+  (t, T) => { const h8 = Math.min(1.6, T.dur * 0.5); if (t >= h8) { const a = t - h8, d = T.dur - h8, o = iceShot(t); const cr = 0.35 * clamp((a - (d - 0.45)) / 0.45);
+      cubeState(C1, { pos: IN, crack: cr, shake: cr > 0 ? 0.5 : 0, t }); cam(MCAM, V(6, 12, 20).lerp(V(4, 10, 15), smooth(a / d)), IN.clone().add(V(0, 0.3, 0)), 34, 0.04 * smooth(a / d)); return o; }
+    const o = kit2(t); mom(t, 'look', 0.8, 1.0, { x: GL.x, z: 0.0 }); live({ look: [0, -0.5], brow: 0.6, smile: 0.1 }, t, 4);
     const hp = MOM.headPos(); cam(KCAM, V(GL.x - 0.08, 1.2, 1.05).lerp(V(GL.x - 0.07, 1.2, 0.92), smooth(t / T.dur)).add(hand(t)), hp.clone().add(V(0, -0.22, 0)), 36, 0); o.r.dof = { focus: 0.45, aperture: 0.002, maxblur: 0.01 }; return o; },
 ];
-const INCUTS = { 2: [D(2) * 0.5] };
+const INCUTS = { 2: [D(2) * 0.5], 8: [Math.min(1.6, D(8) * 0.5)] };
 // growth rules (16 Dec): no shot over 2.5 s -> long beats get punch-in angle cuts every ~1.3 s (fov x0.76 on odd segments)
 const PUNCH = BEATS.map(([a, b], i) => { const d = b - a, own = INCUTS[i] || []; if (d <= 2.5 || own.length) return []; const n = Math.ceil(d / 1.4) - 1; return Array.from({ length: n }, (_, k) => d * (k + 1) / (n + 1)); });
 export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, cuts: [...(INCUTS[i] || []), ...PUNCH[i]], build: () => {
