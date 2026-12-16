@@ -1,4 +1,4 @@
-name: Shorts - post next reel every 4 hours (Military, How It's Made, AH MARKETS, What If, AH CRICKET cooking, AH FOOTBALL)
+name: Shorts - post next reel every 8 hours (Military, How It's Made, AH MARKETS, What If, AH CRICKET cooking, AH FOOTBALL)
 
 # Runs every hour. For each channel it posts the next reel from story4/post/<queue>.json that is not on the channel yet
 # (matched by title), PUBLIC, but only when the channel's last upload is at least ~4 hours old (GAP_H below). So uploads land 4 h apart.
@@ -50,7 +50,7 @@ jobs:
         if: steps.q.outputs.go == '1'
         env:
           CH: ${{ matrix.ch }}
-          GAP_H: "4"      # person, 14 Dec: one reel every 4 hours per channel
+          GAP_H: ${{ vars.POST_GAP_HOURS || '8' }}   # 16 Dec growth rules: 3 stronger reels/day per channel (was 4 h)
           REEL_GATE: ${{ vars.REEL_GATE || 'block' }}
           YT_CLIENT_ID: ${{ secrets[format('YT_{0}_CLIENT_ID', matrix.ch)] || secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets[format('YT_{0}_CLIENT_SECRET', matrix.ch)] || secrets.YT_CLIENT_SECRET }}
@@ -78,7 +78,7 @@ jobs:
           gate = os.environ.get("REEL_GATE") or "block"
           def passes(m):
               if gate == "off": return True
-              r = subprocess.run(["python3", "-I", "tools/reelcheck.py", m["file"]], capture_output=True, text=True)
+              r = subprocess.run(["python3", "-I", "tools/reelcheck.py", m["file"], "--profile", m.get("profile") or "default"], capture_output=True, text=True)
               print(r.stdout[-2000:] + r.stderr[-500:])
               if r.returncode == 0: return True
               print(("WARN (posting anyway, REEL_GATE=warn): " if gate == "warn" else "BLOCKED by reel check: ") + m["file"])
