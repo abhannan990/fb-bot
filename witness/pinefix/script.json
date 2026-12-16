@@ -1,0 +1,24 @@
+{
+ "title": "pinefix",
+ "duration": 3.5,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "But fresh pineapple keeps chewing on you, until you swallow it.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 21
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.05
+  ]
+ },
+ "fx": {}
+}
