@@ -1,0 +1,147 @@
+{
+ "tool": "clipscan",
+ "step": 0.33,
+ "from": 0,
+ "to": 25.7083,
+ "moments": [
+  {
+   "t": 20.46,
+   "clips": [
+    {
+     "mesh": "|||RoundedBoxGeometry",
+     "bad": 924,
+     "tested": 1764,
+     "depth_mm": 11.9
+    },
+    {
+     "mesh": "|||RoundedBoxGeometry",
+     "bad": 691,
+     "tested": 1764,
+     "depth_mm": 5.1
+    }
+   ]
+  },
+  {
+   "t": 20.79,
+   "clips": [
+    {
+     "mesh": "|||RoundedBoxGeometry",
+     "bad": 882,
+     "tested": 1764,
+     "depth_mm": 8.6
+    }
+   ]
+  },
+  {
+   "t": 21.12,
+   "clips": [
+    {
+     "mesh": "|||RoundedBoxGeometry",
+     "bad": 180,
+     "tested": 1764,
+     "depth_mm": 3.5
+    },
+    {
+     "mesh": "|||RoundedBoxGeometry",
+     "bad": 792,
+     "tested": 1764,
+     "depth_mm": 9.4
+    }
+   ]
+  },
+  {
+   "t": 21.45,
+   "clips": [
+    {
+     "mesh": "|||RoundedBoxGeometry",
+     "bad": 66,
+     "tested": 1764,
+     "depth_mm": 3.2
+    }
+   ]
+  },
+  {
+   "t": 21.78,
+   "clips": [
+    {
+     "mesh": "|||RoundedBoxGeometry",
+     "bad": 102,
+     "tested": 1764,
+     "depth_mm": 5.3
+    }
+   ]
+  },
+  {
+   "t": 22.11,
+   "clips": [
+    {
+     "mesh": "|||RoundedBoxGeometry",
+     "bad": 24,
+     "tested": 1764,
+     "depth_mm": 1.8
+    },
+    {
+     "mesh": "|||RoundedBoxGeometry",
+     "bad": 441,
+     "tested": 1764,
+     "depth_mm": 15.8
+    }
+   ]
+  },
+  {
+   "t": 22.44,
+   "clips": [
+    {
+     "mesh": "|||RoundedBoxGeometry",
+     "bad": 441,
+     "tested": 1764,
+     "depth_mm": 14.3
+    }
+   ]
+  },
+  {
+   "t": 22.77,
+   "clips": [
+    {
+     "mesh": "|||RoundedBoxGeometry",
+     "bad": 441,
+     "tested": 1764,
+     "depth_mm": 12.1
+    }
+   ]
+  },
+  {
+   "t": 23.1,
+   "clips": [
+    {
+     "mesh": "|||RoundedBoxGeometry",
+     "bad": 441,
+     "tested": 1764,
+     "depth_mm": 11.6
+    }
+   ]
+  },
+  {
+   "t": 23.43,
+   "clips": [
+    {
+     "mesh": "|||RoundedBoxGeometry",
+     "bad": 441,
+     "tested": 1764,
+     "depth_mm": 10.6
+    }
+   ]
+  },
+  {
+   "t": 23.76,
+   "clips": [
+    {
+     "mesh": "|||RoundedBoxGeometry",
+     "bad": 441,
+     "tested": 1764,
+     "depth_mm": 9.2
+    }
+   ]
+  }
+ ]
+}

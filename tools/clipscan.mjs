@@ -62,13 +62,15 @@ function posedSkin(s) {               // posed (morphs + bones) world positions 
 }
 window.__clipCheck = () => {
   const scene = window.__scene(), cam = window.__cam(); scene.updateMatrixWorld(true);
-  const skins = [], props = [];
+  const skins = [], props = [], eyeSet = new Set();
+  // realperson.js eyes: eye groups + lid-shadow shells hang on the Head bone (H.userData.eyes / .shells); they sit in the sockets by design
+  scene.traverse(o => { for (const g of [...(o.userData.eyes || []), ...(o.userData.shells || [])]) g.traverse(c => eyeSet.add(c)); });
   scene.traverse(o => {
     if (!o.isMesh || !o.visible) return;
     for (let p = o; p; p = p.parent) if (p.visible === false) return;
     const mn = (o.material && o.material.name) || '';
     if (o.isSkinnedMesh && /\.body$/.test(mn)) skins.push(o);
-    else if (!o.isSkinnedMesh && !PERSON.test(o.name + ' ' + mn) && !o.userData.noClip && !o.isInstancedMesh && o.geometry && o.geometry.attributes.position) props.push(o);
+    else if (!o.isSkinnedMesh && !PERSON.test(o.name + ' ' + mn) && !o.userData.noClip && !eyeSet.has(o) && !o.isInstancedMesh && o.geometry && o.geometry.attributes.position) props.push(o);
   });
   if (!skins.length) return [];
   const sk = skins.map(s => ({ s, box: new THREE.Box3().setFromObject(s).expandByScalar(0.03), data: null }));
