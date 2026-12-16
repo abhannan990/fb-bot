@@ -1,0 +1,3 @@
+ic_pour | 5 | A young man stands at a kitchen counter and slowly pours a drink from a bottle in his right hand into a glass held in his left hand, looking down at the glass
+ic_flinch | 4 | A young man stands holding a glass at chest height, suddenly flinches and leans back in surprise, eyebrows raised, then leans in to look closely at the glass
+ic_look | 5 | A young man stands at a counter, leans forward with both hands resting on the counter edge, staring curiously down at something in front of him, tilting his head

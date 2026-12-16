@@ -1,0 +1,104 @@
+{
+ "title": "Why Ice Cracks In Your Drink",
+ "duration": 19.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Your ice cube just cracked in half.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Out of the freezer, it is minus eighteen degrees.",
+   "at": 2.0,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Drop it in a warm drink, and the outside heats up fast.",
+   "at": 4.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Warmer ice swells, just a tiny bit.",
+   "at": 7.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But the frozen middle stays cold and small.",
+   "at": 9.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The outside pulls. The inside won't budge.",
+   "at": 11.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 5
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "CRACK!",
+   "at": 14.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Cloudy ice breaks even faster. Its air bubbles are weak spots.",
+   "at": 14.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "And that is exactly why...",
+   "at": 18.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 21
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_adam",
+   1.05
+  ]
+ },
+ "fx": {}
+}
