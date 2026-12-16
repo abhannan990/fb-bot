@@ -1,0 +1,4 @@
+fb_cramp | 6 | A person sprints forward, suddenly stops limping, grabs the back of the right lower leg with both hands in pain and drops down to sit on the ground.
+fb_stretch | 6 | A person sits on the ground with the right leg straight out in front, leans forward and pulls the toes of the right foot toward the body with both hands, then relaxes with relief.
+fb_tired | 5 | A person stands bent forward with both hands on the knees, breathing hard, then slowly straightens up and puts the hands on the hips.
+fb_sprint | 4 | A person sprints forward very fast with big arm swings.
