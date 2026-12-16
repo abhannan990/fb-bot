@@ -50,9 +50,10 @@ jobs:
         run: |
           R=$(python3 -c "import json;print(json.load(open('${{ matrix.spec }}'))['reel'])")
           git config user.name "tpl-bot"; git config user.email "actions@users.noreply.github.com"
-          git add -f previews/reels3/$R.mp4 witness/$R previews/witness/$R story4/post/check/$R.* 2>/dev/null || true
+          git checkout -- reels3/tpl 2>/dev/null || true
+          git add --sparse -f previews/reels3/$R.mp4 witness/$R previews/witness/$R story4/post/check/$R.*
           git commit -qm "tpl: $R built [skip ci]" || exit 0
-          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i * 5)); done
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase --autostash origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i * 5)); done
   enqueue:
     needs: [plan, build]
     if: always() && needs.plan.outputs.specs != '[]'
@@ -67,4 +68,4 @@ jobs:
           python3 tools/tpl_build.py --enqueue $(python3 -c "import json,os;print(' '.join(json.loads(os.environ['SPECS'])))")
           git config user.name "tpl-bot"; git config user.email "actions@users.noreply.github.com"
           git add story4/post/*.json && git commit -qm "tpl: queue passed template reels" || exit 0
-          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i * 5)); done
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase --autostash origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i * 5)); done
