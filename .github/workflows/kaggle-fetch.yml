@@ -1,0 +1,38 @@
+name: kaggle-fetch
+# Fetch status + output of an existing Kaggle kernel: push tools/animate_kaggle/fetch-<tag>.txt
+# -> previews/kaggle-anim/<files>, status-<tag>.txt (used when the runner polling the kernel got lost).
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["tools/animate_kaggle/fetch-*.txt"]
+permissions: { contents: write }
+env:
+  KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+  KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q "kaggle>=1.8" six
+      - name: Fetch
+        run: |
+          mkdir -p previews/kaggle-anim
+          for f in tools/animate_kaggle/fetch-*.txt; do
+            TAG=$(basename $f .txt); TAG=${TAG#fetch-}; KSLUG="anim-$(echo $TAG | tr '_' '-' | cut -c1-40)"
+            kaggle kernels status "${KAGGLE_USERNAME}/${KSLUG}" > previews/kaggle-anim/status-$TAG.txt 2>&1 || true
+            mkdir -p /tmp/out-$TAG && kaggle kernels output "${KAGGLE_USERNAME}/${KSLUG}" -p /tmp/out-$TAG >> previews/kaggle-anim/status-$TAG.txt 2>&1 || true
+            ls -la /tmp/out-$TAG >> previews/kaggle-anim/status-$TAG.txt
+            cp /tmp/out-$TAG/*.mp4 previews/kaggle-anim/ 2>/dev/null || true
+            cp /tmp/out-$TAG/kernel_log.json previews/kaggle-anim/log-$TAG.json 2>/dev/null || true
+            cp /tmp/out-$TAG/comfy_tail.txt previews/kaggle-anim/comfy-$TAG.txt 2>/dev/null || true
+            for l in /tmp/out-$TAG/*.log; do [ -f "$l" ] && tail -c 20000 "$l" > previews/kaggle-anim/kernel-$TAG.log; done
+            cat previews/kaggle-anim/status-$TAG.txt
+          done
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add previews/kaggle-anim && git commit -qm "kaggle-fetch [skip ci]" || exit 0
+          for i in 1 2 3 4 5 6; do git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((i*7)); done; exit 1
