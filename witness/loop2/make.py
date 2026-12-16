@@ -13,12 +13,12 @@ BEATS = [
     (3, 2.3, [(0.0, N, 'Those black lines hide a loop of copper wire.', E(0.8))]),  # x-ray: copper loop
     (4, 2.3, [(0.0, N, 'Current races through it thousands of times a second,', E(0.8))]),  # pulses
     (5, 1.4, [(0.0, N, 'making a magnetic field.', E(0.8))]),                     # field arcs
-    (6, 2.4, [(0.0, N, "Your car's steel squashes that field, and the signal jumps.", E(0.9))]),  # x-ray car + read-out
-    (7, 1.5, [(0.0, N, 'A box on the corner sees it,', E(0.85))]),                # cabinet: CAR WAITING
-    (8, 1.4, [(0.0, N, 'and turns your light green.', E(0.9))]),                  # signal flips green
-    (9, 2.4, [(0.0, N, 'A bike has so little metal, it can wait forever,', E(0.9, 0.3, 9))]),  # bike, red stays
-    (10, 1.6, [(0.0, N, 'unless it stops on this symbol.', E(0.85))]),           # bike symbol paints on
-    (11, 1.4, [(0.0, N, 'And just like your car,', E(0.9, 0.35, 23))]),          # bike on symbol -> green (loops to line 1)
+    (6, 2.4, [(0.0, N, "Your car's steel squashes that field.", E(0.9))]),  # x-ray car + read-out
+    (7, 1.5, [(0.0, N, 'A box on the corner feels it: a car is waiting!', E(0.85))]),                # cabinet: CAR WAITING
+    (8, 1.4, [(0.0, N, 'So it turns your light green.', E(0.9))]),                  # signal flips green
+    (9, 2.4, [(0.0, N, 'But a bike has so little metal, the box never feels it.', E(0.9, 0.3, 9))]),  # bike, red stays
+    (10, 1.6, [(0.0, N, 'So stop on this symbol,', E(0.85))]),           # bike symbol paints on
+    (11, 1.4, [(0.0, N, 'and the road finds you too.', E(0.9, 0.35, 23))]),          # bike on symbol -> green (loops to line 1)
 ]
 beats, lines, t, n = [], [], 0.0, 0
 for shot, dur, ls in BEATS:

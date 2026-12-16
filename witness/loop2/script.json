@@ -65,7 +65,7 @@
   {
    "id": "l7",
    "who": "narrator",
-   "text": "Your car's steel squashes that field, and the signal jumps.",
+   "text": "Your car's steel squashes that field.",
    "at": 10.8,
    "post": 0.05,
    "emo": 0.9,
@@ -75,7 +75,7 @@
   {
    "id": "l8",
    "who": "narrator",
-   "text": "A box on the corner sees it,",
+   "text": "A box on the corner feels it: a car is waiting!",
    "at": 13.2,
    "post": 0.05,
    "emo": 0.85,
@@ -85,7 +85,7 @@
   {
    "id": "l9",
    "who": "narrator",
-   "text": "and turns your light green.",
+   "text": "So it turns your light green.",
    "at": 14.7,
    "post": 0.05,
    "emo": 0.9,
@@ -95,7 +95,7 @@
   {
    "id": "l10",
    "who": "narrator",
-   "text": "A bike has so little metal, it can wait forever,",
+   "text": "But a bike has so little metal, the box never feels it.",
    "at": 16.1,
    "post": 0.05,
    "emo": 0.9,
@@ -105,7 +105,7 @@
   {
    "id": "l11",
    "who": "narrator",
-   "text": "unless it stops on this symbol.",
+   "text": "So stop on this symbol,",
    "at": 18.5,
    "post": 0.05,
    "emo": 0.85,
@@ -115,7 +115,7 @@
   {
    "id": "l12",
    "who": "narrator",
-   "text": "And just like your car,",
+   "text": "and the road finds you too.",
    "at": 20.1,
    "post": 0.05,
    "emo": 0.9,
