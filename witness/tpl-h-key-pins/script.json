@@ -1,0 +1,55 @@
+{
+ "title": "Why Your Key Has Bumps and Cuts",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does your key have a row of bumps and cuts?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Inside the lock are tiny pins of different heights.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Springs push them down to block the lock.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Each cut on your key lifts one pin to the perfect height.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "When every pin lines up, the lock can turn.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The wrong key leaves one pin in the way.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's what the bumps on your key are for...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
