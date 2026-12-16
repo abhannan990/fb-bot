@@ -265,7 +265,7 @@ const gfxBox = (html, top = 14) => `<div style="position:absolute;left:0;right:0
 const chip = (s, bg = '#ffd23f', col = '#111', size = 64) => `<span style="display:inline-block;font:900 ${size}px Montserrat,Cap,sans-serif;background:${bg};color:${col};padding:10px 26px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.35)">${s}</span>`;
 
 // ======================= shots =======================
-const FN = [
+const FN0 = [
   // 0 HOOK: CRACK! a joint bursts on a glowing X-ray hand (1st second), then mum wags her finger at young Donald
   (t, T) => { base(t, t < 1.15 ? 'xr' : 'room');
     if (t < 1.15) { xrWorld(t, { curlL: 0.15 + 0.5 * smooth(t / 0.4), pushL: 0.35 * smooth(range(t, 0.25, 0.15)), hotL: t > 0.38 ? 1 - range(t, 0.38, 0.7) : 0, burst: range(t, 0.36, 0.5) });
@@ -318,11 +318,11 @@ const FN = [
   // 9 as the joint is pulled apart, a gas bubble forms in the fluid: the giant joint macro
   (t, T) => { base(t, 'joint'); const k = range(t, 0.2, T.dur * 0.55), b = range(t, T.dur * 0.55, 0.35);
     joint(0.1 + 0.18 * smooth(k) + 0.06 * back(b), 0.26 * back(b), b > 0 ? range(t, T.dur * 0.55, 0.6) : -1);
-    const ang = 0.5 - 0.6 * smooth(t / T.dur); jCam(V(Math.sin(ang) * 4.6, 0.4, Math.cos(ang) * 4.6).add(hand(t, 4)), V(0, -0.1, 0), 34, 0);
+    pullArrow.visible = t < 1.56; const ang = t < 1.56 ? 0.55 - 0.3 * smooth(t / T.dur) : -0.35 - 0.25 * smooth(t / T.dur); jCam(V(Math.sin(ang) * 4.6, 0.4, Math.cos(ang) * 4.6).add(hand(t, 4)), V(0, -0.1, 0), 34, 0);
     return { exposure: 1.05, bloom: 0.5, flash: b > 0 && b < 0.15 ? [255, 255, 255, 0.35] : null,
       gfx: b > 0 ? gfxBox(chip('GAS BUBBLE', '#fff', '#1d4fa0', 66), 12) : gfxBox(chip('JOINT FLUID', '#ffd23f', '#111', 60), 12) }; },
   // 10 in under a third of a second: replay with a stopwatch (slow motion)
-  (t, T) => { base(t, 'joint'); const k = range(t, 0.1, T.dur - 0.4); joint(0.1 + 0.24 * smooth(k), 0.26 * back(range(k, 0.6, 0.4)), k > 0.6 ? (k - 0.6) / 0.4 : -1);
+  (t, T) => { base(t, 'joint'); pullArrow.visible = false; const k = range(t, 0.1, T.dur - 0.4); joint(0.1 + 0.24 * smooth(k), 0.26 * back(range(k, 0.6, 0.4)), k > 0.6 ? (k - 0.6) / 0.4 : -1);
     jCam(V(0.5, 0.3 + 0.1 * k, 3.4 - 0.4 * k).add(hand(t, 3)), V(0, -0.05, 0), 34, 0.04);
     return { exposure: 1.05, bloom: 0.5, gfx: gfxBox(chip((0.31 * k).toFixed(2) + ' s', '#111', '#ffd23f', 120), 12) }; },
   // 11 END: do you crack your knuckles? he cracks them, grins at us (loops to the CRACK)
@@ -330,7 +330,16 @@ const FN = [
     const d = 1.0 - 0.25 * smooth(t / T.dur); faceCam(DOC, t, d, -0.3, 32, -0.14, -0.05);
     return { exposure: 1.0, dof: { focus: d, aperture: 0.003, maxblur: 0.008 } }; },
 ];
-export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, cuts: [], build: () => {
+const Q = (t) => t < 1.15 ? `<div style="position:absolute;left:10px;right:10px;top:6%;text-align:center;white-space:nowrap;font:900 60px/1.08 Montserrat,Cap,sans-serif;color:#ffe11a;-webkit-text-stroke:6px #000;paint-order:stroke fill;transform:scale(${1 + 0.12 * Math.exp(-t * 8)})">DOES CRACKING<br>CAUSE ARTHRITIS?</div>` : '';
+const FN = [
+  // 0 HOOK (growth rules): frame 1 = the CRACK on a glowing X-ray hand + yellow question; then the doctor cracking his left hand
+  (t, T) => { if (t < 1.15) { const r = FN0[0](t, { dur: 4 }); r.gfx = Q(t) + (r.gfx || '').replace('top:22%', 'top:30%'); return r; }
+    const r = FN0[1](t - 1.15, { dur: T.dur - 1.15 }); r.gfx = Q(t); return r; },
+  FN0[3], FN0[4], FN0[5], FN0[6], FN0[7], FN0[9], FN0[10], FN0[11],
+];
+const CUTS = { 0: [1.15, 2.6], 2: [1.3], 4: [1.3], 6: [1.56], 5: [1.25] };
+const PUNCH = { 0: [[2.6, 0.66]], 2: [[1.3, 0.8]], 4: [[1.3, 0.72]], 5: [[1.25, 0.82]] };
+export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, cuts: CUTS[i] || [], build: () => {
   const T = { dur: b - a };
-  return { scene, camera: CAM, update(lt) { return FN[i](lt, T) || {}; } }; } }));
+  return { scene, camera: CAM, update(lt) { const r = FN[i](lt, T) || {}; for (const [c, k] of PUNCH[i] || []) if (lt >= c) { CAM.fov *= k; CAM.updateProjectionMatrix(); } return r; } }; } }));
 window.__dbg = { DOC, MOM, KID, CAM, scene, THREE, HAVE };
