@@ -13,3 +13,4 @@ Reel: "Your Fridge Is Ruining Your Bread" 24.2 s, AH CRICKET. Question: would a 
 - 7 incut grandma squeezes soft loaf, smiling: OK. Fixed: fallback clip bent her to the counter (head cut) -> upright clip; toaster blob in the foreground hidden; label kept above her head.
 - 8 fridge door swings shut on the loaf, thunk -> loops to the slice drop: OK.
 - Audio: Chatterbox inserted a stray word before line 5 (whisper heard a swear) -> cut 13.20-14.10 from the voice; whole voice atempo 1.07 (27 s -> 24 s); whisper re-check clean.
+Story complete: why does fridge bread go rock hard? -> it didn't dry out: its loose wet starch locks into stiff crystals, and fridge cold speeds that up (the freezer stops it) -> heat melts the crystals and it's soft again, "until it goes back in the fridge" loops to the rock-hard slice. Re-watched 16 Dec 11:10 UTC: 81 words, 24.2 s, every step on screen, ending is a full sentence.
