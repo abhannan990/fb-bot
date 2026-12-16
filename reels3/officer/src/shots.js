@@ -8,14 +8,14 @@ import { m1Helmet } from './trenchkit.js';
 import { V, cam, place, shake } from './anim.js';
 
 await loadCast(['real_dad'], { st_duck: './assets/kimodo/st_duck.bvh', st_peek: './assets/kimodo/st_peek.bvh', scared: './assets/kimodo/scared.bvh', ch_shock: './assets/kimodo/ch_shock.bvh' });
-export const DURATION = new URLSearchParams(location.search).has('test') ? 7.5 : 2;
+export const DURATION = new URLSearchParams(location.search).has('reel') ? 29.78 : new URLSearchParams(location.search).has('test') ? 7.5 : 2;
 export const CAPTIONS = [];
 export const LABELS = [];
 export const FADES = [];
 const QS = new URLSearchParams(location.search), PASS = QS.get('pass') || 'beauty';
 
 function officer() {
-  const p = makeReal({ who: 'real_dad', height: 1.8, idle: [0.5, 0.25], iris: 0x4a5a6a });
+  const p = makeReal({ who: 'real_dad', height: 1.8, idle: QS.has('reel') ? [0.3, 0.08] : [0.5, 0.25], iris: 0x4a5a6a });
   p.meshes.forEach(m => { if (m.material && m.material.map && /suit|shirt|jacket|pants|trous/i.test(m.name + m.material.name)) { const img = m.material.map.image, cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height;
     const x = cv.getContext('2d'); x.filter = 'grayscale(1) brightness(2.4) contrast(0.8)'; x.drawImage(img, 0, 0); x.filter = 'none'; x.globalCompositeOperation = 'multiply'; x.fillStyle = '#8f8a5c'; x.fillRect(0, 0, cv.width, cv.height);
     const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.flipY = m.material.map.flipY; tx.wrapS = m.material.map.wrapS; tx.wrapT = m.material.map.wrapT; m.material = m.material.clone(); m.material.map = tx; m.material.color = new THREE.Color(0xffffff); m.material.roughness = 0.9; } });
@@ -24,7 +24,17 @@ function officer() {
   const bars = new THREE.Group(); const bm = new THREE.MeshStandardMaterial({ color: 0xe8e8e0, metalness: 0.85, roughness: 0.25 });
   for (const sx of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.0045, 0.03, 0.004), bm); b.position.x = sx * 0.006; bars.add(b); }
   bars.userData.noClip = true; h.helmet.add(bars); bars.position.set(0, 0.035, 0.17 + 0.0); bars.rotation.x = -0.35;
-  return { p, h, bars };
+  // officer's "follow me" stripe: vertical white bar painted down the BACK of the shell (unit lathe space, child of the shell)
+  const prof = [[0, 1], [0.3, 0.975], [0.58, 0.885], [0.79, 0.72], [0.92, 0.5], [0.985, 0.25], [1.0, 0.05]];
+  const at = (u, a) => { let k = 0; while (k < prof.length - 2 && prof[k + 1][1] > u) k++; const [r0, y0] = prof[k], [r1, y1] = prof[k + 1], f = (u - y0) / (y1 - y0 || 1), r = r0 + (r1 - r0) * f;
+    const sx = Math.sin(a), cz = -Math.cos(a), low = 1 - Math.min(1, Math.max(0, u / 0.9)); return [sx * r * 1.012, u - (0.3 * sx * sx + 0.12 * Math.max(0, -cz)) * low * 0.9, cz * r * 1.012]; };
+  const P = [], I = []; const N = 24;
+  for (let i = 0; i <= N; i++) { const u = 0.9 - i / N * 0.78; P.push(...at(u, -0.085), ...at(u, 0.085)); if (i) { const b = (i - 1) * 2; I.push(b, b + 1, b + 2, b + 1, b + 3, b + 2); } }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); sg.setIndex(I); sg.computeVertexNormals();
+  const stripe = new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ color: 0xf2efe6, roughness: 0.7, side: THREE.DoubleSide, emissive: 0xffffff, emissiveIntensity: 0 }));
+  stripe.name = 'stripe_paint'; stripe.userData.noClip = true; h.shell.add(stripe); stripe.visible = QS.has('reel');
+  if (QS.has('reel')) { bars.visible = false; h.helmet.scale.multiplyScalar(1.045); }
+  return { p, h, bars, stripe };
 }
 
 // olive undershirt in the open collar: raycast a grid over the V onto the posed body, paint those skin UVs olive
@@ -133,5 +143,61 @@ function s_test({ makeStage }) {
     return seg === 'b' ? { raw: true, linear: false } : { exposure: 1.15, bloom: 0.3, night: 0, vig: 0.25 };
   } };
 }
-export const SHOTS = QS.has('test') ? [{ start: 0, end: 7.5, build: s_test, cuts: [] }] : [{ start: 0, end: 2, build: s_portrait, cuts: [] }];
+// ===== 30 s talking reel (?reel=1&pass=look|normal): why officers wore a white stripe on the BACK of the helmet =====
+import { RT } from './reel_timing.js';
+export const SEGS = [0, 3.30, 6.33, 9.60, 11.16, 13.45, 17.10, 21.18, 24.78, RT.dur];
+function s_reel({ makeStage }) {
+  const scene = makeStage({ shadowSize: 2, sunDir: [-4, 3, 2.2], sun: 2.6 }); scene.environmentIntensity = 0.7;
+  const rimW = new THREE.DirectionalLight(0xffc890, 1.6); rimW.position.set(3, 2, -2.5); scene.add(rimW);
+  const back = new THREE.DirectionalLight(0xffffff, 1.3); back.position.set(-1, 2.5, -4); scene.add(back);
+  const S = officer(); scene.add(S.p.root);
+  const c = cam(28); let ready = false; const meshes = [];
+  const kind = o => { const n = (o.name + ' ' + (o.material && o.material.name)).toLowerCase(); if (/body|ears|lips/.test(n)) return 'skin'; if (/eye|brow|lash/.test(n)) return 'eye'; if (/teeth|tongue/.test(n)) return 'teeth'; if (/hair|short0/.test(n)) return 'hair'; if (/stripe/.test(n)) return 'stripe'; if (/suit|shirt|jacket|pant|shoe/.test(n)) return 'cloth'; return 'metal'; };
+  const prep = () => { ready = true; S.p.root.traverse(o => { if (o.isMesh) meshes.push(o); });
+    const g = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 205, 205, 205, 255, 255, 255, 255, 255]), 3, 1); g.minFilter = g.magFilter = THREE.NearestFilter; g.needsUpdate = true;
+    const T = { skin: 0.92, eye: 0.97, teeth: 0.8, cloth: 0.55, hair: 0.5, metal: 0.25, stripe: 0.3 };
+    for (const o of meshes) { const m = o.material, k = kind(o);
+      o.userData.m = { toon: new THREE.MeshToonMaterial({ map: m.map || null, color: m.color ? m.color.clone() : 0xffffff, gradientMap: g, alphaTest: m.alphaTest || 0, side: m.side }),
+        thermal: new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, color: new THREE.Color().setScalar(T[k] ?? 0.3), alphaTest: m.alphaTest || 0 }),
+        normal: new THREE.MeshNormalMaterial({ alphaTest: m.alphaTest || 0, side: m.side }) };
+      if (k === 'stripe') o.userData.m.toon = new THREE.MeshBasicMaterial({ color: 0xf4f1e8, side: THREE.DoubleSide });
+      o.userData.k = k; o.userData.vis0 = o.visible; } };
+  const look = name => { for (const o of meshes) { o.material = o.userData.m[name]; o.visible = o.userData.vis0 && !(o.userData.k === 'hair' && name === 'thermal'); }
+    scene.userData.sky.visible = name === 'toon'; };
+  const PASS2 = QS.get('pass') || 'look';
+  return { scene, camera: c, update(t) {
+    const p = S.p; p.tick(t);
+    let sg = 0; while (sg < SEGS.length - 2 && t >= SEGS[sg + 1]) sg++;
+    const st = t - SEGS[sg], sd = SEGS[sg + 1] - SEGS[sg], e = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, k = e(st / sd);
+    if (sg === 3) p.useClip('scared', -SEGS[3] + 0.1, 1.0); else p.useClip(null, 0, 1);
+    // head turns (anticipation-free smooth keys on top of the idle mocap); S1 = turns over his shoulder toward the camera
+    const KEYS = { 0: [[0, 0, 0], [1.4, -0.85, 0.05]], 1: [[3.3, -0.1, 0.02], [5.2, 0.08, 0]], 2: [[6.33, 0.0, 0.0], [8.6, 0.12, 0.04]], 4: [[11.16, -0.05, 0], [12.4, 0.06, 0.02]],
+      5: [[13.45, 0.25, 0.04], [15.2, -0.2, 0.06]], 6: [[17.1, 0.0, 0.05], [19.6, 0.15, 0.0]], 7: [[21.18, 0, 0]], 8: [[24.78, 0.3, 0.05], [27.2, 0.75, 0.02]] };
+    let yaw = 0, pit = 0, py = 0, pp = 0; for (const [t0, y, q] of (KEYS[sg] || [])) { if (t < t0) break; const u = Math.min(1, (t - t0) / 0.6), kk = u * u * (3 - 2 * u); yaw = py + (y - py) * kk; pit = pp + (q - pp) * kk; py = y; pp = q; }
+    if (sg === 3) p.setPose({ ...RELAX }); else p.setPose({ ...RELAX, spine: [0, yaw * 0.2, 0], chest: [Math.sin(t * 2.4) * 0.02, yaw * 0.3, 0], neck: [pit * 0.6, yaw * 0.6, 0], head: [pit * 0.6, yaw * 0.6, 0] });
+    // lip sync from the voice loudness (30 fps envelope), small 'o' variation, natural blinks
+    const fi = Math.min(RT.env.length - 1, Math.round(t * 30)), en = RT.env[fi] || 0, en2 = RT.env[Math.max(0, fi - 2)] || 0;
+    const blink = [1.1, 4.6, 7.9, 12.2, 15.8, 19.3, 23.1, 26.4, 28.9].reduce((b, x) => Math.max(b, Math.max(0, 1 - Math.abs(t - x) / 0.08)), 0);
+    p.setFace({ jaw: Math.min(0.75, en * 0.6), o: Math.max(0, en2 - en) * 0.8 + 0.15 * en * (0.5 + 0.5 * Math.sin(t * 17)), brow: sg === 3 ? -0.7 : -0.25 + 0.2 * en, wide: sg === 3 ? 0.5 : 0, blink, look: [0.03, 0.02] });
+    S.p.root.updateMatrixWorld(true); const h = p.headPos();
+    if (!S.tie) S.tie = makeTie(S, scene, h);
+    if (!ready) prep();
+    look(PASS2 === 'normal' ? 'normal' : sg === 3 ? 'thermal' : 'toon');
+    S.stripe.material.emissiveIntensity = 0;
+    let pos, tgt, fov = 28;
+    if (sg === 0) { const a = 0.1 + 1.9 * k, R = 0.85 + 0.15 * k; pos = [h.x + Math.sin(a) * R, h.y + 0.02 - 0.06 * k, h.z - Math.cos(a) * R]; tgt = [h.x, h.y - 0.03 - 0.06 * k, h.z]; }
+    else if (sg === 1) { pos = [h.x + 0.35, h.y - 0.1, h.z + 1.5 - 0.2 * k]; tgt = [h.x, h.y - 0.22, h.z]; }
+    else if (sg === 2) { fov = 2.4; const wob = 1 - e(st / 2.2); pos = [h.x + 0.5, h.y + 0.25, h.z + 14]; tgt = [h.x + 0.22 * wob * Math.sin(t * 2.1), h.y + 0.02 - 0.25 * wob * Math.cos(t * 1.7), h.z]; }
+    else if (sg === 3) { pos = [h.x + 0.3, h.y - 0.35, h.z + 1.2]; tgt = [h.x, h.y - 0.2, h.z]; }
+    else if (sg === 4) { pos = [h.x + 0.1, h.y - 0.02, h.z + 1.3 - 0.15 * k]; tgt = [h.x, h.y - 0.1, h.z]; }
+    else if (sg === 5) { pos = [h.x - 0.3, h.y - 0.12, h.z - 1.75 + 0.25 * k]; tgt = [h.x + 0.05, h.y - 0.08, h.z + 1]; }
+    else if (sg === 6) { pos = [h.x + 0.2, h.y + 0.02, h.z - 1.1 + 0.15 * k]; tgt = [h.x, h.y - 0.02, h.z]; }
+    else if (sg === 7) { pos = [h.x, h.y + 0.06, h.z - 1.25 + 0.06 * k]; tgt = [h.x, h.y + 0.0, h.z]; }
+    else { pos = [h.x - 0.55 + 0.1 * k, h.y - 0.05, h.z - 0.95 + 0.15 * k]; tgt = [h.x, h.y - 0.08, h.z]; }
+    c.fov = fov; place(c, pos, tgt); if (sg === 3) { const sk = shake(t, 1 + 8 * Math.exp(-st * 3), 3); c.position.x += sk[0]; c.position.y += sk[1]; }
+    if (PASS2 === 'normal') return { raw: true, linear: true };
+    return sg === 3 ? { raw: true, linear: false } : { exposure: 1.15, bloom: 0.3, night: 0, vig: 0.25 };
+  } };
+}
+export const SHOTS = QS.has('reel') ? [{ start: 0, end: RT.dur, build: s_reel, cuts: [] }] : QS.has('test') ? [{ start: 0, end: 7.5, build: s_test, cuts: [] }] : [{ start: 0, end: 2, build: s_portrait, cuts: [] }];
 export const BUILDERS = { s_portrait };
