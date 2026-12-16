@@ -40,6 +40,10 @@ jobs:
             if [ $((n % 12)) -eq 1 ]; then
               gh api -X POST "repos/$REPO/actions/workflows/football-schedule.yml/dispatches" -f ref=main || true
             fi
+            if [ $((n % 12)) -eq 7 ]; then      # Lab trend-test poster every hour, half an hour after the Shorts poster
+              gh api -X POST "repos/$REPO/actions/workflows/lab-post.yml/dispatches" -f ref=main \
+                && echo "$(date -u +%H:%M) lab poster started" || echo "$(date -u +%H:%M) could not start the lab poster"
+            fi
             if [ $((n % 12)) -eq 1 ]; then      # Shorts poster every hour (it only posts when a channel's last upload is 4 h old)
               gh api -X POST "repos/$REPO/actions/workflows/shorts-post.yml/dispatches" -f ref=main \
                 && echo "$(date -u +%H:%M) shorts poster started" || echo "$(date -u +%H:%M) could not start the shorts poster"
