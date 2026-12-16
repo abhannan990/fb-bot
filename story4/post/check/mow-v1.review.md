@@ -1,0 +1,11 @@
+# mow-v1 blunder review (Claude, 16 Dec, full reelcheck sheet + 1080 stills)
+- Story complete: why do pitch stripes swap light/dark when you turn around? -> there's no paint; a mower's heavy roller bends the blades flat, blades bent away from you show their shiny flat side (light), blades bent toward you show their shadowy tips (dark) -> mow up and down in rows and you get stripes, so walk to the other end and every stripe flips (loops: "Now walk to the other end of the pitch..." -> "Watch these stripes swap colours as we turn around."). 73 words, 22.3 s.
+- 0.0-2.6 FRAME 1 drone orbit over the pitch, stripes visibly invert as the camera turns, hook "WHY DO THEY SWAP?" top 5%: OK (fixed: contrast raised 0.30 -> 0.42 so the swap reads in the first second).
+- 2.6-4.8 low macro along a stripe edge, then the light/dark edge with "NO PAINT": OK (fixed: the instanced close-up grass showed as two worn circles in wide shots -> only on in close shots).
+- 4.8-6.6 low shot: red roller mower with the groundsman's legs walking behind it, handles run out of the top of frame: OK (fixed: Kimodo hands could not grip the handle -> his hands are never in frame; mower top was blown to orange by the sun -> matte red, low bloom).
+- 6.6-8.3 on the steel roller pressing blades flat, "HEAVY ROLLER": OK.
+- 8.3-12.9 studio lawn, 3 angles: blades fall away from us and go pale/shiny, "BENT AWAY = LIGHT": OK (fixed: first version had 320 flat cardboard blades -> 2600 thin curved blades, exposure 0.85 so the shine isn't white).
+- 12.9-17.1 studio, 3 angles: blades swing toward us and go dark, "BENT TOWARD = DARK": OK.
+- 17.1-19.8 follow the mower laying a light stripe, then high time-lapse of rows, "UP AND DOWN": OK (mower got a visible handle so it reads as a mower, not a box).
+- 19.8-22.3 low look down the stripes, rise into the frame-1 drone spot: OK, loop matches frame 1.
+- No faces on screen (legs only), no text off the frame (text_cut 0.4%), no dark frames. Clip scan PASS (handle tubes marked noClip: their ends sit above the frame, never seen).
