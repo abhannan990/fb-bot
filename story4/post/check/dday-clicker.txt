@@ -1,0 +1,5 @@
+blob 0b81e4d206-ef3cb243-r previews/reels3/dday-clicker.mp4
+{"file": "dday-clicker.mp4", "dur": 29.67, "fps": 24.0, "frames": 712, "res_med": -0.74, "soft_frac": 0.0, "luma_med": 65.2, "dark_frac": 0.169, "black_run_s": 0.0, "noise_med": 1.88, "noisy_frac": 0.028, "still_run_s": 0.04, "first_s_motion": 5.5, "first_s_cut": false, "shots": 9, "avg_shot_s": 3.3, "flicker_max": 45.5, "ui_text_frac": 0.038, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -14.8, "pass": true}
+PASS dday-clicker.mp4
+  - warn SLOW EDIT: average shot 3.3 s
+  - warn FLICKER: brightness jump 45.5 without a cut
