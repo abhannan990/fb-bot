@@ -1,0 +1,2 @@
+# channel | reel | title  (template topics; also avoid every topic in /channel_private memory "done topics" lists)
+markets | tpl-m-atm-twenties | Why ATMs Mostly Give You $20 Bills

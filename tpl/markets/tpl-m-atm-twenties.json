@@ -1,0 +1,14 @@
+{ "reel": "tpl-m-atm-twenties", "channel": "markets", "title": "Why ATMs Mostly Give You $20 Bills",
+  "description": "Most US ATMs hand out twenty dollar bills. A cash machine holds only a few cassettes, each loaded with one kind of note, and banks fill them with the bill people ask for most. Twenties cover the most common withdrawals with the fewest notes, so the machine runs out less often and needs fewer refills.\n\nWhat note does your ATM give? Tell me in the comments.\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+  "tags": ["atm", "20 dollar bill", "money facts", "banking"],
+  "look": "ocean", "music": {"root": 196, "mode": "major", "bpm": 108},
+  "story": "Why do ATMs give $20s? -> few cassettes, one note each, filled with the most asked-for bill -> twenties = fewer refills, so the $20 rules",
+  "beats": [
+    {"text": "Why does almost every cash machine hand you twenty dollar bills?", "scene": "hero", "a": "$20 bill", "label": "WHY ALWAYS $20?"},
+    {"text": "Inside, an ATM has only a few cassettes.", "scene": "count", "a": "cardboard box", "n": 4, "tag": "4 BOXES", "word": "cassettes", "label": "FEW CASSETTES"},
+    {"text": "Each one holds just one kind of note.", "scene": "pair", "a": "$20 bill", "b": "$10 bill", "op": "OR", "label": "ONE NOTE EACH"},
+    {"text": "So banks fill them with the bill people ask for most.", "scene": "stamp", "a": "cash stack", "stamp": "MOST ASKED", "word": "most", "color": "#1aa05a"},
+    {"text": "Twenties add up to the usual withdrawal with the fewest notes.", "scene": "count", "a": "$20 bill", "n": 5, "tag": "$100", "word": "fewest", "label": "$100 = 5 NOTES"},
+    {"text": "Fewer notes means the machine runs empty less often.", "scene": "swap", "a": "red x", "b": "green tick", "word": "less"},
+    {"text": "And that's why your cash comes out as twenties...", "scene": "zoom", "a": "$20 bill", "tag": "$20", "word": "twenties"}
+  ] }
