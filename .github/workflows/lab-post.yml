@@ -33,7 +33,8 @@ jobs:
           from explainer import upload as U
           if not os.environ.get("YT_REFRESH_TOKEN"): print("No refresh token"); raise SystemExit
           norm = lambda s: re.sub(r"\W+", " ", re.sub(r"#\w+", " ", s.lower())).strip()
-          lab = json.load(open("lab/post/queue.json")); labt = {norm(m["title"][:100]) for m in lab}
+          qpath = "lab/post/queue.json"
+          lab = json.load(open(qpath)); labt = {norm(m["title"][:100]) for m in lab}
           tok = U.token(); hist = U.history(tok, pages=2)
           done = {norm(v["title"]) for v in hist}
           q = [m for m in lab if norm(m["title"][:100]) not in done]
@@ -56,7 +57,9 @@ jobs:
               if r.returncode == 0: return True
               print(("WARN (posting anyway, REEL_GATE=warn): " if gate == "warn" else "BLOCKED by reel check: ") + m["file"])
               return gate == "warn"
-          q = [m for m in q if os.path.exists(m["file"])]
+          # never post the same video file twice (16 Dec: the chocolate-egg reel went up again under a new title and got 10 views)
+          allq = json.load(open(qpath)); done_files = {m["file"] for m in allq if norm(m["title"][:100]) in done}
+          q = [m for m in q if os.path.exists(m["file"]) and m["file"] not in done_files]
           pick = next((m for m in q if passes(m)), None)
           if not pick: print("No queued reel passed the reel check: nothing posted this slot."); raise SystemExit
           m = pick; vid, st = U.upload(m["file"], m, tok=tok)
