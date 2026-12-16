@@ -14,7 +14,6 @@
 | factory.json | night-v2 | FAIL | SOFT/BLURRY; DARK; BLACK FRAMES; TEXT UNDER SHORTS BUTTONS; LENGTH 54.53 s |
 | factory.json | charge-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; LENGTH 32.63 s |
 | factory.json | awake-v1 | FAIL | SOFT/BLURRY; DARK; TEXT UNDER SHORTS BUTTONS; LENGTH 39.97 s |
-| factory.json | knuckle-v2 | PASS |  |
 | football.json | lategoals-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 33.03 s |
 | football.json | spit-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 29.97 s |
 | football.json | telstar-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 28.53 s |
