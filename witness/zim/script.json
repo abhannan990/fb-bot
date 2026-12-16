@@ -1,0 +1,84 @@
+{
+ "title": "The 100 Trillion Dollar Note",
+ "duration": 20.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This banknote says one hundred trillion dollars...",
+   "at": 0.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "and today it's worth more as a souvenir than as money.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Zimbabwe printed it in two thousand nine, when prices were doubling about every day.",
+   "at": 5.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "On its first day, it was worth about thirty US dollars.",
+   "at": 8.8,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Weeks later, the country cut twelve zeros off its money, and in April it dropped its dollar.",
+   "at": 11.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "When old notes were bought back in twenty fifteen, this one was worth forty cents.",
+   "at": 14.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 25
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Now collectors pay far more... just to hold this.",
+   "at": 18.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
