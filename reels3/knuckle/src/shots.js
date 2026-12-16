@@ -343,3 +343,5 @@ export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, cuts: CUTS[i]
   const T = { dur: b - a };
   return { scene, camera: CAM, update(lt) { const r = FN[i](lt, T) || {}; for (const [c, k] of PUNCH[i] || []) if (lt >= c) { CAM.fov *= k; CAM.updateProjectionMatrix(); } return r; } }; } }));
 window.__dbg = { DOC, MOM, KID, CAM, scene, THREE, HAVE };
+// clipscan: the eyeballs sit in their sockets behind the lids (intended overlap with the head skin), not a prop
+scene.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.geometry.type !== 'SphereGeometry') return; for (let p = o.parent; p; p = p.parent) if (/head/i.test(p.name) && p.isBone) { o.userData.noClip = true; break; } });

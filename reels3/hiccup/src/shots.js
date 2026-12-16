@@ -152,7 +152,7 @@ const HOG = (() => { const g = new THREE.Group(); scene.add(g);
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; if (o.material !== ropeM) { o.material = o.material.clone(); o.material.colorWrite = false; o.material.depthWrite = false; } } });
   for (const o of [...bands, ...up]) o.visible = false;   // only the hog's SHADOW is seen (a toy-looking 3D pig made viewers doubt it)
   return { g, legs, up }; })();
-HOG.g.visible = false; HOG.g.scale.setScalar(0.85); HOG.g.traverse(o => o.layers.set(2));
+HOG.g.visible = false; HOG.g.scale.setScalar(0.85); HOG.g.traverse(o => { o.layers.set(2); o.userData.noClip = true; });   // never drawn (shadow only)
 // a low warm 'lantern' spot from the yard throws the hog's side-profile shadow, undistorted, onto the barn door (only it sees layer 2)
 const hogSpot = new THREE.SpotLight(0xffe2b0, 0, 9, 0.3, 0.25, 1.2); hogSpot.castShadow = true; hogSpot.shadow.mapSize.set(2048, 2048); hogSpot.shadow.bias = -0.0004; hogSpot.shadow.camera.layers.enable(2);
 scene.add(hogSpot, hogSpot.target);
@@ -288,3 +288,5 @@ export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, cuts: CUTS[i]
   const T = { dur: b - a };
   return { scene, camera: CAM, update(lt) { const r = FN[i](lt, T) || {}; for (const [c, k] of PUNCH[i] || []) if (lt >= c) { CAM.fov *= k; CAM.updateProjectionMatrix(); } return r; } }; } }));
 window.__dbg = { FARM, CAM, scene, THREE, HAVE, chest };
+// clipscan: the eyeballs sit in their sockets behind the lids (intended overlap with the head skin), not a prop
+scene.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.geometry.type !== 'SphereGeometry') return; for (let p = o.parent; p; p = p.parent) if (/head/i.test(p.name) && p.isBone) { o.userData.noClip = true; break; } });
