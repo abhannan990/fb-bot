@@ -14,12 +14,12 @@
 | factory.json | night-v2 | FAIL |  |
 | factory.json | charge-v1 | FAIL |  |
 | factory.json | awake-v1 | FAIL |  |
-| factory.json | knuckle-v1 | FAIL |  |
 | football.json | lategoals-v1 | FAIL |  |
 | football.json | spit-v1 | FAIL |  |
 | football.json | telstar-v1 | FAIL |  |
 | football.json | cold-v1 | FAIL |  |
 | football.json | curve-v1 | FAIL |  |
+| football.json | cramp-v1 | FAIL |  |
 | markets.json | cash-v2 | FAIL |  |
 | markets.json | burn-v1 | FAIL |  |
 | markets.json | shred-v1 | FAIL |  |
@@ -50,3 +50,6 @@
 | whatif.json | velcro-v1 | FAIL |  |
 | queue.json | money-race | FAIL |  |
 | queue.json | ball-escape | FAIL |  |
+| queue.json | red-light-loop | FAIL |  |
+| queue.json | glass-puzzle | FAIL |  |
+| queue.json | grow-bounce | FAIL |  |
