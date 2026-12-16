@@ -1,0 +1,4 @@
+blob ae65b9f3b7-38a84d3d-r previews/reels3/two-v2.mp4
+{"file": "two-v2.mp4", "dur": 24.46, "fps": 24.0, "frames": 587, "res_med": -0.78, "soft_frac": 0.041, "luma_med": 155.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.16, "noisy_frac": 0.0, "still_run_s": 0.33, "first_s_motion": 5.44, "first_s_cut": true, "shots": 37, "avg_shot_s": 0.66, "flicker_max": 34.0, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -15.4, "start_db": -16.5, "pass": true}
+PASS two-v2.mp4
+  - warn FLICKER: brightness jump 34.0 without a cut

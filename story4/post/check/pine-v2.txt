@@ -1,0 +1,4 @@
+blob 19de595bb7-38a84d3d-r previews/reels3/pine-v2.mp4
+{"file": "pine-v2.mp4", "dur": 24.9, "fps": 30.0, "frames": 747, "res_med": -0.71, "soft_frac": 0.0, "luma_med": 151.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.14, "noisy_frac": 0.0, "still_run_s": 0.03, "first_s_motion": 3.77, "first_s_cut": false, "shots": 11, "avg_shot_s": 2.26, "flicker_max": 27.2, "ui_text_frac": 0.012, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -16.4, "pass": true}
+PASS pine-v2.mp4
+  - warn FLICKER: brightness jump 27.2 without a cut

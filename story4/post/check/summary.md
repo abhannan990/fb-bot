@@ -6,8 +6,9 @@
 | cricket.json | spicy-v2 | FAIL | NO BLUNDER REVIEW; LENGTH 37.43 s |
 | cricket.json | chicken-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 38.2 s |
 | cricket.json | popcorn-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW |
-| cricket.json | ice-v1 | FAIL | STORY NOT CONFIRMED |
+| cricket.json | ice-v2 | PASS |  |
 | cricket.json | bread-v1 | FAIL | STORY NOT CONFIRMED |
+| cricket.json | pine-v2 | PASS |  |
 | factory.json | gum-v3 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 39.7 s |
 | factory.json | bolt | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 39.27 s |
 | factory.json | sneeze | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW |
@@ -39,6 +40,7 @@
 | markets.json | green-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 35.08 s |
 | markets.json | termite-v1 | FAIL | STORY NOT CONFIRMED |
 | markets.json | titan-v1 | PASS |  |
+| markets.json | two-v2 | PASS |  |
 | military.json | invasion-stripes | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 43.53 s |
 | military.json | onoda-29-years | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 49.7 s |
 | military.json | u1206-toilet | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 48.53 s |
@@ -62,5 +64,5 @@
 | queue.json | ball-escape | FAIL | NO BLUNDER REVIEW; LOUDNESS -18.3 LUFS (want -14) |
 | queue.json | glass-puzzle | FAIL | STORY NOT CONFIRMED |
 | queue.json | grow-bounce | FAIL | STORY NOT CONFIRMED |
-| queue.json | red-light-22 | FAIL | STORY NOT CONFIRMED |
+| queue.json | red-light-22 | PASS |  |
 | queue.json | split-escape | FAIL | STORY NOT CONFIRMED |
