@@ -36,6 +36,7 @@
 | markets.json | pyramid-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW |
 | markets.json | green-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 35.08 s |
 | markets.json | termite-v1 | FAIL | STORY NOT CONFIRMED |
+| markets.json | titan-v1 | PASS |  |
 | military.json | invasion-stripes | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 43.53 s |
 | military.json | onoda-29-years | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 49.7 s |
 | military.json | u1206-toilet | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 48.53 s |
@@ -53,7 +54,7 @@
 | whatif.json | match-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 40.0 s |
 | whatif.json | bubble-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 36.0 s |
 | whatif.json | velcro-v1 | FAIL | STORY NOT CONFIRMED |
-| whatif.json | yellow-v1 | FAIL | STORY NOT CONFIRMED |
+| whatif.json | yellow-v1 | PASS |  |
 | whatif.json | brick-v1 | FAIL | STORY NOT CONFIRMED |
 | queue.json | money-race | FAIL | WEAK HOOK; NO BLUNDER REVIEW; LOUDNESS -20.3 LUFS (want -14) |
 | queue.json | ball-escape | FAIL | NO BLUNDER REVIEW; LOUDNESS -18.3 LUFS (want -14) |
