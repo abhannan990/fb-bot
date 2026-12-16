@@ -48,10 +48,3 @@
 | whatif.json | bubble-v1 | FAIL |  |
 | queue.json | money-race | FAIL |  |
 | queue.json | ball-escape | FAIL |  |
-| queue.json | red-light-loop | FAIL |  |
-| queue.json | stack-moon | FAIL |  |
-| queue.json | soft-rollers | FAIL |  |
-| queue.json | us-50-states | FAIL |  |
-| queue.json | country-race | FAIL |  |
-| queue.json | glass-puzzle | FAIL |  |
-| queue.json | grow-bounce | FAIL |  |
