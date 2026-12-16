@@ -5,7 +5,7 @@
   {
    "id": "l1",
    "who": "narrator",
-   "text": "Watch these mow swap colours as we turn around.",
+   "text": "Watch these stripes swap colours as we turn around.",
    "at": 0.0,
    "post": 0.05,
    "emo": 1.0,
@@ -55,7 +55,7 @@
   {
    "id": "l6",
    "who": "narrator",
-   "text": "Mow up and down in rows, and you get mow.",
+   "text": "Mow up and down in rows, and you get stripes.",
    "at": 13.8,
    "post": 0.05,
    "emo": 1.0,

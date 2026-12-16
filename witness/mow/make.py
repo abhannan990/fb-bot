@@ -6,12 +6,12 @@ N = 'narrator'
 E = lambda emo=0.7, cfg=0.35, seed=7: {'emo': emo, 'cfg': cfg, 'seed': seed}
 # (shot, dur, [(offset, who, text, extra)])   shots live in reels3/cold/src/shots.js
 BEATS = [
-    (0, 2.4, [(0.0, N, "Watch these mow swap colours as we turn around.", E(1.0, 0.3, 21))]),          # FRAME 1: drone orbit, mow flip light/dark
+    (0, 2.4, [(0.0, N, "Watch these stripes swap colours as we turn around.", E(1.0, 0.3, 21))]),          # FRAME 1: drone orbit, mow flip light/dark
     (1, 2.2, [(0.0, N, "It's all the same grass. There's no paint.", E(0.9, 0.3, 31))]),                     # macro on a stripe edge
     (2, 3.0, [(0.0, N, 'The mower drags a heavy roller that bends the blades flat.', E(1.0, 0.3))]),         # groundsman + mower, roller bending blades
     (3, 3.2, [(0.0, N, 'Blades bent away from you show their shiny flat side, so they look light.', E(1.0, 0.3))]),
     (4, 3.0, [(0.0, N, 'Blades bent toward you show their shadowy tips, so they look dark.', E(1.0, 0.3))]),
-    (5, 2.6, [(0.0, N, 'Mow up and down in rows, and you get mow.', E(1.0, 0.3))]),                      # top-down, mow appear behind the mower
+    (5, 2.6, [(0.0, N, 'Mow up and down in rows, and you get stripes.', E(1.0, 0.3))]),                      # top-down, mow appear behind the mower
     (6, 2.0, [(0.0, N, 'Now walk to the other end of the pitch...', E(1.0, 0.3, 23))]),                     # loop -> line 1
 ]
 beats, lines, t, n = [], [], 0.0, 0
