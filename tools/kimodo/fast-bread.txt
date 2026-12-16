@@ -1,0 +1,3 @@
+br_knock | 5 | An old woman stands at a kitchen counter holding a slice of bread in her right hand and knocks it hard on the counter twice, then looks at it in disbelief, shaking her head
+br_squeeze | 5 | An old woman stands at a kitchen counter holding a soft loaf of bread in both hands at chest height, gently squeezes it, then smiles and nods happily
+br_shrug | 4 | An old woman stands at a counter, holds up her right hand with palm up as if asking a question, tilts her head and shrugs
