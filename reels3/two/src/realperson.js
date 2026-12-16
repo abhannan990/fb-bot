@@ -109,6 +109,7 @@ export function makeReal(opts = {}) {
         shp.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V().crossVectors(fy, fz).normalize(), fy, fz)); (H.userData.shells = H.userData.shells || []).push(shp); }
       const fwd = H.worldToLocal(c.clone().add(V(0, 0, 1))).sub(eg.position).normalize();
       for (const m of [iris, pup]) m.quaternion.setFromUnitVectors(V(0, 1, 0), fwd);
+      wh.userData.noClip = iris.userData.noClip = pup.userData.noClip = true; if (H.userData.shells) H.userData.shells.forEach(s => s.traverse(o => { o.userData.noClip = true; }));   // eyeballs sit inside the eye socket on purpose
       eg.add(wh, iris, pup); (H.userData.eyes = H.userData.eyes || []).push(eg);
     } } });
   const rig = makeRig(g, B);

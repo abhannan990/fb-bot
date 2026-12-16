@@ -10,3 +10,4 @@
 - 7 bill back on grandma's table + tick, then the empty lunch tray (plate only) with NO LUNCH: OK. Fixed: purse read as a pink blob -> removed; note sat under the caption -> camera target moved so it sits in the upper half.
 - 8 loop: tray slides back into the hook frame: OK.
 - Hook/lunch/loop note was a 1976 blue-seal note while the story's bill is grandma's 1953 red-seal note -> all story shots now show the 1953 note (consistent object).
+- Clip scan (16 Dec 12:50 UTC): only hits were the eyeball spheres inside the eye sockets (officer 2.75-5.75 s, grandma 9.5-10 s) = intended -> marked userData.noClip in realperson.js; checked those frames at 1080: eyes sit in the lids, nothing pokes through. Re-scan PASS.
