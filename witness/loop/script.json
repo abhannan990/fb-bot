@@ -1,0 +1,184 @@
+{
+ "title": "How Does a Red Light Know You Are Waiting?",
+ "duration": 40.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "It's two in the morning. The road is empty. The light is red.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "You stop. Three seconds later... green.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Nobody is around. So who saw you?",
+   "at": 4.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 5
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Not a camera. The road itself.",
+   "at": 7.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "See those black lines cut into the asphalt?",
+   "at": 9.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Under them is a loop of copper wire.",
+   "at": 11.4,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "A tiny current runs through it, back and forth, thousands of times a second.",
+   "at": 13.8,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "That makes an invisible magnetic field above the road.",
+   "at": 16.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Then your car rolls in. A ton of steel.",
+   "at": 18.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "The steel pushes back on the field, and the loop's signal jumps.",
+   "at": 21.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "A box on the corner sees the jump. Car waiting.",
+   "at": 23.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "It ends the other green, and gives it to you.",
+   "at": 26.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l13",
+   "who": "narrator",
+   "text": "But here's the catch. A bicycle has so little metal,",
+   "at": 28.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l14",
+   "who": "narrator",
+   "text": "the loop may never see it. The light just stays red.",
+   "at": 30.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l15",
+   "who": "narrator",
+   "text": "So some roads paint this symbol right on top of the wire.",
+   "at": 33.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l16",
+   "who": "narrator",
+   "text": "Stop right on it, and the road knows you are there.",
+   "at": 35.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l17",
+   "who": "narrator",
+   "text": "Next time you stop at a red light, look down. Have you ever seen the lines?",
+   "at": 38.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
