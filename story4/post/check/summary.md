@@ -3,7 +3,7 @@
 | cricket.json | grease-v1 | FAIL |  |
 | cricket.json | mwegg-v1 | FAIL |  |
 | cricket.json | onion-v1 | FAIL |  |
-| cricket.json | spicy-v1 | FAIL |  |
+| cricket.json | spicy-v2 | FAIL |  |
 | cricket.json | chicken-v1 | FAIL |  |
 | cricket.json | popcorn-v1 | FAIL |  |
 | factory.json | gum-v3 | FAIL |  |
