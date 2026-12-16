@@ -44,6 +44,7 @@
 | markets.json | titan-v1 | FAIL | NO CLIP SCAN |
 | markets.json | two-v2 | FAIL | NO CLIP SCAN |
 | markets.json | zim-v1 | FAIL | NO CLIP SCAN |
+| military.json | ww2-4-tricks | PASS |  |
 | military.json | invasion-stripes | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 43.53 s |
 | military.json | onoda-29-years | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 49.7 s |
 | military.json | u1206-toilet | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 48.53 s |
