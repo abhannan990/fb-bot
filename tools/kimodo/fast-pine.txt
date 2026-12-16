@@ -1,0 +1,3 @@
+pa_eat | 5 | An old man stands at a kitchen counter, lifts a piece of fruit to his mouth with his right hand, takes a bite and chews happily
+pa_wince | 4 | An old man stands chewing, suddenly winces, squints and touches his cheek with his right hand, then shakes his head
+pa_nod | 4 | An old man stands at a counter, smiles and nods slowly, then points forward with his right hand
