@@ -1,7 +1,8 @@
-blob bd3dac5b66-38a84d3d previews/reels3/cold-v1.mp4
+blob bd3dac5b66-ef3cb243 previews/reels3/cold-v1.mp4
 {"file": "cold-v1.mp4", "dur": 30.83, "fps": 30.0, "frames": 925, "res_med": -1.25, "soft_frac": 0.884, "luma_med": 123.4, "dark_frac": 0.01, "black_run_s": 0.0, "noise_med": 1.0, "noisy_frac": 0.0, "still_run_s": 0.03, "first_s_motion": 9.23, "first_s_cut": false, "shots": 16, "avg_shot_s": 1.93, "flicker_max": 45.2, "ui_text_frac": 0.65, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -16.7, "pass": false}
 FAIL cold-v1.mp4
   - FAIL SOFT/BLURRY: 88% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
   - FAIL TEXT UNDER SHORTS BUTTONS: 65% of frames
   - FAIL NO BLUNDER REVIEW: write story4/post/check/cold-v1.review.md (see growth-rules)
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/cold-v1.clip.json (props/straps inside skin)
   - warn FLICKER: brightness jump 45.2 without a cut

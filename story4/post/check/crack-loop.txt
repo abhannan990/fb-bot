@@ -1,5 +1,5 @@
-blob 75407ca969-38a84d3d-r previews/reels3/crack-loop.mp4
+blob 75407ca969-ef3cb243-r previews/reels3/crack-loop.mp4
 {"file": "crack-loop.mp4", "dur": 20.58, "fps": 24.0, "frames": 494, "res_med": -0.75, "soft_frac": 0.0, "luma_med": 83.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.53, "noisy_frac": 0.0, "still_run_s": 0.5, "first_s_motion": 21.97, "first_s_cut": true, "shots": 15, "avg_shot_s": 1.37, "flicker_max": 42.8, "ui_text_frac": 0.055, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -14.8, "pass": false}
 FAIL crack-loop.mp4
-  - FAIL STORY NOT CONFIRMED: review.md needs a line 'Story complete: <question> -> <answer> -> <payoff>' (person 16 Dec: 21 s reels felt cut off)
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/crack-loop.clip.json (props/straps inside skin)
   - warn FLICKER: brightness jump 42.8 without a cut

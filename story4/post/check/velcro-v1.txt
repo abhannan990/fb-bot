@@ -1,4 +1,5 @@
-blob 4f0216b59e-38a84d3d-r previews/reels3/velcro-v1.mp4
-{"file": "velcro-v1.mp4", "dur": 25.58, "fps": 24.0, "frames": 614, "res_med": -0.83, "soft_frac": 0.165, "luma_med": 103.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.97, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 7.26, "first_s_cut": false, "shots": 14, "avg_shot_s": 1.83, "flicker_max": 48.8, "ui_text_frac": 0.049, "text_cut_frac": 0.005, "lufs": -14.7, "start_db": -16.9, "pass": true}
-PASS velcro-v1.mp4
+blob 4f0216b59e-ef3cb243-r previews/reels3/velcro-v1.mp4
+{"file": "velcro-v1.mp4", "dur": 25.58, "fps": 24.0, "frames": 614, "res_med": -0.83, "soft_frac": 0.165, "luma_med": 103.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.97, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 7.26, "first_s_cut": false, "shots": 14, "avg_shot_s": 1.83, "flicker_max": 48.8, "ui_text_frac": 0.049, "text_cut_frac": 0.005, "lufs": -14.7, "start_db": -16.9, "pass": false}
+FAIL velcro-v1.mp4
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/velcro-v1.clip.json (props/straps inside skin)
   - warn FLICKER: brightness jump 48.8 without a cut

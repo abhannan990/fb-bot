@@ -1,4 +1,5 @@
-blob d83af3b732-38a84d3d-r previews/reels3/paste-v1.mp4
-{"file": "paste-v1.mp4", "dur": 25.62, "fps": 24.0, "frames": 615, "res_med": -0.8, "soft_frac": 0.019, "luma_med": 118.6, "dark_frac": 0.002, "black_run_s": 0.0, "noise_med": 0.71, "noisy_frac": 0.0, "still_run_s": 0.75, "first_s_motion": 5.45, "first_s_cut": false, "shots": 10, "avg_shot_s": 2.56, "flicker_max": 36.9, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -16.6, "pass": true}
-PASS paste-v1.mp4
+blob d83af3b732-ef3cb243-r previews/reels3/paste-v1.mp4
+{"file": "paste-v1.mp4", "dur": 25.62, "fps": 24.0, "frames": 615, "res_med": -0.8, "soft_frac": 0.019, "luma_med": 118.6, "dark_frac": 0.002, "black_run_s": 0.0, "noise_med": 0.71, "noisy_frac": 0.0, "still_run_s": 0.75, "first_s_motion": 5.45, "first_s_cut": false, "shots": 10, "avg_shot_s": 2.56, "flicker_max": 36.9, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -16.6, "pass": false}
+FAIL paste-v1.mp4
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/paste-v1.clip.json (props/straps inside skin)
   - warn FLICKER: brightness jump 36.9 without a cut

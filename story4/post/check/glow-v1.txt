@@ -1,9 +1,10 @@
-blob 993207a8c1-38a84d3d previews/reels3/glow-v1.mp4
+blob 993207a8c1-ef3cb243 previews/reels3/glow-v1.mp4
 {"file": "glow-v1.mp4", "dur": 44.0, "fps": 30.0, "frames": 1320, "res_med": -1.34, "soft_frac": 0.882, "luma_med": 48.3, "dark_frac": 0.054, "black_run_s": 0.0, "noise_med": 0.58, "noisy_frac": 0.0, "still_run_s": 0.57, "first_s_motion": 0.94, "first_s_cut": false, "shots": 12, "avg_shot_s": 3.67, "flicker_max": 21.8, "ui_text_frac": 0.12, "text_cut_frac": 0.0, "lufs": -13.9, "start_db": -20.6, "pass": false}
 FAIL glow-v1.mp4
   - FAIL SOFT/BLURRY: 88% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
   - FAIL WEAK HOOK: first second barely moves
   - FAIL NO BLUNDER REVIEW: write story4/post/check/glow-v1.review.md (see growth-rules)
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/glow-v1.clip.json (props/straps inside skin)
   - FAIL LENGTH 44.0 s: explainers 18-35 s, story reels 55-90 s (--profile story); 36-54 s is the dead zone
   - warn SLOW EDIT: average shot 3.67 s
   - warn FLICKER: brightness jump 21.8 without a cut

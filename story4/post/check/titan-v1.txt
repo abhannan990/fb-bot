@@ -1,5 +1,6 @@
-blob 516fa71805-38a84d3d-r previews/reels3/titan-v1.mp4
-{"file": "titan-v1.mp4", "dur": 29.29, "fps": 24.0, "frames": 703, "res_med": -0.84, "soft_frac": 0.008, "luma_med": 107.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.79, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 5.01, "first_s_cut": false, "shots": 7, "avg_shot_s": 4.18, "flicker_max": 18.7, "ui_text_frac": 0.111, "text_cut_frac": 0.0, "lufs": -14.7, "start_db": -14.9, "pass": true}
-PASS titan-v1.mp4
+blob 516fa71805-ef3cb243-r previews/reels3/titan-v1.mp4
+{"file": "titan-v1.mp4", "dur": 29.29, "fps": 24.0, "frames": 703, "res_med": -0.84, "soft_frac": 0.008, "luma_med": 107.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.79, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 5.01, "first_s_cut": false, "shots": 7, "avg_shot_s": 4.18, "flicker_max": 18.7, "ui_text_frac": 0.111, "text_cut_frac": 0.0, "lufs": -14.7, "start_db": -14.9, "pass": false}
+FAIL titan-v1.mp4
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/titan-v1.clip.json (props/straps inside skin)
   - warn SLOW EDIT: average shot 4.18 s
   - warn FLICKER: brightness jump 18.7 without a cut

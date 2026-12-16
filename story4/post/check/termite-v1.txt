@@ -1,6 +1,6 @@
-blob 612578516b-38a84d3d-r previews/reels3/termite-v1.mp4
+blob 612578516b-ef3cb243-r previews/reels3/termite-v1.mp4
 {"file": "termite-v1.mp4", "dur": 20.5, "fps": 24.0, "frames": 492, "res_med": -0.74, "soft_frac": 0.0, "luma_med": 148.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.49, "noisy_frac": 0.0, "still_run_s": 0.17, "first_s_motion": 4.25, "first_s_cut": false, "shots": 6, "avg_shot_s": 3.42, "flicker_max": 54.4, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -15.0, "start_db": -16.1, "pass": false}
 FAIL termite-v1.mp4
-  - FAIL STORY NOT CONFIRMED: review.md needs a line 'Story complete: <question> -> <answer> -> <payoff>' (person 16 Dec: 21 s reels felt cut off)
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/termite-v1.clip.json (props/straps inside skin)
   - warn SLOW EDIT: average shot 3.42 s
   - warn FLICKER: brightness jump 54.4 without a cut

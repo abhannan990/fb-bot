@@ -1,9 +1,10 @@
-blob 72d66093e7-38a84d3d previews/reels3/match-v1.mp4
+blob 72d66093e7-ef3cb243 previews/reels3/match-v1.mp4
 {"file": "match-v1.mp4", "dur": 40.0, "fps": 24.0, "frames": 960, "res_med": -1.42, "soft_frac": 0.844, "luma_med": 69.3, "dark_frac": 0.191, "black_run_s": 0.0, "noise_med": 0.76, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 12.21, "first_s_cut": false, "shots": 13, "avg_shot_s": 3.08, "flicker_max": 21.6, "ui_text_frac": 0.863, "text_cut_frac": 0.003, "lufs": -14.5, "start_db": -17.5, "pass": false}
 FAIL match-v1.mp4
   - FAIL SOFT/BLURRY: 84% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
   - FAIL TEXT UNDER SHORTS BUTTONS: 86% of frames
   - FAIL NO BLUNDER REVIEW: write story4/post/check/match-v1.review.md (see growth-rules)
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/match-v1.clip.json (props/straps inside skin)
   - FAIL LENGTH 40.0 s: explainers 18-35 s, story reels 55-90 s (--profile story); 36-54 s is the dead zone
   - warn SLOW EDIT: average shot 3.08 s
   - warn FLICKER: brightness jump 21.6 without a cut

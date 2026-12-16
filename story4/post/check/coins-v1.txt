@@ -1,10 +1,11 @@
-blob ed306d7a53-38a84d3d previews/reels3/coins-v1.mp4
+blob ed306d7a53-ef3cb243 previews/reels3/coins-v1.mp4
 {"file": "coins-v1.mp4", "dur": 39.75, "fps": 24.0, "frames": 954, "res_med": -1.4, "soft_frac": 0.874, "luma_med": 105.1, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.7, "noisy_frac": 0.0, "still_run_s": 0.58, "first_s_motion": 2.59, "first_s_cut": false, "shots": 12, "avg_shot_s": 3.31, "flicker_max": 27.3, "ui_text_frac": 0.899, "text_cut_frac": 0.057, "lufs": -14.7, "start_db": -16.9, "pass": false}
 FAIL coins-v1.mp4
   - FAIL SOFT/BLURRY: 87% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
   - FAIL TEXT UNDER SHORTS BUTTONS: 90% of frames
   - FAIL TEXT CUT OFF at the frame edge in 6% of frames (words/banners run off screen)
   - FAIL NO BLUNDER REVIEW: write story4/post/check/coins-v1.review.md (see growth-rules)
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/coins-v1.clip.json (props/straps inside skin)
   - FAIL LENGTH 39.75 s: explainers 18-35 s, story reels 55-90 s (--profile story); 36-54 s is the dead zone
   - warn SLOW EDIT: average shot 3.31 s
   - warn FLICKER: brightness jump 27.3 without a cut
