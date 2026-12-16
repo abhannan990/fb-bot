@@ -40,7 +40,7 @@ export function clipScan(scene, { tol = 0.003, maxVerts = 600 } = {}) {
       }
       if (cnt) { const path = []; for (let x = o.parent; x && x !== root && path.length < 3; x = x.parent) path.push(x.name || x.type);
         const hb = body.skeleton && body.skeleton.bones.find(b => /^head$/i.test(b.name)); const hp = hb ? hb.getWorldPosition(new THREE.Vector3()) : null;
-        hits.push({ who: root.name || body.name, mesh: o.name || (o.material && o.material.name) || o.geometry.type, path: path.join('<'), depth_mm: +(worst * 1000).toFixed(1), n: cnt,
+        hits.push({ geo: o.geometry.parameters, pos: o.position.toArray().map(v => +v.toFixed(3)), wp: wp.toArray(), who: root.name || body.name, mesh: o.name || (o.material && o.material.name) || o.geometry.type, path: path.join('<'), depth_mm: +(worst * 1000).toFixed(1), n: cnt,
           at_head: hp ? wp.clone().sub(hp).toArray().map(v => +v.toFixed(3)) : null }); }
     });
   }

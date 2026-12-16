@@ -32,7 +32,7 @@ export function jeep({ cutter = true } = {}) {
   add(RB(1.3, 0.48, 0.05, 0.02), od, 0, 0.78, -1.56);
   add(RB(1.3, 0.42, 0.06, 0.02), od, 0, 0.8, 0.36);   // dash / firewall
   // rear wheel arches inside the tub, seats (canvas cushions)
-  for (const sx of [1, -1]) { add(RB(0.42, 0.1, 0.5, 0.04), canvasM, sx * 0.32, 0.78, -0.25); add(RB(0.42, 0.45, 0.1, 0.04), canvasM, sx * 0.32, 1.0, -0.5, -0.15); }
+  for (const sx of [1, -1]) { add(RB(0.3, 0.1, 0.4, 0.04), canvasM, sx * 0.3, 0.78, -0.3); /* 16 Dec clip test: front edge cut into the hanging calves */ add(RB(0.42, 0.45, 0.1, 0.04), canvasM, sx * 0.32, 1.0, -0.5, -0.15); }
   add(RB(1.1, 0.1, 0.45, 0.04), canvasM, 0, 0.8, -1.2); add(RB(1.1, 0.35, 0.1, 0.04), canvasM, 0, 0.98, -1.45, -0.1);
   // hood + flat fenders + grille + bumper
   add(RB(1.05, 0.3, 1.15, 0.06, 4), od, 0, 0.88, 0.95, 0.035);

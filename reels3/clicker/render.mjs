@@ -43,7 +43,9 @@ await page.evaluate(() => window.ready);
 const shot = () => page.screenshot({ clip: { x: 0, y: 0, width: WW, height: HH }, type: 'png', omitBackground: process.env.LAYER === 'text' });
 
 const [mode, a, b, c, d, e] = process.argv.slice(2);
-if (mode === 'clip') {   // node render.mjs clip "from:to,from:to" [step=0.25] [out.json] -> clipping test, one line per time with hits
+if (mode === 'clipmark') {   // node render.mjs clipmark t out.png -> still with red dots on the clip points
+  await page.evaluate(() => { window.__mark = 1; }); const t = Number(a); await page.evaluate(t => window.clipAt(t), t); await page.evaluate(t => window.renderAt(t), t); fs.writeFileSync(b, await shot());
+} else if (mode === 'clip') {   // node render.mjs clip "from:to,from:to" [step=0.25] [out.json] -> clipping test, one line per time with hits
   const step = Number(b || 0.25), out = [];
   for (const r of a.split(',')) { const [f0, f1] = r.split(':').map(Number); for (let t = f0 + 0.02; t < f1; t += step) { const res = await page.evaluate(t => window.clipAt(t), t); out.push(res); if (res.hits.length) console.log('CLIP', t.toFixed(2), JSON.stringify(res.hits)); } }
   const bad = out.filter(r => r.hits.some(h => h.depth_mm >= 3));

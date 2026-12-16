@@ -174,7 +174,8 @@ window.renderAt = (t) => {
 // clipping test (16 Dec): pose the shot at t (no render) and check every attached item against the posed skin
 const { clipScan } = await import('./clipcheck.js');
 window.clipAt = (t) => { let idx = SHOTS.findIndex(s => t >= s.start && t < s.end); if (idx < 0) idx = SHOTS.length - 1;
-  const def = SHOTS[idx], shot = getShot(idx); shot.update(t - def.start, t); shot.scene.updateMatrixWorld(true); return { t, shot: idx, hits: clipScan(shot.scene) }; };
+  const def = SHOTS[idx], shot = getShot(idx); shot.update(t - def.start, t); shot.scene.updateMatrixWorld(true); const hits = clipScan(shot.scene); if (window.__mark) for (const h of hits) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff0000, depthTest: false })); m.renderOrder = 999; m.position.fromArray(h.wp); shot.scene.add(m); }
+  return { t, shot: idx, hits }; };
 
 // interactive preview: ?t=12.3 for a still, otherwise realtime playback
 const qs = new URLSearchParams(location.search);

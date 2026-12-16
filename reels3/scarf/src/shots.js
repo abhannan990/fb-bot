@@ -1,3 +1,4 @@
+import { conformGear, skinBind } from './clipcheck.js';
 // "The Real Reason Fighter Pilots Wore Silk Scarves" - Military sample with a REAL MakeHuman pilot (15 Dec 2026).
 // Look: golden late-afternoon sky over farmland, WWI biplane, warm sun as the key light, haze + cloud sprites, film grade.
 import * as THREE from 'three';
@@ -49,6 +50,9 @@ function crew({ scarf = true, raw = false, enemy = false } = {}) {
   p.meshes.forEach(m => { if (m.material && /suit/i.test(m.name + m.material.name)) { m.material = m.material.clone(); m.material.color = new THREE.Color(0xd09a68); } });
   flyingHelmet(p); const gg = goggles(p);
   const sc = scarf ? silkScarf(p) : null; const rn = raw ? rawNeck(p) : null;
+  { const clr = o => (o.material && o.material.opacity === 0 && o.material.transparent) ? null : (o.parent === p.B.Neck1 || o.parent?.parent === p.B.Neck1 ? 0.006 : 0.0045);
+    gg.set(0); conformGear(p.root, clr); gg.set(1); conformGear(p.root, clr); conformGear(p.root, clr); }
+  if (sc) { let body = null; p.root.traverse(o => { if (o.isSkinnedMesh && /\.body$/.test(o.material?.name || '')) body = o; }); sc.tube = skinBind(sc.tube, body); sc.knot.visible = false; }
   p.root.position.set(0, PIL_Y, -0.05); plane.add(p.root);
   return { plane, p, gg, sc, rn };
 }
@@ -222,7 +226,7 @@ function s_six({ makeStage }) {
   return { scene, camera: c, update(t) {
     streak(t, 55); C.plane.spin(t); E.spin(t);
     const brk = easeInOut(range(t, cut + 0.25, cut + 1.0)); C.plane.rotation.set(0, 0, -1.1 * brk); C.plane.position.set(8 * brk * brk, 0, 0);
-    const [yaw, pit] = turn(t, [[0.05, 0.2, 0], [0.35, 1.45, 0.12, 0.35]]); pose(C, t, { yaw, pitch: pit }); C.gg.set(1); wind(C, t, 1.3);
+    const [yaw, pit] = turn(t, [[0.05, 0.2, 0], [0.35, 1.15, 0.12, 0.35]]); pose(C, t, { yaw, pitch: pit }); C.gg.set(1); wind(C, t, 1.3);
     live(C.p, { wide: range(t, 0.4, 0.6), brow: 0.6 * range(t, 0.4, 0.6), look: [0.9, 0] }, t, 8);
     E.position.set(-1.2, 1.4, -14 + t * 1.2); E.rotation.set(0.05, 0.04, 0.1);
     E.updateMatrixWorld(true); const m = E.muzzle.getWorldPosition(V()), dir = V(0, 0, 1).transformDirection(E.matrixWorld);

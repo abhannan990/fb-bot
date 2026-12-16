@@ -104,15 +104,16 @@ function s_tight({ makeStage }) {
 }
 
 // ============ 3: a big blast throws a wall of air - he ducks (typed mocap), debris + shock shell ============
+let DUCKP = 0; const SHAX = new THREE.Vector3(...(new URLSearchParams(location.search).get('shax') || '0,0,1').split(',').map(Number)).normalize(); let SHDROP = +(new URLSearchParams(location.search).get('shd') || -0.3);   /* 16 Dec: lifts the head a little out of the hunched shoulders so the helmet rim stays clear of them */
 function s_blast({ makeStage }) {
   const { scene, F } = world(makeStage); const S = soldier(); scene.add(S.p.root);
   const bp = V(1.6, 0, 6.5), tb = 0.55; F.boom(tb, bp, 1.5, 160); const X = blastFX(scene, bp.clone().add(V(0, 0.4, 0))); const DR = dirtRain(scene, V(0.1, 0.45, -0.35), { n: 160, r: 0.55 });
   const c = cam(32), duck = !!CLIPS.st_duck;
   return { scene, camera: c, update(t) {
     F.update(t + 6); X.update(t - tb); DR.update(t - tb - 0.15);
-    if (duck) pose(S, t, { clip: 'st_duck', from: 1.4, speed: 1.0 }); else { const [yaw, pit] = turn(t, [[0.1, 0.1, -0.1], [tb + 0.05, -0.35, 0.15, 0.25]]); pose(S, t, { yaw, pitch: pit, lean: -0.15 * range(t, tb, tb + 0.3) }); }
+    if (duck) { pose(S, t, { clip: 'st_duck', from: 1.4, speed: 1.0, pitch: DUCKP }); for (const [n, sx] of [['LeftShoulder', 1], ['RightShoulder', -1]]) { const b = S.p.B[n]; if (b) b.rotateOnAxis(SHAX, SHDROP * sx); } } else { const [yaw, pit] = turn(t, [[0.1, 0.1, -0.1], [tb + 0.05, -0.35, 0.15, 0.25]]); pose(S, t, { yaw, pitch: pit, lean: -0.15 * range(t, tb, tb + 0.3) }); }
     live(S.p, { wide: range(t, tb, tb + 0.12), brow: 0.7 * range(t, tb, tb + 0.2), jaw: 0.25 * range(t, tb, tb + 0.15), blink: range(t, tb + 0.05, tb + 0.12) * (1 - range(t, tb + 0.35, tb + 0.5)) }, t, 4);
-    const h = S.p.headPos(); if (t < tb + 0.05) place(c, [h.x - 0.15, h.y + 0.1, h.z - 0.75], [h.x + 0.6, h.y - 0.15, h.z + 10]); else place(c, [h.x - 0.55, h.y + 0.02, h.z + 0.85], [h.x, h.y - 0.1, h.z]);
+    const h = S.p.headPos(); if (t < tb + 0.05) place(c, [h.x - 0.2, h.y + 0.32, h.z - 0.95], [h.x + 0.6, h.y - 0.3, h.z + 10]); else place(c, [h.x - 0.55, h.y + 0.02, h.z + 0.85], [h.x, h.y - 0.1, h.z]);
     addShake(c, t, 1.5 + 14 * Math.exp(-Math.max(0, t - tb) * 3) * (t > tb ? 1 : 0), 5);
     return NIGHT({ bloom: 1.0, flash: t > tb && t < tb + 0.12 ? [255, 220, 170, 0.55] : t > tb && t < tb + 0.3 ? [255, 150, 70, 0.18] : null });
   } };

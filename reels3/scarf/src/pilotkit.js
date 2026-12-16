@@ -196,7 +196,20 @@ export function rawNeck(p) {
     for (let i = 0; i < 30; i++) { x.strokeStyle = `rgba(120,10,10,${0.3 + r() * 0.4})`; x.lineWidth = 1 + r() * 1.5; x.beginPath(); const px = r() * w, py = h * (0.45 + r() * 0.25); x.moveTo(px, py); x.lineTo(px + 10 + r() * 30, py + (r() - 0.5) * 6); x.stroke(); } }, [3, 1]);
   const mat = new THREE.MeshPhysicalMaterial({ map: tex, transparent: true, opacity: 0, roughness: 0.35, clearcoat: 0.3, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
   const pick = l => l.y < -0.125 && l.y > -0.19 && Math.hypot(l.x, l.z + 0.035) < 0.09;
-  const m = skinShell(p, pick, { off: 0.0012, mat, bone: 'Neck1' }); m.castShadow = false;
+  const m = skinnedDecal(p, pick, 0.0012, mat); m.castShadow = false;
   m.set = k => { mat.opacity = k; };
+  return m;
+}
+
+// a decal that is SKINNED with the body's own bones/weights (16 Dec): it bends with the neck exactly, so it can never sink in
+export function skinnedDecal(p, pick, off, mat) {
+  const body = bodyMesh(p), F = headFrame(p), g0 = body.geometry, pa = g0.attributes.position, na = g0.attributes.normal, si = g0.attributes.skinIndex, sw = g0.attributes.skinWeight;
+  const v = V(), ok = new Uint8Array(pa.count); for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i); body.applyBoneTransform(i, v); v.applyMatrix4(body.matrixWorld); ok[i] = pick(F.local(v)) ? 1 : 0; }
+  const ix = g0.index, map = new Map(), P = [], SI = [], SW = [], idx = [];
+  const get = i => { if (!map.has(i)) { map.set(i, P.length / 3); P.push(pa.getX(i) + na.getX(i) * off, pa.getY(i) + na.getY(i) * off, pa.getZ(i) + na.getZ(i) * off); SI.push(si.getX(i), si.getY(i), si.getZ(i), si.getW(i)); SW.push(sw.getX(i), sw.getY(i), sw.getZ(i), sw.getW(i)); } return map.get(i); };
+  for (let t = 0; t < ix.count; t += 3) { const a = ix.getX(t), b = ix.getX(t + 1), c = ix.getX(t + 2); if (ok[a] && ok[b] && ok[c]) idx.push(get(a), get(b), get(c)); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(SI, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(SW, 4)); g.setIndex(idx); g.computeVertexNormals();
+  if (g0.attributes.uv) { const uv = []; for (const [i] of [...map.entries()].sort((a, b) => a[1] - b[1])) { v.fromBufferAttribute(pa, i); body.applyBoneTransform(i, v); v.applyMatrix4(body.matrixWorld); const l = F.local(v); uv.push(Math.atan2(l.x, l.z) / (Math.PI * 2) + 0.5, l.y * 4); } g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); }
+  const m = new THREE.SkinnedMesh(g, mat); m.frustumCulled = false; body.parent.add(m); m.position.copy(body.position); m.quaternion.copy(body.quaternion); m.scale.copy(body.scale); m.bind(body.skeleton, body.bindMatrix);
   return m;
 }

@@ -42,14 +42,14 @@ function live(p, f, t, seed = 1) {
 // ---------- jeep + crew ----------
 function crew() {
   const J = jeep(); const people = [];
-  for (const [who, seat, clip, seed, hs] of [['real_dad', SEAT.driver, 'jp_drive', 0.4, 1], ['real_teen', SEAT.pass, 'jp_ride', 1.3, 0.93]]) {
+  for (const [who, seat, clip, seed, hs] of [['real_dad', SEAT.driver, 'jp_drive', 0.4, 1], ['real_teen', SEAT.pass, 'jp_ride', 1.3, 1]]) {
     const p = makeReal({ who, height: 1.78, idle: [0.5, 0.3], iris: 0x4a5a6a });
     p.meshes.forEach(m => { if (m.material && m.material.map && /suit|shirt|jacket|pants|trous/i.test(m.name + m.material.name)) { const img = m.material.map.image, cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height;
       const x = cv.getContext('2d'); x.filter = 'grayscale(1) brightness(2.4) contrast(0.8)'; x.drawImage(img, 0, 0); x.filter = 'none'; x.globalCompositeOperation = 'multiply'; x.fillStyle = '#9c9468'; x.fillRect(0, 0, cv.width, cv.height); x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#6f6847'; x.fillRect(0, 0, cv.width, cv.height);   // no see-through holes (ripped-jeans texture)
       const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.flipY = m.material.map.flipY; tx.wrapS = m.material.map.wrapS; tx.wrapT = m.material.map.wrapT; m.material = m.material.clone(); m.material.map = tx; m.material.color = new THREE.Color(0xffffff); m.material.roughness = 0.92; m.material.alphaTest = 0; m.material.transparent = false;
       m.material.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <skinning_vertex>', '#include <skinning_vertex>\n transformed += normalize(objectNormal) * 0.006;'); }; } });
     const h = m1Helmet(p, { scale: hs, lift: hs < 1 ? 0.008 : 0 }); h.strap(true);
-    p.root.position.copy(seat); J.add(p.root);
+    p.root.position.copy(seat); p.root.position.y += 0.022; p.root.position.z -= 0.05; J.add(p.root);   // 16 Dec clip test: sat 2 cm inside the seat cushion
     const c = CLIPS[clip] ? clip : clip === 'jp_drive' ? 'q_drive' : 'q_sit';
     people.push({ p, h, clip: c, seed });
   }
@@ -62,14 +62,15 @@ function pose(C, t, look = {}) {
   wheelToHands(C);
 }
 // the steering wheel sits where the driver's mocap hands are (rim through both palms, facing his chest)
+let WOFF = 0.0, WTILT = 0;   // 16 Dec clip test: rim sat 18 mm inside the palms; now just in front of the hands (fingers rest on it)
 function wheelToHands(C) {
   const p = C.D.p, J = C.J; J.updateMatrixWorld(true); p.root.updateMatrixWorld(true);
   const L = p.B.LeftHand.getWorldPosition(V()), R = p.B.RightHand.getWorldPosition(V()), ch = p.B.Spine1.getWorldPosition(V());
   const inv = J.matrixWorld.clone().invert(); const l = L.applyMatrix4(inv), r = R.applyMatrix4(inv), c0 = ch.applyMatrix4(inv);
-  const mid = l.clone().add(r).multiplyScalar(0.5), rad = clamp(l.distanceTo(r) / 2, 0.15, 0.24);
+  const mid = l.clone().add(r).multiplyScalar(0.5), rad = clamp(l.distanceTo(r) / 2 + 0.055, 0.15, 0.28);
   const ax = r.clone().sub(l).normalize(), toChest = c0.clone().sub(mid); const n = toChest.sub(ax.clone().multiplyScalar(toChest.dot(ax))).normalize();
-  const w = J.wheel; w.position.copy(mid).addScaledVector(n, -0.02); w.scale.setScalar(rad / 0.19);
-  const yv = V().crossVectors(n, ax).normalize(); w.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(ax, yv, n));
+  const w = J.wheel; w.position.copy(mid).addScaledVector(n, -WOFF); w.scale.setScalar(rad / 0.19);
+  const yv = V().crossVectors(n, ax).normalize(); w.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(ax, yv, n)); w.rotateX(WTILT);
   const dash = V(w.position.x, 0.86, 0.36), cv = dash.clone().sub(w.position); J.column.position.copy(w.position).addScaledVector(cv, 0.5); J.column.scale.set(1, cv.length(), 1); J.column.quaternion.setFromUnitVectors(V(0, 1, 0), cv.normalize());
 }
 function ride(C, t, amp = 1) { C.J.position.y = (Math.sin(t * 9.1) * 0.012 + Math.sin(t * 5.3) * 0.01) * amp; C.J.rotation.z = Math.sin(t * 4.1) * 0.012 * amp; C.J.rotation.x = Math.sin(t * 3.3) * 0.008 * amp; C.J.drive(t, amp > 0 ? 1 : 0); }

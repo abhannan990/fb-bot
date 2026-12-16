@@ -51,8 +51,8 @@ export function m1Helmet(p) {
       const worst = () => { pivot.updateMatrixWorld(true); const c2 = shell.localToWorld(V()); let m = 0;
         for (let i = 0; i < sp.count; i += 2) { w.fromBufferAttribute(sp, i); shell.localToWorld(w); w.sub(c2); const r = w.length(), d = w.clone().divideScalar(r);
           for (const q0 of sc) { const q = q0.clone().add(c).sub(c2), rq = q.length(); if (q.dot(d) > rq * 0.995 && rq + 0.004 - r > m) m = rq + 0.004 - r; } } return m; };
-      let shift = 0; for (; shift <= 0.04; shift += 0.004) { helmet.position.set(base.x, base.y + shift * 0.25, base.z - shift); if (worst() <= 0) break; }   // slide back (+ a little up) until the skull clears
-      if (shift > 0.04) { helmet.position.copy(base); }
+      let shift = 0; for (; shift <= 0.06; shift += 0.004) { helmet.position.set(base.x, base.y + shift * 0.25, base.z - shift); if (worst() <= 0) break; }   // slide back (+ a little up) until the skull clears
+      if (shift > 0.06) { helmet.position.copy(base); }
       helmet.userData.fit = shift; } }
   // ----- chin strap: projected onto the real skin of this head -----
   const body = (() => { let b = null; p.root.traverse(o => { if (o.isSkinnedMesh && o.material && /\.body$/.test(o.material.name)) b = o; }); return b; })();
