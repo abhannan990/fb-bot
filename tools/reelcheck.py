@@ -42,7 +42,7 @@ T = dict(
 REQUIRE_REVIEW = True   # --no-review to skip (local checks while building)
 
 # lab physics/race sims: one continuous shot on a dark background is the format, so relax those rules
-PROFILES = dict(sim=dict(dark_frac=1.01, still_run_s=4.0, first_motion=0.6, shot_max_s=999, dur_max=60.0),
+PROFILES = dict(sim=dict(clip=False, dark_frac=1.01, still_run_s=4.0, first_motion=0.6, shot_max_s=999, dur_max=60.0),
                 story=dict(dur_min=55.0, dur_max=90.0, shot_max_s=3.5),
                 # wide 16:9 long videos (Military, 16 Dec): no Shorts UI zones, 5-15 min, slower edit allowed
                 long=dict(dur_min=300.0, dur_max=900.0, shot_max_s=8.0, first_motion=0.0, ui_text_frac=1.01, wide=True))
@@ -232,6 +232,16 @@ def check(path, sheet=None, strict=False):
     rv = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "story4", "post", "check", os.path.splitext(m["file"])[0] + ".review.md")
     if REQUIRE_REVIEW and not os.path.exists(rv):
         fails.append(f"NO BLUNDER REVIEW: write story4/post/check/{os.path.splitext(m['file'])[0]}.review.md (see growth-rules)")
+    if REQUIRE_REVIEW and T.get("clip", True):
+        cj = rv[:-len(".review.md")] + ".clip.json"
+        if not os.path.exists(cj):
+            fails.append(f"NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/{os.path.splitext(m['file'])[0]}.clip.json (props/straps inside skin)")
+        else:
+            mom = json.load(open(cj)).get("moments", [])
+            if mom:
+                fails.append("CLIPPING: props inside skin at " + ", ".join(f"{x['t']}s" for x in mom[:8]) + (" ..." if len(mom) > 8 else ""))
+    if not os.path.exists(rv):
+        pass
     elif REQUIRE_REVIEW and "story complete" not in open(rv).read().lower():
         fails.append("STORY NOT CONFIRMED: review.md needs a line 'Story complete: <question> -> <answer> -> <payoff>' (person 16 Dec: 21 s reels felt cut off)")
     if lufs is None or not (T["lufs_lo"] <= lufs <= T["lufs_hi"]): fails.append(f"LOUDNESS {lufs} LUFS (want -14)")

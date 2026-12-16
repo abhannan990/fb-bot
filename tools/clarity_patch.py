@@ -39,6 +39,13 @@ def main_js(s):
     return s
 
 
+def clip_hooks(s):
+    # expose the live scene/camera for tools/clipscan.mjs (props inside skin)
+    if "window.__scene" in s or "composer.addPass(renderPass);" not in s:
+        return s
+    return s.replace("composer.addPass(renderPass);", "composer.addPass(renderPass);\nwindow.__scene = () => renderPass.scene; window.__cam = () => renderPass.camera; // clipscan hooks", 1)
+
+
 def final_sh(s):
     if "export DPR=1.5" not in s:
         s = re.sub(r"^(set -e\n)", r"\1export DPR=${DPR:-1.5}   # clarity_patch: real 1080x1920 render, no upscale\n", s, count=1, flags=re.M)
@@ -61,6 +68,7 @@ def index_html(s):
 
 
 edit(d / "src" / "main.js", main_js)
+edit(d / "src" / "main.js", clip_hooks)
 edit(d / "tools" / "final.sh", final_sh)
 edit(d / "index.html", index_html)
 print(("would change: " if dry else "changed: ") + (", ".join(changed) or "nothing (already patched)"))
