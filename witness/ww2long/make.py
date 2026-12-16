@@ -77,7 +77,7 @@ L = [
  (4, "So soldiers are taught to wait for the thump, and count the gap."),
  (4, "One second between crack and thump? The shooter is about six hundred metres away, or more."),
  (4, "A short gap? Somewhere in the middle distance."),
- (4, "No gap at all? He is close."),
+ (4, "No gap at all? Then the shooter is close."),
  (4, "And the thump tells you the real direction. The crack never will."),
  (9, "A loose strap. A steel pole. A silk scarf. A count of seconds."),
  (9, "None of them look like much. But each one was paid for by men who learned the hard way."),

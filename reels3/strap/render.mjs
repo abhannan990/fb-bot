@@ -31,15 +31,16 @@ const browser = await launch(BR).catch(e => {
   console.log(`[render] could not start ${BR}; using Playwright's Chromium`);
   return launch('bundled');
 });
-const page = await browser.newPage({ viewport: { width: 720, height: 1280 }, deviceScaleFactor: +(process.env.DPR || 1) });
+const WW = process.env.WIDE ? 1280 : 720, HH = process.env.WIDE ? 720 : 1280;
+const page = await browser.newPage({ viewport: { width: WW, height: HH }, deviceScaleFactor: +(process.env.DPR || 1) });
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
 page.on('pageerror', e => console.log('[pageerror]', e.message));
-await page.goto(`http://127.0.0.1:${port}/index.html?render=1${process.env.Q || ""}`);
+await page.goto(`http://127.0.0.1:${port}/index.html?render=1${process.env.WIDE ? '&wide=1' : ''}${process.env.LONG ? '&long=1' : ''}${process.env.Q || ""}`);
 await page.waitForFunction(() => window.renderAt && window.ready);
-if (process.env.LAYER === 'base') await page.addStyleTag({ content: '#cap,#lab{display:none !important}' });
+if (process.env.LAYER === 'base') await page.addStyleTag({ content: '#cap,#lab,#gfx{display:none !important}' });
 if (process.env.LAYER === 'text') await page.addStyleTag({ content: 'canvas,#hud{visibility:hidden !important} html,body,#stage{background:transparent !important}' });
 await page.evaluate(() => window.ready);
-const shot = () => page.screenshot({ clip: { x: 0, y: 0, width: 720, height: 1280 }, type: 'png', omitBackground: process.env.LAYER === 'text' });
+const shot = () => page.screenshot({ clip: { x: 0, y: 0, width: WW, height: HH }, type: 'png', omitBackground: process.env.LAYER === 'text' });
 
 const [mode, a, b, c, d, e] = process.argv.slice(2);
 if (mode === 'stills') {

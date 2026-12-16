@@ -5,9 +5,11 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { SHOTS, CAPTIONS, DURATION, FADES, LABELS } from './shots.js';
+const { SHOTS, CAPTIONS, DURATION, FADES, LABELS } = await import(new URLSearchParams(location.search).has('long') ? './longshots.js' : './shots.js');
 
-const W = 720, H = 1280;
+const WIDE = new URLSearchParams(location.search).has('wide');
+const W = WIDE ? 1280 : 720, H = WIDE ? 720 : 1280;
+document.getElementById('stage').style.width = W + 'px'; document.getElementById('stage').style.height = H + 'px'; if (WIDE) document.body.classList.add('wide');
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(1);
 renderer.setSize(W, H);
@@ -86,12 +88,12 @@ const renderPass = new RenderPass(dummyScene, dummyCam);
 const bokeh = new BokehPass(dummyScene, dummyCam, { focus: 2, aperture: 0.002, maxblur: 0.01 });
 const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.25, 0.4, 1.6);
 const grade = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uVig: { value: 0.28 }, uSepia: { value: 0 } },
+  uniforms: { tDiffuse: { value: null }, uAsp: { value: W / H }, uTime: { value: 0 }, uVig: { value: 0.28 }, uSepia: { value: 0 } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uVig, uSepia; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uAsp, uTime, uVig, uSepia; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + uTime*7.13) * 43758.5453); }
     void main(){ vec4 c = texture2D(tDiffuse, vUv);
-      vec2 q = vUv - 0.5; q.x *= 0.5625;
+      vec2 q = vUv - 0.5; q.x *= uAsp;
       c.rgb *= 1.0 - uVig * smoothstep(0.18, 0.62, length(q));
       float l = dot(c.rgb, vec3(0.299,0.587,0.114)); c.rgb = mix(c.rgb, vec3(l*1.07, l*0.9, l*0.68), uSepia * 0.7);
       c.rgb += (h(vUv*1280.0) - 0.5) * (0.018 + uSepia * 0.03);
@@ -109,6 +111,7 @@ const fadeEl = document.getElementById('fade');
 const hud = document.getElementById('hud');
 const labEl = document.getElementById('lab');
 const flashEl = document.getElementById('flash');
+const gfxEl = document.getElementById('gfx'); let gfxLast = null;
 const built = new Map();
 function getShot(i) {
   if (!built.has(i)) built.set(i, SHOTS[i].build({ makeStage, W, H }));
@@ -161,6 +164,7 @@ window.renderAt = (t) => {
   } else labEl.style.opacity = 0;
   // colour flash: shot may return {flash:[r,g,b,a]}
   flashEl.style.background = r.flash ? `rgba(${r.flash.join(',')})` : 'transparent';
+  const g = r.gfx || ''; if (gfxEl && g !== gfxLast) { gfxEl.innerHTML = g; gfxLast = g; }
   hud.textContent = `t=${t.toFixed(2)} shot ${idx}`;
   return idx;
 };

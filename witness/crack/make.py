@@ -21,7 +21,7 @@ BEATS = [
     (7, 3.5, [(0.0, N, 'And the crack lies. It seems to come from the side, not from the gun.', E(0.9))]),
     (8, 3.0, [(0.0, N, 'So soldiers wait for the thump, and count the gap.', E(0.8))]),
     (9, 4.0, [(0.0, N, 'One second between crack and thump? The shooter is about six hundred metres away.', E(0.85))]),
-    (10, 2.0, [(0.0, N, 'No gap at all? He is close.', E(0.95))]),
+    (10, 2.0, [(0.0, N, 'No gap at all? Then the shooter is close.', E(0.95))]),
     (11, 3.5, [(0.0, N, 'Would you trust the crack, or wait for the thump? Tell me in the comments.', E(0.85, 0.35, 23))]),
 ]
 beats, lines, t, n = [], [], 0.0, 0

@@ -18,9 +18,13 @@
   #lab { position: absolute; left: 50%; top: 210px; white-space: nowrap; transform-origin: 50% 50%;
     font: 900 64px/1 'Lab', 'Cap', sans-serif; color: #fff; padding: 12px 28px 10px 26px; letter-spacing: 2px;
     background: #3f4a22; border-left: 14px solid #f2f2ea; box-shadow: 0 8px 0 rgba(0,0,0,.35), 0 14px 30px rgba(0,0,0,.35); opacity: 0; }
+  #gfx { position: absolute; inset: 0; pointer-events: none; font-family: 'Lab', 'Cap', sans-serif; color: #fff; }
   #flash { position: absolute; inset: 0; pointer-events: none; }
   #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
   #hud { position: fixed; left: 730px; top: 10px; color: #aaa; font: 13px monospace; }
+  body.wide #cap { top: 606px; font-size: 34px; }
+  body.wide #hud { display: none; }
+  body.wide #lab { top: 52px; font-size: 44px !important; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -30,7 +34,7 @@
 </script>
 </head>
 <body>
-<div id="stage"><div id="flash"></div><div id="fade"></div><div id="lab"></div><div id="cap"></div></div>
+<div id="stage"><div id="flash"></div><div id="fade"></div><div id="gfx"></div><div id="lab"></div><div id="cap"></div></div>
 <div id="hud"></div>
 <script type="module" src="./src/main.js"></script>
 </body>
