@@ -24,6 +24,6 @@ while read n st du off; do [ -z "$n" ] && continue
   ffmpeg -nostdin -v error -y -i $cur -itsoffset $st -i $O/ai_$n.mp4 -filter_complex "[0:v][1:v]overlay=0:0:eof_action=pass:enable='between(t,$st,$st+$du-0.02)'" -c:v libx264 -crf 16 $O/s$k.mp4
   cur=$O/s$k.mp4; k=$((k+1))
 done <<< "$AI"
-ffmpeg -nostdin -v error -y -i $cur -i audio/mix.wav -map 0:v -map 1:a -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -shortest $O/two-v1.mp4
-ffmpeg -nostdin -v error -y -i $O/two-v1.mp4 -vf scale=720:1280 -c:v libx264 -crf 23 -c:a copy $O/two-v1-720.mp4
+ffmpeg -nostdin -v error -y -i $cur -i audio/mix.wav -map 0:v -map 1:a -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -shortest $O/two-v2.mp4
+ffmpeg -nostdin -v error -y -i $O/two-v2.mp4 -vf scale=720:1280 -c:v libx264 -crf 23 -c:a copy $O/two-v2-720.mp4
 ls -la $O/*.mp4

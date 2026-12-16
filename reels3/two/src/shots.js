@@ -11,6 +11,7 @@ import { policeHat } from './burnprops.js';
 import { kf, lerp, easeOut, easeIn, easeInOut, range, clamp, V, cam, place, shake } from './anim.js';
 import { BEATS, CAPS, WORD } from './timing.js';
 import { rng } from './textures.js';
+import { bankFront } from './bankprops.js';
 
 const EXPLAIN = 'kimodo/explain', ASK = 'kimodo/ck_ask', LOOK = 'kimodo/coin_look';
 await document.fonts.load('900 40px Lab');
@@ -26,7 +27,8 @@ export const LABELS = [
   [0, B(1) - 0.05, 'FAKE $2 BILL?', 66, 14],
   [B(1) + 0.05, B(2) - 0.05, 'SCHOOL POLICE', 60, 14],
   [B(3) + 0.05, B(3) + CUT4 - 0.05, '1953', 120, 14],
-  [Wd('every', 'l6', B(5) + 1.2), B(6) - 0.05, 'EVERY FEW YEARS', 54, 14],
+  [B(6) + 0.05, B(7) - 0.05, 'RARELY SPENT', 62, 14],
+  [Wd('never', 'l8', B(7) + 1.6), B(8) - 0.05, 'NO LUNCH', 80, 14],
 ]
 const RED = '#c8302a', GRN = '#2f8a4a';
 const DAD = () => makeReal({ who: 'real_dad', height: 1.8, idle: [0.5, 0.3], iris: 0x3a2a1a });
@@ -52,7 +54,7 @@ const hatOn = (p, h) => { const hp = p.headPos(); h.position.set(hp.x, hp.y - 0.
 function s_hook({ makeStage }) {
   const scene = makeStage({ shadowSize: 2, sunDir: [1, 5, 2], sun: 0.6 }); hideShadowFloor(scene); const C = cafeteria(scene);
   const T = tray(); T.position.set(0, C.topY, -0.45); scene.add(T);
-  const n = twoNote(GRN, '1976'); scene.add(n);
+  const n = twoNote(RED, '1953'); scene.add(n);
   const fx = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xff0000, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthTest: false, toneMapped: false })); fx.renderOrder = 998; scene.add(fx);
   const c = cam(34); const TT = D(0);
   return { scene, camera: c, update(t) {
@@ -66,7 +68,7 @@ function s_hook({ makeStage }) {
 // 1: Texas 2016 — the lunch line, tray slides along the rail, FAKE stamp on "fake"
 function s_lunch({ makeStage }, o = {}) {
   const scene = makeStage({ shadowSize: 2, sunDir: [1, 5, 2], sun: 0.6 }); hideShadowFloor(scene); const C = cafeteria(scene);
-  const T = tray(); scene.add(T); const n = twoNote(GRN, '1976'); n.rotation.set(-Math.PI / 2, 0, 0.2); n.position.set(0.09, 0.016, 0.06); T.add(n);
+  const T = tray(); scene.add(T); const n = twoNote(RED, '1953'); n.rotation.set(-Math.PI / 2, 0, 0.2); n.position.set(0.09, 0.016, 0.06); T.add(n);
   const F = bigStamp(o.stamp === false ? 'X' : 'FAKE', '#e8262a'); if (o.stamp === false) F.visible = false; F.renderOrder = 999; scene.add(F); const wf = Wd('fake', 'l3', B(2) + 1.0) - B(2);
   const c = cam(36); const TT = D(o.beat ?? 2);
   return { scene, camera: c, update(t) {
@@ -120,7 +122,7 @@ function s_grandma({ makeStage }) {
   return { scene, camera: c, update(t) {
     g.tick(t); g.setPose({ ...RELAX }); key();
     live(g, { smile: 0.95, brow: 0.15, look: [0.15, -0.1] }, t, 8);
-    R4.visible = false; if (t < cut) { place(c, [0.05, K.topY + lerp(0.3, 0.25, t / cut), 0.18], [0.05, K.topY, 0.05]); toCam(R4, c, 0.6); stamp(R4, t, wr, 0.3); R4.rotation.z += -0.15; if (t > wr && t < wr + 0.15) addShake(c, t, 1.3, 4); }
+    R4.visible = false; if (t < cut) { place(c, [0.05, K.topY + lerp(0.3, 0.25, t / cut), 0.18], [0.05, K.topY, 0.05]); }
     else { const h = g.headPos(), k = easeOut(range(t, cut, TT)); place(c, [h.x - 0.2, h.y - 0.05, h.z + lerp(1.2, 1.0, k)], [h.x, h.y - 0.12, h.z]); }
     return { bloom: 0.45, exposure: 1.05 };
   } };
@@ -131,7 +133,7 @@ function s_bank({ makeStage }) {
   const top = new THREE.Mesh(new THREE.PlaneGeometry(3, 2), std(0xe8e2d4, { roughness: 0.3 })); top.rotation.x = -Math.PI / 2; top.position.y = 0.9; top.receiveShadow = true; scene.add(top);
   const n = twoNote(RED, '1953'); n.rotation.set(-Math.PI / 2, 0, Math.PI / 2); n.position.set(0, 0.902, 0); scene.add(n);
   const S = bigStamp('REAL', '#1fae52'); S.renderOrder = 999; scene.add(S); const ok = check(true, 0.05); ok.renderOrder = 1000; scene.add(ok);
-  const c = cam(32); const TT = D(5), ts = 0.45;
+  const c = cam(32); const TT = D(5), ts = Wd('real', 'l6', B(5) + 1.0) - B(5) - 0.05;
   return { scene, camera: c, update(t) {
     place(c, [0, 0.9 + lerp(0.36, 0.3, easeOut(t / TT)), 0.12], [0, 0.9, 0]); if (t > ts && t < ts + 0.15) addShake(c, t, 1.4, 4);
     toCam(S, c, 0.6); S.scale.setScalar(1); stamp(S, t, ts, 0.36); S.rotation.z += -0.18;
@@ -176,7 +178,7 @@ function s_shelf({ makeStage }) {
   const two = twoNote(GRN, '1976'); two.rotation.set(-Math.PI / 2, 0, 0); two.position.set(0.2, 0.92 + 6 * 0.0012 + 0.002, 0.0); scene.add(two);
   const Du = dust(160, 4, [0.4, 0.4, 0.3]); Du.position.set(0.2, 0.95, 0); scene.add(Du);
   const spot = new THREE.SpotLight(0xffe0b0, 1.5, 3, 0.35, 0.6); spot.position.set(0.2, 1.8, 0.6); spot.target.position.set(0.2, 0.92, 0); scene.add(spot, spot.target);
-  const c = cam(34); const TT = D(5);
+  const c = cam(34); const TT = D(6);
   return { scene, camera: c, update(t) {
     S.slice(0, 3).forEach((g, i) => { g.position.y = 0.92 + Math.abs(Math.sin(t * 6 + i * 1.7)) * 0.03; g.rotation.y = Math.sin(t * 3 + i) * 0.1; }); Du.tick(t);
     if (t < 1.6) { const k = easeInOut(range(t, 0, 1.6)); place(c, [lerp(-0.4, -0.1, k), 1.25, 0.85], [lerp(-0.4, -0.1, k), 0.95, 0]); } else { const k = easeOut(range(t, 1.6, TT)); place(c, [0.24, 1.2, lerp(0.5, 0.42, k)], [0.2, 0.94, 0]); }
@@ -210,8 +212,49 @@ function s_end({ makeStage }) {
   } };
 }
 
-const s_loop = a => s_lunch(a, { stamp: false, beat: 6 });   // last beat pushes into the hook's tray: loops into line 1
-const BUILD = [s_hook, s_officer, s_lunch, s_grandma, s_years, s_shelf, s_loop];
+// 4: an officer traced it to a corner shop, then took it to a bank — the 1953 note flies out of the shop door, then into the bank
+function cornerShop() { const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.5, 1.0), std(0xc84a3a)); body.position.set(0, 0.75, -0.5); g.add(body);
+  const aw = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.04, 0.5), new THREE.MeshStandardMaterial({ roughness: 0.8, map: canvasTex(512, 64, (c, W, H) => { for (let i = 0; i < 16; i++) { c.fillStyle = i % 2 ? '#f4f0e8' : '#2a8a4a'; c.fillRect(i * W / 16, 0, W / 16, H); } }) }));
+  aw.position.set(0, 1.25, 0.18); aw.rotation.x = 0.35; g.add(aw);
+  const win = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.6), new THREE.MeshStandardMaterial({ color: 0xffe8a0, emissive: 0xffd070, emissiveIntensity: 0.6 })); win.position.set(-0.45, 0.75, 0.005); g.add(win);
+  const door = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.95), std(0x3a2a1a)); door.position.set(0.35, 0.475, 0.005); g.add(door);
+  const sign = textPlate('CORNER SHOP', 1.2, 0.22, '#fff', '#1a3a6a'); sign.position.set(0, 1.62, 0.01); g.add(sign);
+  g.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); return g; }
+function s_trace({ makeStage }) {
+  const scene = makeStage({ shadowSize: 3, sunDir: [2, 5, 3], sun: 0.9 }); hideShadowFloor(scene); skyTo(scene, 0x5a9ae0, 0xa8d0f4, 0xd8ecfa, 0x8a8a8a);
+  scene.add(new THREE.HemisphereLight(0xeaf4ff, 0x605848, 0.9));
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), std(0x8a8a88, { roughness: 0.9 })); road.rotation.x = -Math.PI / 2; road.receiveShadow = true; scene.add(road);
+  const shop = cornerShop(); shop.position.set(0, 0, 0); scene.add(shop);
+  const bk = new THREE.Group(); scene.add(bk); bankFront(bk); bk.scale.setScalar(0.4); bk.position.set(3, 0, 0);
+  const n = twoNote(RED, '1953'); n.scale.setScalar(4); scene.add(n);
+  const c = cam(34); const TT = D(4), cut = clamp(Wd('bank', 'l5', B(4) + TT * 0.7) - B(4) - 0.5, 1.0, TT - 0.8);
+  return { scene, camera: c, update(t) {
+    if (t < cut) { const k = easeOut(range(t, 0.1, cut)); n.position.set(0.35 + k * 0.3, 0.5 + Math.sin(k * 3) * 0.3 + k * 0.4, 0.3 + k * 1.2); n.rotation.set(t * 3, t * 2, 0.3);
+      place(c, [lerp(0.0, 0.2, k), 1.1, 5.2], [lerp(0.0, 0.2, k), 1.0, 0]); }
+    else { const k = easeInOut(range(t, cut, TT)); n.position.set(lerp(2.7, 3.0, k), lerp(1.4, 0.5, k), lerp(1.8, 0.1, k)); n.rotation.set(t * 3, t * 2, 0.3); n.scale.setScalar(4 * (1 - k * 0.6));
+      place(c, [lerp(2.9, 3.0, k), 1.1, lerp(5.6, 5.3, k)], [3.0, 1.0, 0]); }
+    return { bloom: 0.3, exposure: 1.05 };
+  } };
+}
+// 7: the officer brought the bill back... but she never got her lunch — note lands by grandma's purse, then the empty tray
+function s_return({ makeStage }) {
+  const scene = makeStage({ shadowSize: 2, sunDir: [1, 5, -1], sun: 0.5 }); hideShadowFloor(scene); const K = kitchen(scene);
+  const n = twoNote(RED, '1953'); n.scale.setScalar(1.5); scene.add(n); const pu = purse(); pu.visible = false;
+  const ok = check(true, 0.05); ok.renderOrder = 1000; scene.add(ok);
+  const C = new THREE.Group(); C.position.set(0, 0, -8); scene.add(C);   const caf = cafeteria(C); const T = tray(); T.children.forEach((o, i) => { if (i >= 6) o.visible = false; }); T.position.set(0, caf.topY, -0.45); C.add(T);
+  const c = cam(34); const TT = D(7), cut = clamp(Wd('but', 'l8', B(7) + TT * 0.55) - B(7) - 0.1, 1.0, TT - 0.9);
+  return { scene, camera: c, update(t) {
+    const k = easeOut(range(t, 0, 0.5)); n.position.set(lerp(-0.5, 0.0, k), K.topY + 0.003 + (1 - k) * 0.1, -0.1); n.rotation.set(-Math.PI / 2, 0, Math.PI / 2 + 0.1 + (1 - k));
+    ok.visible = false;
+    if (t < cut) { place(c, [0.04, K.topY + lerp(0.62, 0.56, range(t, 0, cut)), 0.42], [0.02, K.topY, 0.06]); ok.position.set(0.07, K.topY + 0.05, -0.04); ok.quaternion.copy(c.quaternion); stamp(ok, t, 0.55, 1); }
+    else { const kk = easeOut(range(t, cut, TT)); const p = C.position; place(c, [p.x + 0.05, caf.topY + lerp(0.75, 0.68, kk), p.z + lerp(0.25, 0.18, kk)], [p.x - 0.03, caf.topY, p.z - 0.5]); }
+    return { bloom: 0.3, exposure: t < cut ? 0.88 : 0.85 };
+  } };
+}
+
+const s_loop = a => s_lunch(a, { stamp: false, beat: 8 });   // last beat pushes into the hook's tray: loops into line 1
+const BUILD = [s_hook, s_officer, s_lunch, s_grandma, s_trace, s_bank, s_shelf, s_return, s_loop];
 export const SHOTS = BUILD.map((build, i) => ({ start: B(i), end: B(i) + D(i), build, cuts: [] }));
 export const CUTF = {};   // s_grandma cuts internally at CUT4 (sound.py CF)
 for (const k in CUTF) SHOTS[k].cuts = CUTF[k].map(f => D(+k) * f);
