@@ -1,7 +1,70 @@
 {
  "channel": "AH MARKETS",
- "subs": "6",
+ "subs": "8",
  "videos": [
+  {
+   "id": "mkK9EDAPR0Q",
+   "title": "Why Is American Money Green? \ud83d\udcb5 #shorts",
+   "published": "2026-12-16T05:06:36Z",
+   "cat": "27",
+   "tags": 9,
+   "lang": "en",
+   "views": "324",
+   "likes": "10",
+   "dur": "PT36S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "L68HkMOBm6Y",
+   "title": "Why Is There a Pyramid on the Dollar? \ud83d\udd3a #shorts",
+   "published": "2026-12-16T01:03:17Z",
+   "cat": "27",
+   "tags": 9,
+   "lang": "en",
+   "views": "1229",
+   "likes": "26",
+   "dur": "PT33S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "ECnbnm6lXJk",
+   "title": "The Real Reason Coins Have Ridges \ud83e\ude99 #shorts",
+   "published": "2026-12-15T20:20:50Z",
+   "cat": "27",
+   "tags": 9,
+   "lang": "en",
+   "views": "1300",
+   "likes": "40",
+   "dur": "PT40S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
   {
    "id": "Hluf2lV__fQ",
    "title": "Why Money Survives the Washing Machine \ud83e\uddfa #shorts",
@@ -9,8 +72,8 @@
    "cat": "27",
    "tags": 8,
    "lang": "en",
-   "views": "136",
-   "likes": "3",
+   "views": "1166",
+   "likes": "18",
    "dur": "PT31S",
    "status": {
     "privacyStatus": "public",
@@ -30,8 +93,8 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "824",
-   "likes": "17",
+   "views": "1218",
+   "likes": "14",
    "dur": "PT35S",
    "status": {
     "privacyStatus": "public",
@@ -51,7 +114,7 @@
    "cat": "27",
    "tags": 8,
    "lang": "en",
-   "views": "1271",
+   "views": "1343",
    "likes": "22",
    "dur": "PT34S",
    "status": {
@@ -72,8 +135,8 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1348",
-   "likes": "34",
+   "views": "1428",
+   "likes": "35",
    "dur": "PT42S",
    "status": {
     "privacyStatus": "public",
@@ -93,7 +156,7 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "1122",
+   "views": "1127",
    "likes": "7",
    "dur": "PT36S",
    "status": {
@@ -114,7 +177,7 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "1336",
+   "views": "1379",
    "likes": "33",
    "dur": "PT40S",
    "status": {
@@ -135,8 +198,8 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "788",
-   "likes": "18",
+   "views": "839",
+   "likes": "21",
    "dur": "PT40S",
    "status": {
     "privacyStatus": "public",
@@ -156,7 +219,7 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "1316",
+   "views": "1319",
    "likes": "31",
    "dur": "PT39S",
    "status": {
