@@ -29,7 +29,7 @@ if os.path.exists(TL):   # real voice timing -> every beat starts where its line
     tl = {l['id']: l for l in json.load(open(TL))['lines']}
     starts = [0.0] + [round(round((tl[f'l{i + 1}']['start'] - 0.05) * 24) / 24, 4) for i in range(1, len(BEATS))]
     CUT = any(l.get('dropped') for l in tl.values())   # tools/cutvoice.py short re-cut (16 Dec growth rules)
-    end = round(round((max(l['end'] for l in tl.values() if not l.get('dropped')) + (0.35 if CUT else 0.8)) * 24) / 24, 4)
+    end = round(round((max(l['end'] for l in tl.values() if not l.get('dropped')) + 0.35) * 24) / 24, 4)
     drop = [tl[f'l{i + 1}'].get('dropped', False) for i in range(len(BEATS))]
     starts = [end if all(drop[i:]) else min(x, end) for i, x in enumerate(starts)]
     for i, b in enumerate(beats):
