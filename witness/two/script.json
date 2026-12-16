@@ -1,12 +1,12 @@
 {
  "title": "Sent to Police for a $2 Bill",
- "duration": 22.8,
+ "duration": 14.2,
  "lines": [
   {
    "id": "l1",
    "who": "narrator",
-   "text": "A thirteen-year-old got sent to the police... for paying with a two-dollar bill.",
-   "at": 0.1,
+   "text": "She paid for lunch with this...",
+   "at": 0.0,
    "post": 0.05,
    "emo": 1.0,
    "cfg": 0.3,
@@ -15,102 +15,62 @@
   {
    "id": "l2",
    "who": "narrator",
-   "text": "Texas, twenty sixteen. The lunch line said it was fake.",
-   "at": 2.4,
+   "text": "and got sent to the police.",
+   "at": 1.6,
    "post": 0.05,
-   "emo": 0.95,
-   "cfg": 0.35,
-   "seed": 7
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
   },
   {
    "id": "l3",
    "who": "narrator",
-   "text": "Their counterfeit pen could not check it.",
-   "at": 4.6,
+   "text": "The school said it was fake.",
+   "at": 3.2,
    "post": 0.05,
-   "emo": 0.9,
+   "emo": 0.95,
    "cfg": 0.35,
    "seed": 7
   },
   {
    "id": "l4",
    "who": "narrator",
-   "text": "And an officer warned of big trouble.",
-   "at": 6.2,
+   "text": "It was a real nineteen fifty-three note from her grandma.",
+   "at": 4.8,
    "post": 0.05,
-   "emo": 1.0,
-   "cfg": 0.3,
-   "seed": 23
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
   },
   {
    "id": "l5",
    "who": "narrator",
-   "text": "But it was real. It came from Grandma, a nineteen fifty-three note.",
-   "at": 8.0,
+   "text": "Two-dollar bills paused from sixty-six to seventy-six,",
+   "at": 7.4,
    "post": 0.05,
-   "emo": 0.95,
+   "emo": 0.9,
    "cfg": 0.35,
    "seed": 7
   },
   {
    "id": "l6",
    "who": "narrator",
-   "text": "A bank checked it, and the police gave it back.",
-   "at": 10.6,
+   "text": "and so few get spent, new ones are printed only every few years.",
+   "at": 9.8,
    "post": 0.05,
-   "emo": 0.9,
+   "emo": 0.95,
    "cfg": 0.35,
    "seed": 7
   },
   {
    "id": "l7",
    "who": "narrator",
-   "text": "So why do people think two-dollar bills are fake?",
-   "at": 12.4,
+   "text": "So when a kid pays with one...",
+   "at": 12.6,
    "post": 0.05,
    "emo": 1.0,
    "cfg": 0.3,
    "seed": 21
-  },
-  {
-   "id": "l8",
-   "who": "narrator",
-   "text": "Printing stopped in nineteen sixty-six, and came back in nineteen seventy-six.",
-   "at": 14.2,
-   "post": 0.05,
-   "emo": 0.9,
-   "cfg": 0.35,
-   "seed": 7
-  },
-  {
-   "id": "l9",
-   "who": "narrator",
-   "text": "Hardly anyone spends them, so new ones are printed only every few years.",
-   "at": 16.6,
-   "post": 0.05,
-   "emo": 0.95,
-   "cfg": 0.35,
-   "seed": 7
-  },
-  {
-   "id": "l10",
-   "who": "narrator",
-   "text": "But every one of them is still real money.",
-   "at": 19.0,
-   "post": 0.05,
-   "emo": 1.0,
-   "cfg": 0.3,
-   "seed": 23
-  },
-  {
-   "id": "l11",
-   "who": "narrator",
-   "text": "Has anyone ever handed you a two-dollar bill? Tell me below.",
-   "at": 20.6,
-   "post": 0.05,
-   "emo": 0.95,
-   "cfg": 0.35,
-   "seed": 7
   }
  ],
  "voices": {

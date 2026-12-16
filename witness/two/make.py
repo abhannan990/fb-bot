@@ -10,18 +10,14 @@ import json, os
 H = os.path.dirname(os.path.abspath(__file__))
 N = 'narrator'
 E = lambda emo=0.7, cfg=0.35, seed=7: {'emo': emo, 'cfg': cfg, 'seed': seed}
-BEATS = [
-    (0, 2.4, [(0.1, N, 'A thirteen-year-old got sent to the police... for paying with a two-dollar bill.', E(1.0, 0.3, 21))]),
-    (1, 2.2, [(0.0, N, 'Texas, twenty sixteen. The lunch line said it was fake.', E(0.95))]),
-    (2, 1.6, [(0.0, N, 'Their counterfeit pen could not check it.', E(0.9))]),
-    (3, 1.8, [(0.0, N, 'And an officer warned of big trouble.', E(1.0, 0.3, 23))]),
-    (4, 2.6, [(0.0, N, 'But it was real. It came from Grandma, a nineteen fifty-three note.', E(0.95))]),
-    (5, 1.8, [(0.0, N, 'A bank checked it, and the police gave it back.', E(0.9))]),
-    (6, 1.8, [(0.0, N, 'So why do people think two-dollar bills are fake?', E(1.0, 0.3, 21))]),
-    (7, 2.4, [(0.0, N, 'Printing stopped in nineteen sixty-six, and came back in nineteen seventy-six.', E(0.9))]),
-    (8, 2.4, [(0.0, N, 'Hardly anyone spends them, so new ones are printed only every few years.', E(0.95))]),
-    (9, 1.6, [(0.0, N, 'But every one of them is still real money.', E(1.0, 0.3, 23))]),
-    (10, 2.2, [(0.0, N, 'Has anyone ever handed you a two-dollar bill? Tell me below.', E(0.95))]),
+BEATS = [   # 16 Dec growth rules: 18-25 s, hook on the strangest moment, last line loops into the first
+    (0, 1.6, [(0.0, N, 'She paid for lunch with this...', E(1.0, 0.3, 21))]),
+    (1, 1.6, [(0.0, N, 'and got sent to the police.', E(1.0, 0.3, 23))]),
+    (2, 1.6, [(0.0, N, 'The school said it was fake.', E(0.95))]),
+    (3, 2.6, [(0.0, N, 'It was a real nineteen fifty-three note from her grandma.', E(0.95))]),
+    (4, 2.4, [(0.0, N, 'Two-dollar bills paused from sixty-six to seventy-six,', E(0.9))]),
+    (5, 2.8, [(0.0, N, 'and so few get spent, new ones are printed only every few years.', E(0.95))]),
+    (6, 1.6, [(0.0, N, 'So when a kid pays with one...', E(1.0, 0.3, 21))]),
 ]
 beats, lines, t, n = [], [], 0.0, 0
 for shot, dur, ls in BEATS:
@@ -34,7 +30,7 @@ TL = os.path.join(H, '..', '..', 'previews', 'witness', 'two', 'timeline.json')
 if os.path.exists(TL):   # real voice timing -> every beat starts where its line starts (frame grid)
     tl = {l['id']: l for l in json.load(open(TL))['lines']}
     starts = [0.0] + [round(round((tl[f'l{i + 1}']['start'] - 0.05) * 24) / 24, 4) for i in range(1, len(BEATS))]
-    end = round(round((tl[f'l{n}']['end'] + 0.8) * 24) / 24, 4)
+    end = round(round((tl[f'l{n}']['end'] + 0.15) * 24) / 24, 4)   # loop: no tail
     for i, b in enumerate(beats):
         b['start'] = starts[i]; b['dur'] = round((starts[i + 1] if i + 1 < len(beats) else end) - starts[i], 4)
     t = end
