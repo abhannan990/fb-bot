@@ -9,3 +9,4 @@
 16.0-19.1 stopwatch count: OK - camera push-in (no static shot), 1 s GAP = 600 m banner inside frame
 19.1-20.6 loop end: FIXED - old end showed the helmet floating above the sandbags and faded to black; now the hook's own camera, no fade, runs into frame 1
 No people in this reel (no faces/anatomy to check). No shot over 2.5 s without camera motion. Dark frames 0%.
+Story complete: Why do you hear the bullet before the gun? -> the bullet flies 2.5x faster than sound, outruns its own bang and drags a shock-wave cone that reaches you first (crack), the muzzle bang (thump) comes later -> payoff: soldiers count the gap, 1 s = shooter ~600 m away -> loop line 'That's why, under fire,' runs into 'you hear the bullet before the gun'. Re-watched 16 Dec 11:10 UTC: ending is not abrupt (loop line + hook view).
