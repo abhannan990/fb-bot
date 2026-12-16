@@ -18,11 +18,13 @@ if os.path.exists(TL):
                 caps.append([round(cur[0]['s'], 3), text, round(cur[-1]['e'], 3)]); cur = []
         if cur: caps.append([round(cur[0]['s'], 3), ' '.join(x['w'] for x in cur), round(cur[-1]['e'], 3)])
         end = l['end']
-    FIX = {'It started in eighteen': 'It started in 1861,', 'sixty-one,': None, 'War.': None, 'In nineteen twenty-nine,': 'In 1929,', 'stayed.': None}
+    FIX = {'It started in eighteen': 'It started in 1861,', 'sixty-one,': '', 'War.': None, 'In nineteen twenty-nine,': 'In 1929,', 'stayed.': None}
     out = []
     for c in caps:
         if c[1] in FIX:
-            if FIX[c[1]] is None: out[-1][2] = c[2]; continue
+            if FIX[c[1]] is None or FIX[c[1]] == '':
+                if FIX[c[1]] is None: out[-1][1] += ' ' + c[1]
+                out[-1][2] = c[2]; continue
             c[1] = FIX[c[1]]
         out.append(c)
     caps = out
