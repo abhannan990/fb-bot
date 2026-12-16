@@ -22,7 +22,9 @@ if os.path.exists(TL):
     out = []
     for c in caps:
         if c[1] in FIX:
-            if FIX[c[1]] is None: out[-1][2] = c[2]; continue
+            if FIX[c[1]] is None or FIX[c[1]] == '':
+                if FIX[c[1]] is None: out[-1][1] += ' ' + c[1]
+                out[-1][2] = c[2]; continue
             c[1] = FIX[c[1]]
         out.append(c)
     caps = out
