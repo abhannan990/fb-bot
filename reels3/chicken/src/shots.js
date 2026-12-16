@@ -21,6 +21,7 @@ export const FADES = [];
 const B = i => BEATS[i][0], D = i => BEATS[i][1] - BEATS[i][0];
 const Wd = (w, lid, fb) => WORD[w + '@' + lid] ?? fb;
 export const LABELS = [
+  [-0.3, 2.2, 'WASH RAW CHICKEN?', 50],   // hook question from frame 1 (growth rules)
   [Wd('uv', 'l2', B(1) + 0.5), B(2) - 0.05, 'UV LIGHT ON', 72],
   [Wd('three', 'l4', B(3) + 1.0), B(4) - 0.05, '3 FEET!', 100],
   [Wd('sixty', 'l6', B(5) + 1.0), B(6) - 0.05, '60% OF SINKS', 80],
@@ -276,7 +277,7 @@ function bacteria(t, o = {}) {   // o: skin, flow (water push 0..1), die (0..1 h
 const MCAM = new THREE.PerspectiveCamera(40, 720 / 1280, 0.05, 200);
 
 // ======================= shots =======================
-function kit(t, k = 0, r = {}) { env(KIT, 0.45 * (1 - k) + 0.05); uvMode(k); MOM.root.visible = true; restChick(); stream.m.visible = false; splash(0, 0); GERM.show(0); glowM.opacity = 0; saladGlow.visible = false;
+function kit(t, k = 0, r = {}) { L.sinkL.visible = true; env(KIT, 0.45 * (1 - k) + 0.05); uvMode(k); MOM.root.visible = true; restChick(); stream.m.visible = false; splash(0, 0); GERM.show(0); glowM.opacity = 0; saladGlow.visible = false;
   towel.visible = false; thermo.g.visible = false; fry.g.visible = false; steamAt(V(), 0, 0); L.ring.material.opacity = 0; ROW.forEach(R => { R.b.visible = false; R.g.visible = false; }); salad.visible = true; chick.visible = true;
   return { scene: KIT, camera: KCAM, r: { exposure: 1.0 + 0.25 * k, bloom: 0.3 + 0.5 * k, ...r } }; }
 function water(t, on = 1) { stream.m.visible = on > 0; stream.t.offset.y = -t * 3; }
@@ -307,7 +308,7 @@ const FN = [
     cam(KCAM, hp.clone().add(V(0.08, -0.12, 0.85)).add(hand(t)), hp.clone().add(V(0, -0.12, 0)), 32, 0.03); o.r.dof = { focus: 0.85, aperture: 0.003, maxblur: 0.01 }; return o; },
   // 6 one salad in four: four bowls in a row (warm light), then UV: one glows
   (t, T) => { const k = t < 0.8 ? 0 : 1; const o = kit(t, k); salad.visible = false; MOM.root.visible = false; chick.visible = false; ROW.forEach((R, i) => { R.b.visible = true; R.g.visible = i === 2 && k > 0; });
-    glowM.opacity = 0.7 + 0.2 * Math.sin(t * 8); cam(KCAM, V(0.0, TOP + 0.32, 1.45).lerp(V(0.06, TOP + 0.28, 1.3), smooth(t / T.dur)).add(hand(t)), V(0.0, TOP + 0.05, 0.75), 34, 0); o.r.dof = { focus: 0.7, aperture: 0.002, maxblur: 0.01 }; return o; },
+    glowM.opacity = 0.7 + 0.2 * Math.sin(t * 8); cam(KCAM, V(0.0, TOP + 0.5, 1.75).lerp(V(0.1, TOP + 0.42, 1.55), smooth(t / T.dur)).add(hand(t)), V(t < 0.8 ? 0.0 : 0.12, TOP + 0.04, 0.75), 34, 0); o.r.dof = { focus: 0.7, aperture: 0.002, maxblur: 0.01 }; L.sinkL.visible = false; /* sink light on the bowls gave NaN (black) frames at DPR 1.5 */ return o; },
   // 7 they live on a counter for 32 hours: bacteria macro on the stone, slow glide
   (t, T) => { const o = mac(t); bacteria(t); cam(MCAM, V(-2, 4.5, 8).lerp(V(0.5, 3.0, 6), smooth(t / T.dur)), V(0, 0.2, -1), 40, 0.03); return o; },
   // 8 the water didn't even clean the chicken: chicken skin macro, water streaming over, bacteria hold on
@@ -328,7 +329,11 @@ const FN = [
     const hp = MOM.headPos(); cam(KCAM, V(SINK.x + 0.6, 1.5, 1.45).lerp(V(SINK.x + 0.52, 1.52, 1.18), smooth(t / T.dur)).add(hand(t)), hp.clone().add(V(0, -0.22, 0)), 34); o.r.dof = { focus: 1.2, aperture: 0.002, maxblur: 0.01 }; return o; },
 ];
 const INCUTS = { 4: [D(4) / 3, 2 * D(4) / 3], 5: [D(5) * 0.5], 6: [0.8], 9: [D(9) * 0.45] };
-export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, cuts: INCUTS[i] || [], build: () => {
+// growth rules (16 Dec): no shot over 2.5 s -> long beats get punch-in angle cuts every ~1.3 s (fov x0.76 on odd segments)
+const PUNCH = BEATS.map(([a, b], i) => { const d = b - a, own = INCUTS[i] || []; if (d <= 2.5 || own.length) return []; const n = Math.ceil(d / 1.4) - 1; return Array.from({ length: n }, (_, k) => d * (k + 1) / (n + 1)); });
+export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, cuts: [...(INCUTS[i] || []), ...PUNCH[i]], build: () => {
   const T = { dur: b - a }; let cur = null;
-  return { get scene() { return cur.scene; }, get camera() { return cur.camera; }, update(lt) { cur = FN[i](lt, T); return cur.r; } }; } }));
+  return { get scene() { return cur.scene; }, get camera() { return cur.camera; }, update(lt) { cur = FN[i](lt, T);
+    const seg = PUNCH[i].filter(c => lt >= c).length; if (seg % 2 === 1 && cur.camera.isPerspectiveCamera) { cur.camera.fov *= 0.76; cur.camera.updateProjectionMatrix(); }
+    return cur.r; } }; } }));
 window.__dbg = { MOM, KCAM, MCAM, THREE, CL, KIT };

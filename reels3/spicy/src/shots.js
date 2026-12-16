@@ -23,6 +23,7 @@ export const FADES = [];
 const B = i => BEATS[i][0], D = i => BEATS[i][1] - BEATS[i][0];
 const Wd = (w, lid, fb) => WORD[w + '@' + lid] ?? fb;
 export const LABELS = [
+  [-0.3, 2.2, 'WHY NOT WATER?', 58],   // hook question from frame 1 (growth rules)
   [Wd('ghost', 'l1', 0.6), B(1) - 0.05, '1,000,000 SCOVILLE', 54],
   [Wd('capsaicin', 'l7', B(6) + 1.6), B(7) - 0.05, 'CAPSAICIN = OIL', 64],
   [Wd('heat', 'l8', B(7) + 2.0), B(8) - 0.05, 'HEAT SWITCH: ON', 64],
@@ -370,7 +371,11 @@ const FN = [
     const hp = DAD.headPos(); cam(KCAM, V(0.0, 1.5, 1.5).lerp(V(0.0, 1.55, 1.15), smooth(t / T.dur)).add(hand(t)), hp.clone().add(V(0, -0.22, 0)), 34); o.r.dof = { focus: 1.25, aperture: 0.002, maxblur: 0.01 }; return o; },
 ];
 const INCUTS = { 0: [1.0], 7: [D(7) * 0.5] };
-export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, cuts: INCUTS[i] || [], build: () => {
+// growth rules (16 Dec): no shot over 2.5 s -> long beats get punch-in angle cuts every ~1.3 s (fov x0.76 on odd segments)
+const PUNCH = BEATS.map(([a, b], i) => { const d = b - a, own = INCUTS[i] || []; if (d <= 2.5 || own.length) return []; const n = Math.ceil(d / 1.4) - 1; return Array.from({ length: n }, (_, k) => d * (k + 1) / (n + 1)); });
+export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, cuts: [...(INCUTS[i] || []), ...PUNCH[i]], build: () => {
   const T = { dur: b - a }; let cur = null;
-  return { get scene() { return cur.scene; }, get camera() { return cur.camera; }, update(lt) { cur = FN[i](lt, T); return cur.r; } }; } }));
+  return { get scene() { return cur.scene; }, get camera() { return cur.camera; }, update(lt) { cur = FN[i](lt, T);
+    const seg = PUNCH[i].filter(c => lt >= c).length; if (seg % 2 === 1 && cur.camera.isPerspectiveCamera) { cur.camera.fov *= 0.76; cur.camera.updateProjectionMatrix(); }
+    return cur.r; } }; } }));
 window.__dbg = { DAD, XDAD, KCAM, MCAM, THREE, CL, KIT, TNG };

@@ -22,6 +22,7 @@ export const FADES = [];
 const B = i => BEATS[i][0], D = i => BEATS[i][1] - BEATS[i][0];
 const Wd = (w, lid, fb) => WORD[w + '@' + lid] ?? fb;
 export const LABELS = [
+  [-0.3, 2.3, 'WHY DOES IT POP?', 58],   // hook question from frame 1 (growth rules)
   [Wd('nine', 'l5', B(4) + 1.2), B(5) - 0.05, '9× AIR PRESSURE', 64],
   [Wd('hundred', 'l6', B(5) + 0.6), B(6) - 0.05, '180°C / 356°F', 80],
   [B(6) + 0.05, B(7) - 0.05, 'POP!', 140],
@@ -374,7 +375,7 @@ function kitP(t, r = {}) { const o = kit(t, 0, r); potG.visible = true; HEAP.set
 function ker(t, r = {}) { env(KER, 0.4); K.gauge.visible = false; return { scene: KER, camera: MCAM, r: { exposure: 0.95, bloom: 0.35, ...r } }; }
 const FN = [
   // 0 hook: one kernel in hot oil, trembling, macro push
-  (t, T) => { const o = ker(t); kernel(t, { heat: 0.35 + 0.2 * t / T.dur, shake: 0.5 + t * 0.3 }); cam(MCAM, V(9, 6, 14).lerp(V(6, 4.5, 9.5), smooth(t / T.dur)), V(0, 2, 0), 34, 0.04); o.r.dof = { focus: 11, aperture: 0.0008, maxblur: 0.012 }; return o; },
+  (t, T) => { const o = ker(t); kernel(t, { heat: 0.35 + 0.2 * t / T.dur, shake: 2.6 + t * 0.4 }); const u = 1 - Math.pow(1 - Math.min(1, t / T.dur), 3.2), a = 1.5 - 1.35 * u; cam(MCAM, V(Math.sin(a) * (17 - 7 * u), 7.5 - 3 * u, Math.cos(a) * (17 - 7 * u)), V(0, 2, 0), 34, 0.04 - 0.06 * u); o.r.dof = { focus: 11, aperture: 0.0008, maxblur: 0.012 }; return o; },
   // 1 x-ray: a drop of water inside
   (t, T) => { const o = ker(t); kernel(t, { x: smooth(range(t, 0.2, 0.6)), heat: 0.3, shake: 0.2 }); cam(MCAM, V(-6, 5, 10).lerp(V(-4, 4, 8), smooth(t / T.dur)), V(0, 2, 0), 34, -0.03); o.r.bloom = 0.45; return o; },
   // 2 heat: water turns to steam
@@ -412,7 +413,11 @@ const FN = [
     const hp = MOM.headPos(); cam(KCAM, V(POT.x - 0.06, 1.5, 1.45).lerp(V(POT.x - 0.04, 1.48, 1.25), smooth(t / T.dur)).add(hand(t)), hp.clone().add(V(0, -0.24, 0)), 34); o.r.dof = { focus: 1.2, aperture: 0.002, maxblur: 0.01 }; return o; },
 ];
 const INCUTS = { 8: [D(8) * 0.5], 10: [D(10) * 0.58] };
-export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, cuts: INCUTS[i] || [], build: () => {
+// growth rules (16 Dec): no shot over 2.5 s -> long beats get punch-in angle cuts every ~1.3 s (fov x0.76 on odd segments)
+const PUNCH = BEATS.map(([a, b], i) => { const d = b - a, own = INCUTS[i] || []; if (d <= 2.5 || own.length) return []; const n = Math.ceil(d / 1.4) - 1; return Array.from({ length: n }, (_, k) => d * (k + 1) / (n + 1)); });
+export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, cuts: [...(INCUTS[i] || []), ...PUNCH[i]], build: () => {
   const T = { dur: b - a }; let cur = null;
-  return { get scene() { return cur.scene; }, get camera() { return cur.camera; }, update(lt) { cur = FN[i](lt, T); return cur.r; } }; } }));
+  return { get scene() { return cur.scene; }, get camera() { return cur.camera; }, update(lt) { cur = FN[i](lt, T);
+    const seg = PUNCH[i].filter(c => lt >= c).length; if (seg % 2 === 1 && cur.camera.isPerspectiveCamera) { cur.camera.fov *= 0.76; cur.camera.updateProjectionMatrix(); }
+    return cur.r; } }; } }));
 window.__dbg = { MOM, KCAM, MCAM, THREE, CL, KIT, KER };
