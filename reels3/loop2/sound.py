@@ -11,8 +11,8 @@ for l in tl['lines']:
 W = lambda word, lid, i, frac=0.4: WT.get((word, lid), B[i] + DU[i] * frac)
 
 tGreen = W('green', 'l9', 8, 0.75)
-tSq = W('squashes', 'l7', 6, 0.3); tJump = W('jumps', 'l7', 6, 0.85)
-tDet = W('sees', 'l8', 7, 0.6); tSym = W('symbol', 'l11', 10, 0.7); tLike = W('like', 'l12', 11, 0.45)
+tSq = W('squashes', 'l7', 6, 0.3); tJump = W('field', 'l7', 6, 0.85)
+tDet = W('waiting', 'l8', 7, 0.6); tSym = W('symbol', 'l11', 10, 0.7); tLike = W('finds', 'l12', 11, 0.45)
 cuts = B[1:]
 foley = [[c - 0.12, 'whoosh', 0.22, 0.3] for c in cuts]
 foley += [

@@ -17,7 +17,7 @@ export const LABELS = [
   [A('copper', 'l4', 3, 0.6), BEATS[3][1] - 0.05, 'COPPER WIRE', 76],
   [A('thousands', 'l5', 4, 0.5), BEATS[4][1] - 0.05, '1000s PER SECOND', 60],
   [A('magnetic', 'l6', 5, 0.3), BEATS[5][1] - 0.05, 'MAGNETIC FIELD', 66],
-  [A('jumps', 'l7', 6, 0.8), BEATS[6][1] - 0.05, 'SIGNAL JUMPS', 72],
+  [A('field', 'l7', 6, 0.8), BEATS[6][1] - 0.05, 'SIGNAL JUMPS', 72],
   [BEATS[7][0] + 0.1, BEATS[7][1] - 0.05, 'DETECTOR', 76],
   [A('little', 'l10', 9, 0.3), BEATS[9][1] - 0.05, 'TOO LITTLE METAL', 60],
   [A('symbol', 'l11', 10, 0.6), BEATS[10][1] - 0.05, 'BIKES STOP HERE', 60],
@@ -209,7 +209,7 @@ function s_jump({ makeStage }) {
   const W = world(makeStage);
   const H = holo(W.scene);
   const c = cam(38);
-  const tP = w('squashes', 'l7', 6, 0.3), tJ = w('jumps', 'l7', 6, 0.85);
+  const tP = w('squashes', 'l7', 6, 0.3), tJ = w('field', 'l7', 6, 0.85);
   return { scene: W.scene, camera: c, update(t) {
     G(W);
     W.xrayRoad(0.75); W.wire.userData.run(t, 0.8, 1.6);
@@ -230,7 +230,7 @@ function s_jump({ makeStage }) {
 function s_cabinet({ makeStage }) {
   const W = world(makeStage);
   const c = cam(38);
-  const tD = w('sees', 'l8', 7, 0.6);
+  const tD = w('waiting', 'l8', 7, 0.6);
   return { scene: W.scene, camera: c, update(t) {
     R(W);
     const cb = W.cabi.userData;
@@ -322,7 +322,7 @@ function s_knows({ makeStage }) {
   const sym = bikeSymbol(); sym.material.opacity = 1; W.scene.add(sym);
   const bk = bicycle(); bk.position.set(LOOP.x, 0, LOOP.z); W.scene.add(bk);
   const c = cam(36);
-  const tK = w('like', 'l12', 11, 0.45);
+  const tK = w('finds', 'l12', 11, 0.45);
   return { scene: W.scene, camera: c, update(t) {
     if (t < tK) R(W); else G(W);
     W.field.userData.set(t, 0.8, t > tK - 0.3 ? 0.5 : 0.1);
