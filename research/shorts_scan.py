@@ -61,8 +61,8 @@ def main():
     API = 'https://www.googleapis.com/youtube/v3/'
     seen = {}
     for q in queries:
-        r = requests.get(API + 'search', headers=H, timeout=30, params={'part': 'snippet', 'q': q, 'type': 'video', **({'videoDuration': 'short'} if mode == 'short' else {}),
-                         'order': 'viewCount' if mode == 'short' else 'relevance', 'publishedAfter': after, 'maxResults': 50 if mode != 'short' else 25, 'relevanceLanguage': 'en', 'safeSearch': 'none'})
+        r = requests.get(API + 'search', headers=H, timeout=30, params={'part': 'snippet', 'q': q, 'type': 'video', **({'videoDuration': 'short'} if mode == 'short' else {'videoDuration': 'medium'} if mode == 'wide' else {}),
+                         'order': 'viewCount' if mode in ('short', 'wide') else 'relevance', 'publishedAfter': after, 'maxResults': 50 if mode != 'short' else 25, 'relevanceLanguage': 'en', 'safeSearch': 'none'})
         if r.status_code != 200: print('search failed', q, r.status_code, r.text[:200]); continue
         for it in r.json().get('items', []):
             vid = it['id']['videoId']; seen.setdefault(vid, {'q': q})
