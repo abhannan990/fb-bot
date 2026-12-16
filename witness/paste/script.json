@@ -1,0 +1,94 @@
+{
+ "title": "Striped Toothpaste",
+ "duration": 16.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Striped toothpaste hides a trick inside the tube.",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 41
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Nothing mixes in the cap.",
+   "at": 2.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The stripes are already in there, the whole way down.",
+   "at": 3.6,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Factories fill tubes upside down, through the open end.",
+   "at": 5.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "One nozzle pumps every colour in, side by side.",
+   "at": 8.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then the end is heat-sealed shut.",
+   "at": 10.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The paste is so thick, it slides like a plug, so the colours never swirl.",
+   "at": 11.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Squeeze it to the very end, and still, every time...",
+   "at": 14.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 43
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
