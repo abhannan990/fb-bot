@@ -1,7 +1,28 @@
 {
  "channel": "AH CRICKET",
- "subs": "20",
+ "subs": "21",
  "videos": [
+  {
+   "id": "12PW3N9xO7I",
+   "title": "Why Your Ice Cube Cracks in Soda \ud83e\uddca #shorts",
+   "published": "2026-12-16T10:12:33Z",
+   "cat": "27",
+   "tags": 8,
+   "lang": "en",
+   "views": "1303",
+   "likes": "12",
+   "dur": "PT23S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
   {
    "id": "56eDF4mqyWo",
    "title": "What's Really Inside a Popcorn Kernel? \ud83c\udf7f #shorts",
@@ -9,8 +30,8 @@
    "cat": "27",
    "tags": 8,
    "lang": "en",
-   "views": "1087",
-   "likes": "16",
+   "views": "1148",
+   "likes": "17",
    "dur": "PT33S",
    "status": {
     "privacyStatus": "public",
@@ -30,7 +51,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1253",
+   "views": "1296",
    "likes": "8",
    "dur": "PT39S",
    "status": {
@@ -51,7 +72,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1238",
+   "views": "1265",
    "likes": "17",
    "dur": "PT38S",
    "status": {
@@ -72,7 +93,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1222",
+   "views": "1230",
    "likes": "10",
    "dur": "PT42S",
    "status": {
@@ -93,8 +114,8 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1239",
-   "likes": "18",
+   "views": "1250",
+   "likes": "19",
    "dur": "PT38S",
    "status": {
     "privacyStatus": "public",
@@ -114,7 +135,7 @@
    "cat": "27",
    "tags": 13,
    "lang": "en",
-   "views": "1182",
+   "views": "1187",
    "likes": "17",
    "dur": "PT35S",
    "status": {
@@ -681,7 +702,7 @@
    "cat": "17",
    "tags": 22,
    "lang": "en-US",
-   "views": "2",
+   "views": "3",
    "likes": "0",
    "dur": "PT4H45M39S",
    "status": {
@@ -1019,27 +1040,6 @@
    "lang": "en",
    "views": "1461",
    "likes": "13",
-   "dur": "PT11S",
-   "status": {
-    "privacyStatus": "public",
-    "uploadStatus": "processed",
-    "madeForKids": false,
-    "selfDeclaredMadeForKids": null,
-    "containsSyntheticMedia": null,
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": true
-   }
-  },
-  {
-   "id": "vDyqubQEh9I",
-   "title": "Strawberry cake, but we bought way too many strawberries and used all of them. \ud83c\udf53\ud83d\udd2a",
-   "published": "2026-07-24T12:16:12Z",
-   "cat": "22",
-   "tags": 0,
-   "lang": "en",
-   "views": "6184",
-   "likes": "36",
    "dur": "PT11S",
    "status": {
     "privacyStatus": "public",
