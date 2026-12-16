@@ -17,7 +17,7 @@ BEATS = [   # 16 Dec growth rules: 18-25 s, strangest moment first, the last lin
     (6, 2.2, [(0.0, N, 'Today, machines cut nylon loops into hooks.', E(0.9))]),                  # loom + cutter
     (7, 1.8, [(0.0, N, 'Press: thousands of hooks grab on.', E(0.95))]),                          # x-ray press
     (8, 1.4, [(0.0, N, 'Pull: they let go.', E(1.0, 0.3, 33))]),                                  # x-ray rip
-    (9, 2.0, [(0.0, N, 'So every time you hear that rip, remember:', E(1.0, 0.3, 31))]),          # he rips the strap -> loops to line 1
+    (9, 3.0, [(0.0, N, 'That rip is thousands of tiny hooks letting go. An idea stolen from a weed.', E(1.0, 0.3, 31))]),          # he rips the strap -> loops to line 1
 ]
 beats, lines, t, n = [], [], 0.0, 0
 for shot, dur, ls in BEATS:
