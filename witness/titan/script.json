@@ -1,0 +1,74 @@
+{
+ "title": "The 100 Million Pound Banknote",
+ "duration": 11.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This banknote is worth one hundred million pounds...",
+   "at": 0.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "and nobody can ever spend it.",
+   "at": 2.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The Bank of England calls it a Titan. The million-pound ones are Giants.",
+   "at": 3.4,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Six banks in Scotland and Northern Ireland print their own pound notes.",
+   "at": 5.8,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Every pound they print must be backed, pound for pound.",
+   "at": 8.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "And part of that backing is giant notes... like this one.",
+   "at": 9.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
