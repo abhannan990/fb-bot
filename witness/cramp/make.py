@@ -9,7 +9,7 @@ E = lambda emo=0.7, cfg=0.35, seed=7: {'emo': emo, 'cfg': cfg, 'seed': seed}
 BEATS = [
     (0, 3.0, [(0.1, N, "Ninety minutes in, he sprints... and his calf locks solid.", E(1.0, 0.3, 21))]),     # night match, sprint, grabs calf, goes down
     (1, 1.6, [(0.0, N, "That's a cramp.", E(1.0, 0.3))]),                                                    # x-ray calf, muscle red and knotted
-    (2, 3.0, [(0.0, N, 'Inside the muscle, millions of fibres pull and relax, on command from nerves.', E(1.0, 0.3))]),   # fibres + nerve sparks
+    (2, 3.0, [(0.0, N, 'Inside, muscle fibres pull and relax, on command from your nerves.', E(0.9, 0.3, 31))]),   # fibres + nerve sparks
     (3, 2.6, [(0.0, N, 'After a long, hard match, those nerves get tired and jumpy.', E(1.0, 0.3))]),
     (4, 2.4, [(0.0, N, "They keep firing... and the muscle can't switch off.", E(1.0, 0.3))]),
     (5, 2.4, [(0.0, N, 'Losing lots of sweat may make it worse.', E(1.0, 0.3))]),

@@ -25,12 +25,12 @@
   {
    "id": "l3",
    "who": "narrator",
-   "text": "Inside the muscle, millions of fibres pull and relax, on command from nerves.",
+   "text": "Inside, muscle fibres pull and relax, on command from your nerves.",
    "at": 4.6,
    "post": 0.05,
-   "emo": 1.0,
+   "emo": 0.9,
    "cfg": 0.3,
-   "seed": 7
+   "seed": 31
   },
   {
    "id": "l4",
