@@ -24,7 +24,8 @@ const Wd = (w, lid, fb) => WORD[w + '@' + lid] ?? fb;
 export const LABELS = [
   [Wd('police', 'l1', 1.0), B(1) - 0.05, 'POLICE?!', 96, 14],
   [B(1) + 0.1, B(2) - 0.05, 'TEXAS 2016', 80, 14],
-  [Wd('trouble', 'l4', B(3) + 1.0), B(4) - 0.05, 'BIG TROUBLE', 76, 58],
+  [Wd('trouble', 'l4', B(3) + 1.0), B(4) - 0.05, 'BIG TROUBLE', 76, 14],
+  [B(3) + 0.1, Wd('trouble', 'l4', B(3) + 1.0) - 0.05, 'SCHOOL POLICE', 68, 14],
   [B(4) + 0.3, B(4) + 1.2, '1953', 120, 14],
   [B(6) + 0.3, B(7) - 0.05, 'WHY?', 120, 14],
   [Wd('every', 'l9', B(8) + 1.4), B(9) - 0.05, 'EVERY 2-4 YEARS', 64, 14],
@@ -72,7 +73,7 @@ function s_lunch({ makeStage }) {
   const c = cam(36); const TT = D(1);
   return { scene, camera: c, update(t) {
     const k = easeOut(range(t, 0, 1.2)); T.position.set(lerp(-0.6, 0, k), 0.9, -0.45);
-    place(c, [T.position.x + lerp(-0.05, 0.1, easeInOut(t / TT)), 1.4, -0.05], [T.position.x + 0.04, 0.9, -0.45]);
+    place(c, [T.position.x + lerp(0.0, 0.12, easeInOut(t / TT)), 1.42, 0.05], [T.position.x + 0.08, 0.9, -0.36]);
     toCam(F, c, 0.7); F.translateY(-0.02); F.scale.multiplyScalar(0.5); stamp(F, t, wf, 0.42); if (t > wf && t < wf + 0.15) addShake(c, t, 1.5, 3);
     return { bloom: 0.4, exposure: 1.0 };
   } };
@@ -97,7 +98,7 @@ function s_pen({ makeStage }) {
 function s_officer({ makeStage }) {
   const scene = makeStage({ shadowSize: 2, sunDir: [1, 5, 3], sun: 0.5 }); hideShadowFloor(scene); const O = office(scene);
   const d = DAD(); d.root.position.set(0, 0, -0.75); scene.add(d.root);
-  const sign = textPlate('POLICE', 0.5, 0.14, '#fff', '#1d3a8a'); sign.position.set(0.05, 2.08, -1.17); sign.scale.setScalar(0.75); scene.add(sign);
+  const sign = textPlate('POLICE', 0.5, 0.14, '#fff', '#1d3a8a'); sign.position.set(0.05, 2.08, -1.17); sign.scale.setScalar(0.75); 
   const fx = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xff0000, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthTest: false, toneMapped: false })); fx.renderOrder = 998; scene.add(fx);
   const key = faceKey(scene, d, 2.0);
   const c = cam(32); const TT = D(3);
@@ -155,16 +156,16 @@ function s_why({ makeStage }) {
 // 7: printing stopped in 1966, came back in 1976 — year plates: 1966 + STOPPED, counter rolls to 1976 + check
 function s_years({ makeStage }) {
   const scene = studio(makeStage, 0x10141a, 0x1c2430);
-  const yrs = []; for (let y = 1966; y <= 1976; y++) { const p = textPlate(String(y), 0.36, 0.14, '#ffe11a', null); p.position.set(0, 1.12, 0); p.visible = false; scene.add(p); yrs.push(p); }
+  const yrs = []; for (let y = 1966; y <= 1976; y++) { const p = textPlate(String(y), 0.36, 0.14, '#ffe11a', null); p.position.set(0, 1.17, 0); p.visible = false; scene.add(p); yrs.push(p); }
   const ST = bigStamp('STOPPED', '#e8262a'); ST.scale.setScalar(0.6); scene.add(ST); const ok = check(true, 0.12); scene.add(ok);
-  const n = twoNote(GRN, '1976'); n.scale.setScalar(2.2); scene.add(n);
+  const n = twoNote(GRN, '1976'); n.scale.setScalar(1.6); scene.add(n);
   const w66 = 0.5, w76 = Wd('seventy-six', 'l8', B(7) + 2.0) - B(7); const roll0 = Wd('came', 'l8', B(7) + 1.2) - B(7);
   const c = cam(34); const TT = D(7);
   return { scene, camera: c, update(t) {
     const idx = t < roll0 ? 0 : Math.min(10, Math.floor(range(t, roll0, w76) * 10.99)); yrs.forEach((p, i) => p.visible = i === idx);
-    ST.position.set(0, 0.98, 0.02); stamp(ST, t, w66, 0.6); ST.visible = t > w66 && t < roll0; ST.rotation.z = -0.15;
-    ok.position.set(0.2, 1.22, 0.03); stamp(ok, t, w76 + 0.05, 1);
-    const lit = range(t, w76, w76 + 0.3); n.position.set(0, 0.85, 0); n.rotation.set(0, Math.sin(t) * 0.2, 0); n.material.color.setScalar(0.25 + 0.75 * lit);
+    ST.position.set(0, 1.06, 0.02); stamp(ST, t, w66, 0.6); ST.visible = t > w66 && t < roll0; ST.rotation.z = -0.15;
+    ok.position.set(0.2, 1.27, 0.03); stamp(ok, t, w76 + 0.05, 1);
+    const lit = range(t, w76, w76 + 0.3); n.position.set(0, 0.95, 0); n.rotation.set(0, Math.sin(t) * 0.2, 0); n.material.color.setScalar(0.25 + 0.75 * lit);
     place(c, [0, 1.0, lerp(1.2, 1.1, easeOut(t / TT))], [0, 1.0, 0]);
     return { bloom: 0.45, exposure: 1.0 };
   } };
