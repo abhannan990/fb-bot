@@ -1,12 +1,12 @@
 {
  "title": "Velcro Was Copied From a Weed",
- "duration": 29.0,
+ "duration": 18.7,
  "lines": [
   {
    "id": "l1",
    "who": "narrator",
-   "text": "Every time you rip this open, you are using a weed!",
-   "at": 0.1,
+   "text": "This strap was copied from a weed!",
+   "at": 0.05,
    "post": 0.05,
    "emo": 1.0,
    "cfg": 0.3,
@@ -15,8 +15,8 @@
   {
    "id": "l2",
    "who": "narrator",
-   "text": "In 1941, a Swiss engineer went walking in the Alps with his dog.",
-   "at": 2.4,
+   "text": "1941: a Swiss engineer walks his dog in the Alps.",
+   "at": 1.8,
    "post": 0.05,
    "emo": 0.9,
    "cfg": 0.35,
@@ -25,8 +25,8 @@
   {
    "id": "l3",
    "who": "narrator",
-   "text": "Back home, his pants were covered in burrs.",
-   "at": 5.4,
+   "text": "His pants come home covered in burrs.",
+   "at": 4.2,
    "post": 0.05,
    "emo": 0.95,
    "cfg": 0.35,
@@ -35,7 +35,17 @@
   {
    "id": "l4",
    "who": "narrator",
-   "text": "Why did they stick so well?",
+   "text": "Under a microscope:",
+   "at": 6.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "tiny hooks, grabbing every loop!",
    "at": 7.6,
    "post": 0.05,
    "emo": 1.0,
@@ -43,30 +53,20 @@
    "seed": 33
   },
   {
-   "id": "l5",
+   "id": "l6",
    "who": "narrator",
-   "text": "He put one under a microscope.",
-   "at": 9.6,
+   "text": "He copied it: hooks here, loops there.",
+   "at": 9.4,
    "post": 0.05,
-   "emo": 0.9,
+   "emo": 0.95,
    "cfg": 0.35,
    "seed": 7
   },
   {
-   "id": "l6",
-   "who": "narrator",
-   "text": "Hundreds of tiny hooks, grabbing every loop!",
-   "at": 11.6,
-   "post": 0.05,
-   "emo": 1.0,
-   "cfg": 0.3,
-   "seed": 31
-  },
-  {
    "id": "l7",
    "who": "narrator",
-   "text": "So he copied it: hooks on one strip, loops on the other.",
-   "at": 14.2,
+   "text": "Today, machines cut nylon loops into hooks.",
+   "at": 11.3,
    "post": 0.05,
    "emo": 0.9,
    "cfg": 0.35,
@@ -75,8 +75,8 @@
   {
    "id": "l8",
    "who": "narrator",
-   "text": "It took him ten years.",
-   "at": 16.8,
+   "text": "Press: thousands of hooks grab on.",
+   "at": 13.5,
    "post": 0.05,
    "emo": 0.95,
    "cfg": 0.35,
@@ -85,38 +85,18 @@
   {
    "id": "l9",
    "who": "narrator",
-   "text": "Today, machines weave nylon into tiny loops, then cut some open into hooks.",
-   "at": 18.8,
-   "post": 0.05,
-   "emo": 0.9,
-   "cfg": 0.35,
-   "seed": 7
-  },
-  {
-   "id": "l10",
-   "who": "narrator",
-   "text": "Press them together, and thousands of hooks grab on.",
-   "at": 21.8,
-   "post": 0.05,
-   "emo": 0.95,
-   "cfg": 0.35,
-   "seed": 7
-  },
-  {
-   "id": "l11",
-   "who": "narrator",
-   "text": "That ripping sound? Hooks letting go.",
-   "at": 24.2,
+   "text": "Pull: they let go.",
+   "at": 15.3,
    "post": 0.05,
    "emo": 1.0,
    "cfg": 0.3,
    "seed": 33
   },
   {
-   "id": "l12",
+   "id": "l10",
    "who": "narrator",
-   "text": "So what else should we copy from nature?",
-   "at": 26.4,
+   "text": "So every time you hear that rip, remember:",
+   "at": 16.7,
    "post": 0.05,
    "emo": 1.0,
    "cfg": 0.3,

@@ -7,19 +7,17 @@ import json, os
 H = os.path.dirname(os.path.abspath(__file__))
 N = 'narrator'
 E = lambda emo=0.7, cfg=0.35, seed=7: {'emo': emo, 'cfg': cfg, 'seed': seed}
-BEATS = [
-    (0, 2.4, [(0.1, N, 'Every time you rip this open, you are using a weed!', E(1.0, 0.3, 31))]),                       # macro rip, hooks fly off loops
-    (1, 3.0, [(0.0, N, 'In 1941, a Swiss engineer went walking in the Alps with his dog.', E(0.9))]),                  # alpine trail, man walks
-    (2, 2.2, [(0.0, N, 'Back home, his pants were covered in burrs.', E(0.95))]),                                       # man picks burrs off his trousers
-    (3, 2.0, [(0.0, N, 'Why did they stick so well?', E(1.0, 0.3, 33))]),                                               # burr close-up on wool
-    (4, 2.0, [(0.0, N, 'He put one under a microscope.', E(0.9))]),                                                     # man at microscope
-    (5, 2.6, [(0.0, N, 'Hundreds of tiny hooks, grabbing every loop!', E(1.0, 0.3, 31))]),                              # microscope view
-    (6, 2.6, [(0.0, N, 'So he copied it: hooks on one strip, loops on the other.', E(0.9))]),                          # two strips
-    (7, 2.0, [(0.0, N, 'It took him ten years.', E(0.95))]),                                                            # calendar years flip
-    (8, 3.0, [(0.0, N, 'Today, machines weave nylon into tiny loops, then cut some open into hooks.', E(0.9))]),      # loom + cutter
-    (9, 2.4, [(0.0, N, 'Press them together, and thousands of hooks grab on.', E(0.95))]),                             # x-ray press
-    (10, 2.2, [(0.0, N, 'That ripping sound? Hooks letting go.', E(1.0, 0.3, 33))]),                                    # x-ray rip
-    (11, 2.6, [(0.0, N, 'So what else should we copy from nature?', E(1.0, 0.3, 31))]),                                 # man rips strap, smiles
+BEATS = [   # 16 Dec growth rules: 18-25 s, strangest moment first, the last line runs into the first (loop)
+    (0, 1.8, [(0.05, N, 'This strap was copied from a weed!', E(1.0, 0.3, 31))]),                 # macro rip, hooks fly off loops
+    (1, 2.4, [(0.0, N, '1941: a Swiss engineer walks his dog in the Alps.', E(0.9))]),           # alpine trail
+    (2, 2.0, [(0.0, N, 'His pants come home covered in burrs.', E(0.95))]),                       # burrs on his jeans
+    (3, 1.4, [(0.0, N, 'Under a microscope:', E(0.95))]),                                         # man at microscope
+    (4, 1.8, [(0.0, N, 'tiny hooks, grabbing every loop!', E(1.0, 0.3, 33))]),                    # microscope view
+    (5, 1.9, [(0.0, N, 'He copied it: hooks here, loops there.', E(0.95))]),                      # two strips, pressed
+    (6, 2.2, [(0.0, N, 'Today, machines cut nylon loops into hooks.', E(0.9))]),                  # loom + cutter
+    (7, 1.8, [(0.0, N, 'Press: thousands of hooks grab on.', E(0.95))]),                          # x-ray press
+    (8, 1.4, [(0.0, N, 'Pull: they let go.', E(1.0, 0.3, 33))]),                                  # x-ray rip
+    (9, 2.0, [(0.0, N, 'So every time you hear that rip, remember:', E(1.0, 0.3, 31))]),          # he rips the strap -> loops to line 1
 ]
 beats, lines, t, n = [], [], 0.0, 0
 for shot, dur, ls in BEATS:
@@ -32,7 +30,7 @@ TL = os.path.join(H, '..', '..', 'previews', 'witness', 'velcro', 'timeline.json
 if os.path.exists(TL):   # real voice timing -> every beat starts where its line starts (frame grid)
     tl = {l['id']: l for l in json.load(open(TL))['lines']}
     starts = [0.0] + [round(round((tl[f'l{i + 1}']['start'] - 0.05) * 24) / 24, 4) for i in range(1, len(BEATS))]
-    end = round(round((tl[f'l{n}']['end'] + 0.8) * 24) / 24, 4)
+    end = round(round((tl[f'l{n}']['end'] + 0.15) * 24) / 24, 4)
     for i, b in enumerate(beats):
         b['start'] = starts[i]; b['dur'] = round((starts[i + 1] if i + 1 < len(beats) else end) - starts[i], 4)
     t = end
