@@ -1,0 +1,114 @@
+{
+ "story": "crack20",
+ "res": [
+  720,
+  1280
+ ],
+ "canvas": [
+  1080,
+  1920
+ ],
+ "no_subs": true,
+ "fps": 24,
+ "end_card": 0.0,
+ "end_title": [
+  "",
+  ""
+ ],
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 2.3,
+   "cost": 1.0
+  },
+  {
+   "shot": 1,
+   "start": 2.3,
+   "dur": 2.6,
+   "cost": 1.0
+  },
+  {
+   "shot": 2,
+   "start": 4.9,
+   "dur": 2.4,
+   "cost": 1.0
+  },
+  {
+   "shot": 3,
+   "start": 7.3,
+   "dur": 1.6,
+   "cost": 1.0
+  },
+  {
+   "shot": 4,
+   "start": 8.9,
+   "dur": 2.2,
+   "cost": 1.0
+  },
+  {
+   "shot": 5,
+   "start": 11.1,
+   "dur": 2.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 6,
+   "start": 13.1,
+   "dur": 2.1,
+   "cost": 1.0
+  },
+  {
+   "shot": 7,
+   "start": 15.2,
+   "dur": 3.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 8,
+   "start": 18.2,
+   "dur": 1.4,
+   "cost": 1.0
+  }
+ ],
+ "titles": [],
+ "sfx": {
+  "dies": [],
+  "dies_eng": [],
+  "air": [
+   [
+    0,
+    0
+   ],
+   [
+    19.6,
+    0
+   ]
+  ],
+  "crackle": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "chimes": [],
+  "pa": 999,
+  "sad": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "sad_end": 0.0,
+  "hope": [],
+  "fade_in": 0.05
+ }
+}
