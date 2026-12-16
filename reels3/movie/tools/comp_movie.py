@@ -88,14 +88,16 @@ def text_layer(img, t):
 
 def render(i):
     t = i / FPS; fn = f't_{t:.2f}.png'
+    if not os.path.exists(os.path.join(MV, LOOK, fn)):
+        from decimal import Decimal, ROUND_HALF_UP; fn = f't_{Decimal(repr(t)).quantize(Decimal("0.01"), ROUND_HALF_UP)}.png'   # JS toFixed rounding
     L = cv2.imread(os.path.join(MV, LOOK, fn)); N = cv2.imread(os.path.join(MV, NORM, fn))
     if L is None or N is None: return i, False
     if L.shape[1] != W: L = cv2.resize(L, (W, H), interpolation=cv2.INTER_CUBIC)
     out, e, M = cel(L, N); name, st = shot_at(t)
-    if name == 'sky' and t < 4.2: out = wipe(ink(e, M, L), out, ease((t - 1.6) / 2.4), t)     # sketch comes to life
+    pass
     if name == 'crane':
         k = ease((st - 7.0) / 2.4)                                                               # life goes back to a sketch at the end
-        if k > 0: out = wipe(out, ink(e, M, L), k, t)
+        pass   # (sketch wipe at the end hid the fact card: dropped)
     out = out * VIG
     rng = np.random.default_rng(i); out = out + rng.normal(0, 3.2, (H // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1)
     if st < 1 / FPS * 1.5 and t > 0.2: out = out * 0.85                                         # tiny dip on cuts
@@ -105,7 +107,7 @@ def render(i):
 if __name__ == '__main__':
     if len(sys.argv) > 3:
         ids = [int(round(float(x) * FPS)) for x in sys.argv[3].split(',')]
-    else: ids = range(int(os.environ.get('START', 0)), NF)
+    else: ids = [i for i in range(int(os.environ.get('START', 0)), NF) if not (os.environ.get('MISSING') and os.path.exists(f'{OUT}/fr/{i:05d}.png'))]
     with Pool(int(os.environ.get('PROCS', 4))) as p:
         miss = [i for i, ok in p.imap(render, ids, chunksize=4) if not ok]
     print('missing', len(miss), miss[:10])
