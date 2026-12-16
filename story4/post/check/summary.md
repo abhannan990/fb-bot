@@ -6,6 +6,7 @@
 | cricket.json | spicy-v2 | FAIL | NO BLUNDER REVIEW; LENGTH 37.43 s |
 | cricket.json | chicken-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 38.2 s |
 | cricket.json | popcorn-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 31.93 s |
+| cricket.json | ice-v1 | PASS |  |
 | factory.json | gum-v3 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 39.7 s |
 | factory.json | bolt | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 39.27 s |
 | factory.json | sneeze | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 33.77 s |
@@ -32,7 +33,7 @@
 | markets.json | coins-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 6% of frames (words/banners run off screen); NO BLUNDER REVIEW; LENGTH 39.75 s |
 | markets.json | pyramid-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 32.5 s |
 | markets.json | green-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 35.08 s |
-| markets.json | two-v1 | FAIL | NO BLUNDER REVIEW |
+| markets.json | two-v1 | PASS |  |
 | military.json | invasion-stripes | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 43.53 s |
 | military.json | onoda-29-years | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 49.7 s |
 | military.json | u1206-toilet | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 48.53 s |
@@ -49,9 +50,9 @@
 | whatif.json | glow-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; NO BLUNDER REVIEW; LENGTH 44.0 s |
 | whatif.json | match-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 40.0 s |
 | whatif.json | bubble-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 36.0 s |
-| whatif.json | velcro-v1 | FAIL | NO BLUNDER REVIEW |
+| whatif.json | velcro-v1 | PASS |  |
 | queue.json | money-race | FAIL | WEAK HOOK; NO BLUNDER REVIEW; LOUDNESS -20.3 LUFS (want -14) |
 | queue.json | ball-escape | FAIL | NO BLUNDER REVIEW; LOUDNESS -18.3 LUFS (want -14) |
-| queue.json | glass-puzzle | FAIL | NO BLUNDER REVIEW |
-| queue.json | grow-bounce | FAIL | NO BLUNDER REVIEW |
-| queue.json | red-light-22 | FAIL | TEXT CUT OFF at the frame edge in 13% of frames (words/banners run off screen); NO BLUNDER REVIEW |
+| queue.json | glass-puzzle | PASS |  |
+| queue.json | grow-bounce | PASS |  |
+| queue.json | red-light-22 | PASS |  |

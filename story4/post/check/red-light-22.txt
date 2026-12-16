@@ -1,6 +1,4 @@
-blob 5cfed83ba1-b465fbfd previews/lab/red-light-22.mp4
-{"file": "red-light-22.mp4", "dur": 26.07, "fps": 30.0, "frames": 782, "res_med": -0.81, "soft_frac": 0.015, "luma_med": 74.0, "dark_frac": 0.066, "black_run_s": 0.0, "noise_med": 1.17, "noisy_frac": 0.0, "still_run_s": 0.3, "first_s_motion": 19.14, "first_s_cut": false, "shots": 11, "avg_shot_s": 2.37, "flicker_max": 33.2, "ui_text_frac": 0.008, "text_cut_frac": 0.13, "lufs": -14.1, "start_db": -16.7, "pass": false}
-FAIL red-light-22.mp4
-  - FAIL TEXT CUT OFF at the frame edge in 13% of frames (words/banners run off screen)
-  - FAIL NO BLUNDER REVIEW: write story4/post/check/red-light-22.review.md (see growth-rules)
-  - warn FLICKER: brightness jump 33.2 without a cut
+blob 5696988a1d-b465fbfd-r previews/lab/red-light-22.mp4
+{"file": "red-light-22.mp4", "dur": 26.07, "fps": 30.0, "frames": 782, "res_med": -0.81, "soft_frac": 0.015, "luma_med": 68.6, "dark_frac": 0.084, "black_run_s": 0.0, "noise_med": 1.07, "noisy_frac": 0.0, "still_run_s": 0.23, "first_s_motion": 12.87, "first_s_cut": false, "shots": 11, "avg_shot_s": 2.37, "flicker_max": 33.5, "ui_text_frac": 0.008, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -16.7, "pass": true}
+PASS red-light-22.mp4
+  - warn FLICKER: brightness jump 33.5 without a cut

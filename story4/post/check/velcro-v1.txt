@@ -1,5 +1,4 @@
-blob 366a95d1df-b465fbfd previews/reels3/velcro-v1.mp4
-{"file": "velcro-v1.mp4", "dur": 22.75, "fps": 24.0, "frames": 546, "res_med": -0.81, "soft_frac": 0.022, "luma_med": 102.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.94, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 7.84, "first_s_cut": false, "shots": 13, "avg_shot_s": 1.75, "flicker_max": 48.9, "ui_text_frac": 0.005, "text_cut_frac": 0.0, "lufs": -14.9, "start_db": -16.9, "pass": false}
-FAIL velcro-v1.mp4
-  - FAIL NO BLUNDER REVIEW: write story4/post/check/velcro-v1.review.md (see growth-rules)
+blob d2cf6140fd-b465fbfd-r previews/reels3/velcro-v1.mp4
+{"file": "velcro-v1.mp4", "dur": 22.75, "fps": 24.0, "frames": 546, "res_med": -0.81, "soft_frac": 0.099, "luma_med": 103.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.93, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 7.84, "first_s_cut": false, "shots": 13, "avg_shot_s": 1.75, "flicker_max": 48.9, "ui_text_frac": 0.011, "text_cut_frac": 0.011, "lufs": -14.9, "start_db": -16.9, "pass": true}
+PASS velcro-v1.mp4
   - warn FLICKER: brightness jump 48.9 without a cut
