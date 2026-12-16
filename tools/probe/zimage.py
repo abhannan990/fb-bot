@@ -3,7 +3,6 @@ import sys, os
 from common import *
 out, tag, prompt = sys.argv[1:4]; prompt = prompt.replace('_', ' '); res = sys.argv[4] if len(sys.argv) > 4 else 'portrait'; res = {'portrait': '720x1280 ( 9:16 )', 'wide': '1280x720 ( 16:9 )'}.get(res, res.replace('_', ' '))   # no ( ) in req lines: they break the shell
 seed = int(sys.argv[5]) if len(sys.argv) > 5 else 42
-if 'anon' in sys.argv[6:]: os.environ['HF_ANON'] = '1'   # own runner IP = own anonymous ZeroGPU quota (account quota shared by all threads)
 for sp in ['Tongyi-MAI/Z-Image-Turbo', 'mrfakename/Z-Image-Turbo']:
     try: c = client(sp)
     except Exception as e: print('connect fail', sp, e); continue
