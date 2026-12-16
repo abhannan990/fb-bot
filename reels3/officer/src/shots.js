@@ -3,19 +3,19 @@
 // ?pass= beauty | albedo | normal | depth | mask | toon | clay | thermal | xray
 import * as THREE from 'three';
 import { RELAX } from './person.js';
-import { loadCast, makeReal } from './realperson.js';
+import { loadCast, makeReal, CLIPS } from './realperson.js';
 import { m1Helmet } from './trenchkit.js';
-import { V, cam, place } from './anim.js';
+import { V, cam, place, shake } from './anim.js';
 
-await loadCast(['real_dad'], {});
-export const DURATION = 2;
+await loadCast(['real_dad'], { st_duck: './assets/kimodo/st_duck.bvh', st_peek: './assets/kimodo/st_peek.bvh', scared: './assets/kimodo/scared.bvh', ch_shock: './assets/kimodo/ch_shock.bvh' });
+export const DURATION = new URLSearchParams(location.search).has('test') ? 7.5 : 2;
 export const CAPTIONS = [];
 export const LABELS = [];
 export const FADES = [];
 const QS = new URLSearchParams(location.search), PASS = QS.get('pass') || 'beauty';
 
 function officer() {
-  const p = makeReal({ who: 'real_dad', height: 1.8, idle: [0.5, 0.0], iris: 0x4a5a6a });
+  const p = makeReal({ who: 'real_dad', height: 1.8, idle: [0.5, 0.25], iris: 0x4a5a6a });
   p.meshes.forEach(m => { if (m.material && m.material.map && /suit|shirt|jacket|pants|trous/i.test(m.name + m.material.name)) { const img = m.material.map.image, cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height;
     const x = cv.getContext('2d'); x.filter = 'grayscale(1) brightness(2.4) contrast(0.8)'; x.drawImage(img, 0, 0); x.filter = 'none'; x.globalCompositeOperation = 'multiply'; x.fillStyle = '#8f8a5c'; x.fillRect(0, 0, cv.width, cv.height);
     const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.flipY = m.material.map.flipY; tx.wrapS = m.material.map.wrapS; tx.wrapT = m.material.map.wrapT; m.material = m.material.clone(); m.material.map = tx; m.material.color = new THREE.Color(0xffffff); m.material.roughness = 0.9; } });
@@ -90,5 +90,48 @@ function s_portrait({ makeStage }) {
     return out;
   } };
 }
-export const SHOTS = [{ start: 0, end: 2, build: s_portrait, cuts: [] }];
+// ===== 7.5 s moving style test (?test=1&pass=look|normal): ink -> cel wipe, peek, shell flash, thermal duck, cel close-up =====
+function s_test({ makeStage }) {
+  const scene = makeStage({ shadowSize: 2, sunDir: [-4, 3, 2.2], sun: 2.6 }); scene.environmentIntensity = 0.7;
+  const rimW = new THREE.DirectionalLight(0xffc890, 1.6); rimW.position.set(3, 2, -2.5); scene.add(rimW);
+  const S = officer(); scene.add(S.p.root);
+  const bd = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshStandardMaterial({ color: 0x55606a, roughness: 1 })); bd.position.set(0, 1, -2.2); bd.receiveShadow = true; scene.add(bd);
+  const c = cam(28); let ready = false; const sets = {};
+  const kind = o => { const n = (o.name + ' ' + (o.material && o.material.name)).toLowerCase(); if (/body|ears|lips/.test(n)) return 'skin'; if (/eye|brow|lash/.test(n)) return 'eye'; if (/teeth|tongue/.test(n)) return 'teeth'; if (/hair|short0/.test(n)) return 'hair'; if (/suit|shirt|jacket|pant|shoe/.test(n)) return 'cloth'; return 'metal'; };
+  const prep = () => { ready = true; const meshes = []; S.p.root.traverse(o => { if (o.isMesh) meshes.push(o); });
+    const g = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 205, 205, 205, 255, 255, 255, 255, 255]), 3, 1); g.minFilter = g.magFilter = THREE.NearestFilter; g.needsUpdate = true;
+    const T = { skin: 0.92, eye: 0.97, teeth: 0.8, cloth: 0.55, hair: 0.5, metal: 0.25 };
+    for (const o of meshes) { const m = o.material, k = kind(o);
+      o.userData.m = { toon: new THREE.MeshToonMaterial({ map: m.map || null, color: m.color ? m.color.clone() : 0xffffff, gradientMap: g, alphaTest: m.alphaTest || 0, side: m.side }),
+        thermal: new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, color: new THREE.Color().setScalar(T[k] ?? 0.3), alphaTest: m.alphaTest || 0 }),
+        normal: new THREE.MeshNormalMaterial({ alphaTest: m.alphaTest || 0, side: m.side }) }; o.userData.k = k; o.userData.vis0 = o.visible; }
+    sets.meshes = meshes; };
+  const look = name => { for (const o of sets.meshes) { o.material = o.userData.m[name]; o.visible = o.userData.vis0 && !(o.userData.k === 'hair' && name === 'thermal'); }
+    bd.visible = name !== 'normal'; scene.userData.sky.visible = name === 'toon'; bd.material.color.set(name === 'thermal' ? 0x151515 : 0x55606a); };
+  const PEEK = !!CLIPS.st_peek, DUCK = !!CLIPS.st_duck;
+  return { scene, camera: c, update(t) {
+    const p = S.p; p.tick(t);
+    const seg = t < 4.0 ? 'a' : t < 6.0 ? 'b' : 'c';
+    if (seg === 'b') p.useClip(QS.get('clip') || 'scared', +(QS.get('cf') || 0) - 4.0, 1.0); else p.useClip(null, 0, 1);
+    // idle mocap + anticipation head turns: scans the horizon, then finds the lens
+    const keys = seg === 'a' ? [[0, -0.35, 0.05], [1.9, 0.12, 0.0], [3.2, 0.3, 0.06]] : [[6.0, -0.25, 0.08], [6.45, 0.12, 0.0]];
+    let yaw = 0, pit = 0, py = 0, pp = 0; for (const [t0, y, q] of keys) { if (t < t0) break; const u = Math.min(1, (t - t0) / 0.45), k = u * u * (3 - 2 * u); yaw = py + (y - py) * k; pit = pp + (q - pp) * k; py = y; pp = q; }
+    if (seg === 'b') p.setPose({ ...RELAX }); else p.setPose({ ...RELAX, spine: [0, -0.18 + yaw * 0.2, 0], chest: [Math.sin(t * 2.4) * 0.02, -0.12 + yaw * 0.3, 0], neck: [pit * 0.6, 0.14 + yaw * 0.9, 0], head: [pit * 0.6, 0.14 + yaw * 0.9, 0] });
+    p.setFace({ brow: seg === 'b' ? -0.7 : -0.35, wide: seg === 'b' ? 0.5 : 0, look: [0.05, 0.02] });
+    S.p.root.updateMatrixWorld(true); const h = p.headPos();
+    if (!S.tie) S.tie = makeTie(S, scene, h);
+    if (!ready) prep();
+    const PASS2 = QS.get('pass') || 'look';
+    look(PASS2 === 'normal' ? 'normal' : seg === 'b' ? 'thermal' : 'toon');
+    const e = x => x * x * (3 - 2 * x), r = (a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+    let pos, tgt;
+    if (seg === 'a') { const k = e(r(0, 4)); pos = [h.x + 0.6 - 0.25 * k, h.y - 0.1, h.z + 1.75 - 0.25 * k]; tgt = [h.x, h.y - 0.24 + 0.04 * k, h.z]; }
+    else if (seg === 'b') { const k = e(r(4, 6)); pos = [h.x + 0.35 - 0.1 * k, h.y - 0.35, h.z + 1.25 - 0.15 * k]; tgt = [h.x, h.y - 0.2, h.z]; }
+    else { const k = e(r(6, 7.5)); pos = [h.x + 0.12, h.y - 0.02, h.z + 1.3 - 0.2 * k]; tgt = [h.x, h.y - 0.11, h.z]; }
+    place(c, pos, tgt); if (seg === 'b') { const sk = shake(t, 1 + 8 * Math.exp(-(t - 4) * 3), 3); c.position.x += sk[0]; c.position.y += sk[1]; }
+    if (PASS2 === 'normal') return { raw: true, linear: true };
+    return seg === 'b' ? { raw: true, linear: false } : { exposure: 1.15, bloom: 0.3, night: 0, vig: 0.25 };
+  } };
+}
+export const SHOTS = QS.has('test') ? [{ start: 0, end: 7.5, build: s_test, cuts: [] }] : [{ start: 0, end: 2, build: s_portrait, cuts: [] }];
 export const BUILDERS = { s_portrait };
