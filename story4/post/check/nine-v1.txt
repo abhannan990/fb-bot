@@ -1,6 +1,7 @@
-blob 5e89aad313-544bd2f9 previews/reels3/nine-v1.mp4
-{"file": "nine-v1.mp4", "dur": 35.29, "fps": 24.0, "frames": 847, "res_med": -1.51, "soft_frac": 1.0, "luma_med": 111.0, "dark_frac": 0.018, "black_run_s": 0.0, "noise_med": 0.74, "noisy_frac": 0.0, "still_run_s": 0.33, "first_s_motion": 4.4, "first_s_cut": false, "shots": 12, "avg_shot_s": 2.94, "flicker_max": 10.2, "ui_text_frac": 0.866, "lufs": -14.6, "start_db": -16.3, "pass": false}
+blob 5e89aad313-b465fbfd previews/reels3/nine-v1.mp4
+{"file": "nine-v1.mp4", "dur": 35.29, "fps": 24.0, "frames": 847, "res_med": -1.51, "soft_frac": 1.0, "luma_med": 111.0, "dark_frac": 0.018, "black_run_s": 0.0, "noise_med": 0.74, "noisy_frac": 0.0, "still_run_s": 0.33, "first_s_motion": 4.4, "first_s_cut": false, "shots": 12, "avg_shot_s": 2.94, "flicker_max": 10.2, "ui_text_frac": 0.866, "text_cut_frac": 0.011, "lufs": -14.6, "start_db": -16.3, "pass": false}
 FAIL nine-v1.mp4
   - FAIL SOFT/BLURRY: 100% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
   - FAIL TEXT UNDER SHORTS BUTTONS: 87% of frames
+  - FAIL NO BLUNDER REVIEW: write story4/post/check/nine-v1.review.md (see growth-rules)
   - FAIL LENGTH 35.29 s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone

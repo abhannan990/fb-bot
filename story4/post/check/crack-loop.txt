@@ -1,4 +1,4 @@
-blob 75407ca969-544bd2f9 previews/reels3/crack-loop.mp4
-{"file": "crack-loop.mp4", "dur": 20.58, "fps": 24.0, "frames": 494, "res_med": -0.75, "soft_frac": 0.0, "luma_med": 83.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.53, "noisy_frac": 0.0, "still_run_s": 0.5, "first_s_motion": 21.97, "first_s_cut": true, "shots": 15, "avg_shot_s": 1.37, "flicker_max": 42.8, "ui_text_frac": 0.055, "lufs": -14.2, "start_db": -14.8, "pass": true}
+blob 75407ca969-b465fbfd-r previews/reels3/crack-loop.mp4
+{"file": "crack-loop.mp4", "dur": 20.58, "fps": 24.0, "frames": 494, "res_med": -0.75, "soft_frac": 0.0, "luma_med": 83.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.53, "noisy_frac": 0.0, "still_run_s": 0.5, "first_s_motion": 21.97, "first_s_cut": true, "shots": 15, "avg_shot_s": 1.37, "flicker_max": 42.8, "ui_text_frac": 0.055, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -14.8, "pass": true}
 PASS crack-loop.mp4
   - warn FLICKER: brightness jump 42.8 without a cut

@@ -1,7 +1,8 @@
-blob 3d368e5c35-544bd2f9 previews/reels3/wash-v1.mp4
-{"file": "wash-v1.mp4", "dur": 30.12, "fps": 24.0, "frames": 723, "res_med": -1.48, "soft_frac": 0.967, "luma_med": 156.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.97, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 5.46, "first_s_cut": false, "shots": 10, "avg_shot_s": 3.01, "flicker_max": 9.7, "ui_text_frac": 0.846, "lufs": -14.6, "start_db": -15.7, "pass": false}
+blob 3d368e5c35-b465fbfd previews/reels3/wash-v1.mp4
+{"file": "wash-v1.mp4", "dur": 30.12, "fps": 24.0, "frames": 723, "res_med": -1.48, "soft_frac": 0.967, "luma_med": 156.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.97, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 5.46, "first_s_cut": false, "shots": 10, "avg_shot_s": 3.01, "flicker_max": 9.7, "ui_text_frac": 0.846, "text_cut_frac": 0.004, "lufs": -14.6, "start_db": -15.7, "pass": false}
 FAIL wash-v1.mp4
   - FAIL SOFT/BLURRY: 97% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
   - FAIL TEXT UNDER SHORTS BUTTONS: 85% of frames
+  - FAIL NO BLUNDER REVIEW: write story4/post/check/wash-v1.review.md (see growth-rules)
   - FAIL LENGTH 30.12 s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone
   - warn SLOW EDIT: average shot 3.01 s

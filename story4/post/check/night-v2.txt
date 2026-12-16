@@ -1,9 +1,11 @@
-blob 9039e6572c-544bd2f9 previews/reels3/night-v2.mp4
-{"file": "night-v2.mp4", "dur": 54.53, "fps": 30.0, "frames": 1636, "res_med": -1.16, "soft_frac": 0.652, "luma_med": 27.6, "dark_frac": 0.659, "black_run_s": 0.33, "noise_med": 1.11, "noisy_frac": 0.0, "still_run_s": 0.8, "first_s_motion": 10.66, "first_s_cut": false, "shots": 32, "avg_shot_s": 1.7, "flicker_max": 25.8, "ui_text_frac": 0.718, "lufs": -14.5, "start_db": -17.2, "pass": false}
+blob 9039e6572c-b465fbfd previews/reels3/night-v2.mp4
+{"file": "night-v2.mp4", "dur": 54.53, "fps": 30.0, "frames": 1636, "res_med": -1.16, "soft_frac": 0.652, "luma_med": 27.6, "dark_frac": 0.659, "black_run_s": 0.33, "noise_med": 1.11, "noisy_frac": 0.0, "still_run_s": 0.8, "first_s_motion": 10.66, "first_s_cut": false, "shots": 32, "avg_shot_s": 1.7, "flicker_max": 25.8, "ui_text_frac": 0.738, "text_cut_frac": 0.079, "lufs": -14.5, "start_db": -17.2, "pass": false}
 FAIL night-v2.mp4
   - FAIL SOFT/BLURRY: 65% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
   - FAIL DARK: 66% of frames too dark to read on a phone
   - FAIL BLACK FRAMES: 0.33 s
-  - FAIL TEXT UNDER SHORTS BUTTONS: 72% of frames
+  - FAIL TEXT UNDER SHORTS BUTTONS: 74% of frames
+  - FAIL TEXT CUT OFF at the frame edge in 8% of frames (words/banners run off screen)
+  - FAIL NO BLUNDER REVIEW: write story4/post/check/night-v2.review.md (see growth-rules)
   - FAIL LENGTH 54.53 s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone
   - warn FLICKER: brightness jump 25.8 without a cut

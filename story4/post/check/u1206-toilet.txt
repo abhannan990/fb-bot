@@ -1,8 +1,9 @@
-blob 97667897ee-544bd2f9 previews/reels3/u1206-toilet.mp4
-{"file": "u1206-toilet.mp4", "dur": 48.53, "fps": 30.0, "frames": 1456, "res_med": -1.42, "soft_frac": 0.856, "luma_med": 94.7, "dark_frac": 0.124, "black_run_s": 0.0, "noise_med": 0.71, "noisy_frac": 0.0, "still_run_s": 0.97, "first_s_motion": 1.72, "first_s_cut": false, "shots": 17, "avg_shot_s": 2.85, "flicker_max": 51.2, "ui_text_frac": 0.981, "lufs": -13.8, "start_db": -15.6, "pass": false}
+blob 97667897ee-b465fbfd previews/reels3/u1206-toilet.mp4
+{"file": "u1206-toilet.mp4", "dur": 48.53, "fps": 30.0, "frames": 1456, "res_med": -1.42, "soft_frac": 0.856, "luma_med": 94.7, "dark_frac": 0.124, "black_run_s": 0.0, "noise_med": 0.71, "noisy_frac": 0.0, "still_run_s": 0.97, "first_s_motion": 1.72, "first_s_cut": false, "shots": 17, "avg_shot_s": 2.85, "flicker_max": 51.2, "ui_text_frac": 0.981, "text_cut_frac": 0.0, "lufs": -13.8, "start_db": -15.6, "pass": false}
 FAIL u1206-toilet.mp4
   - FAIL SOFT/BLURRY: 86% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
   - FAIL WEAK HOOK: first second barely moves
   - FAIL TEXT UNDER SHORTS BUTTONS: 98% of frames
+  - FAIL NO BLUNDER REVIEW: write story4/post/check/u1206-toilet.review.md (see growth-rules)
   - FAIL LENGTH 48.53 s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone
   - warn FLICKER: brightness jump 51.2 without a cut

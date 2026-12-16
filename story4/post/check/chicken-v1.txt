@@ -1,7 +1,8 @@
-blob e56c169f35-544bd2f9 previews/reels3/chicken-v1.mp4
-{"file": "chicken-v1.mp4", "dur": 38.2, "fps": 30.0, "frames": 1146, "res_med": -1.14, "soft_frac": 0.754, "luma_med": 121.5, "dark_frac": 0.001, "black_run_s": 0.0, "noise_med": 0.92, "noisy_frac": 0.0, "still_run_s": 0.03, "first_s_motion": 4.5, "first_s_cut": false, "shots": 19, "avg_shot_s": 2.01, "flicker_max": 19.5, "ui_text_frac": 0.798, "lufs": -14.4, "start_db": -17.2, "pass": false}
+blob e56c169f35-b465fbfd previews/reels3/chicken-v1.mp4
+{"file": "chicken-v1.mp4", "dur": 38.2, "fps": 30.0, "frames": 1146, "res_med": -1.14, "soft_frac": 0.754, "luma_med": 121.5, "dark_frac": 0.001, "black_run_s": 0.0, "noise_med": 0.92, "noisy_frac": 0.0, "still_run_s": 0.03, "first_s_motion": 4.5, "first_s_cut": false, "shots": 19, "avg_shot_s": 2.01, "flicker_max": 19.5, "ui_text_frac": 0.801, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -17.2, "pass": false}
 FAIL chicken-v1.mp4
   - FAIL SOFT/BLURRY: 75% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
   - FAIL TEXT UNDER SHORTS BUTTONS: 80% of frames
+  - FAIL NO BLUNDER REVIEW: write story4/post/check/chicken-v1.review.md (see growth-rules)
   - FAIL LENGTH 38.2 s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone
   - warn FLICKER: brightness jump 19.5 without a cut

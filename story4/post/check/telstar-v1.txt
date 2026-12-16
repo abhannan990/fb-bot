@@ -1,7 +1,8 @@
-blob 6d153cc273-544bd2f9 previews/reels3/telstar-v1.mp4
-{"file": "telstar-v1.mp4", "dur": 28.53, "fps": 30.0, "frames": 856, "res_med": -1.35, "soft_frac": 0.874, "luma_med": 92.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.58, "noisy_frac": 0.195, "still_run_s": 0.03, "first_s_motion": 2.1, "first_s_cut": false, "shots": 10, "avg_shot_s": 2.85, "flicker_max": 22.6, "ui_text_frac": 0.941, "lufs": -14.4, "start_db": -16.8, "pass": false}
+blob 6d153cc273-b465fbfd previews/reels3/telstar-v1.mp4
+{"file": "telstar-v1.mp4", "dur": 28.53, "fps": 30.0, "frames": 856, "res_med": -1.35, "soft_frac": 0.874, "luma_med": 92.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.58, "noisy_frac": 0.195, "still_run_s": 0.03, "first_s_motion": 2.1, "first_s_cut": false, "shots": 10, "avg_shot_s": 2.85, "flicker_max": 22.6, "ui_text_frac": 0.941, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -16.8, "pass": false}
 FAIL telstar-v1.mp4
   - FAIL SOFT/BLURRY: 87% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
   - FAIL TEXT UNDER SHORTS BUTTONS: 94% of frames
+  - FAIL NO BLUNDER REVIEW: write story4/post/check/telstar-v1.review.md (see growth-rules)
   - FAIL LENGTH 28.53 s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone
   - warn FLICKER: brightness jump 22.6 without a cut

@@ -1,4 +1,5 @@
-blob 764644a8b5-544bd2f9 previews/lab/ball-escape.mp4
-{"file": "ball-escape.mp4", "dur": 27.6, "fps": 30.0, "frames": 828, "res_med": -0.8, "soft_frac": 0.0, "luma_med": 45.8, "dark_frac": 0.577, "black_run_s": 0.0, "noise_med": 0.4, "noisy_frac": 0.0, "still_run_s": 0.33, "first_s_motion": 0.72, "first_s_cut": false, "shots": 8, "avg_shot_s": 3.45, "flicker_max": 12.4, "ui_text_frac": 0.0, "lufs": -18.3, "start_db": -19.4, "pass": false}
+blob 764644a8b5-b465fbfd previews/lab/ball-escape.mp4
+{"file": "ball-escape.mp4", "dur": 27.6, "fps": 30.0, "frames": 828, "res_med": -0.8, "soft_frac": 0.0, "luma_med": 45.8, "dark_frac": 0.577, "black_run_s": 0.0, "noise_med": 0.4, "noisy_frac": 0.0, "still_run_s": 0.33, "first_s_motion": 0.72, "first_s_cut": false, "shots": 8, "avg_shot_s": 3.45, "flicker_max": 12.4, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -18.3, "start_db": -19.4, "pass": false}
 FAIL ball-escape.mp4
+  - FAIL NO BLUNDER REVIEW: write story4/post/check/ball-escape.review.md (see growth-rules)
   - FAIL LOUDNESS -18.3 LUFS (want -14)

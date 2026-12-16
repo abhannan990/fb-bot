@@ -1,7 +1,8 @@
-blob eee0f6a062-544bd2f9 previews/reels3/charge-v1.mp4
-{"file": "charge-v1.mp4", "dur": 32.63, "fps": 30.0, "frames": 979, "res_med": -1.28, "soft_frac": 0.652, "luma_med": 67.1, "dark_frac": 0.078, "black_run_s": 0.03, "noise_med": 0.79, "noisy_frac": 0.0, "still_run_s": 0.47, "first_s_motion": 0.7, "first_s_cut": false, "shots": 12, "avg_shot_s": 2.72, "flicker_max": 17.2, "ui_text_frac": 0.737, "lufs": -14.0, "start_db": -15.0, "pass": false}
+blob eee0f6a062-b465fbfd previews/reels3/charge-v1.mp4
+{"file": "charge-v1.mp4", "dur": 32.63, "fps": 30.0, "frames": 979, "res_med": -1.28, "soft_frac": 0.652, "luma_med": 67.1, "dark_frac": 0.078, "black_run_s": 0.03, "noise_med": 0.79, "noisy_frac": 0.0, "still_run_s": 0.47, "first_s_motion": 0.7, "first_s_cut": false, "shots": 12, "avg_shot_s": 2.72, "flicker_max": 17.2, "ui_text_frac": 0.737, "text_cut_frac": 0.0, "lufs": -14.0, "start_db": -15.0, "pass": false}
 FAIL charge-v1.mp4
   - FAIL SOFT/BLURRY: 65% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
   - FAIL WEAK HOOK: first second barely moves
   - FAIL TEXT UNDER SHORTS BUTTONS: 74% of frames
+  - FAIL NO BLUNDER REVIEW: write story4/post/check/charge-v1.review.md (see growth-rules)
   - FAIL LENGTH 32.63 s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone
