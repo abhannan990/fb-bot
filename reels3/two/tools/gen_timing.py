@@ -18,7 +18,7 @@ if os.path.exists(TL):
                 caps.append([round(cur[0]['s'], 3), text, round(cur[-1]['e'], 3)]); cur = []
         if cur: caps.append([round(cur[0]['s'], 3), ' '.join(x['w'] for x in cur), round(cur[-1]['e'], 3)])
         end = l['end']
-    FIX = {'A thirteen-year-old': 'A 13-year-old', 'for paying with a two-dollar': 'for paying with a $2', 'bill.': None, 'twenty sixteen.': '2016.', 'fake.': None, 'it.': None, 'trouble.': None, 'real.': None, 'Grandma,': None, 'a nineteen fifty-three': 'a 1953', 'note.': None, 'it,': None, 'people think two-dollar': 'people think $2', 'Printing stopped in nineteen': 'Printing stopped in 1966,', 'sixty-six,': '', 'in nineteen seventy-six.': 'in 1976.', 'them,': None, 'handed you a two-dollar': 'handed you a $2', 'bill?': None}
+    FIX = {'nineteen fifty-three': '1953', 'grandma.': None, 'Two-dollar bills paused': '$2 bills paused', 'from sixty-six to seventy-six,': "from '66 to '76,", 'get spent,': None, 'few years.': None}
     out = []
     for c in caps:
         if c[1] in FIX:

@@ -21,14 +21,12 @@ export const CAPTIONS = CAPS;
 export const FADES = [];
 const B = i => BEATS[i][0], D = i => BEATS[i][1] - BEATS[i][0];
 const Wd = (w, lid, fb) => WORD[w + '@' + lid] ?? fb;
+const CUT4 = clamp(Wd('from', 'l4', B(3) + 1.4) - B(3), 1.0, 1.8);
 export const LABELS = [
-  [Wd('police', 'l1', 1.0), B(1) - 0.05, 'POLICE?!', 96, 14],
-  [B(1) + 0.1, B(2) - 0.05, 'TEXAS 2016', 80, 14],
-  [Wd('trouble', 'l4', B(3) + 1.0), B(4) - 0.05, 'BIG TROUBLE', 76, 14],
-  [B(3) + 0.1, Wd('trouble', 'l4', B(3) + 1.0) - 0.05, 'SCHOOL POLICE', 68, 14],
-  [B(4) + 0.3, B(4) + 1.2, '1953', 120, 14],
-  [B(6) + 0.3, B(7) - 0.05, 'WHY?', 120, 14],
-  [Wd('every', 'l9', B(8) + 1.4), B(9) - 0.05, 'EVERY 2-4 YEARS', 64, 14],
+  [0, B(1) - 0.05, 'FAKE $2 BILL?', 84, 14],
+  [B(1) + 0.05, B(2) - 0.05, 'SCHOOL POLICE', 68, 14],
+  [B(3) + 0.05, B(3) + CUT4 - 0.05, '1953', 120, 14],
+  [Wd('every', 'l6', B(5) + 1.2), B(6) - 0.05, 'EVERY FEW YEARS', 68, 14],
 ]
 const RED = '#c8302a', GRN = '#2f8a4a';
 const DAD = () => makeReal({ who: 'real_dad', height: 1.8, idle: [0.5, 0.3], iris: 0x3a2a1a });
@@ -58,23 +56,23 @@ function s_hook({ makeStage }) {
   const fx = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xff0000, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthTest: false, toneMapped: false })); fx.renderOrder = 998; scene.add(fx);
   const c = cam(34); const TT = D(0);
   return { scene, camera: c, update(t) {
-    const k = easeIn(range(t, 0.0, 0.25)); n.position.set(0.09, C.topY + 0.02 + (1 - k) * 0.25, -0.43); n.rotation.set(-Math.PI / 2, 0, Math.PI / 2 + 0.15 + (1 - k) * 0.8);
-    const on = range(t, 0.3, 0.5), p = Math.floor(t * 5) % 2;
+    const k = easeIn(range(t, 0.0, 0.18)); n.position.set(0.09, C.topY + 0.02 + (1 - k) * 0.25, -0.43); n.rotation.set(-Math.PI / 2, 0, Math.PI / 2 + 0.15 + (1 - k) * 0.8);
+    const on = 0.6 + 0.4 * range(t, 0.0, 0.3), p = Math.floor(t * 5) % 2;
     place(c, [0.09, C.topY + lerp(0.55, 0.45, easeOut(t / TT)), -0.25], [0.06, C.topY, -0.45]); if (t > 0.25 && t < 0.4) addShake(c, t, 1.4, 2);
     toCam(fx, c, 0.2); fx.scale.set(0.3, 0.3, 1); fx.material.color.set(p ? 0xff1010 : 0x1040ff); fx.material.opacity = on * 0.45;
     return { bloom: 0.5, exposure: 0.85 };
   } };
 }
 // 1: Texas 2016 — the lunch line, tray slides along the rail, FAKE stamp on "fake"
-function s_lunch({ makeStage }) {
+function s_lunch({ makeStage }, o = {}) {
   const scene = makeStage({ shadowSize: 2, sunDir: [1, 5, 2], sun: 0.6 }); hideShadowFloor(scene); const C = cafeteria(scene);
   const T = tray(); scene.add(T); const n = twoNote(GRN, '1976'); n.rotation.set(-Math.PI / 2, 0, 0.2); n.position.set(0.09, 0.016, 0.06); T.add(n);
-  const F = bigStamp('FAKE', '#e8262a'); F.renderOrder = 999; scene.add(F); const wf = Wd('fake', 'l2', B(1) + 1.6) - B(1);
-  const c = cam(36); const TT = D(1);
+  const F = bigStamp(o.stamp === false ? 'X' : 'FAKE', '#e8262a'); if (o.stamp === false) F.visible = false; F.renderOrder = 999; scene.add(F); const wf = Wd('fake', 'l3', B(2) + 1.0) - B(2);
+  const c = cam(36); const TT = D(o.beat ?? 2);
   return { scene, camera: c, update(t) {
-    const k = easeOut(range(t, 0, 1.2)); T.position.set(lerp(-0.6, 0, k), 0.9, -0.45);
+    const k = easeOut(range(t, 0, o.stamp === false ? TT : 0.9)); T.position.set(lerp(-0.6, 0, k), 0.9, -0.45);
     place(c, [T.position.x + lerp(0.0, 0.12, easeInOut(t / TT)), 1.42, 0.05], [T.position.x + 0.08, 0.9, -0.36]);
-    toCam(F, c, 0.7); F.translateY(-0.02); F.scale.multiplyScalar(0.5); stamp(F, t, wf, 0.42); if (t > wf && t < wf + 0.15) addShake(c, t, 1.5, 3);
+    if (o.stamp !== false) { toCam(F, c, 0.7); F.translateY(-0.02); stamp(F, t, wf, 0.24); if (t > wf && t < wf + 0.15) addShake(c, t, 1.5, 3); } else { const kk = easeIn(range(t, 0, TT)); place(c, [T.position.x + 0.09, lerp(1.42, 1.38, kk), lerp(0.05, -0.32, kk)], [T.position.x + 0.09, 0.9, -0.43]); }
     return { bloom: 0.4, exposure: 1.0 };
   } };
 }
@@ -101,12 +99,12 @@ function s_officer({ makeStage }) {
   const sign = textPlate('POLICE', 0.5, 0.14, '#fff', '#1d3a8a'); sign.position.set(0.05, 2.08, -1.17); sign.scale.setScalar(0.75); 
   const fx = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xff0000, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthTest: false, toneMapped: false })); fx.renderOrder = 998; scene.add(fx);
   const key = faceKey(scene, d, 2.0);
-  const c = cam(32); const TT = D(3);
+  const c = cam(32); const TT = D(1);
   return { scene, camera: c, update(t) {
     O.tick(t); d.tick(t); d.setPose({ ...RELAX, clip: EXPLAIN, from: 0.8, speed: 0.9 }); key();
     live(d, { brow: -0.8, smile: -0.4, look: [0, 0] }, t, 5);
-    const h = d.headPos(), k = easeOut(t / TT); place(c, [h.x - 0.3, h.y - 0.08, h.z + lerp(1.6, 1.35, k)], [h.x + 0.06, h.y - 0.06, h.z], 0.05);
-    toCam(fx, c, 0.2); fx.scale.set(0.3, 0.3, 1); fx.material.color.set(Math.floor(t * 4) % 2 ? 0xff1010 : 0x1040ff); fx.material.opacity = 0.16;
+    const h = d.headPos(), k = easeOut(t / TT); if (t < 1.5) place(c, [h.x - 0.3, h.y - 0.08, h.z + lerp(1.6, 1.4, k)], [h.x + 0.06, h.y - 0.06, h.z], 0.05); else place(c, [h.x + 0.25, h.y - 0.04, h.z + lerp(0.95, 0.85, k)], [h.x, h.y - 0.05, h.z], -0.06);
+    toCam(fx, c, 0.2); fx.scale.set(0.3, 0.3, 1); fx.material.color.set(Math.floor(t * 4) % 2 ? 0xff1010 : 0x1040ff); fx.material.opacity = t < 1.5 ? 0.16 : 0.07;
     return { bloom: 0.45, exposure: 1.0 };
   } };
 }
@@ -117,11 +115,12 @@ function s_grandma({ makeStage }) {
   const pu = purse(); pu.position.set(0.25, K.topY, -0.1); scene.add(pu);
   const g = GMA(); g.root.position.set(0, 0, -0.65); scene.add(g.root);
   const key = faceKey(scene, g, 1.6, 0xffe8c8);
-  const c = cam(32); const TT = D(4), cut = 1.25;
+  const R4 = bigStamp('REAL', '#1fae52'); R4.renderOrder = 999; scene.add(R4); const wr = Wd('real', 'l4', B(3) + 0.5) - B(3);
+  const c = cam(32); const TT = D(3), cut = CUT4;
   return { scene, camera: c, update(t) {
     g.tick(t); g.setPose({ ...RELAX }); key();
     live(g, { smile: 0.7, brow: 0.3, look: [0, -0.3] }, t, 8);
-    if (t < cut) { place(c, [0.05, K.topY + lerp(0.3, 0.25, t / cut), 0.18], [0.05, K.topY, 0.05]); }
+    R4.visible = false; if (t < cut) { place(c, [0.05, K.topY + lerp(0.3, 0.25, t / cut), 0.18], [0.05, K.topY, 0.05]); toCam(R4, c, 0.6); stamp(R4, t, wr, 0.3); R4.rotation.z += -0.15; if (t > wr && t < wr + 0.15) addShake(c, t, 1.3, 4); }
     else { const h = g.headPos(), k = easeOut(range(t, cut, TT)); place(c, [h.x - 0.2, h.y - 0.05, h.z + lerp(1.2, 1.0, k)], [h.x, h.y - 0.12, h.z]); }
     return { bloom: 0.45, exposure: 1.05 };
   } };
@@ -158,15 +157,15 @@ function s_years({ makeStage }) {
   const scene = studio(makeStage, 0x10141a, 0x1c2430);
   const yrs = []; for (let y = 1966; y <= 1976; y++) { const p = textPlate(String(y), 0.36, 0.14, '#ffe11a', null); p.position.set(0, 1.17, 0); p.visible = false; scene.add(p); yrs.push(p); }
   const ST = bigStamp('STOPPED', '#e8262a'); ST.scale.setScalar(0.6); scene.add(ST); const ok = check(true, 0.12); scene.add(ok);
-  const n = twoNote(GRN, '1976'); n.scale.setScalar(1.6); scene.add(n);
-  const w66 = 0.5, w76 = Wd('seventy-six', 'l8', B(7) + 2.0) - B(7); const roll0 = Wd('came', 'l8', B(7) + 1.2) - B(7);
-  const c = cam(34); const TT = D(7);
+  const n = twoNote(GRN, '1976'); n.scale.setScalar(1.4); scene.add(n);
+  const w66 = Wd('sixty-six', 'l5', B(4) + 0.8) - B(4), w76 = Wd('seventy-six', 'l5', B(4) + 1.8) - B(4); const roll0 = w66 + 0.45;
+  const c = cam(34); const TT = D(4);
   return { scene, camera: c, update(t) {
     const idx = t < roll0 ? 0 : Math.min(10, Math.floor(range(t, roll0, w76) * 10.99)); yrs.forEach((p, i) => p.visible = i === idx);
     ST.position.set(0, 1.06, 0.02); stamp(ST, t, w66, 0.6); ST.visible = t > w66 && t < roll0; ST.rotation.z = -0.15;
-    ok.position.set(0.2, 1.27, 0.03); stamp(ok, t, w76 + 0.05, 1);
-    const lit = range(t, w76, w76 + 0.3); n.position.set(0, 0.95, 0); n.rotation.set(0, Math.sin(t) * 0.2, 0); n.material.color.setScalar(0.25 + 0.75 * lit);
-    place(c, [0, 1.0, lerp(1.2, 1.1, easeOut(t / TT))], [0, 1.0, 0]);
+    ok.position.set(0.12, 1.27, 0.03); stamp(ok, t, w76 + 0.05, 1);
+    const lit = range(t, w76, w76 + 0.3); n.position.set(0, 1.045, -0.02); n.rotation.set(0, Math.sin(t) * 0.2, 0); n.material.color.setScalar(0.25 + 0.75 * lit);
+    if (t < 1.5) place(c, [0, 1.0, lerp(1.2, 1.1, easeOut(t / TT))], [0, 1.0, 0]); else place(c, [0.08, 1.06, lerp(0.95, 0.88, easeOut(t / TT))], [0, 1.05, 0]);
     return { bloom: 0.45, exposure: 1.0 };
   } };
 }
@@ -177,10 +176,10 @@ function s_shelf({ makeStage }) {
   const two = twoNote(GRN, '1976'); two.rotation.set(-Math.PI / 2, 0, 0); two.position.set(0.2, 0.92 + 6 * 0.0012 + 0.002, 0.0); scene.add(two);
   const Du = dust(160, 4, [0.4, 0.4, 0.3]); Du.position.set(0.2, 0.95, 0); scene.add(Du);
   const spot = new THREE.SpotLight(0xffe0b0, 1.5, 3, 0.35, 0.6); spot.position.set(0.2, 1.8, 0.6); spot.target.position.set(0.2, 0.92, 0); scene.add(spot, spot.target);
-  const c = cam(34); const TT = D(8);
+  const c = cam(34); const TT = D(5);
   return { scene, camera: c, update(t) {
     S.slice(0, 3).forEach((g, i) => { g.position.y = 0.92 + Math.abs(Math.sin(t * 6 + i * 1.7)) * 0.03; g.rotation.y = Math.sin(t * 3 + i) * 0.1; }); Du.tick(t);
-    const k = easeInOut(range(t, 0.2, TT * 0.6)); place(c, [lerp(-0.27, 0.2, k), 1.25, lerp(0.85, 0.5, k)], [lerp(-0.27, 0.2, k), 0.95, 0]);
+    if (t < 1.6) { const k = easeInOut(range(t, 0, 1.6)); place(c, [lerp(-0.4, -0.1, k), 1.25, 0.85], [lerp(-0.4, -0.1, k), 0.95, 0]); } else { const k = easeOut(range(t, 1.6, TT)); place(c, [0.24, 1.2, lerp(0.5, 0.42, k)], [0.2, 0.94, 0]); }
     return { bloom: 0.25, exposure: 0.95 };
   } };
 }
@@ -211,7 +210,8 @@ function s_end({ makeStage }) {
   } };
 }
 
-const BUILD = [s_hook, s_lunch, s_pen, s_officer, s_grandma, s_bank, s_why, s_years, s_shelf, s_real, s_end];
+const s_loop = a => s_lunch(a, { stamp: false, beat: 6 });   // last beat pushes into the hook's tray: loops into line 1
+const BUILD = [s_hook, s_officer, s_lunch, s_grandma, s_years, s_shelf, s_loop];
 export const SHOTS = BUILD.map((build, i) => ({ start: B(i), end: B(i) + D(i), build, cuts: [] }));
-export const CUTF = {};   // s_grandma has its own internal cut at 1.25 s (sound.py CF)
+export const CUTF = {};   // s_grandma cuts internally at CUT4 (sound.py CF)
 for (const k in CUTF) SHOTS[k].cuts = CUTF[k].map(f => D(+k) * f);
