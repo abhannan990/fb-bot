@@ -1,7 +1,6 @@
-paratrooper 1944
-Omaha Beach 1944
-jeep Normandy 1944
-Normandy 1944 infantry
-101st Airborne Division 1944
-hedgerow 1944
-Bastogne 1944 soldiers
+Category:101st Airborne Division in World War II
+Category:82nd Airborne Division in World War II
+Category:Battle of Normandy
+soldier portrait 1944
+GI helmet 1944 portrait
+Category:Battle of the Bulge

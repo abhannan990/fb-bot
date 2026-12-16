@@ -5,12 +5,15 @@ API = "https://commons.wikimedia.org/w/api.php"
 qs = [l.strip() for l in open("research/pd/query.txt") if l.strip() and not l.startswith("#")]
 os.makedirs("research/pd/out", exist_ok=True); out = []; seen = set()
 for q in qs:
-    r = requests.get(API, headers=H, timeout=30, params=dict(action="query", format="json", generator="search", gsrsearch=f"filetype:bitmap {q}",
-        gsrnamespace=6, gsrlimit=20, prop="imageinfo", iiprop="url|extmetadata|size", iiurlwidth=1280)).json()
+    import time; time.sleep(2)
+    ps = dict(action="query", format="json", prop="imageinfo", iiprop="url|extmetadata|size", iiurlwidth=1280)
+    if q.startswith("Category:"): ps.update(generator="categorymembers", gcmtitle=q, gcmtype="file", gcmlimit=50)
+    else: ps.update(generator="search", gsrsearch=f"filetype:bitmap {q}", gsrnamespace=6, gsrlimit=30)
+    r = requests.get(API, headers=H, timeout=30, params=ps).json()
     for p in (r.get("query", {}).get("pages", {}) or {}).values():
         ii = (p.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata", {})
         lic = md.get("LicenseShortName", {}).get("value", ""); 
-        if not re.search(r"public domain|PD", lic, re.I) or p["title"] in seen or ii.get("width", 0) < 900: continue
+        if not re.search(r"public domain|PD", lic, re.I) or p["title"] in seen or ii.get("width", 0) < 700: continue
         seen.add(p["title"]); n = len(out)
         try:
             img = requests.get(ii["thumburl"], headers=H, timeout=60).content; open(f"research/pd/out/{n:02d}.jpg", "wb").write(img)
