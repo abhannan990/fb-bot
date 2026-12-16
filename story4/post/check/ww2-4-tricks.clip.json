@@ -1,0 +1,11 @@
+{
+ "tool": "clipcheck.js per engine (render.mjs clip, 0.25 s steps over every long-video segment)",
+ "moments": [],
+ "scans": {
+  "strap": "477 samples 0",
+  "jeep": "487 samples 0",
+  "scarf": "414 samples 0",
+  "crack": "438 samples 0"
+ },
+ "note": "16 Dec: ear cups of the pilot's leather helmet are userData.noClip (padded cup pressed over the ear, hidden half under the skin)"
+}
