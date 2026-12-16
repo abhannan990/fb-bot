@@ -50,7 +50,7 @@ jobs:
         if: steps.q.outputs.go == '1'
         env:
           CH: ${{ matrix.ch }}
-          GAP_H: ${{ vars.POST_GAP_HOURS || '8' }}   # 16 Dec growth rules: 3 stronger reels/day per channel (was 4 h)
+          GAP_H: "8"      # 16 Dec growth rules: 3 stronger reels/day per channel (was 4 h; an old POST_GAP_HOURS variable may still say 4)
           REEL_GATE: ${{ vars.REEL_GATE || 'block' }}
           YT_CLIENT_ID: ${{ secrets[format('YT_{0}_CLIENT_ID', matrix.ch)] || secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets[format('YT_{0}_CLIENT_SECRET', matrix.ch)] || secrets.YT_CLIENT_SECRET }}
