@@ -1,0 +1,84 @@
+{
+ "title": "Why Football Pitches Have Stripes",
+ "duration": 18.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Watch these mow swap colours as we turn around.",
+   "at": 0.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It's all the same grass. There's no paint.",
+   "at": 2.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 31
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The mower drags a heavy roller that bends the blades flat.",
+   "at": 4.6,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Blades bent away from you show their shiny flat side, so they look light.",
+   "at": 7.6,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Blades bent toward you show their shadowy tips, so they look dark.",
+   "at": 10.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Mow up and down in rows, and you get mow.",
+   "at": 13.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Now walk to the other end of the pitch...",
+   "at": 16.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
