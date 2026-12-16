@@ -1,6 +1,6 @@
 {
  "title": "Striped Toothpaste",
- "duration": 16.2,
+ "duration": 17.2,
  "lines": [
   {
    "id": "l1",
@@ -75,7 +75,7 @@
   {
    "id": "l8",
    "who": "narrator",
-   "text": "Squeeze it to the very end, and still, every time...",
+   "text": "Squeeze it to the very last drop, and the stripes still come out perfect.",
    "at": 14.2,
    "post": 0.05,
    "emo": 1.0,

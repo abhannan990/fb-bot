@@ -16,7 +16,7 @@ BEATS = [   # growth rules: 18-25 s, strangest moment first, last line runs into
     (4, 2.0, [(0.0, N, 'One nozzle pumps every colour in, side by side.', E(0.95))]),                 # nozzle, stripes rise
     (5, 1.8, [(0.0, N, 'Then the end is heat-sealed shut.', E(0.95))]),                               # hot jaws crimp
     (6, 2.4, [(0.0, N, 'The paste is so thick, it slides like a plug, so the colours never swirl.', E(0.9))]),  # plug flow x-ray
-    (7, 2.0, [(0.0, N, 'Squeeze it to the very end, and still, every time...', E(1.0, 0.3, 43))]),  # grandma + rolled tube
+    (7, 3.0, [(0.0, N, 'Squeeze it to the very last drop, and the stripes still come out perfect.', E(1.0, 0.3, 43))]),  # grandma + rolled tube
 ]
 beats, lines, t, n = [], [], 0.0, 0
 for shot, dur, ls in BEATS:
