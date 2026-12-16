@@ -32,13 +32,14 @@
 | markets.json | coins-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 39.75 s |
 | markets.json | pyramid-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 32.5 s |
 | markets.json | green-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 35.08 s |
-| markets.json | two-v1 | FAIL | LENGTH 36.0 s |
+| markets.json | two-v1 | PASS |  |
 | military.json | invasion-stripes | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 43.53 s |
 | military.json | onoda-29-years | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 49.7 s |
 | military.json | u1206-toilet | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; LENGTH 48.53 s |
 | military.json | pilot-scarf | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 34.33 s |
 | military.json | helmet-strap | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 36.17 s |
 | military.json | jeep-wire-cutter | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 29.58 s |
+| military.json | crack-loop | PASS |  |
 | whatif.json | cherry-v1 | FAIL | SOFT/BLURRY; LENGTH 39.43 s |
 | whatif.json | egg-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; LENGTH 40.5 s |
 | whatif.json | soda-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; LENGTH 40.8 s |
