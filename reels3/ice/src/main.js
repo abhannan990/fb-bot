@@ -99,6 +99,7 @@ const grade = new ShaderPass({
       gl_FragColor = c; }`,
 });
 composer.addPass(renderPass);
+window.__scene = () => renderPass.scene; window.__cam = () => renderPass.camera; // clipscan hooks
 composer.addPass(bokeh);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());

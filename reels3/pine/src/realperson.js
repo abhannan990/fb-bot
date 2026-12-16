@@ -95,7 +95,7 @@ export function makeReal(opts = {}) {
       const wh = new THREE.Mesh(new THREE.SphereGeometry(r * 0.9, 32, 24), new THREE.MeshPhysicalMaterial({ color: 0xf4f1ee, roughness: 0.15, clearcoat: 1 }));
       const real = !QS.get('oldeyes');
       const iris = new THREE.Mesh(new THREE.SphereGeometry(r * 0.91, 48, 24, 0, Math.PI * 2, 0, real ? 0.6 : 0.57), real ? new THREE.MeshPhysicalMaterial({ map: irisTex(opts.iris ?? 0x4a3322), roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.05 }) : new THREE.MeshPhysicalMaterial({ color: opts.iris ?? 0x4a3322, roughness: 0.2, clearcoat: 1 }));
-      const pup = new THREE.Mesh(new THREE.SphereGeometry(r * 0.92, 32, 24, 0, Math.PI * 2, 0, 0.28), new THREE.MeshStandardMaterial({ color: 0x060606, roughness: 0.2 })); pup.visible = !real;
+      const pup = new THREE.Mesh(new THREE.SphereGeometry(r * 0.92, 32, 24, 0, Math.PI * 2, 0, 0.28), new THREE.MeshStandardMaterial({ color: 0x060606, roughness: 0.2 })); pup.visible = !real; wh.name = 'eye_white'; iris.name = 'eye_iris'; pup.name = 'eye_pupil';
       if (real) { wh.material.color.set(0xece3dc); wh.material.roughness = 0.12;
         // lid shadow: a still shell (does not turn with the eye), dark at the top and the corners, like the upper lid and lashes shading a real eye
         const sg = new THREE.SphereGeometry(r * 0.935, 40, 30), sp = sg.attributes.position, col = new Float32Array(sp.count * 4);
@@ -104,7 +104,7 @@ export function makeReal(opts = {}) {
           col[i * 4 + 3] = Math.min(0.85, top * 0.8 + side * 0.4 + bot * 0.2) * (z > -0.2 ? 1 : 0); }
         sg.setAttribute('color', new THREE.BufferAttribute(col, 4));
         const sh = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ color: 0x1a0d08, vertexColors: true, transparent: true, depthWrite: false }));
-        const shp = new THREE.Group(); H.add(shp); shp.position.copy(eg.position); shp.add(sh); sh.renderOrder = 3;
+        const shp = new THREE.Group(); H.add(shp); shp.position.copy(eg.position); shp.add(sh); sh.renderOrder = 3; sh.name = 'eye_lidshadow';
         const fz = H.worldToLocal(c.clone().add(V(0, 0, 1))).sub(eg.position).normalize(), fy = H.worldToLocal(c.clone().add(V(0, 1, 0))).sub(eg.position).normalize();
         shp.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V().crossVectors(fy, fz).normalize(), fy, fz)); (H.userData.shells = H.userData.shells || []).push(shp); }
       const fwd = H.worldToLocal(c.clone().add(V(0, 0, 1))).sub(eg.position).normalize();

@@ -329,7 +329,7 @@ const bottle = (() => { const g = new THREE.Group(); const pts = [];
   const lab = new THREE.Mesh(new THREE.CylinderGeometry(0.0345, 0.0345, 0.06, 32, 1, true), std(0xd8261a, { roughness: 0.5 })); lab.position.y = 0.09; g.add(lab);
   g.visible = false; KIT.add(sh(g)); return g; })();
 const pourS = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.005, 1, 10), colaM); pourS.visible = false; KIT.add(pourS);
-function kit2(t, r = {}) { const o = kit(t, 0, r); potG.visible = false; HEAP.set(POT, 0); RAW.set(POT, 0); bowlP.visible = false; piece.visible = false; salad.visible = false; chick.visible = false; chick2.visible = false; plate.visible = false; sponge.visible = false;
+function kit2(t, r = {}) { glassKM.opacity = 0.28; colaM.opacity = 0.88; const o = kit(t, 0, r); potG.visible = false; HEAP.set(POT, 0); RAW.set(POT, 0); bowlP.visible = false; piece.visible = false; salad.visible = false; chick.visible = false; chick2.visible = false; plate.visible = false; sponge.visible = false;
   kGlass.g.visible = true; bottle.visible = false; pourS.visible = false; return o; }
 
 // ======================= ICE MACRO (1 unit = 1 cm) =======================
@@ -420,9 +420,10 @@ const FN = [
   // 2 the teen pours cola over ice (kitchen) -> incut: cube plunges into the warm drink
   (t, T) => { const h = T.dur * 0.5; if (t < h) { const o = kit2(t); mom(t, 'pour', 0.6, 1.0, { x: GL.x + 0.12, z: 0.0 }); live({ look: [0, -0.6], brow: 0.2, smile: 0.25 }, t, 2);
       const tgt = GL.clone().add(V(0.134, 0.27, 0)); for (let k = 0; k < 3; k++) MOM.reach('r', tgt); const f1 = MOM.B.RightHandFinger1; if (f1) { f1.rotateX(1.1); f1.updateMatrixWorld(true); } const hb = MOM.B.RightHand; hb.updateMatrixWorld(true); const hp = hb.getWorldPosition(V());
-      const dir = V(-Math.sin(2.2), Math.cos(2.2), 0); bottle.visible = true; bottle.position.copy(hp).addScaledVector(dir, -0.1).add(V(0, 0, 0.03)); bottle.rotation.set(0, 0, 2.2); const mouth = bottle.localToWorld(V(0, 0.265, 0));
+      const dir = V(-Math.sin(2.2), Math.cos(2.2), 0); bottle.visible = true; bottle.position.copy(hp).addScaledVector(dir, -0.1).add(V(0, 0, 0.03)); bottle.rotation.set(0, 0, 2.2); { const BO = Number(QS.get('bo') ?? 0); const ax = bottle.localToWorld(V(0, 0.09, 0)), wr = hp.clone(); const out = wr.sub(ax); out.addScaledVector(dir, -out.dot(dir)); if (out.lengthSq() > 1e-8) bottle.position.addScaledVector(out.normalize(), -BO); } const mouth = bottle.localToWorld(V(0, 0.265, 0));
       const top = GL.clone().add(V(0, 0.1, 0)); pourS.visible = true; pourS.position.copy(mouth).add(top).multiplyScalar(0.5); pourS.scale.set(1, mouth.distanceTo(top), 1); pourS.lookAt(top); pourS.rotateX(Math.PI / 2);
-      cam(KCAM, V(GL.x - 0.15, 1.5, 1.45).lerp(V(GL.x - 0.13, 1.48, 1.3), smooth(t / h)).add(hand(t)), V(GL.x + 0.06, 1.2, 0.15), 34, 0.02); o.r.dof = { focus: 0.5, aperture: 0.002, maxblur: 0.01 }; return o; }
+      MOM.root.visible = false; glassKM.opacity = 0.07; colaM.opacity = 1;   // insert: the hand on the bottle stays off-frame (real MH hands can't close around a bottle)
+      cam(KCAM, V(GL.x - 0.1, TOP + 0.24, GL.z + 0.5).lerp(V(GL.x - 0.08, TOP + 0.22, GL.z + 0.42), smooth(t / h)).add(hand(t)), V(GL.x + 0.03, TOP + 0.14, GL.z), 34, 0.02); o.r.dof = { focus: 0.45, aperture: 0.0015, maxblur: 0.008 }; return o; }
     const a = t - h, o = iceShot(t); const y = 8.4 + 5 * Math.exp(-a * 6) * Math.cos(a * 4); cubeState(C1, { pos: V(0, Math.max(7.6, y), 0), rot: [0.3 + a, 0.6, 0.2], t });
     cam(MCAM, V(-5, 11, 12), V(0, 8.4, 0), 34, -0.04); return o; },
   // 3 thermal x-ray: the warm outer layer spreads in and swells, arrows push out
