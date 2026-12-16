@@ -17,7 +17,7 @@ BEATS = [   # growth rules: 18-25 s, strangest moment first, last line runs into
     (5, 2.4, [(0.0, N, 'Third: wet mortar squeezes into the holes and sets like pins.', E(0.9))]),  # mortar keys
     (6, 1.8, [(0.0, N, 'The wall locks together!', E(1.0, 0.3, 33))]),                       # push test, wall holds
     (7, 2.4, [(0.0, N, 'Factories push clay through a die with rods, then wire-cut it.', E(0.9))]),  # extruder + wire cutter
-    (8, 2.0, [(0.0, N, 'So next time you see a brick, ask:', E(1.0, 0.3, 31))]),             # worker lays brick on wall
+    (8, 3.0, [(0.0, N, 'So three little holes make every brick lighter, stronger, and easier to bake.', E(1.0, 0.3, 31))]),             # worker lays brick on wall
 ]
 beats, lines, t, n = [], [], 0.0, 0
 for shot, dur, ls in BEATS:
