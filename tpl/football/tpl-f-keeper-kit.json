@@ -1,0 +1,72 @@
+{
+ "reel": "tpl-f-keeper-kit",
+ "channel": "football",
+ "title": "Why Goalkeepers Wear Different Colours",
+ "description": "The Laws of the Game say a goalkeeper must wear colours that stand out from both teams and the referee. The keeper is the only player allowed to handle the ball, and only inside their own penalty area. A different shirt lets the referee spot a handball instantly.\n\nWhat's the best keeper kit you've seen?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "football",
+  "goalkeeper",
+  "football rules",
+  "football kit"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 196,
+  "mode": "minor",
+  "bpm": 114
+ },
+ "story": "Why different keeper colours? -> only player who can use hands -> ref must spot handballs fast -> law says stand out",
+ "beats": [
+  {
+   "text": "Why does the goalkeeper never match their own team?",
+   "scene": "pair",
+   "a": "emoji:👕",
+   "b": "emoji:🥅",
+   "op": "VS",
+   "label": "WHY A DIFFERENT KIT?"
+  },
+  {
+   "text": "The keeper is the only player allowed to use their hands.",
+   "scene": "hero",
+   "a": "glove",
+   "tag": "HANDS",
+   "word": "hands"
+  },
+  {
+   "text": "But only inside their own box.",
+   "scene": "zoom",
+   "a": "goal",
+   "word": "box"
+  },
+  {
+   "text": "If anyone else handles it, that's a foul.",
+   "scene": "stamp",
+   "a": "football",
+   "stamp": "HANDBALL",
+   "word": "foul",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "So the referee must spot the keeper in a second.",
+   "scene": "count",
+   "a": "emoji:👕",
+   "n": 11,
+   "tag": "1 IN 11",
+   "word": "second"
+  },
+  {
+   "text": "The rule book says their kit must stand out.",
+   "scene": "swap",
+   "a": "emoji:👕",
+   "b": "rule book",
+   "word": "stand"
+  },
+  {
+   "text": "That's why the keeper always looks different...",
+   "scene": "hero",
+   "a": "glove",
+   "tag": "KEEPER",
+   "word": "different"
+  }
+ ]
+}

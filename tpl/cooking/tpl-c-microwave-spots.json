@@ -1,0 +1,71 @@
+{
+ "reel": "tpl-c-microwave-spots",
+ "channel": "cooking",
+ "title": "Why Microwaves Leave Cold Spots",
+ "description": "Microwaves bounce around inside the oven and form a pattern of strong and weak spots, a few centimetres apart. Food in a weak spot heats slowly. That's why microwaves have a turntable and why instructions say stir halfway.\n\nDo you stir halfway, honestly?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "microwave",
+  "kitchen science",
+  "food facts",
+  "cooking tips"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 247,
+  "mode": "major",
+  "bpm": 122
+ },
+ "story": "Why cold spots? -> waves bounce into strong and weak spots -> food in weak spots stays cold -> turntable and stirring fix it",
+ "beats": [
+  {
+   "text": "Why is your microwave food boiling on one side and icy on the other?",
+   "scene": "hero",
+   "a": "box:MICROWAVE",
+   "label": "HOT AND COLD?"
+  },
+  {
+   "text": "Microwaves bounce around inside the box.",
+   "scene": "zoom",
+   "a": "box:MICROWAVE",
+   "word": "bounce"
+  },
+  {
+   "text": "They make a pattern of strong and weak spots.",
+   "scene": "count",
+   "a": "fire",
+   "n": 9,
+   "tag": "HOT SPOTS",
+   "word": "pattern"
+  },
+  {
+   "text": "Food sitting on a weak spot barely heats.",
+   "scene": "stamp",
+   "a": "plate",
+   "stamp": "COLD",
+   "word": "weak",
+   "color": "#2a7ad2"
+  },
+  {
+   "text": "That's why the plate spins round and round.",
+   "scene": "swap",
+   "a": "plate",
+   "b": "fire",
+   "word": "spins"
+  },
+  {
+   "text": "And why you're told to stir halfway.",
+   "scene": "pair",
+   "a": "kitchen timer",
+   "b": "emoji:🥄",
+   "op": "->",
+   "word": "stir"
+  },
+  {
+   "text": "Because microwaves leave cold spots...",
+   "scene": "hero",
+   "a": "box:MICROWAVE",
+   "tag": "STIR!",
+   "word": "cold"
+  }
+ ]
+}

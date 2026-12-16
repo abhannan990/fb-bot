@@ -1,0 +1,72 @@
+{
+ "reel": "tpl-c-salt-boil",
+ "channel": "cooking",
+ "title": "Salt Doesn't Make Water Boil Faster",
+ "description": "Adding salt to water actually raises its boiling point, but a spoonful in a big pot raises it by only a tiny fraction of a degree. It won't make pasta water boil faster or noticeably hotter. Cooks add salt for flavour, so the pasta tastes seasoned.\n\nDo you salt before or after it boils?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "salt",
+  "boiling water",
+  "kitchen science",
+  "pasta"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 208,
+  "mode": "minor",
+  "bpm": 110
+ },
+ "story": "Does salt make water boil faster? -> salt raises boiling point -> by a tiny fraction -> it's only for flavour",
+ "beats": [
+  {
+   "text": "Does salt make your pasta water boil faster?",
+   "scene": "pair",
+   "a": "box:SALT",
+   "b": "frying pan",
+   "op": "->",
+   "label": "SALT = FASTER BOIL?"
+  },
+  {
+   "text": "Nope. Salt actually makes water boil a little later.",
+   "scene": "stamp",
+   "a": "box:SALT",
+   "stamp": "MYTH",
+   "word": "later",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "It raises the boiling point.",
+   "scene": "hero",
+   "a": "pressure gauge",
+   "tag": "+0.1°C",
+   "word": "raises"
+  },
+  {
+   "text": "But a spoonful in a big pot changes it by a tiny bit.",
+   "scene": "zoom",
+   "a": "kitchen timer",
+   "word": "tiny"
+  },
+  {
+   "text": "You'd never notice the difference.",
+   "scene": "swap",
+   "a": "stopwatch",
+   "b": "stove knob",
+   "word": "notice"
+  },
+  {
+   "text": "Cooks add it for one reason: flavour.",
+   "scene": "count",
+   "a": "box:SALT",
+   "n": 3,
+   "tag": "TASTE",
+   "word": "flavour"
+  },
+  {
+   "text": "So salt is for taste, not for faster boiling...",
+   "scene": "hero",
+   "a": "box:SALT",
+   "tag": "FLAVOUR",
+   "word": "taste"
+  }
+ ]
+}

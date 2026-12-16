@@ -1,0 +1,72 @@
+{
+ "reel": "tpl-m-card-chip",
+ "channel": "markets",
+ "title": "What the Chip on Your Card Really Does",
+ "description": "The old magnetic stripe sends the same data every time, so a skimmer can copy it and make a clone. The chip creates a new one-time code for each payment. A copied code is useless for the next purchase, which makes cloning far harder.\n\nDo you tap, insert or swipe?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "bank card",
+  "chip card",
+  "card skimming",
+  "money facts"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 112
+ },
+ "story": "What does the chip do? -> stripe sends same data, easy to copy -> chip makes a one-time code -> stolen codes are useless",
+ "beats": [
+  {
+   "text": "What does that little gold chip on your card actually do?",
+   "scene": "zoom",
+   "a": "bank card",
+   "label": "WHAT'S THE CHIP?"
+  },
+  {
+   "text": "The old stripe sent the same numbers every swipe.",
+   "scene": "count",
+   "a": "bank card",
+   "n": 6,
+   "tag": "SAME DATA",
+   "word": "same"
+  },
+  {
+   "text": "Thieves could copy it with a hidden reader.",
+   "scene": "stamp",
+   "a": "card reader",
+   "stamp": "COPIED",
+   "word": "copy",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "The chip makes a brand new code for each payment.",
+   "scene": "hero",
+   "a": "bank card",
+   "tag": "NEW CODE",
+   "word": "new"
+  },
+  {
+   "text": "A stolen code won't work a second time.",
+   "scene": "swap",
+   "a": "green tick",
+   "b": "red x",
+   "word": "stolen"
+  },
+  {
+   "text": "So copying your card gets far harder.",
+   "scene": "pair",
+   "a": "magnifier",
+   "b": "vault door",
+   "op": "->",
+   "word": "harder"
+  },
+  {
+   "text": "That's the job of the little chip...",
+   "scene": "hero",
+   "a": "bank card",
+   "tag": "ONE-TIME",
+   "word": "chip"
+  }
+ ]
+}

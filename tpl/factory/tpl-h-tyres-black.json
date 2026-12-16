@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-h-tyres-black",
+ "channel": "factory",
+ "title": "Tyres Used to Be White",
+ "description": "Natural rubber is pale, and early car tyres were light coloured. Makers then added carbon black, a fine black powder, which made rubber much stronger and helped it resist sunlight. Tyres lasted far longer, so every tyre turned black.\n\nWould you drive on white tyres?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "tyres",
+  "how it's made",
+  "cars",
+  "rubber"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 165,
+  "mode": "minor",
+  "bpm": 112
+ },
+ "story": "Why are tyres black? -> natural rubber is pale -> carbon black powder added -> stronger, longer lasting",
+ "beats": [
+  {
+   "text": "Why are car tyres always black?",
+   "scene": "swap",
+   "a": "emoji:⚪",
+   "b": "tyre",
+   "word": "black",
+   "label": "WHY BLACK TYRES?"
+  },
+  {
+   "text": "Rubber from trees is actually pale.",
+   "scene": "hero",
+   "a": "emoji:🌳",
+   "tag": "PALE",
+   "word": "pale"
+  },
+  {
+   "text": "Early tyres were almost white.",
+   "scene": "zoom",
+   "a": "car",
+   "word": "white"
+  },
+  {
+   "text": "Then makers mixed in a black powder called carbon black.",
+   "scene": "count",
+   "a": "emoji:⚫",
+   "n": 12,
+   "tag": "CARBON",
+   "word": "powder"
+  },
+  {
+   "text": "It made the rubber far stronger and blocked the sun.",
+   "scene": "stamp",
+   "a": "tyre",
+   "stamp": "STRONGER",
+   "word": "stronger",
+   "color": "#3a3a3a"
+  },
+  {
+   "text": "Tyres suddenly lasted much, much longer on the road.",
+   "scene": "pair",
+   "a": "calendar",
+   "b": "tyre",
+   "op": "=",
+   "word": "longer"
+  },
+  {
+   "text": "And that's why every tyre turned black...",
+   "scene": "hero",
+   "a": "tyre",
+   "tag": "CARBON",
+   "word": "black"
+  }
+ ]
+}

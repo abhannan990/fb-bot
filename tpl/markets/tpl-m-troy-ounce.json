@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-m-troy-ounce",
+ "channel": "markets",
+ "title": "Why Gold Uses a Heavier Ounce",
+ "description": "Gold is priced per troy ounce, which is 31.1 grams, not the normal 28.35 gram ounce. The name comes from Troyes, a French market town where traders met in the Middle Ages. Merchants kept the unit, so gold prices still use it today.\n\nDid you know a gold ounce is heavier?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "gold",
+  "troy ounce",
+  "money facts",
+  "gold price"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 174,
+  "mode": "minor",
+  "bpm": 104
+ },
+ "story": "Why is a gold ounce heavier? -> troy ounce 31.1 g from Troyes fairs -> traders kept it, so gold still uses it",
+ "beats": [
+  {
+   "text": "Why is an ounce of gold heavier than an ounce of sugar?",
+   "scene": "pair",
+   "a": "gold seal",
+   "b": "box:SUGAR",
+   "op": ">",
+   "label": "HEAVIER GOLD OUNCE?"
+  },
+  {
+   "text": "Gold is weighed in troy ounces.",
+   "scene": "hero",
+   "a": "balance scale",
+   "tag": "TROY OZ",
+   "word": "troy"
+  },
+  {
+   "text": "A troy ounce is thirty-one grams, not twenty-eight.",
+   "scene": "count",
+   "a": "coin",
+   "n": 31,
+   "tag": "31.1 g",
+   "word": "thirty-one"
+  },
+  {
+   "text": "The name comes from Troyes, a French market town.",
+   "scene": "zoom",
+   "a": "treasure chest",
+   "tag": "TROYES",
+   "word": "Troyes"
+  },
+  {
+   "text": "Traders there weighed silver and gold with it hundreds of years ago.",
+   "scene": "stamp",
+   "a": "coin pile",
+   "stamp": "1400s",
+   "word": "hundreds",
+   "color": "#c8902a"
+  },
+  {
+   "text": "Merchants never switched, so the old unit stuck.",
+   "scene": "swap",
+   "a": "kitchen scale",
+   "b": "gold seal",
+   "word": "stuck"
+  },
+  {
+   "text": "So every gold price you see still uses that heavier ounce...",
+   "scene": "hero",
+   "a": "gold seal",
+   "tag": "31.1 g",
+   "word": "heavier"
+  }
+ ]
+}

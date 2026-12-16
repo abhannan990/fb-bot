@@ -1,0 +1,71 @@
+{
+ "reel": "tpl-m-register-bell",
+ "channel": "markets",
+ "title": "Why Old Cash Registers Rang a Bell",
+ "description": "In 1879 saloon owner James Ritty of Dayton, Ohio, patented the first cash register. He wanted to stop workers pocketing money. Every sale rang a bell and showed the amount, so the owner could hear and see each payment.\n\nHave you ever heard a real register bell?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "cash register",
+  "history of money",
+  "money facts",
+  "inventions"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 120
+ },
+ "story": "Why did registers ring? -> 1879 saloon owner losing cash to staff -> bell on every sale -> theft got loud",
+ "beats": [
+  {
+   "text": "Why did old cash registers ring a bell every time?",
+   "scene": "hero",
+   "a": "cash register",
+   "label": "WHY THE DING?"
+  },
+  {
+   "text": "In eighteen seventy-nine, a saloon owner kept losing money.",
+   "scene": "stamp",
+   "a": "money bag",
+   "stamp": "1879",
+   "word": "losing"
+  },
+  {
+   "text": "His workers were slipping cash into their pockets.",
+   "scene": "swap",
+   "a": "cash stack",
+   "b": "wallet",
+   "word": "pockets"
+  },
+  {
+   "text": "So he built a machine to record every sale.",
+   "scene": "count",
+   "a": "price tag",
+   "n": 8,
+   "tag": "EVERY SALE",
+   "word": "every"
+  },
+  {
+   "text": "Each time the drawer opened, a bell rang out.",
+   "scene": "zoom",
+   "a": "cash register",
+   "tag": "DING!",
+   "word": "bell"
+  },
+  {
+   "text": "He could hear every payment from across the room.",
+   "scene": "pair",
+   "a": "police hat",
+   "b": "cash register",
+   "op": "->",
+   "word": "hear"
+  },
+  {
+   "text": "And that ding still means a sale was made...",
+   "scene": "hero",
+   "a": "coin pile",
+   "tag": "SOLD",
+   "word": "ding"
+  }
+ ]
+}

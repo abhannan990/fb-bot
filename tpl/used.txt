@@ -1,2 +1,26 @@
 # channel | reel | title  (template topics; also avoid every topic in /channel_private memory "done topics" lists)
 markets | tpl-m-atm-twenties | Why ATMs Mostly Give You $20 Bills
+cooking | tpl-c-apple-brown | Why Cut Apples Turn Brown So Fast
+cooking | tpl-c-banana-bag | Put a Banana in a Paper Bag
+cooking | tpl-c-honey-forever | Why Honey Never Goes Bad
+cooking | tpl-c-ice-cream-soft | Why Ice Cream Stays Soft in the Freezer
+cooking | tpl-c-microwave-spots | Why Microwaves Leave Cold Spots
+cooking | tpl-c-salt-boil | Salt Doesn't Make Water Boil Faster
+factory | tpl-h-bulb-gas | What's Inside an Old Light Bulb?
+factory | tpl-h-cardboard-wave | Why Cardboard Has a Wavy Middle
+factory | tpl-h-jeans-rivets | The Tiny Copper Studs on Your Jeans
+factory | tpl-h-key-pins | Why Your Key Has Bumps and Cuts
+factory | tpl-h-towel-loops | Why Towels Are Covered in Tiny Loops
+factory | tpl-h-tyres-black | Tyres Used to Be White
+football | tpl-f-boot-studs | Why Football Boots Have Studs Underneath
+football | tpl-f-goal-yards | Why a Goal Is 7.32 Metres Wide
+football | tpl-f-keeper-kit | Why Goalkeepers Wear Different Colours
+football | tpl-f-penalty-12 | Why a Penalty Is Taken From 12 Yards
+football | tpl-f-red-yellow | A Traffic Light Gave Us Red Cards
+football | tpl-f-shirt-swap | The 1931 Game That Started Shirt Swaps
+markets | tpl-m-card-chip | What the Chip on Your Card Really Does
+markets | tpl-m-card-size | Why Every Bank Card Is 85.6 mm Wide
+markets | tpl-m-hundred-count | There Are More $100 Bills Than $1 Bills
+markets | tpl-m-price-tags | Before Price Tags, You Had to Haggle
+markets | tpl-m-register-bell | Why Old Cash Registers Rang a Bell
+markets | tpl-m-troy-ounce | Why Gold Uses a Heavier Ounce

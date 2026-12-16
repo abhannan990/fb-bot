@@ -1,0 +1,72 @@
+{
+ "reel": "tpl-h-jeans-rivets",
+ "channel": "factory",
+ "title": "The Tiny Copper Studs on Your Jeans",
+ "description": "In 1873 tailor Jacob Davis and Levi Strauss patented work trousers with copper rivets at the corners of the pockets. Miners kept tearing pockets at those stress points, and the metal rivets held the seams together. Most jeans still have them today.\n\nHow many rivets are on your jeans?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "jeans",
+  "rivets",
+  "how it's made",
+  "fashion history"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 233,
+  "mode": "minor",
+  "bpm": 108
+ },
+ "story": "Why rivets on jeans? -> miners tore pocket corners -> 1873 copper rivets patent -> pockets stopped ripping",
+ "beats": [
+  {
+   "text": "Why do jeans have tiny metal studs on the pockets?",
+   "scene": "zoom",
+   "a": "jeans",
+   "label": "WHY METAL STUDS?"
+  },
+  {
+   "text": "Miners kept ripping their trouser pockets.",
+   "scene": "stamp",
+   "a": "jeans",
+   "stamp": "RIPPED",
+   "word": "ripping",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Heavy tools pulled hard on the corners.",
+   "scene": "hero",
+   "a": "shovel",
+   "tag": "HEAVY",
+   "word": "corners"
+  },
+  {
+   "text": "A tailor hammered copper rivets right there.",
+   "scene": "count",
+   "a": "emoji:🔩",
+   "n": 6,
+   "tag": "RIVETS",
+   "word": "rivets"
+  },
+  {
+   "text": "In eighteen seventy-three, it became a patent.",
+   "scene": "pair",
+   "a": "law book",
+   "b": "jeans",
+   "op": "->",
+   "word": "patent"
+  },
+  {
+   "text": "After that, the pockets stopped tearing open.",
+   "scene": "swap",
+   "a": "red x",
+   "b": "green tick",
+   "word": "stopped"
+  },
+  {
+   "text": "And that's why your jeans still have rivets...",
+   "scene": "hero",
+   "a": "jeans",
+   "tag": "1873",
+   "word": "rivets"
+  }
+ ]
+}
