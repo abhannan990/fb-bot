@@ -47,5 +47,6 @@
 | whatif.json | glow-v1 | FAIL |  |
 | whatif.json | match-v1 | FAIL |  |
 | whatif.json | bubble-v1 | FAIL |  |
+| whatif.json | velcro-v1 | FAIL |  |
 | queue.json | money-race | FAIL |  |
 | queue.json | ball-escape | FAIL |  |
