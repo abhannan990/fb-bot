@@ -41,6 +41,7 @@
 | markets.json | termite-v1 | FAIL | STORY NOT CONFIRMED |
 | markets.json | titan-v1 | PASS |  |
 | markets.json | two-v2 | PASS |  |
+| markets.json | zim-v1 | PASS |  |
 | military.json | invasion-stripes | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 43.53 s |
 | military.json | onoda-29-years | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 49.7 s |
 | military.json | u1206-toilet | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 48.53 s |

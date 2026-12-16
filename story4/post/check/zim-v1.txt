@@ -1,0 +1,5 @@
+blob cd0b2ec078-38a84d3d-r previews/reels3/zim-v1.mp4
+{"file": "zim-v1.mp4", "dur": 30.21, "fps": 24.0, "frames": 725, "res_med": -0.91, "soft_frac": 0.0, "luma_med": 122.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.95, "noisy_frac": 0.0, "still_run_s": 0.29, "first_s_motion": 7.91, "first_s_cut": false, "shots": 7, "avg_shot_s": 4.32, "flicker_max": 36.6, "ui_text_frac": 0.128, "text_cut_frac": 0.021, "lufs": -14.5, "start_db": -15.3, "pass": true}
+PASS zim-v1.mp4
+  - warn SLOW EDIT: average shot 4.32 s
+  - warn FLICKER: brightness jump 36.6 without a cut
