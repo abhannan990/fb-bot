@@ -18,7 +18,7 @@ What it measures (per frame, full 1080x1920 decode):
              (bottom 17% = title/channel/music bar, right 13% from 45%-90% = like/comment buttons).
 Audio: integrated loudness (target -14 LUFS) and silence in the first 0.5 s.
 """
-import argparse, json, math, os, subprocess, sys
+import argparse, json, math, os, shutil, subprocess, sys
 import numpy as np
 import cv2
 
@@ -120,14 +120,23 @@ def hf_ratio(g):
     return float(np.log10(hi / (mid + 1e-9) + 1e-12))
 
 
+def ffmpeg():
+    """system ffmpeg, else the one bundled with imageio-ffmpeg (GitHub runners no longer ship ffmpeg)"""
+    exe = shutil.which("ffmpeg")
+    if exe:
+        return exe
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
 def audio(path):
-    r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
+    r = subprocess.run([ffmpeg(), "-nostdin", "-hide_banner", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
                        capture_output=True, text=True)
     lufs = None
     for line in r.stderr.splitlines()[::-1]:
         if line.strip().startswith("I:") and "LUFS" in line:
             lufs = float(line.split()[1]); break
-    r2 = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-t", "0.6", "-i", path, "-af", "volumedetect", "-f", "null", "-"],
+    r2 = subprocess.run([ffmpeg(), "-nostdin", "-hide_banner", "-t", "0.6", "-i", path, "-af", "volumedetect", "-f", "null", "-"],
                         capture_output=True, text=True)
     mean = None
     for line in r2.stderr.splitlines():

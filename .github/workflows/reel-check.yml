@@ -21,7 +21,7 @@ jobs:
         with: { ref: claude/explainer-shorts }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q "opencv-python-headless>=4.8,<5" numpy
+      - run: pip install -q "opencv-python-headless>=4.8,<5" numpy imageio-ffmpeg
       - run: |
           python - <<'PY'
           import glob, json, os, subprocess
@@ -33,13 +33,14 @@ jobs:
                   f = m["file"]; name = os.path.splitext(os.path.basename(f))[0]
                   if not os.path.exists(f): rows.append(f"| {os.path.basename(qf)} | {name} | MISSING FILE | |"); continue
                   sha = subprocess.run(["git", "hash-object", f], capture_output=True, text=True).stdout.strip()[:10]
+                  sha += "-" + subprocess.run(["git", "hash-object", "tools/reelcheck.py"], capture_output=True, text=True).stdout.strip()[:8]   # re-check when the checker changes
                   rep = f"story4/post/check/{name}.txt"
                   if not (os.path.exists(rep) and sha in open(rep).read().splitlines()[0]):
                       r = subprocess.run(["python3", "-I", "tools/reelcheck.py", f, "--sheet", f"story4/post/check/{name}.jpg"] + ["--profile", m.get("profile") or ("sim" if qf.startswith("lab/") else "default")], capture_output=True, text=True)
                       open(rep, "w").write(f"blob {sha} {f}\n" + r.stdout + r.stderr[-800:])
                   txt = open(rep).read()
                   ok = "\nPASS " in txt
-                  why = "; ".join(l.strip()[7:].split(":")[0] for l in txt.splitlines() if l.strip().startswith("- FAIL"))
+                  why = "; ".join(l.strip()[7:].split(":")[0] for l in txt.splitlines() if l.strip().startswith("- FAIL")) or ("checker error" if not ok else "")
                   rows.append(f"| {os.path.basename(qf)} | {name} | {'PASS' if ok else 'FAIL'} | {why} |")
           open("story4/post/check/summary.md", "w").write("| queue | reel | result | fails |\n|---|---|---|---|\n" + "\n".join(rows) + "\n")
           print("\n".join(rows))
