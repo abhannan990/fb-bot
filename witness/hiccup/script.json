@@ -1,6 +1,6 @@
 {
  "title": "He Hiccupped for 68 Years",
- "duration": 16.4,
+ "duration": 21.0,
  "lines": [
   {
    "id": "l1",
@@ -15,7 +15,7 @@
   {
    "id": "l2",
    "who": "narrator",
-   "text": "A three hundred fifty pound hog fell on him.",
+   "text": "He was hanging a three hundred fifty pound hog when it fell on him.",
    "at": 3.4,
    "post": 0.05,
    "emo": 0.85,
@@ -26,7 +26,7 @@
    "id": "l3",
    "who": "narrator",
    "text": "Twenty to forty hiccups a minute. Day and night.",
-   "at": 5.6,
+   "at": 6.0,
    "post": 0.05,
    "emo": 0.8,
    "cfg": 0.35,
@@ -36,7 +36,7 @@
    "id": "l4",
    "who": "narrator",
    "text": "Over four hundred thirty million hiccups.",
-   "at": 7.6,
+   "at": 8.0,
    "post": 0.05,
    "emo": 0.85,
    "cfg": 0.35,
@@ -46,7 +46,7 @@
    "id": "l5",
    "who": "narrator",
    "text": "Four thousand letters with cures. None worked.",
-   "at": 9.4,
+   "at": 9.8,
    "post": 0.05,
    "emo": 0.8,
    "cfg": 0.35,
@@ -56,7 +56,7 @@
    "id": "l6",
    "who": "narrator",
    "text": "Each hic is your diaphragm jerking, then your vocal cords slamming shut.",
-   "at": 11.6,
+   "at": 12.0,
    "post": 0.05,
    "emo": 0.8,
    "cfg": 0.35,
@@ -66,11 +66,31 @@
    "id": "l7",
    "who": "narrator",
    "text": "Then one morning in nineteen ninety... they stopped.",
-   "at": 14.2,
+   "at": 14.6,
    "post": 0.05,
    "emo": 0.9,
    "cfg": 0.3,
    "seed": 9
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Nobody knows why. He died a year later.",
+   "at": 16.8,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 11
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "And it all began with one hiccup...",
+   "at": 19.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 5
   }
  ],
  "voices": {
