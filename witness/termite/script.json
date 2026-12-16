@@ -1,0 +1,84 @@
+{
+ "title": "Termites Ate His Life Savings",
+ "duration": 13.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "He hid his life savings in a trunk...",
+   "at": 0.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "and termites ate five lakh rupees.",
+   "at": 1.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It was cash for a new family house.",
+   "at": 3.6,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Money is made from cotton, and termites eat plant fibre.",
+   "at": 5.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "A bank offered to pay him back.",
+   "at": 7.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In the US, if over half a bill survives, you can swap it for free.",
+   "at": 9.4,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So before you hide cash in a box...",
+   "at": 12.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
