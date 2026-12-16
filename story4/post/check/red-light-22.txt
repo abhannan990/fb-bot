@@ -1,4 +1,5 @@
-blob 5696988a1d-fbcc6cb8-r previews/lab/red-light-22.mp4
-{"file": "red-light-22.mp4", "dur": 26.07, "fps": 30.0, "frames": 782, "res_med": -0.81, "soft_frac": 0.015, "luma_med": 68.6, "dark_frac": 0.084, "black_run_s": 0.0, "noise_med": 1.07, "noisy_frac": 0.0, "still_run_s": 0.23, "first_s_motion": 12.87, "first_s_cut": false, "shots": 11, "avg_shot_s": 2.37, "flicker_max": 33.5, "ui_text_frac": 0.008, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -16.7, "pass": true}
-PASS red-light-22.mp4
+blob 5696988a1d-38a84d3d-r previews/lab/red-light-22.mp4
+{"file": "red-light-22.mp4", "dur": 26.07, "fps": 30.0, "frames": 782, "res_med": -0.81, "soft_frac": 0.015, "luma_med": 68.6, "dark_frac": 0.084, "black_run_s": 0.0, "noise_med": 1.07, "noisy_frac": 0.0, "still_run_s": 0.23, "first_s_motion": 12.87, "first_s_cut": false, "shots": 11, "avg_shot_s": 2.37, "flicker_max": 33.5, "ui_text_frac": 0.008, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -16.7, "pass": false}
+FAIL red-light-22.mp4
+  - FAIL STORY NOT CONFIRMED: review.md needs a line 'Story complete: <question> -> <answer> -> <payoff>' (person 16 Dec: 21 s reels felt cut off)
   - warn FLICKER: brightness jump 33.5 without a cut

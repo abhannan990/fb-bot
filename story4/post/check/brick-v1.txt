@@ -1,4 +1,5 @@
-blob 11f919af45-fbcc6cb8-r previews/reels3/brick-v1.mp4
-{"file": "brick-v1.mp4", "dur": 23.46, "fps": 24.0, "frames": 563, "res_med": -0.73, "soft_frac": 0.0, "luma_med": 103.6, "dark_frac": 0.034, "black_run_s": 0.0, "noise_med": 0.64, "noisy_frac": 0.0, "still_run_s": 0.62, "first_s_motion": 15.71, "first_s_cut": true, "shots": 11, "avg_shot_s": 2.13, "flicker_max": 29.2, "ui_text_frac": 0.09, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -15.0, "pass": true}
-PASS brick-v1.mp4
+blob 11f919af45-38a84d3d-r previews/reels3/brick-v1.mp4
+{"file": "brick-v1.mp4", "dur": 23.46, "fps": 24.0, "frames": 563, "res_med": -0.73, "soft_frac": 0.0, "luma_med": 103.6, "dark_frac": 0.034, "black_run_s": 0.0, "noise_med": 0.64, "noisy_frac": 0.0, "still_run_s": 0.62, "first_s_motion": 15.71, "first_s_cut": true, "shots": 11, "avg_shot_s": 2.13, "flicker_max": 29.2, "ui_text_frac": 0.09, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -15.0, "pass": false}
+FAIL brick-v1.mp4
+  - FAIL STORY NOT CONFIRMED: review.md needs a line 'Story complete: <question> -> <answer> -> <payoff>' (person 16 Dec: 21 s reels felt cut off)
   - warn FLICKER: brightness jump 29.2 without a cut

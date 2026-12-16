@@ -1,8 +1,8 @@
-blob a2d8abad41-fbcc6cb8 previews/reels3/catland.mp4
+blob a2d8abad41-38a84d3d previews/reels3/catland.mp4
 {"file": "catland.mp4", "dur": 42.27, "fps": 30.0, "frames": 1268, "res_med": -1.4, "soft_frac": 0.953, "luma_med": 174.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.68, "noisy_frac": 0.0, "still_run_s": 0.47, "first_s_motion": 5.63, "first_s_cut": false, "shots": 12, "avg_shot_s": 3.52, "flicker_max": 13.2, "ui_text_frac": 0.92, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -18.8, "pass": false}
 FAIL catland.mp4
   - FAIL SOFT/BLURRY: 95% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
   - FAIL TEXT UNDER SHORTS BUTTONS: 92% of frames
   - FAIL NO BLUNDER REVIEW: write story4/post/check/catland.review.md (see growth-rules)
-  - FAIL LENGTH 42.27 s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone
+  - FAIL LENGTH 42.27 s: explainers 18-35 s, story reels 55-90 s (--profile story); 36-54 s is the dead zone
   - warn SLOW EDIT: average shot 3.52 s

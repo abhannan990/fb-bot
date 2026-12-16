@@ -1,4 +1,5 @@
-blob d2cf6140fd-fbcc6cb8-r previews/reels3/velcro-v1.mp4
-{"file": "velcro-v1.mp4", "dur": 22.75, "fps": 24.0, "frames": 546, "res_med": -0.81, "soft_frac": 0.099, "luma_med": 103.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.93, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 7.84, "first_s_cut": false, "shots": 13, "avg_shot_s": 1.75, "flicker_max": 48.9, "ui_text_frac": 0.011, "text_cut_frac": 0.011, "lufs": -14.9, "start_db": -16.9, "pass": true}
-PASS velcro-v1.mp4
+blob d2cf6140fd-38a84d3d-r previews/reels3/velcro-v1.mp4
+{"file": "velcro-v1.mp4", "dur": 22.75, "fps": 24.0, "frames": 546, "res_med": -0.81, "soft_frac": 0.099, "luma_med": 103.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.93, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 7.84, "first_s_cut": false, "shots": 13, "avg_shot_s": 1.75, "flicker_max": 48.9, "ui_text_frac": 0.011, "text_cut_frac": 0.011, "lufs": -14.9, "start_db": -16.9, "pass": false}
+FAIL velcro-v1.mp4
+  - FAIL STORY NOT CONFIRMED: review.md needs a line 'Story complete: <question> -> <answer> -> <payoff>' (person 16 Dec: 21 s reels felt cut off)
   - warn FLICKER: brightness jump 48.9 without a cut

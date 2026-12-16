@@ -1,8 +1,8 @@
-blob 67430a0214-fbcc6cb8 previews/reels3/invasion-stripes.mp4
+blob 67430a0214-38a84d3d previews/reels3/invasion-stripes.mp4
 {"file": "invasion-stripes.mp4", "dur": 43.53, "fps": 30.0, "frames": 1306, "res_med": -1.46, "soft_frac": 1.0, "luma_med": 109.6, "dark_frac": 0.148, "black_run_s": 0.0, "noise_med": 0.69, "noisy_frac": 0.0, "still_run_s": 0.37, "first_s_motion": 3.79, "first_s_cut": false, "shots": 19, "avg_shot_s": 2.29, "flicker_max": 23.6, "ui_text_frac": 0.798, "text_cut_frac": 0.03, "lufs": -13.9, "start_db": -18.2, "pass": false}
 FAIL invasion-stripes.mp4
   - FAIL SOFT/BLURRY: 100% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
   - FAIL TEXT UNDER SHORTS BUTTONS: 80% of frames
   - FAIL NO BLUNDER REVIEW: write story4/post/check/invasion-stripes.review.md (see growth-rules)
-  - FAIL LENGTH 43.53 s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone
+  - FAIL LENGTH 43.53 s: explainers 18-35 s, story reels 55-90 s (--profile story); 36-54 s is the dead zone
   - warn FLICKER: brightness jump 23.6 without a cut
