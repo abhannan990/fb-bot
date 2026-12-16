@@ -1,0 +1,55 @@
+{
+ "title": "Why Cut Apples Turn Brown So Fast",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does a cut apple turn brown in minutes?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Cutting breaks open millions of tiny cells.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "An enzyme inside spills out and meets the air.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Oxygen plus that enzyme makes brown colour.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "A squeeze of lemon slows it right down.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So your slices stay fresh for hours.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And that's why a cut apple turns brown...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
