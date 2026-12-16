@@ -7,7 +7,7 @@
 | cricket.json | chicken-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 38.2 s |
 | cricket.json | popcorn-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN |
 | cricket.json | ice-v2 | FAIL | NO CLIP SCAN |
-| cricket.json | bread-v1 | FAIL | NO CLIP SCAN |
+| cricket.json | bread-v2 | PASS |  |
 | cricket.json | pine-v2 | FAIL | NO CLIP SCAN |
 | cricket.json | pasta-v1 | PASS |  |
 | factory.json | gum-v3 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.7 s |
