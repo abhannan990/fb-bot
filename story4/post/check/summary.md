@@ -35,7 +35,6 @@
 | markets.json | coins-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 6% of frames (words/banners run off screen); NO BLUNDER REVIEW; LENGTH 39.75 s |
 | markets.json | pyramid-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW |
 | markets.json | green-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 35.08 s |
-| markets.json | two-v1 | FAIL | STORY NOT CONFIRMED |
 | markets.json | termite-v1 | FAIL | STORY NOT CONFIRMED |
 | military.json | invasion-stripes | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 43.53 s |
 | military.json | onoda-29-years | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 49.7 s |
