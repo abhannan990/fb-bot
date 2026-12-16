@@ -49,6 +49,7 @@ for i, (t0, t1, eng, bld, o, line) in enumerate(SEG):
 for a, b in rain: foley.append([a, 'rain', 0.26, b - a])
 for a, b in roar: foley.append([a, 'roar', 0.06, b - a])
 foley.append([0.0, 'whoosh', 0.2, 0.8])
+LEND = BE[-1]['start'] + BE[-1]['dur']; foley = [f for f in foley if 0 <= f[0] < LEND - 0.6]
 def ch(n): return [b for b in BE if b['chapter'] == n]
 def span(n): c = ch(n); return c[0]['start'], c[-1]['start'] + c[-1]['dur']
 I0, I1 = span(0); S0, S1 = span(1); J0, J1 = span(2); C0, C1 = span(3); K0, K1 = span(4); O0, O1 = span(9)

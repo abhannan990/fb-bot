@@ -2,6 +2,7 @@
 // MakeHuman soldier, a rainy night foxhole in Normandy (mud, sandbags, hedgerows), flares, shell blasts, wind lines,
 // x-ray neck and the T-1 pressure-release buckle. Everything is code; materials get procedural grain/bump.
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rng, glowTexture } from './textures.js';
 import { headFrame } from './pilotkit.js';
 
@@ -185,7 +186,16 @@ export function windLines(n = 70, seed = 5) {
 export function neckSpine(p) {
   const g = new THREE.Group(); const verts = [];
   const vm = new THREE.MeshStandardMaterial({ color: 0x2a221a, emissive: 0xffd9a0, emissiveIntensity: 0.6, roughness: 0.5 });
-  for (let i = 0; i < 7; i++) { const v = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.012, 0.012, 16), vm.clone()); g.add(v); verts.push(v); }
+  // a real-looking cervical vertebra: round body in front, arch + spinous process pointing back, two side wings
+  const vgeo = () => { const parts = [];
+    const body = new THREE.CylinderGeometry(0.0105, 0.0115, 0.0085, 20); body.translate(0, 0, 0.006); parts.push(body);
+    const arch = new THREE.TorusGeometry(0.0075, 0.0022, 8, 20, Math.PI); arch.rotateX(Math.PI / 2); arch.rotateY(Math.PI); arch.translate(0, 0, -0.001); parts.push(arch);
+    const sp = new THREE.ConeGeometry(0.0035, 0.016, 10); sp.rotateX(-Math.PI / 2 - 0.35); sp.translate(0, -0.003, -0.016); parts.push(sp);
+    for (const sx of [-1, 1]) { const tp = new THREE.CapsuleGeometry(0.0022, 0.008, 4, 8); tp.rotateZ(Math.PI / 2); tp.translate(sx * 0.0125, 0, 0.0); parts.push(tp); }
+    return mergeGeometries(parts.map(x => x.toNonIndexed())); };
+  const G1 = vgeo(); const dm = new THREE.MeshStandardMaterial({ color: 0x223040, emissive: 0x7fd0ff, emissiveIntensity: 0.35, transparent: true, opacity: 0.55 });
+  for (let i = 0; i < 7; i++) { const v = new THREE.Mesh(G1, vm.clone()); g.add(v); verts.push(v);
+    if (i < 6) { const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.0105, 0.0105, 0.0028, 20), dm); disc.position.set(0, -0.0068, 0.006); v.add(disc); } }
   g.update = (hurt = 0, t = 0) => { const a = (p.B.Head).getWorldPosition(V()), nb = (p.B.Neck || p.B.Neck1).getWorldPosition(V()); const b = nb.clone().lerp(a, -0.25);
     const q = p.B.Neck1.getWorldQuaternion(new THREE.Quaternion());
     verts.forEach((v, i) => { const u = i / 6; v.position.copy(a.clone().lerp(b, u)).add(V(0, 0, -0.01)); v.quaternion.copy(q); const red = hurt * (i < 3 ? 1 : 0.4) * (0.7 + 0.3 * Math.sin(t * 20));

@@ -77,15 +77,15 @@ function s_hook({ makeStage }) {
 }
 
 // ============ 1: France 1944, night, shells walking closer - crane down to the foxhole ============
-function s_night({ makeStage }) {
+function s_night({ makeStage, o }) {   // o.front (long video): face-on view lit by the shell flashes, not the back of the helmet
   const { scene, F } = world(makeStage); const S = soldier(); scene.add(S.p.root);
   const d = D(1); [[0.3, -9, 34, 2.4], [1.3, 7, 26, 2.6], [2.2, -3, 18, 2.8], [d - 0.35, 2.5, 12, 3.0]].forEach(([t0, x, z, s]) => F.boom(t0, V(x, 0, z), s, 90));
   const c = cam(34);
   return { scene, camera: c, update(t) {
-    F.update(t); const [yaw, pit] = turn(t, [[0.4, -0.5, -0.05], [1.4, 0.45, 0], [2.3, -0.2, 0.05, 0.3]]); pose(S, t, { yaw, pitch: pit });
+    F.update(t); const [yaw, pit] = turn(t, [[0.4, -0.5, -0.05], [1.4, 0.45, 0], [2.3, -0.2, 0.05, 0.3]]); pose(S, t, { yaw, pitch: o && o.front ? pit + 0.12 : pit });
     live(S.p, { brow: -0.4, worry: 0.3, look: [yaw, 0] }, t, 2);
-    const k = easeInOut(range(t, 0, d)), h = S.p.headPos(); place(c, [h.x - lerp(0.3, 0.2, k), h.y + lerp(0.12, 0.06, k), h.z - lerp(1.0, 0.65, k)], [h.x + 1.2, h.y - 0.1, h.z + 10]); addShake(c, t, 2.5 + 3 * Math.exp(-((t - 2.2) ** 2) * 30), 2);
-    return NIGHT({ exposure: 1.2 });
+    const k = easeInOut(range(t, 0, d)), h = S.p.headPos(); if (o && o.front) place(c, [h.x + lerp(0.38, 0.26, k), h.y - lerp(0.13, 0.1, k), h.z + lerp(0.95, 0.72, k)], [h.x, h.y + 0.02, h.z]);   // below eye level so the brim never hides the eyes else place(c, [h.x - lerp(0.3, 0.2, k), h.y + lerp(0.12, 0.06, k), h.z - lerp(1.0, 0.65, k)], [h.x + 1.2, h.y - 0.1, h.z + 10]); addShake(c, t, 2.5 + 3 * Math.exp(-((t - 2.2) ** 2) * 30), 2);
+    return NIGHT({ exposure: o && o.front ? 1.45 : 1.2 });
   } };
 }
 
