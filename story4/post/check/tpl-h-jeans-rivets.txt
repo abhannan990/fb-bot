@@ -1,0 +1,4 @@
+{"file": "tpl-h-jeans-rivets.mp4", "dur": 20.62, "fps": 24.0, "frames": 495, "res_med": -0.7, "soft_frac": 0.0, "luma_med": 130.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.63, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 0.96, "first_s_cut": false, "shots": 14, "avg_shot_s": 1.47, "flicker_max": 18.8, "ui_text_frac": 0.0, "text_cut_frac": 0.024, "lufs": -14.2, "start_db": -15.1, "pass": false}
+FAIL tpl-h-jeans-rivets.mp4
+  - FAIL WEAK HOOK: first second barely moves
+  - warn FLICKER: brightness jump 18.8 without a cut

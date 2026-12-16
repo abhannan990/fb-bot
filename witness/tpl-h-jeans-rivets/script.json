@@ -1,0 +1,55 @@
+{
+ "title": "The Tiny Copper Studs on Your Jeans",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why do jeans have tiny metal studs on the pockets?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Miners kept ripping their trouser pockets.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Heavy tools pulled hard on the corners.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "A tailor hammered copper rivets right there.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "In eighteen seventy-three, it became a patent.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "After that, the pockets stopped tearing open.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And that's why your jeans still have rivets...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
