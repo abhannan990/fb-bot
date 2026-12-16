@@ -1,0 +1,15 @@
+# hiccup-v1 blunder review (Claude, 16 Dec, full frame sheet at 0.5 s + stills of every shot)
+- Story complete: How can someone hiccup for 68 years? -> a 350 lb hog fell on farmer Charles Osborne in 1922; 20-40 hiccups a minute, 430 million, 4,000 cures failed; each hic = diaphragm jerk + vocal cords slamming shut -> one morning in 1990 they just stopped, nobody knows why, he died a year later; loop line "And it all began with one hiccup..." runs into frame 1 (9 lines / 83 words, 29.5 s)
+- 0.0-1.2 X-ray chest, diaphragm spasm + yellow question: OK
+- 1.2-2.3 farmer hiccups at the kitchen table: OK
+- 2.3-4.3 wall calendar 1922 -> 1990: OK (fixed: calendar had days 32-35; now 1-31; moved up so captions sit on the wall, not on the numbers)
+- 4.3-7.2 barnyard, hog swings in a rope sling (shown as its side-profile shadow on the barn door): OK (a 3D pig model looked like a balloon toy, cut; hog only as shadow)
+- 7.2-8.6 rope snaps, impact dust, he lies on the ground: OK (camera angles from the feet/top hid his face, kept the wide angle and held the lying pose)
+- 8.6-11.8 face close-ups + 20-40/MIN, wide hiccup: OK (framed above the sweater's dark waist band)
+- 11.8-15.4 X-ray counter to 430 million: OK
+- 15.4-18.0 letters rain on the table, 4,000 CURES / NONE WORKED: OK
+- 18.0-22.1 diaphragm jerk, vocal cords snap shut: OK
+- 22.1-24.5 calendar 1990, calm face, smile: OK
+- 24.5-25.6 X-ray calm diaphragm, WHY? NOBODY KNOWS: OK
+- 25.6-26.7 calendar flips 1990 -> 1991: OK
+- 26.7-29.6 X-ray side angle then dolly into frame 1's camera, one hic at the loop point: OK
