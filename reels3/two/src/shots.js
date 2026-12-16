@@ -23,10 +23,10 @@ const B = i => BEATS[i][0], D = i => BEATS[i][1] - BEATS[i][0];
 const Wd = (w, lid, fb) => WORD[w + '@' + lid] ?? fb;
 const CUT4 = clamp(Wd('from', 'l4', B(3) + 1.4) - B(3), 1.0, 1.8);
 export const LABELS = [
-  [0, B(1) - 0.05, 'FAKE $2 BILL?', 84, 14],
-  [B(1) + 0.05, B(2) - 0.05, 'SCHOOL POLICE', 68, 14],
+  [0, B(1) - 0.05, 'FAKE $2 BILL?', 66, 14],
+  [B(1) + 0.05, B(2) - 0.05, 'SCHOOL POLICE', 60, 14],
   [B(3) + 0.05, B(3) + CUT4 - 0.05, '1953', 120, 14],
-  [Wd('every', 'l6', B(5) + 1.2), B(6) - 0.05, 'EVERY FEW YEARS', 68, 14],
+  [Wd('every', 'l6', B(5) + 1.2), B(6) - 0.05, 'EVERY FEW YEARS', 54, 14],
 ]
 const RED = '#c8302a', GRN = '#2f8a4a';
 const DAD = () => makeReal({ who: 'real_dad', height: 1.8, idle: [0.5, 0.3], iris: 0x3a2a1a });
@@ -101,10 +101,10 @@ function s_officer({ makeStage }) {
   const key = faceKey(scene, d, 2.0);
   const c = cam(32); const TT = D(1);
   return { scene, camera: c, update(t) {
-    O.tick(t); d.tick(t); d.setPose({ ...RELAX, clip: EXPLAIN, from: 0.8, speed: 0.9 }); key();
+    O.tick(t, t < 1.5 ? 1 : 0.2); d.tick(t); d.setPose({ ...RELAX, clip: EXPLAIN, from: 0.8, speed: 0.9 }); key();
     live(d, { brow: -0.8, smile: -0.4, look: [0, 0] }, t, 5);
-    const h = d.headPos(), k = easeOut(t / TT); if (t < 1.5) place(c, [h.x - 0.3, h.y - 0.08, h.z + lerp(1.6, 1.4, k)], [h.x + 0.06, h.y - 0.06, h.z], 0.05); else place(c, [h.x + 0.25, h.y - 0.04, h.z + lerp(0.95, 0.85, k)], [h.x, h.y - 0.05, h.z], -0.06);
-    toCam(fx, c, 0.2); fx.scale.set(0.3, 0.3, 1); fx.material.color.set(Math.floor(t * 4) % 2 ? 0xff1010 : 0x1040ff); fx.material.opacity = t < 1.5 ? 0.16 : 0.07;
+    const h = d.headPos(), k = easeOut(t / TT); if (t < 1.5) place(c, [h.x - 0.3, h.y - 0.08, h.z + lerp(1.6, 1.4, k)], [h.x + 0.06, h.y - 0.06, h.z], 0.05); else place(c, [h.x + 0.35, h.y - 0.02, h.z + lerp(1.25, 1.15, k)], [h.x, h.y - 0.04, h.z], -0.05);
+    toCam(fx, c, 0.2); fx.scale.set(0.3, 0.3, 1); fx.material.color.set(Math.floor(t * 4) % 2 ? 0xff1010 : 0x1040ff); fx.material.opacity = t < 1.5 ? 0.16 : 0.04;
     return { bloom: 0.45, exposure: 1.0 };
   } };
 }
@@ -114,12 +114,12 @@ function s_grandma({ makeStage }) {
   const n = twoNote(RED, '1953'); n.rotation.set(-Math.PI / 2, 0, Math.PI / 2 + 0.1); n.position.set(0.05, K.topY + 0.003, 0.05); scene.add(n);
   const pu = purse(); pu.position.set(0.25, K.topY, -0.1); scene.add(pu);
   const g = GMA(); g.root.position.set(0, 0, -0.65); scene.add(g.root);
-  const key = faceKey(scene, g, 1.6, 0xffe8c8);
+  const key = faceKey(scene, g, 0.9, 0xffe8c8);
   const R4 = bigStamp('REAL', '#1fae52'); R4.renderOrder = 999; scene.add(R4); const wr = Wd('real', 'l4', B(3) + 0.5) - B(3);
   const c = cam(32); const TT = D(3), cut = CUT4;
   return { scene, camera: c, update(t) {
     g.tick(t); g.setPose({ ...RELAX }); key();
-    live(g, { smile: 0.7, brow: 0.3, look: [0, -0.3] }, t, 8);
+    live(g, { smile: 0.95, brow: 0.15, look: [0.15, -0.1] }, t, 8);
     R4.visible = false; if (t < cut) { place(c, [0.05, K.topY + lerp(0.3, 0.25, t / cut), 0.18], [0.05, K.topY, 0.05]); toCam(R4, c, 0.6); stamp(R4, t, wr, 0.3); R4.rotation.z += -0.15; if (t > wr && t < wr + 0.15) addShake(c, t, 1.3, 4); }
     else { const h = g.headPos(), k = easeOut(range(t, cut, TT)); place(c, [h.x - 0.2, h.y - 0.05, h.z + lerp(1.2, 1.0, k)], [h.x, h.y - 0.12, h.z]); }
     return { bloom: 0.45, exposure: 1.05 };
@@ -156,14 +156,14 @@ function s_why({ makeStage }) {
 function s_years({ makeStage }) {
   const scene = studio(makeStage, 0x10141a, 0x1c2430);
   const yrs = []; for (let y = 1966; y <= 1976; y++) { const p = textPlate(String(y), 0.36, 0.14, '#ffe11a', null); p.position.set(0, 1.17, 0); p.visible = false; scene.add(p); yrs.push(p); }
-  const ST = bigStamp('STOPPED', '#e8262a'); ST.scale.setScalar(0.6); scene.add(ST); const ok = check(true, 0.12); scene.add(ok);
+  const ST = bigStamp('STOPPED', '#e8262a'); ST.scale.setScalar(0.6); scene.add(ST); const ok = check(true, 0.07); scene.add(ok);
   const n = twoNote(GRN, '1976'); n.scale.setScalar(1.4); scene.add(n);
   const w66 = Wd('sixty-six', 'l5', B(4) + 0.8) - B(4), w76 = Wd('seventy-six', 'l5', B(4) + 1.8) - B(4); const roll0 = w66 + 0.45;
   const c = cam(34); const TT = D(4);
   return { scene, camera: c, update(t) {
     const idx = t < roll0 ? 0 : Math.min(10, Math.floor(range(t, roll0, w76) * 10.99)); yrs.forEach((p, i) => p.visible = i === idx);
     ST.position.set(0, 1.06, 0.02); stamp(ST, t, w66, 0.6); ST.visible = t > w66 && t < roll0; ST.rotation.z = -0.15;
-    ok.position.set(0.12, 1.27, 0.03); stamp(ok, t, w76 + 0.05, 1);
+    ok.position.set(0.09, 1.0, 0.03); stamp(ok, t, w76 + 0.05, 1);
     const lit = range(t, w76, w76 + 0.3); n.position.set(0, 1.045, -0.02); n.rotation.set(0, Math.sin(t) * 0.2, 0); n.material.color.setScalar(0.25 + 0.75 * lit);
     if (t < 1.5) place(c, [0, 1.0, lerp(1.2, 1.1, easeOut(t / TT))], [0, 1.0, 0]); else place(c, [0.08, 1.06, lerp(0.95, 0.88, easeOut(t / TT))], [0, 1.05, 0]);
     return { bloom: 0.45, exposure: 1.0 };
