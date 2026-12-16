@@ -494,7 +494,8 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
         out *= env(n, [(0, 1), (q0 - 0.03, 1), (q0, 0.0), (q1, 0.0), (q1 + 0.02, 1), (total, 1)])[:, None]
     # everything outside the final fade
     fi = cue.get('fade_in', 0.6)
-    out *= env(n, [(0, 0), (fi, 1), (total - 2.4, 1), (total - 0.2, 0), (total, 0)])[:, None]
+    fo = cue.get('fade_out', 2.4)   # loop reels: small fade_out so the end runs straight into frame 1
+    out *= env(n, [(0, 0), (fi, 1), (total - fo, 1), (total - min(0.2, fo / 2), 0), (total, 0)])[:, None]
     return out
 
 

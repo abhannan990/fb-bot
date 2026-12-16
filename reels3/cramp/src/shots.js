@@ -149,14 +149,12 @@ function sweat(t) { const hp = BOY.headPos(), q = BOY.B.Head.getWorldQuaternion(
 const SPOT = V(0, 0, 0);   // where he goes down
 
 const FN = [
-  // 0 "Ninety minutes in, he sprints... and his calf locks solid."
-  (t, T) => { base(t); const cut = T.dur * 0.42;
-    if (t < cut) { boy(t, CL['kimodo/fb_sprint'], { from: 0.3, speed: 1, travel: true, at: V(0, 0, -3.5), face: { brow: -0.4, jaw: 0.25, blink: blink(t) } });
-      const hp = BOY.headPos(); key(hp.clone().add(V(1.2, 0.5, 2)), hp, 0.7); const hz = BOY.B.Hips.getWorldPosition(V());
-      shotCam(V(hz.x + 1.6, 1.25, hz.z + 3.4).add(hand(t, 2)), V(hz.x, 1.05, hz.z), 40, 0.03); return { exposure: 1.0, bloom: 0.45 }; }
-    const a = t - cut; boy(a, CL['kimodo/fb_cramp'], { from: 2.4, speed: 0.95, travel: true, at: SPOT, face: { brow: 0.6, worry: 0.9, jaw: 0.3, blink: 0 } }); glowCalf(a, smooth(range(a, 0.3, 0.3)));
-    const hp = BOY.headPos(); key(hp.clone().add(V(0.8, 0.6, 1.8)), hp, 1); const hz = BOY.B.Hips.getWorldPosition(V());
-    shotCam(V(hz.x + 1.2, 0.85, hz.z + 2.6).add(hand(a, 2.5)), V(hz.x, 0.65, hz.z), 40, -0.05); return { exposure: 1.0, bloom: 0.5 }; },
+  // 0 FRAME 1 "His calf just locked solid." - already going down, hand to the glowing calf; cut to a low close on the calf
+  (t, T) => { base(t); const cut = Math.min(0.95, T.dur * 0.5);
+    boy(t, CL['kimodo/fb_cramp'], { from: 3.3, speed: 1.1, travel: true, at: SPOT, face: { brow: 0.7, worry: 1, jaw: 0.35, blink: 0 } }); glowCalf(t, 1);
+    const hp = BOY.headPos(), hz = BOY.B.Hips.getWorldPosition(V()); key(hp.clone().add(V(0.8, 0.6, 1.8)), hp, 1);
+    if (t < cut) { shotCam(V(hz.x + 1.4, 0.95, hz.z + 3.0).add(hand(t, 3)), V(hz.x, 0.78, hz.z), 40, -0.06); return { exposure: 1.0, bloom: 0.5 }; }
+    const c = calfGlow.position.clone(); shotCam(c.clone().add(V(0.85, 0.3, 1.15)).add(hand(t, 2)), L3(c, hp, 0.6), 40, 0.04); return { exposure: 1.0, bloom: 0.55 }; },
   // 1 "That's a cramp." — on the grass, holding the calf
   (t, T) => { base(t); boy(t, CL['kimodo/fb_cramp'], { from: 4.6, speed: 0.4, travel: true, at: SPOT, face: { brow: 0.7, worry: 1, jaw: 0.35, blink: blink(t) } }); glowCalf(t, 1);
     const hz = BOY.B.Hips.getWorldPosition(V()), hp = BOY.headPos(); key(hp.clone().add(V(0.6, 0.6, 1.2)), hp, 1);
@@ -172,11 +170,13 @@ const FN = [
     base(t, { xr: true }); muscle(t, { rate: 2.2, jit: 1, pulse: true, beat: 1.2, heat: 0.3 });
     shotCam(XR.clone().add(V(-3.4, 1.6, 4.4)), XR.clone().add(V(-0.8, 0.4, 0.3)), 40, -0.03); return { exposure: 1.0, bloom: 0.7 }; },
   // 4 "They keep firing... and the muscle can't switch off." — locked short, trembling, red
-  (t, T) => { base(t, { xr: true }); const k = smooth(range(t, 0.2, 0.8)); muscle(t, { rate: 4, jit: 0.8, squeeze: 0.2 + 0.8 * k, tremor: k, heat: k });
-    shotCam(XR.clone().add(L3(V(2.6, 0.6, 5.6), V(2.0, 0.4, 4.6), smooth(t / T.dur))).add(hand(t, 3 * k)), XR, 40, 0.04); return { exposure: 1.0, bloom: 0.7 }; },
+  (t, T) => { base(t, { xr: true }); const k = smooth(range(t, 0.2, 0.8)); muscle(t, { rate: 4, jit: 0.8, squeeze: 0.2 + 0.8 * k, tremor: k, heat: k }); const c2 = T.dur * 0.5;
+    if (t < c2) shotCam(XR.clone().add(L3(V(2.6, 0.6, 5.6), V(2.0, 0.4, 4.6), smooth(t / c2))).add(hand(t, 3 * k)), XR, 40, 0.04);
+    else shotCam(XR.clone().add(L3(V(-1.0, 0.3, 2.6), V(-0.8, 0.25, 2.2), smooth((t - c2) / (T.dur - c2)))).add(hand(t, 4)), XR.clone().add(V(-0.2, 0, 0.2)), 40, -0.05); return { exposure: 1.0, bloom: 0.7 }; },
   // 5 "Losing lots of sweat may make it worse." — water drops and salt crystals drift out of the muscle
-  (t, T) => { base(t, { xr: true }); muscle(t, { rate: 2.4, jit: 0.6, pulse: true, beat: 1, heat: 0.5 }); losses(t, 1);
-    shotCam(XR.clone().add(L3(V(-1.6, 0.8, 6.2), V(-1.2, 0.6, 5.4), smooth(t / T.dur))), XR.clone().add(V(0.6, 0.2, 0)), 40, -0.03); return { exposure: 1.0, bloom: 0.6 }; },
+  (t, T) => { base(t, { xr: true }); muscle(t, { rate: 2.4, jit: 0.6, pulse: true, beat: 1, heat: 0.5 }); losses(t, 1); const c2 = T.dur * 0.5;
+    if (t < c2) shotCam(XR.clone().add(L3(V(-1.6, 0.8, 6.2), V(-1.2, 0.6, 5.4), smooth(t / c2))), XR.clone().add(V(0.6, 0.2, 0)), 40, -0.03);
+    else shotCam(XR.clone().add(L3(V(2.2, 1.4, 3.6), V(1.8, 1.2, 3.0), smooth((t - c2) / (T.dur - c2)))), XR.clone().add(V(0.2, 0.3, 0)), 40, 0.03); return { exposure: 1.0, bloom: 0.6 }; },
   // 6 "The fix? Stretch it. Pull the toes up, and the muscle lets go." — stretch on the grass, then the fibres relax
   (t, T) => { const cut = T.dur * 0.55;
     if (t < cut) { base(t); boy(t, CL['kimodo/fb_stretch'], { from: 0.6, speed: 0.9, at: SPOT, face: { brow: 0.4, worry: 0.6 * (1 - smooth(range(t, 1.0, 0.6))), blink: blink(t) } }); glowCalf(t, 1 - smooth(range(t, 0.6, 0.8)));
@@ -184,25 +184,20 @@ const FN = [
       return { exposure: 1.0, bloom: 0.45 }; }
     base(t, { xr: true }); const k = smooth(range(t - cut, 0, 0.9)); muscle(t, { rate: 1.0, squeeze: Math.max(0.001, 1 - k), heat: 1 - k, tremor: 1 - k });
     shotCam(XR.clone().add(V(3.0, 0.8, 5.4)), XR, 40, 0.02); return { exposure: 1.0, bloom: 0.55 }; },
-  // 7 "Then rest, and drink."
-  (t, T) => { base(t); boy(t + 2.6, CL['kimodo/fb_tired'], { from: 0.3, speed: 0.8, at: V(0, 0, 3), face: { brow: 0.2, smile: 0.2, blink: blink(t) } });
-    const hp = BOY.headPos(); key(hp.clone().add(V(0.6, 0.6, 1.6)), hp, 1); const hz = BOY.B.Hips.getWorldPosition(V());
-    shotCam(V(hz.x + 0.7, 1.25, hz.z + 2.4), V(hz.x, 1.05, hz.z), 40, 0.02); return { exposure: 1.0, bloom: 0.4 }; },
-  // 8 "Ever had one mid-game? Tell me below."
-  (t, T) => { base(t); boy(t, CL['kimodo/fb_holdgrin'], { from: 0.6, speed: 0.9, at: V(0, 0, 3), face: { smile: 0.3 + 0.6 * smooth(range(t, 0.4, 0.6)), brow: 0.25, blink: blink(t + 0.4) } });
-    const hp = BOY.headPos(); key(hp.clone().add(V(0.5, 0.5, 1.8)), hp, 1.1);
-    shotCam(L3(hp.clone().add(V(0.25, -0.2, 1.9)), hp.clone().add(V(0.22, -0.2, 1.55)), smooth(t / T.dur)).add(hand(t)), hp.clone().add(V(0, -0.22, 0)), 38, 0.02);
-    return { exposure: 1.02, dof: { focus: 1.7, aperture: 0.003, maxblur: 0.01 } }; },
+  // 7 LOOP "But one more sprint, and..." - sprinting again, side then low front tracking; the cut back to frame 1 is the cramp
+  (t, T) => { base(t); const cut = T.dur * 0.5; boy(t, CL['kimodo/fb_sprint'], { from: 0.3, speed: 1, travel: true, at: V(0, 0, -3.5), face: { brow: -0.4, jaw: 0.25, blink: blink(t) } });
+    const hp = BOY.headPos(), hz = BOY.B.Hips.getWorldPosition(V()); key(hp.clone().add(V(1.2, 0.5, 2)), hp, 0.8);
+    if (t < cut) shotCam(V(hz.x + 1.6, 1.25, hz.z + 3.4).add(hand(t, 2)), V(hz.x, 1.05, hz.z), 40, 0.03);
+    else shotCam(V(hz.x - 0.9, 0.55, hz.z + 2.6).add(hand(t, 3)), V(hz.x, 0.95, hz.z), 40, -0.04);
+    return { exposure: 1.0, bloom: 0.45 }; },
 ];
 { const b = BEATS; const W = (i, f) => b[i][0] + (b[i][1] - b[i][0]) * f;
-  lab(W(1, 0.3), b[1][1], 'CRAMP', 90);
+  lab(-0.3, b[1][1], 'WHY DOES IT LOCK?', 54, 5);
   lab(W(2, 0.55), b[2][1], 'NERVE → FIBRES', 52);
   lab(W(3, 0.5), b[3][1], 'TIRED NERVES', 60);
-  lab(W(4, 0.35), b[4][1], "CAN'T SWITCH OFF", 52);
+  lab(W(4, 0.35), b[4][1], "CAN'T LET GO", 56);
   lab(W(5, 0.3), b[5][1], 'WATER + SALT LOST', 50);
-  lab(W(6, 0.2), W(6, 0.55), 'STRETCH IT', 64); lab(W(6, 0.6), b[6][1], 'MUSCLE LETS GO', 56);
-  lab(W(7, 0.2), b[7][1], 'REST + DRINK', 60);
-  lab(W(8, 0.4), b[8][1], 'EVER HAD ONE? 👇', 56); }
+  lab(W(6, 0.2), W(6, 0.55), 'STRETCH IT', 64); lab(W(6, 0.6), b[6][1], 'MUSCLE LETS GO', 56); }
 export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, cuts: [], build: () => {
   const T = { dur: b - a };
   return { scene, camera: CAM, update(lt) { return FN[Math.min(i, FN.length - 1)](lt, T); } }; } }));
