@@ -512,9 +512,9 @@ const FN = [
   (t, T) => { const h = T.dur * 0.5; if (t < h) { const o = crbShot(t); const m = smooth(range(t, 0.05, h * 0.9)); starch(t, { k: 1 - m, heat: 1 - 0.5 * m, wet: m });
       cam(MCAM, V(-4, 5, 15).lerp(V(-3, 3, 12), smooth(t / h)), V(0, 0, -1), 36, -0.03); o.r.bloom = 0.25; o.r.exposure = 0.9; return o; }
     const a = t - h, o = kit3(t); mom(a, 'squeeze', 0.8, 1.0, { x: X, z: 0.0 }); toaster.g.visible = false; live({ look: [0.2, -0.15], smile: 0.75, brow: 0.3, blink: 0.3 }, a, 3); const hp = MOM.headPos();
-    if (QS.get('dbg')) console.warn('hp7', hp.toArray().map(v => v.toFixed(2)).join(','), MOM.root.position.toArray().join(',')); const LP = V(X + 0.04, hp.y - 0.5, 0.26), sq = 0.5 - 0.5 * Math.cos(a * 7); loaf.visible = true; loaf.position.copy(LP); loaf.rotation.set(0, 0, 0); loaf.scale.set(1 - 0.06 * sq, 1 - 0.14 * sq, 1);
-    for (let k = 0; k < 3; k++) { MOM.reach('r', LP.clone().add(V(-0.12 + 0.01 * sq, 0.03, -0.01))); MOM.reach('l', LP.clone().add(V(0.12 - 0.01 * sq, 0.03, -0.01))); }
-    cam(KCAM, V(X + 0.28, hp.y - 0.12, 1.1).lerp(V(X + 0.22, hp.y - 0.12, 0.95), smooth(a / h)).add(hand(a)), V(X + 0.04, hp.y - 0.2, 0.22), 34, -0.02); o.r.dof = { focus: 0.75, aperture: 0.0015, maxblur: 0.008 }; return o; },
+    if (QS.get('dbg')) console.warn('hp7', hp.toArray().map(v => v.toFixed(2)).join(','), MOM.root.position.toArray().join(',')); const LP = V(X + 0.04, hp.y - 0.5, 0.26), sq = 0.5 - 0.5 * Math.cos(a * 7); 
+    loaf.visible = false;
+    cam(KCAM, V(X + 0.26, hp.y - 0.04, 1.05).lerp(V(X + 0.2, hp.y - 0.04, 0.9), smooth(a / h)).add(hand(a)), V(X + 0.02, hp.y - 0.08, 0.22), 30, -0.02); o.r.dof = { focus: 0.75, aperture: 0.0015, maxblur: 0.008 }; return o; },
   // 8 "...until it goes back in the fridge": the door swings shut on the loaf, light out, thunk (loops to the knock)
   (t, T) => { const o = kit3(t); MOM.root.visible = false; const c = smooth(range(t, 0.1, 0.8)); fridgeState(1.7 * (1 - c), 0); loafF.visible = true; loafF.position.copy(FR).add(V(0.08, 0.958, -0.04)); loafF.rotation.set(0, 0.15, 0);
     mistAt(FR.clone().add(V(0, 0.95, 0.3)), t, 1 - c, 0.25); const sl = t > 0.9 ? Math.exp(-(t - 0.9) * 12) : 0;
