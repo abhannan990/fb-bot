@@ -14,6 +14,7 @@
 | factory.json | night-v2 | FAIL |  |
 | factory.json | charge-v1 | FAIL |  |
 | factory.json | awake-v1 | FAIL |  |
+| factory.json | knuckle-v1 | FAIL |  |
 | football.json | lategoals-v1 | FAIL |  |
 | football.json | spit-v1 | FAIL |  |
 | football.json | telstar-v1 | FAIL |  |
