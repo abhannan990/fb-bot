@@ -1,0 +1,17 @@
+name: Public-domain photo finder
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["research/pd/query.txt"]
+permissions: { contents: write }
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python research/pd/fetch.py
+      - run: |
+          git config user.name "research-bot"; git config user.email "actions@users.noreply.github.com"
+          git add research/pd/out; git commit -qm "pd photos [skip ci]" || true
+          git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
