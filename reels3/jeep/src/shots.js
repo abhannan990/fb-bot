@@ -48,7 +48,7 @@ function crew() {
       const x = cv.getContext('2d'); x.filter = 'grayscale(1) brightness(2.4) contrast(0.8)'; x.drawImage(img, 0, 0); x.filter = 'none'; x.globalCompositeOperation = 'multiply'; x.fillStyle = '#9c9468'; x.fillRect(0, 0, cv.width, cv.height); x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#6f6847'; x.fillRect(0, 0, cv.width, cv.height);   // no see-through holes (ripped-jeans texture)
       const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.flipY = m.material.map.flipY; tx.wrapS = m.material.map.wrapS; tx.wrapT = m.material.map.wrapT; m.material = m.material.clone(); m.material.map = tx; m.material.color = new THREE.Color(0xffffff); m.material.roughness = 0.92; m.material.alphaTest = 0; m.material.transparent = false;
       m.material.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <skinning_vertex>', '#include <skinning_vertex>\n transformed += normalize(objectNormal) * 0.006;'); }; } });
-    const h = m1Helmet(p, { scale: hs, lift: hs < 1 ? 0.008 : 0 }); h.strap(true);
+    const h = m1Helmet(p, { scale: hs, lift: hs < 1 ? 0.008 : 0 }); h.strap(false);   /* 16 Dec: straps left open (as most GIs did); a closed loop gapped under the chin when he looked up */
     p.root.position.copy(seat); p.root.position.y += 0.022; p.root.position.z -= 0.05; J.add(p.root);   // 16 Dec clip test: sat 2 cm inside the seat cushion
     const c = CLIPS[clip] ? clip : clip === 'jp_drive' ? 'q_drive' : 'q_sit';
     people.push({ p, h, clip: c, seed });
