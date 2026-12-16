@@ -1,0 +1,3 @@
+vc_microscope | 5 | A man sits at a table, leans forward and looks down into a microscope eyepiece, adjusts a knob with his right hand, then lifts his head surprised.
+vc_burrs | 5 | A man stands, looks down at his trouser leg, bends slightly and picks small things off his trousers with his right hand, annoyed.
+vc_rip | 5 | A man stands holding a strap with both hands in front of his chest, pulls it apart hard, then presses it together again and smiles.
