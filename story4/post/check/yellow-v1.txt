@@ -1,0 +1,4 @@
+blob e95f747eb6-fbcc6cb8-r previews/reels3/yellow-v1.mp4
+{"file": "yellow-v1.mp4", "dur": 24.08, "fps": 24.0, "frames": 578, "res_med": -0.75, "soft_frac": 0.0, "luma_med": 116.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.71, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 25.43, "first_s_cut": true, "shots": 12, "avg_shot_s": 2.01, "flicker_max": 37.4, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -13.8, "pass": true}
+PASS yellow-v1.mp4
+  - warn FLICKER: brightness jump 37.4 without a cut

@@ -51,6 +51,7 @@
 | whatif.json | match-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 40.0 s |
 | whatif.json | bubble-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; LENGTH 36.0 s |
 | whatif.json | velcro-v1 | PASS |  |
+| whatif.json | yellow-v1 | PASS |  |
 | queue.json | money-race | FAIL | WEAK HOOK; NO BLUNDER REVIEW; LOUDNESS -20.3 LUFS (want -14) |
 | queue.json | ball-escape | FAIL | NO BLUNDER REVIEW; LOUDNESS -18.3 LUFS (want -14) |
 | queue.json | glass-puzzle | PASS |  |
