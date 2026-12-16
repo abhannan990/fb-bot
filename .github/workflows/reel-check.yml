@@ -1,0 +1,50 @@
+name: Reel check - every frame of every queued reel (blocks unclear reels before posting)
+# Runs when a posting queue changes (story4/post/*.json, lab/post/queue.json) or by hand.
+# For each queued reel it runs tools/reelcheck.py once per file version and commits
+#   story4/post/check/<reel>.txt   PASS/FAIL + reasons + numbers
+#   story4/post/check/<reel>.jpg   contact sheet (a frame every 0.5 s, bad seconds marked red) for Claude's viewer review
+#   story4/post/check/summary.md   one line per queued reel
+# The posters (shorts-post.yml, lab-post.yml on main) run the same check again and skip failing reels.
+on:
+  push:
+    branches: [claude/explainer-shorts]
+    paths: ["story4/post/*.json", "lab/post/queue.json", "tools/reelcheck.py"]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: reel-check, cancel-in-progress: false }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/explainer-shorts }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q "opencv-python-headless>=4.8,<5" numpy
+      - run: |
+          python - <<'PY'
+          import glob, json, os, subprocess
+          os.makedirs("story4/post/check", exist_ok=True)
+          rows = []
+          for qf in sorted(glob.glob("story4/post/*.json")) + ["lab/post/queue.json"]:
+              if not os.path.exists(qf) or qf.endswith(".paused.json"): continue
+              for m in json.load(open(qf)):
+                  f = m["file"]; name = os.path.splitext(os.path.basename(f))[0]
+                  if not os.path.exists(f): rows.append(f"| {os.path.basename(qf)} | {name} | MISSING FILE | |"); continue
+                  sha = subprocess.run(["git", "hash-object", f], capture_output=True, text=True).stdout.strip()[:10]
+                  rep = f"story4/post/check/{name}.txt"
+                  if not (os.path.exists(rep) and sha in open(rep).read().splitlines()[0]):
+                      r = subprocess.run(["python3", "-I", "tools/reelcheck.py", f, "--sheet", f"story4/post/check/{name}.jpg"] + (["--profile", "sim"] if qf.startswith("lab/") else []), capture_output=True, text=True)
+                      open(rep, "w").write(f"blob {sha} {f}\n" + r.stdout + r.stderr[-800:])
+                  txt = open(rep).read()
+                  ok = "\nPASS " in txt
+                  why = "; ".join(l.strip()[7:].split(":")[0] for l in txt.splitlines() if l.strip().startswith("- FAIL"))
+                  rows.append(f"| {os.path.basename(qf)} | {name} | {'PASS' if ok else 'FAIL'} | {why} |")
+          open("story4/post/check/summary.md", "w").write("| queue | reel | result | fails |\n|---|---|---|---|\n" + "\n".join(rows) + "\n")
+          print("\n".join(rows))
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add story4/post/check; git commit -qm "reel check reports [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 7; done
