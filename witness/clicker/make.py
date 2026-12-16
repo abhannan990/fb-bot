@@ -9,15 +9,17 @@ H = os.path.dirname(os.path.abspath(__file__))
 N = 'narrator'
 E = lambda emo=0.7, cfg=0.35, seed=7: {'emo': emo, 'cfg': cfg, 'seed': seed}
 # (shot, dur, [(offset, who, text, extra)])   shots live in reels3/flush/src/shots.js
-BEATS = [   # loop: the last line runs into the first
-    (0, 2.6, [(0.15, N, 'In the dark, two soldiers aim at each other.', E(0.9, 0.35, 31))]),
-    (1, 2.4, [(0.0, N, 'Friend, or enemy? One wrong guess kills.', E(0.9))]),
-    (2, 2.8, [(0.0, N, 'On D-Day, paratroopers landed scattered across Normandy, at night.', E(0.8))]),
-    (3, 2.6, [(0.0, N, 'So many carried a cheap brass toy. A cricket clicker.', E(0.85))]),
-    (4, 1.6, [(0.0, N, 'One click asks: who is there?', E(0.85))]),
-    (5, 1.8, [(0.0, N, 'Two clicks back mean: friend.', E(0.9))]),
-    (6, 2.4, [(0.0, N, 'No answer? Then the password. Flash. Thunder.', E(0.85))]),
-    (7, 1.6, [(0.0, N, "Because on D-Day,", E(0.8))]),
+BEATS = [   # rule 0: question -> answer steps -> payoff -> loop line (runs into the first line)
+    (0, 3.2, [(0.15, N, 'Two soldiers aim at each other in the dark.', E(0.9, 0.35, 31))]),
+    (1, 2.6, [(0.0, N, 'Friend, or enemy? One wrong guess kills.', E(0.9))]),
+    (2, 4.6, [(0.0, N, 'On D-Day, paratroopers landed scattered across Normandy, at night, far from their units.', E(0.8))]),
+    (3, 2.4, [(0.0, N, 'Shouting a name could get you shot.', E(0.85))]),
+    (4, 3.4, [(0.0, N, 'So many carried a cheap brass toy. A cricket clicker.', E(0.85))]),
+    (5, 2.2, [(0.0, N, 'One click asks: who is there?', E(0.85))]),
+    (6, 2.0, [(0.0, N, 'Two clicks back mean: friend.', E(0.9))]),
+    (7, 3.6, [(0.0, N, 'No clicker? Then the password. Flash. And the answer: Thunder.', E(0.85))]),
+    (8, 3.6, [(0.0, N, "A child's toy helped paratroopers find each other in the dark.", E(0.8))]),
+    (9, 2.2, [(0.0, N, 'Because one night in nineteen forty-four,', E(0.8))]),
 ]
 beats, lines, t, n = [], [], 0.0, 0
 for shot, dur, ls in BEATS:
