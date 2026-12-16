@@ -91,7 +91,7 @@ export function makeReal(opts = {}) {
     const H = B.Head;
     for (const k of ['l', 'r']) { const L = sides[k]; if (!L.length) continue;
       const bb = new THREE.Box3().setFromPoints(L), c = bb.getCenter(V()), r = (bb.max.y - bb.min.y) / 2;
-      const eg = new THREE.Group(); H.add(eg); eg.position.copy(H.worldToLocal(c.clone()));
+      const eg = new THREE.Group(); eg.name = 'eyeGroup'; H.add(eg); eg.position.copy(H.worldToLocal(c.clone()));
       const wh = new THREE.Mesh(new THREE.SphereGeometry(r * 0.9, 32, 24), new THREE.MeshPhysicalMaterial({ color: 0xf4f1ee, roughness: 0.15, clearcoat: 1 }));
       const real = !QS.get('oldeyes');
       const iris = new THREE.Mesh(new THREE.SphereGeometry(r * 0.91, 48, 24, 0, Math.PI * 2, 0, real ? 0.6 : 0.57), real ? new THREE.MeshPhysicalMaterial({ map: irisTex(opts.iris ?? 0x4a3322), roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.05 }) : new THREE.MeshPhysicalMaterial({ color: opts.iris ?? 0x4a3322, roughness: 0.2, clearcoat: 1 }));
@@ -103,7 +103,7 @@ export function makeReal(opts = {}) {
           const top = THREE.MathUtils.smoothstep(y, -0.05, 0.55), side = THREE.MathUtils.smoothstep(Math.abs(x), 0.35, 0.8), bot = THREE.MathUtils.smoothstep(-y, 0.35, 0.8);
           col[i * 4 + 3] = Math.min(0.85, top * 0.8 + side * 0.4 + bot * 0.2) * (z > -0.2 ? 1 : 0); }
         sg.setAttribute('color', new THREE.BufferAttribute(col, 4));
-        const sh = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ color: 0x1a0d08, vertexColors: true, transparent: true, depthWrite: false }));
+        const sh = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ color: 0x1a0d08, vertexColors: true, transparent: true, depthWrite: false })); sh.userData.noClip = true;
         const shp = new THREE.Group(); H.add(shp); shp.position.copy(eg.position); shp.add(sh); sh.renderOrder = 3;
         const fz = H.worldToLocal(c.clone().add(V(0, 0, 1))).sub(eg.position).normalize(), fy = H.worldToLocal(c.clone().add(V(0, 1, 0))).sub(eg.position).normalize();
         shp.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V().crossVectors(fy, fz).normalize(), fy, fz)); (H.userData.shells = H.userData.shells || []).push(shp); }
@@ -239,5 +239,6 @@ export function makeReal(opts = {}) {
       return xm;
     },
   };
+  root.traverse(o => { if (!o.isMesh) return; for (let a = o.parent; a; a = a.parent) if (a.name === 'eyeGroup') { o.userData.noClip = true; break; } });   // eyeballs sit in their sockets by design (clipscan)
   return P;
 }

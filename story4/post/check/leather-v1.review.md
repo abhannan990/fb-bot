@@ -9,3 +9,4 @@
 - 17.4-18.7 scale level with two modern balls, SAME WEIGHT: OK.
 - 18.7-20.5 back on the rainy pitch, he looks up for the next ball: OK, loops into frame 1.
 - Faces natural, mouth closed or slightly open, no limbs through props. Rain reads as rain (reelcheck "noisy" on the pitch shots = rain streaks, intended).
+- Clip scan 16 Dec (tools/clipscan.mjs, 0.25 s steps): PASS. The only first-run hits were the eyeballs and the eyelid-shadow shell sitting in their sockets (by design), now marked noClip in realperson.js; no prop, ball or hand inside skin.
