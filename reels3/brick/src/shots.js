@@ -31,6 +31,7 @@ export const LABELS = [
   [Wd('evenly', 'l5', B(4) + 1.2), B(5) - 0.05, 'BAKES EVENLY', 74, 12],
   [Wd('pins', 'l6', B(5) + 1.6), B(6) - 0.05, 'MORTAR PINS', 80, 12],
   [Wd('die', 'l8', B(7) + 1.0), B(8) - 0.05, 'CORE RODS', 90, 12],
+  [Wd('lighter', 'l9', B(8) + 1.2), DURATION + 1, '3 HOLES, 3 JOBS', 56, 50],
 ];
 
 const DAD = () => makeReal({ who: 'real_dad', height: 1.78, idle: [0.3, 0.35], iris: 0x3a2a1a });

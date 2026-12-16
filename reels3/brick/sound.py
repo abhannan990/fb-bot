@@ -31,7 +31,7 @@ sfx = dict(shots['sfx']); sfx.update({
     'pluck': [], 'groove': G, 'foley': foley, 'score': [[0, 0.0], [END, 0.0]],
     'riser': [[B[6] - 0.6, B[6] + 0.4, 0.09]],
     'braams': [], 'hit': B[6] + 0.45, 'hit_amp': 0.08,
-    'heart': [], 'silence': [],
+    'heart': [], 'silence': [], 'fade_out': 0.5,
 })
 cfg = dict(shots); cfg['sfx'] = sfx
 os.makedirs(os.path.join(ROOT, 'audio'), exist_ok=True)
