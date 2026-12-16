@@ -26,12 +26,13 @@ export const FADES = [];
 const B = i => BEATS[i][0], D = i => BEATS[i][1] - BEATS[i][0];
 const Wd = (w, lid, fb) => WORD[w + '@' + lid] ?? fb;
 export const LABELS = [
-  [0, B(1) - 0.05, 'COPIED FROM A WEED?', 50, 12],
+  [-0.3, B(1) - 0.05, 'COPIED FROM A WEED?', 50, 12],
   [Wd('1941', 'l2', B(1) + 0.1), B(2) - 0.05, '1941', 110, 50],
   [Wd('burrs', 'l3', B(2) + 1.0), B(3) - 0.05, 'BURRS', 100, 52],
   [Wd('hooks', 'l5', B(4) + 0.3), B(5) - 0.05, 'TINY HOOKS!', 80, 12],
   [Wd('nylon', 'l7', B(6) + 0.8), B(7) - 0.05, 'NYLON LOOPS', 74, 12],
   [Wd('thousands', 'l8', B(7) + 0.6), B(8) - 0.05, 'GRAB!', 110, 12],
+  [Wd('weed', 'l10', B(9) + 2.0), DURATION + 1, 'FROM A WEED', 76, 12],
 ];
 
 const DAD = () => makeReal({ who: 'real_dad', height: 1.78, idle: [0.3, 0.35], iris: 0x3a2a1a });
@@ -283,6 +284,7 @@ function s_end({ makeStage }) {
   scene.fog.color.set(0xf4d0a8);
   const p = DAD(); scene.add(p.root); p.root.position.set(0.1, 0, 0); p.root.rotation.y = 0.15;
   const sp = strapPair(0.26, 0.08); scene.add(sp);
+  const bu = burr(0.042); scene.add(bu);   // payoff: one burr still stuck to his jeans (third angle)
   const key = faceKey(scene, p, 2.2, 0xffd8b0);
   const isK = CL.rip.includes('kimodo');
   const c = hi(cam(32)); const T = D(9);
@@ -299,12 +301,15 @@ function s_end({ makeStage }) {
       half.position.copy(mid.clone().lerp(end, sep)).sub(sp.position); half.position.y += (sg > 0 ? 0.005 : -0.005) * (1 - sep);
       half.quaternion.setFromUnitVectors(V(1, 0, 0), ax); half.rotateX(sg * sep * 0.5);
     }
+    { const P0 = p.B.LeftUpLeg.getWorldPosition(V()), P1 = p.B.LeftLeg.getWorldPosition(V()), q = P0.lerp(P1, 0.6);
+      bu.position.copy(q).add(V(Math.sin(p.root.rotation.y + 0.3), 0, Math.cos(p.root.rotation.y + 0.3)).multiplyScalar(0.105)); bu.rotation.set(1.1, 0.4, 0); }
     const grin = range(t, T * 0.35, T * 0.6);
     live(p, { smile: 0.3 + grin * 0.6, jaw: grin * 0.18, brow: 0.25 + grin * 0.3, look: [0.05, -0.2 + grin * 0.25] }, t, 8); key();
     const h = p.headPos(), k = easeInOut(t / T);
     place(c, [h.x + lerp(0.5, 0.3, k), h.y - 0.15, h.z + lerp(2.7, 2.3, k)], [h.x, h.y - 0.3, h.z]);
     return { bloom: 0.3, exposure: 1.05, dof: { focus: c.position.distanceTo(h), aperture: 0.0012, maxblur: 0.006 } };
-  }, alt(t) { const h = p.headPos(); place(c, [h.x + 1.5, h.y - 0.15, h.z + 3.1], [h.x, h.y - 0.42, h.z]); } };
+  }, alt(t) { if (t > T * 0.68) { const q = bu.position; place(c, [q.x + 0.16, q.y + 0.1, q.z + 0.55], [q.x, q.y + 0.03, q.z]); return; }
+    const h = p.headPos(); place(c, [h.x + 1.5, h.y - 0.15, h.z + 3.1], [h.x, h.y - 0.42, h.z]); } };
 }
 
 const FN = [s_hook, s_walk, s_burrs, s_scope, s_micro, s_copy, s_loom, s_press, s_rip, s_end];
@@ -313,10 +318,12 @@ const FN = [s_hook, s_walk, s_burrs, s_scope, s_micro, s_copy, s_loom, s_press, 
 const CUTF = i => (i === 6 ? null : BEATS[i][1] - BEATS[i][0] > 1.5 ? 0.5 : null);
 export const SHOTS = BEATS.map(([a, b], i) => {
   const f = CUTF(i), ct = f ? (b - a) * f : null, ang = { 1: -0.7, 5: 0.0 }[i] ?? (i % 2 ? 0.45 : -0.45);
-  return { start: a, end: b, cuts: ct ? [ct] : i === 6 ? [(b - a) * 0.45] : [], build(arg) {
+  const cts = i === 9 ? [(b - a) * 0.34, (b - a) * 0.68] : ct ? [ct] : i === 6 ? [(b - a) * 0.45] : [];
+  return { start: a, end: b, cuts: cts, build(arg) {
     const sh = FN[i](arg), up = sh.update, c = sh.camera;
     sh.update = t => { const r = up(t) || {};
-      if (ct !== null && t >= ct && sh.alt) sh.alt(t);
+      if (i === 9 && t >= cts[0]) sh.alt(t);
+      else if (ct !== null && t >= ct && sh.alt) sh.alt(t);
       else if (ct !== null && t >= ct && c.userData.look) { const L = V(...c.userData.look), off = c.position.clone().sub(L);
         off.applyAxisAngle(V(0, 1, 0), ang).multiplyScalar(0.72); c.position.copy(L).add(off); c.lookAt(L); if (r.dof) r.dof = { ...r.dof, focus: r.dof.focus * 0.72 }; }
       return r; };

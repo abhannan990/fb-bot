@@ -9,7 +9,7 @@ for l in json.load(open(os.path.join(REPO, 'previews/witness/velcro/timeline.jso
     for x in l.get('words', []): W.setdefault(x['w'].strip('.,?!').lower() + '@' + l['id'], x['s'])
 def w(k, beat, f=0.5):
     return W.get(k, B[beat] + DU[beat] * f)
-CF = {i: [0.45 if i == 6 else 0.5] for i in range(len(B)) if DU[i] > 1.5}   # same rule as src/shots.js SHOTS
+CF = {i: ([0.34, 0.68] if i == 9 else [0.45] if i == 6 else [0.5]) for i in range(len(B)) if DU[i] > 1.5 or i == 9}   # same rule as src/shots.js SHOTS
 cuts = sorted(B[1:] + [B[i] + DU[i] * f for i, fs in CF.items() for f in fs])
 foley = [[c - 0.12, 'whoosh', 0.2, 0.3] for c in cuts]
 foley += [[0.08, 'rip', 0.6, DU[0] - 0.15]]                                                                       # hook: the rip from frame 1
@@ -33,7 +33,7 @@ sfx = dict(shots['sfx']); sfx.update({
     'pluck': [], 'groove': G, 'foley': foley, 'score': [[0, 0.0], [END, 0.0]],
     'riser': [[B[4] - 0.6, B[4] + 0.05, 0.09]],
     'braams': [], 'hit': B[7] + 0.6, 'hit_amp': 0.08,
-    'heart': [], 'silence': [],
+    'heart': [], 'silence': [], 'fade_out': 0.5,
 })
 cfg = dict(shots); cfg['sfx'] = sfx
 os.makedirs(os.path.join(ROOT, 'audio'), exist_ok=True)
