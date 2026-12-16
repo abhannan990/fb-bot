@@ -7,18 +7,15 @@ H = os.path.dirname(os.path.abspath(__file__))
 N = 'narrator'
 E = lambda emo=0.75, cfg=0.35, seed=7: {'emo': emo, 'cfg': cfg, 'seed': seed}
 BEATS = [
-    (0, 2.8, [(0.05, N, 'His mother said cracking his knuckles would give him arthritis.', E(0.85, 0.3, 3))]),
-    (1, 2.0, [(0.0, N, 'So he cracked only one hand.', E(0.8))]),
-    (2, 2.2, [(0.0, N, 'The left one. At least twice a day.', E(0.75))]),
-    (3, 2.4, [(0.0, N, 'The right hand? Never. For sixty years.', E(0.85))]),
-    (4, 2.2, [(0.0, N, 'That is over thirty six thousand cracks.', E(0.8))]),
-    (5, 2.0, [(0.0, N, 'Then he compared both hands.', E(0.75))]),
-    (6, 2.2, [(0.0, N, 'No arthritis. In either hand.', E(0.9, 0.3, 9))]),
-    (7, 2.8, [(0.0, N, 'Doctor Donald Unger won an Ig Nobel Prize for it.', E(0.8))]),
-    (8, 2.6, [(0.0, N, 'So what is the crack? Scientists filmed it inside an MRI.', E(0.8))]),
-    (9, 3.0, [(0.0, N, 'As the joint is pulled apart, a gas bubble forms in the fluid.', E(0.8))]),
-    (10, 1.8, [(0.0, N, 'In under a third of a second.', E(0.85))]),
-    (11, 3.0, [(0.0, N, 'Do you crack your knuckles? Tell me in the comments.', E(0.85, 0.3, 23))]),
+    (0, 3.2, [(0.05, N, 'One doctor cracked only his left hand. For sixty years.', E(0.85, 0.3, 3))]),
+    (1, 1.4, [(0.0, N, 'The right hand? Never.', E(0.85))]),
+    (2, 1.8, [(0.0, N, 'Over thirty six thousand cracks.', E(0.8))]),
+    (3, 1.4, [(0.0, N, 'Then he X-rayed both.', E(0.75))]),
+    (4, 1.8, [(0.0, N, 'No arthritis. In either hand.', E(0.9, 0.3, 9))]),
+    (5, 1.8, [(0.0, N, 'It won him an Ig Nobel Prize.', E(0.8))]),
+    (6, 2.6, [(0.0, N, 'The crack? A gas bubble forming in your joint fluid.', E(0.8))]),
+    (7, 1.6, [(0.0, N, 'In under a third of a second.', E(0.85))]),
+    (8, 0.9, [(0.0, N, 'Want proof?', E(0.9, 0.3, 23))]),
 ]
 beats, lines, t, n = [], [], 0.0, 0
 for shot, dur, ls in BEATS:
@@ -31,7 +28,7 @@ TL = os.path.join(H, '..', '..', 'previews', 'witness', 'knuckle', 'timeline.jso
 if os.path.exists(TL):
     tl = {l['id']: l for l in json.load(open(TL))['lines']}
     starts = [0.0] + [round(round((tl[f'l{i + 1}']['start'] - 0.05) * 24) / 24, 4) for i in range(1, len(BEATS))]
-    end = round(round((tl[f'l{n}']['end'] + 0.8) * 24) / 24, 4)
+    end = round(round((tl[f'l{n}']['end'] + 0.25) * 24) / 24, 4)
     for i, b in enumerate(beats):
         b['start'] = starts[i]; b['dur'] = round((starts[i + 1] if i + 1 < len(beats) else end) - starts[i], 4)
     t = end
@@ -40,6 +37,6 @@ S = {'story': 'knuckle', 'res': [720, 1280], 'canvas': [1080, 1920], 'no_subs': 
      'end_title': ['', ''], 'beats': beats, 'titles': [], 'sfx': {}}
 json.dump(S, open(os.path.join(H, 'shots.json'), 'w'), indent=1)
 script = {'title': 'He Cracked Only One Hand', 'duration': round(script_t, 2), 'lines': lines,
-          'voices': {N: ['a', 'af_heart', 1.0]}, 'fx': {}}
+          'voices': {N: ['a', 'af_heart', 1.12]}, 'fx': {}}
 json.dump(script, open(os.path.join(H, 'script.json'), 'w'), indent=1)
 print('reel', round(t, 2), 's', len(beats), 'beats', len(lines), 'lines')
