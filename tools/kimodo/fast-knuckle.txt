@@ -1,0 +1,4 @@
+kn_crack | 5 | An older man stands, laces his fingers together in front of his chest, pushes both arms straight forward to crack his knuckles, then shakes his hands loose and smiles.
+kn_look | 5 | An older man stands and slowly raises both hands in front of his face, turns the palms toward himself and back, studying his fingers closely, then nods.
+kn_proud | 5 | An older man stands, holds a small trophy up with both hands at chest height, lifts it slightly toward an audience and bows his head.
+kn_wag | 4 | A woman stands and scolds someone in front of her, wagging her right index finger, then folds her arms.
