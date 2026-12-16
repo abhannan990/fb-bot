@@ -10,3 +10,4 @@
 - 15.8-17.9 macro bubbles on grass popping with droplets, POP!: OK.
 - 17.9-20.4 the wall with the line fading, then bare grass, loops to frame 1: OK (fixed: high camera cut the players' heads off).
 - Mouths neutral, no teeth issues, no limbs through props. Facts: ~80% water, ~17% butane, ~1% surfactant; line gone in about a minute (Wikipedia Vanishing spray; LiveScience 2014).
+- Story complete: why does the referee's line vanish? -> walls kept creeping, so refs spray a line; the can is water + a little gas + soap, the gas puffs it into tiny bubbles -> the bubbles pop and in about a minute the line is gone (loops to "This white line is about to vanish"). 63 words, re-watched 16 Dec 11:10 UTC: no abrupt ending, every step shown on screen.
