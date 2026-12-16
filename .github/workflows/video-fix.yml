@@ -1,0 +1,35 @@
+name: Video fix (status + thumbnail)
+# Push story4/post/fix/job.json {"ch":"MILITARY","video":"<id>","thumb":"<jpg or empty>"} -> prints the video's
+# real status (privacy, made for kids, category, views, processing) and the channel's last uploads, sets the thumbnail.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["story4/post/fix/job.json"]
+permissions: { contents: read }
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -r requirements.txt
+      - env:
+          CH: MILITARY
+          YT_CLIENT_ID: ${{ secrets.YT_MILITARY_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_MILITARY_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_MILITARY_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, requests
+          from explainer import upload as U
+          j = json.load(open("story4/post/fix/job.json")); tok = U.token(); v = j["video"]
+          d = U._get(f"videos?part=status,statistics,snippet,contentDetails,processingDetails&id={v}", tok)["items"][0]
+          print("STATUS", json.dumps(d["status"])); print("STATS", json.dumps(d["statistics"]))
+          print("SNIPPET", d["snippet"]["title"], "| cat", d["snippet"].get("categoryId"), "| dur", d["contentDetails"]["duration"], "| lang", d["snippet"].get("defaultAudioLanguage"))
+          print("PROC", json.dumps(d.get("processingDetails", {})))
+          for h in U.history(tok, pages=1)[:12]: print("HIST", h.get("uploaded"), h.get("views"), h.get("title", "")[:60])
+          if j.get("thumb"):
+              r = requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={v}",
+                                headers={"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"}, data=open(j["thumb"], "rb").read(), timeout=60)
+              print("THUMB", r.status_code, r.text[:200])
+          PY
