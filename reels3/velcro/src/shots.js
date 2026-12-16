@@ -103,7 +103,7 @@ function s_walk({ makeStage }) {
     live(p, { smile: 0.35, brow: 0.2, look: [0.1, 0.1] }, t, 2); key();
     const h = p.headPos(), k = easeInOut(t / T);
     // from behind him at first (the Alps ahead), then swing round to his face
-    const ang = lerp(0.35, 2.7, k), dist = lerp(3.4, 2.0, k);
+    const ang = lerp(1.9, 2.8, k), dist = lerp(3.0, 2.0, k);
     place(c, [h.x + Math.sin(ang) * dist, h.y + lerp(0.2, -0.15, k), h.z + Math.cos(ang) * dist], [h.x, h.y - lerp(0.35, 0.3, k), h.z - 0.2]);
     return { bloom: 0.2, exposure: 1.05 };
   }, alt(t) { const h = p.headPos(); place(c, [h.x + 0.9, h.y - 0.05, h.z - 1.9], [h.x, h.y - 0.4, h.z]); } };
@@ -193,7 +193,7 @@ function s_micro({ makeStage }) {
 
 // ============ 6: he copied it — HOOKS strip and LOOPS strip, then pressed together ============
 function s_copy({ makeStage }) {
-  const { scene, st } = studyStage(makeStage); st.ms.visible = false;
+  const { scene, st } = studyStage(makeStage); st.ms.visible = false; st.chair.visible = false;
   const lampL = new THREE.PointLight(0xffd08a, 1.6, 2.2, 1.6); lampL.position.set(-0.2, 1.2, 0.3); scene.add(lampL);
   seed(41); const hk = strip('hook', 0.11, 0.26, 260, 0.016, 0x2a6ad8); const lo = strip('loop', 0.11, 0.26, 300, 0.016, 0xe0702a);
   hk.position.set(-0.1, 0.8, 0.3); lo.position.set(0.1, 0.8, 0.3); scene.add(hk, lo);
@@ -211,7 +211,7 @@ function s_copy({ makeStage }) {
     pH.lookAt(c.position); pL.lookAt(c.position);
     if (t > T * 0.85) addShake(c, t, 0.6 * Math.exp(-(t - T * 0.85) * 6), 3);
     return { bloom: 0.25, exposure: 1.1 };
-  } };
+  }, alt(t) { place(c, [0.02, 1.02, 0.98], [0, 0.8, 0.3]); pH.scale.setScalar(0.001); pL.scale.setScalar(0.001); } };
 }
 
 // ============ 7: it took ten years — the year calendar flips 1941 -> 1951 ============
@@ -291,11 +291,11 @@ function s_end({ makeStage }) {
     p.tick(t); p.setPose({ clip: CL.rip, from: isK ? 0.3 : 0.5, speed: 1.0 });
     p.root.updateMatrixWorld(true);
     const lh = p.B.LeftHand.getWorldPosition(V()), rh = p.B.RightHand.getWorldPosition(V()); const mid = lh.clone().add(rh).multiplyScalar(0.5);
-    const dist = lh.distanceTo(rh); if (d0 === null) d0 = dist;
+    const dist = lh.distanceTo(rh); d0 = 0.3;
     const sep = clamp((dist - d0) / 0.2), ax = rh.clone().sub(lh).normalize();
     // each half rides in one hand once they pull apart; closed = one strap between the hands
     for (const [half, hand, sg] of [[sp.a, lh, 1], [sp.b, rh, -1]]) {
-      const end = hand.clone().add(ax.clone().multiplyScalar(sg * 0.13));
+      const end = hand.clone().add(ax.clone().multiplyScalar(sg * 0.12));
       half.position.copy(mid.clone().lerp(end, sep)).sub(sp.position); half.position.y += (sg > 0 ? 0.005 : -0.005) * (1 - sep);
       half.quaternion.setFromUnitVectors(V(1, 0, 0), ax); half.rotateX(sg * sep * 0.5);
     }
@@ -304,7 +304,7 @@ function s_end({ makeStage }) {
     const h = p.headPos(), k = easeInOut(t / T);
     place(c, [h.x + lerp(0.5, 0.3, k), h.y - 0.15, h.z + lerp(2.7, 2.3, k)], [h.x, h.y - 0.3, h.z]);
     return { bloom: 0.3, exposure: 1.05, dof: { focus: c.position.distanceTo(h), aperture: 0.0012, maxblur: 0.006 } };
-  } };
+  }, alt(t) { const h = p.headPos(); place(c, [h.x + 1.5, h.y - 0.15, h.z + 3.1], [h.x, h.y - 0.42, h.z]); } };
 }
 
 const FN = [s_hook, s_walk, s_burrs, s_scope, s_micro, s_copy, s_loom, s_press, s_rip, s_end];
