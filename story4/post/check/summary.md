@@ -69,3 +69,4 @@
 | queue.json | grow-bounce | PASS |  |
 | queue.json | red-light-22 | FAIL | NO CLIP SCAN |
 | queue.json | split-escape | PASS |  |
+| queue.json | feather-drop | PASS |  |
