@@ -35,12 +35,13 @@ T = dict(
     flicker=18.0,
     ui_text_frac=0.15,   # bottom zone starts at 77% height (Shorts title/channel/description), right 13% buttons
     lufs_lo=-17.0, lufs_hi=-11.0,
-    dur_max=45.0,
+    dur_min=0.0, dur_max=28.0,   # growth rules 16 Dec: explainers 18-25 s (hard 28 s); story profile 55-90 s
 )
 
 
 # lab physics/race sims: one continuous shot on a dark background is the format, so relax those rules
-PROFILES = dict(sim=dict(dark_frac=1.01, still_run_s=4.0, first_motion=0.6, shot_max_s=999))
+PROFILES = dict(sim=dict(dark_frac=1.01, still_run_s=4.0, first_motion=0.6, shot_max_s=999, dur_max=60.0),
+                story=dict(dur_min=55.0, dur_max=90.0, shot_max_s=3.5))
 
 
 def frames(path):
@@ -206,7 +207,7 @@ def check(path, sheet=None, strict=False):
     if m["flicker_max"] > T["flicker"]: warns.append(f"FLICKER: brightness jump {m['flicker_max']} without a cut")
     if m["ui_text_frac"] > T["ui_text_frac"]: fails.append(f"TEXT UNDER SHORTS BUTTONS: {m['ui_text_frac']:.0%} of frames")
     if lufs is None or not (T["lufs_lo"] <= lufs <= T["lufs_hi"]): fails.append(f"LOUDNESS {lufs} LUFS (want -14)")
-    if m["dur"] > T["dur_max"]: warns.append(f"TOO LONG: {m['dur']} s (keep under {T['dur_max']:.0f} s)")
+    if not (T["dur_min"] <= m["dur"] <= T["dur_max"]): fails.append(f"LENGTH {m['dur']} s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone")
     m["fails"] = fails; m["warns"] = warns; m["pass"] = not fails
     # per-second worst spots for the human/Claude review
     worst = []
@@ -239,9 +240,9 @@ def check(path, sheet=None, strict=False):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("reel"); ap.add_argument("--profile", choices=sorted(PROFILES)); ap.add_argument("--sheet"); ap.add_argument("--json"); ap.add_argument("--strict", action="store_true")
+    ap.add_argument("reel"); ap.add_argument("--profile", choices=sorted(PROFILES) + ["default"]); ap.add_argument("--sheet"); ap.add_argument("--json"); ap.add_argument("--strict", action="store_true")
     a = ap.parse_args()
-    if a.profile: T.update(PROFILES[a.profile])
+    if a.profile in PROFILES: T.update(PROFILES[a.profile])
     m = check(a.reel, a.sheet, a.strict)
     if m is None:
         print("could not read", a.reel); sys.exit(2)
