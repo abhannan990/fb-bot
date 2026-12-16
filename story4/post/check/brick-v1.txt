@@ -1,5 +1,4 @@
-blob 11f919af45-38a84d3d-r previews/reels3/brick-v1.mp4
-{"file": "brick-v1.mp4", "dur": 23.46, "fps": 24.0, "frames": 563, "res_med": -0.73, "soft_frac": 0.0, "luma_med": 103.6, "dark_frac": 0.034, "black_run_s": 0.0, "noise_med": 0.64, "noisy_frac": 0.0, "still_run_s": 0.62, "first_s_motion": 15.71, "first_s_cut": true, "shots": 11, "avg_shot_s": 2.13, "flicker_max": 29.2, "ui_text_frac": 0.09, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -15.0, "pass": false}
-FAIL brick-v1.mp4
-  - FAIL STORY NOT CONFIRMED: review.md needs a line 'Story complete: <question> -> <answer> -> <payoff>' (person 16 Dec: 21 s reels felt cut off)
-  - warn FLICKER: brightness jump 29.2 without a cut
+blob 0ff90db664-38a84d3d-r previews/reels3/brick-v1.mp4
+{"file": "brick-v1.mp4", "dur": 28.58, "fps": 24.0, "frames": 686, "res_med": -0.76, "soft_frac": 0.087, "luma_med": 112.0, "dark_frac": 0.029, "black_run_s": 0.0, "noise_med": 0.67, "noisy_frac": 0.0, "still_run_s": 0.75, "first_s_motion": 16.83, "first_s_cut": true, "shots": 11, "avg_shot_s": 2.6, "flicker_max": 29.5, "ui_text_frac": 0.074, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -15.5, "pass": true}
+PASS brick-v1.mp4
+  - warn FLICKER: brightness jump 29.5 without a cut
