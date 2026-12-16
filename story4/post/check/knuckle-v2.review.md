@@ -10,3 +10,4 @@
 - 14.6-17.8 joint macro, fluid -> gas bubble: OK (lights fixed from overexposed white; yellow arrow hidden in 2nd angle)
 - 17.8-19.8 stopwatch 0.31 s: OK
 - 19.8-21.3 Want proof? doctor face + cracking, loops to frame 1: OK (head lifted via neck offset on the mocap; was bowed)
+- Story complete: Does knuckle cracking cause arthritis? -> one doctor cracked only his left hand for 60 years (36,000+ cracks), then X-rayed both hands -> no arthritis in either hand, an Ig Nobel Prize, and the crack is a gas bubble forming in the joint fluid in under a third of a second; loop line "Want proof?" runs into frame 1 (re-watched 16 Dec under rule 0, 9 lines / 60 words, ends on the payoff, not cut off)
