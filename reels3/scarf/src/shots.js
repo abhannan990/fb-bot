@@ -48,6 +48,7 @@ function crew({ scarf = true, raw = false, enemy = false } = {}) {
   const plane = biplane({ enemy });
   const p = makeReal({ who: 'real_dad', height: 1.8, idle: [0.5, 0.25], iris: 0x4a5a6a });
   p.meshes.forEach(m => { if (m.material && /suit/i.test(m.name + m.material.name)) { m.material = m.material.clone(); m.material.color = new THREE.Color(0xd09a68); } });
+  p.meshes.forEach(m => { if (/shoe|boot/i.test(m.name + ' ' + (m.material?.name || ''))) m.visible = false; });   /* 16 Dec: his shoes poked out under the fuselage in wide shots */
   flyingHelmet(p); const gg = goggles(p);
   const sc = scarf ? silkScarf(p) : null; const rn = raw ? rawNeck(p) : null;
   const NOC = new URLSearchParams(location.search).get('noconf');

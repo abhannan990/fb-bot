@@ -78,7 +78,7 @@ export function biplane({ enemy = false } = {}) {
     const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.1, 24), dark); wh.rotation.z = Math.PI / 2; wh.position.set(s * 0.5, -1.5, 1.2); g.add(wh);
   }
   // tail
-  const fin = slab([[0, -3.6], [0.0, -4.3], [0.55, -4.3], [0.5, -3.8]].map(([y, z]) => [z, y]), 0.04, enemy ? std(0x1a1a1a) : std(0xe8e4da), 0.02); fin.rotation.set(0, 0, Math.PI / 2); fin.position.set(0, -0.2, 0); g.add(fin);
+  const fin = slab([[0, -3.6], [0.0, -4.3], [0.55, -4.3], [0.5, -3.8]], 0.04, enemy ? std(0x1a1a1a) : std(0xe8e4da), 0.02); fin.rotation.set(0, 0, Math.PI / 2); fin.position.set(0, -0.2, 0); g.add(fin);
   if (!enemy) { [0xb8201a, 0xf2efe6, 0x1d3a7a].forEach((c, i) => { const st = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.65), std(c, { side: THREE.DoubleSide })); st.position.set(0, 0.05, -4.05 - i * 0.16 + 0.16); st.rotation.y = Math.PI / 2; g.add(st); }); }
   else { const c = ironCross(0.5); c.rotation.y = Math.PI / 2; c.position.set(0.03, 0.05, -3.95); g.add(c); const c2 = c.clone(); c2.rotation.y = -Math.PI / 2; c2.position.x = -0.03; g.add(c2); }
   const tp = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.05, 0.7), [wingUnder, wingUnder, wingTop, wingUnder, wingUnder, wingUnder]); tp.position.set(0, -0.2, -3.9); g.add(tp);
