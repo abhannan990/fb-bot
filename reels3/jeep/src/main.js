@@ -11,7 +11,8 @@ const WIDE = new URLSearchParams(location.search).has('wide');
 const W = WIDE ? 1280 : 720, H = WIDE ? 720 : 1280;
 document.getElementById('stage').style.width = W + 'px'; document.getElementById('stage').style.height = H + 'px'; if (WIDE) document.body.classList.add('wide');
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(1);
+const PR = Math.max(1, window.devicePixelRatio || 1); // clarity_patch: DPR=1.5 -> real 1080x1920
+renderer.setPixelRatio(PR);
 renderer.setSize(W, H);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
@@ -83,6 +84,7 @@ export function makeStage({ shadowSize = 3, sunDir = [-3, 6, 4], sun = 2.3 } = {
 // ---------- post ----------
 const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
 const composer = new EffectComposer(renderer, rt);
+composer.setPixelRatio(PR); composer.setSize(W, H);
 const dummyScene = new THREE.Scene(), dummyCam = new THREE.PerspectiveCamera();
 const renderPass = new RenderPass(dummyScene, dummyCam);
 const bokeh = new BokehPass(dummyScene, dummyCam, { focus: 2, aperture: 0.002, maxblur: 0.01 });
@@ -119,7 +121,7 @@ const flashEl = document.getElementById('flash');
 const gfxEl = document.getElementById('gfx'); let gfxLast = null;
 const built = new Map();
 function getShot(i) {
-  if (!built.has(i)) built.set(i, SHOTS[i].build({ makeStage, W, H }));
+  if (!built.has(i)) { for (const k of [...built.keys()]) if (Math.abs(k - i) > 1) { const sc = built.get(k).scene; sc && sc.traverse(o => { o.geometry && o.geometry.dispose(); }); built.delete(k); } built.set(i, SHOTS[i].build({ makeStage, W, H })); }
   return built.get(i);
 }
 

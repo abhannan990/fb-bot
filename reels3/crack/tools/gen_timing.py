@@ -18,7 +18,7 @@ if os.path.exists(TL):
                 caps.append([round(cur[0]['s'], 3), text, round(cur[-1]['e'], 3)]); cur = []
         if cur: caps.append([round(cur[0]['s'], 3), ' '.join(x['w'] for x in cur), round(cur[-1]['e'], 3)])
         end = l['end']
-    FIX = {'three hundred and forty': '340', 'six hundred metres': '600 metres'}
+    FIX = {'three hundred and forty': '340', 'six hundred metres': '600 metres', 'How?': ''}
     out = []
     for c in caps:
         if c[1] in FIX:

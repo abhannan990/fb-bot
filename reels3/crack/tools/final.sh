@@ -1,6 +1,7 @@
 #!/bin/bash
 # Full render of the bank reel: 4 parallel parts -> AI clips spliced (captions re-laid on top) -> mix -> 1080x1920
 set -e
+export DPR=${DPR:-1.5}   # clarity_patch: real 1080x1920 render, no upscale
 cd "$(dirname "$0")/.."; REPO=../..; O=/tmp/bankfin; rm -rf $O; mkdir -p $O
 END=$(python3 -c "import json;b=json.load(open('../../witness/bank/shots.json'))['beats'][-1];print(b['start']+b['dur'])"); P=4; S=$(python3 -c "print($END/$P)")
 for i in $(seq 0 $((P-1))); do
@@ -19,7 +20,7 @@ cur=$O/base.mp4; k=0
 while read n st du off; do [ -z "$n" ] && continue
   f0=$((10#$(ls $O/t_$n | sort | head -1 | sed "s/f_//; s/.png//")))
   ffmpeg -nostdin -v error -y -ss $off -t $du -i $REPO/previews/ai/hf/bank_$n.mp4 -framerate 24 -start_number $f0 -i $O/t_$n/f_%05d.png -filter_complex \
-    "[0:v]fps=24,scale=740:1280:flags=lanczos,crop=720:1280,setpts=PTS-STARTPTS[a];[a][1:v]overlay=0:0:shortest=1,format=yuv420p" -c:v libx264 -crf 16 $O/ai_$n.mp4
+    "[0:v]fps=24,scale=1110:1920:flags=lanczos,crop=1080:1920,unsharp=5:5:0.6,setpts=PTS-STARTPTS[a];[a][1:v]overlay=0:0:shortest=1,format=yuv420p" -c:v libx264 -crf 16 $O/ai_$n.mp4
   ffmpeg -nostdin -v error -y -i $cur -itsoffset $st -i $O/ai_$n.mp4 -filter_complex "[0:v][1:v]overlay=0:0:eof_action=pass:enable='between(t,$st,$st+$du-0.02)'" -c:v libx264 -crf 16 $O/s$k.mp4
   cur=$O/s$k.mp4; k=$((k+1))
 done <<< "$AI"

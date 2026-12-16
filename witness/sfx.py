@@ -411,6 +411,12 @@ def build(shots, total, dies, rng=np.random.default_rng(3), cue=None):
                 if j >= L: break
                 m = L - j; q = tt[:m]
                 y[j:] += (lp(nz[j:], 3500) * np.exp(-q * 70) * 0.9 + np.sin(2 * np.pi * 70 * q) * np.exp(-q * 30) * 0.8)
+        elif kind == 'ncrack':   # supersonic bullet crack: N-wave (sharp rise, ramp down, sharp return) + short slap echo
+            nw = np.where(tt < 0.0012, 1 - 2 * tt / 0.0012, 0.0) * np.minimum(1, tt / 0.00004)
+            y = (nw - lp(nw, 300)) * 1.4 + bp(nz, 2500, 9000) * np.exp(-tt * 160) * 0.6
+            d = int(0.045 * SR); e = np.zeros(L); e[d:] = y[:-d] * 0.35; d2 = int(0.11 * SR); e[d2:] += y[:-d2] * 0.15; y = y + lp(e, 4000)
+        elif kind == 'thump':    # distant rifle report: dull low boom + rolling tail
+            y = lp(nz, 260) * np.exp(-tt * 9) * 1.6 + np.sin(2 * np.pi * 55 * tt) * np.exp(-tt * 14) * 0.9 + lp(nz, 600) * np.exp(-tt * 2.2) * 0.25
         elif kind == 'scrape':   # metal grinding on concrete
             y = bp(nz, 700, 5000) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * tt)) * np.minimum(1, tt / 0.03) * np.exp(-tt * 1.3) * 1.2 + lp(nz, 150) * np.exp(-tt * 3) * 0.8
         elif kind == 'motor':    # electric turret motor whir

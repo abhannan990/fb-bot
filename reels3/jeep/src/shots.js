@@ -194,3 +194,4 @@ function s_end({ makeStage }) {
 
 const BUILD = [s_hook, s_road, s_glass, s_trap, s_neck, s_pov, s_weld, s_snap, s_end];
 export const SHOTS = BUILD.map((build, i) => ({ start: B(i), end: B(i) + D(i), build, cuts: [] }));
+export const BUILDERS = { s_hook, s_road, s_glass, s_trap, s_neck, s_pov, s_weld, s_snap, s_end };

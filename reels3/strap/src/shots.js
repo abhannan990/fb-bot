@@ -196,3 +196,4 @@ function s_end({ makeStage }) {
 
 const BUILD = [s_hook, s_night, s_tight, s_blast, s_sail, s_neck, s_open, s_t1, s_end];
 export const SHOTS = BUILD.map((build, i) => ({ start: B(i), end: B(i) + D(i), build, cuts: i === 5 ? [D(5) * 0.5] : [] }));
+export const BUILDERS = { s_hook, s_night, s_tight, s_blast, s_sail, s_neck, s_open, s_t1, s_end };

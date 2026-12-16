@@ -250,3 +250,4 @@ function s_end({ makeStage }) {
 
 const BUILD = [s_hook, s_enemy, s_scan, s_raw, s_silk, s_oil, s_wipe, s_six, s_end];
 export const SHOTS = BUILD.map((build, i) => ({ start: B(i), end: B(i) + D(i), build, cuts: [] }));
+export const BUILDERS = { s_hook, s_enemy, s_scan, s_raw, s_silk, s_oil, s_wipe, s_six, s_end };

@@ -79,12 +79,11 @@ export function post() {
 export function helmet() {
   const prof = [[0, 1], [0.3, 0.975], [0.58, 0.885], [0.79, 0.72], [0.92, 0.5], [0.985, 0.25], [1.0, 0.05], [1.03, -0.03], [1.1, -0.085], [1.15, -0.11]].map(([r, y]) => new THREE.Vector2(r, y));
   const geo = new THREE.LatheGeometry(prof, 64);
-  const col = noiseTex(31, '#4a4f2c', 0.16, 9000, 512, [2, 2]); const bump = noiseTex(32, '#808080', 0.7, 14000, 512, [3, 3], false, [0.6, 1.6]);
-  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: col, bumpMap: bump, bumpScale: 0.6, roughness: 0.78, metalness: 0.2, side: THREE.DoubleSide }));
-  m.scale.set(0.15, 0.13, 0.17); m.castShadow = true;
-  const strap = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.008, 6, 40, Math.PI), new THREE.MeshStandardMaterial({ color: 0x6b5a3a, roughness: 0.9 }));
-  strap.rotation.set(0, Math.PI / 2, Math.PI); strap.position.y = -0.01; strap.scale.set(1, 0.7, 1);
-  const h = new THREE.Group(); h.add(m); return h;
+  const col = noiseTex(31, '#6b7440', 0.14, 9000, 512, [2, 2]); const bump = noiseTex(32, '#808080', 0.7, 14000, 512, [3, 3], false, [0.6, 1.6]);
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: col, bumpMap: bump, bumpScale: 0.6, roughness: 0.55, metalness: 0.35, side: THREE.DoubleSide })); m.castShadow = true;
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.035, 8, 64), new THREE.MeshStandardMaterial({ color: 0x8a8a70, roughness: 0.35, metalness: 0.8 })); rim.rotation.x = Math.PI / 2; rim.position.y = -0.11;
+  const inner = new THREE.Group(); inner.add(m, rim); inner.scale.set(0.15, 0.13, 0.17);
+  const h = new THREE.Group(); h.add(inner); return h;
 }
 
 // bolt-action rifle on a bipod, muzzle toward +z (local), muzzle point at h.muzzle
@@ -138,7 +137,7 @@ const CONE_FS = `uniform float uT, uOp; uniform vec3 uC; varying vec3 vN, vV; va
   void main(){ float rim = pow(1.0-abs(dot(vN,vV)), 2.2); float rings = 0.55+0.45*sin(vA*60.0 - uT*30.0); float fade = smoothstep(0.0,0.08,1.0-vA)*smoothstep(0.0,0.6,vA+0.15);
     float a = (0.12 + 0.88*rim) * rings * fade * uOp; gl_FragColor = vec4(uC*a, a); }`;
 export function machCone(color = 0xbfe4ff) {
-  const geo = new THREE.CylinderGeometry(0.0001, 1, 1, 64, 24, true); geo.translate(0, -0.5, 0); geo.rotateX(Math.PI / 2); geo.rotateY(Math.PI);  // apex at 0, opens to -z
+  const geo = new THREE.CylinderGeometry(0.0001, 1, 1, 64, 24, true); geo.translate(0, -0.5, 0); geo.rotateX(Math.PI / 2);  // apex at 0, opens to -z
   const mat = new THREE.ShaderMaterial({ uniforms: { uT: { value: 0 }, uOp: { value: 1 }, uC: { value: new THREE.Color(color) } }, vertexShader: CONE_VS, fragmentShader: CONE_FS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
   const m = new THREE.Mesh(geo, mat); m.frustumCulled = false;
   const g = new THREE.Group(); g.add(m);
@@ -176,7 +175,7 @@ export function boatScene(scene) {
   const water = new THREE.Mesh(new THREE.PlaneGeometry(300, 300, 1, 1), new THREE.MeshStandardMaterial({ color: 0x1d3446, roughness: 0.35, metalness: 0.2, envMapIntensity: 0.4, normalMap: noiseTex(81, '#8080ff', 0.25, 14000, 512, [30, 30], false, [1, 3]), normalScale: new THREE.Vector2(0.4, 0.4) }));
   water.rotation.x = -Math.PI / 2; scene.add(water);
   const boat = new THREE.Group(); const hullM = new THREE.MeshStandardMaterial({ color: 0x55604a, roughness: 0.6 });
-  const hull = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.15, 4, 16, 1), hullM); hull.rotation.x = Math.PI / 2; hull.scale.set(1, 1, 0.45); hull.position.y = 0.1; boat.add(hull);
+  const hull = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.6, 4, 16, 1), new THREE.MeshStandardMaterial({ color: 0xd8d2c0, roughness: 0.5 })); hull.rotation.x = Math.PI / 2; hull.scale.set(1, 1, 0.45); hull.position.y = 0.1; boat.add(hull);
   const cab = new THREE.Mesh(new RoundedBoxGeometry(0.8, 0.5, 1.0, 3, 0.08), new THREE.MeshStandardMaterial({ color: 0x6b7558, roughness: 0.7 })); cab.position.set(0, 0.5, -0.4); boat.add(cab);
   scene.add(boat);
   const wakeM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false });

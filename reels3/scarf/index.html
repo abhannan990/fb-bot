@@ -9,10 +9,11 @@
   #stage { position: relative; width: 720px; height: 1280px; }
   canvas { display: block; }
   #cap {
-    position: absolute; left: 0; right: 0; top: 968px; text-align: center;
-    font: 700 44px/1.1 'Cap', sans-serif; color: #fff; letter-spacing: -0.3px;
+    position: absolute; left: 36px; right: 36px; top: 840px; text-align: center;
+    font: 700 56px/1.1 'Cap', sans-serif; color: #fff; letter-spacing: -0.3px;
     text-shadow: 0 0 2px rgba(0,0,0,.55), 0 3px 10px rgba(0,0,0,.55), 0 0 22px rgba(0,0,0,.25);
     -webkit-text-stroke: 0.6px rgba(0,0,0,.25);
+    -webkit-text-stroke: 5px #000; paint-order: stroke fill; /* clarity_patch */
   }
   @font-face { font-family: 'Lab'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2') format('woff2'); font-weight: 900; }
   #lab { position: absolute; left: 50%; top: 210px; white-space: nowrap; transform-origin: 50% 50%;
@@ -22,7 +23,7 @@
   #flash { position: absolute; inset: 0; pointer-events: none; }
   #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
   #hud { position: fixed; left: 730px; top: 10px; color: #aaa; font: 13px monospace; }
-  body.wide #cap { top: 606px; font-size: 34px; }
+  body.wide #cap { top: 612px; font-size: 32px; color: #fff; text-transform: none; letter-spacing: 0; font-family: 'Cap', sans-serif; font-weight: 700; -webkit-text-stroke: 4px #000; paint-order: stroke fill; text-shadow: 0 3px 10px rgba(0,0,0,.9); }
   body.wide #hud { display: none; }
   body.wide #lab { top: 52px; font-size: 44px !important; }
 </style>

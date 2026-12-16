@@ -55,6 +55,17 @@ if (mode === 'stills') {
   fs.mkdirSync(a, { recursive: true });
   const fps = Number(b), n0 = Math.round(Number(c) * fps), n1 = Math.round(Number(d) * fps);
   for (let n = n0; n < n1; n++) { await page.evaluate(t => window.renderAt(t), n / fps); fs.writeFileSync(path.join(a, `f_${String(n).padStart(5, '0')}.png`), await shot()); }
+} else if (mode === 'vranges') {     // node render.mjs vranges out_dir fps "i:from:to,i:from:to" -> out_dir/seg_<i>.mp4 (one browser session)
+  fs.mkdirSync(a, { recursive: true }); const fps = Number(b);
+  for (const spec of c.split(',')) {
+    const [i, f0, f1] = spec.split(':'); const n0 = Math.round(Number(f0) * fps), n1 = Math.round(Number(f1) * fps); const out = path.join(a, `seg_${String(i).padStart(3, '0')}.mp4`);
+    if (fs.existsSync(out) && fs.statSync(out).size > 1000) continue;
+    const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'png', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', out + '.tmp.mp4'], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const T0 = Date.now();
+    for (let n = n0; n < n1; n++) { await page.evaluate(t => window.renderAt(t), n / fps); const buf = await shot(); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); }
+    ff.stdin.end(); await new Promise(r => ff.on('close', r)); fs.renameSync(out + '.tmp.mp4', out);
+    console.log(`seg ${i} ${n1 - n0} frames ${((Date.now() - T0) / Math.max(1, n1 - n0)).toFixed(0)} ms/frame`);
+  }
 } else {
   const fps = Number(b || 30), dur = await page.evaluate(() => window.DURATION);
   const from = Number(c || 0), to = Math.min(Number(d || dur), dur);
