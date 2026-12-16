@@ -190,7 +190,7 @@ function s_count({ makeStage, W, H }) {
   return { scene: w.scene, camera: c, update(t) {
     w.W.update(t); fly(w, -1); w.R.fire(t - t0);
     w.S.set(0, 0);
-    place(c, [0.35, 1.28, 1.1], [-2.0, 3.0, -40]); addShake(c, t, 0.9, 11);
+    { const kp = easeInOut(range(t, 0, 3.6)); place(c, [lerp(1.3, -0.6, kp), lerp(1.45, 1.2, kp), lerp(1.6, 0.8, kp)], [lerp(-0.5, -3.5, kp), 3.0, -40]); } addShake(c, t, 0.9, 11);
     const run = t >= t0 ? Math.min(t - t0, gap) : 0;
     let g = stopwatch(W, H, run, easeOut(range(t, 0.1, 0.4)), t - t0 >= gap ? '#46e07a' : '#fff');
     if (t > t0 && t < t0 + 0.5) g += tag(c, W, H, V(0.2, 1.2, -0.6), 'CRACK', '#ff6a5a', undefined, 26);
@@ -230,12 +230,12 @@ function s_close({ makeStage, W, H }) {
 }
 
 // ============ 11: end - the empty helmet at dusk, slow push, comment question ============
-function s_end({ makeStage, W, H }) {
-  const w = world(makeStage); const c = cam(W > H ? 32 : 38); const d = D(11);
+function s_end({ makeStage, W, H }) {   // the hook's own view of the helmet on the sandbags (the low side view made it look like it floats)
+  const w = world(makeStage); const c = cam(W > H ? 34 : 46); const d = D(11);
   return { scene: w.scene, camera: c, update(t) {
     w.W.update(t); fly(w, -1); w.S.set(0, 0);
-    const k = easeOut(range(t, 0, d)); place(c, [lerp(1.2, 0.75, k), lerp(0.95, 0.92, k), lerp(1.6, 1.0, k)], [0, 1.0, 0]); addShake(c, t, 0.6, 14);
-    return DUSK({ dof: { focus: lerp(3.0, 2.0, k), aperture: 0.0015, maxblur: 0.008 } });
+    const k = easeInOut(range(t, 0, d)); place(c, [lerp(-0.95, -0.6, k), lerp(1.45, 1.25, k), lerp(2.0, 1.2, k)], [0.9, 1.1, -5]); addShake(c, t, 1.2, 1);
+    return DUSK({ dof: { focus: 6, aperture: 0.0008, maxblur: 0.006 } });
   } };
 }
 

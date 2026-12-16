@@ -174,6 +174,11 @@ window.renderAt = (t) => {
   return idx;
 };
 
+// clipping test (16 Dec): pose the shot at t (no render) and check every attached item against the posed skin
+const { clipScan } = await import('./clipcheck.js');
+window.clipAt = (t) => { let idx = SHOTS.findIndex(s => t >= s.start && t < s.end); if (idx < 0) idx = SHOTS.length - 1;
+  const def = SHOTS[idx], shot = getShot(idx); shot.update(t - def.start, t); shot.scene.updateMatrixWorld(true); return { t, shot: idx, hits: clipScan(shot.scene) }; };
+
 // interactive preview: ?t=12.3 for a still, otherwise realtime playback
 const qs = new URLSearchParams(location.search);
 window.ready = document.fonts.ready.then(() => true);

@@ -41,17 +41,46 @@ export function m1Helmet(p, { scale = 1, lift = 0 } = {}) {
   const pivot = new THREE.Group(); const cW = W(V(0, 0.038, -0.022));
   const backW = W(V(0, 0.0, -0.17)); pivot.position.copy(toHead(backW)); pivot.quaternion.copy(qHead);
   helmet.position.copy(V(0, 0.03 + lift, -0.02 + 0.17)); helmet.rotation.x = -0.03; helmet.scale.setScalar(scale); pivot.add(helmet); H.add(pivot);   // sits low, brim shading the brows
+  // autoFitShell (16 Dec clipping test: the back of the shell sat 19 mm inside this actor's skull): grow the shell + rim
+  // uniformly until every shell vertex clears the posed scalp by 4 mm
+  { const bodyM = (() => { let b = null; p.root.traverse(o => { if (o.isSkinnedMesh && o.material && /\.body$/.test(o.material.name)) b = o; }); return b; })();
+    if (bodyM) { pivot.updateMatrixWorld(true); const c = shell.localToWorld(V()), pa = bodyM.geometry.attributes.position, sc = [], v = V();
+      for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i); bodyM.applyBoneTransform(i, v); v.applyMatrix4(bodyM.matrixWorld); if (v.distanceTo(c) < 0.2 && F.local(v).y > 0.03) sc.push(v.clone().sub(c)); }   // skull above the ears only (ears under the M1 sides are normal) }
+      const sp = shell.geometry.attributes.position, w = V(), base = helmet.position.clone();
+      const worst = () => { pivot.updateMatrixWorld(true); const c2 = shell.localToWorld(V()); let m = 0;
+        for (let i = 0; i < sp.count; i += 2) { w.fromBufferAttribute(sp, i); shell.localToWorld(w); w.sub(c2); const r = w.length(), d = w.clone().divideScalar(r);
+          for (const q0 of sc) { const q = q0.clone().add(c).sub(c2), rq = q.length(); if (q.dot(d) > rq * 0.995 && rq + 0.004 - r > m) m = rq + 0.004 - r; } } return m; };
+      let shift = 0; for (; shift <= 0.04; shift += 0.004) { helmet.position.set(base.x, base.y + shift * 0.25, base.z - shift); if (worst() <= 0) break; }   // slide back (+ a little up) until the skull clears
+      if (shift > 0.04) { helmet.position.copy(base); }
+      helmet.userData.fit = shift; } }
   // ----- chin strap: projected onto the real skin of this head -----
   const body = (() => { let b = null; p.root.traverse(o => { if (o.isSkinnedMesh && o.material && /\.body$/.test(o.material.name)) b = o; }); return b; })();
   const pa = body.geometry.attributes.position, skin = [], v = V();
-  for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i); body.applyBoneTransform(i, v); const w = v.clone().applyMatrix4(body.matrixWorld); const l = F.local(w); if (l.y < 0.04 && l.y > -0.16 && l.z > -0.06) skin.push(l); }
+  const jkI = body.morphTargetDictionary && body.morphTargetDictionary.jawOpen, jaw = [], JA = jkI !== undefined ? body.geometry.morphAttributes.position[jkI] : null;
+  for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i); body.applyBoneTransform(i, v); const w = v.clone().applyMatrix4(body.matrixWorld); const l = F.local(w); if (l.y < 0.04 && l.y > -0.16 && l.z > -0.06) { skin.push(l); if (JA && Math.abs(JA.getY(i)) + Math.abs(JA.getZ(i)) > 0.002) jaw.push(l); } }
   const C0 = V(0, -0.02, -0.01);
   const onSkin = (l, off = 0.004) => { let best = null, bd = 1e9; for (const s of skin) { const d = s.distanceToSquared(l); if (d < bd) { bd = d; best = s; } } const n = best.clone().sub(C0).normalize(); return best.clone().addScaledVector(n, off); };
-  let chin = null; for (const s of skin) if (Math.abs(s.x) < 0.01 && s.z > 0.02 && (!chin || s.y < chin.y)) chin = s;
+  let chin = null; for (const s of skin) if (Math.abs(s.x) < 0.012 && s.y < -0.06 && s.y > -0.15 && (!chin || s.z > chin.z)) chin = s;   // chin TIP (most forward point below the mouth), not the throat
   const cy = chin ? chin.y : -0.1, cz = chin ? chin.z : 0.05;
-  const ribbon = (ptsL, width, m) => { const curve = new THREE.CatmullRomCurve3(ptsL); const N = 60, pos = [], uv = [], idx = [];
-    for (let k = 0; k <= N; k++) { const u = k / N, c = curve.getPoint(u), tg = curve.getTangent(u), n = c.clone().sub(C0).normalize(), sd = V().crossVectors(tg, n).normalize();
-      const a = c.clone().addScaledVector(sd, width / 2), b = c.clone().addScaledVector(sd, -width / 2); pos.push(a.x, a.y, a.z, b.x, b.y, b.z); uv.push(0, u * 8, 1, u * 8); if (k < N) { const o = k * 2; idx.push(o, o + 1, o + 2, o + 1, o + 3, o + 2); } }
+  // 16 Dec fix (person: strap went INSIDE the cheek): every ribbon edge point is pushed out along its ray from the head
+  // centre and clamped 3-6 mm above the nearby skin (vertices within 2.5 cm, ~10 deg cone)
+  const SK = skin.map(s => { const d = s.clone().sub(C0), r = d.length(); return [d.divideScalar(r), r]; });
+  // surface radius along the ray = the skin vertex closest to the ray (NOT the highest nearby one: that picked the ear and floated the strap)
+  // project onto the local skin surface: mean of the 8 nearest skin vertices, pushed 4 mm out from the head centre (smooth, no snapping)
+  const projK = (q, off = 0.004) => { const best = []; for (const s of skin) { const d = s.distanceToSquared(q); if (best.length < 8 || d < best[7][0]) { best.push([d, s]); best.sort((a, b) => a[0] - b[0]); if (best.length > 8) best.pop(); } }
+    const m = V(); best.forEach(b => m.add(b[1])); m.multiplyScalar(1 / best.length); return m.addScaledVector(m.clone().sub(C0).normalize(), off); };
+  const liftOut = q => projK(q);
+  const pushOut = q => projK(q);
+  const ribbon = (ptsL, width, m, snug = false) => { const curve = new THREE.CatmullRomCurve3(ptsL); const N = 80, pos = [], uv = [], idx = [];
+    let C = []; for (let k = 0; k <= N; k++) { const c = curve.getPoint(k / N); C.push(snug ? liftOut(c) : c); }
+    if (snug) for (let pass = 0; pass < 4; pass++) C = C.map((c, k) => (k === 0 || k === N) ? c : projK(C[k - 1].clone().add(C[k + 1]).add(c.clone().multiplyScalar(2)).multiplyScalar(0.25)));
+    let A = [], Bv = [];
+    for (let k = 0; k <= N; k++) { const c = C[k], tg = C[Math.min(N, k + 1)].clone().sub(C[Math.max(0, k - 1)]).normalize(), n = c.clone().sub(C0).normalize(), sd = V().crossVectors(tg, n).normalize();
+      let a = c.clone().addScaledVector(sd, width / 2), b = c.clone().addScaledVector(sd, -width / 2); if (snug) { a = pushOut(a); b = pushOut(b); } A.push(a); Bv.push(b); }
+    const sm = P => P.map((p, k) => (k === 0 || k === N) ? p : P[k - 1].clone().add(P[k + 1]).add(p.clone().multiplyScalar(2)).multiplyScalar(0.25));
+    if (snug) for (let pass = 0; pass < 4; pass++) { A = sm(A); Bv = sm(Bv); }   // smooth both edges (no jagged outline)
+    for (let k = 0; k <= N; k++) { const u = k / N, a = A[k], b = Bv[k];
+      pos.push(a.x, a.y, a.z, b.x, b.y, b.z); uv.push(0, u * 8, 1, u * 8); if (k < N) { const o = k * 2; idx.push(o, o + 1, o + 2, o + 1, o + 3, o + 2); } }
     const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); gg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); gg.setIndex(idx); gg.computeVertexNormals();
     return new THREE.Mesh(gg, m); };
   const web = canvasTex(64, 256, (x, w, h) => { x.fillStyle = '#a89a6c'; x.fillRect(0, 0, w, h); for (let i = 0; i < h; i += 3) { x.fillStyle = `rgba(0,0,0,${0.08 + 0.06 * Math.sin(i)})`; x.fillRect(0, i, w, 1); } x.fillStyle = 'rgba(0,0,0,0.25)'; x.fillRect(0, 0, 5, h); x.fillRect(w - 5, 0, 5, h); }, [1, 1]);
@@ -59,11 +88,18 @@ export function m1Helmet(p, { scale = 1, lift = 0 } = {}) {
   const webMat = new THREE.MeshStandardMaterial({ map: web, roughness: 0.9, side: THREE.DoubleSide, emissive: 0xffb060, emissiveIntensity: 0.1 });
   // world->head-frame-local helper for the ribbon (built in head-frame local metres, then placed under the Head bone)
   const frameGroup = new THREE.Group(); frameGroup.position.copy(toHead(F.E)); frameGroup.quaternion.copy(qHead); H.add(frameGroup);
-  const closed = []; const side = sx => [V(sx * 0.08, 0.014, -0.03), V(sx * 0.077, -0.008, -0.028), V(sx * 0.069, -0.04, -0.018), V(sx * 0.056, -0.075, 0.0), V(sx * 0.03, cy + 0.008, cz - 0.025)];
-  const L = side(1).map((q, i) => i < 2 ? q.clone().add(V(0.004, 0, 0)) : onSkin(q)), R = side(-1).map((q, i) => i < 2 ? q.clone().add(V(-0.004, 0, 0)) : onSkin(q));
-  const under = onSkin(V(0, cy - 0.006, cz - 0.022), 0.005);
+  // route measured on the real face (16 Dec): helmet bale in front of the ear -> down the cheek -> over the jaw -> UNDER the chin
+  // (chin tip ~y -0.10, chin underside ~y -0.125; the throat starts ~y -0.135 and the strap must never go there)
+  // route measured on real_dad (chin tip y -0.10, z 0.022), shifted to THIS actor's chin tip (most forward jaw-moving vertex near the midline)
+  // the chin underside = where the outer midline profile drops >1.8 cm in depth (chin -> throat); dad: y -0.13, z 0.012
+  let cutY = null, cutZ = null, prevZ = null;
+  for (let y = -0.06; y > -0.2; y -= 0.004) { let mz = null; for (const q of skin) if (Math.abs(q.x) < 0.007 && q.y <= y && q.y > y - 0.004 && (mz === null || q.z > mz)) mz = q.z;
+    if (mz === null) continue; if (prevZ !== null && prevZ - mz > 0.018) { cutY = y; cutZ = prevZ; break; } prevZ = mz; }
+  const dy = cutY !== null ? clamp(cutY + 0.13, -0.035, 0.035) : 0, dz = cutZ !== null ? clamp(cutZ - 0.012, -0.03, 0.03) : 0;
+  const closed = []; const side = sx => [V(sx * 0.08, 0.014, -0.03), V(sx * 0.078, -0.015, -0.027), V(sx * 0.07, -0.05 + dy * 0.5, -0.014 + dz * 0.5), V(sx * 0.056, -0.084 + dy, -0.002 + dz), V(sx * 0.034, -0.104 + dy, 0.01 + dz)];
+  const L = side(1), R = side(-1); const under = V(0, -0.117 + dy, 0.014 + dz);   // just behind the chin point, not on the throat
   closed.push(...L, under, ...R.reverse());
-  const strapC = ribbon(closed, 0.019, webMat); frameGroup.add(strapC);
+  const strapC = ribbon(closed, 0.017, webMat, true); frameGroup.add(strapC);
   const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.012, 0.005), new THREE.MeshStandardMaterial({ color: 0x9a9a88, metalness: 0.9, roughness: 0.3 }));
   buckle.position.copy(L[3].clone().lerp(L[4], 0.5)); buckle.visible = false; frameGroup.add(buckle);   // anchor only (a box here read as a spike)
   // open: both halves hang down beside the jaw, swinging a little

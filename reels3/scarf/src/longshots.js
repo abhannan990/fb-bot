@@ -6,7 +6,7 @@ const { BUILDERS } = await import('./shots.js');
 const { PLAN, LCAPS, LDUR } = await import('./long_plan.js');
 export const DURATION = LDUR;
 export const CAPTIONS = LCAPS;
-export const FADES = [[-1, -0.5, 0, 0.7], [LDUR - 1.4, LDUR - 0.3, LDUR, LDUR + 1]];
+export const FADES = [[-1, -0.5, -0.25, 0.12], [LDUR - 1.4, LDUR - 0.3, LDUR, LDUR + 1]];
 export const LABELS = [];
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), rg = (t, a, b) => cl((t - a) / (b - a));
 const eo = x => 1 - (1 - cl(x)) ** 3;

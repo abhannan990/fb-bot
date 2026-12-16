@@ -43,7 +43,12 @@ await page.evaluate(() => window.ready);
 const shot = () => page.screenshot({ clip: { x: 0, y: 0, width: WW, height: HH }, type: 'png', omitBackground: process.env.LAYER === 'text' });
 
 const [mode, a, b, c, d, e] = process.argv.slice(2);
-if (mode === 'stills') {
+if (mode === 'clip') {   // node render.mjs clip "from:to,from:to" [step=0.25] [out.json] -> clipping test, one line per time with hits
+  const step = Number(b || 0.25), out = [];
+  for (const r of a.split(',')) { const [f0, f1] = r.split(':').map(Number); for (let t = f0 + 0.02; t < f1; t += step) { const res = await page.evaluate(t => window.clipAt(t), t); out.push(res); if (res.hits.length) console.log('CLIP', t.toFixed(2), JSON.stringify(res.hits)); } }
+  const bad = out.filter(r => r.hits.some(h => h.depth_mm >= 3));
+  console.log(`CLIPSUMMARY samples ${out.length} with_clipping ${bad.length}`); if (c) fs.writeFileSync(c, JSON.stringify(out));
+} else if (mode === 'stills') {
   fs.mkdirSync(b, { recursive: true });
   for (const t of a.split(',').map(Number)) {
     const t0 = Date.now();

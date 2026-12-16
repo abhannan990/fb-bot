@@ -23,7 +23,7 @@ P = {
  23: [('jeep', 's_glass', {'off': 0.0}, None)], 24: [('jeep', 's_road', {'off': 1.5}, None)], 25: [('jeep', 's_glass', {'off': 1.0}, None)],
  26: [('jeep', 's_glass', {'off': 2.0}, None)], 27: [('jeep', 's_end', {}, None)], 28: [('jeep', 's_trap', {}, None)],
  29: [('jeep', 's_trap', {'off': 1.0}, None)], 30: [('jeep', 's_neck', {}, None)], 31: [('jeep', 's_trap', {'off': 2.0}, None)],
- 32: [('jeep', 's_pov', {'fit': 3.0}, None)], 33: [('jeep', 's_weld', {}, None)], 34: [('jeep', 's_weld', {'off': 1.5}, None)],
+ 32: [('jeep', 's_pov', {'fit': 2.6}, None)], 33: [('jeep', 's_weld', {}, None)], 34: [('jeep', 's_weld', {'off': 1.5}, None)],
  35: [('jeep', 's_hook', {'off': 0.8}, None)], 36: [('jeep', 's_snap', {}, None)], 37: [('jeep', 's_snap', {'off': 2.6}, None)],
  38: [('jeep', 's_road', {'off': 2.5, 'cutter': 1}, None)],
  39: [('scarf', 's_hook', C3, None)], 40: [('scarf', 's_enemy', {'num': ['1916', 'OVER FRANCE']}, None)], 41: [('scarf', 's_hook', {'off': 1.2}, None)],
@@ -81,6 +81,7 @@ for sg in segs:
         cd = bounds[j + 1] - bounds[j]; room = BD[(eng, b)] - o.get('off', 0)
         if room < min(cd, 1.6) and o.get('off'): o['off'] = 0; room = BD[(eng, b)]   # too little move left: start the shot from its beginning
         if room < cd: o['fit'] = round(max(room, 0.5), 3)    # stretch the move over the whole chunk instead of holding still
+        if o.get('fit') and o['fit'] < 0.65 * cd and eng == 'jeep': b, o = ('s_glass', {'off': 0.5}) if (out and out[-1][3] == 's_road') else ('s_road', {'off': 0.5})   # too slow = looks frozen
         out.append([bounds[j], bounds[j + 1], eng, b, o, n])
 segs = out
 json.dump(segs, open(os.path.join(H, 'segments.json'), 'w'), indent=0)
