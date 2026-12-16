@@ -35,6 +35,8 @@ jobs:
                   sha = subprocess.run(["git", "hash-object", f], capture_output=True, text=True).stdout.strip()[:10]
                   sha += "-" + subprocess.run(["git", "hash-object", "tools/reelcheck.py"], capture_output=True, text=True).stdout.strip()[:8]   # re-check when the checker changes
                   rep = f"story4/post/check/{name}.txt"
+                  rvf = f"story4/post/check/{name}.review.md"
+                  if os.path.exists(rvf): sha += "-r"            # re-check once the blunder review is written
                   if not (os.path.exists(rep) and sha in open(rep).read().splitlines()[0]):
                       r = subprocess.run(["python3", "-I", "tools/reelcheck.py", f, "--sheet", f"story4/post/check/{name}.jpg"] + ["--profile", m.get("profile") or ("sim" if qf.startswith("lab/") else "default")], capture_output=True, text=True)
                       open(rep, "w").write(f"blob {sha} {f}\n" + r.stdout + r.stderr[-800:])

@@ -39,6 +39,8 @@ T = dict(
 )
 
 
+REQUIRE_REVIEW = True   # --no-review to skip (local checks while building)
+
 # lab physics/race sims: one continuous shot on a dark background is the format, so relax those rules
 PROFILES = dict(sim=dict(dark_frac=1.01, still_run_s=4.0, first_motion=0.6, shot_max_s=999, dur_max=60.0),
                 story=dict(dur_min=55.0, dur_max=90.0, shot_max_s=3.5))
@@ -79,21 +81,27 @@ def _lines(m):
             continue
         cy = y + h / 2
         grp = [j for j in range(i, len(ch)) if not used[j] and abs(ch[j][1] + ch[j][3] / 2 - cy) < 5 and abs(ch[j][3] - h) < 8]
-        xs = sorted(ch[j][0] for j in grp)
+        xs = sorted((ch[j][0], ch[j][0] + ch[j][2]) for j in grp)
         # letters of one line sit close together (gaps < 22 px at phone size)
         runs, cur = [], [xs[0]]
         for a, b in zip(xs, xs[1:]):
-            if b - a < 22:
+            if b[0] - a[0] < 22:
                 cur.append(b)
             else:
                 runs.append(cur); cur = [b]
         runs.append(cur)
         for r in runs:
             if len(r) >= 5:
-                lines.append((r[0], r[-1] + 12, cy))
+                lines.append((r[0][0], max(e for _, e in r), cy))
         for j in grp:
             used[j] = True
     return lines
+
+
+def edge_cut(g):
+    """True if a line of text runs off the left or right edge of the frame (cut-off words/banners)."""
+    H, W = g.shape
+    return any(x0 <= 1 or x1 >= W - 1 for x0, x1, cy in text_lines(g))
 
 
 def ui_hit(g):
@@ -169,8 +177,9 @@ def check(path, sheet=None, strict=False):
         cut = bool(prevhist is not None and 0.5 * np.abs(hist - prevhist).sum() > 0.45)
         flick = abs(luma - prevl) if (prevl is not None and not cut) else 0.0
         ui = float(ui_hit(phone)) if i % 3 == 0 else None
+        cutx = float(edge_cut(phone)) if i % 3 == 0 else None
         rows.append(dict(t=i / fps, res=res, luma=luma, p95=p95, noise=noise, motion=motion,
-                         cut=cut, flicker=flick, ui=ui))
+                         cut=cut, flicker=flick, ui=ui, cutx=cutx))
         prev, prevhist, prevl = phone, hist, luma
         if sheet and (i % max(1, int(round(fps / 2))) == 0):
             thumbs.append((i / fps, cv2.resize(f, (216, 384), interpolation=cv2.INTER_AREA)))
@@ -180,6 +189,7 @@ def check(path, sheet=None, strict=False):
     A = lambda k: np.array([r[k] for r in rows])
     luma, p95, noise, motion = map(A, ["luma", "p95", "noise", "motion"])
     ui = np.array([r["ui"] for r in rows if r["ui"] is not None])
+    cutx = np.array([r["cutx"] for r in rows if r["cutx"] is not None])
     res = np.array([r["res"] for r in rows if r["res"] is not None])
     cuts = sum(r["cut"] for r in rows)
 
@@ -202,7 +212,7 @@ def check(path, sheet=None, strict=False):
              first_s_motion=round(float(first.mean()) if len(first) else 0, 2), first_s_cut=any(r["cut"] for r in rows[1:int(fps)]),
              shots=cuts + 1, avg_shot_s=round(dur / (cuts + 1), 2),
              flicker_max=round(float(max(r["flicker"] for r in rows)), 1),
-             ui_text_frac=round(float(ui.mean()), 3),
+             ui_text_frac=round(float(ui.mean()), 3), text_cut_frac=round(float(cutx.mean()), 3),
              lufs=lufs, start_db=start_db)
     fails = []
     warns = []
@@ -215,6 +225,11 @@ def check(path, sheet=None, strict=False):
     if m["avg_shot_s"] > T["shot_max_s"]: warns.append(f"SLOW EDIT: average shot {m['avg_shot_s']} s")
     if m["flicker_max"] > T["flicker"]: warns.append(f"FLICKER: brightness jump {m['flicker_max']} without a cut")
     if m["ui_text_frac"] > T["ui_text_frac"]: fails.append(f"TEXT UNDER SHORTS BUTTONS: {m['ui_text_frac']:.0%} of frames")
+    if m["text_cut_frac"] > 0.05: fails.append(f"TEXT CUT OFF at the frame edge in {m['text_cut_frac']:.0%} of frames (words/banners run off screen)")
+    # blunder review (16 Dec): a human-style review of every shot must be logged before a reel can post
+    rv = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "story4", "post", "check", os.path.splitext(m["file"])[0] + ".review.md")
+    if REQUIRE_REVIEW and not os.path.exists(rv):
+        fails.append(f"NO BLUNDER REVIEW: write story4/post/check/{os.path.splitext(m['file'])[0]}.review.md (see growth-rules)")
     if lufs is None or not (T["lufs_lo"] <= lufs <= T["lufs_hi"]): fails.append(f"LOUDNESS {lufs} LUFS (want -14)")
     if not (T["dur_min"] <= m["dur"] <= T["dur_max"]): fails.append(f"LENGTH {m['dur']} s: explainers 18-28 s, story reels 55-90 s (--profile story); 29-54 s is the dead zone")
     m["fails"] = fails; m["warns"] = warns; m["pass"] = not fails
@@ -249,9 +264,10 @@ def check(path, sheet=None, strict=False):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("reel"); ap.add_argument("--profile", choices=sorted(PROFILES) + ["default"]); ap.add_argument("--sheet"); ap.add_argument("--json"); ap.add_argument("--strict", action="store_true")
+    ap.add_argument("reel"); ap.add_argument("--profile", choices=sorted(PROFILES) + ["default"]); ap.add_argument("--sheet"); ap.add_argument("--no-review", action="store_true"); ap.add_argument("--json"); ap.add_argument("--strict", action="store_true")
     a = ap.parse_args()
     if a.profile in PROFILES: T.update(PROFILES[a.profile])
+    if a.no_review: REQUIRE_REVIEW = False
     m = check(a.reel, a.sheet, a.strict)
     if m is None:
         print("could not read", a.reel); sys.exit(2)
