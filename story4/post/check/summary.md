@@ -9,6 +9,7 @@
 | cricket.json | ice-v2 | FAIL | NO CLIP SCAN |
 | cricket.json | bread-v1 | FAIL | NO CLIP SCAN |
 | cricket.json | pine-v2 | FAIL | NO CLIP SCAN |
+| cricket.json | pasta-v1 | PASS |  |
 | factory.json | gum-v3 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.7 s |
 | factory.json | bolt | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.27 s |
 | factory.json | sneeze | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN |
@@ -58,7 +59,7 @@
 | whatif.json | glow-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 44.0 s |
 | whatif.json | match-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 40.0 s |
 | whatif.json | bubble-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 36.0 s |
-| whatif.json | velcro-v1 | FAIL | NO CLIP SCAN |
+| whatif.json | velcro-v1 | PASS |  |
 | whatif.json | yellow-v1 | FAIL | NO CLIP SCAN |
 | whatif.json | brick-v1 | FAIL | NO CLIP SCAN |
 | whatif.json | paste-v1 | FAIL | NO CLIP SCAN |
