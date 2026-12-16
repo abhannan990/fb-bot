@@ -1,0 +1,734 @@
+{
+ "title": "4 Strange War Tricks That Kept Soldiers Alive",
+ "duration": 437.5,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A helmet strap left hanging open. A steel pole sticking out of a jeep. A silk scarf on a fighter pilot.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "And soldiers who counted seconds after a bullet had already missed them.",
+   "at": 9.1,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 8
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "They all look strange. Some look careless. But every one of them kept men alive.",
+   "at": 14.5,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 9
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Here are four strange war tricks, and the deadly problem behind each one.",
+   "at": 21.1,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 10
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Number one. The helmet strap that could break your neck.",
+   "at": 26.9,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 11
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "This is the American M1 helmet. Over twenty million were made during World War Two.",
+   "at": 31.5,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "A shell of hard steel, with a liner inside, and a chin strap to hold it on.",
+   "at": 38.1,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 8
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "In training, every soldier is told the same thing. Buckle the strap.",
+   "at": 45.5,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 9
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "But look at photos from the front lines, and you will see something odd.",
+   "at": 50.9,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 10
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "The straps are hanging loose. Or hooked up over the back of the helmet.",
+   "at": 57.1,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 11
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "France, nineteen forty-four. Night. Shells are landing closer and closer.",
+   "at": 63.3,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "When a big shell lands nearby, it throws out a wall of air, faster than any wind.",
+   "at": 67.9,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 8
+  },
+  {
+   "id": "l13",
+   "who": "narrator",
+   "text": "That blast hits the wide steel brim, and the helmet acts like a sail.",
+   "at": 75.3,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 9
+  },
+  {
+   "id": "l14",
+   "who": "narrator",
+   "text": "It yanks the helmet back, hard. With the strap locked under the chin, the head goes with it.",
+   "at": 81.5,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 10
+  },
+  {
+   "id": "l15",
+   "who": "narrator",
+   "text": "Soldiers believed it could snap a neck. Nobody wanted to find out.",
+   "at": 89.3,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 11
+  },
+  {
+   "id": "l16",
+   "who": "narrator",
+   "text": "So veterans left the strap open. If a blast took the helmet, it took only the helmet.",
+   "at": 94.7,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l17",
+   "who": "narrator",
+   "text": "The army listened. In nineteen forty-four it brought in a new buckle, called the T one.",
+   "at": 102.1,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 8
+  },
+  {
+   "id": "l18",
+   "who": "narrator",
+   "text": "It holds the strap shut, but pops open under a hard pull.",
+   "at": 109.1,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 9
+  },
+  {
+   "id": "l19",
+   "who": "narrator",
+   "text": "Not everyone left the strap open. Paratroopers had to buckle up, or lose the helmet when they jumped.",
+   "at": 114.5,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 10
+  },
+  {
+   "id": "l20",
+   "who": "narrator",
+   "text": "How often a strap really hurt anyone is still argued about. But the fear was real, and so was the fix.",
+   "at": 122.3,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 11
+  },
+  {
+   "id": "l21",
+   "who": "narrator",
+   "text": "Number two. The steel pole on the front of the jeep.",
+   "at": 131.3,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l22",
+   "who": "narrator",
+   "text": "The jeep was everywhere in this war. Around six hundred and forty thousand were built.",
+   "at": 136.3,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 8
+  },
+  {
+   "id": "l23",
+   "who": "narrator",
+   "text": "Light, fast, and open. No roof, no doors.",
+   "at": 142.9,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 9
+  },
+  {
+   "id": "l24",
+   "who": "narrator",
+   "text": "Summer, nineteen forty-four. Two American soldiers race down a French country road.",
+   "at": 146.7,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 10
+  },
+  {
+   "id": "l25",
+   "who": "narrator",
+   "text": "Their windshield is folded flat on the hood. Why?",
+   "at": 152.1,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 11
+  },
+  {
+   "id": "l26",
+   "who": "narrator",
+   "text": "Glass flashes in the sun, and a flash can be seen from far away. It gives you away.",
+   "at": 156.3,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l27",
+   "who": "narrator",
+   "text": "So the crew drives with nothing in front of their faces at all.",
+   "at": 164.1,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 8
+  },
+  {
+   "id": "l28",
+   "who": "narrator",
+   "text": "And the enemy noticed.",
+   "at": 169.9,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 9
+  },
+  {
+   "id": "l29",
+   "who": "narrator",
+   "text": "They stretched thin steel wire across the roads, tied tight between trees or posts.",
+   "at": 172.4,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 10
+  },
+  {
+   "id": "l30",
+   "who": "narrator",
+   "text": "Right at the height of a seated man's neck.",
+   "at": 178.6,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 11
+  },
+  {
+   "id": "l31",
+   "who": "narrator",
+   "text": "In the shade of the hedges, a wire is almost impossible to see.",
+   "at": 182.8,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l32",
+   "who": "narrator",
+   "text": "At full speed, a jeep hitting that wire could kill the men in the front seats.",
+   "at": 188.6,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 8
+  },
+  {
+   "id": "l33",
+   "who": "narrator",
+   "text": "There was no time to wait for a factory fix. So the mechanics in the field made their own.",
+   "at": 195.6,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 9
+  },
+  {
+   "id": "l34",
+   "who": "narrator",
+   "text": "They welded a tall piece of angle iron to the front bumper, taller than the men sitting behind it.",
+   "at": 203.8,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 10
+  },
+  {
+   "id": "l35",
+   "who": "narrator",
+   "text": "At the top, a notch or a hook.",
+   "at": 212.0,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 11
+  },
+  {
+   "id": "l36",
+   "who": "narrator",
+   "text": "Now the post hits the wire first. The wire slides up into the hook, and snaps.",
+   "at": 215.8,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l37",
+   "who": "narrator",
+   "text": "The crew passes underneath, safe.",
+   "at": 222.8,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 8
+  },
+  {
+   "id": "l38",
+   "who": "narrator",
+   "text": "It worked so well that the army made kits for it, and jeeps carried wire cutters for years after the war.",
+   "at": 225.4,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 9
+  },
+  {
+   "id": "l39",
+   "who": "narrator",
+   "text": "Number three. The silk scarf.",
+   "at": 234.4,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 10
+  },
+  {
+   "id": "l40",
+   "who": "narrator",
+   "text": "This one starts a war earlier, in the skies over France, around nineteen sixteen.",
+   "at": 237.0,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 11
+  },
+  {
+   "id": "l41",
+   "who": "narrator",
+   "text": "Fighter planes are made of wood and cloth. The pilot sits in an open cockpit, in the wind and the cold.",
+   "at": 243.2,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l42",
+   "who": "narrator",
+   "text": "Up here, the enemy you never see is the one that kills you.",
+   "at": 252.2,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 8
+  },
+  {
+   "id": "l43",
+   "who": "narrator",
+   "text": "Most pilots who were shot down never saw the plane that got them.",
+   "at": 258.0,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 9
+  },
+  {
+   "id": "l44",
+   "who": "narrator",
+   "text": "So a good pilot never stops looking. Left. Right. Behind. Up. Again and again, for hours.",
+   "at": 263.8,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 10
+  },
+  {
+   "id": "l45",
+   "who": "narrator",
+   "text": "His heavy coat has a stiff wool collar. Every turn of the head rubs it against his neck.",
+   "at": 270.8,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 11
+  },
+  {
+   "id": "l46",
+   "who": "narrator",
+   "text": "After a few flights, the skin is rubbed raw. Some pilots bled.",
+   "at": 278.6,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l47",
+   "who": "narrator",
+   "text": "Silk is smooth. It slides over the skin instead of scraping it.",
+   "at": 284.0,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 8
+  },
+  {
+   "id": "l48",
+   "who": "narrator",
+   "text": "And there was a second problem, right in front of his face.",
+   "at": 289.4,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 9
+  },
+  {
+   "id": "l49",
+   "who": "narrator",
+   "text": "Many of these engines spin as a whole, and they are oiled with castor oil.",
+   "at": 294.8,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 10
+  },
+  {
+   "id": "l50",
+   "who": "narrator",
+   "text": "The oil is thrown out of the engine, straight back at the pilot. On his face, and on his goggles.",
+   "at": 301.4,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 11
+  },
+  {
+   "id": "l51",
+   "who": "narrator",
+   "text": "One wipe with the end of the scarf, and he can see again.",
+   "at": 310.0,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l52",
+   "who": "narrator",
+   "text": "Just in time to spot the plane behind him.",
+   "at": 315.8,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 8
+  },
+  {
+   "id": "l53",
+   "who": "narrator",
+   "text": "So the scarf was not for style. It was for the neck, and for the eyes.",
+   "at": 320.0,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 9
+  },
+  {
+   "id": "l54",
+   "who": "narrator",
+   "text": "Number four. You hear the bullet before you hear the gun.",
+   "at": 327.0,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 10
+  },
+  {
+   "id": "l55",
+   "who": "narrator",
+   "text": "This one is not a piece of gear. It is a skill, and it starts with a strange sound.",
+   "at": 332.0,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 11
+  },
+  {
+   "id": "l56",
+   "who": "narrator",
+   "text": "Sound moves through air at about three hundred and forty metres a second.",
+   "at": 340.2,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l57",
+   "who": "narrator",
+   "text": "But a rifle bullet flies more than twice as fast.",
+   "at": 346.0,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 8
+  },
+  {
+   "id": "l58",
+   "who": "narrator",
+   "text": "So the bullet outruns its own bang.",
+   "at": 350.6,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 9
+  },
+  {
+   "id": "l59",
+   "who": "narrator",
+   "text": "As it rips through the air, it drags a cone of shock wave behind it, like the wake behind a fast boat.",
+   "at": 354.0,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 10
+  },
+  {
+   "id": "l60",
+   "who": "narrator",
+   "text": "When that cone sweeps over you, you hear a sharp crack.",
+   "at": 363.4,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 11
+  },
+  {
+   "id": "l61",
+   "who": "narrator",
+   "text": "The real bang from the muzzle, the thump, is still on its way.",
+   "at": 368.4,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l62",
+   "who": "narrator",
+   "text": "And the crack lies. It seems to come from the side, not from the gun.",
+   "at": 374.2,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 8
+  },
+  {
+   "id": "l63",
+   "who": "narrator",
+   "text": "Turn toward the crack, and you may be looking the wrong way.",
+   "at": 380.8,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 9
+  },
+  {
+   "id": "l64",
+   "who": "narrator",
+   "text": "So soldiers are taught to wait for the thump, and count the gap.",
+   "at": 386.2,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 10
+  },
+  {
+   "id": "l65",
+   "who": "narrator",
+   "text": "One second between crack and thump? The shooter is about six hundred metres away, or more.",
+   "at": 392.0,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 11
+  },
+  {
+   "id": "l66",
+   "who": "narrator",
+   "text": "A short gap? Somewhere in the middle distance.",
+   "at": 399.0,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l67",
+   "who": "narrator",
+   "text": "No gap at all? He is close.",
+   "at": 402.8,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 8
+  },
+  {
+   "id": "l68",
+   "who": "narrator",
+   "text": "And the thump tells you the real direction. The crack never will.",
+   "at": 406.2,
+   "post": 0.05,
+   "emo": 0.78,
+   "cfg": 0.35,
+   "seed": 9
+  },
+  {
+   "id": "l69",
+   "who": "narrator",
+   "text": "A loose strap. A steel pole. A silk scarf. A count of seconds.",
+   "at": 411.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 10
+  },
+  {
+   "id": "l70",
+   "who": "narrator",
+   "text": "None of them look like much. But each one was paid for by men who learned the hard way.",
+   "at": 417.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 11
+  },
+  {
+   "id": "l71",
+   "who": "narrator",
+   "text": "Which one do you think saved the most lives? Tell me in the comments.",
+   "at": 425.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l72",
+   "who": "narrator",
+   "text": "And subscribe, because there are a lot more strange war stories to tell.",
+   "at": 431.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 8
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_daniel",
+   1.0
+  ]
+ },
+ "fx": {}
+}
