@@ -23,11 +23,12 @@ export const FADES = [];
 const B = i => BEATS[i][0], D = i => BEATS[i][1] - BEATS[i][0];
 const Wd = (w, lid, fb) => WORD[w + '@' + lid] ?? fb;
 export const LABELS = [
-  [0, B(1) - 0.05, 'WHY SO YELLOW?', 64, 12],
+  [-0.3, B(1) - 0.05, 'WHY SO YELLOW?', 64, 12],
   [Wd('graphite', 'l2', B(1) + 1.2), B(2) - 0.05, 'BEST GRAPHITE', 72, 12],
   [Wd('royalty', 'l3', B(2) + 1.0), B(3) - 0.05, 'ROYALTY', 100, 12],
   [Wd('best', 'l5', B(4) + 1.0), B(5) - 0.05, 'THE BEST?', 96, 12],
   [Wd('three', 'l7', B(6) + 0.5), B(7) - 0.05, '3 OUT OF 4', 96, 12],
+  [Wd('royal', 'l9', B(8) + 1.8), DURATION + 1, 'A ROYAL COPY', 74, 12],
 ];
 
 const TEEN = () => makeReal({ who: 'real_teen', height: 1.66, idle: [0.3, 0.35], iris: 0x3a2a1a });
@@ -164,29 +165,17 @@ function s_factory({ makeStage }) {
 }
 
 // ============ 8: end — a teen writes at a school desk, stops and looks at the yellow pencil (loops to the question) ============
-function s_end({ makeStage }) {
-  const scene = makeStage({ shadowSize: 3, sunDir: [-3, 5, 4], sun: 2.0 }); hideShadowFloor(scene); skyTo(scene, 0xd8e4ec, 0xe4ecf0, 0xf0f2f0, 0xb89a78);
-  const fl = floorPlane(scene, 0x9a7a58);
-  const wall = box(6, 3, 0.05, std(0xe8dcc0, { roughness: 0.9 }), 0, 1.5, -1.4); scene.add(wall);
-  const board = box(2.4, 1.1, 0.03, std(0x1e3a2a, { roughness: 0.9 }), 0, 1.55, -1.36); scene.add(board);
-  const desk = schoolDesk(); desk.position.set(0, 0, 0); scene.add(desk);
-  const chair = new THREE.Group(); chair.add(box(0.42, 0.04, 0.4, std(0x2a3a5a), 0, 0.45, 0), box(0.42, 0.4, 0.03, std(0x2a3a5a), 0, 0.68, 0.2)); chair.position.set(0, 0, 0.55); scene.add(chair);
-  const p = TEEN(); scene.add(p.root); p.root.position.set(0, 0, 0.5); p.root.rotation.y = Math.PI;
-  const pen = pencil(YEL, 0.19, 0.0045); scene.add(pen);
-  const key = faceKey(scene, p, 2.2, 0xfff0e0);
-  const isK = CL.write.includes('kimodo');
-  const c = hi(cam(32)); const T = D(8);
+function s_end({ makeStage }) {   // payoff: the yellow pencil is still a royal copy -> a giant yellow pencil resting on the throne cushion
+  const scene = makeStage({ shadowSize: 4, sunDir: [-2, 6, 4], sun: 1.8 }); hideShadowFloor(scene); skyTo(scene, 0x3a0e0a, 0x5a1a12, 0x7a2a18, 0x2a0e08); scene.environmentIntensity = 0.7;
+  throneRoom(scene);
+  const key = new THREE.PointLight(0xffd890, 3, 5, 1.5); key.position.set(0.6, 2.4, 0.6); scene.add(key);
+  scene.add(box(0.84, 0.03, 0.46, std(0xb0141a, { roughness: 0.8 }), 0, 1.155, -1.52, 0.012));   // red velvet pad: yellow pencil pops
+  const pen = pencil(YEL, 0.19, 0.0042); pen.scale.setScalar(4.2); pen.rotation.set(0, 0.2, Math.PI / 2); pen.position.set(0, 1.17 + 0.0042 * 4.2 * 0.87, -1.5); scene.add(pen);
+  const c = hi(cam(34)); const T = D(8);
   return { scene, camera: c, update(t) {
-    p.tick(t); p.setPose({ clip: CL.write, from: isK ? 0.6 : 0.3, speed: 1.0, seat: { ref: isK ? 0.6 : 0.3, y: 0.47 } });
-    p.root.updateMatrixWorld(true);
-    const rh = p.B.RightHand.getWorldPosition(V()), fa = p.B.RightForeArm.getWorldPosition(V());
-    const dir = rh.clone().sub(fa).normalize(); pen.position.copy(rh).add(dir.clone().multiplyScalar(0.05)); pen.quaternion.setFromUnitVectors(V(0, 1, 0), dir.clone().add(V(0, -0.8, 0)).normalize());
-    const look = range(t, T * 0.5, T * 0.7);
-    live(p, { brow: look * 0.6, smile: 0.1, look: [0.1, -0.5 + look * 0.2] }, t, 3); key();
-    const h = p.headPos(), k = easeInOut(t / T);
-    place(c, [h.x - lerp(0.55, 0.4, k), h.y + 0.05, h.z - lerp(1.7, 1.4, k)], [h.x, h.y - 0.18, h.z]);
-    return { bloom: 0.25, exposure: 1.05, dof: { focus: c.position.distanceTo(h), aperture: 0.0012, maxblur: 0.006 } };
-  }, alt(t) { const h = p.headPos(); place(c, [h.x + 0.7, h.y + 0.0, h.z - 1.25], [h.x, h.y - 0.22, h.z - 0.1]); } };
+    const k = easeInOut(t / T); place(c, [lerp(0.5, 0.2, k), lerp(1.75, 1.55, k), lerp(2.4, 1.3, k)], [0, lerp(1.3, 1.22, k), -1.5]);
+    return { bloom: 0.35, exposure: 1.1 };
+  }, alt(t) { place(c, [-0.45, 1.45, -0.1], [0, 1.2, -1.5]); } };
 }
 
 const FN = [s_hook, s_china, s_throne, s_paint, s_shop, s_copy, s_chart, s_factory, s_end];
