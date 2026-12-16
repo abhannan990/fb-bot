@@ -7,7 +7,7 @@ on:
 permissions: { contents: write }
 jobs:
   stats:
-    strategy: { fail-fast: false, max-parallel: 1, matrix: { ch: [MILITARY, FACTORY, MARKETS, WHATIF] } }
+    strategy: { fail-fast: false, max-parallel: 1, matrix: { ch: [MILITARY, FACTORY, MARKETS, WHATIF, FOOTBALL, CRICKET] } }
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,14 +18,14 @@ jobs:
           CH: ${{ matrix.ch }}
           YT_CLIENT_ID: ${{ secrets[format('YT_{0}_CLIENT_ID', matrix.ch)] || secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets[format('YT_{0}_CLIENT_SECRET', matrix.ch)] || secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets[format('YT_{0}_REFRESH_TOKEN', matrix.ch)] }}
+          YT_REFRESH_TOKEN: ${{ secrets[format('YT_{0}_REFRESH_TOKEN', matrix.ch)] || secrets.YT_REFRESH_TOKEN }}
         run: |
           python - <<'PY'
           import json, os
           from explainer import upload as U
           tok = U.token(); ch = U._get("channels?part=contentDetails,snippet,statistics&mine=true", tok)["items"][0]
           pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
-          its = U._get(f"playlistItems?part=snippet&maxResults=25&playlistId={pl}", tok).get("items", [])
+          its = U._get(f"playlistItems?part=snippet&maxResults=50&playlistId={pl}", tok).get("items", [])
           ids = ",".join(x["snippet"]["resourceId"]["videoId"] for x in its)
           vs = U._get(f"videos?part=snippet,status,statistics,contentDetails&id={ids}", tok).get("items", []) if ids else []
           out = dict(channel=ch["snippet"]["title"], subs=ch["statistics"].get("subscriberCount"), videos=[
