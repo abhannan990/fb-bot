@@ -1,0 +1,2 @@
+{"file": "tpl-f-shirt-swap.mp4", "dur": 18.75, "fps": 24.0, "frames": 450, "res_med": -0.65, "soft_frac": 0.0, "luma_med": 138.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.74, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 2.4, "first_s_cut": true, "shots": 11, "avg_shot_s": 1.7, "flicker_max": 12.2, "ui_text_frac": 0.02, "text_cut_frac": 0.0, "lufs": -14.8, "start_db": -16.6, "pass": true}
+PASS tpl-f-shirt-swap.mp4
