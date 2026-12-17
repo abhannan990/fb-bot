@@ -1,0 +1,17 @@
+name: Tiger photo finder
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["research/tiger/query.txt"]
+permissions: { contents: write }
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python research/tiger/fetch.py
+      - run: |
+          git config user.name "research-bot"; git config user.email "actions@users.noreply.github.com"
+          git add research/tiger/out; git commit -qm "tiger photos [skip ci]" || true
+          git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
