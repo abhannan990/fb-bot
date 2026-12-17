@@ -6,6 +6,7 @@
 //    "mouths": { "rest": "m_rest.png", "a": "m_a.png", "o": "m_o.png", "e": "m_e.png", "m": "m_m.png" },
 //    "eyes": { "open": "eyes_open.png", "closed": "eyes_closed.png" }, "faceSlot": "head" }
 //  pivot = rotation point inside the part image (px); at = where that pivot sits in the parent's image (px).
+//  "extra": [imgs] loaded for actor swaps: actor.swap = {part: [[t, img|null], ...]} (step), e.g. open palm during a gesture.
 //  Bone names the procedural motions use (any missing ones are skipped): torso, head, armL, foreArmL, handL, armR, foreArmR, handR, legL, shinL, footL, legR, shinR, footR
 const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('img ' + src)); i.src = src; });
 const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
@@ -18,19 +19,19 @@ export function interp(keys, t, def = 0) {          // keys: [[t, v], ...] sorte
 
 export async function loadChar(dir) {
   const def = await (await fetch(dir + '/char.json')).json(); const img = {};
-  const names = new Set(def.parts.map(p => p.img)); for (const k in def.mouths || {}) names.add(def.mouths[k]); for (const k in def.eyes || {}) names.add(def.eyes[k]);
+  const names = new Set(def.parts.map(p => p.img)); for (const k in def.mouths || {}) names.add(def.mouths[k]); for (const k in def.eyes || {}) names.add(def.eyes[k]); for (const n of def.extra || []) names.add(n);
   await Promise.all([...names].map(async n => { img[n] = await load(dir + '/' + n); }));
   return { def, img };
 }
 
 // pose: {bone: angleRadians}, face: {mouth, eyes, brow}
-function drawChar(ctx, C, pose, face) {
+function drawChar(ctx, C, pose, face, swap = {}) {
   const P = C.def.parts, byName = Object.fromEntries(P.map(p => [p.name, p]));
   const M = {};                                   // world matrix per part
   const mat = p => { if (M[p.name]) return M[p.name]; const par = p.parent ? mat(byName[p.parent]) : new DOMMatrix();
     const m = par.translate(p.at[0], p.at[1]).rotate((pose[p.name] || 0) * 180 / Math.PI + (p.rest || 0)).translate(-p.pivot[0], -p.pivot[1]); M[p.name] = m; return m; };
   const order = [...P].sort((a, b) => (a.z ?? 0) - (b.z ?? 0));
-  for (const p of order) { if (p.hidden) continue; ctx.save(); ctx.setTransform(ctx.getTransform().multiply(mat(p))); ctx.drawImage(C.img[p.img], 0, 0);
+  for (const p of order) { if (p.hidden) continue; ctx.save(); ctx.setTransform(ctx.getTransform().multiply(mat(p))); ctx.drawImage(C.img[swap[p.name] || p.img], 0, 0);
     if (p.name === (C.def.faceSlot || 'head')) { const f = C.def.face || {}; const e = C.def.eyes && C.img[C.def.eyes[face.eyes || 'open']]; if (e) ctx.drawImage(e, f.eyes[0], f.eyes[1]);
       const mo = C.def.mouths && C.img[C.def.mouths[face.mouth || 'rest']]; if (mo) ctx.drawImage(mo, f.mouth[0], f.mouth[1]); }
     ctx.restore(); }
@@ -62,7 +63,8 @@ export function makeScene(S, chars, bgs) {
         const line = (S.lines || []).find(l => l.who === A.id && t >= l.t && t <= l.t + l.dur);
         const face = { eyes: blinkAt(t, A.seed || 0) ? 'closed' : 'open', mouth: mouthAt(line, t) };
         const bob = walking > 0.01 ? -Math.abs(Math.sin(ph)) * 8 * walking : 0;
-        c.save(); c.translate(x, y + bob); c.scale(s * flip, s); c.translate(-C.def.origin[0], -C.def.origin[1]); drawChar(c, C, pose, face); c.restore(); } }); }
+        c.save(); c.translate(x, y + bob); c.scale(s * flip, s); c.translate(-C.def.origin[0], -C.def.origin[1]); const swap = {}; for (const k in A.swap || {}) { let v = null; for (const [tt, im] of A.swap[k]) if (t >= tt) v = im; if (v) swap[k] = v; }
+        drawChar(c, C, pose, face, swap); c.restore(); } }); }
     for (const F of S.fx || []) layers.push({ z: F.z ?? 50, depth: F.depth ?? 1, fn: c => FX[F.type]?.(c, t, F, W, H) });
     layers.sort((a, b) => a.z - b.z);
     for (const L of layers) { ctx.save(); ctx.translate(W / 2 + sx, H / 2 + sy); ctx.scale(cam.zoom, cam.zoom); ctx.translate(-W / 2 - cam.x * L.depth, -H / 2 - cam.y * L.depth); L.fn(ctx); ctx.restore(); }
