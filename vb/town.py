@@ -193,7 +193,7 @@ def tree(x, y, h, seed):
 POLE = pbr("pole", "rough_pine_door", 1.0, (0.4, 0.33, 0.27))
 tops = []
 for px in range(-70, 71, 18):
-    if A.shot == "t10" and px == 20: continue   # would stand right in front of the burning Cromwell in cut 3
+    if (A.shot == "t10" and px == 20) or (A.shot == "m_cafe" and px == 2): continue   # would stand right in front of the burning Cromwell in cut 3
     bpy.ops.mesh.primitive_cylinder_add(radius=0.12, depth=8.5, location=(px, -3.4, 4.25)); o = bpy.context.object; o.data.materials.append(POLE)
     box("arm", (0.1, 1.2, 0.1), (px, -3.4, 8.0), POLE); tops.append((px, -3.4, 8.05))
 WIRE = flat("wire", (0.05, 0.05, 0.05), 0.5)
@@ -334,8 +334,8 @@ random.seed(77)
 for i in range(18): real_tree(random.uniform(74, 120), random.uniform(-28, 28), random.uniform(10, 16))
 for i in range(12): real_tree(random.uniform(-40, 60), random.choice((-1, 1)) * random.uniform(15, 26), random.uniform(12, 17))
 for i in range(8): real_tree(random.uniform(-60, 70), random.choice((-1, 1)) * random.uniform(28, 40), random.uniform(20, 25), "poplar")
-if A.shot in ("street", "tiger", "burn", "t10"): church()
-if A.shot in ("street", "tiger", "burn", "crew", "t10"):
+if A.shot in ("street", "tiger", "burn", "t10") or A.shot.startswith("m_"): church()
+if A.shot in ("street", "tiger", "burn", "crew", "t10") or A.shot.startswith("m_"):
     b = load_glb("bicycle", 1.75, (-1.5, 3.75, 0), 0.0)
     if b: b.rotation_euler = (math.radians(-12), 0, 0)   # leaning on the wall
     load_glb("cart_horse", 6.0, (34, 2.4, 0), math.radians(180)) if A.shot == "street" else None
@@ -362,6 +362,9 @@ elif A.shot == "crew":   # medium shot: crewman by his Cromwell, sun on the turr
 elif A.shot == "t10":   # 10 s moving test: Tiger drives down the street past a burning Cromwell (3 cuts)
     import t10
     t10.build(globals())
+elif A.shot.startswith("m_"):   # 1-minute story shots
+    import minute
+    minute.build(globals(), A.shot)
 elif A.shot == "roof":
     for i, xx in enumerate((-20, -10, 0, 10, 20)): load_glb("cromwell", 6.4, (xx, -1.0 if i % 2 else 1.0, 0), math.radians(180))
     smoke((30, 0, 0), 2.5, 22, 1.0, 0.03, 5, fire=True)

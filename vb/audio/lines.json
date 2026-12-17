@@ -16,50 +16,50 @@
 {
 "i": 2,
 "ch": "street",
-"text": "By breakfast they reached a small French town, Villers-Bocage. People came out to cheer them.",
+"text": "By breakfast they rolled into a small French town, called Villers-Bocage.",
 "t0": 13.023,
-"t1": 19.359
+"t1": 18.143
 },
 {
 "i": 3,
 "ch": "street",
 "text": "The crews climbed down from their tanks. Some went looking for coffee.",
-"t0": 19.809,
-"t1": 24.396
+"t0": 18.593,
+"t1": 23.18
 },
 {
 "i": 4,
 "ch": "crew",
 "text": "Nobody was watching the hill above the town.",
-"t0": 25.396,
-"t1": 28.639
+"t0": 24.18,
+"t1": 27.423
 },
 {
 "i": 5,
 "ch": "tiger",
 "text": "On that hill sat one German Tiger tank. Its commander was Michael Wittmann.",
-"t0": 29.639,
-"t1": 35.228
+"t0": 28.423,
+"t1": 34.012
 },
 {
 "i": 6,
 "ch": "burn",
 "text": "He drove straight down the column. In minutes, tank after tank was on fire.",
-"t0": 36.228,
-"t1": 41.348
+"t0": 35.012,
+"t1": 40.132
 },
 {
 "i": 7,
 "ch": "tiger2",
 "text": "The British fired back. Their shells just bounced off.",
-"t0": 42.348,
-"t1": 45.953
+"t0": 41.132,
+"t1": 44.737
 },
 {
 "i": 8,
 "ch": "tiger2",
 "text": "One tank, against an entire column.",
-"t0": 46.403,
-"t1": 49.219
+"t0": 45.187,
+"t1": 48.003
 }
 ]

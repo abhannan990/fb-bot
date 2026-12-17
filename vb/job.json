@@ -1,1 +1,1 @@
-{"tag": "vb-t10-r1", "shot": "t10", "a": 1, "b": 240, "n": 40, "w": 1920, "h": 1080, "spp": 20, "only": []}
+{"tag": "vb-m1-r1", "shots": [["m_street", 82], ["m_crew", 58], ["m_cafe", 127], ["m_pan", 108], ["m_hill", 77], ["m_hill2", 77], ["m_fire", 65], ["m_hit", 86], ["m_bounce", 98]], "n": 40, "w": 1920, "h": 1080, "spp": 20, "only": []}

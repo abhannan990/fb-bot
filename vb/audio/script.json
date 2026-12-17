@@ -1,9 +1,38 @@
-[["map", "Thirteen June, nineteen forty-four. One week after D-Day."],
- ["map", "The British found a hole in the German line, and sent a whole column of tanks racing through it."],
- ["street", "By breakfast they reached a small French town, Villers-Bocage. People came out to cheer them."],
- ["street", "The crews climbed down from their tanks. Some went looking for coffee."],
- ["crew", "Nobody was watching the hill above the town."],
- ["tiger", "On that hill sat one German Tiger tank. Its commander was Michael Wittmann."],
- ["burn", "He drove straight down the column. In minutes, tank after tank was on fire."],
- ["tiger2", "The British fired back. Their shells just bounced off."],
- ["tiger2", "One tank, against an entire column."]]
+[
+[
+"map",
+"Thirteen June, nineteen forty-four. One week after D-Day."
+],
+[
+"map",
+"The British found a hole in the German line, and sent a whole column of tanks racing through it."
+],
+[
+"street",
+"By breakfast they rolled into a small French town, called Villers-Bocage."
+],
+[
+"street",
+"The crews climbed down from their tanks. Some went looking for coffee."
+],
+[
+"crew",
+"Nobody was watching the hill above the town."
+],
+[
+"tiger",
+"On that hill sat one German Tiger tank. Its commander was Michael Wittmann."
+],
+[
+"burn",
+"He drove straight down the column. In minutes, tank after tank was on fire."
+],
+[
+"tiger2",
+"The British fired back. Their shells just bounced off."
+],
+[
+"tiger2",
+"One tank, against an entire column."
+]
+]

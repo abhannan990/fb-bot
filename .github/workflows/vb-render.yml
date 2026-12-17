@@ -64,13 +64,22 @@ jobs:
           pip install -q bpy
       - name: render
         run: |
-          J=vb/job.json
-          FR=$(python3 -c "import json;j=json.load(open('$J'));i=${{ matrix.i }};print(' '.join(str(f) for f in range(j['a']+i,j['b']+1,j['n'])))")
-          echo "frames: $FR"; mkdir -p /tmp/out
-          ARGS=$(python3 -c "import json;j=json.load(open('$J'));print(f\"--shot {j['shot']} --w {j['w']} --h {j['h']} --spp {j['spp']}\")")
-          # one Blender session per runner: render the listed frames
-          python vb/town.py -- $ARGS --out /tmp/out --framelist "$(echo $FR | tr ' ' ',')" 2>&1 | grep -v "DeprecationWarning\|^Fra:\|INFO" | tail -40
-          ls /tmp/out | wc -l
+          mkdir -p /tmp/out
+          # job.json either {"shot","a","b"} (one shot) or {"shots": [[shot, nframes], ...]} (several; runner i takes items i, i+n, ...)
+          python3 - <<'PY' > /tmp/plan.txt
+          import json; j = json.load(open('vb/job.json')); i = ${{ matrix.i }}
+          items = [(j['shot'], f) for f in range(j['a'], j['b'] + 1)] if 'shot' in j else [(s, f) for s, n in j['shots'] for f in range(1, n + 1)]
+          k = -(-len(items) // j['n']); mine = items[i::j['n']] if 'shot' in j else items[i * k:(i + 1) * k]; by = {}
+          for s, f in mine: by.setdefault(s, []).append(str(f))
+          for s, fl in by.items(): print(s, ','.join(fl))
+          PY
+          cat /tmp/plan.txt
+          ARGS=$(python3 -c "import json;j=json.load(open('vb/job.json'));print(f\"--w {j['w']} --h {j['h']} --spp {j['spp']}\")")
+          while read SHOT FL; do
+            OUT=/tmp/out; python3 -c "import json;import sys;sys.exit(0 if 'shots' in json.load(open('vb/job.json')) else 1)" && OUT=/tmp/out/$SHOT
+            python vb/town.py -- --shot $SHOT $ARGS --out $OUT --framelist "$FL" < /dev/null 2>&1 | grep -v "DeprecationWarning\|^Fra:\|INFO" | tail -20
+          done < /tmp/plan.txt
+          find /tmp/out -name "*.png" | wc -l
           tar -C /tmp/out -cf /tmp/frames_${{ matrix.i }}.tar .
       - name: upload
         env: { GH_TOKEN: "${{ github.token }}" }
