@@ -7,12 +7,15 @@ import { V, cam, place } from './anim.js';
 
 await loadCast(['real_dad', 'real_mom', 'real_grandpa', 'real_grandma', 'real_teen', 'real_girl']);
 const QS = new URLSearchParams(location.search), PASS = QS.get('pass') || 'flat';
-export const DURATION = 2;
+export const DURATION = QS.has('clip') ? 6 : 2;
 export const CAPTIONS = [], LABELS = [], FADES = [];
 
 const GRAD = (() => { const g = new THREE.DataTexture(new Uint8Array([120, 120, 120, 255, 255, 255, 255, 255]), 2, 1); g.minFilter = g.magFilter = THREE.NearestFilter; g.needsUpdate = true; return g; })();
 const GRADC = (() => { const g = new THREE.DataTexture(new Uint8Array([200, 200, 200, 255, 255, 255, 255, 255]), 2, 1); g.minFilter = g.magFilter = THREE.NearestFilter; g.needsUpdate = true; return g; })();
 const curl = (p, a, ax = (QS.get('cax') || 'x')) => { for (const k of ['LeftHandFinger1', 'RightHandFinger1', 'LeftFingerBase', 'RightFingerBase']) { const b = p.B[k]; if (b) b.rotation[ax] += (/Left/.test(k) ? 1 : -1) * a * (QS.has('cneg') ? -1 : 1) * (/Base/.test(k) ? 0.3 : 1); } };
+let _lace = null; const LACE = () => _lace || (_lace = (() => { const N = 512, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d'); x.fillStyle = '#f7f3ec'; x.fillRect(0, 0, N, N);
+  x.strokeStyle = 'rgba(190,180,170,0.4)'; x.lineWidth = 2; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const cx = i * 64 + (j % 2) * 32 + 16, cy = j * 64 + 16; for (let k = 0; k < 5; k++) { const a = k / 5 * 6.283; x.beginPath(); x.ellipse(cx + Math.cos(a) * 7, cy + Math.sin(a) * 7, 6, 3.5, a, 0, 6.283); x.stroke(); } x.beginPath(); x.arc(cx, cy, 2.5, 0, 6.3); x.stroke(); }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(9, 9); return t; })());
 const GRADS = (() => { const g = new THREE.DataTexture(new Uint8Array([185, 185, 185, 255, 255, 255, 255, 255]), 2, 1); g.minFilter = g.magFilter = THREE.NearestFilter; g.needsUpdate = true; return g; })();
 const toon = (c, o = {}) => new THREE.MeshToonMaterial({ color: new THREE.Color(c), gradientMap: GRAD, ...o });
 // average colour of a texture (for flat fills)
@@ -31,13 +34,13 @@ function smoothNormals(geo, iters) { const P = geo.attributes.position, N = geo.
 function flatten(p, cols) {
   p.root.traverse(o => { if (!o.isMesh || !o.material) return; const m = o.material, n = (o.name + ' ' + m.name).toLowerCase(); o.userData.mname = m.name;
     if (/eye(?!brow|lash)|iris|cornea/.test(n) && !/brow|lash/.test(n)) { o.material = new THREE.MeshBasicMaterial({ map: m.map || null, color: m.color ? m.color.clone() : 0xffffff, alphaTest: m.alphaTest || 0 }); return; }
-    if (/brow|lash/.test(n)) { o.material = new THREE.MeshBasicMaterial({ color: /brow/.test(n) ? (cols.brow || 0x1e1410) : 0x1a1210, map: m.map, alphaTest: /brow/.test(n) ? 0.12 : 0.3 }); return; }
+    if (/brow|lash/.test(n)) { o.material = new THREE.MeshBasicMaterial({ color: /brow/.test(n) ? (cols.brow || 0x1e1410) : 0x1a1210, map: m.map, alphaTest: /brow/.test(n) ? 0.12 : 0.12 }); return; }
     if (/teeth|tongue/.test(n)) { o.material = toon(/teeth/.test(n) ? 0xe8e2d8 : 0xa0504a); return; }
-    if (/\.(body|ears)$/.test(m.name) || /body|ears/.test(n) && !/suit|dress/.test(n)) { smoothNormals(o.geometry, 6); o.material = toon(cols.skin, { gradientMap: GRADS }); return; }
+    if (/\.(body|ears)$/.test(m.name) || /body|ears/.test(n) && !/suit|dress/.test(n)) { smoothNormals(o.geometry, 14); o.material = toon(cols.skin, { gradientMap: GRADS }); return; }
     if (/lips/.test(n)) { o.material = toon(cols.lips || cols.skin); return; }
     if (o.userData.hair || /short0|long0|bob0|ponytail|braid|afro|hair/.test(n)) { o.material = toon(cols.hair, { map: m.map, alphaTest: 0.45, side: THREE.DoubleSide }); o.material.color = new THREE.Color(cols.hair); return; }
     if (/suit|shirt|pant|dress|jacket/.test(n)) smoothNormals(o.geometry, 30);
-    for (const [re, c] of cols.cloth) if (re.test(n)) { o.material = toon(c, { alphaTest: m.alphaTest || 0, gradientMap: /suit|shirt|pant|dress|jacket/.test(n) ? GRADC : GRAD }); return; }
+    for (const [re, c] of cols.cloth) if (re.test(n)) { o.material = toon(c, { alphaTest: m.alphaTest || 0, gradientMap: /suit|shirt|pant|dress|jacket/.test(n) ? GRADC : GRAD }); if (cols.lace && /suit|dress/.test(n)) { o.material.map = LACE(); o.material.color.set(0xffffff); } return; }
     if (!o.name) return;
     const a = avgCol(m.map); o.material = toon(a || (m.color ? m.color : 0x888888), { alphaTest: m.alphaTest || 0 }); });
   // bold anime-style outline: inverted hull (back faces pushed out along the normal), shares skeleton + face morphs
@@ -160,7 +163,8 @@ function s_couple({ makeStage }) {
   const J = makeReal({ who: 'real_dad', height: 1.8, idle: [3.4, 0.22], iris: 0x4a3a2a });
   const C = makeReal({ who: 'real_mom', height: 1.66, idle: [3.0, 0.22], iris: 0x5a6a4a });
   flatten(J, { skin: 0xe0b498, lips: 0xc08c7a, brow: 0x1c1410, hair: 0x2b2019, iris: 0x3a2a1e, cloth: [[/shoe/, 0x3a2a1e], [/pant|trous|jeans/, 0x5d5a3c], [/suit|shirt|jacket|sweater/, 0x6b6a45]] });
-  flatten(C, { skin: 0xe8bfa4, lips: 0xc98078, brow: 0x3a2418, hair: 0x6a4428, iris: 0x4a5a3a, cloth: [[/shoe/, 0xf2eee6], [/./, 0xf4f1ea]] });
+  flatten(C, { skin: 0xe8bfa4, lips: 0xc98078, brow: 0x3a2418, hair: 0x6a4428, iris: 0x4a5a3a, lace: 1, cloth: [[/shoe/, 0xf2eee6], [/./, 0xf4f1ea]] });
+  const sash = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.022, 10, 40), toon(0xf0c4cc)); sash.rotation.x = Math.PI / 2; sash.scale.set(1, 0.82, 1); sash.position.set(0, 1.0, 0.0);
   // bride: long skirt + veil (flat white)
   const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.5, 1.02, 48, 1, true), toon(0xf4f1ea, { side: THREE.DoubleSide })); skirt.castShadow = true; C.root.add(skirt);
   const veil = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.34, 0.85, 32, 1, true, Math.PI * 0.62, Math.PI * 0.76), new THREE.MeshToonMaterial({ color: 0xffffff, gradientMap: GRAD, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
@@ -184,8 +188,13 @@ function s_couple({ makeStage }) {
     for (const p of [J, C, ...guests]) { p.tick(t); p.useClip(null, 0, 1); }
     const handsDown = (p, k = 1, fw = 0.04) => { p.reach('l', p.root.localToWorld(V(0.2 * k, 0.83 * k, fw))); p.reach('r', p.root.localToWorld(V(-0.2 * k, 0.83 * k, fw))); };
     GU.forEach(([, , , , , h], i) => { const g = guests[i]; g.setPose({ ...RELAX, head: [0.05, 0, 0] }); handsDown(g, h / 1.8); curl(g, 0.4); });
-    J.setPose({ ...RELAX, head: [0.1, 0.0, 0], neck: [0.05, 0, 0] }); J.setFace({ smile: 0.15, look: [0.0, -0.05] }); J.reach('l', J.root.localToWorld(V(0.03, 0.97, 0.17))); J.reach('r', J.root.localToWorld(V(-0.02, 0.95, 0.18)));
-    C.setPose({ ...RELAX, head: [0.16, 0.0, 0.06], neck: [0.06, 0, 0] }); C.setFace({ smile: 0.3, look: [0.0, 0.0] });
+    const CL = QS.has('clip'); const sm = (a, b) => { const k = Math.min(1, Math.max(0, (t - a) / (b - a))); return k * k * (3 - 2 * k); };
+    const talk = (a, b) => t > a && t < b ? Math.max(0, Math.sin((t - a) * 17) * 0.5 + Math.sin((t - a) * 7.3) * 0.3) : 0;
+    const blink = (...ts) => ts.some(x => Math.abs(t - x) < 0.07) ? 1 : 0;
+    if (CL) { J.setPose({ ...RELAX, head: [-0.12 - 0.04 * sm(1, 1.8), -0.1 + 0.3 * sm(1, 1.8), 0.05 * sm(1, 1.8)], neck: [-0.04, 0.1 * sm(1, 1.8), 0] }); J.setFace({ smile: 0.05 + 0.5 * sm(2.2, 2.8) - 0.3 * sm(3.2, 3.4), jaw: talk(3.2, 4.6) * 0.5, blink: blink(0.6, 2.9, 5.2), look: [0.15 * sm(1, 1.6), -0.05] }); }
+    else { J.setPose({ ...RELAX, head: [0.1, 0.0, 0], neck: [0.05, 0, 0] }); J.setFace({ smile: 0.15, look: [0.0, -0.05] }); } J.reach('l', J.root.localToWorld(V(0.03, 0.97, 0.17))); J.reach('r', J.root.localToWorld(V(-0.02, 0.95, 0.18)));
+    if (CL) { C.setPose({ ...RELAX, head: [-0.3 + 0.3 * sm(1.5, 2.2), 0.05, 0.06], neck: [-0.08 + 0.06 * sm(1.5, 2.2), 0, 0] }); C.setFace({ smile: 0.15 + 0.45 * sm(2.2, 2.7), jaw: talk(4.8, 5.9) * 0.45, blink: blink(1.2, 3.6), look: [0, -0.35 + 0.35 * sm(1.5, 2.1)], wide: 0.3 * sm(3.3, 3.6) - 0.3 * sm(4.4, 4.8) }); }
+    else { C.setPose({ ...RELAX, head: [0.16, 0.0, 0.06], neck: [0.06, 0, 0] }); C.setFace({ smile: 0.3, look: [0.0, 0.0] }); }
     const bq = C.root.localToWorld(V(0, 0.98, 0.17)); C.reach('l', C.root.localToWorld(V(0.03, 0.97, 0.15))); C.reach('r', C.root.localToWorld(V(-0.03, 0.95, 0.15))); curl(C, 1.0); curl(J, 0.5); C.root.updateMatrixWorld(true); bouquet.position.copy(C.B.LeftHand.getWorldPosition(V()).add(C.B.RightHand.getWorldPosition(V())).multiplyScalar(0.5)).add(V(0, 0.03, 0.09)); bouquet.scale.setScalar(1.45);
     C.root.updateMatrixWorld(true);
     { const h = C.headPos(); veil.position.set(h.x, h.y - 0.36, h.z); veil.rotation.y = C.root.rotation.y; }
@@ -196,12 +205,12 @@ function s_couple({ makeStage }) {
     const hj = J.headPos(), hc = C.headPos(), mid = hj.clone().add(hc).multiplyScalar(0.5);
     const CM = QS.get('cam') || 'wide';
     if (CM === 'wide') place(c, [mid.x + 0.6, 1.72, mid.z + 4.6], [mid.x + 0.05, 1.6, mid.z - 0.4]);
-    if (CM === 'two') place(c, [mid.x + 0.12, mid.y - 0.05, mid.z + 1.75], [mid.x, mid.y - 0.3, mid.z]);
+    if (CM === 'two') { const d = QS.has('clip') ? 1.85 - 0.3 * (t / 6) : 1.75; place(c, [mid.x + 0.12, mid.y - 0.05 + (QS.has('clip') ? 0.06 * t / 6 : 0), mid.z + d], [mid.x, mid.y - 0.3 + (QS.has('clip') ? 0.06 * t / 6 : 0), mid.z]); }
     if (CM === 'james') { const f = V(Math.sin(0.95), 0, Math.cos(0.95)); place(c, [hj.x + f.x * 0.9 + 0.25, hj.y - 0.05, hj.z + f.z * 0.9 + 0.2], [hj.x, hj.y - 0.12, hj.z]); }
     if (CM === 'clara') { const f = V(Math.sin(-0.95), 0, Math.cos(-0.95)); place(c, [hc.x + f.x * 0.85 - 0.25, hc.y - 0.02, hc.z + f.z * 0.85 + 0.2], [hc.x, hc.y - 0.12, hc.z]); }
     if (QS.has('people')) return { raw: true, linear: PASS === 'normal' };
     return PASS === 'normal' ? { raw: true, linear: true } : { exposure: 1.0, bloom: 0.15, night: 0, vig: 0.2 };
   } };
 }
-export const SHOTS = [{ start: 0, end: 2, build: s_couple, cuts: [] }];
+export const SHOTS = [{ start: 0, end: DURATION, build: s_couple, cuts: [] }];
 export const BUILDERS = { s_couple };
