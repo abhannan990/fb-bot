@@ -248,13 +248,27 @@ def smoke(loc, r=2.5, h=14, dens=1.2, dark=0.04, seed=1, fire=False):
     cl_ = N.new("ShaderNodeMath"); cl_.operation = "MULTIPLY"; cl_.use_clamp = True; L.new(sub.outputs[0], cl_.inputs[0]); cl_.inputs[1].default_value = 3.0
     dd = N.new("ShaderNodeMath"); dd.operation = "MULTIPLY"; L.new(cl_.outputs[0], dd.inputs[0]); dd.inputs[1].default_value = dens; L.new(dd.outputs[0], vol.inputs["Density"])
     vol.inputs["Color"].default_value = (dark, dark, dark * 0.95, 1)
-    if fire:
-        fz = N.new("ShaderNodeMath"); fz.operation = "LESS_THAN"; L.new(sep.outputs[2], fz.inputs[0]); fz.inputs[1].default_value = -h / 2 + 2.2
-        fe = N.new("ShaderNodeMath"); fe.operation = "MULTIPLY"; L.new(fz.outputs[0], fe.inputs[0]); L.new(cl_.outputs[0], fe.inputs[1])
-        fm = N.new("ShaderNodeMath"); fm.operation = "MULTIPLY"; L.new(fe.outputs[0], fm.inputs[0]); fm.inputs[1].default_value = 30
-        L.new(fm.outputs[0], vol.inputs["Emission Strength"]); vol.inputs["Emission Color"].default_value = (1.0, 0.35, 0.06, 1)
-        bpy.ops.object.light_add(type="POINT", location=(loc[0], loc[1], loc[2] + 1.2)); fl = bpy.context.object; fl.data.energy = 6000; fl.data.color = (1, 0.45, 0.12); fl.data.shadow_soft_size = 1.0
+    if fire: flames(loc, r * 0.7, 3.0, seed)
     o.data.materials.append(m); return o
+def flames(loc, r, h, seed):
+    """licking flames: emissive volume, noise stretched upward, fades with height; plus a warm point light"""
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, location=(loc[0], loc[1], loc[2] + h / 2)); o = bpy.context.object
+    m = bpy.data.materials.new("fire%d" % seed); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
+    N.remove(N["Principled BSDF"]); vol = N.new("ShaderNodeVolumePrincipled"); L.new(vol.outputs[0], N["Material Output"].inputs["Volume"])
+    tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (2.2, 2.2, 0.7); mp.inputs["Location"].default_value = (seed, seed * 2, 0)
+    L.new(tc.outputs["Object"], mp.inputs["Vector"]); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.6; nz.inputs["Detail"].default_value = 8; nz.inputs["Distortion"].default_value = 0.6
+    L.new(mp.outputs[0], nz.inputs["Vector"])
+    sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])
+    hz = N.new("ShaderNodeMapRange"); L.new(sep.outputs[2], hz.inputs[0]); hz.inputs[1].default_value = -h / 2; hz.inputs[2].default_value = h / 2; hz.inputs[3].default_value = 0.45; hz.inputs[4].default_value = -0.25
+    ad = N.new("ShaderNodeMath"); ad.operation = "ADD"; L.new(nz.outputs["Fac"], ad.inputs[0]); L.new(hz.outputs[0], ad.inputs[1])
+    th = N.new("ShaderNodeMapRange"); L.new(ad.outputs[0], th.inputs[0]); th.inputs[1].default_value = 0.78; th.inputs[2].default_value = 1.05; th.clamp = True
+    pw = N.new("ShaderNodeMath"); pw.operation = "POWER"; L.new(th.outputs[0], pw.inputs[0]); pw.inputs[1].default_value = 1.6
+    em = N.new("ShaderNodeMath"); em.operation = "MULTIPLY"; L.new(pw.outputs[0], em.inputs[0]); em.inputs[1].default_value = 14
+    L.new(em.outputs[0], vol.inputs["Emission Strength"]); vol.inputs["Density"].default_value = 0.0
+    bb = N.new("ShaderNodeBlackbody"); L.new(pw.outputs[0], bb.inputs[0]) if False else None; bb.inputs[0].default_value = 1500; L.new(bb.outputs[0], vol.inputs["Emission Color"])
+    o.data.materials.append(m)
+    bpy.ops.object.light_add(type="POINT", location=(loc[0], loc[1], loc[2] + 1.0)); fl = bpy.context.object; fl.data.energy = 2500; fl.data.color = (1, 0.5, 0.18); fl.data.shadow_soft_size = 1.2
+    return o
 def soldier(loc, rotz, slug="brit_soldier_a"):
     return load_glb(slug, None, loc, rotz) if slug != "brit_soldier_a" else _sol(loc, rotz)
 def _sol(loc, rotz):
