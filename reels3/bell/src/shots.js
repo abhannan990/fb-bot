@@ -17,7 +17,7 @@ let _lace = null; const LACE = () => _lace || (_lace = (() => { const N = 512, c
   x.strokeStyle = 'rgba(190,180,170,0.4)'; x.lineWidth = 2; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const cx = i * 64 + (j % 2) * 32 + 16, cy = j * 64 + 16; for (let k = 0; k < 5; k++) { const a = k / 5 * 6.283; x.beginPath(); x.ellipse(cx + Math.cos(a) * 7, cy + Math.sin(a) * 7, 6, 3.5, a, 0, 6.283); x.stroke(); } x.beginPath(); x.arc(cx, cy, 2.5, 0, 6.3); x.stroke(); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(9, 9); return t; })());
 const GRADS = (() => { const g = new THREE.DataTexture(new Uint8Array([185, 185, 185, 255, 255, 255, 255, 255]), 2, 1); g.minFilter = g.magFilter = THREE.NearestFilter; g.needsUpdate = true; return g; })();
-const toon = (c, o = {}) => new THREE.MeshToonMaterial({ color: new THREE.Color(c), gradientMap: GRAD, ...o });
+const toon = (c, o = {}) => (QS.get('shade') === 'soft' ? (() => { const { gradientMap, ...r } = o; return new THREE.MeshPhongMaterial({ color: new THREE.Color(c), shininess: 18, specular: 0x222222, ...r }); })() : new THREE.MeshToonMaterial({ color: new THREE.Color(c), gradientMap: GRAD, ...o }));
 // average colour of a texture (for flat fills)
 function avgCol(tex) { const img = tex && tex.image; if (!img) return null; const cv = document.createElement('canvas'); cv.width = cv.height = 16; const x = cv.getContext('2d'); x.drawImage(img, 0, 0, 16, 16);
   const d = x.getImageData(0, 0, 16, 16).data; let r = 0, g = 0, b = 0, n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
@@ -32,6 +32,14 @@ function smoothNormals(geo, iters) { const P = geo.attributes.position, N = geo.
   for (let i = 0; i < n; i++) { const r = rep[i]; N.setXYZ(i, nx[r * 3], nx[r * 3 + 1], nx[r * 3 + 2]); } N.needsUpdate = true; }
 // flat cel version of a MakeHuman person. cols: {skin, hair, cloth: [regex, colour] list}
 function flatten(p, cols) {
+  const SH = QS.get('shade') || 'flat';
+  if (SH === 'real') { p.root.traverse(o => { if (!o.isMesh || !o.material) return; const m = o.material; o.userData.mname = m.name; const n = (o.name + ' ' + m.name).toLowerCase();
+    if (m.map && /suit|shirt|pant|dress|jacket|shoe/.test(n)) { let c = null; for (const [re, cc] of cols.cloth) if (re.test(n)) { c = cc; break; } if (c === null) return;
+      const img = m.map.image, cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height; const x = cv.getContext('2d'); x.filter = 'grayscale(1) brightness(2.2) contrast(0.7)'; x.drawImage(img, 0, 0); x.filter = 'none';
+      x.globalCompositeOperation = 'multiply'; x.fillStyle = '#' + new THREE.Color(c).getHexString(); x.fillRect(0, 0, cv.width, cv.height);
+      if (cols.lace && /suit|dress/.test(n)) { x.globalCompositeOperation = 'source-over'; x.globalAlpha = 0.5; x.drawImage(LACE().image, 0, 0, cv.width, cv.height); }
+      const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.flipY = m.map.flipY; tx.wrapS = m.map.wrapS; tx.wrapT = m.map.wrapT; o.material = m.clone(); o.material.map = tx; o.material.color = new THREE.Color(0xffffff); } });
+    for (const eg of (p.B.Head.userData.eyes || [])) eg.children[1] && eg.children[1].material.color.set(cols.iris || 0x4a3626); return; }
   p.root.traverse(o => { if (!o.isMesh || !o.material) return; const m = o.material, n = (o.name + ' ' + m.name).toLowerCase(); o.userData.mname = m.name;
     if (/eye(?!brow|lash)|iris|cornea/.test(n) && !/brow|lash/.test(n)) { o.material = new THREE.MeshBasicMaterial({ map: m.map || null, color: m.color ? m.color.clone() : 0xffffff, alphaTest: m.alphaTest || 0 }); return; }
     if (/brow|lash/.test(n)) { o.material = new THREE.MeshBasicMaterial({ color: /brow/.test(n) ? (cols.brow || 0x1e1410) : 0x1a1210, map: m.map, alphaTest: /brow/.test(n) ? 0.12 : 0.12 }); return; }
