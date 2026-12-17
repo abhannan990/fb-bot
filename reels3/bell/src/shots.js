@@ -148,7 +148,7 @@ function s_couple({ makeStage }) {
   scene.traverse(o => { if (o.isHemisphereLight) o.intensity = 0; if (o.isDirectionalLight && !o.castShadow) o.intensity = 0; });
   scene.userData.key.intensity = 1.9; scene.userData.key.color.set(0xffe2b4); scene.userData.key.castShadow = false; scene.userData.key.position.set(-4, 4.5, 2.5);
   const fill = new THREE.AmbientLight(0xc9c6ee, 1.0); scene.add(fill);
-  const ch = church(scene);
+  const ch = church(scene); if (QS.has('people')) { ch.G.visible = false; scene.background = new THREE.Color(0x00ff00); }
   const J = makeReal({ who: 'real_dad', height: 1.8, idle: [3.4, 0.22], iris: 0x4a3a2a });
   const C = makeReal({ who: 'real_mom', height: 1.66, idle: [3.0, 0.22], iris: 0x5a6a4a });
   flatten(J, { skin: 0xe0b498, lips: 0xc08c7a, brow: 0x1c1410, hair: 0x2b2019, iris: 0x3a2a1e, cloth: [[/shoe/, 0x3a2a1e], [/pant|trous|jeans/, 0x5d5a3c], [/suit|shirt|jacket|sweater/, 0x6b6a45]] });
@@ -183,7 +183,7 @@ function s_couple({ makeStage }) {
     { const h = C.headPos(); veil.position.set(h.x, h.y - 0.36, h.z); veil.rotation.y = C.root.rotation.y; }
     if (!done) { done = true; const hp = C.headPos(); const loc = C.root.worldToLocal(hp.clone());
       skirt.position.set(0, 0.51, 0.0); skirt.scale.set(1, 1, 0.85);
-      scene.add(veil); uniform(J, scene);
+      scene.add(veil); uniform(J, scene); if (QS.has('people')) { veil.material.opacity = 0.9; veil.material.transparent = false; }
       if (PASS === 'normal') scene.traverse(o => { if (o.isMesh) { const m = o.material; o.material = new THREE.MeshNormalMaterial({ alphaTest: m.alphaTest || 0, map: m.alphaTest ? m.map : null, side: m.side }); if (o === veil || o.userData.beam) o.visible = false; } }); }
     const hj = J.headPos(), hc = C.headPos(), mid = hj.clone().add(hc).multiplyScalar(0.5);
     const CM = QS.get('cam') || 'wide';
@@ -191,6 +191,7 @@ function s_couple({ makeStage }) {
     if (CM === 'two') place(c, [mid.x + 0.12, mid.y - 0.05, mid.z + 1.75], [mid.x, mid.y - 0.3, mid.z]);
     if (CM === 'james') { const f = V(Math.sin(0.95), 0, Math.cos(0.95)); place(c, [hj.x + f.x * 0.9 + 0.25, hj.y - 0.05, hj.z + f.z * 0.9 + 0.2], [hj.x, hj.y - 0.12, hj.z]); }
     if (CM === 'clara') { const f = V(Math.sin(-0.95), 0, Math.cos(-0.95)); place(c, [hc.x + f.x * 0.85 - 0.25, hc.y - 0.02, hc.z + f.z * 0.85 + 0.2], [hc.x, hc.y - 0.12, hc.z]); }
+    if (QS.has('people')) return { raw: true, linear: PASS === 'normal' };
     return PASS === 'normal' ? { raw: true, linear: true } : { exposure: 1.0, bloom: 0.15, night: 0, vig: 0.2 };
   } };
 }
