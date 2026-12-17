@@ -29,3 +29,7 @@ st_duck | 6 | A soldier stands in a deep hole, looks around nervously, then sudd
 st_peek | 6 | A soldier stands low and tense, slowly raises his head to peek forward, looks left, then right, then back forward, breathing heavily.
 jp_ride | 6 | A man sits upright on a car seat as a passenger with his hands resting on his thighs, his body bouncing gently over a bumpy road, he looks left at the fields, then forward, then right.
 jp_drive | 6 | A man sits upright on a car seat driving, both hands holding a steering wheel in front of his chest, turning it slightly left and right, his body bouncing gently over a bumpy road.
+tc_grab | 5 | A young soldier lunges forward through knee-deep water, grabs the collar of a man in front of him with both hands and wrestles him violently, pushing and twisting, both bodies straining.
+tc_shoved | 5 | A young soldier is grabbed by the collar and violently shoved backward, he struggles, pushes back with both hands against the attacker's chest, twists free and stumbles backward.
+tc_photo | 6 | A young soldier bends down slowly, picks up a small paper photo from the ground with his right hand, straightens up and holds it in front of his face with both hands, looking at it sadly, his shoulders sinking.
+tc_drag | 6 | A man bends forward, grabs something heavy on the ground in front of him with both hands and walks backward slowly, dragging it with great effort.
