@@ -5,7 +5,7 @@ import json, os, sys, urllib.request
 OUT = 'story4/assets/polyhaven'; RES = os.environ.get('PH_RES', '2k')
 UA = {'User-Agent': 'story4-asset-fetch/1.0'}
 THEMES = ('factory', 'industrial', 'warehouse', 'workshop', 'garage', 'indoor', 'studio', 'wood', 'plywood', 'metal', 'steel',
-          'concrete', 'floor', 'machine', 'tool', 'pencil', 'paint', 'brick', 'military', 'tank', 'city', 'street', 'urban', 'night', 'desert')
+          'concrete', 'floor', 'machine', 'tool', 'pencil', 'paint', 'brick', 'military', 'tank', 'city', 'street', 'urban', 'night', 'desert', 'tree', 'nature', 'plant', 'shrub', 'bush', 'ivy', 'grass', 'flower', 'fence', 'cart', 'bicycle', 'rural', 'farm', 'stone', 'rock')
 
 
 def get(u): return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read())

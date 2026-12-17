@@ -169,6 +169,29 @@ def weeds(y, wdt, n, ln, seed, x0=-75, x1=75):
 for s_ in (-1, 1):
     weeds(s_ * 4.1, 0.22, 2600, 0.32, 3 + s_)
     weeds(s_ * 3.08, 0.10, 1500, 0.14, 7 + s_)
+# trees behind the houses (lumpy leaf clusters) + the street closes with a cross row of houses
+LEAF = bpy.data.materials.new("leaf"); LEAF.use_nodes = True; _n = LEAF.node_tree.nodes; _b = _n["Principled BSDF"]
+_tc = _n.new("ShaderNodeTexCoord"); _nz = _n.new("ShaderNodeTexNoise"); _nz.inputs["Scale"].default_value = 30; _nz.inputs["Detail"].default_value = 6
+_rp = _n.new("ShaderNodeValToRGB"); _rp.color_ramp.elements[0].color = (0.05, 0.10, 0.02, 1); _rp.color_ramp.elements[1].color = (0.25, 0.36, 0.08, 1)
+LEAF.node_tree.links.new(_tc.outputs["Object"], _nz.inputs["Vector"]); LEAF.node_tree.links.new(_nz.outputs["Fac"], _rp.inputs["Fac"]); LEAF.node_tree.links.new(_rp.outputs["Color"], _b.inputs["Base Color"])
+_b.inputs["Roughness"].default_value = 0.8
+BARK = flat("bark", (0.12, 0.09, 0.07), 0.9)
+def tree(x, y, h, seed):
+    """trunk + many small noisy leaf clumps -> reads as foliage, not blobs"""
+    rnd = random.Random(seed); bm = bmesh.new()
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.22 * h / 12, depth=h * 0.65, location=(x, y, h * 0.32)); tr = bpy.context.object; tr.data.materials.append(BARK)
+    for k in range(rnd.randint(45, 70)):
+        r = h * rnd.uniform(0.05, 0.1); a = rnd.uniform(0, math.tau); rr = h * 0.28 * math.sqrt(rnd.random()); zz = h * (0.5 + 0.42 * rnd.random())
+        cx, cy = x + math.cos(a) * rr, y + math.sin(a) * rr
+        g = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=r)
+        for v in g["verts"]:
+            v.co.x += cx + rnd.uniform(-r, r) * 0.25; v.co.y += cy + rnd.uniform(-r, r) * 0.25; v.co.z += zz + rnd.uniform(-r, r) * 0.25
+    me = bpy.data.meshes.new("leaves"); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new("leaves", me); bpy.context.collection.objects.link(o)
+    o.data.materials.append(LEAF)
+for i in range(16):   # trees where the street opens out (far end) and over the roofs near the camera
+    tree(random.uniform(78, 120), random.uniform(-25, 25), random.uniform(10, 16), 100 + i)
+for i in range(10):
+    sd = random.choice((-1, 1)); tree(random.uniform(-20, 40), sd * random.uniform(16, 24), random.uniform(13, 17), 200 + i)
 # telegraph poles + wires
 POLE = pbr("pole", "rough_pine_door", 1.0, (0.4, 0.33, 0.27))
 tops = []
@@ -184,9 +207,9 @@ for dy in (-0.5, 0.5):
         o = bpy.data.objects.new("wire", cu); bpy.context.collection.objects.link(o); o.data.materials.append(WIRE)
 # ---------------- lights / world ----------------
 w = bpy.data.worlds.new("w"); S.world = w; w.use_nodes = True; N = w.node_tree.nodes
-env = N.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(f"{PH}/hdri/lythwood_field_2k.hdr")
-w.node_tree.links.new(env.outputs["Color"], N["Background"].inputs["Color"]); N["Background"].inputs["Strength"].default_value = 0.55
-bpy.ops.object.light_add(type="SUN", rotation=(math.radians(55), 0, math.radians(125))); sun = bpy.context.object; sun.data.energy = 6.0
+env = N.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(f"{PH}/hdri/kloppenheim_07_puresky_2k.hdr")
+w.node_tree.links.new(env.outputs["Color"], N["Background"].inputs["Color"]); N["Background"].inputs["Strength"].default_value = 1.0
+bpy.ops.object.light_add(type="SUN", rotation=(math.radians(40), 0, math.radians(100))); sun = bpy.context.object; sun.data.energy = 6.0
 sun.data.color = (1.0, 0.93, 0.82); sun.data.angle = math.radians(1.5)
 # ---------------- models ----------------
 def load_glb(slug, length=None, loc=(0, 0, 0), rotz=0.0):
@@ -208,13 +231,53 @@ cam_d = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cam_d); b
 def look(c, t, lens=35, fstop=None, focus=None):
     cam.location = c; d = Vector(t) - Vector(c); cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler(); cam_d.lens = lens
     if fstop: cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = fstop; cam_d.dof.focus_distance = focus or d.length
-if A.shot == "street":
-    t1 = load_glb("cromwell", 6.4, (6, -1.2, 0), math.radians(180)); t2 = load_glb("cromwell", 6.4, (18, -1.2, 0), math.radians(180))
-    look((-7, 1.6, 1.65), (12, -1.0, 1.4), 40, 2.8, 13)
-elif A.shot == "wide":
-    look((-30, 2.5, 9), (10, 0, 2), 28)
-elif A.shot == "low":
-    look((0, 1.5, 0.4), (25, -1, 2.5), 24)
+def smoke(loc, r=2.5, h=14, dens=1.2, dark=0.04, seed=1, fire=False):
+    """static volumetric smoke column (noise-shaped), optional fire glow at the base"""
+    bpy.ops.mesh.primitive_cylinder_add(radius=r * 2.2, depth=h, location=(loc[0], loc[1], loc[2] + h / 2)); o = bpy.context.object
+    m = bpy.data.materials.new("smoke%d" % seed); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
+    N.remove(N["Principled BSDF"]); vol = N.new("ShaderNodeVolumePrincipled"); L.new(vol.outputs[0], N["Material Output"].inputs["Volume"])
+    tc = N.new("ShaderNodeTexCoord"); sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.9; nz.inputs["Detail"].default_value = 6; nz.inputs["Roughness"].default_value = 0.6
+    mp = N.new("ShaderNodeMapping"); mp.inputs["Location"].default_value = (seed * 3.1, seed * 1.7, 0); L.new(tc.outputs["Object"], mp.inputs["Vector"]); L.new(mp.outputs[0], nz.inputs["Vector"])
+    # radial falloff widening with height: rad = sqrt(x^2+y^2) / (r*(0.4+z/h))
+    ln = N.new("ShaderNodeVectorMath"); ln.operation = "LENGTH"; cx = N.new("ShaderNodeCombineXYZ"); L.new(sep.outputs[0], cx.inputs[0]); L.new(sep.outputs[1], cx.inputs[1]); L.new(cx.outputs[0], ln.inputs[0])
+    zz = N.new("ShaderNodeMath"); zz.operation = "MULTIPLY_ADD"; L.new(sep.outputs[2], zz.inputs[0]); zz.inputs[1].default_value = 1.0 / h * r * 1.4; zz.inputs[2].default_value = r * 1.1
+    dv = N.new("ShaderNodeMath"); dv.operation = "DIVIDE"; L.new(ln.outputs["Value"], dv.inputs[0]); L.new(zz.outputs[0], dv.inputs[1])
+    ns = N.new("ShaderNodeMath"); ns.operation = "MULTIPLY_ADD"; L.new(nz.outputs["Fac"], ns.inputs[0]); ns.inputs[1].default_value = 0.9; ns.inputs[2].default_value = 0.55
+    sub = N.new("ShaderNodeMath"); sub.operation = "SUBTRACT"; L.new(ns.outputs[0], sub.inputs[0]); L.new(dv.outputs[0], sub.inputs[1])
+    cl_ = N.new("ShaderNodeMath"); cl_.operation = "MULTIPLY"; cl_.use_clamp = True; L.new(sub.outputs[0], cl_.inputs[0]); cl_.inputs[1].default_value = 3.0
+    dd = N.new("ShaderNodeMath"); dd.operation = "MULTIPLY"; L.new(cl_.outputs[0], dd.inputs[0]); dd.inputs[1].default_value = dens; L.new(dd.outputs[0], vol.inputs["Density"])
+    vol.inputs["Color"].default_value = (dark, dark, dark * 0.95, 1)
+    if fire:
+        fz = N.new("ShaderNodeMath"); fz.operation = "LESS_THAN"; L.new(sep.outputs[2], fz.inputs[0]); fz.inputs[1].default_value = -h / 2 + 2.2
+        fe = N.new("ShaderNodeMath"); fe.operation = "MULTIPLY"; L.new(fz.outputs[0], fe.inputs[0]); L.new(cl_.outputs[0], fe.inputs[1])
+        fm = N.new("ShaderNodeMath"); fm.operation = "MULTIPLY"; L.new(fe.outputs[0], fm.inputs[0]); fm.inputs[1].default_value = 30
+        L.new(fm.outputs[0], vol.inputs["Emission Strength"]); vol.inputs["Emission Color"].default_value = (1.0, 0.35, 0.06, 1)
+        bpy.ops.object.light_add(type="POINT", location=(loc[0], loc[1], loc[2] + 1.2)); fl = bpy.context.object; fl.data.energy = 6000; fl.data.color = (1, 0.45, 0.12); fl.data.shadow_soft_size = 1.0
+    o.data.materials.append(m); return o
+def soldier(loc, rotz, slug="brit_soldier_a"):
+    return load_glb(slug, None, loc, rotz) if slug != "brit_soldier_a" else _sol(loc, rotz)
+def _sol(loc, rotz):
+    h = load_glb("brit_soldier_a", None, loc, rotz)
+    if h: h.scale = (1.0,) * 3
+    return h
+if A.shot == "street":   # calm: the column parked in the street, crews outside
+    for i, xx in enumerate((4, 13.5, 23)): load_glb("cromwell", 6.4, (xx, -1.0, 0), 0)
+    for (sx, sy, rz) in ((1.2, -2.6, 2.1), (2.0, -2.9, -2.4), (10.5, -2.8, 1.4), (17.5, 1.1, 3.3)): _sol((sx, sy, 0.08 if abs(sy) > 2.5 else 0), rz)
+    look((-7, 1.6, 1.65), (12, -1.0, 1.4), 40, 2.8, 12)
+elif A.shot == "tiger":   # the Tiger comes round the far end of the street
+    load_glb("tiger1_miron", 6.3, (34, 0.6, 0), math.radians(180))
+    smoke((20, -1, 0), 2.0, 16, 1.0, 0.03, 2, fire=True); load_glb("cromwell", 6.4, (20, -1.0, 0), math.radians(170))
+    look((2, -2.2, 0.7), (34, 0.3, 1.9), 55, 3.5, 32)
+elif A.shot == "burn":
+    load_glb("cromwell", 6.4, (10, -1.2, 0), math.radians(160)); smoke((10, -1.2, 1.0), 1.8, 18, 1.3, 0.025, 3, fire=True)
+    load_glb("cromwell", 6.4, (24, 0.8, 0), math.radians(185)); smoke((24, 0.8, 1.0), 1.5, 14, 0.9, 0.05, 4)
+    _sol((3, 2.3, 0), -0.6)
+    look((-3, 2.8, 1.5), (12, -0.6, 2.8), 35, 4.0, 6)
+elif A.shot == "roof":
+    for i, xx in enumerate((-20, -10, 0, 10, 20)): load_glb("cromwell", 6.4, (xx, -1.0 if i % 2 else 1.0, 0), math.radians(180))
+    smoke((30, 0, 0), 2.5, 22, 1.0, 0.03, 5, fire=True)
+    look((-38, 14, 16), (8, 0, 1), 30)
 # ---------------- render ----------------
 S.render.engine = "CYCLES"; S.cycles.device = "CPU"; S.cycles.samples = A.spp; S.cycles.use_denoising = True
 S.render.resolution_x, S.render.resolution_y = A.w, A.h; S.view_settings.view_transform = "AgX"; S.view_settings.look = "AgX - Medium High Contrast"

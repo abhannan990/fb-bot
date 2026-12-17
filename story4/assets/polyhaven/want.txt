@@ -103,3 +103,4 @@ tex peeling_painted_wall
 tex grey_stone_path
 tex muddy_tracks
 tex wood_planks_dirt
+# 17 Dec: catalog now includes nature/trees
