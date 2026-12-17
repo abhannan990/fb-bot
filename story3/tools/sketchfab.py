@@ -98,11 +98,24 @@ def fetch(pfile, out):
         if not parts:
             continue
         uid, slug = parts[0], (parts[1] if len(parts) > 1 else parts[0])
+        if os.path.exists(f"{out}/{slug}.glb") or os.path.isdir(f"{out}/{slug}"):
+            continue   # already fetched (17 Dec: re-fetching every old pick hit the 429 rate limit)
+        try:
+            fetch_one(uid, slug, out, token, credits)
+        except Exception as e:
+            print("FAIL", slug, e, flush=True)
+        time.sleep(8)
+        json.dump(credits, open(cpath, "w"), indent=1)
+    json.dump(credits, open(cpath, "w"), indent=1)
+
+
+def fetch_one(uid, slug, out, token, credits):
+    if True:
         info = get(f"{API}/models/{uid}")
         lic = ((info.get("license") or {}).get("slug") or "").lower()
         if lic not in OK_LICENSES:
             print("skip (licence)", uid, lic)
-            continue
+            return
         dl = get(f"{API}/models/{uid}/download", token=token)
         if "glb" in dl:
             data = get(dl["glb"]["url"], raw=True)
@@ -113,7 +126,6 @@ def fetch(pfile, out):
         credits[slug] = {"uid": uid, "title": info["name"], "author": info["user"]["displayName"],
                          "license": (info.get("license") or {}).get("label"), "url": info.get("viewerUrl")}
         print("ok", slug, credits[slug], flush=True)
-    json.dump(credits, open(cpath, "w"), indent=1)
 
 
 if __name__ == "__main__":
