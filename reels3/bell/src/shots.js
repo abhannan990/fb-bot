@@ -5,7 +5,7 @@ import { RELAX } from './person.js';
 import { loadCast, makeReal } from './realperson.js';
 import { V, cam, place } from './anim.js';
 
-await loadCast(['real_dad', 'real_mom']);
+await loadCast(['real_dad', 'real_mom', 'real_grandpa', 'real_grandma', 'real_teen', 'real_girl']);
 const QS = new URLSearchParams(location.search), PASS = QS.get('pass') || 'flat';
 export const DURATION = 2;
 export const CAPTIONS = [], LABELS = [], FADES = [];
@@ -55,8 +55,8 @@ function uniform(p, scene) {
   const hitF = (dx, y, mesh, off) => { const o = nk.clone().addScaledVector(X, dx); o.y = y; rc.set(o.clone().addScaledVector(F, 0.6), F.clone().negate()); const h = rc.intersectObject(mesh, false)[0]; return h ? h.point.addScaledVector(F, off) : null; };
   const out = new THREE.Group();
   // khaki shirt in the V + dark olive tie
-  const S = [], T = []; for (let i = 0; i <= 11; i++) { const y = nk.y - 0.02 - i * 0.017; const rs = [], rt = []; for (let j = -8; j <= 8; j++) rs.push(hitF(j * 0.012, y, body, 0.004)); for (let j = -2; j <= 2; j++) { const w = 0.011 + Math.min(i, 12) * 0.0012; rt.push(hitF(j / 2 * w, y, body, 0.007)); } S.push(rs); T.push(rt); }
-  out.add(grid(S, toon(0xa89a6e, { side: THREE.DoubleSide })), grid(T, toon(0x4a4530, { side: THREE.DoubleSide })));
+  const S = [], T = []; for (let i = 0; i <= 11; i++) { const y = nk.y - 0.02 - i * 0.017; const rs = [], rt = []; for (let j = -6; j <= 6; j++) rs.push(hitF(j * 0.012, y, body, 0.003)); for (let j = -2; j <= 2; j++) { const w = 0.011 + Math.min(i, 12) * 0.0012; rt.push(hitF(j / 2 * w, y, body, 0.007)); } S.push(rs); T.push(rt); }
+  out.add(grid(S, toon(0xa89a6e, { side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 8 })), grid(T, toon(0x4a4530, { side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 })));
   // tie knot
   const kn = hitF(0, nk.y - 0.035, body, 0.012); if (kn) { const k = new THREE.Mesh(new THREE.SphereGeometry(0.016, 12, 8), toon(0x4a4530)); k.scale.set(1, 0.9, 0.6); k.position.copy(kn); out.add(k); }
   // brass buttons down the closed front + pocket flaps
@@ -77,49 +77,94 @@ function stoneTex(base, rep) { const N = 512, cv = document.createElement('canva
   let sd = 5; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647; x.strokeStyle = 'rgba(30,26,24,0.55)'; x.lineWidth = 2.2;
   for (let row = 0; row < 8; row++) { const y = row * 64; x.beginPath(); x.moveTo(0, y); x.lineTo(N, y); x.stroke(); let xx = (row % 2) * 48; while (xx < N) { const w = 70 + r() * 60; x.beginPath(); x.moveTo(xx, y); x.lineTo(xx, y + 64); x.stroke(); xx += w; } }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); return t; }
+// ---- painted textures (drawn in code) ----
+function cvTex(w, h, draw, rep = [1, 1]) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const x = cv.getContext('2d'); draw(x, w, h); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.anisotropy = 8; return t; }
+let SD = 11; const rnd = () => (SD = (SD * 16807) % 2147483647) / 2147483647;
+const planks = (base, rep) => cvTex(512, 512, (x, w, h) => { x.fillStyle = base; x.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) { x.fillStyle = `rgba(${rnd() > 0.5 ? '255,220,170' : '60,30,10'},0.08)`; x.fillRect(0, i * 64, w, 64); }
+  x.strokeStyle = 'rgba(40,20,10,0.7)'; x.lineWidth = 3; for (let i = 0; i <= 8; i++) { x.beginPath(); x.moveTo(0, i * 64); x.lineTo(w, i * 64); x.stroke(); let xx = rnd() * 200; while (xx < w) { x.beginPath(); x.moveTo(xx, i * 64); x.lineTo(xx, i * 64 + 64); x.stroke(); xx += 180 + rnd() * 200; } }
+  x.strokeStyle = 'rgba(60,30,10,0.18)'; x.lineWidth = 1.5; for (let i = 0; i < 40; i++) { const y = rnd() * h; x.beginPath(); x.moveTo(rnd() * w, y); x.bezierCurveTo(rnd() * w, y + 6, rnd() * w, y - 6, rnd() * w, y + 2); x.stroke(); } }, rep);
+const stone = (base, rep) => cvTex(512, 512, (x, w, h) => { x.fillStyle = base; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(110,85,60,0.45)'; x.lineWidth = 2;
+  for (let r = 0; r < 8; r++) { const y = r * 64; let xx = (r % 2) * 50; x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); while (xx < w) { const bw = 90 + rnd() * 50; x.fillStyle = `rgba(${rnd() > 0.5 ? '255,240,210' : '120,90,60'},${0.06 + rnd() * 0.06})`; x.fillRect(xx + 2, y + 2, bw - 4, 60); x.beginPath(); x.moveTo(xx, y); x.lineTo(xx, y + 64); x.stroke(); xx += bw; } } }, rep);
+// stained glass: arched lancet with coloured panes + lead lines, saint-less (just a rising sun + flowers)
+const glass = (seed, rose) => { SD = seed; return cvTex(256, rose ? 256 : 640, (x, w, h) => {
+  const cols = ['#2f6fd0', '#e8b030', '#d23a3a', '#3fa860', '#8a4cc8', '#f2d36a', '#4cc0e0', '#e86a2a'];
+  x.fillStyle = '#1a1410'; x.fillRect(0, 0, w, h);
+  const pts = []; for (let i = 0; i < (rose ? 30 : 42); i++) pts.push([rnd() * w, rnd() * h]);
+  const im = x.createImageData(w, h); const pc = pts.map(() => cols[Math.floor(rnd() * cols.length)]);
+  const hex = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+  for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) { let b = 1e9, b2 = 1e9, bi = 0; for (let i = 0; i < pts.length; i++) { const d = (pts[i][0] - xx) ** 2 + (pts[i][1] - yy) ** 2; if (d < b) { b2 = b; b = d; bi = i; } else if (d < b2) b2 = d; }
+    const edge = Math.sqrt(b2) - Math.sqrt(b) < 3; const c = hex(pc[bi]); const k = (yy * w + xx) * 4; const sh = 0.85 + 0.15 * Math.sin(xx * 0.05 + yy * 0.03);
+    im.data[k] = edge ? 26 : c[0] * sh; im.data[k + 1] = edge ? 20 : c[1] * sh; im.data[k + 2] = edge ? 16 : c[2] * sh; im.data[k + 3] = 255; }
+  x.putImageData(im, 0, 0);
+  // central motif: white dove / sun disk
+  x.fillStyle = '#fff4c8'; x.strokeStyle = '#1a1410'; x.lineWidth = 5; x.beginPath(); x.arc(w / 2, rose ? h / 2 : h * 0.35, w * 0.17, 0, 7); x.fill(); x.stroke();
+  for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; x.beginPath(); x.moveTo(w / 2 + Math.cos(a) * w * 0.17, (rose ? h / 2 : h * 0.35) + Math.sin(a) * w * 0.17); x.lineTo(w / 2 + Math.cos(a) * w * 0.3, (rose ? h / 2 : h * 0.35) + Math.sin(a) * w * 0.3); x.stroke(); }
+  x.lineWidth = 7; x.strokeRect(3, 3, w - 6, h - 6); }); };
+function archShape(w, h) { const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(-w / 2, h - w / 2); s.absarc(0, h - w / 2, w / 2, Math.PI, 0, true); s.lineTo(w / 2, 0); s.lineTo(-w / 2, 0); return s; }
 function church(scene) {
   const G = new THREE.Group(); scene.add(G);
-  const box = (w, h, d, c, x, y, z, o = {}) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), toon(c, o)); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; G.add(b); return b; };
-  box(14, 0.1, 18, 0x6b4a34, 0, -0.05, 0);                        // wooden floor
-  box(2.2, 0.02, 14, 0x7a2a2a, 0, 0.01, 2);                       // red aisle carpet
-  box(14, 9, 0.3, 0xffffff, 0, 4.5, -4.2, { map: stoneTex('#6f6e6a', [5, 3.5]) });                        // back wall (stone)
-  for (const s of [-1, 1]) box(0.3, 9, 18, 0xffffff, s * 6.5, 4.5, 0, { map: stoneTex('#67665f', [6, 3.5]) });
-  // stone pillars + arches on the back wall
-  for (const s of [-1, 1]) { box(0.6, 6, 0.6, 0x77766f, s * 2.6, 3, -3.9); }
-  // tall arched window behind the altar (glowing glass, lead bars)
-  const win = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 3.6), new THREE.MeshBasicMaterial({ color: 0xf3e3b8 })); win.position.set(0, 3.0, -4.04); G.add(win);
-  const arch = new THREE.Mesh(new THREE.CircleGeometry(0.8, 32, 0, Math.PI), new THREE.MeshBasicMaterial({ color: 0xf3e3b8 })); arch.position.set(0, 4.8, -4.04); G.add(arch);
-  for (let i = -1; i <= 1; i++) box(0.04, 4.4, 0.02, 0x3a3028, i * 0.4, 3.2, -4.02);
-  for (let j = 0; j < 6; j++) box(1.6, 0.04, 0.02, 0x3a3028, 0, 1.4 + j * 0.65, -4.02);
-  // altar: steps, table with white cloth, cross, candles
-  box(5, 0.18, 2.2, 0x8a7d66, 0, 0.09, -2.9); box(3.6, 0.18, 1.4, 0x8a7d66, 0, 0.27, -3.2);
-  box(2.0, 0.95, 0.8, 0x5a3c28, 0, 0.83, -3.3); box(2.1, 0.05, 0.9, 0xf2efe8, 0, 1.32, -3.3); box(2.1, 0.5, 0.02, 0xf2efe8, 0, 1.08, -2.85);
-  box(0.08, 0.7, 0.05, 0xc9a24a, 0, 1.7, -3.45); box(0.36, 0.07, 0.05, 0xc9a24a, 0, 1.85, -3.45);
+  const box = (w, h, d, c, x, y, z, o = {}) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), toon(c, o)); b.position.set(x, y, z); G.add(b); return b; };
+  box(14, 0.1, 20, 0xffffff, 0, -0.05, 1, { map: planks('#a8743f', [4, 6]) });            // warm wooden floor
+  box(2.0, 0.02, 14, 0xb8232b, 0, 0.01, 3); for (const s of [-1, 1]) box(0.08, 0.025, 14, 0xe0b040, s * 0.98, 0.012, 3);   // red carpet, gold edges
+  box(14, 10, 0.3, 0xffffff, 0, 5, -4.2, { map: stone('#e2cfa6', [5, 4]) });               // cream stone walls
+  for (const s of [-1, 1]) box(0.3, 10, 20, 0xffffff, s * 5.2, 5, 1, { map: stone('#dcc69c', [7, 4]) });
+  // wooden roof beams + ceiling
+  box(14, 0.2, 20, 0x6b4426, 0, 7.2, 1); for (let i = 0; i < 7; i++) { box(10.4, 0.35, 0.3, 0x5a361d, 0, 6.85, -3.6 + i * 2.6); }
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) box(0.45, 7, 0.45, 0xc9b285, s * 4.9, 3.5, -3.6 + i * 2.6);   // pillars
+  // big lancet windows behind the altar + rose window
+  for (const [xx, sd] of [[-1.3, 3], [1.3, 7], [0, 5]]) { const w = xx ? 0.9 : 1.2, h = xx ? 3.4 : 3.9; const m = new THREE.Mesh(new THREE.ShapeGeometry(archShape(w, h)), new THREE.MeshBasicMaterial({ map: glass(sd, false) }));
+    const uv = m.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) + w / 2) / w, uv.getY(i) / h); m.position.set(xx, 1.45, -4.04); G.add(m);
+    const fr = new THREE.Mesh(new THREE.ShapeGeometry(archShape(w + 0.22, h + 0.11)), toon(0xb49a6e)); fr.position.set(xx, 1.39, -4.045); G.add(fr); }
+  { const rose = new THREE.Mesh(new THREE.CircleGeometry(0.75, 48), new THREE.MeshBasicMaterial({ map: glass(9, true) })); rose.position.set(0, 6.55, -4.04); G.add(rose); const rr = new THREE.Mesh(new THREE.RingGeometry(0.75, 0.88, 48), toon(0xb49a6e)); rr.position.copy(rose.position); rr.position.z -= 0.001; G.add(rr); }
+  // side windows (left/right walls)
+  for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(new THREE.ShapeGeometry(archShape(0.8, 2.6)), new THREE.MeshBasicMaterial({ map: glass(20 + i * 3 + (s > 0 ? 1 : 0), false) })); const uv = m.geometry.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, (uv.getX(k) + 0.4) / 0.8, uv.getY(k) / 2.6);
+    m.position.set(s * 5.04, 2.6, -2.3 + i * 2.6); m.rotation.y = -s * Math.PI / 2; G.add(m); }
+  // sunbeams through the side windows (soft additive light shafts)
+  const beams = [];
+  for (let i = 0; i < 3; i++) { const g = new THREE.PlaneGeometry(1.0, 7); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xffe2a0, transparent: true, opacity: 0.13, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+    m.position.set(-2.8, 2.4, -2.3 + i * 2.6); m.rotation.set(0, Math.PI / 2, 0.75); m.userData.beam = 1; G.add(m); beams.push(m); }
+  // altar: steps, carved wooden table with gold trim, white lace cloth
+  box(5, 0.18, 2.4, 0xffffff, 0, 0.09, -3.0, { map: planks('#c9a678', [2, 1]) }); box(3.6, 0.18, 1.5, 0xffffff, 0, 0.27, -3.3, { map: planks('#c9a678', [2, 1]) });
+  box(2.2, 0.95, 0.8, 0x7a4a26, 0, 0.83, -3.4); for (let i = 0; i < 3; i++) box(0.5, 0.6, 0.02, 0x8f5a30, -0.7 + i * 0.7, 0.8, -2.99); for (let i = 0; i < 3; i++) box(0.36, 0.08, 0.025, 0xe0b040, -0.7 + i * 0.7, 0.8, -2.98);
+  box(2.32, 0.05, 0.92, 0xfbf8f0, 0, 1.32, -3.4); box(2.32, 0.32, 0.02, 0xfbf8f0, 0, 1.16, -2.94); box(2.32, 0.05, 0.03, 0xe0b040, 0, 1.0, -2.935);
+  box(0.09, 0.9, 0.06, 0xe8b838, 0, 1.8, -3.55); box(0.46, 0.09, 0.06, 0xe8b838, 0, 2.02, -3.55);
   const flames = [];
-  for (const s of [-1, 1]) { box(0.06, 1.4, 0.06, 0xc9a24a, s * 1.7, 0.7, -2.6); box(0.05, 0.22, 0.05, 0xf4f0e4, s * 1.7, 1.51, -2.6);
-    const f = new THREE.Mesh(new THREE.SphereGeometry(0.03, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffd36a })); f.scale.y = 1.8; f.position.set(s * 1.7, 1.66, -2.6); G.add(f); flames.push(f);
-    const L = new THREE.PointLight(0xffb45a, 2.5, 4, 1.5); L.position.set(s * 1.7, 1.7, -2.5); G.add(L);
-    // white flowers on stands
-    box(0.5, 0.9, 0.5, 0x6d5a44, s * 2.3, 0.45, -1.9); for (let k = 0; k < 16; k++) { const fl = new THREE.Mesh(new THREE.IcosahedronGeometry(0.06, 2), toon(k % 3 ? 0xf6f2ea : 0xe9c9c9)); fl.position.set(s * 2.3 + Math.sin(k * 2.4) * 0.16, 0.98 + (k % 3) * 0.06, -1.9 + Math.cos(k * 2.4) * 0.16); G.add(fl); } }
-  // pews both sides of the aisle
-  for (let r = 0; r < 6; r++) for (const s of [-1, 1]) { const z = 0.4 + r * 1.25; box(3.6, 0.08, 0.45, 0x5a3a26, s * 3.0, 0.48, z); box(3.6, 0.6, 0.06, 0x5a3a26, s * 3.0, 0.8, z + 0.25); box(0.08, 0.95, 0.55, 0x4a2f1f, s * 1.2, 0.47, z + 0.05); }
-  return { G, flames };
+  const flowers = (x0, y0, z0, n, rad, pal) => { for (let k = 0; k < n; k++) { const a = k * 2.399, r = rad * Math.sqrt(k / n); const f = new THREE.Mesh(new THREE.IcosahedronGeometry(rad * 0.22, 1), toon(pal[k % pal.length])); f.position.set(x0 + Math.cos(a) * r, y0 + (1 - r / rad) * rad * 0.5, z0 + Math.sin(a) * r); G.add(f); }
+    for (let k = 0; k < n / 2; k++) { const a = k * 1.7; const l = new THREE.Mesh(new THREE.ConeGeometry(rad * 0.12, rad * 0.5, 5), toon(0x4f8a3a)); l.position.set(x0 + Math.cos(a) * rad * 0.95, y0 - rad * 0.05, z0 + Math.sin(a) * rad * 0.95); l.rotation.set(Math.sin(a) * 1.3, 0, -Math.cos(a) * 1.3); G.add(l); } };
+  const PAL = [0xffffff, 0xf7c6d0, 0xffffff, 0xf2a0b8, 0xfff0c0];
+  for (const s of [-1, 1]) { box(0.07, 1.3, 0.07, 0xe8b838, s * 0.85, 2.0, -3.5); box(0.05, 0.2, 0.05, 0xfff8e8, s * 0.85, 2.75, -3.5);
+    const f = new THREE.Mesh(new THREE.SphereGeometry(0.03, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffd36a })); f.scale.y = 1.8; f.position.set(s * 0.85, 2.9, -3.5); G.add(f); flames.push(f);
+    box(0.5, 1.0, 0.5, 0xffffff, s * 2.2, 0.5, -2.2, { map: stone('#efe2c4', [1, 1]) }); flowers(s * 2.2, 1.08, -2.2, 34, 0.38, PAL);
+    flowers(s * 0.75, 1.4, -3.35, 12, 0.16, PAL); }
+  // pews with pink ribbon bows + little bouquets on the aisle ends
+  const pew = planks('#8a5a30', [1, 1]);
+  for (let r = 0; r < 6; r++) for (const s of [-1, 1]) { const z = 0.4 + r * 1.3; box(3.2, 0.08, 0.45, 0xffffff, s * 2.7, 0.48, z, { map: pew }); box(3.2, 0.62, 0.07, 0xffffff, s * 2.7, 0.82, z + 0.24, { map: pew }); box(0.1, 1.05, 0.6, 0x6a4022, s * 1.1, 0.52, z + 0.05);
+    box(0.02, 0.32, 0.06, 0xf2a0b8, s * 1.04, 0.9, z + 0.02); flowers(s * 1.03, 1.05, z + 0.02, 7, 0.09, PAL); }
+  return { G, flames, beams };
 }
 
 function s_couple({ makeStage }) {
-  const scene = makeStage({ shadowSize: 4, sunDir: [2.5, 5, -3], sun: 1.6 }); scene.traverse(o => { if (o.isMesh && o.material && o.material.isShadowMaterial) o.visible = false; }); scene.environment = null; scene.userData.sky.visible = false; scene.background = new THREE.Color(0x2a2420);
+  const scene = makeStage({ shadowSize: 4, sunDir: [2.5, 5, -3], sun: 1.6 }); scene.traverse(o => { if (o.isMesh && o.material && o.material.isShadowMaterial) o.visible = false; }); scene.environment = null; scene.userData.sky.visible = false; scene.background = new THREE.Color(0x6b4426);
   scene.traverse(o => { if (o.isHemisphereLight) o.intensity = 0; if (o.isDirectionalLight && !o.castShadow) o.intensity = 0; });
-  scene.userData.key.intensity = 1.5; scene.userData.key.castShadow = false; scene.userData.key.position.set(-2.5, 4, 3.5);
-  const fill = new THREE.AmbientLight(0xd8dcef, 1.15); scene.add(fill);
+  scene.userData.key.intensity = 1.9; scene.userData.key.color.set(0xffe2b4); scene.userData.key.castShadow = false; scene.userData.key.position.set(-4, 4.5, 2.5);
+  const fill = new THREE.AmbientLight(0xc9c6ee, 1.0); scene.add(fill);
   const ch = church(scene);
-  const J = makeReal({ who: 'real_dad', height: 1.8, idle: [0.5, 0.25], iris: 0x4a3a2a });
+  const J = makeReal({ who: 'real_dad', height: 1.8, idle: [3.4, 0.22], iris: 0x4a3a2a });
   const C = makeReal({ who: 'real_mom', height: 1.66, idle: [3.0, 0.22], iris: 0x5a6a4a });
-  flatten(J, { skin: 0xd9a888, lips: 0xc08c7a, brow: 0x1c1410, hair: 0x2b2019, iris: 0x3a2a1e, cloth: [[/shoe/, 0x3a2a1e], [/pant|trous|jeans/, 0x5d5a3c], [/suit|shirt|jacket|sweater/, 0x6b6a45]] });
+  flatten(J, { skin: 0xe0b498, lips: 0xc08c7a, brow: 0x1c1410, hair: 0x2b2019, iris: 0x3a2a1e, cloth: [[/shoe/, 0x3a2a1e], [/pant|trous|jeans/, 0x5d5a3c], [/suit|shirt|jacket|sweater/, 0x6b6a45]] });
   flatten(C, { skin: 0xe8bfa4, lips: 0xc98078, brow: 0x3a2418, hair: 0x6a4428, iris: 0x4a5a3a, cloth: [[/shoe/, 0xf2eee6], [/./, 0xf4f1ea]] });
   // bride: long skirt + veil (flat white)
   const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.5, 1.02, 48, 1, true), toon(0xf4f1ea, { side: THREE.DoubleSide })); skirt.castShadow = true; C.root.add(skirt);
   const veil = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.34, 0.85, 32, 1, true, Math.PI * 0.62, Math.PI * 0.76), new THREE.MeshToonMaterial({ color: 0xffffff, gradientMap: GRAD, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
   scene.add(J.root, C.root);
+  // wedding guests standing in the front pews (seen from behind / three-quarter)
+  const GU = [['real_grandpa', -1.55, 0.15, 3.05, { skin: 0xd0a080, hair: 0xb8b0a8, cloth: [[/shoe/, 0x2a1d14], [/./, 0x2f3e6a]] }, 1.72],
+    ['real_grandma', -2.2, 0.15, 3.3, { skin: 0xe2b496, hair: 0xd8d0c8, cloth: [[/shoe/, 0x3a2a20], [/./, 0x8a4c8a]] }, 1.6],
+    ['real_teen', 1.55, 0.15, -3.1, { skin: 0xc89070, hair: 0x2a1c12, cloth: [[/shoe/, 0x2a1d14], [/./, 0x3a6ab0]] }, 1.7],
+    ['real_girl', 2.15, 0.15, -3.35, { skin: 0xe8c0a0, hair: 0x7a4a22, cloth: [[/shoe/, 0xb83a3a], [/./, 0xe8b830]] }, 1.3],
+    ['real_dad', -1.7, 1.45, 3.15, { skin: 0xc49478, hair: 0x3a2a1c, cloth: [[/shoe/, 0x2a1d14], [/./, 0x5a3a2a]] }, 1.78],
+    ['real_mom', 1.75, 1.45, -3.2, { skin: 0xd8aa8a, hair: 0x2a1a12, cloth: [[/shoe/, 0x2a1d14], [/./, 0x2f8a7a]] }, 1.64]];
+  const guests = GU.map(([who, x, z, ry, cols, h], i) => { const g = makeReal({ who, height: h, idle: [3.0 + i * 0.35, 0.2] }); flatten(g, { lips: cols.skin, brow: 0x2a1c14, iris: 0x3a2a1e, ...cols }); g.root.position.set(x, 0, z); g.root.rotation.y = ry; scene.add(g.root); return g; });
   const bouquet = new THREE.Group(); scene.add(bouquet);
   for (let k = 0; k < 14; k++) { const a = k * 2.4, r = 0.03 + (k % 4) * 0.018; const f = new THREE.Mesh(new THREE.IcosahedronGeometry(0.03, 2), toon(k % 4 === 0 ? 0xe7b9b9 : 0xf7f3ea)); f.position.set(Math.cos(a) * r, (k % 3) * 0.012, Math.sin(a) * r); bouquet.add(f); }
   for (let k = 0; k < 6; k++) { const l = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.08, 6), toon(0x5f7046)); l.position.set(Math.cos(k) * 0.08, -0.02, Math.sin(k) * 0.08); l.rotation.z = Math.cos(k) * 1.2; l.rotation.x = Math.sin(k) * 1.2; bouquet.add(l); }
@@ -128,8 +173,10 @@ function s_couple({ makeStage }) {
   C.root.position.set(0.36, 0, -1.2); C.root.rotation.y = -0.95;
   const c = cam(30); let done = false;
   return { scene, camera: c, update(t) {
-    for (const p of [J, C]) { p.tick(t); p.useClip(null, 0, 1); }
-    J.setPose({ ...RELAX, head: [0.1, 0.0, 0], neck: [0.05, 0, 0] }); J.setFace({ smile: 0.15, look: [0.0, -0.05] });
+    for (const p of [J, C, ...guests]) { p.tick(t); p.useClip(null, 0, 1); }
+    const handsDown = (p, k = 1, fw = 0.04) => { p.reach('l', p.root.localToWorld(V(0.2 * k, 0.83 * k, fw))); p.reach('r', p.root.localToWorld(V(-0.2 * k, 0.83 * k, fw))); };
+    GU.forEach(([, , , , , h], i) => { const g = guests[i]; g.setPose({ ...RELAX, head: [0.05, 0, 0] }); handsDown(g, h / 1.8); curl(g, 0.4); });
+    J.setPose({ ...RELAX, head: [0.1, 0.0, 0], neck: [0.05, 0, 0] }); J.setFace({ smile: 0.15, look: [0.0, -0.05] }); J.reach('l', J.root.localToWorld(V(0.03, 0.97, 0.17))); J.reach('r', J.root.localToWorld(V(-0.02, 0.95, 0.18)));
     C.setPose({ ...RELAX, head: [0.16, 0.0, 0.06], neck: [0.06, 0, 0] }); C.setFace({ smile: 0.3, look: [0.0, 0.0] });
     const bq = C.root.localToWorld(V(0, 0.98, 0.17)); C.reach('l', C.root.localToWorld(V(0.03, 0.97, 0.15))); C.reach('r', C.root.localToWorld(V(-0.03, 0.95, 0.15))); curl(C, 1.0); curl(J, 0.5); C.root.updateMatrixWorld(true); bouquet.position.copy(C.B.LeftHand.getWorldPosition(V()).add(C.B.RightHand.getWorldPosition(V())).multiplyScalar(0.5)).add(V(0, 0.03, 0.09)); bouquet.scale.setScalar(1.45);
     C.root.updateMatrixWorld(true);
@@ -137,9 +184,10 @@ function s_couple({ makeStage }) {
     if (!done) { done = true; const hp = C.headPos(); const loc = C.root.worldToLocal(hp.clone());
       skirt.position.set(0, 0.51, 0.0); skirt.scale.set(1, 1, 0.85);
       scene.add(veil); uniform(J, scene);
-      if (PASS === 'normal') scene.traverse(o => { if (o.isMesh) { const m = o.material; o.material = new THREE.MeshNormalMaterial({ alphaTest: m.alphaTest || 0, map: m.alphaTest ? m.map : null, side: m.side }); if (o === veil) o.visible = false; } }); }
+      if (PASS === 'normal') scene.traverse(o => { if (o.isMesh) { const m = o.material; o.material = new THREE.MeshNormalMaterial({ alphaTest: m.alphaTest || 0, map: m.alphaTest ? m.map : null, side: m.side }); if (o === veil || o.userData.beam) o.visible = false; } }); }
     const hj = J.headPos(), hc = C.headPos(), mid = hj.clone().add(hc).multiplyScalar(0.5);
-    const CM = QS.get('cam') || 'two';
+    const CM = QS.get('cam') || 'wide';
+    if (CM === 'wide') place(c, [mid.x + 0.6, 1.72, mid.z + 4.6], [mid.x + 0.05, 1.6, mid.z - 0.4]);
     if (CM === 'two') place(c, [mid.x + 0.12, mid.y - 0.05, mid.z + 1.75], [mid.x, mid.y - 0.3, mid.z]);
     if (CM === 'james') { const f = V(Math.sin(0.95), 0, Math.cos(0.95)); place(c, [hj.x + f.x * 0.9 + 0.25, hj.y - 0.05, hj.z + f.z * 0.9 + 0.2], [hj.x, hj.y - 0.12, hj.z]); }
     if (CM === 'clara') { const f = V(Math.sin(-0.95), 0, Math.cos(-0.95)); place(c, [hc.x + f.x * 0.85 - 0.25, hc.y - 0.02, hc.z + f.z * 0.85 + 0.2], [hc.x, hc.y - 0.12, hc.z]); }
