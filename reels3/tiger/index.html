@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>tiger</title>
+<style>
+  @font-face { font-family: 'Cap'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 720px; height: 1280px; }
+  canvas { display: block; }
+  #cap {
+    position: absolute; left: 100px; right: 100px; top: 840px; text-align: center;
+    font: 700 56px/1.1 'Cap', sans-serif; color: #ffffff; letter-spacing: 0px; text-transform: none;
+    text-shadow: 0 0 2px rgba(0,0,0,.9), 0 3px 8px rgba(0,0,0,.75);
+    -webkit-text-stroke: 0.8px rgba(0,0,0,.4);
+    -webkit-text-stroke: 5px #000; paint-order: stroke fill; /* clarity_patch */
+  }
+  @font-face { font-family: 'Lab'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2') format('woff2'); font-weight: 900; }
+  #lab { position: absolute; left: 50%; top: 210px; white-space: nowrap; transform-origin: 50% 50%;
+    font: 900 64px/1 'Lab', 'Cap', sans-serif; color: #fff; padding: 12px 28px 10px 26px; letter-spacing: 2px;
+    background: #3f4a22; border-left: 14px solid #f2f2ea; box-shadow: 0 8px 0 rgba(0,0,0,.35), 0 14px 30px rgba(0,0,0,.35); opacity: 0; }
+  #gfx { position: absolute; inset: 0; pointer-events: none; font-family: 'Lab', 'Cap', sans-serif; color: #fff; }
+  #flash { position: absolute; inset: 0; pointer-events: none; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+  #hud { position: fixed; left: 730px; top: 10px; color: #aaa; font: 13px monospace; }
+  body.wide #cap { top: 612px; font-size: 32px; color: #fff; text-transform: none; letter-spacing: 0; font-family: 'Cap', sans-serif; font-weight: 700; -webkit-text-stroke: 4px #000; paint-order: stroke fill; text-shadow: 0 3px 10px rgba(0,0,0,.9); }
+  body.wide #hud { display: none; }
+  body.wide #lab { top: 52px; font-size: 44px !important; }
+  @font-face { font-family: 'Stencil'; src: url('fonts/BlackOpsOne-Regular.ttf'); }
+  @font-face { font-family: 'Anton'; src: url('fonts/Anton-Regular.ttf'); }
+  @font-face { font-family: 'Oswald'; src: url('fonts/Oswald.ttf'); font-weight: 200 700; }
+  @font-face { font-family: 'Marker'; src: url('fonts/PermanentMarker-Regular.ttf'); }
+  @font-face { font-family: 'Hand'; src: url('fonts/Caveat.ttf'); font-weight: 400 700; }
+  .tg { position: absolute; font: 600 20px/1.1 'Oswald', sans-serif; color: #fff; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+  .tg b { display: block; font: 400 34px/1 'Anton', sans-serif; letter-spacing: 1px; }
+  .tg.box { background: rgba(10,14,20,.72); border-left: 5px solid var(--c, #ffcc33); padding: 6px 12px 7px; }
+  svg.ld { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"><div id="flash"></div><div id="fade"></div><div id="gfx"></div><div id="lab"></div><div id="cap"></div></div>
+<div id="hud"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
