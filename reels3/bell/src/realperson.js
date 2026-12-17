@@ -156,6 +156,17 @@ export function makeReal(opts = {}) {
       const r = root.position.clone(), ry = root.rotation.y; root.position.set(0, 0, 0); root.rotation.set(0, 0, 0); root.updateMatrixWorld(true);
       if (mo) rig.pose(mo.clip, tNow, { from: mo.from, speed: mo.speed, face: 0, inPlace: true });
       else rig.pose(IDLE, tNow, { from: idle[0], speed: idle[1], face: 0, inPlace: true });
+      if (o.stand) {   // natural standing: legs/hips back to the straight bind pose (mocap idle crouches), feet kept on the floor
+        const feet = () => Math.min(...['LeftToeBase', 'RightToeBase', 'LeftFoot', 'RightFoot'].map(n => B[n].getWorldPosition(V()).y));
+        root.updateMatrixWorld(true); const low0 = feet();
+        for (const n of ['Hips', 'LowerBack', 'LHipJoint', 'RHipJoint', 'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'LeftToeBase', 'RightUpLeg', 'RightLeg', 'RightFoot', 'RightToeBase', ...(o.stand.arms === false ? [] : ['LeftShoulder', 'LeftArm', 'LeftForeArm', 'LeftHand', 'RightShoulder', 'RightArm', 'RightForeArm', 'RightHand'])]) if (B[n] && rig.bind[n]) B[n].quaternion.copy(rig.bind[n]);
+        const st = typeof o.stand === 'object' ? o.stand : {};
+        if (st.hip) B.Hips.rotateZ(st.hip);                         // weight shift (contrapposto)
+        if (st.knee && B[st.free === 'r' ? 'RightLeg' : 'LeftLeg']) { B[st.free === 'r' ? 'RightUpLeg' : 'LeftUpLeg'].rotateX(-st.knee * 0.5); B[st.free === 'r' ? 'RightLeg' : 'LeftLeg'].rotateX(st.knee); }
+        if (st.foot) { B.LeftUpLeg.rotateZ(-st.foot); B.RightUpLeg.rotateZ(st.foot); }   // stance width
+        if (st.toe) { B.LeftUpLeg.rotateY(st.toe); B.RightUpLeg.rotateY(-st.toe); }      // toes out
+        root.updateMatrixWorld(true); const hw = B.Hips.getWorldPosition(V()); hw.y += low0 - feet(); B.Hips.position.copy(B.Hips.parent.worldToLocal(hw)); root.updateMatrixWorld(true);
+      }
       root.position.copy(r); root.rotation.y = ry; root.updateMatrixWorld(true);
       const add = (bone, a, k) => { if (!a || !bone) return; bone.rotateX(-(a[0] || 0) * k); bone.rotateY((a[1] || 0) * k); bone.rotateZ((a[2] || 0) * k); };
       add(B.Spine, o.spine, 0.6); add(B.Spine1, o.chest, 0.4); add(B.Neck1, o.neck, 0.5); add(B.Head, o.head, 0.5);

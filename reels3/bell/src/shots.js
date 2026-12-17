@@ -174,7 +174,10 @@ function s_couple({ makeStage }) {
   flatten(C, { skin: 0xe8bfa4, lips: 0xc98078, brow: 0x3a2418, hair: 0x6a4428, iris: 0x4a5a3a, lace: 1, cloth: [[/shoe/, 0xf2eee6], [/./, 0xf4f1ea]] });
   const sash = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.022, 10, 40), toon(0xf0c4cc)); sash.rotation.x = Math.PI / 2; sash.scale.set(1, 0.82, 1); sash.position.set(0, 1.0, 0.0);
   // bride: long skirt + veil (flat white)
-  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.5, 1.02, 48, 1, true), toon(0xf4f1ea, { side: THREE.DoubleSide })); skirt.castShadow = true; C.root.add(skirt);
+  const skirtGeo = (rt, rb, h, folds = 11, amp = 0.05) => { const pts = []; for (let i = 0; i <= 24; i++) { const v = i / 24; pts.push(new THREE.Vector2(rt + (rb - rt) * Math.pow(v, 1.35), h / 2 - v * h)); }
+    const g = new THREE.LatheGeometry(pts, 96); const P = g.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), v = (h / 2 - y) / h, th = Math.atan2(z, x);
+      const k = 1 + amp * Math.pow(v, 1.5) * (Math.sin(th * folds) + 0.4 * Math.sin(th * folds * 2.3 + 1.7)); P.setXYZ(i, x * k, y + (v > 0.97 ? 0.01 * Math.sin(th * folds) : 0), z * k); } g.computeVertexNormals(); return g; };
+  const skirt = new THREE.Mesh(skirtGeo(0.14, 0.5, 1.02), toon(0xf4f1ea, { side: THREE.DoubleSide })); skirt.castShadow = true; C.root.add(skirt);
   const veil = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.34, 0.85, 32, 1, true, Math.PI * 0.62, Math.PI * 0.76), new THREE.MeshToonMaterial({ color: 0xffffff, gradientMap: GRAD, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
   scene.add(J.root, C.root);
   // wedding guests standing in the front pews (seen from behind / three-quarter)
@@ -185,33 +188,44 @@ function s_couple({ makeStage }) {
     ['real_dad', -1.7, 1.45, 3.15, { skin: 0xc49478, hair: 0x3a2a1c, cloth: [[/shoe/, 0x2a1d14], [/./, 0x5a3a2a]] }, 1.78],
     ['real_mom', 1.75, 1.45, -3.2, { skin: 0xd8aa8a, hair: 0x2a1a12, cloth: [[/shoe/, 0x2a1d14], [/./, 0x2f8a7a]] }, 1.64]];
   const guests = GU.map(([who, x, z, ry, cols, h], i) => { const g = makeReal({ who, height: h, idle: [3.0 + i * 0.35, 0.2] }); flatten(g, { lips: cols.skin, brow: 0x2a1c14, iris: 0x3a2a1e, ...cols }); g.root.position.set(x, 0, z); g.root.rotation.y = ry; scene.add(g.root); return g; });
+  { const gi = GU.findIndex(g => g[0] === 'real_girl'), h = GU[gi][5] / 1.66; const dr = new THREE.Mesh(skirtGeo(0.175 * h, 0.3 * h, 0.62 * h, 9, 0.06), toon(0xe8b830, { side: THREE.DoubleSide })); dr.position.set(0, 0.92 * h, 0); dr.scale.set(1, 1, 0.9); guests[gi].root.add(dr); }
   const bouquet = new THREE.Group(); scene.add(bouquet);
   for (let k = 0; k < 14; k++) { const a = k * 2.4, r = 0.03 + (k % 4) * 0.018; const f = new THREE.Mesh(new THREE.IcosahedronGeometry(0.03, 2), toon(k % 4 === 0 ? 0xe7b9b9 : 0xf7f3ea)); f.position.set(Math.cos(a) * r, (k % 3) * 0.012, Math.sin(a) * r); bouquet.add(f); }
   for (let k = 0; k < 6; k++) { const l = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.08, 6), toon(0x5f7046)); l.position.set(Math.cos(k) * 0.08, -0.02, Math.sin(k) * 0.08); l.rotation.z = Math.cos(k) * 1.2; l.rotation.x = Math.sin(k) * 1.2; bouquet.add(l); }
   { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.012, 0.16, 8), toon(0x6f7d4c)); st.position.y = -0.1; bouquet.add(st); }
   J.root.position.set(-0.36, 0, -1.2); J.root.rotation.y = 0.95;
   C.root.position.set(0.36, 0, -1.2); C.root.rotation.y = -0.95;
+  const ST = QS.has('stand'), GRP = QS.has('group');
+  // group staging: everyone standing in a loose arc on the floor, facing the couple / camera (Animated Stories style full-body composition)
+  const GP = GRP ? [{ x: -1.45, z: 0.35, ry: 0.55, head: [0.0, 0.1, 0], st: { hip: -0.03, knee: 0.12, free: 'r', toe: 0.08 }, gest: [-0.22, 1.22, 0.36] },
+    { x: -2.05, z: -0.25, ry: 0.75, head: [0.02, 0, 0.03], st: { toe: 0.06 } },
+    { x: 1.45, z: 0.35, ry: -0.6, head: [0.0, -0.1, 0], st: { hip: 0.03, knee: 0.1, free: 'l', toe: 0.08 } },
+    { x: 0.95, z: 0.75, ry: -0.25, head: [0.08, 0, 0], st: { toe: 0.05 } },
+    { x: -0.95, z: -0.65, ry: 0.3, head: [0.0, 0.05, 0], st: { hip: 0.02, knee: 0.08, free: 'l', toe: 0.07 } },
+    { x: 1.95, z: -0.3, ry: -0.8, head: [0.03, 0, -0.03], st: { toe: 0.06 } }] : null;
+  if (GRP) { GP.forEach((g, i) => { guests[i].root.position.set(g.x, 0, g.z); guests[i].root.rotation.y = g.ry; }); J.root.position.set(-0.33, 0, 0); J.root.rotation.y = 0.55; C.root.position.set(0.33, 0, 0); C.root.rotation.y = -0.55; }
   const c = cam(30); let done = false;
   return { scene, camera: c, update(t) {
     for (const p of [J, C, ...guests]) { p.tick(t); p.useClip(null, 0, 1); }
-    const handsDown = (p, k = 1, fw = 0.04) => { p.reach('l', p.root.localToWorld(V(0.2 * k, 0.83 * k, fw))); p.reach('r', p.root.localToWorld(V(-0.2 * k, 0.83 * k, fw))); };
-    GU.forEach(([, , , , , h], i) => { const g = guests[i]; g.setPose({ ...RELAX, head: [0.05, 0, 0] }); handsDown(g, h / 1.8); curl(g, 0.4); });
+    const handsDown = (p, k = 1, fw = 0.04) => { const x = ST ? 0.235 : 0.2, y = ST ? 0.78 : 0.83; if (ST) fw = 0.0; p.reach('l', p.root.localToWorld(V(x * k, y * k, fw))); p.reach('r', p.root.localToWorld(V(-x * k, y * k, fw))); };
+    GU.forEach(([, , , , , h], i) => { const g = guests[i]; const sp = GP ? GP[i] : null; g.setPose({ ...RELAX, head: sp ? [sp.head[0] - 0.35, sp.head[1], sp.head[2]] : [0.05, 0, 0], stand: ST ? (sp ? sp.st : {}) : undefined }); handsDown(g, h / 1.8, 0.06); if (sp && sp.gest) g.reach('r', g.root.localToWorld(V(...sp.gest).multiplyScalar(h / 1.8))); curl(g, ST ? 0.15 : 0.4); if (GRP) g.setFace({ smile: 0.25 + 0.1 * (i % 2), blink: 0, look: [0, -0.05] }); });
     const CL = QS.has('clip'); const sm = (a, b) => { const k = Math.min(1, Math.max(0, (t - a) / (b - a))); return k * k * (3 - 2 * k); };
     const talk = (a, b) => t > a && t < b ? Math.max(0, Math.sin((t - a) * 17) * 0.5 + Math.sin((t - a) * 7.3) * 0.3) : 0;
     const blink = (...ts) => ts.some(x => Math.abs(t - x) < 0.07) ? 1 : 0;
     if (CL) { J.setPose({ ...RELAX, head: [-0.12 - 0.04 * sm(1, 1.8), -0.1 + 0.3 * sm(1, 1.8), 0.05 * sm(1, 1.8)], neck: [-0.04, 0.1 * sm(1, 1.8), 0] }); J.setFace({ smile: 0.05 + 0.5 * sm(2.2, 2.8) - 0.3 * sm(3.2, 3.4), jaw: talk(3.2, 4.6) * 0.5, blink: blink(0.6, 2.9, 5.2), look: [0.15 * sm(1, 1.6), -0.05] }); }
-    else { J.setPose({ ...RELAX, head: [0.1, 0.0, 0], neck: [0.05, 0, 0] }); J.setFace({ smile: 0.15, look: [0.0, -0.05] }); } J.reach('l', J.root.localToWorld(V(0.03, 0.97, 0.17))); J.reach('r', J.root.localToWorld(V(-0.02, 0.95, 0.18)));
+    else { J.setPose({ ...RELAX, head: [ST ? -0.3 : 0.1, 0.0, 0], neck: [ST ? 0 : 0.05, 0, 0], stand: ST ? { hip: 0.02, knee: 0.08, free: 'l' } : undefined }); J.setFace({ smile: 0.15, look: [0.0, -0.05] }); } J.reach('l', J.root.localToWorld(V(0.03, 0.97, 0.17))); J.reach('r', J.root.localToWorld(V(-0.02, 0.95, 0.18)));
     if (CL) { C.setPose({ ...RELAX, head: [-0.3 + 0.3 * sm(1.5, 2.2), 0.05, 0.06], neck: [-0.08 + 0.06 * sm(1.5, 2.2), 0, 0] }); C.setFace({ smile: 0.15 + 0.45 * sm(2.2, 2.7), jaw: talk(4.8, 5.9) * 0.45, blink: blink(1.2, 3.6), look: [0, -0.35 + 0.35 * sm(1.5, 2.1)], wide: 0.3 * sm(3.3, 3.6) - 0.3 * sm(4.4, 4.8) }); }
-    else { C.setPose({ ...RELAX, head: [0.16, 0.0, 0.06], neck: [0.06, 0, 0] }); C.setFace({ smile: 0.3, look: [0.0, 0.0] }); }
+    else { C.setPose({ ...RELAX, head: [ST ? -0.22 : 0.16, 0.0, 0.06], neck: [ST ? 0 : 0.06, 0, 0], stand: ST ? {} : undefined }); C.setFace({ smile: 0.3, look: [0.0, 0.0] }); }
     const bq = C.root.localToWorld(V(0, 0.98, 0.17)); C.reach('l', C.root.localToWorld(V(0.03, 0.97, 0.15))); C.reach('r', C.root.localToWorld(V(-0.03, 0.95, 0.15))); curl(C, 1.0); curl(J, 0.5); C.root.updateMatrixWorld(true); bouquet.position.copy(C.B.LeftHand.getWorldPosition(V()).add(C.B.RightHand.getWorldPosition(V())).multiplyScalar(0.5)).add(V(0, 0.03, 0.09)); bouquet.scale.setScalar(1.45);
     C.root.updateMatrixWorld(true);
     { const h = C.headPos(); veil.position.set(h.x, h.y - 0.36, h.z); veil.rotation.y = C.root.rotation.y; }
     if (!done) { done = true; const hp = C.headPos(); const loc = C.root.worldToLocal(hp.clone());
       skirt.position.set(0, 0.51, 0.0); skirt.scale.set(1, 1, 0.85);
-      scene.add(veil); uniform(J, scene); if (QS.has('people')) { veil.material.opacity = 0.9; veil.material.transparent = false; }
+      scene.add(veil); uniform(J, scene); if (QS.has('people')) { veil.material.opacity = ST ? 0.3 : 0.9; veil.material.transparent = !!ST; }
       if (PASS === 'normal') scene.traverse(o => { if (o.isMesh) { const m = o.material; o.material = new THREE.MeshNormalMaterial({ alphaTest: m.alphaTest || 0, map: m.alphaTest ? m.map : null, side: m.side }); if (o === veil || o.userData.beam || o.userData.hull) o.visible = false; } }); }
     const hj = J.headPos(), hc = C.headPos(), mid = hj.clone().add(hc).multiplyScalar(0.5);
     const CM = QS.get('cam') || 'wide';
+    if (CM === 'group') place(c, [0, 1.45, 7.6], [0, 0.95, 0]);
     if (CM === 'wide') place(c, [mid.x + 0.6, 1.72, mid.z + 4.6], [mid.x + 0.05, 1.6, mid.z - 0.4]);
     if (CM === 'two') { const d = QS.has('clip') ? 1.85 - 0.3 * (t / 6) : 1.75; place(c, [mid.x + 0.12, mid.y - 0.05 + (QS.has('clip') ? 0.06 * t / 6 : 0), mid.z + d], [mid.x, mid.y - 0.3 + (QS.has('clip') ? 0.06 * t / 6 : 0), mid.z]); }
     if (CM === 'james') { const f = V(Math.sin(0.95), 0, Math.cos(0.95)); place(c, [hj.x + f.x * 0.9 + 0.25, hj.y - 0.05, hj.z + f.z * 0.9 + 0.2], [hj.x, hj.y - 0.12, hj.z]); }
