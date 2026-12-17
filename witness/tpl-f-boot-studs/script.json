@@ -1,0 +1,55 @@
+{
+ "title": "Why Football Boots Have Studs Underneath",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why do football boots have little spikes underneath?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "A flat shoe slides on wet grass.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Studs push down into the soil.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Now the boot grips instead of slipping.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Players can stop, turn and sprint off fast.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Long studs for mud, short ones for hard ground.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And that's why every boot has studs...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
