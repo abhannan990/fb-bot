@@ -1,10 +1,10 @@
 {
  "kind": "youtube#videoListResponse",
- "etag": "uf7o6qhRJXWVvV34YnlJ0KqQ6xk",
+ "etag": "tNPjpXDWlX9TaipEWHoYyVI075c",
  "items": [
   {
    "kind": "youtube#video",
-   "etag": "dKaeYCt-PE1Yh1223DlbTQuT-js",
+   "etag": "k7GOBYgNWzILd-rixXu1FUyvGqk",
    "id": "6w_6iDnvrrw",
    "snippet": {
     "publishedAt": "2026-12-01T21:06:37Z",
@@ -57,7 +57,7 @@
     "projection": "rectangular"
    },
    "statistics": {
-    "viewCount": "641",
+    "viewCount": "662",
     "likeCount": "13",
     "favoriteCount": "0",
     "commentCount": "6"

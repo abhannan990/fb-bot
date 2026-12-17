@@ -1,6 +1,6 @@
 {
  "kind": "youtube#channelListResponse",
- "etag": "bhNrOCM82OQR8FcycElndxJL-1U",
+ "etag": "_PI6RXfP12NAgBpo6qK4NaIt0nI",
  "pageInfo": {
   "totalResults": 1,
   "resultsPerPage": 5
@@ -8,7 +8,7 @@
  "items": [
   {
    "kind": "youtube#channel",
-   "etag": "8i-RAIzzQNQRNrgrqxRnvnWRA1o",
+   "etag": "coF-I8KBNNueLmZIEnioUzr7GaE",
    "id": "UC1Mxw3Cv_KLo_PJ3EzCAIRg",
    "snippet": {
     "title": "Arnas St",
@@ -39,8 +39,8 @@
     "country": "US"
    },
    "statistics": {
-    "viewCount": "833209",
-    "subscriberCount": "6060",
+    "viewCount": "986283",
+    "subscriberCount": "7250",
     "hiddenSubscriberCount": false,
     "videoCount": "22"
    }
