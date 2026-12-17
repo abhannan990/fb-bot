@@ -51,6 +51,10 @@ const ch1 = chapter(1, ({ makeStage, W, H }) => {
   const FIRE_S = T(1) - 0.75, HIT = T(1) + 0.3, TURN0 = T(2), TURN1 = E(2) + 0.2, FIRE_T = E(3) + 0.25;
   const c = cam(W, H, 30);
   const tigerAt = tt => { const x = lerp(-9, 0, easeOut(seg(tt, 0, 13))); return fwd.clone().multiplyScalar(x); };
+  // teaser (0-2.9 s): the Sherman's shell in slow motion, frozen just before it hits
+  const shA = sherPos.clone().addScaledVector(toT, 3.4).setY(2.0), shD = hitP.clone().sub(shA), shL = shD.length(); shD.normalize();
+  const tShell = model('shell'); tShell.scale.setScalar(1.5); tShell.quaternion.setFromUnitVectors(V(1, 0, 0), shD); scene.add(tShell);
+  const tGlow = flare(scene, [0, 0, 0], 0xffb060, 0.9, 6); const TZ = 2.9;
   const gunTip = () => { tur.updateMatrixWorld(true); return V(5.45, 2.33, 0.04).applyMatrix4(t.matrixWorld); };
   return { scene, camera: c, update(lt, tt) {
     const P = tigerAt(tt); t.position.copy(P);
@@ -60,18 +64,21 @@ const ch1 = chapter(1, ({ makeStage, W, H }) => {
     sm.children.forEach((p, i) => { p.position.y = p.userData.base.y + tt * 0.08 * (0.5 + p.userData.k); p.position.x = p.userData.base.x + tt * 0.05; });
     sMuz.set(tt > FIRE_S && tt < FIRE_S + 0.18 ? 1 - (tt - FIRE_S) / 0.18 : 0);
     trc.set(seg(tt, FIRE_S, HIT));
+    { const on = tt < TZ; tShell.visible = tGlow.visible = on; if (tGlow.userData.light) tGlow.userData.light.intensity = on ? 6 : 0;
+      if (on) { const k = lerp(0.925, 0.968, easeOut(Math.min(1, tt / 2.3))); const pp = shA.clone().addScaledVector(shD, shL * k); tShell.position.copy(pp); tGlow.position.copy(pp).addScaledVector(shD, -0.6); } }
     spk.set(tt - HIT);
     const tip = gunTip(); const dir = tip.clone().sub(V(0, 2.33, 0).applyMatrix4(t.matrixWorld)).setY(0).normalize();
     tMuz.g.position.copy(tip); tMuz.set(tt > FIRE_T && tt < FIRE_T + 0.22 ? 1 - (tt - FIRE_T) / 0.22 : 0);
     tMuz.g.children.forEach((p, i) => { if (p.isSprite) p.position.copy(dir).multiplyScalar(i === 0 ? 0.9 : 0.3); });
     kill.set(tt - FIRE_T - 0.1);
     fireL.intensity = 16 + Math.sin(tt * 13) * 6 + Math.sin(tt * 29) * 4;
-    sm.visible = tt < TURN0 + 1;
+    sm.visible = tt > TZ && tt < TURN0 + 1;
     const burning = tt > FIRE_T + 0.6; burn.forEach((f, i) => { f.visible = burning; f.scale.setScalar(1.2 + 0.5 * Math.sin(tt * (9 + i) + i)); if (f.userData.light) f.userData.light.intensity = burning ? 35 + 10 * Math.sin(tt * 17) : 0; });
     col.visible = burning; col.children.forEach(p => { const k = ((tt * 0.25 + p.userData.k) % 1); p.position.y = 2 + k * 9; p.position.x = p.userData.base.x + k * 3; p.scale.setScalar(2 + k * 6); p.material.opacity = 0.7 * (1 - k); });
     let bloom = 0.55, gfx = '';
     segs(tt, [
-      [0, u => look(c, V(13 - u * 2.5, 0.7, 10 - u * 1.5), P.clone().setY(1.5))],
+      [0, u => { c.fov = 34; const pr = V(-shD.z, 0, shD.x); look(c, hitP.clone().addScaledVector(pr, 7.0 - u * 0.6).addScaledVector(shD, -1.6).add(V(0, 0.6, 0)), hitP.clone().addScaledVector(shD, -1.2)); }],
+      [TZ, u => look(c, V(13 - u * 2.5, 0.7, 10 - u * 1.5), P.clone().setY(1.5))],
       [T(0) + 1.6, u => { c.fov = 26; const perp = V(-toT.z, 0, toT.x); look(c, sherPos.clone().addScaledVector(toT, -7.5 + u).addScaledVector(perp, 3.2).setY(2.3), sherPos.clone().addScaledVector(toT, 30).setY(1.2)); }],
       [HIT - 0.25, u => { c.fov = 30; look(c, P.clone().add(V(10.5 - u, 1.5, 6.0).applyAxisAngle(V(0, 1, 0), HY)), P.clone().add(V(1.6, 1.4, 0.3).applyAxisAngle(V(0, 1, 0), HY))); }],
       [TURN0, u => { c.fov = 34; look(c, P.clone().add(V(8.5, 1.0, -4.5 + u * 1.5).applyAxisAngle(V(0, 1, 0), HY)), P.clone().add(V(0, 2.0, 0))); }],
@@ -82,6 +89,7 @@ const ch1 = chapter(1, ({ makeStage, W, H }) => {
       [E(5) + 0.4, u => { c.fov = 30; look(c, P.clone().add(V(11 - u * 2, 0.6 + u * 2.4, 6)), P.clone().setY(1.6 + u * 0.4)); }],
     ]);
     shake(c, tt, FIRE_T, 0.25, 1.0); shake(c, tt, HIT, 0.06, 0.5);
+    if (tt < TZ) { const a = 1 - seg(tt, TZ - 0.25, TZ); gfx += `<div style="position:absolute;left:0;right:0;top:56px;text-align:center;opacity:${a};font:400 78px/1 Anton;color:#fff;text-shadow:0 4px 18px #000,0 0 3px #000">WATCH THIS SHELL</div>`; }
     if (tt > T(5) && tt < E(5) + 0.3) { const a = seg(tt, T(5), T(5) + 0.4); gfx += LBL(70, 70, '57 TONNES', 'of steel', '#ffcc33', a) + LBL(70, 160, '1,347', 'ever built', '#ff3b30', seg(tt, T(5) + 2.6, T(5) + 3.0)); }
     if (tt > E(5) + 0.4) { const u = seg(tt, E(5) + 0.4, E(5) + 1.4); gfx += `<div style="position:absolute;left:0;right:0;top:250px;text-align:center;opacity:${u};transform:scale(${1.15 - 0.15 * easeOut(u)})">
       <div style="font:600 26px/1 Oswald;letter-spacing:10px;color:#ffcc33">HOW THE</div><div style="font:400 120px/1 Anton;color:#fff;text-shadow:0 6px 30px #000">TIGER TANK</div><div style="font:600 34px/1.3 Oswald;letter-spacing:12px;color:#fff">ACTUALLY WORKED</div></div>`; }
@@ -293,7 +301,7 @@ const ch5 = chapter(5, ({ makeStage, W, H }) => {
     metal.forEach(([m, o]) => m.material = xr ? xm : o); inner.visible = xr;
     pist.forEach(([p, ph]) => p.position.y = Math.sin(tt * 18 + ph) * 0.06);
     pulse.forEach((f, i) => { const k = ((tt * 0.9 + i / 4) % 1); f.position.set(lerp(-1.7, 2.6, k), 0.75, 0); f.visible = tt > T(32); });
-    gb.material.emissiveIntensity = tt > T(33) && tt < T(34) ? 2.2 + Math.sin(tt * 10) * 0.6 : 1.4;
+    gb.material.emissiveIntensity = tt > T(33) && tt < T(34) ? 0.55 + Math.sin(tt * 10) * 0.15 : 1.4;
     wheel.rotation.z = Math.sin(tt * 1.6) * 1.2;
     // drive scene
     const dx = (tt - T(37)) * 12.5; dt.position.x = dx; dt.position.y = Math.abs(Math.sin(tt * 7)) * 0.02;
@@ -323,7 +331,7 @@ const ch5 = chapter(5, ({ makeStage, W, H }) => {
     if (drive) { const sp = tt < T(37) + 5.0 ? Math.round(45 * easeOut(seg(tt, T(37) + 0.3, T(37) + 3.2))) : Math.round(lerp(45, 38, ease(seg(tt, T(37) + 5.2, T(37) + 6.4))));
       const late = tt > T(37) + 5.0; gfx += `<div style="position:absolute;right:70px;bottom:120px;text-align:right;background:rgba(10,14,20,.75);padding:12px 20px;border-right:6px solid ${late ? '#ff3b30' : '#ffcc33'}">
         <div style="font:400 92px/1 Anton;color:#fff">${sp}<span style="font-size:36px"> KM/H</span></div><div style="font:600 20px Oswald;color:#ccd;letter-spacing:2px">${late ? 'LIMITED FROM NOV 1943' : 'TOP SPEED ON A ROAD'}</div></div>`; }
-    return { exposure: 1.0, bloom: xr ? 0.9 : 0.45, gfx };
+    return { exposure: 1.0, bloom: xr ? (tt > T(33) && tt < T(34) ? 0.35 : 0.9) : 0.45, gfx };
   } };
 });
 
