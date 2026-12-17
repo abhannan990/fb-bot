@@ -40,6 +40,14 @@ function flatten(p, cols) {
     for (const [re, c] of cols.cloth) if (re.test(n)) { o.material = toon(c, { alphaTest: m.alphaTest || 0, gradientMap: /suit|shirt|pant|dress|jacket/.test(n) ? GRADC : GRAD }); return; }
     if (!o.name) return;
     const a = avgCol(m.map); o.material = toon(a || (m.color ? m.color : 0x888888), { alphaTest: m.alphaTest || 0 }); });
+  // bold anime-style outline: inverted hull (back faces pushed out along the normal), shares skeleton + face morphs
+  if (QS.has('hull')) { const TH = +(QS.get('hull') || 0.004); const list = []; p.root.traverse(o => { if (o.isSkinnedMesh && o.visible && !o.userData.hull && !/brow|lash|eye|teeth|tongue/i.test(o.name + (o.userData.mname || ''))) list.push(o); });
+    for (const o of list) { const m = new THREE.MeshBasicMaterial({ color: 0x1c1418, side: THREE.BackSide, alphaTest: o.material.alphaTest || 0, map: o.material.alphaTest ? o.material.map : null });
+      const th = /hair|short0|ponytail/i.test(o.name + (o.userData.mname || '')) ? TH * 0.6 : TH;
+      m.onBeforeCompile = sd => { sd.vertexShader = sd.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n transformed += normalize(objectNormal) * ${th.toFixed(5)};`).replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>'); };
+      m.customProgramCacheKey = () => 'hull' + th;
+      const h = new THREE.SkinnedMesh(o.geometry, m); h.bind(o.skeleton, o.bindMatrix); h.userData.hull = 1; h.frustumCulled = false; h.morphTargetInfluences = o.morphTargetInfluences; h.morphTargetDictionary = o.morphTargetDictionary;
+      h.position.copy(o.position); h.quaternion.copy(o.quaternion); h.scale.copy(o.scale); o.parent.add(h); } }
   // own eye spheres: white, iris, pupil (flat)
   for (const eg of (p.B.Head.userData.eyes || [])) eg.children.forEach((m, k) => { m.material = new THREE.MeshBasicMaterial({ color: [0xeae4dc, cols.iris || 0x4a3626, 0x141010][k] ?? 0x141010 }); });
 }
@@ -148,7 +156,7 @@ function s_couple({ makeStage }) {
   scene.traverse(o => { if (o.isHemisphereLight) o.intensity = 0; if (o.isDirectionalLight && !o.castShadow) o.intensity = 0; });
   scene.userData.key.intensity = 1.9; scene.userData.key.color.set(0xffe2b4); scene.userData.key.castShadow = false; scene.userData.key.position.set(-4, 4.5, 2.5);
   const fill = new THREE.AmbientLight(0xc9c6ee, 1.0); scene.add(fill);
-  const ch = church(scene); if (QS.has('people')) { ch.G.visible = false; scene.background = new THREE.Color(0x00ff00); }
+  const ch = church(scene); if (QS.has('people')) { ch.G.visible = false; scene.background = new THREE.Color(QS.get('bg') ? +('0x' + QS.get('bg')) : 0x00ff00); }
   const J = makeReal({ who: 'real_dad', height: 1.8, idle: [3.4, 0.22], iris: 0x4a3a2a });
   const C = makeReal({ who: 'real_mom', height: 1.66, idle: [3.0, 0.22], iris: 0x5a6a4a });
   flatten(J, { skin: 0xe0b498, lips: 0xc08c7a, brow: 0x1c1410, hair: 0x2b2019, iris: 0x3a2a1e, cloth: [[/shoe/, 0x3a2a1e], [/pant|trous|jeans/, 0x5d5a3c], [/suit|shirt|jacket|sweater/, 0x6b6a45]] });
@@ -184,7 +192,7 @@ function s_couple({ makeStage }) {
     if (!done) { done = true; const hp = C.headPos(); const loc = C.root.worldToLocal(hp.clone());
       skirt.position.set(0, 0.51, 0.0); skirt.scale.set(1, 1, 0.85);
       scene.add(veil); uniform(J, scene); if (QS.has('people')) { veil.material.opacity = 0.9; veil.material.transparent = false; }
-      if (PASS === 'normal') scene.traverse(o => { if (o.isMesh) { const m = o.material; o.material = new THREE.MeshNormalMaterial({ alphaTest: m.alphaTest || 0, map: m.alphaTest ? m.map : null, side: m.side }); if (o === veil || o.userData.beam) o.visible = false; } }); }
+      if (PASS === 'normal') scene.traverse(o => { if (o.isMesh) { const m = o.material; o.material = new THREE.MeshNormalMaterial({ alphaTest: m.alphaTest || 0, map: m.alphaTest ? m.map : null, side: m.side }); if (o === veil || o.userData.beam || o.userData.hull) o.visible = false; } }); }
     const hj = J.headPos(), hc = C.headPos(), mid = hj.clone().add(hc).multiplyScalar(0.5);
     const CM = QS.get('cam') || 'wide';
     if (CM === 'wide') place(c, [mid.x + 0.6, 1.72, mid.z + 4.6], [mid.x + 0.05, 1.6, mid.z - 0.4]);
