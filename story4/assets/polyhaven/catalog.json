@@ -1,5 +1,126 @@
 {
 "hdris": {
+"aarfontein_dawn": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"medium contrast",
+"clear",
+"sunrise-sunset",
+"skies"
+],
+"name": "Aarfontein Dawn",
+"tags": [
+"hilltop",
+"moon",
+"dawn",
+"twilight",
+"blue hour",
+"scrubland",
+"boulders",
+"arid",
+"rocky plateau",
+"grassland"
+]
+},
+"aarfontein_dawn_2": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"medium contrast",
+"partly cloudy",
+"sunrise-sunset"
+],
+"name": "Aarfontein Dawn 2",
+"tags": [
+"grass",
+"hilltop",
+"arid landscape",
+"blue hour",
+"mountain",
+"view",
+"horizon glow"
+]
+},
+"aarfontein_dirt_road": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"clear",
+"morning-afternoon"
+],
+"name": "Aarfontein Dirt Road",
+"tags": [
+"sun",
+"arid",
+"gravel",
+"dirt road",
+"scrubland",
+"tracks",
+"erosion",
+"backplates"
+]
+},
+"aarfontein_dusk": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"skies",
+"overcast",
+"sunrise-sunset"
+],
+"name": "Aarfontein Dusk",
+"tags": [
+"rocky",
+"arid",
+"hilltop",
+"scrubland"
+]
+},
+"aarfontein_pan": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"medium contrast",
+"clear",
+"sunrise-sunset"
+],
+"name": "Aarfontein Pan",
+"tags": [
+"arid",
+"dry lakebed",
+"cracked mud",
+"bare ground",
+"salt pan"
+]
+},
+"aarfontein_sunrise": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"partly cloudy",
+"sunrise-sunset"
+],
+"name": "Aarfontein Sunrise",
+"tags": [
+"grass",
+"hilltop",
+"sun",
+"arid landscape",
+"mountain",
+"view"
+]
+},
 "abandoned_bakery": {
 "cats": [
 "natural light",
@@ -19,6 +140,24 @@
 "brick",
 "concrete",
 "backplates"
+]
+},
+"abandoned_church": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Abandoned Church",
+"tags": [
+"tree",
+"autumn",
+"church",
+"abandoned",
+"leaves"
 ]
 },
 "abandoned_construction": {
@@ -187,6 +326,26 @@
 "backplates"
 ]
 },
+"abandoned_hopper_terminal_02": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Abandoned Hopper Terminal 02",
+"tags": [
+"sun",
+"rail",
+"tracks",
+"tree",
+"winter",
+"birch",
+"backplates"
+]
+},
 "abandoned_hopper_terminal_03": {
 "cats": [
 "outdoor",
@@ -245,6 +404,26 @@
 "derelict",
 "abandoned",
 "industrial",
+"backplates"
+]
+},
+"abandoned_pathway": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Abandoned Pathway",
+"tags": [
+"sun",
+"tree",
+"road",
+"path",
+"field",
 "backplates"
 ]
 },
@@ -561,6 +740,49 @@
 "table"
 ]
 },
+"ahornsteig": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Ahornsteig",
+"tags": [
+"tree",
+"bench",
+"leaves",
+"autumn",
+"path",
+"road",
+"berlin",
+"cobblestone",
+"forest"
+]
+},
+"air_museum_playground": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"natural light",
+"high contrast"
+],
+"name": "Air Museum Playground",
+"tags": [
+"tree",
+"swing",
+"playground",
+"grass",
+"plane",
+"hangar",
+"backplates",
+"sun"
+]
+},
 "aircraft_workshop_01": {
 "cats": [
 "indoor",
@@ -576,6 +798,47 @@
 "industrial",
 "warehouse",
 "scaffold"
+]
+},
+"aloe_farm_shade_house": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"medium contrast",
+"partly cloudy",
+"morning-afternoon"
+],
+"name": "Aloe Farm Shade House",
+"tags": [
+"sun",
+"shade",
+"net",
+"greenhouse",
+"farm",
+"plants",
+"agriculture",
+"nursery"
+]
+},
+"alps_field": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"high contrast",
+"partly cloudy",
+"morning-afternoon"
+],
+"name": "Alps Field",
+"tags": [
+"sun",
+"grass",
+"field",
+"mountain",
+"forest",
+"alps",
+"valley"
 ]
 },
 "altanka": {
@@ -653,6 +916,80 @@
 "table"
 ]
 },
+"approaching_storm": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Approaching Storm",
+"tags": [
+"tree",
+"sun",
+"grass",
+"path",
+"park"
+]
+},
+"arboretum": {
+"cats": [
+"outdoor",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"medium contrast",
+"natural light"
+],
+"name": "Arboretum",
+"tags": [
+"lake",
+"water",
+"path",
+"dam",
+"bridge",
+"tree",
+"dirt",
+"road"
+]
+},
+"aristea_wreck": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"partly cloudy",
+"medium contrast",
+"natural light"
+],
+"name": "Aristea Wreck",
+"tags": [
+"sun",
+"rock",
+"ocean",
+"shipwreck"
+]
+},
+"aristea_wreck_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"partly cloudy",
+"medium contrast",
+"natural light",
+"pure skies"
+],
+"name": "Aristea Wreck (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
 "art_studio": {
 "cats": [
 "indoor",
@@ -719,6 +1056,279 @@
 "workshop"
 ]
 },
+"autumn_crossing": {
+"cats": [
+"outdoor",
+"nature",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Autumn Crossing",
+"tags": [
+"tree",
+"bench",
+"road",
+"bush",
+"leaves",
+"autumn",
+"path"
+]
+},
+"autumn_field": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"high contrast",
+"clear",
+"morning-afternoon"
+],
+"name": "Autumn Field",
+"tags": [
+"sun",
+"grass",
+"field",
+"green",
+"farm",
+"long grass",
+"backplates"
+]
+},
+"autumn_field_puresky": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"high contrast",
+"clear",
+"morning-afternoon",
+"pure skies"
+],
+"name": "Autumn Field (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"autumn_forest_01": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"low contrast",
+"natural light"
+],
+"name": "Autumn Forest 01",
+"tags": [
+"tree",
+"forest",
+"leaves",
+"autumn",
+"rock"
+]
+},
+"autumn_forest_02": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Autumn Forest 02",
+"tags": [
+"tree",
+"autumn",
+"leaves",
+"forest",
+"mud"
+]
+},
+"autumn_forest_03": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Autumn Forest 03",
+"tags": [
+"autumn",
+"forest",
+"leaves",
+"mud",
+"tree",
+"river",
+"tower",
+"lookout",
+"stream"
+]
+},
+"autumn_forest_04": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"high contrast",
+"clear",
+"sunrise-sunset"
+],
+"name": "Autumn Forest 04",
+"tags": [
+"tree",
+"sun",
+"autumn",
+"forest"
+]
+},
+"autumn_ground": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"medium contrast",
+"natural light"
+],
+"name": "Autumn Ground",
+"tags": [
+"leaves",
+"autumn",
+"tree",
+"log",
+"bush",
+"shrub",
+"earth",
+"ground",
+"trail",
+"path",
+"forest"
+]
+},
+"autumn_hill_view": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"partly cloudy",
+"morning-afternoon",
+"high contrast"
+],
+"name": "Autumn Hill View",
+"tags": [
+"sun",
+"hilltop",
+"autumn",
+"field",
+"vista",
+"mountain",
+"valley",
+"view"
+]
+},
+"autumn_hilly_field": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"high contrast",
+"clear",
+"morning-afternoon"
+],
+"name": "Autumn Hilly Field",
+"tags": [
+"sun",
+"grass",
+"field",
+"rolling hills",
+"autumn",
+"countryside"
+]
+},
+"autumn_hockey": {
+"cats": [
+"outdoor",
+"nature",
+"overcast",
+"midday",
+"low contrast",
+"natural light"
+],
+"name": "Autumn Hockey",
+"tags": [
+"tree",
+"leaves",
+"autumn",
+"park",
+"hockey"
+]
+},
+"autumn_meadow": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Autumn Meadow",
+"tags": [
+"tree",
+"sun",
+"grass",
+"autumn",
+"field",
+"power line",
+"forest",
+"backplates"
+]
+},
+"autumn_park": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Autumn Park",
+"tags": [
+"tree",
+"sun",
+"grass",
+"field",
+"backplates"
+]
+},
+"autumn_road": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Autumn Road",
+"tags": [
+"tree",
+"road",
+"asphalt",
+"highway",
+"autumn",
+"backplates"
+]
+},
 "aviation_museum": {
 "cats": [
 "outdoor",
@@ -737,6 +1347,26 @@
 "sun",
 "park",
 "museum",
+"backplates"
+]
+},
+"aviation_museum_hill": {
+"cats": [
+"natural light",
+"outdoor",
+"skies",
+"nature",
+"clear",
+"morning-afternoon",
+"high contrast"
+],
+"name": "Aviation Museum Hill",
+"tags": [
+"sun",
+"grass",
+"bench",
+"platform",
+"plane",
 "backplates"
 ]
 },
@@ -759,6 +1389,25 @@
 "balcony"
 ]
 },
+"ballawley_park": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"high contrast",
+"morning-afternoon"
+],
+"name": "Ballawley Park",
+"tags": [
+"sun",
+"tree",
+"path",
+"park",
+"grass",
+"trunk"
+]
+},
 "ballroom": {
 "cats": [
 "indoor",
@@ -774,6 +1423,43 @@
 "window",
 "piano",
 "chandelier"
+]
+},
+"bambanani_sunset": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"partly cloudy",
+"medium contrast",
+"sunrise-sunset"
+],
+"name": "Bambanani Sunset",
+"tags": [
+"sun",
+"field",
+"power line",
+"grass",
+"tower"
+]
+},
+"bamboo_tunnel": {
+"cats": [
+"outdoor",
+"medium contrast",
+"natural light",
+"nature",
+"midday"
+],
+"name": "Bamboo Tunnel",
+"tags": [
+"tunnel",
+"dry",
+"dense",
+"partially shaded",
+"pathway",
+"arched canopy"
 ]
 },
 "bank_vault": {
@@ -814,6 +1500,28 @@
 "logging",
 "forestry",
 "conifer",
+"backplates"
+]
+},
+"barnaslingan_02": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"low contrast",
+"midday"
+],
+"name": "Barnaslingan 02",
+"tags": [
+"logging",
+"log pile",
+"forestry",
+"conifer",
+"timber",
+"tractor",
+"dirt road",
+"power lines",
 "backplates"
 ]
 },
@@ -886,6 +1594,116 @@
 "parking",
 "fog",
 "backplates"
+]
+},
+"belfast_farmhouse": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"high contrast",
+"partly cloudy",
+"morning-afternoon"
+],
+"name": "Belfast Farmhouse",
+"tags": [
+"tree",
+"sun",
+"grass",
+"hill"
+]
+},
+"belfast_open_field": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"low contrast",
+"overcast",
+"morning-afternoon"
+],
+"name": "Belfast Open Field",
+"tags": [
+"tree",
+"grass",
+"field",
+"hill"
+]
+},
+"belfast_sunset": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"low contrast",
+"partly cloudy",
+"sunrise-sunset",
+"skies"
+],
+"name": "Belfast Sunset",
+"tags": [
+"grass",
+"hill",
+"hilltop",
+"field",
+"view",
+"dry",
+"dry grass"
+]
+},
+"belfast_sunset_puresky": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"low contrast",
+"partly cloudy",
+"sunrise-sunset",
+"skies",
+"pure skies"
+],
+"name": "Belfast Sunset (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"bell_park_dawn": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Bell Park Dawn",
+"tags": [
+"dam",
+"lake",
+"grass",
+"hill"
+]
+},
+"bell_park_pier": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"medium contrast",
+"natural light"
+],
+"name": "Bell Park Pier",
+"tags": [
+"water",
+"dam",
+"lake",
+"pier",
+"boat",
+"hill",
+"mountain"
 ]
 },
 "bell_tower": {
@@ -976,6 +1794,25 @@
 "rome",
 "europe",
 "backplates"
+]
+},
+"bergen": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Bergen",
+"tags": [
+"tree",
+"winter",
+"grass",
+"rock",
+"snow",
+"sun"
 ]
 },
 "bethnal_green_entrance": {
@@ -1091,6 +1928,61 @@
 "frozen"
 ]
 },
+"bismarckturm": {
+"cats": [
+"outdoor",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Bismarckturm",
+"tags": [
+"tree",
+"grass",
+"path",
+"view",
+"park"
+]
+},
+"bismarckturm_hillside": {
+"cats": [
+"outdoor",
+"low contrast",
+"nature",
+"natural light",
+"partly cloudy",
+"sunrise-sunset"
+],
+"name": "Bismarckturm Hillside",
+"tags": [
+"grass",
+"path",
+"asphalt",
+"park",
+"tree"
+]
+},
+"blau_river": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Blau River",
+"tags": [
+"winter",
+"tree",
+"river",
+"hill",
+"field",
+"moss"
+]
+},
 "blaubeuren_church_square": {
 "cats": [
 "outdoor",
@@ -1111,6 +2003,23 @@
 "path"
 ]
 },
+"blaubeuren_hillside": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Blaubeuren Hillside",
+"tags": [
+"tree",
+"sun",
+"grass",
+"dry"
+]
+},
 "blaubeuren_night": {
 "cats": [
 "outdoor",
@@ -1127,6 +2036,24 @@
 "path",
 "park",
 "bench"
+]
+},
+"blaubeuren_outskirts": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Blaubeuren Outskirts",
+"tags": [
+"tree",
+"rock",
+"path",
+"autumn",
+"park"
 ]
 },
 "blender_institute": {
@@ -1179,6 +2106,23 @@
 "stand",
 "modern",
 "concrete"
+]
+},
+"bloem_field_sunrise": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"clear",
+"medium contrast",
+"sunrise-sunset"
+],
+"name": "Bloem Field Sunrise",
+"tags": [
+"grass",
+"field",
+"sun"
 ]
 },
 "bloem_hill_01": {
@@ -1262,6 +2206,26 @@
 "backplates"
 ]
 },
+"bloem_train_track_clear": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"clear",
+"high contrast",
+"morning-afternoon"
+],
+"name": "Bloem Train Track Clear",
+"tags": [
+"train",
+"tracks",
+"grass",
+"tree",
+"sun",
+"path",
+"park"
+]
+},
 "bloem_train_track_cloudy": {
 "cats": [
 "nature",
@@ -1281,6 +2245,64 @@
 "train",
 "tracks",
 "bridge"
+]
+},
+"blouberg_sunrise_1": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light",
+"collection: smugglers_cove"
+],
+"name": "Blouberg Sunrise 1",
+"tags": [
+"beach",
+"ocean",
+"cape town",
+"building",
+"backplates"
+]
+},
+"blouberg_sunrise_2": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Blouberg Sunrise 2",
+"tags": [
+"beach",
+"ocean",
+"cape town",
+"building",
+"backplates"
+]
+},
+"blue_grotto": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"clear",
+"low contrast",
+"natural light"
+],
+"name": "Blue Grotto",
+"tags": [
+"tree",
+"waterfall",
+"river",
+"rock",
+"cave",
+"forest"
 ]
 },
 "blue_lagoon": {
@@ -1376,6 +2398,24 @@
 "cafe",
 "seat",
 "flag"
+]
+},
+"borghese_gardens": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Borghese Gardens",
+"tags": [
+"sun",
+"tree",
+"rome",
+"europe",
+"park"
 ]
 },
 "braustuble_alley": {
@@ -1590,6 +2630,25 @@
 "chair"
 ]
 },
+"bryanston_park_sunrise": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"low contrast",
+"sunrise-sunset"
+],
+"name": "Bryanston Park Sunrise",
+"tags": [
+"grass",
+"field",
+"tree",
+"park",
+"early morning",
+"pink"
+]
+},
 "buikslotermeerplein": {
 "cats": [
 "outdoor",
@@ -1688,6 +2747,28 @@
 "cobblestone"
 ]
 },
+"camdeboo_road": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"clear",
+"sunrise-sunset"
+],
+"name": "Camdeboo Road",
+"tags": [
+"sun",
+"road",
+"hillside",
+"golden hour",
+"mountainous",
+"valley",
+"shrub",
+"asphalt",
+"backplates"
+]
+},
 "canary_wharf": {
 "cats": [
 "outdoor",
@@ -1707,6 +2788,48 @@
 "railing",
 "concrete",
 "street"
+]
+},
+"cannon": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Cannon",
+"tags": [
+"rock",
+"hill",
+"view",
+"cannon",
+"ocean",
+"mountain"
+]
+},
+"cape_hill": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Cape Hill",
+"tags": [
+"rock",
+"shrub",
+"view",
+"ocean",
+"hill",
+"hilltop",
+"sun",
+"backplates"
 ]
 },
 "carpentry_shop_01": {
@@ -1820,6 +2943,24 @@
 "log"
 ]
 },
+"cayley_lookout": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"medium contrast",
+"natural light"
+],
+"name": "Cayley Lookout",
+"tags": [
+"balcony",
+"dam",
+"lake",
+"mountain"
+]
+},
 "cedar_bridge": {
 "cats": [
 "outdoor",
@@ -1898,6 +3039,24 @@
 "dusk"
 ]
 },
+"champagne_castle_1": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Champagne Castle 1",
+"tags": [
+"grass",
+"mountain",
+"path",
+"hill"
+]
+},
 "chapel_day": {
 "cats": [
 "indoor",
@@ -1921,6 +3080,45 @@
 "religion"
 ]
 },
+"chapmans_drive": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Chapman's Drive",
+"tags": [
+"road",
+"sun",
+"cliff",
+"backplates"
+]
+},
+"charolettenbrunn_park": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"high contrast",
+"midday"
+],
+"name": "Charolettenbrunn Park",
+"tags": [
+"grass",
+"field",
+"sun",
+"tree",
+"park",
+"path",
+"sculpture",
+"bench",
+"lawn"
+]
+},
 "childrens_hospital": {
 "cats": [
 "indoor",
@@ -1935,6 +3133,27 @@
 "medical",
 "hospital",
 "room"
+]
+},
+"chinese_garden": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Chinese Garden",
+"tags": [
+"sun",
+"tree",
+"pond",
+"garden",
+"asia",
+"architecture",
+"china",
+"cobblestone"
 ]
 },
 "christmas_photo_studio_01": {
@@ -2210,6 +3429,138 @@
 "show"
 ]
 },
+"circus_maximus_1": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Circus Maximus 1",
+"tags": [
+"tree",
+"stone",
+"gravel",
+"pebble",
+"field",
+"rome",
+"backplates"
+]
+},
+"circus_maximus_2": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Circus Maximus 2",
+"tags": [
+"tree",
+"sun",
+"europe",
+"field",
+"rome",
+"pebble",
+"backplates"
+]
+},
+"citrus_orchard": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"partly cloudy",
+"sunrise-sunset",
+"low contrast"
+],
+"name": "Citrus Orchard",
+"tags": [
+"farm",
+"field",
+"rows",
+"grass"
+]
+},
+"citrus_orchard_puresky": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"partly cloudy",
+"sunrise-sunset",
+"low contrast",
+"pure skies"
+],
+"name": "Citrus Orchard (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"citrus_orchard_road": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"sunrise-sunset",
+"skies",
+"low contrast"
+],
+"name": "Citrus Orchard Road",
+"tags": [
+"grass",
+"rows",
+"farm",
+"field",
+"dirt road",
+"path"
+]
+},
+"citrus_orchard_road_puresky": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"sunrise-sunset",
+"skies",
+"low contrast",
+"pure skies"
+],
+"name": "Citrus Orchard Road (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"clarens_midday": {
+"cats": [
+"natural light",
+"nature",
+"outdoor",
+"low contrast",
+"midday",
+"partly cloudy",
+"skies"
+],
+"name": "Clarens Midday",
+"tags": [
+"mountain",
+"hilltop",
+"grass",
+"shrub",
+"valley",
+"lookout"
+]
+},
 "clarens_night_01": {
 "cats": [
 "natural light",
@@ -2256,6 +3607,25 @@
 "moon"
 ]
 },
+"cliffside": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Cliffside",
+"tags": [
+"grass",
+"tree",
+"forest",
+"path",
+"hike",
+"sun"
+]
+},
 "climbing_gym": {
 "cats": [
 "indoor",
@@ -2274,6 +3644,23 @@
 "warehouse",
 "high ceiling",
 "wall"
+]
+},
+"cloud_layers": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"partly cloudy",
+"natural light",
+"high contrast"
+],
+"name": "Cloud Layers",
+"tags": [
+"sun",
+"grass",
+"path"
 ]
 },
 "cloudy_cliffside_road": {
@@ -2298,6 +3685,47 @@
 "fence",
 "railing",
 "backplates"
+]
+},
+"cloudy_netted_nursery": {
+"cats": [
+"medium contrast",
+"natural light",
+"nature",
+"outdoor",
+"partly cloudy",
+"midday"
+],
+"name": "Cloudy Netted Nursery",
+"tags": [
+"nursery",
+"flower",
+"path",
+"net",
+"plants",
+"agriculture"
+]
+},
+"cloudy_vondelpark": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Cloudy Vondelpark",
+"tags": [
+"tree",
+"leaves",
+"path",
+"road",
+"grass",
+"autumn",
+"amsterdam",
+"river",
+"pond"
 ]
 },
 "cobblestone_parish_road": {
@@ -2496,6 +3924,26 @@
 "backplates"
 ]
 },
+"countrytrax_midday": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"clear",
+"high contrast",
+"midday"
+],
+"name": "Countrytrax Midday",
+"tags": [
+"sun",
+"tree",
+"field",
+"dry grass",
+"yellow",
+"noon",
+"grass"
+]
+},
 "courtyard": {
 "cats": [
 "outdoor",
@@ -2630,6 +4078,26 @@
 "backplates"
 ]
 },
+"crystal_falls": {
+"cats": [
+"outdoor",
+"nature",
+"clear",
+"midday",
+"high contrast",
+"natural light"
+],
+"name": "Crystal Falls",
+"tags": [
+"tree",
+"rock",
+"waterfall",
+"river",
+"pond",
+"sun",
+"forest"
+]
+},
 "cyclorama_hard_light": {
 "cats": [
 "studio",
@@ -2646,6 +4114,27 @@
 "white",
 "infinity",
 "clean"
+]
+},
+"dalkey_view": {
+"cats": [
+"low contrast",
+"partly cloudy",
+"overcast",
+"outdoor",
+"natural light",
+"nature",
+"morning-afternoon"
+],
+"name": "Dalkey View",
+"tags": [
+"ocean",
+"water",
+"coastal",
+"view",
+"bench",
+"asphalt",
+"hilltop"
 ]
 },
 "dam_bridge": {
@@ -2666,6 +4155,24 @@
 "column",
 "industrial",
 "steel"
+]
+},
+"dam_road": {
+"cats": [
+"outdoor",
+"nature",
+"partly cloudy",
+"sunrise-sunset",
+"medium contrast",
+"natural light"
+],
+"name": "Dam Road",
+"tags": [
+"dirt",
+"grass",
+"hill",
+"road",
+"sunset"
 ]
 },
 "dam_wall": {
@@ -2705,6 +4212,23 @@
 "curtain",
 "stage",
 "backplates"
+]
+},
+"dark_autumn_forest": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"medium contrast",
+"sunrise-sunset"
+],
+"name": "Dark Autumn Forest",
+"tags": [
+"tree",
+"forest",
+"path",
+"autumn",
+"dirt"
 ]
 },
 "de_balie": {
@@ -2762,6 +4286,29 @@
 "backplates"
 ]
 },
+"delta_2": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Delta 2",
+"tags": [
+"grass",
+"tree",
+"bench",
+"park",
+"fence",
+"hill",
+"lake",
+"dam",
+"sun"
+]
+},
 "derelict_airfield_01": {
 "cats": [
 "outdoor",
@@ -2801,6 +4348,43 @@
 "hangar",
 "concrete",
 "overgrown"
+]
+},
+"derelict_highway_midday": {
+"cats": [
+"midday",
+"natural light",
+"outdoor",
+"nature",
+"clear",
+"high contrast"
+],
+"name": "Derelict Highway Midday",
+"tags": [
+"abandoned",
+"highway",
+"road",
+"crack",
+"asphalt"
+]
+},
+"derelict_highway_noon": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Derelict Highway Noon",
+"tags": [
+"abandoned",
+"highway",
+"road",
+"crack",
+"asphalt",
+"backplates"
 ]
 },
 "derelict_overpass": {
@@ -2864,6 +4448,48 @@
 "milky way",
 "stars",
 "astronomy"
+]
+},
+"dikhololo_sunset": {
+"cats": [
+"outdoor",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Dikhololo Sunset",
+"tags": [
+"tree",
+"bush",
+"safari",
+"veld",
+"grass",
+"road",
+"backplates"
+]
+},
+"dirt_bike_track_01": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Dirt Bike Track 01",
+"tags": [
+"track",
+"road",
+"offroad",
+"dirt",
+"race",
+"course",
+"tire",
+"backplates"
 ]
 },
 "distribution_board": {
@@ -2972,6 +4598,119 @@
 "doorway"
 ]
 },
+"drackenstein_quarry": {
+"cats": [
+"outdoor",
+"skies",
+"partly cloudy",
+"nature",
+"natural light",
+"low contrast",
+"sunrise-sunset"
+],
+"name": "Drackenstein Quarry",
+"tags": [
+"hill",
+"hilltop",
+"grass",
+"field",
+"sun"
+]
+},
+"drackenstein_quarry_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"partly cloudy",
+"nature",
+"natural light",
+"low contrast",
+"sunrise-sunset",
+"pure skies"
+],
+"name": "Drackenstein Quarry (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"drakensberg_solitary_mountain": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"skies",
+"clear",
+"morning-afternoon",
+"high contrast"
+],
+"name": "Drakensberg Solitary Mountain",
+"tags": [
+"sun",
+"grass",
+"field",
+"hill",
+"mountain",
+"hilltop",
+"valley",
+"vista",
+"view",
+"dry"
+]
+},
+"drakensberg_solitary_mountain_puresky": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"skies",
+"clear",
+"morning-afternoon",
+"high contrast",
+"pure skies"
+],
+"name": "Drakensberg Solitary Mountain (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"dreifaltigkeitsberg": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"natural light",
+"midday",
+"clear"
+],
+"name": "Dreifaltigkeitsberg",
+"tags": [
+"field",
+"tree",
+"grass",
+"sun"
+]
+},
+"dresden_moat": {
+"cats": [
+"outdoor",
+"nature",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Dresden Moat",
+"tags": [
+"tree",
+"pond",
+"lake",
+"grass",
+"river",
+"moat",
+"building",
+"autumn",
+"leaves"
+]
+},
 "dresden_square": {
 "cats": [
 "outdoor",
@@ -3027,6 +4766,101 @@
 "backplates"
 ]
 },
+"dry_cracked_lake": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"high contrast",
+"skies",
+"partly cloudy",
+"morning-afternoon"
+],
+"name": "Dry Cracked Lake",
+"tags": [
+"sun",
+"tree",
+"dirt",
+"field",
+"mud",
+"dry"
+]
+},
+"dry_field": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"partly cloudy",
+"morning-afternoon",
+"high contrast",
+"natural light"
+],
+"name": "Dry Field",
+"tags": [
+"dry grass",
+"yellow",
+"winter",
+"sun"
+]
+},
+"dry_hay_field": {
+"cats": [
+"outdoor",
+"nature",
+"partly cloudy",
+"natural light",
+"midday",
+"low contrast"
+],
+"name": "Dry Hay Field",
+"tags": [
+"grass",
+"field",
+"hay",
+"path",
+"rural",
+"tree"
+]
+},
+"dry_meadow": {
+"cats": [
+"high contrast",
+"outdoor",
+"partly cloudy",
+"natural light",
+"nature",
+"morning-afternoon"
+],
+"name": "Dry Meadow",
+"tags": [
+"dry grass",
+"yellow",
+"long grass",
+"tree",
+"sun",
+"nest",
+"park"
+]
+},
+"dry_orchard_meadow": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"high contrast",
+"morning-afternoon"
+],
+"name": "Dry Orchard Meadow",
+"tags": [
+"sun",
+"grass",
+"tree",
+"meadow",
+"rural"
+]
+},
 "dusseldorf_bridge": {
 "cats": [
 "outdoor",
@@ -3044,6 +4878,102 @@
 "city",
 "river",
 "tower"
+]
+},
+"ehingen_hillside": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"high contrast",
+"skies",
+"sunrise-sunset",
+"partly cloudy"
+],
+"name": "Ehingen Hillside",
+"tags": [
+"sun",
+"tree",
+"grass",
+"path",
+"hill"
+]
+},
+"ehingen_hillside_02": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"high contrast",
+"partly cloudy",
+"morning-afternoon",
+"skies"
+],
+"name": "Ehingen Hillside 02",
+"tags": [
+"sun",
+"grass",
+"field",
+"tree",
+"dry",
+"dry grass",
+"view",
+"hill"
+]
+},
+"eilenriede_labyrinth": {
+"cats": [
+"outdoor",
+"nature",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Eilenriede Labyrinth",
+"tags": [
+"tree",
+"forest",
+"maze",
+"pattern",
+"bench",
+"path"
+]
+},
+"eilenriede_park": {
+"cats": [
+"outdoor",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Eilenriede Park",
+"tags": [
+"park",
+"field",
+"tree",
+"grass",
+"bench",
+"autumn"
+]
+},
+"emmarentia": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Emmarentia",
+"tags": [
+"sun",
+"tree",
+"dam",
+"dirt",
+"park"
 ]
 },
 "empty_play_room": {
@@ -3134,6 +5064,98 @@
 "tile"
 ]
 },
+"epping_forest_01": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"partly cloudy",
+"medium contrast",
+"natural light"
+],
+"name": "Epping Forest 01",
+"tags": [
+"tree",
+"canopy",
+"park",
+"lake",
+"dam",
+"dirt"
+]
+},
+"epping_forest_02": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"partly cloudy",
+"medium contrast",
+"natural light"
+],
+"name": "Epping Forest 02",
+"tags": [
+"tree",
+"park",
+"path",
+"bush"
+]
+},
+"etzwihl": {
+"cats": [
+"outdoor",
+"sunrise-sunset",
+"skies",
+"natural light",
+"nature",
+"partly cloudy",
+"low contrast"
+],
+"name": "Etzwihl",
+"tags": [
+"field",
+"road",
+"asphalt",
+"countryside"
+]
+},
+"evening_field": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"partly cloudy",
+"low contrast",
+"sunrise-sunset"
+],
+"name": "Evening Field",
+"tags": [
+"grass",
+"path",
+"birch",
+"field",
+"farm",
+"rural",
+"countryside"
+]
+},
+"evening_meadow": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"natural light",
+"medium contrast"
+],
+"name": "Evening Meadow",
+"tags": [
+"grass",
+"field",
+"tree",
+"meadow"
+]
+},
 "evening_museum_courtyard": {
 "cats": [
 "outdoor",
@@ -3156,6 +5178,41 @@
 "courtyard",
 "twilight",
 "industrial architecture"
+]
+},
+"evening_road_01": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"medium contrast",
+"natural light"
+],
+"name": "Evening Road 01",
+"tags": [
+"road",
+"asphalt",
+"field",
+"grass",
+"backplates"
+]
+},
+"evening_road_01_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"medium contrast",
+"natural light",
+"pure skies"
+],
+"name": "Evening Road 01 (Pure Sky)",
+"tags": [
+"pure skies"
 ]
 },
 "events_hall_interior": {
@@ -3191,6 +5248,114 @@
 "brick",
 "suburb",
 "backplates"
+]
+},
+"farm_field": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"partly cloudy",
+"low contrast",
+"midday",
+"skies"
+],
+"name": "Farm Field",
+"tags": [
+"farm",
+"field",
+"rows"
+]
+},
+"farm_field_puresky": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"partly cloudy",
+"low contrast",
+"midday",
+"skies",
+"pure skies"
+],
+"name": "Farm Field (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"farm_road": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"low contrast",
+"overcast",
+"midday"
+],
+"name": "Farm Road",
+"tags": [
+"dirt road",
+"field",
+"rural",
+"countryside"
+]
+},
+"farm_sunset": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"clear",
+"sunrise-sunset",
+"skies",
+"low contrast"
+],
+"name": "Farm Sunset",
+"tags": [
+"veld",
+"tree",
+"winter",
+"dry",
+"grass",
+"field",
+"countryside",
+"agriculture"
+]
+},
+"farmland_overcast": {
+"cats": [
+"outdoor",
+"low contrast",
+"natural light",
+"nature",
+"skies",
+"overcast",
+"morning-afternoon"
+],
+"name": "Farmland Overcast",
+"tags": [
+"field",
+"farm",
+"crop",
+"path",
+"agriculture"
+]
+},
+"felsenlabyrinth": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"clear",
+"low contrast",
+"natural light"
+],
+"name": "Felsenlabyrinth",
+"tags": [
+"rock",
+"tree",
+"forest"
 ]
 },
 "ferndale_studio_01": {
@@ -3456,6 +5621,67 @@
 "lounge"
 ]
 },
+"fish_eagle_hill": {
+"cats": [
+"outdoor",
+"nature",
+"partly cloudy",
+"sunrise-sunset",
+"medium contrast",
+"natural light"
+],
+"name": "Fish Eagle Hill",
+"tags": [
+"tree",
+"dam",
+"lookout",
+"mountain",
+"rock",
+"lake",
+"sunset"
+]
+},
+"fish_hoek_beach": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Fish Hoek Beach",
+"tags": [
+"beach",
+"hill",
+"ocean",
+"water",
+"backplates"
+]
+},
+"flamingo_pan": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"partly cloudy",
+"low contrast",
+"sunrise-sunset"
+],
+"name": "Flamingo Pan",
+"tags": [
+"sun",
+"tree",
+"hilltop",
+"dam",
+"lake",
+"grass",
+"dirt",
+"view"
+]
+},
 "floral_tent": {
 "cats": [
 "indoor",
@@ -3473,6 +5699,66 @@
 "tiles",
 "tent",
 "canopy"
+]
+},
+"flower_hillside": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Flower Hillside",
+"tags": [
+"tree",
+"flower",
+"hill",
+"river",
+"park"
+]
+},
+"flower_road": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Flower Road",
+"tags": [
+"sun",
+"road",
+"flower",
+"path",
+"dirt",
+"gravel",
+"mountain",
+"field",
+"farm",
+"backplates"
+]
+},
+"forest_cave": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"low contrast",
+"natural light"
+],
+"name": "Forest Cave",
+"tags": [
+"tree",
+"forest",
+"autumn",
+"leaves",
+"rock",
+"cave"
 ]
 },
 "forest_grove": {
@@ -3494,6 +5780,23 @@
 "clearing",
 "grove",
 "woods"
+]
+},
+"forest_slope": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"low contrast",
+"natural light"
+],
+"name": "Forest Slope",
+"tags": [
+"tree",
+"forest",
+"summer",
+"rock",
+"hill"
 ]
 },
 "forgotten_miniland": {
@@ -3534,6 +5837,26 @@
 "tower",
 "view",
 "path"
+]
+},
+"fouriesburg_mountain_cloudy": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"low contrast",
+"morning-afternoon",
+"overcast",
+"skies"
+],
+"name": "Fouriesburg Mountain Cloudy",
+"tags": [
+"hilltop",
+"hill",
+"view",
+"rock",
+"valley",
+"mountain"
 ]
 },
 "fouriesburg_mountain_lookout": {
@@ -3577,6 +5900,26 @@
 "view",
 "valley",
 "hilltop"
+]
+},
+"fouriesburg_mountain_midday": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"partly cloudy",
+"midday",
+"high contrast",
+"skies"
+],
+"name": "Fouriesburg Mountain Midday",
+"tags": [
+"hilltop",
+"hill",
+"view",
+"rock",
+"valley",
+"mountain"
 ]
 },
 "freight_station": {
@@ -3681,6 +6024,25 @@
 "backplates"
 ]
 },
+"gamrig": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Gamrig",
+"tags": [
+"tree",
+"sun",
+"hill",
+"mountain",
+"rock",
+"forest"
+]
+},
 "garage": {
 "cats": [
 "indoor",
@@ -3702,6 +6064,26 @@
 "junk"
 ]
 },
+"garden_nook": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"high contrast",
+"morning-afternoon"
+],
+"name": "Garden Nook",
+"tags": [
+"tree",
+"sun",
+"plant",
+"garden",
+"tire",
+"house",
+"dappled"
+]
+},
 "gear_store": {
 "cats": [
 "indoor",
@@ -3715,6 +6097,23 @@
 "fluorescent",
 "boxes",
 "store"
+]
+},
+"geislingen_an_der_steige": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"high contrast",
+"clear",
+"morning-afternoon"
+],
+"name": "Geislingen An Der Steige",
+"tags": [
+"tree",
+"sun",
+"grass",
+"field"
 ]
 },
 "georgentor": {
@@ -3796,6 +6195,46 @@
 "vista"
 ]
 },
+"glasshouse_sunset": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"partly cloudy",
+"sunrise-sunset"
+],
+"name": "Glasshouse Sunset",
+"tags": [
+"mountain",
+"hilltop",
+"view",
+"remote lodge",
+"rocky plateau",
+"canyon",
+"dusk",
+"pink clouds",
+"pastel sky",
+"cliff edge"
+]
+},
+"glencairn_expressway": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"overcast",
+"midday",
+"low contrast"
+],
+"name": "Glencairn Expressway",
+"tags": [
+"road",
+"asphalt",
+"straight",
+"bush"
+]
+},
 "goegap": {
 "cats": [
 "outdoor",
@@ -3870,6 +6309,90 @@
 "evening"
 ]
 },
+"golden_gate_hills": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"partly cloudy",
+"high contrast",
+"midday",
+"morning-afternoon"
+],
+"name": "Golden Gate Hills",
+"tags": [
+"sun",
+"grass",
+"hilltop",
+"mountain",
+"view",
+"rock"
+]
+},
+"golf_course_sunrise": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"clear",
+"low contrast",
+"sunrise-sunset"
+],
+"name": "Golf Course Sunrise",
+"tags": [
+"lake",
+"dam",
+"grass",
+"tree",
+"power line",
+"mist"
+]
+},
+"gothic_manor_01": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"clear",
+"sunrise-sunset",
+"low contrast"
+],
+"name": "Gothic Manor 01",
+"tags": [
+"tree",
+"grass",
+"bridge",
+"abandoned",
+"lake",
+"willow",
+"mansion",
+"europe",
+"backplates"
+]
+},
+"gothic_manor_02": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"clear",
+"high contrast",
+"morning-afternoon"
+],
+"name": "Gothic Manor 02",
+"tags": [
+"tree",
+"sun",
+"grass",
+"dry",
+"dry grass",
+"overgrown",
+"mansion",
+"europe",
+"backplates"
+]
+},
 "graaff_reinet_groote_kerk": {
 "cats": [
 "indoor",
@@ -3907,6 +6430,170 @@
 "graffiti",
 "hut",
 "autumn"
+]
+},
+"grasslands_sunset": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"partly cloudy",
+"low contrast",
+"sunrise-sunset"
+],
+"name": "Grasslands Sunset",
+"tags": [
+"grass",
+"field",
+"sun"
+]
+},
+"graveyard_pathways": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"high contrast",
+"midday"
+],
+"name": "Graveyard Pathways",
+"tags": [
+"sun",
+"grass",
+"tree",
+"field",
+"path",
+"grave"
+]
+},
+"gray_pier": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Gray Pier",
+"tags": [
+"pier",
+"lake",
+"winter",
+"tree",
+"grass"
+]
+},
+"green_point_park": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Green Point Park",
+"tags": [
+"sun",
+"grass",
+"buildings",
+"mountain",
+"field",
+"backplates"
+]
+},
+"green_sanctuary": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"low contrast",
+"natural light"
+],
+"name": "Green Sanctuary",
+"tags": [
+"tree",
+"shade",
+"dappled",
+"canopy",
+"leaves"
+]
+},
+"greenwich_park": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Greenwich Park",
+"tags": [
+"tree",
+"sun",
+"grass",
+"path",
+"park",
+"london"
+]
+},
+"greenwich_park_02": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"low contrast",
+"natural light"
+],
+"name": "Greenwich Park 02",
+"tags": [
+"tree",
+"path",
+"park",
+"grass",
+"canopy"
+]
+},
+"greenwich_park_03": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Greenwich Park 03",
+"tags": [
+"tree",
+"grass",
+"field",
+"park",
+"bench"
+]
+},
+"gum_trees": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"clear",
+"low contrast",
+"morning-afternoon"
+],
+"name": "Gum Trees",
+"tags": [
+"autumn",
+"trees",
+"forest",
+"leaves",
+"log",
+"earth"
 ]
 },
 "gym_01": {
@@ -4061,6 +6748,132 @@
 "district"
 ]
 },
+"harties": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Harties",
+"tags": [
+"sun",
+"view",
+"hilltop",
+"smoke",
+"path",
+"table"
+]
+},
+"harties_cliff_view": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"clear",
+"high contrast",
+"midday"
+],
+"name": "Harties Cliff View",
+"tags": [
+"sun",
+"view",
+"hilltop",
+"rock",
+"bush",
+"dam",
+"lake",
+"radio",
+"tower"
+]
+},
+"harvest": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"clear",
+"high contrast",
+"morning-afternoon"
+],
+"name": "Harvest",
+"tags": [
+"field",
+"dry grass",
+"farm",
+"rural",
+"countryside",
+"mud",
+"backplates"
+]
+},
+"hausdorf_clear_sky": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"clear",
+"morning-afternoon",
+"high contrast"
+],
+"name": "Hausdorf Clear Sky",
+"tags": [
+"field",
+"sun",
+"grass",
+"forest",
+"dry"
+]
+},
+"hausdorf_meadow": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"overcast",
+"low contrast",
+"morning-afternoon"
+],
+"name": "Hausdorf Meadow",
+"tags": [
+"grass",
+"field",
+"autumn",
+"bare trees",
+"farm",
+"rural",
+"countryside"
+]
+},
+"hay_bales": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"partly cloudy",
+"high contrast",
+"midday"
+],
+"name": "Hay Bales",
+"tags": [
+"field",
+"farm",
+"sun",
+"hay",
+"tree",
+"crop",
+"dry grass",
+"agriculture",
+"harvest",
+"rural"
+]
+},
 "hayloft": {
 "cats": [
 "indoor",
@@ -4079,6 +6892,23 @@
 "pallet",
 "rural",
 "rustic"
+]
+},
+"herkulessaulen": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"partly cloudy",
+"medium contrast",
+"natural light"
+],
+"name": "Herkuless\u00e4ulen",
+"tags": [
+"rock",
+"formation",
+"forest",
+"canyon"
 ]
 },
 "highway_bridge_sunset": {
@@ -4117,6 +6947,62 @@
 "rock"
 ]
 },
+"hilltop_construction": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Hilltop Construction",
+"tags": [
+"sun",
+"grass",
+"truck",
+"view",
+"vista",
+"valley",
+"hill"
+]
+},
+"hilly_terrain_01": {
+"cats": [
+"outdoor",
+"nature",
+"partly cloudy",
+"sunrise-sunset",
+"medium contrast",
+"natural light",
+"skies"
+],
+"name": "Hilly Terrain 01",
+"tags": [
+"grass",
+"hill",
+"field",
+"view",
+"hilltop"
+]
+},
+"hilly_terrain_01_puresky": {
+"cats": [
+"outdoor",
+"nature",
+"partly cloudy",
+"sunrise-sunset",
+"medium contrast",
+"natural light",
+"skies",
+"pure skies"
+],
+"name": "Hilly Terrain 01 (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
 "historic_cloister_passage": {
 "cats": [
 "indoor",
@@ -4135,6 +7021,45 @@
 "monastery",
 "castle",
 "arch"
+]
+},
+"hochsal_field": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"high contrast",
+"clear",
+"morning-afternoon"
+],
+"name": "Hochsal Field",
+"tags": [
+"sun",
+"grass",
+"field",
+"tree",
+"road",
+"asphalt"
+]
+},
+"hochsal_forest": {
+"cats": [
+"overcast",
+"low contrast",
+"midday",
+"natural light",
+"nature",
+"outdoor"
+],
+"name": "Hochsal Forest",
+"tags": [
+"tree",
+"forest",
+"autumn",
+"leaves",
+"mud",
+"trail"
 ]
 },
 "homecoming_center_rooftop": {
@@ -4156,6 +7081,43 @@
 "artificial grass",
 "skyscraper",
 "mountain"
+]
+},
+"horn-koppe_snow": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"high contrast",
+"clear",
+"morning-afternoon"
+],
+"name": "Horn-koppe Snow",
+"tags": [
+"snow",
+"sun",
+"winter",
+"field",
+"forest"
+]
+},
+"horn-koppe_spring": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"partly cloudy",
+"midday",
+"high contrast"
+],
+"name": "Horn-koppe Spring",
+"tags": [
+"grass",
+"sun",
+"field",
+"summer"
 ]
 },
 "hospital_room": {
@@ -4254,6 +7216,25 @@
 "wave",
 "table",
 "beach"
+]
+},
+"immenstadter_horn": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"partly cloudy",
+"medium contrast",
+"natural light"
+],
+"name": "Immenst\u00e4dter Horn",
+"tags": [
+"sun",
+"tree",
+"grass",
+"hilltop",
+"hill",
+"fence"
 ]
 },
 "indoor_pool": {
@@ -4445,6 +7426,39 @@
 "flag"
 ]
 },
+"je_gray_02": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"natural light",
+"high contrast"
+],
+"name": "J&E Gray 02",
+"tags": [
+"forest",
+"grass",
+"pine",
+"sun"
+]
+},
+"je_gray_park": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"natural light",
+"high contrast",
+"skies"
+],
+"name": "J&E Gray Park",
+"tags": [
+"grass",
+"field",
+"sun"
+]
+},
 "kart_club": {
 "cats": [
 "indoor",
@@ -4464,6 +7478,175 @@
 "window",
 "concrete",
 "gocart",
+"backplates"
+]
+},
+"kiara_1_dawn": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"medium contrast",
+"natural light"
+],
+"name": "Kiara 1 Dawn",
+"tags": [
+"mountain",
+"valley",
+"rock",
+"backplates"
+]
+},
+"kiara_2_sunrise": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Kiara 2 Sunrise",
+"tags": [
+"sun",
+"mountain",
+"hill",
+"backplates"
+]
+},
+"kiara_3_morning": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Kiara 3 Morning",
+"tags": [
+"sun",
+"mountain",
+"valley",
+"rock",
+"backplates"
+]
+},
+"kiara_4_mid-morning": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Kiara 4 Mid-Morning",
+"tags": [
+"sun",
+"mountain",
+"valley",
+"rock",
+"backplates"
+]
+},
+"kiara_5_noon": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Kiara 5 Noon",
+"tags": [
+"sun",
+"mountain",
+"valley",
+"rock",
+"backplates"
+]
+},
+"kiara_6_afternoon": {
+"cats": [
+"outdoor",
+"skies",
+"morning-afternoon",
+"nature",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Kiara 6 Afternoon",
+"tags": [
+"sun",
+"mountain",
+"valley",
+"rock",
+"backplates"
+]
+},
+"kiara_7_late-afternoon": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Kiara 7 Late-Afternoon",
+"tags": [
+"sun",
+"mountain",
+"valley",
+"rock",
+"backplates"
+]
+},
+"kiara_8_sunset": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Kiara 8 Sunset",
+"tags": [
+"sun",
+"mountain",
+"valley",
+"rock",
+"backplates"
+]
+},
+"kiara_9_dusk": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"low contrast",
+"natural light"
+],
+"name": "Kiara 9 Dusk",
+"tags": [
+"sun",
+"mountain",
+"valley",
+"rock",
 "backplates"
 ]
 },
@@ -4599,6 +7782,276 @@
 "valley"
 ]
 },
+"kloetzle_blei": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Kloetzle Blei",
+"tags": [
+"tree",
+"view",
+"town",
+"park",
+"rock",
+"hill"
+]
+},
+"kloofendal_28d_misty": {
+"cats": [
+"outdoor",
+"skies",
+"natural light",
+"nature",
+"partly cloudy",
+"medium contrast",
+"morning-afternoon",
+"collection: verdant_trail"
+],
+"name": "Kloofendal 28d Misty",
+"tags": [
+"sun",
+"grass",
+"rock",
+"hilltop",
+"mist",
+"fog"
+]
+},
+"kloofendal_28d_misty_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"natural light",
+"nature",
+"partly cloudy",
+"medium contrast",
+"morning-afternoon",
+"pure skies"
+],
+"name": "Kloofendal 28d Misty (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"kloofendal_38d_partly_cloudy": {
+"cats": [
+"outdoor",
+"nature",
+"partly cloudy",
+"natural light",
+"midday",
+"high contrast",
+"skies",
+"collection: verdant_trail"
+],
+"name": "Kloofendal 38d Partly Cloudy",
+"tags": [
+"sun",
+"grass",
+"rock",
+"view"
+]
+},
+"kloofendal_38d_partly_cloudy_puresky": {
+"cats": [
+"outdoor",
+"nature",
+"partly cloudy",
+"natural light",
+"midday",
+"high contrast",
+"skies",
+"pure skies"
+],
+"name": "Kloofendal 38d Partly Cloudy (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"kloofendal_43d_clear": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"clear",
+"skies",
+"high contrast",
+"midday",
+"collection: verdant_trail"
+],
+"name": "Kloofendal 43d Clear",
+"tags": [
+"sun",
+"grass",
+"rock",
+"hilltop",
+"view"
+]
+},
+"kloofendal_43d_clear_puresky": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"clear",
+"skies",
+"high contrast",
+"midday",
+"pure skies"
+],
+"name": "Kloofendal 43d Clear (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"kloofendal_48d_partly_cloudy": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"partly cloudy",
+"high contrast",
+"natural light",
+"collection: verdant_trail"
+],
+"name": "Kloofendal 48d Partly Cloudy",
+"tags": [
+"sun",
+"grass",
+"rock",
+"view"
+]
+},
+"kloofendal_48d_partly_cloudy_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"partly cloudy",
+"high contrast",
+"natural light",
+"pure skies"
+],
+"name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"kloofendal_misty_morning": {
+"cats": [
+"outdoor",
+"skies",
+"natural light",
+"nature",
+"overcast",
+"low contrast",
+"morning-afternoon",
+"collection: verdant_trail"
+],
+"name": "Kloofendal Misty Morning",
+"tags": [
+"grass",
+"rock",
+"hilltop",
+"mist",
+"fog"
+]
+},
+"kloofendal_misty_morning_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"natural light",
+"nature",
+"overcast",
+"low contrast",
+"morning-afternoon",
+"pure skies"
+],
+"name": "Kloofendal Misty Morning (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"kloofendal_overcast": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"natural light",
+"overcast",
+"low contrast",
+"morning-afternoon",
+"collection: verdant_trail"
+],
+"name": "Kloofendal Overcast",
+"tags": [
+"grass",
+"rock",
+"view",
+"hilltop"
+]
+},
+"kloofendal_overcast_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"natural light",
+"overcast",
+"low contrast",
+"morning-afternoon",
+"pure skies"
+],
+"name": "Kloofendal Overcast (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"kloppenheim_01": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Kloppenheim 01",
+"tags": [
+"field",
+"mist",
+"cloud",
+"grass"
+]
+},
+"kloppenheim_01_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"overcast",
+"low contrast",
+"natural light",
+"pure skies"
+],
+"name": "Kloppenheim 01 (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
 "kloppenheim_02": {
 "cats": [
 "outdoor",
@@ -4633,6 +8086,40 @@
 "pure skies"
 ]
 },
+"kloppenheim_03": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"partly cloudy",
+"medium contrast",
+"natural light"
+],
+"name": "Kloppenheim 03",
+"tags": [
+"sun",
+"cloud",
+"field",
+"grass"
+]
+},
+"kloppenheim_03_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"partly cloudy",
+"medium contrast",
+"natural light",
+"pure skies"
+],
+"name": "Kloppenheim 03 (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
 "kloppenheim_04": {
 "cats": [
 "outdoor",
@@ -4649,6 +8136,75 @@
 "grass",
 "mist",
 "fog"
+]
+},
+"kloppenheim_05": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Kloppenheim 05",
+"tags": [
+"cloud",
+"field",
+"grass",
+"sun"
+]
+},
+"kloppenheim_05_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"partly cloudy",
+"high contrast",
+"natural light",
+"pure skies"
+],
+"name": "Kloppenheim 05 (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"kloppenheim_06": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Kloppenheim 06",
+"tags": [
+"sun",
+"rays",
+"hill",
+"rock",
+"view"
+]
+},
+"kloppenheim_06_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light",
+"pure skies"
+],
+"name": "Kloppenheim 06 (Pure Sky)",
+"tags": [
+"pure skies"
 ]
 },
 "kloppenheim_07": {
@@ -4724,6 +8280,27 @@
 "symmetry"
 ]
 },
+"kourion_stadium": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"medium contrast",
+"clear",
+"skies",
+"sunrise-sunset"
+],
+"name": "Kourion Stadium",
+"tags": [
+"sun",
+"field",
+"ancient stadium",
+"golden hour",
+"low sun",
+"arid landscape",
+"archaeological site"
+]
+},
 "ladybrand_heritage_house": {
 "cats": [
 "outdoor",
@@ -4744,6 +8321,30 @@
 "hedge",
 "lawn",
 "garden"
+]
+},
+"lago_disola": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"high contrast",
+"partly cloudy",
+"midday"
+],
+"name": "Lago d'Isola",
+"tags": [
+"sun",
+"tree",
+"forest",
+"ice",
+"snow",
+"frozen",
+"lake",
+"river",
+"winter",
+"alps",
+"mountain"
 ]
 },
 "lake_pier": {
@@ -4769,6 +8370,62 @@
 "dock"
 ]
 },
+"lakes": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Lakes",
+"tags": [
+"water",
+"lake",
+"dam",
+"road",
+"sun"
+]
+},
+"lakeside": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Lakeside",
+"tags": [
+"sun",
+"tree",
+"lake",
+"shore",
+"water",
+"rock"
+]
+},
+"lakeside_dawn": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"sunrise-sunset",
+"clear",
+"low contrast"
+],
+"name": "Lakeside Dawn",
+"tags": [
+"tree",
+"lake",
+"shore",
+"water",
+"rock"
+]
+},
 "lakeside_night": {
 "cats": [
 "outdoor",
@@ -4788,6 +8445,25 @@
 "stars",
 "milky way",
 "astronomy"
+]
+},
+"lakeside_sunrise": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"sunrise-sunset",
+"clear",
+"high contrast"
+],
+"name": "Lakeside Sunrise",
+"tags": [
+"tree",
+"lake",
+"shore",
+"water",
+"rock",
+"sun"
 ]
 },
 "lapa": {
@@ -4846,6 +8522,21 @@
 "pavement"
 ]
 },
+"lauter_waterfall": {
+"cats": [
+"outdoor",
+"nature",
+"low contrast",
+"natural light"
+],
+"name": "Lauter Waterfall",
+"tags": [
+"forest",
+"river",
+"dirt",
+"root"
+]
+},
 "leadenhall_market": {
 "cats": [
 "indoor",
@@ -4902,6 +8593,102 @@
 "empty"
 ]
 },
+"leibstadt": {
+"cats": [
+"outdoor",
+"nature",
+"sunrise-sunset",
+"natural light",
+"partly cloudy",
+"low contrast"
+],
+"name": "Leibstadt",
+"tags": [
+"road",
+"autumn",
+"asphalt",
+"highway",
+"curve"
+]
+},
+"lenong_1": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Lenong 1",
+"tags": [
+"mountain",
+"hill",
+"pilanesberg"
+]
+},
+"lenong_2": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"clear",
+"sunrise-sunset",
+"high contrast",
+"natural light"
+],
+"name": "Lenong 2",
+"tags": [
+"grass",
+"mountain",
+"tree",
+"bush",
+"rock",
+"sun",
+"sunrise"
+]
+},
+"lenong_3": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Lenong 3",
+"tags": [
+"tree",
+"sun",
+"hill",
+"mountain",
+"pilanesberg",
+"rock",
+"bush"
+]
+},
+"lilienstein": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"medium contrast",
+"natural light"
+],
+"name": "Lilienstein",
+"tags": [
+"sun",
+"grass",
+"field",
+"forest",
+"meadow"
+]
+},
 "limehouse": {
 "cats": [
 "outdoor",
@@ -4918,6 +8705,45 @@
 "boat",
 "dock",
 "city"
+]
+},
+"limpopo_golf_course": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"partly cloudy",
+"high contrast",
+"morning-afternoon",
+"skies"
+],
+"name": "Limpopo Golf Course",
+"tags": [
+"tree",
+"sun",
+"grass",
+"dam",
+"pond",
+"golf"
+]
+},
+"little_paris_eiffel_tower": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"sunrise-sunset"
+],
+"name": "Little Paris Eiffel Tower",
+"tags": [
+"bridge",
+"cobblestone",
+"bicycle",
+"fountain",
+"restaurant",
+"padlock",
+"cafe"
 ]
 },
 "little_paris_under_tower": {
@@ -4948,6 +8774,42 @@
 "bicycle"
 ]
 },
+"lonely_road_afternoon": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"clear",
+"sunrise-sunset",
+"high contrast"
+],
+"name": "Lonely Road Afternoon",
+"tags": [
+"dirt road",
+"gravel",
+"farm",
+"field",
+"countryside",
+"rural"
+]
+},
+"lonely_road_afternoon_puresky": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"clear",
+"sunrise-sunset",
+"high contrast",
+"pure skies"
+],
+"name": "Lonely Road Afternoon (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
 "lookout": {
 "cats": [
 "indoor",
@@ -4962,6 +8824,24 @@
 "hide",
 "pilanesberg",
 "window"
+]
+},
+"lot_01": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Lot 01",
+"tags": [
+"tree",
+"road",
+"sun",
+"hill"
 ]
 },
 "lot_02": {
@@ -4979,6 +8859,46 @@
 "building",
 "road",
 "hill"
+]
+},
+"ludwikowice_farmland": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"partly cloudy",
+"medium contrast",
+"morning-afternoon"
+],
+"name": "Ludwikowice Farmland",
+"tags": [
+"sun",
+"field",
+"hill",
+"autumn",
+"winter",
+"dry grass",
+"rural",
+"countryside"
+]
+},
+"lush_dirt_path": {
+"cats": [
+"outdoor",
+"nature",
+"medium contrast",
+"natural light",
+"midday",
+"partly cloudy"
+],
+"name": "Lush Dirt Path",
+"tags": [
+"dense",
+"forest",
+"bush",
+"dirt road",
+"path"
 ]
 },
 "lythwood_field": {
@@ -5109,6 +9029,44 @@
 "workshop"
 ]
 },
+"magalies_field_sunset": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"clear",
+"sunrise-sunset",
+"low contrast"
+],
+"name": "Magalies Field Sunset",
+"tags": [
+"grass",
+"field",
+"dry",
+"bare trees"
+]
+},
+"malagas_ferry_road": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"partly cloudy",
+"morning-afternoon",
+"skies"
+],
+"name": "Malagas Ferry Road",
+"tags": [
+"sun",
+"dirt road",
+"hillside",
+"forest",
+"gravel",
+"chevron"
+]
+},
 "mall_parking_lot": {
 "cats": [
 "outdoor",
@@ -5143,6 +9101,65 @@
 "text",
 "window",
 "chair",
+"backplates"
+]
+},
+"meadow": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"low contrast",
+"midday"
+],
+"name": "Meadow",
+"tags": [
+"grass",
+"tree",
+"clearing",
+"green",
+"peaceful",
+"backplates"
+]
+},
+"meadow_2": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"clear",
+"high contrast",
+"morning-afternoon"
+],
+"name": "Meadow 2",
+"tags": [
+"grass",
+"tree",
+"sun",
+"clearing",
+"path",
+"park",
+"backplates"
+]
+},
+"mealie_road": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Mealie Road",
+"tags": [
+"road",
+"sun",
+"corn",
+"field",
 "backplates"
 ]
 },
@@ -5217,6 +9234,26 @@
 "amsterdam"
 ]
 },
+"minedump_flats": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"partly cloudy",
+"medium contrast",
+"sunrise-sunset"
+],
+"name": "Minedump Flats",
+"tags": [
+"sun",
+"quarry",
+"dirt",
+"tree",
+"pond",
+"sand"
+]
+},
 "mirrored_hall": {
 "cats": [
 "indoor",
@@ -5251,6 +9288,102 @@
 "arch",
 "sand",
 "abandoned"
+]
+},
+"missile_launch_facility_02": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Missile Launch Facility 02",
+"tags": [
+"tree",
+"grass",
+"forest",
+"field"
+]
+},
+"missile_launch_facility_03": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Missile Launch Facility 03",
+"tags": [
+"tree",
+"leaves",
+"autumn",
+"forest",
+"rubble"
+]
+},
+"misty_dawn": {
+"cats": [
+"outdoor",
+"nature",
+"sunrise-sunset",
+"clear",
+"low contrast",
+"natural light"
+],
+"name": "Misty Dawn",
+"tags": [
+"tree",
+"field",
+"mist",
+"fog",
+"river",
+"power line",
+"path",
+"park"
+]
+},
+"misty_farm_road": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"overcast",
+"low contrast",
+"morning-afternoon",
+"skies"
+],
+"name": "Misty Farm Road",
+"tags": [
+"farm",
+"field",
+"path",
+"road",
+"dirt road",
+"gravel",
+"mist",
+"fog"
+]
+},
+"misty_pines": {
+"cats": [
+"outdoor",
+"nature",
+"overcast",
+"morning-afternoon",
+"low contrast",
+"natural light"
+],
+"name": "Misty Pines",
+"tags": [
+"tree",
+"forest",
+"bush",
+"pine",
+"mist"
 ]
 },
 "modern_bathroom": {
@@ -5361,6 +9494,40 @@
 "office"
 ]
 },
+"monbachtal_riverbank": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"medium contrast",
+"midday"
+],
+"name": "Monbachtal Riverbank",
+"tags": [
+"rock",
+"tree",
+"forest",
+"river",
+"water",
+"waterfall",
+"stream"
+]
+},
+"monks_forest": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"medium contrast",
+"natural light"
+],
+"name": "Monk's forest",
+"tags": [
+"tree",
+"forest",
+"path"
+]
+},
 "monkstown_castle": {
 "cats": [
 "low contrast",
@@ -5463,6 +9630,46 @@
 "diffuser"
 ]
 },
+"monte_scherbelino": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Monte Scherbelino",
+"tags": [
+"tree",
+"hill",
+"rock",
+"cross",
+"view",
+"step",
+"grass"
+]
+},
+"montorfano": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"morning-afternoon",
+"low contrast"
+],
+"name": "Montorfano",
+"tags": [
+"mountain",
+"hill",
+"valley",
+"rock",
+"lake",
+"view",
+"hilltop"
+]
+},
 "moon_lab": {
 "cats": [
 "indoor",
@@ -5540,6 +9747,147 @@
 "fluorescent",
 "lamp",
 "backplates"
+]
+},
+"mossy_forest": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"low contrast",
+"natural light"
+],
+"name": "Mossy Forest",
+"tags": [
+"path",
+"rock",
+"river",
+"forest",
+"tree",
+"moss"
+]
+},
+"moulton_falls_train_tunnel_east": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Moulton Falls Train Tunnel East",
+"tags": [
+"tree",
+"sun",
+"rail",
+"track",
+"rock",
+"forest"
+]
+},
+"moulton_station_train_tunnel_west": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"clear",
+"low contrast"
+],
+"name": "Moulton Station Train Tunnel West",
+"tags": [
+"tree",
+"rail",
+"track",
+"rock",
+"forest",
+"tunnel"
+]
+},
+"mpumalanga_veld": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Mpumalanga Veld",
+"tags": [
+"grass",
+"view",
+"sun",
+"wind"
+]
+},
+"mpumalanga_veld_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"high contrast",
+"natural light",
+"pure skies"
+],
+"name": "Mpumalanga Veld (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"mud_road": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Mud Road",
+"tags": [
+"road",
+"path",
+"field",
+"farm"
+]
+},
+"mud_road_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"overcast",
+"low contrast",
+"natural light",
+"pure skies"
+],
+"name": "Mud Road (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"muddy_autumn_forest": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Muddy Autumn Forest",
+"tags": [
+"tree",
+"forest",
+"autumn",
+"leaves",
+"mud"
 ]
 },
 "museum_of_ethnography": {
@@ -5650,6 +9998,22 @@
 "great wall"
 ]
 },
+"nagoya_wall_path": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"low contrast",
+"natural light"
+],
+"name": "Nagoya Wall Path",
+"tags": [
+"tree",
+"path",
+"park",
+"railing"
+]
+},
 "narrow_moonlit_road": {
 "cats": [
 "outdoor",
@@ -5667,6 +10031,62 @@
 "tree",
 "backplates",
 "stars"
+]
+},
+"nature_reserve_forest": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"low contrast",
+"sunrise-sunset"
+],
+"name": "Nature Reserve Forest",
+"tags": [
+"tree",
+"forest",
+"bush",
+"shrub"
+]
+},
+"near_the_river_01": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast"
+],
+"name": "Near The River 01",
+"tags": [
+"path",
+"river",
+"dam",
+"tree",
+"grass",
+"field",
+"water",
+"lake"
+]
+},
+"near_the_river_02": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"medium contrast",
+"sunrise-sunset"
+],
+"name": "Near The River 02",
+"tags": [
+"path",
+"tree",
+"field",
+"long grass",
+"dry",
+"backplates"
 ]
 },
 "neon_photostudio": {
@@ -5729,6 +10149,27 @@
 "street",
 "city",
 "square"
+]
+},
+"neurathen_rock_castle": {
+"cats": [
+"outdoor",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Neurathen Rock Castle",
+"tags": [
+"sun",
+"tree",
+"cliff",
+"valley",
+"forest",
+"vista",
+"rock",
+"rail"
 ]
 },
 "newman_cafeteria": {
@@ -5824,6 +10265,81 @@
 "path"
 ]
 },
+"ninomaru_teien": {
+"cats": [
+"outdoor",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Ninomaru Teien",
+"tags": [
+"tree",
+"garden",
+"stair",
+"path",
+"japan",
+"asia",
+"gravel"
+]
+},
+"nkuhlu": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Nkuhlu",
+"tags": [
+"tree",
+"bench",
+"wall",
+"river",
+"table",
+"sun"
+]
+},
+"noga": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Noga",
+"tags": [
+"sun",
+"bush",
+"veld",
+"pilanesberg",
+"hill"
+]
+},
+"noon_grass": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Noon Grass",
+"tags": [
+"tree",
+"sun",
+"grass"
+]
+},
 "northcliff": {
 "cats": [
 "outdoor",
@@ -5884,6 +10400,47 @@
 "reservoir",
 "shrub",
 "concrete"
+]
+},
+"nqweba_dawn": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"overcast",
+"morning-afternoon"
+],
+"name": "Nqweba Dawn",
+"tags": [
+"road",
+"asphalt",
+"dam",
+"lake",
+"railing",
+"straight",
+"curve",
+"barrier",
+"backplates"
+]
+},
+"oberer_kuhberg": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Oberer Kuhberg",
+"tags": [
+"sun",
+"grass",
+"field",
+"fort",
+"tower"
 ]
 },
 "old_apartments_walkway": {
@@ -5973,6 +10530,24 @@
 "europe"
 ]
 },
+"old_quarry_gerlingen": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"overcast",
+"low contrast",
+"midday"
+],
+"name": "Old Quarry Gerlingen",
+"tags": [
+"forest",
+"autumn",
+"tree",
+"grass",
+"field"
+]
+},
 "old_room": {
 "cats": [
 "indoor",
@@ -6005,6 +10580,26 @@
 "autumn"
 ]
 },
+"orbita": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"sunrise-sunset",
+"low contrast",
+"clear"
+],
+"name": "Orbita",
+"tags": [
+"road",
+"barrier",
+"narrow",
+"curved",
+"hill",
+"mountain",
+"backplates"
+]
+},
 "orlando_stadium": {
 "cats": [
 "natural light",
@@ -6021,6 +10616,47 @@
 "grass",
 "football",
 "soccer"
+]
+},
+"ostrich_road": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Ostrich Road",
+"tags": [
+"road",
+"shrub",
+"hill",
+"bush",
+"backplates"
+]
+},
+"ouchy_pier": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"overcast",
+"skies",
+"low contrast",
+"morning-afternoon"
+],
+"name": "Ouchy Pier",
+"tags": [
+"pier",
+"rock",
+"boat",
+"lake",
+"dam",
+"sign",
+"water"
 ]
 },
 "outdoor_chapel": {
@@ -6100,6 +10736,63 @@
 "dull",
 "warehouse",
 "tower"
+]
+},
+"overcast_soil": {
+"cats": [
+"outdoor",
+"skies",
+"natural light",
+"nature",
+"low contrast",
+"overcast",
+"morning-afternoon"
+],
+"name": "Overcast Soil",
+"tags": [
+"soil",
+"dirt",
+"farm",
+"field",
+"rural",
+"earth"
+]
+},
+"overcast_soil_2": {
+"cats": [
+"outdoor",
+"skies",
+"natural light",
+"nature",
+"low contrast",
+"overcast",
+"morning-afternoon"
+],
+"name": "Overcast Soil 2",
+"tags": [
+"soil",
+"dirt",
+"farm",
+"field",
+"rural",
+"earth",
+"backplates"
+]
+},
+"overcast_soil_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"natural light",
+"nature",
+"low contrast",
+"overcast",
+"morning-afternoon",
+"pure skies"
+],
+"name": "Overcast Soil (Pure Sky)",
+"tags": [
+"pure skies"
 ]
 },
 "ox_bridge_morning": {
@@ -6199,6 +10892,27 @@
 "backplates"
 ]
 },
+"park_bench": {
+"cats": [
+"outdoor",
+"nature",
+"sunrise-sunset",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Park Bench",
+"tags": [
+"tree",
+"sun",
+"path",
+"grass",
+"dam",
+"pond",
+"bench",
+"park"
+]
+},
 "park_music_stage": {
 "cats": [
 "outdoor",
@@ -6220,6 +10934,26 @@
 "concert"
 ]
 },
+"park_parking": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"natural light",
+"clear",
+"high contrast"
+],
+"name": "Park Parking",
+"tags": [
+"sun",
+"tree",
+"road",
+"asphalt",
+"parking",
+"park",
+"forest"
+]
+},
 "parking_garage": {
 "cats": [
 "indoor",
@@ -6236,6 +10970,64 @@
 "garage",
 "underground",
 "backplates"
+]
+},
+"partial_eclipse": {
+"cats": [
+"outdoor",
+"nature",
+"clear",
+"midday",
+"high contrast",
+"natural light"
+],
+"name": "Partial Eclipse",
+"tags": [
+"sun",
+"partial eclipse",
+"tree",
+"dead",
+"burnt grass",
+"winter"
+]
+},
+"passendorf_snow": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"high contrast",
+"skies",
+"clear",
+"morning-afternoon"
+],
+"name": "Passendorf Snow",
+"tags": [
+"snow",
+"sun",
+"winter",
+"forest",
+"field"
+]
+},
+"pathway_morning": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"low contrast",
+"clear",
+"sunrise-sunset"
+],
+"name": "Pathway Morning",
+"tags": [
+"dry grass",
+"bush",
+"pathway",
+"bare trees",
+"safari",
+"veld",
+"thicket"
 ]
 },
 "paul_lobe_haus": {
@@ -6431,6 +11223,23 @@
 "jetty"
 ]
 },
+"phalzer_forest_01": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"low contrast",
+"natural light"
+],
+"name": "Pf\u00e4lzer Forest 01",
+"tags": [
+"tree",
+"forest",
+"rock",
+"formation",
+"pine"
+]
+},
 "phone_shop": {
 "cats": [
 "indoor",
@@ -6623,6 +11432,101 @@
 "backplates"
 ]
 },
+"pine_picnic": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"low contrast",
+"midday",
+"overcast"
+],
+"name": "Pine Picnic",
+"tags": [
+"grass",
+"tree",
+"pine",
+"braai",
+"gazebo"
+]
+},
+"pink_sunrise": {
+"cats": [
+"outdoor",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"medium contrast",
+"natural light"
+],
+"name": "Pink Sunrise",
+"tags": [
+"road",
+"hill",
+"bush",
+"view",
+"ocean",
+"backplates"
+]
+},
+"pisztyk": {
+"cats": [
+"natural light",
+"nature",
+"outdoor",
+"skies",
+"sunrise-sunset",
+"partly cloudy",
+"high contrast"
+],
+"name": "Pisztyk",
+"tags": [
+"sun",
+"field",
+"snow",
+"grass",
+"tree",
+"winter"
+]
+},
+"pizzo_pernice": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"high contrast",
+"skies",
+"clear",
+"midday"
+],
+"name": "Pizzo Pernice",
+"tags": [
+"sun",
+"view",
+"mountain",
+"hilltop",
+"alps",
+"dry grass",
+"flag",
+"path"
+]
+},
+"pizzo_pernice_puresky": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"high contrast",
+"skies",
+"clear",
+"midday",
+"pure skies"
+],
+"name": "Pizzo Pernice (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
 "plac_wolnosci": {
 "cats": [
 "outdoor",
@@ -6641,6 +11545,27 @@
 "city",
 "museum",
 "pavement"
+]
+},
+"plains_sunset": {
+"cats": [
+"natural light",
+"nature",
+"outdoor",
+"skies",
+"clear",
+"low contrast",
+"sunrise-sunset"
+],
+"name": "Plains Sunset",
+"tags": [
+"dry grass",
+"yellow",
+"safari",
+"veld",
+"field",
+"plain",
+"grassland"
 ]
 },
 "poly_haven_studio": {
@@ -6668,6 +11593,23 @@
 "desk",
 "room",
 "bright"
+]
+},
+"pond": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"medium contrast",
+"natural light"
+],
+"name": "Pond",
+"tags": [
+"tree",
+"pond",
+"stone",
+"garden",
+"leaf"
 ]
 },
 "pond_bridge_night": {
@@ -6796,6 +11738,24 @@
 "stars"
 ]
 },
+"pretoria_gardens": {
+"cats": [
+"high contrast",
+"midday",
+"natural light",
+"outdoor",
+"nature",
+"partly cloudy"
+],
+"name": "Pretoria Gardens",
+"tags": [
+"sun",
+"grass",
+"field",
+"tree",
+"park"
+]
+},
 "pretville_cinema": {
 "cats": [
 "indoor",
@@ -6836,6 +11796,27 @@
 "film set",
 "flag",
 "50s"
+]
+},
+"promenade_de_vidy": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"overcast",
+"low contrast",
+"morning-afternoon"
+],
+"name": "Promenade De Vidy",
+"tags": [
+"beach",
+"leaves",
+"autumn",
+"log",
+"fence",
+"calm",
+"lake",
+"trees"
 ]
 },
 "provence_studio": {
@@ -6980,6 +11961,131 @@
 "sun"
 ]
 },
+"quarry_01": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Quarry 01",
+"tags": [
+"sun",
+"sand",
+"tracks"
+]
+},
+"quarry_01_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"high contrast",
+"natural light",
+"pure skies"
+],
+"name": "Quarry 01 (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"quarry_02": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Quarry 02",
+"tags": [
+"sun",
+"hill",
+"sand",
+"tracks",
+"dirt road",
+"backplates"
+]
+},
+"quarry_03": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Quarry 03",
+"tags": [
+"sun",
+"hill",
+"sand",
+"backplates"
+]
+},
+"quarry_04": {
+"cats": [
+"outdoor",
+"skies",
+"sunrise-sunset",
+"low contrast",
+"partly cloudy",
+"natural light",
+"nature"
+],
+"name": "Quarry 04",
+"tags": [
+"sand"
+]
+},
+"quarry_04_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"sunrise-sunset",
+"low contrast",
+"partly cloudy",
+"natural light",
+"nature",
+"pure skies"
+],
+"name": "Quarry 04 (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"quarry_cloudy": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"partly cloudy",
+"low contrast",
+"morning-afternoon",
+"midday"
+],
+"name": "Quarry Cloudy",
+"tags": [
+"rocky",
+"lake",
+"dam",
+"quarry",
+"storm",
+"weather",
+"gloomy",
+"dark"
+]
+},
 "quattro_canti": {
 "cats": [
 "outdoor",
@@ -6997,6 +12103,250 @@
 "road",
 "street",
 "statue"
+]
+},
+"qwantani": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Qwantani",
+"tags": [
+"sun",
+"mountain",
+"view",
+"dam",
+"lake",
+"hilltop",
+"grass"
+]
+},
+"qwantani_afternoon": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"clear",
+"high contrast",
+"morning-afternoon"
+],
+"name": "Qwantani Afternoon",
+"tags": [
+"sun",
+"mountain",
+"view",
+"dam",
+"lake",
+"hilltop",
+"grass"
+]
+},
+"qwantani_afternoon_puresky": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"clear",
+"high contrast",
+"morning-afternoon",
+"pure skies"
+],
+"name": "Qwantani Afternoon (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"qwantani_dawn": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"clear",
+"low contrast",
+"sunrise-sunset"
+],
+"name": "Qwantani Dawn",
+"tags": [
+"mountain",
+"view",
+"dam",
+"lake",
+"hilltop",
+"grass"
+]
+},
+"qwantani_dawn_puresky": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"clear",
+"low contrast",
+"sunrise-sunset",
+"pure skies"
+],
+"name": "Qwantani Dawn (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"qwantani_dusk_1": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"low contrast",
+"partly cloudy",
+"clear",
+"skies",
+"sunrise-sunset"
+],
+"name": "Qwantani Dusk 1",
+"tags": [
+"mountain",
+"view",
+"dam",
+"lake",
+"hilltop",
+"grass"
+]
+},
+"qwantani_dusk_1_puresky": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"low contrast",
+"partly cloudy",
+"clear",
+"skies",
+"sunrise-sunset",
+"pure skies"
+],
+"name": "Qwantani Dusk 1 (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"qwantani_dusk_2": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"clear",
+"low contrast",
+"sunrise-sunset",
+"partly cloudy"
+],
+"name": "Qwantani Dusk 2",
+"tags": [
+"mountain",
+"view",
+"dam",
+"lake",
+"hilltop",
+"grass"
+]
+},
+"qwantani_dusk_2_puresky": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"clear",
+"low contrast",
+"sunrise-sunset",
+"partly cloudy",
+"pure skies"
+],
+"name": "Qwantani Dusk 2 (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"qwantani_late_afternoon": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"high contrast",
+"morning-afternoon",
+"clear"
+],
+"name": "Qwantani Late Afternoon",
+"tags": [
+"sun",
+"mountain",
+"view",
+"dam",
+"hilltop",
+"lake",
+"grass"
+]
+},
+"qwantani_late_afternoon_puresky": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"high contrast",
+"morning-afternoon",
+"clear",
+"pure skies"
+],
+"name": "Qwantani Late Afternoon (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"qwantani_mid_morning": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"high contrast",
+"morning-afternoon",
+"clear"
+],
+"name": "Qwantani Mid Morning",
+"tags": [
+"sun",
+"mountain",
+"view",
+"dam",
+"hilltop",
+"grass",
+"lake"
+]
+},
+"qwantani_mid_morning_puresky": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"high contrast",
+"morning-afternoon",
+"clear",
+"pure skies"
+],
+"name": "Qwantani Mid Morning (Pure Sky)",
+"tags": [
+"pure skies"
 ]
 },
 "qwantani_moon_noon": {
@@ -7075,6 +12425,43 @@
 "pure skies"
 ]
 },
+"qwantani_morning": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"clear",
+"high contrast",
+"morning-afternoon"
+],
+"name": "Qwantani Morning",
+"tags": [
+"sun",
+"mountain",
+"view",
+"hilltop",
+"dam",
+"lake",
+"grass"
+]
+},
+"qwantani_morning_puresky": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"clear",
+"high contrast",
+"morning-afternoon",
+"pure skies"
+],
+"name": "Qwantani Morning (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
 "qwantani_night": {
 "cats": [
 "outdoor",
@@ -7115,6 +12502,43 @@
 "pure skies"
 ]
 },
+"qwantani_noon": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"high contrast",
+"midday",
+"clear"
+],
+"name": "Qwantani Noon",
+"tags": [
+"sun",
+"grass",
+"hilltop",
+"view",
+"mountain",
+"dam",
+"lake"
+]
+},
+"qwantani_noon_puresky": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"high contrast",
+"midday",
+"clear",
+"pure skies"
+],
+"name": "Qwantani Noon (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
 "qwantani_patio": {
 "cats": [
 "outdoor",
@@ -7139,6 +12563,133 @@
 "terrace"
 ]
 },
+"qwantani_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"clear",
+"high contrast",
+"natural light",
+"pure skies"
+],
+"name": "Qwantani (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"qwantani_sunrise": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"clear",
+"low contrast",
+"sunrise-sunset"
+],
+"name": "Qwantani Sunrise",
+"tags": [
+"mountain",
+"view",
+"dam",
+"lake",
+"hilltop",
+"grass"
+]
+},
+"qwantani_sunrise_puresky": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"clear",
+"low contrast",
+"sunrise-sunset",
+"pure skies"
+],
+"name": "Qwantani Sunrise (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"qwantani_sunset": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"medium contrast",
+"sunrise-sunset",
+"partly cloudy"
+],
+"name": "Qwantani Sunset",
+"tags": [
+"mountain",
+"view",
+"dam",
+"lake",
+"hilltop",
+"grass",
+"sun"
+]
+},
+"qwantani_sunset_puresky": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"medium contrast",
+"sunrise-sunset",
+"partly cloudy",
+"pure skies"
+],
+"name": "Qwantani Sunset (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"radkow_lake": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"clear",
+"high contrast",
+"morning-afternoon",
+"midday"
+],
+"name": "Radkow Lake",
+"tags": [
+"sun",
+"lake",
+"pavement",
+"shore",
+"dam",
+"riverside"
+]
+},
+"railway_bridge_02": {
+"cats": [
+"outdoor",
+"nature",
+"sunrise-sunset",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Railway Bridge 02",
+"tags": [
+"sun",
+"grass",
+"field",
+"tree",
+"backplates"
+]
+},
 "railway_bridges": {
 "cats": [
 "outdoor",
@@ -7158,6 +12709,25 @@
 "bridge",
 "steel",
 "backplates"
+]
+},
+"rainforest_trail": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"low contrast",
+"midday"
+],
+"name": "Rainforest Trail",
+"tags": [
+"tree",
+"forest",
+"planks",
+"path",
+"bush",
+"rock",
+"walkway"
 ]
 },
 "rathaus": {
@@ -7212,6 +12782,64 @@
 "bare trees",
 "paved",
 "sun"
+]
+},
+"red_hill_cloudy": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"overcast",
+"low contrast",
+"midday"
+],
+"name": "Red Hill Cloudy",
+"tags": [
+"road",
+"hill",
+"ocean",
+"town",
+"asphalt"
+]
+},
+"red_hill_curve": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Red Hill Curve",
+"tags": [
+"sun",
+"road",
+"hill",
+"rock",
+"ocean",
+"town",
+"backplates"
+]
+},
+"red_hill_straight": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Red Hill Straight",
+"tags": [
+"sun",
+"road",
+"hill",
+"rock",
+"ocean",
+"town",
+"backplates"
 ]
 },
 "red_wall": {
@@ -7345,6 +12973,52 @@
 "backplates"
 ]
 },
+"resting_place": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"skies",
+"high contrast",
+"morning-afternoon"
+],
+"name": "Resting Place",
+"tags": [
+"sun",
+"grass",
+"field",
+"tree",
+"dam",
+"lake",
+"park",
+"hut",
+"cabin"
+]
+},
+"resting_place_2": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"clear",
+"high contrast",
+"morning-afternoon"
+],
+"name": "Resting Place 2",
+"tags": [
+"sun",
+"grass",
+"field",
+"tree",
+"dam",
+"lake",
+"park",
+"hut",
+"cabin",
+"backplates"
+]
+},
 "rhodes_memorial": {
 "cats": [
 "outdoor",
@@ -7379,6 +13053,93 @@
 "bare trees",
 "natural arch",
 "wooden structure"
+]
+},
+"river_rocks": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "River Rocks",
+"tags": [
+"tree",
+"sun",
+"rock",
+"river"
+]
+},
+"river_walk_1": {
+"cats": [
+"outdoor",
+"nature",
+"sunrise-sunset",
+"medium contrast",
+"natural light"
+],
+"name": "River Walk 1",
+"tags": [
+"forest",
+"tree",
+"path",
+"bush",
+"leaves",
+"canopy"
+]
+},
+"river_walk_2": {
+"cats": [
+"outdoor",
+"nature",
+"sunrise-sunset",
+"low contrast",
+"natural light"
+],
+"name": "River Walk 2",
+"tags": [
+"tree",
+"path",
+"forest",
+"canopy"
+]
+},
+"rocky_ridge": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"medium contrast",
+"natural light"
+],
+"name": "Rocky Ridge",
+"tags": [
+"sun",
+"view",
+"hilltop",
+"suburb",
+"rock",
+"grass"
+]
+},
+"rocky_ridge_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"medium contrast",
+"natural light",
+"pure skies"
+],
+"name": "Rocky Ridge (Pure Sky)",
+"tags": [
+"pure skies"
 ]
 },
 "rogland_clear_night": {
@@ -7464,6 +13225,27 @@
 "sun"
 ]
 },
+"rolling_hills": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"high contrast",
+"clear",
+"sunrise-sunset",
+"skies"
+],
+"name": "Rolling Hills",
+"tags": [
+"sun",
+"grass",
+"dry grass",
+"hilltop",
+"mountain",
+"hill",
+"path"
+]
+},
 "roof_garden": {
 "cats": [
 "outdoor",
@@ -7536,6 +13318,116 @@
 "twilight",
 "roof",
 "concrete"
+]
+},
+"rooitou_park": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Rooitou Park",
+"tags": [
+"sun",
+"grass",
+"field",
+"park"
+]
+},
+"rosendal_mountain_midmorning": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"clear",
+"skies",
+"high contrast",
+"midday"
+],
+"name": "Rosendal Mountain Midmorning",
+"tags": [
+"sun",
+"dry grass",
+"hill",
+"bare",
+"dry",
+"yellow"
+]
+},
+"rosendal_park_sunset": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"clear",
+"skies",
+"low contrast",
+"sunrise-sunset"
+],
+"name": "Rosendal Park Sunset",
+"tags": [
+"field",
+"dry grass",
+"park"
+]
+},
+"rosendal_park_sunset_puresky": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"clear",
+"skies",
+"low contrast",
+"sunrise-sunset",
+"pure skies"
+],
+"name": "Rosendal Park Sunset (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"rosendal_plains_1": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"skies",
+"high contrast",
+"midday"
+],
+"name": "Rosendal Plains 1",
+"tags": [
+"sun",
+"grass",
+"view",
+"landscape",
+"autumn"
+]
+},
+"rosendal_plains_2": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"skies",
+"high contrast",
+"midday"
+],
+"name": "Rosendal Plains 2",
+"tags": [
+"sun",
+"grass",
+"view",
+"landscape",
+"rock",
+"farm"
 ]
 },
 "rostock_arches": {
@@ -7638,6 +13530,85 @@
 "tile"
 ]
 },
+"ruckenkreuz": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Ruckenkreuz",
+"tags": [
+"tree",
+"monument",
+"cross",
+"park",
+"grass"
+]
+},
+"rural_asphalt_road": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"partly cloudy",
+"high contrast",
+"midday"
+],
+"name": "Rural Asphalt Road",
+"tags": [
+"sun",
+"grass",
+"field",
+"tree",
+"asphalt",
+"road"
+]
+},
+"rural_crossroads": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"clear",
+"high contrast",
+"morning-afternoon"
+],
+"name": "Rural Crossroads",
+"tags": [
+"sun",
+"grass",
+"tree",
+"dirt road",
+"green",
+"backplates"
+]
+},
+"rural_evening_road": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"skies",
+"partly cloudy",
+"low contrast",
+"sunrise-sunset"
+],
+"name": "Rural Evening Road",
+"tags": [
+"farm",
+"grass",
+"dirt road",
+"wheat",
+"field",
+"countryside",
+"rural"
+]
+},
 "rural_graffiti_tower": {
 "cats": [
 "outdoor",
@@ -7656,6 +13627,118 @@
 "brick",
 "tower",
 "view"
+]
+},
+"rural_landscape": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Rural Landscape",
+"tags": [
+"dirt",
+"road",
+"track",
+"lake",
+"backplates"
+]
+},
+"rural_winter_roadside": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Rural Winter Roadside",
+"tags": [
+"road",
+"grass",
+"field",
+"snow",
+"winter"
+]
+},
+"rustig_koppie": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"partly cloudy",
+"morning-afternoon",
+"high contrast",
+"natural light"
+],
+"name": "Rustig Koppie",
+"tags": [
+"hill",
+"rock",
+"sun",
+"dry grass",
+"bush"
+]
+},
+"rustig_koppie_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"partly cloudy",
+"morning-afternoon",
+"high contrast",
+"natural light",
+"pure skies"
+],
+"name": "Rustig Koppie (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"sabie_tent": {
+"cats": [
+"outdoor",
+"nature",
+"sunrise-sunset",
+"clear",
+"medium contrast",
+"natural light"
+],
+"name": "Sabie Tent",
+"tags": [
+"porch",
+"veranda",
+"balcony",
+"river",
+"view",
+"tree",
+"tent"
+]
+},
+"safari_sunset": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"sunrise-sunset",
+"clear",
+"low contrast",
+"skies"
+],
+"name": "Safari Sunset",
+"tags": [
+"veld",
+"bush",
+"safari",
+"dense",
+"dry grass"
 ]
 },
 "san_giuseppe_bridge": {
@@ -7738,6 +13821,25 @@
 "galaxy"
 ]
 },
+"schachen_forest": {
+"cats": [
+"low contrast",
+"overcast",
+"morning-afternoon",
+"natural light",
+"nature",
+"outdoor"
+],
+"name": "Schachen Forest",
+"tags": [
+"autumn",
+"winter",
+"leaves",
+"tree",
+"forest",
+"earth"
+]
+},
 "schadowplatz": {
 "cats": [
 "outdoor",
@@ -7809,6 +13911,76 @@
 "museum"
 ]
 },
+"scythian_tombs": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"partly cloudy",
+"low contrast",
+"skies",
+"sunrise-sunset"
+],
+"name": "Scythian Tombs",
+"tags": [
+"field",
+"grass",
+"backplates"
+]
+},
+"scythian_tombs_2": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"partly cloudy",
+"sunrise-sunset",
+"medium contrast",
+"skies"
+],
+"name": "Scythian Tombs 2",
+"tags": [
+"grass",
+"field",
+"sun",
+"backplates"
+]
+},
+"scythian_tombs_puresky": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"partly cloudy",
+"low contrast",
+"skies",
+"sunrise-sunset",
+"pure skies"
+],
+"name": "Scythian Tombs (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"secluded_beach": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light",
+"collection: smugglers_cove"
+],
+"name": "Secluded Beach",
+"tags": [
+"tree",
+"rock",
+"beach",
+"ocean",
+"backplates"
+]
+},
 "sepulchral_chapel_basement": {
 "cats": [
 "indoor",
@@ -7841,6 +14013,21 @@
 "dome",
 "pantheon",
 "circular"
+]
+},
+"shady_patch": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"low contrast",
+"natural light"
+],
+"name": "Shady Patch",
+"tags": [
+"tree",
+"grass",
+"forest"
 ]
 },
 "shanghai_bund": {
@@ -8009,6 +14196,43 @@
 "sun"
 ]
 },
+"simons_town_rocks": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Simon's Town Rocks",
+"tags": [
+"ocean",
+"rock",
+"hill",
+"backplates"
+]
+},
+"sisulu": {
+"cats": [
+"outdoor",
+"nature",
+"sunrise-sunset",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Sisulu",
+"tags": [
+"tree",
+"sun",
+"grass",
+"hill",
+"bench",
+"park"
+]
+},
 "skate_park": {
 "cats": [
 "outdoor",
@@ -8044,6 +14268,23 @@
 "race",
 "barrier",
 "track"
+]
+},
+"skukuza_golf": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"low contrast",
+"natural light"
+],
+"name": "Skukuza Golf",
+"tags": [
+"tree",
+"leaves",
+"fence",
+"dam",
+"lake"
 ]
 },
 "skylit_garage": {
@@ -8242,6 +14483,133 @@
 "europe"
 ]
 },
+"small_harbor_01": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Small Harbor 01",
+"tags": [
+"lake",
+"water",
+"dam",
+"dock",
+"harbour",
+"harbor",
+"jetty",
+"boat"
+]
+},
+"small_harbor_02": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Small Harbor 02",
+"tags": [
+"boat",
+"dam",
+"dock",
+"harbor",
+"harbour",
+"jetty",
+"lake",
+"water"
+]
+},
+"small_harbour_morning": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"morning-afternoon",
+"clear",
+"high contrast"
+],
+"name": "Small Harbour Morning",
+"tags": [
+"sun",
+"lake",
+"water",
+"dam",
+"dock",
+"harbour",
+"harbor",
+"jetty",
+"boat"
+]
+},
+"small_harbour_sunset": {
+"cats": [
+"outdoor",
+"skies",
+"natural light",
+"sunrise-sunset",
+"nature",
+"clear",
+"medium contrast"
+],
+"name": "Small Harbour Sunset",
+"tags": [
+"sun",
+"lake",
+"water",
+"dam",
+"dock",
+"harbour",
+"harbor",
+"jetty",
+"boat"
+]
+},
+"small_rural_road": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Small Rural Road",
+"tags": [
+"field",
+"road",
+"path",
+"asphalt",
+"gravel",
+"dirt"
+]
+},
+"small_rural_road_02": {
+"cats": [
+"outdoor",
+"nature",
+"sunrise-sunset",
+"clear",
+"low contrast",
+"natural light"
+],
+"name": "Small Rural Road 02",
+"tags": [
+"road",
+"tree",
+"farm",
+"straight",
+"backplates"
+]
+},
 "small_workshop": {
 "cats": [
 "artificial light",
@@ -8265,6 +14633,46 @@
 "mess"
 ]
 },
+"smelting_tower_01": {
+"cats": [
+"outdoor",
+"high contrast",
+"natural light",
+"nature",
+"partly cloudy",
+"midday"
+],
+"name": "Smelting Tower 01",
+"tags": [
+"bush",
+"hilltop",
+"stone tower",
+"historical",
+"ruin",
+"rocky",
+"sun",
+"backplates"
+]
+},
+"smelting_tower_02": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"low contrast",
+"midday"
+],
+"name": "Smelting Tower 02",
+"tags": [
+"gravel",
+"road",
+"bush",
+"scrubs",
+"stone tower",
+"ruin"
+]
+},
 "smelting_tower_interior": {
 "cats": [
 "natural light",
@@ -8282,6 +14690,73 @@
 "ruin",
 "rubble",
 "weathered"
+]
+},
+"snow_field": {
+"cats": [
+"natural light",
+"outdoor",
+"skies",
+"overcast",
+"low contrast",
+"nature",
+"morning-afternoon"
+],
+"name": "Snow Field",
+"tags": [
+"snow",
+"winter",
+"field"
+]
+},
+"snow_field_2": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"overcast",
+"low contrast",
+"morning-afternoon",
+"skies"
+],
+"name": "Snow Field 2",
+"tags": [
+"field",
+"snow",
+"winter",
+"footprint"
+]
+},
+"snow_field_2_puresky": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"overcast",
+"low contrast",
+"morning-afternoon",
+"skies",
+"pure skies"
+],
+"name": "Snow Field 2 (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"snow_field_puresky": {
+"cats": [
+"natural light",
+"outdoor",
+"skies",
+"overcast",
+"low contrast",
+"nature",
+"morning-afternoon",
+"pure skies"
+],
+"name": "Snow Field (Pure Sky)",
+"tags": [
+"pure skies"
 ]
 },
 "snowy_cemetery": {
@@ -8303,6 +14778,25 @@
 "city"
 ]
 },
+"snowy_field": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Snowy Field",
+"tags": [
+"tree",
+"sun",
+"snow",
+"field",
+"tracks"
+]
+},
 "snowy_forest": {
 "cats": [
 "outdoor",
@@ -8320,6 +14814,97 @@
 "forest",
 "tree",
 "woods"
+]
+},
+"snowy_forest_path_01": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"clear",
+"low contrast",
+"natural light"
+],
+"name": "Snowy Forest Path 01",
+"tags": [
+"tree",
+"forest",
+"snow",
+"winter",
+"path"
+]
+},
+"snowy_forest_path_02": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"clear",
+"low contrast",
+"natural light"
+],
+"name": "Snowy Forest Path 02",
+"tags": [
+"tree",
+"forest",
+"snow",
+"winter",
+"path"
+]
+},
+"snowy_hillside": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Snowy Hillside",
+"tags": [
+"tree",
+"sun",
+"snow",
+"forest",
+"bench",
+"hill",
+"field"
+]
+},
+"snowy_hillside_02": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"low contrast",
+"natural light",
+"overcast"
+],
+"name": "Snowy Hillside 02",
+"tags": [
+"snow",
+"mud",
+"winter",
+"path",
+"forest",
+"hilltop"
+]
+},
+"snowy_park_01": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Snowy Park 01",
+"tags": [
+"snow",
+"tree",
+"winter"
 ]
 },
 "soliltude": {
@@ -8379,6 +14964,61 @@
 "architecture"
 ]
 },
+"spaichingen_hill": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"sunrise-sunset",
+"morning-afternoon",
+"partly cloudy",
+"high contrast"
+],
+"name": "Spaichingen Hill",
+"tags": [
+"sun",
+"grass",
+"field",
+"tree",
+"hilltop"
+]
+},
+"spiaggia_di_mondello": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"clear",
+"high contrast",
+"natural light",
+"collection: smugglers_cove"
+],
+"name": "Spiaggia di Mondello",
+"tags": [
+"tree",
+"sun",
+"beach",
+"sand"
+]
+},
+"spooky_bamboo_morning": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"sunrise-sunset",
+"low contrast"
+],
+"name": "Spooky Bamboo Morning",
+"tags": [
+"tunnel",
+"dry",
+"dense",
+"pathway",
+"arched canopy"
+]
+},
 "spree_bank": {
 "cats": [
 "outdoor",
@@ -8402,6 +15042,50 @@
 "asphalt",
 "promenade",
 "river"
+]
+},
+"spruit_dawn": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"low contrast",
+"natural light"
+],
+"name": "Spruit Dawn",
+"tags": [
+"tree",
+"river",
+"grass",
+"path",
+"field",
+"park",
+"mist",
+"power line"
+]
+},
+"spruit_sunrise": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Spruit Sunrise",
+"tags": [
+"tree",
+"sun",
+"grass",
+"path",
+"field",
+"park",
+"mist",
+"power line"
 ]
 },
 "squash_court": {
@@ -8502,6 +15186,62 @@
 "ventilation shafts"
 ]
 },
+"steinbach_field": {
+"cats": [
+"natural light",
+"nature",
+"sunrise-sunset",
+"clear",
+"outdoor",
+"low contrast"
+],
+"name": "Steinbach Field",
+"tags": [
+"grass",
+"field",
+"tree",
+"forest",
+"countryside",
+"rural"
+]
+},
+"sterkspruit_falls": {
+"cats": [
+"outdoor",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Sterkspruit Falls",
+"tags": [
+"balcony",
+"waterfall",
+"mountain",
+"hill"
+]
+},
+"stierberg_sunrise": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"clear",
+"high contrast",
+"sunrise-sunset"
+],
+"name": "Stierberg Sunrise",
+"tags": [
+"sun",
+"snow",
+"field",
+"hill",
+"forest",
+"tracks",
+"winter"
+]
+},
 "stone_alley": {
 "cats": [
 "outdoor",
@@ -8552,6 +15292,28 @@
 "cobblestone",
 "narrow",
 "europe"
+]
+},
+"stone_pines": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Stone Pines",
+"tags": [
+"tree",
+"sun",
+"grass",
+"path",
+"building",
+"europe",
+"park",
+"rome",
+"backplates"
 ]
 },
 "storeroom": {
@@ -8659,6 +15421,45 @@
 "white",
 "overhead",
 "photo"
+]
+},
+"straw_rolls_field_01": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Straw Rolls Field 01",
+"tags": [
+"road",
+"asphalt",
+"field",
+"farm",
+"backplates"
+]
+},
+"stream": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Stream",
+"tags": [
+"sun",
+"stream",
+"river",
+"tree",
+"pond",
+"grass",
+"root"
 ]
 },
 "street_lamp": {
@@ -9069,6 +15870,24 @@
 "rectangle"
 ]
 },
+"stuttgart_hillside": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"overcast",
+"midday"
+],
+"name": "Stuttgart Hillside",
+"tags": [
+"grass",
+"hill",
+"view",
+"autumn",
+"tree"
+]
+},
 "stuttgart_suburbs": {
 "cats": [
 "outdoor",
@@ -9284,6 +16103,180 @@
 "covered terrace"
 ]
 },
+"sundowner_overlook": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"clear",
+"high contrast",
+"morning-afternoon"
+],
+"name": "Sundowner Overlook",
+"tags": [
+"sun",
+"grass",
+"hilltop",
+"ocean",
+"terrace",
+"coastal",
+"sea view",
+"cafe"
+]
+},
+"sunflowers": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Sunflowers",
+"tags": [
+"sun",
+"field",
+"road",
+"flower",
+"asphalt",
+"backplates"
+]
+},
+"sunflowers_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"partly cloudy",
+"high contrast",
+"natural light",
+"pure skies"
+],
+"name": "Sunflowers (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"sunny_country_road": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"high contrast",
+"midday"
+],
+"name": "Sunny Country Road",
+"tags": [
+"grass",
+"sun",
+"field",
+"road",
+"tree",
+"hillside",
+"asphalt",
+"backplates"
+]
+},
+"sunny_rose_garden": {
+"cats": [
+"high contrast",
+"natural light",
+"nature",
+"outdoor",
+"skies",
+"partly cloudy",
+"midday"
+],
+"name": "Sunny Rose Garden",
+"tags": [
+"grass",
+"flower",
+"path",
+"palm tree",
+"rose bushes",
+"scattered clouds",
+"rural"
+]
+},
+"sunny_vondelpark": {
+"cats": [
+"outdoor",
+"nature",
+"partly cloudy",
+"sunrise-sunset",
+"high contrast",
+"natural light"
+],
+"name": "Sunny Vondelpark",
+"tags": [
+"tree",
+"grass",
+"sun",
+"leaves",
+"autumn",
+"path",
+"sunrise"
+]
+},
+"sunset_fairway": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"medium contrast",
+"natural light"
+],
+"name": "Sunset Fairway",
+"tags": [
+"golf",
+"grass",
+"tree",
+"pond",
+"path",
+"tee",
+"mountain"
+]
+},
+"sunset_forest": {
+"cats": [
+"outdoor",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Sunset Forest",
+"tags": [
+"tree",
+"forest",
+"path",
+"summer"
+]
+},
+"sunset_in_the_chalk_quarry": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"medium contrast",
+"natural light"
+],
+"name": "Sunset in the Chalk Quarry",
+"tags": [
+"sun",
+"hill",
+"sand"
+]
+},
 "sunset_jhbcentral": {
 "cats": [
 "outdoor",
@@ -9304,6 +16297,26 @@
 "twilight"
 ]
 },
+"sunset_meadow_path": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"partly cloudy",
+"sunrise-sunset",
+"skies"
+],
+"name": "Sunset Meadow Path",
+"tags": [
+"grass",
+"field",
+"path",
+"dirt road",
+"countryside",
+"rural"
+]
+},
 "surgery": {
 "cats": [
 "indoor",
@@ -9319,6 +16332,180 @@
 "lamp",
 "medical",
 "operation"
+]
+},
+"syferfontein_0d_clear": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"low contrast",
+"natural light"
+],
+"name": "Syferfontein 0d Clear",
+"tags": [
+"hill",
+"view",
+"backplates"
+]
+},
+"syferfontein_0d_clear_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"low contrast",
+"natural light",
+"pure skies"
+],
+"name": "Syferfontein 0d Clear (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"syferfontein_18d_clear": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Syferfontein 18d Clear",
+"tags": [
+"sun",
+"smoke",
+"hill",
+"view",
+"backplates"
+]
+},
+"syferfontein_18d_clear_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"clear",
+"high contrast",
+"natural light",
+"pure skies"
+],
+"name": "Syferfontein 18d Clear (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"syferfontein_1d_clear": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Syferfontein 1d Clear",
+"tags": [
+"hill",
+"view",
+"backplates"
+]
+},
+"syferfontein_1d_clear_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"high contrast",
+"natural light",
+"pure skies"
+],
+"name": "Syferfontein 1d Clear (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"syferfontein_6d_clear": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"low contrast",
+"natural light"
+],
+"name": "Syferfontein 6d Clear",
+"tags": [
+"hill",
+"view",
+"backplates"
+]
+},
+"syferfontein_6d_clear_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"clear",
+"low contrast",
+"natural light",
+"pure skies"
+],
+"name": "Syferfontein 6d Clear (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"symmetrical_garden": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Symmetrical Garden",
+"tags": [
+"tree",
+"sun",
+"grass",
+"garden",
+"bush",
+"symmetrical",
+"fountain"
+]
+},
+"symmetrical_garden_02": {
+"cats": [
+"natural light",
+"nature",
+"outdoor",
+"high contrast",
+"partly cloudy",
+"midday"
+],
+"name": "Symmetrical Garden 02",
+"tags": [
+"grass",
+"garden",
+"sun",
+"plants",
+"hedge",
+"park"
 ]
 },
 "table_mountain_1": {
@@ -9341,6 +16528,22 @@
 "backplates"
 ]
 },
+"table_mountain_1_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"high contrast",
+"natural light",
+"pure skies"
+],
+"name": "Table Mountain 1 (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
 "table_mountain_2": {
 "cats": [
 "outdoor",
@@ -9359,6 +16562,22 @@
 "city",
 "rock",
 "backplates"
+]
+},
+"table_mountain_2_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"high contrast",
+"natural light",
+"pure skies"
+],
+"name": "Table Mountain 2 (Pure Sky)",
+"tags": [
+"pure skies"
 ]
 },
 "tears_of_steel_bridge": {
@@ -9696,6 +16915,63 @@
 "fence"
 ]
 },
+"ticknock_02": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"high contrast",
+"clear",
+"sunrise-sunset"
+],
+"name": "Ticknock 02",
+"tags": [
+"sun",
+"grass",
+"tower",
+"radio",
+"hilltop",
+"rocks",
+"moorland",
+"rugged terrain"
+]
+},
+"ticknock_03": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"low contrast",
+"morning-afternoon"
+],
+"name": "Ticknock 03",
+"tags": [
+"radio",
+"tower",
+"telecommunication",
+"rural",
+"hillside"
+]
+},
+"ticknock_04": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"low contrast",
+"morning-afternoon"
+],
+"name": "Ticknock 04",
+"tags": [
+"rural",
+"hiking trail",
+"dirt path",
+"ferns",
+"autumn"
+]
+},
 "tief_etz": {
 "cats": [
 "outdoor",
@@ -9713,6 +16989,66 @@
 "curve",
 "bush",
 "barrier"
+]
+},
+"tiergarten": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Tiergarten",
+"tags": [
+"tree",
+"grass",
+"autumn",
+"leaves",
+"field",
+"park"
+]
+},
+"toposcope_sunset": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"clear",
+"sunrise-sunset",
+"skies"
+],
+"name": "Toposcope Sunset",
+"tags": [
+"hilltop",
+"vista",
+"valley",
+"view",
+"mountain",
+"desolate",
+"lookout",
+"arid"
+]
+},
+"tree_lined_driveway": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"partly cloudy",
+"high contrast",
+"midday"
+],
+"name": "Tree Lined Driveway",
+"tags": [
+"road",
+"asphalt",
+"rural",
+"countryside",
+"cracked",
+"summer"
 ]
 },
 "treetop_balcony": {
@@ -9750,6 +17086,45 @@
 "symmetrical",
 "circular",
 "skylight"
+]
+},
+"tucker_wreck": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Tucker Wreck",
+"tags": [
+"ocean",
+"rock",
+"ship",
+"wreck",
+"iron",
+"seaweed",
+"rust",
+"backplates"
+]
+},
+"turning_area": {
+"cats": [
+"outdoor",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Turning Area",
+"tags": [
+"dirt road",
+"path",
+"tree",
+"sun",
+"park"
 ]
 },
 "tv_studio": {
@@ -9806,6 +17181,27 @@
 "church",
 "square",
 "building"
+]
+},
+"umhlanga_sunrise": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"natural light",
+"low contrast",
+"collection: smugglers_cove"
+],
+"name": "Umhlanga Sunrise",
+"tags": [
+"sun",
+"beach",
+"ocean",
+"wave",
+"sand",
+"backplates"
 ]
 },
 "under_bridge": {
@@ -10110,6 +17506,27 @@
 "backplates"
 ]
 },
+"veld_fire": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Veld Fire",
+"tags": [
+"path",
+"grass",
+"fire",
+"radio",
+"tower",
+"burnt",
+"sun"
+]
+},
 "venetian_crossroads": {
 "cats": [
 "outdoor",
@@ -10242,6 +17659,28 @@
 "patio",
 "veranda",
 "porch"
+]
+},
+"versveldpas": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Versveldpas",
+"tags": [
+"road",
+"sun",
+"view",
+"vista",
+"mountain",
+"valley",
+"cliff",
+"backplates"
 ]
 },
 "vestibule": {
@@ -10551,6 +17990,79 @@
 "fireplace"
 ]
 },
+"wasteland_clouds": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"medium contrast",
+"natural light"
+],
+"name": "Wasteland Clouds",
+"tags": [
+"sun",
+"grass",
+"field"
+]
+},
+"wasteland_clouds_puresky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"medium contrast",
+"natural light",
+"pure skies"
+],
+"name": "Wasteland Clouds (Pure Sky)",
+"tags": [
+"pure skies"
+]
+},
+"waterbuck_trail": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"midday",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Waterbuck Trail",
+"tags": [
+"rock",
+"tree",
+"mountain",
+"hill",
+"valley"
+]
+},
+"waterkloof_farm": {
+"cats": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"partly cloudy",
+"skies",
+"morning-afternoon"
+],
+"name": "Waterkloof Farm",
+"tags": [
+"sun",
+"field",
+"dirt road",
+"farm",
+"rural",
+"dry",
+"countryside"
+]
+},
 "whale_skeleton": {
 "cats": [
 "indoor",
@@ -10564,6 +18076,58 @@
 "bone",
 "whale",
 "skeleton"
+]
+},
+"whipple_creek_gazebo": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Whipple Creek Gazebo",
+"tags": [
+"tree",
+"sun",
+"thatch",
+"leaves",
+"camp"
+]
+},
+"whipple_creek_regional_park_01": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Whipple Creek Regional Park 01",
+"tags": [
+"tree",
+"park",
+"path",
+"forest"
+]
+},
+"whipple_creek_regional_park_04": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"overcast",
+"medium contrast",
+"natural light"
+],
+"name": "Whipple Creek Regional Park 04",
+"tags": [
+"tree",
+"path",
+"park",
+"forest"
 ]
 },
 "white_chapel": {
@@ -10584,6 +18148,26 @@
 "chapel",
 "round window",
 "symmetrical"
+]
+},
+"white_cliff_top": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "White Cliff Top",
+"tags": [
+"rock",
+"ocean",
+"sun",
+"view",
+"cliff",
+"backplates"
 ]
 },
 "white_home_studio": {
@@ -10759,6 +18343,27 @@
 "backplates"
 ]
 },
+"wildflower_field": {
+"cats": [
+"outdoor",
+"natural light",
+"nature",
+"clear",
+"sunrise-sunset",
+"skies",
+"low contrast"
+],
+"name": "Wildflower Field",
+"tags": [
+"field",
+"flower",
+"path",
+"tree",
+"grass",
+"farm",
+"rural"
+]
+},
 "winter_evening": {
 "cats": [
 "outdoor",
@@ -10777,6 +18382,83 @@
 "snow",
 "winter",
 "lamp"
+]
+},
+"winter_lake_01": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"sunrise-sunset",
+"partly cloudy",
+"low contrast",
+"natural light"
+],
+"name": "Winter Lake 01",
+"tags": [
+"field",
+"lake",
+"snow",
+"winter",
+"frozen"
+]
+},
+"winter_orchard": {
+"cats": [
+"natural light",
+"outdoor",
+"nature",
+"partly cloudy",
+"sunrise-sunset",
+"low contrast"
+],
+"name": "Winter Orchard",
+"tags": [
+"tree",
+"grass",
+"farm"
+]
+},
+"winter_river": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Winter River",
+"tags": [
+"sun",
+"snow",
+"field",
+"bridge",
+"tree",
+"ice",
+"frozen"
+]
+},
+"winter_sky": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Winter Sky",
+"tags": [
+"sun",
+"tree",
+"dam",
+"lake",
+"grass",
+"path",
+"reeds"
 ]
 },
 "witsand_woolshop": {
@@ -10799,6 +18481,25 @@
 "crochet",
 "fabric",
 "colorful"
+]
+},
+"wobbly_bridge": {
+"cats": [
+"outdoor",
+"nature",
+"clear",
+"morning-afternoon",
+"medium contrast",
+"natural light"
+],
+"name": "Wobbly Bridge",
+"tags": [
+"tree",
+"bridge",
+"river",
+"rope",
+"long grass",
+"path"
 ]
 },
 "wooden_lounge": {
@@ -11262,6 +18963,46 @@
 "backplates"
 ]
 },
+"xanderklinge": {
+"cats": [
+"outdoor",
+"nature",
+"midday",
+"overcast",
+"low contrast",
+"natural light"
+],
+"name": "Xanderklinge",
+"tags": [
+"tree",
+"rock",
+"river",
+"log",
+"forest",
+"waterfall",
+"stream"
+]
+},
+"xiequ_yuan": {
+"cats": [
+"outdoor",
+"midday",
+"clear",
+"high contrast",
+"natural light"
+],
+"name": "Xiequ Yuan",
+"tags": [
+"tree",
+"china",
+"pond",
+"asia",
+"building",
+"fish",
+"sun",
+"architecture"
+]
+},
 "yaris_interior_garage": {
 "cats": [
 "indoor",
@@ -11277,6 +19018,25 @@
 "driver",
 "seat",
 "garage"
+]
+},
+"yellow_field": {
+"cats": [
+"outdoor",
+"skies",
+"nature",
+"morning-afternoon",
+"partly cloudy",
+"high contrast",
+"natural light"
+],
+"name": "Yellow Field",
+"tags": [
+"tree",
+"grass",
+"field",
+"path",
+"sun"
 ]
 },
 "yoga_room": {
@@ -12182,6 +19942,43 @@
 "crate"
 ]
 },
+"anthurium_botany_01": {
+"cats": [
+"plants",
+"nature",
+"collection: the_shed",
+"collection: smugglers_cove"
+],
+"name": "Anthurium Botany 01",
+"tags": [
+"nature",
+"bush",
+"leaf",
+"shrub",
+"leaves",
+"forest",
+"plant",
+"green",
+"jungle",
+"outdoor",
+"botany"
+]
+},
+"bananas": {
+"cats": [
+"food",
+"collection: project_lighthouse",
+"nature"
+],
+"name": "Bananas",
+"tags": [
+"banana bunch",
+"yellow",
+"single banana",
+"ripe",
+"fruit"
+]
+},
 "bar_chair_round_01": {
 "cats": [
 "seating",
@@ -12339,6 +20136,26 @@
 "workshop",
 "shed",
 "garage"
+]
+},
+"boulder_01": {
+"cats": [
+"rocks",
+"nature",
+"collection: verdant_trail"
+],
+"name": "Boulder 01",
+"tags": [
+"rocks",
+"boulder",
+"lichen",
+"landscape",
+"rock",
+"geology",
+"formation",
+"weathered",
+"rock face",
+"cliff"
 ]
 },
 "brass_blowtorch": {
@@ -12564,6 +20381,29 @@
 "bunker"
 ]
 },
+"calathea_orbifolia_01": {
+"cats": [
+"plants",
+"nature",
+"ground cover",
+"collection: smugglers_cove"
+],
+"name": "Calathea Orbifolia 01",
+"tags": [
+"nature",
+"bush",
+"leaf",
+"shrub",
+"green",
+"leaves",
+"forest",
+"plant",
+"jungle",
+"outdoor",
+"botany",
+"decorative"
+]
+},
 "can_rusted": {
 "cats": [
 "containers",
@@ -12659,6 +20499,32 @@
 "crafted",
 "fruitbowl",
 "plate"
+]
+},
+"celandine_01": {
+"cats": [
+"nature",
+"plants",
+"ground cover",
+"flowers"
+],
+"name": "Celandine 01",
+"tags": [
+"field",
+"nature",
+"green",
+"shrub",
+"plant",
+"outdoor",
+"leaf",
+"botany",
+"leaves",
+"meadow",
+"floral",
+"flower",
+"small",
+"natural",
+"celandine"
 ]
 },
 "cement_bag": {
@@ -12968,6 +20834,289 @@
 "scratched"
 ]
 },
+"coast_land_rocks_02": {
+"cats": [
+"nature",
+"rocks",
+"collection: smugglers_cove"
+],
+"name": "Coast Land Rocks 02",
+"tags": [
+"rocks",
+"coastal",
+"landscape",
+"formation",
+"seaside",
+"shore",
+"geology",
+"pebbles",
+"weathered",
+"stones",
+"rock",
+"sand",
+"beach",
+"shoreline"
+]
+},
+"coast_land_rocks_03": {
+"cats": [
+"nature",
+"rocks",
+"collection: smugglers_cove"
+],
+"name": "Coast Land Rocks 03",
+"tags": [
+"rocks",
+"formation",
+"coastal",
+"landscape",
+"seaside",
+"shore",
+"geology",
+"pebbles",
+"weathered",
+"beach",
+"stones",
+"rock",
+"shoreline"
+]
+},
+"coast_land_rocks_04": {
+"cats": [
+"nature",
+"rocks",
+"collection: smugglers_cove"
+],
+"name": "Coast Land Rocks 04",
+"tags": [
+"landscape",
+"rocks",
+"shore",
+"coastal",
+"geology",
+"shoreline",
+"rock",
+"stones",
+"pebbles",
+"weathered",
+"beach",
+"sand",
+"rock face",
+"seaside",
+"cove"
+]
+},
+"coast_line_01": {
+"cats": [
+"nature",
+"rocks",
+"collection: smugglers_cove"
+],
+"name": "Coast Line 01",
+"tags": [
+"coast",
+"shoreline",
+"coastline",
+"seaside",
+"shore",
+"coastal",
+"geology",
+"rock",
+"rocks",
+"stones",
+"formation",
+"weathered",
+"landscape",
+"ocean",
+"cove",
+"beach"
+]
+},
+"coast_line_02": {
+"cats": [
+"nature",
+"rocks",
+"collection: smugglers_cove"
+],
+"name": "Coast Line 02",
+"tags": [
+"landscape",
+"rocks",
+"coastal",
+"rock",
+"shoreline",
+"shore",
+"geology",
+"stones",
+"formation",
+"weathered",
+"pebbles",
+"beach",
+"sand",
+"cove",
+"coastal formations",
+"coastline",
+"seaside"
+]
+},
+"coast_rocks_01": {
+"cats": [
+"nature",
+"rocks",
+"collection: smugglers_cove"
+],
+"name": "Coast Rocks 01",
+"tags": [
+"rocks",
+"seaside",
+"shore",
+"coastal",
+"stones",
+"rock",
+"landscape",
+"geology",
+"shoreline",
+"pebbles",
+"formation",
+"weathered"
+]
+},
+"coast_rocks_02": {
+"cats": [
+"nature",
+"rocks",
+"collection: smugglers_cove"
+],
+"name": "Coast Rocks 02",
+"tags": [
+"seaside",
+"rocks",
+"formation",
+"landscape",
+"shore",
+"geology",
+"coastal",
+"shoreline",
+"stones",
+"rock",
+"weathered"
+]
+},
+"coast_rocks_03": {
+"cats": [
+"nature",
+"rocks",
+"collection: smugglers_cove"
+],
+"name": "Coast Rocks 03",
+"tags": [
+"rocks",
+"seaside",
+"stones",
+"formation",
+"landscape",
+"shore",
+"rock",
+"shoreline",
+"coastal",
+"pebbles",
+"weathered",
+"beach",
+"sand"
+]
+},
+"coast_rocks_05": {
+"cats": [
+"nature",
+"rocks",
+"collection: smugglers_cove",
+"collection: verdant_trail"
+],
+"name": "Coast Rocks 05",
+"tags": [
+"rocks",
+"coastal",
+"maritime",
+"ocean",
+"stone",
+"reef",
+"formation",
+"landscape",
+"seaside",
+"shore",
+"geology",
+"pebbles",
+"seaweed",
+"weathered"
+]
+},
+"coastal_cliff_01": {
+"cats": [
+"nature",
+"collection: smugglers_cove"
+],
+"name": "Coastal Cliff 01",
+"tags": [
+"cliff",
+"ocean",
+"rocks",
+"maritime",
+"cove",
+"formation",
+"rock face",
+"seaside",
+"landscape",
+"geology",
+"shore",
+"shoreline",
+"coastal",
+"stones",
+"rock",
+"coastal formations"
+]
+},
+"coastal_cliff_02": {
+"cats": [
+"nature",
+"collection: smugglers_cove",
+"collection: verdant_trail"
+],
+"name": "Coastal Cliff 02",
+"tags": [
+"cliff",
+"ocean",
+"rocks",
+"maritime",
+"cove",
+"formation",
+"rock face",
+"seaside",
+"landscape"
+]
+},
+"coastal_cliff_04": {
+"cats": [
+"nature",
+"rocks",
+"collection: smugglers_cove",
+"collection: verdant_trail"
+],
+"name": "Coastal Cliff 04",
+"tags": [
+"cliff",
+"landscape",
+"seaside",
+"formation",
+"geology",
+"shoreline",
+"coastal",
+"rock",
+"weathered",
+"rock face",
+"coastal formations",
+"shore"
+]
+},
 "coffee_table_round_01": {
 "cats": [
 "furniture",
@@ -13015,6 +21164,25 @@
 "gardening",
 "fertilizer",
 "soil"
+]
+},
+"compost_bags": {
+"cats": [
+"props",
+"collection: the_shed"
+],
+"name": "Compost Bags",
+"tags": [
+"garden",
+"shed",
+"planting",
+"gardening",
+"landscaping",
+"fertilizer",
+"compost",
+"greenhouse",
+"farm",
+"farmhouse"
 ]
 },
 "concrete_cat_statue": {
@@ -13130,6 +21298,50 @@
 "farmhouse"
 ]
 },
+"crystalline_iceplant": {
+"cats": [
+"nature",
+"plants",
+"ground cover",
+"collection: namaqualand"
+],
+"name": "Crystalline Iceplant",
+"tags": [
+"leaf",
+"small",
+"succulent",
+"foliage",
+"leaves",
+"karoo",
+"botanical",
+"south africa"
+]
+},
+"dandelion_01": {
+"cats": [
+"plants",
+"flowers",
+"nature",
+"ground cover"
+],
+"name": "Dandelion 01",
+"tags": [
+"plant",
+"nature",
+"green",
+"shrub",
+"outdoor",
+"leaf",
+"bush",
+"botany",
+"field",
+"flower",
+"meadow",
+"foliage",
+"small",
+"floral"
+]
+},
 "dartboard": {
 "cats": [
 "props",
@@ -13192,6 +21404,26 @@
 "dried",
 "stick",
 "desert"
+]
+},
+"dead_quiver_trunk": {
+"cats": [
+"collection: namaqualand",
+"nature",
+"trees"
+],
+"name": "Dead Quiver Trunk",
+"tags": [
+"karoo",
+"south africa",
+"dry",
+"dried",
+"dead",
+"decayed",
+"debris",
+"log",
+"stump",
+"dead tree"
 ]
 },
 "dead_tree_trunk": {
@@ -13263,6 +21495,26 @@
 "table",
 "light",
 "arm"
+]
+},
+"didelta_spinosa": {
+"cats": [
+"plants",
+"collection: namaqualand"
+],
+"name": "Didelta Spinosa",
+"tags": [
+"green",
+"dessert",
+"shrub",
+"leaves",
+"nature",
+"botany",
+"natural",
+"bush",
+"foliage",
+"leaf",
+"flower"
 ]
 },
 "drain_cleaner": {
@@ -13512,6 +21764,29 @@
 "picture"
 ]
 },
+"fern_02": {
+"cats": [
+"plants",
+"nature",
+"collection: smugglers_cove",
+"collection: pine_forest"
+],
+"name": "Fern 02",
+"tags": [
+"plant",
+"fern",
+"foliage",
+"jungle",
+"shrub",
+"bush",
+"leaf",
+"leaves",
+"green",
+"nature",
+"forest",
+"outdoor"
+]
+},
 "fir_sapling": {
 "cats": [
 "nature",
@@ -13656,6 +21931,46 @@
 "construction"
 ]
 },
+"flower_empodium": {
+"cats": [
+"nature",
+"plants",
+"flowers",
+"ground cover",
+"collection: namaqualand"
+],
+"name": "Flower Empodium",
+"tags": [
+"karoo",
+"field",
+"yellow",
+"floral",
+"wildflower",
+"south africa"
+]
+},
+"flower_gazania": {
+"cats": [
+"nature",
+"plants",
+"flowers",
+"ground cover",
+"collection: namaqualand"
+],
+"name": "Flower Gazania",
+"tags": [
+"karoo",
+"outdoor",
+"field",
+"orange",
+"botanical",
+"floral",
+"african",
+"wildflower",
+"daisy",
+"south africa"
+]
+},
 "flower_heliophila": {
 "cats": [
 "nature",
@@ -13677,6 +21992,25 @@
 "white",
 "wildflower",
 "floral"
+]
+},
+"flower_stinkkruid": {
+"cats": [
+"nature",
+"plants",
+"flowers",
+"collection: namaqualand"
+],
+"name": "Flower Stinkkruid",
+"tags": [
+"karoo",
+"field",
+"yellow",
+"botanical",
+"botany",
+"floral",
+"south africa",
+"wildflower"
 ]
 },
 "flower_ursinia": {
@@ -13713,6 +22047,150 @@
 "compact",
 "outdoor",
 "garden"
+]
+},
+"food_apple_01": {
+"cats": [
+"food",
+"nature"
+],
+"name": "Food Apple 01",
+"tags": [
+"food",
+"fruit",
+"apple",
+"fruitbowl",
+"red",
+"ripe",
+"fresh",
+"organic",
+"stem",
+"ripe apple"
+]
+},
+"food_avocado_01": {
+"cats": [
+"food",
+"nature"
+],
+"name": "Food Avocado 01",
+"tags": [
+"fruit",
+"food",
+"fruitbowl",
+"avo",
+"dark",
+"ripe"
+]
+},
+"food_ginger_01": {
+"cats": [
+"food",
+"nature"
+],
+"name": "Food Ginger 01",
+"tags": [
+"food",
+"cooking",
+"ginger",
+"chef",
+"resturant",
+"organic",
+"root",
+"herbal",
+"botanical",
+"rhizome"
+]
+},
+"food_kiwi_01": {
+"cats": [
+"food",
+"nature"
+],
+"name": "Food Kiwi 01",
+"tags": [
+"food",
+"fruitbowl",
+"fruit",
+"kiwi",
+"exotic",
+"tropical"
+]
+},
+"food_lime_01": {
+"cats": [
+"food",
+"nature"
+],
+"name": "Food Lime 01",
+"tags": [
+"fruit",
+"fruitbowl",
+"food",
+"lemon",
+"lime",
+"citrus",
+"green",
+"fresh"
+]
+},
+"food_lychee_01": {
+"cats": [
+"food",
+"nature"
+],
+"name": "Food Lychee 01",
+"tags": [
+"fruitbowl",
+"fruit",
+"food",
+"lychee",
+"fresh",
+"lychee skin ",
+"spikey",
+"tropical",
+"organic"
+]
+},
+"food_pears_asian_01": {
+"cats": [
+"food",
+"nature"
+],
+"name": "Pears Asian 01",
+"tags": [
+"fruit",
+"fruitbowl",
+"tropical",
+"food",
+"pears",
+"organic",
+"asian pears",
+"produce",
+"fresh fruit",
+"greenhouse",
+"ripe",
+"stem",
+"raw"
+]
+},
+"food_pomegranate_01": {
+"cats": [
+"food",
+"nature"
+],
+"name": "Food Pomegranate 01",
+"tags": [
+"fruit",
+"fruitbowl",
+"food",
+"red",
+"pomegranite",
+"produce",
+"fresh fruit",
+"ripe",
+"calyx",
+"raw"
 ]
 },
 "football": {
@@ -13824,6 +22302,32 @@
 "greenhouse"
 ]
 },
+"garden_hose_wall_mounted_01": {
+"cats": [
+"wall decoration",
+"plants",
+"collection: the_shed"
+],
+"name": "Garden Hose Wall Mounted 01",
+"tags": [
+"garden",
+"gardening",
+"landscaping",
+"pipes",
+"cable",
+"valve",
+"hose",
+"water",
+"tap",
+"outdoor",
+"green",
+"shed",
+"irrigation",
+"greenhouse",
+"farm",
+"farmhouse"
+]
+},
 "garden_sprinkler_01": {
 "cats": [
 "tools",
@@ -13885,6 +22389,101 @@
 "gothic",
 "medieval",
 "dark decor"
+]
+},
+"gothic_statue": {
+"cats": [
+"collection: project_lighthouse",
+"decorative"
+],
+"name": "Gothic Statue",
+"tags": [
+"old",
+"stones",
+"sculpture",
+"medieval",
+"statue",
+"artwork",
+"ornamental",
+"gothic",
+"weathered",
+"ornate"
+]
+},
+"grass_bermuda_01": {
+"cats": [
+"grass",
+"nature",
+"ground cover",
+"collection: smugglers_cove"
+],
+"name": "Grass Bermuda 01",
+"tags": [
+"plant",
+"grass",
+"nature",
+"shrub",
+"field",
+"foliage",
+"natural",
+"outdoor",
+"botany",
+"small",
+"green",
+"bermuda"
+]
+},
+"grass_medium_01": {
+"cats": [
+"grass",
+"nature",
+"ground cover",
+"collection: pine_forest"
+],
+"name": "Grass Medium 01",
+"tags": [
+"plant",
+"grass",
+"nature",
+"green",
+"shrub",
+"outdoor",
+"field",
+"meadow",
+"natural",
+"foliage",
+"small",
+"botany"
+]
+},
+"grass_medium_02": {
+"cats": [
+"nature",
+"ground cover",
+"grass",
+"plants",
+"collection: verdant_trail"
+],
+"name": "Grass Medium 02",
+"tags": [
+"grass",
+"field",
+"meadow",
+"shrub",
+"small",
+"green",
+"nature",
+"plant",
+"foliage",
+"natural",
+"geometry nodes",
+"ground cover",
+"vegetation",
+"undergrowth",
+"ground",
+"lawn",
+"environment",
+"pasture"
 ]
 },
 "hand_plane_no4": {
@@ -14154,6 +22753,120 @@
 "wall light"
 ]
 },
+"island_tree_01": {
+"cats": [
+"nature",
+"plants",
+"trees",
+"collection: verdant_trail"
+],
+"name": "Island Tree 01",
+"tags": [
+"tree",
+"natural",
+"nature",
+"green",
+"plant",
+"outdoor",
+"leaf",
+"botany",
+"leaves",
+"forest",
+"bush",
+"jungle",
+"foliage",
+"island",
+"coastal",
+"geometry nodes",
+"trunk",
+"bark"
+]
+},
+"island_tree_02": {
+"cats": [
+"nature",
+"plants",
+"trees"
+],
+"name": "Island Tree 02",
+"tags": [
+"tree",
+"natural",
+"nature",
+"green",
+"plant",
+"outdoor",
+"leaf",
+"botany",
+"leaves",
+"forest",
+"bush",
+"jungle",
+"foliage",
+"small",
+"geometry nodes",
+"trunk",
+"bark",
+"island",
+"coastal"
+]
+},
+"island_tree_03": {
+"cats": [
+"nature",
+"plants",
+"trees"
+],
+"name": "Island Tree 03",
+"tags": [
+"tree",
+"natural",
+"nature",
+"green",
+"plant",
+"outdoor",
+"leaf",
+"botany",
+"leaves",
+"forest",
+"bush",
+"jungle",
+"foliage",
+"small",
+"geometry nodes",
+"trunk",
+"bark",
+"island",
+"coastal"
+]
+},
+"jacaranda_tree": {
+"cats": [
+"nature",
+"plants",
+"trees",
+"collection: verdant_trail"
+],
+"name": "Jacaranda Tree",
+"tags": [
+"tree",
+"natural",
+"nature",
+"green",
+"plant",
+"outdoor",
+"leaf",
+"botany",
+"leaves",
+"forest",
+"jungle",
+"foliage",
+"geometry nodes",
+"bark",
+"trunk",
+"jacaranda"
+]
+},
 "katana_stand_01": {
 "cats": [
 "props",
@@ -14228,6 +22941,26 @@
 "shed"
 ]
 },
+"lambis_shell": {
+"cats": [
+"decorative",
+"nature"
+],
+"name": "Lambis Shell",
+"tags": [
+"shell",
+"beach",
+"shore",
+"shoreline",
+"underwater",
+"coral",
+"reef",
+"ocean",
+"sea",
+"marine life",
+"mollusk"
+]
+},
 "lantern_chandelier_01": {
 "cats": [
 "lighting"
@@ -14277,6 +23010,24 @@
 "polish"
 ]
 },
+"leipoldtia_schultzei": {
+"cats": [
+"plants",
+"collection: namaqualand"
+],
+"name": "Leipoldtia Schultzei",
+"tags": [
+"succulent",
+"wildflower",
+"flower",
+"floral",
+"african",
+"purple",
+"plant",
+"flora",
+"nature"
+]
+},
 "lifebuoy": {
 "cats": [
 "collection: project_lighthouse",
@@ -14324,6 +23075,23 @@
 "figurine",
 "art",
 "animal"
+]
+},
+"long_life_food": {
+"cats": [
+"collection: project_lighthouse",
+"food",
+"containers",
+"props"
+],
+"name": "Long Life Food",
+"tags": [
+"groceries",
+"canned beans",
+"carton milk",
+"tinned food",
+"canned tomatoes",
+"sardines"
 ]
 },
 "lubricant_spray": {
@@ -14411,6 +23179,24 @@
 "mantel",
 "fireplace",
 "ornate"
+]
+},
+"marble_bust_01": {
+"cats": [
+"decorative"
+],
+"name": "Marble Bust 01",
+"tags": [
+"sculpt",
+"sculpture",
+"statue",
+"art",
+"sandstone",
+"bust",
+"marble",
+"mansion",
+"renaissance",
+"man"
 ]
 },
 "measuring_tape_01": {
@@ -14906,6 +23692,27 @@
 "infrastructure"
 ]
 },
+"modular_fort_01": {
+"cats": [
+"structures",
+"buildings",
+"collection: smugglers_cove"
+],
+"name": "Modular Fort 01",
+"tags": [
+"fort",
+"modular",
+"old",
+"colonial",
+"castle",
+"wall",
+"ramparts",
+"structure",
+"building",
+"stone",
+"ancient"
+]
+},
 "modular_industrial_pipes_01": {
 "cats": [
 "industrial",
@@ -15057,6 +23864,125 @@
 "modular"
 ]
 },
+"moon_rock_01": {
+"cats": [
+"rocks",
+"collection: moon",
+"nature"
+],
+"name": "Moon Rock 01",
+"tags": [
+"rough texture",
+"lunar",
+"dirty",
+"regolith",
+"dusted",
+"space",
+"extraterrestrial"
+]
+},
+"moon_rock_02": {
+"cats": [
+"rocks",
+"collection: moon",
+"nature"
+],
+"name": "Moon Rock 02",
+"tags": [
+"rough texture",
+"lunar",
+"dirty",
+"regolith",
+"dusted",
+"extraterrestrial",
+"space"
+]
+},
+"moon_rock_03": {
+"cats": [
+"rocks",
+"collection: moon",
+"nature"
+],
+"name": "Moon Rock 03",
+"tags": [
+"rough texture",
+"lunar",
+"dirty",
+"regolith",
+"dusted",
+"space",
+"extraterrestrial"
+]
+},
+"moon_rock_04": {
+"cats": [
+"rocks",
+"collection: moon",
+"nature"
+],
+"name": "Moon Rock 04",
+"tags": [
+"rough texture",
+"lunar",
+"dirty",
+"regolith",
+"dusted",
+"extraterrestrial",
+"space"
+]
+},
+"moon_rock_05": {
+"cats": [
+"rocks",
+"collection: moon",
+"nature"
+],
+"name": "Moon Rock 05",
+"tags": [
+"rough texture",
+"lunar",
+"dirty",
+"regolith",
+"dusted",
+"extraterrestrial",
+"space"
+]
+},
+"moon_rock_06": {
+"cats": [
+"rocks",
+"collection: moon",
+"nature"
+],
+"name": "Moon Rock 06",
+"tags": [
+"rough texture",
+"lunar",
+"dirty",
+"regolith",
+"dusted",
+"extraterrestrial",
+"space"
+]
+},
+"moon_rock_07": {
+"cats": [
+"rocks",
+"collection: moon",
+"nature"
+],
+"name": "Moon Rock 07",
+"tags": [
+"rough texture",
+"lunar",
+"dirty",
+"regolith",
+"dusted",
+"extraterrestrial",
+"space"
+]
+},
 "moss_01": {
 "cats": [
 "nature",
@@ -15081,6 +24007,28 @@
 "undergrowth",
 "vegetation",
 "shrubs"
+]
+},
+"mountainside": {
+"cats": [
+"nature",
+"rocks",
+"collection: verdant_trail"
+],
+"name": "Mountainside",
+"tags": [
+"cliff",
+"rock face",
+"formation",
+"landscape",
+"geology",
+"rock",
+"weathered",
+"lichen",
+"rocky surface",
+"boulder",
+"terrain",
+"mountain"
 ]
 },
 "mounted_fluorescent_lights": {
@@ -15368,6 +24316,34 @@
 "rocks"
 ]
 },
+"nettle_plant": {
+"cats": [
+"nature",
+"plants",
+"ground cover",
+"collection: the_shed"
+],
+"name": "Nettle Plant",
+"tags": [
+"nettle",
+"plant",
+"green",
+"nature",
+"shrub",
+"outdoor",
+"leaf",
+"bush",
+"botany",
+"leaves",
+"forest",
+"jungle",
+"foliage",
+"field",
+"meadow",
+"natural",
+"floral"
+]
+},
 "oil_tin": {
 "cats": [
 "containers",
@@ -15537,6 +24513,25 @@
 "historic"
 ]
 },
+"othonna_cerarioides": {
+"cats": [
+"nature",
+"plants",
+"trees",
+"collection: namaqualand"
+],
+"name": "Othonna Cerarioides",
+"tags": [
+"karoo",
+"south africa",
+"succulent",
+"bush",
+"shrub",
+"botany",
+"green",
+"leaf"
+]
+},
 "outdoor_table_chair_set_01": {
 "cats": [
 "furniture",
@@ -15575,6 +24570,27 @@
 "wheels",
 "winch",
 "pully"
+]
+},
+"pachira_aquatica_01": {
+"cats": [
+"plants",
+"nature",
+"collection: smugglers_cove"
+],
+"name": "Pachira Aquatica 01",
+"tags": [
+"nature",
+"plant",
+"shrub",
+"leaves",
+"forest",
+"jungle",
+"outdoor",
+"bush",
+"green",
+"leaf",
+"botany"
 ]
 },
 "painted_wooden_bench": {
@@ -15767,6 +24783,28 @@
 "lighting",
 "flashlight",
 "spotlight"
+]
+},
+"periwinkle_plant": {
+"cats": [
+"nature",
+"ground cover",
+"plants",
+"flowers"
+],
+"name": "Periwinkle Plant",
+"tags": [
+"small flowers",
+"shrub",
+"bush",
+"spring",
+"botanical",
+"garden plant",
+"foliage",
+"leaf",
+"leaves",
+"meadow",
+"wildflower"
 ]
 },
 "picke_dirty_01": {
@@ -16004,6 +25042,27 @@
 "flower box"
 ]
 },
+"planter_pot_clay": {
+"cats": [
+"containers",
+"vases",
+"collection: the_shed"
+],
+"name": "Planter Pot Clay",
+"tags": [
+"outdoor",
+"mossy",
+"dirty",
+"used",
+"worn",
+"shed",
+"garden",
+"gardening",
+"farmhouse",
+"greenhouse",
+"landscaping"
+]
+},
 "plastic_bottle_gallon": {
 "cats": [
 "containers",
@@ -16182,6 +25241,82 @@
 "hoses"
 ]
 },
+"pot_enamel_01": {
+"cats": [
+"props",
+"decorative",
+"dishes"
+],
+"name": "Pot Enamel 01",
+"tags": [
+"pot",
+"container",
+"cooking",
+"cookware",
+"kitchen",
+"enamel",
+"crockery",
+"cuisine"
+]
+},
+"potted_plant_01": {
+"cats": [
+"decorative",
+"plants",
+"potted plants",
+"nature"
+],
+"name": "Potted Plant 01",
+"tags": [
+"potplant",
+"plant",
+"terracotta",
+"pot",
+"vase",
+"medium",
+"leaf",
+"green"
+]
+},
+"potted_plant_02": {
+"cats": [
+"decorative",
+"plants",
+"potted plants",
+"nature"
+],
+"name": "Potted Plant 02",
+"tags": [
+"potplant",
+"plant",
+"pot",
+"vase",
+"medium",
+"leaf",
+"green",
+"terracotta"
+]
+},
+"potted_plant_04": {
+"cats": [
+"decorative",
+"plants",
+"potted plants",
+"succulent",
+"nature"
+],
+"name": "Potted Plant 04",
+"tags": [
+"cactus",
+"aloe",
+"succulent",
+"potplant",
+"small",
+"pot",
+"plant",
+"decor"
+]
+},
 "power_box_01": {
 "cats": [
 "industrial",
@@ -16281,6 +25416,21 @@
 "aloe"
 ]
 },
+"quiver_tree_02": {
+"cats": [
+"nature",
+"trees",
+"plants",
+"collection: namaqualand"
+],
+"name": "Quiver Tree 02",
+"tags": [
+"south africa",
+"karoo",
+"succulent",
+"aloe"
+]
+},
 "ratchet_wrench": {
 "cats": [
 "props",
@@ -16320,6 +25470,121 @@
 "engineering",
 "voltmeter",
 "ammeter"
+]
+},
+"rock_07": {
+"cats": [
+"rocks",
+"nature",
+"collection: verdant_trail"
+],
+"name": "Rock 07",
+"tags": [
+"rock",
+"stones",
+"landscape",
+"geology",
+"formation",
+"weathered",
+"boulder"
+]
+},
+"rock_09": {
+"cats": [
+"nature",
+"rocks",
+"collection: verdant_trail"
+],
+"name": "Rock 09",
+"tags": [
+"rock",
+"landscape",
+"geology",
+"formation",
+"weathered",
+"stone",
+"dirt",
+"boulder",
+"terrain"
+]
+},
+"rock_face_01": {
+"cats": [
+"rocks",
+"nature",
+"collection: verdant_trail"
+],
+"name": "Rock Face 01",
+"tags": [
+"cliff",
+"landscape",
+"rock face",
+"rock",
+"formation",
+"geology",
+"weathered",
+"lichen",
+"rugged",
+"outdoors",
+"rocky surface",
+"environment",
+"natural"
+]
+},
+"rock_face_02": {
+"cats": [
+"rocks",
+"nature",
+"collection: verdant_trail"
+],
+"name": "Rock Face 02",
+"tags": [
+"cliff",
+"landscape",
+"rock face",
+"rock",
+"formation",
+"geology",
+"rocks",
+"weathered",
+"lichen",
+"rugged",
+"outdoors",
+"natural",
+"environment",
+"rocky surface"
+]
+},
+"rock_moss_set_01": {
+"cats": [
+"rocks",
+"nature",
+"collection: pine_forest"
+],
+"name": "Rock Moss Set 01",
+"tags": [
+"rocks",
+"outdoor",
+"stones",
+"pebbles",
+"rock",
+"dirt"
+]
+},
+"rock_moss_set_02": {
+"cats": [
+"rocks",
+"nature",
+"collection: pine_forest"
+],
+"name": "Rock Moss Set 02",
+"tags": [
+"rocks",
+"outdoor",
+"stones",
+"pebbles",
+"rock",
+"dirt"
 ]
 },
 "rollershutter_door": {
@@ -16391,6 +25656,26 @@
 "warehouse door",
 "shutters",
 "garage door"
+]
+},
+"root_cluster_01": {
+"cats": [
+"nature",
+"collection: verdant_trail",
+"plants",
+"ground cover"
+],
+"name": "Root Cluster 01",
+"tags": [
+"root",
+"tree",
+"forest",
+"foliage",
+"bark",
+"nature",
+"plant",
+"leaves",
+"environment"
 ]
 },
 "root_cluster_02": {
@@ -16516,6 +25801,29 @@
 "trash"
 ]
 },
+"sand_rocks_small_01": {
+"cats": [
+"nature",
+"rocks",
+"collection: smugglers_cove",
+"collection: verdant_trail"
+],
+"name": "Sand Rocks Small 01",
+"tags": [
+"sand",
+"rocks",
+"seaside",
+"shore",
+"stones",
+"pebbles",
+"shoreline",
+"coastal",
+"beach",
+"landscape",
+"geology",
+"rock"
+]
+},
 "scandinavian_masonry_heater": {
 "cats": [
 "appliances"
@@ -16586,6 +25894,40 @@
 "sail"
 ]
 },
+"searsia_burchellii": {
+"cats": [
+"nature",
+"trees",
+"collection: namaqualand"
+],
+"name": "Searsia Burchellii",
+"tags": [
+"karoo",
+"bush",
+"shrub",
+"large",
+"dry",
+"south africa"
+]
+},
+"searsia_lucida": {
+"cats": [
+"nature",
+"plants",
+"trees",
+"collection: namaqualand"
+],
+"name": "Searsia Lucida",
+"tags": [
+"karoo",
+"bush",
+"shrub",
+"dry",
+"stick",
+"botany",
+"south africa"
+]
+},
 "security_camera_01": {
 "cats": [
 "electronics",
@@ -16641,6 +25983,24 @@
 "infrastructure"
 ]
 },
+"seeding_tray_01": {
+"cats": [
+"containers",
+"collection: the_shed"
+],
+"name": "Seedling Tray 01",
+"tags": [
+"outdoor",
+"nature",
+"plant",
+"shed",
+"greenhouse",
+"gardening",
+"landscaping",
+"garden",
+"farm"
+]
+},
 "service_pistol": {
 "cats": [
 "collection: project_lighthouse",
@@ -16679,6 +26039,133 @@
 "pirates",
 "commercial",
 "sail"
+]
+},
+"shrub_01": {
+"cats": [
+"nature",
+"plants",
+"ground cover",
+"flowers",
+"collection: verdant_trail"
+],
+"name": "Shrub 01",
+"tags": [
+"plant",
+"foliage",
+"nature",
+"forest",
+"leaf",
+"botany",
+"green",
+"leaves",
+"bush",
+"shrub",
+"small",
+"meadow",
+"flower",
+"floral",
+"ground cover",
+"garden",
+"environment",
+"ageratina adenophora"
+]
+},
+"shrub_02": {
+"cats": [
+"nature",
+"plants",
+"ground cover",
+"collection: verdant_trail"
+],
+"name": "Shrub 02",
+"tags": [
+"sapling",
+"vegetation",
+"environment",
+"ground cover",
+"foliage",
+"forest",
+"leaves",
+"bush",
+"jungle",
+"nature",
+"leaf",
+"plant",
+"green"
+]
+},
+"shrub_03": {
+"cats": [
+"nature",
+"plants",
+"ground cover",
+"collection: verdant_trail"
+],
+"name": "Shrub 03",
+"tags": [
+"meadow",
+"field",
+"shrub",
+"botany",
+"green",
+"nature",
+"plant",
+"leaf",
+"bush",
+"foliage",
+"small",
+"ground cover",
+"undergrowth",
+"garden",
+"flora",
+"environment",
+"vegetation"
+]
+},
+"shrub_04": {
+"cats": [
+"nature",
+"plants",
+"ground cover",
+"collection: verdant_trail"
+],
+"name": "Shrub 04",
+"tags": [
+"plant",
+"shrub",
+"bush",
+"nature",
+"green",
+"leaf",
+"foliage",
+"ground cover",
+"vegetation",
+"undergrowth"
+]
+},
+"shrub_sorrel_01": {
+"cats": [
+"plants",
+"flowers",
+"nature",
+"collection: smugglers_cove"
+],
+"name": "Shrub Sorrel 01",
+"tags": [
+"nature",
+"sorrel",
+"potplant",
+"bush",
+"shrub",
+"leaf",
+"leaves",
+"green",
+"small",
+"forest",
+"field",
+"floral",
+"flower"
 ]
 },
 "side_table_01": {
@@ -17016,6 +26503,46 @@
 "wooden handle"
 ]
 },
+"stone_01": {
+"cats": [
+"rocks",
+"nature",
+"collection: verdant_trail"
+],
+"name": "Stone 01",
+"tags": [
+"rock",
+"stone",
+"pebbles",
+"dirt",
+"terrain",
+"gravel",
+"quartz"
+]
+},
+"stone_fire_pit": {
+"cats": [
+"structures",
+"buildings",
+"furniture",
+"collection: the_shed"
+],
+"name": "Stone Fire Pit",
+"tags": [
+"outdoor",
+"garden",
+"fire",
+"bbq",
+"farm",
+"farmhouse",
+"landscaping",
+"patio",
+"backyard",
+"entertainment",
+"relaxation",
+"stone"
+]
+},
 "street_lamp_01": {
 "cats": [
 "lighting",
@@ -17108,6 +26635,25 @@
 "shell",
 "table top",
 "toy"
+]
+},
+"sweet_potato": {
+"cats": [
+"food",
+"nature"
+],
+"name": "Sweet Potato",
+"tags": [
+"potato",
+"root",
+"vegetable",
+"dirty",
+"raw",
+"organic",
+"oblong",
+"sweet potato",
+"roots",
+"tuberous"
 ]
 },
 "tire_pump": {
@@ -17210,6 +26756,38 @@
 "metal",
 "box",
 "ornate"
+]
+},
+"tree_small_02": {
+"cats": [
+"nature",
+"plants",
+"trees",
+"collection: verdant_trail"
+],
+"name": "Tree Small 02",
+"tags": [
+"tree",
+"natural",
+"nature",
+"plant",
+"outdoor",
+"green",
+"botany",
+"leaf",
+"leaves",
+"forest",
+"jungle",
+"foliage",
+"geometry nodes",
+"trunk",
+"bark",
+"medium",
+"garden",
+"branches",
+"burkea africana",
+"wild syringa",
+"small"
 ]
 },
 "tree_stump_01": {
@@ -17647,6 +27225,33 @@
 "farmhouse"
 ]
 },
+"weed_plant_02": {
+"cats": [
+"nature",
+"plants",
+"ground cover",
+"collection: the_shed"
+],
+"name": "Weed Plant 02",
+"tags": [
+"nature",
+"natural",
+"bush",
+"shrub",
+"green",
+"plant",
+"outdoor",
+"leaf",
+"botany",
+"leaves",
+"forest",
+"jungle",
+"foliage",
+"small",
+"field",
+"meadow"
+]
+},
 "wicker_basket_01": {
 "cats": [
 "containers",
@@ -17682,6 +27287,39 @@
 "dried",
 "dry",
 "shrub"
+]
+},
+"wine_barrel_01": {
+"cats": [
+"containers"
+],
+"name": "Wine Barrel 01",
+"tags": [
+"barrel",
+"wine",
+"celler",
+"old",
+"worn",
+"grape",
+"farmhouse",
+"farm"
+]
+},
+"wine_bottles_01": {
+"cats": [
+"props",
+"containers",
+"dishes"
+],
+"name": "Wine Bottles 01",
+"tags": [
+"wine",
+"drink",
+"bottle",
+"champagne",
+"grape",
+"farmhouse",
+"vineyard"
 ]
 },
 "wooden_axe": {
@@ -18221,6 +27859,92 @@
 "cracked"
 ]
 },
+"aerial_grass_rock": {
+"cats": [
+"terrain",
+"rock",
+"outdoor",
+"natural",
+"aerial"
+],
+"name": "Aerial Grass Rock",
+"tags": [
+"moss",
+"grass",
+"cliff",
+"cave",
+"rock face"
+]
+},
+"aerial_ground_rock": {
+"cats": [
+"terrain",
+"outdoor",
+"natural",
+"aerial"
+],
+"name": "Aerial Ground Rock",
+"tags": [
+"mud",
+"rocks",
+"stones",
+"dirt",
+"dry"
+]
+},
+"aerial_rocks_01": {
+"cats": [
+"terrain",
+"outdoor",
+"natural",
+"rock",
+"aerial"
+],
+"name": "Aerial Rocks 01",
+"tags": [
+"rocks",
+"moss",
+"cliff",
+"rock face",
+"cave"
+]
+},
+"aerial_rocks_02": {
+"cats": [
+"terrain",
+"outdoor",
+"natural",
+"rock",
+"aerial"
+],
+"name": "Aerial Rocks 02",
+"tags": [
+"rocks",
+"rough",
+"moss",
+"cliff",
+"rock face",
+"cave"
+]
+},
+"aerial_rocks_04": {
+"cats": [
+"terrain",
+"outdoor",
+"natural",
+"rock",
+"aerial"
+],
+"name": "Aerial Rocks 04",
+"tags": [
+"rough",
+"rocks",
+"moss",
+"cliff",
+"rock face",
+"cave"
+]
+},
 "aerial_wood_snips": {
 "cats": [
 "terrain",
@@ -18626,6 +28350,26 @@
 "paneling"
 ]
 },
+"bark_bluegum": {
+"cats": [
+"bark",
+"natural"
+],
+"name": "Bark Blue gum",
+"tags": [
+"bark",
+"tree",
+"tree bark",
+"tree bark texture",
+"tree trunk",
+"nature",
+"outdoor",
+"bluegum",
+"organic",
+"environment",
+"forest"
+]
+},
 "bark_brown_01": {
 "cats": [
 "wood",
@@ -18659,6 +28403,26 @@
 "knots",
 "wooden knots",
 "tree trunk"
+]
+},
+"bark_platanus": {
+"cats": [
+"natural",
+"bark"
+],
+"name": "Bark Platanus",
+"tags": [
+"bark",
+"tree bark",
+"natural",
+"bark texture",
+"forestry",
+"tree",
+"tree trunk",
+"tree texture",
+"platanus",
+"nature",
+"organic"
 ]
 },
 "bark_willow": {
@@ -19564,6 +29328,131 @@
 "grid pattern"
 ]
 },
+"brown_mud": {
+"cats": [
+"terrain",
+"natural",
+"outdoor"
+],
+"name": "Brown Mud",
+"tags": [
+"mud",
+"dirt",
+"stones",
+"dry",
+"ground",
+"soil",
+"plant debris",
+"granular",
+"organic matter",
+"earthy",
+"twigs",
+"earth"
+]
+},
+"brown_mud_02": {
+"cats": [
+"terrain",
+"natural",
+"outdoor"
+],
+"name": "Brown Mud 02",
+"tags": [
+"mud",
+"dirt",
+"stones",
+"dry",
+"ground",
+"footprints",
+"soil",
+"compact soil",
+"wet soil",
+"plant debris",
+"roots",
+"sticks",
+"earth"
+]
+},
+"brown_mud_03": {
+"cats": [
+"terrain",
+"natural",
+"outdoor"
+],
+"name": "Brown Mud 03",
+"tags": [
+"mud",
+"dirt",
+"stones",
+"dry",
+"ground",
+"soil",
+"wet soil",
+"footprints",
+"earth",
+"muddy surface",
+"wet patches",
+"mud clumps",
+"loose earth"
+]
+},
+"brown_mud_dry": {
+"cats": [
+"terrain",
+"natural",
+"outdoor",
+"collection: the_shed"
+],
+"name": "Brown Mud Dry",
+"tags": [
+"mud",
+"dirt",
+"stones",
+"dry",
+"ground"
+]
+},
+"brown_mud_leaves_01": {
+"cats": [
+"terrain",
+"natural",
+"outdoor"
+],
+"name": "Brown Mud Leaves 01",
+"tags": [
+"grass",
+"mud",
+"moss",
+"stones",
+"orange",
+"forest"
+]
+},
+"brown_mud_rocks_01": {
+"cats": [
+"terrain",
+"natural",
+"outdoor"
+],
+"name": "Brown Mud Rocks 01",
+"tags": [
+"gravel",
+"mud",
+"moss",
+"stones",
+"forest",
+"rocks",
+"loose stones",
+"plants",
+"weeds",
+"scattered weeds",
+"plant debris",
+"riverbank",
+"organic matter",
+"rocky soil",
+"wet ground"
+]
+},
 "brown_planks_03": {
 "cats": [
 "wood",
@@ -19768,6 +29657,33 @@
 "floor"
 ]
 },
+"burned_ground_01": {
+"cats": [
+"terrain",
+"outdoor",
+"natural"
+],
+"name": "Burned Ground 01",
+"tags": [
+"mud",
+"burned",
+"fire",
+"dirt",
+"ash",
+"plant debris",
+"plant litter",
+"leaves",
+"dry leaves",
+"dry grass",
+"gravel",
+"gravelly",
+"fallen leaves",
+"organic debris",
+"loose stones",
+"charred soil",
+"scorched earth"
+]
+},
 "castle_brick_01": {
 "cats": [
 "brick",
@@ -19860,6 +29776,42 @@
 "castle"
 ]
 },
+"castle_wall_slates": {
+"cats": [
+"rock",
+"outdoor",
+"wall",
+"clean",
+"man made"
+],
+"name": "Castle Wall Slates",
+"tags": [
+"wall",
+"rough",
+"blocks",
+"stacked",
+"old",
+"castle",
+"medieval"
+]
+},
+"castle_wall_varriation": {
+"cats": [
+"rock",
+"wall",
+"outdoor",
+"clean",
+"man made"
+],
+"name": "Castle Wall Variation",
+"tags": [
+"wall",
+"rough",
+"blocks",
+"old",
+"castle"
+]
+},
 "ceiling_interior": {
 "cats": [
 "indoor",
@@ -19938,6 +29890,45 @@
 "light wood",
 "cherry wood",
 "cherry"
+]
+},
+"chinese_cedar_bark": {
+"cats": [
+"natural",
+"bark"
+],
+"name": "Chinese Cedar Bark",
+"tags": [
+"rough",
+"tree",
+"tree bark",
+"tree trunk",
+"nature",
+"trunk",
+"bark texture",
+"cedar bark",
+"chinese cedar"
+]
+},
+"chinese_hackberry_bark": {
+"cats": [
+"natural",
+"bark"
+],
+"name": "Chinese Hackberry Bark",
+"tags": [
+"bark",
+"chinese",
+"chinese hackberry",
+"tree trunk",
+"forestry",
+"trunk",
+"tree bark texture",
+"tree texture",
+"natural",
+"tree bark",
+"organic",
+"tree"
 ]
 },
 "chipped_concrete": {
@@ -20073,6 +30064,44 @@
 "pit lane"
 ]
 },
+"clean_pebbles": {
+"cats": [
+"rock",
+"natural",
+"outdoor"
+],
+"name": "Clean Pebbles",
+"tags": [
+"rock",
+"gravel",
+"pebbles",
+"stones",
+"uneven",
+"path"
+]
+},
+"cliff_side": {
+"cats": [
+"outdoor",
+"rock",
+"natural",
+"collection: namaqualand"
+],
+"name": "Cliff Side",
+"tags": [
+"cliff",
+"rock face",
+"rugged",
+"eroded",
+"boulder",
+"landscape",
+"mountain",
+"terrain",
+"orange",
+"sediment",
+"canyon"
+]
+},
 "climbing_wall": {
 "cats": [
 "wall",
@@ -20138,6 +30167,191 @@
 "climbing",
 "holes",
 "climbing gym"
+]
+},
+"coast_land_rocks_01": {
+"cats": [
+"outdoor",
+"natural",
+"terrain",
+"aerial",
+"sand",
+"collection: smugglers_cove"
+],
+"name": "Coast Land Rocks 01",
+"tags": [
+"rough",
+"uneven",
+"stones",
+"moss",
+"rock",
+"dirt",
+"cracked",
+"seaside",
+"ocean",
+"costal",
+"rocks",
+"brown",
+"gravel",
+"nature",
+"ground",
+"cliff"
+]
+},
+"coast_sand_01": {
+"cats": [
+"outdoor",
+"terrain",
+"sand",
+"natural",
+"aerial",
+"collection: smugglers_cove",
+"collection: verdant_trail"
+],
+"name": "Coast Sand 01",
+"tags": [
+"beach",
+"costal",
+"ocean",
+"seaside",
+"sand",
+"brown",
+"rough",
+"gravel",
+"damp",
+"dirt",
+"stones"
+]
+},
+"coast_sand_02": {
+"cats": [
+"outdoor",
+"terrain",
+"sand",
+"natural",
+"collection: smugglers_cove",
+"aerial"
+],
+"name": "Coast Sand 02",
+"tags": [
+"beach",
+"sand",
+"seaside",
+"rough",
+"coastal",
+"ocean",
+"uneven",
+"stones",
+"brown",
+"dirt"
+]
+},
+"coast_sand_03": {
+"cats": [
+"sand",
+"terrain",
+"rock",
+"outdoor",
+"natural",
+"collection: smugglers_cove"
+],
+"name": "Coast Sand 03",
+"tags": [
+"sand",
+"pebbles",
+"stones",
+"beach",
+"seaside",
+"ocean",
+"costal",
+"brown",
+"ground",
+"gravel",
+"dry",
+"pathway",
+"coral",
+"rock",
+"broken",
+"nature",
+"debris"
+]
+},
+"coast_sand_04": {
+"cats": [
+"outdoor",
+"terrain",
+"sand",
+"natural"
+],
+"name": "Coast Sand 04",
+"tags": [
+"stones",
+"pebbles",
+"sand",
+"coastal",
+"coast",
+"dirt",
+"ocean",
+"beach",
+"seaside",
+"brown",
+"gravel",
+"debris",
+"coral",
+"sea"
+]
+},
+"coast_sand_05": {
+"cats": [
+"sand",
+"natural",
+"terrain",
+"dirty",
+"rock",
+"outdoor",
+"aerial"
+],
+"name": "Coast Sand 05",
+"tags": [
+"costal",
+"seaside",
+"stones",
+"ground",
+"brown",
+"gravel",
+"beach",
+"coastal",
+"dirt",
+"path",
+"weathered",
+"dirty",
+"sand",
+"worn"
+]
+},
+"coast_sand_rocks_02": {
+"cats": [
+"outdoor",
+"natural",
+"terrain",
+"aerial",
+"rock",
+"collection: smugglers_cove"
+],
+"name": "Coast Sand Rocks 02",
+"tags": [
+"grass",
+"rock face",
+"rock",
+"moss",
+"rough",
+"uneven",
+"weathered",
+"stones",
+"cliff",
+"ground",
+"seaside",
+"coastal"
 ]
 },
 "coated_pine": {
@@ -21515,6 +31729,110 @@
 "coastal"
 ]
 },
+"coral_fort_wall_03": {
+"cats": [
+"outdoor",
+"wall",
+"man made",
+"rock"
+],
+"name": "Coral Fort Wall 03",
+"tags": [
+"rough",
+"wall",
+"dirty",
+"weathered",
+"stones",
+"rocks",
+"old",
+"worn",
+"castle",
+"fort"
+]
+},
+"coral_gravel": {
+"cats": [
+"terrain",
+"outdoor",
+"rock",
+"natural"
+],
+"name": "Coral Gravel",
+"tags": [
+"gravel",
+"coral",
+"ground",
+"stones",
+"costal"
+]
+},
+"coral_ground_02": {
+"cats": [
+"terrain",
+"outdoor",
+"rock",
+"natural"
+],
+"name": "Coral Ground 02",
+"tags": [
+"coral",
+"ground",
+"costal",
+"stones",
+"ocean",
+"gravel",
+"debris",
+"sandy",
+"porous surface",
+"dirt",
+"reef",
+"coastline",
+"sand",
+"exposed seabed"
+]
+},
+"coral_mud_01": {
+"cats": [
+"terrain",
+"outdoor",
+"road",
+"natural"
+],
+"name": "Coral Mud 01",
+"tags": [
+"coral",
+"ground",
+"costal",
+"stones",
+"gravel",
+"gravelly",
+"coastal sediment",
+"rock fragments",
+"coastline",
+"ocean",
+"exposed seabed"
+]
+},
+"coral_stone_wall": {
+"cats": [
+"wall",
+"man made"
+],
+"name": "Coral Stone Wall",
+"tags": [
+"rough",
+"wall",
+"chipped",
+"coral",
+"stone",
+"rocks",
+"rock",
+"fort",
+"stonework",
+"coastal",
+"seaside"
+]
+},
 "corrugated_iron": {
 "cats": [
 "man made",
@@ -21850,6 +32168,57 @@
 "wooden planks"
 ]
 },
+"dark_rock": {
+"cats": [
+"natural",
+"outdoor",
+"rock"
+],
+"name": "Dark Rock",
+"tags": [
+"uneven",
+"rough",
+"weathered",
+"rock",
+"fissured",
+"cracked",
+"craggy",
+"striated",
+"geological",
+"rock formation",
+"veined",
+"stone",
+"fractured",
+"metamorphic",
+"striations",
+"exposed rock"
+]
+},
+"dark_rock_02": {
+"cats": [
+"outdoor",
+"natural",
+"rock"
+],
+"name": "Dark Rock 02",
+"tags": [
+"rough",
+"rock face",
+"rock",
+"weathered",
+"fractured",
+"stratified",
+"craggy",
+"striated",
+"fissured",
+"geological",
+"veined",
+"weathered rock",
+"rock formation",
+"striations",
+"exposed rock"
+]
+},
 "dark_wood": {
 "cats": [
 "wood",
@@ -21913,6 +32282,24 @@
 "gym",
 "dashed pattern",
 "raised dashes"
+]
+},
+"defense_wall": {
+"cats": [
+"wall",
+"rock",
+"outdoor",
+"man made"
+],
+"name": "Defense Wall",
+"tags": [
+"wall",
+"castle",
+"fort",
+"fortress walls",
+"stone wall",
+"aged",
+"weathered"
 ]
 },
 "defense_wall_02": {
@@ -21992,6 +32379,25 @@
 "rocky",
 "debris",
 "footprints"
+]
+},
+"dirt_aerial_03": {
+"cats": [
+"terrain",
+"outdoor",
+"sand",
+"natural",
+"aerial"
+],
+"name": "Dirt Aerial 03",
+"tags": [
+"mud",
+"gravel",
+"stones",
+"dry",
+"organic",
+"ground",
+"rock fragments"
 ]
 },
 "dirt_floor": {
@@ -22108,6 +32514,26 @@
 "scratched"
 ]
 },
+"dry_decay_leaves": {
+"cats": [
+"outdoor",
+"natural",
+"terrain"
+],
+"name": "Dry Decay Leaves",
+"tags": [
+"leaves",
+"forest",
+"dry",
+"sticks",
+"winter",
+"dead grass",
+"twigs",
+"nature",
+"leaf litter",
+"organic"
+]
+},
 "dry_ground_01": {
 "cats": [
 "terrain",
@@ -22128,6 +32554,65 @@
 "compact",
 "brittle",
 "parched"
+]
+},
+"dry_ground_rocks": {
+"cats": [
+"terrain",
+"outdoor",
+"natural"
+],
+"name": "Dry Ground Rocks",
+"tags": [
+"mud",
+"rocks",
+"cracked",
+"ground",
+"dry",
+"parched",
+"soil",
+"dirt",
+"stones",
+"rough",
+"stony"
+]
+},
+"dry_mud_field_001": {
+"cats": [
+"outdoor",
+"terrain",
+"natural"
+],
+"name": "Dry Mud Field 001",
+"tags": [
+"road",
+"mud",
+"dry",
+"uneven",
+"dirt",
+"farm",
+"ground",
+"rough",
+"brown"
+]
+},
+"dry_river_pebbles": {
+"cats": [
+"outdoor",
+"natural",
+"rock"
+],
+"name": "Dry River Pebbles",
+"tags": [
+"river",
+"rocks",
+"pebbles",
+"loose stones",
+"loose rocks",
+"rounded rocks",
+"rounded pebbles",
+"debris",
+"riverbed"
 ]
 },
 "dry_riverbed_rock": {
@@ -22190,6 +32675,28 @@
 "rocky",
 "rocks",
 "rugged"
+]
+},
+"eucalyptus_bark": {
+"cats": [
+"bark",
+"natural",
+"outdoor"
+],
+"name": "Eucalyptus Bark",
+"tags": [
+"rough",
+"weathered",
+"uneven",
+"moss",
+"lichen",
+"bark",
+"tree",
+"tree bark",
+"eucalyptus",
+"trunk",
+"mossy",
+"flaky"
 ]
 },
 "european_walnut_veneer_04": {
@@ -22380,6 +32887,29 @@
 "ground",
 "granulated",
 "cloddy"
+]
+},
+"fever_tree_bark": {
+"cats": [
+"outdoor",
+"natural"
+],
+"name": "Fever Tree Bark",
+"tags": [
+"rough",
+"uneven",
+"bark",
+"tree",
+"tree bark",
+"grooved",
+"wrinkled",
+"nature",
+"organic",
+"forestry",
+"bark texture",
+"tree trunk",
+"thin striations",
+"striated"
 ]
 },
 "fine_grained_wood": {
@@ -22752,6 +33282,31 @@
 "ground"
 ]
 },
+"forest_ground_04": {
+"cats": [
+"outdoor",
+"natural",
+"terrain",
+"rock",
+"collection: pine_forest",
+"collection: verdant_trail"
+],
+"name": "Forest Ground 04",
+"tags": [
+"rough",
+"uneven",
+"stones",
+"ground",
+"forest",
+"dry",
+"brown",
+"gravel",
+"rock",
+"debris",
+"nature",
+"dirt"
+]
+},
 "forest_ground_05": {
 "cats": [
 "outdoor",
@@ -22826,6 +33381,138 @@
 "leaf litter",
 "organic",
 "plant debris"
+]
+},
+"forest_leaves_03": {
+"cats": [
+"outdoor",
+"natural",
+"terrain"
+],
+"name": "Forest Leaves 03",
+"tags": [
+"leaves",
+"autumn",
+"dry",
+"nature",
+"forest",
+"ground",
+"cover",
+"dirt",
+"debris",
+"brown",
+"yellow",
+"green"
+]
+},
+"forest_leaves_04": {
+"cats": [
+"outdoor",
+"terrain",
+"natural",
+"collection: pine_forest",
+"collection: verdant_trail"
+],
+"name": "Forest Leaves 04",
+"tags": [
+"leaves",
+"nature",
+"ground",
+"dirt",
+"debris",
+"dry",
+"autumn",
+"sticks",
+"twigs",
+"brown"
+]
+},
+"forrest_ground_01": {
+"cats": [
+"terrain",
+"outdoor",
+"natural"
+],
+"name": "Forest Ground 01",
+"tags": [
+"grass",
+"twigs",
+"forest",
+"leaves",
+"sticks",
+"foliage",
+"dead grass",
+"plant litter",
+"underbrush",
+"underbrush",
+"organic",
+"dry grass",
+"dry leaves"
+]
+},
+"forrest_ground_03": {
+"cats": [
+"terrain",
+"outdoor",
+"natural"
+],
+"name": "Forest Ground 03",
+"tags": [
+"pine",
+"needles",
+"forest",
+"plant debris",
+"dirt soil",
+"leaf litter",
+"twigs",
+"fallen leaves",
+"ground cover",
+"fallen pine needles",
+"dry grass"
+]
+},
+"forrest_sand_01": {
+"cats": [
+"terrain",
+"outdoor",
+"natural",
+"sand"
+],
+"name": "Forest Sand 01",
+"tags": [
+"sand",
+"pine",
+"needles",
+"forest",
+"plant debris",
+"plant litter",
+"soil",
+"organic matter",
+"granular",
+"twigs",
+"sticks"
+]
+},
+"ganges_river_pebbles": {
+"cats": [
+"natural",
+"rock",
+"outdoor",
+"terrain"
+],
+"name": "Ganges River Pebbles",
+"tags": [
+"rough",
+"uneven",
+"rock",
+"pebbles",
+"pebble",
+"scattered pebbles",
+"scattered",
+"river",
+"pebbly",
+"rocky",
+"bumpy"
 ]
 },
 "garage_floor": {
@@ -22935,6 +33622,26 @@
 "grey"
 ]
 },
+"granite_wall": {
+"cats": [
+"wall",
+"outdoor"
+],
+"name": "Granite Wall",
+"tags": [
+"granite",
+"granite blocks",
+"rough",
+"coarse",
+"uneven",
+"wall",
+"monument",
+"fortress walls",
+"stonework",
+"architecture",
+"ancient walls"
+]
+},
 "granular_concrete": {
 "cats": [
 "concrete",
@@ -22973,6 +33680,60 @@
 "concrete",
 "blocks",
 "worn"
+]
+},
+"grass_ground": {
+"cats": [
+"outdoor",
+"natural",
+"terrain",
+"dirty"
+],
+"name": "Grass Ground",
+"tags": [
+"grass",
+"dry grass",
+"dirt",
+"root",
+"dead grass",
+"turf",
+"dry"
+]
+},
+"grass_path_2": {
+"cats": [
+"terrain",
+"natural",
+"outdoor"
+],
+"name": "Grass Path 2",
+"tags": [
+"grass",
+"pathway",
+"path",
+"ground",
+"stones",
+"sidewalk",
+"rural",
+"farm"
+]
+},
+"grass_path_3": {
+"cats": [
+"terrain",
+"outdoor",
+"natural"
+],
+"name": "Grass Path 3",
+"tags": [
+"grass",
+"pathway",
+"path",
+"ground",
+"stones",
+"sidewalk",
+"rural",
+"farm"
 ]
 },
 "grassy_cobblestone": {
@@ -23239,6 +34000,99 @@
 "sand",
 "sandy",
 "dusty"
+]
+},
+"gravel_ground_01": {
+"cats": [
+"terrain",
+"outdoor",
+"natural"
+],
+"name": "Gravel Ground 01",
+"tags": [
+"gravel",
+"pathway",
+"path",
+"stones",
+"ground",
+"sidewalk",
+"rural",
+"farm"
+]
+},
+"gravel_road": {
+"cats": [
+"outdoor",
+"natural",
+"terrain",
+"rock",
+"road",
+"asphalt",
+"dirty",
+"man made"
+],
+"name": "Gravel Road",
+"tags": [
+"old",
+"worn",
+"rough",
+"aged",
+"stone",
+"gravel",
+"gravelly",
+"gravelly texture",
+"road",
+"gravelly ground",
+"driveway",
+"driveway gravel",
+"pebbly",
+"gritty texture"
+]
+},
+"gravel_stones": {
+"cats": [
+"outdoor",
+"gravel",
+"natural"
+],
+"name": "Gravel Stones",
+"tags": [
+"rough",
+"uneven",
+"stones",
+"gravel",
+"gritty",
+"grey",
+"pebbles",
+"coarse",
+"pebbly",
+"pathway",
+"driveway",
+"gravelly",
+"gray",
+"garden walkway",
+"rocky",
+"scattered pebbles",
+"gritty texture",
+"stony",
+"driveway stones"
+]
+},
+"gray_rocks": {
+"cats": [
+"outdoor",
+"terrain",
+"natural",
+"rock"
+],
+"name": "Gray Rocks",
+"tags": [
+"uneven",
+"rocks",
+"rocky",
+"rock",
+"gray",
+"rough"
 ]
 },
 "green_metal_rust": {
@@ -23850,6 +34704,46 @@
 "interlocking"
 ]
 },
+"japanese_camphor_bark": {
+"cats": [
+"natural",
+"bark"
+],
+"name": "Japanese Camphor Bark",
+"tags": [
+"bark",
+"tree",
+"tree bark",
+"japanese",
+"forest",
+"organic",
+"tree trunk",
+"forestry",
+"environment",
+"bark texture"
+]
+},
+"japanese_cedar_bark": {
+"cats": [
+"outdoor",
+"natural",
+"bark"
+],
+"name": "Japanese Cedar Bark",
+"tags": [
+"bark",
+"tree",
+"tree bark",
+"nature",
+"bark texture",
+"natural",
+"forestry",
+"japanese",
+"cedar bark",
+"cedar",
+"organic"
+]
+},
 "japanese_cedar_planks": {
 "cats": [
 "wood"
@@ -23889,6 +34783,22 @@
 "organic",
 "moss",
 "nature"
+]
+},
+"japanese_stone_wall": {
+"cats": [
+"outdoor",
+"man made",
+"rock"
+],
+"name": "Japanese Stone Wall",
+"tags": [
+"uneven",
+"stones",
+"wall",
+"rocks",
+"stone",
+"rock"
 ]
 },
 "japanese_sycamore": {
@@ -23931,6 +34841,32 @@
 "trunk"
 ]
 },
+"jolcham_oak_bark_01": {
+"cats": [
+"outdoor",
+"natural",
+"bark"
+],
+"name": "Jolcham Oak Bark 01",
+"tags": [
+"rough",
+"weathered",
+"uneven",
+"moss",
+"mossy",
+"mosscovered",
+"bark",
+"tree",
+"tree bark",
+"organic",
+"fissured",
+"bark texture",
+"tree trunk",
+"trunk",
+"tree texture",
+"non square"
+]
+},
 "kitchen_wood": {
 "cats": [
 "wood",
@@ -23948,6 +34884,31 @@
 "oak",
 "smooth finish",
 "flat wood"
+]
+},
+"knotted_pine_bark": {
+"cats": [
+"bark",
+"natural"
+],
+"name": "Knotted Pine Bark",
+"tags": [
+"bark",
+"tree",
+"tree bark",
+"tree trunk",
+"pine",
+"knotty pine",
+"pine bark ",
+"tree bark texture",
+"organic",
+"environment",
+"natural",
+"forest",
+"rough",
+"nature",
+"outdoors",
+"tree texture"
 ]
 },
 "lacquered_cherry_wood": {
@@ -24169,6 +35130,27 @@
 "moss"
 ]
 },
+"leaf_scattered_gravel": {
+"cats": [
+"outdoor",
+"natural",
+"terrain",
+"gravel",
+"rock"
+],
+"name": "Leaf Scattered Gravel",
+"tags": [
+"forest",
+"nature",
+"stones",
+"autumn",
+"leaves",
+"stone-fragments",
+"organic-debris",
+"organic-debris",
+"loose pebbles"
+]
+},
 "leafy_grass": {
 "cats": [
 "outdoor",
@@ -24187,6 +35169,47 @@
 "twigs",
 "sticks",
 "trampled"
+]
+},
+"leaves_forest_ground": {
+"cats": [
+"outdoor",
+"natural",
+"terrain"
+],
+"name": "Leaves Forest Ground",
+"tags": [
+"dirt",
+"forest",
+"leaves",
+"twigs",
+"yellow",
+"green",
+"sticks",
+"autumn",
+"nature",
+"brown"
+]
+},
+"lichen_rock": {
+"cats": [
+"collection: verdant_trail",
+"rock",
+"terrain",
+"natural"
+],
+"name": "Lichen Rock",
+"tags": [
+"rock",
+"cliff",
+"lichen",
+"moss",
+"rock face",
+"boulder",
+"mossy",
+"stone",
+"nature",
+"rugged"
 ]
 },
 "linoleum_brown": {
@@ -24270,6 +35293,162 @@
 "tiles"
 ]
 },
+"marble_cliff_01": {
+"cats": [
+"natural",
+"rock",
+"aerial"
+],
+"name": "Marble Cliff 01",
+"tags": [
+"uneven",
+"weathered",
+"marble",
+"cliff",
+"discolored",
+"cracked",
+"fractured",
+"metamorphic",
+"fissured",
+"crag",
+"cleft",
+"sedimentary",
+"strata"
+]
+},
+"marble_cliff_02": {
+"cats": [
+"natural",
+"rock",
+"outdoor",
+"aerial"
+],
+"name": "Marble Cliff 02",
+"tags": [
+"rough",
+"weathered",
+"uneven",
+"rock",
+"cracked",
+"sedimentary",
+"sedimentary",
+"fissured",
+"marble",
+"craggy",
+"drone",
+"dusty",
+"brown"
+]
+},
+"marble_cliff_03": {
+"cats": [
+"outdoor",
+"rock",
+"natural",
+"aerial"
+],
+"name": "Marble Cliff 03",
+"tags": [
+"rough",
+"weathered",
+"uneven",
+"cliff",
+"marble",
+"rock",
+"craggy",
+"sedimentary",
+"fractured",
+"cracked",
+"rock wall",
+"strata",
+"cracks",
+"drone"
+]
+},
+"marble_cliff_04": {
+"cats": [
+"outdoor",
+"natural",
+"rock",
+"aerial"
+],
+"name": "Marble Cliff 04",
+"tags": [
+"uneven",
+"rough",
+"weathered",
+"cracked",
+"rock face",
+"rock",
+"cliff",
+"stratified",
+"veined",
+"marble",
+"geological",
+"fissured",
+"striated",
+"stone",
+"fractured"
+]
+},
+"marble_cliff_05": {
+"cats": [
+"aerial",
+"rock",
+"natural",
+"outdoor"
+],
+"name": "Marble Cliff 05",
+"tags": [
+"rough",
+"weathered",
+"uneven",
+"rock",
+"chipped",
+"stone",
+"marble",
+"striated",
+"veined",
+"fractured",
+"cracked",
+"cliff",
+"craggy",
+"fissured",
+"striations",
+"rock face",
+"rock formation",
+"exposed rock"
+]
+},
+"marble_cliff_06": {
+"cats": [
+"outdoor",
+"aerial",
+"natural",
+"rock"
+],
+"name": "Marble Cliff 06",
+"tags": [
+"rough",
+"uneven",
+"rock",
+"cracked",
+"stone",
+"marble",
+"cliff",
+"veined",
+"striations",
+"rock formation",
+"geological",
+"exposed rock",
+"stratified",
+"pitted",
+"eroded",
+"crag",
+"fractured",
+"fissured"
+]
+},
 "marble_mosaic_tiles": {
 "cats": [
 "floor",
@@ -24285,6 +35464,80 @@
 "decorative",
 "square",
 "tiled"
+]
+},
+"marble_rock_01": {
+"cats": [
+"outdoor",
+"rock",
+"natural"
+],
+"name": "Marble Rock 01",
+"tags": [
+"uneven",
+"rock",
+"rock face",
+"geological",
+"cracked",
+"boulder",
+"craggy",
+"marble",
+"veined",
+"weathered",
+"striated"
+]
+},
+"marble_rock_02": {
+"cats": [
+"outdoor",
+"natural",
+"rock"
+],
+"name": "Marble Rock 02",
+"tags": [
+"uneven",
+"rock",
+"cracked",
+"weathered",
+"marble",
+"craggy",
+"stone",
+"rock face",
+"chipped",
+"striated",
+"rugged",
+"fissured",
+"rock formation",
+"veined"
+]
+},
+"marble_rock_03": {
+"cats": [
+"rock",
+"outdoor",
+"natural"
+],
+"name": "Marble Rock 03",
+"tags": [
+"uneven",
+"weathered",
+"cracked",
+"worn",
+"rock face",
+"rock",
+"dirty",
+"marble",
+"rock formation",
+"exposed rock",
+"striated",
+"craggy",
+"fissured",
+"veined",
+"geological",
+"stratified",
+"fractured",
+"striations",
+"cliff"
 ]
 },
 "marble_tiles": {
@@ -24305,6 +35558,24 @@
 "consistent",
 "square",
 "waterproof tiles"
+]
+},
+"medieval_blocks_02": {
+"cats": [
+"wall",
+"man made",
+"dirty",
+"outdoor",
+"rock"
+],
+"name": "Medieval Blocks 02",
+"tags": [
+"stones",
+"sandstone",
+"old",
+"weathered",
+"rough",
+"uneven"
 ]
 },
 "medieval_blocks_03": {
@@ -24339,6 +35610,29 @@
 "road",
 "stones",
 "gaps"
+]
+},
+"medieval_blocks_06": {
+"cats": [
+"wall",
+"man made",
+"rock",
+"dirty",
+"outdoor"
+],
+"name": "Medieval Blocks 06",
+"tags": [
+"wall",
+"blocks",
+"rocks",
+"fortress walls",
+"stonework",
+"ancient walls",
+"dungeon",
+"fort",
+"stone blocks",
+"rough",
+"stone wall"
 ]
 },
 "medieval_red_brick": {
@@ -24495,6 +35789,26 @@
 "corroded"
 ]
 },
+"metasequoia_bark": {
+"cats": [
+"natural",
+"bark"
+],
+"name": "Metasequoia Bark",
+"tags": [
+"bark",
+"tree bark",
+"natural",
+"bark texture",
+"forestry",
+"tree",
+"tree trunk",
+"tree texture",
+"nature",
+"organic",
+"metasequoia"
+]
+},
 "mixed_brick_wall": {
 "cats": [
 "wall",
@@ -24598,6 +35912,52 @@
 "weathered"
 ]
 },
+"moon_meteor_01": {
+"cats": [
+"outdoor",
+"sand",
+"terrain",
+"collection: moon"
+],
+"name": "Moon Meteor 01",
+"tags": [
+"rough",
+"dirt",
+"course",
+"exterior",
+"regolith",
+"dusted",
+"meteor",
+"craters",
+"rock",
+"extraterrestrial",
+"space",
+"lunar"
+]
+},
+"moon_meteor_02": {
+"cats": [
+"outdoor",
+"sand",
+"terrain",
+"collection: moon"
+],
+"name": "Moon Meteor 02",
+"tags": [
+"rough",
+"dirt",
+"course",
+"exterior",
+"regolith",
+"dusted",
+"meteor",
+"craters",
+"rock",
+"lunar",
+"extraterrestrial",
+"space"
+]
+},
 "moss_wood": {
 "cats": [
 "wood",
@@ -24678,6 +36038,54 @@
 "pathway"
 ]
 },
+"mossy_rock": {
+"cats": [
+"rock",
+"natural",
+"outdoor",
+"terrain"
+],
+"name": "Mossy Rock",
+"tags": [
+"rough",
+"moss",
+"rock face",
+"cracked",
+"lichen",
+"striations",
+"striated",
+"mosscovered",
+"mossy",
+"uneven",
+"rock"
+]
+},
+"mossy_sandstone": {
+"cats": [
+"wall",
+"man made",
+"sandstone"
+],
+"name": "Mossy Sandstone",
+"tags": [
+"rough",
+"weathered",
+"uneven",
+"old",
+"worn",
+"wall",
+"mosscovered",
+"mossy",
+"mossy ",
+"outdoor",
+"rock",
+"timeworn",
+"weatherbeaten",
+"fortress walls",
+"moss",
+"rocks"
+]
+},
 "mossy_stone_wall": {
 "cats": [
 "wall",
@@ -24701,6 +36109,47 @@
 "dungeon",
 "stonework",
 "dilapidated"
+]
+},
+"mud_cracked_dry_03": {
+"cats": [
+"outdoor",
+"natural",
+"terrain",
+"sand"
+],
+"name": "Mud Cracked Dry 03",
+"tags": [
+"dry",
+"mud",
+"sand",
+"uneven",
+"ground",
+"cracked",
+"cracks",
+"nature"
+]
+},
+"mud_cracked_dry_riverbed_002": {
+"cats": [
+"outdoor",
+"natural",
+"terrain",
+"sand"
+],
+"name": "Mud Cracked Dry Riverbed 002",
+"tags": [
+"weathered",
+"cracked",
+"rough",
+"ground",
+"dry",
+"uneven",
+"mud",
+"cracks",
+"nature",
+"flaked",
+"lake"
 ]
 },
 "mud_forest": {
@@ -24978,6 +36427,76 @@
 "worn"
 ]
 },
+"old_sandstone_02": {
+"cats": [
+"outdoor",
+"man made",
+"sandstone",
+"wall"
+],
+"name": "Old Sandstone 02",
+"tags": [
+"rough",
+"weathered",
+"wall",
+"stone",
+"sandstone",
+"old",
+"worn",
+"chipped",
+"aged",
+"stonework",
+"brown",
+"timeworn"
+]
+},
+"old_stone_wall": {
+"cats": [
+"wall",
+"outdoor"
+],
+"name": "Old Stone Wall",
+"tags": [
+"stone",
+"wall",
+"rock wall",
+"stone wall",
+"fortress walls",
+"stonework",
+"ancient walls",
+"fort",
+"masonry",
+"rough surface",
+"uneven",
+"weathered",
+"weathered stone"
+]
+},
+"old_stone_wall_02": {
+"cats": [
+"wall",
+"rock"
+],
+"name": "Old Stone Wall 02",
+"tags": [
+"rough",
+"weathered",
+"uneven",
+"old",
+"worn",
+"wall",
+"discolored",
+"cracked",
+"chipped",
+"stone",
+"rock",
+"exterior",
+"fortress walls",
+"masonry",
+"stone wall",
+"rock wall"
+]
+},
 "old_wood_floor": {
 "cats": [
 "outdoor",
@@ -25252,6 +36771,26 @@
 "grungy"
 ]
 },
+"palm_bark": {
+"cats": [
+"natural",
+"bark"
+],
+"name": "Palm Bark",
+"tags": [
+"tree",
+"tree bark",
+"tree trunk",
+"palm",
+"bark texture",
+"natural",
+"environment",
+"tropical",
+"bark",
+"trunk",
+"forestry"
+]
+},
 "palm_tree_bark": {
 "cats": [
 "outdoor",
@@ -25268,6 +36807,29 @@
 "damaged",
 "forest",
 "tropical",
+"nature"
+]
+},
+"park_dirt": {
+"cats": [
+"outdoor",
+"natural",
+"terrain",
+"sand"
+],
+"name": "Park Dirt",
+"tags": [
+"sand",
+"park",
+"dirt",
+"leaves",
+"twigs",
+"debris",
+"seaside",
+"ground",
+"damp",
+"pathway",
+"autumn",
 "nature"
 ]
 },
@@ -25909,6 +37471,28 @@
 "coarse"
 ]
 },
+"pebble_ground_01": {
+"cats": [
+"terrain",
+"outdoor",
+"natural",
+"road"
+],
+"name": "Pebble Ground 01",
+"tags": [
+"pebble",
+"stones",
+"even",
+"pebbles",
+"pebbly",
+"sticks",
+"scattered pebbles",
+"small stones",
+"dirt",
+"plant litter",
+"dry leaves"
+]
+},
 "peeling_painted_wall": {
 "cats": [
 "wall",
@@ -26430,6 +38014,80 @@
 "chipped"
 ]
 },
+"quarry_wall": {
+"cats": [
+"outdoor",
+"natural",
+"rock"
+],
+"name": "Quarry Wall",
+"tags": [
+"rough",
+"rock face",
+"wall",
+"rock",
+"quarry",
+"solid",
+"stonework",
+"exterior",
+"mining",
+"quarrying",
+"roughhewn",
+"mining site",
+"quarry stone"
+]
+},
+"quarry_wall_02": {
+"cats": [
+"wall",
+"outdoor",
+"rock"
+],
+"name": "Quarry Wall 02",
+"tags": [
+"rough",
+"wall",
+"rock",
+"quarry",
+"quarry stone",
+"rock face",
+"roughhewn",
+"solid rock",
+"mining",
+"quarrying",
+"mining site",
+"stone wall",
+"stone quarry"
+]
+},
+"rabdentse_ruins_wall": {
+"cats": [
+"outdoor",
+"man made",
+"rock"
+],
+"name": "Rabdentse Ruins Wall",
+"tags": [
+"chipped",
+"wall",
+"weathered",
+"damaged",
+"worn",
+"rocks",
+"rock",
+"dilapidated",
+"fortress walls",
+"rugged",
+"abandoned",
+"historic",
+"stone",
+"crumbling",
+"weatherbeaten",
+"stonework",
+"timeworn",
+"exterior"
+]
+},
 "raked_dirt": {
 "cats": [
 "outdoor",
@@ -26788,6 +38446,58 @@
 "red"
 ]
 },
+"red_laterite_soil_stones": {
+"cats": [
+"outdoor",
+"natural",
+"terrain",
+"rock",
+"road",
+"sand"
+],
+"name": "Red Laterite Soil Stones",
+"tags": [
+"rough",
+"red",
+"laterite",
+"stones",
+"ground",
+"dirt",
+"pebbles",
+"rocks",
+"gravel",
+"debris",
+"nature",
+"pathway",
+"path",
+"rock",
+"brown",
+"chipped"
+]
+},
+"red_mud_stones": {
+"cats": [
+"terrain",
+"outdoor",
+"natural"
+],
+"name": "Red Mud Stones",
+"tags": [
+"mud",
+"dirt",
+"flat",
+"dry",
+"rocks",
+"compact soil",
+"organic debris",
+"roots",
+"gothic",
+"soil",
+"cracked",
+"earthy",
+"plant debris"
+]
+},
 "red_oak_veneer": {
 "cats": [
 "wood",
@@ -26970,6 +38680,235 @@
 "wall"
 ]
 },
+"riet_01": {
+"cats": [
+"roofing",
+"outdoor",
+"man made"
+],
+"name": "Riet 01",
+"tags": [
+"reed",
+"grey",
+"old",
+"village",
+"straw",
+"hut",
+"thatch",
+"rural",
+"medieval"
+]
+},
+"river_small_rocks": {
+"cats": [
+"terrain",
+"rock",
+"natural",
+"outdoor"
+],
+"name": "River Small Rocks",
+"tags": [
+"rough",
+"uneven",
+"stones",
+"rock",
+"pebbles",
+"river",
+"pathway",
+"debris",
+"scattered",
+"ground",
+"broken",
+"costal"
+]
+},
+"rock_01": {
+"cats": [
+"rock",
+"outdoor",
+"terrain",
+"natural"
+],
+"name": "Rock 01",
+"tags": [
+"grey",
+"smooth",
+"rock",
+"stone",
+"gray",
+"weathered",
+"rock face",
+"solid rock"
+]
+},
+"rock_04": {
+"cats": [
+"rock",
+"outdoor",
+"terrain",
+"natural"
+],
+"name": "Rock 04",
+"tags": [
+"rough",
+"uneven",
+"stone",
+"bumpy",
+"rock",
+"rock formation",
+"weathered",
+"dirty",
+"coarse",
+"mossy"
+]
+},
+"rock_05": {
+"cats": [
+"rock",
+"outdoor",
+"terrain",
+"natural"
+],
+"name": "Rock 05",
+"tags": [
+"rough",
+"uneven",
+"old",
+"stone",
+"geological",
+"irregular",
+"rock",
+"pitted",
+"rock face"
+]
+},
+"rock_06": {
+"cats": [
+"rock",
+"outdoor",
+"terrain",
+"natural"
+],
+"name": "Rock 06",
+"tags": [
+"yellow",
+"cliff",
+"rough",
+"rock face",
+"solid rock",
+"rock",
+"striated",
+"geological",
+"exposed rock",
+"uneven",
+"weathered rock",
+"striations"
+]
+},
+"rock_08": {
+"cats": [
+"rock",
+"outdoor",
+"terrain",
+"natural"
+],
+"name": "Rock 08",
+"tags": [
+"rough",
+"rock face",
+"bare",
+"rock",
+"boulder",
+"coarse",
+"geological",
+"stone",
+"uneven"
+]
+},
+"rock_2": {
+"cats": [
+"rock",
+"outdoor",
+"terrain",
+"natural"
+],
+"name": "Rock 2",
+"tags": [
+"rough",
+"stone",
+"dirty",
+"rock face",
+"rock",
+"coarse",
+"geological",
+"uneven"
+]
+},
+"rock_3": {
+"cats": [
+"rock",
+"outdoor",
+"terrain",
+"natural"
+],
+"name": "Rock 3",
+"tags": [
+"grey",
+"seaside",
+"rough",
+"rock face",
+"rock",
+"uneven",
+"boulder",
+"mossy",
+"mossy patches",
+"eroded",
+"grunge"
+]
+},
+"rock_boulder_cracked": {
+"cats": [
+"outdoor",
+"terrain",
+"rock",
+"natural"
+],
+"name": "Rock Boulder Cracked",
+"tags": [
+"rough",
+"weathered",
+"rock face",
+"rock",
+"orange",
+"cliff",
+"cave",
+"stone",
+"uneven",
+"eroded"
+]
+},
+"rock_boulder_dry": {
+"cats": [
+"rock",
+"outdoor",
+"natural",
+"terrain"
+],
+"name": "Rock Boulder Dry",
+"tags": [
+"weathered",
+"chipped",
+"rocks",
+"boulder",
+"stone",
+"flat",
+"damaged",
+"eroded",
+"cracked",
+"rough",
+"uneven"
+]
+},
 "rock_embedded_concrete": {
 "cats": [
 "floor",
@@ -27057,6 +38996,112 @@
 "embedded rock"
 ]
 },
+"rock_face": {
+"cats": [
+"outdoor",
+"terrain",
+"natural",
+"rock",
+"collection: namaqualand"
+],
+"name": "Rock Face",
+"tags": [
+"terrain",
+"landscape",
+"rock face",
+"solid rock",
+"cliff",
+"solid"
+]
+},
+"rock_face_03": {
+"cats": [
+"natural",
+"terrain",
+"rock",
+"outdoor",
+"collection: verdant_trail"
+],
+"name": "Rock Face 03",
+"tags": [
+"rough",
+"rock",
+"cliff",
+"uneven",
+"weathered",
+"wall",
+"cracked",
+"stone",
+"rock face",
+"rugged",
+"chipped",
+"eroded",
+"cracks",
+"rocks"
+]
+},
+"rock_face_04": {
+"cats": [
+"outdoor",
+"natural",
+"rock"
+],
+"name": "Rock Face 04",
+"tags": [
+"rough",
+"uneven",
+"weathered",
+"old",
+"cracked",
+"chipped",
+"rock face",
+"rock",
+"leaves",
+"dry leaves",
+"fallen leaves",
+"cracks",
+"striated",
+"geological"
+]
+},
+"rock_ground": {
+"cats": [
+"terrain",
+"natural",
+"rock",
+"outdoor"
+],
+"name": "Rock Ground",
+"tags": [
+"gravel",
+"rough",
+"broken",
+"rock",
+"ground"
+]
+},
+"rock_ground_02": {
+"cats": [
+"terrain",
+"natural",
+"rock",
+"outdoor"
+],
+"name": "Rock Ground 02",
+"tags": [
+"rough",
+"broken",
+"gravel",
+"ground",
+"scattered plants ",
+"stones",
+"loose stones",
+"dirt",
+"sand",
+"rocks",
+"scattered rocks"
+]
+},
 "rock_path": {
 "cats": [
 "natural",
@@ -27081,6 +39126,48 @@
 "outdoor",
 "outdoors",
 "footpath"
+]
+},
+"rock_pitted_mossy": {
+"cats": [
+"outdoor",
+"rock",
+"terrain",
+"natural",
+"sandstone"
+],
+"name": "Rock Pitted Mossy",
+"tags": [
+"cracked",
+"weathered",
+"rock face",
+"rock",
+"boulder",
+"red",
+"discolored",
+"eroded",
+"moss",
+"stone",
+"uneven",
+"rough",
+"orange"
+]
+},
+"rock_surface": {
+"cats": [
+"natural",
+"rock"
+],
+"name": "Rock Surface",
+"tags": [
+"rough",
+"weathered",
+"discolored",
+"dirty",
+"stone",
+"rock",
+"boulder",
+"coarse"
 ]
 },
 "rock_tile_floor": {
@@ -27128,6 +39215,131 @@
 "stone pathway"
 ]
 },
+"rock_wall": {
+"cats": [
+"wall",
+"rock",
+"outdoor"
+],
+"name": "Rock Wall",
+"tags": [
+"rough",
+"uneven",
+"wall",
+"chipped",
+"rocks",
+"rock",
+"discolored",
+"weathered"
+]
+},
+"rock_wall_02": {
+"cats": [
+"rock",
+"natural",
+"terrain",
+"outdoor"
+],
+"name": "Rock Wall 02",
+"tags": [
+"rough",
+"rock face",
+"bare",
+"rock",
+"uneven",
+"rough  ",
+"discolored",
+"coastal landscape",
+"weathered",
+"eroded",
+"weather-beaten",
+"mossy patches"
+]
+},
+"rock_wall_03": {
+"cats": [
+"outdoor",
+"wall",
+"rock",
+"man made"
+],
+"name": "Rock Wall 03",
+"tags": [
+"rough",
+"uneven",
+"old",
+"weathered",
+"cracked",
+"wall",
+"discolored",
+"stones",
+"brown",
+"rock",
+"stained",
+"chipped",
+"worn"
+]
+},
+"rock_wall_04": {
+"cats": [
+"outdoor",
+"wall",
+"rock",
+"man made"
+],
+"name": "Rock Wall 04",
+"tags": [
+"old",
+"rough",
+"wall",
+"stones",
+"worn",
+"rocks",
+"dirty",
+"weathered",
+"stone",
+"brown",
+"rock"
+]
+},
+"rock_wall_05": {
+"cats": [
+"wall",
+"rock",
+"outdoor"
+],
+"name": "Rock Wall 05",
+"tags": [
+"uneven",
+"rough",
+"weathered",
+"stones",
+"worn",
+"discolored",
+"rocks",
+"wall",
+"moss"
+]
+},
+"rock_wall_06": {
+"cats": [
+"wall",
+"dirty",
+"rock",
+"outdoor"
+],
+"name": "Rock Wall 06",
+"tags": [
+"rough",
+"uneven",
+"stones",
+"wall",
+"rock",
+"chipped",
+"rocks",
+"dry"
+]
+},
 "rock_wall_07": {
 "cats": [
 "outdoor",
@@ -27150,6 +39362,91 @@
 "dungeon",
 "castle",
 "fortress walls"
+]
+},
+"rock_wall_08": {
+"cats": [
+"outdoor",
+"man made",
+"wall",
+"rock"
+],
+"name": "Rock Wall 08",
+"tags": [
+"uneven",
+"rock",
+"rocks",
+"wall",
+"weathered",
+"stone",
+"timeworn",
+"worn",
+"stonework",
+"gray",
+"grey"
+]
+},
+"rock_wall_09": {
+"cats": [
+"wall",
+"rock",
+"man made",
+"dirty"
+],
+"name": "Rock Wall 09",
+"tags": [
+"rough",
+"uneven",
+"wall",
+"rock",
+"rocks",
+"fort",
+"dry",
+"weathered",
+"fortress walls"
+]
+},
+"rock_wall_10": {
+"cats": [
+"outdoor",
+"wall",
+"rock"
+],
+"name": "Rock Wall 10",
+"tags": [
+"uneven",
+"rock",
+"rocks",
+"wall",
+"rocky",
+"cracks",
+"dirt",
+"exterior",
+"stone",
+"hard",
+"earthy",
+"stone wall"
+]
+},
+"rock_wall_11": {
+"cats": [
+"man made",
+"wall",
+"rock"
+],
+"name": "Rock Wall 11",
+"tags": [
+"weathered",
+"wall",
+"discolored",
+"worn",
+"stonework",
+"fortress walls",
+"rocks",
+"rock",
+"outdoor",
+"exterior",
+"weatherbeaten"
 ]
 },
 "rock_wall_12": {
@@ -27232,6 +39529,27 @@
 "coarse"
 ]
 },
+"rock_wall_16": {
+"cats": [
+"wall",
+"outdoor",
+"rock"
+],
+"name": "Rock Wall 16",
+"tags": [
+"rough",
+"weathered",
+"uneven",
+"wall",
+"rock wall",
+"stone blocks",
+"stonework",
+"rock",
+"timeworn",
+"fortress walls",
+"stone wall"
+]
+},
 "rock_wall_17": {
 "cats": [
 "wall",
@@ -27250,6 +39568,181 @@
 "fortress walls",
 "dungeon",
 "embedded rock"
+]
+},
+"rocks_ground_01": {
+"cats": [
+"terrain",
+"natural",
+"outdoor",
+"rock",
+"collection: verdant_trail"
+],
+"name": "Rocks Ground 01",
+"tags": [
+"rough",
+"rock",
+"cracked",
+"stones"
+]
+},
+"rocks_ground_02": {
+"cats": [
+"terrain",
+"natural",
+"outdoor",
+"rock"
+],
+"name": "Rocks Ground 02",
+"tags": [
+"rough",
+"mud",
+"rock",
+"stones",
+"uneven",
+"rocks",
+"scattered rocks",
+"gravel",
+"dirt",
+"exposed rock",
+"earthy",
+"soil"
+]
+},
+"rocks_ground_03": {
+"cats": [
+"terrain",
+"natural",
+"outdoor",
+"rock"
+],
+"name": "Rocks Ground 03",
+"tags": [
+"rocks",
+"rough",
+"stones",
+"uneven",
+"pebbles",
+"pebbly",
+"scattered pebbles",
+"scattered rocks",
+"gravel",
+"gravelly",
+"plant debris"
+]
+},
+"rocks_ground_04": {
+"cats": [
+"terrain",
+"outdoor",
+"rock",
+"natural"
+],
+"name": "Rocks Ground 04",
+"tags": [
+"rocks",
+"rough",
+"smooth",
+"stones",
+"gravel",
+"gravelly",
+"rock",
+"rocky",
+"dirt",
+"cracks",
+"crevice"
+]
+},
+"rocks_ground_05": {
+"cats": [
+"terrain",
+"outdoor",
+"rock",
+"natural"
+],
+"name": "Rocks Ground 05",
+"tags": [
+"rough",
+"rock",
+"gravel",
+"dirt",
+"rocky",
+"soil",
+"uneven",
+"stony",
+"dry",
+"pebbles",
+"stones"
+]
+},
+"rocks_ground_06": {
+"cats": [
+"terrain",
+"outdoor",
+"rock",
+"natural"
+],
+"name": "Rocks Ground 06",
+"tags": [
+"rocks",
+"rough",
+"broken",
+"rock",
+"uneven",
+"gravel",
+"scattered pebbles",
+"scattered rocks",
+"coastal",
+"layered rock"
+]
+},
+"rocks_ground_08": {
+"cats": [
+"terrain",
+"natural",
+"outdoor"
+],
+"name": "Rocks Ground 08",
+"tags": [
+"mud",
+"rough",
+"dry",
+"damp",
+"dirt",
+"rocks",
+"scattered rocks",
+"muddy surface",
+"footprints",
+"gritty",
+"organic",
+"outdoor",
+"terrain",
+"uneven",
+"gravel"
+]
+},
+"rocks_ground_09": {
+"cats": [
+"terrain",
+"natural",
+"outdoor"
+],
+"name": "Rocks Ground 09",
+"tags": [
+"rough",
+"rock",
+"stones",
+"broken",
+"gravel",
+"gravelly",
+"scattered pebbles",
+"scattered rocks",
+"stony",
+"gravelly ground",
+"rocks",
+"rock fragments",
+"loose debris",
+"pebbled"
 ]
 },
 "rocky_gravel": {
@@ -27271,6 +39764,106 @@
 "leaves",
 "ground",
 "uneven"
+]
+},
+"rocky_terrain": {
+"cats": [
+"outdoor",
+"terrain",
+"natural",
+"rock",
+"aerial"
+],
+"name": "Rocky Terrain",
+"tags": [
+"rock face",
+"rocky",
+"solid rock",
+"nature",
+"grass",
+"terrain",
+"wilderness",
+"uneven terrain",
+"mountain",
+"rugged",
+"landscape"
+]
+},
+"rocky_terrain_02": {
+"cats": [
+"outdoor",
+"terrain",
+"natural",
+"aerial"
+],
+"name": "Rocky Terrain 02",
+"tags": [
+"rocky",
+"terrain",
+"uneven terrain",
+"grass",
+"drone",
+"landscape",
+"nature",
+"nature",
+"boulders",
+"wilderness",
+"scenic",
+"mountain",
+"landform",
+"natural landscape"
+]
+},
+"rocky_terrain_03": {
+"cats": [
+"outdoor",
+"natural",
+"rock",
+"aerial",
+"terrain"
+],
+"name": "Rocky Terrain 03",
+"tags": [
+"rocks",
+"aerial",
+"terrain",
+"landscape",
+"natural landscape",
+"nature",
+"boulders",
+"landform",
+"scenic",
+"uneven terrain",
+"wilderness",
+"mountainside",
+"greenery",
+"rocky",
+"ground",
+"earth",
+"nature scene"
+]
+},
+"rocky_trail": {
+"cats": [
+"outdoor",
+"natural",
+"terrain",
+"rock",
+"collection: pine_forest"
+],
+"name": "Rocky Trail",
+"tags": [
+"rough",
+"uneven",
+"stones",
+"rock",
+"gravel",
+"chipped",
+"rocks",
+"nature",
+"path",
+"broken",
+"cliff"
 ]
 },
 "rocky_trail_02": {
@@ -27737,6 +40330,54 @@
 "deteriorated"
 ]
 },
+"rustic_stone_wall": {
+"cats": [
+"outdoor",
+"wall",
+"rock",
+"man made"
+],
+"name": "Rustic Stone Wall",
+"tags": [
+"weathered",
+"old",
+"uneven",
+"wall",
+"rock",
+"rocks"
+]
+},
+"rustic_stone_wall_02": {
+"cats": [
+"man made",
+"outdoor",
+"wall",
+"rock"
+],
+"name": "Rustic Stone Wall 02",
+"tags": [
+"rough",
+"uneven",
+"weathered",
+"wall",
+"rock",
+"old",
+"worn",
+"chipped",
+"damaged",
+"cracked",
+"rocks",
+"cracks",
+"stone",
+"rustic architecture",
+"rugged",
+"exterior",
+"stonework",
+"crumbling",
+"timeworn",
+"rustic"
+]
+},
 "rusty_corrugated_iron": {
 "cats": [
 "metal",
@@ -28103,6 +40744,27 @@
 "plaster"
 ]
 },
+"sandy_gravel": {
+"cats": [
+"outdoor",
+"sand",
+"gravel"
+],
+"name": "Sandy Gravel",
+"tags": [
+"rough",
+"weathered",
+"stones",
+"sand",
+"sandy",
+"gravel",
+"gravelly ground",
+"gravelly texture",
+"gravelly",
+"gritty",
+"coarse"
+]
+},
 "sandy_gravel_02": {
 "cats": [
 "outdoor",
@@ -28185,6 +40847,25 @@
 "floor",
 "cracked",
 "flat"
+]
+},
+"seaside_rock": {
+"cats": [
+"natural",
+"rock"
+],
+"name": "Seaside Rock",
+"tags": [
+"rough",
+"weathered",
+"seaside",
+"rock face",
+"rock",
+"coastal",
+"cliff",
+"shore",
+"solid rock",
+"coastal landscape"
 ]
 },
 "seaworn_sandstone_brick": {
@@ -28793,6 +41474,23 @@
 "stacked"
 ]
 },
+"stacked_stone_wall": {
+"cats": [
+"wall",
+"rock"
+],
+"name": "Stacked Stone Wall",
+"tags": [
+"rock",
+"stonework",
+"wall",
+"exterior wall",
+"stone wall",
+"stone",
+"layered rock",
+"stacked stones"
+]
+},
 "stadium_limestone_gravel_floor": {
 "cats": [
 "outdoor",
@@ -28887,6 +41585,26 @@
 "cement",
 "weathered",
 "terracotta"
+]
+},
+"stone_block_wall": {
+"cats": [
+"wall",
+"outdoor"
+],
+"name": "Stone Block Wall",
+"tags": [
+"rough",
+"stone",
+"wall",
+"stone blocks",
+"ancient walls",
+"fortress walls",
+"stonework",
+"stone wall",
+"weathered",
+"coarse",
+"masonry"
 ]
 },
 "stone_brick_wall_001": {
@@ -29046,6 +41764,23 @@
 "paving"
 ]
 },
+"stone_tile_wall": {
+"cats": [
+"wall",
+"man made"
+],
+"name": "Stone Tile Wall",
+"tags": [
+"stone",
+"wall",
+"walling",
+"stonework",
+"rough",
+"roughhewn",
+"exterior",
+"masonry"
+]
+},
 "stone_tiles": {
 "cats": [
 "man made",
@@ -29112,6 +41847,46 @@
 "walkway"
 ]
 },
+"stone_wall": {
+"cats": [
+"outdoor",
+"rock",
+"wall"
+],
+"name": "Stone Wall",
+"tags": [
+"rough",
+"uneven",
+"weathered",
+"cracked",
+"stones",
+"worn",
+"chipped",
+"dry",
+"rocks",
+"rock",
+"dirty"
+]
+},
+"stone_wall_02": {
+"cats": [
+"wall",
+"man made",
+"rock"
+],
+"name": "Stone Wall 02",
+"tags": [
+"cracked",
+"damaged",
+"weathered",
+"dirty",
+"wall",
+"brown",
+"rough",
+"chipped",
+"old"
+]
+},
 "stone_wall_03": {
 "cats": [
 "outdoor",
@@ -29135,6 +41910,49 @@
 "rocks",
 "concrete",
 "stone"
+]
+},
+"stone_wall_04": {
+"cats": [
+"wall",
+"rock",
+"man made"
+],
+"name": "Stone Wall 04",
+"tags": [
+"weathered",
+"rough",
+"worn",
+"wall",
+"uneven",
+"rocks",
+"rock",
+"fortress walls",
+"sturdy",
+"ancient walls",
+"rugged",
+"durable",
+"fort",
+"stonework"
+]
+},
+"stone_wall_05": {
+"cats": [
+"wall",
+"outdoor"
+],
+"name": "Stone Wall 05",
+"tags": [
+"rough",
+"stone",
+"stonework",
+"wall",
+"ancient walls",
+"worn",
+"timeworn",
+"weatherbeaten",
+"stone tile",
+"stone block"
 ]
 },
 "stony_dirt_path": {
@@ -29318,6 +42136,25 @@
 "grout"
 ]
 },
+"terrain_red_01": {
+"cats": [
+"terrain",
+"natural",
+"outdoor",
+"road",
+"rock"
+],
+"name": "Terrain Red 01",
+"tags": [
+"gravel",
+"stones",
+"rough",
+"pebbles",
+"railroad",
+"pathway",
+"path"
+]
+},
 "terrazzo_tiles": {
 "cats": [
 "tiles"
@@ -29335,6 +42172,54 @@
 "tiled",
 "interior",
 "grid"
+]
+},
+"thatch_roof_angled": {
+"cats": [
+"outdoor",
+"man made",
+"roofing"
+],
+"name": "Thatch Roof Angled",
+"tags": [
+"rough",
+"thatch",
+"reed",
+"roof",
+"roofing",
+"structure",
+"structural",
+"weathered",
+"straw",
+"grass",
+"hut",
+"medieval",
+"village",
+"house",
+"hay"
+]
+},
+"tiger_rock": {
+"cats": [
+"collection: namaqualand",
+"rock",
+"terrain",
+"natural",
+"outdoor"
+],
+"name": "Tiger Rock",
+"tags": [
+"cliff",
+"boulder",
+"rock face",
+"cave",
+"weathered",
+"landscape",
+"solid rock",
+"mountain",
+"solid",
+"rugged",
+"granite"
 ]
 },
 "tiled_floor_001": {
@@ -29371,6 +42256,27 @@
 "old"
 ]
 },
+"trident_maple_bark": {
+"cats": [
+"natural",
+"bark"
+],
+"name": "Trident Maple Bark",
+"tags": [
+"tree",
+"tree bark",
+"bark",
+"tree bark texture",
+"tree trunk",
+"nature",
+"botanical",
+"outdoor",
+"trident maple",
+"forest",
+"organic",
+"landscape"
+]
+},
 "volcanic_herringbone_01": {
 "cats": [
 "outdoor",
@@ -29396,6 +42302,21 @@
 "rustic",
 "aged",
 "antique"
+]
+},
+"volcanic_rock_tiles": {
+"cats": [
+"wall",
+"man made"
+],
+"name": "Volcanic Rock Tiles",
+"tags": [
+"wall",
+"rocks",
+"rock",
+"mosaic",
+"rough",
+"volcanic rock"
 ]
 },
 "wall_bricks_plaster": {
@@ -30801,6 +43722,29 @@
 "damaged",
 "plasterconcrete",
 "deteriorating"
+]
+},
+"worn_rock_natural_01": {
+"cats": [
+"outdoor",
+"natural",
+"terrain",
+"rock",
+"sandstone"
+],
+"name": "Worn Rock Natural 01",
+"tags": [
+"weathered",
+"yellow",
+"rock face",
+"rock",
+"flat",
+"brown",
+"boulder",
+"cliff",
+"chipped",
+"nature",
+"costal"
 ]
 },
 "worn_shutter": {
