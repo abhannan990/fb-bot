@@ -134,7 +134,7 @@ road = box("road", (160, 7.0, 0.2), (0, 0, -0.1), muddy(pbr("cobble", "cobblesto
 for s in (-1, 1):
     box("pavement", (160, 1.0, 0.16), (0, s * 3.7, 0.0), pbr("pave", "grey_stone_path" if os.path.exists(f"{PH}/tex/grey_stone_path") else "white_sandstone_bricks", 1.2, (0.7, 0.68, 0.64)))
     box("kerb", (160, 0.2, 0.2), (0, s * 3.2, 0.0), pbr("kerb", "white_sandstone_bricks", 0.8, (0.75, 0.73, 0.7)))
-box("ground", (400, 400, 0.2), (0, 0, -0.25), muddy(pbr("grass", "sparse_grass", 3.0, (0.8, 0.85, 0.7)), 0.2, 0.1))
+box("ground", (400, 400, 0.2), (0, 0, -0.25), pbr("grass", "leafy_grass", 2.5, (0.75, 0.9, 0.6)))
 # mud/water puddles on the road: glossy dark decals
 x = -70
 seed = 1
@@ -208,8 +208,8 @@ for dy in (-0.5, 0.5):
 # ---------------- lights / world ----------------
 w = bpy.data.worlds.new("w"); S.world = w; w.use_nodes = True; N = w.node_tree.nodes
 env = N.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(f"{PH}/hdri/kloppenheim_07_puresky_2k.hdr")
-w.node_tree.links.new(env.outputs["Color"], N["Background"].inputs["Color"]); N["Background"].inputs["Strength"].default_value = 1.0
-bpy.ops.object.light_add(type="SUN", rotation=(math.radians(40), 0, math.radians(100))); sun = bpy.context.object; sun.data.energy = 6.0
+w.node_tree.links.new(env.outputs["Color"], N["Background"].inputs["Color"]); N["Background"].inputs["Strength"].default_value = 1.5
+bpy.ops.object.light_add(type="SUN", rotation=(math.radians(32), 0, math.radians(215))); sun = bpy.context.object; sun.data.energy = 6.0
 sun.data.color = (1.0, 0.93, 0.82); sun.data.angle = math.radians(1.5)
 # ---------------- models ----------------
 def load_glb(slug, length=None, loc=(0, 0, 0), rotz=0.0):
@@ -259,11 +259,14 @@ def flames(loc, r, h, seed):
     L.new(tc.outputs["Object"], mp.inputs["Vector"]); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.6; nz.inputs["Detail"].default_value = 8; nz.inputs["Distortion"].default_value = 0.6
     L.new(mp.outputs[0], nz.inputs["Vector"])
     sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])
-    hz = N.new("ShaderNodeMapRange"); L.new(sep.outputs[2], hz.inputs[0]); hz.inputs[1].default_value = -h / 2; hz.inputs[2].default_value = h / 2; hz.inputs[3].default_value = 0.45; hz.inputs[4].default_value = -0.25
-    ad = N.new("ShaderNodeMath"); ad.operation = "ADD"; L.new(nz.outputs["Fac"], ad.inputs[0]); L.new(hz.outputs[0], ad.inputs[1])
-    th = N.new("ShaderNodeMapRange"); L.new(ad.outputs[0], th.inputs[0]); th.inputs[1].default_value = 0.78; th.inputs[2].default_value = 1.05; th.clamp = True
+    hz = N.new("ShaderNodeMapRange"); L.new(sep.outputs[2], hz.inputs[0]); hz.inputs[1].default_value = -h / 2; hz.inputs[2].default_value = h / 2; hz.inputs[3].default_value = 0.45; hz.inputs[4].default_value = -0.75
+    rl = N.new("ShaderNodeVectorMath"); rl.operation = "LENGTH"; cxy = N.new("ShaderNodeCombineXYZ"); L.new(sep.outputs[0], cxy.inputs[0]); L.new(sep.outputs[1], cxy.inputs[1]); L.new(cxy.outputs[0], rl.inputs[0])
+    rr_ = N.new("ShaderNodeMapRange"); L.new(rl.outputs["Value"], rr_.inputs[0]); rr_.inputs[1].default_value = 0; rr_.inputs[2].default_value = r; rr_.inputs[3].default_value = 0.1; rr_.inputs[4].default_value = -0.45
+    ad0 = N.new("ShaderNodeMath"); ad0.operation = "ADD"; L.new(nz.outputs["Fac"], ad0.inputs[0]); L.new(rr_.outputs[0], ad0.inputs[1])
+    ad = N.new("ShaderNodeMath"); ad.operation = "ADD"; L.new(ad0.outputs[0], ad.inputs[0]); L.new(hz.outputs[0], ad.inputs[1])
+    th = N.new("ShaderNodeMapRange"); L.new(ad.outputs[0], th.inputs[0]); th.inputs[1].default_value = 0.68; th.inputs[2].default_value = 1.0; th.clamp = True
     pw = N.new("ShaderNodeMath"); pw.operation = "POWER"; L.new(th.outputs[0], pw.inputs[0]); pw.inputs[1].default_value = 1.6
-    em = N.new("ShaderNodeMath"); em.operation = "MULTIPLY"; L.new(pw.outputs[0], em.inputs[0]); em.inputs[1].default_value = 14
+    em = N.new("ShaderNodeMath"); em.operation = "MULTIPLY"; L.new(pw.outputs[0], em.inputs[0]); em.inputs[1].default_value = 22
     L.new(em.outputs[0], vol.inputs["Emission Strength"]); vol.inputs["Density"].default_value = 0.0
     bb = N.new("ShaderNodeBlackbody"); L.new(pw.outputs[0], bb.inputs[0]) if False else None; bb.inputs[0].default_value = 1500; L.new(bb.outputs[0], vol.inputs["Emission Color"])
     o.data.materials.append(m)
@@ -279,15 +282,22 @@ if A.shot == "street":   # calm: the column parked in the street, crews outside
     for i, xx in enumerate((4, 13.5, 23)): load_glb("cromwell", 6.4, (xx, -1.0, 0), 0)
     for (sx, sy, rz) in ((1.2, -2.6, 2.1), (2.0, -2.9, -2.4), (10.5, -2.8, 1.4), (17.5, 1.1, 3.3)): _sol((sx, sy, 0.08 if abs(sy) > 2.5 else 0), rz)
     look((-7, 1.6, 1.65), (12, -1.0, 1.4), 40, 2.8, 12)
-elif A.shot == "tiger":   # the Tiger comes round the far end of the street
-    load_glb("tiger1_miron", 6.3, (34, 0.6, 0), math.radians(180))
-    smoke((20, -1, 0), 2.0, 16, 1.0, 0.03, 2, fire=True); load_glb("cromwell", 6.4, (20, -1.0, 0), math.radians(170))
-    look((2, -2.2, 0.7), (34, 0.3, 1.9), 55, 3.5, 32)
+elif A.shot == "tiger":   # the Tiger comes down the street past a burning Cromwell
+    load_glb("tiger1_miron", 6.3, (31, 0.6, 0), math.radians(-90))
+    load_glb("cromwell", 6.4, (20, -2.2, 0), math.radians(200)); flames((19.4, -2.4, 1.7), 0.8, 3.2, 2); smoke((19.4, -2.4, 2.2), 1.5, 20, 1.2, 0.03, 2)
+    smoke((44, 1.0, 0), 3.5, 14, 0.25, 0.3, 9)   # light dust haze behind the Tiger
+    look((-2, 2.2, 0.6), (31, 0.2, 2.0), 55, 4.0, 33)
 elif A.shot == "burn":
     load_glb("cromwell", 6.4, (10, -1.2, 0), math.radians(160)); smoke((10, -1.2, 1.0), 1.8, 18, 1.3, 0.025, 3, fire=True)
     load_glb("cromwell", 6.4, (24, 0.8, 0), math.radians(185)); smoke((24, 0.8, 1.0), 1.5, 14, 0.9, 0.05, 4)
     _sol((3, 2.3, 0), -0.6)
     look((-3, 2.8, 1.5), (12, -0.6, 2.8), 35, 4.0, 6)
+elif A.shot == "crew":   # medium shot: crewman by his Cromwell, sun on the turret, DOF street behind
+    load_glb("cromwell", 6.4, (4, -1.0, 0), math.radians(-20)); load_glb("cromwell", 6.4, (15, -1.0, 0), 0)
+    _sol((0.9, 0.9, 0), -2.2)
+    look((-2.6, 3.0, 1.55), (1.0, 0.6, 1.5), 65, 2.0, 4.0)
+    bpy.ops.object.light_add(type="AREA", location=(-2.0, 2.6, 2.2)); fl = bpy.context.object; fl.data.size = 3; fl.data.energy = 260; fl.data.color = (1, 0.92, 0.82)
+    fl.rotation_euler = (Vector((0.9, 0.9, 1.6)) - fl.location).to_track_quat("-Z", "Y").to_euler()
 elif A.shot == "roof":
     for i, xx in enumerate((-20, -10, 0, 10, 20)): load_glb("cromwell", 6.4, (xx, -1.0 if i % 2 else 1.0, 0), math.radians(180))
     smoke((30, 0, 0), 2.5, 22, 1.0, 0.03, 5, fire=True)

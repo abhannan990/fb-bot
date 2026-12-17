@@ -23,3 +23,11 @@ bb4098bdeec84cfbaf0476540662dd37 chapel   # St. Guevroc Chapel - Loïc Norgeot (
 7ae49e2042f447dc983a567b85423b8e carrier   # Universal Carrier - artfletch (by, 81742 faces)
 c903938af7f347dc9c64cda035e9f7ab firefly   # M4 Sherman Firefly - barking_dogo (by, 328246 faces)
 # 17 Dec re-run (push race)
+# 17 Dec Villers-Bocage trees + street props
+fe67c886eebf4bcb988d7c45e69995ad trees_collection   # Realistic Trees Collection - Jungle Jim (by, 127660 faces)
+8d39b6807e0c4e81a86481df1d1aabea tree_birch   # Realistic tree - Garecra (by, 317129 faces)
+df487c1ace6f4b8e9808499cca68ac60 poplar_lombardy   # Realistic HD Lombardy poplar (16/75) - PlantCatalog (by, 84645 faces)
+ec7c1d301bbc43dca5fe5f0650148d13 poplar_lp   # POPLAR TREE - HIGHT TEXTURE LOW-POLY MODEL - T_i_a_D (by, 5762 faces)
+ee74fcdacb694abfb444cbcc5954526a bicycle   # Retro Peugot Bicycle - flewfatoo (by, 254137 faces)
+eb41c6490a5546269055916029e623ee cart_wood   # Wooden Cart - Filip (by, 3428 faces)
+1c130992d2d64b4ba127ba1df6735229 cart_horse   # Cart and horse - Depro777 (by, 12234 faces)
