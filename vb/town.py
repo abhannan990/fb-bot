@@ -145,19 +145,30 @@ for s in (-1, 1):
         house(x + w / 2, w, random.uniform(7, 9), fl, s, seed); seed += 1; x += w + (0 if random.random() < 0.8 else random.uniform(2, 5))
 # weeds: hair grass along the wall bases and in the kerb gutter
 GRASSM = flat("weed", (0.16, 0.24, 0.07), 0.6)
-def weeds(y, wdt, n, ln, seed):
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, y, 0.09)); o = bpy.context.object; o.scale = (150, wdt, 1)
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); o.data.materials.append(GRASSM); o.data.materials.append(GRASSM)
-    ps = o.modifiers.new("hair", "PARTICLE_SYSTEM").particle_system; st = ps.settings; st.type = "HAIR"; st.count = n; st.hair_length = ln
-    st.use_advanced_hair = True; st.use_rotations = True; st.child_type = "INTERPOLATED"; st.child_percent = 12; st.rendered_child_count = 12
-    st.child_length = 0.8; st.child_length_threshold = 0.4; st.roughness_endpoint = 0.12; st.roughness_2 = 0.08; st.clump_factor = 0.4
-    st.root_radius = 0.004; st.tip_radius = 0.0; st.radius_scale = 1.0; st.material = 1; ps.seed = seed
-    st.use_modifier_stack = False; st.distribution = "RAND"
-    o.visible_camera = True; o.data.materials[0] = flat("invis", (0.1, 0.1, 0.08), 0.9)
-    return o
+def weeds(y, wdt, n, ln, seed, x0=-75, x1=75):
+    """clumps of grass blades as real triangles (no particles): n clumps along a strip"""
+    rnd = random.Random(seed); bm = bmesh.new()
+    for i in range(n):
+        cx = rnd.uniform(x0, x1); cy = y + rnd.uniform(-wdt / 2, wdt / 2)
+        if rnd.random() < 0.35: continue   # gaps
+        for k in range(rnd.randint(6, 18)):
+            ang = rnd.uniform(0, math.tau); r = rnd.uniform(0, 0.08); bx, by = cx + math.cos(ang) * r, cy + math.sin(ang) * r
+            h = ln * rnd.uniform(0.4, 1.3); lean = rnd.uniform(0, 0.5); la = rnd.uniform(0, math.tau); w = rnd.uniform(0.006, 0.014)
+            px_, py_ = -math.sin(la) * w, math.cos(la) * w
+            v1 = bm.verts.new((bx - px_, by - py_, 0.07)); v2 = bm.verts.new((bx + px_, by + py_, 0.07))
+            v3 = bm.verts.new((bx + math.cos(la) * lean * h, by + math.sin(la) * lean * h, 0.07 + h))
+            bm.faces.new((v1, v2, v3))
+    me = bpy.data.meshes.new("weeds"); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new("weeds", me); bpy.context.collection.objects.link(o)
+    m = bpy.data.materials.new("weed"); m.use_nodes = True; N = m.node_tree.nodes; bsdf = N["Principled BSDF"]
+    oi = N.new("ShaderNodeObjectInfo"); geo = N.new("ShaderNodeNewGeometry"); ramp = N.new("ShaderNodeValToRGB")
+    noise = N.new("ShaderNodeTexNoise"); noise.inputs["Scale"].default_value = 3.0; m.node_tree.links.new(geo.outputs["Position"], noise.inputs["Vector"])
+    ramp.color_ramp.elements[0].color = (0.10, 0.17, 0.04, 1); ramp.color_ramp.elements[1].color = (0.42, 0.40, 0.16, 1)
+    m.node_tree.links.new(noise.outputs["Fac"], ramp.inputs["Fac"]); m.node_tree.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.55; bsdf.inputs["Subsurface Weight"].default_value = 0.0
+    o.data.materials.append(m); return o
 for s_ in (-1, 1):
-    weeds(s_ * 4.12, 0.18, 6000, 0.28, 3 + s_)
-    weeds(s_ * 3.02, 0.12, 4000, 0.12, 7 + s_)
+    weeds(s_ * 4.1, 0.22, 2600, 0.32, 3 + s_)
+    weeds(s_ * 3.08, 0.10, 1500, 0.14, 7 + s_)
 # telegraph poles + wires
 POLE = pbr("pole", "rough_pine_door", 1.0, (0.4, 0.33, 0.27))
 tops = []
