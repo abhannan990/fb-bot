@@ -1,0 +1,55 @@
+{
+ "title": "Why Goalkeepers Wear Different Colours",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does the goalkeeper never match their own team?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The keeper is the only player allowed to use their hands.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But only inside their own box.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "If anyone else handles it, that's a foul.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So the referee must spot the keeper in a second.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The rule book says their kit must stand out.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's why the keeper always looks different...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
