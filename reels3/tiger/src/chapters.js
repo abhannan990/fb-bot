@@ -424,7 +424,7 @@ const ch7 = chapter(7, ({ makeStage, W, H }) => {
     shafts.forEach(([s, ox, oz]) => { s.position.set(x + ox, 2.2, oz); });
     let gfx = '';
     segs(tt, [
-      [0, u => { c.fov = 30; look(c, V(x + 18, 9.5, 18 - u * 2), V(x + 10, 3, 0)); }],
+      [0, u => { c.fov = 32; look(c, V(x - 12 + u * 2, 9.5, 12), V(x - 1, 6.0, -5)); }],
       [T(48), u => { c.fov = 34; look(c, V(30, 9, 16), V(10, 5, -18)); }],
       [T(48) + 3.6, u => { c.fov = 30; look(c, V(x + 7, h + 2.6, 7), V(x, h + 1.5, 0)); }],
       [T(49), u => { c.fov = 30; look(c, V(x - 10, h + 5.5, 9), V(x - 1.5, h + 2.6, -0.3)); }],
@@ -454,14 +454,22 @@ const ch8 = chapter(8, ({ makeStage, W, H }) => {
   const crew = crewD.map(([n, x, y, z, col]) => { const m = seated(col); m.position.set(x, y, z); scene.add(m); return m; });
   // Sherman flanking set (top view): same studio, Sherman drives round
   const sh = model('sherman2'); scene.add(sh); sh.visible = false;
+  // top-view set: lit concrete pad, turret sweep wedge, Sherman path ring
+  const top = new THREE.Group(); scene.add(top); top.visible = false;
+  const pad = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshStandardMaterial({ map: noiseTex('#6a6c66', '#585a55', { rep: 10 }), roughness: 0.9 })); pad.rotation.x = -Math.PI / 2; pad.position.y = 0.01; pad.receiveShadow = true; top.add(pad);
+  const path = new THREE.Mesh(new THREE.RingGeometry(10.85, 11.15, 96), new THREE.MeshBasicMaterial({ color: 0x7fb4ff, transparent: true, opacity: 0.5 })); path.rotation.x = -Math.PI / 2; path.position.y = 0.03; top.add(path);
+  const wedgeM = new THREE.MeshBasicMaterial({ color: 0xff3b30, transparent: true, opacity: 0.45, side: THREE.DoubleSide }); let wedge = null;
+  const topL = new THREE.DirectionalLight(0xfff4e6, 2.2); topL.position.set(-6, 30, 8); top.add(topL); const topA = new THREE.HemisphereLight(0xdde6f0, 0x404040, 0.9); top.add(topA);
   const c = cam(W, H, 30);
   return { scene, camera: c, update(lt, tt) {
-    const real = tt > T(56) - 0.1; metal.forEach(([m, o]) => m.material = real ? o : xm); crew.forEach(m => m.visible = !real);
+    const real = tt > T(56) - 0.1; top.visible = tt > T(57) - 0.1; metal.forEach(([m, o]) => m.material = real ? o : xm); crew.forEach(m => m.visible = !real);
     // highlight: dim others
     const focus = tt < T(53) ? -1 : tt < T(54) ? 0 : tt < T(55) ? 1 : tt < T(56) ? 2 : -1;
     crew.forEach((m, i) => m.children.forEach(k => k.material.opacity = focus < 0 || i === focus || (focus === 2 && i > 2) ? 0.95 : 0.18));
     // slow turret: 6 deg/s (about a minute per circle)
     const turnT = Math.max(0, tt - (T(57) - 0.5)); tur.rotation.y = tt > T(56) ? -turnT * (Math.PI * 2 / 60) : 0;
+    if (top.visible) { const ang = Math.max(0.001, turnT * (Math.PI * 2 / 60)); if (wedge) { top.remove(wedge); wedge.geometry.dispose(); }
+      wedge = new THREE.Mesh(new THREE.CircleGeometry(9, 48, Math.PI / 2 - 0.0, -ang), wedgeM); wedge.rotation.x = -Math.PI / 2; wedge.position.y = 0.04; wedge.rotation.z = -Math.PI / 2; top.add(wedge); }
     sh.visible = tt > T(58) - 0.1; const a = -0.6 - (tt - T(58)) * 0.32; sh.position.set(Math.cos(a) * 11, 0, Math.sin(a) * 11); sh.rotation.y = Math.atan2(Math.cos(a), Math.sin(a));
     let gfx = '';
     segs(tt, [
@@ -470,7 +478,7 @@ const ch8 = chapter(8, ({ makeStage, W, H }) => {
       [T(54), u => { c.fov = 28; look(c, V(7.5, 6.5, 5 - u), V(2.0, 0.9, 0.4)); }],
       [T(55), u => { c.fov = 30; const an = lerp(-2.2, -0.9, u); look(c, V(Math.cos(an) * 7, 6.5, Math.sin(an) * 7), V(-0.2, 1.3, 0)); }],
       [T(56), u => { c.fov = 30; look(c, V(9, 4 + u, 9), V(0, 1.6, 0)); }],
-      [T(57), u => { c.fov = 34; look(c, V(0.01, 36, 0), V(0, 0, 0)); }],
+      [T(57), u => { c.fov = 40; look(c, V(0.01, 37 - u * 2, 3), V(0, 0, 0.5)); }],
     ]);
     c.updateMatrixWorld(true);
     if (tt > T(53) && tt < T(56)) { const list = focus === 2 ? [2, 3, 4] : [focus]; const pos = { 0: [880, 160], 1: [880, 160], 2: [900, 120], 3: [180, 150], 4: [900, 520] };
