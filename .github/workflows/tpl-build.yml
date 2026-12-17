@@ -22,7 +22,8 @@ jobs:
           import glob, json, os, sys, subprocess
           want = sys.argv[1].split() if len(sys.argv) > 1 and sys.argv[1].strip() else sorted(glob.glob('tpl/*/*.json'))
           built = set(subprocess.run(['git', 'ls-tree', '--name-only', 'HEAD', 'previews/reels3/'], capture_output=True, text=True).stdout.split())
-          todo = [s for s in want if os.path.exists(s) and f"previews/reels3/{json.load(open(s)).get('reel')}.mp4" not in built][:24]
+          forced = len(sys.argv) > 1 and bool(sys.argv[1].strip())
+          todo = [s for s in want if os.path.exists(s) and (forced or f"previews/reels3/{json.load(open(s)).get('reel')}.mp4" not in built)][:24]
           print('specs=' + json.dumps(todo))
           E
           cat $GITHUB_OUTPUT

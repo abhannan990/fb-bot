@@ -131,5 +131,9 @@ function s_zoom(i, ms) {
     return { bloom: 0.3, exposure: 1.0, dof: { focus: Math.max(0.2, d * lerp(1.0, 0.45, u)), aperture: 0.0015, maxblur: 0.006 } }; } };
 }
 const T = { hero: s_hero, pair: s_pair, stamp: s_stamp, count: s_count, swap: s_swap, zoom: s_zoom };
-export const SHOTS = SPEC.beats.map((b, i) => ({ start: B(i), end: B(i) + D(i), build: ({ makeStage }) => (T[b.scene] || s_hero)(i, makeStage),
+// universal hook (reelcheck WEAK HOOK): whatever the first scene is, the camera whips in around the subject during the first 0.8 s
+function hooked(sh) { const up = sh.update.bind(sh), T0 = new THREE.Vector3(0, 0.13, 0), v = new THREE.Vector3();
+  sh.update = (t, g) => { const r = up(t, g), k = easeOut(range(t, 0, 0.8)); if (k < 1) { const c = sh.camera; v.copy(c.position).sub(T0);
+    v.applyAxisAngle(new THREE.Vector3(0, 1, 0), (1 - k) * 1.5).multiplyScalar(1 + (1 - k) * 0.9); v.y += (1 - k) * 0.25; c.position.copy(T0).add(v); c.lookAt(T0); } return r; }; return sh; }
+export const SHOTS = SPEC.beats.map((b, i) => ({ start: B(i), end: B(i) + D(i), build: ({ makeStage }) => { const sh = (T[b.scene] || s_hero)(i, makeStage); return i === 0 ? hooked(sh) : sh; },
   cuts: nAng(D(i)) === 3 ? [D(i) / 3, D(i) * 2 / 3] : nAng(D(i)) === 2 ? [D(i) / 2] : [] }));
