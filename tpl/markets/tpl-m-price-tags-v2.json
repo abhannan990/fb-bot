@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-price-tags-v2",
+ "channel": "markets",
+ "title": "Before Price Tags, You Had to Haggle",
+ "description": "Shops used to have no fixed prices: every buyer bargained with the clerk. Quaker shopkeepers believed one fair price for everyone, and in the 1860s big stores like Wanamaker's in Philadelphia spread printed price tags. Tags also let stores hire clerks who didn't need to bargain.\n\nDo you still haggle anywhere?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "price tag",
+  "shopping history",
+  "money facts",
+  "haggling"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 247,
+  "mode": "minor",
+  "bpm": 106
+ },
+ "story": "Who invented price tags? -> haggling for everything -> Quakers wanted one fair price -> big stores made tags normal",
+ "beats": [
+  {
+   "text": "What did shops do before price tags existed?",
+   "scene": "swap",
+   "a": "coin pile",
+   "b": "price tag",
+   "word": "price",
+   "label": "NO PRICE TAGS?"
+  },
+  {
+   "text": "Every buyer haggled with the clerk.",
+   "scene": "pair",
+   "a": "shopping bag",
+   "b": "cash register",
+   "op": "VS",
+   "word": "haggled"
+  },
+  {
+   "text": "Two people could pay two different prices for the same thing.",
+   "scene": "count",
+   "a": "dress",
+   "n": 2,
+   "tag": "2 PRICES",
+   "word": "different"
+  },
+  {
+   "text": "Quaker shopkeepers said that wasn't fair.",
+   "scene": "stamp",
+   "a": "law book",
+   "stamp": "UNFAIR",
+   "word": "fair",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Big stores in the eighteen sixties printed one price for everyone.",
+   "scene": "hero",
+   "a": "clothes rack",
+   "tag": "ONE PRICE",
+   "word": "everyone"
+  },
+  {
+   "text": "Now any new clerk could sell without bargaining.",
+   "scene": "swap",
+   "a": "red x",
+   "b": "green tick",
+   "word": "without"
+  },
+  {
+   "text": "So that little tag ended the haggling...",
+   "scene": "hero",
+   "a": "price tag",
+   "tag": "$9.99",
+   "word": "tag"
+  }
+ ]
+}

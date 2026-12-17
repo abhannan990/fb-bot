@@ -48,3 +48,9 @@ markets | tpl-m-euro-bridges | The Bridges on Euro Notes Didn't Exist
 markets | tpl-m-milk-back | Why the Milk Is Always at the Back
 markets | tpl-m-pygg-bank | Why Piggy Banks Are Shaped Like Pigs
 markets | tpl-m-receipt-fade | Why Shop Receipts Fade to Blank
+cooking | tpl-c-banana-bag-v2 | Put a Banana in a Paper Bag
+football | tpl-f-goal-yards-v2 | Why a Goal Is 7.32 Metres Wide
+factory | tpl-h-bulb-gas-v2 | What's Inside an Old Light Bulb?
+factory | tpl-h-cardboard-wave-v2 | Why Cardboard Has a Wavy Middle
+markets | tpl-m-price-tags-v2 | Before Price Tags, You Had to Haggle
+markets | tpl-m-troy-ounce-v2 | Why Gold Uses a Heavier Ounce
