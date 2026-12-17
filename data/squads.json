@@ -12,10 +12,26 @@
   "Ibrar Ahmad",
   "Jason Holder",
   "Matthew Tromp",
+  "Michael Pepper",
   "Moeen Ali",
+  "Qais Ahmad",
   "Sunil Narine",
   "Tahir Zaman",
   "Usman Tariq"
+ ],
+ "Adelaide Strikers": [
+  "Ben Stokes",
+  "Haris Rauf",
+  "Harry Nielsen",
+  "Henry Thornton",
+  "Jason Sangha",
+  "Jerrssis Wadia",
+  "Lachlan Bangs",
+  "Liam Scott",
+  "Lloyd Pope",
+  "Mackenzie Harvey",
+  "Mark Chapman",
+  "Matthew Short"
  ],
  "Australia": [
   "Alex Carey",
@@ -107,6 +123,7 @@
   "Liam Livingstone",
   "Sagar Kalyan",
   "Shubham Ranjane",
+  "Tabraiz Shamsi",
   "Wahidullah Zadran"
  ],
  "India": [
@@ -116,11 +133,13 @@
   "Jasprit Bumrah",
   "KL Rahul",
   "Kuldeep Yadav",
+  "Mohammed Siraj",
   "Nitish Kumar Reddy",
   "Ravindra Jadeja",
   "Rohit Sharma",
   "Shubman Gill",
-  "Virat Kohli"
+  "Virat Kohli",
+  "Washington Sundar"
  ],
  "India Women": [
   "Deepti Sharma",
@@ -128,9 +147,12 @@
   "Jemimah Rodrigues",
   "Jintimani Kalita",
   "Kranti Gaud",
+  "Pratika Rawal",
+  "Prema Rawat",
   "Richa Ghosh",
   "Sayali Satghare",
   "Shafali Verma",
+  "Shree Charani",
   "Smriti Mandhana",
   "Sneh Rana",
   "Yastika Bhatia"
@@ -251,16 +273,21 @@
  ],
  "South Africa Women": [
   "Alexandra Candler",
+  "Anneke Bosch",
   "Annerie Dercksen",
+  "Ayabonga Khaka",
   "Caitlin Wyngaard",
   "Eliz-Mari Marx",
   "Karabo Meso",
   "Laura Wolvaardt",
   "Marizanne Kapp",
+  "Nadine de Klerk",
   "Nondumiso Shangase",
   "Nonkululeko Mlaba",
   "Oluhle Siyo",
-  "Sune Luus"
+  "Sinalo Jafta",
+  "Sune Luus",
+  "Tazmin Brits"
  ],
  "Sri Lanka": [
   "Asitha Fernando",
@@ -274,6 +301,20 @@
   "Pathum Nissanka",
   "Pavan Rathnayake",
   "Wanindu Hasaranga"
+ ],
+ "Sydney Thunder": [
+  "Cameron Bancroft",
+  "Chris Green",
+  "Daniel Sams",
+  "David Warner",
+  "Hugo Burdon",
+  "Lockie Ferguson",
+  "Matthew Gilkes",
+  "Nic Maddinson",
+  "Sam Billings",
+  "Sam Konstas",
+  "Tanveer Sangha",
+  "Trent Boult"
  ],
  "West Indies Women": [
   "Aaliyah Alleyne",
