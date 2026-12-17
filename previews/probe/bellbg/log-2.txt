@@ -1,0 +1,4 @@
+fail 0 HTTP Error 503: Service Unavailable
+fail 1 HTTP Error 402: Payment Required
+fail 2 HTTP Error 402: Payment Required
+fail 3 HTTP Error 503: Service Unavailable
