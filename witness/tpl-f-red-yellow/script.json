@@ -1,0 +1,55 @@
+{
+ "title": "A Traffic Light Gave Us Red Cards",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does football use a red card and a yellow card?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "At the nineteen sixty-six World Cup, players didn't know they'd been booked.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Some found out from the next day's newspaper.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "A referee was driving home when a traffic light changed.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Yellow means careful. Red means stop.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The cards were first shown at the nineteen seventy World Cup.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's how a traffic light became a red card...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
