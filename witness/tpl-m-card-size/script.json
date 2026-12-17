@@ -1,0 +1,55 @@
+{
+ "title": "Why Every Bank Card Is 85.6 mm Wide",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why is every bank card on Earth exactly the same size?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "They follow one world rule.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Eighty-five point six by fifty-four millimetres.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So every cash machine slot takes it.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Every wallet pocket fits it too.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Your card works in a shop on the other side of the world.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That one size is why it fits anywhere...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

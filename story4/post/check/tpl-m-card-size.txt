@@ -1,0 +1,4 @@
+{"file": "tpl-m-card-size.mp4", "dur": 23.5, "fps": 24.0, "frames": 564, "res_med": -0.77, "soft_frac": 0.053, "luma_med": 143.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.7, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 1.11, "first_s_cut": false, "shots": 10, "avg_shot_s": 2.35, "flicker_max": 25.3, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.8, "start_db": -15.0, "pass": false}
+FAIL tpl-m-card-size.mp4
+  - FAIL WEAK HOOK: first second barely moves
+  - warn FLICKER: brightness jump 25.3 without a cut
