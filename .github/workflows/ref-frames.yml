@@ -1,0 +1,18 @@
+name: Reference video frames
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["research/ref/ids.txt", "research/ref/frames.py"]
+permissions:
+  contents: write
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python3 research/ref/frames.py
+      - name: Save
+        run: |
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add research/ref && git commit -qm "ref frames [skip ci]" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
