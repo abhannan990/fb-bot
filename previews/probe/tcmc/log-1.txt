@@ -1,0 +1,3 @@
+HF_TOKEN set: True
+ok 6.4 s
+saved previews/probe/tcmc/zimg-face2.png 971014
