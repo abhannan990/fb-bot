@@ -148,3 +148,48 @@ export function armourMat({ mantletX = 1.0 } = {}) {
       vec3 o = c * sh + (1.0 - hit) * f * vec3(0.2, 0.5, 0.9);
       gl_FragColor = vec4(pow(o, vec3(2.2)), 1.0); }` });
 }
+
+// ---------- timeline helpers ----------
+export const clamp01 = x => Math.max(0, Math.min(1, x));
+export const seg = (t, a, b) => clamp01((t - a) / (b - a));
+export const ease = x => x * x * (3 - 2 * x);
+export const easeOut = x => 1 - Math.pow(1 - x, 3);
+export const lerp = (a, b, k) => a + (b - a) * k;
+export const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+// camera shake: small noise offset that decays from t0
+export function shake(cam, t, t0, amp = 0.15, dur = 0.8) { const k = t < t0 ? 0 : Math.exp(-(t - t0) * 6 / dur) * (t - t0 < dur ? 1 : 0); if (!k) return; cam.position.x += Math.sin(t * 91) * amp * k; cam.position.y += Math.sin(t * 77 + 1) * amp * k; cam.rotation.z += Math.sin(t * 63) * 0.02 * k; }
+// muzzle flash rig at a point facing dir: call .set(k) each frame (0 = off)
+export function muzzle(scene, pos, dir, size = 1) {
+  const g = new THREE.Group(); scene.add(g); g.position.copy(pos);
+  const mk = (c, sx, sy, rot) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: c, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, rotation: rot })); s.userData.s = [sx, sy]; g.add(s); return s; };
+  const parts = [mk(0xffa040, 4.2, 1.3, 0), mk(0xfff2d0, 1.4, 0.8, 0), mk(0xff8a30, 0.7, 2.2, 0.5), mk(0xff8a30, 0.7, 2.2, -0.5)];
+  const L = new THREE.PointLight(0xffa050, 0, 40, 1.5); g.add(L);
+  return { g, set(k) { g.visible = k > 0.01; parts.forEach((p, i) => { p.scale.set(p.userData.s[0] * size * (0.6 + 0.4 * k), p.userData.s[1] * size * (0.6 + 0.4 * k), 1); p.material.opacity = k; p.position.copy(dir).multiplyScalar(i === 0 ? 0.9 * size : 0.3 * size); }); L.intensity = 60 * k * size; } };
+}
+// explosion: fireball + smoke column; .set(age) with age in s since the hit (<0 = off)
+export function boom(scene, pos, size = 1, seed = 5) {
+  const g = new THREE.Group(); g.position.copy(pos); scene.add(g); let s = seed; const rn = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const fire = [], sm = [];
+  for (let i = 0; i < 14; i++) { const p = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: i % 3 ? 0xff7a20 : 0xffd080, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); p.userData.v = V3(rn() - 0.5, rn() * 0.9 + 0.2, rn() - 0.5); g.add(p); fire.push(p); }
+  for (let i = 0; i < 22; i++) { const p = smokeSprite(0x2a2622); p.userData.v = V3((rn() - 0.5) * 0.5, 0.6 + rn() * 0.9, (rn() - 0.5) * 0.5); p.userData.r = rn(); g.add(p); sm.push(p); }
+  const L = new THREE.PointLight(0xff8030, 0, 60, 1.4); L.position.y = 1.5; g.add(L);
+  return { g, set(a) { g.visible = a >= 0; if (a < 0) return;
+    fire.forEach(p => { const k = Math.exp(-a * 2.2); p.position.copy(p.userData.v).multiplyScalar(size * (0.5 + a * 2.5)); p.position.y += size; p.scale.setScalar(size * (2 + a * 3) * (0.4 + k)); p.material.opacity = Math.min(1, k * 1.4); });
+    sm.forEach(p => { const age = Math.max(0, a - p.userData.r * 0.6); p.position.copy(p.userData.v).multiplyScalar(size * age * 1.6); p.position.y += size * 1.2; p.scale.setScalar(size * (1.2 + age * 1.3)); p.material.opacity = Math.min(0.75, age * 1.5) * (a < 0.05 ? 0 : 1); });
+    L.intensity = 200 * size * Math.exp(-a * 1.5) * (0.85 + 0.15 * Math.sin(a * 40)); } };
+}
+export function smokeSprite(color = 0x3a3a40) { return new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTexP(), color, transparent: true, depthWrite: false })); }
+let smP = null; function smokeTexP() { if (smP) return smP; const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d'); let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 14; i++) { const x = 40 + r() * 48, y = 40 + r() * 48, rr = 20 + r() * 30; const gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }
+  smP = new THREE.CanvasTexture(cv); return smP; }
+// tracer streak along a line, .set(k) 0..1 position of the head
+export function tracer(scene, a, b, color = 0xffd080, len = 6) {
+  const g = new THREE.BufferGeometry().setFromPoints([a.clone(), a.clone()]); const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: new THREE.Color(color).multiplyScalar(4), transparent: true, blending: THREE.AdditiveBlending, toneMapped: false })); scene.add(l);
+  const d = b.clone().sub(a), D = d.length(); d.normalize();
+  return { l, set(k) { l.visible = k > 0 && k < 1; const h = a.clone().addScaledVector(d, D * k), tl = a.clone().addScaledVector(d, Math.max(0, D * k - len)); const p = g.attributes.position; p.setXYZ(0, tl.x, tl.y, tl.z); p.setXYZ(1, h.x, h.y, h.z); p.needsUpdate = true; } };
+}
+// spark burst that animates: .set(age)
+export function sparkBurst(scene, pos, dir, { n = 70, len = 1.8, seed = 4 } = {}) {
+  const l = sparks(scene, pos, dir, { n, len, seed }); const f = flare(scene, pos, 0xffd890, 1, 8); const L = f.userData.light;
+  return { set(a) { const on = a >= 0 && a < 0.7; l.visible = f.visible = on; if (!on) { L.intensity = 0; return; } const k = Math.exp(-a * 5); l.scale.setScalar(0.3 + a * 1.6); l.position.copy(pos).multiplyScalar(1 - (0.3 + a * 1.6)); l.material.opacity = k; f.scale.setScalar(1.2 * k + 0.1); L.intensity = 25 * k; } };
+}

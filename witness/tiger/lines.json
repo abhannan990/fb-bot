@@ -1,0 +1,548 @@
+[
+{
+"i": 0,
+"ch": 1,
+"text": "Night. Somewhere in the fields of Europe, a Sherman crew fires first.",
+"t0": 3.0,
+"t1": 7.523
+},
+{
+"i": 1,
+"ch": 1,
+"text": "The shell hits the steel... and bounces off.",
+"t0": 8.073,
+"t1": 11.017
+},
+{
+"i": 2,
+"ch": 1,
+"text": "Then the long gun slowly turns towards them.",
+"t0": 11.567,
+"t1": 14.809
+},
+{
+"i": 3,
+"ch": 1,
+"text": "For Allied tank crews, there was no worse sight than this.",
+"t0": 15.359,
+"t1": 19.071
+},
+{
+"i": 4,
+"ch": 1,
+"text": "Allied soldiers feared it so much, they often reported every German tank they saw as a Tiger.",
+"t0": 19.621,
+"t1": 26.491
+},
+{
+"i": 5,
+"ch": 1,
+"text": "This is the Tiger. Fifty-seven tonnes of steel. Only one thousand, three hundred and forty-seven were ever built.",
+"t0": 27.041,
+"t1": 34.849
+},
+{
+"i": 6,
+"ch": 1,
+"text": "So how did it actually work? Let's take it apart.",
+"t0": 35.399,
+"t1": 38.791
+},
+{
+"i": 7,
+"ch": 2,
+"text": "It's 1941. German tanks roll into the Soviet Union, and they meet something they did not expect.",
+"t0": 41.991,
+"t1": 50.204
+},
+{
+"i": 8,
+"ch": 2,
+"text": "The KV-1. German shells hit it again and again, and bounce off.",
+"t0": 50.754,
+"t1": 55.789
+},
+{
+"i": 9,
+"ch": 2,
+"text": "And the T-34. Fast, sloped and tough, racing past them across the snow.",
+"t0": 56.339,
+"t1": 62.227
+},
+{
+"i": 10,
+"ch": 2,
+"text": "Germany needed a heavy tank, and it needed it fast.",
+"t0": 62.777,
+"t1": 66.489
+},
+{
+"i": 11,
+"ch": 2,
+"text": "Two companies raced to build it. Henschel, and Porsche.",
+"t0": 67.039,
+"t1": 70.985
+},
+{
+"i": 12,
+"ch": 2,
+"text": "Porsche's design used a complicated petrol-electric drive. Henschel's was simpler.",
+"t0": 71.535,
+"t1": 77.807
+},
+{
+"i": 13,
+"ch": 2,
+"text": "Henschel won. In the summer of 1942, the first Tigers rolled into battle.",
+"t0": 78.357,
+"t1": 85.205
+},
+{
+"i": 14,
+"ch": 3,
+"text": "Let's start with its skin.",
+"t0": 88.405,
+"t1": 90.197
+},
+{
+"i": 15,
+"ch": 3,
+"text": "Many tanks of the war used sloped armour. The Tiger mostly did not.",
+"t0": 90.747,
+"t1": 95.825
+},
+{
+"i": 16,
+"ch": 3,
+"text": "It was a big steel box, and the idea was simple. Make the walls too thick to break.",
+"t0": 96.375,
+"t1": 102.327
+},
+{
+"i": 17,
+"ch": 3,
+"text": "The front plate. One hundred millimetres of steel.",
+"t0": 102.877,
+"t1": 106.354
+},
+{
+"i": 18,
+"ch": 3,
+"text": "The sides. Eighty millimetres.",
+"t0": 106.904,
+"t1": 109.421
+},
+{
+"i": 19,
+"ch": 3,
+"text": "The roof, where shells rarely hit. Just twenty-five.",
+"t0": 109.971,
+"t1": 113.555
+},
+{
+"i": 20,
+"ch": 3,
+"text": "And the mantlet, the steel shield around the gun. Up to two hundred millimetres.",
+"t0": 114.105,
+"t1": 119.311
+},
+{
+"i": 21,
+"ch": 3,
+"text": "Many Allied tank guns of the time could not get through that front at normal fighting ranges.",
+"t0": 119.861,
+"t1": 126.453
+},
+{
+"i": 22,
+"ch": 3,
+"text": "Crews watched their shells spark off and fly away.",
+"t0": 127.003,
+"t1": 130.459
+},
+{
+"i": 23,
+"ch": 4,
+"text": "But armour was only half the story. The other half was the gun.",
+"t0": 133.659,
+"t1": 137.989
+},
+{
+"i": 24,
+"ch": 4,
+"text": "The eight point eight centimetre KwK thirty-six.",
+"t0": 138.539,
+"t1": 142.742
+},
+{
+"i": 25,
+"ch": 4,
+"text": "It grew out of Germany's famous eighty-eight anti-aircraft gun, built to hit planes flying high and fast.",
+"t0": 143.292,
+"t1": 150.481
+},
+{
+"i": 26,
+"ch": 4,
+"text": "On the ground, that meant a very flat, very fast shot.",
+"t0": 151.031,
+"t1": 154.871
+},
+{
+"i": 27,
+"ch": 4,
+"text": "Inside the turret, the gunner looked through his sight, put the triangle mark on the target, and fired.",
+"t0": 155.421,
+"t1": 161.907
+},
+{
+"i": 28,
+"ch": 4,
+"text": "Each round was almost a metre long, and the loader pushed the next one in by hand.",
+"t0": 162.457,
+"t1": 167.918
+},
+{
+"i": 29,
+"ch": 4,
+"text": "Hit first, from far away. That was the Tiger's whole idea.",
+"t0": 168.468,
+"t1": 172.713
+},
+{
+"i": 30,
+"ch": 5,
+"text": "Now. How do you move fifty-seven tonnes?",
+"t0": 175.913,
+"t1": 178.559
+},
+{
+"i": 31,
+"ch": 5,
+"text": "At the back sits a Maybach V12 petrol engine. Early Tigers had six hundred and fifty horsepower. From the two hundred and fifty-first tank, a bigger engine gave about seven hundred.",
+"t0": 179.109,
+"t1": 192.015
+},
+{
+"i": 32,
+"ch": 5,
+"text": "The power runs forward, under the turret, to a gearbox at the front.",
+"t0": 192.565,
+"t1": 197.216
+},
+{
+"i": 33,
+"ch": 5,
+"text": "Eight gears forward, four in reverse, and the gearbox was semi-automatic.",
+"t0": 197.766,
+"t1": 202.865
+},
+{
+"i": 34,
+"ch": 5,
+"text": "And the driver did not pull two big levers, like in most tanks of the time.",
+"t0": 203.415,
+"t1": 208.449
+},
+{
+"i": 35,
+"ch": 5,
+"text": "He turned a steering wheel.",
+"t0": 208.999,
+"t1": 211.09
+},
+{
+"i": 36,
+"ch": 5,
+"text": "A fifty-seven tonne tank, steered like a car.",
+"t0": 211.64,
+"t1": 215.053
+},
+{
+"i": 37,
+"ch": 5,
+"text": "On a road it could reach about forty-five kilometres an hour. Later the engine was limited to around thirty-eight, to stop it breaking.",
+"t0": 215.603,
+"t1": 224.521
+},
+{
+"i": 38,
+"ch": 6,
+"text": "Now look at the wheels. They overlap, like plates stacked in a rack.",
+"t0": 227.721,
+"t1": 232.179
+},
+{
+"i": 39,
+"ch": 6,
+"text": "This spread the huge weight, and gave a smoother ride.",
+"t0": 232.729,
+"t1": 236.249
+},
+{
+"i": 40,
+"ch": 6,
+"text": "But in winter, mud and snow packed in between them, and could freeze solid overnight.",
+"t0": 236.799,
+"t1": 242.389
+},
+{
+"i": 41,
+"ch": 6,
+"text": "And if an inner wheel broke, the crew might have to remove up to nine other wheels just to reach it. That could take ten hours.",
+"t0": 242.939,
+"t1": 251.28
+},
+{
+"i": 42,
+"ch": 6,
+"text": "Then there was the railway problem.",
+"t0": 251.83,
+"t1": 254.113
+},
+{
+"i": 43,
+"ch": 6,
+"text": "The Tiger was three point five five metres wide. The limit for German trains was three point one five.",
+"t0": 254.663,
+"t1": 262.257
+},
+{
+"i": 44,
+"ch": 6,
+"text": "So every Tiger had two sets of tracks.",
+"t0": 262.807,
+"t1": 265.837
+},
+{
+"i": 45,
+"ch": 6,
+"text": "Wide battle tracks, seventy-two and a half centimetres, for the fight. Narrow ones, fifty-two centimetres, for the train.",
+"t0": 266.387,
+"t1": 274.92
+},
+{
+"i": 46,
+"ch": 6,
+"text": "Before a train journey, the crew swapped them. And on arrival, they swapped them back.",
+"t0": 275.47,
+"t1": 280.718
+},
+{
+"i": 47,
+"ch": 7,
+"text": "Here is something most people never knew.",
+"t0": 283.918,
+"t1": 286.734
+},
+{
+"i": 48,
+"ch": 7,
+"text": "Many bridges could not hold fifty-seven tonnes. So the Tiger was built to drive under the river instead.",
+"t0": 287.284,
+"t1": 294.58
+},
+{
+"i": 49,
+"ch": 7,
+"text": "The crew sealed every hatch, and raised a tall snorkel pipe to feed air to the engine.",
+"t0": 295.13,
+"t1": 300.911
+},
+{
+"i": 50,
+"ch": 7,
+"text": "It could cross water about four metres deep, completely under the surface.",
+"t0": 301.461,
+"t1": 306.56
+},
+{
+"i": 51,
+"ch": 7,
+"text": "But it was expensive and complicated. Only the first four hundred and ninety-five Tigers had it.",
+"t0": 307.11,
+"t1": 314.065
+},
+{
+"i": 52,
+"ch": 8,
+"text": "Inside, five men worked shoulder to shoulder.",
+"t0": 317.265,
+"t1": 320.422
+},
+{
+"i": 53,
+"ch": 8,
+"text": "At the front left, the driver, with his steering wheel.",
+"t0": 320.972,
+"t1": 324.535
+},
+{
+"i": 54,
+"ch": 8,
+"text": "Next to him, the radio operator, who also fired the hull machine gun.",
+"t0": 325.085,
+"t1": 330.311
+},
+{
+"i": 55,
+"ch": 8,
+"text": "In the turret, the gunner on the left, the commander behind and above him, and the loader on the right, feeding the gun.",
+"t0": 330.861,
+"t1": 338.093
+},
+{
+"i": 56,
+"ch": 8,
+"text": "And here is a weakness. The turret was heavy, and the early turret drive was slow.",
+"t0": 338.643,
+"t1": 343.977
+},
+{
+"i": 57,
+"ch": 8,
+"text": "A full circle took about a minute.",
+"t0": 344.527,
+"t1": 347.044
+},
+{
+"i": 58,
+"ch": 8,
+"text": "A faster enemy tank could get around to the Tiger's side before its gun caught up.",
+"t0": 347.594,
+"t1": 353.418
+},
+{
+"i": 59,
+"ch": 9,
+"text": "All of this came at a price.",
+"t0": 356.618,
+"t1": 358.602
+},
+{
+"i": 60,
+"ch": 9,
+"text": "One Tiger cost about two hundred and ninety thousand Reichsmarks.",
+"t0": 359.152,
+"t1": 363.995
+},
+{
+"i": 61,
+"ch": 9,
+"text": "For the same money, Germany could build almost three Panzer fours.",
+"t0": 364.545,
+"t1": 368.961
+},
+{
+"i": 62,
+"ch": 9,
+"text": "It was thirsty too. With five hundred and forty litres of fuel, it could go about one hundred and ninety-five kilometres on a road, and only about one hundred and ten across country.",
+"t0": 369.511,
+"t1": 381.948
+},
+{
+"i": 63,
+"ch": 9,
+"text": "Germany built one thousand, three hundred and forty-seven Tigers. The Allies built tens of thousands of tanks.",
+"t0": 382.498,
+"t1": 390.221
+},
+{
+"i": 64,
+"ch": 10,
+"text": "Training crews for such a complex machine was a problem too.",
+"t0": 393.421,
+"t1": 397.837
+},
+{
+"i": 65,
+"ch": 10,
+"text": "So the army did something unusual. It gave them a book full of jokes and cartoons.",
+"t0": 398.387,
+"t1": 404.339
+},
+{
+"i": 66,
+"ch": 10,
+"text": "The Tigerfibel. A Tiger primer, written so that young crews would actually read the rules.",
+"t0": 404.889,
+"t1": 411.139
+},
+{
+"i": 67,
+"ch": 10,
+"text": "Look after your machine. Save fuel. Aim carefully. All taught with drawings and rhymes.",
+"t0": 411.689,
+"t1": 417.919
+},
+{
+"i": 68,
+"ch": 11,
+"text": "So what happened to the Tigers? Almost all of them were destroyed in the war.",
+"t0": 421.119,
+"t1": 426.068
+},
+{
+"i": 69,
+"ch": 11,
+"text": "But one survived.",
+"t0": 426.618,
+"t1": 428.154
+},
+{
+"i": 70,
+"ch": 11,
+"text": "April 1943, Tunisia. A British Churchill tank fires. A lucky shot jams the Tiger's turret, and the crew climbs out and leaves it.",
+"t0": 428.704,
+"t1": 439.584
+},
+{
+"i": 71,
+"ch": 11,
+"text": "The British capture it almost undamaged, and call it Tiger one-three-one.",
+"t0": 440.134,
+"t1": 445.083
+},
+{
+"i": 72,
+"ch": 11,
+"text": "Today it lives in the Tank Museum in England. It is the only Tiger in the world that still runs.",
+"t0": 445.633,
+"t1": 452.716
+},
+{
+"i": 73,
+"ch": 11,
+"text": "On special Tiger Days, the museum starts it up, and drives it out in front of the crowds.",
+"t0": 453.266,
+"t1": 459.261
+},
+{
+"i": 74,
+"ch": 11,
+"text": "It even starred in the film Fury, in 2014.",
+"t0": 459.811,
+"t1": 464.397
+},
+{
+"i": 75,
+"ch": 12,
+"text": "Heavy, slow to turn, and expensive. But almost impossible to stop from the front.",
+"t0": 467.597,
+"t1": 473.315
+},
+{
+"i": 76,
+"ch": 12,
+"text": "So, if you had to go to war in one of them. The Tiger, or the Sherman?",
+"t0": 473.865,
+"t1": 478.729
+},
+{
+"i": 77,
+"ch": 12,
+"text": "Tell us in the comments.",
+"t0": 479.279,
+"t1": 481.049
+}
+]
