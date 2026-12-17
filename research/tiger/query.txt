@@ -4,3 +4,4 @@ Panzerkampfwagen VI Tiger museum
 Tiger tank Saumur
 Tiger I Tankfest
 Sherman tank museum colour
+# retry with slow downloads
