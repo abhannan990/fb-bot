@@ -7,11 +7,20 @@ import { V, cam, place } from './anim.js';
 
 await loadCast(['real_dad', 'real_mom', 'real_grandpa', 'real_grandma', 'real_teen', 'real_girl']);
 const QS = new URLSearchParams(location.search), PASS = QS.get('pass') || 'flat';
-export const DURATION = QS.has('clip') ? 6 : 2;
+const SCN = QS.get('scene');
+export const DURATION = SCN === 'bell1' ? 20 : QS.has('clip') ? 6 : 2;
 export const CAPTIONS = [], LABELS = [], FADES = [];
 
 const GRAD = (() => { const g = new THREE.DataTexture(new Uint8Array([120, 120, 120, 255, 255, 255, 255, 255]), 2, 1); g.minFilter = g.magFilter = THREE.NearestFilter; g.needsUpdate = true; return g; })();
 const GRADC = (() => { const g = new THREE.DataTexture(new Uint8Array([200, 200, 200, 255, 255, 255, 255, 255]), 2, 1); g.minFilter = g.magFilter = THREE.NearestFilter; g.needsUpdate = true; return g; })();
+// acting: ARKit face presets (MakeHuman has 22 targets; Left names drive both sides here)
+export const EMO = {
+  calm: {}, joy: { mouthSmileLeft: 0.75, eyeSquintLeft: 0.35, eyeSquintRight: 0.35, browOuterUpLeft: 0.2, browOuterUpRight: 0.2 },
+  shock: { eyeWideLeft: 1, eyeWideRight: 1, jawOpen: 0.32, browInnerUp: 0.9, browOuterUpLeft: 0.8, browOuterUpRight: 0.8, mouthStretchLeft: 0.25 },
+  fear: { eyeWideLeft: 0.7, eyeWideRight: 0.7, browInnerUp: 1, mouthStretchLeft: 0.7, mouthPressLeft: 0.3, jawOpen: 0.08, noseSneerLeft: 0.15, noseSneerRight: 0.15 },
+  grief: { browInnerUp: 1, browDownLeft: 0.2, browDownRight: 0.2, mouthFrownLeft: 0.55, mouthRollLower: 0.12, mouthShrugUpper: 0.3, eyeSquintLeft: 0.45, eyeSquintRight: 0.45, eyeBlinkLeft: 0.3, eyeBlinkRight: 0.3 },
+  resolve: { browDownLeft: 0.55, browDownRight: 0.55, mouthPressLeft: 0.6, eyeSquintLeft: 0.3, eyeSquintRight: 0.3, noseSneerLeft: 0.1, noseSneerRight: 0.1 } };
+export const emoMix = (a, b, k) => { const o = {}; for (const n of new Set([...Object.keys(EMO[a]), ...Object.keys(EMO[b])])) o[n] = (EMO[a][n] || 0) * (1 - k) + (EMO[b][n] || 0) * k; return o; };
 const curl = (p, a, ax = (QS.get('cax') || 'x')) => { for (const k of ['LeftHandFinger1', 'RightHandFinger1', 'LeftFingerBase', 'RightFingerBase']) { const b = p.B[k]; if (b) b.rotation[ax] += (/Left/.test(k) ? 1 : -1) * a * (QS.has('cneg') ? -1 : 1) * (/Base/.test(k) ? 0.3 : 1); } };
 let _lace = null; const LACE = () => _lace || (_lace = (() => { const N = 512, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d'); x.fillStyle = '#f7f3ec'; x.fillRect(0, 0, N, N);
   x.strokeStyle = 'rgba(190,180,170,0.4)'; x.lineWidth = 2; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const cx = i * 64 + (j % 2) * 32 + 16, cy = j * 64 + 16; for (let k = 0; k < 5; k++) { const a = k / 5 * 6.283; x.beginPath(); x.ellipse(cx + Math.cos(a) * 7, cy + Math.sin(a) * 7, 6, 3.5, a, 0, 6.283); x.stroke(); } x.beginPath(); x.arc(cx, cy, 2.5, 0, 6.3); x.stroke(); }
@@ -37,7 +46,8 @@ function flatten(p, cols) {
     if (m.map && /suit|shirt|pant|dress|jacket|shoe/.test(n)) { let c = null; for (const [re, cc] of cols.cloth) if (re.test(n)) { c = cc; break; } if (c === null) return;
       const img = m.map.image, cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height; const x = cv.getContext('2d'); x.filter = 'grayscale(1) brightness(2.2) contrast(0.7)'; x.drawImage(img, 0, 0); x.filter = 'none';
       x.globalCompositeOperation = 'multiply'; x.fillStyle = '#' + new THREE.Color(c).getHexString(); x.fillRect(0, 0, cv.width, cv.height);
-      if (cols.lace && /suit|dress/.test(n)) { x.globalCompositeOperation = 'source-over'; x.globalAlpha = 0.5; x.drawImage(LACE().image, 0, 0, cv.width, cv.height); }
+      if (cols.lace) { x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.fillStyle = '#f2eee8'; x.fillRect(0, 0, cv.width, cv.height); }   // bride: plain ivory (no T-shirt print)
+      if (cols.lace && /suit|dress|shirt/.test(n)) { x.globalCompositeOperation = 'source-over'; x.globalAlpha = 0.35; x.drawImage(LACE().image, 0, 0, cv.width, cv.height); }
       const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.flipY = m.map.flipY; tx.wrapS = m.map.wrapS; tx.wrapT = m.map.wrapT; o.material = m.clone(); o.material.map = tx; o.material.color = new THREE.Color(0xffffff); } });
     for (const eg of (p.B.Head.userData.eyes || [])) eg.children[1] && eg.children[1].material.color.set(cols.iris || 0x4a3626); return; }
   p.root.traverse(o => { if (!o.isMesh || !o.material) return; const m = o.material, n = (o.name + ' ' + m.name).toLowerCase(); o.userData.mname = m.name;
@@ -74,13 +84,13 @@ function uniform(p, scene) {
   const hitF = (dx, y, mesh, off) => { const o = nk.clone().addScaledVector(X, dx); o.y = y; rc.set(o.clone().addScaledVector(F, 0.6), F.clone().negate()); const h = rc.intersectObject(mesh, false)[0]; return h ? h.point.addScaledVector(F, off) : null; };
   const out = new THREE.Group();
   // khaki shirt in the V + dark olive tie
-  const S = [], T = []; for (let i = 0; i <= 11; i++) { const y = nk.y - 0.02 - i * 0.017; const rs = [], rt = []; for (let j = -6; j <= 6; j++) rs.push(hitF(j * 0.012, y, body, 0.003)); for (let j = -2; j <= 2; j++) { const w = 0.011 + Math.min(i, 12) * 0.0012; rt.push(hitF(j / 2 * w, y, body, 0.007)); } S.push(rs); T.push(rt); }
-  out.add(grid(S, toon(0xa89a6e, { side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 8 })), grid(T, toon(0x4a4530, { side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 })));
+  const S = [], T = []; for (let i = 0; i <= 11; i++) { const y = nk.y - 0.02 - i * 0.017; const rs = [], rt = []; for (let j = -6; j <= 6; j++) rs.push(hitF(j * 0.012, y, body, i < 4 ? 0.009 : 0.004)); for (let j = -2; j <= 2; j++) { const w = 0.011 + Math.min(i, 12) * 0.0012; rt.push(hitF(j / 2 * w, y, body, 0.007)); } S.push(rs); T.push(rt); }
+  if (QS.get('shade') !== 'real') out.add(grid(S, toon(0xa89a6e, { side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 8 })), grid(T, toon(0x4a4530, { side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 })));
   // tie knot
-  const kn = hitF(0, nk.y - 0.035, body, 0.012); if (kn) { const k = new THREE.Mesh(new THREE.SphereGeometry(0.016, 12, 8), toon(0x4a4530)); k.scale.set(1, 0.9, 0.6); k.position.copy(kn); out.add(k); }
+  const kn = hitF(0, nk.y - 0.035, body, 0.012); if (kn && QS.get('shade') !== 'real') { const k = new THREE.Mesh(new THREE.SphereGeometry(0.016, 12, 8), toon(0x4a4530)); k.scale.set(1, 0.9, 0.6); k.position.copy(kn); out.add(k); }
   // brass buttons down the closed front + pocket flaps
   for (let i = 0; i < 4; i++) { const b = hitF(0.004, nk.y - 0.3 - i * 0.085, jacket, 0.003); if (!b) continue; const m = new THREE.Mesh(new THREE.SphereGeometry(0.009, 12, 8), toon(0xc9a24a)); m.scale.z = 0.5; m.position.copy(b); m.quaternion.copy(q); out.add(m); }
-  for (const sx of [-1, 1]) { const R = []; for (let i = 0; i <= 3; i++) { const row = []; for (let j = 0; j <= 5; j++) row.push(hitF(sx * (0.055 + j * 0.013), nk.y - 0.17 - i * 0.012 - (j === 0 || j === 6 ? 0 : 0), jacket, 0.004)); R.push(row); } out.add(grid(R, toon(0x5e5d3b, { side: THREE.DoubleSide }))); }
+  for (const sx of [-1, 1]) { const R = []; for (let i = 0; i <= 3; i++) { const row = []; for (let j = 0; j <= 5; j++) row.push(hitF(sx * (0.055 + j * 0.013), nk.y - 0.17 - i * 0.012 - (j === 0 || j === 6 ? 0 : 0), jacket, 0.004)); R.push(row); } out.add(grid(R, toon(QS.get('shade') === 'real' ? 0x2c2e1c : 0x5e5d3b, { side: THREE.DoubleSide }))); }
   // gold collar pins
   for (const sx of [-1, 1]) { const b = hitF(sx * 0.075, nk.y - 0.07, jacket, 0.004); if (b) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.003, 16), toon(0xd8b050)); m.position.copy(b); m.quaternion.setFromUnitVectors(V(0, 1, 0), F); out.add(m); } }
   // brown leather belt with brass buckle (ring around the jacket at the waist)
@@ -212,9 +222,21 @@ function s_couple({ makeStage }) {
     const CL = QS.has('clip'); const sm = (a, b) => { const k = Math.min(1, Math.max(0, (t - a) / (b - a))); return k * k * (3 - 2 * k); };
     const talk = (a, b) => t > a && t < b ? Math.max(0, Math.sin((t - a) * 17) * 0.5 + Math.sin((t - a) * 7.3) * 0.3) : 0;
     const blink = (...ts) => ts.some(x => Math.abs(t - x) < 0.07) ? 1 : 0;
-    if (CL) { J.setPose({ ...RELAX, head: [-0.12 - 0.04 * sm(1, 1.8), -0.1 + 0.3 * sm(1, 1.8), 0.05 * sm(1, 1.8)], neck: [-0.04, 0.1 * sm(1, 1.8), 0] }); J.setFace({ smile: 0.05 + 0.5 * sm(2.2, 2.8) - 0.3 * sm(3.2, 3.4), jaw: talk(3.2, 4.6) * 0.5, blink: blink(0.6, 2.9, 5.2), look: [0.15 * sm(1, 1.6), -0.05] }); }
-    else { J.setPose({ ...RELAX, head: [ST ? -0.3 : 0.1, 0.0, 0], neck: [ST ? 0 : 0.05, 0, 0], stand: ST ? { hip: 0.02, knee: 0.08, free: 'l' } : undefined }); J.setFace({ smile: 0.15, look: [0.0, -0.05] }); } J.reach('l', J.root.localToWorld(V(0.03, 0.97, 0.17))); J.reach('r', J.root.localToWorld(V(-0.02, 0.95, 0.18)));
-    if (CL) { C.setPose({ ...RELAX, head: [-0.3 + 0.3 * sm(1.5, 2.2), 0.05, 0.06], neck: [-0.08 + 0.06 * sm(1.5, 2.2), 0, 0] }); C.setFace({ smile: 0.15 + 0.45 * sm(2.2, 2.7), jaw: talk(4.8, 5.9) * 0.45, blink: blink(1.2, 3.6), look: [0, -0.35 + 0.35 * sm(1.5, 2.1)], wide: 0.3 * sm(3.3, 3.6) - 0.3 * sm(4.4, 4.8) }); }
+    // ===== THE BELL scene 1 (20 s): "I do" -> war bell -> joy turns to shock, fear, grief =====
+    const S1 = SCN === 'bell1', BELL = [7.0, 10.2, 13.4, 16.6];   // bell strikes
+    const emoAt = (keys) => { let i = 0; while (i < keys.length - 1 && t >= keys[i + 1][0]) i++; const [t0, a] = keys[i], nx = keys[i + 1]; if (!nx) return EMO[a]; const [t1, b, d = 0.6] = nx; return emoMix(a, b, sm(t1 - d, t1)); };
+    const flinch = Math.max(0, ...BELL.map(b => t > b && t < b + 0.5 ? Math.sin((t - b) / 0.5 * Math.PI) : 0));
+    const actJ = () => { const turn = sm(9.0, 10.0) - sm(12.6, 13.6);          // looks back toward the doors (the bell), then back to her
+      J.setPose({ ...RELAX, head: [-0.6 + 0.12 * sm(9, 10) - 0.15 * sm(13.8, 14.6) - 0.05 * flinch, -0.9 * turn, 0.04], neck: [0.02 * flinch, -0.5 * turn, 0], chest: [0, -0.15 * turn, 0], stand: { hip: 0.02, knee: 0.08, free: 'l' } });
+      const e = emoAt([[0, 'calm'], [3.2, 'joy', 1.2], [7.4, 'shock', 0.35], [10.4, 'fear', 1.4], [13.8, 'resolve', 1.2], [17.5, 'grief', 1.8]]);
+      J.setFace({ raw: { ...e, jawOpen: (e.jawOpen || 0) + talk(5.15, 5.95) * 0.45 + talk(14.15, 15.55) * 0.4 }, blink: blink(2.1, 6.4, 8.3, 12.0, 15.9), look: [0.3 * turn, -0.05 - 0.15 * sm(17, 18)] }); };
+    const actC = () => { const turn = sm(7.6, 8.3) - sm(11.6, 12.4);
+      C.setPose({ ...RELAX, head: [-0.22 + 0.05 * sm(1, 2.5) - 0.06 * flinch - 0.12 * sm(16.4, 17.2), 0.7 * turn, 0.06 - 0.1 * turn], neck: [-0.03 * flinch, 0.35 * turn, 0], stand: {} });
+      const e = emoAt([[0, 'calm'], [2.2, 'joy', 1.4], [7.3, 'shock', 0.3], [10.0, 'fear', 1.2], [14.6, 'grief', 1.6]]);
+      C.setFace({ raw: { ...e, jawOpen: (e.jawOpen || 0) + talk(17.15, 18.5) * 0.2 }, blink: blink(1.4, 4.8, 9.3, 13.1, 16.0), look: [-0.35 * turn, -0.05 - 0.25 * sm(15, 16) + 0.25 * sm(16.8, 17.3)] }); };
+    if (S1) actJ(); else if (CL) { J.setPose({ ...RELAX, head: [-0.12 - 0.04 * sm(1, 1.8), -0.1 + 0.3 * sm(1, 1.8), 0.05 * sm(1, 1.8)], neck: [-0.04, 0.1 * sm(1, 1.8), 0] }); J.setFace({ smile: 0.05 + 0.5 * sm(2.2, 2.8) - 0.3 * sm(3.2, 3.4), jaw: talk(3.2, 4.6) * 0.5, blink: blink(0.6, 2.9, 5.2), look: [0.15 * sm(1, 1.6), -0.05] }); }
+    else { const E = QS.get('emo'); J.setPose({ ...RELAX, head: [(ST ? -0.3 : 0.1) - (E === 'grief' ? 0.25 : 0), 0.0, 0], neck: [ST ? 0 : 0.05, 0, 0], stand: ST ? { hip: 0.02, knee: 0.08, free: 'l' } : undefined }); J.setFace(E ? { raw: EMO[E], look: [0.0, E === 'grief' ? -0.3 : -0.05] } : { smile: 0.15, look: [0.0, -0.05] }); } J.reach('l', J.root.localToWorld(V(0.03, 0.97, 0.17))); J.reach('r', J.root.localToWorld(V(-0.02, 0.95, 0.18)));
+    if (S1) actC(); else if (CL) { C.setPose({ ...RELAX, head: [-0.3 + 0.3 * sm(1.5, 2.2), 0.05, 0.06], neck: [-0.08 + 0.06 * sm(1.5, 2.2), 0, 0] }); C.setFace({ smile: 0.15 + 0.45 * sm(2.2, 2.7), jaw: talk(4.8, 5.9) * 0.45, blink: blink(1.2, 3.6), look: [0, -0.35 + 0.35 * sm(1.5, 2.1)], wide: 0.3 * sm(3.3, 3.6) - 0.3 * sm(4.4, 4.8) }); }
     else { C.setPose({ ...RELAX, head: [ST ? -0.22 : 0.16, 0.0, 0.06], neck: [ST ? 0 : 0.06, 0, 0], stand: ST ? {} : undefined }); C.setFace({ smile: 0.3, look: [0.0, 0.0] }); }
     const bq = C.root.localToWorld(V(0, 0.98, 0.17)); C.reach('l', C.root.localToWorld(V(0.03, 0.97, 0.15))); C.reach('r', C.root.localToWorld(V(-0.03, 0.95, 0.15))); curl(C, 1.0); curl(J, 0.5); C.root.updateMatrixWorld(true); bouquet.position.copy(C.B.LeftHand.getWorldPosition(V()).add(C.B.RightHand.getWorldPosition(V())).multiplyScalar(0.5)).add(V(0, 0.03, 0.09)); bouquet.scale.setScalar(1.45);
     C.root.updateMatrixWorld(true);
@@ -230,6 +252,22 @@ function s_couple({ makeStage }) {
     if (CM === 'two') { const d = QS.has('clip') ? 1.85 - 0.3 * (t / 6) : 1.75; place(c, [mid.x + 0.12, mid.y - 0.05 + (QS.has('clip') ? 0.06 * t / 6 : 0), mid.z + d], [mid.x, mid.y - 0.3 + (QS.has('clip') ? 0.06 * t / 6 : 0), mid.z]); }
     if (CM === 'james') { const f = V(Math.sin(0.95), 0, Math.cos(0.95)); place(c, [hj.x + f.x * 0.9 + 0.25, hj.y - 0.05, hj.z + f.z * 0.9 + 0.2], [hj.x, hj.y - 0.12, hj.z]); }
     if (CM === 'clara') { const f = V(Math.sin(-0.95), 0, Math.cos(-0.95)); place(c, [hc.x + f.x * 0.85 - 0.25, hc.y - 0.02, hc.z + f.z * 0.85 + 0.2], [hc.x, hc.y - 0.12, hc.z]); }
+    if (S1) {
+      const cold = sm(7.0, 9.5), K = scene.userData.key;   // warm wedding light -> cold, dim war light
+      K.color.setRGB(1.0 - 0.45 * cold, 0.89 - 0.2 * cold, 0.71 + 0.25 * cold); K.intensity = 1.9 - 0.7 * cold + 0.6 * flinch * cold; fill.intensity = 1.0 - 0.45 * cold; fill.color.setRGB(0.79 - 0.2 * cold, 0.78 - 0.1 * cold, 0.93);
+      for (const f of ch.flames) f.scale.setScalar(1 + 0.15 * Math.sin(t * 13 + f.position.x * 7));
+      const fj = V(Math.sin(0.95), 0, Math.cos(0.95)), fc = V(Math.sin(-0.95), 0, Math.cos(-0.95)), shake = 0.006 * flinch;
+      const sh = (k) => V(Math.sin(t * 9.1 + k) * shake, Math.sin(t * 7.3 + k * 2) * shake, 0);
+      let focus = 2;
+      if (t < 4.6) { const k = t / 4.6; c.fov = 32; place(c, [mid.x + 0.5 - 0.2 * k, 1.62, mid.z + 5.2 - 1.6 * k], [mid.x, 1.45, mid.z]); focus = 4.5 - 1.6 * k; }            // 1 wide push-in down the aisle
+      else if (t < 7.0) { const k = (t - 4.6) / 2.4, d = 0.95 - 0.15 * k; c.fov = 28; place(c, [hj.x + fj.x * d + 0.28, hj.y - 0.06, hj.z + fj.z * d + 0.22], [hj.x, hj.y - 0.1, hj.z]); focus = d + 0.1; }   // 2 James "I do"
+      else if (t < 9.6) { const k = (t - 7.0) / 2.6, d = 0.85 - 0.25 * k; c.fov = 28; const o = sh(1); place(c, [hc.x + fc.x * d - 0.26 + o.x, hc.y - 0.03 + o.y, hc.z + fc.z * d + 0.2], [hc.x, hc.y - 0.1, hc.z]); focus = d + 0.1; }   // 3 BONG: Clara's smile freezes
+      else if (t < 13.6) { const k = (t - 9.6) / 4.0, d = 0.8 - 0.3 * k; c.fov = 26; const o = sh(2); place(c, [hj.x + fj.x * d + 0.3 + o.x, hj.y - 0.12 + o.y, hj.z + fj.z * d + 0.32], [hj.x, hj.y - 0.08, hj.z]); focus = d + 0.12; }   // 4 James low push-in: shock -> fear
+      else if (t < 16.6) { const k = (t - 13.6) / 3.0; c.fov = 30; const o = sh(3); place(c, [mid.x + 0.15 + o.x, mid.y - 0.12 + o.y, mid.z + 1.9 - 0.25 * k], [mid.x, mid.y - 0.22, mid.z]); focus = 1.9; }   // 5 two-shot: "That's the war bell."
+      else { const k = (t - 16.6) / 3.4, d = 0.7 - 0.15 * k; c.fov = 26; place(c, [hc.x + fc.x * d - 0.22, hc.y - 0.06, hc.z + fc.z * d + 0.16], [hc.x, hc.y - 0.1, hc.z]); focus = d + 0.08; }       // 6 Clara grief: "Come back to me."
+      c.updateProjectionMatrix();
+      return { exposure: 1.0 - 0.15 * cold - 0.6 * sm(19.2, 20), bloom: 0.18, night: 0.15 + 0.6 * cold, vig: 0.25 + 0.3 * cold, dof: { focus, aperture: t < 4.6 ? 0.0012 : 0.004, maxblur: 0.01 } };
+    }
     if (QS.has('people')) return { raw: true, linear: PASS === 'normal' };
     return PASS === 'normal' ? { raw: true, linear: true } : { exposure: 1.0, bloom: 0.15, night: 0, vig: 0.2 };
   } };

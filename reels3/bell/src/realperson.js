@@ -184,6 +184,7 @@ export function makeReal(opts = {}) {
         browDownLeft: Math.max(0, -brow) * 0.9, browDownRight: Math.max(0, -brow) * 0.9,
         mouthSmileLeft: Math.max(0, sm) * 0.75, mouthFrownLeft: Math.max(0, -sm) * 0.8 + worry * 0.25, mouthPressLeft: Math.max(0, -brow) * 0.3,
         eyeSquintLeft: Math.max(0, sm) * 0.3 + Math.max(0, -brow) * 0.3, eyeSquintRight: Math.max(0, sm) * 0.3 + Math.max(0, -brow) * 0.3, noseSneerLeft: Math.max(0, -brow) * 0.25, noseSneerRight: Math.max(0, -brow) * 0.25 };
+      if (f.raw) for (const k in f.raw) v[k] = f.raw[k];
       for (const m of morphs) { const d = m.morphTargetDictionary; for (const k in d) m.morphTargetInfluences[d[k]] = 0; for (const k in v) if (k in d) m.morphTargetInfluences[d[k]] = v[k]; }
     },
     setHand() {},
