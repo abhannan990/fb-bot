@@ -3,10 +3,11 @@
 All textures Poly Haven CC0; models Sketchfab CC-BY (credited)."""
 import bpy, bmesh, math, random, sys, os, argparse
 from mathutils import Vector, Euler
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 PH = f"{R}/story4/assets/polyhaven"; SF = f"{R}/story3/assets/sketchfab"
 ap = argparse.ArgumentParser(); ap.add_argument("--shot", default="street"); ap.add_argument("--out", default="/tmp/vb/out.png")
 ap.add_argument("--w", type=int, default=1280); ap.add_argument("--h", type=int, default=720); ap.add_argument("--spp", type=int, default=48)
+ap.add_argument("--frames", default=""); ap.add_argument("--framelist", default=""); ap.add_argument("--blur", type=float, default=0.5)
 ap.add_argument("--blend", default=""); A = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
 random.seed(13)
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -192,6 +193,7 @@ def tree(x, y, h, seed):
 POLE = pbr("pole", "rough_pine_door", 1.0, (0.4, 0.33, 0.27))
 tops = []
 for px in range(-70, 71, 18):
+    if A.shot == "t10" and px == 20: continue   # would stand right in front of the burning Cromwell in cut 3
     bpy.ops.mesh.primitive_cylinder_add(radius=0.12, depth=8.5, location=(px, -3.4, 4.25)); o = bpy.context.object; o.data.materials.append(POLE)
     box("arm", (0.1, 1.2, 0.1), (px, -3.4, 8.0), POLE); tops.append((px, -3.4, 8.05))
 WIRE = flat("wire", (0.05, 0.05, 0.05), 0.5)
@@ -304,17 +306,19 @@ def flames(loc, r, h, seed):
     m = bpy.data.materials.new("fire%d" % seed); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
     N.remove(N["Principled BSDF"]); vol = N.new("ShaderNodeVolumePrincipled"); L.new(vol.outputs[0], N["Material Output"].inputs["Volume"])
     tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (2.2, 2.2, 0.7); mp.inputs["Location"].default_value = (seed, seed * 2, 0)
-    L.new(tc.outputs["Object"], mp.inputs["Vector"]); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.6; nz.inputs["Detail"].default_value = 8; nz.inputs["Distortion"].default_value = 0.6
+    L.new(tc.outputs["Object"], mp.inputs["Vector"]); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.6; nz.inputs["Detail"].default_value = 8; nz.inputs["Distortion"].default_value = 0.6
     L.new(mp.outputs[0], nz.inputs["Vector"])
     sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])
     hz = N.new("ShaderNodeMapRange"); L.new(sep.outputs[2], hz.inputs[0]); hz.inputs[1].default_value = -h / 2; hz.inputs[2].default_value = h / 2; hz.inputs[3].default_value = 0.45; hz.inputs[4].default_value = -0.75
     rl = N.new("ShaderNodeVectorMath"); rl.operation = "LENGTH"; cxy = N.new("ShaderNodeCombineXYZ"); L.new(sep.outputs[0], cxy.inputs[0]); L.new(sep.outputs[1], cxy.inputs[1]); L.new(cxy.outputs[0], rl.inputs[0])
-    rr_ = N.new("ShaderNodeMapRange"); L.new(rl.outputs["Value"], rr_.inputs[0]); rr_.inputs[1].default_value = 0; rr_.inputs[2].default_value = r; rr_.inputs[3].default_value = 0.15; rr_.inputs[4].default_value = -0.35
+    rr_ = N.new("ShaderNodeMapRange"); L.new(rl.outputs["Value"], rr_.inputs[0]); rr_.inputs[1].default_value = 0; rr_.inputs[2].default_value = r; rr_.inputs[3].default_value = 0.15; rr_.inputs[4].default_value = -0.42
     ad0 = N.new("ShaderNodeMath"); ad0.operation = "ADD"; L.new(nz.outputs["Fac"], ad0.inputs[0]); L.new(rr_.outputs[0], ad0.inputs[1])
-    ad = N.new("ShaderNodeMath"); ad.operation = "ADD"; L.new(ad0.outputs[0], ad.inputs[0]); L.new(hz.outputs[0], ad.inputs[1])
-    th = N.new("ShaderNodeMapRange"); L.new(ad.outputs[0], th.inputs[0]); th.inputs[1].default_value = 0.6; th.inputs[2].default_value = 0.92; th.clamp = True
+    bz = N.new("ShaderNodeMapRange"); L.new(sep.outputs[2], bz.inputs[0]); bz.inputs[1].default_value = -h / 2; bz.inputs[2].default_value = -h / 2 + 0.7; bz.inputs[3].default_value = -0.6; bz.inputs[4].default_value = 0.0
+    ad1 = N.new("ShaderNodeMath"); ad1.operation = "ADD"; L.new(ad0.outputs[0], ad1.inputs[0]); L.new(bz.outputs[0], ad1.inputs[1])
+    ad = N.new("ShaderNodeMath"); ad.operation = "ADD"; L.new(ad1.outputs[0], ad.inputs[0]); L.new(hz.outputs[0], ad.inputs[1])
+    th = N.new("ShaderNodeMapRange"); L.new(ad.outputs[0], th.inputs[0]); th.inputs[1].default_value = 0.56; th.inputs[2].default_value = 0.92; th.clamp = True
     pw = N.new("ShaderNodeMath"); pw.operation = "POWER"; L.new(th.outputs[0], pw.inputs[0]); pw.inputs[1].default_value = 1.6
-    em = N.new("ShaderNodeMath"); em.operation = "MULTIPLY"; L.new(pw.outputs[0], em.inputs[0]); em.inputs[1].default_value = 45
+    em = N.new("ShaderNodeMath"); em.operation = "MULTIPLY"; L.new(pw.outputs[0], em.inputs[0]); em.inputs[1].default_value = 24
     L.new(em.outputs[0], vol.inputs["Emission Strength"]); vol.inputs["Density"].default_value = 0.0
     bb = N.new("ShaderNodeBlackbody"); L.new(pw.outputs[0], bb.inputs[0]) if False else None; bb.inputs[0].default_value = 1500; L.new(bb.outputs[0], vol.inputs["Emission Color"])
     o.data.materials.append(m)
@@ -330,8 +334,8 @@ random.seed(77)
 for i in range(18): real_tree(random.uniform(74, 120), random.uniform(-28, 28), random.uniform(10, 16))
 for i in range(12): real_tree(random.uniform(-40, 60), random.choice((-1, 1)) * random.uniform(15, 26), random.uniform(12, 17))
 for i in range(8): real_tree(random.uniform(-60, 70), random.choice((-1, 1)) * random.uniform(28, 40), random.uniform(20, 25), "poplar")
-if A.shot in ("street", "tiger", "burn"): church()
-if A.shot in ("street", "tiger", "burn", "crew"):
+if A.shot in ("street", "tiger", "burn", "t10"): church()
+if A.shot in ("street", "tiger", "burn", "crew", "t10"):
     b = load_glb("bicycle", 1.75, (-1.5, 3.75, 0), 0.0)
     if b: b.rotation_euler = (math.radians(-12), 0, 0)   # leaning on the wall
     load_glb("cart_horse", 6.0, (34, 2.4, 0), math.radians(180)) if A.shot == "street" else None
@@ -355,6 +359,9 @@ elif A.shot == "crew":   # medium shot: crewman by his Cromwell, sun on the turr
     look((-2.6, 3.0, 1.55), (1.0, 0.6, 1.5), 65, 2.0, 4.0)
     bpy.ops.object.light_add(type="AREA", location=(-2.0, 2.6, 2.2)); fl = bpy.context.object; fl.data.size = 3; fl.data.energy = 260; fl.data.color = (1, 0.92, 0.82)
     fl.rotation_euler = (Vector((0.9, 0.9, 1.6)) - fl.location).to_track_quat("-Z", "Y").to_euler()
+elif A.shot == "t10":   # 10 s moving test: Tiger drives down the street past a burning Cromwell (3 cuts)
+    import t10
+    t10.build(globals())
 elif A.shot == "roof":
     for i, xx in enumerate((-20, -10, 0, 10, 20)): load_glb("cromwell", 6.4, (xx, -1.0 if i % 2 else 1.0, 0), math.radians(180))
     smoke((30, 0, 0), 2.5, 22, 1.0, 0.03, 5, fire=True)
@@ -362,8 +369,17 @@ elif A.shot == "roof":
 # ---------------- render ----------------
 S.render.engine = "CYCLES"; S.cycles.device = "CPU"; S.cycles.samples = A.spp; S.cycles.use_denoising = True
 S.render.resolution_x, S.render.resolution_y = A.w, A.h; S.view_settings.view_transform = "AgX"; S.view_settings.look = "AgX - Medium High Contrast"
-S.cycles.max_bounces = 4; S.render.filepath = A.out; os.makedirs(os.path.dirname(A.out), exist_ok=True)
+S.cycles.max_bounces = 4; S.render.filepath = A.out; os.makedirs(A.out if (A.frames or A.framelist) else os.path.dirname(A.out), exist_ok=True)
 S.view_layers[0].use_pass_mist = True; S.world.mist_settings.start = 15; S.world.mist_settings.depth = 160; S.world.mist_settings.falloff = "QUADRATIC"
 S.render.film_transparent = False
 if A.blend: bpy.ops.wm.save_as_mainfile(filepath=A.blend)
-bpy.ops.render.render(write_still=True)
+if A.frames or A.framelist:   # animation: render frames (range a-b or list f1,f2,..) as numbered PNGs into the --out directory
+    if A.framelist: FL = [int(v) for v in A.framelist.split(",") if v]
+    else: a, b = (int(v) for v in A.frames.split("-")); FL = list(range(a, b + 1))
+    S.render.use_motion_blur = A.blur > 0; S.render.motion_blur_shutter = max(A.blur, 0.01)
+    for f in FL:
+        S.frame_set(f); S.render.filepath = os.path.join(A.out, "f%04d.png" % f)
+        if os.path.exists(S.render.filepath): continue
+        bpy.ops.render.render(write_still=True)
+else:
+    bpy.ops.render.render(write_still=True)

@@ -1,0 +1,78 @@
+# Villers-Bocage Blender frames on many runners. Push vb/job.json:
+# {"tag": "vb-t10-r1", "shot": "t10", "a": 1, "b": 240, "n": 40, "w": 1280, "h": 720, "spp": 20, "only": []}
+# Runner i renders frames a+i, a+i+n, ... (interleaved so every runner gets a mix of cuts) and uploads frames_<i>.tar as a release asset.
+name: vb-render
+on:
+  push:
+    paths: ["vb/job.json"]
+permissions: { contents: write }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { idx: "${{ steps.p.outputs.idx }}", tag: "${{ steps.p.outputs.tag }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "vb/job.json", sparse-checkout-cone-mode: false }
+      - id: p
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json; j = json.load(open('vb/job.json'))
+          print('idx=' + json.dumps(j.get('only') or list(range(j['n'])))); print('tag=' + j['tag'])
+          PY
+          TAG=$(python3 -c "import json;print(json.load(open('vb/job.json'))['tag'])")
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" --title "$TAG" --notes "render frames (not for publishing)"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, max-parallel: 40, matrix: { i: "${{ fromJson(needs.plan.outputs.idx) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            vb
+            reels3/tiger/fonts
+            story4/assets/polyhaven/hdri/kloppenheim_07_puresky_2k.hdr
+            story4/assets/polyhaven/tex/ceramic_roof_01
+            story4/assets/polyhaven/tex/cobblestone_floor_01
+            story4/assets/polyhaven/tex/damaged_plaster
+            story4/assets/polyhaven/tex/grey_stone_path
+            story4/assets/polyhaven/tex/leafy_grass
+            story4/assets/polyhaven/tex/mossy_stone_wall
+            story4/assets/polyhaven/tex/patterned_slate_tiles
+            story4/assets/polyhaven/tex/plaster_stone_wall_01
+            story4/assets/polyhaven/tex/plastered_stone_wall
+            story4/assets/polyhaven/tex/rough_pine_door
+            story4/assets/polyhaven/tex/white_sandstone_bricks
+            story4/assets/polyhaven/tex/wood_shutter
+            story4/assets/polyhaven/tex/yellow_stone_wall
+            story3/assets/sketchfab/bicycle.glb
+            story3/assets/sketchfab/brit_soldier_a.glb
+            story3/assets/sketchfab/cart_horse.glb
+            story3/assets/sketchfab/church_spire.glb
+            story3/assets/sketchfab/cromwell.glb
+            story3/assets/sketchfab/poplar_lombardy.glb
+            story3/assets/sketchfab/tiger1_miron.glb
+            story3/assets/sketchfab/trees_collection.glb
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libxxf86vm1 libxfixes3 >/dev/null
+          pip install -q bpy
+      - name: render
+        run: |
+          J=vb/job.json
+          FR=$(python3 -c "import json;j=json.load(open('$J'));i=${{ matrix.i }};print(' '.join(str(f) for f in range(j['a']+i,j['b']+1,j['n'])))")
+          echo "frames: $FR"; mkdir -p /tmp/out
+          ARGS=$(python3 -c "import json;j=json.load(open('$J'));print(f\"--shot {j['shot']} --w {j['w']} --h {j['h']} --spp {j['spp']}\")")
+          # one Blender session per runner: render the listed frames
+          python vb/town.py -- $ARGS --out /tmp/out --framelist "$(echo $FR | tr ' ' ',')" 2>&1 | grep -v "DeprecationWarning\|^Fra:\|INFO" | tail -40
+          ls /tmp/out | wc -l
+          tar -C /tmp/out -cf /tmp/frames_${{ matrix.i }}.tar .
+      - name: upload
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for k in 1 2 3 4 5; do gh release upload "${{ needs.plan.outputs.tag }}" /tmp/frames_${{ matrix.i }}.tar --clobber -R "$GITHUB_REPOSITORY" && break; sleep $((k*7)); done
