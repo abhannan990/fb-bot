@@ -1,3 +1,2 @@
-{"file": "tpl-c-apple-brown.mp4", "dur": 21.25, "fps": 24.0, "frames": 510, "res_med": -0.63, "soft_frac": 0.012, "luma_med": 149.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.74, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 1.31, "first_s_cut": false, "shots": 12, "avg_shot_s": 1.77, "flicker_max": 15.0, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -13.8, "pass": false}
-FAIL tpl-c-apple-brown.mp4
-  - FAIL WEAK HOOK: first second barely moves
+{"file": "tpl-c-apple-brown.mp4", "dur": 21.25, "fps": 24.0, "frames": 510, "res_med": -0.63, "soft_frac": 0.012, "luma_med": 149.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.74, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 3.1, "first_s_cut": false, "shots": 13, "avg_shot_s": 1.63, "flicker_max": 9.5, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -13.8, "pass": true}
+PASS tpl-c-apple-brown.mp4
