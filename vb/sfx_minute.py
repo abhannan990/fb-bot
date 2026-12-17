@@ -13,10 +13,12 @@ out = np.zeros(n)
 def tone(f, amp): return amp * (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(4 * np.pi * f * t) + 0.12 * np.sin(6 * np.pi * f * t))
 cal = win(0, SEG["pan"][0] + 1.0, 1.5)        # calm part
 ten = win(SEG["pan"][0], D, 2.5)              # tension from the pan on
-out += (tone(73.4, 0.05) + tone(110, 0.03) + tone(146.8, 0.02)) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.08 * t)) * (cal * 0.8 + ten * 0.5)
-out += (tone(77.8, 0.035) + tone(116.5, 0.02)) * ten * np.clip((t - SEG["pan"][0]) / 8, 0, 1)   # minor-second rub = dread
+import os
+NOM = os.environ.get("NOMUSIC") == "1"
+if not NOM: out += (tone(73.4, 0.05) + tone(110, 0.03) + tone(146.8, 0.02)) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.08 * t)) * (cal * 0.8 + ten * 0.5)
+if not NOM: out += (tone(77.8, 0.035) + tone(116.5, 0.02)) * ten * np.clip((t - SEG["pan"][0]) / 8, 0, 1)   # minor-second rub = dread
 # map section: march-like low drum pulse
-for k in np.arange(0.5, SEG["map"][1], 0.75):
+for k in (np.arange(0.5, SEG["map"][1], 0.75) if not NOM else []):
     out += 0.28 * env(k, 0.004, 0.12) * np.sin(2 * np.pi * 55 * t) * (0.5 + 0.5 * (k % 1.5 < 0.1))
 # heartbeat from the hill to the attack
 for k in np.arange(SEG["hill"][0], SEG["fire"][0], 0.78):
