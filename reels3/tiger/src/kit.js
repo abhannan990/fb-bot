@@ -128,7 +128,8 @@ export function proj(v, cam, W, H) { const p = (v.isVector3 ? v.clone() : new TH
 // label with a leader line: anchor (3D point, projected) -> text box at (tx, ty) css px
 export function tags(list, cam, W, H) {
   let svg = '', html = '';
-  for (const t of list) { const [ax, ay] = proj(t.at, cam, W, H); const col = t.c || '#ffcc33';
+  for (const t0 of list) { const [ax, ay] = proj(t0.at, cam, W, H); const col = t0.c || '#ffcc33'; const t = { ...t0 };
+    { const w = Math.max(String(t.big || '').length * 22, String(t.text || '').replace(/<[^>]*>/g, '').length * 8) + 34; if (t.x > ax) t.x = Math.min(t.x, W - 24 - w); else t.x = Math.max(t.x, 24 + w); t.y = Math.min(Math.max(t.y, 40), H - 60); }
     svg += `<line x1="${ax}" y1="${ay}" x2="${t.x}" y2="${t.y}" stroke="${col}" stroke-width="2.2"/><circle cx="${ax}" cy="${ay}" r="5" fill="${col}"/>`;
     const right = t.x > ax; html += `<div class="tg box" style="--c:${col};left:${right ? t.x : ''}px;${right ? '' : `right:${W - t.x}px;`}top:${t.y - 22}px">${t.big ? `<b>${t.big}</b>` : ''}${t.text || ''}</div>`; }
   return `<svg class="ld" viewBox="0 0 ${W} ${H}">${svg}</svg>${html}`;

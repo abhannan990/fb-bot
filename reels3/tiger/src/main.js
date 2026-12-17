@@ -172,7 +172,7 @@ window.renderAt = (t) => {
   } else labEl.style.opacity = 0;
   // colour flash: shot may return {flash:[r,g,b,a]}
   flashEl.style.background = r.flash ? `rgba(${r.flash.join(',')})` : 'transparent';
-  const g = r.gfx || ''; if (g !== gfxLast) { gfxEl.innerHTML = g; gfxLast = g; }
+  const g = location.search.includes('nogfx') ? '' : (r.gfx || ''); if (g !== gfxLast) { gfxEl.innerHTML = g; gfxLast = g; }
   hud.textContent = `t=${t.toFixed(2)} shot ${idx}`;
   return idx;
 };
