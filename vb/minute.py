@@ -198,7 +198,7 @@ def build(G, shot):
             u = sm((t - 0.7) / 3.4); a = Vector((20, 0.0, 1.6)); b = Vector((TX, TY, hz(TX, TY) + 6)); tgt = a.lerp(b, u)
             c = Vector((-2.0, 0.6, 1.7 + 0.4 * u)); look(c, tgt, 35 + 20 * u, None)
         elif shot == "m_hill":
-            z = hz(176, 6); u = t / 3.2; c = Vector((176 + 11 - 2.0 * u, 6 + 4.2 - 0.5 * u, z + 4.4 - 0.4 * u)); look(c, (176 - 40, 2, z - 5.5), 35, 5.6, (Vector((176, 6, z + 2)) - c).length)
+            z = hz(176, 6); u = t / 3.2; cx, cy = 176 + 10 - 2.0 * u, 6 + 2.0 - 0.3 * u; cz = max(z + 4.4 - 0.4 * u, hz(cx, cy) + 2.4); c = Vector((cx, cy, cz)); look(c, (176 - 40, 3, cz - 15.5), 35, 5.6, (Vector((176, 6, z + 2)) - c).length)
         elif shot == "m_hill2":
             z = hz(176, 6); u = t / 3.2; c = Vector((176 - 8.5 + 1.0 * u, 6 - 3.6 + 0.4 * u, z + 0.9)); tgtv = Vector((176, 6, z + 2.4)); look(c, tgtv, 40, 3.5, (tgtv - c).length)
             yaw = math.radians(38) * (1 - sm((t - 0.5) / 2.2)); piv.rotation_euler = (0, 0, yaw); piv.keyframe_insert("rotation_euler")

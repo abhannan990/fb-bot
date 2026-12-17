@@ -78,7 +78,7 @@ BEACH = {"GOLD": (49.345, -0.56), "JUNO": (49.335, -0.40), "SWORD": (49.30, -0.2
 @shot
 def gap(t, dur):
     """13 June 1944: the hole in the German line and the British hook to Villers-Bocage"""
-    keys = [(0, 49.35, -0.75, 2600), (4.0, 49.22, -0.66, 1500), (dur, 49.13, -0.68, 980)]
+    keys = [(0, 49.35, -0.75, 2600), (6.5, 49.22, -0.66, 1500), (dur, 49.13, -0.68, 1000)]
     lat, lon, vw = cam_at(keys, t); cx, cy = px(lat, lon); vh = vw * H / W
     crop = BASE.crop((int(cx - vw / 2), int(cy - vh / 2), int(cx + vw / 2), int(cy + vh / 2))).resize((W, H), Image.LANCZOS)
     img = crop.convert("RGBA"); sx = W / vw
@@ -93,14 +93,14 @@ def gap(t, dur):
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).line([S(*p) for p in bh][3:-3], fill=(60, 120, 255, int(230 * a)), width=7, joint="curve"); img.alpha_composite(lay)
     shadow_text(img, S(49.27, -0.95), "ALLIED BEACHHEAD", font("Oswald.ttf", 34), (170, 205, 255), alpha=a * (1 - cl((t - 5) / 1)))
     # German line (red) with a GAP near Caumont
-    a2 = ez(cl((t - 1.4) / 1.0))
+    a2 = ez(cl((t - 4.6) / 1.0))
     for seg in ([(49.21, -0.30), (49.19, -0.45), (49.175, -0.58), (49.16, -0.66)], [(49.15, -0.92), (49.14, -1.05), (49.17, -1.20), (49.25, -1.35)]):
         sp = [S(*p) for p in smooth_path(seg, 12)]
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); d.line(sp, fill=(200, 30, 30, int(235 * a2)), width=9, joint="curve")
         for k in range(0, len(sp) - 1, 3): d.ellipse([sp[k][0] - 7, sp[k][1] - 7, sp[k][0] + 7, sp[k][1] + 7], fill=(200, 30, 30, int(235 * a2)))
         img.alpha_composite(lay)
     # GAP label pulses
-    g = ez(cl((t - 2.6) / 0.6))
+    g = ez(cl((t - 6.0) / 0.6))
     if g > 0:
         p = S(49.15, -0.79); r = 60 + 10 * math.sin(t * 6)
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).ellipse([p[0] - r, p[1] - r * 0.6, p[0] + r, p[1] + r * 0.6], outline=(255, 220, 60, int(255 * g)), width=6); img.alpha_composite(lay)
@@ -116,13 +116,13 @@ def gap(t, dur):
         p = S(*ll); shadow_text(img, p, n, font("Oswald.ttf", 26), (200, 225, 255), alpha=0.8 * a)
     # British hook through the gap (draws itself), unit flag rides the tip
     path = smooth_path([(49.255, -0.72), (49.20, -0.80), (49.13, -0.80), (49.095, -0.73), (49.083, -0.672)], 30)
-    pr = ez(cl((t - 3.6) / 3.2)); sp = [S(*p) for p in path]
+    pr = ez(cl((t - 7.6) / 3.0)); sp = [S(*p) for p in path]
     arrow(img, sp, pr, (40, 110, 230), 20)
     if pr > 0:
         k = min(len(sp) - 1, int(pr * (len(sp) - 1))); fx, fy = sp[k]; fl = FLAGS["uk"]
         img.alpha_composite(fl.convert("RGBA"), (int(fx - 48), int(fy - 110))); shadow_text(img, (fx, fy - 128), "7TH ARMOURED", font("Oswald.ttf", 28))
     # German Tiger company waiting at the edge
-    tg = ez(cl((t - 6.8) / 0.6))
+    tg = ez(cl((t - 11.0) / 0.6))
     if tg > 0:
         p = S(49.10, -0.60); fl = FLAGS["de"].convert("RGBA"); fl.putalpha(int(255 * tg)); img.alpha_composite(fl, (int(p[0] - 48), int(p[1] - 28)))
         shadow_text(img, (p[0], p[1] - 52), "TIGER TANKS", font("Oswald.ttf", 30), (255, 130, 120), alpha=tg)
