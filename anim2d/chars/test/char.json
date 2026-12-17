@@ -1,0 +1,226 @@
+{
+ "origin": [
+  0,
+  480
+ ],
+ "parts": [
+  {
+   "name": "torso",
+   "img": "torso.png",
+   "pivot": [
+    70,
+    210
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "parent": null,
+   "z": 5
+  },
+  {
+   "name": "head",
+   "img": "head.png",
+   "pivot": [
+    55,
+    125
+   ],
+   "at": [
+    70,
+    12
+   ],
+   "parent": "torso",
+   "z": 8
+  },
+  {
+   "name": "armL",
+   "img": "armL.png",
+   "pivot": [
+    20,
+    12
+   ],
+   "at": [
+    22,
+    28
+   ],
+   "parent": "torso",
+   "z": 2
+  },
+  {
+   "name": "foreArmL",
+   "img": "foreArmL.png",
+   "pivot": [
+    18,
+    10
+   ],
+   "at": [
+    20,
+    98
+   ],
+   "parent": "armL",
+   "z": 2
+  },
+  {
+   "name": "handL",
+   "img": "handL.png",
+   "pivot": [
+    20,
+    6
+   ],
+   "at": [
+    18,
+    92
+   ],
+   "parent": "foreArmL",
+   "z": 2
+  },
+  {
+   "name": "armR",
+   "img": "armR.png",
+   "pivot": [
+    20,
+    12
+   ],
+   "at": [
+    118,
+    28
+   ],
+   "parent": "torso",
+   "z": 9
+  },
+  {
+   "name": "foreArmR",
+   "img": "foreArmR.png",
+   "pivot": [
+    18,
+    10
+   ],
+   "at": [
+    20,
+    98
+   ],
+   "parent": "armR",
+   "z": 9
+  },
+  {
+   "name": "handR",
+   "img": "handR.png",
+   "pivot": [
+    20,
+    6
+   ],
+   "at": [
+    18,
+    92
+   ],
+   "parent": "foreArmR",
+   "z": 9
+  },
+  {
+   "name": "legL",
+   "img": "legL.png",
+   "pivot": [
+    25,
+    10
+   ],
+   "at": [
+    45,
+    205
+   ],
+   "parent": "torso",
+   "z": 3
+  },
+  {
+   "name": "shinL",
+   "img": "shinL.png",
+   "pivot": [
+    22,
+    8
+   ],
+   "at": [
+    25,
+    140
+   ],
+   "parent": "legL",
+   "z": 3
+  },
+  {
+   "name": "footL",
+   "img": "footL.png",
+   "pivot": [
+    20,
+    10
+   ],
+   "at": [
+    22,
+    132
+   ],
+   "parent": "shinL",
+   "z": 3
+  },
+  {
+   "name": "legR",
+   "img": "legR.png",
+   "pivot": [
+    25,
+    10
+   ],
+   "at": [
+    95,
+    205
+   ],
+   "parent": "torso",
+   "z": 4
+  },
+  {
+   "name": "shinR",
+   "img": "shinR.png",
+   "pivot": [
+    22,
+    8
+   ],
+   "at": [
+    25,
+    140
+   ],
+   "parent": "legR",
+   "z": 4
+  },
+  {
+   "name": "footR",
+   "img": "footR.png",
+   "pivot": [
+    20,
+    10
+   ],
+   "at": [
+    22,
+    132
+   ],
+   "parent": "shinR",
+   "z": 4
+  }
+ ],
+ "faceSlot": "head",
+ "face": {
+  "eyes": [
+   15,
+   48
+  ],
+  "mouth": [
+   35,
+   86
+  ]
+ },
+ "eyes": {
+  "open": "eyes_open.png",
+  "closed": "eyes_closed.png"
+ },
+ "mouths": {
+  "rest": "m_rest.png",
+  "m": "m_m.png",
+  "e": "m_e.png",
+  "a": "m_a.png",
+  "o": "m_o.png"
+ }
+}
