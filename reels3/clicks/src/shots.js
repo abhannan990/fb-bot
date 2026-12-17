@@ -177,7 +177,10 @@ function field(makeStage, { dawn = false, ger = true, patrol = 0 } = {}) {
   for (const [cx, cz, cnt] of [[1.8, 3.2, 500], [-1.6, 6.5, 400], [2.6, 8.4, 500], [-3, 2.5, 350], [0.9, 9.6, 400], [5, 6, 400], [-5, 9, 450]]) for (let i = 0; i < cnt && n < 3000; i++) { const a = R0() * 6.28, d = Math.sqrt(R0()) * 1.1;
     q.setFromEuler(new THREE.Euler((R0() - 0.5) * 0.5, R0() * 6.28, (R0() - 0.5) * 0.3)); const s = 0.7 + R0() * 0.8; M.compose(V(cx + Math.cos(a) * d, WATER - 0.1, cz + Math.sin(a) * d), q, V(s, s, s)); reeds.setMatrixAt(n++, M); }
   reeds.count = n; reeds.castShadow = true; scene.add(reeds); const rm = []; for (let i = 0; i < n; i++) { const m = new THREE.Matrix4(); reeds.getMatrixAt(i, m); rm.push(m); }
-  const Z0 = new THREE.Matrix4().makeScale(0, 0, 0), rp = V(); reeds.clearNear = (cp, rad = 2.2) => { for (let i = 0; i < n; i++) { rp.setFromMatrixPosition(rm[i]); reeds.setMatrixAt(i, Math.hypot(rp.x - cp.x, rp.z - cp.z) < rad ? Z0 : rm[i]); } reeds.instanceMatrix.needsUpdate = true; };
+  const Z0 = new THREE.Matrix4().makeScale(0, 0, 0), rp = V(); reeds.clearNear = (cp, rad = 2.2, fw = null, len = 7, half = 0.55) => { let fx = 0, fz = 0; if (fw) { const l = Math.hypot(fw.x, fw.z) || 1; fx = fw.x / l; fz = fw.z / l; }
+    for (let i = 0; i < n; i++) { rp.setFromMatrixPosition(rm[i]); const dx = rp.x - cp.x, dz = rp.z - cp.z; let hide = Math.hypot(dx, dz) < rad;
+      if (!hide && fw) { const a = dx * fx + dz * fz; if (a > 0 && a < len && Math.abs(dx * fz - dz * fx) < half + a * 0.05) hide = true; }
+      reeds.setMatrixAt(i, hide ? Z0 : rm[i]); } reeds.instanceMatrix.needsUpdate = true; };
   const C = church(scene);
   const P = trooper('real_teen', P0.clone(), 0, OLIVE); scene.add(P.holder);
   const G = trooper('real_dad', G0.clone(), Math.PI, GREY); scene.add(G.holder); G.holder.visible = ger;
@@ -245,7 +248,7 @@ const SHOTB0 = {
       lie(w.P, V(0, WATER - 0.06, 4.2)); pose(w.P, t, { pitch: -0.1 }); face(w.P.p, 'PVT', t0 + t, { wide: 0.7, brow: -0.4, worry: 0.6, look: [0.2, 0.25], jaw: 0.0 }, 2);
       stand(w.G, V(0.55, 0, 3.6), -Math.PI / 2 - 0.4); pose(w.G, t, { pitch: 0.45 });
       const h = headOf(w.P); const beam = h.clone().add(V(lerp(1.6, 0.05, easeInOut(range(t, 0, 3.4))), 0, lerp(0.9, 0, easeInOut(range(t, 0, 3.4)))));
-      T.aim(wPos(w.G).add(V(0, 0.05, 0)), beam); w.G.p.reach('r', V(0.55, 1.15, 3.85)); T.aim(wPos(w.G), beam); T.set(1);
+      T.aim(wPos(w.G).add(V(0, 0.05, 0)), beam); w.G.p.reach('r', V(0.55, 1.15, 3.85)); T.aim(wPos(w.G), beam); T.set(0.3);
       c.up.set(0, 0, -1); place(c, [h.x + 0.08, h.y + lerp(0.62, 0.45, easeInOut(range(t, 0, 3.5))), h.z + 0.22], [h.x, h.y, h.z + 0.02]); addShake(c, t, 0.3, 1);
       w.fill.intensity = 0; return LOOK({ exposure: 1.4, dof: { focus: 0.7, aperture: 0.003, maxblur: 0.012 } }); } };
   },
@@ -329,7 +332,7 @@ const SHOTB0 = {
       const sp = w.C.spirePos(); const sw = Math.sin(t * 4.5) * 0.08 + (t > 2.5 ? Math.sin(t * 13) * 0.04 : 0); stand(w.P, V(sp.x + 1.0 + sw, sp.y - 5.4, sp.z + 1.2), -0.7);
       pose(w.P, t, { pitch: 0.5, yaw: Math.sin(t * 3) * 0.3 }); face(w.P.p, 'PVT', t0 + t, { brow: -0.9, worry: 0.5, look: [0, 0.5] }, 2);
       w.P.p.reach('r', headOf(w.P).add(V(0.12, 0.45, 0.05))); w.P.p.reach('l', headOf(w.P).add(V(-0.12, 0.42 + sw, 0.05)));
-      const h = headOf(w.P); place(c, [h.x + 1.6, h.y - 2.0, h.z + 2.2], [h.x, h.y + 0.3, h.z]); addShake(c, t, 1.2, 9);
+      const h = headOf(w.P); place(c, [h.x + 0.9, h.y - 0.8, h.z + 1.0], [h.x, h.y + 0.25, h.z]); addShake(c, t, 1.2, 9);
       return LOOK({ exposure: 1.45, bloom: 0.85, dof: { focus: 1.9, aperture: 0.002, maxblur: 0.01 } }); } };
   },
   drop({ makeStage }) {   // the risers give: he falls into black water, a column of spray
@@ -366,14 +369,14 @@ const SHOTB0 = {
       const k = easeIn(range(t, 0.2, 0.8)); stand(w.P, V(-4.6, -1.3 * k, 4.6), -Math.PI / 2); pose(w.P, t, { clip: 'scared', from: 0.3 }); SP.hit([[0.75, V(-4.6, WATER, 4.6), 2.2], [0.8, V(-4.3, WATER, 4.8), 1.5]], t);
       w.pats.forEach((S, i) => { stand(S, V(2 - i * 1.4, 0, 11 + i * 0.6), Math.PI + 0.4); pose(S, t + i, { clip: 'sneak', from: i, speed: 0.5 }); });
       T1.aim(wPos(w.pats[0]), V(-3 + t, WATER, 6)); T1.set(range(t, 1.0, 1.4)); T2.aim(wPos(w.pats[1]), V(-5 + t * 0.6, WATER, 7)); T2.set(range(t, 1.3, 1.7));
-      place(c, [-1.2, 1.1, 1.0], [-4.2, 0.7, 6.5]); addShake(c, t, 1.4 + (t > 0.75 && t < 1 ? 5 : 0), 13);
+      place(c, [-2.3, 1.15, 2.4], [-4.6, 0.85, 5.2]); addShake(c, t, 1.4 + (t > 0.75 && t < 1 ? 5 : 0), 13);
       return LOOK({ exposure: 1.45, bloom: 0.8 }); } };
   },
   beamOver({ makeStage }) {   // wide: the patrol wades past, beams sweeping the reeds; one stops right above him (the cold open)
     const w = field(makeStage, { ger: false, patrol: 2 }); const c = cam(34); const T1 = torch(w.scene), T2 = torch(w.scene);
     return { scene: w.scene, camera: c, update(t) { w.tick(t + 92, c);
       lie(w.P, V(-4.6, WATER - 0.1, 4.8), Math.PI / 2); pose(w.P, t);
-      w.pats.forEach((S, i) => { stand(S, V(lerp(1.5, -3.6, t / 4.5) - i * 1.5, 0, 6.8 + i * 1.2), -Math.PI / 2 - 0.3); pose(S, t + i, { clip: 'sneak', from: 1 + i, speed: 0.55 }); });
+      w.pats.forEach((S, i) => { stand(S, V(lerp(-0.6, -3.8, t / 4.5) - i * 1.5, 0, 6.8 + i * 1.2), -Math.PI / 2 - 0.3); pose(S, t + i, { clip: 'sneak', from: 1 + i, speed: 0.55 }); });
       const h = headOf(w.P); T1.aim(wPos(w.pats[0]), h.clone().add(V(lerp(2.5, 0.2, easeInOut(range(t, 0, 4))), 0, 0.3))); T1.set(1);
       T2.aim(wPos(w.pats[1]), V(-2 + Math.sin(t) * 2, WATER, 9)); T2.set(1);
       place(c, [-2.4, 1.7, 2.4], [-3.4, 0.6, 6.4]); addShake(c, t, 0.8, 14);
@@ -460,10 +463,9 @@ const SHOTB0 = {
     const w = field(makeStage); const c = cam(32); const t0 = T0('drag'); const fl = fireSprites(16, 2.0, 1.6, 33); fl.position.set(1.6, WATER, 5.6); w.scene.add(hideN(fl)); const fL = new THREE.PointLight(0xff8a3a, 40, 12, 1.5); fL.position.set(1.6, 1.2, 5.6); w.scene.add(fL);
     return { scene: w.scene, camera: c, update(t) { w.tick(t + 121, c); fl.userData.update(t, c, 1);
       const k = easeInOut(range(t, 1.6, 4.5)); lie(w.P, V(lerp(0.2, -1.2, k), WATER - 0.05, lerp(4.6, 3.2, k)), 0.4); pose(w.P, t); face(w.P.p, 'PVT', t0 + t, { brow: -0.3, worry: 0.5, blink: t < 1 ? 0.6 : 0 }, 2);
-      const hp = headOf(w.P); stand(w.G, V(hp.x + 0.15, 0, hp.z - 0.75), 0.1); pose(w.G, t, HAS('drag') ? { clip: 'drag', from: 0.3 } : { lean: 0.5, pitch: 0.6 });
-      const ch = hp.clone().add(V(0, 0.0, 0.3)); w.G.p.reach('r', ch.clone().add(V(0.15, 0.05, 0))); w.G.p.reach('l', ch.clone().add(V(-0.15, 0.05, 0)));
+      const hp = headOf(w.P); stand(w.G, V(hp.x + 0.05, -0.3, hp.z - 0.7), 0.05); pose(w.G, t, { pitch: -0.6 }); w.G.p.reach('r', hp.clone().add(V(0.05, 0.12, 0.05 + 0.15 * Math.sin(t * 2))));
       face(w.G.p, 'GER', t0 + t, { brow: -0.6, worry: 0.6 }, 4);
-      const gh = headOf(w.G); place(c, [hp.x + 0.15, hp.y + 0.1, hp.z + 0.15], [gh.x, gh.y, gh.z]); addShake(c, t, 1.4, 21);
+      const gh = headOf(w.G); place(c, [hp.x + 0.7 - t * 0.06, hp.y + 0.12, hp.z + 0.6], [gh.x, gh.y - 0.2, gh.z]); addShake(c, t, 1.0, 21);
       return LOOK({ exposure: 1.5, bloom: 0.9 }); } };
   },
   walkAway({ makeStage }) {   // the German walks away into the smoke; the private watches from the water
@@ -527,6 +529,6 @@ function clickShot(makeStage, name) {   // close on the open palm with the brass
   } };
 }
 // every field shot: clear reeds right around the camera after the shot positioned it
-const SHOTB = {}; for (const [k, b] of Object.entries(SHOTB0)) SHOTB[k] = (o) => { const sh = b(o); const u = sh.update; sh.update = t => { const r = u.call(sh, t); sh.scene.traverse(x => { if (x.isInstancedMesh && x.clearNear) x.clearNear(sh.camera.position); }); return r; }; return sh; };
+const SHOTB = {}; for (const [k, b] of Object.entries(SHOTB0)) SHOTB[k] = (o) => { const sh = b(o); const lane = ['mgRun', 'dive', 'beamOver'].includes(k); const u = sh.update; sh.update = t => { const r = u.call(sh, t); sh.scene.traverse(x => { if (x.isInstancedMesh && x.clearNear) { const fw = new THREE.Vector3(); sh.camera.getWorldDirection(fw); x.clearNear(sh.camera.position, 2.2, lane ? fw : null); } }); return r; }; return sh; };
 export const SHOTS = MT.shots.map(([s, e, name]) => ({ start: s, end: e, build: SHOTB[name], cuts: [] }));
 export const BUILDERS = SHOTB;
