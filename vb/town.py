@@ -227,6 +227,10 @@ def load_glb(slug, length=None, loc=(0, 0, 0), rotz=0.0):
     holder = bpy.data.objects.new(slug + "_h", None); bpy.context.collection.objects.link(holder); root.parent = holder
     holder.location = loc; holder.rotation_euler.z = rotz; return holder
 # ---------------- shots ----------------
+CHURCH = None
+def church():
+    return load_glb("church_spire", 34, (86, 4, 0), math.radians(90))
+
 cam_d = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cam_d); bpy.context.collection.objects.link(cam); S.camera = cam
 def look(c, t, lens=35, fstop=None, focus=None):
     cam.location = c; d = Vector(t) - Vector(c); cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler(); cam_d.lens = lens
@@ -278,6 +282,7 @@ def _sol(loc, rotz):
     h = load_glb("brit_soldier_a", None, loc, rotz)
     if h: h.scale = (1.0,) * 3
     return h
+if A.shot in ("street", "tiger", "burn"): church()
 if A.shot == "street":   # calm: the column parked in the street, crews outside
     for i, xx in enumerate((4, 13.5, 23)): load_glb("cromwell", 6.4, (xx, -1.0, 0), 0)
     for (sx, sy, rz) in ((1.2, -2.6, 2.1), (2.0, -2.9, -2.4), (10.5, -2.8, 1.4), (17.5, 1.1, 3.3)): _sol((sx, sy, 0.08 if abs(sy) > 2.5 else 0), rz)
