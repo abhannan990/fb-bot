@@ -115,6 +115,8 @@ CH = [0, 38.8, 85.2, 130.5, 172.7, 224.5, 280.7, 314.1, 353.4, 390.2, 417.9, 464
 for c in CH[1:12]:
     put(sfx, c - 0.9, whoosh(1.0), 0.35); put(sfx, c + 0.05, boom_hit(), 0.55)
 
+# ---- teaser 0-2.9 s: slow-motion shell (deep whoosh + low whine), cut to silence-hit at 2.9
+put(sfx, 0.0, whoosh(2.9, rise=False) * 1.2, 0.5); put(sfx, 0.0, whine(2.9, 140, 95), 0.25); put(sfx, 2.85, boom_hit(), 0.5)
 # ---- ch1 cold open
 amb_ = wind(CH[1] + 1, 400, 0.18); put(amb, 0, amb_)
 put(sfx, 0, engine(CH[1] - 1, 26), 0.2, -0.2)
