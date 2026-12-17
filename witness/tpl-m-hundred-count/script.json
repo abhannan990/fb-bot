@@ -1,0 +1,55 @@
+{
+ "title": "There Are More $100 Bills Than $1 Bills",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Which US bill is printed out there the most?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Not the one dollar bill. It's the hundred.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Around twenty seventeen, hundreds passed ones in number.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "People keep them as savings at home.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "And many are held in other countries as safe cash.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "They sit still, so they rarely wear out or come back.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's why the hundred is now the most common bill...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
