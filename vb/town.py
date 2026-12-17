@@ -296,7 +296,7 @@ def smoke(loc, r=2.5, h=14, dens=1.2, dark=0.04, seed=1, fire=False):
     cl_ = N.new("ShaderNodeMath"); cl_.operation = "MULTIPLY"; cl_.use_clamp = True; L.new(sub.outputs[0], cl_.inputs[0]); cl_.inputs[1].default_value = 3.0
     dd = N.new("ShaderNodeMath"); dd.operation = "MULTIPLY"; L.new(cl_.outputs[0], dd.inputs[0]); dd.inputs[1].default_value = dens; L.new(dd.outputs[0], vol.inputs["Density"])
     vol.inputs["Color"].default_value = (dark, dark, dark * 0.95, 1)
-    if fire: flames(loc, r * 0.7, 3.0, seed)
+    if fire: flames((loc[0], loc[1], max(loc[2], 1.8)), r * 0.6, 3.8, seed)
     o.data.materials.append(m); return o
 def flames(loc, r, h, seed):
     """licking flames: emissive volume, noise stretched upward, fades with height; plus a warm point light"""
@@ -309,12 +309,12 @@ def flames(loc, r, h, seed):
     sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])
     hz = N.new("ShaderNodeMapRange"); L.new(sep.outputs[2], hz.inputs[0]); hz.inputs[1].default_value = -h / 2; hz.inputs[2].default_value = h / 2; hz.inputs[3].default_value = 0.45; hz.inputs[4].default_value = -0.75
     rl = N.new("ShaderNodeVectorMath"); rl.operation = "LENGTH"; cxy = N.new("ShaderNodeCombineXYZ"); L.new(sep.outputs[0], cxy.inputs[0]); L.new(sep.outputs[1], cxy.inputs[1]); L.new(cxy.outputs[0], rl.inputs[0])
-    rr_ = N.new("ShaderNodeMapRange"); L.new(rl.outputs["Value"], rr_.inputs[0]); rr_.inputs[1].default_value = 0; rr_.inputs[2].default_value = r; rr_.inputs[3].default_value = 0.1; rr_.inputs[4].default_value = -0.45
+    rr_ = N.new("ShaderNodeMapRange"); L.new(rl.outputs["Value"], rr_.inputs[0]); rr_.inputs[1].default_value = 0; rr_.inputs[2].default_value = r; rr_.inputs[3].default_value = 0.15; rr_.inputs[4].default_value = -0.35
     ad0 = N.new("ShaderNodeMath"); ad0.operation = "ADD"; L.new(nz.outputs["Fac"], ad0.inputs[0]); L.new(rr_.outputs[0], ad0.inputs[1])
     ad = N.new("ShaderNodeMath"); ad.operation = "ADD"; L.new(ad0.outputs[0], ad.inputs[0]); L.new(hz.outputs[0], ad.inputs[1])
-    th = N.new("ShaderNodeMapRange"); L.new(ad.outputs[0], th.inputs[0]); th.inputs[1].default_value = 0.68; th.inputs[2].default_value = 1.0; th.clamp = True
+    th = N.new("ShaderNodeMapRange"); L.new(ad.outputs[0], th.inputs[0]); th.inputs[1].default_value = 0.6; th.inputs[2].default_value = 0.92; th.clamp = True
     pw = N.new("ShaderNodeMath"); pw.operation = "POWER"; L.new(th.outputs[0], pw.inputs[0]); pw.inputs[1].default_value = 1.6
-    em = N.new("ShaderNodeMath"); em.operation = "MULTIPLY"; L.new(pw.outputs[0], em.inputs[0]); em.inputs[1].default_value = 22
+    em = N.new("ShaderNodeMath"); em.operation = "MULTIPLY"; L.new(pw.outputs[0], em.inputs[0]); em.inputs[1].default_value = 45
     L.new(em.outputs[0], vol.inputs["Emission Strength"]); vol.inputs["Density"].default_value = 0.0
     bb = N.new("ShaderNodeBlackbody"); L.new(pw.outputs[0], bb.inputs[0]) if False else None; bb.inputs[0].default_value = 1500; L.new(bb.outputs[0], vol.inputs["Emission Color"])
     o.data.materials.append(m)
@@ -337,7 +337,7 @@ if A.shot in ("street", "tiger", "burn", "crew"):
     load_glb("cart_horse", 6.0, (34, 2.4, 0), math.radians(180)) if A.shot == "street" else None
 if A.shot == "street":   # calm: the column parked in the street, crews outside
     for i, xx in enumerate((4, 13.5, 23)): load_glb("cromwell", 6.4, (xx, -1.0, 0), 0)
-    for (sx, sy, rz) in ((1.2, -2.6, 2.1), (2.0, -2.9, -2.4), (10.5, -2.8, 1.4), (17.5, 1.1, 3.3)): _sol((sx, sy, 0.08 if abs(sy) > 2.5 else 0), rz)
+    for (sx, sy, rz) in ((0.6, -2.7, 1.9), (2.4, -3.0, -2.3), (10.5, -2.8, 1.4), (17.5, 1.1, 3.3)): _sol((sx, sy, 0.08 if abs(sy) > 2.5 else 0), rz)
     look((-7, 1.6, 1.65), (12, -1.0, 1.4), 40, 2.8, 12)
 elif A.shot == "tiger":   # the Tiger comes down the street past a burning Cromwell
     load_glb("tiger1_miron", 6.3, (31, 0.6, 0), math.radians(-90))

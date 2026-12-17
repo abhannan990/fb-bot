@@ -1,0 +1,65 @@
+[
+{
+"i": 0,
+"ch": "map",
+"text": "Thirteen June, nineteen forty-four. One week after D-Day.",
+"t0": 0.8,
+"t1": 5.387
+},
+{
+"i": 1,
+"ch": "map",
+"text": "The British found a hole in the German line, and sent a whole column of tanks racing through it.",
+"t0": 5.837,
+"t1": 12.023
+},
+{
+"i": 2,
+"ch": "street",
+"text": "By breakfast they reached a small French town, Villers-Bocage. People came out to cheer them.",
+"t0": 13.023,
+"t1": 19.359
+},
+{
+"i": 3,
+"ch": "street",
+"text": "The crews climbed down from their tanks. Some went looking for coffee.",
+"t0": 19.809,
+"t1": 24.396
+},
+{
+"i": 4,
+"ch": "crew",
+"text": "Nobody was watching the hill above the town.",
+"t0": 25.396,
+"t1": 28.639
+},
+{
+"i": 5,
+"ch": "tiger",
+"text": "On that hill sat one German Tiger tank. Its commander was Michael Wittmann.",
+"t0": 29.639,
+"t1": 35.228
+},
+{
+"i": 6,
+"ch": "burn",
+"text": "He drove straight down the column. In minutes, tank after tank was on fire.",
+"t0": 36.228,
+"t1": 41.348
+},
+{
+"i": 7,
+"ch": "tiger2",
+"text": "The British fired back. Their shells just bounced off.",
+"t0": 42.348,
+"t1": 45.953
+},
+{
+"i": 8,
+"ch": "tiger2",
+"text": "One tank, against an entire column.",
+"t0": 46.403,
+"t1": 49.219
+}
+]
