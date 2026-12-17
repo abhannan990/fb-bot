@@ -188,10 +188,6 @@ def tree(x, y, h, seed):
             v.co.x += cx + rnd.uniform(-r, r) * 0.25; v.co.y += cy + rnd.uniform(-r, r) * 0.25; v.co.z += zz + rnd.uniform(-r, r) * 0.25
     me = bpy.data.meshes.new("leaves"); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new("leaves", me); bpy.context.collection.objects.link(o)
     o.data.materials.append(LEAF)
-for i in range(16):   # trees where the street opens out (far end) and over the roofs near the camera
-    tree(random.uniform(78, 120), random.uniform(-25, 25), random.uniform(10, 16), 100 + i)
-for i in range(10):
-    sd = random.choice((-1, 1)); tree(random.uniform(-20, 40), sd * random.uniform(16, 24), random.uniform(13, 17), 200 + i)
 # telegraph poles + wires
 POLE = pbr("pole", "rough_pine_door", 1.0, (0.4, 0.33, 0.27))
 tops = []
@@ -216,6 +212,12 @@ def load_glb(slug, length=None, loc=(0, 0, 0), rotz=0.0):
     p = f"{SF}/{slug}.glb"
     if not os.path.exists(p): print("missing", slug); return None
     before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=p); new = [o for o in bpy.data.objects if o not in before]
+    bpy.context.view_layer.update()
+    if slug == "cart_horse":   # drop the cobble base plate the model ships with
+        for o in list(new):
+            if o.type == "MESH":
+                bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+                if max(p.z for p in bb) - min(p.z for p in bb) < 0.3 and max(p.x for p in bb) - min(p.x for p in bb) > 8: new.remove(o); bpy.data.objects.remove(o)
     root = bpy.data.objects.new(slug, None); bpy.context.collection.objects.link(root)
     for o in new:
         if o.parent is None: o.parent = root
@@ -226,6 +228,48 @@ def load_glb(slug, length=None, loc=(0, 0, 0), rotz=0.0):
     root.scale = (sc,) * 3; root.location = (-(mn.x + mx.x) / 2 * sc, -(mn.y + mx.y) / 2 * sc, -mn.z * sc)
     holder = bpy.data.objects.new(slug + "_h", None); bpy.context.collection.objects.link(holder); root.parent = holder
     holder.location = loc; holder.rotation_euler.z = rotz; return holder
+# ---------------- real trees (Sketchfab CC-BY) as linked instances ----------------
+def glb_parts(slug):
+    before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f"{SF}/{slug}.glb"); new = [o for o in bpy.data.objects if o not in before]
+    bpy.context.view_layer.update(); return new
+TREES = []
+def tree_kit():
+    """split the 7-tree collection into separate instanceable trees (grouped by x position), plus the Lombardy poplar"""
+    if TREES: return TREES
+    new = glb_parts("trees_collection"); meshes = [o for o in new if o.type == "MESH"]
+    cs = []
+    for o in meshes:
+        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]; cx = sum(p.x for p in bb) / 8
+        cs.append((cx, o, min(p.z for p in bb), max(p.z for p in bb), min(p.x for p in bb), max(p.x for p in bb), sum(p.y for p in bb) / 8))
+    cs.sort(key=lambda t: t[0]); groups = []
+    for c in cs:
+        if groups and abs(c[0] - groups[-1][-1][0]) < 25: groups[-1].append(c)
+        else: groups.append([c])
+    for g in groups:
+        col = bpy.data.collections.new("tree"); zmin = min(c[2] for c in g); zmax = max(c[3] for c in g); cx = sum(c[0] for c in g) / len(g); cy = sum(c[6] for c in g) / len(g)
+        for c in g:
+            o = c[1]; mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = mw
+            for cc in o.users_collection: cc.objects.unlink(o)
+            col.objects.link(o)
+        col.instance_offset = (cx, cy, zmin); TREES.append((col, zmax - zmin))
+    for o in new:
+        if o.type != "MESH" and o.name in bpy.data.objects:
+            try: bpy.data.objects.remove(o)
+            except Exception: pass
+    newp = glb_parts("poplar_lombardy"); colp = bpy.data.collections.new("poplar")
+    pts = [o.matrix_world @ Vector(c) for o in newp if o.type == "MESH" for c in o.bound_box]; zmin = min(p.z for p in pts); zmax = max(p.z for p in pts)
+    for o in newp:
+        if o.type == "MESH":
+            mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = mw
+            for cc in o.users_collection: cc.objects.unlink(o)
+            colp.objects.link(o)
+    colp.instance_offset = (0, 0, zmin); TREES.append((colp, zmax - zmin, "poplar"))
+    return TREES
+def real_tree(x, y, h, kind=None, rotz=None):
+    kit = tree_kit(); cand = [t for t in kit if (len(t) > 2) == (kind == "poplar")]
+    t = random.choice(cand[:5]) if kind != "poplar" else cand[0]
+    e = bpy.data.objects.new("treeinst", None); e.instance_type = "COLLECTION"; e.instance_collection = t[0]; bpy.context.collection.objects.link(e)
+    sc = h / t[1]; e.scale = (sc,) * 3; e.location = (x, y, 0); e.rotation_euler.z = random.uniform(0, math.tau) if rotz is None else rotz; return e
 # ---------------- shots ----------------
 CHURCH = None
 def church():
@@ -282,7 +326,15 @@ def _sol(loc, rotz):
     h = load_glb("brit_soldier_a", None, loc, rotz)
     if h: h.scale = (1.0,) * 3
     return h
+random.seed(77)
+for i in range(18): real_tree(random.uniform(74, 120), random.uniform(-28, 28), random.uniform(10, 16))
+for i in range(12): real_tree(random.uniform(-40, 60), random.choice((-1, 1)) * random.uniform(15, 26), random.uniform(12, 17))
+for i in range(8): real_tree(random.uniform(-60, 70), random.choice((-1, 1)) * random.uniform(28, 40), random.uniform(20, 25), "poplar")
 if A.shot in ("street", "tiger", "burn"): church()
+if A.shot in ("street", "tiger", "burn", "crew"):
+    b = load_glb("bicycle", 1.75, (-1.5, 3.75, 0), 0.0)
+    if b: b.rotation_euler = (math.radians(-12), 0, 0)   # leaning on the wall
+    load_glb("cart_horse", 6.0, (34, 2.4, 0), math.radians(180)) if A.shot == "street" else None
 if A.shot == "street":   # calm: the column parked in the street, crews outside
     for i, xx in enumerate((4, 13.5, 23)): load_glb("cromwell", 6.4, (xx, -1.0, 0), 0)
     for (sx, sy, rz) in ((1.2, -2.6, 2.1), (2.0, -2.9, -2.4), (10.5, -2.8, 1.4), (17.5, 1.1, 3.3)): _sol((sx, sy, 0.08 if abs(sy) > 2.5 else 0), rz)
