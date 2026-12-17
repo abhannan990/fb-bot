@@ -1,0 +1,214 @@
+"""Villers-Bocage 1944 street in Blender (Cycles). Usage:
+  python vb/town.py --shot street --out /tmp/vb/street.png [--w 1280 --h 720 --spp 48]
+All textures Poly Haven CC0; models Sketchfab CC-BY (credited)."""
+import bpy, bmesh, math, random, sys, os, argparse
+from mathutils import Vector, Euler
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PH = f"{R}/story4/assets/polyhaven"; SF = f"{R}/story3/assets/sketchfab"
+ap = argparse.ArgumentParser(); ap.add_argument("--shot", default="street"); ap.add_argument("--out", default="/tmp/vb/out.png")
+ap.add_argument("--w", type=int, default=1280); ap.add_argument("--h", type=int, default=720); ap.add_argument("--spp", type=int, default=48)
+ap.add_argument("--blend", default=""); A = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
+random.seed(13)
+bpy.ops.wm.read_factory_settings(use_empty=True)
+S = bpy.context.scene
+# ---------------- materials ----------------
+MAT = {}
+def pbr(name, tex, scale=1.0, tint=None, rough=None, bump=0.6, disp=False):
+    key = (name, tex, scale, tint)
+    if key in MAT: return MAT[key]
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; L = nt.links
+    b = N["Principled BSDF"]; d = f"{PH}/tex/{tex}"
+    tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / scale,) * 3
+    L.new(tc.outputs["Object"], mp.inputs["Vector"])
+    def img(f, col=True):
+        t = N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(f"{d}/{f}", check_existing=True)
+        if not col: t.image.colorspace_settings.name = "Non-Color"
+        t.projection = "BOX"; t.projection_blend = 0.25; L.new(mp.outputs["Vector"], t.inputs["Vector"]); return t
+    c = img("Diffuse.jpg")
+    if tint:
+        mix = N.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "MULTIPLY"; mix.inputs["Factor"].default_value = 1
+        L.new(c.outputs["Color"], mix.inputs[6]); mix.inputs[7].default_value = (*tint, 1); L.new(mix.outputs[2], b.inputs["Base Color"])
+    else: L.new(c.outputs["Color"], b.inputs["Base Color"])
+    r = img("Rough.jpg", False); L.new(r.outputs["Color"], b.inputs["Roughness"])
+    n = img("nor_gl.jpg", False); nm = N.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = bump
+    L.new(n.outputs["Color"], nm.inputs["Color"]); L.new(nm.outputs["Normal"], b.inputs["Normal"])
+    MAT[key] = m; return m
+def flat(name, col, rough=0.6, metal=0.0, emit=None):
+    m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*col, 1); b.inputs["Roughness"].default_value = rough; b.inputs["Metallic"].default_value = metal
+    if emit: b.inputs["Emission Color"].default_value = (*emit, 1); b.inputs["Emission Strength"].default_value = 2
+    return m
+GLASS = flat("glass", (0.0, 0.0, 0.0), rough=0.03); GLASS.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.55; GLASS.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.8
+DARK = flat("dark", (0.035, 0.03, 0.025), 0.9)
+CURT = [flat("lace", (0.75, 0.72, 0.62), 0.9), flat("lace2", (0.6, 0.55, 0.45), 0.9), flat("redcur", (0.35, 0.08, 0.06), 0.9)]
+FRAME = flat("frame", (0.75, 0.73, 0.66), 0.55)
+DOORS = [pbr("door%d" % i, "rough_pine_door", 1.0, c) for i, c in enumerate([(0.35, 0.22, 0.14), (0.3, 0.38, 0.32), (0.32, 0.38, 0.5), (0.55, 0.15, 0.1)])]
+WOOD = pbr("wood", "rough_pine_door", 1.0, (0.55, 0.42, 0.3))
+WALLS = [("plastered_stone_wall", 2.5, (1.15, 1.15, 1.12)), ("damaged_plaster", 2.0, (1.1, 1.1, 1.1)), ("plaster_stone_wall_01", 2.5, (0.85, 0.87, 0.9)), ("white_sandstone_bricks", 2.0, (1.0, 0.95, 0.85)), ("plastered_stone_wall", 2.5, (0.95, 0.9, 0.8)),
+         ("plaster_stone_wall_01", 2.5, (0.9, 0.86, 0.78)), ("yellow_stone_wall", 2.0, (0.95, 0.9, 0.82)), ("damaged_plaster", 2.0, (0.92, 0.88, 0.8))]
+SHUT = [(0.35, 0.45, 0.5), (0.3, 0.4, 0.3), (0.45, 0.35, 0.25), (0.55, 0.55, 0.5), (0.25, 0.32, 0.42)]
+ROOF = pbr("slate", "patterned_slate_tiles", 1.6, (0.7, 0.72, 0.78))
+ROOF2 = pbr("tiles", "ceramic_roof_01", 1.6, (0.75, 0.55, 0.45))
+FONT = bpy.data.fonts.load(f"{R}/reels3/tiger/fonts/Oswald.ttf") if os.path.exists(f"{R}/reels3/tiger/fonts/Oswald.ttf") else None
+SIGNS = ["BOULANGERIE", "CAFE DU MIDI", "EPICERIE", "HOTEL DU CHEVAL BLANC", "BOUCHERIE", "TABAC", "QUINCAILLERIE", "MERCERIE", "PHARMACIE"]
+SIGNC = [(0.12, 0.2, 0.15), (0.35, 0.08, 0.06), (0.1, 0.12, 0.22), (0.2, 0.15, 0.1)]
+# ---------------- helpers ----------------
+def box(name, size, loc, mat, rot=(0, 0, 0), bevel=0.0):
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts: v.co.x *= size[0]; v.co.y *= size[1]; v.co.z *= size[2]
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
+    o.location = loc; o.rotation_euler = rot
+    if bevel:
+        bv = o.modifiers.new("b", "BEVEL"); bv.width = bevel; bv.segments = 2
+    o.data.materials.append(mat); return o
+def prism(name, w, d, h, loc, mat, over=0.25):
+    """gable roof along x: width w (x), depth d (y), ridge height h"""
+    bm = bmesh.new(); x, y = w / 2 + over, d / 2 + over
+    v = [bm.verts.new(p) for p in [(-x, -y, 0), (x, -y, 0), (x, 0, h), (-x, 0, h), (-x, y, 0), (x, y, 0)]]
+    for f in [(0, 1, 2, 3), (3, 2, 5, 4), (0, 3, 4), (1, 5, 2), (0, 4, 5, 1)]: bm.faces.new([v[i] for i in f])
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
+    o.location = loc; sol = o.modifiers.new("s", "SOLIDIFY"); sol.thickness = 0.08; o.data.materials.append(mat); return o
+def window(px, py, z, face, ww=0.95, wh=1.45, shut=None):
+    """face = +1 (wall facing +y... street side) -> window on plane y=py"""
+    s = face
+    box("win_back", (ww, 0.01, wh), (px, py + s * 0.005, z), DARK)
+    if random.random() < 0.8:   # lace curtain / room behind the glass
+        cm = CURT[random.randrange(len(CURT))]; cw = ww * random.uniform(0.3, 0.48)
+        for dx in (-(ww - cw) / 2, (ww - cw) / 2): box("curtain", (cw, 0.01, wh - 0.1), (px + dx, py + s * 0.015, z), cm)
+    box("win_glass", (ww - 0.04, 0.005, wh - 0.04), (px, py + s * 0.03, z), GLASS)
+    for k in (1, 2): box("pane", (ww - 0.06, 0.025, 0.025), (px, py + s * 0.045, z - wh / 2 + wh * k / 3), FRAME)
+    for dx in (-ww / 2, ww / 2): box("jamb", (0.07, 0.12, wh + 0.07), (px + dx, py + s * 0.05, z), FRAME)
+    box("sill", (ww + 0.25, 0.2, 0.08), (px, py + s * 0.08, z - wh / 2 - 0.04), pbr("sill", "white_sandstone_bricks", 1.0, (1, 0.97, 0.9)))
+    box("lintel", (ww + 0.2, 0.06, 0.14), (px, py + s * 0.03, z + wh / 2 + 0.07), pbr("sill", "white_sandstone_bricks", 1.0, (1, 0.97, 0.9)))
+    box("mull", (0.04, 0.03, wh), (px, py + s * 0.045, z), FRAME)
+    if shut:
+        sm = pbr("shut%d" % hash(shut), "wood_shutter", 0.8, shut)
+        for k, dx in enumerate((-ww * 0.78, ww * 0.78)):
+            ang = (0.15 + random.random() * 0.5) * (1 if k else -1) * (1 if random.random() < 0.75 else 0)
+            o = box("shutter", (ww / 2, 0.04, wh), (px + dx, py + s * 0.06, z), sm); o.rotation_euler.z = ang * s
+def house(x0, width, depth, floors, side, seed):
+    """side=+1: house on y>0 with its street face at y=+3.5 facing -y... side=-1 the other way"""
+    random.seed(seed); fh = 3.0; H = floors * fh + 0.4
+    tex, sc, tint = random.choice(WALLS); wall = pbr("wall%d" % seed, tex, sc, tuple(t * (0.92 + random.random() * 0.1) for t in tint))
+    yf = side * 4.2   # street face line
+    cy = yf + side * depth / 2
+    box("house", (width, depth, H), (x0, cy, H / 2), wall)
+    prism("roof", width, depth, depth * 0.55, (x0, cy, H), random.choice([ROOF, ROOF, ROOF2]), over=0.3).rotation_euler.z = 0
+    for c in range(random.choice([1, 2])):
+        cx = x0 + (random.random() - 0.5) * width * 0.7; box("chimney", (0.6, 0.9, 1.6), (cx, cy + side * depth * 0.15, H + depth * 0.45), wall)
+    n = max(2, int(width / 2.6)); xs = [x0 - width / 2 + width * (i + 0.5) / n for i in range(n)]
+    face = -side; sh = random.choice(SHUT)
+    for f in range(floors):
+        for i, xx in enumerate(xs):
+            if f == 0 and i == n // 2:
+                d = box("door", (1.0, 0.05, 2.2), (xx, yf + face * 0.03, 1.1), DOORS[seed % len(DOORS)])
+                for dx in (-0.55, 0.55): box("djamb", (0.12, 0.14, 2.35), (xx + dx, yf + face * 0.05, 1.17), pbr("sill", "white_sandstone_bricks", 1.0, (1, 0.97, 0.9)))
+                box("dlintel", (1.3, 0.14, 0.2), (xx, yf + face * 0.05, 2.4), pbr("sill", "white_sandstone_bricks", 1.0, (1, 0.97, 0.9)))
+                for k in range(4): box("dpanel", (0.36, 0.02, 0.8), (xx + (-0.22 if k % 2 else 0.22), yf + face * 0.06, 0.6 + (k // 2) * 1.0), DOORS[seed % len(DOORS)])
+                box("step", (1.4, 0.5, 0.18), (xx, yf + face * 0.25, 0.09), pbr("step", "white_sandstone_bricks", 1.0))
+                continue
+            window(xx, yf + face * 0.0, f * fh + 1.75, face, shut=sh if random.random() < 0.85 else None)
+    if random.random() < 0.45:   # painted shop sign over the ground floor
+        txt = random.choice(SIGNS); sb = box("signboard", (min(width - 1, 0.45 * len(txt) + 0.8), 0.06, 0.62), (x0, yf + face * 0.06, 2.95), flat("sign%d" % seed, random.choice(SIGNC), 0.7))
+        cu = bpy.data.curves.new("t", "FONT"); cu.body = txt; cu.font = FONT; cu.size = 0.42; cu.align_x = "CENTER"; cu.align_y = "CENTER"; cu.extrude = 0.005
+        t = bpy.data.objects.new("signtxt", cu); bpy.context.collection.objects.link(t); t.location = (x0, yf + face * 0.1, 2.95); t.rotation_euler = (math.pi / 2, 0, 0 if face < 0 else math.pi)
+        t.data.materials.append(flat("signink", (0.85, 0.8, 0.62), 0.6))
+    box("plinth", (width + 0.02, 0.12, 0.6), (x0, yf + face * 0.04, 0.3), pbr("plinth", "mossy_stone_wall", 1.5, (0.8, 0.8, 0.78)))
+    box("gutter", (width + 0.5, 0.14, 0.1), (x0, yf + face * 0.32, H - 0.02), flat("zinc", (0.35, 0.36, 0.37), 0.5, 0.6))
+    return H
+# ---------------- street ----------------
+def muddy(m, amt=0.45, scale=0.35):
+    """dirt + wet patches over any pbr material (noise mask): brown mud, dark wet, glossy water in the lowest spots"""
+    nt = m.node_tree; N = nt.nodes; L = nt.links; b = N["Principled BSDF"]
+    base = b.inputs["Base Color"].links[0].from_socket; rgh = b.inputs["Roughness"].links[0].from_socket
+    tc = N.new("ShaderNodeTexCoord"); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = scale; nz.inputs["Detail"].default_value = 8; nz.inputs["Roughness"].default_value = 0.65
+    L.new(tc.outputs["Object"], nz.inputs["Vector"])
+    ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.5 - amt * 0.25; ramp.color_ramp.elements[1].position = 0.5 + amt * 0.1
+    L.new(nz.outputs["Fac"], ramp.inputs["Fac"])
+    w = N.new("ShaderNodeValToRGB"); w.color_ramp.elements[0].position = 0.62; w.color_ramp.elements[1].position = 0.7; L.new(nz.outputs["Fac"], w.inputs["Fac"])
+    mix = N.new("ShaderNodeMix"); mix.data_type = "RGBA"; L.new(ramp.outputs["Color"], mix.inputs["Factor"]); L.new(base, mix.inputs[6]); mix.inputs[7].default_value = (0.13, 0.1, 0.07, 1)
+    L.new(mix.outputs[2], b.inputs["Base Color"])
+    mr = N.new("ShaderNodeMix"); L.new(w.outputs["Color"], mr.inputs["Factor"]); L.new(rgh, mr.inputs[2]); mr.inputs[3].default_value = 0.04; L.new(mr.outputs[0], b.inputs["Roughness"])
+    return m
+road = box("road", (160, 7.0, 0.2), (0, 0, -0.1), muddy(pbr("cobble", "cobblestone_floor_01", 2.2, (0.85, 0.82, 0.78), bump=1.0)))
+for s in (-1, 1):
+    box("pavement", (160, 1.0, 0.16), (0, s * 3.7, 0.0), pbr("pave", "grey_stone_path" if os.path.exists(f"{PH}/tex/grey_stone_path") else "white_sandstone_bricks", 1.2, (0.7, 0.68, 0.64)))
+    box("kerb", (160, 0.2, 0.2), (0, s * 3.2, 0.0), pbr("kerb", "white_sandstone_bricks", 0.8, (0.75, 0.73, 0.7)))
+box("ground", (400, 400, 0.2), (0, 0, -0.25), muddy(pbr("grass", "sparse_grass", 3.0, (0.8, 0.85, 0.7)), 0.2, 0.1))
+# mud/water puddles on the road: glossy dark decals
+x = -70
+seed = 1
+for s in (-1, 1):
+    x = -70
+    while x < 70:
+        w = random.uniform(6.5, 11); fl = random.choice([2, 2, 3])
+        house(x + w / 2, w, random.uniform(7, 9), fl, s, seed); seed += 1; x += w + (0 if random.random() < 0.8 else random.uniform(2, 5))
+# weeds: hair grass along the wall bases and in the kerb gutter
+GRASSM = flat("weed", (0.16, 0.24, 0.07), 0.6)
+def weeds(y, wdt, n, ln, seed):
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, y, 0.09)); o = bpy.context.object; o.scale = (150, wdt, 1)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); o.data.materials.append(GRASSM); o.data.materials.append(GRASSM)
+    ps = o.modifiers.new("hair", "PARTICLE_SYSTEM").particle_system; st = ps.settings; st.type = "HAIR"; st.count = n; st.hair_length = ln
+    st.use_advanced_hair = True; st.use_rotations = True; st.child_type = "INTERPOLATED"; st.child_percent = 12; st.rendered_child_count = 12
+    st.child_length = 0.8; st.child_length_threshold = 0.4; st.roughness_endpoint = 0.12; st.roughness_2 = 0.08; st.clump_factor = 0.4
+    st.root_radius = 0.004; st.tip_radius = 0.0; st.radius_scale = 1.0; st.material = 1; ps.seed = seed
+    st.use_modifier_stack = False; st.distribution = "RAND"
+    o.visible_camera = True; o.data.materials[0] = flat("invis", (0.1, 0.1, 0.08), 0.9)
+    return o
+for s_ in (-1, 1):
+    weeds(s_ * 4.12, 0.18, 6000, 0.28, 3 + s_)
+    weeds(s_ * 3.02, 0.12, 4000, 0.12, 7 + s_)
+# telegraph poles + wires
+POLE = pbr("pole", "rough_pine_door", 1.0, (0.4, 0.33, 0.27))
+tops = []
+for px in range(-70, 71, 18):
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.12, depth=8.5, location=(px, -3.4, 4.25)); o = bpy.context.object; o.data.materials.append(POLE)
+    box("arm", (0.1, 1.2, 0.1), (px, -3.4, 8.0), POLE); tops.append((px, -3.4, 8.05))
+WIRE = flat("wire", (0.05, 0.05, 0.05), 0.5)
+for dy in (-0.5, 0.5):
+    for a, b in zip(tops, tops[1:]):
+        cu = bpy.data.curves.new("w", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = 0.012; sp = cu.splines.new("POLY"); sp.points.add(10)
+        for k in range(11):
+            t = k / 10; sp.points[k].co = (a[0] + (b[0] - a[0]) * t, a[1] + dy, a[2] - 0.6 * math.sin(math.pi * t), 1)
+        o = bpy.data.objects.new("wire", cu); bpy.context.collection.objects.link(o); o.data.materials.append(WIRE)
+# ---------------- lights / world ----------------
+w = bpy.data.worlds.new("w"); S.world = w; w.use_nodes = True; N = w.node_tree.nodes
+env = N.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(f"{PH}/hdri/lythwood_field_2k.hdr")
+w.node_tree.links.new(env.outputs["Color"], N["Background"].inputs["Color"]); N["Background"].inputs["Strength"].default_value = 0.55
+bpy.ops.object.light_add(type="SUN", rotation=(math.radians(55), 0, math.radians(125))); sun = bpy.context.object; sun.data.energy = 6.0
+sun.data.color = (1.0, 0.93, 0.82); sun.data.angle = math.radians(1.5)
+# ---------------- models ----------------
+def load_glb(slug, length=None, loc=(0, 0, 0), rotz=0.0):
+    p = f"{SF}/{slug}.glb"
+    if not os.path.exists(p): print("missing", slug); return None
+    before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=p); new = [o for o in bpy.data.objects if o not in before]
+    root = bpy.data.objects.new(slug, None); bpy.context.collection.objects.link(root)
+    for o in new:
+        if o.parent is None: o.parent = root
+    bpy.context.view_layer.update()
+    pts = [o.matrix_world @ Vector(c) for o in new if o.type == "MESH" for c in o.bound_box]
+    mn = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts))); mx = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+    ext = mx - mn; sc = (length / max(ext.x, ext.y)) if length else 1.0
+    root.scale = (sc,) * 3; root.location = (-(mn.x + mx.x) / 2 * sc, -(mn.y + mx.y) / 2 * sc, -mn.z * sc)
+    holder = bpy.data.objects.new(slug + "_h", None); bpy.context.collection.objects.link(holder); root.parent = holder
+    holder.location = loc; holder.rotation_euler.z = rotz; return holder
+# ---------------- shots ----------------
+cam_d = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cam_d); bpy.context.collection.objects.link(cam); S.camera = cam
+def look(c, t, lens=35, fstop=None, focus=None):
+    cam.location = c; d = Vector(t) - Vector(c); cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler(); cam_d.lens = lens
+    if fstop: cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = fstop; cam_d.dof.focus_distance = focus or d.length
+if A.shot == "street":
+    t1 = load_glb("cromwell", 6.4, (6, -1.2, 0), math.radians(180)); t2 = load_glb("cromwell", 6.4, (18, -1.2, 0), math.radians(180))
+    look((-7, 1.6, 1.65), (12, -1.0, 1.4), 40, 2.8, 13)
+elif A.shot == "wide":
+    look((-30, 2.5, 9), (10, 0, 2), 28)
+elif A.shot == "low":
+    look((0, 1.5, 0.4), (25, -1, 2.5), 24)
+# ---------------- render ----------------
+S.render.engine = "CYCLES"; S.cycles.device = "CPU"; S.cycles.samples = A.spp; S.cycles.use_denoising = True
+S.render.resolution_x, S.render.resolution_y = A.w, A.h; S.view_settings.view_transform = "AgX"; S.view_settings.look = "AgX - Medium High Contrast"
+S.cycles.max_bounces = 4; S.render.filepath = A.out; os.makedirs(os.path.dirname(A.out), exist_ok=True)
+S.view_layers[0].use_pass_mist = True; S.world.mist_settings.start = 15; S.world.mist_settings.depth = 160; S.world.mist_settings.falloff = "QUADRATIC"
+S.render.film_transparent = False
+if A.blend: bpy.ops.wm.save_as_mainfile(filepath=A.blend)
+bpy.ops.render.render(write_still=True)
