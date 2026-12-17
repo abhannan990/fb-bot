@@ -1,0 +1,5 @@
+{"tag": "vb-voice-v1", "variants": [
+ {"name": "george_ex7", "ref": "vb/audio/v2/ref_george.wav", "ex": 0.7, "cfg": 0.35},
+ {"name": "lewis_ex7", "ref": "vb/audio/v2/ref_lewis.wav", "ex": 0.7, "cfg": 0.35},
+ {"name": "default_ex7", "ref": "-", "ex": 0.7, "cfg": 0.35},
+ {"name": "george_ex9", "ref": "vb/audio/v2/ref_george.wav", "ex": 0.9, "cfg": 0.3}]}

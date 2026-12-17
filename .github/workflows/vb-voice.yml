@@ -1,0 +1,40 @@
+# Chatterbox narration variants for vb. Push vb/audio/v2/voice.json {"tag": "...", "variants": [{"name","ref","ex","cfg"}]}
+name: vb-voice
+on:
+  push:
+    paths: ["vb/audio/v2/voice.json"]
+permissions: { contents: write }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { v: "${{ steps.p.outputs.v }}", tag: "${{ steps.p.outputs.tag }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "vb/audio/v2", sparse-checkout-cone-mode: false }
+      - id: p
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          python3 -c "import json;j=json.load(open('vb/audio/v2/voice.json'));print('v='+json.dumps(j['variants']));print('tag='+j['tag'])" >> "$GITHUB_OUTPUT"
+          TAG=$(python3 -c "import json;print(json.load(open('vb/audio/v2/voice.json'))['tag'])")
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" --title "$TAG" --notes "voice takes (not for publishing)"
+  voice:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { v: "${{ fromJson(needs.plan.outputs.v) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "vb", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: deps
+        run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts
+      - name: speak
+        run: python vb/voice_cb.py vb/audio/v2/script.json /tmp/v_${{ matrix.v.name }} "${{ matrix.v.ref }}" ${{ matrix.v.ex }} ${{ matrix.v.cfg }}
+      - name: upload
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          tar -C /tmp -cf /tmp/voice_${{ matrix.v.name }}.tar v_${{ matrix.v.name }}
+          for k in 1 2 3 4 5; do gh release upload "${{ needs.plan.outputs.tag }}" /tmp/voice_${{ matrix.v.name }}.tar --clobber -R "$GITHUB_REPOSITORY" && break; sleep $((k*7)); done
