@@ -1,13 +1,13 @@
 # Photos and logos for upcoming matches
 
-Checked 2026-12-16 23:59 UTC. To fix a missing photo, put a picture named after the player (e.g. `finn-allen.jpg`) in `assets/players/`. To fix a missing logo, put `team-name.png` in `assets/logos/`.
+Checked 2026-12-17 05:44 UTC. To fix a missing photo, put a picture named after the player (e.g. `finn-allen.jpg`) in `assets/players/`. To fix a missing logo, put `team-name.png` in `assets/logos/`.
 
 ## Australia v New Zealand
 Starts 2026-12-17T00:30:00Z
 
 Missing logos: New Zealand tour of Australia 2026/27 (tournament)
-- Australia: 11/11 photos
-- New Zealand: 11/11 photos
+- Australia: 9/11 photos. Missing: Michael Neser, Mitchell Swepson
+- New Zealand: 8/11 photos. Missing: Jacob Duffy, Matthew Fisher, Michael Rae
 
 ## South Africa v England
 Starts 2026-12-17T08:00:00Z
