@@ -8,17 +8,17 @@ for q in qs:
     import time; time.sleep(2)
     ps = dict(action="query", format="json", prop="imageinfo", iiprop="url|extmetadata|size", iiurlwidth=1920)
     if q.startswith("Category:"): ps.update(generator="categorymembers", gcmtitle=q, gcmtype="file", gcmlimit=60)
-    else: ps.update(generator="search", gsrsearch=f"filetype:bitmap {q}", gsrnamespace=6, gsrlimit=30)
+    else: ps.update(generator="search", gsrsearch=f"filetype:bitmap {q}", gsrnamespace=6, gsrlimit=15)
     r = requests.get(API, headers=H, timeout=30, params=ps).json()
     for p in (r.get("query", {}).get("pages", {}) or {}).values():
         ii = (p.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata", {})
         lic = md.get("LicenseShortName", {}).get("value", ""); 
-        if not re.search(r"public domain|PD|CC BY|CC-BY|CC0", lic, re.I) or p["title"] in seen or ii.get("width", 0) < 700: continue
+        if re.search(r"NC|ND", lic) or not re.search(r"public domain|PD|CC BY|CC-BY|CC0", lic, re.I) or p["title"] in seen or ii.get("width", 0) < 700: continue
         seen.add(p["title"]); n = len(out)
         try:
             img = None
             for k in range(5):
-                time.sleep(4 + k * 6); rr = requests.get(ii["thumburl"], headers=H, timeout=60)
+                time.sleep(2 + k * 6); rr = requests.get(ii["thumburl"], headers=H, timeout=60)
                 if rr.ok and rr.headers.get("content-type", "").startswith("image"): img = rr.content; break
             if img is None: print("dl fail", p["title"]); continue
             open(f"research/tiger/out/{n:02d}.jpg", "wb").write(img)
