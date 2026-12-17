@@ -260,5 +260,44 @@
    "shorts"
   ],
   "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-m-card-chip.mp4",
+  "title": "What the Chip on Your Card Really Does #shorts",
+  "description": "The old magnetic stripe sends the same data every time, so a skimmer can copy it and make a clone. The chip creates a new one-time code for each payment. A copied code is useless for the next purchase, which makes cloning far harder.\n\nDo you tap, insert or swipe?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+  "tags": [
+   "bank card",
+   "chip card",
+   "card skimming",
+   "money facts",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-m-card-size.mp4",
+  "title": "Why Every Bank Card Is 85.6 mm Wide #shorts",
+  "description": "Bank cards follow one international size standard, ISO/IEC 7810 ID-1: 85.60 by 53.98 millimetres. Because every bank uses it, one card fits every ATM slot, card reader and wallet pocket around the world. Driving licences and ID cards often use the same size.\n\nIs your ID card the same size as your bank card?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+  "tags": [
+   "bank card",
+   "credit card size",
+   "money facts",
+   "standards",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-m-hundred-count.mp4",
+  "title": "There Are More $100 Bills Than $1 Bills #shorts",
+  "description": "The US Federal Reserve counts more hundred dollar notes in circulation than one dollar notes. The $100 overtook the $1 around 2017. Many hundreds are kept as savings or held in other countries as a safe store of cash, so they rarely come back to banks.\n\nHave you ever held a $100 bill?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+  "tags": [
+   "100 dollar bill",
+   "1 dollar bill",
+   "money facts",
+   "federal reserve",
+   "shorts"
+  ],
+  "template": true
  }
 ]
