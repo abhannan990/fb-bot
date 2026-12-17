@@ -1,7 +1,91 @@
 {
  "channel": "AH MARKETS",
- "subs": "9",
+ "subs": "10",
  "videos": [
+  {
+   "id": "XLkIaKoI65s",
+   "title": "Why ATMs Mostly Give You $20 Bills #shorts",
+   "published": "2026-12-17T04:08:34Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "460",
+   "likes": "10",
+   "dur": "PT27S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "PV4qQj6XVEU",
+   "title": "Zimbabwe's 100 Trillion Dollar Note #shorts",
+   "published": "2026-12-16T23:33:02Z",
+   "cat": "27",
+   "tags": 7,
+   "lang": "en",
+   "views": "1063",
+   "likes": "19",
+   "dur": "PT31S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "I7c3Vj575DI",
+   "title": "This Banknote Is Worth \u00a3100 Million \ud83d\udcb7 #shorts",
+   "published": "2026-12-16T19:25:29Z",
+   "cat": "27",
+   "tags": 7,
+   "lang": "en",
+   "views": "1145",
+   "likes": "21",
+   "dur": "PT30S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "KRACz6jbmQw",
+   "title": "Termites Ate His Life Savings \ud83d\udc1c #shorts",
+   "published": "2026-12-16T14:42:04Z",
+   "cat": "27",
+   "tags": 7,
+   "lang": "en",
+   "views": "1073",
+   "likes": "9",
+   "dur": "PT21S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
   {
    "id": "-QDLMUO0pXw",
    "title": "A Kid Got Sent to Police Over a $2 Bill #shorts",
@@ -9,8 +93,8 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "925",
-   "likes": "23",
+   "views": "1893",
+   "likes": "25",
    "dur": "PT19S",
    "status": {
     "privacyStatus": "public",
@@ -30,7 +114,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1363",
+   "views": "1399",
    "likes": "28",
    "dur": "PT36S",
    "status": {
@@ -51,7 +135,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1257",
+   "views": "1277",
    "likes": "27",
    "dur": "PT33S",
    "status": {
@@ -72,7 +156,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1310",
+   "views": "1309",
    "likes": "40",
    "dur": "PT40S",
    "status": {
@@ -93,8 +177,8 @@
    "cat": "27",
    "tags": 8,
    "lang": "en",
-   "views": "1169",
-   "likes": "18",
+   "views": "1153",
+   "likes": "19",
    "dur": "PT31S",
    "status": {
     "privacyStatus": "public",
@@ -135,7 +219,7 @@
    "cat": "27",
    "tags": 8,
    "lang": "en",
-   "views": "1351",
+   "views": "1354",
    "likes": "22",
    "dur": "PT34S",
    "status": {
@@ -156,7 +240,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1431",
+   "views": "1441",
    "likes": "35",
    "dur": "PT42S",
    "status": {
@@ -177,7 +261,7 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "1164",
+   "views": "1258",
    "likes": "8",
    "dur": "PT36S",
    "status": {
@@ -198,7 +282,7 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "1387",
+   "views": "1391",
    "likes": "33",
    "dur": "PT40S",
    "status": {
@@ -219,7 +303,7 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "871",
+   "views": "874",
    "likes": "21",
    "dur": "PT40S",
    "status": {
@@ -240,7 +324,7 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "1319",
+   "views": "1324",
    "likes": "31",
    "dur": "PT39S",
    "status": {
