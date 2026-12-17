@@ -96,13 +96,13 @@ def fireball(loc, r, seed):
     th = N.new("ShaderNodeMapRange"); L.new(ad.outputs[0], th.inputs[0]); th.inputs[1].default_value = 0.45; th.inputs[2].default_value = 0.8; th.clamp = True
     em = N.new("ShaderNodeMath"); em.operation = "MULTIPLY"; em.name = "emk"; L.new(th.outputs[0], em.inputs[0]); em.inputs[1].default_value = 30; L.new(em.outputs[0], vol.inputs["Emission Strength"])
     dn = N.new("ShaderNodeMath"); dn.operation = "MULTIPLY"; dn.name = "dnk"; L.new(th.outputs[0], dn.inputs[0]); dn.inputs[1].default_value = 3; L.new(dn.outputs[0], vol.inputs["Density"])
-    vol.inputs["Color"].default_value = (0.05, 0.045, 0.04, 1); vol.inputs["Emission Color"].default_value = (1.0, 0.45, 0.12, 1)
+    vol.inputs["Color"].default_value = (0.02, 0.018, 0.016, 1); vol.inputs["Emission Color"].default_value = (1.0, 0.45, 0.12, 1)
     o.data.materials.append(m); o.scale = (0.01,) * 3; o["r"] = r; return o
 
 def key_fireball(o, t, t0):
     u = t - t0; m = o.active_material; N = m.node_tree.nodes; r = o["r"]
     if u < 0: s = 0.01; e = 0; d = 0
-    else: s = r * (0.25 + 0.75 * (1 - math.exp(-u / 0.18))) * (1 + 0.25 * u); e = 14 * math.exp(-u / 0.35); d = 3 * min(1, u / 0.15) * math.exp(-u / 2.0)
+    else: s = r * (0.25 + 0.75 * (1 - math.exp(-u / 0.18))) * (1 + 0.25 * u); e = 30 * math.exp(-u / 0.06); d = 1.6 * min(1, u / 0.15) * math.exp(-u / 1.5)
     o.scale = (s, s, s * 1.1); o.location.z = o.get("z0", o.location.z) + 0.6 * max(u, 0); o["z0"] = o.get("z0", o.location.z)
     N["emk"].inputs[1].default_value = e; N["dnk"].inputs[1].default_value = d
     o.keyframe_insert("scale"); o.keyframe_insert("location"); N["emk"].inputs[1].keyframe_insert("default_value"); N["dnk"].inputs[1].keyframe_insert("default_value")
@@ -208,10 +208,10 @@ def build(G, shot):
                 mz, dv = muzzle(tur, piv); MZ = mz
                 fm, fe = emis("muzzle", (1.0, 0.55, 0.2), 0)
                 bpy.ops.mesh.primitive_uv_sphere_add(radius=0.3, location=mz + dv * 0.45); ms = bpy.context.object; ms.scale = (2.2, 0.75, 0.75); ms.rotation_euler.z = math.atan2(dv.y, dv.x); ms.data.materials.append(fm)
-                fl3 = flash_light(mz + dv * 0.6); flashes.append((fl3, T0, 4000)); ring = G["smoke"]((mz.x + dv.x * 1.2, mz.y, mz.z - 1.0), 0.6, 2.0, 1.6, 0.28, 17); ring.scale = (0.01,) * 3
+                fl3 = flash_light(mz + dv * 0.6); flashes.append((fl3, T0, 4000)); ring = G["smoke"]((mz.x + dv.x * 1.6, mz.y, mz.z - 0.8), 0.45, 1.6, 0.35, 0.5, 17); ring.scale = (0.01,) * 3
                 sp = sparks(mz + dv * 0.3, 25, T0, 9, normal=dv, speed=(8, 20), life=(0.08, 0.25), spread=0.5)
-            fe.inputs["Strength"].default_value = 22 if 0 <= t - T0 < 2.5 / FPS else 0; fe.inputs["Strength"].keyframe_insert("default_value")
-            u = t - T0; ring.scale = (0.01,) * 3 if u < 0 else (1 + 2.5 * u, 1 + 2.5 * u, 1 + 1.2 * u); ring.keyframe_insert("scale")
+            on = 0 <= t - T0 < 2.5 / FPS; fe.inputs["Strength"].default_value = 22 if on else 0; fe.inputs["Strength"].keyframe_insert("default_value"); ms.scale = (2.2, 0.75, 0.75) if on else (0, 0, 0); ms.keyframe_insert("scale")
+            u = t - T0; ring.scale = (0.01,) * 3 if u < 0 else (1 + 1.0 * min(u, 1.2), 1 + 1.0 * min(u, 1.2), 1 + 0.6 * min(u, 1.2)); ring.location.x = mz.x + dv.x * (1.6 + 1.5 * max(u, 0)); ring.keyframe_insert("scale"); ring.keyframe_insert("location")
             rec = -0.035 * math.exp(-max(u, 0) / 0.18) * math.sin(max(u, 0) * 18) if u >= 0 else 0
             tg.rotation_euler = (0, rec, math.radians(-90)); tg.keyframe_insert("rotation_euler")
             sh = shake(t, T0, 0.05); c = Vector((24.8, 3.3, 0.95)) + sh; look(c, (31.5, 0.7, 2.0), 32, 4.0, 8)
