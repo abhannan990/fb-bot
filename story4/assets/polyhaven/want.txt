@@ -96,3 +96,10 @@ model wooden_crate_02
 model wooden_ladder
 model wooden_bucket_01
 model wooden_lantern_01
+tex white_plaster_rough_01
+tex worn_plaster_wall
+tex worn_cracked_plaster
+tex peeling_painted_wall
+tex grey_stone_path
+tex muddy_tracks
+tex wood_planks_dirt
