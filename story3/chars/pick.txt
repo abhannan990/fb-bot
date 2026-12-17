@@ -22,3 +22,4 @@ ac392ee4b66149a9b8fe0d634a921aeb church_spire   # Église Saint-Cyr et Sainte-Ju
 bb4098bdeec84cfbaf0476540662dd37 chapel   # St. Guevroc Chapel - Loïc Norgeot (by, 60556 faces)
 7ae49e2042f447dc983a567b85423b8e carrier   # Universal Carrier - artfletch (by, 81742 faces)
 c903938af7f347dc9c64cda035e9f7ab firefly   # M4 Sherman Firefly - barking_dogo (by, 328246 faces)
+# 17 Dec re-run (push race)
