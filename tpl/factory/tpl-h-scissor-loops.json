@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-scissor-loops",
+ "channel": "factory",
+ "title": "Why Scissors Have One Big Loop",
+ "description": "Many scissors have a small round loop for your thumb and a bigger loop for two or more fingers. Fingers give extra grip and steady the blades, while the thumb pushes. The blades also press against each other, which is why scissors cut instead of fold the paper.\n\nAre you left-handed with right-handed scissors?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "scissors",
+  "how it works",
+  "everyday objects",
+  "design"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 262,
+  "mode": "major",
+  "bpm": 114
+ },
+ "story": "Why two loop sizes? -> small for thumb -> big for fingers -> grip plus blades pressing",
+ "beats": [
+  {
+   "text": "Why does one scissor handle have a bigger loop?",
+   "scene": "swap",
+   "a": "scissors",
+   "b": "emoji:✂️",
+   "word": "bigger",
+   "label": "WHY TWO SIZES?"
+  },
+  {
+   "text": "The small round loop is just for your thumb.",
+   "scene": "hero",
+   "a": "emoji:👍",
+   "tag": "THUMB",
+   "word": "thumb"
+  },
+  {
+   "text": "The big loop fits two or three fingers.",
+   "scene": "count",
+   "a": "emoji:☝️",
+   "n": 3,
+   "tag": "FINGERS",
+   "word": "fingers"
+  },
+  {
+   "text": "More fingers mean more grip and steadier blades.",
+   "scene": "zoom",
+   "a": "scissors",
+   "tag": "GRIP",
+   "word": "grip"
+  },
+  {
+   "text": "The blades also press tight against each other.",
+   "scene": "pair",
+   "a": "emoji:🔪",
+   "b": "emoji:🔪",
+   "op": "=",
+   "word": "press"
+  },
+  {
+   "text": "So paper gets cut, not folded.",
+   "scene": "stamp",
+   "a": "envelope",
+   "stamp": "CUT",
+   "word": "cut",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "And that's why one scissor loop is bigger...",
+   "scene": "hero",
+   "a": "scissors",
+   "tag": "BIG LOOP",
+   "word": "bigger"
+  }
+ ]
+}

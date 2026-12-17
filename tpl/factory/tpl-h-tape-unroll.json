@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-tape-unroll",
+ "channel": "factory",
+ "title": "Why Sticky Tape Unrolls So Easily",
+ "description": "Tape is sticky on one side, so why doesn't the roll glue itself shut? The back of the tape gets a thin 'release' coating that the glue can't grip well. That's why it peels off the roll cleanly, but sticks hard to paper and boxes.\n\nWhat's the most useful tape you own?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "sticky tape",
+  "how it works",
+  "how it's made",
+  "everyday objects"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 208,
+  "mode": "minor",
+  "bpm": 110
+ },
+ "story": "Why doesn't tape stick to itself? -> back has release coating -> glue can't grip it -> peels clean",
+ "beats": [
+  {
+   "text": "Why doesn't a roll of tape glue itself shut?",
+   "scene": "swap",
+   "a": "tape roll",
+   "b": "red x",
+   "word": "glue",
+   "label": "WHY NOT STUCK?"
+  },
+  {
+   "text": "One side is covered in glue.",
+   "scene": "hero",
+   "a": "tape roll",
+   "tag": "GLUE",
+   "word": "glue"
+  },
+  {
+   "text": "But the back gets a thin slippery coating.",
+   "scene": "zoom",
+   "a": "tape roll",
+   "tag": "SLIPPY",
+   "word": "slippery"
+  },
+  {
+   "text": "The glue barely grips that coating.",
+   "scene": "pair",
+   "a": "emoji:🫧",
+   "b": "emoji:🧴",
+   "op": "VS",
+   "word": "grips"
+  },
+  {
+   "text": "So each layer peels off the roll cleanly.",
+   "scene": "count",
+   "a": "tape roll",
+   "n": 5,
+   "tag": "PEEL",
+   "word": "peels"
+  },
+  {
+   "text": "Yet it sticks hard to a box.",
+   "scene": "stamp",
+   "a": "cardboard box",
+   "stamp": "STUCK",
+   "word": "sticks",
+   "color": "#e8b22a"
+  },
+  {
+   "text": "One slippery back, and that's why the roll never glues itself shut...",
+   "scene": "hero",
+   "a": "tape roll",
+   "tag": "COATED",
+   "word": "glues"
+  }
+ ]
+}

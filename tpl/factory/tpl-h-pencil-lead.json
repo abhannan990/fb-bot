@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-pencil-lead",
+ "channel": "factory",
+ "title": "There's No Lead in a Pencil",
+ "description": "Pencil 'lead' is actually graphite, a soft form of carbon, mixed with clay. More clay makes a harder, lighter pencil (H); more graphite makes a softer, darker one (B). The name comes from the 1500s, when people thought graphite was a kind of lead.\n\nAre you team HB or 2B?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "pencil",
+  "graphite",
+  "how it's made",
+  "everyday objects"
+ ],
+ "look": "sunny",
+ "music": {
+  "root": 247,
+  "mode": "major",
+  "bpm": 104
+ },
+ "story": "Is it lead? -> no, graphite + clay -> mix sets hard or soft -> old mistaken name",
+ "beats": [
+  {
+   "text": "Is there really lead inside your pencil?",
+   "scene": "swap",
+   "a": "pencil",
+   "b": "red x",
+   "word": "lead",
+   "label": "IS IT LEAD?"
+  },
+  {
+   "text": "No. It's graphite, a soft kind of carbon.",
+   "scene": "zoom",
+   "a": "graphite",
+   "tag": "CARBON",
+   "word": "graphite"
+  },
+  {
+   "text": "Factories mix the graphite with clay.",
+   "scene": "pair",
+   "a": "graphite",
+   "b": "brick",
+   "op": "+",
+   "word": "clay"
+  },
+  {
+   "text": "More clay makes it harder and lighter.",
+   "scene": "hero",
+   "a": "pencil",
+   "tag": "H",
+   "word": "harder"
+  },
+  {
+   "text": "More graphite makes it softer and darker.",
+   "scene": "count",
+   "a": "colour pencils",
+   "n": 6,
+   "tag": "B",
+   "word": "softer"
+  },
+  {
+   "text": "People in the fifteen hundreds thought graphite was lead.",
+   "scene": "stamp",
+   "a": "law book",
+   "stamp": "WRONG",
+   "word": "lead",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "The name stuck, so we still ask if there's lead in a pencil...",
+   "scene": "hero",
+   "a": "pencil",
+   "tag": "NO LEAD",
+   "word": "lead"
+  }
+ ]
+}

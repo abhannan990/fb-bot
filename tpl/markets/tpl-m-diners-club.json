@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-m-diners-club",
+ "channel": "markets",
+ "title": "A Forgotten Wallet Made the First Credit Card",
+ "description": "The story goes that Frank McNamara forgot his wallet at a New York dinner in 1949. In 1950 he and partners launched the Diners Club card, which let members eat now and pay later at partner restaurants. It started with a few hundred members and is called the first modern multi-shop charge card.\n\nCash or card at restaurants?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "credit card history",
+  "diners club",
+  "money history",
+  "money facts"
+ ],
+ "look": "night",
+ "music": {
+  "root": 174,
+  "mode": "minor",
+  "bpm": 104
+ },
+ "story": "Where did credit cards start? -> forgot wallet at dinner -> Diners Club card 1950 -> eat now pay later spread",
+ "beats": [
+  {
+   "text": "What happened when a man forgot his wallet at dinner?",
+   "scene": "swap",
+   "a": "wallet",
+   "b": "red x",
+   "word": "forgot",
+   "label": "NO WALLET?"
+  },
+  {
+   "text": "The story goes it was New York, 1949.",
+   "scene": "hero",
+   "a": "plate",
+   "tag": "1949",
+   "word": "1949"
+  },
+  {
+   "text": "Frank McNamara never wanted that feeling again.",
+   "scene": "zoom",
+   "a": "emoji:😳",
+   "word": "feeling"
+  },
+  {
+   "text": "So in 1950 he launched a card for diners.",
+   "scene": "stamp",
+   "a": "bank card",
+   "stamp": "1950",
+   "word": "card",
+   "color": "#c8902a"
+  },
+  {
+   "text": "Members ate now and paid one bill at the end of the month.",
+   "scene": "pair",
+   "a": "emoji:🍝",
+   "b": "envelope",
+   "op": "->",
+   "word": "paid"
+  },
+  {
+   "text": "It's called the first modern card used at many shops.",
+   "scene": "count",
+   "a": "bank card",
+   "n": 8,
+   "tag": "FIRST",
+   "word": "first"
+  },
+  {
+   "text": "And it all began with one forgotten wallet...",
+   "scene": "hero",
+   "a": "wallet",
+   "tag": "1950",
+   "word": "forgotten"
+  }
+ ]
+}

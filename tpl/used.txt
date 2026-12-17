@@ -24,3 +24,27 @@ markets | tpl-m-hundred-count | There Are More $100 Bills Than $1 Bills
 markets | tpl-m-price-tags | Before Price Tags, You Had to Haggle
 markets | tpl-m-register-bell | Why Old Cash Registers Rang a Bell
 markets | tpl-m-troy-ounce | Why Gold Uses a Heavier Ounce
+cooking | tpl-c-cast-iron | What 'Seasoning' a Cast Iron Pan Means
+cooking | tpl-c-egg-float | Why Old Eggs Float in Water
+cooking | tpl-c-pasta-cloudy | Why Pasta Water Turns Cloudy
+cooking | tpl-c-popping-candy | What Makes Popping Candy Pop?
+cooking | tpl-c-purple-carrot | Carrots Weren't Always Orange
+cooking | tpl-c-toast-brown | The Reaction That Turns Toast Brown
+factory | tpl-h-pencil-lead | There's No Lead in a Pencil
+factory | tpl-h-quartz-tick | The Tiny Crystal Inside Every Quartz Watch
+factory | tpl-h-scale-cell | How a Kitchen Scale Knows the Weight
+factory | tpl-h-scissor-loops | Why Scissors Have One Big Loop
+factory | tpl-h-tape-unroll | Why Sticky Tape Unrolls So Easily
+factory | tpl-h-washer-spin | Why Washing Machines Spin So Fast
+football | tpl-f-coin-toss | A Coin Flip Once Sent a Team to a Final
+football | tpl-f-nine-fifteen | Why the Wall Stands 9.15 Metres Away
+football | tpl-f-ninety-min | Who Decided a Match Lasts 90 Minutes?
+football | tpl-f-offside-why | Offside Was Invented to Stop Goal-Hanging
+football | tpl-f-ref-black | Why Referees Always Wore Black
+football | tpl-f-size-five | What 'Size 5' on a Football Means
+markets | tpl-m-barcode-gum | The First Barcode Ever Scanned Was Gum
+markets | tpl-m-diners-club | A Forgotten Wallet Made the First Credit Card
+markets | tpl-m-euro-bridges | The Bridges on Euro Notes Didn't Exist
+markets | tpl-m-milk-back | Why the Milk Is Always at the Back
+markets | tpl-m-pygg-bank | Why Piggy Banks Are Shaped Like Pigs
+markets | tpl-m-receipt-fade | Why Shop Receipts Fade to Blank

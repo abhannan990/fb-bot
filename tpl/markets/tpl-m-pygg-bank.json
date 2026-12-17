@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-pygg-bank",
+ "channel": "markets",
+ "title": "Why Piggy Banks Are Shaped Like Pigs",
+ "description": "A popular explanation: in the Middle Ages, cheap pots and jars were made from an orange clay called 'pygg'. People kept coins in pygg jars. Over time the word sounded like 'pig', and potters began making the jars pig-shaped.\n\nDid you have a piggy bank as a kid?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "piggy bank",
+  "money history",
+  "saving money",
+  "money facts"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 247,
+  "mode": "major",
+  "bpm": 98
+ },
+ "story": "Why a pig? -> coins kept in pygg-clay jars -> word sounds like pig -> potters made pig jars",
+ "beats": [
+  {
+   "text": "Why do we save coins inside a pig?",
+   "scene": "swap",
+   "a": "coin pile",
+   "b": "piggy bank",
+   "word": "pig",
+   "label": "WHY A PIG?"
+  },
+  {
+   "text": "The popular story starts with clay, not animals.",
+   "scene": "hero",
+   "a": "emoji:🏺",
+   "tag": "CLAY",
+   "word": "clay"
+  },
+  {
+   "text": "Long ago, cheap jars were made of an orange clay called pygg.",
+   "scene": "zoom",
+   "a": "emoji:🏺",
+   "tag": "PYGG",
+   "word": "pygg"
+  },
+  {
+   "text": "People dropped spare coins into their pygg jar.",
+   "scene": "count",
+   "a": "coin",
+   "n": 14,
+   "tag": "SAVED",
+   "word": "coins"
+  },
+  {
+   "text": "Pygg sounded like pig, so potters shaped the jars like pigs.",
+   "scene": "pair",
+   "a": "emoji:🐖",
+   "b": "piggy bank",
+   "op": "->",
+   "word": "shaped"
+  },
+  {
+   "text": "The joke became the name for saving.",
+   "scene": "stamp",
+   "a": "piggy bank",
+   "stamp": "SAVE",
+   "word": "saving",
+   "color": "#e45aa0"
+  },
+  {
+   "text": "And that's why your coins live inside a pig...",
+   "scene": "hero",
+   "a": "piggy bank",
+   "tag": "PYGG",
+   "word": "pig"
+  }
+ ]
+}

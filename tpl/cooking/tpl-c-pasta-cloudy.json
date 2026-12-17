@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-pasta-cloudy",
+ "channel": "cooking",
+ "title": "Why Pasta Water Turns Cloudy",
+ "description": "As pasta cooks, starch from its surface washes into the water and makes it cloudy. Cooks save a cup of it, because the starch helps sauce stick to the pasta and makes it silky.\n\nDo you save your pasta water?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "pasta",
+  "cooking tips",
+  "kitchen science",
+  "food facts"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 110
+ },
+ "story": "Why cloudy? -> starch washes off -> starchy water -> sauce sticks better",
+ "beats": [
+  {
+   "text": "Why does clear water go cloudy when you cook pasta?",
+   "scene": "swap",
+   "a": "glass of water",
+   "b": "emoji:🍝",
+   "word": "cloudy",
+   "label": "WHY SO CLOUDY?"
+  },
+  {
+   "text": "Pasta is made of flour, and flour is full of starch.",
+   "scene": "hero",
+   "a": "emoji:🍝",
+   "tag": "STARCH",
+   "word": "starch"
+  },
+  {
+   "text": "In boiling water, starch washes off the surface.",
+   "scene": "zoom",
+   "a": "molecule",
+   "tag": "OFF",
+   "word": "washes"
+  },
+  {
+   "text": "Millions of tiny grains float around and block the light.",
+   "scene": "count",
+   "a": "emoji:⚪",
+   "n": 24,
+   "tag": "MILLIONS",
+   "word": "Millions"
+  },
+  {
+   "text": "Don't pour it all away.",
+   "scene": "stamp",
+   "a": "sink",
+   "stamp": "STOP",
+   "word": "pour",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "A splash in your sauce helps it stick to the pasta.",
+   "scene": "pair",
+   "a": "glass of water",
+   "b": "frying pan",
+   "op": "+",
+   "word": "stick"
+  },
+  {
+   "text": "And that's why clear water turns cloudy...",
+   "scene": "hero",
+   "a": "emoji:🍝",
+   "tag": "STARCH",
+   "word": "cloudy"
+  }
+ ]
+}
