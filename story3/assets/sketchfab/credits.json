@@ -194,5 +194,96 @@
   "author": "Chernov-Egor",
   "license": "CC Attribution",
   "url": "https://sketchfab.com/3d-models/russian-tank-crew-7d447e0a09bd414895e4ae37f85e8ab2"
+ },
+ "cromwell": {
+  "uid": "b79435b7a0c24bf398aa31922c9453f2",
+  "title": "Cromwell",
+  "author": "ArtCarmesi",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/cromwell-b79435b7a0c24bf398aa31922c9453f2"
+ },
+ "cromwell_b": {
+  "uid": "00fbd61044e7424abe32310209afea32",
+  "title": "Cromwell Light British Tank",
+  "author": "4MK1LL1CK",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/cromwell-light-british-tank-00fbd61044e7424abe32310209afea32"
+ },
+ "brit_soldier_a": {
+  "uid": "9af571fa416546f08dfc2ba95e604083",
+  "title": "WWII British Soldier",
+  "author": "patromes",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/wwii-british-soldier-9af571fa416546f08dfc2ba95e604083"
+ },
+ "brit_soldier_b": {
+  "uid": "c3d6038952914362b897138deda762ef",
+  "title": "British Army Soldier WW2",
+  "author": "George Jakeli",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/british-army-soldier-ww2-c3d6038952914362b897138deda762ef"
+ },
+ "brit_soldier_c": {
+  "uid": "9891e15cad0245639cf5f52c5f1f6b7c",
+  "title": "British Soldier WW2",
+  "author": "Sketchfab Blockbuster",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/british-soldier-ww2-9891e15cad0245639cf5f52c5f1f6b7c"
+ },
+ "german_soldier": {
+  "uid": "8f519608b01247fbb9d7bc119ce961ff",
+  "title": "WW2 German Wehrmacht Soldier",
+  "author": "Tactical_Beard",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/ww2-german-wehrmacht-soldier-8f519608b01247fbb9d7bc119ce961ff"
+ },
+ "german_black": {
+  "uid": "c0302a245520419e8ea78ee30c54b4c8",
+  "title": "German WW2 Soldier",
+  "author": "nisuaia",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/german-ww2-soldier-c0302a245520419e8ea78ee30c54b4c8"
+ },
+ "french_house": {
+  "uid": "eb3ab0671fa94bdab7d1059bcb6dc138",
+  "title": "Lowpoly building",
+  "author": "Just8",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/lowpoly-building-eb3ab0671fa94bdab7d1059bcb6dc138"
+ },
+ "stone_house_scan": {
+  "uid": "48233398589f4f4392b87d853ab4464e",
+  "title": "Day 206: Medieval stone house - 1scanaday",
+  "author": "Emm",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/day-206-medieval-stone-house-1scanaday-48233398589f4f4392b87d853ab4464e"
+ },
+ "church_spire": {
+  "uid": "ac392ee4b66149a9b8fe0d634a921aeb",
+  "title": "\u00c9glise Saint-Cyr et Sainte-Juliette - Les Mathes",
+  "author": "Tommy.Lahitte",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/eglise-saint-cyr-et-sainte-juliette-les-mathes-ac392ee4b66149a9b8fe0d634a921aeb"
+ },
+ "chapel": {
+  "uid": "bb4098bdeec84cfbaf0476540662dd37",
+  "title": "St. Guevroc Chapel",
+  "author": "Lo\u00efc Norgeot",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/st-guevroc-chapel-bb4098bdeec84cfbaf0476540662dd37"
+ },
+ "carrier": {
+  "uid": "7ae49e2042f447dc983a567b85423b8e",
+  "title": "Universal Carrier",
+  "author": "artfletch",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/universal-carrier-7ae49e2042f447dc983a567b85423b8e"
+ },
+ "firefly": {
+  "uid": "c903938af7f347dc9c64cda035e9f7ab",
+  "title": "M4 Sherman Firefly",
+  "author": "barking_dogo",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/m4-sherman-firefly-c903938af7f347dc9c64cda035e9f7ab"
  }
 }
