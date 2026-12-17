@@ -1,7 +1,70 @@
 {
  "channel": "AH CRICKET",
- "subs": "21",
+ "subs": "23",
  "videos": [
+  {
+   "id": "zWT2aqNA0UQ",
+   "title": "The Wooden Spoon Pasta Pot Trick \ud83c\udf5d #shorts",
+   "published": "2026-12-16T22:27:41Z",
+   "cat": "27",
+   "tags": 8,
+   "lang": "en",
+   "views": "1200",
+   "likes": "8",
+   "dur": "PT33S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "pCNwl2WgNIU",
+   "title": "This Fruit Eats You Back \ud83c\udf4d #shorts",
+   "published": "2026-12-16T18:22:47Z",
+   "cat": "27",
+   "tags": 8,
+   "lang": "en",
+   "views": "1743",
+   "likes": "25",
+   "dur": "PT26S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "cp_O793ra2Q",
+   "title": "Your Fridge Is Ruining Your Bread \ud83c\udf5e #shorts",
+   "published": "2026-12-16T14:36:18Z",
+   "cat": "27",
+   "tags": 8,
+   "lang": "en",
+   "views": "1361",
+   "likes": "10",
+   "dur": "PT25S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
   {
    "id": "12PW3N9xO7I",
    "title": "Why Your Ice Cube Cracks in Soda \ud83e\uddca #shorts",
@@ -9,7 +72,7 @@
    "cat": "27",
    "tags": 8,
    "lang": "en",
-   "views": "1303",
+   "views": "1583",
    "likes": "12",
    "dur": "PT23S",
    "status": {
@@ -30,8 +93,8 @@
    "cat": "27",
    "tags": 8,
    "lang": "en",
-   "views": "1148",
-   "likes": "17",
+   "views": "1176",
+   "likes": "18",
    "dur": "PT33S",
    "status": {
     "privacyStatus": "public",
@@ -51,7 +114,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1296",
+   "views": "1303",
    "likes": "8",
    "dur": "PT39S",
    "status": {
@@ -72,7 +135,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1265",
+   "views": "1274",
    "likes": "17",
    "dur": "PT38S",
    "status": {
@@ -93,7 +156,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1230",
+   "views": "1231",
    "likes": "10",
    "dur": "PT42S",
    "status": {
@@ -114,7 +177,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1250",
+   "views": "1255",
    "likes": "19",
    "dur": "PT38S",
    "status": {
@@ -135,8 +198,8 @@
    "cat": "27",
    "tags": 13,
    "lang": "en",
-   "views": "1187",
-   "likes": "17",
+   "views": "1193",
+   "likes": "16",
    "dur": "PT35S",
    "status": {
     "privacyStatus": "public",
@@ -849,7 +912,7 @@
    "cat": "17",
    "tags": 27,
    "lang": "en-US",
-   "views": "0",
+   "views": "1",
    "likes": "0",
    "dur": "PT5M39S",
    "status": {
@@ -932,7 +995,7 @@
    "published": "2026-07-26T20:45:34Z",
    "cat": "22",
    "tags": 0,
-   "lang": "en",
+   "lang": null,
    "views": "27",
    "likes": "0",
    "dur": "PT11S",
@@ -953,7 +1016,7 @@
    "published": "2026-07-26T14:22:13Z",
    "cat": "22",
    "tags": 0,
-   "lang": "en",
+   "lang": null,
    "views": "1486",
    "likes": "15",
    "dur": "PT11S",
@@ -974,72 +1037,9 @@
    "published": "2026-07-26T09:10:11Z",
    "cat": "22",
    "tags": 0,
-   "lang": "en",
+   "lang": null,
    "views": "2095",
    "likes": "16",
-   "dur": "PT11S",
-   "status": {
-    "privacyStatus": "public",
-    "uploadStatus": "processed",
-    "madeForKids": false,
-    "selfDeclaredMadeForKids": null,
-    "containsSyntheticMedia": null,
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": true
-   }
-  },
-  {
-   "id": "e4hUA1N68BQ",
-   "title": "Kiwi cake, but we built a fruit wall around the entire pan first. \ud83e\udd5d\ud83d\udd2a",
-   "published": "2026-07-26T01:30:49Z",
-   "cat": "22",
-   "tags": 0,
-   "lang": "en",
-   "views": "1498",
-   "likes": "24",
-   "dur": "PT11S",
-   "status": {
-    "privacyStatus": "public",
-    "uploadStatus": "processed",
-    "madeForKids": false,
-    "selfDeclaredMadeForKids": null,
-    "containsSyntheticMedia": null,
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": true
-   }
-  },
-  {
-   "id": "7CT3kTOIXkE",
-   "title": "Blueberry cake, but we injected compote pockets and added dry ice for drama. \ud83e\uded0\ud83d\udd2a",
-   "published": "2026-07-25T17:25:29Z",
-   "cat": "22",
-   "tags": 0,
-   "lang": "en",
-   "views": "3396",
-   "likes": "16",
-   "dur": "PT5S",
-   "status": {
-    "privacyStatus": "public",
-    "uploadStatus": "processed",
-    "madeForKids": false,
-    "selfDeclaredMadeForKids": null,
-    "containsSyntheticMedia": null,
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": true
-   }
-  },
-  {
-   "id": "ZJO20n_HQBo",
-   "title": "Mango cake, but we hedgehog-cut, blended, and torched our way there. \ud83e\udd6d\ud83d\udd2a",
-   "published": "2026-07-25T17:19:59Z",
-   "cat": "22",
-   "tags": 0,
-   "lang": "en",
-   "views": "1461",
-   "likes": "13",
    "dur": "PT11S",
    "status": {
     "privacyStatus": "public",
