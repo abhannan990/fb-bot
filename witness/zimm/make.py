@@ -41,6 +41,6 @@ S = {'story': 'zimm', 'res': [720, 1280], 'canvas': [1080, 1920], 'no_subs': Tru
      'chimes': [], 'pa': 999, 'sad': [(0, 0), (1, 0)], 'sad_end': 0.0, 'hope': [], 'fade_in': 0.05}}
 json.dump(S, open(os.path.join(H, 'shots.json'), 'w'), indent=1)
 script = {'title': 'Why Tiger Tanks Wore a Coat of Paste', 'duration': round(script_t, 2), 'lines': lines,
-          'voices': {N: ['b', 'am_michael', 1.0]}, 'fx': {}}
+          'voices': {N: ['b', 'bm_george', 1.0]}, 'fx': {}}
 json.dump(script, open(os.path.join(H, 'script.json'), 'w'), indent=1)
 print('reel', round(t, 2), 's', len(beats), 'beats', len(lines), 'lines')
