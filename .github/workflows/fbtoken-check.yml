@@ -1,0 +1,15 @@
+name: FB token page check (read-only)
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/fb-token-check"]
+    paths: ["tools/fbtoken_check.py", ".github/workflows/fbtoken-check.yml"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/fbtoken_check.py
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
