@@ -1,0 +1,55 @@
+{
+ "title": "What 'Size 5' on a Football Means",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "What does size five printed on a football actually mean?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It's the official ball for teens and adults.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The rules say it must be sixty-eight to seventy centimetres around.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "And it must weigh about as much as a can of beans.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Little kids play with size three or four.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Smaller balls are easier to kick and control.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So next time you pick one up, check for size five...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
