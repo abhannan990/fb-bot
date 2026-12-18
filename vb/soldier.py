@@ -41,7 +41,7 @@ def make(G, bvh, loc, rotz, start=1, speed=1.0, frm=None, to=None, ref=None, ref
     src = bpy.context.object; src.name = name + "_src"; act = src.animation_data.action; f0, f1 = [int(x) for x in act.frame_range]
     bpy.context.view_layer.update()
     rsrc = src
-    refclip = ref_clip or ("q_Idle_Loop" if bvh.startswith("q_") else None)
+    refclip = ref_clip or ("q_Idle_Loop" if bvh.startswith("q_") else ("scared" if bvh != "scared" and os.path.exists(f"{LIB}/kimodo/{bvh}.bvh") else None))
     if refclip:   # rest pose from a standing clip on the same skeleton
         bpy.ops.import_anim.bvh(filepath=bvh_path(refclip), global_scale=0.01, rotate_mode="NATIVE", update_scene_fps=False, update_scene_duration=False)
         src = bpy.context.object; f0r, f1r = [int(x) for x in src.animation_data.action.frame_range]
@@ -101,6 +101,7 @@ def make(G, bvh, loc, rotz, start=1, speed=1.0, frm=None, to=None, ref=None, ref
             bm = bmesh.new(); bm.from_mesh(o.data)
             dead = [v for v in bm.verts if min(np.linalg.norm(np.array(v.co) - h) for h in hands) > 0.11]
             bmesh.ops.delete(bm, geom=dead, context="VERTS"); bm.to_mesh(o.data); bm.free()
+        if len(o.data.vertices) == 0: bpy.data.objects.remove(o); continue
         keep.append(o)
     parts = keep
     for o in parts:

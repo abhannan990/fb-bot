@@ -96,7 +96,7 @@ def fireball(loc, r, seed):
     th = N.new("ShaderNodeMapRange"); L.new(ad.outputs[0], th.inputs[0]); th.inputs[1].default_value = 0.45; th.inputs[2].default_value = 0.8; th.clamp = True
     em = N.new("ShaderNodeMath"); em.operation = "MULTIPLY"; em.name = "emk"; L.new(th.outputs[0], em.inputs[0]); em.inputs[1].default_value = 30; L.new(em.outputs[0], vol.inputs["Emission Strength"])
     dn = N.new("ShaderNodeMath"); dn.operation = "MULTIPLY"; dn.name = "dnk"; L.new(th.outputs[0], dn.inputs[0]); dn.inputs[1].default_value = 3; L.new(dn.outputs[0], vol.inputs["Density"])
-    vol.inputs["Color"].default_value = (0.008, 0.008, 0.008, 1)
+    vol.inputs["Color"].default_value = (0.03, 0.028, 0.026, 1)
     cr = N.new("ShaderNodeValToRGB"); L.new(th.outputs[0], cr.inputs[0]); E_ = cr.color_ramp.elements
     E_[0].position = 0.0; E_[0].color = (0.9, 0.12, 0.01, 1); E_[1].position = 1.0; E_[1].color = (1.0, 0.82, 0.45, 1); E_.new(0.5).color = (1.0, 0.42, 0.06, 1)
     L.new(cr.outputs[0], vol.inputs["Emission Color"]); vol.inputs["Absorption Color"].default_value = (0.0, 0.0, 0.0, 1)
@@ -123,7 +123,7 @@ def key_debris(D, t):
 def key_fireball(o, t, t0):
     u = t - t0; m = o.active_material; N = m.node_tree.nodes; r = o["r"]
     if u < 0: s = 0.01; e = 0; d = 0
-    else: s = r * (0.3 + 0.7 * (1 - math.exp(-u / 0.16))) * (1 + 0.35 * u); e = o.get("e0", 22) * math.exp(-u / o.get("dec", 0.11)); d = o.get("d0", 5.0) * min(1, u / 0.08) * math.exp(-u / o.get("ddec", 2.5))
+    else: s = r * (0.3 + 0.7 * (1 - math.exp(-u / 0.16))) * (1 + 0.35 * u); e = o.get("e0", 22) * math.exp(-u / o.get("dec", 0.11)); d = o.get("d0", 2.2) * min(1, u / 0.08) * math.exp(-u / o.get("ddec", 1.3))
     o.scale = (s, s, s * 1.1); o.location.z = o.get("z0", o.location.z) + 0.6 * max(u, 0); o["z0"] = o.get("z0", o.location.z)
     N["emk"].inputs[1].default_value = e; N["dnk"].inputs[1].default_value = d
     o.keyframe_insert("scale"); o.keyframe_insert("location"); N["emk"].inputs[1].keyframe_insert("default_value"); N["dnk"].inputs[1].keyframe_insert("default_value")
@@ -221,7 +221,7 @@ def build(G, shot):
         HIT = Vector((22.6, -2.2, 1.25)); sp = sparks(HIT, 45, 0.35, 5, normal=(1, 0.2, 0.4), speed=(5, 13)); f1 = flash_light(HIT + Vector((0.6, 0, 0.3)))
         ball = fireball((19.6, -2.6, 2.4), 2.4, 1); fb.append((ball, 0.48)); flashes.append((f1, 0.35, 9000))
         b2 = fireball((20.4, -2.1, 1.8), 1.5, 7); fb.append((b2, 0.52)); deb = debris(Vector((19.8, -2.5, 2.0)), 26, 0.48, 3)
-        asol(clip("vb_duckrun", "scared"), (14.5, 1.9, 0), 2.6, start=4, name="panic1"); asol(clip("vb_dive", "st_duck"), (16.2, 0.6, 0), 2.2, start=6, name="panic2")
+        asol(clip("vb_duckrun", "scared"), (15.0, 1.7, 0), 1.27, start=2, name="panic1")
         f2 = flash_light((19.6, -2.6, 3.0), (1, 0.55, 0.2)); flashes.append((f2, 0.48, 7000))
     if shot == "m_bounce":
         burning(G, (20, -2.5, 0), math.radians(200), 2); burning(G, (6, -2.2, 0), math.radians(172), 6, big=False)
