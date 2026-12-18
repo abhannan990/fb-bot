@@ -1,0 +1,55 @@
+{
+ "title": "Who Decided a Match Lasts 90 Minutes?",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does a football match last exactly ninety minutes?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Early games had no fixed length at all.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In 1866, London played Sheffield.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The two sides agreed to play for ninety minutes.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It worked so well that everyone copied it.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Today the rule book says two halves of forty-five.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "All because of one match, and that's why it lasts ninety minutes...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
