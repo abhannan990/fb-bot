@@ -105,7 +105,7 @@ def overlay(im, seg, t, T, words, seg_len):
         counter(d, 1 if t > 0.35 else 0, (t - 0.35) / 0.3)
         ring(d, proj(seg, t, [20.0, -2.5, 1.6]), (t - 0.3) / 1.0, 120, None)
     if seg == "bounce":
-        counter(d, 1 + int(min(5, t * 1.6)), 1)
+        counter(d, 3 + int(min(3, max(0, t - 0.3) * 1.1)), 1)
         for th, dy_, dz in ((0.55, -0.5, 1.25), (1.75, 0.4, 2.15), (2.95, 0.9, 1.0)):
             x = 37.0 - 1.6 * th - 3.12; p = proj(seg, t, [x, 1.0 + dy_, dz]); a = (t - th) / 0.9
             if p and 0 < a < 1:
