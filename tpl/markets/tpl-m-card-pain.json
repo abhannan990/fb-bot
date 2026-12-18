@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-card-pain",
+ "channel": "markets",
+ "title": "Why Paying by Card Feels Painless",
+ "description": "Brain scans show that a high price lights up areas linked to pain and loss. Handing over cash makes that loss feel real, while a card hides it. In an MIT auction study, people paying by card offered up to twice as much for the same tickets.\n\nDo you spend more with a card or with cash?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "money psychology",
+  "credit card",
+  "spending",
+  "money facts"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 116
+ },
+ "story": "Why does card hurt less? -> high prices light up pain areas -> cash makes loss real, card hides it -> people pay up to 2x",
+ "beats": [
+  {
+   "text": "Why does paying by card hurt less than cash?",
+   "scene": "swap",
+   "a": "$20 bill",
+   "b": "bank card",
+   "word": "card",
+   "label": "WHY NO PAIN?"
+  },
+  {
+   "text": "A high price lights up a pain area in your brain.",
+   "scene": "hero",
+   "a": "brain",
+   "tag": "OUCH",
+   "word": "pain"
+  },
+  {
+   "text": "Handing over real bills makes that feeling stronger.",
+   "scene": "count",
+   "a": "banknote",
+   "n": 10,
+   "tag": "LOSS",
+   "word": "bills"
+  },
+  {
+   "text": "A card hides the money, so the sting is weaker.",
+   "scene": "stamp",
+   "a": "bank card",
+   "stamp": "HIDDEN",
+   "word": "hides",
+   "color": "#7a3bd2"
+  },
+  {
+   "text": "In one MIT test, card users offered up to twice as much.",
+   "scene": "pair",
+   "a": "bank card",
+   "b": "cash stack",
+   "op": ">",
+   "word": "twice"
+  },
+  {
+   "text": "Same money, smaller pain, bigger spending.",
+   "scene": "swap",
+   "a": "wallet",
+   "b": "shopping bag",
+   "word": "bigger"
+  },
+  {
+   "text": "That's why paying by card hurts less than cash...",
+   "scene": "zoom",
+   "a": "bank card",
+   "tag": "2X",
+   "word": "card"
+  }
+ ]
+}

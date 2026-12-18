@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-f-heavy-legs",
+ "channel": "football",
+ "title": "Why Your Legs Feel Like Lead at 80 Minutes",
+ "description": "Midfielders often run more than 10 km in a match. Muscles burn a stored fuel called glycogen, and by the last 15 minutes it runs low, so sprints get slower and mistakes go up. That's why players load up on carbs like pasta and drink sports drinks.\n\nWhen do your legs give up in a match?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "football fitness",
+  "glycogen",
+  "football science",
+  "your body"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 108
+ },
+ "story": "Why heavy legs late? -> run 10+ km -> muscles burn glycogen -> fuel runs low last 15 min -> refuel with carbs",
+ "beats": [
+  {
+   "text": "Why do your legs feel like lead late in a match?",
+   "scene": "swap",
+   "a": "emoji:🦵",
+   "b": "brick",
+   "word": "legs",
+   "label": "LEGS LIKE LEAD?"
+  },
+  {
+   "text": "A midfielder can run over ten kilometres in one game.",
+   "scene": "count",
+   "a": "emoji:🏃",
+   "n": 10,
+   "tag": "10 KM",
+   "word": "ten"
+  },
+  {
+   "text": "Muscles burn a stored fuel called glycogen.",
+   "scene": "hero",
+   "a": "muscle fibres",
+   "tag": "FUEL",
+   "word": "glycogen"
+  },
+  {
+   "text": "By the last fifteen minutes, that tank runs low.",
+   "scene": "pair",
+   "a": "gas tank",
+   "b": "stopwatch",
+   "op": "->",
+   "word": "low"
+  },
+  {
+   "text": "Low fuel means slower sprints and more mistakes.",
+   "scene": "stamp",
+   "a": "emoji:🔋",
+   "stamp": "LOW",
+   "word": "slower",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "So players load up on pasta and sports drinks.",
+   "scene": "swap",
+   "a": "emoji:🍝",
+   "b": "water bottle",
+   "word": "pasta"
+  },
+  {
+   "text": "Refuel early, or your legs feel like lead late in a match...",
+   "scene": "hero",
+   "a": "energy bar",
+   "tag": "REFUEL",
+   "word": "Refuel"
+  }
+ ]
+}

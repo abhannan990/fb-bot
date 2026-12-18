@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-chilli-nose",
+ "channel": "cooking",
+ "title": "Why Chilli Makes Your Nose Run",
+ "description": "Chillies contain capsaicin, which switches on the same nerves that sense real heat. Your body reacts as if your mouth is burning, and your nose makes extra mucus to wash the irritant away. Milk helps because its proteins and fat pull capsaicin off your tongue; water mostly spreads it around.\n\nHow spicy can you go?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "chilli",
+  "capsaicin",
+  "spicy food",
+  "kitchen science"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 220,
+  "mode": "minor",
+  "bpm": 118
+ },
+ "story": "Why chilli runs your nose -> capsaicin -> triggers heat nerves -> body thinks it's burning -> nose makes mucus -> milk helps",
+ "beats": [
+  {
+   "text": "Why does chilli make your nose run?",
+   "scene": "swap",
+   "a": "box:CHILLI",
+   "b": "emoji:🤧",
+   "word": "chilli",
+   "label": "RUNNY NOSE?"
+  },
+  {
+   "text": "Chilli has a chemical called capsaicin.",
+   "scene": "zoom",
+   "a": "molecule",
+   "tag": "CAPSAICIN",
+   "word": "capsaicin"
+  },
+  {
+   "text": "It switches on the same nerves that sense real heat.",
+   "scene": "hero",
+   "a": "fire",
+   "tag": "HOT",
+   "word": "heat"
+  },
+  {
+   "text": "Your body thinks your mouth is burning.",
+   "scene": "stamp",
+   "a": "emoji:👄",
+   "stamp": "BURN",
+   "word": "burning",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "So your nose makes extra mucus to wash the danger away.",
+   "scene": "count",
+   "a": "emoji:💧",
+   "n": 16,
+   "tag": "MUCUS",
+   "word": "mucus"
+  },
+  {
+   "text": "Milk helps, because it grabs the capsaicin.",
+   "scene": "swap",
+   "a": "glass of water",
+   "b": "emoji:🥛",
+   "word": "Milk"
+  },
+  {
+   "text": "Water won't, and that's why chilli makes your nose run...",
+   "scene": "pair",
+   "a": "glass of water",
+   "b": "red x",
+   "op": "=",
+   "word": "Water"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-janitor-millions",
+ "channel": "markets",
+ "title": "The Janitor Who Secretly Left $8 Million",
+ "description": "Ronald Read worked at a gas station and as a janitor in Vermont and lived very simply. For decades he bought shares in steady companies, held them and reinvested the dividends. When he died in 2014 he left about $8 million, including $4.8 million to his town library and $1.2 million to the local hospital.\n\nWhat would you do with $8 million?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "ronald read",
+  "investing story",
+  "millionaire",
+  "money story"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 247,
+  "mode": "major",
+  "bpm": 100
+ },
+ "story": "How did a janitor leave $8M? -> simple life -> bought steady shares for decades, reinvested dividends -> left millions to library and hospital",
+ "beats": [
+  {
+   "text": "How did a janitor secretly leave eight million dollars?",
+   "scene": "swap",
+   "a": "emoji:🧹",
+   "b": "cash stack",
+   "word": "janitor",
+   "label": "JANITOR MILLIONS?"
+  },
+  {
+   "text": "Ronald Read pumped gas and cleaned floors in Vermont.",
+   "scene": "hero",
+   "a": "gas tank",
+   "tag": "VERMONT",
+   "word": "Vermont"
+  },
+  {
+   "text": "He drove an old car and pinned his coat with safety pins.",
+   "scene": "pair",
+   "a": "car",
+   "b": "emoji:🧥",
+   "op": "+",
+   "word": "old"
+  },
+  {
+   "text": "For decades he quietly bought shares in steady companies.",
+   "scene": "count",
+   "a": "sales chart",
+   "n": 12,
+   "tag": "SHARES",
+   "word": "shares"
+  },
+  {
+   "text": "He held them and kept reinvesting the dividends.",
+   "scene": "zoom",
+   "a": "coin pile",
+   "tag": "HOLD",
+   "word": "held"
+  },
+  {
+   "text": "He died in 2014 and left millions to a library and hospital.",
+   "scene": "stamp",
+   "a": "emoji:📚",
+   "stamp": "$8M",
+   "word": "millions",
+   "color": "#2a9d4b"
+  },
+  {
+   "text": "That's how a janitor secretly left eight million dollars...",
+   "scene": "hero",
+   "a": "$100 bill",
+   "tag": "$8M",
+   "word": "janitor"
+  }
+ ]
+}

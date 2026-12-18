@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-reading-glasses",
+ "channel": "factory",
+ "title": "Why Your Eyes Need Glasses After 40",
+ "description": "The lens inside your eye is soft, and tiny muscles squeeze it to focus on close things. With age the lens stiffens (presbyopia), so close words focus behind the retina and blur. A reading lens bends light more so words land sharp again. It affects nearly everyone from their 40s.\n\nWhen did you first need reading glasses?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "reading glasses",
+  "presbyopia",
+  "how it works",
+  "your eyes"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 196,
+  "mode": "minor",
+  "bpm": 102
+ },
+ "story": "Why glasses after 40 -> soft lens squeezed to focus -> lens stiffens with age -> close words blur -> reading lens bends light",
+ "beats": [
+  {
+   "text": "Why do your eyes need glasses after forty?",
+   "scene": "swap",
+   "a": "emoji:👀",
+   "b": "emoji:👓",
+   "word": "eyes",
+   "label": "WHY AT 40?"
+  },
+  {
+   "text": "Inside your eye is a soft, clear lens.",
+   "scene": "zoom",
+   "a": "magnifier",
+   "tag": "LENS",
+   "word": "lens"
+  },
+  {
+   "text": "Tiny muscles squeeze it to focus on close things.",
+   "scene": "hero",
+   "a": "muscle fibres",
+   "tag": "FOCUS",
+   "word": "focus"
+  },
+  {
+   "text": "With age the lens gets stiff and won't squeeze.",
+   "scene": "stamp",
+   "a": "magnifier",
+   "stamp": "STIFF",
+   "word": "stiff",
+   "color": "#7a3bd2"
+  },
+  {
+   "text": "Close words then focus behind your eye and blur.",
+   "scene": "pair",
+   "a": "law book",
+   "b": "emoji:👀",
+   "op": "->",
+   "word": "blur"
+  },
+  {
+   "text": "A reading lens bends light more, so words land sharp.",
+   "scene": "hero",
+   "a": "emoji:👓",
+   "tag": "BEND",
+   "word": "bends"
+  },
+  {
+   "text": "Almost everyone gets it, and that's why your eyes need glasses after forty...",
+   "scene": "count",
+   "a": "emoji:👓",
+   "n": 12,
+   "tag": "40+",
+   "word": "everyone"
+  }
+ ]
+}

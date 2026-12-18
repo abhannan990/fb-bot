@@ -1,5 +1,5 @@
 {
- "reel": "tpl-f-goal-yards-v2",
+ "reel": "tpl-f-goal-yards-v3",
  "channel": "football",
  "title": "Why a Goal Is 7.32 Metres Wide",
  "description": "A football goal is 7.32 m wide and 2.44 m high. Those odd numbers are really 8 yards by 8 feet, because the game's rules were first written in England in imperial units. The rest of the world kept the same size.\n\nWhich is harder to hit: post or crossbar?\n\nAnimated explainer (3D animation and AI voice, simplified).",
@@ -9,7 +9,7 @@
   "football rules",
   "football facts"
  ],
- "look": "pitch",
+ "look": "steel",
  "music": {
   "root": 262,
   "mode": "major",

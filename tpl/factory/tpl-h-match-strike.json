@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-match-strike",
+ "channel": "factory",
+ "title": "Why a Safety Match Needs Its Own Box",
+ "description": "A safety match head holds an oxygen-rich chemical (potassium chlorate), while the brown strip on the box holds red phosphorus. Striking makes heat, a tiny bit of phosphorus ignites, and that lights the head and then the wood. On a wall there's no phosphorus, so nothing happens.\n\nMatches or a lighter?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "safety match",
+  "how it works",
+  "chemistry",
+  "everyday objects"
+ ],
+ "look": "night",
+ "music": {
+  "root": 247,
+  "mode": "minor",
+  "bpm": 116
+ },
+ "story": "Why only its box -> head holds oxygen chemical -> strip holds red phosphorus -> strike = spark -> lights head + wood",
+ "beats": [
+  {
+   "text": "Why does a safety match only light on its own box?",
+   "scene": "swap",
+   "a": "match",
+   "b": "matchbox",
+   "word": "match",
+   "label": "ONLY THE BOX?"
+  },
+  {
+   "text": "The red head holds a chemical full of oxygen.",
+   "scene": "zoom",
+   "a": "match",
+   "tag": "OXYGEN",
+   "word": "oxygen"
+  },
+  {
+   "text": "The brown strip on the box holds red phosphorus.",
+   "scene": "hero",
+   "a": "matchbox",
+   "tag": "STRIP",
+   "word": "phosphorus"
+  },
+  {
+   "text": "Striking makes heat, and a speck of phosphorus catches fire.",
+   "scene": "stamp",
+   "a": "fire",
+   "stamp": "SPARK",
+   "word": "catches",
+   "color": "#e8b22a"
+  },
+  {
+   "text": "That spark lights the head, which lights the wood.",
+   "scene": "count",
+   "a": "match",
+   "n": 6,
+   "tag": "FLAME",
+   "word": "wood"
+  },
+  {
+   "text": "Strike it on a wall and nothing happens.",
+   "scene": "pair",
+   "a": "match",
+   "b": "brick wall",
+   "op": "VS",
+   "word": "wall"
+  },
+  {
+   "text": "Keeping them apart is why a match only lights on its box...",
+   "scene": "swap",
+   "a": "matchbox",
+   "b": "green tick",
+   "word": "apart"
+  }
+ ]
+}

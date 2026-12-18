@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-onion-tears",
+ "channel": "cooking",
+ "title": "Why Cutting Onions Makes You Cry",
+ "description": "Onions keep two sets of chemicals in separate parts of their cells. Cutting breaks the cells, they mix, and they make a gas that drifts up to your eyes. Your eyes make tears to wash it away. Chilling the onion and using a sharp knife means less gas.\n\nWhat's your onion trick?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "onions",
+  "kitchen science",
+  "cooking tips",
+  "food facts"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 196,
+  "mode": "minor",
+  "bpm": 112
+ },
+ "story": "Why onions make you cry -> chemicals kept apart -> knife mixes them into a gas -> eyes flush with tears -> chill + sharp knife",
+ "beats": [
+  {
+   "text": "Why do onions make you cry before you even taste them?",
+   "scene": "swap",
+   "a": "emoji:🧅",
+   "b": "emoji:😭",
+   "word": "onions",
+   "label": "WHY THE TEARS?"
+  },
+  {
+   "text": "An onion keeps two chemicals locked apart in its cells.",
+   "scene": "pair",
+   "a": "emoji:🧅",
+   "b": "molecule",
+   "op": "+",
+   "word": "two"
+  },
+  {
+   "text": "Your knife breaks the cells, and they mix.",
+   "scene": "stamp",
+   "a": "emoji:🔪",
+   "stamp": "CUT",
+   "word": "breaks",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "That makes a gas that floats up to your eyes.",
+   "scene": "count",
+   "a": "molecule",
+   "n": 14,
+   "tag": "GAS",
+   "word": "gas"
+  },
+  {
+   "text": "Your eyes flush it out with tears.",
+   "scene": "zoom",
+   "a": "emoji:💧",
+   "tag": "TEARS",
+   "word": "tears"
+  },
+  {
+   "text": "Chill the onion first and use a sharp knife for less gas.",
+   "scene": "swap",
+   "a": "emoji:🔪",
+   "b": "freezer",
+   "word": "Chill"
+  },
+  {
+   "text": "Skip that, and onions make you cry...",
+   "scene": "hero",
+   "a": "emoji:🧅",
+   "tag": "SAD?",
+   "word": "cry"
+  }
+ ]
+}

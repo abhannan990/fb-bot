@@ -1,5 +1,5 @@
 {
- "reel": "tpl-c-banana-bag-v2",
+ "reel": "tpl-c-banana-bag-v3",
  "channel": "cooking",
  "title": "Put a Banana in a Paper Bag",
  "description": "Ripe bananas give off ethylene, a gas that tells fruit to ripen. In a paper bag the gas is trapped around the fruit, so green bananas ripen faster. Paper still lets moisture out, so the fruit doesn't go mushy.\n\nDo you like bananas green or spotty?\n\nAnimated explainer (3D animation and AI voice, simplified).",
@@ -9,7 +9,7 @@
   "kitchen science",
   "food hacks"
  ],
- "look": "sunny",
+ "look": "lime",
  "music": {
   "root": 196,
   "mode": "major",
@@ -18,12 +18,12 @@
  "story": "Why bag a banana? -> bananas give off ethylene gas -> paper bag traps it -> ripens faster",
  "beats": [
   {
-   "text": "Why do people put green bananas in a paper bag?",
+   "text": "Why do people bag green bananas at home?",
    "scene": "swap",
    "a": "emoji:🍌",
    "b": "shopping bag",
-   "word": "bag",
-   "label": "BANANA IN A BAG?"
+   "word": "people",
+   "label": "BAG TRICK?"
   },
   {
    "text": "Bananas give off an invisible gas.",

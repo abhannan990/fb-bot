@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-f-broken-neck",
+ "channel": "football",
+ "title": "The Keeper Who Played With a Broken Neck",
+ "description": "In the 1956 FA Cup final at Wembley, Manchester City goalkeeper Bert Trautmann dived at an opponent's knee with about 17 minutes left. With no substitutes allowed, he played on, made more saves, and City won 3-1. An X-ray days later showed a broken bone in his neck.\n\nWould you have kept playing?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "football history",
+  "fa cup final",
+  "goalkeeper",
+  "football story"
+ ],
+ "look": "night",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 100
+ },
+ "story": "How did a keeper win with a broken neck? -> 1956 final collision -> no subs, played on -> City won 3-1 -> X-ray showed broken neck",
+ "beats": [
+  {
+   "text": "How did a goalkeeper win a final with a broken neck?",
+   "scene": "swap",
+   "a": "glove",
+   "b": "emoji:🦴",
+   "word": "goalkeeper",
+   "label": "BROKEN NECK?"
+  },
+  {
+   "text": "It was the 1956 FA Cup final at Wembley.",
+   "scene": "hero",
+   "a": "calendar",
+   "tag": "1956",
+   "word": "Wembley"
+  },
+  {
+   "text": "Keeper Bert Trautmann dived at a striker's knee.",
+   "scene": "stamp",
+   "a": "glove",
+   "stamp": "CRASH",
+   "word": "dived",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "With no substitutes allowed, he kept playing in pain.",
+   "scene": "pair",
+   "a": "emoji:🔄",
+   "b": "red x",
+   "op": "=",
+   "word": "substitutes"
+  },
+  {
+   "text": "He made more saves, and Manchester City won three-one.",
+   "scene": "count",
+   "a": "football",
+   "n": 3,
+   "tag": "3-1",
+   "word": "won"
+  },
+  {
+   "text": "An X-ray later showed a broken bone in his neck.",
+   "scene": "zoom",
+   "a": "emoji:🦴",
+   "tag": "BROKEN",
+   "word": "X-ray"
+  },
+  {
+   "text": "That's how one keeper won a final with a broken neck...",
+   "scene": "hero",
+   "a": "glove",
+   "tag": "HERO",
+   "word": "neck"
+  }
+ ]
+}

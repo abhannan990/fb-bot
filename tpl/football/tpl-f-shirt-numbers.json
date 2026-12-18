@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-f-shirt-numbers",
+ "channel": "football",
+ "title": "Football Shirts Had No Numbers Until 1928",
+ "description": "Early football shirts were plain. In August 1928, Arsenal and Chelsea tried numbered shirts in league games. In the 1933 FA Cup final the players wore 1 to 22, and in 1939 the Football League made numbers compulsory.\n\nWhat number would you wear?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "shirt numbers",
+  "football history",
+  "football kit",
+  "football facts"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 175,
+  "mode": "major",
+  "bpm": 110
+ },
+ "story": "Why shirt numbers? -> plain shirts, hard to tell players apart -> 1928 first try -> 1933 final 1-22 -> 1939 rule",
+ "beats": [
+  {
+   "text": "Why do football shirts have numbers on the back?",
+   "scene": "swap",
+   "a": "emoji:👕",
+   "b": "emoji:🔢",
+   "word": "shirts",
+   "label": "WHY NUMBERS?"
+  },
+  {
+   "text": "Early shirts were plain, so fans couldn't tell players apart.",
+   "scene": "pair",
+   "a": "emoji:👕",
+   "b": "emoji:❓",
+   "op": "=",
+   "word": "plain"
+  },
+  {
+   "text": "In 1928, two English clubs tried numbers for the first time.",
+   "scene": "hero",
+   "a": "calendar",
+   "tag": "1928",
+   "word": "numbers"
+  },
+  {
+   "text": "In the 1933 cup final, players wore one to twenty-two.",
+   "scene": "count",
+   "a": "emoji:👕",
+   "n": 22,
+   "tag": "1-22",
+   "word": "twenty-two"
+  },
+  {
+   "text": "In 1939 the league made numbers the rule.",
+   "scene": "stamp",
+   "a": "rule book",
+   "stamp": "RULE",
+   "word": "rule",
+   "color": "#2a6fd2"
+  },
+  {
+   "text": "Now cameras and referees can spot anyone instantly.",
+   "scene": "zoom",
+   "a": "old camera",
+   "tag": "SPOT",
+   "word": "spot"
+  },
+  {
+   "text": "Numbers fixed it, and that's why football shirts have numbers...",
+   "scene": "hero",
+   "a": "emoji:👕",
+   "tag": "#10",
+   "word": "Numbers"
+  }
+ ]
+}

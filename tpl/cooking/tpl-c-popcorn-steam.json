@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-popcorn-steam",
+ "channel": "cooking",
+ "title": "There's Water Hiding Inside Popcorn",
+ "description": "Each popcorn kernel holds a little water inside a hard shell. Heat turns it to steam, pressure builds, and at about 180 C the shell bursts. The soft starch inside puffs up to around 40 times bigger and sets into the fluffy shape we eat.\n\nSalty or sweet popcorn?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "popcorn",
+  "kitchen science",
+  "food facts",
+  "snacks"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 208,
+  "mode": "major",
+  "bpm": 110
+ },
+ "story": "Why popcorn pops -> water inside kernel -> heat makes steam -> shell traps pressure -> bursts at 180 C -> starch puffs 40x",
+ "beats": [
+  {
+   "text": "Why does a hard corn kernel suddenly pop?",
+   "scene": "swap",
+   "a": "emoji:🌽",
+   "b": "emoji:🍿",
+   "word": "corn",
+   "label": "WHY IT POPS?"
+  },
+  {
+   "text": "Each kernel hides a tiny drop of water.",
+   "scene": "zoom",
+   "a": "emoji:💧",
+   "tag": "WATER",
+   "word": "water"
+  },
+  {
+   "text": "Heat turns that water into steam.",
+   "scene": "hero",
+   "a": "fire",
+   "tag": "STEAM",
+   "word": "steam"
+  },
+  {
+   "text": "The hard shell traps it, and pressure builds.",
+   "scene": "pair",
+   "a": "pressure gauge",
+   "b": "emoji:🌽",
+   "op": "->",
+   "word": "pressure"
+  },
+  {
+   "text": "Near one hundred eighty degrees, the shell bursts.",
+   "scene": "stamp",
+   "a": "emoji:💥",
+   "stamp": "POP",
+   "word": "bursts",
+   "color": "#e8b22a"
+  },
+  {
+   "text": "The starch inside puffs up to forty times bigger.",
+   "scene": "count",
+   "a": "emoji:🍿",
+   "n": 20,
+   "tag": "40X",
+   "word": "forty"
+  },
+  {
+   "text": "That steam is how a hard corn kernel suddenly pops...",
+   "scene": "hero",
+   "a": "emoji:🌽",
+   "tag": "STEAM",
+   "word": "steam"
+  }
+ ]
+}

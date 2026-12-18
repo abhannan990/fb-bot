@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-f-ball-swerve",
+ "channel": "football",
+ "title": "The Spin Trick That Bends a Free Kick",
+ "description": "Striking the side of the ball makes it spin. The spinning ball changes how air flows around it, so the pressure is lower on one side and the ball is pushed sideways. Scientists call this the Magnus effect, and it lets a free kick curl around the wall.\n\nCan you bend a free kick?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "free kick",
+  "magnus effect",
+  "football science",
+  "football facts"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 233,
+  "mode": "minor",
+  "bpm": 116
+ },
+ "story": "How does a ball bend? -> side strike makes spin -> air flows differently -> lower pressure one side -> Magnus effect pushes it",
+ "beats": [
+  {
+   "text": "How can a kicked ball bend around a wall?",
+   "scene": "swap",
+   "a": "football",
+   "b": "brick wall",
+   "word": "ball",
+   "label": "HOW IT BENDS?"
+  },
+  {
+   "text": "Strike the side of the ball and it spins fast.",
+   "scene": "hero",
+   "a": "football",
+   "tag": "SPIN",
+   "word": "spins"
+  },
+  {
+   "text": "The spin drags air around one side of the ball.",
+   "scene": "zoom",
+   "a": "emoji:💨",
+   "tag": "AIR",
+   "word": "air"
+  },
+  {
+   "text": "Air pressure gets lower on that side.",
+   "scene": "pair",
+   "a": "emoji:💨",
+   "b": "pressure gauge",
+   "op": ">",
+   "word": "lower"
+  },
+  {
+   "text": "So the ball gets pushed sideways and curves.",
+   "scene": "swap",
+   "a": "football",
+   "b": "yellow arrow",
+   "word": "curves"
+  },
+  {
+   "text": "Scientists call it the Magnus effect.",
+   "scene": "stamp",
+   "a": "microscope",
+   "stamp": "MAGNUS",
+   "word": "Magnus",
+   "color": "#2a6fd2"
+  },
+  {
+   "text": "Spin is the secret to how a kicked ball bends around a wall...",
+   "scene": "count",
+   "a": "brick",
+   "n": 5,
+   "tag": "BEND",
+   "word": "wall"
+  }
+ ]
+}

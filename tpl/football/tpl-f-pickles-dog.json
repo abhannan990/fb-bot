@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-f-pickles-dog",
+ "channel": "football",
+ "title": "The Dog That Found the Stolen World Cup",
+ "description": "In March 1966 the World Cup trophy was stolen from an exhibition in London. A week later, a dog named Pickles sniffed out a newspaper bundle under a bush on a walk with his owner, and the trophy was inside. That summer England won the World Cup, and Pickles got a medal.\n\nDoes your dog have a hero story?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "world cup 1966",
+  "pickles the dog",
+  "football history",
+  "football story"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 247,
+  "mode": "major",
+  "bpm": 122
+ },
+ "story": "How did a dog find the World Cup? -> stolen March 1966 -> police found nothing -> Pickles sniffed it out -> England won it",
+ "beats": [
+  {
+   "text": "How did a dog find the stolen World Cup trophy?",
+   "scene": "swap",
+   "a": "emoji:🐕",
+   "b": "emoji:🏆",
+   "word": "dog",
+   "label": "DOG FOUND IT?"
+  },
+  {
+   "text": "In March 1966, the trophy was stolen from a show in London.",
+   "scene": "stamp",
+   "a": "emoji:🏆",
+   "stamp": "STOLEN",
+   "word": "stolen",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Police searched for a week and found nothing.",
+   "scene": "count",
+   "a": "police hat",
+   "n": 8,
+   "tag": "7 DAYS",
+   "word": "week"
+  },
+  {
+   "text": "Then a dog named Pickles sniffed at a bush on his walk.",
+   "scene": "zoom",
+   "a": "emoji:🐕",
+   "tag": "PICKLES",
+   "word": "Pickles"
+  },
+  {
+   "text": "Wrapped in newspaper was the missing trophy.",
+   "scene": "swap",
+   "a": "emoji:📰",
+   "b": "emoji:🏆",
+   "word": "trophy"
+  },
+  {
+   "text": "Months later, England won that same cup.",
+   "scene": "hero",
+   "a": "football",
+   "tag": "1966",
+   "word": "England"
+  },
+  {
+   "text": "And that's how a dog found the stolen World Cup trophy...",
+   "scene": "pair",
+   "a": "emoji:🐕",
+   "b": "gold seal",
+   "op": "+",
+   "word": "dog"
+  }
+ ]
+}

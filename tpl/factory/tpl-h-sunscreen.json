@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-sunscreen",
+ "channel": "factory",
+ "title": "How Sunscreen Shields Your Skin",
+ "description": "Sunlight carries invisible UV rays that damage skin cells and cause sunburn. Mineral sunscreens use tiny zinc oxide or titanium dioxide particles that block and scatter UV, while other sunscreens absorb UV and release it as a little heat. SPF 30 blocks about 97% of burning UVB rays when applied properly; reapply every two hours.\n\nDo you wear sunscreen every day?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "sunscreen",
+  "how it works",
+  "skin",
+  "uv rays"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 114
+ },
+ "story": "How sunscreen works -> UV rays burn skin cells -> zinc blocks rays / others turn UV into heat -> SPF 30 blocks ~97%",
+ "beats": [
+  {
+   "text": "How does sunscreen stop sunlight burning your skin?",
+   "scene": "swap",
+   "a": "emoji:🧴",
+   "b": "emoji:🌞",
+   "word": "sunscreen",
+   "label": "HOW IT BLOCKS?"
+  },
+  {
+   "text": "Sunlight carries invisible UV rays.",
+   "scene": "count",
+   "a": "emoji:🌞",
+   "n": 10,
+   "tag": "UV",
+   "word": "UV"
+  },
+  {
+   "text": "They damage skin cells, and the skin turns red.",
+   "scene": "stamp",
+   "a": "emoji:✋",
+   "stamp": "BURN",
+   "word": "red",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Mineral sunscreen has tiny bits of zinc that block the rays.",
+   "scene": "zoom",
+   "a": "molecule",
+   "tag": "ZINC",
+   "word": "zinc"
+  },
+  {
+   "text": "Other sunscreens soak up UV and let it out as a little heat.",
+   "scene": "swap",
+   "a": "emoji:🌞",
+   "b": "fire",
+   "word": "heat"
+  },
+  {
+   "text": "SPF thirty blocks about ninety-seven percent of burning rays.",
+   "scene": "hero",
+   "a": "emoji:🧴",
+   "tag": "97%",
+   "word": "ninety-seven"
+  },
+  {
+   "text": "Reapply every two hours, because sunscreen stops your skin burning...",
+   "scene": "pair",
+   "a": "emoji:🧴",
+   "b": "clock",
+   "op": "->",
+   "word": "two"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "reel": "tpl-c-toast-brown",
+ "reel": "tpl-c-toast-brown-v2",
  "channel": "cooking",
  "title": "The Reaction That Turns Toast Brown",
  "description": "Toast browns because of the Maillard reaction: when bread gets hotter than about 140 C, sugars and proteins react and make hundreds of new flavour molecules and a brown colour. The same reaction browns steak and roasted coffee.\n\nLight toast or dark toast?\n\nAnimated explainer (3D animation and AI voice, simplified).",
@@ -9,7 +9,7 @@
   "kitchen science",
   "food facts"
  ],
- "look": "sunny",
+ "look": "ember",
  "music": {
   "root": 220,
   "mode": "major",
@@ -18,12 +18,12 @@
  "story": "Why does toast go brown? -> heat above 140 C -> sugar meets protein -> new flavour and colour",
  "beats": [
   {
-   "text": "Why does white bread turn brown in a toaster?",
+   "text": "Why does bread turn brown in a toaster?",
    "scene": "swap",
    "a": "loaf of bread",
-   "b": "emoji:🍞",
-   "word": "brown",
-   "label": "WHY BROWN?"
+   "b": "fire",
+   "word": "bread",
+   "label": "BROWN TOAST?"
   },
   {
    "text": "Bread holds sugars and proteins.",

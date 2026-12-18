@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-glove-screen",
+ "channel": "factory",
+ "title": "Why Your Phone Ignores Your Gloves",
+ "description": "Most phone screens are capacitive: a grid of see-through wires under the glass holds a small electric charge. Your finger conducts electricity and draws a little charge away, and the phone senses exactly where. Wool and leather don't conduct, so nothing happens; touchscreen gloves have metal threads in the fingertips.\n\nDo you take your gloves off to text?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "touchscreen",
+  "how it works",
+  "phone",
+  "gloves"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 118
+ },
+ "story": "Why phones ignore gloves -> grid holds charge -> finger draws charge away -> phone finds the spot -> gloves don't conduct",
+ "beats": [
+  {
+   "text": "Why does your phone ignore you when you wear gloves?",
+   "scene": "swap",
+   "a": "phone",
+   "b": "glove",
+   "word": "phone",
+   "label": "GLOVES FAIL?"
+  },
+  {
+   "text": "Your screen has a hidden grid of wires under the glass.",
+   "scene": "zoom",
+   "a": "phone",
+   "tag": "GRID",
+   "word": "grid"
+  },
+  {
+   "text": "It holds a tiny electric charge.",
+   "scene": "count",
+   "a": "emoji:⚡",
+   "n": 14,
+   "tag": "CHARGE",
+   "word": "charge"
+  },
+  {
+   "text": "Your finger conducts electricity and pulls a bit of charge away.",
+   "scene": "hero",
+   "a": "emoji:👆",
+   "tag": "TOUCH",
+   "word": "finger"
+  },
+  {
+   "text": "The phone senses exactly where the charge dropped.",
+   "scene": "stamp",
+   "a": "phone",
+   "stamp": "HERE",
+   "word": "where",
+   "color": "#2a9d4b"
+  },
+  {
+   "text": "Wool and leather block the charge, so nothing happens.",
+   "scene": "pair",
+   "a": "glove",
+   "b": "red x",
+   "op": "=",
+   "word": "block"
+  },
+  {
+   "text": "Gloves without metal threads are why your phone ignores you...",
+   "scene": "swap",
+   "a": "glove",
+   "b": "green tick",
+   "word": "threads"
+  }
+ ]
+}

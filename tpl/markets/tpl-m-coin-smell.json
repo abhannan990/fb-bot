@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-coin-smell",
+ "channel": "markets",
+ "title": "Why Coins Make Your Fingers Smell",
+ "description": "Metal itself has almost no smell. When sweat and skin oils touch the iron or copper in coins, they react and form new chemicals, mainly one called 1-octen-3-one. A 2006 study found that this is the 'metal' smell we notice on our hands.\n\nWhat does money smell like to you?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "coins",
+  "money facts",
+  "metal smell",
+  "science"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 196,
+  "mode": "minor",
+  "bpm": 110
+ },
+ "story": "Why do coins smell? -> metal has no smell -> skin oils react with iron and copper -> your hand makes the smell",
+ "beats": [
+  {
+   "text": "Why do coins make your fingers smell like metal?",
+   "scene": "swap",
+   "a": "coin",
+   "b": "emoji:👃",
+   "word": "coins",
+   "label": "WHY THEY SMELL?"
+  },
+  {
+   "text": "Here's the twist: metal has almost no smell.",
+   "scene": "stamp",
+   "a": "coin pile",
+   "stamp": "NO",
+   "word": "smell",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "The smell is made by your skin.",
+   "scene": "hero",
+   "a": "emoji:✋",
+   "tag": "SKIN",
+   "word": "skin"
+  },
+  {
+   "text": "Sweat and skin oils touch the iron and copper.",
+   "scene": "pair",
+   "a": "emoji:💧",
+   "b": "penny",
+   "op": "+",
+   "word": "copper"
+  },
+  {
+   "text": "They react and make a new chemical in seconds.",
+   "scene": "count",
+   "a": "molecule",
+   "n": 14,
+   "tag": "NEW",
+   "word": "new"
+  },
+  {
+   "text": "That chemical is what your nose calls metal.",
+   "scene": "zoom",
+   "a": "emoji:👃",
+   "tag": "METAL",
+   "word": "metal"
+  },
+  {
+   "text": "That's the real reason coins make your fingers smell...",
+   "scene": "hero",
+   "a": "coin",
+   "tag": "IT'S YOU",
+   "word": "reason"
+  }
+ ]
+}

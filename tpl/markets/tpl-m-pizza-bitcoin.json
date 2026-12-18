@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-pizza-bitcoin",
+ "channel": "markets",
+ "title": "Two Pizzas Cost Him 10,000 Bitcoin",
+ "description": "On 22 May 2010, programmer Laszlo Hanyecz paid 10,000 bitcoin for two pizzas, worth about $41 at the time. It is known as the first real-world purchase with bitcoin. Fans now mark 22 May as Bitcoin Pizza Day, and those coins later became worth a fortune.\n\nWould you have spent it?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "bitcoin pizza day",
+  "bitcoin",
+  "crypto history",
+  "money story"
+ ],
+ "look": "night",
+ "music": {
+  "root": 208,
+  "mode": "minor",
+  "bpm": 120
+ },
+ "story": "What if pizza cost 10,000 BTC? -> 2010 Laszlo traded 10,000 BTC for two pizzas (~$41) -> first real bitcoin purchase -> now a fortune",
+ "beats": [
+  {
+   "text": "What if your pizza cost ten thousand bitcoin?",
+   "scene": "swap",
+   "a": "emoji:🍕",
+   "b": "coin pile",
+   "word": "pizza",
+   "label": "10,000 BITCOIN?"
+  },
+  {
+   "text": "In May 2010, a programmer named Laszlo Hanyecz was hungry.",
+   "scene": "hero",
+   "a": "calendar",
+   "tag": "2010",
+   "word": "May"
+  },
+  {
+   "text": "He offered ten thousand bitcoin for two pizzas.",
+   "scene": "count",
+   "a": "emoji:🍕",
+   "n": 2,
+   "tag": "10,000",
+   "word": "two"
+  },
+  {
+   "text": "Back then, that was worth about forty dollars.",
+   "scene": "pair",
+   "a": "coin",
+   "b": "$20 bill",
+   "op": "=",
+   "word": "forty"
+  },
+  {
+   "text": "It was the first real thing ever bought with bitcoin.",
+   "scene": "stamp",
+   "a": "coin",
+   "stamp": "FIRST",
+   "word": "first",
+   "color": "#e8b22a"
+  },
+  {
+   "text": "Today those same coins are worth a fortune.",
+   "scene": "swap",
+   "a": "emoji:🍕",
+   "b": "money bag",
+   "word": "fortune"
+  },
+  {
+   "text": "Fans call May twenty-second Pizza Day, when a pizza cost ten thousand bitcoin...",
+   "scene": "hero",
+   "a": "emoji:🍕",
+   "tag": "MAY 22",
+   "word": "Pizza"
+  }
+ ]
+}

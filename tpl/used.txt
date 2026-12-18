@@ -54,3 +54,31 @@ factory | tpl-h-bulb-gas-v2 | What's Inside an Old Light Bulb?
 factory | tpl-h-cardboard-wave-v2 | Why Cardboard Has a Wavy Middle
 markets | tpl-m-price-tags-v2 | Before Price Tags, You Had to Haggle
 markets | tpl-m-troy-ounce-v2 | Why Gold Uses a Heavier Ounce
+markets | tpl-m-coin-smell | Why Coins Make Your Fingers Smell
+markets | tpl-m-card-pain | Why Paying by Card Feels Painless
+markets | tpl-m-wallet-back | Your Back Pocket Wallet Is Hurting You
+markets | tpl-m-janitor-millions | The Janitor Who Secretly Left $8 Million
+markets | tpl-m-pizza-bitcoin | Two Pizzas Cost Him 10,000 Bitcoin
+markets | tpl-m-coin-ridges | Why Some Coins Have Ridges on the Edge
+football | tpl-f-heading-brain | What Heading a Ball Does to Your Brain
+football | tpl-f-heavy-legs | Why Your Legs Feel Like Lead at 80 Minutes
+football | tpl-f-broken-neck | The Keeper Who Played With a Broken Neck
+football | tpl-f-pickles-dog | The Dog That Found the Stolen World Cup
+football | tpl-f-shirt-numbers | Football Shirts Had No Numbers Until 1928
+football | tpl-f-ball-swerve | The Spin Trick That Bends a Free Kick
+cooking | tpl-c-onion-tears | Why Cutting Onions Makes You Cry
+cooking | tpl-c-chilli-nose | Why Chilli Makes Your Nose Run
+cooking | tpl-c-asparagus-smell | Asparagus Changes How Your Pee Smells
+cooking | tpl-c-mint-cold | Mint Tricks Your Mouth Into Feeling Cold
+cooking | tpl-c-popcorn-steam | There's Water Hiding Inside Popcorn
+cooking | tpl-c-milk-boilover | Why Milk Boils Over but Water Doesn't
+factory | tpl-h-sunscreen | How Sunscreen Shields Your Skin
+factory | tpl-h-reading-glasses | Why Your Eyes Need Glasses After 40
+factory | tpl-h-glove-screen | Why Your Phone Ignores Your Gloves
+factory | tpl-h-zip-teeth | The Y-Shaped Trick Inside Every Zip
+factory | tpl-h-match-strike | Why a Safety Match Needs Its Own Box
+factory | tpl-h-fridge-heat | Your Fridge Doesn't Make Cold
+cooking | tpl-c-toast-brown-v2 | The Reaction That Turns Toast Brown
+cooking | tpl-c-banana-bag-v3 | Put a Banana in a Paper Bag
+football | tpl-f-goal-yards-v3 | Why a Goal Is 7.32 Metres Wide
+cooking | tpl-c-egg-float-v2 | Why Old Eggs Float in Water

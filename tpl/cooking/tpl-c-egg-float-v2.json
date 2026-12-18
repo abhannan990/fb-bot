@@ -1,5 +1,5 @@
 {
- "reel": "tpl-c-egg-float",
+ "reel": "tpl-c-egg-float-v2",
  "channel": "cooking",
  "title": "Why Old Eggs Float in Water",
  "description": "An eggshell has thousands of tiny pores. Over time, moisture escapes and air gets in, so the air pocket inside grows. A fresh egg sinks, an older egg stands up, and a very old egg can float. Floating doesn't always mean bad, so crack it into a bowl and smell it to be sure.\n\nHave you ever tried the egg test?\n\nAnimated explainer (3D animation and AI voice, simplified).",
@@ -9,7 +9,7 @@
   "kitchen science",
   "food facts"
  ],
- "look": "ocean",
+ "look": "mint",
  "music": {
   "root": 165,
   "mode": "minor",
@@ -19,10 +19,10 @@
  "beats": [
   {
    "text": "Why does an old egg float when a fresh one sinks?",
-   "scene": "pair",
+   "scene": "swap",
    "a": "emoji:🥚",
    "b": "glass of water",
-   "op": "VS",
+   "word": "old",
    "label": "WHY IT FLOATS?"
   },
   {
@@ -43,15 +43,16 @@
   {
    "text": "The air pocket inside keeps growing.",
    "scene": "hero",
-   "a": "emoji:🫧",
+   "a": "water molecule",
    "tag": "BIGGER",
    "word": "growing"
   },
   {
    "text": "A fresh egg sinks, then old eggs stand up, then float.",
-   "scene": "swap",
-   "a": "emoji:⬇️",
-   "b": "emoji:⬆️",
+   "scene": "pair",
+   "a": "emoji:🥚",
+   "b": "glass of water",
+   "op": "->",
    "word": "float"
   },
   {

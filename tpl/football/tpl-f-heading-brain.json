@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-f-heading-brain",
+ "channel": "football",
+ "title": "What Heading a Ball Does to Your Brain",
+ "description": "Your brain floats in fluid inside the skull, so a hard header can make it bump against the bone. One header is small, but thousands over a career add up. Since 2021, English football guidance limits professionals to ten higher-force headers a week in training.\n\nShould kids be allowed to head the ball?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "heading",
+  "football science",
+  "brain",
+  "football rules"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 196,
+  "mode": "minor",
+  "bpm": 118
+ },
+ "story": "What does heading do? -> ball flies fast -> brain floats and bumps the skull -> thousands add up -> 10 a week limit",
+ "beats": [
+  {
+   "text": "What happens to your brain when you head a football?",
+   "scene": "swap",
+   "a": "football",
+   "b": "brain",
+   "word": "brain",
+   "label": "HEADER DANGER?"
+  },
+  {
+   "text": "A hard kick can fly at eighty kilometres an hour.",
+   "scene": "hero",
+   "a": "football",
+   "tag": "80 KM/H",
+   "word": "eighty"
+  },
+  {
+   "text": "Your brain floats in fluid inside your skull.",
+   "scene": "zoom",
+   "a": "brain",
+   "tag": "FLOATS",
+   "word": "floats"
+  },
+  {
+   "text": "On impact, it can bump against the bone.",
+   "scene": "stamp",
+   "a": "emoji:💥",
+   "stamp": "BUMP",
+   "word": "bump",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "One header is small, but thousands add up over years.",
+   "scene": "count",
+   "a": "football",
+   "n": 24,
+   "tag": "1000s",
+   "word": "thousands"
+  },
+  {
+   "text": "England now limits hard training headers to ten a week.",
+   "scene": "pair",
+   "a": "rule book",
+   "b": "football",
+   "op": "->",
+   "word": "ten"
+  },
+  {
+   "text": "That's what happens to your brain when you head a football...",
+   "scene": "hero",
+   "a": "brain",
+   "tag": "10/WEEK",
+   "word": "brain"
+  }
+ ]
+}

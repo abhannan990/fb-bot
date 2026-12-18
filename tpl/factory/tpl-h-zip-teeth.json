@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-zip-teeth",
+ "channel": "factory",
+ "title": "The Y-Shaped Trick Inside Every Zip",
+ "description": "Each zip tooth has a bump on top and a hollow underneath. The slider has a Y-shaped channel that presses the two rows together at an angle, so each bump snaps into the next tooth's hollow. Gideon Sundback made this design work in 1913.\n\nHave you ever fixed a broken zip?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "zipper",
+  "how it works",
+  "inventions",
+  "clothes"
+ ],
+ "look": "mint",
+ "music": {
+  "root": 175,
+  "mode": "minor",
+  "bpm": 110
+ },
+ "story": "How a zip locks -> teeth have bump + hollow -> Y-shaped slider squeezes rows -> bumps snap into hollows -> Sundback 1913",
+ "beats": [
+  {
+   "text": "How does a zip lock dozens of teeth in one pull?",
+   "scene": "swap",
+   "a": "emoji:🤐",
+   "b": "jeans",
+   "word": "zip",
+   "label": "HOW ZIPS LOCK?"
+  },
+  {
+   "text": "Each tooth has a bump on top and a hollow underneath.",
+   "scene": "zoom",
+   "a": "emoji:🦷",
+   "tag": "BUMP",
+   "word": "bump"
+  },
+  {
+   "text": "The slider has a Y-shaped tunnel inside.",
+   "scene": "hero",
+   "a": "box:ZIP",
+   "tag": "Y",
+   "word": "tunnel"
+  },
+  {
+   "text": "It squeezes two rows of teeth together at an angle.",
+   "scene": "pair",
+   "a": "emoji:🦷",
+   "b": "emoji:🦷",
+   "op": "+",
+   "word": "squeezes"
+  },
+  {
+   "text": "Each bump snaps into the hollow of the next tooth.",
+   "scene": "count",
+   "a": "emoji:🦷",
+   "n": 20,
+   "tag": "SNAP",
+   "word": "snaps"
+  },
+  {
+   "text": "Gideon Sundback made this design work in nineteen thirteen.",
+   "scene": "stamp",
+   "a": "calendar",
+   "stamp": "1913",
+   "word": "thirteen",
+   "color": "#2a6fd2"
+  },
+  {
+   "text": "One pull, and that's how a zip locks dozens of teeth...",
+   "scene": "hero",
+   "a": "jeans",
+   "tag": "ZIP",
+   "word": "pull"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-milk-boilover",
+ "channel": "cooking",
+ "title": "Why Milk Boils Over but Water Doesn't",
+ "description": "Milk is mostly water with fat and proteins. When it heats, proteins and fat form a thin skin on top. Steam bubbles get trapped under it and build into a foam that rises over the rim. Stirring and keeping the heat low breaks the skin.\n\nHas milk ever boiled over on you?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "milk",
+  "kitchen science",
+  "cooking tips",
+  "food facts"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 106
+ },
+ "story": "Why milk boils over -> fat + proteins -> skin forms on top -> traps steam -> foam spills -> stir, low heat",
+ "beats": [
+  {
+   "text": "Why does milk boil over when water just bubbles?",
+   "scene": "swap",
+   "a": "emoji:🥛",
+   "b": "glass of water",
+   "word": "milk",
+   "label": "WHY IT SPILLS?"
+  },
+  {
+   "text": "Milk is water plus fat and proteins.",
+   "scene": "pair",
+   "a": "emoji:🥛",
+   "b": "molecule",
+   "op": "=",
+   "word": "fat"
+  },
+  {
+   "text": "When it heats, they form a thin skin on top.",
+   "scene": "zoom",
+   "a": "frying pan",
+   "tag": "SKIN",
+   "word": "skin"
+  },
+  {
+   "text": "Steam bubbles rise and get trapped under that skin.",
+   "scene": "count",
+   "a": "water molecule",
+   "n": 14,
+   "tag": "TRAPPED",
+   "word": "trapped"
+  },
+  {
+   "text": "They pile up as foam and push over the rim.",
+   "scene": "stamp",
+   "a": "fire",
+   "stamp": "SPILL",
+   "word": "over",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Stir it and keep the heat low to break the skin.",
+   "scene": "swap",
+   "a": "stove knob",
+   "b": "green tick",
+   "word": "Stir"
+  },
+  {
+   "text": "Otherwise milk boils over when water just bubbles...",
+   "scene": "hero",
+   "a": "pan lid",
+   "tag": "LOW",
+   "word": "Otherwise"
+  }
+ ]
+}

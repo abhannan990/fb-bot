@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-m-wallet-back",
+ "channel": "markets",
+ "title": "Your Back Pocket Wallet Is Hurting You",
+ "description": "Sitting on a thick wallet lifts one hip, so your spine tilts to balance. The wallet can also press on the sciatic nerve in your buttock, which doctors sometimes call wallet sciatica or fat wallet syndrome. Moving the wallet to a front pocket is the simple fix.\n\nWhere do you keep your wallet?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "wallet",
+  "back pain",
+  "sciatica",
+  "money habits"
+ ],
+ "look": "mint",
+ "music": {
+  "root": 175,
+  "mode": "minor",
+  "bpm": 104
+ },
+ "story": "Can a wallet hurt your back? -> one hip sits higher, spine tilts -> presses a big nerve -> move it to the front",
+ "beats": [
+  {
+   "text": "Can a fat wallet in your back pocket hurt your back?",
+   "scene": "swap",
+   "a": "wallet",
+   "b": "emoji:🦴",
+   "word": "wallet",
+   "label": "WALLET PAIN?"
+  },
+  {
+   "text": "When you sit on it, one hip sits higher.",
+   "scene": "pair",
+   "a": "wallet",
+   "b": "emoji:🪑",
+   "op": "->",
+   "word": "higher"
+  },
+  {
+   "text": "Your spine tilts to balance, hour after hour.",
+   "scene": "hero",
+   "a": "emoji:🦴",
+   "tag": "TILT",
+   "word": "tilts"
+  },
+  {
+   "text": "The wallet also presses on a big nerve in your bottom.",
+   "scene": "zoom",
+   "a": "wallet",
+   "tag": "NERVE",
+   "word": "nerve"
+  },
+  {
+   "text": "Doctors call it wallet sciatica: pain running down the leg.",
+   "scene": "stamp",
+   "a": "emoji:🦵",
+   "stamp": "OUCH",
+   "word": "pain",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "The fix is free: move it to a front pocket.",
+   "scene": "swap",
+   "a": "red x",
+   "b": "green tick",
+   "word": "fix"
+  },
+  {
+   "text": "Because a fat wallet in your back pocket...",
+   "scene": "hero",
+   "a": "wallet",
+   "tag": "FRONT",
+   "word": "fat"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-mint-cold",
+ "channel": "cooking",
+ "title": "Mint Tricks Your Mouth Into Feeling Cold",
+ "description": "Mint contains menthol, which switches on the cold sensors in your mouth (a receptor called TRPM8) without changing the temperature. Your brain reads it as cold. That's also why a sip of water after mint gum feels icy.\n\nMint gum then cold water: have you tried it?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "mint",
+  "menthol",
+  "kitchen science",
+  "your body"
+ ],
+ "look": "mint",
+ "music": {
+  "root": 247,
+  "mode": "major",
+  "bpm": 120
+ },
+ "story": "Why mint feels cold -> menthol -> switches on cold sensors -> brain reads cold, nothing colder -> water feels icy",
+ "beats": [
+  {
+   "text": "Why does mint feel cold when it isn't?",
+   "scene": "swap",
+   "a": "emoji:🌿",
+   "b": "freezer",
+   "word": "mint",
+   "label": "WHY SO COLD?"
+  },
+  {
+   "text": "Mint holds a chemical called menthol.",
+   "scene": "zoom",
+   "a": "molecule",
+   "tag": "MENTHOL",
+   "word": "menthol"
+  },
+  {
+   "text": "Your mouth has tiny cold sensors.",
+   "scene": "count",
+   "a": "emoji:👅",
+   "n": 12,
+   "tag": "SENSORS",
+   "word": "sensors"
+  },
+  {
+   "text": "Menthol switches them on, like a key in a lock.",
+   "scene": "pair",
+   "a": "keys",
+   "b": "emoji:🔒",
+   "op": "->",
+   "word": "key"
+  },
+  {
+   "text": "Your brain hears cold, but nothing got colder.",
+   "scene": "stamp",
+   "a": "brain",
+   "stamp": "FAKE",
+   "word": "cold",
+   "color": "#2a9db0"
+  },
+  {
+   "text": "Drink water after, and it feels icy.",
+   "scene": "swap",
+   "a": "glass of water",
+   "b": "emoji:🧊",
+   "word": "icy"
+  },
+  {
+   "text": "It's a trick, and that's why mint feels cold when it isn't...",
+   "scene": "hero",
+   "a": "emoji:🌿",
+   "tag": "TRICK",
+   "word": "trick"
+  }
+ ]
+}

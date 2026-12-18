@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-coin-ridges",
+ "channel": "markets",
+ "title": "Why Some Coins Have Ridges on the Edge",
+ "description": "Old coins were made of real silver and gold, so cheats shaved or clipped tiny bits off the edges and kept the metal. Mints added ridges (called reeding) so a shaved edge was easy to spot. A US quarter still has 119 ridges, even though it holds no silver now.\n\nHave you ever counted the ridges on a coin?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "coins",
+  "coin ridges",
+  "money history",
+  "money facts"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 112
+ },
+ "story": "Why ridges? -> coins were silver and gold -> cheats shaved edges -> ridges show shaving -> quarter still has 119",
+ "beats": [
+  {
+   "text": "Why do some coins have tiny ridges around the edge?",
+   "scene": "swap",
+   "a": "coin",
+   "b": "magnifier",
+   "word": "coins",
+   "label": "WHY RIDGES?"
+  },
+  {
+   "text": "Old coins were made of real silver and gold.",
+   "scene": "hero",
+   "a": "gold seal",
+   "tag": "SILVER",
+   "word": "silver"
+  },
+  {
+   "text": "Cheats shaved slivers off the edges.",
+   "scene": "stamp",
+   "a": "scissors",
+   "stamp": "CHEAT",
+   "word": "shaved",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "A shaved coin looked fine but held less gold.",
+   "scene": "pair",
+   "a": "coin",
+   "b": "kitchen scale",
+   "op": "=",
+   "word": "less"
+  },
+  {
+   "text": "So mints added ridges. A missing ridge showed a shaved coin.",
+   "scene": "zoom",
+   "a": "magnifier",
+   "tag": "RIDGES",
+   "word": "ridges"
+  },
+  {
+   "text": "A US quarter still has one hundred nineteen.",
+   "scene": "count",
+   "a": "coin",
+   "n": 20,
+   "tag": "119",
+   "word": "nineteen"
+  },
+  {
+   "text": "Nobody shaves coins now, but that's why they still have ridges...",
+   "scene": "hero",
+   "a": "pound coin",
+   "tag": "RIDGES",
+   "word": "ridges"
+  }
+ ]
+}

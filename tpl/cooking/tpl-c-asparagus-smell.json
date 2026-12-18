@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-asparagus-smell",
+ "channel": "cooking",
+ "title": "Asparagus Changes How Your Pee Smells",
+ "description": "Asparagus contains asparagusic acid. Your body breaks it into sulfur compounds that can show up in urine within about 15 to 30 minutes. A 2016 Harvard study found that about 60% of people can't smell it, and that genes help decide who can.\n\nCan you smell it?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "asparagus",
+  "food science",
+  "your body",
+  "kitchen science"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 165,
+  "mode": "major",
+  "bpm": 104
+ },
+ "story": "Why asparagus pee smells -> unique acid -> body makes sulfur gases -> in pee fast -> many can't smell it (genes)",
+ "beats": [
+  {
+   "text": "Why does asparagus make your pee smell weird?",
+   "scene": "swap",
+   "a": "box:ASPARAGUS",
+   "b": "emoji:🚽",
+   "word": "asparagus",
+   "label": "WEIRD SMELL?"
+  },
+  {
+   "text": "Asparagus has a special acid inside.",
+   "scene": "zoom",
+   "a": "molecule",
+   "tag": "ACID",
+   "word": "acid"
+  },
+  {
+   "text": "Your body breaks it into smelly sulfur gases.",
+   "scene": "count",
+   "a": "emoji:💨",
+   "n": 12,
+   "tag": "SULFUR",
+   "word": "sulfur"
+  },
+  {
+   "text": "They can reach your pee in as little as fifteen minutes.",
+   "scene": "hero",
+   "a": "stopwatch",
+   "tag": "15 MIN",
+   "word": "fifteen"
+  },
+  {
+   "text": "But most people can't smell it at all.",
+   "scene": "stamp",
+   "a": "emoji:👃",
+   "stamp": "NO",
+   "word": "smell",
+   "color": "#2a6fd2"
+  },
+  {
+   "text": "Your genes help decide if your nose notices.",
+   "scene": "pair",
+   "a": "emoji:🧬",
+   "b": "emoji:👃",
+   "op": "=",
+   "word": "genes"
+  },
+  {
+   "text": "So if you notice it, asparagus makes your pee smell weird...",
+   "scene": "hero",
+   "a": "box:ASPARAGUS",
+   "tag": "YOU?",
+   "word": "notice"
+  }
+ ]
+}
