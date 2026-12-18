@@ -1,0 +1,55 @@
+{
+ "title": "Why Cutting Onions Makes You Cry",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why do onions make you cry before you even taste them?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "An onion keeps two chemicals locked apart in its cells.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Your knife breaks the cells, and they mix.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "That makes a gas that floats up to your eyes.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Your eyes flush it out with tears.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Chill the onion first and use a sharp knife for less gas.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Skip that, and onions make you cry...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
