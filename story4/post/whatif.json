@@ -271,5 +271,31 @@
    "shorts"
   ],
   "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-bulb-gas-v2.mp4",
+  "title": "What's Inside an Old Light Bulb? #shorts",
+  "description": "An old light bulb sends electricity through a thin tungsten wire, which heats to over 2,000 degrees Celsius and glows. In normal air the hot wire would burn up at once, so the glass is filled with a gas like argon that has no oxygen.\n\nDo you still have old bulbs at home?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "light bulb",
+   "how it works",
+   "tungsten",
+   "how it's made",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-cardboard-wave-v2.mp4",
+  "title": "Why Cardboard Has a Wavy Middle #shorts",
+  "description": "Corrugated cardboard hides a wavy sheet of paper between two flat sheets. The waves act like rows of tiny arches that spread weight and resist crushing, while trapped air keeps it light. Wavy paper was first patented in England in 1856 to line tall hats.\n\nWhat's the heaviest thing you've shipped in a box?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "cardboard",
+   "how it's made",
+   "packaging",
+   "engineering",
+   "shorts"
+  ],
+  "template": true
  }
 ]
