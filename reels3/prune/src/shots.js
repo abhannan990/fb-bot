@@ -140,8 +140,8 @@ const island = new THREE.Group(); island.position.copy(ISL); scene.add(island);
   // top with a hole for the sink: 4 slabs around a 0.5 x 0.36 opening
   for (const [w, d, x, z] of [[1.36, 0.17, 0, 0.2925], [1.36, 0.17, 0, -0.2925], [0.43, 0.42, 0.465, 0], [0.43, 0.42, -0.465, 0]]) { const s = new THREE.Mesh(new THREE.BoxGeometry(w, 0.04, d), topM); s.position.set(x, TOPY - 0.02, z); s.receiveShadow = true; island.add(s); }
   const inner = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.24, 0.42), new THREE.MeshPhysicalMaterial({ color: 0xb6c0ca, metalness: 0.9, roughness: 0.3, side: THREE.BackSide })); inner.position.y = TOPY - 0.12; island.add(inner);
-  const tap = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.014, 12, 32, Math.PI), steel); tap.position.set(0, TOPY + 0.2, -0.27); island.add(tap);
-  const tb = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.02, 0.2, 16), steel); tb.position.set(-0.1, TOPY + 0.1, -0.27); island.add(tb);
+  const tap = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.014, 12, 32, Math.PI), steel); tap.position.set(0.3, TOPY + 0.2, 0); tap.rotation.y = Math.PI / 2; island.add(tap);
+  const tb = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.02, 0.2, 16), steel); tb.position.set(0.3, TOPY + 0.1, 0.1); island.add(tb);
   island.add(prop('wooden_bowl_01', [0.45, TOPY, 0.05], 0, 1)); }
 const sinkWater = new THREE.ShaderMaterial({ uniforms: { uT: { value: 0 } }, transparent: true, depthWrite: false,
   vertexShader: `varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
@@ -221,7 +221,7 @@ const road = new THREE.Group(); road.position.copy(SO); scene.add(road);
   const sky = new THREE.Mesh(new THREE.SphereGeometry(28, 32, 16), new THREE.MeshBasicMaterial({ color: 0xa9d4ee, side: THREE.BackSide })); road.add(sky);
   const s = new THREE.DirectionalLight(0xffffff, 2.8); s.position.set(3, 6, 4); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); Object.assign(s.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); road.add(s, s.target);
   road.add(new THREE.HemisphereLight(0xdff0ff, 0x505860, 1.5)); }
-const TY = (() => { const g = new THREE.Group(); road.add(g); const R = 0.36, W = 0.26; const rub = std(0x2c2e33, { roughness: 0.55 });
+const TY = (() => { const g = new THREE.Group(); road.add(g); const R = 0.36, W = 0.26; const rub = std(0x45484f, { roughness: 0.5 });
   const core = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.03, R - 0.03, W, 64), rub); core.rotation.z = Math.PI / 2; g.add(core);
   const hub = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.6, R * 0.6, W + 0.01, 48), new THREE.MeshPhysicalMaterial({ color: 0xc7ccd3, metalness: 1, roughness: 0.25 })); hub.rotation.z = Math.PI / 2; g.add(hub);
   for (let i = 0; i < 5; i++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(W + 0.02, 0.05, R * 0.5), new THREE.MeshPhysicalMaterial({ color: 0x8a9099, metalness: 0.8, roughness: 0.3 })); sp.rotation.x = i / 5 * Math.PI * 2; g.add(sp); }
@@ -281,8 +281,8 @@ const FN = [
     return { exposure: 1.05, bloom: 0.8, gfx: gfxBox(chip('NERVES', '#ffe14a', '#111', 90 * pop(t, 0.1)), 10) }; },
   // 3 after five minutes the brain squeezes the fingertip blood vessels: stopwatch 0:00 -> 5:00, red vessels narrow (punch in to one finger)
   (t, T) => { base(t, 'xr'); xrWorld(t, { curlL: 0.05 }); HR.visible = false; HL.position.set(0, -0.1, 0); const sq = smooth(range(t, T.dur * 0.35, T.dur * 0.5)); vessels(sq); nerves(t, 0.6);
-    const tip = V(-0.02, 0.38, 0); const k = smooth(t / T.dur);
-    xrCam(L3(V(0.0, 0.15, 1.5), V(-0.02, 0.32, 0.75), k).add(hand(t, 2)), L3(V(0, 0.05, 0), tip, k), 36, 0.0);
+    const tip = V(0.0, 0.18, 0); const k = smooth(t / T.dur);
+    xrCam(L3(V(0.0, 0.1, 1.6), V(0.0, 0.2, 0.8), k).add(hand(t, 2)), L3(V(0, 0.05, 0), tip, k), 36, 0.0);
     return { exposure: 1.05, bloom: 0.7, gfx: gfxBox(chip(rodClock(0, 300, smooth(range(t, 0, T.dur * 0.4))), '#111', '#ffd23f', 96) + (sq > 0.2 ? '<br><br>' + chip('VESSELS SQUEEZE', '#ff3a4a', '#fff', 56) : ''), 10) }; },
   // 4 the pad shrinks underneath, so the skin on top folds: macro, folds carve in, low side angle
   (t, T) => { base(t, 'mac'); const k = smooth(range(t, 0.1, T.dur * 0.7)); FT.userData.wrinkle(k); const a = 0.9 - 0.5 * smooth(t / T.dur);
@@ -307,10 +307,11 @@ const FN = [
     return { exposure: 1.05, bloom: 0.3, gfx: gfxBox(chip('BETTER GRIP?', '#ffd23f', '#111', 70 * pop(t, H)), 12) }; },
   // 7 END: so next time you're in the bath, ask...: hands up out of the sink, she looks at her fingertips (loops to the giant fingertip)
   (t, T) => { base(t); place(MOM, t, MOMSPOT, 0, clipOr('kimodo/pr_look', 'kimodo/kn_look'), 0.2 + t * 0.0, 1.0); MOM.setFace({ brow: 0.3, smile: 0.2, blink: blinkAt(t + 1), look: [0, -0.2] });
-    const d = 1.45 - 0.3 * smooth(t / T.dur); faceCam(MOM, t, d, 0.25, 36, -0.22, -0.02); return { exposure: 1.0 }; },
+    const hp = MOM.headPos(); faceKey.position.copy(hp).add(V(0.3, 0.3, 0.9)); faceKey.target.position.copy(hp); faceKey.intensity = 1.4; const k = smooth(t / T.dur);
+    shotCam(L3(hp.clone().add(V(-0.35, -0.05, 1.5)), hp.clone().add(V(-0.25, -0.05, 1.2)), k).add(hand(t)), hp.clone().add(V(0, -0.22, 0)), 36, 0.02); return { exposure: 1.0 }; },
 ];
 const CUTS = { 0: [1.3], 3: [1.6, 3.2], 4: [1.6], 5: [1.6], 6: [1.76], 7: [1.4] };
-const PUNCH = { 3: [[1.6, 0.8], [3.2, 0.78]], 4: [[1.6, 0.8]], 7: [[1.4, 0.8]], 2: [[0.8, 0.82]] };
+const PUNCH = { 3: [[1.6, 0.85]], 4: [[1.6, 0.8]], 7: [[1.4, 0.8]], 2: [[0.8, 0.82]] };
 export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, cuts: CUTS[i] || [], build: () => {
   const T = { dur: b - a };
   return { scene, camera: CAM, update(lt) { const r = FN[i](lt, T) || {}; for (const [c, k] of PUNCH[i] || []) if (lt >= c) { CAM.fov *= k; CAM.updateProjectionMatrix(); } return r; } }; } }));
