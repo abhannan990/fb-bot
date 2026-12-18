@@ -1,0 +1,55 @@
+{
+ "title": "Why Old Eggs Float in Water",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does an old egg float when a fresh one sinks?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "An eggshell has thousands of tiny holes.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Day by day, water slips out and air gets in.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The air pocket inside keeps growing.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "A fresh egg sinks, then old eggs stand up, then float.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Still, smell it before you decide.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It's all that air, and that's why an old egg floats...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
