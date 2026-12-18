@@ -1,0 +1,55 @@
+{
+ "title": "There's Water Hiding Inside Popcorn",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does a hard corn kernel suddenly pop?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Each kernel hides a tiny drop of water.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Heat turns that water into steam.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The hard shell traps it, and pressure builds.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Near one hundred eighty degrees, the shell bursts.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The starch inside puffs up to forty times bigger.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That steam is how a hard corn kernel suddenly pops...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
