@@ -1,0 +1,55 @@
+{
+ "title": "What 'Seasoning' a Cast Iron Pan Means",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why do people season a pan with no salt at all?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Seasoning just means a baked-on layer of oil.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Wipe on a thin coat, then heat the pan very hot.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The oil turns into a hard, smooth shell.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It stops rust and helps food slide off.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Every time you cook, another thin coat builds up.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Now you know what it means to season a pan...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
