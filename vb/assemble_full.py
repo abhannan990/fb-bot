@@ -61,7 +61,10 @@ _C = {}
 def load(src, i):
     i = max(1, min(NF[src], i)); k = (src, i)
     if k in _C: return _C[k]
-    if src.startswith("f_"): a = A3.grade(np.asarray(Image.open(f"/tmp/fc/sh/{src}/f{i:04d}.png").convert("RGB"), np.float32) / 255)
+    if src.startswith(("f_", "a_")):
+        pth = f"/tmp/fc/sh/{src}/f{i:04d}.png"
+        if not os.path.exists(pth): pth = pth[:-3] + "jpg"
+        a = A3.grade(np.asarray(Image.open(pth).convert("RGB"), np.float32) / 255)
     else: a = A3.load(src, i)
     if len(_C) > 40: _C.clear()
     _C[k] = a; return a

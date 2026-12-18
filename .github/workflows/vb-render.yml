@@ -75,8 +75,8 @@ jobs:
           # job.json either {"shot","a","b"} (one shot) or {"shots": [[shot, nframes], ...]} (several; runner i takes items i, i+n, ...)
           python3 - <<'PY' > /tmp/plan.txt
           import json; j = json.load(open('vb/job.json')); i = ${{ matrix.i }}
-          items = [(j['shot'], f) for f in range(j['a'], j['b'] + 1)] if 'shot' in j else [(s, f) for s, n in j['shots'] for f in range(1, n + 1)]
-          k = -(-len(items) // j['n']); mine = items[i::j['n']] if 'shot' in j else items[i * k:(i + 1) * k]; by = {}
+          items = [tuple(x) for x in j['items']] if 'items' in j else [(j['shot'], f) for f in range(j['a'], j['b'] + 1)] if 'shot' in j else [(s, f) for s, n in j['shots'] for f in range(1, n + 1)]
+          k = -(-len(items) // j['n']); mine = items[i::j['n']] if ('shot' in j or 'items' in j) else items[i * k:(i + 1) * k]; by = {}
           for s, f in mine: by.setdefault(s, []).append(str(f))
           for s, fl in by.items(): print(s, ','.join(fl))
           PY
