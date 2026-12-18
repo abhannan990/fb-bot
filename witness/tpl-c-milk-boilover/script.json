@@ -1,0 +1,55 @@
+{
+ "title": "Why Milk Boils Over but Water Doesn't",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does milk boil over when water just bubbles?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Milk is water plus fat and proteins.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "When it heats, they form a thin skin on top.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Steam bubbles rise and get trapped under that skin.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "They pile up as foam and push over the rim.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Stir it and keep the heat low to break the skin.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Otherwise milk boils over when water just bubbles...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
