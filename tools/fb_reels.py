@@ -9,7 +9,7 @@ env: FB_USER_TOKEN (user token with pages_manage_posts; the page token is fetche
      FB_PAGE (page id), QUEUE, GAP_H (default 4), DRY=1 (list only, post nothing)
 usage: python3 fb_reels.py  (run from the explainer-shorts checkout so queue file paths resolve)
 """
-import datetime as dt, json, os, re, sys, time, urllib.parse, urllib.request
+import datetime as dt, json, os, re, subprocess, sys, tempfile, textwrap, time, urllib.parse, urllib.request
 
 V = "v21.0"
 G = f"https://graph.facebook.com/{V}/"
@@ -33,6 +33,42 @@ def gget(path, tok, **p):
     return call(G + path + "?" + urllib.parse.urlencode(p))
 
 
+# 18 Dec: the first bot reel got 2 views vs 73-90 for hand-posted ones. Facebook picked its LAST frame ("So chop it up")
+# as the cover, and the caption was a long paragraph. Hand-posted reels have a hook cover and a short caption.
+# Cover = one frame (second, hook text). Older reels open without a title sticker, so they get a big hook here.
+COVERS = {
+    "mwegg-v1": (20.0, "EGG EXPLODES?"),
+    "onion-v1": (2.5, "WHY ONIONS MAKE YOU CRY"),
+    "chicken-v1": (3.2, "WASHING RAW CHICKEN?"),
+    "popcorn-v1": (17.5, "WHAT'S INSIDE POPCORN?"),
+    "grease-v1": (12.0, "NEVER USE WATER!"),
+    "spicy-v2": (2.0, "NEVER DRINK WATER"),
+}
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+
+def make_cover(path):
+    key = os.path.splitext(os.path.basename(path))[0]
+    t, hook = COVERS.get(key, (0.5, ""))
+    out = tempfile.mktemp(suffix=".jpg")
+    vf = "scale=1080:1920"
+    if hook:
+        tf = tempfile.mktemp(suffix=".txt")
+        open(tf, "w").write("\n".join(textwrap.wrap(hook, 12)))
+        vf += (f",drawtext=fontfile={FONT}:textfile={tf}:fontsize=96:fontcolor=0xFFD21F:line_spacing=18"
+               ":box=1:boxcolor=black@0.82:boxborderw=34:x=(w-text_w)/2:y=h*0.07:borderw=4:bordercolor=black")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(t), "-i", path, "-frames:v", "1", "-vf", vf, "-q:v", "2", out], check=True)
+    return out
+
+
+def set_cover(vid, path, ptok):
+    img = make_cover(path)
+    r = subprocess.run(["curl", "-sS", "-X", "POST", f"{G}{vid}/thumbnails", "-F", f"source=@{img};type=image/jpeg",
+                        "--form-string", "is_preferred=true", "--form-string", "access_token=" + ptok],
+                       capture_output=True, text=True)
+    print("cover:", (r.stdout + r.stderr).replace(ptok, "***")[:300])
+
+
 def done(msg):
     print(msg)
     sys.exit(0)
@@ -50,6 +86,10 @@ if not pg:
 ptok = pg["access_token"]
 SECRETS.append(ptok)
 print("Page:", pg["name"], pg["id"])
+if os.environ.get("COVER_FIX"):          # "VIDEO_ID path/to/reel.mp4": set the cover of a reel already on the page
+    vid, f = os.environ["COVER_FIX"].split()
+    set_cover(vid, f, ptok)
+    sys.exit(0)
 
 # reels already on the page
 posted, last = [], None
@@ -81,10 +121,8 @@ if os.environ.get("DRY") == "1":
 
 m = todo[0]
 title = re.sub(r"\s*#shorts\b", "", m["title"], flags=re.I).strip()
-tags = " ".join("#" + re.sub(r"\W+", "", t) for t in (m.get("tags") or [])[:4] if 2 < len(re.sub(r"\W+", "", t)) <= 20)
-desc = (m.get("description") or "").split("\n\n")[0].replace("#shorts", "").strip()
-caption = "\n\n".join(x for x in (title, desc if desc and norm(desc) != norm(title) else "", (tags + " #reels #food #cooking").strip()) if x)
-
+tags = " ".join("#" + re.sub(r"\W+", "", t) for t in (m.get("tags") or [])[:2] if 2 < len(re.sub(r"\W+", "", t)) <= 20)
+caption = title + "\n" + (tags + " #food #foodie").strip()     # short, like the hand-posted reels
 size = os.path.getsize(m["file"])
 s = call(G + f"{page}/video_reels", {"upload_phase": "start", "access_token": ptok})
 vid = s["video_id"]
@@ -102,4 +140,5 @@ for _ in range(40):
     if ph.get("video_status") in ("ready", "error") or (ph.get("publishing_phase") or {}).get("status") == "complete":
         break
     time.sleep(15)
+set_cover(vid, m["file"], ptok)
 print("POSTED", m["title"], "-> https://www.facebook.com/reel/" + vid)
