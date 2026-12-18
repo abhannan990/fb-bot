@@ -300,12 +300,14 @@ def smoke(loc, r=2.5, h=14, dens=1.2, dark=0.04, seed=1, fire=False):
     vol.inputs["Color"].default_value = (dark, dark, dark * 0.95, 1)
     if fire: flames((loc[0], loc[1], max(loc[2], 1.8)), r * 0.6, 3.8, seed)
     o.data.materials.append(m); return o
+FIRE_R, FIRE_H, FIRE_E, FIRE_L = 1.5, 2.1, 40, 3.5   # 18 Dec: person wants fire clearly visible (tall flames)
 def flames(loc, r, h, seed):
     """licking flames: emissive volume, noise stretched upward, fades with height; plus a warm point light"""
+    r = r * FIRE_R; h = h * FIRE_H
     bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, location=(loc[0], loc[1], loc[2] + h / 2)); o = bpy.context.object
     m = bpy.data.materials.new("fire%d" % seed); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
     N.remove(N["Principled BSDF"]); vol = N.new("ShaderNodeVolumePrincipled"); L.new(vol.outputs[0], N["Material Output"].inputs["Volume"])
-    tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (2.2, 2.2, 0.7); mp.inputs["Location"].default_value = (seed, seed * 2, 0)
+    tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (2.0 / FIRE_R, 2.0 / FIRE_R, 0.55); mp.inputs["Location"].default_value = (seed, seed * 2, 0)
     L.new(tc.outputs["Object"], mp.inputs["Vector"]); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.6; nz.inputs["Detail"].default_value = 8; nz.inputs["Distortion"].default_value = 0.6
     L.new(mp.outputs[0], nz.inputs["Vector"])
     sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])
@@ -316,13 +318,15 @@ def flames(loc, r, h, seed):
     bz = N.new("ShaderNodeMapRange"); L.new(sep.outputs[2], bz.inputs[0]); bz.inputs[1].default_value = -h / 2; bz.inputs[2].default_value = -h / 2 + 0.7; bz.inputs[3].default_value = -0.6; bz.inputs[4].default_value = 0.0
     ad1 = N.new("ShaderNodeMath"); ad1.operation = "ADD"; L.new(ad0.outputs[0], ad1.inputs[0]); L.new(bz.outputs[0], ad1.inputs[1])
     ad = N.new("ShaderNodeMath"); ad.operation = "ADD"; L.new(ad1.outputs[0], ad.inputs[0]); L.new(hz.outputs[0], ad.inputs[1])
-    th = N.new("ShaderNodeMapRange"); L.new(ad.outputs[0], th.inputs[0]); th.inputs[1].default_value = 0.56; th.inputs[2].default_value = 0.92; th.clamp = True
+    th = N.new("ShaderNodeMapRange"); L.new(ad.outputs[0], th.inputs[0]); th.inputs[1].default_value = 0.6; th.inputs[2].default_value = 0.85; th.clamp = True
     pw = N.new("ShaderNodeMath"); pw.operation = "POWER"; L.new(th.outputs[0], pw.inputs[0]); pw.inputs[1].default_value = 1.6
-    em = N.new("ShaderNodeMath"); em.operation = "MULTIPLY"; L.new(pw.outputs[0], em.inputs[0]); em.inputs[1].default_value = 24
+    em = N.new("ShaderNodeMath"); em.operation = "MULTIPLY"; L.new(pw.outputs[0], em.inputs[0]); em.inputs[1].default_value = FIRE_E
     L.new(em.outputs[0], vol.inputs["Emission Strength"]); vol.inputs["Density"].default_value = 0.0
-    bb = N.new("ShaderNodeBlackbody"); L.new(pw.outputs[0], bb.inputs[0]) if False else None; bb.inputs[0].default_value = 1500; L.new(bb.outputs[0], vol.inputs["Emission Color"])
+    cr = N.new("ShaderNodeValToRGB"); L.new(th.outputs[0], cr.inputs[0]); E_ = cr.color_ramp.elements   # deep red edges -> orange -> yellow-white core
+    E_[0].position = 0.0; E_[0].color = (0.85, 0.1, 0.01, 1); E_[1].position = 1.0; E_[1].color = (1.0, 0.85, 0.5, 1); E_.new(0.45).color = (1.0, 0.38, 0.04, 1)
+    L.new(cr.outputs[0], vol.inputs["Emission Color"])
     o.data.materials.append(m)
-    bpy.ops.object.light_add(type="POINT", location=(loc[0], loc[1], loc[2] + 1.0)); fl = bpy.context.object; fl.data.energy = 2500; fl.data.color = (1, 0.5, 0.18); fl.data.shadow_soft_size = 1.2
+    bpy.ops.object.light_add(type="POINT", location=(loc[0], loc[1], loc[2] + 1.0)); fl = bpy.context.object; fl.data.energy = 2500 * FIRE_L; fl.data.color = (1, 0.5, 0.18); fl.location.z = loc[2] + h * 0.35; fl.data.shadow_soft_size = 1.2
     return o
 def soldier(loc, rotz, slug="brit_soldier_a"):
     return load_glb(slug, None, loc, rotz) if slug != "brit_soldier_a" else _sol(loc, rotz)

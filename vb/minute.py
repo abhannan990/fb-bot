@@ -1,3 +1,4 @@
+import os
 """Villers-Bocage 1-minute story: 3D shots (each its own local frame range 1..N at 24 fps, every value keyframed).
 Shots: m_street m_crew m_cafe m_pan m_hill m_hill2 m_fire m_hit m_bounce. Built inside vb/town.py (G = its globals)."""
 import bpy, math, random
@@ -51,12 +52,38 @@ def tiger(G, loc, rotz=math.radians(-90), slope=True):
 
 def muzzle(tur, piv):
     bpy.context.view_layer.update(); mw = tur.matrix_world; pw = piv.matrix_world.translation
-    far = max((mw @ v.co for v in tur.data.vertices), key=lambda p: (p - pw).length); d = (far - pw); d.z = 0; return far, d.normalized()
+    far = max((mw @ v.co for v in tur.data.vertices), key=lambda p: (p - pw).length); d = (far - pw); d.z = 0
+    if os.environ.get("MZDBG"):
+        print("MZ", far, d, pw)
+        for o in bpy.data.objects:
+            if o.type == "MESH" and o.name.startswith("Object"):
+                ps = [o.matrix_world @ Vector(c) for c in o.bound_box]; print("OB", o.name, min(p.x for p in ps), max(p.x for p in ps), min(p.z for p in ps), max(p.z for p in ps), o.parent.name if o.parent else None)
+    return far, d.normalized()
 
 def emis(name, col, strength):
     m = bpy.data.materials.new(name); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
     N.remove(N["Principled BSDF"]); e = N.new("ShaderNodeEmission"); e.inputs["Color"].default_value = (*col, 1); e.inputs["Strength"].default_value = strength
     L.new(e.outputs[0], N["Material Output"].inputs["Surface"]); return m, e
+
+def burst(base, d, length, rad, seed, name="burst"):
+    """muzzle flame tongue: cone along d with an emissive, noise-cut (spiky) surface; scale (0,0,0) = hidden"""
+    import bmesh
+    me = bpy.data.meshes.new(name); bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=False, segments=24, radius1=rad * 0.18, radius2=rad, depth=length)
+    bmesh.ops.translate(bm, verts=bm.verts, vec=(0, 0, length / 2)); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
+    o.location = base; o.rotation_euler = Vector(d).to_track_quat("Z", "Y").to_euler()
+    m = bpy.data.materials.new(name + "m"); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links; N.remove(N["Principled BSDF"])
+    m.blend_method = "BLEND" if hasattr(m, "blend_method") else None
+    tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (3.0, 3.0, 0.6); mp.inputs["Location"].default_value = (seed, seed * 1.3, 0)
+    L.new(tc.outputs["Object"], mp.inputs["Vector"]); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0; nz.inputs["Detail"].default_value = 6; nz.inputs["Distortion"].default_value = 1.2; L.new(mp.outputs[0], nz.inputs["Vector"])
+    sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])
+    fz = N.new("ShaderNodeMapRange"); L.new(sep.outputs[2], fz.inputs[0]); fz.inputs[1].default_value = 0; fz.inputs[2].default_value = length; fz.inputs[3].default_value = 0.3; fz.inputs[4].default_value = -0.5
+    ad = N.new("ShaderNodeMath"); ad.operation = "ADD"; L.new(nz.outputs["Fac"], ad.inputs[0]); L.new(fz.outputs[0], ad.inputs[1])
+    th = N.new("ShaderNodeMapRange"); th.clamp = True; L.new(ad.outputs[0], th.inputs[0]); th.inputs[1].default_value = 0.5; th.inputs[2].default_value = 0.6
+    cr = N.new("ShaderNodeValToRGB"); L.new(th.outputs[0], cr.inputs[0]); E_ = cr.color_ramp.elements
+    E_[0].position = 0.0; E_[0].color = (1.0, 0.25, 0.02, 1); E_[1].position = 1.0; E_[1].color = (1.0, 0.92, 0.65, 1); E_.new(0.5).color = (1.0, 0.55, 0.1, 1)
+    em = N.new("ShaderNodeEmission"); L.new(cr.outputs[0], em.inputs["Color"]); em.inputs["Strength"].default_value = 3.5; em.name = "bem"
+    tr = N.new("ShaderNodeBsdfTransparent"); mx = N.new("ShaderNodeMixShader"); L.new(th.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2])
+    L.new(mx.outputs[0], N["Material Output"].inputs["Surface"]); me.materials.append(m); o.scale = (0, 0, 0); return o
 
 SPARK = None
 def sparks(origin, n, t0, seed, normal=(0, 0, 1), speed=(6, 14), life=(0.2, 0.55), spread=1.0):
@@ -249,15 +276,26 @@ def build(G, shot):
             if f == 1:
                 mz, dv = muzzle(tur, piv); MZ = mz
                 fm, fe = emis("muzzle", (1.0, 0.55, 0.2), 0)
-                bpy.ops.mesh.primitive_uv_sphere_add(radius=0.3, location=mz + dv * 0.45); ms = bpy.context.object; ms.scale = (2.2, 0.75, 0.75); ms.rotation_euler.z = math.atan2(dv.y, dv.x); ms.data.materials.append(fm)
-                fl3 = flash_light(mz + dv * 0.6); flashes.append((fl3, T0, 4000)); mb = fireball(mz + dv * 0.9, 0.9, 11); mb["e0"] = 80; mb["dec"] = 0.05; mb["d0"] = 0.6; mb["ddec"] = 0.5; fb.append((mb, T0))
-                deb = debris(Vector((mz.x + dv.x * 2.5, mz.y, 0.1)), 14, T0, 12)  # ground grit kicked up by the blast ring = G["smoke"]((mz.x + dv.x * 1.6, mz.y, mz.z - 0.8), 0.45, 1.6, 0.35, 0.5, 17); ring.scale = (0.01,) * 3
+                bpy.ops.mesh.primitive_uv_sphere_add(radius=0.3, location=mz + dv * 1.1); ms = bpy.context.object; ms.scale = (2.2, 0.75, 0.75); ms.rotation_euler.z = math.atan2(dv.y, dv.x); ms.data.materials.append(fm)
+                side = []   # muzzle blast = volumes only (solid emissive shapes read as cartoon blobs); the Tiger's muzzle brake throws flame sideways
+                for k, (off, rr, e0) in enumerate(((dv * 0.8, 0.9, 26), (dv * 2.0, 1.2, 18), (dv * 0.1 + Vector((-dv.y, dv.x, 0)) * 0.55, 0.5, 24), (dv * 0.1 + Vector((dv.y, -dv.x, 0)) * 0.55, 0.5, 24))):
+                    v = fireball(mz + off, rr, 30 + k); v["e0"] = e0; v["dec"] = 0.045; v["d0"] = 1.2; v["ddec"] = 0.6; fb.append((v, T0))
+                burs = [burst(mz, dv, 2.8, 0.75, 1), burst(mz + dv * 0.05, Vector((-dv.y, dv.x, 0.15)), 1.1, 0.4, 2), burst(mz + dv * 0.05, Vector((dv.y, -dv.x, 0.15)), 1.1, 0.4, 3)]
+                fl3 = flash_light(mz + dv * 0.8); flashes.append((fl3, T0, 7000)); mb = fireball(mz + dv * 1.6, 1.6, 11); mb["e0"] = 6; mb["dec"] = 0.1; mb["d0"] = 2.4; mb["ddec"] = 1.2; fb.append((mb, T0 + 0.03))
+                deb = debris(Vector((mz.x + dv.x * 2.5, mz.y, 0.1)), 14, T0, 12)  # ground grit kicked up by the blast
+                ring = G["smoke"]((mz.x + dv.x * 1.6, mz.y, mz.z - 0.8), 0.45, 1.6, 0.35, 0.5, 17); ring.scale = (0.01,) * 3
                 sp = sparks(mz + dv * 0.3, 25, T0, 9, normal=dv, speed=(8, 20), life=(0.08, 0.25), spread=0.5)
-            on = 0 <= t - T0 < 2.5 / FPS; fe.inputs["Strength"].default_value = 14 if on else 0; fe.inputs["Strength"].keyframe_insert("default_value"); ms.scale = (1.2, 0.35, 0.35) if on else (0, 0, 0); ms.keyframe_insert("scale")
-            u = t - T0; ring.scale = (0.01,) * 3 if u < 0 else (1 + 1.0 * min(u, 1.2), 1 + 1.0 * min(u, 1.2), 1 + 0.6 * min(u, 1.2)); ring.location.x = mz.x + dv.x * (1.6 + 1.5 * max(u, 0)); ring.keyframe_insert("scale"); ring.keyframe_insert("location")
+            on = 0 <= t - T0 < 3.5 / FPS; fe.inputs["Strength"].default_value = 40 if on else 0; fe.inputs["Strength"].keyframe_insert("default_value"); ms.scale = (0, 0, 0); ms.keyframe_insert("scale")
+            uu = t - T0
+            for bi, bo in enumerate(burs):
+                k_ = 0 if uu < 0 or uu >= 3.5 / FPS else (0.75 + 0.5 * min(1, uu * FPS / 2.0))
+                bo.scale = (k_, k_, k_); bo.keyframe_insert("scale")
+            u = t - T0; ring.scale = (0.0,) * 3 if True else (1 + 1.0 * min(u, 1.2), 1 + 1.0 * min(u, 1.2), 1 + 0.6 * min(u, 1.2)); ring.location.x = mz.x + dv.x * (1.6 + 1.5 * max(u, 0)); ring.keyframe_insert("scale"); ring.keyframe_insert("location")
             rec = -0.035 * math.exp(-max(u, 0) / 0.18) * math.sin(max(u, 0) * 18) if u >= 0 else 0
             tg.rotation_euler = (0, rec, math.radians(-90)); tg.keyframe_insert("rotation_euler")
-            sh = shake(t, T0, 0.05); c = Vector((24.8, 3.3, 0.95)) + sh; look(c, (31.5, 0.7, 2.0), 32, 4.0, 8)
+            sh = shake(t, T0, 0.05)
+            if os.environ.get("FIRECAM") == "side": c = Vector((26.5, 3.7, 2.5)) + sh; look(c, (30.2, 0.6, 1.8), 20, 4.0, 5.0)
+            else: c = Vector((24.8, 3.3, 0.95)) + sh; look(c, (31.5, 0.7, 2.0), 32, 4.0, 8)
         elif shot == "m_sight":
             u = sm(t / 1.25); tgt = Vector((17.5, 0.3, 1.9)).lerp(Vector((20.3, -2.45, 1.35)), u)
             sw = Vector((0, 0.03 * math.sin(t * 3.1), 0.02 * math.sin(t * 4.3))) * (1 - u)
