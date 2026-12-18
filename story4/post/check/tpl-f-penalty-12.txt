@@ -1,2 +1,3 @@
+blob f1831c856c-ef3cb243-r previews/reels3/tpl-f-penalty-12.mp4
 {"file": "tpl-f-penalty-12.mp4", "dur": 21.75, "fps": 24.0, "frames": 522, "res_med": -0.8, "soft_frac": 0.241, "luma_med": 145.1, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.74, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 3.24, "first_s_cut": false, "shots": 10, "avg_shot_s": 2.17, "flicker_max": 17.7, "ui_text_frac": 0.0, "text_cut_frac": 0.023, "lufs": -14.8, "start_db": -16.1, "pass": true}
 PASS tpl-f-penalty-12.mp4

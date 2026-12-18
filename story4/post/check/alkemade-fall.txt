@@ -1,0 +1,4 @@
+blob f8f8d609c4-ef3cb243-r previews/reels3/alkemade-fall.mp4
+{"file": "alkemade-fall.mp4", "dur": 30.46, "fps": 24.0, "frames": 731, "res_med": -0.71, "soft_frac": 0.0, "luma_med": 89.5, "dark_frac": 0.156, "black_run_s": 0.0, "noise_med": 1.17, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 11.26, "first_s_cut": false, "shots": 15, "avg_shot_s": 2.03, "flicker_max": 19.4, "ui_text_frac": 0.07, "text_cut_frac": 0.0, "lufs": -14.7, "start_db": -17.0, "pass": true}
+PASS alkemade-fall.mp4
+  - warn FLICKER: brightness jump 19.4 without a cut

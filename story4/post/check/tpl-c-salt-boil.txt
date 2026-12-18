@@ -1,2 +1,3 @@
+blob d3137152b9-ef3cb243-r previews/reels3/tpl-c-salt-boil.mp4
 {"file": "tpl-c-salt-boil.mp4", "dur": 22.0, "fps": 24.0, "frames": 528, "res_med": -0.83, "soft_frac": 0.011, "luma_med": 144.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.64, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 2.43, "first_s_cut": false, "shots": 9, "avg_shot_s": 2.44, "flicker_max": 13.6, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -14.5, "pass": true}
 PASS tpl-c-salt-boil.mp4

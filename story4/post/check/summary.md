@@ -10,6 +10,11 @@
 | cricket.json | bread-v2 | PASS |  |
 | cricket.json | pine-v2 | FAIL | NO CLIP SCAN |
 | cricket.json | pasta-v1 | PASS |  |
+| cricket.json | tpl-c-apple-brown | PASS |  |
+| cricket.json | tpl-c-honey-forever | PASS |  |
+| cricket.json | tpl-c-ice-cream-soft | PASS |  |
+| cricket.json | tpl-c-salt-boil | PASS |  |
+| cricket.json | tpl-c-microwave-spots | PASS |  |
 | factory.json | gum-v3 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.7 s |
 | factory.json | bolt | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.27 s |
 | factory.json | sneeze | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN |
@@ -29,6 +34,11 @@
 | football.json | spray-v1 | FAIL | NO CLIP SCAN |
 | football.json | leather-v1 | FAIL | NO CLIP SCAN |
 | football.json | mow-v1 | PASS |  |
+| football.json | tpl-f-keeper-kit | PASS |  |
+| football.json | tpl-f-penalty-12 | PASS |  |
+| football.json | tpl-f-red-yellow | PASS |  |
+| football.json | tpl-f-shirt-swap | PASS |  |
+| football.json | tpl-f-boot-studs | PASS |  |
 | markets.json | cash-v2 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 38.12 s |
 | markets.json | burn-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.0 s |
 | markets.json | shred-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 7% of frames (words/banners run off screen); NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.0 s |
@@ -45,6 +55,10 @@
 | markets.json | two-v2 | FAIL | NO CLIP SCAN |
 | markets.json | zim-v1 | FAIL | NO CLIP SCAN |
 | markets.json | tpl-m-atm-twenties | PASS |  |
+| markets.json | tpl-m-register-bell | PASS |  |
+| markets.json | tpl-m-card-chip | PASS |  |
+| markets.json | tpl-m-card-size | PASS |  |
+| markets.json | tpl-m-hundred-count | PASS |  |
 | military.json | ww2-4-tricks | PASS |  |
 | military.json | dday-clicker | PASS |  |
 | military.json | invasion-stripes | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 43.53 s |
@@ -54,6 +68,7 @@
 | military.json | helmet-strap | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 36.17 s |
 | military.json | jeep-wire-cutter | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN |
 | military.json | crack-loop | FAIL | NO CLIP SCAN |
+| military.json | alkemade-fall | PASS |  |
 | whatif.json | cherry-v1 | FAIL | SOFT/BLURRY; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.43 s |
 | whatif.json | egg-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 40.5 s |
 | whatif.json | soda-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 40.8 s |
@@ -67,6 +82,10 @@
 | whatif.json | yellow-v1 | FAIL | NO CLIP SCAN |
 | whatif.json | brick-v1 | FAIL | NO CLIP SCAN |
 | whatif.json | paste-v1 | FAIL | NO CLIP SCAN |
+| whatif.json | tpl-h-jeans-rivets | PASS |  |
+| whatif.json | tpl-h-key-pins | PASS |  |
+| whatif.json | tpl-h-towel-loops | PASS |  |
+| whatif.json | tpl-h-tyres-black | PASS |  |
 | queue.json | money-race | FAIL | WEAK HOOK; NO BLUNDER REVIEW; LOUDNESS -20.3 LUFS (want -14) |
 | queue.json | ball-escape | FAIL | NO BLUNDER REVIEW; LOUDNESS -18.3 LUFS (want -14) |
 | queue.json | glass-puzzle | PASS |  |

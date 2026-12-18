@@ -1,3 +1,4 @@
+blob 0df8a0c17a-ef3cb243-r previews/reels3/tpl-h-tyres-black.mp4
 {"file": "tpl-h-tyres-black.mp4", "dur": 20.5, "fps": 24.0, "frames": 492, "res_med": -0.7, "soft_frac": 0.0, "luma_med": 122.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.68, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 2.73, "first_s_cut": false, "shots": 10, "avg_shot_s": 2.05, "flicker_max": 23.9, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -15.7, "pass": true}
 PASS tpl-h-tyres-black.mp4
   - warn FLICKER: brightness jump 23.9 without a cut
