@@ -1,75 +1,26 @@
 {
-"tag": "vb-voice-full1",
-"variants": [
-{
-"name": "ch1",
-"script": "vb/audio/full/ch1.json",
-"ref": "vb/audio/v2/ref_george.wav",
-"ex": 0.7,
-"cfg": 0.35
-},
-{
-"name": "ch2",
-"script": "vb/audio/full/ch2.json",
-"ref": "vb/audio/v2/ref_george.wav",
-"ex": 0.7,
-"cfg": 0.35
-},
-{
-"name": "ch3",
-"script": "vb/audio/full/ch3.json",
-"ref": "vb/audio/v2/ref_george.wav",
-"ex": 0.7,
-"cfg": 0.35
-},
-{
-"name": "ch4",
-"script": "vb/audio/full/ch4.json",
-"ref": "vb/audio/v2/ref_george.wav",
-"ex": 0.7,
-"cfg": 0.35
-},
-{
-"name": "ch5",
-"script": "vb/audio/full/ch5.json",
-"ref": "vb/audio/v2/ref_george.wav",
-"ex": 0.7,
-"cfg": 0.35
-},
-{
-"name": "ch6",
-"script": "vb/audio/full/ch6.json",
-"ref": "vb/audio/v2/ref_george.wav",
-"ex": 0.7,
-"cfg": 0.35
-},
-{
-"name": "ch6b",
-"script": "vb/audio/full/ch6b.json",
-"ref": "vb/audio/v2/ref_george.wav",
-"ex": 0.7,
-"cfg": 0.35
-},
-{
-"name": "ch7",
-"script": "vb/audio/full/ch7.json",
-"ref": "vb/audio/v2/ref_george.wav",
-"ex": 0.7,
-"cfg": 0.35
-},
-{
-"name": "ch8",
-"script": "vb/audio/full/ch8.json",
-"ref": "vb/audio/v2/ref_george.wav",
-"ex": 0.7,
-"cfg": 0.35
-},
-{
-"name": "ch9",
-"script": "vb/audio/full/ch9.json",
-"ref": "vb/audio/v2/ref_george.wav",
-"ex": 0.7,
-"cfg": 0.35
-}
-]
+ "tag": "wtw-voice-test1",
+ "variants": [
+  {
+   "name": "george_hot",
+   "script": "wtw/ep1/test.json",
+   "ref": "vb/audio/v2/ref_george.wav",
+   "ex": 0.95,
+   "cfg": 0.3
+  },
+  {
+   "name": "lewis_hot",
+   "script": "wtw/ep1/test.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.9,
+   "cfg": 0.3
+  },
+  {
+   "name": "default_hot",
+   "script": "wtw/ep1/test.json",
+   "ref": "-",
+   "ex": 0.85,
+   "cfg": 0.3
+  }
+ ]
 }
