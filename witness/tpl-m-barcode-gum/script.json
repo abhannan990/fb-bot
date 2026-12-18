@@ -1,0 +1,55 @@
+{
+ "title": "The First Barcode Ever Scanned Was Gum",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "What was the very first thing ever sold with a barcode?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "A pack of chewing gum.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It happened in a supermarket in Ohio, in June 1974.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The scanner read the black and white bars with light.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Checkouts got faster, and shops could count their stock.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The numbers under the bars are the backup if a scan fails.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Every beep began with that one pack of gum...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
