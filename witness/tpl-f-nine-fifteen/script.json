@@ -1,0 +1,55 @@
+{
+ "title": "Why the Wall Stands 9.15 Metres Away",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does the wall stand nine point one five metres away?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It looks like a strange number.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But the old English rules said ten yards.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Ten yards in metres is nine point one five.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The centre circle uses the same distance from its middle.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So players can see the gap at kick-off.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And the wall still has to stand nine point one five away...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
