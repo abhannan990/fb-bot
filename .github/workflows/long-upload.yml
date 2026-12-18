@@ -1,0 +1,38 @@
+name: Long video upload (Military)
+# Push story4/post/long/job.json {branch, asset, title, description, tags, thumb, privacy}: takes the mp4 from that branch
+# and uploads it to the Military channel with the thumbnail. Skips if a video with the same title is already there.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["story4/post/long/job.json"]
+permissions: { contents: read }
+concurrency: { group: long-upload, cancel-in-progress: false }
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -r requirements.txt
+      - name: Download video
+        run: |
+          BR=$(jq -r .branch story4/post/long/job.json); ASSET=$(jq -r .asset story4/post/long/job.json)
+          git fetch -q --depth 1 origin "$BR" && git show "FETCH_HEAD:$ASSET" > /tmp/video.mp4
+          ls -la /tmp/video.mp4
+      - name: Upload
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_MILITARY_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_MILITARY_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_MILITARY_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from explainer import upload as U
+          j = json.load(open("story4/post/long/job.json")); tok = U.token()
+          titles = [h.get("title", "").strip().lower() for h in U.history(tok, pages=2)]
+          if j["title"].strip().lower() in titles:
+              print("Already on the channel:", j["title"]); raise SystemExit
+          os.environ["EXPLAINER_PRIVACY"] = j.get("privacy", "public")
+          vid, st = U.upload("/tmp/video.mp4", j, cover=j.get("thumb"), tok=tok)
+          print("VIDEO_URL https://www.youtube.com/watch?v=" + vid, json.dumps(st))
+          PY
