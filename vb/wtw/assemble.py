@@ -12,6 +12,7 @@ def caption_at(t):
     for x in TL:
         if x["t0"] - 0.05 <= t <= x["t1"] + 0.25: return x["text"].replace("...", "…"), t - x["t0"], x["t1"] + 0.25 - t
     return None
+DZOOM = {"b_second_ir": (1.45, 1.75, 0.5, 0.52)}
 def frame_path(n, src, k):
     if src == "b": return f"{B}/{n}/f{k + 1:04d}.png"
     if src == "3": return f"{F2}/{n}/f{k + 1:04d}.png"
@@ -39,7 +40,7 @@ def overlays(img, n, x, t, dur):
     left = dur - t
     if "hud" in x:
         hud(img, t, x["hud"], {"b_hold_ir": 31, "b_zone_ir": 160, "b_hunt_ir": 72, "b_stepout_ir": 18, "b_second_ir": 24, "b_kneel_ir": 15, "b_scan": 70, "b_paper_eo": 22, "b_four": 22, "b_walk_top": 27}.get(n, 40),
-            zoom={"b_paper_eo": 24.0, "b_hunt_ir": 2.0 + 4 * ez(t / dur), "b_scan": 3.0}.get(n, 1.0))
+            zoom={"b_second_ir": 1.45 + 0.3 * ez(t / dur), "b_paper_eo": 24.0, "b_hunt_ir": 2.0 + 4 * ez(t / dur), "b_scan": 3.0}.get(n, 1.0))
     if x.get("lock"):
         u = t - 0.4; d = ImageDraw.Draw(img)
         if u > 0:
@@ -103,9 +104,20 @@ def render(out, t_from=0, t_to=None):
         while not os.path.exists(p) and k > 0: k -= 1; p = frame_path(n, src, k)
         im = Image.open(p).convert("RGBA")
         if im.size != (W, H): im = im.resize((W, H), Image.LANCZOS)
+        if n in DZOOM:   # digital drone zoom into tiny far figures
+            z0, z1, cx, cy = DZOOM[n]; z = z0 + (z1 - z0) * ez(t / dur); cw, ch = W / z, H / z
+            l = min(max(cx * W - cw / 2, 0), W - cw); u = min(max(cy * H - ch / 2, 0), H - ch)
+            im = im.crop((int(l), int(u), int(l + cw), int(u + ch))).resize((W, H), Image.LANCZOS)
         if src == "b":
             im = ir_grade(im, gt) if n.endswith("_ir") else day_grade(im)
             if not n.endswith("_ir") and n not in ("b_inside",): snow(im, t, hash(n) % 1000, 200 if n != "b_note" else 120)
+        if n == "b_hunt_ir":   # a warm shape in the hole: heat leaking from the shelter
+            u = ez(t / dur); r = 18 + 70 * u; cx, cy = W / 2 + 40 - 40 * u, H / 2 + 30 - 30 * u
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            dl.rectangle([cx - r * 1.6, cy - r * 0.9, cx + r * 1.6, cy + r * 0.9], fill=(70, 70, 70, 255))
+            a = int(150 + 90 * (0.5 + 0.5 * math.sin(t * 5)))
+            dl.ellipse([cx - r * 0.55, cy - r * 0.6, cx + r * 0.25, cy + r * 0.45], fill=(235, 235, 235, a))
+            im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(4 + r * 0.12)))
         overlays(im, n, x, t, dur)
         if ACCOUNT[0] <= gt < ACCOUNT[1] and src == "b": txt(im, (W / 2, 34), "ACCOUNT: UKRAINE'S 14TH ARMY CORPS  ·  ANIMATED RECONSTRUCTION", font("Oswald.ttf", 24), (225, 225, 215), 0.85, "mm", 2, False)
         captions(im, gt)

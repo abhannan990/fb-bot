@@ -92,7 +92,7 @@ def m_zoom(t, dur):
 def m_swap(t, dur):
     cam = camlerp((52.0, 31.0, 5200), (52.3, 30.0, 4400), ez(t / dur))
     img = base(cam, {"Ukraine": (98, 112, 88), "Belarus": (110, 100, 70), "Russia": (90, 70, 70)}, 1)
-    for s_, ll in (("UKRAINE", (49.6, 31.0)), ("BELARUS", (52.6, 26.6)), ("RUSSIA", (54.0, 36.0))):
+    for s_, ll in (("UKRAINE", (50.95, 32.3)), ("BELARUS", (52.6, 26.6)), ("RUSSIA", (54.0, 36.0))):
         txt(img, cam(merc(*ll)), s_, font("Anton-Regular.ttf", 56), (235, 235, 225), ez(t / 0.5))
     # two streams of dots meeting at a point in Belarus near the border
     meet = cam(merc(51.9, 29.6)); ua = cam(merc(50.45, 30.52)); ru = cam(merc(54.6, 33.0))
@@ -114,7 +114,7 @@ def m_swap(t, dur):
     band = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(band).rectangle([0, 0, W, 330], fill=(8, 10, 14, 150)); img.alpha_composite(band)
     mt(img, (W / 2, 140), f"{n_:,}", "Anton-Regular.ttf", 150, AMB, t - 0.3, "slam", 0.3, dur - t)
     mt(img, (W / 2, 262), "PRISONERS OF WAR SWAPPED", "Oswald.ttf", 50, WHITE, t - 0.7, "rise", 0.4, dur - t)
-    tag(img, (60, H - 200), "UKRAINIANS GOING HOME", t - 1.6, dur - t, (110, 190, 255), 30)
-    tag(img, (60, H - 130), "RUSSIANS GOING HOME", t - 1.9, dur - t, (255, 120, 100), 30)
+    tag(img, (60, H - 360), "UKRAINIANS GOING HOME", t - 1.6, dur - t, (110, 190, 255), 30)
+    tag(img, (60, H - 290), "RUSSIANS GOING HOME", t - 1.9, dur - t, (255, 120, 100), 30)
     tag(img, (meet[0] + 40, meet[1] + 30), "SWAP IN BELARUS", t - 1.2, dur - t, AMB, 32)
     return img

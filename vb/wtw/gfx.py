@@ -90,7 +90,10 @@ def hud(img, t, mode="day", alt=120, bat=None, rec=True, coords=(51.17, 34.32), 
     d.text((m + 30, H - m - 70), f"ALT {alt + 1.5 * math.sin(t * 1.3):05.1f} M", font=f, fill=c, anchor="lm")
     d.text((m + 30, H - m - 34), f"N {coords[0] + t * 0.00002:.5f}  E {coords[1] + t * 0.00001:.5f}", font=fs, fill=c, anchor="lm")
     d.text((W - m - 30, H - m - 70), f"ZOOM {zoom:.1f}x", font=f, fill=c, anchor="rm")
-    d.text((W - m - 30, H - m - 34), "SIG ▮▮▮▯", font=fs, fill=c, anchor="rm")
+    bx = W - m - 30 - 4 * 14; d.text((bx - 10, H - m - 34), "SIG", font=fs, fill=c, anchor="rm")
+    for q in range(4):
+        hq = 8 + q * 5; x0 = bx + q * 14; y1 = H - m - 24
+        (d.rectangle if q < 3 else d.rectangle)([x0, y1 - hq, x0 + 9, y1], fill=c if q < 3 else None, outline=c, width=2)
     hd = (212 + 6 * math.sin(t * 0.4)) % 360   # heading tape
     for k in range(-6, 7):
         deg = int(hd // 10 * 10 + k * 10); x = W / 2 + (deg - hd) * 9
