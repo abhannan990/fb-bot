@@ -1,0 +1,55 @@
+{
+ "title": "How a Kitchen Scale Knows the Weight",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "How does a flat kitchen scale know what you put on it?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Hidden inside is a small metal bar.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Add weight, and the bar bends a tiny bit.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Thin wires glued on top stretch with it.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Stretched wires change how electricity flows.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "A chip turns that change into grams.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "A bending bar, and that's how the scale knows...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
