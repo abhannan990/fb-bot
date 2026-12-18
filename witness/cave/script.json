@@ -1,0 +1,94 @@
+{
+ "title": "He Lost 25 Days in a Cave",
+ "duration": 21.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This man lost twenty five days. Inside a cave.",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In nineteen sixty two, Michel Siffre went a hundred thirty metres underground.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "No clock. No sunlight. Just freezing ice.",
+   "at": 6.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Counting to a hundred twenty took him five whole minutes.",
+   "at": 8.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Without the sun, his body clock drifted. Every day got longer.",
+   "at": 11.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "When his team called him up, he thought it was August twentieth.",
+   "at": 14.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It was September fourteenth.",
+   "at": 17.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Your brain can't count days without the sun. That's how...",
+   "at": 18.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 5
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}

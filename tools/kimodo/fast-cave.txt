@@ -1,0 +1,4 @@
+cv_shiver | 5 | A young man stands in a freezing place, hugging himself and rubbing his arms to warm up, shivering, stamping his feet.
+cv_count | 5 | A young man sits cross-legged on the ground, slowly counting on his fingers with his lips moving, eyes half closed, very tired.
+cv_phone | 5 | A young man sits and holds an old telephone handset to his ear, listens, then his head jerks back in shock and he stares in disbelief.
+cv_climb | 4 | A young man climbs down a rope ladder, hand over hand, carefully looking down.

@@ -1,0 +1,94 @@
+{
+ "title": "Why Your Fingers Wrinkle in Water",
+ "duration": 18.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why do your fingers do this in water?",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It's not your skin soaking up water.",
+   "at": 2.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It's your nerves.",
+   "at": 4.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "After five minutes, your brain squeezes the tiny blood vessels in your fingertips.",
+   "at": 5.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The pad shrinks underneath, so the skin on top folds.",
+   "at": 9.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "If a finger's nerve is cut, it never wrinkles.",
+   "at": 11.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The folds may work like tyre treads, for a better grip on wet things.",
+   "at": 13.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So next time you are in the bath, ask...",
+   "at": 16.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 5
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.05
+  ]
+ },
+ "fx": {}
+}

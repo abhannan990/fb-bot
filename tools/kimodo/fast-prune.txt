@@ -1,0 +1,3 @@
+pr_wash | 5 | A woman stands at a kitchen sink washing dishes with both hands down in the water, scrubbing a plate, then rinsing it.
+pr_look | 5 | A woman stands, lifts both hands up in front of her face, turns them and stares at her wrinkled fingertips, surprised, then rubs her fingertips together.
+pr_grab | 4 | A woman stands and reaches forward, grabs a slippery glass with one hand, lifts it up firmly and holds it in front of her chest.
