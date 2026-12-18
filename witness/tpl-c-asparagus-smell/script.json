@@ -1,0 +1,55 @@
+{
+ "title": "Asparagus Changes How Your Pee Smells",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does asparagus make your pee smell weird?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Asparagus has a special acid inside.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Your body breaks it into smelly sulfur gases.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "They can reach your pee in as little as fifteen minutes.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But most people can't smell it at all.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Your genes help decide if your nose notices.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So if you notice it, asparagus makes your pee smell weird...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
