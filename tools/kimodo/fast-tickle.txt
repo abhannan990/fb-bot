@@ -1,0 +1,3 @@
+tk_self | 5 | A teenage boy stands and tries to tickle his own ribs with both hands, wiggling his fingers on his sides, then shrugs with a bored face, nothing happens.
+tk_laugh | 5 | A teenage boy stands and is tickled, he bursts out laughing, squirms and twists, pulls his elbows in to protect his ribs, bending over laughing.
+tk_robot | 5 | A teenage boy stands holding a control handle in front of him with his right hand, moves it slowly side to side, then suddenly bursts out laughing and pulls his left hand away.
