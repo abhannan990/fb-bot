@@ -1,0 +1,55 @@
+{
+ "title": "Why Pasta Water Turns Cloudy",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does clear water go cloudy when you cook pasta?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Pasta is made of flour, and flour is full of starch.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In boiling water, starch washes off the surface.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Millions of tiny grains float around and block the light.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Don't pour it all away.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "A splash in your sauce helps it stick to the pasta.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And that's why clear water turns cloudy...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
