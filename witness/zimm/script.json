@@ -1,0 +1,104 @@
+{
+ "title": "Why Tiger Tanks Wore a Coat of Paste",
+ "duration": 23.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Slap a magnetic mine on this Tiger tank, and it falls right off.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Germany built mines that stick to steel with magnets.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then they got scared. What if the enemy copied them?",
+   "at": 5.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So from late nineteen forty-three, new tanks got a coat of paste.",
+   "at": 7.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Workers combed it into ridges, five millimetres thick.",
+   "at": 10.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Now the magnet sits too far from the steel to grip.",
+   "at": 13.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The twist? The Allies almost never used magnetic mines.",
+   "at": 16.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Germany armoured its tanks against its own weapon.",
+   "at": 18.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "And that is why,",
+   "at": 21.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "am_michael",
+   1.0
+  ]
+ },
+ "fx": {}
+}

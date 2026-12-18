@@ -49,3 +49,5 @@ fl_gunner | 5 | A seated man in a cramped turret panics, looks over his shoulder
 ht_lever | 5 | a seated soldier in a cramped tank reaches down between his feet, pulls a heavy lever hard with both hands, then lowers himself down through the floor feet first
 ht_crawl | 6 | a soldier lying on his stomach crawls forward fast on elbows and knees, keeping very low, looking up nervously
 ht_flinch | 4 | a seated soldier flinches and ducks as bullets hit the metal above his head, covers his head, then looks down
+zm_slap | 5 | a soldier runs forward fast holding a heavy object in his right hand, stops and slams it flat against a wall in front of him at chest height with his right hand, then lets go
+zm_stare | 4 | a soldier standing, looks down at the ground in front of his feet in confusion, tilts his head, then looks up surprised and takes a step back
