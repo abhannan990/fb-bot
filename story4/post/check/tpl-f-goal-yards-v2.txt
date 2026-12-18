@@ -1,0 +1,3 @@
+{"file": "tpl-f-goal-yards-v2.mp4", "dur": 17.79, "fps": 24.0, "frames": 427, "res_med": -0.92, "soft_frac": 0.403, "luma_med": 145.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.79, "noisy_frac": 0.009, "still_run_s": 0.04, "first_s_motion": 5.28, "first_s_cut": false, "shots": 13, "avg_shot_s": 1.37, "flicker_max": 15.2, "ui_text_frac": 0.028, "text_cut_frac": 0.0, "lufs": -15.0, "start_db": -16.8, "pass": false}
+FAIL tpl-f-goal-yards-v2.mp4
+  - FAIL SOFT/BLURRY: 40% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
