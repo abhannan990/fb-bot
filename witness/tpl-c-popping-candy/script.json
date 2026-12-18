@@ -1,0 +1,55 @@
+{
+ "title": "What Makes Popping Candy Pop?",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does popping candy crackle on your tongue?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It starts as hot melted sugar.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Factories squeeze fizzy gas into it under huge pressure.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "When it cools, tiny gas bubbles are locked inside.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Your spit melts the sugar walls.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Each bubble bursts free with a tiny snap.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Thousands of snaps at once, and that's the crackle on your tongue...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
