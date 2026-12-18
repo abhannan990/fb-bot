@@ -1,0 +1,2 @@
+{"file": "tpl-m-milk-back.mp4", "dur": 24.25, "fps": 24.0, "frames": 582, "res_med": -0.66, "soft_frac": 0.0, "luma_med": 161.9, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.77, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 2.92, "first_s_cut": false, "shots": 11, "avg_shot_s": 2.2, "flicker_max": 11.2, "ui_text_frac": 0.0, "text_cut_frac": 0.026, "lufs": -14.6, "start_db": -15.4, "pass": true}
+PASS tpl-m-milk-back.mp4
