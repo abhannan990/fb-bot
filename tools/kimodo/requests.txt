@@ -42,3 +42,10 @@ vb_smoke | 6 | A relaxed soldier stands leaning slightly, brings his right hand 
 vb_radio | 5 | A soldier standing grabs a radio handset with his right hand, presses it to his ear and mouth and shouts urgently into it, leaning forward, his left hand pointing to the side.
 vb_run2 | 4 | A soldier sprints forward fast in panic, slightly crouched, looking back over his shoulder once.
 vb_crawlout | 5 | A man climbs up and out of a hatch, rolls over the edge, drops to the ground and crawls away quickly on hands and knees.
+# The War This Week ep1
+wtw_helpnote | 6 | A tired, cold man stands still and slowly lifts a sheet of paper high above his head with both hands, holds it up toward the sky and waves it gently side to side, looking up.
+wtw_handsup | 5 | A frightened man steps forward slowly and raises both hands high above his head, keeps them up and looks up at the sky.
+wtw_walkup | 8 | An exhausted man walks forward slowly with both hands raised above his head, stumbling a little, looking up now and then.
+wtw_trudge | 8 | An exhausted, cold man trudges forward slowly through deep snow, hunched over, arms hanging, dragging his feet.
+wtw_shiver | 6 | A cold man sits on the ground hugging his knees to his chest and shivers, rocking slightly.
+wtw_kneel | 5 | An exhausted man walks two steps, drops to his knees and lowers his head with relief, hands on his thighs.
