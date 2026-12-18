@@ -12,6 +12,7 @@ def caption_at(t):
     for x in TL:
         if x["t0"] - 0.05 <= t <= x["t1"] + 0.25: return x["text"].replace("...", "…"), t - x["t0"], x["t1"] + 0.25 - t
     return None
+NOCAP = os.environ.get("NOCAP") == "1"   # vertical Shorts: captions/account drawn by vertical.py
 DZOOM = {"b_second_ir": (1.45, 1.75, 0.5, 0.52)}
 def frame_path(n, src, k):
     if src == "b": return f"{B}/{n}/f{k + 1:04d}.png"
@@ -119,8 +120,8 @@ def render(out, t_from=0, t_to=None):
             dl.ellipse([cx - r * 0.55, cy - r * 0.6, cx + r * 0.25, cy + r * 0.45], fill=(235, 235, 235, a))
             im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(4 + r * 0.12)))
         overlays(im, n, x, t, dur)
-        if ACCOUNT[0] <= gt < ACCOUNT[1] and src == "b": txt(im, (W / 2, 34), "ACCOUNT: UKRAINE'S 14TH ARMY CORPS  ·  ANIMATED RECONSTRUCTION", font("Oswald.ttf", 24), (225, 225, 215), 0.85, "mm", 2, False)
-        captions(im, gt)
+        if ACCOUNT[0] <= gt < ACCOUNT[1] and src == "b" and not NOCAP: txt(im, (W / 2, 34), "ACCOUNT: UKRAINE'S 14TH ARMY CORPS  ·  ANIMATED RECONSTRUCTION", font("Oswald.ttf", 24), (225, 225, 215), 0.85, "mm", 2, False)
+        if not NOCAP: captions(im, gt)
         im = grain(im, gt, 6 if src != "b" else 8, 0.5)
         if t < 2 / FPS and gi > 0: im = Image.blend(im, Image.new("RGB", (W, H), (255, 255, 255)), 0.18 if n in ("g_title", "g_helpred", "g_end", "b_zone_ir") else 0.0)
         ff.stdin.write(np.asarray(im.convert("RGB"), np.uint8).tobytes())
