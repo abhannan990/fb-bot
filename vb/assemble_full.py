@@ -74,7 +74,7 @@ _SL = {}
 def slit(a):
     """driver's vision block: dark steel all round, a narrow letterbox of light"""
     if "m" not in _SL:
-        m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).rounded_rectangle([170, 330, W - 170, H - 330], 40, fill=255); _SL["m"] = (np.asarray(m.filter(ImageFilter.GaussianBlur(14)), np.float32) / 255)[..., None]
+        m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).rounded_rectangle([140, 200, W - 140, H - 300], 40, fill=255); _SL["m"] = (np.asarray(m.filter(ImageFilter.GaussianBlur(14)), np.float32) / 255)[..., None]
     return a * _SL["m"] + (1 - _SL["m"]) * np.array([0.035, 0.037, 0.03], np.float32)
 
 def subs(img, E, T):
