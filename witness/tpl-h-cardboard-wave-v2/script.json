@@ -1,0 +1,55 @@
+{
+ "title": "Why Cardboard Has a Wavy Middle",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why is there a wavy layer hiding inside cardboard?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Flat paper folds the moment you press it.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The waves work like rows of tiny arches.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "They spread the weight so the box doesn't crush.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "And the air inside keeps it light.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Wavy paper was first used to line tall hats.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's the secret of the wavy middle...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
