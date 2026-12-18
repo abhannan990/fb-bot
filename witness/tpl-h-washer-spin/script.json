@@ -1,0 +1,55 @@
+{
+ "title": "Why Washing Machines Spin So Fast",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does your washing machine spin so fast at the end?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The drum can turn up to fourteen hundred times a minute.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "That pushes your clothes hard against the drum wall.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Water can't hold on, so it flies out the little holes.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Your clothes come out damp, not soaking.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So they dry in hours, not days.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's the reason your washing machine spins so fast...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
