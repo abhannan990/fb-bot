@@ -82,14 +82,14 @@ const PHONE = (() => { const g = new THREE.Group(); g.position.set(0.85, crateTo
   return { g, hs, ring(t, on) { g.position.y = crateTop + (on ? Math.abs(Math.sin(t * 60)) * 0.006 : 0); g.rotation.z = on ? Math.sin(t * 70) * 0.03 : 0; } }; })();
 const breath = (() => { const N = 60, g = new THREE.BufferGeometry(), p = new Float32Array(N * 3); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
   const [c, x] = canvas(64, 64); const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,0.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
-  const m = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.06, map: new THREE.CanvasTexture(c), transparent: true, opacity: 0.0, depthWrite: false })); m.userData.noClip = true; scene.add(m);
-  return { set(at, dir, t, on) { m.material.opacity = on ? 0.55 : 0; for (let i = 0; i < N; i++) { const k = ((t * 0.8 + i / N) % 1); p[i * 3] = at.x + dir.x * k * 0.35 + Math.sin(i * 7) * 0.03 * k; p[i * 3 + 1] = at.y + k * 0.08 + Math.cos(i * 3) * 0.02 * k; p[i * 3 + 2] = at.z + dir.z * k * 0.35 + Math.cos(i * 5) * 0.03 * k; } g.attributes.position.needsUpdate = true; } }; })();
+  const m = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.025, map: new THREE.CanvasTexture(c), transparent: true, opacity: 0.0, depthWrite: false })); m.userData.noClip = true; scene.add(m);
+  return { set(at, dir, t, on) { m.material.opacity = on ? 0.3 : 0; for (let i = 0; i < N; i++) { const k = ((t * 0.8 + i / N) % 1); p[i * 3] = at.x + dir.x * (0.06 + k * 0.35) + Math.sin(i * 7) * 0.03 * k; p[i * 3 + 1] = at.y + k * 0.08 + Math.cos(i * 3) * 0.02 * k; p[i * 3 + 2] = at.z + dir.z * (0.06 + k * 0.35) + Math.cos(i * 5) * 0.03 * k; } g.attributes.position.needsUpdate = true; } }; })();
 const snow = (() => { const N = 500, g = new THREE.BufferGeometry(), p = new Float32Array(N * 3); for (let i = 0; i < N; i++) { p[i * 3] = (rnd() - 0.5) * 6; p[i * 3 + 1] = rnd() * 3; p[i * 3 + 2] = (rnd() - 0.5) * 6; } g.setAttribute('position', new THREE.BufferAttribute(p, 3));
   const [c, x] = canvas(64, 64); const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
   const m = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.015, map: new THREE.CanvasTexture(c), transparent: true, opacity: 0.8, depthWrite: false, color: 0xdff4ff })); C.add(m); return m; })();
 // tear-off calendar (flies pages)
 const CAL = (() => { const g = new THREE.Group(); scene.add(g); const mk = () => { const [c, x] = canvas(360, 420); const t = tx(c); return { c, x, t }; };
-  const back = mk(), page = mk(); const pm = new THREE.MeshStandardMaterial({ map: page.t, roughness: 0.7, side: THREE.DoubleSide }), bm = new THREE.MeshStandardMaterial({ map: back.t, roughness: 0.7 });
+  const back = mk(), page = mk(); const pm = new THREE.MeshStandardMaterial({ map: page.t, roughness: 0.7 }), bm = new THREE.MeshStandardMaterial({ map: back.t, roughness: 0.7 });
   const B = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.42), bm); g.add(B); const Pg = new THREE.Group(); g.add(Pg); const P = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.42), pm); P.position.y = -0.21; Pg.add(P); Pg.position.set(0, 0.21, 0.002);
   const draw = (o, mon, day, red) => { const { x } = o; x.fillStyle = '#fbf8f0'; x.fillRect(0, 0, 360, 420); x.fillStyle = red ? '#d62828' : '#2a5bb3'; x.fillRect(0, 0, 360, 110); x.fillStyle = '#fff'; x.font = `900 70px ${FONT}`; x.textAlign = 'center'; x.fillText(mon, 180, 82);
     x.fillStyle = red ? '#d62828' : '#222'; x.font = `900 210px ${FONT}`; x.fillText(String(day), 180, 330); x.font = `700 40px ${FONT}`; x.fillStyle = '#555'; x.fillText('1962', 180, 395); o.t.needsUpdate = true; };
@@ -127,7 +127,7 @@ const DIAL = (() => { const g = new THREE.Group(); ck.add(g); const [c, x] = can
   x.fillStyle = '#1d2a44'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `900 64px ${FONT}`;
   for (let h = 0; h < 24; h++) { const a = h / 24 * Math.PI * 2 + Math.PI / 2; const r = 410; if (h % 3 === 0) x.fillText(String(h), 512 + Math.cos(a) * r, 512 + Math.sin(a) * r);
     x.lineWidth = h % 3 === 0 ? 10 : 5; x.beginPath(); x.moveTo(512 + Math.cos(a) * 470, 512 + Math.sin(a) * 470); x.lineTo(512 + Math.cos(a) * 440, 512 + Math.sin(a) * 440); x.stroke(); }
-  x.font = `900 54px ${FONT}`; x.fillStyle = '#d62828'; x.fillText('BODY CLOCK', 512, 640);
+  x.font = `900 54px ${FONT}`; x.fillStyle = '#d62828'; x.fillText('BODY CLOCK', 512, 330);
   const face = new THREE.Mesh(new THREE.CircleGeometry(1, 96), new THREE.MeshStandardMaterial({ map: t, roughness: 0.4 })); g.add(face);
   const rim = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.05, 16, 96), new THREE.MeshPhysicalMaterial({ color: 0xffc23a, metalness: 0.9, roughness: 0.25 })); g.add(rim);
   const handM = std(0x1d2a44, { roughness: 0.3 }); const hd = new THREE.Group(); g.add(hd); const hm = new THREE.Mesh(new RoundedBoxGeometry(0.06, 0.78, 0.03, 2, 0.01), handM); hm.position.set(0, 0.36, 0.03); hd.add(hm);
@@ -143,9 +143,13 @@ const MAN = makeReal({ who: 'real_teen', idle: [0.3, 0.35] }); scene.add(MAN.roo
 MAN.root.traverse(o => { if (o.isMesh && /casualsuit/i.test(o.name)) { o.material = o.material.clone(); o.material.map = null; o.material.normalMap = null; o.material.color.set(0x2f5d8c); o.material.roughness = 0.9; o.material.needsUpdate = true; } });
 function place(P, t, at, ry, clip, from = 0, speed = 1, extra = {}) { P.root.visible = true; P.tick(t); P.root.position.copy(at); P.root.quaternion.setFromEuler(new THREE.Euler(0, ry, 0)); P.setPose({ clip, from, speed, ...extra }); }
 const handset = PHONE.hs;
-function holdHandset(on) { if (on) { const hb = MAN.B.RightHand; if (handset.parent !== hb) { hb.add(handset); } handset.position.set(0, 0.09, 0.03); handset.rotation.set(0, 0, Math.PI / 2); handset.scale.setScalar(1 / (hb.getWorldScale(V()).x || 1)); }
-  else if (handset.parent !== PHONE.g) { PHONE.g.add(handset); handset.position.set(0, 0.115, 0); handset.rotation.set(0, 0, 0); handset.scale.setScalar(1); } }
-
+function holdHandset(on) {   // world-space: the handset sits in whichever hand is up at the ear, bar pointing from ear to mouth
+  if (!on) { if (handset.parent !== PHONE.g) { PHONE.g.add(handset); handset.position.set(0, 0.115, 0); handset.rotation.set(0, 0, 0); } return; }
+  if (handset.parent !== C) C.add(handset);
+  MAN.root.updateMatrixWorld(true); const hp = MAN.headPos(), lh = MAN.B.LeftHand.getWorldPosition(V()), rh = MAN.B.RightHand.getWorldPosition(V());
+  const h = lh.distanceTo(hp) < rh.distanceTo(hp) ? MAN.B.LeftHand : MAN.B.RightHand; const hw = h.getWorldPosition(V());
+  const mid = h.children[0] ? h.children[0].getWorldPosition(V()) : hw; const at = hw.clone().lerp(mid, 0.6); at.addScaledVector(at.clone().sub(MAN.B.Head.getWorldPosition(V())).normalize(), 0.045);
+  handset.position.copy(at); const mo = MAN.mouthPos(); handset.lookAt(mo); handset.rotateY(Math.PI / 2); }
 // ======================= cameras / helpers =======================
 const CAM = new THREE.PerspectiveCamera(40, 720 / 1280, 0.02, 120);
 function shotCam(pos, look, fov = 40, roll = 0) { CAM.fov = fov; CAM.position.copy(pos); CAM.up.set(Math.sin(roll), Math.cos(roll), 0); CAM.lookAt(look); CAM.updateProjectionMatrix(); }
@@ -165,30 +169,34 @@ const chip = (s, bg = '#ffd23f', col = '#111', size = 64) => `<span style="displ
 const pop = (t, at) => 1 + 0.25 * Math.exp(-Math.max(0, t - at) * 10);
 const Q = (t) => `<div style="position:absolute;left:10px;right:10px;top:6%;text-align:center;white-space:nowrap;font:900 66px/1.08 Montserrat,Cap,sans-serif;color:#ffe11a;-webkit-text-stroke:6px #000;paint-order:stroke fill;transform:scale(${1 + 0.12 * Math.exp(-t * 8)})">LOST 25 DAYS<br>IN A CAVE?!</div>`;
 const SEAT = V(0.15, 0, 0.05);   // sitting by the crate, facing +z-ish
+function calCam(dx = 0.052, dy = 0.0, d = 0.5, sc = 0.22) { CAL.g.visible = true; const f = V(); CAM.getWorldDirection(f); const r = V().crossVectors(f, CAM.up).normalize(); const u = V().crossVectors(r, f).normalize();
+  const halfW = d * Math.tan(CAM.fov * Math.PI / 360) * CAM.aspect; dx = Math.min(dx, halfW - 0.18 * sc - 0.012);
+  CAL.g.position.copy(CAM.position).addScaledVector(f, d).addScaledVector(r, dx).addScaledVector(u, dy); CAL.g.scale.setScalar(sc); CAL.g.quaternion.copy(CAM.quaternion); }
 function calAt(P, t, k, i0, i1, red = false, dist = 0.55) { CAL.g.visible = true; const hp = P.headPos(); CAL.g.position.copy(hp).add(V(0.0, -0.05, dist)); CAL.g.lookAt(CAM.position); const f = (k * (i1 - i0)); CAL.set(i0 + Math.floor(f), f % 1, red); }
 
 // ======================= shots =======================
 const FN = [
   // 0 HOOK: frame 1 = calendar pages ripping off in front of him (AUG 20 -> SEPT 14) in the glowing ice cave + yellow question; push in on his shocked face
-  (t, T) => { base(t); place(MAN, t, SEAT, 0.25, clipOr('kimodo/cv_phone', 'kimodo/sit_shock', 'kimodo/sitphone'), 2.2 + t * 0.2, 1.0); MAN.setFace({ wide: 0.9, brow: 0.8, jaw: 0.25, blink: 0, look: [0, 0] }); holdHandset(true);
+  (t, T) => { base(t); place(MAN, t, SEAT, 0.25, clipOr('kimodo/sit_shock', 'kimodo/cv_phone'), 0.6 + t * 0.2, 1.0); MAN.setFace({ wide: 0.9, brow: 0.8, jaw: 0.25, blink: 0, look: [0, 0] });
     const hp = MAN.headPos(); const k = smooth(t / T.dur);
-    shotCam(L3(hp.clone().add(V(0.35, 0.02, 1.6)), hp.clone().add(V(0.2, 0.0, 1.05)), k).add(hand(t, 2)), hp.clone().add(V(0, -0.12, 0)), 36, 0.03);
+    shotCam(L3(hp.clone().add(V(0.35, 0.02, 1.6)), hp.clone().add(V(0.2, 0.0, 1.05)), k).add(hand(t, 2)), hp.clone().add(V(0.07, -0.12, 0)), 36, 0.03);
     faceKey.position.copy(hp).add(V(0.3, 0.3, 0.9)); faceKey.target.position.copy(hp); faceKey.intensity = 1.8;
-    CAL.g.visible = true; CAL.g.position.copy(hp).add(V(-0.3, -0.2, 0.45)); CAL.g.lookAt(CAM.position); const f = smooth(range(t, 0.0, 1.6)) * (idx('SEPT', 14) - idx('AUG', 20)); CAL.set(idx('AUG', 20) + Math.floor(f), t < 1.6 ? f % 1 : 0, t >= 1.6);
+    calCam(); const f = smooth(range(t, 0.0, 1.6)) * (idx('SEPT', 14) - idx('AUG', 20)); CAL.set(idx('AUG', 20) + Math.floor(f), t < 1.6 ? f % 1 : 0, t >= 1.6);
     return { exposure: 1.1, bloom: 0.4, gfx: Q(t) }; },
   // 1 1962: he climbs down a ladder into the shaft (sunny mountain), depth counter 0 -> 130 m
-  (t, T) => { base(t, 'top'); const y = lerp(0.2, -3.6, smooth(t / T.dur)); place(MAN, t, SO.clone().add(V(0, y, -0.35)), Math.PI, clipOr('kimodo/cv_climb', 'kimodo/vb_climbdown'), 0.2, 1.0); MAN.setFace({ brow: 0.1, blink: blinkAt(t), look: [0, -0.4] });
+  (t, T) => { base(t, 'top'); const y = lerp(0.2, -3.6, smooth(t / T.dur)); place(MAN, t, SO.clone().add(V(0, y, -0.2)), Math.PI, clipOr('kimodo/cv_climb', 'kimodo/vb_climbdown'), 0.2, 1.0); MAN.setFace({ brow: 0.1, blink: blinkAt(t), look: [0, -0.4] });
     const k = smooth(t / T.dur); sCam(V(0.35, y - 1.3, 0.45).add(hand(t, 2)), V(0, y + 0.9, -0.3), 60, 0.04 - 0.08 * k);
     return { exposure: 1.05, gfx: gfxBox(chip('1962', '#fff', '#1d4fa0', 60) + '<br><br>' + chip(Math.round(130 * smooth(range(t, 0.3, T.dur - 0.4))) + ' m DOWN', '#ffd23f', '#111', 84), 10) }; },
   // 2 no clock, no sunlight, freezing ice: wide of the glowing cave, he hugs himself and shivers, breath fog
   (t, T) => { base(t); place(MAN, t, V(0.0, 0, 0.6), 0.3, clipOr('kimodo/cv_shiver', 'kimodo/fb_coldhands'), 0.3, 1.0); MAN.setFace({ worry: 0.7, brow: 0.3, jaw: 0.15 + 0.1 * Math.sin(t * 30), blink: blinkAt(t), look: [0, 0] });
     const hp = MAN.headPos(); breath.set(MAN.mouthPos(), fwd(MAN), t, true); const k = smooth(t / T.dur);
     shotCam(L3(V(1.3, 1.5, 3.0), V(1.0, 1.45, 2.4), k).add(hand(t, 2)), hp.clone().add(V(-0.2, -0.35, 0)), 44, 0.02);
-    const chips = [t > 0.0 ? chip('NO CLOCK', '#ff4d4d', '#fff', 56 * pop(t, 0)) : '', t > 0.7 ? chip('NO SUN', '#ff4d4d', '#fff', 56 * pop(t, 0.7)) : '', t > 1.4 ? chip('-0 °C', '#7fd8ff', '#111', 56 * pop(t, 1.4)) : ''].filter(Boolean).join('<br><br>');
+    const chips = [t > 0.0 ? chip('NO CLOCK', '#ff4d4d', '#fff', 56 * pop(t, 0)) : '', t > 0.7 ? chip('NO SUN', '#ff4d4d', '#fff', 56 * pop(t, 0.7)) : '', t > 1.4 ? chip('BELOW 0 °C', '#7fd8ff', '#111', 56 * pop(t, 1.4)) : ''].filter(Boolean).join('<br><br>');
     return { exposure: 1.1, bloom: 0.4, gfx: gfxBox(chips, 10) }; },
   // 3 counting to 120 took him 5 whole minutes: he counts on his fingers; count crawls, stopwatch races
   (t, T) => { base(t); place(MAN, t, SEAT, 0.25, clipOr('kimodo/cv_count', 'kimodo/aw_write'), 0.4, 1.0); MAN.setFace({ brow: -0.1, jaw: 0.12 * (Math.sin(t * 9) > 0 ? 1 : 0), blink: blinkAt(t * 0.6), look: [0, -0.1] });
-    const k = smooth(t / T.dur); faceCam(MAN, t, 1.25 - 0.3 * k, 0.35, 36, -0.22, 0.0); const n = Math.round(120 * k), sec = Math.round(300 * k);
+    const k = smooth(t / T.dur); const hp = MAN.headPos(); faceKey.position.copy(hp).add(V(0.3, 0.3, 0.9)); faceKey.target.position.copy(hp); faceKey.intensity = 1.6;
+    shotCam(L3(hp.clone().add(V(0.3, -0.3, 1.3)), hp.clone().add(V(0.22, -0.3, 1.05)), k).add(hand(t, 2)), hp.clone().add(V(0, -0.18, 0)), 40, 0.02); const n = Math.round(120 * k), sec = Math.round(300 * k);
     return { exposure: 1.1, gfx: gfxBox(chip('COUNT: ' + n, '#fff', '#1d4fa0', 66) + '<br><br>' + chip(`${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`, '#111', '#ffd23f', 92), 10) }; },
   // 4 without the sun his body clock drifted, days got longer: dial world, sun fades, his hand drifts behind the real time
   (t, T) => { base(t, 'clock'); const k = range(t, 0, T.dur); const real = 8 + 30 * k, body = 8 + 30 * k / (24.5 / 24) - 5 * smooth(range(t, T.dur * 0.3, T.dur * 0.7)); const sunK = 1 - smooth(range(t, 0.2, 0.8));
@@ -199,24 +207,25 @@ const FN = [
   (t, T) => { base(t); const H = Math.min(1.1, T.dur * 0.4);
     if (t < H) { PHONE.ring(t, true); const pp = PHONE.g.position.clone(); shotCam(pp.clone().add(V(-0.2 + 0.08 * t, 0.4, 0.85 - 0.15 * t)).add(hand(t, 3)), pp.clone().add(V(-0.15, 0.08, 0)), 38, 0.04);
       place(MAN, t, SEAT, 0.25, clipOr('kimodo/cv_count', 'kimodo/aw_write'), 0.4, 1.0); return { exposure: 1.1, gfx: gfxBox(chip('RING RING!', '#ff4d4d', '#fff', 80 * pop(t, 0)), 12) }; }
-    place(MAN, t, SEAT, 0.25, clipOr('kimodo/cv_phone', 'kimodo/sitphone'), 0.3 + (t - H), 1.0); holdHandset(true); MAN.setFace({ smile: 0.2, brow: 0.15, blink: blinkAt(t), look: [0, 0] });
-    faceCam(MAN, t, 1.1, -0.35, 36, -0.15, 0.0);
+    place(MAN, t, SEAT, 0.25, clipOr('kimodo/sit_shock', 'kimodo/cv_count'), 0.1, 0.3); MAN.setFace({ smile: 0.3, brow: 0.2, blink: blinkAt(t), look: [0.3, -0.1] }); PHONE.ring(t, t < H + 0.6);
+    const hp = MAN.headPos(), pp = PHONE.g.position.clone(); faceKey.position.copy(hp).add(V(0.3, 0.3, 0.9)); faceKey.target.position.copy(hp); faceKey.intensity = 1.6;
+    shotCam(L3(hp.clone().add(V(0.25, 0.0, 1.45)), hp.clone().add(V(0.18, 0.0, 1.15)), smooth(range(t, H, T.dur - H))).add(hand(t, 2)), hp.clone().add(V(0, -0.15, 0)), 38, 0.02);
     return { exposure: 1.1, gfx: gfxBox(chip('HE THOUGHT:', '#fff', '#1d4fa0', 54) + '<br><br>' + chip('AUG 20', '#2a5bb3', '#fff', 96 * pop(t, H)), 10) }; },
   // 6 It was September 14th: calendar slams to SEPT 14 (red), his shock (head jerk)
-  (t, T) => { base(t); place(MAN, t, SEAT, 0.25, clipOr('kimodo/cv_phone', 'kimodo/sit_shock'), 2.0 + t * 0.6, 1.0); holdHandset(true); MAN.setFace({ wide: 1.0, brow: 0.9, jaw: 0.35, blink: 0, look: [0, 0] });
+  (t, T) => { base(t); place(MAN, t, SEAT, 0.25, clipOr('kimodo/sit_shock', 'kimodo/cv_phone'), 1.0 + t * 0.6, 1.0); MAN.setFace({ wide: 1.0, brow: 0.9, jaw: 0.35, blink: 0, look: [0, 0] });
     const hp = MAN.headPos(); faceCam(MAN, t, 0.95 - 0.25 * smooth(t / T.dur), 0.3, 34, -0.12, 0.0);
-    CAL.g.visible = true; CAL.g.position.copy(hp).add(V(0.33, -0.3, 0.32)); CAL.g.lookAt(CAM.position); CAL.set(idx('SEPT', 14), 0, true);
+    
     return { exposure: 1.1, flash: t < 0.1 ? [255, 255, 255, 0.4] : null, gfx: gfxBox(chip('SEPT 14', '#d62828', '#fff', 110 * pop(t, 0)) + '<br><br>' + chip('25 DAYS LOST', '#ffd23f', '#111', 60), 10) }; },
   // 7 END: your brain can't count days without the sun: slow crane up from the camp to the glowing ice roof; he sits small by the lantern (loops to the calendar)
   (t, T) => { base(t); place(MAN, t, SEAT, 0.25, clipOr('kimodo/cv_count', 'kimodo/aw_write'), 0.4 + t * 0.3, 0.8); MAN.setFace({ worry: 0.3, blink: blinkAt(t), look: [0, -0.1] });
     if (t < 2.2) { const k = smooth(t / 2.2); shotCam(L3(V(1.0, 1.0, 1.8), V(1.6, 2.0, 2.6), k).add(hand(t, 2)), L3(V(0.2, 0.8, -0.1), V(0, 0.9, -0.6), k), 44, 0.02); return { exposure: 1.1, bloom: 0.45 }; }
     const hp = MAN.headPos(); faceKey.position.copy(hp).add(V(0.3, 0.3, 0.9)); faceKey.target.position.copy(hp); faceKey.intensity = 1.6; const k = smooth(range(t, 2.2, T.dur - 2.2));
-    shotCam(L3(hp.clone().add(V(0.3, 0.0, 1.5)), hp.clone().add(V(0.2, 0.0, 1.2)), k).add(hand(t, 2)), hp.clone().add(V(-0.1, -0.12, 0)), 36, 0.02);
-    CAL.g.visible = true; CAL.g.position.copy(hp).add(V(-0.3, -0.2, 0.45)); CAL.g.lookAt(CAM.position); const f = k * 12; CAL.set(Math.floor(f), f % 1);
+    shotCam(L3(hp.clone().add(V(0.3, 0.0, 1.5)), hp.clone().add(V(0.2, 0.0, 1.2)), k).add(hand(t, 2)), hp.clone().add(V(0.07, -0.12, 0)), 36, 0.02);
+    calCam(); const f = k * 12; CAL.set(Math.floor(f), f % 1);
     return { exposure: 1.1, bloom: 0.4 }; },
 ];
-const CUTS = { 0: [1.6], 1: [1.4, 2.8], 2: [1.2, 2.2], 3: [1.3], 4: [1.5, 3.0], 5: [1.1, 2.3], 7: [2.2] };
-const PUNCH = { 0: [[1.6, 0.8]], 1: [[1.4, 0.8], [2.8, 0.8]], 2: [[1.2, 0.72], [2.2, 0.85]], 3: [[1.3, 0.8]], 4: [[1.5, 0.82], [3.0, 0.8]], 5: [[2.3, 0.8]] };
+const CUTS = { 1: [1.4, 2.8], 2: [1.2, 2.2], 3: [1.3], 4: [1.5, 3.0], 5: [1.1, 2.3], 7: [2.2] };
+const PUNCH = { 1: [[1.4, 0.8], [2.8, 0.8]], 2: [[1.2, 0.72], [2.2, 0.85]], 3: [[1.3, 0.8]], 4: [[1.5, 0.82], [3.0, 0.8]], 5: [[2.3, 0.8]] };
 export const SHOTS = BEATS.map(([a, b], i) => ({ start: a, end: b, cuts: CUTS[i] || [], build: () => {
   const T = { dur: b - a };
   return { scene, camera: CAM, update(lt) { const r = FN[i](lt, T) || {}; for (const [c, k] of PUNCH[i] || []) if (lt >= c) { CAM.fov *= k; CAM.updateProjectionMatrix(); } return r; } }; } }));
