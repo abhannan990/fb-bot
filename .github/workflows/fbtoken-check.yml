@@ -13,3 +13,5 @@ jobs:
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_DAILY_TOKEN: ${{ secrets.FB_DAILY_TOKEN }}
+          FB_DAILY_PAGE_ID: ${{ secrets.FB_DAILY_PAGE_ID }}
