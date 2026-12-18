@@ -23,7 +23,7 @@ jobs:
           want = sys.argv[1].split() if len(sys.argv) > 1 and sys.argv[1].strip() else sorted(glob.glob('tpl/*/*.json'))
           built = set(subprocess.run(['git', 'ls-tree', '--name-only', 'HEAD', 'previews/reels3/'], capture_output=True, text=True).stdout.split())
           forced = len(sys.argv) > 1 and bool(sys.argv[1].strip())
-          todo = [s for s in want if os.path.exists(s) and (forced or f"previews/reels3/{json.load(open(s)).get('reel')}.mp4" not in built)][:24]
+          todo = [s for s in want if os.path.exists(s) and (forced or f"previews/reels3/{json.load(open(s)).get('reel')}.mp4" not in built)][:40]
           print('specs=' + json.dumps(todo))
           E
           cat $GITHUB_OUTPUT
@@ -32,7 +32,7 @@ jobs:
     if: needs.plan.outputs.specs != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, max-parallel: 8, matrix: { spec: "${{ fromJson(needs.plan.outputs.specs) }}" } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { spec: "${{ fromJson(needs.plan.outputs.specs) }}" } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "tools\nwitness/*.py\nreels3/tpl\nstory4/post\ntpl\n", sparse-checkout-cone-mode: false }
@@ -43,7 +43,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg fonts-noto-color-emoji > /dev/null
-          pip install -q "kokoro>=0.9" soundfile "misaki[en]" numpy scipy "opencv-python-headless<5" imageio-ffmpeg
+          pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9" soundfile "misaki[en]" numpy scipy "opencv-python-headless<5" imageio-ffmpeg
           cd reels3/tpl && rm -f node_modules && npm i -q --no-save three@0.187.0 @fontsource/montserrat@5 playwright@1.63.0 && npx playwright install --with-deps chromium > /dev/null
       - name: Build + gate
         run: python3 tools/tpl_build.py "${{ matrix.spec }}" --no-queue || true
