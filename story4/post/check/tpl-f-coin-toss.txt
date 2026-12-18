@@ -1,0 +1,2 @@
+{"file": "tpl-f-coin-toss.mp4", "dur": 23.96, "fps": 24.0, "frames": 575, "res_med": -0.68, "soft_frac": 0.188, "luma_med": 136.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.7, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 4.52, "first_s_cut": false, "shots": 13, "avg_shot_s": 1.84, "flicker_max": 14.1, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.8, "start_db": -15.0, "pass": true}
+PASS tpl-f-coin-toss.mp4

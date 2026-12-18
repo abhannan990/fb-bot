@@ -1,0 +1,55 @@
+{
+ "title": "A Coin Flip Once Sent a Team to a Final",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "What if a big semi-final was decided by a coin flip?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Before penalty shootouts, that really happened.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In 1968, Italy and the Soviet Union drew nil-nil.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The referee flipped a coin, and Italy called it right.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then Italy went on and won the whole tournament.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In 1970 the rules added penalty shootouts instead.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So now a kick, not a flip of a coin, decides it...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
