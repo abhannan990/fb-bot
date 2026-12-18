@@ -4,7 +4,7 @@ import bpy, math, random
 from mathutils import Vector
 import minute as M
 FPS = 24
-LEN = {"f_dawn": 132, "f_tea": 108, "f_cup": 84, "f_barrel": 96, "f_hatch": 108, "f_bocage": 120, "f_hedge": 96}
+LEN = {"f_dawn": 132, "f_tea": 108, "f_cup": 84, "f_barrel": 96, "f_hatch": 108, "f_bocage": 120, "f_hedge": 96, "f_column": 108, "f_flags": 96, "f_hatch2": 96, "f_night": 108, "f_broken": 108}
 sm = M.sm
 
 def mist(G, z1=7.0, dens=0.010, col=(0.95, 0.9, 0.85)):
@@ -72,13 +72,37 @@ def bocage(G):
         for k in range(10): G["real_tree"](rng.uniform(x0, x1), y0 + rng.uniform(-0.8, 0.8), rng.uniform(10, 15)).location.z = 1.2
     G["load_glb"]("cromwell", 6.4, (-150.5, 54.0, 0), math.radians(-88))
 
+def tricolour(loc, face_y, w=1.1, h=0.75, seed=0):
+    """French flag hung from a window: subdivided plane, waves keyed by a moving displacement texture"""
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=24, y_subdivisions=16, size=1, location=loc); o = bpy.context.object; o.scale = (w, h, 1)
+    o.rotation_euler = (math.pi / 2, 0, 0 if face_y < 0 else math.pi)
+    m = bpy.data.materials.new("flag%d" % seed); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links; P = N["Principled BSDF"]
+    tc = N.new("ShaderNodeTexCoord"); sp = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["UV"], sp.inputs[0])
+    cr = N.new("ShaderNodeValToRGB"); cr.color_ramp.interpolation = "CONSTANT"; E_ = cr.color_ramp.elements
+    E_[0].position = 0.0; E_[0].color = (0.02, 0.08, 0.45, 1); E_[1].position = 2 / 3; E_[1].color = (0.75, 0.03, 0.04, 1); E_.new(1 / 3).color = (0.9, 0.88, 0.84, 1)
+    L.new(sp.outputs[0], cr.inputs[0]); L.new(cr.outputs[0], P.inputs["Base Color"]); P.inputs["Roughness"].default_value = 0.8
+    try: P.inputs["Sheen Weight"].default_value = 0.4
+    except KeyError: pass
+    o.data.materials.append(m)
+    tx = bpy.data.textures.new("wave%d" % seed, "CLOUDS"); tx.noise_scale = 0.35
+    md = o.modifiers.new("d", "DISPLACE"); md.texture = tx; md.strength = 0.12; md.texture_coords = "OBJECT"
+    e = bpy.data.objects.new("wv%d" % seed, None); bpy.context.collection.objects.link(e); md.texture_coords_object = e; e.location = (seed * 3.0, 0, 0)
+    o.modifiers.new("s", "SUBSURF").levels = 1
+    return o, e
+
+def column_road(G):
+    """country road running into the west end of the town"""
+    G["box"]("road_w", (140, 6.5, 0.1), (-140, 0, -0.08), G["pbr"]("roadw", "muddy_tracks", 1.5, (0.7, 0.62, 0.5)))
+
 def build(G, shot):
     S = bpy.context.scene; N = LEN[shot]; S.render.fps = FPS; S.frame_start = 1; S.frame_end = N
     look, cam, cam_d, load_glb, _sol = G["look"], G["cam"], G["cam_d"], G["load_glb"], G["_sol"]
     asol, clip = M.asol, M.clip
     tg = piv = tur = None; wheels = []; tea = None; mg = None
     if shot in ("f_dawn", "f_tea", "f_cup", "f_barrel", "f_hatch"): morning(G, elev=24, az=215, energy=5.5)
-    if shot in ("f_dawn", "f_hatch"): M.hill(G)
+    if shot == "f_night":   # moonlight: cold, dim, low
+        morning(G, elev=22, az=140, warm=(0.55, 0.65, 1.0), energy=0.9, bg=0.07)
+    if shot in ("f_dawn", "f_hatch", "f_hatch2", "f_broken"): M.hill(G)
     if shot in ("f_dawn", "f_tea", "f_cup"): column(G)
     if shot in ("f_dawn", "f_hatch", "f_barrel"): mist(G, dens=0.006 if shot == "f_barrel" else 0.03)
     if shot == "f_dawn":
@@ -95,7 +119,7 @@ def build(G, shot):
     if shot == "f_barrel":
         column(G, xs=(-12, -2.5))
         tg, piv, tur, wheels = M.tiger(G, (34, 1.0, 0))
-    if shot == "f_hatch":
+    if shot in ("f_hatch", "f_hatch2"):
         z = M.hz(M.TX, M.TY); tg, piv, tur, wheels = M.tiger(G, (M.TX, M.TY, z))
         bpy.context.view_layer.update(); mw = tur.matrix_world; P = [mw @ v.co for v in tur.data.vertices]; ztop = max(p.z for p in P)
         top = [p for p in P if p.z > ztop - 0.12]; cx = sum(p.x for p in top) / len(top); cy = sum(p.y for p in top) / len(top)   # cupola = highest part of the turret
@@ -111,6 +135,18 @@ def build(G, shot):
             bmesh.ops.delete(bm, geom=kill, context="VERTS"); bm.to_mesh(o.data); bm.free()
         for o in [o for o in bpy.data.objects if o.name.startswith("Icosphere")]: bpy.data.objects.remove(o)
     if shot in ("f_bocage", "f_hedge"): bocage(G)
+    movers = []
+    if shot == "f_column":   # the column rolls in from the west, head-on, low on the road
+        column_road(G)
+        for k in range(6): movers.append(load_glb("cromwell", 6.4, (-70 - 13 * k, 0.6 * (k % 2) - 0.3, 0), math.pi))
+    if shot == "f_night":   # Wittmann's company drives through the night on the country road, blackout lights only
+        column_road(G); tig = []
+        for k in range(3):
+            tg_, pv_, tu_, wh_ = M.tiger(G, (-150 + 16 * k, 0.2, 0)); tig.append((tg_, wh_, -150 + 16 * k))
+    if shot == "f_flags":   # tricolours hung from the windows as the tanks pass below
+        flags = []
+        for k, (x, z) in enumerate(((4.5, 4.4), (11.0, 4.4), (17.5, 7.4), (23.5, 4.4))): flags.append(tricolour((x, 4.15, z - 0.55), -1, seed=k))
+        for k in range(3): movers.append(load_glb("cromwell", 6.4, (-6 - 12 * k, -1.0, 0), math.pi))
     nodes = M.fx_nodes(); lights = M.fire_lights()
     for f in range(1, N + 1):
         t = (f - 1) / FPS; S.frame_set(f)
@@ -135,6 +171,23 @@ def build(G, shot):
             u = sm(t / (N / FPS)); c = Vector((-157.5 + 2.5 * u, 45.5 + 1.0 * u, 1.1 + 0.5 * u)); look(c, Vector((-150.0, 58.0, 2.6)), 26, 5.6, 10)
         elif shot == "f_hedge":   # the driver's view: a wall of earth and leaves, nothing beyond
             u = t / (N / FPS); c = Vector((-150 + 0.2 * math.sin(t * 0.9), 56.9 + 0.25 * u, 1.6)); look(c, Vector((-150.5 + 3 * math.sin(t * 0.7), 64, 2.6)), 24)
+        elif shot == "f_column":
+            for k, mv in enumerate(movers):
+                x = -70 - 13 * k + 4.2 * t; mv.location = (x, mv.location.y, 0.012 * math.sin(t * 11 + k)); mv.rotation_euler.y = 0.006 * math.sin(t * 7 + k); mv.keyframe_insert("location"); mv.keyframe_insert("rotation_euler")
+            c = Vector((-38.0 - 0.8 * t, -2.6, 0.55)); look(c, Vector((-75, 0.2, 1.4)), 55, 4.0, (Vector((-70 + 4.2 * t, 0, 1)) - c).length)
+        elif shot == "f_flags":
+            for k, mv in enumerate(movers):
+                x = -6 - 12 * k + 3.8 * t; mv.location = (x, -1.0, 0.01 * math.sin(t * 10 + k)); mv.keyframe_insert("location")
+            for k, (fo, e) in enumerate(flags): e.location = (k * 3.0 + 0.9 * t, 0.4 * t, 0); e.keyframe_insert("location")
+            u = sm(t / (N / FPS)); c = Vector((2.0 + 2.0 * u, -3.4, 1.3)); look(c, Vector((12 + 2 * u, 4.2, 4.0 - 1.4 * u)), 24, None)
+        elif shot == "f_night":
+            for tg_, wh_, x0 in tig:
+                x = x0 - 3.0 * t; tg_.location = (x, 0.2, 0.012 * math.sin(t * 9 + x0)); tg_.keyframe_insert("location")
+                for w, r in wh_: w.rotation_euler.x = (x0 - x) / r; w.keyframe_insert("rotation_euler")
+            xl = -150 - 3.0 * t; c = Vector((xl - 9.0 + 1.2 * t, -6.5 + 0.3 * t, 1.1)); look(c, Vector((xl + 7.0, 0.2, 1.7)), 24, None)
+        elif shot == "f_hatch2":   # Wittmann's face: low three-quarter from the front, trees behind
+            u = sm(t / (N / FPS)); z = M.hz(M.TX, M.TY); wp = Vector((wm.location.x, wm.location.y, wm.location.z + 1.62))
+            c = wp + Vector((-3.4 + 0.5 * u, -1.6 + 0.6 * u, -0.9 + 0.1 * u)); look(c, wp + Vector((0, 0, -0.05)), 70 + 10 * u, 2.8, (wp - c).length)
         M.key_fx(nodes, t, lights)
         cam.keyframe_insert("location"); cam.keyframe_insert("rotation_euler"); cam_d.keyframe_insert("lens")
         if cam_d.dof.use_dof: cam_d.dof.keyframe_insert("focus_distance")

@@ -39,3 +39,6 @@ vb_point | 5 | A soldier suddenly points up and to his left with his right arm o
 vb_dive | 4 | A man runs two steps and throws himself forward onto the ground, landing flat on his stomach with his arms covering his head.
 vb_smoke | 6 | A relaxed soldier stands leaning slightly, brings his right hand to his mouth as if smoking a cigarette, lowers it, laughs and talks with someone beside him, gesturing with his hand.
 # rerun 0342
+vb_radio | 5 | A soldier standing grabs a radio handset with his right hand, presses it to his ear and mouth and shouts urgently into it, leaning forward, his left hand pointing to the side.
+vb_run2 | 4 | A soldier sprints forward fast in panic, slightly crouched, looking back over his shoulder once.
+vb_crawlout | 5 | A man climbs up and out of a hatch, rolls over the edge, drops to the ground and crawls away quickly on hands and knees.

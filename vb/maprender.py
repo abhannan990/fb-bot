@@ -85,7 +85,7 @@ def gap(t, dur):
     S = lambda la, lo: ((px(la, lo)[0] - (cx - vw / 2)) * sx, (px(la, lo)[1] - (cy - vh / 2)) * sx)
     # beachhead (blue) appears first
     a = ez(cl(t / 1.2))
-    bh = smooth_path([(49.42, -1.30), (49.30, -1.10), (49.25, -0.98), (49.22, -0.80), (49.20, -0.68), (49.20, -0.55), (49.17, -0.42), (49.20, -0.30), (49.28, -0.18)], 12)
+    bh = smooth_path([(49.42, -1.30), (49.30, -1.10), (49.25, -0.98), (49.22, -0.80), (49.20, -0.68), (49.205, -0.55), (49.218, -0.45), (49.228, -0.37), (49.245, -0.30), (49.28, -0.18)], 12)   # Caen (49.183) stays OUTSIDE: it was still German
     poly = [S(*p) for p in bh] + [S(49.6, -0.10), S(49.6, -1.40)]
     land = LAND.crop((int(cx - vw / 2), int(cy - vh / 2), int(cx + vw / 2), int(cy + vh / 2))).resize((W, H), Image.BILINEAR)
     m = Image.new("L", img.size, 0); ImageDraw.Draw(m).polygon(poly, fill=int(95 * a)); m = Image.fromarray((np.asarray(m, np.float32) * np.asarray(land, np.float32) / 255).astype(np.uint8))
@@ -94,7 +94,7 @@ def gap(t, dur):
     shadow_text(img, S(49.27, -0.95), "ALLIED BEACHHEAD", font("Oswald.ttf", 34), (170, 205, 255), alpha=a * (1 - cl((t - 5) / 1)))
     # German line (red) with a GAP near Caumont
     a2 = ez(cl((t - 4.6) / 1.0))
-    for seg in ([(49.21, -0.30), (49.19, -0.45), (49.175, -0.58), (49.16, -0.66)], [(49.15, -0.92), (49.14, -1.05), (49.17, -1.20), (49.25, -1.35)]):
+    for seg in ([(49.222, -0.30), (49.212, -0.40), (49.19, -0.50), (49.175, -0.58), (49.16, -0.66)], [(49.15, -0.92), (49.14, -1.05), (49.17, -1.20), (49.25, -1.35)]):
         sp = [S(*p) for p in smooth_path(seg, 12)]
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); d.line(sp, fill=(200, 30, 30, int(235 * a2)), width=9, joint="curve")
         for k in range(0, len(sp) - 1, 3): d.ellipse([sp[k][0] - 7, sp[k][1] - 7, sp[k][0] + 7, sp[k][1] + 7], fill=(200, 30, 30, int(235 * a2)))
