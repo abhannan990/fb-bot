@@ -338,8 +338,8 @@ random.seed(77)
 for i in range(18): real_tree(random.uniform(74, 120), random.uniform(-28, 28), random.uniform(10, 16))
 for i in range(12): real_tree(random.uniform(-40, 60), random.choice((-1, 1)) * random.uniform(15, 26), random.uniform(12, 17))
 for i in range(8): real_tree(random.uniform(-60, 70), random.choice((-1, 1)) * random.uniform(28, 40), random.uniform(20, 25), "poplar")
-if A.shot in ("street", "tiger", "burn", "t10") or A.shot.startswith(("m_", "f_")): church()
-if A.shot in ("street", "tiger", "burn", "crew", "t10") or A.shot.startswith(("m_", "f_")):
+if A.shot in ("street", "tiger", "burn", "t10") or A.shot.startswith(("m_", "f_", "a_")): church()
+if A.shot in ("street", "tiger", "burn", "crew", "t10") or A.shot.startswith(("m_", "f_", "a_")):
     b = load_glb("bicycle", 1.75, (-1.5, 3.75, 0), 0.0)
     if b: b.rotation_euler = (math.radians(-12), 0, 0)   # leaning on the wall
     load_glb("cart_horse", 6.0, (34, 2.4, 0), math.radians(180)) if A.shot == "street" else None
@@ -366,6 +366,9 @@ elif A.shot == "crew":   # medium shot: crewman by his Cromwell, sun on the turr
 elif A.shot == "t10":   # 10 s moving test: Tiger drives down the street past a burning Cromwell (3 cuts)
     import t10
     t10.build(globals())
+elif A.shot.startswith("a_"):   # full-video action shots (chapter 6)
+    import action
+    action.build(globals(), A.shot)
 elif A.shot.startswith("f_"):   # full-video chapter shots
     import full
     full.build(globals(), A.shot)
