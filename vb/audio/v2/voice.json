@@ -1,23 +1,23 @@
 {
- "tag": "wtw-voice-test1",
+ "tag": "wtw-voice-test2",
  "variants": [
   {
    "name": "george_hot",
-   "script": "wtw/ep1/test.json",
+   "script": "vb/audio/wtw/ep1_test.json",
    "ref": "vb/audio/v2/ref_george.wav",
    "ex": 0.95,
    "cfg": 0.3
   },
   {
    "name": "lewis_hot",
-   "script": "wtw/ep1/test.json",
+   "script": "vb/audio/wtw/ep1_test.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.9,
    "cfg": 0.3
   },
   {
    "name": "default_hot",
-   "script": "wtw/ep1/test.json",
+   "script": "vb/audio/wtw/ep1_test.json",
    "ref": "-",
    "ex": 0.85,
    "cfg": 0.3
