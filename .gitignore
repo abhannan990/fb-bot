@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 .env
 anim2d/out/
+vb/wtw/three/node_modules/

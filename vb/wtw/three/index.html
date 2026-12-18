@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><title>wtw three</title>
+<style>
+@font-face{font-family:Anton;src:url(fonts/Anton-Regular.ttf)} @font-face{font-family:Oswald;src:url(fonts/Oswald.ttf)}
+html,body{margin:0;background:#000;overflow:hidden} #stage{position:relative;width:1920px;height:1080px}
+.lab{position:absolute;transform:translate(-50%,-50%);font:600 34px Oswald;color:#fff;white-space:nowrap;padding:8px 20px 8px 26px;background:rgba(10,12,16,.78);border-left:8px solid #ffbe3c;letter-spacing:1px}
+.big{position:absolute;left:0;right:0;text-align:center;font:110px Anton;color:#fff;-webkit-text-stroke:6px #000;paint-order:stroke fill;letter-spacing:2px}
+.strike{text-decoration:line-through;text-decoration-color:#e8342c;text-decoration-thickness:6px}
+</style></head><body><div id="stage"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module" src="main.js"></script></body></html>

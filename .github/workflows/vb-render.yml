@@ -35,6 +35,7 @@ jobs:
             reels3/tiger/fonts
             reels3/lib/mocap/kimodo
             story4/assets/polyhaven/hdri/kloppenheim_07_puresky_2k.hdr
+            story4/assets/polyhaven/hdri/kloofendal_48d_partly_cloudy_puresky_2k.hdr
             story4/assets/polyhaven/tex/ceramic_roof_01
             story4/assets/polyhaven/tex/cobblestone_floor_01
             story4/assets/polyhaven/tex/damaged_plaster
@@ -83,8 +84,9 @@ jobs:
           cat /tmp/plan.txt
           ARGS=$(python3 -c "import json;j=json.load(open('vb/job.json'));print(f\"--w {j['w']} --h {j['h']} --spp {j['spp']}\")")
           while read SHOT FL; do
-            OUT=/tmp/out; python3 -c "import json;import sys;sys.exit(0 if 'shots' in json.load(open('vb/job.json')) else 1)" && OUT=/tmp/out/$SHOT
-            python vb/town.py -- --shot $SHOT $ARGS --out $OUT --framelist "$FL" < /dev/null 2>&1 | grep -v "DeprecationWarning\|^Fra:\|INFO" | tail -20
+            OUT=/tmp/out; python3 -c "import json;import sys;j=json.load(open('vb/job.json'));sys.exit(0 if ('shots' in j or 'items' in j) else 1)" && OUT=/tmp/out/$SHOT
+            SCRIPT=$(python3 -c "import json;print(json.load(open('vb/job.json')).get('script','vb/town.py'))")
+            python $SCRIPT -- --shot $SHOT $ARGS --out $OUT --framelist "$FL" < /dev/null 2>&1 | grep -v "DeprecationWarning\|^Fra:\|INFO\|use_nodes" | tail -20
           done < /tmp/plan.txt
           find /tmp/out -name "*.png" | wc -l
           tar -C /tmp/out -cf /tmp/frames_${{ matrix.i }}.tar .
