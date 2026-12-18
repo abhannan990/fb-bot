@@ -1,0 +1,4 @@
+blob 66c8b61a9d-ef3cb243-r previews/reels3/tickle-v1.mp4
+{"file": "tickle-v1.mp4", "dur": 24.75, "fps": 24.0, "frames": 594, "res_med": -0.73, "soft_frac": 0.0, "luma_med": 138.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.76, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 4.55, "first_s_cut": false, "shots": 7, "avg_shot_s": 3.54, "flicker_max": 13.2, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.0, "start_db": -16.6, "pass": true}
+PASS tickle-v1.mp4
+  - warn SLOW EDIT: average shot 3.54 s
