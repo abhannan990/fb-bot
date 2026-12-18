@@ -124,7 +124,14 @@ duck = 1 - 0.55 * np.clip(nv / (nv.max() * 0.25), 0, 1)
 music = m * g * duck
 narr = np.zeros(N); narr[: min(N, len(nar))] = nar[:N]
 fduck = 1 - 0.6 * np.clip(nv / (nv.max() * 0.25), 0, 1)
-mix = np.stack([narr, narr], 1) * 1.0 + np.stack([music, music], 1) * 0.25 + fx * 0.25 * fduck[:, None]
+bed = np.stack([music, music], 1) * 0.25 + fx * 0.25 * fduck[:, None]
+# keep the voice on top: while speaking, bed stays >= 12 dB under the voice (smooth gain)
+def env(x, sec=0.3):
+    k = int(sec * SR); return np.sqrt(np.convolve(x ** 2, np.ones(k) / k, "same")) + 1e-6
+ve = env(narr); be = env(bed.mean(1))
+lim = np.where(ve > 0.01, np.minimum(1.0, ve * 10 ** (-12 / 20) / be), 1.0)
+k = int(0.12 * SR); lim = np.convolve(lim, np.ones(k) / k, "same")
+mix = np.stack([narr, narr], 1) * 1.0 + bed * lim[:, None]
 sf.write("/tmp/wtw/mix_pre.wav", mix.astype(np.float32), SR)
 os.system(f"ffmpeg -loglevel error -y -i /tmp/wtw/mix_pre.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 {sys.argv[3]}")
 print("mixed", round(T, 1), "s")

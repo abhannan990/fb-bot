@@ -251,7 +251,8 @@ treeline((-190, -64), (180, -50), 2.4, (6, 16), 4.0); treeline((32, -260), (44, 
 treeline((-260, 150), (260, 170), 2.0, (8, 18), 6.0); treeline((-260, -170), (260, -150), 2.0, (8, 18), 6.0)
 for i in range(30): crater(random.uniform(-120, 120), random.uniform(-120, 120), random.uniform(0.8, 2.4), i)
 HOLE = (6.0, 4.0); HZ = gz(*HOLE)
-dugout(*HOLE, 0.3); dugout(-38, 10, 1.2); dugout(58, -22, 2.0)
+if SH not in ("b_four", "b_walk_top"): dugout(*HOLE, 0.3)
+dugout(-38, 10, 1.2); dugout(58, -22, 2.0)
 N_F = 120
 def shot_len(n): global N_F; N_F = n; S.frame_start = 1; S.frame_end = n
 c, tg = cam(35)
