@@ -44,6 +44,10 @@ jobs:
               gh api -X POST "repos/$REPO/actions/workflows/lab-post.yml/dispatches" -f ref=main \
                 && echo "$(date -u +%H:%M) lab poster started" || echo "$(date -u +%H:%M) could not start the lab poster"
             fi
+            if [ $((n % 12)) -eq 4 ]; then      # Facebook My Daily Life reel poster every hour (posts only when the last reel is 4 h old)
+              gh api -X POST "repos/$REPO/actions/workflows/fb-daily-post.yml/dispatches" -f ref=main \
+                && echo "$(date -u +%H:%M) fb daily poster started" || echo "$(date -u +%H:%M) could not start the fb daily poster"
+            fi
             if [ $((n % 12)) -eq 1 ]; then      # Shorts poster every hour (it only posts when a channel's last upload is 4 h old)
               gh api -X POST "repos/$REPO/actions/workflows/shorts-post.yml/dispatches" -f ref=main \
                 && echo "$(date -u +%H:%M) shorts poster started" || echo "$(date -u +%H:%M) could not start the shorts poster"

@@ -1,0 +1,40 @@
+name: Facebook - post cooking reel to My Daily Life every 4 hours
+
+# 18 Dec (person): My Daily Life is a food page; post the AH CRICKET cooking reels there (story4/post/cricket.json
+# on claude/explainer-shorts, in queue order) as Facebook Reels, one every 4 h. Reels already on the page are skipped by title.
+# Token: secret FB_DAILY_TOKEN (user token; the page token is fetched from it). Page: var FB_DAILY_PAGE or My Daily Life's id.
+# Pause: Actions variable POST_FB_DAILY = off. Manual run with dry=1 lists the queue and posts nothing.
+on:
+  schedule:
+    - cron: "37 * * * *"
+  push:
+    branches: ["claude/daily-life-fb"]
+    paths: ["tools/fb_reels.py", ".github/workflows/fb-daily-post.yml"]
+  workflow_dispatch:
+    inputs:
+      dry: { description: "1 = list only, post nothing", default: "0" }
+
+permissions:
+  contents: read
+
+concurrency: { group: fb-daily-post, cancel-in-progress: false }
+
+jobs:
+  post:
+    if: vars.POST_FB_DAILY != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: main, ref: "${{ github.ref }}", sparse-checkout: tools/fb_reels.py, sparse-checkout-cone-mode: false }
+      - uses: actions/checkout@v4
+        with: { ref: claude/explainer-shorts, path: reels, sparse-checkout: "story4/post\npreviews/reels3", sparse-checkout-cone-mode: true }
+      - name: Post the next reel (if the page's last reel is 4 h old)
+        working-directory: reels
+        env:
+          FB_USER_TOKEN: ${{ secrets.FB_DAILY_TOKEN }}
+          FB_PAGE: ${{ vars.FB_DAILY_PAGE || '102463732895689' }}
+          QUEUE: story4/post/cricket.json
+          GAP_H: "4"
+          DRY: ${{ inputs.dry || (github.event_name == 'push' && '1') || '0' }}   # a push test only lists
+        run: python3 -I ../main/tools/fb_reels.py
