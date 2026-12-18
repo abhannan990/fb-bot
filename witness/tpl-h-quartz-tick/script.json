@@ -1,0 +1,55 @@
+{
+ "title": "The Tiny Crystal Inside Every Quartz Watch",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "How does a cheap watch keep almost perfect time?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Inside is a tiny sliver of quartz crystal.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The battery makes the crystal vibrate.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "It shakes exactly thirty-two thousand seven hundred sixty-eight times a second.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "A chip counts every shake.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "When it hits that number, one second ticks by.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Count, tick, repeat, and that's how a watch keeps time...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
