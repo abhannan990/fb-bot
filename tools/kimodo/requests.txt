@@ -46,3 +46,6 @@ vb_crawlout | 5 | A man climbs up and out of a hatch, rolls over the edge, drops
 fl_freefall | 5 | A man falls through the air in free fall, body tumbling slowly, arms and legs flailing wildly in panic, head turning.
 fl_snowwake | 6 | A man lying on his back in deep snow slowly wakes up, lifts his head, groans, sits up holding his knee in pain and looks up at the sky in disbelief.
 fl_gunner | 5 | A seated man in a cramped turret panics, looks over his shoulder at fire behind him, shields his face with his arm, then grabs a handle and pushes himself backwards out of his seat.
+ht_lever | 5 | a seated soldier in a cramped tank reaches down between his feet, pulls a heavy lever hard with both hands, then lowers himself down through the floor feet first
+ht_crawl | 6 | a soldier lying on his stomach crawls forward fast on elbows and knees, keeping very low, looking up nervously
+ht_flinch | 4 | a seated soldier flinches and ducks as bullets hit the metal above his head, covers his head, then looks down

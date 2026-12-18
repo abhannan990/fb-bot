@@ -1,0 +1,114 @@
+{
+ "title": "The Secret Door in the Floor of a Sherman Tank",
+ "duration": 26.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Bullets were hitting every hatch on top. So he left through the floor.",
+   "at": 0.15,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Normandy, nineteen forty-four. A Sherman tank is hit, and it starts to burn.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The hatches on top face the enemy guns.",
+   "at": 5.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But under the bow gunner, there is a door in the floor.",
+   "at": 8.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He pulls the lever. The hatch drops into the mud.",
+   "at": 10.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He slides out, under thirty tonnes of steel.",
+   "at": 13.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Now the whole tank is his shield.",
+   "at": 16.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "He crawls to the ditch behind it, out of sight.",
+   "at": 18.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "The movie Fury shows this exact escape hatch.",
+   "at": 21.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "Because in that tank,",
+   "at": 24.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_fable",
+   1.0
+  ]
+ },
+ "fx": {}
+}
