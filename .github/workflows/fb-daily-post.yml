@@ -30,6 +30,7 @@ jobs:
         with: { path: main, ref: "${{ github.ref }}", sparse-checkout: tools/fb_reels.py, sparse-checkout-cone-mode: false }
       - uses: actions/checkout@v4
         with: { ref: claude/explainer-shorts, path: reels, sparse-checkout: "story4/post\npreviews/reels3", sparse-checkout-cone-mode: true }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null   # cover frame + hook text
       - name: Post the next reel (if the page's last reel is 4 h old)
         working-directory: reels
         env:
