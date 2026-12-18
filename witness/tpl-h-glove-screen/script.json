@@ -1,0 +1,55 @@
+{
+ "title": "Why Your Phone Ignores Your Gloves",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does your phone ignore you when you wear gloves?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Your screen has a hidden grid of wires under the glass.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It holds a tiny electric charge.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Your finger conducts electricity and pulls a bit of charge away.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The phone senses exactly where the charge dropped.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Wool and leather block the charge, so nothing happens.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Gloves without metal threads are why your phone ignores you...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
