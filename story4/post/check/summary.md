@@ -27,6 +27,7 @@
 | factory.json | awake-v1 | FAIL | SOFT/BLURRY; DARK; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.97 s |
 | factory.json | knuckle-v2 | FAIL | NO CLIP SCAN |
 | factory.json | hiccup-v1 | FAIL | NO CLIP SCAN |
+| factory.json | prune-v1 | PASS |  |
 | football.json | lategoals-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 43% of frames (words/banners run off screen); NO BLUNDER REVIEW; NO CLIP SCAN |
 | football.json | spit-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 53% of frames (words/banners run off screen); NO BLUNDER REVIEW; NO CLIP SCAN |
 | football.json | telstar-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN |
