@@ -1,0 +1,55 @@
+{
+ "title": "A Forgotten Wallet Made the First Credit Card",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "What happened when a man forgot his wallet at dinner?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The story goes it was New York, 1949.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Frank McNamara never wanted that feeling again.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So in 1950 he launched a card for diners.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Members ate now and paid one bill at the end of the month.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "It's called the first modern card used at many shops.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And it all began with one forgotten wallet...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
