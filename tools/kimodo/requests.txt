@@ -33,3 +33,8 @@ tc_grab | 5 | A young soldier lunges forward through knee-deep water, grabs the 
 tc_shoved | 5 | A young soldier is grabbed by the collar and violently shoved backward, he struggles, pushes back with both hands against the attacker's chest, twists free and stumbles backward.
 tc_photo | 6 | A young soldier bends down slowly, picks up a small paper photo from the ground with his right hand, straightens up and holds it in front of his face with both hands, looking at it sadly, his shoulders sinking.
 tc_drag | 6 | A man bends forward, grabs something heavy on the ground in front of him with both hands and walks backward slowly, dragging it with great effort.
+vb_climbdown | 5 | A soldier stands on a raised ledge at waist height, turns around, sits on the edge, then jumps down to the ground, landing with bent knees, and stands up stretching his back.
+vb_duckrun | 5 | A soldier standing relaxed hears a loud explosion, flinches and ducks with both arms over his head, then turns and runs fast away in a crouch.
+vb_point | 5 | A soldier suddenly points up and to his left with his right arm outstretched, shouting, his left hand waving others forward, his body tense and urgent.
+vb_dive | 4 | A man runs two steps and throws himself forward onto the ground, landing flat on his stomach with his arms covering his head.
+vb_smoke | 6 | A relaxed soldier stands leaning slightly, brings his right hand to his mouth as if smoking a cigarette, lowers it, laughs and talks with someone beside him, gesturing with his hand.
