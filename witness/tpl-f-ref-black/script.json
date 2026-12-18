@@ -1,0 +1,55 @@
+{
+ "title": "Why Referees Always Wore Black",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why did football referees always dress in black?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Almost no team played in black.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So the referee never looked like a player.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "That stayed the rule for most of a century.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then at the 1994 World Cup, referees wore colours for TV.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Now they choose any colour that clashes with neither team.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "But for almost a hundred years, referees dressed in black...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}

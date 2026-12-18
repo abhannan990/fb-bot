@@ -1,0 +1,2 @@
+{"file": "tpl-f-ref-black.mp4", "dur": 22.5, "fps": 24.0, "frames": 540, "res_med": -0.64, "soft_frac": 0.056, "luma_med": 99.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.67, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 3.28, "first_s_cut": false, "shots": 12, "avg_shot_s": 1.88, "flicker_max": 17.2, "ui_text_frac": 0.122, "text_cut_frac": 0.0, "lufs": -14.7, "start_db": -16.9, "pass": true}
+PASS tpl-f-ref-black.mp4
