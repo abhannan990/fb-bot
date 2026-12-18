@@ -1,0 +1,55 @@
+{
+ "title": "Why Scissors Have One Big Loop",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does one scissor handle have a bigger loop?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The small round loop is just for your thumb.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The big loop fits two or three fingers.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "More fingers mean more grip and steadier blades.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The blades also press tight against each other.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So paper gets cut, not folded.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And that's why one scissor loop is bigger...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}

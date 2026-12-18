@@ -1,0 +1,2 @@
+{"file": "tpl-h-scissor-loops.mp4", "dur": 19.79, "fps": 24.0, "frames": 475, "res_med": -0.65, "soft_frac": 0.0, "luma_med": 148.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.67, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 2.98, "first_s_cut": false, "shots": 13, "avg_shot_s": 1.52, "flicker_max": 11.5, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -14.5, "pass": true}
+PASS tpl-h-scissor-loops.mp4
