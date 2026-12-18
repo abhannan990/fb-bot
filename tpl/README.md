@@ -15,6 +15,10 @@ reelcheck and queues every reel that passes. Military and What If are NOT templa
 - Title under 50 characters, specific odd object or number, no template from the last 3 titles of that channel.
 - Description: 2-4 plain sentences of the facts + a comment question + "Animated explainer (3D animation and AI voice, simplified)." Markets add "Not financial advice."
 
+## What wins (growth check 18 Dec, views after 1-2 days)
+- Top reels: inside the human body (calf cramp 4,031; knuckle-cracking doctor 2,900) and one real person in trouble ($2 bill kid sent to police 1,893). Plain object facts sit at ~1,100-1,300.
+- So at least 3 of each channel's 6 daily specs should be about what an object/food/sport DOES TO YOUR BODY, or one real, named, checkable person story. Title says "your" body part or the person ("Why Spicy Food Makes Your Nose Run", "The Fan Who ...").
+
 ## Spec format
 ```json
 { "reel": "tpl-f-ball-panels", "channel": "football", "title": "Why Footballs Have 32 Panels",
