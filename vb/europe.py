@@ -41,7 +41,7 @@ def render(polys, t, dur):
         pts = [S(p) for p in ring]
         if len(pts) > 2: d.line(pts + [pts[0]], fill=(255, 255, 255, 230), width=3 if nm != "France" else 5, joint="curve")
     # France glows once the zoom starts
-    fa = cl((t - 0.3) / 0.5) * (1 - cl((u - 0.7) / 0.3))
+    fa = cl((t - 0.3) / 0.5) * (1 - cl((u - 0.5) / 0.3))
     if fa > 0:
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
         for nm, ring in polys:
@@ -64,8 +64,8 @@ def render(polys, t, dur):
     shadow_text(img, (W / 2, 160), "ONE WEEK AFTER D-DAY", font("Oswald.ttf", 36), (230, 230, 230), alpha=ez(cl((t - 0.3) / 0.5)))
     out = img.convert("RGB")
     # last frames dissolve into the relief map's matching frame (rendered by maprender at GAP_T)
-    if u > 0.6:
-        g = MR.SHOTS["gap"](GAP_T, 12.6); out = Image.blend(out, g, ez((u - 0.6) / 0.4) ** 0.7)
+    if u > 0.42:
+        g = MR.SHOTS["gap"](GAP_T, 12.6); out = Image.blend(out, g, ez((u - 0.42) / 0.5) ** 0.6 if u < 0.92 else 1.0)
     return out
 if __name__ == "__main__":
     P = load(sys.argv[1]); od = sys.argv[2]; n = int(sys.argv[3]); os.makedirs(od, exist_ok=True)
