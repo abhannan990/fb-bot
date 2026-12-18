@@ -1,0 +1,3 @@
+{"file": "tpl-f-offside-why.mp4", "dur": 22.75, "fps": 24.0, "frames": 546, "res_med": -0.82, "soft_frac": 0.253, "luma_med": 133.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.68, "noisy_frac": 0.04, "still_run_s": 0.08, "first_s_motion": 3.61, "first_s_cut": false, "shots": 9, "avg_shot_s": 2.53, "flicker_max": 24.0, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.8, "start_db": -15.7, "pass": true}
+PASS tpl-f-offside-why.mp4
+  - warn FLICKER: brightness jump 24.0 without a cut

@@ -1,0 +1,55 @@
+{
+ "title": "Offside Was Invented to Stop Goal-Hanging",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why can't a striker just wait next to the goal?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Early players tried it. It was called goal-hanging.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Games became long kicks to the lazy player up front.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So the rules of 1863 included an offside law.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "You need two defenders level or nearer the goal than you.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "That forces teams to pass and move up together.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's why a striker can't just wait by the goal...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
