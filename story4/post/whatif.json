@@ -297,5 +297,83 @@
    "shorts"
   ],
   "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-pencil-lead.mp4",
+  "title": "There's No Lead in a Pencil #shorts",
+  "description": "Pencil 'lead' is actually graphite, a soft form of carbon, mixed with clay. More clay makes a harder, lighter pencil (H); more graphite makes a softer, darker one (B). The name comes from the 1500s, when people thought graphite was a kind of lead.\n\nAre you team HB or 2B?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "pencil",
+   "graphite",
+   "how it's made",
+   "everyday objects",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-quartz-tick.mp4",
+  "title": "The Tiny Crystal Inside Every Quartz Watch #shorts",
+  "description": "Quartz watches and clocks keep time with a tiny piece of quartz crystal. Electricity makes it vibrate 32,768 times a second. A chip counts the vibrations and, after 32,768, moves time on by one second.\n\nDo you still wear a watch?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "quartz watch",
+   "how clocks work",
+   "how it works",
+   "everyday science",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-scale-cell.mp4",
+  "title": "How a Kitchen Scale Knows the Weight #shorts",
+  "description": "Inside a digital kitchen scale is a small metal bar called a load cell. When you add weight, the bar bends a tiny amount. Thin wires glued to it stretch, which changes how easily electricity flows. The chip turns that change into grams.\n\nWhat's the strangest thing you've weighed?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "kitchen scale",
+   "load cell",
+   "how it works",
+   "everyday science",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-scissor-loops.mp4",
+  "title": "Why Scissors Have One Big Loop #shorts",
+  "description": "Many scissors have a small round loop for your thumb and a bigger loop for two or more fingers. Fingers give extra grip and steady the blades, while the thumb pushes. The blades also press against each other, which is why scissors cut instead of fold the paper.\n\nAre you left-handed with right-handed scissors?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "scissors",
+   "how it works",
+   "everyday objects",
+   "design",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-tape-unroll.mp4",
+  "title": "Why Sticky Tape Unrolls So Easily #shorts",
+  "description": "Tape is sticky on one side, so why doesn't the roll glue itself shut? The back of the tape gets a thin 'release' coating that the glue can't grip well. That's why it peels off the roll cleanly, but sticks hard to paper and boxes.\n\nWhat's the most useful tape you own?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "sticky tape",
+   "how it works",
+   "how it's made",
+   "everyday objects",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-washer-spin.mp4",
+  "title": "Why Washing Machines Spin So Fast #shorts",
+  "description": "At the end of a wash, the drum spins at up to around 1,400 turns a minute. The spin pushes clothes against the drum wall and flings water out through the small holes, so clothes come out damp, not soaking, and dry much faster.\n\nWhat spin speed does your machine use?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "washing machine",
+   "how it works",
+   "how it's made",
+   "everyday science",
+   "shorts"
+  ],
+  "template": true
  }
 ]
