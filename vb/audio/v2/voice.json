@@ -1,25 +1,60 @@
 {
- "tag": "wtw-voice-test2",
+ "tag": "wtw-ep1-voice1",
  "variants": [
   {
-   "name": "george_hot",
-   "script": "vb/audio/wtw/ep1_test.json",
-   "ref": "vb/audio/v2/ref_george.wav",
-   "ex": 0.95,
-   "cfg": 0.3
-  },
-  {
-   "name": "lewis_hot",
-   "script": "vb/audio/wtw/ep1_test.json",
+   "name": "p1a",
+   "script": "vb/audio/wtw/ep1_p1.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.9,
    "cfg": 0.3
   },
   {
-   "name": "default_hot",
-   "script": "vb/audio/wtw/ep1_test.json",
-   "ref": "-",
-   "ex": 0.85,
+   "name": "p1b",
+   "script": "vb/audio/wtw/ep1_p1.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.75,
+   "cfg": 0.3
+  },
+  {
+   "name": "p2a",
+   "script": "vb/audio/wtw/ep1_p2.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.9,
+   "cfg": 0.3
+  },
+  {
+   "name": "p2b",
+   "script": "vb/audio/wtw/ep1_p2.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.75,
+   "cfg": 0.3
+  },
+  {
+   "name": "p3a",
+   "script": "vb/audio/wtw/ep1_p3.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.9,
+   "cfg": 0.3
+  },
+  {
+   "name": "p3b",
+   "script": "vb/audio/wtw/ep1_p3.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.75,
+   "cfg": 0.3
+  },
+  {
+   "name": "p4a",
+   "script": "vb/audio/wtw/ep1_p4.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.9,
+   "cfg": 0.3
+  },
+  {
+   "name": "p4b",
+   "script": "vb/audio/wtw/ep1_p4.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.75,
    "cfg": 0.3
   }
  ]
