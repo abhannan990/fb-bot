@@ -70,6 +70,17 @@
   "name": "Afy Fletcher",
   "team": "West Indies Women"
  },
+ "aiden-markram": {
+  "check": "espn studio headshot",
+  "checked": 1797571090,
+  "credit": "ESPN",
+  "ctx": "Test",
+  "file": "aiden-markram.jpg",
+  "name": "Aiden Markram",
+  "score": 99,
+  "source": "espn",
+  "team": "South Africa"
+ },
  "alex-carey": {
   "check": "ok, team kit 95%",
   "checked": 1796787956,
@@ -82,7 +93,7 @@
   "team": "Australia"
  },
  "alexandra-candler": {
-  "checked": 1797400492,
+  "checked": 1797572887,
   "file": null,
   "name": "Alexandra Candler",
   "team": "South Africa Women"
@@ -154,6 +165,12 @@
   "source": "web",
   "team": "Perth Scorchers"
  },
+ "anneke-bosch": {
+  "checked": 1797572924,
+  "file": null,
+  "name": "Anneke Bosch",
+  "team": "South Africa Women"
+ },
  "annerie-dercksen": {
   "check": "ok, turn 0.13, white kit 37%",
   "checked": 1797067587,
@@ -164,6 +181,12 @@
   "score": 26.22,
   "source": "web",
   "team": "South Africa Women"
+ },
+ "anrich-nortje": {
+  "checked": 1797571416,
+  "file": null,
+  "name": "Anrich Nortje",
+  "team": "South Africa"
  },
  "arab-gul": {
   "checked": 1797401136,
@@ -181,6 +204,12 @@
   "score": 67.95,
   "source": "web",
   "team": "India"
+ },
+ "asa-tribe": {
+  "checked": 1797571530,
+  "file": null,
+  "name": "Asa Tribe",
+  "team": "England"
  },
  "asad-umar": {
   "check": "ok, turn 0.24",
@@ -222,16 +251,22 @@
   "team": "Perth Scorchers"
  },
  "asitha-fernando": {
-  "checked": 1797400802,
+  "checked": 1797572812,
   "file": null,
   "name": "Asitha Fernando",
   "team": "Sri Lanka"
  },
  "avishka-fernando": {
-  "checked": 1797400833,
+  "checked": 1797572848,
   "file": null,
   "name": "Avishka Fernando",
   "team": "Sri Lanka"
+ },
+ "ayabonga-khaka": {
+  "checked": 1797572961,
+  "file": null,
+  "name": "Ayabonga Khaka",
+  "team": "South Africa Women"
  },
  "ayesha-zafar": {
   "checked": 1797487403,
@@ -260,6 +295,12 @@
   "score": 99,
   "source": "espn",
   "team": "Desert Vipers"
+ },
+ "ben-duckett": {
+  "checked": 1797571492,
+  "file": null,
+  "name": "Ben Duckett",
+  "team": "England"
  },
  "ben-manenti": {
   "check": "ok, turn 0.05, white kit 39%",
@@ -354,6 +395,12 @@
   "source": "web",
   "team": "Perth Scorchers"
  },
+ "cameron-bancroft": {
+  "checked": 1797572315,
+  "file": null,
+  "name": "Cameron Bancroft",
+  "team": "Sydney Thunder"
+ },
  "cameron-green": {
   "check": "ok",
   "checked": 1796796153,
@@ -395,6 +442,12 @@
   "score": 21.12,
   "source": "wikimedia-lead",
   "team": "West Indies Women"
+ },
+ "chris-green": {
+  "checked": 1797572352,
+  "file": null,
+  "name": "Chris Green",
+  "team": "Sydney Thunder"
  },
  "chris-jordan": {
   "check": "espn studio headshot",
@@ -473,6 +526,18 @@
   "source": "web",
   "team": "Sharjah Warriorz"
  },
+ "dan-lawrence": {
+  "checked": 1797571614,
+  "file": null,
+  "name": "Dan Lawrence",
+  "team": "England"
+ },
+ "daniel-sams": {
+  "checked": 1797572390,
+  "file": null,
+  "name": "Daniel Sams",
+  "team": "Sydney Thunder"
+ },
  "daryl-mitchell": {
   "check": "ok, turn 0.20",
   "checked": 1797401356,
@@ -516,6 +581,17 @@
   "score": 60.92,
   "source": "web",
   "team": "Desert Vipers"
+ },
+ "david-warner": {
+  "check": "ok, turn 0.04",
+  "checked": 1797572429,
+  "credit": "NAPARAZZI / CC BY-SA 2.0 / Wikimedia Commons",
+  "ctx": "BBL",
+  "file": "david-warner.jpg",
+  "name": "David Warner",
+  "score": 29.37,
+  "source": "wikimedia-lead",
+  "team": "Sydney Thunder"
  },
  "deandra-dottin": {
   "checked": 1797487142,
@@ -615,10 +691,16 @@
   "team": "South Africa"
  },
  "eliz-mari-marx": {
-  "checked": 1797400509,
+  "checked": 1797572999,
   "file": null,
   "name": "Eliz-Mari Marx",
   "team": "South Africa Women"
+ },
+ "emilio-gay": {
+  "checked": 1797571455,
+  "file": null,
+  "name": "Emilio Gay",
+  "team": "England"
  },
  "ethan-d-souza": {
   "check": "ok, turn 0.08",
@@ -772,6 +854,12 @@
   "source": "web",
   "team": "India"
  },
+ "gus-atkinson": {
+  "checked": 1797571693,
+  "file": null,
+  "name": "Gus Atkinson",
+  "team": "England"
+ },
  "haider-razzaq": {
   "check": "ok, turn 0.15",
   "checked": 1797068633,
@@ -835,6 +923,12 @@
   "source": "web",
   "team": "India Women"
  },
+ "harry-brook": {
+  "checked": 1797571571,
+  "file": null,
+  "name": "Harry Brook",
+  "team": "England"
+ },
  "harry-dixon": {
   "check": "ok, turn 0.35",
   "checked": 1797075072,
@@ -847,7 +941,7 @@
   "team": "Melbourne Renegades"
  },
  "harry-nielsen": {
-  "checked": 1797487809,
+  "checked": 1797571849,
   "file": null,
   "name": "Harry Nielsen",
   "team": "Adelaide Strikers"
@@ -935,6 +1029,12 @@
   "score": 7.049999999999997,
   "source": "wikimedia-lead",
   "team": "Adelaide Strikers"
+ },
+ "hugo-burdon": {
+  "checked": 1797572467,
+  "file": null,
+  "name": "Hugo Burdon",
+  "team": "Sydney Thunder"
  },
  "huzaifa-ahsan": {
   "check": "ok, turn 0.21",
@@ -1035,7 +1135,7 @@
   "team": "England Under-19s"
  },
  "jacob-duffy": {
-  "checked": 1797486413,
+  "checked": 1797570979,
   "file": null,
   "name": "Jacob Duffy",
   "team": "New Zealand"
@@ -1097,7 +1197,7 @@
   "team": "Abu Dhabi Knight Riders"
  },
  "jason-sangha": {
-  "checked": 1797487849,
+  "checked": 1797571888,
   "file": null,
   "name": "Jason Sangha",
   "team": "Adelaide Strikers"
@@ -1125,7 +1225,7 @@
   "team": "India Women"
  },
  "jerrssis-wadia": {
-  "checked": 1797487886,
+  "checked": 1797571928,
   "file": null,
   "name": "Jerrssis Wadia",
   "team": "Adelaide Strikers"
@@ -1175,12 +1275,14 @@
   "team": "England Under-19s"
  },
  "joe-root": {
-  "checked": 1796566256,
-  "credit": "sportskeeda.com",
+  "check": "espn studio headshot",
+  "checked": 1797571535,
+  "credit": "ESPN",
+  "ctx": null,
   "file": "joe-root.jpg",
   "name": "Joe Root",
-  "score": 14.79,
-  "source": "web",
+  "score": 99,
+  "source": "espn",
   "team": "England"
  },
  "joel-curtis": {
@@ -1194,6 +1296,12 @@
   "source": "web",
   "team": "Perth Scorchers"
  },
+ "jofra-archer": {
+  "checked": 1797571733,
+  "file": null,
+  "name": "Jofra Archer",
+  "team": "England"
+ },
  "jonny-bairstow": {
   "check": "espn studio headshot",
   "checked": 1797070499,
@@ -1204,6 +1312,12 @@
   "score": 99,
   "source": "espn",
   "team": "Melbourne Renegades"
+ },
+ "jordan-cox": {
+  "checked": 1797571654,
+  "file": null,
+  "name": "Jordan Cox",
+  "team": "England"
  },
  "jordan-hermann": {
   "check": "ok, team kit 93%",
@@ -1231,6 +1345,17 @@
   "score": 34.75,
   "source": "web",
   "team": "Australia"
+ },
+ "kagiso-rabada": {
+  "check": "espn studio headshot",
+  "checked": 1797571328,
+  "credit": "ESPN",
+  "ctx": "Test",
+  "file": "kagiso-rabada.jpg",
+  "name": "Kagiso Rabada",
+  "score": 99,
+  "source": "espn",
+  "team": "South Africa"
  },
  "kane-williamson": {
   "checked": 1796566244,
@@ -1301,7 +1426,7 @@
   "team": "India"
  },
  "kranti-gaud": {
-  "checked": 1797400585,
+  "checked": 1797573186,
   "file": null,
   "name": "Kranti Gaud",
   "team": "India Women"
@@ -1346,7 +1471,7 @@
   "team": "MI Emirates"
  },
  "lachlan-bangs": {
-  "checked": 1797487923,
+  "checked": 1797571966,
   "file": null,
   "name": "Lachlan Bangs",
   "team": "Adelaide Strikers"
@@ -1373,6 +1498,12 @@
   "file": null,
   "name": "Leo Selvey-Clinton",
   "team": "England Under-19s"
+ },
+ "lhuan-dre-pretorius": {
+  "checked": 1797571180,
+  "file": null,
+  "name": "Lhuan-dre Pretorius",
+  "team": "South Africa"
  },
  "liam-livingstone": {
   "check": "ok, turn 0.35",
@@ -1407,10 +1538,16 @@
   "team": "Bangladesh"
  },
  "lloyd-pope": {
-  "checked": 1797487961,
+  "checked": 1797572008,
   "file": null,
   "name": "Lloyd Pope",
   "team": "Adelaide Strikers"
+ },
+ "lockie-ferguson": {
+  "checked": 1797572503,
+  "file": null,
+  "name": "Lockie Ferguson",
+  "team": "Sydney Thunder"
  },
  "logan-van-beek": {
   "check": "ok",
@@ -1446,7 +1583,7 @@
   "team": "England Under-19s"
  },
  "luke-wood": {
-  "checked": 1797486605,
+  "checked": 1797572160,
   "file": null,
   "name": "Luke Wood",
   "team": "Dubai Capitals"
@@ -1464,7 +1601,7 @@
   "team": "Sharjah Warriorz"
  },
  "mackenzie-harvey": {
-  "checked": 1797487999,
+  "checked": 1797572046,
   "file": null,
   "name": "Mackenzie Harvey",
   "team": "Adelaide Strikers"
@@ -1477,6 +1614,12 @@
   "score": 14.05,
   "source": "web",
   "team": "Sri Lanka"
+ },
+ "marco-jansen": {
+  "checked": 1797571283,
+  "file": null,
+  "name": "Marco Jansen",
+  "team": "South Africa"
  },
  "marcus-stoinis": {
   "check": "ok, turn 0.20",
@@ -1512,7 +1655,7 @@
   "team": "Dubai Capitals"
  },
  "mark-chapman": {
-  "checked": 1797488037,
+  "checked": 1797572083,
   "file": null,
   "name": "Mark Chapman",
   "team": "Adelaide Strikers"
@@ -1522,6 +1665,12 @@
   "file": null,
   "name": "Marley Simpson",
   "team": "England Under-19s"
+ },
+ "marques-ackerman": {
+  "checked": 1797571128,
+  "file": null,
+  "name": "Marques Ackerman",
+  "team": "South Africa"
  },
  "matt-hennig": {
   "checked": 1797075404,
@@ -1552,13 +1701,19 @@
   "team": "Australia"
  },
  "matthew-fisher": {
-  "checked": 1797486452,
+  "checked": 1797571034,
   "file": null,
   "name": "Matthew Fisher",
   "team": "New Zealand"
  },
+ "matthew-gilkes": {
+  "checked": 1797572541,
+  "file": null,
+  "name": "Matthew Gilkes",
+  "team": "Sydney Thunder"
+ },
  "matthew-short": {
-  "checked": 1797488074,
+  "checked": 1797572122,
   "file": null,
   "name": "Matthew Short",
   "team": "Adelaide Strikers"
@@ -1596,13 +1751,13 @@
   "team": "Melbourne Renegades"
  },
  "michael-neser": {
-  "checked": 1797486325,
+  "checked": 1797570830,
   "file": null,
   "name": "Michael Neser",
   "team": "Australia"
  },
  "michael-rae": {
-  "checked": 1797486491,
+  "checked": 1797571088,
   "file": null,
   "name": "Michael Rae",
   "team": "New Zealand"
@@ -1630,7 +1785,7 @@
   "team": "Australia"
  },
  "mitchell-swepson": {
-  "checked": 1797486369,
+  "checked": 1797570921,
   "file": null,
   "name": "Mitchell Swepson",
   "team": "Australia"
@@ -1693,8 +1848,14 @@
   "source": "web",
   "team": "Pakistan Under-19s"
  },
+ "mohammed-siraj": {
+  "checked": 1797572733,
+  "file": null,
+  "name": "Mohammed Siraj",
+  "team": "India"
+ },
  "muhammad-arfan": {
-  "checked": 1797486643,
+  "checked": 1797572198,
   "file": null,
   "name": "Muhammad Arfan",
   "team": "Dubai Capitals"
@@ -1743,6 +1904,12 @@
   "score": 99,
   "source": "espn",
   "team": "Bangladesh"
+ },
+ "nadine-de-klerk": {
+  "checked": 1797573037,
+  "file": null,
+  "name": "Nadine de Klerk",
+  "team": "South Africa Women"
  },
  "najiha-alvi": {
   "checked": 1797487548,
@@ -1808,6 +1975,12 @@
   "source": "web",
   "team": "New Zealand"
  },
+ "nic-maddinson": {
+  "checked": 1797572579,
+  "file": null,
+  "name": "Nic Maddinson",
+  "team": "Sydney Thunder"
+ },
  "nicholas-pooran": {
   "check": "ok, turn 0.06, white kit 32%",
   "checked": 1797466042,
@@ -1853,7 +2026,7 @@
   "team": "South Africa Women"
  },
  "nonkululeko-mlaba": {
-  "checked": 1797400552,
+  "checked": 1797573075,
   "file": null,
   "name": "Nonkululeko Mlaba",
   "team": "South Africa Women"
@@ -1874,6 +2047,17 @@
   "file": null,
   "name": "Nqobani Mokoena",
   "team": "South Africa"
+ },
+ "ollie-robinson": {
+  "check": "ok, turn 0.23, white kit 37%",
+  "checked": 1797571772,
+  "credit": "Dave Morton / Public domain / Wikimedia Commons",
+  "ctx": "Test",
+  "file": "ollie-robinson.jpg",
+  "name": "Ollie Robinson",
+  "score": 0.5,
+  "source": "wikimedia-lead",
+  "team": "England"
  },
  "oluhle-siyo": {
   "check": "ok, turn 0.22",
@@ -1948,6 +2132,18 @@
   "score": 42.7,
   "source": "web",
   "team": "Dubai Capitals"
+ },
+ "pratika-rawal": {
+  "checked": 1797573223,
+  "file": null,
+  "name": "Pratika Rawal",
+  "team": "India Women"
+ },
+ "prema-rawat": {
+  "checked": 1797573260,
+  "file": null,
+  "name": "Prema Rawat",
+  "team": "India Women"
  },
  "prenelan-subrayen": {
   "check": "ok, turn 0.29",
@@ -2098,10 +2294,21 @@
   "team": "MI Emirates"
  },
  "rovman-powell": {
-  "checked": 1797486681,
+  "checked": 1797572235,
   "file": null,
   "name": "Rovman Powell",
   "team": "Dubai Capitals"
+ },
+ "ryan-rickelton": {
+  "check": "ok, turn 0.23, white kit 73%",
+  "checked": 1797571206,
+  "credit": "sabcsport.com",
+  "ctx": "Test",
+  "file": "ryan-rickelton.jpg",
+  "name": "Ryan Rickelton",
+  "score": 11.07,
+  "source": "web",
+  "team": "South Africa"
  },
  "sadaf-shamas": {
   "checked": 1797487623,
@@ -2159,6 +2366,12 @@
   "score": 99,
   "source": "espn",
   "team": "Dubai Capitals"
+ },
+ "sam-konstas": {
+  "checked": 1797572617,
+  "file": null,
+  "name": "Sam Konstas",
+  "team": "Sydney Thunder"
  },
  "sanjay-krishnamurthi": {
   "checked": 1797486953,
@@ -2288,6 +2501,12 @@
   "source": "web",
   "team": "Desert Vipers"
  },
+ "shree-charani": {
+  "checked": 1797573297,
+  "file": null,
+  "name": "Shree Charani",
+  "team": "India Women"
+ },
  "shubham-ranjane": {
   "check": "ok, turn 0.10",
   "checked": 1797401264,
@@ -2327,6 +2546,18 @@
   "source": "wikimedia",
   "team": "Sharjah Warriorz"
  },
+ "simon-harmer": {
+  "checked": 1797571324,
+  "file": null,
+  "name": "Simon Harmer",
+  "team": "South Africa"
+ },
+ "sinalo-jafta": {
+  "checked": 1797573112,
+  "file": null,
+  "name": "Sinalo Jafta",
+  "team": "South Africa Women"
+ },
  "sinethemba-qeshile": {
   "check": "ok, white kit 60%",
   "checked": 1796670318,
@@ -2338,7 +2569,7 @@
   "team": "South Africa"
  },
  "siyam-khan": {
-  "checked": 1797486719,
+  "checked": 1797572272,
   "file": null,
   "name": "Siyam Khan",
   "team": "Dubai Capitals"
@@ -2355,10 +2586,21 @@
   "team": "India Women"
  },
  "sneh-rana": {
-  "checked": 1797400633,
+  "checked": 1797573334,
   "file": null,
   "name": "Sneh Rana",
   "team": "India Women"
+ },
+ "sonny-baker": {
+  "check": "ok, turn 0.22",
+  "checked": 1797571810,
+  "credit": "Dave Morton / Public domain / Wikimedia Commons",
+  "ctx": "Test",
+  "file": "sonny-baker.jpg",
+  "name": "Sonny Baker",
+  "score": 25.87,
+  "source": "wikimedia-lead",
+  "team": "England"
  },
  "stafanie-taylor": {
   "checked": 1797487366,
@@ -2451,6 +2693,12 @@
   "source": "web",
   "team": "Abu Dhabi Knight Riders"
  },
+ "tanveer-sangha": {
+  "checked": 1797572654,
+  "file": null,
+  "name": "Tanveer Sangha",
+  "team": "Sydney Thunder"
+ },
  "tanvir-islam": {
   "checked": 1796670600,
   "credit": "worldcupdreamteam.org",
@@ -2481,6 +2729,23 @@
   "score": 99,
   "source": "espn",
   "team": "Bangladesh"
+ },
+ "tazmin-brits": {
+  "checked": 1797573148,
+  "file": null,
+  "name": "Tazmin Brits",
+  "team": "South Africa Women"
+ },
+ "temba-bavuma": {
+  "check": "espn studio headshot",
+  "checked": 1797571169,
+  "credit": "ESPN",
+  "ctx": "Test",
+  "file": "temba-bavuma.jpg",
+  "name": "Temba Bavuma",
+  "score": 99,
+  "source": "espn",
+  "team": "South Africa"
  },
  "tiaan-van-vuuren": {
   "check": "ok, team kit 60%",
@@ -2611,6 +2876,17 @@
   "source": "espn",
   "team": "Australia"
  },
+ "trent-boult": {
+  "check": "ok, turn 0.36",
+  "checked": 1797572691,
+  "credit": "www.davidmolloyphotography.co… / CC BY 2.0 / Wikimedia Commons",
+  "ctx": "BBL",
+  "file": "trent-boult.jpg",
+  "name": "Trent Boult",
+  "score": 22.5,
+  "source": "wikimedia-lead",
+  "team": "Sydney Thunder"
+ },
  "tristan-stubbs": {
   "check": "ok, team kit 95%",
   "checked": 1796670391,
@@ -2703,6 +2979,18 @@
   "source": "web",
   "team": "Sharjah Warriorz"
  },
+ "washington-sundar": {
+  "checked": 1797572774,
+  "file": null,
+  "name": "Washington Sundar",
+  "team": "India"
+ },
+ "wiaan-mulder": {
+  "checked": 1797571245,
+  "file": null,
+  "name": "Wiaan Mulder",
+  "team": "South Africa"
+ },
  "will-malajczuk": {
   "check": "ok, turn 0.08",
   "checked": 1797075596,
@@ -2763,5 +3051,11 @@
   "score": 39.04,
   "source": "web",
   "team": "Perth Scorchers"
+ },
+ "zubayr-hamza": {
+  "checked": 1797571165,
+  "file": null,
+  "name": "Zubayr Hamza",
+  "team": "South Africa"
  }
 }

@@ -97,6 +97,19 @@
   "Siyam Khan",
   "Tom Moores"
  ],
+ "England": [
+  "Asa Tribe",
+  "Ben Duckett",
+  "Dan Lawrence",
+  "Emilio Gay",
+  "Gus Atkinson",
+  "Harry Brook",
+  "Joe Root",
+  "Jofra Archer",
+  "Jordan Cox",
+  "Ollie Robinson",
+  "Sonny Baker"
+ ],
  "England Under-19s": [
   "Bertie Michael",
   "Charlie Taylor",
@@ -264,17 +277,28 @@
   "Waqar Salamkheil"
  ],
  "South Africa": [
+  "Aiden Markram",
+  "Anrich Nortje",
   "Bjorn Fortuin",
   "Connor Esterhuizen",
   "Dewald Brevis",
   "Donovan Ferreira",
   "Eathan Bosch",
   "Jordan Hermann",
+  "Kagiso Rabada",
+  "Lhuan-dre Pretorius",
+  "Marco Jansen",
+  "Marques Ackerman",
   "Nqobani Mokoena",
   "Prenelan Subrayen",
+  "Ryan Rickelton",
+  "Simon Harmer",
   "Sinethemba Qeshile",
+  "Temba Bavuma",
   "Tiaan van Vuuren",
-  "Tristan Stubbs"
+  "Tristan Stubbs",
+  "Wiaan Mulder",
+  "Zubayr Hamza"
  ],
  "South Africa Women": [
   "Alexandra Candler",
@@ -330,6 +354,7 @@
   "Hayley Matthews",
   "Jahzara Claxton",
   "Jannillea Glasgow",
+  "Naijanni Cumberbatch",
   "Realeanna Grimmond",
   "Shemaine Campbelle",
   "Stafanie Taylor"
