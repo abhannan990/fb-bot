@@ -22,6 +22,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg > /dev/null
+          pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu   # newest torch dropped torch.jit.script (breaks spacy curated-transformers)
           pip install -q "kokoro>=0.9" soundfile "misaki[en]" || pip install -q kokoro soundfile
       - name: Chatterbox venv (only if the script has "emo" lines)
         run: |
