@@ -13,6 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       dry: { description: "1 = list only, post nothing", default: "0" }
+      cover_fix: { description: "VIDEO_ID previews/reels3/x.mp4 = only set that reel's cover", default: "" }
 
 permissions:
   contents: read
@@ -36,5 +37,6 @@ jobs:
           FB_PAGE: ${{ vars.FB_DAILY_PAGE || '102463732895689' }}
           QUEUE: story4/post/cricket.json
           GAP_H: "4"
+          COVER_FIX: ${{ inputs.cover_fix }}
           DRY: ${{ inputs.dry || (github.event_name == 'push' && '1') || '0' }}   # a push test only lists
         run: python3 -I ../main/tools/fb_reels.py
