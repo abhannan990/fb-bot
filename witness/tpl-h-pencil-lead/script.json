@@ -1,0 +1,55 @@
+{
+ "title": "There's No Lead in a Pencil",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Is there really lead inside your pencil?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "No. It's graphite, a soft kind of carbon.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Factories mix the graphite with clay.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "More clay makes it harder and lighter.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "More graphite makes it softer and darker.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "People in the fifteen hundreds thought graphite was lead.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The name stuck, so we still ask if there's lead in a pencil...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
