@@ -1,0 +1,55 @@
+{
+ "title": "The Reaction That Turns Toast Brown",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does white bread turn brown in a toaster?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Bread holds sugars and proteins.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Past about one hundred and forty degrees, they start to react.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Hundreds of new flavour molecules form.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "That's the Maillard reaction, and it paints the bread brown.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "It also browns steak and coffee beans.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Heat plus sugar plus protein, and white bread turns brown...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}

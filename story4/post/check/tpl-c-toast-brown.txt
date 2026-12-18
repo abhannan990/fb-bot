@@ -1,0 +1,3 @@
+{"file": "tpl-c-toast-brown.mp4", "dur": 24.29, "fps": 24.0, "frames": 583, "res_med": -0.65, "soft_frac": 0.031, "luma_med": 178.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.82, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 1.95, "first_s_cut": false, "shots": 12, "avg_shot_s": 2.02, "flicker_max": 9.9, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -13.8, "pass": false}
+FAIL tpl-c-toast-brown.mp4
+  - FAIL WEAK HOOK: first second barely moves
