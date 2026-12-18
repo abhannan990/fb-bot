@@ -32,7 +32,7 @@ jobs:
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q chatterbox-tts
       - name: speak
-        run: python vb/voice_cb.py vb/audio/v2/script.json /tmp/v_${{ matrix.v.name }} "${{ matrix.v.ref }}" ${{ matrix.v.ex }} ${{ matrix.v.cfg }}
+        run: python vb/voice_cb.py ${{ matrix.v.script || 'vb/audio/v2/script.json' }} /tmp/v_${{ matrix.v.name }} "${{ matrix.v.ref }}" ${{ matrix.v.ex }} ${{ matrix.v.cfg }}
       - name: upload
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
