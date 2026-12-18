@@ -4,7 +4,7 @@ import bpy, math, random
 from mathutils import Vector
 import t10
 FPS = 24
-LEN = {"m_street": 82, "m_crew": 58, "m_cafe": 127, "m_pan": 108, "m_hill": 77, "m_hill2": 77, "m_fire": 65, "m_hit": 86, "m_bounce": 98}
+LEN = {"m_street": 82, "m_crew": 58, "m_cafe": 127, "m_pan": 108, "m_hill": 77, "m_hill2": 77, "m_fire": 65, "m_hit": 86, "m_bounce": 98, "m_sight": 48}
 H = 40.0; TX, TY = 176.0, 6.0
 def sm(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
 def hz0(x, y):
@@ -172,6 +172,9 @@ def build(G, shot):
         G["smoke"]((40, 0, 0), 6, 18, 0.12, 0.35, 21)   # morning haze over the town
     if shot in ("m_fire", "m_bounce"):
         tg, piv, tur, wheels = tiger(G, (34, 1.0, 0))
+    if shot == "m_sight":   # Wittmann's view through the gunsight: telephoto down the street onto a Cromwell
+        load_glb("cromwell", 6.4, (20, -2.5, 0), math.radians(200)); burning(G, (6, -2.2, 0), math.radians(172), 6, big=False)
+        for (sx, sy, rz) in ((17.2, -4.2, 1.2), (18.4, -4.4, 2.0)): _sol((sx, sy, 0.08), rz)
     if shot == "m_fire":
         load_glb("cromwell", 6.4, (20, -2.5, 0), math.radians(200)); burning(G, (6, -2.2, 0), math.radians(172), 6, big=False)
     if shot == "m_hit":
@@ -215,6 +218,10 @@ def build(G, shot):
             rec = -0.035 * math.exp(-max(u, 0) / 0.18) * math.sin(max(u, 0) * 18) if u >= 0 else 0
             tg.rotation_euler = (0, rec, math.radians(-90)); tg.keyframe_insert("rotation_euler")
             sh = shake(t, T0, 0.05); c = Vector((24.8, 3.3, 0.95)) + sh; look(c, (31.5, 0.7, 2.0), 32, 4.0, 8)
+        elif shot == "m_sight":
+            u = sm(t / 1.25); tgt = Vector((17.5, 0.3, 1.9)).lerp(Vector((20.3, -2.45, 1.35)), u)
+            sw = Vector((0, 0.03 * math.sin(t * 3.1), 0.02 * math.sin(t * 4.3))) * (1 - u)
+            sh = shake(t, 1.5, 0.05); c = Vector((31.0, 1.35, 2.15)) + sh; look(c, tgt + sw + sh * 4, 95, None)
         elif shot == "m_hit":
             sh = shake(t, 0.35, 0.06) + shake(t, 0.48, 0.04); c = Vector((9.0 + 0.25 * t, 2.2, 1.3)) + sh; look(c, (20, -2.4, 1.8), 40, 4.0, 11.5)
             u = t - 0.55; s = 0.01 if u < 0 else min(1, u / 1.0)
