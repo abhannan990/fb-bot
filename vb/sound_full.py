@@ -65,6 +65,62 @@ pk = np.abs(fx).max()
 loop("engine_heavy.wav", r0 + 0.8, SEG["freeze"][0], 0.35 * pk, 0.85, fin=1.5, fout=0.05, ramp=(0.2, 1.0))         # the Maybach, closer and closer
 put(rec("cannon_fire.ogg", 1.25), c1, 0.7 * pk); put(rec("distant_expl.wav"), c1 + 0.1, 0.5 * pk)
 for k in (m0 + 1.0, m0 + 2.0, SEG["line"][0] + 0.8, SEG["line"][0] + 2.0): put(rec("distant_expl.wav"), k, 0.3 * pk, dur=1.5)
+
+# ---- chapters 3-9
+SG = {s_["name"]: s_ for s_ in E["segs"]}
+def at(nm, src_t): g = SG[nm]; return g["t0"] + (src_t - g["s0"]) / max(g["sp"], 1e-6)
+def boom(tc, g=1.0, low=40): put(rec("cannon_fire.ogg"), tc, 0.8 * g * pk); put(rec("explosion.wav"), tc + 0.06, 0.6 * g * pk)
+def hit(tc, g=0.45, f=40):
+    global fx; fx += g * env(tc, 0.003, 0.7) * (np.sin(2 * np.pi * f * t) + 0.3 * NB)
+for nm in ("desert", "plan", "hill", "onetiger", "alone", "p213", "pullback", "august", "paper"): fx += whoosh(SG[nm]["t0"], 0.45, 0.2)
+hit(ev["collapse"], 0.55, 36)
+loop("engine_heavy.wav", SG["rollin"]["t0"], SG["street"]["t1"], 0.22 * pk, 1.15, fin=0.6, fout=0.6)                       # Cromwells rolling in
+birds(SG["flags"]["t0"], SG["cafe"]["t1"], 14, 0.025); fx += NW * 0.03 * win(SG["flags"]["t0"], SG["cafe"]["t1"], 0.4)
+for g_ in E["segs"]:
+    if g_.get("count"):
+        t0_, k_ = g_["count"][0], g_["count"][1]
+        for j in range(k_): fx += 0.06 * env(t0_ + 1.1 * (1 - (1 - (j + 1) / k_) ** (1 / 3)), 0.001, 0.015) * NH * 2
+        hit(t0_ + 1.1, 0.35, 50)
+for k in range(4): put(rec("clink.wav"), SG["cafe"]["t0"] + 0.6 + k * 0.9, 0.18 * pk)
+w0, w1 = SG["watch"]["t0"], SG["watch"]["t1"]
+for k in np.arange(w0 + 0.3, w1, 0.85): fx += 0.5 * env(k, 0.005, 0.12) * np.sin(2 * np.pi * 55 * t) + 0.35 * env(k + 0.22, 0.005, 0.1) * np.sin(2 * np.pi * 50 * t)   # heartbeat
+fx += NW * 0.03 * win(SG["wittmann"]["t0"], SG["night"]["t1"], 0.4)
+loop("engine_heavy.wav", SG["night"]["t0"], SG["night"]["t1"], 0.25 * pk, 0.8)
+put(rec("bing.wav", 0.7), SG["armour"]["t0"] + 1.0, 0.35 * pk); hit(SG["gun"]["t0"] + 1.4, 0.4, 38)
+loop("engine_heavy.wav", SG["decide"]["t0"], SG["oconnor"]["t1"], 0.35 * pk, 0.85, fin=1.0, ramp=(0.3, 1.0))
+q0, q1 = SG["quote"]["t0"], SG["quote"]["t1"]                                                                                  # radio static under the call
+fx += 0.10 * bpf(N0, 900, 3200) * win(q0, q1, 0.08) * (0.6 + 0.4 * (rng.random(n) > 0.997).astype(float).cumsum() % 2)
+loop("engine_heavy.wav", q0, q1, 0.22 * pk, 0.85)
+boom(SG["open"]["flash"][0], 1.2); put(rec("cannon_hit.ogg"), SG["hit"]["t0"] + 0.2, 0.7 * pk); put(rec("explosion.wav"), SG["hit"]["t0"] + 0.3, 0.6 * pk)
+boom(at("firefly", 0.35), 1.1); loop("fire.ogg", at("firefly", 0.6), SG["blocked"]["t1"], 0.35 * pk)
+for k in range(4): boom(at("rampage", 0.7 + 1.25 * k), 0.9)
+loop("engine_heavy.wav", SG["rampage"]["t0"], SG["rampage"]["t1"], 0.3 * pk, 0.85)
+loop("fire.ogg", SG["run"]["t0"], SG["wrecks"]["t1"], 0.3 * pk); put(rec("distant_expl.wav"), SG["run"]["t0"] + 1.0, 0.4 * pk)
+for k in (1.1, 2.6): boom(at("reverse", k), 0.6)
+boom(at("reverse", 3.95), 1.0); put(rec("explosion.wav"), at("reverse", 4.05), 0.8 * pk)
+for k in (0.5, 2.5, 4.0): put(rec("distant_expl.wav"), SG["wrecks"]["t0"] + k, 0.35 * pk, dur=2)
+loop("engine_heavy.wav", SG["past"]["t0"], SG["follow"]["t1"], 0.25 * pk, 0.9)
+for k in (1.2, 2.3): boom(at("fire", k) if at("fire", k) < SG["fire"]["t1"] else SG["fire"]["t0"] + 0.3, 0.6)
+put(rec("cannon_hit.ogg", 0.9), SG["nothing"]["t0"] + 0.25, 0.8 * pk); put(rec("bing.wav"), SG["nothing"]["t0"] + 0.3, 0.4 * pk)
+boom(at("swing", 4.6), 1.2); loop("fire.ogg", SG["alive"]["t0"], SG["alive"]["t1"], 0.35 * pk)
+mz0 = SG["mistake"]["t0"]; fx += 0.5 * env(mz0, 0.002, 0.5) * NB
+boom(SG["atgun"]["t1"] - 0.05, 0.9); put(rec("cannon_hit.ogg"), SG["trackhit"]["flash"][0], 0.8 * pk); put(rec("bing.wav", 0.8), SG["trackhit"]["flash"][0] + 0.1, 0.5 * pk)
+fx += NW * 0.04 * win(SG["escape"]["t0"], SG["escape"]["t1"], 0.3)
+for k in np.arange(SG["escape"]["t0"] + 0.2, SG["escape"]["t1"], 0.32): fx += 0.05 * env(k, 0.002, 0.05) * NB * 3   # running feet
+hit(SG["p213"]["t0"] + (SG["p213"]["t1"] - SG["p213"]["t0"]) * 0.55, 0.45, 38)
+loop("engine_heavy.wav", SG["back"]["t0"], SG["back"]["t1"], 0.3 * pk, 0.8)
+fx += whoosh(SG["piat"]["t0"], 0.4, 0.2); loop("engine_heavy.wav", SG["main"]["t0"], SG["main"]["t1"], 0.3 * pk, 0.8)
+boom(SG["dead"]["flash"][0], 1.1); boom(SG["fpov"]["flash"][0], 1.0); put(rec("explosion.wav"), SG["finish"]["t0"] + 0.2, 0.8 * pk)
+loop("fire.ogg", SG["finish"]["t0"], SG["won"]["t1"], 0.3 * pk)
+for k in SG["tigers"]["flash"]: boom(k, 0.8)
+hit(SG["over"]["xmark"], 0.5, 36)
+for k in SG["fact"]["stamps"]: fx += 0.5 * env(k, 0.002, 0.2) * NB + 0.15 * env(k, 0.001, 0.05) * NH
+loop("fire.ogg", SG["loss"]["t0"], SG["loss"]["t1"], 0.3 * pk)
+b0_, b1_ = SG["bomb"]["t0"], SG["bomb"]["t1"]; ph_ = 2 * np.pi * np.cumsum(np.full(n, 62.0)) / SR
+fx += 0.12 * bpf(np.sign(np.sin(ph_)) + np.sign(np.sin(ph_ * 1.03)), 40, 600) * win(b0_, b1_ + 0.3, 0.6)                      # bomber engines
+for k in np.arange(SG["bomb"]["bomb"], b1_ + 0.3, 0.6): put(rec("distant_expl.wav"), k, 0.5 * pk, dur=1.5)
+hit(SG["august"]["cross"], 0.5, 38)
+ec = SG["endcard"]["t0"]; fx += whoosh(ec, 0.6, 0.3) + 0.9 * env(ec, 0.002, 1.8) * (np.sin(2 * np.pi * 34 * t) + 0.5 * NB); put(rec("cannon_fire.ogg", 1.25), ec, 0.6 * pk)
 fx /= np.abs(fx).max() * 1.05
 # ---- music: quiet tension under the cold open, silence on the freeze, a drive under the maps
 M = os.path.join(HERE, "music")
@@ -76,7 +132,11 @@ def place(x, t0, gain, fin=0.3, fout=0.8):
     i0 = int(t0 * SR); L = min(len(x), n - i0); x = x[:L].copy(); k = np.arange(L) / SR
     x *= (np.minimum(1, k / fin) * np.minimum(1, (L / SR - k) / fout))[:, None] * gain; mus[i0:i0 + L] += x
 place(mload("forge.mp3", 0.0, fz), 0.0, 0.7, 1.5, 0.05)
-place(mload("tread.ogg", 2.0, D - SEG["europe"][0]), SEG["europe"][0] - 0.3, 0.9, 0.3, 1.5)
+e0 = SEG["europe"][0]; o0 = SEG["open"][0]; dy = SEG["mistake"][0]; pp = SEG["paper"][0]
+place(mload("tread.ogg", 2.0, o0 - e0 + 0.3), e0 - 0.3, 0.9, 0.3, 0.4)
+place(mload("epic.mp3", 0.0, dy - o0 + 0.5), o0 - 0.1, 0.9, 0.05, 1.2)
+place(mload("tread.ogg", 2.0 + (o0 - e0), pp - dy + 0.5), dy, 0.85, 1.0, 1.2)
+place(mload("forge.mp3", 30.0, D - pp), pp - 0.2, 0.75, 1.0, 2.0)
 mus /= np.abs(mus).max() * 1.1
 bed = np.stack([fx * 0.9 + mus[:, 0] * 0.5, fx * 0.9 + mus[:, 1] * 0.5], 1); bed /= np.abs(bed).max() * 1.05
 with wave.open(f"{OUT}/bed.wav", "wb") as o: o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((bed * 32767).astype("<i2").tobytes())
