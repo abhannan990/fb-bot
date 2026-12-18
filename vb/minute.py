@@ -96,13 +96,34 @@ def fireball(loc, r, seed):
     th = N.new("ShaderNodeMapRange"); L.new(ad.outputs[0], th.inputs[0]); th.inputs[1].default_value = 0.45; th.inputs[2].default_value = 0.8; th.clamp = True
     em = N.new("ShaderNodeMath"); em.operation = "MULTIPLY"; em.name = "emk"; L.new(th.outputs[0], em.inputs[0]); em.inputs[1].default_value = 30; L.new(em.outputs[0], vol.inputs["Emission Strength"])
     dn = N.new("ShaderNodeMath"); dn.operation = "MULTIPLY"; dn.name = "dnk"; L.new(th.outputs[0], dn.inputs[0]); dn.inputs[1].default_value = 3; L.new(dn.outputs[0], vol.inputs["Density"])
-    vol.inputs["Color"].default_value = (0.02, 0.018, 0.016, 1); vol.inputs["Emission Color"].default_value = (1.0, 0.45, 0.12, 1)
+    vol.inputs["Color"].default_value = (0.008, 0.008, 0.008, 1)
+    cr = N.new("ShaderNodeValToRGB"); L.new(th.outputs[0], cr.inputs[0]); E_ = cr.color_ramp.elements
+    E_[0].position = 0.0; E_[0].color = (0.9, 0.12, 0.01, 1); E_[1].position = 1.0; E_[1].color = (1.0, 0.82, 0.45, 1); E_.new(0.5).color = (1.0, 0.42, 0.06, 1)
+    L.new(cr.outputs[0], vol.inputs["Emission Color"]); vol.inputs["Absorption Color"].default_value = (0.0, 0.0, 0.0, 1)
     o.data.materials.append(m); o.scale = (0.01,) * 3; o["r"] = r; return o
+
+def debris(origin, n, t0, seed, up=(0, 0, 1)):
+    """dark chunks thrown out of an explosion (keyed like sparks, but tumbling and slower)"""
+    rng = random.Random(seed); out = []; m = bpy.data.materials.new("debris"); m.use_nodes = True; m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.03, 0.028, 0.025, 1)
+    for k in range(n):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=origin); o = bpy.context.object; o.data.materials.append(m)
+        sz = rng.uniform(0.04, 0.16); o["sz"] = (sz, sz * rng.uniform(0.4, 1.2), sz * rng.uniform(0.2, 0.8))
+        d = Vector((rng.gauss(0, 1), rng.gauss(0, 1), abs(rng.gauss(0, 1)) + 0.6)).normalized() + Vector(up) * 0.5
+        out.append((o, Vector(origin), d.normalized() * rng.uniform(5, 13), t0, rng.uniform(1.0, 1.8), Vector((rng.uniform(-14, 14), rng.uniform(-14, 14), rng.uniform(-14, 14)))))
+    return out
+
+def key_debris(D, t):
+    for o, p0, v, ts, lf, w in D:
+        u = t - ts
+        if 0 <= u <= lf:
+            p = p0 + v * u + Vector((0, 0, -4.9 * u * u)); p.z = max(p.z, 0.05); o.location = p; o.rotation_euler = (w.x * u, w.y * u, w.z * u); o.scale = o["sz"]
+        else: o.location = p0; o.scale = (0, 0, 0)
+        o.keyframe_insert("location"); o.keyframe_insert("rotation_euler"); o.keyframe_insert("scale")
 
 def key_fireball(o, t, t0):
     u = t - t0; m = o.active_material; N = m.node_tree.nodes; r = o["r"]
     if u < 0: s = 0.01; e = 0; d = 0
-    else: s = r * (0.25 + 0.75 * (1 - math.exp(-u / 0.18))) * (1 + 0.25 * u); e = 30 * math.exp(-u / 0.06); d = 1.6 * min(1, u / 0.15) * math.exp(-u / 1.5)
+    else: s = r * (0.3 + 0.7 * (1 - math.exp(-u / 0.16))) * (1 + 0.35 * u); e = o.get("e0", 22) * math.exp(-u / o.get("dec", 0.11)); d = o.get("d0", 5.0) * min(1, u / 0.08) * math.exp(-u / o.get("ddec", 2.5))
     o.scale = (s, s, s * 1.1); o.location.z = o.get("z0", o.location.z) + 0.6 * max(u, 0); o["z0"] = o.get("z0", o.location.z)
     N["emk"].inputs[1].default_value = e; N["dnk"].inputs[1].default_value = d
     o.keyframe_insert("scale"); o.keyframe_insert("location"); N["emk"].inputs[1].keyframe_insert("default_value"); N["dnk"].inputs[1].keyframe_insert("default_value")
@@ -151,11 +172,23 @@ def finish(cam, cam_d, objs):
             for fc in t10.fcurves(ad.action):
                 for k in fc.keyframe_points: k.interpolation = "LINEAR"
 
+def asol(clip, loc, rotz, start=1, speed=1.0, frm=None, name="sol"):
+    """animated soldier; rotz as for the static soldier (mesh faces -y at 0)"""
+    import soldier
+    rifle = "hand" if clip in ("fb_sprint", "walk_in", "vb_duckrun", "vb_dive", "scared", "st_duck", "sneak", "vb_climbdown") else "back"
+    try: return soldier.make({}, clip, loc, rotz - math.pi / 2, start=start, speed=speed, frm=frm, name=name, rifle=rifle)
+    except FileNotFoundError: return None
+def clip(*names):
+    import soldier
+    for n in names:
+        try: soldier.bvh_path(n); return n
+        except FileNotFoundError: pass
+
 # ---------- shots ----------
 def build(G, shot):
     S = bpy.context.scene; N = LEN[shot]; S.render.fps = FPS; S.frame_start = 1; S.frame_end = N
     look, cam, cam_d, load_glb, _sol = G["look"], G["cam"], G["cam_d"], G["load_glb"], G["_sol"]
-    anim = []; sp = []; fb = []; flashes = []; tg = piv = tur = None; wheels = []; x_of = None
+    anim = []; sp = []; fb = []; flashes = []; deb = []; tg = piv = tur = None; wheels = []; x_of = None
     if shot in ("m_pan", "m_hill", "m_hill2"): hill(G)
     if shot == "m_crew":   # medium shot: crewman by his Cromwell (as the approved still)
         load_glb("cromwell", 6.4, (4, -1.0, 0), math.radians(-20)); load_glb("cromwell", 6.4, (15, -1.0, 0), 0); load_glb("cromwell", 6.4, (24.5, -1.0, 0), 0)
@@ -164,9 +197,13 @@ def build(G, shot):
         al.rotation_euler = (Vector((0.9, 0.9, 1.6)) - al.location).to_track_quat("-Z", "Y").to_euler()
     if shot in ("m_street", "m_cafe", "m_pan"):   # the column parked, crews out
         for xx, yy, rz in ((4, -1.0, 0), (13.5, -1.0, 0), (23, -1.0, 0), (32.5, -1.0, 0.05), (42, -1.1, -0.04), (51.5, -1.0, 0)): load_glb("cromwell", 6.4, (xx, yy, 0), rz)
-        for (sx, sy, rz) in (((0.6, -2.7, 1.9), (2.4, -3.0, -2.3)) if shot != "m_cafe" else ()) + ((10.5, -2.8, 1.4), (17.5, 1.1, 3.3), (27, -3.1, 1.2), (36.5, 1.2, 2.9)): _sol((sx, sy, 0.08 if abs(sy) > 2.5 else 0), rz)
+        CL = [clip("explain"), clip("br_shrug"), clip("vb_smoke", "ch_ask"), clip("vb_point", "fb_point"), clip("ck_drink"), clip("bw_look")]
+        for k, (sx, sy, rz) in enumerate((((0.6, -2.7, 1.9), (2.4, -3.0, -2.3)) if shot != "m_cafe" else ()) + ((10.5, -2.8, 1.4), (17.5, 1.1, 3.3), (27, -3.1, 1.2), (36.5, 1.2, 2.9))):
+            if k < 4: asol(CL[k % len(CL)], (sx, sy, 0.08 if abs(sy) > 2.5 else 0), rz, start=1 - 13 * k, name="st%d" % k)
+            else: _sol((sx, sy, 0.08 if abs(sy) > 2.5 else 0), rz)
     if shot == "m_cafe":
-        for (sx, sy, rz) in ((7.6, -3.5, 2.6), (8.7, -3.2, -0.5), (10.2, -3.55, 1.7)): _sol((sx, sy, 0.08), rz)
+        for k, ((sx, sy, rz), cn) in enumerate(zip(((7.6, -3.5, 2.6), (8.7, -3.2, -0.5), (10.2, -3.55, 1.7)), (clip("ck_drink"), clip("explain"), clip("vb_smoke", "br_shrug")))):
+            asol(cn, (sx, sy, 0.08), rz, start=1 - 17 * k, name="cafe%d" % k)
     if shot in ("m_hill", "m_hill2"):
         z = hz(TX, TY); tg, piv, tur, wheels = tiger(G, (TX, TY, z)); pass
         G["smoke"]((40, 0, 0), 6, 18, 0.12, 0.35, 21)   # morning haze over the town
@@ -183,6 +220,8 @@ def build(G, shot):
         flg = [o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "POINT"][-1]
         HIT = Vector((22.6, -2.2, 1.25)); sp = sparks(HIT, 45, 0.35, 5, normal=(1, 0.2, 0.4), speed=(5, 13)); f1 = flash_light(HIT + Vector((0.6, 0, 0.3)))
         ball = fireball((19.6, -2.6, 2.4), 2.4, 1); fb.append((ball, 0.48)); flashes.append((f1, 0.35, 9000))
+        b2 = fireball((20.4, -2.1, 1.8), 1.5, 7); fb.append((b2, 0.52)); deb = debris(Vector((19.8, -2.5, 2.0)), 26, 0.48, 3)
+        asol(clip("vb_duckrun", "scared"), (14.5, 1.9, 0), 2.6, start=4, name="panic1"); asol(clip("vb_dive", "st_duck"), (16.2, 0.6, 0), 2.2, start=6, name="panic2")
         f2 = flash_light((19.6, -2.6, 3.0), (1, 0.55, 0.2)); flashes.append((f2, 0.48, 7000))
     if shot == "m_bounce":
         burning(G, (20, -2.5, 0), math.radians(200), 2); burning(G, (6, -2.2, 0), math.radians(172), 6, big=False)
@@ -211,9 +250,10 @@ def build(G, shot):
                 mz, dv = muzzle(tur, piv); MZ = mz
                 fm, fe = emis("muzzle", (1.0, 0.55, 0.2), 0)
                 bpy.ops.mesh.primitive_uv_sphere_add(radius=0.3, location=mz + dv * 0.45); ms = bpy.context.object; ms.scale = (2.2, 0.75, 0.75); ms.rotation_euler.z = math.atan2(dv.y, dv.x); ms.data.materials.append(fm)
-                fl3 = flash_light(mz + dv * 0.6); flashes.append((fl3, T0, 4000)); ring = G["smoke"]((mz.x + dv.x * 1.6, mz.y, mz.z - 0.8), 0.45, 1.6, 0.35, 0.5, 17); ring.scale = (0.01,) * 3
+                fl3 = flash_light(mz + dv * 0.6); flashes.append((fl3, T0, 4000)); mb = fireball(mz + dv * 0.9, 0.9, 11); mb["e0"] = 80; mb["dec"] = 0.05; mb["d0"] = 0.6; mb["ddec"] = 0.5; fb.append((mb, T0))
+                deb = debris(Vector((mz.x + dv.x * 2.5, mz.y, 0.1)), 14, T0, 12)  # ground grit kicked up by the blast ring = G["smoke"]((mz.x + dv.x * 1.6, mz.y, mz.z - 0.8), 0.45, 1.6, 0.35, 0.5, 17); ring.scale = (0.01,) * 3
                 sp = sparks(mz + dv * 0.3, 25, T0, 9, normal=dv, speed=(8, 20), life=(0.08, 0.25), spread=0.5)
-            on = 0 <= t - T0 < 2.5 / FPS; fe.inputs["Strength"].default_value = 22 if on else 0; fe.inputs["Strength"].keyframe_insert("default_value"); ms.scale = (2.2, 0.75, 0.75) if on else (0, 0, 0); ms.keyframe_insert("scale")
+            on = 0 <= t - T0 < 2.5 / FPS; fe.inputs["Strength"].default_value = 14 if on else 0; fe.inputs["Strength"].keyframe_insert("default_value"); ms.scale = (1.2, 0.35, 0.35) if on else (0, 0, 0); ms.keyframe_insert("scale")
             u = t - T0; ring.scale = (0.01,) * 3 if u < 0 else (1 + 1.0 * min(u, 1.2), 1 + 1.0 * min(u, 1.2), 1 + 0.6 * min(u, 1.2)); ring.location.x = mz.x + dv.x * (1.6 + 1.5 * max(u, 0)); ring.keyframe_insert("scale"); ring.keyframe_insert("location")
             rec = -0.035 * math.exp(-max(u, 0) / 0.18) * math.sin(max(u, 0) * 18) if u >= 0 else 0
             tg.rotation_euler = (0, rec, math.radians(-90)); tg.keyframe_insert("rotation_euler")
@@ -247,7 +287,7 @@ def build(G, shot):
         for L, t0, e in flashes:
             u = t - t0; L.data.energy = 0 if u < 0 else e * math.exp(-u / 0.06); L.data.keyframe_insert("energy")
         for o, t0 in fb: key_fireball(o, t, t0)
-        key_sparks(sp, t); key_fx(nodes, t, lights)
+        key_sparks(sp, t); key_fx(nodes, t, lights); key_debris(deb, t)
         cam.keyframe_insert("location"); cam.keyframe_insert("rotation_euler"); cam_d.keyframe_insert("lens")
         if cam_d.dof.use_dof: cam_d.dof.keyframe_insert("focus_distance")
     finish(cam, cam_d, [o for o in bpy.data.objects])
