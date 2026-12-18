@@ -1,0 +1,55 @@
+{
+ "title": "The Bridges on Euro Notes Didn't Exist",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Which real bridge is printed on your euro note?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "None of them. The bridges were made up.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Each note shows a building style, like Roman arches or modern glass.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So no single country got its landmark on everyone's money.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then a Dutch town built all seven bridges for real.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Now you can walk across your money.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So which bridge is really on your note?",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
