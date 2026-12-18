@@ -1,7 +1,7 @@
 """Villers-Bocage full video: chapter shots f_* (local frames 1..N at 24 fps, every value keyframed). Built inside vb/town.py (G = its globals).
 Reuses the helpers of minute.py (hill, tiger, fire, soldiers)."""
 import bpy, math, random
-from mathutils import Vector
+from mathutils import Vector, Matrix
 import minute as M
 FPS = 24
 LEN = {"f_dawn": 132, "f_tea": 108, "f_cup": 84, "f_barrel": 96, "f_hatch": 108, "f_bocage": 120, "f_hedge": 96, "f_column": 108, "f_flags": 96, "f_hatch2": 96, "f_night": 108, "f_broken": 108}
@@ -135,6 +135,14 @@ def build(G, shot):
             bmesh.ops.delete(bm, geom=kill, context="VERTS"); bm.to_mesh(o.data); bm.free()
         for o in [o for o in bpy.data.objects if o.name.startswith("Icosphere")]: bpy.data.objects.remove(o)
     if shot in ("f_bocage", "f_hedge"): bocage(G)
+    if shot == "f_hedge":   # a gap in the leaves, and a rifle barrel slides out of it: someone is there
+        for o in [o for o in bpy.data.objects if o.type in ("MESH", "EMPTY") and o.parent is None and abs(o.location.x + 148.4) < 1.3 and 58.5 < o.location.y < 61.5 and o.name != "bank"]:
+            if (o.dimensions.z if o.type == "MESH" else 4) < 6: bpy.data.objects.remove(o, do_unlink=True)
+        stl = bpy.data.materials.new("rifle"); stl.use_nodes = True; P_ = stl.node_tree.nodes["Principled BSDF"]; P_.inputs["Base Color"].default_value = (0.03, 0.03, 0.035, 1); P_.inputs["Metallic"].default_value = 0.9; P_.inputs["Roughness"].default_value = 0.35
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.014, depth=0.9, location=(0, 0, 0)); rif = bpy.context.object; rif.data.materials.append(stl)
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.022, depth=0.08, location=(0, 0, 0.45)); mz = bpy.context.object; mz.data.materials.append(stl); mz.parent = rif
+        bpy.ops.object.light_add(type="AREA", location=(-150.2, 55.6, 3.2)); al = bpy.context.object; al.data.size = 5; al.data.energy = 900; al.data.color = (1, 0.86, 0.66)
+        al.rotation_euler = (Vector((-149.5, 60.5, 2.0)) - al.location).to_track_quat("-Z", "Y").to_euler()
     movers = []
     if shot == "f_column":   # the column rolls in from the west, head-on, low on the road
         column_road(G)
@@ -170,7 +178,10 @@ def build(G, shot):
         elif shot == "f_bocage":   # a Cromwell nosed up against a hedgerow bank it cannot see over
             u = sm(t / (N / FPS)); c = Vector((-157.5 + 2.5 * u, 45.5 + 1.0 * u, 1.1 + 0.5 * u)); look(c, Vector((-150.0, 58.0, 2.6)), 26, 5.6, 10)
         elif shot == "f_hedge":   # the driver's view: a wall of earth and leaves, nothing beyond
-            u = t / (N / FPS); c = Vector((-150 + 0.2 * math.sin(t * 0.9), 56.9 + 0.25 * u, 1.6)); look(c, Vector((-150.5 + 3 * math.sin(t * 0.7), 64, 2.6)), 24)
+            u = t / (N / FPS); c = Vector((-150.2 + 0.15 * math.sin(t * 0.9), 55.8 + 0.4 * u, 1.55)); look(c, Vector((-149.0 + 0.4 * math.sin(t * 0.7), 62, 2.2)), 20)
+            e = sm((t - 1.6) / 1.6); rp = Vector((-149.3 + 0.35 * e, 58.0 - 0.6 * e, 2.05)); rif.location = rp
+            dv = c - rp; dv.z = 0; dv = Matrix.Rotation(math.radians(-42), 3, "Z") @ dv.normalized(); dv.z = -0.06
+            rif.rotation_euler = dv.to_track_quat("Z", "Y").to_euler(); rif.scale = (1.7, 1.7, 1.0); rif.keyframe_insert("location"); rif.keyframe_insert("rotation_euler")
         elif shot == "f_column":
             for k, mv in enumerate(movers):
                 x = -70 - 13 * k + 4.2 * t; mv.location = (x, mv.location.y, 0.012 * math.sin(t * 11 + k)); mv.rotation_euler.y = 0.006 * math.sin(t * 7 + k); mv.keyframe_insert("location"); mv.keyframe_insert("rotation_euler")

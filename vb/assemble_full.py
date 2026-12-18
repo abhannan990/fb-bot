@@ -100,19 +100,38 @@ def subs(img, E, T):
             img.alpha_composite(ov); x += wd
         return
 
+
+# ---------------------------------------------------------------- motion rules (vb/MOTION_RULES.md)
+def eob(x, k=1.7):   # ease-out-back: overshoots a little, then settles
+    x = max(0.0, min(1.0, x)) - 1; return 1 + x * x * ((k + 1) * x + k)
+def mt(img, xy, txt, fname, size, col, u, kind="rise", dur=0.32, left=99.0, outd=0.2):
+    """text that enters with its own move (slam/rise/drop/slide_l/slide_r), settles, and leaves (fade + drift up) before the cut.
+    u = seconds since its entry, left = seconds until the cut."""
+    if u < 0 or left <= 0: return
+    p = eob(u / dur, 2.2 if kind == "slam" else 1.7); a = min(1.0, u / (dur * 0.45)); q = 1 - min(1.0, left / outd)
+    x, y = xy; s = 1.0
+    if kind == "slam": s = 1.45 - 0.45 * p
+    elif kind == "rise": y += 55 * (1 - p)
+    elif kind == "drop": y -= 60 * (1 - p)
+    elif kind == "slide_l": x -= 140 * (1 - p)
+    elif kind == "slide_r": x += 140 * (1 - p)
+    y -= 22 * q * q; a *= 1 - q
+    shadow_text(img, (x, y), txt, font(fname, max(8, int(size * s))), col, alpha=a)
+
 def title_card(img_bg, k):
     a = np.asarray(img_bg, np.float32) / 255; lum = a.mean(2, keepdims=True); a = (lum * 0.8 + a * 0.2) * 0.35
     im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).convert("RGBA")
-    for i, (txt, sz, y, col) in enumerate((("ONE TIGER", 170, 430, (245, 240, 228)), ("AGAINST AN ARMY", 120, 600, (230, 60, 50)), ("VILLERS-BOCAGE  ·  13 JUNE 1944", 40, 730, (210, 195, 165)))):
-        ai = min(1, max(0, (k - i * 5) / 5)); s = 1 + 0.5 * (1 - ez(ai))
-        if ai > 0: shadow_text(im, (W / 2, y), txt, font("Anton-Regular.ttf" if i < 2 else "Oswald.ttf", int(sz * s)), col, alpha=ai)
+    u = k / FPS   # staggered, each line its own move and speed
+    mt(im, (W / 2, 430), "ONE TIGER", "Anton-Regular.ttf", 170, (245, 240, 228), u, "slam", 0.28)
+    mt(im, (W / 2, 600), "AGAINST AN ARMY", "Anton-Regular.ttf", 120, (230, 60, 50), u - 0.32, "rise", 0.36)
+    mt(im, (W / 2, 730), "VILLERS-BOCAGE  ·  13 JUNE 1944", "Oswald.ttf", 40, (210, 195, 165), u - 0.75, "slide_l", 0.5)
     return im
 
 def frame(E, g):
     T = g / FPS; S = E["segs"]; ev = E["ev"]
     sg = next((s for s in S if s["t0"] <= T < s["t1"]), S[-1]); st = T - sg["t0"]; ts = sg["s0"] + st * sg["sp"]; nm = sg["name"]; L = sg["t1"] - sg["t0"]
     if sg["src"] == "title":
-        im = title_card(Image.fromarray((np.clip(load("f_barrel", 96), 0, 1) * 255).astype(np.uint8)), int(st * FPS))
+        im = title_card(Image.fromarray((np.clip(load("f_hatch", 30), 0, 1) * 255).astype(np.uint8)), int(st * FPS))
         if st < 0.12: im = Image.blend(im.convert("RGB"), Image.new("RGB", (W, H), (255, 245, 225)), 0.85 * (1 - st / 0.12)).convert("RGBA")
         subs(im, E, T); return im.convert("RGB")
     a = src_frame(sg["src"], ts)
@@ -124,6 +143,8 @@ def frame(E, g):
     if sg.get("freeze"): push = 1.0 + 0.05 * ez(st / L)
     cx, cy = 0.5, 0.5
     if sg.get("caen"): push = 1.0 + 0.35 * ez(st / max(L, 0.1)); cx, cy = 0.73, 0.62
+    if sg.get("gap"): push = 1.0 + 0.28 * ez(st / max(L, 0.1)); cx, cy = 0.375, 0.67
+    if nm == "line": push = 1.0 + 0.35 * (1 - ez(st / 0.8)); cx, cy = 0.73, 0.62
     push += bump(T, ev["true"], 0.05, 0.05, 0.6) + bump(T, ev["lie"], 0.08, 0.04, 0.6)
     dx = dy = 0
     if nm == "cup" or nm == "barrel":   # the ground shakes as the Tiger comes
@@ -144,10 +165,10 @@ def frame(E, g):
     if sg.get("date"):   # typewriter place card
         s1 = "13 JUNE 1944"; s2 = "VILLERS-BOCAGE, NORMANDY"; k = int(st * 18)
         shadow_text(img, (W / 2, 140), s1[:k], font("Anton-Regular.ttf", 92), (245, 238, 220), alpha=min(1, (L - st) / 0.3))
-        shadow_text(img, (W / 2, 228), s2[:max(0, k - len(s1))], font("Oswald.ttf", 40), (230, 200, 120), alpha=min(1, (L - st) / 0.3))
+        shadow_text(img, (W / 2, 228 + 30 * (1 - ez((st - 0.85) / 0.4)) if st < 1.3 else 228), s2[:max(0, k - len(s1))], font("Oswald.ttf", 40), (230, 200, 120), alpha=min(1, (L - st) / 0.3))
     if nm == "freeze":
-        for w, t0, col, y in (("TRUE?", ev["true"], (245, 240, 228), 0.36), ("OR A LIE?", ev["lie"], (235, 60, 45), 0.52)):
-            if T >= t0: shadow_text(img, (W / 2, H * y), w, font("Anton-Regular.ttf", int(130 * (1 + 0.4 * max(0, 1 - (T - t0) / 0.12)))), col)
+        mt(img, (W / 2, H * 0.36), "TRUE?", "Anton-Regular.ttf", 130, (245, 240, 228), T - ev["true"], "slam", 0.22, sg["t1"] - T)
+        mt(img, (W / 2, H * 0.52), "OR A LIE?", "Anton-Regular.ttf", 130, (235, 60, 45), T - ev["lie"], "slide_r", 0.3, sg["t1"] - T)
     if sg.get("caen") and T > ev["caen"] - 0.1:   # Caen glows: the day-one target
         u = T - ev["caen"] + 0.1; w_, h_ = W / push, H / push; x0 = min(max(0, cx * W - w_ / 2), W - w_); y0 = min(max(0, cy * H - h_ / 2), H - h_)
         px, py = (CAEN[0] - x0) * push, (CAEN[1] - y0) * push
@@ -155,13 +176,13 @@ def frame(E, g):
         for k in range(3):
             r = 30 + ((u * 60 + k * 40) % 120); al = int(220 * (1 - ((u * 60 + k * 40) % 120) / 120)); od.ellipse([px - r, py - r, px + r, py + r], outline=(255, 210, 60, al), width=6)
         od.ellipse([px - 16, py - 16, px + 16, py + 16], fill=(255, 220, 80, 255)); img.alpha_composite(ov.filter(ImageFilter.GaussianBlur(1)))
-        shadow_text(img, (px, py - 95), "CAEN: DAY ONE TARGET", font("Anton-Regular.ttf", 58), (255, 222, 60), alpha=min(1, u / 0.2))
-        if T > ev["caen"] + 1.6: shadow_text(img, (px, py + 95), "STILL GERMAN", font("Anton-Regular.ttf", 58), (235, 60, 45), alpha=min(1, (T - ev["caen"] - 1.6) / 0.15))
+        mt(img, (px, py - 95), "CAEN: DAY ONE TARGET", "Anton-Regular.ttf", 58, (255, 222, 60), u - 0.15, "drop", 0.4, sg["t1"] - T)
+        mt(img, (px, py + 95), "STILL GERMAN", "Anton-Regular.ttf", 58, (235, 60, 45), T - ev["caen"] - 1.6, "slam", 0.22, sg["t1"] - T)
     if sg.get("label") and T > ev["bocage_w"] - 0.1:
-        u = T - ev["bocage_w"] + 0.1; shadow_text(img, (W / 2, 160), sg["label"], font("Anton-Regular.ttf", int(120 * (1 + 0.4 * max(0, 1 - u / 0.15)))), (255, 222, 60), alpha=min(1, u / 0.1))
+        mt(img, (W / 2, 160), sg["label"], "Anton-Regular.ttf", 120, (255, 222, 60), T - ev["bocage_w"] + 0.1, "rise", 0.34, sg["t1"] - T)
     if sg.get("gap") and T > ev["gap_w"] - 0.2:
-        shadow_text(img, (W / 2, 150), "A GAP IN THE LINE", font("Anton-Regular.ttf", 96), (255, 222, 60), alpha=min(1, (T - ev["gap_w"] + 0.2) / 0.15))
-        if T > ev["nobody"]: shadow_text(img, (W / 2, 250), "ALMOST NOBODY GUARDING IT", font("Oswald.ttf", 48), (245, 240, 228), alpha=min(1, (T - ev["nobody"]) / 0.15))
+        mt(img, (W / 2, 150), "A GAP IN THE LINE", "Anton-Regular.ttf", 96, (255, 222, 60), T - ev["gap_w"] + 0.2, "slide_l", 0.38, sg["t1"] - T)
+        mt(img, (W / 2, 250), "ALMOST NOBODY GUARDING IT", "Oswald.ttf", 48, (245, 240, 228), T - ev["nobody"], "rise", 0.45, sg["t1"] - T)
     subs(img, E, T)
     return img.convert("RGB")
 
