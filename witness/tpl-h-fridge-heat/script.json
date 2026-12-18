@@ -1,0 +1,55 @@
+{
+ "title": "Your Fridge Doesn't Make Cold",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Does your fridge make cold, or move heat?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "A liquid flows through pipes inside the walls.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Inside, it boils and soaks up heat from your food.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "A pump squeezes that gas, and it gets hot.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Coils on the back let that heat out into the room.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "That's why the back of a fridge feels warm.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So it moves heat out, which answers: does your fridge make cold...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}

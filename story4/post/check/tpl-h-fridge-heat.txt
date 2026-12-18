@@ -1,0 +1,3 @@
+{"file": "tpl-h-fridge-heat.mp4", "dur": 21.62, "fps": 24.0, "frames": 519, "res_med": -0.59, "soft_frac": 0.046, "luma_med": 172.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.73, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 4.8, "first_s_cut": true, "shots": 8, "avg_shot_s": 2.7, "flicker_max": 25.2, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -15.6, "pass": true}
+PASS tpl-h-fridge-heat.mp4
+  - warn FLICKER: brightness jump 25.2 without a cut
