@@ -82,7 +82,7 @@ def plan():
     # ch5 Wittmann
     a = end("5", 0) + 0.1; S_("wittmann", "f_hatch", f_, a, 0.3, 4.4)
     tx(wt("5", 0, 3) - 0.05, "MICHAEL WITTMANN", "slam", 100, Wt, (0.5, 0.12), dur=0.24); tx(wt("5", 0, 6), "TIGER COMMANDER  ·  101ST SS HEAVY TANK BATTALION", "rise", 40, Y, (0.5, 0.21), "Oswald.ttf", 0.45)
-    b = end("5", 1) + 0.1; S_("night", "f_night", a, b, 0.0, 4.45, gain=1.9); tx(a + 0.3, "THE NIGHT BEFORE", "slide_l", 44, Wt, (0.5, 0.08), "Oswald.ttf", 0.45)
+    b = end("5", 1) + 0.1; S_("night", "f_night", a, b, 0.0, 4.45, gain=1.3); tx(a + 0.3, "THE NIGHT BEFORE", "slide_l", 44, Wt, (0.5, 0.08), "Oswald.ttf", 0.45)
     c_ = end("5", 2) + 0.15; S_("onetiger", "hill", b, c_, 2.2, 2.2, push=(1.5, 0.92, 0.34))
     d_ = end("5", 3) + 0.1; S_("armour", "m_bounce", c_, d_, 0.0, 2.2); tx(wt("5", 3, 7), "FRONT ARMOUR: 100 mm", "slide_r", 84, Wt, (0.5, 0.13), dur=0.4)
     e_ = end("5", 4) + 0.1; S_("gun", "m_sight", d_, e_, 0.0, 1.95, sight=1); tx(wt("5", 4, 3) - 0.05, "88 mm GUN", "slam", 110, Y, (0.5, 0.10), dur=0.22); tx(wt("5", 4, 12), "DEADLY AT MORE THAN 1 KM", "rise", 46, Wt, (0.5, 0.19), "Oswald.ttf", 0.45)
@@ -98,7 +98,7 @@ def plan():
     g2 = end("6", 6) + 0.1; S_("rampage", "a_rampage", f2, g2, 0.0, 6.45)
     h2 = end("6", 7) + 0.1; S_("run", "a_run", g2, h2, 0.0, 3.95)
     i2 = end("6", 8) + 0.1; S_("reverse", "a_reverse", h2, i2, 0.0, 4.95)
-    j2 = end("6", 9) + 0.6; S_("wrecks", "a_wrecks", i2, j2, 0.0, 5.45); tx(wt("6", 9, 3), "UNDER 15 MINUTES", "slam", 110, Y, (0.5, 0.13), dur=0.22)
+    j2 = end("6", 9) + 0.6; S_("wrecks", "a_wrecks", i2, j2, 1.25, 5.45); tx(wt("6", 9, 3), "UNDER 15 MINUTES", "slam", 110, Y, (0.5, 0.13), dur=0.22)
     # ch6b Captain Dyas
     a = wt("6b", 0, 13) - 0.1; S_("dyas", "m_street", j2, a, 1.0, 3.3); tx(wt("6b", 0, 3) - 0.05, "CAPT. PAT DYAS", "slide_l", 84, Wt, (0.5, 0.12), dur=0.4)
     b = end("6b", 0) + 0.1; S_("past", "a_rampage", a, b, 1.5, 3.4)
@@ -129,7 +129,7 @@ def plan():
     # ch9 the legend
     a = end("9", 1) + 0.1; S_("paper", "paper", i2, a, 0.0, a - i2)
     b = end("9", 2) + 0.15; S_("fact", "paper", a, b, a - i2, a - i2 + (b - a), stamps=[wt("9", 2, 2), wt("9", 2, 5), wt("9", 2, 9)])
-    c_ = end("9", 3) + 0.1; S_("loss", "a_wrecks", b, c_, 0.0, 5.45, count=(wt("9", 3, 7), 20, "+", "BRITISH TANKS LOST"))
+    c_ = end("9", 3) + 0.1; S_("loss", "a_wrecks", b, c_, 1.25, 5.45, count=(wt("9", 3, 7), 20, "+", "BRITISH TANKS LOST"))
     d_ = end("9", 4) + 0.2; S_("bomb", "f_dawn", c_, d_, 0.5, 4.5, bomb=wt("9", 4, 3)); tx(c_ + 0.2, "30 JUNE 1944", "slide_l", 44, Wt, (0.5, 0.08), "Oswald.ttf", 0.45)
     e_ = end("9", 5) + 0.2; S_("august", "map", d_, e_, 12.55, 12.55, cross=wt("9", 5, 9)); tx(wt("9", 5, 0), "8 AUGUST 1944", "slide_l", 80, Wt, (0.5, 0.12), dur=0.4)
     f_ = end("9", 6) + 0.5; S_("last", "f_hatch", e_, f_, 0.3, 4.4, dim=0.35)

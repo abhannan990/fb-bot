@@ -101,7 +101,7 @@ def build(G, shot):
     tg = piv = tur = None; wheels = []; tea = None; mg = None
     if shot in ("f_dawn", "f_tea", "f_cup", "f_barrel", "f_hatch"): morning(G, elev=24, az=215, energy=5.5)
     if shot == "f_night":   # moonlight: cold, dim, low
-        morning(G, elev=22, az=140, warm=(0.55, 0.65, 1.0), energy=0.9, bg=0.07)
+        morning(G, elev=24, az=255, warm=(0.6, 0.7, 1.0), energy=1.5, bg=0.10)
     if shot in ("f_dawn", "f_hatch", "f_hatch2", "f_broken"): M.hill(G)
     if shot in ("f_dawn", "f_tea", "f_cup"): column(G)
     if shot in ("f_dawn", "f_hatch", "f_barrel"): mist(G, dens=0.006 if shot == "f_barrel" else 0.03)
