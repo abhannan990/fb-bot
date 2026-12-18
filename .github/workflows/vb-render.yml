@@ -50,6 +50,7 @@ jobs:
             story4/assets/polyhaven/tex/yellow_stone_wall
             story4/assets/polyhaven/tex/dry_ground_01
             story4/assets/polyhaven/tex/wood_planks_dirt
+            story4/assets/polyhaven/tex/muddy_tracks
             story3/assets/sketchfab/bicycle.glb
             story3/assets/sketchfab/brit_soldier_a.glb
             story3/assets/sketchfab/cart_horse.glb
@@ -58,6 +59,8 @@ jobs:
             story3/assets/sketchfab/poplar_lombardy.glb
             story3/assets/sketchfab/tiger1_miron.glb
             story3/assets/sketchfab/german_black.glb
+            story3/assets/sketchfab/firefly.glb
+            story3/assets/sketchfab/carrier.glb
             story3/assets/sketchfab/trees_collection.glb
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5

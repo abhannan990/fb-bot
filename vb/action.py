@@ -74,7 +74,7 @@ def build(G, shot):
     F.morning(G, elev=34, az=200, energy=6.5, bg=1.3); fx = FX(); tg = piv = tur = None; wheels = []; extra = {}
     if shot in ("a_alongside", "a_firefly", "a_rampage", "a_run", "a_wrecks", "a_barn", "a_stalk"): cars = road_scene(G, carriers=0 if shot == "a_stalk" else 7)
     if shot == "a_alongside":   # from the column: the Tiger running alongside, fifty yards away, beyond the hedge
-        tg, piv, tur, wheels = M.tiger(G, (-96, 22, 0)); _sol((-101.0, -1.3, 0.55), 2.0)
+        tg, piv, tur, wheels = M.tiger(G, (-96, 22, 0)); M.asol(M.clip("vb_radio", "vb_point"), (-101.2, 1.9, 0), math.pi - 0.5, start=-10, name="oconnor")
         rng = random.Random(4)
         for k in range(26): G["real_tree"](rng.uniform(-200, -40), rng.uniform(38, 70), rng.uniform(10, 17))
     if shot == "a_firefly":   # the Firefly is hit and burns across the road
@@ -88,7 +88,7 @@ def build(G, shot):
             extra["shots"].append((tt, target)); fx.boom(target, tt + 0.08, 2.0, seed=10 + k)
     if shot == "a_run":   # men jump from their vehicles and run for the ditches and doorways
         fx.fire((-90, -1.4, 1.2), 0.0, 21, 0.9); fx.fire((-99, -1.25, 1.2), 0.0, 22, 0.9)
-        for k, (x, y, rz, cl, st) in enumerate(((-93.5, -3.6, 1.9, "vb_duckrun", 1), (-95.5, -2.9, 1.6, "vb_run2", -6), (-91.5, -4.2, 2.1, "vb_duckrun", -14))):
+        for k, (x, y, rz, cl, st) in enumerate(((-98.5, -3.2, 1.9, "vb_duckrun", 1), (-100.5, -2.6, 1.6, "vb_run2", -6), (-97.0, -4.0, 2.1, "vb_run2", -14))):
             M.asol(M.clip(cl, "vb_duckrun", "fb_sprint"), (x, y, 0), rz, start=st, name="run%d" % k)
     if shot == "a_reverse":   # a Cromwell reverses away painfully slowly, fires twice, is hit
         F.column_road(G); cr = load_glb("cromwell", 6.4, (-20, -0.3, 0), math.pi); extra["cr"] = cr
@@ -131,7 +131,7 @@ def build(G, shot):
             sh = sum((M.shake(t, tt, 0.05) for tt, _ in extra["shots"]), Vector((0, 0, 0)))
             c = Vector((x + 8.5, 5.6, 4.6)) + sh; look(c, Vector((x - 12, -1.0, 0.8)), 26, None)
         elif shot == "a_run":
-            u = t / (N / FPS); c = Vector((-88.0 + 0.6 * u, -6.2, 1.4)); look(c, Vector((-95, -2.8, 1.1)), 32, 4.0, 6.5)
+            u = t / (N / FPS); c = Vector((-86.0 + 0.6 * u, -5.4, 1.7)); look(c, Vector((-98, -2.6, 1.0)), 30, 5.6, 12.5)
         elif shot == "a_reverse":
             cr = extra["cr"]; x = -20 - 0.6 * min(t, 4.05); cr.location = (x, -0.3, 0.008 * math.sin(t * 13)); cr.keyframe_insert("location")
             sh = M.shake(t, 1.1, 0.03) + M.shake(t, 2.6, 0.03) + M.shake(t, 4.05, 0.09)
