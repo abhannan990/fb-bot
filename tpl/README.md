@@ -18,6 +18,8 @@ reelcheck and queues every reel that passes. Military and What If are NOT templa
 ## What wins (growth check 18 Dec, views after 1-2 days)
 - Top reels: inside the human body (calf cramp 4,031; knuckle-cracking doctor 2,900) and one real person in trouble ($2 bill kid sent to police 1,893). Plain object facts sit at ~1,100-1,300.
 - So at least 3 of each channel's 6 daily specs should be about what an object/food/sport DOES TO YOUR BODY, or one real, named, checkable person story. Title says "your" body part or the person ("Why Spicy Food Makes Your Nose Run", "The Fan Who ...").
+- Topic lock: every spec stays inside its channel's one niche (money / football / kitchen science / how objects work). No off-niche "fun" topics: mixed niches keep a channel in the 5-10 views jail.
+- Outliers first: prefer a topic that already beat its channel's average 5-10x on a small channel (research/shorts/scan.json, lab/scan/out/scan.json), told from a better angle; never copy the title.
 
 ## Spec format
 ```json
