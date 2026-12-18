@@ -1,3 +1,4 @@
+blob 5226198d60-ef3cb243-r previews/reels3/tpl-f-nine-fifteen.mp4
 {"file": "tpl-f-nine-fifteen.mp4", "dur": 21.17, "fps": 24.0, "frames": 508, "res_med": -0.76, "soft_frac": 0.094, "luma_med": 160.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.82, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 3.29, "first_s_cut": false, "shots": 6, "avg_shot_s": 3.53, "flicker_max": 20.0, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.6, "start_db": -17.0, "pass": true}
 PASS tpl-f-nine-fifteen.mp4
   - warn SLOW EDIT: average shot 3.53 s

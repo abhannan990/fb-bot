@@ -1,3 +1,4 @@
+blob d2d3251c4d-ef3cb243-r previews/reels3/tpl-h-scale-cell.mp4
 {"file": "tpl-h-scale-cell.mp4", "dur": 20.12, "fps": 24.0, "frames": 483, "res_med": -0.66, "soft_frac": 0.049, "luma_med": 159.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.77, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 2.59, "first_s_cut": false, "shots": 7, "avg_shot_s": 2.88, "flicker_max": 19.3, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -15.2, "pass": true}
 PASS tpl-h-scale-cell.mp4
   - warn FLICKER: brightness jump 19.3 without a cut
