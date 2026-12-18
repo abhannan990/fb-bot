@@ -38,3 +38,4 @@ vb_duckrun | 5 | A soldier standing relaxed hears a loud explosion, flinches and
 vb_point | 5 | A soldier suddenly points up and to his left with his right arm outstretched, shouting, his left hand waving others forward, his body tense and urgent.
 vb_dive | 4 | A man runs two steps and throws himself forward onto the ground, landing flat on his stomach with his arms covering his head.
 vb_smoke | 6 | A relaxed soldier stands leaning slightly, brings his right hand to his mouth as if smoking a cigarette, lowers it, laughs and talks with someone beside him, gesturing with his hand.
+# rerun 0342

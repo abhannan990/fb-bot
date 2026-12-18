@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Kimodo on a CPU machine (GitHub runner / container): ungated Llama-3-8B mirror for the LLM2Vec text encoder, swap for the 16 GB weights.
 set -euo pipefail
-pip install -q torch "kimodo @ git+https://github.com/nv-tlabs/kimodo.git" huggingface_hub
+pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu && pip install -q "kimodo @ git+https://github.com/nv-tlabs/kimodo.git" huggingface_hub
 python - <<'PY'
 from huggingface_hub import snapshot_download
 import json
