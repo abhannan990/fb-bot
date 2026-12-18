@@ -1,0 +1,55 @@
+{
+ "title": "Why a Safety Match Needs Its Own Box",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does a safety match only light on its own box?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The red head holds a chemical full of oxygen.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The brown strip on the box holds red phosphorus.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Striking makes heat, and a speck of phosphorus catches fire.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "That spark lights the head, which lights the wood.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Strike it on a wall and nothing happens.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Keeping them apart is why a match only lights on its box...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
