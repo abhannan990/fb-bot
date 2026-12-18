@@ -1,0 +1,55 @@
+{
+ "title": "Why Sticky Tape Unrolls So Easily",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why doesn't a roll of tape glue itself shut?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "One side is covered in glue.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But the back gets a thin slippery coating.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The glue barely grips that coating.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So each layer peels off the roll cleanly.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Yet it sticks hard to a box.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "One slippery back, and that's why the roll never glues itself shut...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
