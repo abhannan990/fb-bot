@@ -42,3 +42,7 @@ vb_smoke | 6 | A relaxed soldier stands leaning slightly, brings his right hand 
 vb_radio | 5 | A soldier standing grabs a radio handset with his right hand, presses it to his ear and mouth and shouts urgently into it, leaning forward, his left hand pointing to the side.
 vb_run2 | 4 | A soldier sprints forward fast in panic, slightly crouched, looking back over his shoulder once.
 vb_crawlout | 5 | A man climbs up and out of a hatch, rolls over the edge, drops to the ground and crawls away quickly on hands and knees.
+# 18 Dec fall reel (Alkemade)
+fl_freefall | 5 | A man falls through the air in free fall, body tumbling slowly, arms and legs flailing wildly in panic, head turning.
+fl_snowwake | 6 | A man lying on his back in deep snow slowly wakes up, lifts his head, groans, sits up holding his knee in pain and looks up at the sky in disbelief.
+fl_gunner | 5 | A seated man in a cramped turret panics, looks over his shoulder at fire behind him, shields his face with his arm, then grabs a handle and pushes himself backwards out of his seat.

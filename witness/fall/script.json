@@ -1,0 +1,114 @@
+{
+ "title": "He Fell 18,000 Feet Without a Parachute and Lived",
+ "duration": 27.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "His parachute was on fire. So he jumped without it.",
+   "at": 0.15,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "March nineteen forty-four. Nicholas Alkemade, rear gunner of a burning Lancaster bomber.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Eighteen thousand feet. Burn, or fall.",
+   "at": 6.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He fell at two hundred kilometres an hour.",
+   "at": 8.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Young pine branches bent and slowed him down.",
+   "at": 11.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then deep snow caught him.",
+   "at": 14.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He woke up with a twisted knee. Not one broken bone.",
+   "at": 16.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The Germans called him a liar, a spy who hid his parachute.",
+   "at": 19.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Then they found it in the wreck, burned, still packed.",
+   "at": 22.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "Because that night,",
+   "at": 25.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_lewis",
+   1.0
+  ]
+ },
+ "fx": {}
+}
