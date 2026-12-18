@@ -33,6 +33,7 @@ jobs:
           sparse-checkout: |
             vb
             reels3/tiger/fonts
+            reels3/lib/mocap/kimodo
             story4/assets/polyhaven/hdri/kloppenheim_07_puresky_2k.hdr
             story4/assets/polyhaven/tex/ceramic_roof_01
             story4/assets/polyhaven/tex/cobblestone_floor_01
