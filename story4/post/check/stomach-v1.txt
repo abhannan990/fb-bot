@@ -1,0 +1,4 @@
+blob 167b922dc7-ef3cb243-r previews/reels3/stomach-v1.mp4
+{"file": "stomach-v1.mp4", "dur": 30.0, "fps": 24.0, "frames": 720, "res_med": -0.76, "soft_frac": 0.033, "luma_med": 130.2, "dark_frac": 0.004, "black_run_s": 0.0, "noise_med": 0.78, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 5.33, "first_s_cut": false, "shots": 13, "avg_shot_s": 2.31, "flicker_max": 20.8, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.5, "start_db": -16.1, "pass": true}
+PASS stomach-v1.mp4
+  - warn FLICKER: brightness jump 20.8 without a cut
