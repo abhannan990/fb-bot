@@ -92,7 +92,7 @@ def m_zoom(t, dur):
 def m_swap(t, dur):
     cam = camlerp((52.0, 31.0, 5200), (52.3, 30.0, 4400), ez(t / dur))
     img = base(cam, {"Ukraine": (98, 112, 88), "Belarus": (110, 100, 70), "Russia": (90, 70, 70)}, 1)
-    for s_, ll in (("UKRAINE", (49.6, 31.0)), ("BELARUS", (53.2, 26.6)), ("RUSSIA", (54.0, 36.0))):
+    for s_, ll in (("UKRAINE", (49.6, 31.0)), ("BELARUS", (52.6, 26.6)), ("RUSSIA", (54.0, 36.0))):
         txt(img, cam(merc(*ll)), s_, font("Anton-Regular.ttf", 56), (235, 235, 225), ez(t / 0.5))
     # two streams of dots meeting at a point in Belarus near the border
     meet = cam(merc(51.9, 29.6)); ua = cam(merc(50.45, 30.52)); ru = cam(merc(54.6, 33.0))
