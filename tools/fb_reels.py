@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Post the next cooking reel to a Facebook page as a Reel (My Daily Life, 18 Dec).
+"""Post the next queued reel to a Facebook page as a Reel (My Daily Life = cooking, Asma 6 = military; 18 Dec).
 
 Queue = story4/post/cricket.json on claude/explainer-shorts (the AH CRICKET cooking queue), in order.
 A reel is skipped once a reel with the same title is on the page. Posts only when the page's last
 reel is at least GAP_H hours old. Never prints a token.
 
 env: FB_USER_TOKEN (user token with pages_manage_posts; the page token is fetched from it),
-     FB_PAGE (page id), QUEUE, GAP_H (default 4), DRY=1 (list only, post nothing)
+     FB_PAGE (page id), QUEUE, GAP_H (default 4), HASHTAGS, DRY=1 (list only, post nothing)
+     LONG_FILE + LONG_TITLE (+ LONG_DESC file): post one normal page video instead (e.g. a 9:16 cut of a long video)
 usage: python3 fb_reels.py  (run from the explainer-shorts checkout so queue file paths resolve)
 """
 import datetime as dt, json, os, re, subprocess, sys, tempfile, textwrap, time, urllib.parse, urllib.request
@@ -90,6 +91,23 @@ if os.environ.get("COVER_FIX"):          # "VIDEO_ID path/to/reel.mp4": set the 
     vid, f = os.environ["COVER_FIX"].split()
     set_cover(vid, f, ptok)
     sys.exit(0)
+if os.environ.get("LONG_FILE"):          # one normal page video (Reels must be <= 90 s)
+    lt = os.environ["LONG_TITLE"]
+    have = gget(f"{page}/videos", ptok, fields="title", limit=100).get("data", [])
+    if any(norm(v.get("title") or "") == norm(lt) for v in have):
+        done("Already on the page: " + lt)
+    desc = open(os.environ["LONG_DESC"]).read() if os.environ.get("LONG_DESC") else lt
+    r = subprocess.run(["curl", "-sS", "-X", "POST", f"https://graph-video.facebook.com/{V}/{page}/videos",
+                        "-F", "source=@" + os.environ["LONG_FILE"] + ";type=video/mp4", "--form-string", "title=" + lt,
+                        "--form-string", "description=" + desc, "--form-string", "published=true",
+                        "--form-string", "access_token=" + ptok], capture_output=True, text=True)
+    out = (r.stdout + r.stderr).replace(ptok, "***")
+    print("video:", out[:400])
+    vid = json.loads(r.stdout).get("id") if r.stdout.strip().startswith("{") else None
+    if not vid:
+        raise SystemExit("Upload failed")
+    print("POSTED", lt, "-> https://www.facebook.com/" + page + "/videos/" + vid)
+    sys.exit(0)
 
 # reels already on the page
 posted, last = [], None
@@ -106,7 +124,17 @@ for _ in range(10):
 print("Reels on page:", len(posted), "| last:", last)
 
 q = json.load(open(os.environ.get("QUEUE", "story4/post/cricket.json")))
-todo = [m for m in q if os.path.exists(m["file"]) and not any(d.startswith(norm(m["title"])) for d in posted)]
+def reel_ok(f):                         # Facebook Reels: vertical, 3-90 s (long 16:9 videos in the queue are skipped)
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration",
+                        "-of", "json", f], capture_output=True, text=True)
+    try:
+        j = json.loads(r.stdout); st = j["streams"][0]
+        return st["height"] > st["width"] and 3 <= float(j["format"]["duration"]) <= 90
+    except Exception:
+        return False
+
+
+todo = [m for m in q if os.path.exists(m["file"]) and not any(d.startswith(norm(m["title"])) for d in posted) and reel_ok(m["file"])]
 print("Waiting to post:", len(todo))
 for m in todo:
     print("  ", m["title"])
@@ -122,7 +150,7 @@ if os.environ.get("DRY") == "1":
 m = todo[0]
 title = re.sub(r"\s*#shorts\b", "", m["title"], flags=re.I).strip()
 tags = " ".join("#" + re.sub(r"\W+", "", t) for t in (m.get("tags") or [])[:2] if 2 < len(re.sub(r"\W+", "", t)) <= 20)
-caption = title + "\n" + (tags + " #food #foodie").strip()     # short, like the hand-posted reels
+caption = title + "\n" + (tags + " " + os.environ.get("HASHTAGS", "#food #foodie")).strip()     # short, like the hand-posted reels
 size = os.path.getsize(m["file"])
 s = call(G + f"{page}/video_reels", {"upload_phase": "start", "access_token": ptok})
 vid = s["video_id"]

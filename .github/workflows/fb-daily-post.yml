@@ -1,43 +1,77 @@
-name: Facebook - post cooking reel to My Daily Life every 4 hours
+name: Facebook - post reels to pages every 4 hours (My Daily Life cooking, Asma 6 military)
 
-# 18 Dec (person): My Daily Life is a food page; post the AH CRICKET cooking reels there (story4/post/cricket.json
-# on claude/explainer-shorts, in queue order) as Facebook Reels, one every 4 h. Reels already on the page are skipped by title.
-# Token: secret FB_DAILY_TOKEN (user token; the page token is fetched from it). Page: var FB_DAILY_PAGE or My Daily Life's id.
-# Pause: Actions variable POST_FB_DAILY = off. Manual run with dry=1 lists the queue and posts nothing.
+# 18 Dec (person): My Daily Life is a food page -> AH CRICKET cooking reels (story4/post/cricket.json).
+# Asma 6 is a military page -> the same Shorts as our Military YouTube channel (story4/post/military.json).
+# Queues live on claude/explainer-shorts; posted in queue order as Facebook Reels, one every 4 h per page.
+# Reels already on a page are skipped by title; long 16:9 queue entries are skipped (Reels = vertical, <= 90 s).
+# Token: secret FB_DAILY_TOKEN (user token; page tokens are fetched from it).
+# Pause: Actions variable POST_FB_DAILY = off (cooking) / POST_FB_ASMA6 = off (military).
+# Manual run: dry=1 lists only; cover_fix re-covers a reel; long_branch posts one normal video (see job "long").
 on:
   schedule:
     - cron: "37 * * * *"
-  push:
-    branches: ["claude/daily-life-fb"]
-    paths: ["tools/fb_reels.py", ".github/workflows/fb-daily-post.yml"]
   workflow_dispatch:
     inputs:
       dry: { description: "1 = list only, post nothing", default: "0" }
-      cover_fix: { description: "VIDEO_ID previews/reels3/x.mp4 = only set that reel's cover", default: "" }
+      cover_fix: { description: "VIDEO_ID previews/reels3/x.mp4 = only set that reel's cover (My Daily Life)", default: "" }
+      long_branch: { description: "branch holding long/video.mp4, long/title.txt, long/desc.txt, long/page.txt = post one normal video", default: "" }
 
 permissions:
   contents: read
 
-concurrency: { group: fb-daily-post, cancel-in-progress: false }
-
 jobs:
   post:
-    if: vars.POST_FB_DAILY != 'off'
+    if: ${{ !inputs.long_branch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: DAILY, page: "102463732895689", queue: story4/post/cricket.json, tags: "#food #foodie" }
+          - { name: ASMA6, page: "115260938264491", queue: story4/post/military.json, tags: "#ww2 #military #history" }
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: { group: "fb-post-${{ matrix.name }}", cancel-in-progress: false }
+    steps:
+      - name: Paused?
+        id: p
+        env: { OFF: "${{ vars[format('POST_FB_{0}', matrix.name)] }}" }
+        run: if [ "$OFF" = "off" ]; then echo "Paused"; else echo "go=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.p.outputs.go == '1'
+        with: { path: main, sparse-checkout: tools/fb_reels.py, sparse-checkout-cone-mode: false }
+      - uses: actions/checkout@v4
+        if: steps.p.outputs.go == '1'
+        with: { ref: claude/explainer-shorts, path: reels, sparse-checkout: "story4/post\npreviews/reels3", sparse-checkout-cone-mode: true }
+      - if: steps.p.outputs.go == '1'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null   # cover frame + hook text, ffprobe
+      - name: Post the next reel (if the page's last reel is 4 h old)
+        if: steps.p.outputs.go == '1' && (matrix.name == 'DAILY' || !inputs.cover_fix)
+        working-directory: reels
+        env:
+          FB_USER_TOKEN: ${{ secrets.FB_DAILY_TOKEN }}
+          FB_PAGE: ${{ matrix.page }}
+          QUEUE: ${{ matrix.queue }}
+          HASHTAGS: ${{ matrix.tags }}
+          GAP_H: "4"
+          COVER_FIX: ${{ inputs.cover_fix }}
+          DRY: ${{ inputs.dry || '0' }}
+        run: python3 -I ../main/tools/fb_reels.py
+
+  long:
+    if: ${{ inputs.long_branch }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-        with: { path: main, ref: "${{ github.ref }}", sparse-checkout: tools/fb_reels.py, sparse-checkout-cone-mode: false }
+        with: { path: main, sparse-checkout: tools/fb_reels.py, sparse-checkout-cone-mode: false }
       - uses: actions/checkout@v4
-        with: { ref: claude/explainer-shorts, path: reels, sparse-checkout: "story4/post\npreviews/reels3", sparse-checkout-cone-mode: true }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null   # cover frame + hook text
-      - name: Post the next reel (if the page's last reel is 4 h old)
-        working-directory: reels
+        with: { ref: "${{ inputs.long_branch }}", path: media }
+      - name: Post one normal video
+        working-directory: media
         env:
           FB_USER_TOKEN: ${{ secrets.FB_DAILY_TOKEN }}
-          FB_PAGE: ${{ vars.FB_DAILY_PAGE || '102463732895689' }}
-          QUEUE: story4/post/cricket.json
-          GAP_H: "4"
-          COVER_FIX: ${{ inputs.cover_fix }}
-          DRY: ${{ inputs.dry || (github.event_name == 'push' && '1') || '0' }}   # a push test only lists
-        run: python3 -I ../main/tools/fb_reels.py
+          LONG_FILE: long/video.mp4
+          LONG_DESC: long/desc.txt
+        run: |
+          export FB_PAGE="$(cat long/page.txt)" LONG_TITLE="$(cat long/title.txt)"
+          python3 -I ../main/tools/fb_reels.py
