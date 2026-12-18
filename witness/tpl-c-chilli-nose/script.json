@@ -1,0 +1,55 @@
+{
+ "title": "Why Chilli Makes Your Nose Run",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does chilli make your nose run?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Chilli has a chemical called capsaicin.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It switches on the same nerves that sense real heat.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Your body thinks your mouth is burning.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So your nose makes extra mucus to wash the danger away.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Milk helps, because it grabs the capsaicin.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Water won't, and that's why chilli makes your nose run...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
