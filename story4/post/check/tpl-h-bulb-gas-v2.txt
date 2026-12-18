@@ -1,2 +1,3 @@
+blob 98d01bb94e-ef3cb243-r previews/reels3/tpl-h-bulb-gas-v2.mp4
 {"file": "tpl-h-bulb-gas-v2.mp4", "dur": 21.25, "fps": 24.0, "frames": 510, "res_med": -0.69, "soft_frac": 0.0, "luma_med": 102.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.59, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 2.92, "first_s_cut": false, "shots": 17, "avg_shot_s": 1.25, "flicker_max": 15.2, "ui_text_frac": 0.065, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -14.4, "pass": true}
 PASS tpl-h-bulb-gas-v2.mp4

@@ -15,6 +15,8 @@
 | cricket.json | tpl-c-ice-cream-soft | PASS |  |
 | cricket.json | tpl-c-salt-boil | PASS |  |
 | cricket.json | tpl-c-microwave-spots | PASS |  |
+| cricket.json | tpl-c-cast-iron | PASS |  |
+| cricket.json | tpl-c-popping-candy | PASS |  |
 | factory.json | gum-v3 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.7 s |
 | factory.json | bolt | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.27 s |
 | factory.json | sneeze | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN |
@@ -86,6 +88,8 @@
 | whatif.json | tpl-h-key-pins | PASS |  |
 | whatif.json | tpl-h-towel-loops | PASS |  |
 | whatif.json | tpl-h-tyres-black | PASS |  |
+| whatif.json | tpl-h-bulb-gas-v2 | PASS |  |
+| whatif.json | tpl-h-cardboard-wave-v2 | PASS |  |
 | queue.json | money-race | FAIL | WEAK HOOK; NO BLUNDER REVIEW; LOUDNESS -20.3 LUFS (want -14) |
 | queue.json | ball-escape | FAIL | NO BLUNDER REVIEW; LOUDNESS -18.3 LUFS (want -14) |
 | queue.json | glass-puzzle | PASS |  |
