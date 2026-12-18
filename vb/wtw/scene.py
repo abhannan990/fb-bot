@@ -255,6 +255,10 @@ dugout(*HOLE, 0.3); dugout(-38, 10, 1.2); dugout(58, -22, 2.0)
 N_F = 120
 def shot_len(n): global N_F; N_F = n; S.frame_start = 1; S.frame_end = n
 c, tg = cam(35)
+try:
+    from edit import EDIT as _E
+    NEED = {n: math.ceil((b - a) * 30) + 6 for a, b, src, n, x in _E if src == "b"}.get(SH, 120)
+except Exception: NEED = 120
 # ================= shots =================
 if SH == "b_fields":   # daylight drone flyover: fields, tree lines, craters
     shot_len(150); c.data.lens = 28; key(c, 1, (-110, -30, 30)); key(c, 150, (-40, 10, 26)); key(tg, 1, (-40, 60, 4)); key(tg, 150, (30, 90, 4))
@@ -295,17 +299,17 @@ elif SH == "b_four":   # day EO: four men, hands up
         person("wtw_handsup", (HOLE[0] + dx, HOLE[1] + dy, 0.75), math.radians(-90 + random.uniform(-15, 15)), start=1 + i * 6, name=f"p{i}")
     c.data.lens = 85; key(c, 1, (HOLE[0] + 4, HOLE[1] - 26, 22)); key(c, 120, (HOLE[0] + 3, HOLE[1] - 23, 20)); key(tg, 1, (HOLE[0], HOLE[1] - 2.8, 1.0)); key(tg, 120, (HOLE[0], HOLE[1] - 2.8, 1.0))
 elif SH in ("b_lead", "b_walk_top", "b_orbit"):   # the walk: drone ahead at head height, four men follow
-    shot_len(150); x0 = HOLE[0] - 6; spd = 0.045   # metres per frame toward -x (towards Ukrainian lines)
+    shot_len(150); x0 = HOLE[0] - 6; travel = 0.8 * NEED / 30   # drone keeps pace with tired men (~0.8 m/s) toward -x
     d = drone((x0, HOLE[1] - 4, 3.2), 1.3)
-    key(d, 1, (x0, HOLE[1] - 4, 3.2)); key(d, 150, (x0 - spd * 150 - 1, HOLE[1] - 4, 3.4))
-    for i in range(4): person("wtw_trudge", (x0 + 4 + i * 2.2, HOLE[1] - 4 + random.uniform(-0.3, 0.3), 0.75), math.radians(180), start=1 + i * 9, name=f"p{i}")
+    key(d, 1, (x0, HOLE[1] - 4, 3.2)); key(d, 150, (x0 - travel, HOLE[1] - 4, 3.4))
+    for i in range(4): person("wtw_trudge", (x0 + 3 + i * 1.9, HOLE[1] - 4 + random.uniform(-0.3, 0.3), 0.75), 0.0, start=1 + i * 7, name=f"p{i}")
     if SH == "b_lead":
-        c.data.lens = 50; key(c, 1, (x0 - 4, HOLE[1] - 6.5, 1.3)); key(c, 150, (x0 - 10.5, HOLE[1] - 6.0, 1.4)); c.constraints[0].target = d; dof(c, d, fstop=2.2)
+        c.data.lens = 40; key(c, 1, (x0 - 4.5, HOLE[1] - 5.2, 2.2)); key(c, 150, (x0 - 4.5 - travel, HOLE[1] - 5.0, 2.3)); key(tg, 1, (x0 + 1.5, HOLE[1] - 4, 2.3)); key(tg, 150, (x0 + 1.5 - travel, HOLE[1] - 4, 2.3)); dof(c, d, fstop=4)
     elif SH == "b_walk_top":
-        c.data.lens = 35; key(c, 1, (x0 + 2, HOLE[1] - 5, 28)); key(c, 150, (x0 - 5, HOLE[1] - 4.5, 26)); key(tg, 1, (x0 + 3, HOLE[1] - 4, 0)); key(tg, 150, (x0 - 4, HOLE[1] - 4, 0))
+        c.data.lens = 35; key(c, 1, (x0 + 3, HOLE[1] - 6, 20)); key(c, 150, (x0 + 3 - travel, HOLE[1] - 5.5, 19)); key(tg, 1, (x0 + 3, HOLE[1] - 4, 0)); key(tg, 150, (x0 + 3 - travel, HOLE[1] - 4, 0))
     else:
-        c.data.lens = 30; key(c, 1, (x0 + 14, HOLE[1] - 14, 4)); key(c, 75, (x0 + 12, HOLE[1] - 1, 5)); key(c, 150, (x0 + 4, HOLE[1] + 8, 4.5)); key(tg, 1, (x0 + 2, HOLE[1] - 4, 1.8)); key(tg, 150, (x0 - 5, HOLE[1] - 4, 2.2))
-        sun = [o for o in bpy.data.objects if o.type == "LIGHT"][0]; sun.rotation_euler = (math.radians(80), 0, math.radians(95)); sun.data.energy = 4.0; sun.data.color = (1.0, 0.78, 0.55)
+        c.data.lens = 35; key(c, 1, (x0 + 13, HOLE[1] - 7, 2.0)); key(c, 150, (x0 + 11 - travel, HOLE[1] - 1.5, 2.4)); key(tg, 1, (x0 + 1, HOLE[1] - 4, 1.6)); key(tg, 150, (x0 - travel, HOLE[1] - 4, 2.0))
+        sun = [o for o in bpy.data.objects if o.type == "LIGHT"][0]; sun.rotation_euler = (math.radians(82), 0, math.radians(-90)); sun.data.energy = 5.0; sun.data.color = (1.0, 0.72, 0.45)
 elif SH == "b_other":   # another drone comes in low over the tree line
     shot_len(110); d = drone((40, 50, 14), 1.6); key(d, 1, (60, 52, 16)); key(d, 110, (22, 20, 9))
     c.data.lens = 45; key(c, 1, (HOLE[0] - 4, HOLE[1] - 8, 1.7)); key(c, 110, (HOLE[0] - 4.2, HOLE[1] - 8.3, 1.6)); c.constraints[0].target = d; dof(c, d, fstop=5.6)

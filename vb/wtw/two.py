@@ -58,9 +58,6 @@ def g_help(t, dur):
     dm.polygon([(0, 0)] + pts + [(0, H)], fill=255)
     lay.putalpha(ImageChops.multiply(lay.getchannel("A"), m)); img.alpha_composite(lay)
     # marker tip
-    if u < 1:
-        dt = ImageDraw.Draw(img); ty = H / 2 + 30 + 120 * math.sin(t * 13)
-        dt.polygon([(xr, ty), (xr + 60, ty - 260), (xr + 110, ty - 240), (xr + 40, ty + 10)], fill=(30, 30, 36, 255))
     return img
 
 # ---------- S05 the front line becomes a kill zone
@@ -215,7 +212,8 @@ def g_op(t, dur, feed=None):
     d.arc([bx - 140, by - 590, bx + 140, by - 320], 200, 340, fill=(30, 30, 34, 255), width=22)   # headset band
     d.ellipse([bx - 160, by - 470, bx - 110, by - 390], fill=(24, 24, 28, 255)); d.ellipse([bx + 110, by - 470, bx + 160, by - 390], fill=(24, 24, 28, 255))
     d.polygon([(bx - 420, by), (bx - 300, by - 330), (bx + 300, by - 330), (bx + 420, by)], fill=(6, 6, 8, 255))
-    rim = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(rim).arc([bx - 122, by - 562, bx + 122, by - 298], 190, 350, fill=(140, 200, 180, 200), width=4)
+    rim = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(rim); dr.arc([bx - 122, by - 562, bx + 122, by - 298], 190, 350, fill=(150, 220, 200, 255), width=7)
+    dr.line([(bx - 300, by - 330), (bx + 300, by - 330)], fill=(120, 180, 160, 200), width=5)
     img.alpha_composite(rim.filter(ImageFilter.GaussianBlur(2)))
     mt(img, (90, 120), "DECEMBER 2026  ·  SUMY SECTOR", "Oswald.ttf", 46, AMB, t - 0.2, "type", 0.8, dur - t, anchor="lm")
     mt(img, (90, 190), "UKRAINIAN DRONE CREW", "Anton-Regular.ttf", 60, WHITE, t - 1.0, "slide_l", 0.4, dur - t, anchor="lm")
