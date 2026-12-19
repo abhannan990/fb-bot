@@ -1,0 +1,23 @@
+name: news-fetch
+# Push vb/news/img/fetch.txt ("name | url" lines, free-licence images only) -> vb/news/img/fetched/<name>
+on:
+  push:
+    branches: ["claude/military-news"]
+    paths: ["vb/news/img/fetch.txt"]
+permissions: { contents: write }
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p vb/news/img/fetched
+          grep -v '^#' vb/news/img/fetch.txt | while IFS='|' read name url; do
+            name=$(echo $name); url=$(echo $url); [ -z "$name" ] && continue
+            curl -sfL -A "fb-bot-news/1.0 (github actions)" -o "vb/news/img/fetched/$name" "$url" && echo "ok $name" || echo "FAIL $name"; sleep 3
+          done
+      - run: |
+          git config user.name "news-fetch-bot"; git config user.email "actions@users.noreply.github.com"
+          git add vb/news/img/fetched && git commit -qm "news fetch [skip ci]" || exit 0
+          git pull -q --rebase origin claude/military-news && git push -q origin HEAD:claude/military-news

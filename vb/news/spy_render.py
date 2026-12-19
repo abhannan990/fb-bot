@@ -51,7 +51,7 @@ def overlay(img, sg, gt):
     elif ov[0] == "big":
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(lay).rectangle([0, 0, W, H], fill=(0, 0, 0, int(110 * min(1, u / 0.3) * min(1, left / 0.3))))
         img.alpha_composite(lay)
-        mt(img, (W / 2, H / 2 - 50), ov[1], A, 150, WHITE if "NOT" not in ov[1] else RED, u - 0.15, "slam", 0.3, left)
+        mt(img, (W / 2, H / 2 - 50), ov[1], A, 150, RED if ov[1].startswith("NOT") else WHITE, u - 0.15, "slam", 0.3, left)
         mt(img, (W / 2, H / 2 + 70), ov[2], O, 44, CY, u - 0.5, "rise", 0.35, left)
     elif ov[0] == "words":
         n = len(ov[1]); dur = (e["t1"] - e["t0"])
