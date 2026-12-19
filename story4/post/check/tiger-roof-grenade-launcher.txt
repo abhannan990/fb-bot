@@ -1,0 +1,5 @@
+blob 91d7a947ca-ef3cb243-r previews/reels3/tiger-roof-grenade-launcher.mp4
+{"file": "tiger-roof-grenade-launcher.mp4", "dur": 29.17, "fps": 24.0, "frames": 700, "res_med": -0.75, "soft_frac": 0.0, "luma_med": 158.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.22, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 11.07, "first_s_cut": false, "shots": 7, "avg_shot_s": 4.17, "flicker_max": 22.7, "ui_text_frac": 0.017, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -16.6, "pass": true}
+PASS tiger-roof-grenade-launcher.mp4
+  - warn SLOW EDIT: average shot 4.17 s
+  - warn FLICKER: brightness jump 22.7 without a cut

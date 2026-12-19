@@ -124,6 +124,7 @@
 | military.json | panzer4-side-skirts | PASS |  |
 | military.json | sherman-crab-mine-flail | PASS |  |
 | military.json | tiger-transport-tracks | PASS |  |
+| military.json | tiger-roof-grenade-launcher | PASS |  |
 | whatif.json | cherry-v1 | FAIL | SOFT/BLURRY; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.43 s |
 | whatif.json | egg-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 40.5 s |
 | whatif.json | soda-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 40.8 s |
