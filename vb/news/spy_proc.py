@@ -4,6 +4,7 @@ import json, os, re, subprocess, sys
 import numpy as np, soundfile as sf, librosa
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from spy_script import P, ORDER
+if os.environ.get("ORDER"): ORDER = os.environ["ORDER"].split(",")
 HEAD, SKIP = {}, set()
 SR = 48000; V = "/tmp/spy/v"; TEMPO = float(os.environ.get("TEMPO", "1.0"))
 GAP, PARTGAP, HEADLEN = 0.42, 1.6, 2.4
