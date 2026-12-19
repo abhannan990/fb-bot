@@ -1,114 +1,86 @@
 {
- "tag": "news-ep1-voice1",
+ "tag": "news-spy-voice1",
  "variants": [
   {
-   "name": "s1a",
-   "script": "vb/audio/news/ep1_s1.json",
+   "name": "spyax",
+   "script": "vb/audio/news/spy_a.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.9,
    "cfg": 0.3
   },
   {
-   "name": "s1b",
-   "script": "vb/audio/news/ep1_s1.json",
+   "name": "spyay",
+   "script": "vb/audio/news/spy_a.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.75,
    "cfg": 0.3
   },
   {
-   "name": "s2a",
-   "script": "vb/audio/news/ep1_s2.json",
+   "name": "spybx",
+   "script": "vb/audio/news/spy_b.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.9,
    "cfg": 0.3
   },
   {
-   "name": "s2b",
-   "script": "vb/audio/news/ep1_s2.json",
+   "name": "spyby",
+   "script": "vb/audio/news/spy_b.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.75,
    "cfg": 0.3
   },
   {
-   "name": "s3a",
-   "script": "vb/audio/news/ep1_s3.json",
+   "name": "spycx",
+   "script": "vb/audio/news/spy_c.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.9,
    "cfg": 0.3
   },
   {
-   "name": "s3b",
-   "script": "vb/audio/news/ep1_s3.json",
+   "name": "spycy",
+   "script": "vb/audio/news/spy_c.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.75,
    "cfg": 0.3
   },
   {
-   "name": "s4a",
-   "script": "vb/audio/news/ep1_s4.json",
+   "name": "spydx",
+   "script": "vb/audio/news/spy_d.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.9,
    "cfg": 0.3
   },
   {
-   "name": "s4b",
-   "script": "vb/audio/news/ep1_s4.json",
+   "name": "spydy",
+   "script": "vb/audio/news/spy_d.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.75,
    "cfg": 0.3
   },
   {
-   "name": "s5a",
-   "script": "vb/audio/news/ep1_s5.json",
+   "name": "spyex",
+   "script": "vb/audio/news/spy_e.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.9,
    "cfg": 0.3
   },
   {
-   "name": "s5b",
-   "script": "vb/audio/news/ep1_s5.json",
+   "name": "spyey",
+   "script": "vb/audio/news/spy_e.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.75,
    "cfg": 0.3
   },
   {
-   "name": "s5ba",
-   "script": "vb/audio/news/ep1_s5b.json",
+   "name": "spyfx",
+   "script": "vb/audio/news/spy_f.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.9,
    "cfg": 0.3
   },
   {
-   "name": "s5bb",
-   "script": "vb/audio/news/ep1_s5b.json",
-   "ref": "vb/audio/v2/ref_lewis.wav",
-   "ex": 0.75,
-   "cfg": 0.3
-  },
-  {
-   "name": "s6a",
-   "script": "vb/audio/news/ep1_s6.json",
-   "ref": "vb/audio/v2/ref_lewis.wav",
-   "ex": 0.9,
-   "cfg": 0.3
-  },
-  {
-   "name": "s6b",
-   "script": "vb/audio/news/ep1_s6.json",
-   "ref": "vb/audio/v2/ref_lewis.wav",
-   "ex": 0.75,
-   "cfg": 0.3
-  },
-  {
-   "name": "s7a",
-   "script": "vb/audio/news/ep1_s7.json",
-   "ref": "vb/audio/v2/ref_lewis.wav",
-   "ex": 0.9,
-   "cfg": 0.3
-  },
-  {
-   "name": "s7b",
-   "script": "vb/audio/news/ep1_s7.json",
+   "name": "spyfy",
+   "script": "vb/audio/news/spy_f.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.75,
    "cfg": 0.3
