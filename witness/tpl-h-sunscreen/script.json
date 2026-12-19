@@ -1,0 +1,55 @@
+{
+ "title": "How Sunscreen Shields Your Skin",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "How does sunscreen stop sunlight burning your skin?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Sunlight carries invisible UV rays.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "They damage skin cells, and the skin turns red.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Mineral sunscreen has tiny bits of zinc that block the rays.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Other sunscreens soak up UV and let it out as a little heat.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "SPF thirty blocks about ninety-seven percent of burning rays.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Reapply every two hours, because sunscreen stops your skin burning...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
