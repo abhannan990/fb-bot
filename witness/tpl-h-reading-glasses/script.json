@@ -1,0 +1,55 @@
+{
+ "title": "Why Your Eyes Need Glasses After 40",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why do your eyes need glasses after forty?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Inside your eye is a soft, clear lens.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Tiny muscles squeeze it to focus on close things.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "With age the lens gets stiff and won't squeeze.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Close words then focus behind your eye and blur.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "A reading lens bends light more, so words land sharp.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Almost everyone gets it, and that's why your eyes need glasses after forty...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
