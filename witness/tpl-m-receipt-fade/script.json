@@ -1,0 +1,55 @@
+{
+ "title": "Why Shop Receipts Fade to Blank",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does your shop receipt slowly fade to nothing?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The printer at the till has no ink at all.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The paper has a special coating that darkens when it gets hot.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Tiny hot dots draw every number.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But sunlight, warm pockets and time break the dark layer.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So a year later, the words are gone.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Snap a photo of the ones you need, before the receipt fades again...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
