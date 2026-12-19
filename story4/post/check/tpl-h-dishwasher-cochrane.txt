@@ -1,0 +1,2 @@
+{"file": "tpl-h-dishwasher-cochrane.mp4", "dur": 25.83, "fps": 24.0, "frames": 620, "res_med": -0.64, "soft_frac": 0.077, "luma_med": 155.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.8, "noisy_frac": 0.0, "still_run_s": 0.17, "first_s_motion": 5.58, "first_s_cut": false, "shots": 12, "avg_shot_s": 2.15, "flicker_max": 17.1, "ui_text_frac": 0.0, "text_cut_frac": 0.014, "lufs": -14.5, "start_db": -15.3, "pass": true}
+PASS tpl-h-dishwasher-cochrane.mp4
