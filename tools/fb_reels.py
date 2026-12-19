@@ -7,6 +7,9 @@ reel is at least GAP_H hours old. Never prints a token.
 
 env: FB_USER_TOKEN (user token with pages_manage_posts; the page token is fetched from it),
      FB_PAGE (page id), QUEUE, GAP_H (default 4), HASHTAGS, DRY=1 (list only, post nothing)
+     YT_FOLLOW=1 + YT_CLIENT_ID/YT_CLIENT_SECRET/YT_REFRESH_TOKEN (+ YT_SINCE ISO time): post ONLY reels the YouTube
+       channel has uploaded since YT_SINCE, the same reel right after YouTube posts it (19 Dec person: same reel on the
+       channel and the page, no old reels on Facebook)
      LONG_FILE + LONG_TITLE (+ LONG_DESC file): post one normal page video instead (e.g. a 9:16 cut of a long video)
 usage: python3 fb_reels.py  (run from the explainer-shorts checkout so queue file paths resolve)
 """
@@ -135,6 +138,22 @@ def reel_ok(f):                         # Facebook Reels: vertical, 3-90 s (long
 
 
 todo = [m for m in q if os.path.exists(m["file"]) and not any(d.startswith(norm(m["title"])) for d in posted) and reel_ok(m["file"])]
+
+def yt_uploads():
+    """[(published, title)] of the channel's latest uploads (OAuth refresh token; 2 quota units)."""
+    tok = call("https://oauth2.googleapis.com/token", {"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
+                                                       "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"})["access_token"]
+    h = {"Authorization": "Bearer " + tok}
+    up = call("https://www.googleapis.com/youtube/v3/channels?part=contentDetails&mine=true", None, h)["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    it = call("https://www.googleapis.com/youtube/v3/playlistItems?" + urllib.parse.urlencode({"part": "snippet", "playlistId": up, "maxResults": 25}), None, h)["items"]
+    return [(i["snippet"]["publishedAt"], i["snippet"]["title"]) for i in it]
+
+if os.environ.get("YT_FOLLOW") == "1":
+    since = os.environ.get("YT_SINCE", "2000-01-01T00:00:00Z")
+    yt = sorted((p, norm(t)) for p, t in yt_uploads() if p >= since)
+    print("YouTube uploads since", since + ":", len(yt))
+    order = {t: p for p, t in yt}
+    todo = sorted([m for m in todo if norm(m["title"]) in order], key=lambda m: order[norm(m["title"])])
 print("Waiting to post:", len(todo))
 for m in todo:
     print("  ", m["title"])

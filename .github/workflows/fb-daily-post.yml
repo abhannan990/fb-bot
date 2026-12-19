@@ -2,6 +2,8 @@ name: Facebook - post reels to pages every 4 hours (My Daily Life cooking, Asma 
 
 # 18 Dec (person): My Daily Life is a food page -> AH CRICKET cooking reels (story4/post/cricket.json).
 # Asma 6 is a military page -> the same Shorts as our Military YouTube channel (story4/post/military.json).
+# 19 Dec (person): "Post the same reel on both channel and fb page, not old reels on fb" -> Asma 6 posts ONLY reels the
+# Military channel uploaded after YT_SINCE, right after YouTube posts them (hourly check, GAP_H 1).
 # Queues live on claude/explainer-shorts; posted in queue order as Facebook Reels, one every 4 h per page.
 # Reels already on a page are skipped by title; long 16:9 queue entries are skipped (Reels = vertical, <= 90 s).
 # Token: secret FB_DAILY_TOKEN (user token; page tokens are fetched from it).
@@ -27,7 +29,7 @@ jobs:
       matrix:
         include:
           - { name: DAILY, page: "102463732895689", queue: story4/post/cricket.json, tags: "#food #foodie" }
-          - { name: ASMA6, page: "115260938264491", queue: story4/post/military.json, tags: "#ww2 #military #history" }
+          - { name: ASMA6, page: "115260938264491", queue: story4/post/military.json, tags: "#ww2 #military #history", yt: MILITARY, gap: "1" }
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency: { group: "fb-post-${{ matrix.name }}", cancel-in-progress: false }
@@ -52,7 +54,12 @@ jobs:
           FB_PAGE: ${{ matrix.page }}
           QUEUE: ${{ matrix.queue }}
           HASHTAGS: ${{ matrix.tags }}
-          GAP_H: "4"
+          GAP_H: ${{ matrix.gap || '4' }}
+          YT_FOLLOW: ${{ matrix.yt && '1' || '0' }}
+          YT_SINCE: "2026-12-19T19:45:00Z"
+          YT_CLIENT_ID: ${{ matrix.yt && (secrets[format('YT_{0}_CLIENT_ID', matrix.yt)] || secrets.YT_CLIENT_ID) || '' }}
+          YT_CLIENT_SECRET: ${{ matrix.yt && (secrets[format('YT_{0}_CLIENT_SECRET', matrix.yt)] || secrets.YT_CLIENT_SECRET) || '' }}
+          YT_REFRESH_TOKEN: ${{ matrix.yt && secrets[format('YT_{0}_REFRESH_TOKEN', matrix.yt)] || '' }}
           COVER_FIX: ${{ inputs.cover_fix }}
           DRY: ${{ inputs.dry || '0' }}
         run: python3 -I ../main/tools/fb_reels.py
