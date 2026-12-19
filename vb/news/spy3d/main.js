@@ -200,7 +200,7 @@ SETS.street = (o) => {
     up(t, s) { rn.userData.up(t, cam.position); walker.visible = !!s.walker; if (s.walker) { walker.position.z = 8 - t * 1.1 * (s.walkDir || 1); walker.rotation.y = (s.walkDir || 1) > 0 ? Math.PI : 0; walker.userData.walk(t); }
       if (s.post) { env.visible = true; const k = Math.min(1, Math.max(0, (t - (s.post[0])) / (s.post[1] - s.post[0]))); const e = ease(k);
         // envelope travels toward slot (post box at x 6.2 z 3, slot faces -x after rotation)
-        env.position.set(lerp(5.5, 6.02, e), 1.25 + (1 - e) * .02, 3.0); env.rotation.set(0, Math.PI / 2, -.08 * (1 - e)); env.scale.setScalar(1); if (k >= 1) env.visible = false; }
+        env.position.set(lerp(5.5, 6.02, e), 1.25 + (1 - e) * .02, 3.0); env.rotation.set(0, -Math.PI / 2, .08 * (1 - e)); env.scale.setScalar(1); if (k >= 1) env.visible = false; }
       else env.visible = false;
       blues.forEach(([a, b, la, lb], i) => { const f = Math.floor(t * 6 + i * 3) % 4; const on1 = f === 0 || f === 2 ? 1 : 0, on2 = f === 1 || f === 3 ? 1 : 0;
         a.material.emissiveIntensity = on1 * 6; b.material.emissiveIntensity = on2 * 6; la.intensity = on1 * 40; lb.intensity = on2 * 40; }); }
