@@ -60,7 +60,7 @@ def overlay(img, sg, gt):
 
 class Reader:
     def __init__(s, sg, start_frame):
-        s.p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", f"{start_frame / FPS:.4f}", "-i", f"{CLIPS}/{sg['id']}.mp4", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        s.p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", f"{start_frame / FPS:.4f}", "-i", f"{CLIPS}/{sg['id']}.mp4", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         s.id = sg["id"]; s.last = None
     def next(s):
         b = s.p.stdout.read(W * H * 3)
