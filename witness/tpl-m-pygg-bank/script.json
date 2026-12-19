@@ -1,0 +1,55 @@
+{
+ "title": "Why Piggy Banks Are Shaped Like Pigs",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why do we save coins inside a pig?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The popular story starts with clay, not animals.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Long ago, cheap jars were made of an orange clay called pygg.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "People dropped spare coins into their pygg jar.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Pygg sounded like pig, so potters shaped the jars like pigs.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The joke became the name for saving.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And that's why your coins live inside a pig...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
