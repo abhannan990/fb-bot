@@ -1,0 +1,5 @@
+blob 4795b35b8a-ef3cb243-r previews/reels3/tiger-transport-tracks.mp4
+{"file": "tiger-transport-tracks.mp4", "dur": 29.0, "fps": 24.0, "frames": 696, "res_med": -0.78, "soft_frac": 0.0, "luma_med": 148.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.64, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 8.67, "first_s_cut": false, "shots": 8, "avg_shot_s": 3.62, "flicker_max": 24.7, "ui_text_frac": 0.009, "text_cut_frac": 0.017, "lufs": -14.0, "start_db": -16.4, "pass": true}
+PASS tiger-transport-tracks.mp4
+  - warn SLOW EDIT: average shot 3.62 s
+  - warn FLICKER: brightness jump 24.7 without a cut
