@@ -1,0 +1,94 @@
+{
+ "title": "He Put His Head in a Particle Beam",
+ "duration": 20.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This scientist stuck his head inside a particle accelerator.",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1978, Anatoli Bugorski leaned in to check a broken part.",
+   "at": 2.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The beam was still on.",
+   "at": 5.6,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He saw a flash brighter than a thousand suns, but felt no pain.",
+   "at": 7.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Days later, the skin along the beam path peeled away.",
+   "at": 10.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 13
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Doctors expected him to die. He didn't.",
+   "at": 13.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He lost hearing in one ear, then went back and finished his PhD.",
+   "at": 15.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And it all started when...",
+   "at": 18.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 5
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_lewis",
+   1.05
+  ]
+ },
+ "fx": {}
+}
