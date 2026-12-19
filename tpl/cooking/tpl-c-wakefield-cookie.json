@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-wakefield-cookie",
+ "channel": "cooking",
+ "title": "The Cookie Recipe She Traded for Chocolate",
+ "description": "Around 1938 Ruth Wakefield, who ran the Toll House Inn in Massachusetts, chopped a Nestle chocolate bar into her cookie dough. The cookies became a hit, Nestle printed her recipe on its packs, and the story goes that she got free chocolate for life.\n\nWhat's your favourite cookie?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "chocolate chip cookie",
+  "ruth wakefield",
+  "food history",
+  "baking"
+ ],
+ "look": "sunny",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 112
+ },
+ "story": "Recipe traded for chocolate? -> Toll House Inn -> chopped bar in dough ~1938 -> Nestle printed it, free chocolate",
+ "beats": [
+  {
+   "text": "She traded the world's favourite cookie recipe for chocolate.",
+   "scene": "swap",
+   "a": "emoji:🍪",
+   "b": "emoji:🍫",
+   "word": "traded",
+   "label": "RECIPE FOR CANDY?"
+  },
+  {
+   "text": "Ruth Wakefield ran the Toll House Inn in Massachusetts.",
+   "scene": "hero",
+   "a": "house",
+   "tag": "1930s",
+   "word": "Inn"
+  },
+  {
+   "text": "Around 1938, she chopped a chocolate bar into her cookie dough.",
+   "scene": "zoom",
+   "a": "emoji:🍫",
+   "tag": "CHOPPED",
+   "word": "chopped"
+  },
+  {
+   "text": "The cookies were a hit, and chocolate sales jumped.",
+   "scene": "count",
+   "a": "emoji:🍪",
+   "n": 16,
+   "tag": "HIT",
+   "word": "hit"
+  },
+  {
+   "text": "Nestle printed her recipe on its packs.",
+   "scene": "pair",
+   "a": "emoji:🍫",
+   "b": "emoji:📜",
+   "op": "+",
+   "word": "recipe"
+  },
+  {
+   "text": "The story goes she got free chocolate for life.",
+   "scene": "stamp",
+   "a": "box:CHOCOLATE",
+   "stamp": "FREE",
+   "word": "free",
+   "color": "#2a9d4b"
+  },
+  {
+   "text": "That's how she traded the world's favourite cookie recipe...",
+   "scene": "swap",
+   "a": "box:CHOCOLATE",
+   "b": "emoji:🍪",
+   "word": "traded"
+  }
+ ]
+}

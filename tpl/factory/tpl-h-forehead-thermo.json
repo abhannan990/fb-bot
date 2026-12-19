@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-forehead-thermo",
+ "channel": "factory",
+ "title": "How a Thermometer Reads You Without Touching",
+ "description": "Your warm skin gives off invisible infrared light. A no-touch forehead thermometer has a small sensor that measures that infrared and a chip that turns it into a temperature in about a second. Held too far away, it can read too low.\n\nHave you had your temperature taken this way?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "infrared thermometer",
+  "how it works",
+  "forehead thermometer",
+  "your body"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 247,
+  "mode": "major",
+  "bpm": 120
+ },
+ "story": "No-touch reading? -> skin gives off infrared -> sensor catches it -> chip makes a number -> too far reads low",
+ "beats": [
+  {
+   "text": "It reads your temperature without even touching you.",
+   "scene": "swap",
+   "a": "emoji:🤒",
+   "b": "box:THERMOMETER",
+   "word": "reads",
+   "label": "NO TOUCH?"
+  },
+  {
+   "text": "Your warm skin gives off invisible infrared light.",
+   "scene": "hero",
+   "a": "emoji:✋",
+   "tag": "INFRARED",
+   "word": "infrared"
+  },
+  {
+   "text": "A tiny sensor inside catches that light.",
+   "scene": "zoom",
+   "a": "box:THERMOMETER",
+   "tag": "SENSOR",
+   "word": "sensor"
+  },
+  {
+   "text": "More infrared means a hotter forehead.",
+   "scene": "pair",
+   "a": "fire",
+   "b": "emoji:🤒",
+   "op": "=",
+   "word": "hotter"
+  },
+  {
+   "text": "A chip turns it into a number in about a second.",
+   "scene": "count",
+   "a": "emoji:⚡",
+   "n": 8,
+   "tag": "1 SEC",
+   "word": "second"
+  },
+  {
+   "text": "Hold it too far away, and it reads too low.",
+   "scene": "stamp",
+   "a": "emoji:📏",
+   "stamp": "LOW",
+   "word": "low",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "That's how it reads your temperature without touching you...",
+   "scene": "swap",
+   "a": "emoji:✋",
+   "b": "box:THERMOMETER",
+   "word": "reads"
+  }
+ ]
+}

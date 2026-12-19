@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-f-sock-holes",
+ "channel": "football",
+ "title": "Why Players Cut Holes in Their Socks",
+ "description": "Many professional players cut holes in the back of their socks. Calf muscles swell during a game, and players say tight socks make their calves feel tight and tired, so the holes ease the pressure. The rules say socks must cover the shin pads, so the holes go behind the calf.\n\nWould you cut your socks?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "football socks",
+  "sock holes",
+  "football facts",
+  "calf muscles"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 122
+ },
+ "story": "Why sock holes? -> calves swell -> tight socks squeeze -> cut holes behind calf, socks still cover shin pads",
+ "beats": [
+  {
+   "text": "Holes in brand-new socks? Players cut them on purpose.",
+   "scene": "swap",
+   "a": "emoji:🧦",
+   "b": "scissors",
+   "word": "Holes",
+   "label": "WHY SOCK HOLES?"
+  },
+  {
+   "text": "Your calf muscles swell as you run.",
+   "scene": "zoom",
+   "a": "muscle fibres",
+   "tag": "SWELL",
+   "word": "swell"
+  },
+  {
+   "text": "Tight socks squeeze them like a belt.",
+   "scene": "pair",
+   "a": "emoji:🧦",
+   "b": "emoji:🦵",
+   "op": "+",
+   "word": "squeeze"
+  },
+  {
+   "text": "Players say that pressure makes their calves feel tight and tired.",
+   "scene": "stamp",
+   "a": "emoji:🦵",
+   "stamp": "TIGHT",
+   "word": "tight",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "So they cut small holes at the back to ease the squeeze.",
+   "scene": "hero",
+   "a": "scissors",
+   "tag": "HOLES",
+   "word": "holes"
+  },
+  {
+   "text": "Rules say socks must cover shin pads, so holes go behind the calf.",
+   "scene": "swap",
+   "a": "rule book",
+   "b": "emoji:🧦",
+   "word": "cover"
+  },
+  {
+   "text": "That's why players cut holes in brand-new socks...",
+   "scene": "count",
+   "a": "emoji:🧦",
+   "n": 12,
+   "tag": "HOLES",
+   "word": "holes"
+  }
+ ]
+}

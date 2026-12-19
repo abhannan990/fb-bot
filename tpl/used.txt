@@ -82,3 +82,27 @@ cooking | tpl-c-toast-brown-v2 | The Reaction That Turns Toast Brown
 cooking | tpl-c-banana-bag-v3 | Put a Banana in a Paper Bag
 football | tpl-f-goal-yards-v3 | Why a Goal Is 7.32 Metres Wide
 cooking | tpl-c-egg-float-v2 | Why Old Eggs Float in Water
+markets | tpl-m-groner-shares | The Secretary Whose $180 Became $7 Million
+markets | tpl-m-whittaker-ticket | The $315 Million Ticket That Ruined a Man
+markets | tpl-m-howells-landfill | He Threw 8,000 Bitcoin Into the Rubbish
+markets | tpl-m-mansa-gold | The King Who Gave Away Too Much Gold
+markets | tpl-m-ginther-four | She Won the Lottery Four Times
+markets | tpl-m-hetty-green | America's Richest Woman Ate Cold Oatmeal
+football | tpl-f-shin-pads | A Cricketer Invented Football Shin Pads
+football | tpl-f-wharton-fast | The Keeper Who Was the World's Fastest Man
+football | tpl-f-fontaine-boots | 13 World Cup Goals in Borrowed Boots
+football | tpl-f-acl-knee | The Tiny Rope Inside Your Knee
+football | tpl-f-sock-holes | Why Players Cut Holes in Their Socks
+football | tpl-f-yashin-spider | The Only Goalkeeper to Win the Ballon d'Or
+cooking | tpl-c-garlic-breath | Why Garlic Breath Comes From Your Lungs
+cooking | tpl-c-beet-pee | Beetroot Can Turn Your Pee Pink
+cooking | tpl-c-carrot-radar | Carrots Won't Help You See in the Dark
+cooking | tpl-c-spencer-chocolate | A Melted Chocolate Bar Invented the Microwave
+cooking | tpl-c-wakefield-cookie | The Cookie Recipe She Traded for Chocolate
+cooking | tpl-c-spinach-teeth | Why Spinach Makes Your Teeth Feel Fuzzy
+factory | tpl-h-forehead-thermo | How a Thermometer Reads You Without Touching
+factory | tpl-h-noise-cancel | How Headphones Erase Noise With Noise
+factory | tpl-h-bandaid-dickson | The First Band-Aid Was Made for His Wife
+factory | tpl-h-dishwasher-cochrane | Broken Plates Made Her Invent the Dishwasher
+factory | tpl-h-finger-clip | How the Finger Clip Sees Inside Your Blood
+factory | tpl-h-liquid-paper | A Typist's Mistake Fix Sold for $47.5 Million

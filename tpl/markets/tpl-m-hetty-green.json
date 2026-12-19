@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-hetty-green",
+ "channel": "markets",
+ "title": "America's Richest Woman Ate Cold Oatmeal",
+ "description": "Hetty Green was one of the most successful investors on Wall Street in the late 1800s. She was famous for wearing the same old black dress and, people said, eating cold oatmeal to save on heating. Guinness once called her the world's greatest miser, and she died in 1916 worth over $100 million.\n\nWould you live cheap if you were that rich?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "hetty green",
+  "witch of wall street",
+  "frugal",
+  "money story"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 106
+ },
+ "story": "Rich but lived broke? -> Wall Street investor -> old dress, cold oatmeal, 'miser' -> died worth $100M+",
+ "beats": [
+  {
+   "text": "America's richest woman lived like she was broke.",
+   "scene": "swap",
+   "a": "money bag",
+   "b": "emoji:🥣",
+   "word": "richest",
+   "label": "RICH BUT CHEAP?"
+  },
+  {
+   "text": "Hetty Green was a genius investor on Wall Street.",
+   "scene": "hero",
+   "a": "sales chart",
+   "tag": "WALL ST",
+   "word": "investor"
+  },
+  {
+   "text": "She wore the same old black dress for years.",
+   "scene": "pair",
+   "a": "dress",
+   "b": "clock",
+   "op": "+",
+   "word": "same"
+  },
+  {
+   "text": "People said she ate cold oatmeal to save on heating.",
+   "scene": "zoom",
+   "a": "emoji:🥣",
+   "tag": "COLD",
+   "word": "cold"
+  },
+  {
+   "text": "Guinness once named her the greatest miser in the world.",
+   "scene": "stamp",
+   "a": "gold frame",
+   "stamp": "MISER",
+   "word": "miser",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "She died in 1916 worth over one hundred million dollars.",
+   "scene": "count",
+   "a": "$100 bill",
+   "n": 24,
+   "tag": "$100M+",
+   "word": "hundred"
+  },
+  {
+   "text": "So why did America's richest woman live like she was broke...",
+   "scene": "swap",
+   "a": "dress",
+   "b": "money bag",
+   "word": "richest"
+  }
+ ]
+}

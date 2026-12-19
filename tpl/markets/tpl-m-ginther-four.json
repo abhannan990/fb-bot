@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-ginther-four",
+ "channel": "markets",
+ "title": "She Won the Lottery Four Times",
+ "description": "Joan Ginther won large Texas Lottery prizes in 1993, 2006, 2008 and 2010, about $20.4 million in total. She held a doctorate in statistics from Stanford University. She never explained how, and she rarely spoke to reporters.\n\nLuck or maths: what do you think?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "joan ginther",
+  "lottery",
+  "four times winner",
+  "money story"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 262,
+  "mode": "major",
+  "bpm": 120
+ },
+ "story": "Four jackpots: luck or maths? -> Texas wins in four years -> $20M total -> statistics doctorate, never explained",
+ "beats": [
+  {
+   "text": "One woman won the lottery four times. Luck, or maths?",
+   "scene": "pair",
+   "a": "emoji:🎫",
+   "b": "emoji:🧮",
+   "op": "OR",
+   "word": "won",
+   "label": "4 JACKPOTS?"
+  },
+  {
+   "text": "Joan Ginther won Texas jackpots in four different years.",
+   "scene": "hero",
+   "a": "gold seal",
+   "tag": "TEXAS",
+   "word": "Texas"
+  },
+  {
+   "text": "Together, the prizes came to about twenty million dollars.",
+   "scene": "count",
+   "a": "cash bundle",
+   "n": 20,
+   "tag": "$20M",
+   "word": "twenty"
+  },
+  {
+   "text": "The odds of even one win are millions to one.",
+   "scene": "stamp",
+   "a": "emoji:🎲",
+   "stamp": "ODDS",
+   "word": "odds",
+   "color": "#7b2cbf"
+  },
+  {
+   "text": "She had a doctorate in statistics from Stanford.",
+   "scene": "zoom",
+   "a": "pencil",
+   "tag": "STANFORD",
+   "word": "Stanford"
+  },
+  {
+   "text": "She never explained, and she rarely spoke to reporters.",
+   "scene": "swap",
+   "a": "emoji:🤫",
+   "b": "emoji:🎫",
+   "word": "never"
+  },
+  {
+   "text": "So, luck or maths, when one woman won the lottery four times...",
+   "scene": "hero",
+   "a": "emoji:🍀",
+   "tag": "x4",
+   "word": "four"
+  }
+ ]
+}

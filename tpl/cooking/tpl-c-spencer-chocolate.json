@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-spencer-chocolate",
+ "channel": "cooking",
+ "title": "A Melted Chocolate Bar Invented the Microwave",
+ "description": "In 1945 engineer Percy Spencer was working on radar magnetrons when he noticed a chocolate bar in his pocket had melted. He tested popcorn kernels, which popped, and an egg, which exploded. The first microwave ovens were almost as tall as a person.\n\nWhat do you use your microwave for most?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "microwave",
+  "percy spencer",
+  "kitchen history",
+  "invention"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 118
+ },
+ "story": "Melted chocolate -> microwave? -> radar magnetron 1945 -> popcorn popped, egg exploded -> first fridge-size oven",
+ "beats": [
+  {
+   "text": "A melted chocolate bar gave us the microwave oven.",
+   "scene": "swap",
+   "a": "emoji:🍫",
+   "b": "oven",
+   "word": "melted",
+   "label": "MELTED IN POCKET?"
+  },
+  {
+   "text": "In 1945, Percy Spencer was testing radar parts.",
+   "scene": "hero",
+   "a": "emoji:📡",
+   "tag": "1945",
+   "word": "radar"
+  },
+  {
+   "text": "He noticed the chocolate in his pocket had melted.",
+   "scene": "zoom",
+   "a": "emoji:🍫",
+   "tag": "MELTED",
+   "word": "melted"
+  },
+  {
+   "text": "So he tried popcorn kernels. They popped all over the lab.",
+   "scene": "count",
+   "a": "emoji:🍿",
+   "n": 20,
+   "tag": "POP",
+   "word": "popped"
+  },
+  {
+   "text": "Then an egg. It exploded.",
+   "scene": "stamp",
+   "a": "emoji:🥚",
+   "stamp": "BOOM",
+   "word": "exploded",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "The first microwave oven was nearly as tall as a fridge.",
+   "scene": "pair",
+   "a": "oven",
+   "b": "freezer",
+   "op": "=",
+   "word": "tall"
+  },
+  {
+   "text": "All because a melted chocolate bar...",
+   "scene": "swap",
+   "a": "oven",
+   "b": "emoji:🍫",
+   "word": "melted"
+  }
+ ]
+}

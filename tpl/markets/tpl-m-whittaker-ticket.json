@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-whittaker-ticket",
+ "channel": "markets",
+ "title": "The $315 Million Ticket That Ruined a Man",
+ "description": "On Christmas Day 2002 Jack Whittaker won a $315 million Powerball jackpot in West Virginia, then a record for a single ticket. He gave millions to churches and charity, but thieves took $545,000 in cash from his car and lawsuits followed. He later said he wished he had torn up the ticket.\n\nWould you still take the money?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "jack whittaker",
+  "lottery story",
+  "powerball",
+  "money story"
+ ],
+ "look": "night",
+ "music": {
+  "root": 175,
+  "mode": "minor",
+  "bpm": 98
+ },
+ "story": "Won $315M and regretted it? -> record jackpot 2002 -> theft, lawsuits -> wished he tore up the ticket",
+ "beats": [
+  {
+   "text": "He won three hundred fifteen million dollars, then wished he hadn't.",
+   "scene": "swap",
+   "a": "emoji:🎫",
+   "b": "money bag",
+   "word": "won",
+   "label": "$315M REGRET?"
+  },
+  {
+   "text": "In 2002, Jack Whittaker won a record lottery jackpot.",
+   "scene": "hero",
+   "a": "gold seal",
+   "tag": "$315M",
+   "word": "record"
+  },
+  {
+   "text": "He gave millions to churches and charities.",
+   "scene": "count",
+   "a": "emoji:⛪",
+   "n": 8,
+   "tag": "CHARITY",
+   "word": "churches"
+  },
+  {
+   "text": "Then a thief stole half a million dollars from his car.",
+   "scene": "stamp",
+   "a": "car",
+   "stamp": "STOLEN",
+   "word": "stole",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Lawsuits and break-ins followed, year after year.",
+   "scene": "zoom",
+   "a": "law book",
+   "tag": "SUED",
+   "word": "Lawsuits"
+  },
+  {
+   "text": "He said he wished he had torn up the ticket.",
+   "scene": "pair",
+   "a": "emoji:🎫",
+   "b": "shredder",
+   "op": "->",
+   "word": "torn"
+  },
+  {
+   "text": "So was winning three hundred fifteen million dollars really luck...",
+   "scene": "swap",
+   "a": "money bag",
+   "b": "emoji:🎫",
+   "word": "winning"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-noise-cancel",
+ "channel": "factory",
+ "title": "How Headphones Erase Noise With Noise",
+ "description": "Sound is a pressure wave in the air. Noise-cancelling headphones use small microphones to pick up outside sound, and a chip plays the opposite wave so the two cancel out. It works best on steady sounds like engine hum and less well on sudden noises like voices.\n\nDo you use noise-cancelling headphones?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "noise cancelling",
+  "headphones",
+  "how it works",
+  "sound waves"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 175,
+  "mode": "minor",
+  "bpm": 110
+ },
+ "story": "Kill noise with noise? -> sound is a wave -> mics listen -> chip plays opposite wave -> they cancel",
+ "beats": [
+  {
+   "text": "These headphones kill noise by making more noise.",
+   "scene": "swap",
+   "a": "emoji:🎧",
+   "b": "emoji:🔇",
+   "word": "headphones",
+   "label": "NOISE VS NOISE?"
+  },
+  {
+   "text": "Sound is a wave of air pushing and pulling.",
+   "scene": "hero",
+   "a": "emoji:🌊",
+   "tag": "WAVE",
+   "word": "wave"
+  },
+  {
+   "text": "Tiny microphones on the cups listen to the noise around you.",
+   "scene": "zoom",
+   "a": "emoji:🎤",
+   "tag": "MICS",
+   "word": "microphones"
+  },
+  {
+   "text": "A chip makes the exact opposite wave.",
+   "scene": "pair",
+   "a": "emoji:📈",
+   "b": "emoji:📉",
+   "op": "VS",
+   "word": "opposite"
+  },
+  {
+   "text": "The two waves cancel out, and the hum goes quiet.",
+   "scene": "stamp",
+   "a": "emoji:🎧",
+   "stamp": "SILENT",
+   "word": "quiet",
+   "color": "#7b2cbf"
+  },
+  {
+   "text": "It works best on steady sounds like engines, not sudden voices.",
+   "scene": "count",
+   "a": "car",
+   "n": 6,
+   "tag": "ENGINES",
+   "word": "engines"
+  },
+  {
+   "text": "That's how headphones kill noise by making more noise...",
+   "scene": "swap",
+   "a": "car",
+   "b": "emoji:🎧",
+   "word": "headphones"
+  }
+ ]
+}

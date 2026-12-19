@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-bandaid-dickson",
+ "channel": "factory",
+ "title": "The First Band-Aid Was Made for His Wife",
+ "description": "In 1920 Josephine Dickson often cut her fingers while cooking, and big bandages were hard to put on alone. Her husband Earle, who worked at Johnson & Johnson, stuck small squares of gauze onto strips of tape so she could do it herself. His company began selling it as the Band-Aid.\n\nHow many plasters do you go through?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "band-aid",
+  "invention story",
+  "earle dickson",
+  "how it was made"
+ ],
+ "look": "sunny",
+ "music": {
+  "root": 208,
+  "mode": "major",
+  "bpm": 114
+ },
+ "story": "Kitchen cuts -> Band-Aid? -> 1920 cuts while cooking -> Earle stuck gauze on tape -> J&J sold it",
+ "beats": [
+  {
+   "text": "Her kitchen cuts led to the very first Band-Aid.",
+   "scene": "swap",
+   "a": "emoji:🔪",
+   "b": "box:BAND-AID",
+   "word": "cuts",
+   "label": "KITCHEN CUTS?"
+  },
+  {
+   "text": "In 1920, Josephine Dickson kept cutting her fingers while cooking.",
+   "scene": "hero",
+   "a": "frying pan",
+   "tag": "1920",
+   "word": "cutting"
+  },
+  {
+   "text": "Bandages back then were big and fell off.",
+   "scene": "pair",
+   "a": "emoji:✋",
+   "b": "red x",
+   "op": "+",
+   "word": "fell"
+  },
+  {
+   "text": "Her husband Earle stuck small squares of gauze onto strips of tape.",
+   "scene": "zoom",
+   "a": "tape roll",
+   "tag": "GAUZE",
+   "word": "gauze"
+  },
+  {
+   "text": "He made a stack so she could do it herself.",
+   "scene": "count",
+   "a": "box:BAND-AID",
+   "n": 12,
+   "tag": "READY",
+   "word": "stack"
+  },
+  {
+   "text": "Earle's company, Johnson and Johnson, sold it as Band-Aid.",
+   "scene": "stamp",
+   "a": "cardboard box",
+   "stamp": "SOLD",
+   "word": "sold",
+   "color": "#2a9d4b"
+  },
+  {
+   "text": "All because of her kitchen cuts...",
+   "scene": "swap",
+   "a": "box:BAND-AID",
+   "b": "emoji:🔪",
+   "word": "kitchen"
+  }
+ ]
+}

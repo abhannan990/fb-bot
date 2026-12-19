@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-beet-pee",
+ "channel": "cooking",
+ "title": "Beetroot Can Turn Your Pee Pink",
+ "description": "Beetroot gets its deep red colour from a pigment called betanin. Most people break it down, but in roughly 1 in 10 people some passes through the kidneys and turns urine pink or red. This is called beeturia and is usually harmless.\n\nHas this ever happened to you?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "beetroot",
+  "beeturia",
+  "food science",
+  "your body"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 262,
+  "mode": "major",
+  "bpm": 116
+ },
+ "story": "Pink pee? -> betanin pigment -> 1 in 10 don't break it down -> kidneys -> harmless beeturia",
+ "beats": [
+  {
+   "text": "Pink pee after dinner? Blame the beetroot.",
+   "scene": "swap",
+   "a": "glass of water",
+   "b": "box:BEETROOT",
+   "word": "Pink",
+   "label": "PINK PEE?"
+  },
+  {
+   "text": "Beetroot gets its deep red from a pigment called betanin.",
+   "scene": "zoom",
+   "a": "molecule",
+   "tag": "BETANIN",
+   "word": "pigment"
+  },
+  {
+   "text": "In most people, the stomach breaks it down.",
+   "scene": "hero",
+   "a": "emoji:🧪",
+   "tag": "ACID",
+   "word": "breaks"
+  },
+  {
+   "text": "But in about one in ten people, some survives.",
+   "scene": "count",
+   "a": "emoji:🧍",
+   "n": 10,
+   "tag": "1 IN 10",
+   "word": "ten"
+  },
+  {
+   "text": "It passes through the kidneys and turns the pee pink or red.",
+   "scene": "pair",
+   "a": "box:BEETROOT",
+   "b": "glass of water",
+   "op": "->",
+   "word": "kidneys"
+  },
+  {
+   "text": "It's called beeturia, and it's usually harmless.",
+   "scene": "stamp",
+   "a": "glass of water",
+   "stamp": "SAFE",
+   "word": "harmless",
+   "color": "#2a9d4b"
+  },
+  {
+   "text": "So if you see pink pee after dinner, blame the beetroot...",
+   "scene": "swap",
+   "a": "emoji:🧪",
+   "b": "box:BEETROOT",
+   "word": "pink"
+  }
+ ]
+}

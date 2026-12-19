@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-f-shin-pads",
+ "channel": "football",
+ "title": "A Cricketer Invented Football Shin Pads",
+ "description": "Your shin bone sits right under the skin with almost no muscle to protect it. In 1874 Sam Weller Widdowson, who played football for Nottingham Forest and cricket for Nottinghamshire, cut down cricket pads and strapped them over his socks. People laughed, but shin guards are now compulsory under the Laws of the Game.\n\nDo you wear shin pads when you play?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "shin pads",
+  "football history",
+  "sam widdowson",
+  "football facts"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 208,
+  "mode": "minor",
+  "bpm": 112
+ },
+ "story": "Why shin pads? -> shin bone under skin -> 1874 Widdowson cut cricket pads -> now a rule",
+ "beats": [
+  {
+   "text": "Your shin bone has almost no padding. Who fixed that?",
+   "scene": "swap",
+   "a": "emoji:🦵",
+   "b": "brick",
+   "word": "shin",
+   "label": "NO PADDING?"
+  },
+  {
+   "text": "Your shin bone sits right under the skin.",
+   "scene": "zoom",
+   "a": "emoji:🦴",
+   "tag": "SHIN",
+   "word": "skin"
+  },
+  {
+   "text": "Early players got kicked there all the time.",
+   "scene": "count",
+   "a": "emoji:🥾",
+   "n": 8,
+   "tag": "KICKED",
+   "word": "kicked"
+  },
+  {
+   "text": "In 1874, Sam Widdowson of Nottingham Forest had an idea.",
+   "scene": "hero",
+   "a": "football",
+   "tag": "1874",
+   "word": "idea"
+  },
+  {
+   "text": "He cut down cricket pads and strapped them over his socks.",
+   "scene": "swap",
+   "a": "emoji:🏏",
+   "b": "emoji:🧦",
+   "word": "cricket"
+  },
+  {
+   "text": "People laughed, but now shin pads are a rule.",
+   "scene": "stamp",
+   "a": "rule book",
+   "stamp": "RULE",
+   "word": "rule",
+   "color": "#2a9d4b"
+  },
+  {
+   "text": "All because your shin bone has almost no padding...",
+   "scene": "pair",
+   "a": "emoji:🦵",
+   "b": "emoji:🏏",
+   "op": "+",
+   "word": "shin"
+  }
+ ]
+}

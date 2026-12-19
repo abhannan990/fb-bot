@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-spinach-teeth",
+ "channel": "cooking",
+ "title": "Why Spinach Makes Your Teeth Feel Fuzzy",
+ "description": "Spinach contains oxalic acid. When you chew it, the acid meets calcium in your saliva and forms tiny calcium oxalate crystals that stick to your teeth and feel gritty. Boiling spinach removes some of the oxalic acid.\n\nDoes spinach do this to you?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "spinach teeth",
+  "food science",
+  "oxalic acid",
+  "kitchen science"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 220,
+  "mode": "minor",
+  "bpm": 106
+ },
+ "story": "Fuzzy teeth? -> oxalic acid -> meets calcium in spit -> tiny crystals stick -> boiling helps",
+ "beats": [
+  {
+   "text": "Spinach makes your teeth feel fuzzy. Why?",
+   "scene": "swap",
+   "a": "emoji:🥬",
+   "b": "emoji:🦷",
+   "word": "teeth",
+   "label": "FUZZY TEETH?"
+  },
+  {
+   "text": "Spinach is full of a chemical called oxalic acid.",
+   "scene": "zoom",
+   "a": "molecule",
+   "tag": "OXALIC",
+   "word": "acid"
+  },
+  {
+   "text": "When you chew, it meets the calcium in your spit.",
+   "scene": "pair",
+   "a": "emoji:🥬",
+   "b": "emoji:💧",
+   "op": "+",
+   "word": "calcium"
+  },
+  {
+   "text": "They form tiny crystals too small to see.",
+   "scene": "count",
+   "a": "emoji:💎",
+   "n": 24,
+   "tag": "CRYSTALS",
+   "word": "crystals"
+  },
+  {
+   "text": "Those crystals stick to your teeth and feel gritty.",
+   "scene": "stamp",
+   "a": "emoji:🦷",
+   "stamp": "GRITTY",
+   "word": "gritty",
+   "color": "#7b2cbf"
+  },
+  {
+   "text": "Boiling spinach washes some of that acid away.",
+   "scene": "hero",
+   "a": "emoji:🍲",
+   "tag": "BOIL",
+   "word": "Boiling"
+  },
+  {
+   "text": "So next time spinach makes your teeth feel fuzzy...",
+   "scene": "swap",
+   "a": "emoji:🍲",
+   "b": "emoji:🦷",
+   "word": "teeth"
+  }
+ ]
+}

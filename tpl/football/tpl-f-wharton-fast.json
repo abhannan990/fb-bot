@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-f-wharton-fast",
+ "channel": "football",
+ "title": "The Keeper Who Was the World's Fastest Man",
+ "description": "In 1886 Arthur Wharton ran 100 yards in 10 seconds at Stamford Bridge, a world record at the time. He also kept goal for Preston North End and is recognised as the world's first Black professional footballer. His grave had no headstone until 1997.\n\nShould more people know his name?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "arthur wharton",
+  "football history",
+  "goalkeeper",
+  "fastest man"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 118
+ },
+ "story": "Fastest man and a keeper? -> 1886 100 yards in 10 s -> kept goal for Preston -> first Black pro footballer",
+ "beats": [
+  {
+   "text": "The world's fastest man was also a football goalkeeper.",
+   "scene": "swap",
+   "a": "stopwatch",
+   "b": "goal",
+   "word": "fastest",
+   "label": "FASTEST KEEPER?"
+  },
+  {
+   "text": "In 1886, Arthur Wharton ran one hundred yards in ten seconds.",
+   "scene": "hero",
+   "a": "stopwatch",
+   "tag": "10 SEC",
+   "word": "ten"
+  },
+  {
+   "text": "That was a world record.",
+   "scene": "stamp",
+   "a": "emoji:🏃",
+   "stamp": "RECORD",
+   "word": "record",
+   "color": "#e0a100"
+  },
+  {
+   "text": "He also kept goal for Preston North End.",
+   "scene": "pair",
+   "a": "goal",
+   "b": "football",
+   "op": "+",
+   "word": "goal"
+  },
+  {
+   "text": "He was the first Black professional footballer in the world.",
+   "scene": "zoom",
+   "a": "gold frame",
+   "tag": "FIRST",
+   "word": "first"
+  },
+  {
+   "text": "His grave had no headstone until 1997.",
+   "scene": "count",
+   "a": "emoji:🌹",
+   "n": 12,
+   "tag": "1997",
+   "word": "headstone"
+  },
+  {
+   "text": "Not bad for the world's fastest man...",
+   "scene": "hero",
+   "a": "emoji:🏃",
+   "tag": "FASTEST",
+   "word": "fastest"
+  }
+ ]
+}

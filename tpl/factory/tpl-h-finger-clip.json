@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-finger-clip",
+ "channel": "factory",
+ "title": "How the Finger Clip Sees Inside Your Blood",
+ "description": "A pulse oximeter clips on your finger and shines red and infrared light through it. Blood rich in oxygen absorbs these two kinds of light differently from blood low in oxygen, so a sensor can work out your oxygen level many times a second. Most healthy people read about 95 to 100 percent.\n\nHave you ever worn one?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "pulse oximeter",
+  "how it works",
+  "your body",
+  "blood oxygen"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 108
+ },
+ "story": "Clip sees blood? -> shines red light through finger -> oxygen-rich blood absorbs differently -> 95-100%",
+ "beats": [
+  {
+   "text": "This little clip sees the oxygen in your blood through your skin.",
+   "scene": "swap",
+   "a": "emoji:👆",
+   "b": "heart",
+   "word": "clip",
+   "label": "SEES YOUR BLOOD?"
+  },
+  {
+   "text": "It shines red light through your finger.",
+   "scene": "hero",
+   "a": "light bulb",
+   "tag": "RED",
+   "word": "red"
+  },
+  {
+   "text": "Blood with lots of oxygen is brighter red.",
+   "scene": "zoom",
+   "a": "heart",
+   "tag": "O2",
+   "word": "oxygen"
+  },
+  {
+   "text": "Bright and dark blood soak up light differently.",
+   "scene": "pair",
+   "a": "light bulb",
+   "b": "emoji:🔦",
+   "op": "VS",
+   "word": "differently"
+  },
+  {
+   "text": "A sensor reads the light that comes through.",
+   "scene": "count",
+   "a": "emoji:⚡",
+   "n": 16,
+   "tag": "PULSE",
+   "word": "sensor"
+  },
+  {
+   "text": "Most healthy people read between ninety-five and one hundred percent.",
+   "scene": "stamp",
+   "a": "emoji:👆",
+   "stamp": "95-100%",
+   "word": "healthy",
+   "color": "#2a9d4b"
+  },
+  {
+   "text": "That's how a tiny clip sees inside your blood...",
+   "scene": "swap",
+   "a": "heart",
+   "b": "emoji:👆",
+   "word": "clip"
+  }
+ ]
+}

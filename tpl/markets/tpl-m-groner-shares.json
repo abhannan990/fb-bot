@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-groner-shares",
+ "channel": "markets",
+ "title": "The Secretary Whose $180 Became $7 Million",
+ "description": "In 1935 Grace Groner, a secretary at Abbott Laboratories, bought three shares of the company for $180. She never sold them, the shares split many times and the dividends were reinvested. When she died in 2010 they were worth about $7 million, which she left to Lake Forest College.\n\nWould you have held on for 75 years?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "grace groner",
+  "money story",
+  "investing",
+  "shares"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 104
+ },
+ "story": "How did $180 become $7M? -> three shares in 1935 -> never sold, splits -> $7M to her college",
+ "beats": [
+  {
+   "text": "A secretary turned one hundred eighty dollars into seven million.",
+   "scene": "swap",
+   "a": "$100 bill",
+   "b": "cash stack",
+   "word": "secretary",
+   "label": "$180 TO $7M?"
+  },
+  {
+   "text": "In 1935, Grace Groner bought three shares of Abbott.",
+   "scene": "count",
+   "a": "emoji:📜",
+   "n": 3,
+   "tag": "3 SHARES",
+   "word": "three"
+  },
+  {
+   "text": "She never sold them. The shares split again and again.",
+   "scene": "zoom",
+   "a": "sales chart",
+   "tag": "SPLIT",
+   "word": "split"
+  },
+  {
+   "text": "She lived in a tiny house and wore second-hand clothes.",
+   "scene": "hero",
+   "a": "house",
+   "tag": "TINY",
+   "word": "tiny"
+  },
+  {
+   "text": "When she died in 2010, they were worth seven million.",
+   "scene": "stamp",
+   "a": "money bag",
+   "stamp": "$7M",
+   "word": "seven",
+   "color": "#2a9d4b"
+  },
+  {
+   "text": "She left it all to her old college.",
+   "scene": "pair",
+   "a": "emoji:🎓",
+   "b": "gold seal",
+   "op": "+",
+   "word": "college"
+  },
+  {
+   "text": "That's how a secretary turned one hundred eighty dollars...",
+   "scene": "swap",
+   "a": "coin",
+   "b": "cash stack",
+   "word": "secretary"
+  }
+ ]
+}

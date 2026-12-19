@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-m-howells-landfill",
+ "channel": "markets",
+ "title": "He Threw 8,000 Bitcoin Into the Rubbish",
+ "description": "In 2013 James Howells, an IT worker in Newport, Wales, threw away an old hard drive that held the keys to about 8,000 bitcoin. It went to the city landfill. The council refused to let him dig, and in January 2025 a UK court struck out his legal case.\n\nWould you keep digging?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "james howells",
+  "bitcoin story",
+  "landfill",
+  "money story"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 220,
+  "mode": "minor",
+  "bpm": 116
+ },
+ "story": "8,000 bitcoin in the bin? -> 2013 desk clear-out -> drive with keys to landfill -> city says no, court ends case",
+ "beats": [
+  {
+   "text": "He threw eight thousand bitcoin into the rubbish by mistake.",
+   "scene": "swap",
+   "a": "old computer",
+   "b": "cardboard box",
+   "word": "threw",
+   "label": "BITCOIN BINNED?"
+  },
+  {
+   "text": "In 2013, James Howells cleared his desk in Wales.",
+   "scene": "hero",
+   "a": "emoji:💻",
+   "tag": "2013",
+   "word": "cleared"
+  },
+  {
+   "text": "One old hard drive held the keys to his bitcoin.",
+   "scene": "zoom",
+   "a": "keys",
+   "tag": "KEYS",
+   "word": "keys"
+  },
+  {
+   "text": "It went to the city landfill.",
+   "scene": "count",
+   "a": "cardboard box",
+   "n": 20,
+   "tag": "LANDFILL",
+   "word": "landfill"
+  },
+  {
+   "text": "He begged the city to let him dig. They said no.",
+   "scene": "stamp",
+   "a": "shovel",
+   "stamp": "NO",
+   "word": "no",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "In 2025, a court threw out his last case.",
+   "scene": "hero",
+   "a": "law book",
+   "tag": "2025",
+   "word": "court"
+  },
+  {
+   "text": "It is still buried, because he threw away eight thousand bitcoin...",
+   "scene": "swap",
+   "a": "shovel",
+   "b": "emoji:💾",
+   "word": "threw"
+  }
+ ]
+}

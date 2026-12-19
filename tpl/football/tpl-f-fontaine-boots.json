@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-f-fontaine-boots",
+ "channel": "football",
+ "title": "13 World Cup Goals in Borrowed Boots",
+ "description": "Before the 1958 World Cup, France striker Just Fontaine's boots broke, so he borrowed a pair from teammate Stephane Bruey. He scored 13 goals in six games, still the record for a single World Cup, and France finished third.\n\nCan anyone ever beat 13?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "just fontaine",
+  "world cup record",
+  "football history",
+  "1958 world cup"
+ ],
+ "look": "mint",
+ "music": {
+  "root": 196,
+  "mode": "minor",
+  "bpm": 114
+ },
+ "story": "Record in borrowed boots? -> 1958 boots broke -> teammate lent a pair -> 13 goals, record still stands",
+ "beats": [
+  {
+   "text": "Borrowed boots. Thirteen World Cup goals. Still a record.",
+   "scene": "pair",
+   "a": "emoji:🥾",
+   "b": "goal",
+   "op": "->",
+   "word": "Thirteen",
+   "label": "BORROWED BOOTS?"
+  },
+  {
+   "text": "In 1958, French striker Just Fontaine's boots broke.",
+   "scene": "hero",
+   "a": "football",
+   "tag": "1958",
+   "word": "broke"
+  },
+  {
+   "text": "A teammate lent him a spare pair that fitted.",
+   "scene": "swap",
+   "a": "emoji:🥾",
+   "b": "emoji:🤝",
+   "word": "lent"
+  },
+  {
+   "text": "In six games, he scored thirteen goals.",
+   "scene": "count",
+   "a": "football",
+   "n": 13,
+   "tag": "13",
+   "word": "thirteen"
+  },
+  {
+   "text": "No player has scored more at one World Cup since.",
+   "scene": "stamp",
+   "a": "emoji:🏆",
+   "stamp": "RECORD",
+   "word": "more",
+   "color": "#e0a100"
+  },
+  {
+   "text": "France finished third that year.",
+   "scene": "zoom",
+   "a": "emoji:🥉",
+   "tag": "3RD",
+   "word": "third"
+  },
+  {
+   "text": "All of it in borrowed boots...",
+   "scene": "swap",
+   "a": "emoji:🏆",
+   "b": "emoji:🥾",
+   "word": "borrowed"
+  }
+ ]
+}

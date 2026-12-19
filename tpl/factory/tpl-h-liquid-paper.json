@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-liquid-paper",
+ "channel": "factory",
+ "title": "A Typist's Mistake Fix Sold for $47.5 Million",
+ "description": "In the 1950s Bette Nesmith Graham worked as a typist in Texas, and mistakes on electric typewriters were hard to erase. She mixed white paint at home and brushed it over her errors. Other typists wanted bottles, her business grew into Liquid Paper, and in 1979 Gillette bought it for $47.5 million.\n\nHave you ever used correction fluid?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "liquid paper",
+  "bette nesmith graham",
+  "invention story",
+  "correction fluid"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 262,
+  "mode": "minor",
+  "bpm": 120
+ },
+ "story": "Mistake fix to $47.5M? -> 1950s typist -> white paint over errors -> bottles for others -> Gillette buys 1979",
+ "beats": [
+  {
+   "text": "A typist's mistake fix sold for forty-seven million dollars.",
+   "scene": "swap",
+   "a": "pen",
+   "b": "cash stack",
+   "word": "mistake",
+   "label": "TYPO MILLIONS?"
+  },
+  {
+   "text": "In the 1950s, Bette Graham worked as a typist in Texas.",
+   "scene": "hero",
+   "a": "envelope",
+   "tag": "1950s",
+   "word": "typist"
+  },
+  {
+   "text": "Electric typewriters made her mistakes hard to erase.",
+   "scene": "stamp",
+   "a": "pencil",
+   "stamp": "OOPS",
+   "word": "mistakes",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "She mixed white paint at home and brushed over them.",
+   "scene": "zoom",
+   "a": "emoji:🎨",
+   "tag": "WHITE",
+   "word": "white"
+  },
+  {
+   "text": "Other typists wanted bottles too, and she started selling them.",
+   "scene": "count",
+   "a": "emoji:🧴",
+   "n": 18,
+   "tag": "SALES",
+   "word": "bottles"
+  },
+  {
+   "text": "In 1979, Gillette bought her company for forty-seven million.",
+   "scene": "pair",
+   "a": "box:LIQUID PAPER",
+   "b": "money bag",
+   "op": "->",
+   "word": "bought"
+  },
+  {
+   "text": "That's how a typist's mistake fix sold for forty-seven million...",
+   "scene": "swap",
+   "a": "money bag",
+   "b": "pen",
+   "word": "mistake"
+  }
+ ]
+}

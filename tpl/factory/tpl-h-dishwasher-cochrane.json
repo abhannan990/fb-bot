@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-dishwasher-cochrane",
+ "channel": "factory",
+ "title": "Broken Plates Made Her Invent the Dishwasher",
+ "description": "Josephine Cochrane of Illinois held dinner parties and was upset when her fine china got chipped. She designed wire racks shaped to hold each plate, set inside a wheel, while hot soapy water sprayed up from below. She patented it in 1886, and hotels and restaurants were the first buyers.\n\nDo you wash up by hand or by machine?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "dishwasher",
+  "josephine cochrane",
+  "invention story",
+  "how it works"
+ ],
+ "look": "mint",
+ "music": {
+  "root": 233,
+  "mode": "minor",
+  "bpm": 102
+ },
+ "story": "Broken plates -> dishwasher? -> servants chipped china -> wire racks + spraying water -> 1886 patent, hotels",
+ "beats": [
+  {
+   "text": "Tired of broken plates, she invented the dishwasher.",
+   "scene": "swap",
+   "a": "plate",
+   "b": "box:DISHWASHER",
+   "word": "broken",
+   "label": "BROKEN PLATES?"
+  },
+  {
+   "text": "Josephine Cochrane threw fancy dinner parties in Illinois.",
+   "scene": "hero",
+   "a": "candle",
+   "tag": "1880s",
+   "word": "dinner"
+  },
+  {
+   "text": "Her servants kept chipping her best china.",
+   "scene": "stamp",
+   "a": "plate",
+   "stamp": "CHIPPED",
+   "word": "chipping",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "She built wire racks shaped to hold each plate tight.",
+   "scene": "zoom",
+   "a": "metal coil",
+   "tag": "RACKS",
+   "word": "racks"
+  },
+  {
+   "text": "A wheel spun while hot soapy water sprayed up from below.",
+   "scene": "count",
+   "a": "emoji:💧",
+   "n": 20,
+   "tag": "SPRAY",
+   "word": "sprayed"
+  },
+  {
+   "text": "She got a patent in 1886, and hotels bought them first.",
+   "scene": "pair",
+   "a": "gold seal",
+   "b": "emoji:🏨",
+   "op": "+",
+   "word": "hotels"
+  },
+  {
+   "text": "All because, tired of broken plates, she invented the dishwasher...",
+   "scene": "swap",
+   "a": "emoji:💧",
+   "b": "plate",
+   "word": "broken"
+  }
+ ]
+}

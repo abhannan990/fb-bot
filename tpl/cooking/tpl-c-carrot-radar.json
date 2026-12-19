@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-carrot-radar",
+ "channel": "cooking",
+ "title": "Carrots Won't Help You See in the Dark",
+ "description": "In 1940 RAF pilot John Cunningham shot down enemy planes at night. Britain told the press it was thanks to eating carrots, which helped hide its new airborne radar. Carrots do have vitamin A, which your eyes need, but eating extra won't give you night vision.\n\nDid your parents tell you the carrot story?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "carrots",
+  "night vision myth",
+  "food myths",
+  "ww2 radar"
+ ],
+ "look": "night",
+ "music": {
+  "root": 165,
+  "mode": "minor",
+  "bpm": 100
+ },
+ "story": "Carrots = night vision? -> pilot Cunningham 1940 -> 'carrots' hid secret radar -> vitamin A but no super sight",
+ "beats": [
+  {
+   "text": "Carrots help you see in the dark? That was a war trick.",
+   "scene": "pair",
+   "a": "emoji:🥕",
+   "b": "emoji:🌙",
+   "op": "=",
+   "word": "Carrots",
+   "label": "CARROT LIE?"
+  },
+  {
+   "text": "In 1940, pilot John Cunningham shot down planes at night.",
+   "scene": "hero",
+   "a": "emoji:🛫",
+   "tag": "NIGHT",
+   "word": "night"
+  },
+  {
+   "text": "Britain said he ate lots of carrots.",
+   "scene": "stamp",
+   "a": "emoji:📰",
+   "stamp": "CARROTS",
+   "word": "carrots",
+   "color": "#e0a100"
+  },
+  {
+   "text": "The truth was a secret new radar in his plane.",
+   "scene": "swap",
+   "a": "emoji:🥕",
+   "b": "emoji:📡",
+   "word": "radar"
+  },
+  {
+   "text": "The story kept the radar hidden.",
+   "scene": "zoom",
+   "a": "emoji:📡",
+   "tag": "SECRET",
+   "word": "hidden"
+  },
+  {
+   "text": "Carrots have vitamin A for your eyes, but extra won't give super sight.",
+   "scene": "count",
+   "a": "emoji:🥕",
+   "n": 12,
+   "tag": "VIT A",
+   "word": "vitamin"
+  },
+  {
+   "text": "So, do carrots really help you see in the dark...",
+   "scene": "hero",
+   "a": "emoji:🌙",
+   "tag": "MYTH",
+   "word": "dark"
+  }
+ ]
+}

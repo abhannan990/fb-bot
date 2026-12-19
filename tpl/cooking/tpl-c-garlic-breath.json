@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-garlic-breath",
+ "channel": "cooking",
+ "title": "Why Garlic Breath Comes From Your Lungs",
+ "description": "Chopping or crushing garlic makes smelly sulfur chemicals. One of them, allyl methyl sulfide, is absorbed into your blood and carried to your lungs, so you breathe it out for hours, and it can come out in sweat too. That's why brushing your teeth doesn't fully fix garlic breath.\n\nDo you love garlic anyway?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "garlic breath",
+  "food science",
+  "kitchen science",
+  "garlic"
+ ],
+ "look": "mint",
+ "music": {
+  "root": 185,
+  "mode": "major",
+  "bpm": 110
+ },
+ "story": "Garlic breath not from mouth? -> sulfur chemicals -> one gets into blood -> lungs and sweat for hours",
+ "beats": [
+  {
+   "text": "Garlic breath doesn't come from your mouth. It comes from deeper.",
+   "scene": "swap",
+   "a": "emoji:🧄",
+   "b": "emoji:💨",
+   "word": "breath",
+   "label": "NOT YOUR MOUTH?"
+  },
+  {
+   "text": "Chopping garlic makes smelly sulfur chemicals.",
+   "scene": "zoom",
+   "a": "molecule",
+   "tag": "SULFUR",
+   "word": "sulfur"
+  },
+  {
+   "text": "Your gut soaks one of them into your blood.",
+   "scene": "hero",
+   "a": "heart",
+   "tag": "BLOOD",
+   "word": "blood"
+  },
+  {
+   "text": "Your blood carries it to your lungs.",
+   "scene": "pair",
+   "a": "heart",
+   "b": "emoji:💨",
+   "op": "->",
+   "word": "lungs"
+  },
+  {
+   "text": "So you breathe it out for hours. Brushing can't reach it.",
+   "scene": "stamp",
+   "a": "toothbrush",
+   "stamp": "NO",
+   "word": "Brushing",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "It even comes out through your sweat.",
+   "scene": "count",
+   "a": "emoji:💧",
+   "n": 12,
+   "tag": "SWEAT",
+   "word": "sweat"
+  },
+  {
+   "text": "So that garlic breath isn't coming from your mouth...",
+   "scene": "swap",
+   "a": "emoji:💧",
+   "b": "emoji:🧄",
+   "word": "garlic"
+  }
+ ]
+}

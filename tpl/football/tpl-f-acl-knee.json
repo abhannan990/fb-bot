@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-f-acl-knee",
+ "channel": "football",
+ "title": "The Tiny Rope Inside Your Knee",
+ "description": "The ACL (anterior cruciate ligament) is a tough band joining the thigh bone to the shin bone. It stops the shin sliding forward. Most ACL tears in football happen without contact, from a sudden stop or twist on a planted foot, and recovery after surgery often takes nine months or more.\n\nHave you ever hurt your knee playing?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "acl injury",
+  "knee",
+  "football injury",
+  "sports science"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 175,
+  "mode": "minor",
+  "bpm": 104
+ },
+ "story": "One twist snaps your knee? -> ACL band thigh to shin -> stops shin sliding -> twist on planted foot -> 9+ months back",
+ "beats": [
+  {
+   "text": "One twist can snap a rope inside your knee.",
+   "scene": "swap",
+   "a": "emoji:🦵",
+   "b": "muscle fibres",
+   "word": "twist",
+   "label": "KNEE ROPE SNAPS?"
+  },
+  {
+   "text": "It's the ACL, a tough band joining thigh and shin.",
+   "scene": "zoom",
+   "a": "muscle fibres",
+   "tag": "ACL",
+   "word": "band"
+  },
+  {
+   "text": "It stops your shin sliding forward under your knee.",
+   "scene": "hero",
+   "a": "emoji:🦴",
+   "tag": "HOLD",
+   "word": "stops"
+  },
+  {
+   "text": "Most tears happen with no tackle at all.",
+   "scene": "stamp",
+   "a": "emoji:🦵",
+   "stamp": "SNAP",
+   "word": "tackle",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "A sudden stop plus a twist on a planted foot does it.",
+   "scene": "pair",
+   "a": "football",
+   "b": "emoji:🔄",
+   "op": "+",
+   "word": "twist"
+  },
+  {
+   "text": "Recovery after surgery often takes nine months or more.",
+   "scene": "count",
+   "a": "calendar",
+   "n": 9,
+   "tag": "9 MONTHS",
+   "word": "nine"
+  },
+  {
+   "text": "So protect that knee, because one twist can snap...",
+   "scene": "swap",
+   "a": "calendar",
+   "b": "emoji:🦵",
+   "word": "twist"
+  }
+ ]
+}
