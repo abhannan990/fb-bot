@@ -1,0 +1,94 @@
+{
+ "title": "Why Your Stomach Growls",
+ "duration": 20.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does your stomach growl when you are hungry?",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "About two hours after you eat, your stomach is empty.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So its muscles start squeezing, to sweep out every leftover crumb.",
+   "at": 5.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "With no food inside, they push around air and juices instead.",
+   "at": 8.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The gas echoes in the empty space, like a drum.",
+   "at": 10.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 13
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Doctors call it borborygmi.",
+   "at": 13.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It happens when you are full too, but the food muffles the sound.",
+   "at": 15.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So the next time you hear that rumble...",
+   "at": 18.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 5
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_nicole",
+   1.05
+  ]
+ },
+ "fx": {}
+}
