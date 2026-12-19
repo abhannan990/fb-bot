@@ -1,0 +1,55 @@
+{
+ "title": "The First Band-Aid Was Made for His Wife",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Her kitchen cuts led to the very first Band-Aid.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1920, Josephine Dickson kept cutting her fingers while cooking.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Bandages back then were big and fell off.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Her husband Earle stuck small squares of gauze onto strips of tape.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He made a stack so she could do it herself.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Earle's company, Johnson and Johnson, sold it as Band-Aid.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "All because of her kitchen cuts...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
