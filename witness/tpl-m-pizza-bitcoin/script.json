@@ -1,0 +1,55 @@
+{
+ "title": "Two Pizzas Cost Him 10,000 Bitcoin",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "What if your pizza cost ten thousand bitcoin?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In May 2010, a programmer named Laszlo Hanyecz was hungry.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He offered ten thousand bitcoin for two pizzas.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Back then, that was worth about forty dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It was the first real thing ever bought with bitcoin.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Today those same coins are worth a fortune.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Fans call May twenty-second Pizza Day, when a pizza cost ten thousand bitcoin...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
