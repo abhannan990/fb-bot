@@ -10,6 +10,7 @@ reelcheck and queues every reel that passes. Military and What If are NOT templa
 - Facts must be true and checkable (one web search per topic when unsure). Plain words a 12-year-old knows.
 - Football: history, rules, science of the ball/boots/pitch. No real player likenesses or club logos.
 - Cooking: kitchen science and food facts (why bread goes stale, why onions sting). Markets: money stories. Factory: how everyday objects work.
+- 19 Dec data: object-fact reels are sliding (750-1,000 views); Markets card/banknote-design facts died (74-480). Markets = ONE named real person and their money (kid + police over a $2 bill 1,944; termites ate savings 1,183; £100M note 1,216), never card/ATM/note-design trivia. Every channel: at least 4 of 6 specs = a named real person or what something does to your body.
 - Every reel: question -> 2-3 answer steps -> payoff -> loop line (the last line flows back into the first). 50-85 words, 6-9 lines.
 - Line 1 asks the strange question; beat 1 gets a 3-5 word yellow "label" (the hook).
 - Title under 50 characters, specific odd object or number, no template from the last 3 titles of that channel.
