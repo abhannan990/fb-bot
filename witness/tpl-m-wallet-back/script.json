@@ -1,0 +1,55 @@
+{
+ "title": "Your Back Pocket Wallet Is Hurting You",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Can a fat wallet in your back pocket hurt your back?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "When you sit on it, one hip sits higher.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Your spine tilts to balance, hour after hour.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The wallet also presses on a big nerve in your bottom.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Doctors call it wallet sciatica: pain running down the leg.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The fix is free: move it to a front pocket.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Because a fat wallet in your back pocket...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

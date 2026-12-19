@@ -1,0 +1,3 @@
+{"file": "tpl-m-wallet-back.mp4", "dur": 25.12, "fps": 24.0, "frames": 603, "res_med": -0.62, "soft_frac": 0.059, "luma_med": 153.9, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.73, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 5.91, "first_s_cut": false, "shots": 13, "avg_shot_s": 1.93, "flicker_max": 23.2, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.6, "start_db": -14.9, "pass": true}
+PASS tpl-m-wallet-back.mp4
+  - warn FLICKER: brightness jump 23.2 without a cut
