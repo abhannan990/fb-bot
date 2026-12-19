@@ -1,0 +1,104 @@
+{
+ "title": "Why This Panzer Wore a Steel Skirt",
+ "duration": 22.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why did this Panzer wear a steel skirt?",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Russian soldiers had anti-tank rifles, two metres long.",
+   "at": 2.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Their bullet could punch through the thin side of a Panzer Four.",
+   "at": 5.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So in nineteen forty-three, the Germans hung thin plates along the sides.",
+   "at": 7.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Just five millimetres of steel, with a gap behind it.",
+   "at": 10.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The bullet hits the skirt first, starts to tumble, and slows down.",
+   "at": 13.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "When it reaches the real armour, it bounces off.",
+   "at": 15.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "A sheet thinner than a pencil saved the tank.",
+   "at": 18.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "And that is why,",
+   "at": 20.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_lewis",
+   1.12
+  ]
+ },
+ "fx": {}
+}

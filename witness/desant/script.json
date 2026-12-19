@@ -1,0 +1,104 @@
+{
+ "title": "Why Soldiers Rode on Top of Tanks",
+ "duration": 22.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why did soldiers ride into battle sitting on top of tanks?",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The Soviet army did not have enough trucks.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So the infantry climbed onto the T-34s and held on.",
+   "at": 5.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Factories even welded handrails onto the hull, just for them.",
+   "at": 7.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Up to ten men could cling to one tank.",
+   "at": 10.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "When the shooting started, they jumped down and fought beside it.",
+   "at": 12.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "But up there, they had no armour at all.",
+   "at": 15.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The tank was their ride, and their only cover.",
+   "at": 18.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "So that is why,",
+   "at": 20.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_fable",
+   1.12
+  ]
+ },
+ "fx": {}
+}

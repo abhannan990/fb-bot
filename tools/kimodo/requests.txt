@@ -51,3 +51,7 @@ ht_crawl | 6 | a soldier lying on his stomach crawls forward fast on elbows and 
 ht_flinch | 4 | a seated soldier flinches and ducks as bullets hit the metal above his head, covers his head, then looks down
 zm_slap | 5 | a soldier runs forward fast holding a heavy object in his right hand, stops and slams it flat against a wall in front of him at chest height with his right hand, then lets go
 zm_stare | 4 | a soldier standing, looks down at the ground in front of his feet in confusion, tilts his head, then looks up surprised and takes a step back
+cu_weld | 5 | a soldier kneels on one knee and welds a metal bar in front of him at waist height with a torch held in both hands, leaning in, then sits back to look at his work
+sk_prone | 5 | a soldier lies on his stomach aiming a very long heavy rifle resting on a bipod, fires, the recoil pushes his shoulder back hard, then he works the bolt to reload
+ds_ride | 6 | a soldier sits on a moving vehicle with his knees bent, holding a rail beside him with one hand, swaying and bracing against bumps, looking ahead
+ds_jump | 4 | a soldier crouching on a high ledge jumps down to the ground, lands bending his knees, then runs forward bent low

@@ -1,0 +1,104 @@
+{
+ "title": "The Sergeant Who Gave Sherman Tanks Teeth",
+ "duration": 22.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "How did a Sherman tank smash straight through a wall of earth?",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Normandy, nineteen forty-four. Every field is boxed in by hedges on banks of earth.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A tank that climbs over shows its thin belly to German guns.",
+   "at": 5.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then Sergeant Curtis Culin had an idea.",
+   "at": 8.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Cut the steel from German beach obstacles.",
+   "at": 10.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Weld it to the front of the tank, like teeth.",
+   "at": 13.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The teeth dig in, and the tank bursts through the hedge.",
+   "at": 15.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Soon, three in five Shermans had teeth, made from German steel.",
+   "at": 18.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "So that is how,",
+   "at": 21.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_daniel",
+   1.12
+  ]
+ },
+ "fx": {}
+}
