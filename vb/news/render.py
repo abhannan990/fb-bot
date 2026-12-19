@@ -82,6 +82,7 @@ if __name__ == "__main__":
     elif cmd == "chunk":
         K, N, out = int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
         nf = int(END * FPS); a = nf * K // N; b = nf * (K + 1) // N
+        if len(sys.argv) > 6: a, b = int(sys.argv[5]), int(sys.argv[6])
         ff = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                                "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
         for gi in range(a, b):

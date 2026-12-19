@@ -114,8 +114,12 @@ def mapbase(cam, hi=(), hi_a=1.0, hicol=(150, 135, 95)):
         pts = [tuple(p) for p in cam.arr(xy)]
         col = LANDC if nm not in hi else tuple(int(lerp(LANDC[i], hicol[i], hi_a)) for i in range(3))
         d.polygon(pts, fill=(*col, 255), outline=(*EDGE, 255))
-    for nm, xy in top:
-        glow_line(img, [tuple(p) for p in cam.arr(xy)] + [tuple(cam.arr(xy)[0])], AMB, 3, 6, hi_a)
+    if top and hi_a > 0:   # one blur for all highlighted rings (USA has dozens of islands)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); rings = []
+        for nm, xy in top:
+            pts = [tuple(p) for p in cam.arr(xy)] + [tuple(cam.arr(xy)[0])]; rings.append(pts); dl.line(pts, fill=(*AMB, int(255 * hi_a)), width=9, joint="curve")
+        img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(6))); d = ImageDraw.Draw(img)
+        for pts in rings: d.line(pts, fill=(*AMB, int(255 * hi_a)), width=3, joint="curve")
     return img
 def glow_line(img, pts, col, width=6, blur=8, alpha=1.0):
     if alpha <= 0: return
