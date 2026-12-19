@@ -1,0 +1,35 @@
+60
+# --- Shorts: faceless formats that blow up on small channels (all niches, not only ours)
+short: animated story
+short: what happens if
+short: history story animation
+short: military history
+short: war story
+short: soldier
+short: survival story
+short: true story animation
+short: how it works animation
+short: inside the human body
+short: science experiment
+short: satisfying simulation
+short: weird facts
+short: ancient history
+short: mystery unsolved
+short: plane
+short: ocean deep sea
+short: animals facts
+short: engineering
+short: AI animation story
+# --- Long videos (4 min+): faceless documentary / explainer / story
+long: military history documentary
+long: ww2 story
+long: war documentary animated
+long: history documentary
+long: how it works explained
+long: what if animated
+long: mystery documentary
+long: survival story
+long: engineering explained
+long: true story documentary
+long: science explained animation
+long: disaster documentary
