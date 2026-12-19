@@ -1,0 +1,55 @@
+{
+ "title": "A Typist's Mistake Fix Sold for $47.5 Million",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A typist's mistake fix sold for forty-seven million dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In the 1950s, Bette Graham worked as a typist in Texas.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Electric typewriters made her mistakes hard to erase.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "She mixed white paint at home and brushed over them.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Other typists wanted bottles too, and she started selling them.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In 1979, Gillette bought her company for forty-seven million.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's how a typist's mistake fix sold for forty-seven million...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
