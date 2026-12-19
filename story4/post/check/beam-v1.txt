@@ -1,0 +1,4 @@
+blob 52f0db0a41-ef3cb243-r previews/reels3/beam-v1.mp4
+{"file": "beam-v1.mp4", "dur": 23.46, "fps": 24.0, "frames": 563, "res_med": -0.73, "soft_frac": 0.0, "luma_med": 151.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.97, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 5.05, "first_s_cut": false, "shots": 9, "avg_shot_s": 2.61, "flicker_max": 20.6, "ui_text_frac": 0.043, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -16.1, "pass": true}
+PASS beam-v1.mp4
+  - warn FLICKER: brightness jump 20.6 without a cut
