@@ -1,0 +1,5 @@
+blob ba4c64bda0-ef3cb243-r previews/reels3/sherman-crab-mine-flail.mp4
+{"file": "sherman-crab-mine-flail.mp4", "dur": 27.04, "fps": 24.0, "frames": 649, "res_med": -0.74, "soft_frac": 0.0, "luma_med": 176.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.23, "noisy_frac": 0.0, "still_run_s": 0.17, "first_s_motion": 8.53, "first_s_cut": false, "shots": 7, "avg_shot_s": 3.86, "flicker_max": 58.4, "ui_text_frac": 0.092, "text_cut_frac": 0.023, "lufs": -14.3, "start_db": -13.5, "pass": true}
+PASS sherman-crab-mine-flail.mp4
+  - warn SLOW EDIT: average shot 3.86 s
+  - warn FLICKER: brightness jump 58.4 without a cut
