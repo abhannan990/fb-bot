@@ -1,0 +1,2 @@
+{"file": "tpl-f-pickles-dog.mp4", "dur": 22.83, "fps": 24.0, "frames": 548, "res_med": -0.64, "soft_frac": 0.076, "luma_med": 150.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.77, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 5.32, "first_s_cut": true, "shots": 14, "avg_shot_s": 1.63, "flicker_max": 13.3, "ui_text_frac": 0.055, "text_cut_frac": 0.027, "lufs": -14.8, "start_db": -16.2, "pass": true}
+PASS tpl-f-pickles-dog.mp4
