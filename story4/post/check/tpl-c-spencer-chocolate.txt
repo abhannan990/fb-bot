@@ -1,0 +1,3 @@
+{"file": "tpl-c-spencer-chocolate.mp4", "dur": 25.75, "fps": 24.0, "frames": 618, "res_med": -0.61, "soft_frac": 0.049, "luma_med": 147.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.8, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 6.52, "first_s_cut": true, "shots": 13, "avg_shot_s": 1.98, "flicker_max": 18.6, "ui_text_frac": 0.0, "text_cut_frac": 0.01, "lufs": -14.8, "start_db": -12.2, "pass": true}
+PASS tpl-c-spencer-chocolate.mp4
+  - warn FLICKER: brightness jump 18.6 without a cut

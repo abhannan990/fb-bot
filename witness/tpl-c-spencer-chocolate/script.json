@@ -1,0 +1,55 @@
+{
+ "title": "A Melted Chocolate Bar Invented the Microwave",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A melted chocolate bar gave us the microwave oven.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1945, Percy Spencer was testing radar parts.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He noticed the chocolate in his pocket had melted.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So he tried popcorn kernels. They popped all over the lab.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then an egg. It exploded.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The first microwave oven was nearly as tall as a fridge.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "All because a melted chocolate bar...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
