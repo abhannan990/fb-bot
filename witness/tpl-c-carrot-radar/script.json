@@ -1,0 +1,55 @@
+{
+ "title": "Carrots Won't Help You See in the Dark",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Carrots help you see in the dark? That was a war trick.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1940, pilot John Cunningham shot down planes at night.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Britain said he ate lots of carrots.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The truth was a secret new radar in his plane.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The story kept the radar hidden.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Carrots have vitamin A for your eyes, but extra won't give super sight.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So, do carrots really help you see in the dark...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
