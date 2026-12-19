@@ -1,0 +1,104 @@
+{
+ "title": "Why This Sherman Whipped the Ground With Chains",
+ "duration": 21.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why did this Sherman whip the ground with chains?",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The D-Day beaches were packed with buried mines.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Major General Percy Hobart built strange tanks to beat them.",
+   "at": 5.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "A spinning drum on the front swings forty-three heavy chains.",
+   "at": 7.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Each chain smashes the ground ahead.",
+   "at": 10.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So the mines blow up in front of the tank, not under it.",
+   "at": 12.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It crawled slower than a man can walk, but it cleared a safe lane.",
+   "at": 15.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Soldiers called his machines Hobart's Funnies.",
+   "at": 17.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "So that is why,",
+   "at": 20.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.15
+  ]
+ },
+ "fx": {}
+}
