@@ -1,0 +1,55 @@
+{
+ "title": "How a Thermometer Reads You Without Touching",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "It reads your temperature without even touching you.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Your warm skin gives off invisible infrared light.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A tiny sensor inside catches that light.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "More infrared means a hotter forehead.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "A chip turns it into a number in about a second.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Hold it too far away, and it reads too low.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's how it reads your temperature without touching you...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}

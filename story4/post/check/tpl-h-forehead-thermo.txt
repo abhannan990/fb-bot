@@ -1,0 +1,3 @@
+{"file": "tpl-h-forehead-thermo.mp4", "dur": 21.58, "fps": 24.0, "frames": 518, "res_med": -0.63, "soft_frac": 0.092, "luma_med": 131.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.64, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 6.47, "first_s_cut": true, "shots": 10, "avg_shot_s": 2.16, "flicker_max": 20.6, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.5, "start_db": -15.0, "pass": true}
+PASS tpl-h-forehead-thermo.mp4
+  - warn FLICKER: brightness jump 20.6 without a cut
