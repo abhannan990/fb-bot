@@ -1,0 +1,55 @@
+{
+ "title": "Why Coins Make Your Fingers Smell",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why do coins make your fingers smell like metal?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Here's the twist: metal has almost no smell.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The smell is made by your skin.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Sweat and skin oils touch the iron and copper.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "They react and make a new chemical in seconds.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "That chemical is what your nose calls metal.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's the real reason coins make your fingers smell...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
