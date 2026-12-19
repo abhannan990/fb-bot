@@ -1,48 +1,6 @@
 {
- "tag": "news-spy-voice1",
+ "tag": "news-spy-voice2",
  "variants": [
-  {
-   "name": "spyax",
-   "script": "vb/audio/news/spy_a.json",
-   "ref": "vb/audio/v2/ref_lewis.wav",
-   "ex": 0.9,
-   "cfg": 0.3
-  },
-  {
-   "name": "spyay",
-   "script": "vb/audio/news/spy_a.json",
-   "ref": "vb/audio/v2/ref_lewis.wav",
-   "ex": 0.75,
-   "cfg": 0.3
-  },
-  {
-   "name": "spybx",
-   "script": "vb/audio/news/spy_b.json",
-   "ref": "vb/audio/v2/ref_lewis.wav",
-   "ex": 0.9,
-   "cfg": 0.3
-  },
-  {
-   "name": "spyby",
-   "script": "vb/audio/news/spy_b.json",
-   "ref": "vb/audio/v2/ref_lewis.wav",
-   "ex": 0.75,
-   "cfg": 0.3
-  },
-  {
-   "name": "spycx",
-   "script": "vb/audio/news/spy_c.json",
-   "ref": "vb/audio/v2/ref_lewis.wav",
-   "ex": 0.9,
-   "cfg": 0.3
-  },
-  {
-   "name": "spycy",
-   "script": "vb/audio/news/spy_c.json",
-   "ref": "vb/audio/v2/ref_lewis.wav",
-   "ex": 0.75,
-   "cfg": 0.3
-  },
   {
    "name": "spydx",
    "script": "vb/audio/news/spy_d.json",
@@ -53,6 +11,20 @@
   {
    "name": "spydy",
    "script": "vb/audio/news/spy_d.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.75,
+   "cfg": 0.3
+  },
+  {
+   "name": "spygx",
+   "script": "vb/audio/news/spy_g.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.9,
+   "cfg": 0.3
+  },
+  {
+   "name": "spygy",
+   "script": "vb/audio/news/spy_g.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.75,
    "cfg": 0.3
