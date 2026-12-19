@@ -1,0 +1,55 @@
+{
+ "title": "Why Your Legs Feel Like Lead at 80 Minutes",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why do your legs feel like lead late in a match?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "A midfielder can run over ten kilometres in one game.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Muscles burn a stored fuel called glycogen.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "By the last fifteen minutes, that tank runs low.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Low fuel means slower sprints and more mistakes.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So players load up on pasta and sports drinks.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Refuel early, or your legs feel like lead late in a match...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
