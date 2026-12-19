@@ -1,0 +1,55 @@
+{
+ "title": "The Y-Shaped Trick Inside Every Zip",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "How does a zip lock dozens of teeth in one pull?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Each tooth has a bump on top and a hollow underneath.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The slider has a Y-shaped tunnel inside.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "It squeezes two rows of teeth together at an angle.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Each bump snaps into the hollow of the next tooth.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Gideon Sundback made this design work in nineteen thirteen.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "One pull, and that's how a zip locks dozens of teeth...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
