@@ -1,0 +1,55 @@
+{
+ "title": "Football Shirts Had No Numbers Until 1928",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why do football shirts have numbers on the back?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Early shirts were plain, so fans couldn't tell players apart.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In 1928, two English clubs tried numbers for the first time.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "In the 1933 cup final, players wore one to twenty-two.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "In 1939 the league made numbers the rule.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Now cameras and referees can spot anyone instantly.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Numbers fixed it, and that's why football shirts have numbers...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
