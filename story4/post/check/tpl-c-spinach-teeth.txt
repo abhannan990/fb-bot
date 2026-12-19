@@ -1,0 +1,2 @@
+{"file": "tpl-c-spinach-teeth.mp4", "dur": 23.0, "fps": 24.0, "frames": 552, "res_med": -0.61, "soft_frac": 0.011, "luma_med": 135.9, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.72, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 3.53, "first_s_cut": false, "shots": 11, "avg_shot_s": 2.09, "flicker_max": 17.0, "ui_text_frac": 0.043, "text_cut_frac": 0.0, "lufs": -14.5, "start_db": -13.9, "pass": true}
+PASS tpl-c-spinach-teeth.mp4

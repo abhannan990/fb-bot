@@ -1,0 +1,55 @@
+{
+ "title": "Why Spinach Makes Your Teeth Feel Fuzzy",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Spinach makes your teeth feel fuzzy. Why?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Spinach is full of a chemical called oxalic acid.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "When you chew, it meets the calcium in your spit.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "They form tiny crystals too small to see.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Those crystals stick to your teeth and feel gritty.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Boiling spinach washes some of that acid away.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So next time spinach makes your teeth feel fuzzy...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}

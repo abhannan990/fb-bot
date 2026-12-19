@@ -1,0 +1,95 @@
+{
+ "story": "tpl-c-spinach-teeth",
+ "res": [
+  720,
+  1280
+ ],
+ "canvas": [
+  1080,
+  1920
+ ],
+ "no_subs": true,
+ "fps": 24,
+ "end_card": 0.0,
+ "end_title": [
+  "",
+  ""
+ ],
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 3.0833
+  },
+  {
+   "shot": 1,
+   "start": 3.0833,
+   "dur": 3.5417
+  },
+  {
+   "shot": 2,
+   "start": 6.625,
+   "dur": 3.375
+  },
+  {
+   "shot": 3,
+   "start": 10.0,
+   "dur": 3.0
+  },
+  {
+   "shot": 4,
+   "start": 13.0,
+   "dur": 3.25
+  },
+  {
+   "shot": 5,
+   "start": 16.25,
+   "dur": 3.375
+  },
+  {
+   "shot": 6,
+   "start": 19.625,
+   "dur": 3.5
+  }
+ ],
+ "titles": [],
+ "sfx": {
+  "dies": [],
+  "dies_eng": [],
+  "air": [
+   [
+    0,
+    0
+   ],
+   [
+    23.125,
+    0
+   ]
+  ],
+  "crackle": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "chimes": [],
+  "pa": 999,
+  "sad": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "sad_end": 0.0,
+  "hope": [],
+  "fade_in": 0.05
+ }
+}
