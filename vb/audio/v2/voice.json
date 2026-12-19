@@ -1,58 +1,114 @@
 {
- "tag": "wtw-ep1-voice1",
+ "tag": "news-ep1-voice1",
  "variants": [
   {
-   "name": "p1a",
-   "script": "vb/audio/wtw/ep1_p1.json",
+   "name": "s1a",
+   "script": "vb/audio/news/ep1_s1.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.9,
    "cfg": 0.3
   },
   {
-   "name": "p1b",
-   "script": "vb/audio/wtw/ep1_p1.json",
+   "name": "s1b",
+   "script": "vb/audio/news/ep1_s1.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.75,
    "cfg": 0.3
   },
   {
-   "name": "p2a",
-   "script": "vb/audio/wtw/ep1_p2.json",
+   "name": "s2a",
+   "script": "vb/audio/news/ep1_s2.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.9,
    "cfg": 0.3
   },
   {
-   "name": "p2b",
-   "script": "vb/audio/wtw/ep1_p2.json",
+   "name": "s2b",
+   "script": "vb/audio/news/ep1_s2.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.75,
    "cfg": 0.3
   },
   {
-   "name": "p3a",
-   "script": "vb/audio/wtw/ep1_p3.json",
+   "name": "s3a",
+   "script": "vb/audio/news/ep1_s3.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.9,
    "cfg": 0.3
   },
   {
-   "name": "p3b",
-   "script": "vb/audio/wtw/ep1_p3.json",
+   "name": "s3b",
+   "script": "vb/audio/news/ep1_s3.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.75,
    "cfg": 0.3
   },
   {
-   "name": "p4a",
-   "script": "vb/audio/wtw/ep1_p4.json",
+   "name": "s4a",
+   "script": "vb/audio/news/ep1_s4.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.9,
    "cfg": 0.3
   },
   {
-   "name": "p4b",
-   "script": "vb/audio/wtw/ep1_p4.json",
+   "name": "s4b",
+   "script": "vb/audio/news/ep1_s4.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.75,
+   "cfg": 0.3
+  },
+  {
+   "name": "s5a",
+   "script": "vb/audio/news/ep1_s5.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.9,
+   "cfg": 0.3
+  },
+  {
+   "name": "s5b",
+   "script": "vb/audio/news/ep1_s5.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.75,
+   "cfg": 0.3
+  },
+  {
+   "name": "s5ba",
+   "script": "vb/audio/news/ep1_s5b.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.9,
+   "cfg": 0.3
+  },
+  {
+   "name": "s5bb",
+   "script": "vb/audio/news/ep1_s5b.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.75,
+   "cfg": 0.3
+  },
+  {
+   "name": "s6a",
+   "script": "vb/audio/news/ep1_s6.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.9,
+   "cfg": 0.3
+  },
+  {
+   "name": "s6b",
+   "script": "vb/audio/news/ep1_s6.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.75,
+   "cfg": 0.3
+  },
+  {
+   "name": "s7a",
+   "script": "vb/audio/news/ep1_s7.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.9,
+   "cfg": 0.3
+  },
+  {
+   "name": "s7b",
+   "script": "vb/audio/news/ep1_s7.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.75,
    "cfg": 0.3
