@@ -1,2 +1,3 @@
+blob 2470fabf4d-ef3cb243-r previews/reels3/tpl-m-pygg-bank.mp4
 {"file": "tpl-m-pygg-bank.mp4", "dur": 25.17, "fps": 24.0, "frames": 604, "res_med": -0.68, "soft_frac": 0.04, "luma_med": 118.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.64, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 5.67, "first_s_cut": true, "shots": 13, "avg_shot_s": 1.94, "flicker_max": 14.2, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.9, "start_db": -14.9, "pass": true}
 PASS tpl-m-pygg-bank.mp4

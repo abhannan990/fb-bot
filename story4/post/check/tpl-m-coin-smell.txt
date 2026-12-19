@@ -1,3 +1,4 @@
+blob ab2e89e326-ef3cb243-r previews/reels3/tpl-m-coin-smell.mp4
 {"file": "tpl-m-coin-smell.mp4", "dur": 23.83, "fps": 24.0, "frames": 572, "res_med": -0.64, "soft_frac": 0.031, "luma_med": 136.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.69, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 5.25, "first_s_cut": false, "shots": 12, "avg_shot_s": 1.99, "flicker_max": 18.8, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.7, "start_db": -15.2, "pass": true}
 PASS tpl-m-coin-smell.mp4
   - warn FLICKER: brightness jump 18.8 without a cut

@@ -1,2 +1,3 @@
+blob 7a27dbf5af-ef3cb243-r previews/reels3/tpl-f-heavy-legs.mp4
 {"file": "tpl-f-heavy-legs.mp4", "dur": 22.79, "fps": 24.0, "frames": 547, "res_med": -0.63, "soft_frac": 0.0, "luma_med": 162.1, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.71, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 4.88, "first_s_cut": true, "shots": 8, "avg_shot_s": 2.85, "flicker_max": 15.3, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.7, "start_db": -15.3, "pass": true}
 PASS tpl-f-heavy-legs.mp4

@@ -1,3 +1,4 @@
+blob 423ad7bb3a-ef3cb243-r previews/reels3/tpl-c-mint-cold.mp4
 {"file": "tpl-c-mint-cold.mp4", "dur": 22.5, "fps": 24.0, "frames": 540, "res_med": -0.61, "soft_frac": 0.022, "luma_med": 157.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.73, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 5.8, "first_s_cut": false, "shots": 9, "avg_shot_s": 2.5, "flicker_max": 27.4, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -14.4, "pass": true}
 PASS tpl-c-mint-cold.mp4
   - warn FLICKER: brightness jump 27.4 without a cut

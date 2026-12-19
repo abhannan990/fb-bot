@@ -1,3 +1,4 @@
+blob 372a2a9b60-ef3cb243-r previews/reels3/tpl-m-pizza-bitcoin.mp4
 {"file": "tpl-m-pizza-bitcoin.mp4", "dur": 28.29, "fps": 24.0, "frames": 679, "res_med": -0.69, "soft_frac": 0.009, "luma_med": 103.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.69, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 6.41, "first_s_cut": false, "shots": 15, "avg_shot_s": 1.89, "flicker_max": 24.2, "ui_text_frac": 0.137, "text_cut_frac": 0.0, "lufs": -14.7, "start_db": -14.6, "pass": true}
 PASS tpl-m-pizza-bitcoin.mp4
   - warn FLICKER: brightness jump 24.2 without a cut

@@ -1,3 +1,4 @@
+blob 3fee7e12a1-ef3cb243-r previews/reels3/tpl-h-match-strike.mp4
 {"file": "tpl-h-match-strike.mp4", "dur": 23.0, "fps": 24.0, "frames": 552, "res_med": -0.71, "soft_frac": 0.033, "luma_med": 93.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.62, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 3.73, "first_s_cut": false, "shots": 14, "avg_shot_s": 1.64, "flicker_max": 24.4, "ui_text_frac": 0.06, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -15.1, "pass": true}
 PASS tpl-h-match-strike.mp4
   - warn FLICKER: brightness jump 24.4 without a cut

@@ -1,3 +1,4 @@
+blob 05d0ef78b8-ef3cb243-r previews/reels3/tpl-f-heading-brain.mp4
 {"file": "tpl-f-heading-brain.mp4", "dur": 21.29, "fps": 24.0, "frames": 511, "res_med": -0.71, "soft_frac": 0.012, "luma_med": 140.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.67, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 7.75, "first_s_cut": true, "shots": 10, "avg_shot_s": 2.13, "flicker_max": 19.5, "ui_text_frac": 0.0, "text_cut_frac": 0.023, "lufs": -14.8, "start_db": -17.0, "pass": true}
 PASS tpl-f-heading-brain.mp4
   - warn FLICKER: brightness jump 19.5 without a cut

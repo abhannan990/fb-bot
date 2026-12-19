@@ -1,3 +1,4 @@
+blob 0b4046e671-ef3cb243-r previews/reels3/tpl-f-shirt-numbers.mp4
 {"file": "tpl-f-shirt-numbers.mp4", "dur": 26.79, "fps": 24.0, "frames": 643, "res_med": -0.66, "soft_frac": 0.065, "luma_med": 135.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.7, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 3.0, "first_s_cut": false, "shots": 9, "avg_shot_s": 2.98, "flicker_max": 22.8, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.8, "start_db": -16.6, "pass": true}
 PASS tpl-f-shirt-numbers.mp4
   - warn FLICKER: brightness jump 22.8 without a cut
