@@ -1,0 +1,94 @@
+{
+ "title": "The Man Who Ate an Airplane",
+ "duration": 21.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This man ate an entire airplane.",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Michel Lotito cut a small plane into tiny pieces...",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "and swallowed about a kilo of metal a day, for two years.",
+   "at": 5.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Doctors found his stomach lining was twice as thick as normal.",
+   "at": 8.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So the sharp metal passed right through him.",
+   "at": 11.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 13
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He also ate eighteen bikes, seven TVs, and even a coffin.",
+   "at": 13.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "When Guinness gave him a brass plaque, he ate that too.",
+   "at": 16.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Yes, this man really...",
+   "at": 19.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 5
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.05
+  ]
+ },
+ "fx": {}
+}
