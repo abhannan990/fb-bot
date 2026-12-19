@@ -1,0 +1,55 @@
+{
+ "title": "How Headphones Erase Noise With Noise",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "These headphones kill noise by making more noise.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Sound is a wave of air pushing and pulling.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Tiny microphones on the cups listen to the noise around you.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "A chip makes the exact opposite wave.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The two waves cancel out, and the hum goes quiet.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "It works best on steady sounds like engines, not sudden voices.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's how headphones kill noise by making more noise...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
