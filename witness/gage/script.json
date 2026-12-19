@@ -1,0 +1,94 @@
+{
+ "title": "The Iron Rod That Went Through His Head",
+ "duration": 21.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "In 1848, an iron rod shot straight through this man's head.",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Phineas Gage was blasting rock for a railroad.",
+   "at": 3.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A spark lit the powder, and a one-metre rod flew up through his cheek...",
+   "at": 5.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "and out the top of his skull.",
+   "at": 8.6,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Minutes later, he was talking.",
+   "at": 10.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 13
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "But his friends said he was no longer Gage.",
+   "at": 12.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "His case taught doctors that the front of your brain shapes who you are.",
+   "at": 15.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Today his skull sits in a Harvard museum, next to the iron rod...",
+   "at": 18.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 5
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_adam",
+   1.05
+  ]
+ },
+ "fx": {}
+}
