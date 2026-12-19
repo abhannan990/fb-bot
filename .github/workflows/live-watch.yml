@@ -39,6 +39,7 @@ jobs:
             fi
             if [ $((n % 12)) -eq 1 ]; then
               gh api -X POST "repos/$REPO/actions/workflows/football-schedule.yml/dispatches" -f ref=main || true
+              gh api -X POST "repos/$REPO/actions/workflows/explainer-daily.yml/dispatches" -f ref=main || true
             fi
             if [ $((n % 12)) -eq 7 ]; then      # Lab trend-test poster every hour, half an hour after the Shorts poster
               gh api -X POST "repos/$REPO/actions/workflows/lab-post.yml/dispatches" -f ref=main \

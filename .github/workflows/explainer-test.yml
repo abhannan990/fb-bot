@@ -1,0 +1,88 @@
+name: Explainer Short test (sample)
+
+# Makes a sample vertical Short (YouTube Shorts / Facebook Reels) comparing two countries, with free tools only:
+# Wikidata + Natural Earth facts, a script from the free Gemini / Groq keys, the free Kokoro voice. Nothing is
+# uploaded: the video, cover, script and stills are saved in previews/explainer/ on the branch to be checked first.
+on:
+  workflow_dispatch:
+    inputs:
+      a:
+        description: "First country (name or ISO code)"
+        default: "PAK"
+      b:
+        description: "Second country"
+        default: "GBR"
+      script:
+        description: "Saved script in explainer/samples to reuse (none = write a new one with the free AI)"
+        default: "none"
+  push:
+    branches: ["claude/explainer-shorts", "claude/explainer-test**"]
+    paths: ["explainer/**", ".github/workflows/explainer-test.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: explainer-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Cache NASA imagery, flags and voice model
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/explainer
+            ~/.cache/kokoro
+          key: explainer-assets-v1
+      - name: List the free Cloudflare text models
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          [ -n "$CF_ACCOUNT_ID" ] || exit 0
+          curl -s -H "Authorization: Bearer $CF_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/ai/models/search?task=Text%20Generation&per_page=100" \
+            | python -c "import sys,json; [print('CFMODEL', m['name'], '|', (m.get('description') or '')[:60].replace(chr(10),' '), '|', [p.get('property_id') for p in m.get('properties',[])][:6]) for m in json.load(sys.stdin).get('result',[])]" || true
+      - name: Make the Short
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_EXPLAINER_KEY: ${{ secrets.GEMINI_EXPLAINER_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          EXPLAINER_SAMPLE_SCRIPT: ${{ github.event.inputs.script || 'none' }}
+        run: |
+          rm -rf previews/explainer && mkdir -p previews/explainer
+          A="${{ github.event.inputs.a }}"; B="${{ github.event.inputs.b }}"
+          if [ -z "$A" ]; then
+            # push: let the topic planner choose the next pair and write a fresh script, like the daily run does
+            python -m explainer.daily --dry --out /tmp/ex
+            f=$(ls /tmp/ex/*.mp4 | head -1); s="${f%.mp4}"
+            cp "$f" previews/explainer/short.mp4; cp "$s.jpg" previews/explainer/cover.jpg
+            cp "$s.json" previews/explainer/meta.json; cp "$s.script.json" previews/explainer/script.json
+          else
+            USE=""; [ -f "explainer/samples/${EXPLAINER_SAMPLE_SCRIPT}" ] && USE="--use-script explainer/samples/${EXPLAINER_SAMPLE_SCRIPT}"
+            python -m explainer.make "$A" "$B" $USE --out previews/explainer/short.mp4 \
+              --cover previews/explainer/cover.jpg --meta previews/explainer/meta.json --script previews/explainer/script.json
+          fi
+          for s in 2 6 10 15 20 26 32; do ffmpeg -loglevel error -y -ss $s -i previews/explainer/short.mp4 -frames:v 1 -q:v 3 previews/explainer/frame-$s.jpg || true; done
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "explainer-test-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add previews/explainer
+          git commit -m "explainer test: sample" && git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" || true
