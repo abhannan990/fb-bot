@@ -1,0 +1,104 @@
+{
+ "title": "Why Tiger Crews Ripped Off Their Own Tracks",
+ "duration": 23.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Tiger crews ripped the tracks off their own tank.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The Tiger was too wide for a train.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Three and a half metres. European railways allowed three point one five.",
+   "at": 4.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So before every train ride, the crew pulled off the wide battle tracks,",
+   "at": 7.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "and eight wheels from each side.",
+   "at": 10.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then they fitted thin travel tracks, only fifty-two centimetres wide.",
+   "at": 12.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Now it fit the train with eight millimetres to spare.",
+   "at": 15.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "At the station, they swapped it all back. Thin tracks sink in mud.",
+   "at": 18.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "And that is why,",
+   "at": 21.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.12
+  ]
+ },
+ "fx": {}
+}
