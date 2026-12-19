@@ -1,0 +1,55 @@
+{
+ "title": "Why Garlic Breath Comes From Your Lungs",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Garlic breath doesn't come from your mouth. It comes from deeper.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Chopping garlic makes smelly sulfur chemicals.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Your gut soaks one of them into your blood.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Your blood carries it to your lungs.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So you breathe it out for hours. Brushing can't reach it.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "It even comes out through your sweat.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So that garlic breath isn't coming from your mouth...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
