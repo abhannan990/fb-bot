@@ -1,0 +1,55 @@
+{
+ "title": "The Keeper Who Played With a Broken Neck",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "How did a goalkeeper win a final with a broken neck?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It was the 1956 FA Cup final at Wembley.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Keeper Bert Trautmann dived at a striker's knee.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "With no substitutes allowed, he kept playing in pain.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He made more saves, and Manchester City won three-one.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "An X-ray later showed a broken bone in his neck.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's how one keeper won a final with a broken neck...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
