@@ -1,0 +1,55 @@
+{
+ "title": "The Spin Trick That Bends a Free Kick",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "How can a kicked ball bend around a wall?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Strike the side of the ball and it spins fast.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The spin drags air around one side of the ball.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Air pressure gets lower on that side.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So the ball gets pushed sideways and curves.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Scientists call it the Magnus effect.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Spin is the secret to how a kicked ball bends around a wall...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
