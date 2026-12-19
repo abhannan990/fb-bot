@@ -1,0 +1,55 @@
+{
+ "title": "Why Some Coins Have Ridges on the Edge",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why do some coins have tiny ridges around the edge?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Old coins were made of real silver and gold.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Cheats shaved slivers off the edges.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "A shaved coin looked fine but held less gold.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So mints added ridges. A missing ridge showed a shaved coin.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "A US quarter still has one hundred nineteen.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Nobody shaves coins now, but that's why they still have ridges...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
