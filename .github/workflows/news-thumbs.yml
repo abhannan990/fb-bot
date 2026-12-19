@@ -1,0 +1,25 @@
+name: news-thumbs
+on:
+  push:
+    branches: ["claude/military-news"]
+    paths: ["vb/news/thumbref/queries.txt"]
+permissions: { contents: write }
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests pillow
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_EXPLAINER_CLIENT_ID: ${{ secrets.YT_EXPLAINER_CLIENT_ID }}
+          YT_EXPLAINER_CLIENT_SECRET: ${{ secrets.YT_EXPLAINER_CLIENT_SECRET }}
+          YT_EXPLAINER_REFRESH_TOKEN: ${{ secrets.YT_EXPLAINER_REFRESH_TOKEN }}
+        run: python vb/news/thumbref/scan.py
+      - run: |
+          git config user.name "news-bot"; git config user.email "actions@users.noreply.github.com"
+          git add vb/news/thumbref/out; git commit -qm "news thumbs ref [skip ci]" || true
+          git pull -q --rebase origin claude/military-news && git push -q origin HEAD:claude/military-news
