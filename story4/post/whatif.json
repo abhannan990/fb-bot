@@ -375,5 +375,70 @@
    "shorts"
   ],
   "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-fridge-heat.mp4",
+  "title": "Your Fridge Doesn't Make Cold #shorts",
+  "description": "A fridge moves heat instead of making cold. A refrigerant flows through pipes; inside the fridge it evaporates and soaks up heat from the food. A compressor squeezes the gas so it gets hot, and coils on the back release that heat into the room, which is why the back feels warm.\n\nHave you ever felt the back of your fridge?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "fridge",
+   "how it works",
+   "refrigerator",
+   "everyday objects",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-glove-screen.mp4",
+  "title": "Why Your Phone Ignores Your Gloves #shorts",
+  "description": "Most phone screens are capacitive: a grid of see-through wires under the glass holds a small electric charge. Your finger conducts electricity and draws a little charge away, and the phone senses exactly where. Wool and leather don't conduct, so nothing happens; touchscreen gloves have metal threads in the fingertips.\n\nDo you take your gloves off to text?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "touchscreen",
+   "how it works",
+   "phone",
+   "gloves",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-match-strike.mp4",
+  "title": "Why a Safety Match Needs Its Own Box #shorts",
+  "description": "A safety match head holds an oxygen-rich chemical (potassium chlorate), while the brown strip on the box holds red phosphorus. Striking makes heat, a tiny bit of phosphorus ignites, and that lights the head and then the wood. On a wall there's no phosphorus, so nothing happens.\n\nMatches or a lighter?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "safety match",
+   "how it works",
+   "chemistry",
+   "everyday objects",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-reading-glasses.mp4",
+  "title": "Why Your Eyes Need Glasses After 40 #shorts",
+  "description": "The lens inside your eye is soft, and tiny muscles squeeze it to focus on close things. With age the lens stiffens (presbyopia), so close words focus behind the retina and blur. A reading lens bends light more so words land sharp again. It affects nearly everyone from their 40s.\n\nWhen did you first need reading glasses?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "reading glasses",
+   "presbyopia",
+   "how it works",
+   "your eyes",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-zip-teeth.mp4",
+  "title": "The Y-Shaped Trick Inside Every Zip #shorts",
+  "description": "Each zip tooth has a bump on top and a hollow underneath. The slider has a Y-shaped channel that presses the two rows together at an angle, so each bump snaps into the next tooth's hollow. Gideon Sundback made this design work in 1913.\n\nHave you ever fixed a broken zip?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "zipper",
+   "how it works",
+   "inventions",
+   "clothes",
+   "shorts"
+  ],
+  "template": true
  }
 ]
