@@ -1,0 +1,94 @@
+{
+ "title": "Why Ice Cream Stabs Your Brain",
+ "duration": 21.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does one bite of ice cream stab you right in the head?",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The cold hits the roof of your mouth.",
+   "at": 3.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Right above it, an artery feeds the front of your brain.",
+   "at": 5.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "It swells fast and floods your brain with warm blood.",
+   "at": 8.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "That sudden pressure is the stab you feel.",
+   "at": 10.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 13
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In 2012, scientists watched this happen with ice water.",
+   "at": 13.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The fix? Press your warm tongue to the roof of your mouth.",
+   "at": 16.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Then go ahead, take another bite...",
+   "at": 19.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 5
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.05
+  ]
+ },
+ "fx": {}
+}
