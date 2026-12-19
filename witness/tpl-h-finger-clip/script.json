@@ -1,0 +1,55 @@
+{
+ "title": "How the Finger Clip Sees Inside Your Blood",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This little clip sees the oxygen in your blood through your skin.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It shines red light through your finger.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Blood with lots of oxygen is brighter red.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Bright and dark blood soak up light differently.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "A sensor reads the light that comes through.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Most healthy people read between ninety-five and one hundred percent.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's how a tiny clip sees inside your blood...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
