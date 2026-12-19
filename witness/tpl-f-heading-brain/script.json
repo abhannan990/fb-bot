@@ -1,0 +1,55 @@
+{
+ "title": "What Heading a Ball Does to Your Brain",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "What happens to your brain when you head a football?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "A hard kick can fly at eighty kilometres an hour.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Your brain floats in fluid inside your skull.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "On impact, it can bump against the bone.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "One header is small, but thousands add up over years.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "England now limits hard training headers to ten a week.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's what happens to your brain when you head a football...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
