@@ -1,0 +1,5 @@
+Music (all CC-BY 3.0, opengameart.org):
+- "Perpetual Tension" by Zander Noriega
+- "Tactical Pursuit" by Matthew Pablo (www.matthewpablo.com)
+- "Decision" by Alexandr Zhelanov
+Map data: Natural Earth (public domain). Voice: Chatterbox TTS (MIT). All graphics drawn in code.
