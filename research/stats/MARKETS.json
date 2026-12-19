@@ -3,13 +3,76 @@
  "subs": "10",
  "videos": [
   {
+   "id": "HRA7uLNfibk",
+   "title": "The Bridges on Euro Notes Didn't Exist #shorts",
+   "published": "2026-12-19T04:04:52Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "74",
+   "likes": "1",
+   "dur": "PT26S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "UnJtrz5RX_Y",
+   "title": "A Forgotten Wallet Made the First Credit Card #shorts",
+   "published": "2026-12-19T00:18:25Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "320",
+   "likes": "4",
+   "dur": "PT28S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "eZWqwLMHf1Q",
+   "title": "The First Barcode Ever Scanned Was Gum #shorts",
+   "published": "2026-12-18T20:25:13Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "949",
+   "likes": "11",
+   "dur": "PT27S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
    "id": "EUoLiASIb9E",
    "title": "There Are More $100 Bills Than $1 Bills #shorts",
    "published": "2026-12-17T22:15:38Z",
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "874",
+   "views": "896",
    "likes": "8",
    "dur": "PT26S",
    "status": {
@@ -30,8 +93,8 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "378",
-   "likes": "4",
+   "views": "459",
+   "likes": "9",
    "dur": "PT24S",
    "status": {
     "privacyStatus": "public",
@@ -51,8 +114,8 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "315",
-   "likes": "3",
+   "views": "480",
+   "likes": "8",
    "dur": "PT23S",
    "status": {
     "privacyStatus": "public",
@@ -72,7 +135,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "1133",
+   "views": "1134",
    "likes": "15",
    "dur": "PT26S",
    "status": {
@@ -93,8 +156,8 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "888",
-   "likes": "14",
+   "views": "1140",
+   "likes": "20",
    "dur": "PT27S",
    "status": {
     "privacyStatus": "public",
@@ -114,7 +177,7 @@
    "cat": "27",
    "tags": 7,
    "lang": "en",
-   "views": "1113",
+   "views": "1114",
    "likes": "20",
    "dur": "PT31S",
    "status": {
@@ -135,7 +198,7 @@
    "cat": "27",
    "tags": 7,
    "lang": "en",
-   "views": "1212",
+   "views": "1216",
    "likes": "21",
    "dur": "PT30S",
    "status": {
@@ -177,7 +240,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1933",
+   "views": "1944",
    "likes": "25",
    "dur": "PT19S",
    "status": {
@@ -219,7 +282,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1280",
+   "views": "1286",
    "likes": "27",
    "dur": "PT33S",
    "status": {
@@ -240,7 +303,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1309",
+   "views": "1312",
    "likes": "40",
    "dur": "PT40S",
    "status": {
@@ -261,7 +324,7 @@
    "cat": "27",
    "tags": 8,
    "lang": "en",
-   "views": "1250",
+   "views": "1248",
    "likes": "18",
    "dur": "PT31S",
    "status": {
@@ -303,7 +366,7 @@
    "cat": "27",
    "tags": 8,
    "lang": "en",
-   "views": "1356",
+   "views": "1355",
    "likes": "22",
    "dur": "PT34S",
    "status": {
@@ -324,7 +387,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1454",
+   "views": "1457",
    "likes": "35",
    "dur": "PT42S",
    "status": {
