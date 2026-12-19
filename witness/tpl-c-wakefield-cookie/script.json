@@ -1,0 +1,55 @@
+{
+ "title": "The Cookie Recipe She Traded for Chocolate",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "She traded the world's favourite cookie recipe for chocolate.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Ruth Wakefield ran the Toll House Inn in Massachusetts.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Around 1938, she chopped a chocolate bar into her cookie dough.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The cookies were a hit, and chocolate sales jumped.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Nestle printed her recipe on its packs.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The story goes she got free chocolate for life.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's how she traded the world's favourite cookie recipe...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
