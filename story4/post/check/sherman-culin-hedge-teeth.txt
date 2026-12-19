@@ -1,0 +1,4 @@
+blob 0a7fb5fb4f-ef3cb243-r previews/reels3/sherman-culin-hedge-teeth.mp4
+{"file": "sherman-culin-hedge-teeth.mp4", "dur": 25.12, "fps": 24.0, "frames": 603, "res_med": -0.75, "soft_frac": 0.0, "luma_med": 147.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.33, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 7.94, "first_s_cut": false, "shots": 9, "avg_shot_s": 2.79, "flicker_max": 22.3, "ui_text_frac": 0.085, "text_cut_frac": 0.025, "lufs": -14.5, "start_db": -15.4, "pass": true}
+PASS sherman-culin-hedge-teeth.mp4
+  - warn FLICKER: brightness jump 22.3 without a cut

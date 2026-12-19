@@ -1,0 +1,4 @@
+blob d804a416fa-ef3cb243-r previews/reels3/t34-tank-riders.mp4
+{"file": "t34-tank-riders.mp4", "dur": 21.88, "fps": 24.0, "frames": 525, "res_med": -0.72, "soft_frac": 0.0, "luma_med": 169.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.43, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 9.43, "first_s_cut": false, "shots": 5, "avg_shot_s": 4.38, "flicker_max": 17.6, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -16.1, "pass": true}
+PASS t34-tank-riders.mp4
+  - warn SLOW EDIT: average shot 4.38 s
