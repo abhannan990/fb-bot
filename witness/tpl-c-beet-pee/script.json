@@ -1,0 +1,55 @@
+{
+ "title": "Beetroot Can Turn Your Pee Pink",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Pink pee after dinner? Blame the beetroot.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Beetroot gets its deep red from a pigment called betanin.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In most people, the stomach breaks it down.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But in about one in ten people, some survives.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It passes through the kidneys and turns the pee pink or red.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "It's called beeturia, and it's usually harmless.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So if you see pink pee after dinner, blame the beetroot...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
