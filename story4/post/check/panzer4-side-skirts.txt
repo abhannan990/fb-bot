@@ -1,0 +1,5 @@
+blob bd1de83891-ef3cb243-r previews/reels3/panzer4-side-skirts.mp4
+{"file": "panzer4-side-skirts.mp4", "dur": 30.5, "fps": 24.0, "frames": 732, "res_med": -0.71, "soft_frac": 0.0, "luma_med": 162.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.26, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 9.7, "first_s_cut": false, "shots": 7, "avg_shot_s": 4.36, "flicker_max": 37.9, "ui_text_frac": 0.012, "text_cut_frac": 0.0, "lufs": -15.0, "start_db": -16.1, "pass": true}
+PASS panzer4-side-skirts.mp4
+  - warn SLOW EDIT: average shot 4.36 s
+  - warn FLICKER: brightness jump 37.9 without a cut
