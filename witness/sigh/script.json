@@ -1,0 +1,94 @@
+{
+ "title": "Why You Sigh Every Five Minutes",
+ "duration": 18.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "You sigh about twelve times an hour, and you'd be in trouble if you didn't.",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Your lungs hold about half a billion tiny air sacs.",
+   "at": 2.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Some slowly collapse, like flat balloons.",
+   "at": 5.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So every five minutes, your brainstem fires a sigh.",
+   "at": 7.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It pulls in twice a normal breath and pops them back open.",
+   "at": 9.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 13
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Without it, your lungs would slowly fail.",
+   "at": 12.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So that sigh isn't drama. It's maintenance.",
+   "at": 14.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And right now, you...",
+   "at": 16.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 5
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_liam",
+   1.05
+  ]
+ },
+ "fx": {}
+}
