@@ -13,7 +13,7 @@ on:
       dry: { description: "1 = render cards only, post nothing", default: "0" }
 
 permissions:
-  contents: read
+  contents: write   # dry runs push the sample cards to branch fb-news-preview
 
 concurrency: { group: fb-news, cancel-in-progress: false }
 
@@ -42,6 +42,12 @@ jobs:
           HASHTAGS: "#military #defence #news #army #airforce #navy"
           DRY: ${{ inputs.dry || '0' }}
         run: python3 tools/fb_news.py   # not -I: pillow is in the user site-packages
+      - name: Dry run - push sample cards to branch fb-news-preview
+        if: inputs.dry == '1' && steps.p.outputs.go == '1'
+        run: |
+          mkdir -p /tmp/pv && cp -r out/. /tmp/pv/ && cd /tmp/pv && git init -q && git checkout -q -b fb-news-preview
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "news card preview"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fb-news-preview
       - uses: actions/upload-artifact@v4
         if: always() && steps.p.outputs.go == '1'
         with: { name: news-cards, path: out/, if-no-files-found: ignore }

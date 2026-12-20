@@ -14,7 +14,7 @@ import datetime as dt, email.utils, html, io, json, os, random, re, sys, textwra
 import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-UA = {"User-Agent": "Mozilla/5.0 (compatible; news-card-bot/1.0)"}
+UA = {"User-Agent": "NewsCardBot/1.0 (defence news image cards; python-urllib)"}
 G = "https://graph.facebook.com/v21.0/"
 FEEDS = [
     ("Defense News", "https://www.defensenews.com/arc/outboundfeeds/rss/"),
@@ -30,7 +30,7 @@ BAD = re.compile(r"\b(kill(s|ed|ing)?|dead|deaths?|died|dies|casualt\w*|massacre
 GOOD = re.compile(r"\b(tanks?|jets?|fighters?|aircraft|drones?|uav|missiles?|ships?|frigates?|destroyers?|carriers?|"
                   r"submarines?|helicopters?|rifles?|howitzers?|artillery|radar|laser|rockets?|bombers?|armou?r\w*|"
                   r"vehicles?|air defen[cs]e|interceptors?|navy|army|air force|marines?|unveil\w*|tests?|contract\w*|"
-                  r"orders?|delivers?|deliver(y|ies)|prototype|hypersonic|stealth)\b", re.I)
+                  r"orders?|delivers?|deliver(y|ies)|prototype|hypersonic|stealth|troops|soldiers|draft|pay|recruit\w*|pentagon|nato|military|defen[cs]e)\b", re.I)
 # known systems -> Commons search words (first match in the headline wins)
 SYSTEMS = ["F-35", "F-16", "F-15EX", "F-15", "F/A-18", "F-22", "B-21", "B-52", "B-2", "A-10", "C-130", "KC-46", "E-7", "P-8",
            "Rafale", "Eurofighter", "Typhoon", "Gripen", "Su-57", "Su-35", "Su-34", "MiG-29", "J-20", "J-35", "J-10", "JF-17",
@@ -83,7 +83,11 @@ def stories():
             if BAD.search(t + " " + desc) or not GOOD.search(t + " " + desc):
                 continue
             out.append(dict(src=name, title=t, link=link, desc=desc, when=when))
-    out.sort(key=lambda s: s["when"], reverse=True)
+    def score(s):   # visual weapons stories first (a named system, then a kind of machine), newest first within a score
+        t = s["title"]; sys_ = any(re.search(r"(?<![\w-])" + re.escape(x) + r"(?![\w])", t, re.I) for x in SYSTEMS)
+        kind = any(k in t.lower() for k, _ in KIND)
+        return (2 if sys_ else 0) + (1 if kind else 0)
+    out.sort(key=lambda s: (score(s), s["when"]), reverse=True)
     return out
 
 
@@ -96,10 +100,11 @@ def commons(query):
         try:
             data = json.loads(get(api)); break
         except Exception as e:
-            print(f"commons busy ({type(e).__name__}), retry"); time.sleep(4 * (attempt + 1))
+            print(f"commons {query!r}: {type(e).__name__} {getattr(e, 'code', '')}, retry"); time.sleep(6 * (attempt + 1))
     else:
         return None
     pages = sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    print(f"commons {query!r}: {len(pages)} files")
     for p in pages:
         ii = (p.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata") or {}
         lic = clean((md.get("LicenseShortName") or {}).get("value", ""))
@@ -132,37 +137,43 @@ def photo_for(title):
 
 
 def card(st, photo, font, out):
-    W, H = 1080, 1350
+    """1080x1350 like the big news pages: full photo on top, black band, red tag, huge centred headline, source line"""
+    W, H, PH = 1080, 1350, 930
+    im = Image.new("RGB", (W, H), (8, 8, 10))
     if photo:
-        im, _ = photo; s = max(W / im.width, H / im.height); im = im.resize((int(im.width * s) + 1, int(im.height * s) + 1))
-        x0 = (im.width - W) // 2; y0 = max(0, (im.height - H) // 3); im = im.crop((x0, y0, x0 + W, y0 + H))
-    else:   # drawn radar card
-        im = Image.new("RGB", (W, H), (14, 26, 22)); d0 = ImageDraw.Draw(im)
-        for r in range(80, 900, 110):
-            d0.ellipse([W / 2 - r, 520 - r, W / 2 + r, 520 + r], outline=(40, 110, 80), width=3)
-        d0.line([(W / 2, 520), (W / 2 + 760, 100)], fill=(90, 220, 150), width=6)
+        p, _ = photo; s_ = max(W / p.width, PH / p.height); p = p.resize((int(p.width * s_) + 1, int(p.height * s_) + 1))
+        x0 = (p.width - W) // 2; y0 = max(0, (p.height - PH) // 3); im.paste(p.crop((x0, y0, x0 + W, y0 + PH)), (0, 0))
+    else:   # drawn radar scope when no free photo fits
+        d0 = ImageDraw.Draw(im)
         for i in range(0, W, 60):
-            d0.line([(i, 0), (i, H)], fill=(22, 40, 34)); d0.line([(0, i), (W, i)], fill=(22, 40, 34))
+            d0.line([(i, 0), (i, PH)], fill=(18, 36, 30)); d0.line([(0, i), (W, i)], fill=(18, 36, 30))
+        for r in range(90, 760, 110):
+            d0.ellipse([W / 2 - r, 470 - r, W / 2 + r, 470 + r], outline=(40, 120, 85), width=3)
+        d0.pieslice([W / 2 - 650, 470 - 650, W / 2 + 650, 470 + 650], -60, -20, fill=(30, 90, 60))
+        d0.line([(W / 2, 470), (W / 2 + 560, 470 - 320)], fill=(110, 240, 160), width=6)
+        for (x, y) in [(700, 300), (380, 620), (820, 560)]:
+            d0.ellipse([x - 10, y - 10, x + 10, y + 10], fill=(150, 255, 190))
     d = ImageDraw.Draw(im, "RGBA")
-    for y in range(760):   # dark fade under the headline
-        a = int(235 * (y / 760) ** 1.4); d.line([(0, H - 760 + y), (W, H - 760 + y)], fill=(0, 0, 0, a))
-    for y in range(160):
-        d.line([(0, y), (W, y)], fill=(0, 0, 0, int(120 * (1 - y / 160))))
+    for y in range(330):   # photo fades into the black band
+        d.line([(0, PH - 330 + y), (W, PH - 330 + y)], fill=(8, 8, 10, int(255 * (y / 330) ** 1.6)))
     F = lambda n: ImageFont.truetype(font, n)
-    chip = "MILITARY NEWS"; d.rectangle([44, 44, 44 + d.textlength(chip, font=F(46)) + 36, 112], fill="#e8231b")
-    d.text((62, 46), chip, font=F(46), fill="white")
     if photo:
-        d.text((W - 44 - d.textlength("FILE PHOTO", font=F(30)), 62), "FILE PHOTO", font=F(30), fill=(255, 255, 255, 200))
+        d.text((W - 40 - d.textlength("FILE PHOTO", font=F(28)), 36), "FILE PHOTO", font=F(28), fill=(255, 255, 255, 190))
     head = st["title"].upper()
-    for size in (104, 92, 82, 74, 66, 60):
-        lines = textwrap.wrap(head, width=max(10, int(990 / (size * 0.47))))
-        if len(lines) <= 5 and all(d.textlength(l, font=F(size)) <= 990 for l in lines):
+    for size in (112, 100, 90, 80, 72, 64):
+        lines = textwrap.wrap(head, width=max(10, int(1000 / (size * 0.44))))
+        if len(lines) <= 4 and all(d.textlength(l, font=F(size)) <= 1000 for l in lines):
             break
-    y = H - 120 - len(lines) * int(size * 1.06)
+    lh = int(size * 1.02); block = len(lines) * lh
+    y = max(PH - 120, H - 120 - block)   # headline sits in the band, bottom-aligned above the source line
+    tag = "MILITARY NEWS"; tw = d.textlength(tag, font=F(50)); d.rectangle([(W - tw) / 2 - 34, y - 96, (W + tw) / 2 + 34, y - 22], fill="#d71f1f")
+    d.text(((W - tw) / 2, y - 95), tag, font=F(50), fill="white")
+    hi = max(1, len(lines) // 2)
     for i, l in enumerate(lines):
-        col = "#ffd84a" if i == 0 else "white"
-        d.text((45, y), l, font=F(size), fill=col, stroke_width=4, stroke_fill="black"); y += int(size * 1.06)
-    d.text((45, H - 86), f"Source: {st['src']}  |  {st['when'].strftime('%d %b %Y')}", font=F(40), fill=(230, 230, 230))
+        w = d.textlength(l, font=F(size)); d.text(((W - w) / 2, y), l, font=F(size), fill="#ffd84a" if i < hi else "white"); y += lh
+    src = f"{st['src'].upper()}  |  {st['when'].strftime('%d %b %Y').upper()}"; sw = d.textlength(src, font=F(34))
+    d.text(((W - sw) / 2, H - 70), src, font=F(34), fill=(190, 190, 190))
+    d.line([(60, H - 50), ((W - sw) / 2 - 24, H - 50)], fill=(200, 30, 30), width=3); d.line([((W + sw) / 2 + 24, H - 50), (W - 60, H - 50)], fill=(200, 30, 30), width=3)
     im.save(out, quality=92)
 
 
