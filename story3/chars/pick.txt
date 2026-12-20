@@ -1,1 +1,3 @@
-a5c663f8130d4eb094a043ad50497d1e m18_hellcat   # Low Poly M18 Hellcat - SIpriv (by, 17456 faces)
+4856f0bd798a4e25a63168b6f4200f81 goliath_lp   # Goliath tracked mine - 42manako (by, 3214 faces)
+485d6513f80f451fa8a9c3e9b8b50923 goliath303   # Sdkfz 303 Goliath - kumabeer (by, 45424 faces)
+b3e273099e8f4ef2ac59536c902adbac panzerfaust   # WW2 German Panzerfaust - Tactical_Beard (by, 1746 faces)
