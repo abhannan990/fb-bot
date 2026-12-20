@@ -1,0 +1,55 @@
+{
+ "title": "He Threw 8,000 Bitcoin Into the Rubbish",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "He threw eight thousand bitcoin into the rubbish by mistake.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 2013, James Howells cleared his desk in Wales.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "One old hard drive held the keys to his bitcoin.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "It went to the city landfill.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He begged the city to let him dig. They said no.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In 2025, a court threw out his last case.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It is still buried, because he threw away eight thousand bitcoin...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

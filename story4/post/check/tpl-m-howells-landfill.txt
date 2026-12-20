@@ -1,0 +1,3 @@
+{"file": "tpl-m-howells-landfill.mp4", "dur": 27.62, "fps": 24.0, "frames": 663, "res_med": -0.69, "soft_frac": 0.072, "luma_med": 122.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.66, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 6.39, "first_s_cut": true, "shots": 14, "avg_shot_s": 1.97, "flicker_max": 23.7, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.5, "start_db": -15.7, "pass": true}
+PASS tpl-m-howells-landfill.mp4
+  - warn FLICKER: brightness jump 23.7 without a cut
