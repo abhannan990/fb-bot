@@ -1,0 +1,2 @@
+{"file": "tpl-h-pacemaker.mp4", "dur": 21.5, "fps": 24.0, "frames": 516, "res_med": -0.69, "soft_frac": 0.058, "luma_med": 151.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.7, "noisy_frac": 0.0, "still_run_s": 0.17, "first_s_motion": 5.95, "first_s_cut": true, "shots": 11, "avg_shot_s": 1.95, "flicker_max": 15.0, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.0, "start_db": -17.4, "pass": true}
+PASS tpl-h-pacemaker.mp4

@@ -1,0 +1,55 @@
+{
+ "title": "How a Pacemaker Keeps Your Heart on Time",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A tiny battery can keep your heart on time.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Your heart has its own spark that starts each beat.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "If it gets too slow, you feel dizzy.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "A pacemaker sits under the skin near your collarbone.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "A thin wire runs from it into the heart.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "When a beat is late, it sends a tiny electric pulse.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's how a tiny battery keeps your heart on time...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
