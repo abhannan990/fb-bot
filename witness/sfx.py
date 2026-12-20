@@ -513,10 +513,11 @@ def main(shots_p, voice, out_wav, dies_p=None):
     tmp = '/tmp/witness_bed.wav'
     with wave.open(tmp, 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((bed * 32767 * 0.8).astype('<i2').tobytes())
-    # voice ducks the bed; then the whole mix to -14 LUFS
+    # bed -7 dB, voice ducks the bed hard (10:1), voice compressed + lifted; then the whole mix to -14 LUFS
     fc = ('[1:a]aresample=48000,pan=stereo|c0=c0|c1=c0,apad=whole_dur=%.2f,asplit=2[v][vk];'
-          '[0:a][vk]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400[bd];'
-          '[bd][v]amix=inputs=2:normalize=0:weights=1 1,loudnorm=I=-14:TP=-1.5:LRA=11[o]') % total
+          '[0:a]volume=0.45[b0];[b0][vk]sidechaincompress=threshold=0.015:ratio=10:attack=8:release=350[bd];'
+          '[v]acompressor=threshold=0.1:ratio=3:attack=5:release=120:makeup=1.6[v2];'
+          '[bd][v2]amix=inputs=2:normalize=0:weights=1 1,loudnorm=I=-14:TP=-1.5:LRA=9[o]') % total   # person 20 Dec: voice must sit clearly above music/sfx
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-i', voice, '-filter_complex', fc, '-map', '[o]',
                     '-ar', '48000', '-t', '%.2f' % total, out_wav], check=True)
     print('wrote', out_wav, round(total, 2), 's')
