@@ -1,0 +1,55 @@
+{
+ "title": "The Keeper Who Was the World's Fastest Man",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The world's fastest man was also a football goalkeeper.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1886, Arthur Wharton ran one hundred yards in ten seconds.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "That was a world record.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He also kept goal for Preston North End.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He was the first Black professional footballer in the world.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "His grave had no headstone until 1997.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Not bad for the world's fastest man...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
