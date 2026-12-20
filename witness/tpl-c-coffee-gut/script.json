@@ -1,0 +1,55 @@
+{
+ "title": "Why Coffee Sends You to the Toilet",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Coffee can send you to the toilet within minutes.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It wakes up the muscles in your large intestine.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Studies found coffee squeezes the colon like a full meal does.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "It can work in as little as four minutes.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Even decaf does it for some people, so it's not only caffeine.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "About three in ten people feel this push.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's why coffee can send you to the toilet...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
