@@ -1,0 +1,52 @@
+name: voice-ab
+# Push vb/news/vab/run.txt -> War Daddy opening in Kokoro, Chatterbox (CPU), Higgs TTS 3 + Orpheus (HF Spaces, HF_TOKEN account quota, ONE runner) -> vb/news/vab/out/*.mp3
+on:
+  push:
+    branches: ["claude/military-news"]
+    paths: ["vb/news/vab/run.txt"]
+permissions: { contents: write }
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { eng: [kokoro, chatterbox] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "vb", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get install -y -qq ffmpeg espeak-ng >/dev/null
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - if: matrix.eng == 'kokoro'
+        run: pip install -q "kokoro>=0.9" soundfile "misaki[en]"
+      - if: matrix.eng == 'chatterbox'
+        run: pip install -q chatterbox-tts
+      - run: python vb/news/vab/make.py ${{ matrix.eng }} vb/news/vab/out
+      - uses: actions/upload-artifact@v4
+        with: { name: "vab-${{ matrix.eng }}", path: vb/news/vab/out }
+  spaces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "vb", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q gradio_client
+      - run: python vb/news/vab/make.py higgs vb/news/vab/out; python vb/news/vab/make.py orpheus vb/news/vab/out
+      - uses: actions/upload-artifact@v4
+        with: { name: "vab-spaces", path: vb/news/vab/out }
+  save:
+    needs: [cpu, spaces]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/vab, merge-multiple: true }
+      - run: |
+          mkdir -p vb/news/vab/out && cp /tmp/vab/*.mp3 vb/news/vab/out/ || true
+          git config user.name "voice-ab-bot"; git config user.email "actions@users.noreply.github.com"
+          git add vb/news/vab/out && git commit -qm "voice a/b samples [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin claude/military-news && git push -q origin HEAD:claude/military-news && break; sleep 5; done
