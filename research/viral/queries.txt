@@ -1,12 +1,12 @@
 365
-# 20 Dec: saturation check for WW2 tank-crew long topic candidates
-long: tigerfibel
-long: tiger tank manual comic
-long: why tank crews slept under their tank
-long: life inside a tiger tank crew
-long: 24 hours inside a tiger tank
-long: tank crew winter survival ww2
-long: what happened when a tank was hit crew
-long: sherman crew life inside
-long: tiger tank crew daily life
-long: tank crew bail out ww2
+# 20 Dec: saturation check round 2 (named-crew Tiger/tank stories)
+long: tiger 131 captured
+long: how the british captured a tiger tank
+long: lafayette pool tank
+long: kurt knispel
+long: otto carius story
+long: tank crew trapped inside
+long: sherman crew escape story
+long: tiger tank crew surrendered
+long: tank crew pow ww2 story
+long: tank ace killed story
