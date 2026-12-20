@@ -41,7 +41,7 @@ jobs:
           FONT: Anton-Regular.ttf
           HASHTAGS: "#military #defence #news #army #airforce #navy"
           DRY: ${{ inputs.dry || '0' }}
-        run: python3 -I tools/fb_news.py
+        run: python3 tools/fb_news.py   # not -I: pillow is in the user site-packages
       - uses: actions/upload-artifact@v4
         if: always() && steps.p.outputs.go == '1'
         with: { name: news-cards, path: out/, if-no-files-found: ignore }
