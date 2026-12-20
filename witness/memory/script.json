@@ -1,0 +1,94 @@
+{
+ "title": "The Man Who Forgot Everyone He Met",
+ "duration": 20.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This man forgot you seconds after you left the room.",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1953, surgeons removed part of his brain to stop his seizures.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It worked. But Henry could never make a new memory.",
+   "at": 5.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "One scientist visited him for decades. Every time, he met her for the first time.",
+   "at": 8.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So she had him trace a star in a mirror.",
+   "at": 11.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 13
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Each day he got better, and swore he had never done it before.",
+   "at": 13.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "His hands remembered what his mind forgot.",
+   "at": 16.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "If you ever met Henry...",
+   "at": 18.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 5
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bf_emma",
+   1.05
+  ]
+ },
+ "fx": {}
+}
