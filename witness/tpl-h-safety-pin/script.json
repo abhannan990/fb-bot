@@ -1,0 +1,55 @@
+{
+ "title": "The Safety Pin Paid Off a $15 Debt",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The safety pin was invented to pay off a fifteen-dollar debt.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1849, Walter Hunt owed a friend fifteen dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He twisted a piece of wire for three hours.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "One coil made a spring, and a clasp hid the sharp point.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He sold the patent for just four hundred dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The buyer went on to make millions from it.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "All because Walter Hunt needed fifteen dollars...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
