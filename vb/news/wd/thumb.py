@@ -1,26 +1,22 @@
 """War Daddy thumbnails from real photos only: Lafayette G. Pool 1949 (Signal Corps, public domain, Commons) +
-M4 Sherman 'CRW 8244' by Sean O'Flaherty (CC BY-SA 3.0, Commons). Graded, mirrored, smoke/fire light added; face NOT altered.
+"Cobra Coutances" (US Army Signal Corps, July 1944, public domain, Commons). Graded, mirrored, smoke/fire light added; face NOT altered.
 python3 wd/thumb.py OUTDIR"""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageChops, ImageOps
 import numpy as np, sys, os
 W, H = 1280, 720; F = '/home/user/wtw/reels3/tiger/fonts/Anton-Regular.ttf'; S = '/tmp/wd/th/'; OUT = sys.argv[1]
 rng = np.random.default_rng(4)
 def bg():
-    t = Image.open(S + 'sherman.jpg').convert('RGB').crop((180, 0, 1000, 461)).resize((W, H), Image.LANCZOS)
-    a = np.asarray(t, np.float32) / 255; L = a @ np.array([.3, .59, .11])
-    g = np.stack([L * 1.05, L * .9, L * .78], -1) * .62          # warm, dark, desaturated
-    yy, xx = np.mgrid[0:H, 0:W]
-    fire = np.exp(-(((xx - 350) / 560) ** 2 + ((yy - 800) / 330) ** 2))[..., None] * np.array([1.0, .40, .06]) * .8
-    sky = 0
-    blob = np.maximum(np.exp(-(((xx - 760) / 120) ** 2 + ((yy - 175) / 70) ** 2)), np.exp(-(((xx - 80) / 170) ** 2 + ((yy - 335) / 110) ** 2)))[..., None]   # smoke hides the museum tank's painted name
-    g = g * (1 - .97 * blob) + .03 * blob; g = g * (.55 + .45 * np.clip(yy / 330, 0, 1))[..., None]
-    a = np.clip(g + fire + sky, 0, 1)
-    n = Image.fromarray((rng.random((H // 8, W // 8)) * 255).astype('uint8')).resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(18))
-    sm = np.asarray(n, np.float32)[..., None] / 255
-    a = a * (1 - sm * .45 * (yy[..., None] < 380)) + sm * .10
-    vig = 1 - .55 * np.clip(((xx - W / 2) / (W * .62)) ** 2 + ((yy - H / 2) / (H * .7)) ** 2, 0, 1)
+    t = Image.open(S + 'cobra.jpg').convert('L').crop((0, 140, 1280, 860)).resize((W, H), Image.LANCZOS)
+    t = ImageEnhance.Contrast(t).enhance(1.35)
+    L = np.asarray(t, np.float32) / 255; yy, xx = np.mgrid[0:H, 0:W]
+    a = np.stack([L * 1.02, L * .92, L * .82], -1) * .78                       # warm sepia, darker
+    smoke = np.clip(1 - yy / 330, 0, 1)[..., None] * np.clip((xx - 420) / 300, 0, 1)[..., None]
+    a = a * (1 - .75 * smoke) + smoke * np.array([.10, .05, .03])             # dark smoky sky behind the text
+    fire = np.exp(-(((xx - 700) / 500) ** 2 + ((yy - 260) / 160) ** 2))[..., None] * np.array([.95, .38, .06]) * .55
+    a = a + fire * (1 - L[..., None] * .5)
+    vig = 1 - .5 * np.clip(((xx - W / 2) / (W * .62)) ** 2 + ((yy - H / 2) / (H * .7)) ** 2, 0, 1)
     return Image.fromarray((np.clip(a * vig[..., None], 0, 1) * 255).astype('uint8'))
-def face(h=640):
+def face(h=560):
     p = Image.open(S + 'pool.jpg').convert('L').crop((0, 0, 255, 350))
     p = p.resize((int(p.width * h / p.height), h), Image.LANCZOS).filter(ImageFilter.UnsharpMask(3, 120, 2))
     p = ImageEnhance.Contrast(p).enhance(1.25)
@@ -52,7 +48,7 @@ VAR = {
 os.makedirs(OUT, exist_ok=True)
 for name, lines in VAR.items():
     c = bg().convert('RGBA'); p, m = face(); c.paste(p, (W - p.width + 10, H - p.height), m)
-    ring(c, 715, 300, 85); arrow(c, 500, 110, 625, 235)
-    words(c, lines, 50, 410)
+    ring(c, 300, 330, 120); arrow(c, 520, 250, 430, 300)
+    words(c, lines, 480, 34, 112)
     c.convert('RGB').save(f'{OUT}/{name}.jpg', quality=92)
 print('ok')
