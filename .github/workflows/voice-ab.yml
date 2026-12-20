@@ -7,6 +7,7 @@ on:
 permissions: { contents: write }
 jobs:
   cpu:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy: { fail-fast: false, matrix: { eng: [qwen_design, qwen_custom] } }
@@ -27,7 +28,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: "vab-${{ matrix.eng }}", path: vb/news/vab/out }
   spaces:
-    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
@@ -37,11 +37,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q gradio_client
-      - run: python vb/news/vab/make.py higgs vb/news/vab/out; python vb/news/vab/make.py orpheus vb/news/vab/out
+      - run: python vb/news/vab/make.py higgs vb/news/vab/out
       - uses: actions/upload-artifact@v4
         with: { name: "vab-spaces", path: vb/news/vab/out }
   save:
-    needs: [cpu]
+    needs: [cpu, spaces]
     if: always()
     runs-on: ubuntu-latest
     steps:
