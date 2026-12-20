@@ -1,0 +1,55 @@
+{
+ "title": "Why Players Cut Holes in Their Socks",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Holes in brand-new socks? Players cut them on purpose.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Your calf muscles swell as you run.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Tight socks squeeze them like a belt.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Players say that pressure makes their calves feel tight and tired.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So they cut small holes at the back to ease the squeeze.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Rules say socks must cover shin pads, so holes go behind the calf.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's why players cut holes in brand-new socks...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
