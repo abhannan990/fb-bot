@@ -20,7 +20,6 @@ export const FADES = [];
 const B = i => BEATS[i][0], D = i => BEATS[i][1] - BEATS[i][0];
 export const LABELS = [
   [B(1) + 0.1, B(2) - 0.05, 'DEC 1944, BASTOGNE', 52],
-  [B(5) + 0.1, B(6) - 0.05, 'DEC 26, 1944 · 4:50 PM', 52],
 ];
 const backOut = (v, s = 1.5) => { v = clamp(v); const c3 = s + 1; return 1 + c3 * (v - 1) ** 3 + s * (v - 1) ** 2; };
 const addShake = (c, t, amp, seed = 0) => { const s = shake(t, amp, seed); c.position.x += s[0]; c.position.y += s[1]; c.position.z += s[2]; };
@@ -236,7 +235,7 @@ function winter(makeStage, opts = {}) {
 // turret hatch spot on the Sherman model (local coords, gun +x); the commander's hips sit 0.95 m under it
 const _hy = new WeakMap();
 const surf = (T, from, dir) => { const ms = []; T.traverse(o => { if (o.isMesh && !o.userData.noClip && o.visible) ms.push(o); }); const rc = new THREE.Raycaster(T.localToWorld(from.clone()), dir.clone().normalize()); const h = rc.intersectObjects(ms, false)[0]; return h ? T.worldToLocal(h.point.clone()) : null; };
-function HATCH(tb, T) { if (!T) return V(tb.max.x - 3.4, 2.6, -0.35); if (!_hy.has(T)) { T.updateMatrixWorld(true); const h = surf(T, V(tb.max.x - 3.4, 8, -0.35), V(0, -1, 0)); _hy.set(T, h ? Math.min(h.y, 2.9) : 2.6); } return V(tb.max.x - 3.4, _hy.get(T), -0.35); }
+function HATCH(tb, T) { if (!T) return V(tb.max.x - 3.4, 2.6, -0.35); if (!_hy.has(T)) { T.updateMatrixWorld(true); const h = surf(T, V(tb.max.x - 3.4, 8, 0.35), V(0, -1, 0)); _hy.set(T, h ? Math.min(h.y, 2.9) : 2.6); } return V(tb.max.x - 3.4, _hy.get(T), 0.35); }
 // side armour surface point (local) at x, y on the +z side
 const SIDE = (w, x, y) => { w.T.updateMatrixWorld(true); const h = surf(w.T, V(x, y, 6), V(0, 0, -1)); return h ? h.add(V(0, 0, 0.03)) : V(x, y, w.tb.max.z + 0.03); };
 function commander(w, clip = 'kn_look') { const p = makePro(w.T, { who: 'pzgren', hue: OD_DARK, height: 1.78, cap: true }); const h = HATCH(w.tb, w.T); p.root.position.set(h.x, h.y - 1.02, h.z); p.root.rotation.y = Math.PI / 2; p.clip = clip;
@@ -299,7 +298,7 @@ function c_boggess({ makeStage, W, H }) {
   return { scene: w.scene, camera: c, update(t) { TT = t; const x = t * 3.0; w.T.position.x = x; w.T.position.y = Math.sin(t * 9) * 0.02; w.T.userData.dust(t);
     g.set(t, F); bm.set(t - 0.85); bm2.set(t - 2.15); cm.pose(cm.clip, t, { from: 0.2, face: Math.PI / 2 + 0.25, ground: false });
     const h = w.T.localToWorld(HATCH(w.tb, w.T).clone()); place(c, [h.x + 3.8, h.y + 0.5, h.z - 4.6], [h.x - 0.3, h.y - 0.1, h.z]); addShake(c, t, F.some(f => t > f && t < f + 0.4) ? 10 : 2.2, 4);
-    return DAY({ exposure: 1.15, gfx: TAG(c, W, H, cm.headPos().add(V(0, 0.2, 0)), 'LT. CHARLES BOGGESS', -40, -300, '#ffd400', 0.2) });
+    return DAY({ exposure: 1.15, gfx: TAG(c, W, H, cm.headPos().add(V(0, 0.2, 0)), 'LT. BOGGESS', 120, -300, '#ffd400', 0.2) });
   } };
 }
 // 4 German shots bounce off the Jumbo front (winter, slow motion)
@@ -307,7 +306,7 @@ function c_bounce({ makeStage, W, H }) {
   const w = winter(makeStage, { links: 1 }); const c = cam(W > H ? 40 : 46); const d = D(4); const hp = w.front.clone(); const out = V(0.5, 1, -0.4).normalize(); const fx = bounceFX(w.scene, hp.clone().add(V(26, 0.6, 9)), hp, out, 0.45);
   const fx2 = bounceFX(w.scene, hp.clone().add(V(24, 1.2, -8)), hp.clone().add(V(0, 0.25, -0.4)), V(0.4, 1, 0.6).normalize(), 0.3); const tH = 0.55, t2 = 1.55;
   return { scene: w.scene, camera: c, update(t) { TT = t; const a = t - tH, sl = a < -0.25 ? a : -0.25 + (a + 0.25) * 0.3; fx.set(sl + 0.45, 0.45); fx2.set(t - t2, 0.3);
-    const k = easeOut(range(t, 0, d)); place(c, [hp.x + lerp(6.5, 5.8, k), lerp(2.2, 2.0, k), lerp(5.5, 5.0, k)], [hp.x - 1.2, 1.2, 0]); addShake(c, t, (t > tH && t < tH + 0.5) || (t > t2 + 0.3 && t < t2 + 0.7) ? 9 : 0.6, 5);
+    const k = easeOut(range(t, 0, d)); place(c, [hp.x + lerp(7.6, 6.9, k), lerp(2.4, 2.2, k), lerp(6.4, 5.9, k)], [hp.x - 1.6, 1.2, 0]); addShake(c, t, (t > tH && t < tH + 0.5) || (t > t2 + 0.3 && t < t2 + 0.7) ? 9 : 0.6, 5);
     return DAY({ exposure: 1.15, gfx: TAG(c, W, H, hp, 'BOUNCED OFF!', 40, -300, '#ff6a4a', tH + 0.1) });
   } };
 }
@@ -317,12 +316,12 @@ function c_meet({ makeStage, W, H }) {
   const pb = new THREE.Mesh(new THREE.BoxGeometry(4, 2.2, 4), new THREE.MeshStandardMaterial({ color: 0x8a8a84, roughness: 0.95, map: noiseTex('#8a8a84', '#6a6a64', { seed: 3, rep: 2, blobs: 700 }) })); pb.position.set(12, 1.1, -5); pb.castShadow = true; w.scene.add(pb);
   const slit = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.25, 0.1), new THREE.MeshStandardMaterial({ color: 0x101010 })); slit.position.set(12, 1.5, -2.96); slit.visible = false; w.scene.add(slit);
   const sn = new THREE.Mesh(new THREE.BoxGeometry(4.3, 0.25, 4.3), new THREE.MeshStandardMaterial({ color: 0xe4e8ec, roughness: 0.9 })); sn.position.set(12, 2.3, -5); w.scene.add(sn);
-  const gi = makePro(w.scene, { who: 'pzgren', hue: OD, height: 1.78 }); const tR = (BEATS[5][1] - BEATS[5][0]) > 0 ? 2.45 : 2.45;
+  const gi = makePro(w.scene, { who: 'pzgren', hue: OD, height: 1.78 }); const tR = 2.6;
   return { scene: w.scene, camera: c, update(t) { TT = t; w.T.userData.dust(t, false); const h = w.T.localToWorld(HATCH(w.tb, w.T).clone());
     const walkT = Math.min(t, tR); const u = easeOut(range(walkT, 0, tR)); gi.root.position.set(lerp(h.x + 8, h.x + 1.4, u), 0, lerp(-2.6, 1.9, u)); gi.root.rotation.y = 0;
     if (t < tR) gi.pose('walk_in', t, { from: 0.3, face: Math.atan2(-6.6, 4.5), inPlace: true }); else gi.pose('q_Interact', t - tR, { from: 0.0, face: Math.PI * 0.86, inPlace: true });
-    cm.pose(cm.clip, t, { from: 0.8, face: Math.PI * 0.95, ground: false });
-    place(c, [h.x + 6.8, 1.55, h.z + 5.6], [h.x + 1.6, 1.9, h.z + 0.6]); addShake(c, t, 1.0, 8);
+    if (t < tR) cm.pose(cm.clip, t, { from: 0.8, face: 0.6, ground: false }); else cm.pose('q_Interact', t - tR, { face: 0.6, ground: false });
+    place(c, [h.x + 5.0, 3.1, h.z + 6.6], [h.x + 0.9, 2.0, h.z + 1.0]); addShake(c, t, 1.0, 8);
     return DAY({ exposure: 1.15, gfx: TAG(c, W, H, gi.headPos().add(V(0, 0.15, 0)), '101st AIRBORNE', 40, -250, '#9fd0ff', 0.3) + TAG(c, W, H, cm.headPos().add(V(0, 0.15, 0)), 'BOGGESS', -40, -300, '#ffd400', 0.6) });
   } };
 }
@@ -367,12 +366,12 @@ function c_reveal({ makeStage, W, H }) {
   for (let i = 0; i < 7; i++) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1, 10), brass); p.position.set(-6 + i * 2.4, 0.5, 4.2); sc.add(p); if (i < 6) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.4, 6), rope); r.rotation.z = Math.PI / 2; r.position.set(-4.8 + i * 2.4, 0.85, 4.2); sc.add(r); } }
   const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.28), new THREE.MeshStandardMaterial({ color: 0x8a8670, metalness: 0.6, roughness: 0.45 })); const sp = SIDE(w, w.tb.max.x - 1.6, 1.7); plate.position.copy(sp); w.T.add(plate);
   const scanL = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.4), glow(0x6ad8ff, 3)); scanL.position.copy(sp).add(V(0, 0, 0.01)); w.T.add(scanL);
-  const ch1 = textPlane('COBRA KING', 2.0, 0.4, { color: '#f4f4ee', font: '700 70px "Segoe Print", cursive' }), ch2 = textPlane('FIRST IN BASTOGNE', 2.4, 0.34, { color: '#f4f4ee', font: '700 54px "Segoe Print", cursive' });
-  ch1.position.copy(SIDE(w, w.tb.max.x - 3.4, 1.85)); ch2.position.copy(SIDE(w, w.tb.max.x - 3.4, 1.5)); w.T.add(ch1, ch2);
+  const ch1 = textPlane('COBRA KING', 1.7, 0.34, { color: '#f4f4ee', font: '700 70px "Segoe Print", cursive' }), ch2 = textPlane('FIRST IN BASTOGNE', 1.9, 0.27, { color: '#f4f4ee', font: '700 54px "Segoe Print", cursive' });
+  ch1.position.copy(SIDE(w, w.tb.max.x - 3.1, 1.85)); ch2.position.copy(SIDE(w, w.tb.max.x - 3.1, 1.52)); w.T.add(ch1, ch2);
   const tM = d * 0.38;
   return { scene: sc, camera: c, update(t) { TT = t; const sw = range(t, 0.1, tM); scanL.position.x = sp.x - 0.22 + 0.44 * ((sw * 3) % 1); scanL.visible = t < tM + 0.1;
     ch1.material.opacity = easeOut(range(t, tM + 0.2, tM + 0.8)); ch2.material.opacity = easeOut(range(t, tM + 0.5, tM + 1.1));
-    const P = w.T.localToWorld(sp.clone()); const k = easeInOut(range(t, tM + 0.3, d)); place(c, [P.x + lerp(-0.6, 3.5, k), lerp(1.9, 2.8, k), P.z + lerp(2.8, 11.5, k)], [lerp(P.x - 0.9, w.T.position.x + 0.3, k), lerp(1.7, 1.5, k), lerp(P.z, 0, k)]);
+    const P = w.T.localToWorld(sp.clone()); const k = easeInOut(range(t, tM + 0.3, d)); const M = w.T.localToWorld(V(w.tb.max.x - 2.9, 1.65, P.z)); place(c, [M.x + lerp(0.3, 3.5, k), lerp(1.9, 2.8, k), P.z + lerp(9.0, 13.5, k)], [lerp(M.x, w.T.position.x + 0.3, k), lerp(1.65, 1.5, k), lerp(P.z, 0, k)]);
     const match = t > tM ? `<div style="position:absolute;left:0;right:0;top:${H * 0.1}px;text-align:center"><span style="display:inline-block;background:linear-gradient(135deg,rgba(10,30,16,.92),rgba(20,60,30,.85));border:3px solid #5aff8a;border-radius:16px;padding:16px 30px;font:900 56px/1 Lab;color:#fff;box-shadow:0 0 30px #5aff8a66;opacity:${eo((t - tM) / 0.25)}">SERIAL No. <span style="color:#5aff8a">MATCH ✓</span></span></div>` : `<div style="position:absolute;left:0;right:0;top:${H * 0.1}px;text-align:center;font:900 64px/1 Lab;color:#fff;-webkit-text-stroke:6px #000;paint-order:stroke fill">2008</div>`;
     return DAY({ exposure: 1.2, bloom: 0.5, gfx: match + (t > tM + 0.9 ? BIG(H, 'COBRA KING', t - tM - 0.9) : '') + TAG(c, W, H, P, 'SERIAL No.', -40, 260, '#6ad8ff', 0.15) });
   } };
