@@ -1,0 +1,109 @@
+{
+ "title": "The Tank That Broke Into Bastogne",
+ "duration": 21.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This tank had one job: break into Bastogne, through German guns.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Inside, the 101st Airborne was trapped and running out of ammo.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So the Army sent a Jumbo, a Sherman with double armour on the front.",
+   "at": 5.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Lieutenant Charles Boggess drove up the road with all guns firing.",
+   "at": 7.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "German shots hit the front and bounced off.",
+   "at": 10.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "At ten to five, a trapped soldier walked up and shook his hand.",
+   "at": 12.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "gi",
+   "text": "Glad to see you.",
+   "at": 14.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Then the tank was forgotten. For decades it stood at a base gate in Germany.",
+   "at": 15.6,
+   "post": 0.05,
+   "emo": 0.7,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "In 2008, historians checked its serial number. It was Cobra King, the first tank into Bastogne.",
+   "at": 18.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.12
+  ],
+  "gi": [
+   "a",
+   "am_onyx",
+   1.0
+  ]
+ },
+ "fx": {}
+}
