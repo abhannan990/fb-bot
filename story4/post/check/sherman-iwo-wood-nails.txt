@@ -1,0 +1,4 @@
+blob 6bd7266717-ef3cb243-r previews/reels3/sherman-iwo-wood-nails.mp4
+{"file": "sherman-iwo-wood-nails.mp4", "dur": 21.25, "fps": 24.0, "frames": 510, "res_med": -0.77, "soft_frac": 0.059, "luma_med": 136.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.71, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 15.14, "first_s_cut": false, "shots": 8, "avg_shot_s": 2.66, "flicker_max": 19.7, "ui_text_frac": 0.071, "text_cut_frac": 0.029, "lufs": -13.8, "start_db": -16.2, "pass": true}
+PASS sherman-iwo-wood-nails.mp4
+  - warn FLICKER: brightness jump 19.7 without a cut
