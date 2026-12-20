@@ -1,0 +1,55 @@
+{
+ "title": "The King Who Gave Away Too Much Gold",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "One king gave away so much gold that prices crashed.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1324, Mansa Musa of Mali travelled to Mecca.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Thousands of people and camels carried his gold.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "In Cairo, he handed out gold to almost everyone.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So much gold flooded the city that its value fell.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "People wrote that gold stayed cheap there for about twelve years.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "All because one king gave away too much gold...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
