@@ -98,7 +98,7 @@ def stories():
 def commons(query, must=None):
     """first free-licence photo on Wikimedia Commons for the query -> (PIL image, credit) or None"""
     api = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(
-        action="query", format="json", generator="search", gsrsearch=f"{query} filetype:bitmap", gsrnamespace=6, gsrlimit=12,
+        action="query", format="json", generator="search", gsrsearch=f"{query} filetype:bitmap", gsrnamespace=6, gsrlimit=30,
         prop="imageinfo", iiprop="url|size|extmetadata", iiurlwidth=1400))
     for attempt in range(3):
         try:
@@ -118,10 +118,19 @@ def commons(query, must=None):
             continue
         if must and not re.search(must, p.get("title", ""), re.I):
             continue
+        when = clean((md.get("DateTimeOriginal") or md.get("DateTime") or {}).get("value", "")); yr = re.search(r"(19|20)\d\d", when)
+        if not yr or int(yr.group()) < 2008:
+            continue   # modern photos only: old/WW2 pictures would mislead on a news card
+        who = clean((md.get("Artist") or {}).get("value", "")) + " " + clean((md.get("Credit") or {}).get("value", ""))
+        if re.search(r"(tasnim|fars|mehr|irna|sputnik|ria novosti|tass|kremlin|mil\.ru)", who + " " + p.get("title", ""), re.I):
+            continue   # agency watermarks / state media
         try:
             im = Image.open(io.BytesIO(get(ii.get("thumburl") or ii["url"], timeout=60))).convert("RGB")
         except Exception:
             continue
+        sat = sum(im.convert("HSV").resize((64, 64)).split()[1].getdata()) / (64 * 64 * 255)
+        if sat < 0.12:
+            continue   # black-and-white / washed-out
         artist = clean((md.get("Artist") or {}).get("value", "")) or "unknown"
         return im, f"File photo: {artist[:60]}, {lic}, via Wikimedia Commons"
     return None
