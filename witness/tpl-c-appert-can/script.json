@@ -1,0 +1,55 @@
+{
+ "title": "A Chef Won 12,000 Francs for Canned Food",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A chef won a fortune for keeping food from rotting.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "France wanted food that would last for its armies.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Chef Nicolas Appert sealed food in glass jars.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then he boiled the sealed jars for hours.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The heat killed germs, though nobody knew about germs yet.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In 1810 he won twelve thousand francs.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's how a chef won a fortune...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
