@@ -341,5 +341,26 @@
   "author": "SIpriv",
   "license": "CC Attribution",
   "url": "https://sketchfab.com/3d-models/low-poly-m18-hellcat-a5c663f8130d4eb094a043ad50497d1e"
+ },
+ "goliath_lp": {
+  "uid": "4856f0bd798a4e25a63168b6f4200f81",
+  "title": "Goliath tracked mine",
+  "author": "42manako",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/goliath-tracked-mine-4856f0bd798a4e25a63168b6f4200f81"
+ },
+ "goliath303": {
+  "uid": "485d6513f80f451fa8a9c3e9b8b50923",
+  "title": "Sdkfz 303 Goliath",
+  "author": "kumabeer",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/sdkfz-303-goliath-485d6513f80f451fa8a9c3e9b8b50923"
+ },
+ "panzerfaust": {
+  "uid": "b3e273099e8f4ef2ac59536c902adbac",
+  "title": "WW2 German Panzerfaust",
+  "author": "Tactical_Beard",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/ww2-german-panzerfaust-b3e273099e8f4ef2ac59536c902adbac"
  }
 }
