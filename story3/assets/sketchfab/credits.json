@@ -362,5 +362,82 @@
   "author": "Tactical_Beard",
   "license": "CC Attribution",
   "url": "https://sketchfab.com/3d-models/ww2-german-panzerfaust-b3e273099e8f4ef2ac59536c902adbac"
+ },
+ "swat_op": {
+  "uid": "9e82fabf26194896b5ad4a364d864eab",
+  "title": "S.W.A.T. Operator",
+  "author": "SpatialNeglect",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/swat-operator-9e82fabf26194896b5ad4a364d864eab"
+ },
+ "ksk_op": {
+  "uid": "110daf3d1884412989e41dc95866c579",
+  "title": "German KSK operator - rigged",
+  "author": "42manako",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/german-ksk-operator-rigged-110daf3d1884412989e41dc95866c579"
+ },
+ "ru_crewman": {
+  "uid": "1031d84d6abd4724acca854b1017e28e",
+  "title": "Russian tank crewman",
+  "author": "42manako",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/russian-tank-crewman-1031d84d6abd4724acca854b1017e28e"
+ },
+ "us_marine1": {
+  "uid": "c998c2326ef54cd8adac046599d82012",
+  "title": "US Marine",
+  "author": "doctortex",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/us-marine-c998c2326ef54cd8adac046599d82012"
+ },
+ "us_marine3": {
+  "uid": "877f59bbf8374ea08c96155c8518f439",
+  "title": "US Marine",
+  "author": "doctortex",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/us-marine-877f59bbf8374ea08c96155c8518f439"
+ },
+ "us_army_axi": {
+  "uid": "ebd2953f0c07432f8267c86e148f9f20",
+  "title": "US Army Soldier",
+  "author": "Axi\u00d8m",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/us-army-soldier-ebd2953f0c07432f8267c86e148f9f20"
+ },
+ "logan_army": {
+  "uid": "9db50f61fdfe4da8a6c6b4c0e31eeb13",
+  "title": "Logan Harris - US Army Soldier (T-Pose)",
+  "author": "zillie314",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/logan-harris-us-army-soldier-t-pose-9db50f61fdfe4da8a6c6b4c0e31eeb13"
+ },
+ "ww2_wehr": {
+  "uid": "8f519608b01247fbb9d7bc119ce961ff",
+  "title": "WW2 German Wehrmacht Soldier",
+  "author": "Tactical_Beard",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/ww2-german-wehrmacht-soldier-8f519608b01247fbb9d7bc119ce961ff"
+ },
+ "ww2_ranger": {
+  "uid": "dcbe89cd5de243af8e4677b769a831c6",
+  "title": "WW2 US Army Ranger",
+  "author": "Tactical_Beard",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/ww2-us-army-ranger-dcbe89cd5de243af8e4677b769a831c6"
+ },
+ "ww2_pzgren": {
+  "uid": "6a104431bcb8400080b79446ec019696",
+  "title": "WW2 Panzergrenadier 2k (CC0)",
+  "author": "britdawgmasterfunk",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/ww2-panzergrenadier-2k-cc0-6a104431bcb8400080b79446ec019696"
+ },
+ "ww2_rucrew": {
+  "uid": "7d447e0a09bd414895e4ae37f85e8ab2",
+  "title": "Russian tank crew",
+  "author": "Chernov-Egor",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/russian-tank-crew-7d447e0a09bd414895e4ae37f85e8ab2"
  }
 }
