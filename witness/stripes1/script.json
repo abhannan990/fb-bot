@@ -1,0 +1,34 @@
+{
+ "title": "stripes hook re-roll",
+ "duration": 8.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why did thousands of planes get zebra stripes in one single night?",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 9
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Why did thousands of planes get zebra stripes in one single night?",
+   "at": 4.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 33
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

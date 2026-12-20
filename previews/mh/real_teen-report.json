@@ -1,0 +1,153 @@
+{
+ "name": "real_teen",
+ "objects": [
+  "real_teen",
+  "real_teen.eyebrow001",
+  "real_teen.eyelashes01",
+  "real_teen.high-poly",
+  "real_teen.male_casualsuit05",
+  "real_teen.rig",
+  "real_teen.shoes02",
+  "real_teen.short01",
+  "real_teen.teeth_base",
+  "real_teen.tongue01"
+ ],
+ "bones": [
+  "Hips",
+  "LHipJoint",
+  "LeftUpLeg",
+  "LeftLeg",
+  "LeftFoot",
+  "LeftToeBase",
+  "LowerBack",
+  "Spine",
+  "Spine1",
+  "LeftShoulder",
+  "LeftArm",
+  "LeftForeArm",
+  "LeftHand",
+  "LThumb",
+  "LeftFingerBase",
+  "LeftHandFinger1",
+  "Neck",
+  "Neck1",
+  "Head",
+  "RightShoulder",
+  "RightArm",
+  "RightForeArm",
+  "RightHand",
+  "RThumb",
+  "RightFingerBase",
+  "RightHandFinger1",
+  "RHipJoint",
+  "RightUpLeg",
+  "RightLeg",
+  "RightFoot",
+  "RightToeBase"
+ ],
+ "clips": [],
+ "prep": {
+  "real_teen": {
+   "face_keys": 22,
+   "baked_mods": [
+    31797,
+    22
+   ]
+  },
+  "real_teen.eyebrow001": {
+   "baked_mods": [
+    438,
+    0
+   ]
+  },
+  "real_teen.eyelashes01": {
+   "baked_mods": [
+    864,
+    0
+   ]
+  },
+  "real_teen.high-poly": {
+   "baked_mods": [
+    4164,
+    0
+   ]
+  },
+  "real_teen.male_casualsuit05": {
+   "face_keys": 0,
+   "baked_mods": [
+    12386,
+    0
+   ]
+  },
+  "real_teen.shoes02": {
+   "face_keys": 0,
+   "baked_mods": [
+    6250,
+    0
+   ]
+  },
+  "real_teen.short01": {
+   "face_keys": 3,
+   "baked_mods": [
+    9446,
+    3
+   ]
+  },
+  "real_teen.teeth_base": {
+   "baked_mods": [
+    14824,
+    0
+   ]
+  },
+  "real_teen.tongue01": {
+   "baked_mods": [
+    898,
+    0
+   ]
+  }
+ },
+ "face_key_names": [
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "eyeWideLeft",
+  "eyeWideRight",
+  "eyeSquintLeft",
+  "eyeSquintRight",
+  "browDownLeft",
+  "browDownRight",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthPressLeft",
+  "mouthPucker",
+  "mouthFrownLeft",
+  "mouthShrugUpper",
+  "mouthStretchLeft",
+  "mouthFunnel",
+  "mouthRollLower",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "browInnerUp"
+ ],
+ "mods": {
+  "real_teen": [
+   "ARMATURE:Armature"
+  ],
+  "real_teen.eyebrow001": [],
+  "real_teen.eyelashes01": [],
+  "real_teen.high-poly": [],
+  "real_teen.male_casualsuit05": [
+   "ARMATURE:Armature"
+  ],
+  "real_teen.shoes02": [
+   "ARMATURE:Armature"
+  ],
+  "real_teen.short01": [
+   "ARMATURE:Armature"
+  ],
+  "real_teen.teeth_base": [],
+  "real_teen.tongue01": []
+ },
+ "glb_mb": 20.99
+}

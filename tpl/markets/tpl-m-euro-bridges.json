@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-euro-bridges",
+ "channel": "markets",
+ "title": "The Bridges on Euro Notes Didn't Exist",
+ "description": "The bridges, windows and gates on euro banknotes were drawn to show building styles, not real places, so no single country was favoured. Later, the Dutch town of Spijkenisse built real copies of the seven bridges.\n\nWhich note would you want to walk across?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "euro",
+  "euro banknotes",
+  "money facts",
+  "money history"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 165,
+  "mode": "minor",
+  "bpm": 110
+ },
+ "story": "Which bridge is on the euro? -> none, made-up styles -> no country favoured -> a Dutch town built them",
+ "beats": [
+  {
+   "text": "Which real bridge is printed on your euro note?",
+   "scene": "swap",
+   "a": "banknote",
+   "b": "emoji:🌉",
+   "word": "bridge",
+   "label": "WHICH BRIDGE?"
+  },
+  {
+   "text": "None of them. The bridges were made up.",
+   "scene": "stamp",
+   "a": "emoji:🌉",
+   "stamp": "FAKE",
+   "word": "made",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Each note shows a building style, like Roman arches or modern glass.",
+   "scene": "count",
+   "a": "brick",
+   "n": 7,
+   "tag": "7 STYLES",
+   "word": "style"
+  },
+  {
+   "text": "So no single country got its landmark on everyone's money.",
+   "scene": "pair",
+   "a": "emoji:🇫🇷",
+   "b": "emoji:🇩🇪",
+   "op": "=",
+   "word": "country"
+  },
+  {
+   "text": "Then a Dutch town built all seven bridges for real.",
+   "scene": "hero",
+   "a": "emoji:🌉",
+   "tag": "REAL",
+   "word": "real"
+  },
+  {
+   "text": "Now you can walk across your money.",
+   "scene": "zoom",
+   "a": "giant note",
+   "tag": "WALK IT",
+   "word": "walk"
+  },
+  {
+   "text": "So which bridge is really on your note?",
+   "scene": "hero",
+   "a": "banknote",
+   "tag": "NONE",
+   "word": "bridge"
+  }
+ ]
+}

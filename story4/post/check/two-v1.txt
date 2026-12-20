@@ -1,0 +1,5 @@
+blob 70770f1a71-38a84d3d-r previews/reels3/two-v1.mp4
+{"file": "two-v1.mp4", "dur": 18.29, "fps": 24.0, "frames": 439, "res_med": -0.85, "soft_frac": 0.068, "luma_med": 146.4, "dark_frac": 0.002, "black_run_s": 0.0, "noise_med": 1.1, "noisy_frac": 0.0, "still_run_s": 0.29, "first_s_motion": 5.51, "first_s_cut": true, "shots": 28, "avg_shot_s": 0.65, "flicker_max": 21.3, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -15.8, "start_db": -15.5, "pass": false}
+FAIL two-v1.mp4
+  - FAIL STORY NOT CONFIRMED: review.md needs a line 'Story complete: <question> -> <answer> -> <payoff>' (person 16 Dec: 21 s reels felt cut off)
+  - warn FLICKER: brightness jump 21.3 without a cut

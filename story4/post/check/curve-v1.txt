@@ -1,0 +1,8 @@
+blob fa68b8d640-ef3cb243 previews/reels3/curve-v1.mp4
+{"file": "curve-v1.mp4", "dur": 30.83, "fps": 30.0, "frames": 925, "res_med": -1.29, "soft_frac": 0.942, "luma_med": 103.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.78, "noisy_frac": 0.0, "still_run_s": 0.67, "first_s_motion": 10.1, "first_s_cut": true, "shots": 13, "avg_shot_s": 2.37, "flicker_max": 21.3, "ui_text_frac": 0.783, "text_cut_frac": 0.026, "lufs": -14.2, "start_db": -20.6, "pass": false}
+FAIL curve-v1.mp4
+  - FAIL SOFT/BLURRY: 94% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
+  - FAIL TEXT UNDER SHORTS BUTTONS: 78% of frames
+  - FAIL NO BLUNDER REVIEW: write story4/post/check/curve-v1.review.md (see growth-rules)
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/curve-v1.clip.json (props/straps inside skin)
+  - warn FLICKER: brightness jump 21.3 without a cut

@@ -1,0 +1,189 @@
+[{"stream_name":"stdout","time":1.287050021,"data":"$ nvidia-smi\n"}
+,{"stream_name":"stdout","time":1.705989515,"data":"Thu Dec 10 06:54:18 2026       \n"}
+,{"stream_name":"stdout","time":1.706022151,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.706034302,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":1.7060374600000001,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.706040277,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":1.7060431820000002,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":1.706045883,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":1.7060485010000002,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":1.706051137,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.7060538379999999,"data":"| N/A   58C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.706056465,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.706059108,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.706061736,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.706064421,"data":"| N/A   59C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.706067205,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.7060698570000001,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.706072511,"data":"\n"}
+,{"stream_name":"stdout","time":1.7060750599999999,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.706077702,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":1.706080328,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":1.706082958,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":1.706085663,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":1.706088291,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":1.7060923300000002,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.7060950350000001,"data":"\n"}
+,{"stream_name":"stdout","time":1.706097501,"data":"$ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader\n"}
+,{"stream_name":"stdout","time":2.266335655,"data":"$ cd /kaggle/tmp \u0026\u0026 curl -sL -o b.tar.xz https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz \u0026\u0026 tar xf b.tar.xz \u0026\u0026 rm b.tar.xz\n"}
+,{"stream_name":"stdout","time":31.669671299,"data":"$ ls -d /kaggle/tmp/blender-*/blender\n"}
+,{"stream_name":"stdout","time":35.357557009,"data":"$ /kaggle/tmp/blender-5.3.1-linux-x64/blender -b -P /kaggle/tmp/scene.py -- /kaggle/tmp /kaggle/working/gpu_close.png close 1080 1350 256 GPU\n"}
+,{"stream_name":"stdout","time":62.3765818,"data":"00:02.430  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library\n"}
+,{"stream_name":"stdout","time":62.376625875,"data":"devices [('Tesla T4', 'CUDA', True), ('Tesla T4', 'CUDA', True), ('Intel Xeon CPU @ 2.00GHz', 'CPU', False), ('Tesla T4', 'OPTIX', True), ('Tesla T4', 'OPTIX', True)]\n"}
+,{"stream_name":"stdout","time":62.376631543,"data":"06:54:55 | INFO: Data are loaded, start creating Blender stuff\n"}
+,{"stream_name":"stdout","time":62.376634968,"data":"06:54:55 | INFO: Blender create Mesh node 0\n"}
+,{"stream_name":"stdout","time":62.376638367,"data":"06:54:55 | INFO: Blender create Mesh node 1\n"}
+,{"stream_name":"stdout","time":62.376641475,"data":"06:54:56 | INFO: Blender create Mesh node 2\n"}
+,{"stream_name":"stdout","time":62.376644668,"data":"06:54:56 | INFO: Blender create Mesh node 3\n"}
+,{"stream_name":"stdout","time":62.376647766,"data":"06:54:56 | INFO: Blender create Mesh node 4\n"}
+,{"stream_name":"stdout","time":62.37665088,"data":"06:54:56 | INFO: Blender create Mesh node 5\n"}
+,{"stream_name":"stdout","time":62.376653921,"data":"06:54:56 | INFO: Blender create Mesh node 6\n"}
+,{"stream_name":"stdout","time":62.376657043,"data":"06:54:56 | INFO: Blender create Mesh node CC_Base_Teeth_Std_Upper_Teeth_0\n"}
+,{"stream_name":"stdout","time":62.376660298,"data":"06:54:56 | INFO: Blender create Mesh node CC_Base_Teeth_Std_Lower_Teeth_0\n"}
+,{"stream_name":"stdout","time":62.376663513,"data":"06:54:56 | INFO: Blender create Mesh node CC_Base_Eye_Std_Eye_R_0\n"}
+,{"stream_name":"stdout","time":62.376666646,"data":"06:54:56 | INFO: Blender create Mesh node CC_Base_Eye_Std_Cornea_R_0\n"}
+,{"stream_name":"stdout","time":62.37668547,"data":"06:54:56 | INFO: Blender create Mesh node CC_Base_Eye_Std_Eye_L_0\n"}
+,{"stream_name":"stdout","time":62.376688643,"data":"06:54:56 | INFO: Blender create Mesh node CC_Base_Eye_Std_Cornea_L_0\n"}
+,{"stream_name":"stdout","time":62.376691653,"data":"06:54:56 | INFO: Blender create Mesh node TrendyLongSleevesShirt_v01_7902_Shape_lambert3SG_0\n"}
+,{"stream_name":"stdout","time":62.376694642,"data":"06:54:56 | INFO: Blender create Mesh node Pants_14249_Shape_lambert4_0\n"}
+,{"stream_name":"stdout","time":62.376697538,"data":"06:54:56 | INFO: Blender create Mesh node Pants_14249_Shape_lambert5_0\n"}
+,{"stream_name":"stdout","time":62.376700429,"data":"06:54:56 | INFO: Blender create Mesh node hnsshoes_6176_Shape_Laces_0\n"}
+,{"stream_name":"stdout","time":62.37670343,"data":"06:54:56 | INFO: Blender create Mesh node hnsshoes_6176_Shape_BackShoe_0\n"}
+,{"stream_name":"stdout","time":62.376706383,"data":"06:54:56 | INFO: Blender create Mesh node hnsshoes_6176_Shape_FrontShoe_0\n"}
+,{"stream_name":"stdout","time":62.376709392,"data":"06:54:56 | INFO: Blender create Mesh node hnsshoes_6176_Shape_Sole_0\n"}
+,{"stream_name":"stdout","time":62.376712288,"data":"06:54:56 | INFO: Blender create Mesh node RL_HairMesh_Classic_Taper_Scalp_0\n"}
+,{"stream_name":"stdout","time":62.37671523,"data":"06:54:56 | INFO: Blender create Mesh node RL_HairMesh_Classic_Taper_0\n"}
+,{"stream_name":"stdout","time":62.376718142,"data":"06:54:56 | INFO: glTF import finished in 0.70s\n"}
+,{"stream_name":"stdout","time":62.376721132,"data":"Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)\n"}
+,{"stream_name":"stdout","time":62.376734247,"data":"00:26.552  render           | Saved: '/kaggle/working/gpu_close.png'\n"}
+,{"stream_name":"stdout","time":62.376736932,"data":"quiff on Object_35\n"}
+,{"stream_name":"stdout","time":62.376739294,"data":"head at \u003cVector (0.0000, 0.0676, 1.5618)\u003e\n"}
+,{"stream_name":"stdout","time":62.376741998,"data":"RENDER_S 22.7\n"}
+,{"stream_name":"stdout","time":62.376744283,"data":"\n"}
+,{"stream_name":"stdout","time":62.37674655,"data":"Blender quit\n"}
+,{"stream_name":"stdout","time":62.376750018,"data":" /kaggle/tmp/scene.py:39: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0\n"}
+,{"stream_name":"stdout","time":62.376752477,"data":"  if not m.use_nodes: continue\n"}
+,{"stream_name":"stdout","time":62.37675485,"data":"/kaggle/tmp/scene.py:87: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0\n"}
+,{"stream_name":"stdout","time":62.376757395,"data":"  fm = bpy.data.materials.new('floor'); fm.use_nodes = True; fm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.93, 0.89, 0.83, 1)\n"}
+,{"stream_name":"stdout","time":62.376759952,"data":"/kaggle/tmp/scene.py:89: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0\n"}
+,{"stream_name":"stdout","time":62.376762618,"data":"  w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (1.0, 0.93, 0.84, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.35\n"}
+,{"stream_name":"stdout","time":62.376766443,"data":"\n"}
+,{"stream_name":"stdout","time":62.376768762,"data":"$ /kaggle/tmp/blender-5.3.1-linux-x64/blender -b -P /kaggle/tmp/scene.py -- /kaggle/tmp /kaggle/working/gpu_full.png full 1080 1920 128 GPU\n"}
+,{"stream_name":"stdout","time":88.447380472,"data":"00:00.714  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library\n"}
+,{"stream_name":"stdout","time":88.447439614,"data":"devices [('Tesla T4', 'CUDA', True), ('Tesla T4', 'CUDA', True), ('Intel Xeon CPU @ 2.00GHz', 'CPU', False), ('Tesla T4', 'OPTIX', True), ('Tesla T4', 'OPTIX', True)]\n"}
+,{"stream_name":"stdout","time":88.447448317,"data":"06:55:20 | INFO: Data are loaded, start creating Blender stuff\n"}
+,{"stream_name":"stdout","time":88.447453484,"data":"06:55:20 | INFO: Blender create Mesh node 0\n"}
+,{"stream_name":"stdout","time":88.447457784,"data":"06:55:20 | INFO: Blender create Mesh node 1\n"}
+,{"stream_name":"stdout","time":88.447461981,"data":"06:55:20 | INFO: Blender create Mesh node 2\n"}
+,{"stream_name":"stdout","time":88.447465988,"data":"06:55:20 | INFO: Blender create Mesh node 3\n"}
+,{"stream_name":"stdout","time":88.44746997,"data":"06:55:20 | INFO: Blender create Mesh node 4\n"}
+,{"stream_name":"stdout","time":88.447474068,"data":"06:55:20 | INFO: Blender create Mesh node 5\n"}
+,{"stream_name":"stdout","time":88.447478171,"data":"06:55:20 | INFO: Blender create Mesh node 6\n"}
+,{"stream_name":"stdout","time":88.447483975,"data":"06:55:20 | INFO: Blender create Mesh node CC_Base_Teeth_Std_Upper_Teeth_0\n"}
+,{"stream_name":"stdout","time":88.447491462,"data":"06:55:20 | INFO: Blender create Mesh node CC_Base_Teeth_Std_Lower_Teeth_0\n"}
+,{"stream_name":"stdout","time":88.447494421,"data":"06:55:20 | INFO: Blender create Mesh node CC_Base_Eye_Std_Eye_R_0\n"}
+,{"stream_name":"stdout","time":88.447497312,"data":"06:55:21 | INFO: Blender create Mesh node CC_Base_Eye_Std_Cornea_R_0\n"}
+,{"stream_name":"stdout","time":88.447500199,"data":"06:55:21 | INFO: Blender create Mesh node CC_Base_Eye_Std_Eye_L_0\n"}
+,{"stream_name":"stdout","time":88.447538805,"data":"06:55:21 | INFO: Blender create Mesh node CC_Base_Eye_Std_Cornea_L_0\n"}
+,{"stream_name":"stdout","time":88.447543353,"data":"06:55:21 | INFO: Blender create Mesh node TrendyLongSleevesShirt_v01_7902_Shape_lambert3SG_0\n"}
+,{"stream_name":"stdout","time":88.447546929,"data":"06:55:21 | INFO: Blender create Mesh node Pants_14249_Shape_lambert4_0\n"}
+,{"stream_name":"stdout","time":88.44755029,"data":"06:55:21 | INFO: Blender create Mesh node Pants_14249_Shape_lambert5_0\n"}
+,{"stream_name":"stdout","time":88.447553679,"data":"06:55:21 | INFO: Blender create Mesh node hnsshoes_6176_Shape_Laces_0\n"}
+,{"stream_name":"stdout","time":88.447557002,"data":"06:55:21 | INFO: Blender create Mesh node hnsshoes_6176_Shape_BackShoe_0\n"}
+,{"stream_name":"stdout","time":88.447560677,"data":"06:55:21 | INFO: Blender create Mesh node hnsshoes_6176_Shape_FrontShoe_0\n"}
+,{"stream_name":"stdout","time":88.447563944,"data":"06:55:21 | INFO: Blender create Mesh node hnsshoes_6176_Shape_Sole_0\n"}
+,{"stream_name":"stdout","time":88.447567352,"data":"06:55:21 | INFO: Blender create Mesh node RL_HairMesh_Classic_Taper_Scalp_0\n"}
+,{"stream_name":"stdout","time":88.447570666,"data":"06:55:21 | INFO: Blender create Mesh node RL_HairMesh_Classic_Taper_0\n"}
+,{"stream_name":"stdout","time":88.447573977,"data":"06:55:21 | INFO: glTF import finished in 0.70s\n"}
+,{"stream_name":"stdout","time":88.447577186,"data":"Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)\n"}
+,{"stream_name":"stdout","time":88.447580482,"data":"00:25.714  render           | Saved: '/kaggle/working/gpu_full.png'\n"}
+,{"stream_name":"stdout","time":88.447585435,"data":"quiff on Object_35\n"}
+,{"stream_name":"stdout","time":88.44759199,"data":"head at \u003cVector (0.0000, 0.0676, 1.5618)\u003e\n"}
+,{"stream_name":"stdout","time":88.447594973,"data":"RENDER_S 24.0\n"}
+,{"stream_name":"stdout","time":88.447597472,"data":"\n"}
+,{"stream_name":"stdout","time":88.447599621,"data":"Blender quit\n"}
+,{"stream_name":"stdout","time":88.447603142,"data":" /kaggle/tmp/scene.py:39: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0\n"}
+,{"stream_name":"stdout","time":88.447617748,"data":"  if not m.use_nodes: continue\n"}
+,{"stream_name":"stdout","time":88.447621719,"data":"/kaggle/tmp/scene.py:87: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0\n"}
+,{"stream_name":"stdout","time":88.447625977,"data":"  fm = bpy.data.materials.new('floor'); fm.use_nodes = True; fm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.93, 0.89, 0.83, 1)\n"}
+,{"stream_name":"stdout","time":88.447630253,"data":"/kaggle/tmp/scene.py:89: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0\n"}
+,{"stream_name":"stdout","time":88.447634224,"data":"  w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (1.0, 0.93, 0.84, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.35\n"}
+,{"stream_name":"stdout","time":88.447638994,"data":"\n"}
+,{"stream_name":"stdout","time":88.447642133,"data":"$ /kaggle/tmp/blender-5.3.1-linux-x64/blender -b -P /kaggle/tmp/scene.py -- /kaggle/tmp /kaggle/working/gpu_fast.png close 720 900 48 GPU\n"}
+,{"stream_name":"stdout","time":98.734558435,"data":"00:00.656  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library\n"}
+,{"stream_name":"stdout","time":98.734608581,"data":"devices [('Tesla T4', 'CUDA', True), ('Tesla T4', 'CUDA', True), ('Intel Xeon CPU @ 2.00GHz', 'CPU', False), ('Tesla T4', 'OPTIX', True), ('Tesla T4', 'OPTIX', True)]\n"}
+,{"stream_name":"stdout","time":98.734626948,"data":"06:55:46 | INFO: Data are loaded, start creating Blender stuff\n"}
+,{"stream_name":"stdout","time":98.734630734,"data":"06:55:46 | INFO: Blender create Mesh node 0\n"}
+,{"stream_name":"stdout","time":98.734634186,"data":"06:55:46 | INFO: Blender create Mesh node 1\n"}
+,{"stream_name":"stdout","time":98.734643082,"data":"06:55:46 | INFO: Blender create Mesh node 2\n"}
+,{"stream_name":"stdout","time":98.734645719,"data":"06:55:46 | INFO: Blender create Mesh node 3\n"}
+,{"stream_name":"stdout","time":98.734648036,"data":"06:55:46 | INFO: Blender create Mesh node 4\n"}
+,{"stream_name":"stdout","time":98.734650211,"data":"06:55:46 | INFO: Blender create Mesh node 5\n"}
+,{"stream_name":"stdout","time":98.734652401,"data":"06:55:46 | INFO: Blender create Mesh node 6\n"}
+,{"stream_name":"stdout","time":98.734654627,"data":"06:55:46 | INFO: Blender create Mesh node CC_Base_Teeth_Std_Upper_Teeth_0\n"}
+,{"stream_name":"stdout","time":98.734656974,"data":"06:55:46 | INFO: Blender create Mesh node CC_Base_Teeth_Std_Lower_Teeth_0\n"}
+,{"stream_name":"stdout","time":98.734659206,"data":"06:55:46 | INFO: Blender create Mesh node CC_Base_Eye_Std_Eye_R_0\n"}
+,{"stream_name":"stdout","time":98.734661444,"data":"06:55:46 | INFO: Blender create Mesh node CC_Base_Eye_Std_Cornea_R_0\n"}
+,{"stream_name":"stdout","time":98.734663686,"data":"06:55:46 | INFO: Blender create Mesh node CC_Base_Eye_Std_Eye_L_0\n"}
+,{"stream_name":"stdout","time":98.734665974,"data":"06:55:47 | INFO: Blender create Mesh node CC_Base_Eye_Std_Cornea_L_0\n"}
+,{"stream_name":"stdout","time":98.7346682,"data":"06:55:47 | INFO: Blender create Mesh node TrendyLongSleevesShirt_v01_7902_Shape_lambert3SG_0\n"}
+,{"stream_name":"stdout","time":98.734670489,"data":"06:55:47 | INFO: Blender create Mesh node Pants_14249_Shape_lambert4_0\n"}
+,{"stream_name":"stdout","time":98.73467372,"data":"06:55:47 | INFO: Blender create Mesh node Pants_14249_Shape_lambert5_0\n"}
+,{"stream_name":"stdout","time":98.734689429,"data":"06:55:47 | INFO: Blender create Mesh node hnsshoes_6176_Shape_Laces_0\n"}
+,{"stream_name":"stdout","time":98.734693501,"data":"06:55:47 | INFO: Blender create Mesh node hnsshoes_6176_Shape_BackShoe_0\n"}
+,{"stream_name":"stdout","time":98.734697397,"data":"06:55:47 | INFO: Blender create Mesh node hnsshoes_6176_Shape_FrontShoe_0\n"}
+,{"stream_name":"stdout","time":98.734701622,"data":"06:55:47 | INFO: Blender create Mesh node hnsshoes_6176_Shape_Sole_0\n"}
+,{"stream_name":"stdout","time":98.734705657,"data":"06:55:47 | INFO: Blender create Mesh node RL_HairMesh_Classic_Taper_Scalp_0\n"}
+,{"stream_name":"stdout","time":98.734709119,"data":"06:55:47 | INFO: Blender create Mesh node RL_HairMesh_Classic_Taper_0\n"}
+,{"stream_name":"stdout","time":98.734712546,"data":"06:55:47 | INFO: glTF import finished in 0.74s\n"}
+,{"stream_name":"stdout","time":98.7347158,"data":"Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)\n"}
+,{"stream_name":"stdout","time":98.734719156,"data":"00:09.962  render           | Saved: '/kaggle/working/gpu_fast.png'\n"}
+,{"stream_name":"stdout","time":98.734722484,"data":"quiff on Object_35\n"}
+,{"stream_name":"stdout","time":98.734725792,"data":"head at \u003cVector (0.0000, 0.0676, 1.5618)\u003e\n"}
+,{"stream_name":"stdout","time":98.734729428,"data":"RENDER_S 8.3\n"}
+,{"stream_name":"stdout","time":98.734732701,"data":"\n"}
+,{"stream_name":"stdout","time":98.734735755,"data":"Blender quit\n"}
+,{"stream_name":"stdout","time":98.734740424,"data":" /kaggle/tmp/scene.py:39: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0\n"}
+,{"stream_name":"stdout","time":98.73474778,"data":"  if not m.use_nodes: continue\n"}
+,{"stream_name":"stdout","time":98.734751316,"data":"/kaggle/tmp/scene.py:87: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0\n"}
+,{"stream_name":"stdout","time":98.734759699,"data":"  fm = bpy.data.materials.new('floor'); fm.use_nodes = True; fm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.93, 0.89, 0.83, 1)\n"}
+,{"stream_name":"stdout","time":98.73476243100001,"data":"/kaggle/tmp/scene.py:89: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0\n"}
+,{"stream_name":"stdout","time":98.734764788,"data":"  w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (1.0, 0.93, 0.84, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.35\n"}
+,{"stream_name":"stdout","time":98.734767269,"data":"\n"}
+,{"stream_name":"stdout","time":98.734769446,"data":"$ /kaggle/tmp/blender-5.3.1-linux-x64/blender -b -P /kaggle/tmp/scene.py -- /kaggle/tmp /kaggle/working/cpu_fast.png close 720 900 48 CPU\n"}
+,{"stream_name":"stdout","time":155.651818181,"data":"create Mesh node 3\n"}
+,{"stream_name":"stdout","time":155.651853258,"data":"06:55:57 | INFO: Blender create Mesh node 4\n"}
+,{"stream_name":"stdout","time":155.65185901,"data":"06:55:57 | INFO: Blender create Mesh node 5\n"}
+,{"stream_name":"stdout","time":155.651863565,"data":"06:55:57 | INFO: Blender create Mesh node 6\n"}
+,{"stream_name":"stdout","time":155.651868133,"data":"06:55:57 | INFO: Blender create Mesh node CC_Base_Teeth_Std_Upper_Teeth_0\n"}
+,{"stream_name":"stdout","time":155.651872885,"data":"06:55:57 | INFO: Blender create Mesh node CC_Base_Teeth_Std_Lower_Teeth_0\n"}
+,{"stream_name":"stdout","time":155.651877488,"data":"06:55:57 | INFO: Blender create Mesh node CC_Base_Eye_Std_Eye_R_0\n"}
+,{"stream_name":"stdout","time":155.651881739,"data":"06:55:57 | INFO: Blender create Mesh node CC_Base_Eye_Std_Cornea_R_0\n"}
+,{"stream_name":"stdout","time":155.651886451,"data":"06:55:57 | INFO: Blender create Mesh node CC_Base_Eye_Std_Eye_L_0\n"}
+,{"stream_name":"stdout","time":155.651902334,"data":"06:55:57 | INFO: Blender create Mesh node CC_Base_Eye_Std_Cornea_L_0\n"}
+,{"stream_name":"stdout","time":155.651906947,"data":"06:55:57 | INFO: Blender create Mesh node TrendyLongSleevesShirt_v01_7902_Shape_lambert3SG_0\n"}
+,{"stream_name":"stdout","time":155.651911021,"data":"06:55:57 | INFO: Blender create Mesh node Pants_14249_Shape_lambert4_0\n"}
+,{"stream_name":"stdout","time":155.651914889,"data":"06:55:57 | INFO: Blender create Mesh node Pants_14249_Shape_lambert5_0\n"}
+,{"stream_name":"stdout","time":155.651919047,"data":"06:55:57 | INFO: Blender create Mesh node hnsshoes_6176_Shape_Laces_0\n"}
+,{"stream_name":"stdout","time":155.651922936,"data":"06:55:57 | INFO: Blender create Mesh node hnsshoes_6176_Shape_BackShoe_0\n"}
+,{"stream_name":"stdout","time":155.651927221,"data":"06:55:57 | INFO: Blender create Mesh node hnsshoes_6176_Shape_FrontShoe_0\n"}
+,{"stream_name":"stdout","time":155.651931524,"data":"06:55:57 | INFO: Blender create Mesh node hnsshoes_6176_Shape_Sole_0\n"}
+,{"stream_name":"stdout","time":155.651935593,"data":"06:55:57 | INFO: Blender create Mesh node RL_HairMesh_Classic_Taper_Scalp_0\n"}
+,{"stream_name":"stdout","time":155.651939637,"data":"06:55:57 | INFO: Blender create Mesh node RL_HairMesh_Classic_Taper_0\n"}
+,{"stream_name":"stdout","time":155.65194354,"data":"06:55:57 | INFO: glTF import finished in 0.71s\n"}
+,{"stream_name":"stdout","time":155.651947917,"data":"00:56.662  render           | Saved: '/kaggle/working/cpu_fast.png'\n"}
+,{"stream_name":"stdout","time":155.651962832,"data":"quiff on Object_35\n"}
+,{"stream_name":"stdout","time":155.651968261,"data":"head at \u003cVector (0.0000, 0.0676, 1.5618)\u003e\n"}
+,{"stream_name":"stdout","time":155.651972391,"data":"RENDER_S 55.2\n"}
+,{"stream_name":"stdout","time":155.651975702,"data":"Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)\n"}
+,{"stream_name":"stdout","time":155.651978881,"data":"\n"}
+,{"stream_name":"stdout","time":155.651981817,"data":"Blender quit\n"}
+,{"stream_name":"stdout","time":155.651985029,"data":"\n"}
+,{"stream_name":"stdout","time":155.652056426,"data":"{'gpu': 'Tesla T4, 15360 MiB\\nTesla T4, 15360 MiB', 'blender': 'https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz', 'blender_dl_s': 29, 'gpu_close_s': 27.0, 'gpu_full_s': 26.1, 'gpu_fast_s': 10.3, 'cpu_fast_s': 56.9}\n"}
+,{"stream_name":"stderr","time":158.09050328,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":158.090544144,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":158.437733176,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":158.437761875,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":160.690197927,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":161.803259034,"data":"[NbConvertApp] Writing 287227 bytes to __results__.html\n"}
+]

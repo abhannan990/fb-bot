@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-cast-iron",
+ "channel": "cooking",
+ "title": "What 'Seasoning' a Cast Iron Pan Means",
+ "description": "Seasoning a cast iron pan has nothing to do with salt. You rub on a thin layer of oil and heat the pan until the oil turns into a hard, smooth coating bonded to the metal. That layer stops rust and helps food slide. It builds up each time you cook with oil.\n\nDo you own a cast iron pan?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "cast iron",
+  "seasoning",
+  "kitchen science",
+  "cooking tips"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 175,
+  "mode": "minor",
+  "bpm": 100
+ },
+ "story": "What is seasoning? -> not salt -> oil baked into a hard layer -> stops rust, food slides",
+ "beats": [
+  {
+   "text": "Why do people season a pan with no salt at all?",
+   "scene": "swap",
+   "a": "box:SALT",
+   "b": "frying pan",
+   "word": "season",
+   "label": "SEASON A PAN?"
+  },
+  {
+   "text": "Seasoning just means a baked-on layer of oil.",
+   "scene": "hero",
+   "a": "frying pan",
+   "tag": "OIL",
+   "word": "oil"
+  },
+  {
+   "text": "Wipe on a thin coat, then heat the pan very hot.",
+   "scene": "pair",
+   "a": "emoji:🫒",
+   "b": "fire",
+   "op": "+",
+   "word": "heat"
+  },
+  {
+   "text": "The oil turns into a hard, smooth shell.",
+   "scene": "zoom",
+   "a": "frying pan",
+   "tag": "SHELL",
+   "word": "hard"
+  },
+  {
+   "text": "It stops rust and helps food slide off.",
+   "scene": "stamp",
+   "a": "emoji:🍳",
+   "stamp": "NO STICK",
+   "word": "slide",
+   "color": "#2fae5d"
+  },
+  {
+   "text": "Every time you cook, another thin coat builds up.",
+   "scene": "count",
+   "a": "frying pan",
+   "n": 6,
+   "tag": "LAYERS",
+   "word": "builds"
+  },
+  {
+   "text": "Now you know what it means to season a pan...",
+   "scene": "hero",
+   "a": "frying pan",
+   "tag": "SEASONED",
+   "word": "season"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "title": "What's Inside an Old Light Bulb?",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why doesn't the wire inside a light bulb burn up?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Electricity squeezes through a super thin metal wire.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It gets hotter than two thousand degrees and glows.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "In normal air, it would burn up in a flash.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So the glass is filled with a gas with no oxygen.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "No oxygen means no fire.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's why the wire glows instead of burning...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}

@@ -1,0 +1,2 @@
+{"file": "tpl-f-boot-studs.mp4", "dur": 18.5, "fps": 24.0, "frames": 444, "res_med": -0.62, "soft_frac": 0.014, "luma_med": 157.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.74, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 2.16, "first_s_cut": false, "shots": 8, "avg_shot_s": 2.31, "flicker_max": 16.4, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.8, "start_db": -16.9, "pass": true}
+PASS tpl-f-boot-studs.mp4

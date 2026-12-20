@@ -1,0 +1,4 @@
+# How It's Made reel 9 (safety matches): photoreal close-ups, hands and objects only (no faces)
+zimage.py wall macro_photo_of_a_hand_scraping_a_wooden_safety_match_against_a_rough_red_brick_wall,_no_flame,_dim_warm_evening_light,_35mm_film,_shallow_depth_of_field,_vertical portrait 21
+zimage.py strike macro_photo_of_a_wooden_match_bursting_into_a_bright_flame_as_a_hand_strikes_it_on_the_brown_side_strip_of_a_matchbox,_sparks,_dark_background,_35mm_film,_shallow_depth_of_field,_vertical portrait 22
+zimage.py dip photo_inside_a_match_factory,_thousands_of_small_wooden_sticks_in_a_metal_conveyor_rack_being_dipped_into_red_chemical_paste,_industrial_machine,_bright_clean_light,_35mm_film,_vertical portrait 23

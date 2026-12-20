@@ -1,0 +1,114 @@
+{
+ "title": "The Toy That Saved Paratroopers on D-Day",
+ "duration": 29.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Two soldiers aim at each other in the dark.",
+   "at": 0.15,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Friend, or enemy? One wrong guess kills.",
+   "at": 3.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "On D-Day, paratroopers landed scattered across Normandy, at night, far from their units.",
+   "at": 5.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Shouting a name could get you shot.",
+   "at": 10.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So many carried a cheap brass toy. A cricket clicker.",
+   "at": 12.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "One click asks: who is there?",
+   "at": 16.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Two clicks back mean: friend.",
+   "at": 18.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "No clicker? Then the password. Flash. And the answer: Thunder.",
+   "at": 20.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "A child's toy helped paratroopers find each other in the dark.",
+   "at": 24.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "Because one night in nineteen forty-four,",
+   "at": 27.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_eric",
+   1.0
+  ]
+ },
+ "fx": {}
+}

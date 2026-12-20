@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-washer-spin",
+ "channel": "factory",
+ "title": "Why Washing Machines Spin So Fast",
+ "description": "At the end of a wash, the drum spins at up to around 1,400 turns a minute. The spin pushes clothes against the drum wall and flings water out through the small holes, so clothes come out damp, not soaking, and dry much faster.\n\nWhat spin speed does your machine use?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "washing machine",
+  "how it works",
+  "how it's made",
+  "everyday science"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 122
+ },
+ "story": "Why spin fast? -> pushes clothes to the wall -> water flies out the holes -> clothes dry faster",
+ "beats": [
+  {
+   "text": "Why does your washing machine spin so fast at the end?",
+   "scene": "swap",
+   "a": "laundry basket",
+   "b": "washing machine",
+   "word": "spin",
+   "label": "WHY SO FAST?"
+  },
+  {
+   "text": "The drum can turn up to fourteen hundred times a minute.",
+   "scene": "hero",
+   "a": "washing machine",
+   "tag": "1400",
+   "word": "fourteen"
+  },
+  {
+   "text": "That pushes your clothes hard against the drum wall.",
+   "scene": "zoom",
+   "a": "towel",
+   "tag": "PRESSED",
+   "word": "pushes"
+  },
+  {
+   "text": "Water can't hold on, so it flies out the little holes.",
+   "scene": "count",
+   "a": "emoji:💧",
+   "n": 24,
+   "tag": "OUT",
+   "word": "flies"
+  },
+  {
+   "text": "Your clothes come out damp, not soaking.",
+   "scene": "pair",
+   "a": "emoji:💦",
+   "b": "jeans",
+   "op": "->",
+   "word": "damp"
+  },
+  {
+   "text": "So they dry in hours, not days.",
+   "scene": "stamp",
+   "a": "clock",
+   "stamp": "FASTER",
+   "word": "hours",
+   "color": "#2fae5d"
+  },
+  {
+   "text": "That's the reason your washing machine spins so fast...",
+   "scene": "hero",
+   "a": "washing machine",
+   "tag": "SPIN",
+   "word": "spins"
+  }
+ ]
+}

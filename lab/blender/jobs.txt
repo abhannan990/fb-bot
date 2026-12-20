@@ -1,0 +1,5 @@
+# name | script args (soft.py: SOFT NF RES SPP) | frame parts
+soft0 | 0 90 50 16 | 3
+soft15 | 15 118 50 16 | 3
+soft50 | 50 100 50 16 | 3
+soft100 | 100 95 50 16 | 3

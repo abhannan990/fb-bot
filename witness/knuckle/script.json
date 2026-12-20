@@ -1,0 +1,104 @@
+{
+ "title": "He Cracked Only One Hand",
+ "duration": 16.5,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "One doctor cracked only his left hand. For sixty years.",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The right hand? Never.",
+   "at": 3.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Over thirty six thousand cracks.",
+   "at": 4.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then he X-rayed both.",
+   "at": 6.4,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "No arthritis. In either hand.",
+   "at": 7.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "It won him an Ig Nobel Prize.",
+   "at": 9.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The crack? A gas bubble forming in your joint fluid.",
+   "at": 11.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "In under a third of a second.",
+   "at": 14.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Want proof?",
+   "at": 15.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.12
+  ]
+ },
+ "fx": {}
+}

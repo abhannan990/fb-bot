@@ -1,0 +1,9 @@
+blob 6c0ce47108-ef3cb243 previews/reels3/gum-v3.mp4
+{"file": "gum-v3.mp4", "dur": 39.7, "fps": 30.0, "frames": 1191, "res_med": -1.23, "soft_frac": 0.759, "luma_med": 145.2, "dark_frac": 0.002, "black_run_s": 0.0, "noise_med": 0.74, "noisy_frac": 0.0, "still_run_s": 0.3, "first_s_motion": 4.84, "first_s_cut": false, "shots": 28, "avg_shot_s": 1.42, "flicker_max": 26.4, "ui_text_frac": 0.935, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -18.5, "pass": false}
+FAIL gum-v3.mp4
+  - FAIL SOFT/BLURRY: 76% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
+  - FAIL TEXT UNDER SHORTS BUTTONS: 94% of frames
+  - FAIL NO BLUNDER REVIEW: write story4/post/check/gum-v3.review.md (see growth-rules)
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/gum-v3.clip.json (props/straps inside skin)
+  - FAIL LENGTH 39.7 s: explainers 18-35 s, story reels 55-90 s (--profile story); 36-54 s is the dead zone
+  - warn FLICKER: brightness jump 26.4 without a cut

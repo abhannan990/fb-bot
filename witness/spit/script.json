@@ -1,0 +1,114 @@
+{
+ "title": "Why Do Footballers Spit So Much",
+ "duration": 24.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Footballers spit all the time. Gross? There's a reason.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "When you sprint, your body flips into fight-or-flight mode.",
+   "at": 2.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Your mouth makes less watery spit, and more thick, sticky slime.",
+   "at": 5.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "At the same time, you're gulping up to a hundred litres of air a minute,",
+   "at": 8.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "and that dry air makes your airways pump out even more mucus.",
+   "at": 11.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Try swallowing while you gasp for breath.",
+   "at": 13.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Almost impossible.",
+   "at": 16.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So the fastest way to clear it...",
+   "at": 17.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "is to spit it out.",
+   "at": 20.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "And that is why the TV camera always catches them.",
+   "at": 21.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

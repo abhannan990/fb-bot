@@ -1,0 +1,1460 @@
+{
+ "total": 48.02066666666666,
+ "lead": 0.0,
+ "edit": 1,
+ "beats": [
+  {
+   "shot": "sandbagged Sherman, crewman slaps one more bag on",
+   "say": "Why did tank crews cover their tanks in sandbags?",
+   "pre": 0.05,
+   "post": 0.15,
+   "rate": 1.05,
+   "mus": "tension",
+   "keys": [
+    "SANDBAGS"
+   ],
+   "stamps": [
+    [
+     "SANDBAGS?",
+     0.0
+    ]
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.3
+    ],
+    [
+     "clunk",
+     0.6,
+     0.6
+    ]
+   ],
+   "i": 0,
+   "start": 0.0,
+   "words": [
+    [
+     "Why",
+     0.034,
+     0.134
+    ],
+    [
+     "did",
+     0.134,
+     0.311
+    ],
+    [
+     "tank",
+     0.311,
+     0.554
+    ],
+    [
+     "crews",
+     0.554,
+     0.93
+    ],
+    [
+     "cover",
+     0.941,
+     1.14
+    ],
+    [
+     "their",
+     1.151,
+     1.284
+    ],
+    [
+     "tanks",
+     1.284,
+     1.671
+    ],
+    [
+     "in",
+     1.682,
+     1.76
+    ],
+    [
+     "sandbags?",
+     1.76,
+     2.567
+    ]
+   ],
+   "dur": 2.805,
+   "wl": {
+    "sandbags": 1.76,
+    "in": 1.682,
+    "tanks": 1.284,
+    "their": 1.151,
+    "cover": 0.941,
+    "crews": 0.554,
+    "tank": 0.311,
+    "did": 0.134,
+    "why": 0.034
+   }
+  },
+  {
+   "shot": "tank rolls down a hedge lane, soldier hidden in hedge bracketed",
+   "say": "In late 1944, a new danger hid in every hedge.",
+   "post": 0.1,
+   "rate": 1.08,
+   "mus": "drive",
+   "fx": {
+    "track": "PANZERFAUST"
+   },
+   "keys": [
+    "DANGER",
+    "HEDGE"
+   ],
+   "stamps": [
+    [
+     "1944",
+     0.287
+    ]
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.5
+    ],
+    [
+     "tracks",
+     0,
+     0.35
+    ]
+   ],
+   "i": 1,
+   "start": 2.805,
+   "words": [
+    [
+     "In",
+     2.793,
+     2.9
+    ],
+    [
+     "late",
+     2.911,
+     3.092
+    ],
+    [
+     "1944,",
+     3.092,
+     4.235
+    ],
+    [
+     "a",
+     4.609,
+     4.631
+    ],
+    [
+     "new",
+     4.631,
+     4.887
+    ],
+    [
+     "danger",
+     4.983,
+     5.389
+    ],
+    [
+     "hid",
+     5.4,
+     5.699
+    ],
+    [
+     "in",
+     5.699,
+     5.849
+    ],
+    [
+     "every",
+     5.977,
+     6.255
+    ],
+    [
+     "hedge.",
+     6.265,
+     6.746
+    ]
+   ],
+   "dur": 4.144,
+   "wl": {
+    "hedge": 3.46,
+    "every": 3.172,
+    "in": -0.012,
+    "hid": 2.595,
+    "danger": 2.178,
+    "new": 1.826,
+    "a": 1.804,
+    "1944": 0.287,
+    "late": 0.106
+   }
+  },
+  {
+   "shot": "close on the soldier: lifts the tube, aims",
+   "say": [
+    "One soldier.",
+    0.15,
+    "One tube.",
+    0.15,
+    "One shot."
+   ],
+   "post": 0.25,
+   "rate": 1.0,
+   "mus": "tension",
+   "keys": [
+    "SOLDIER",
+    "TUBE",
+    "SHOT"
+   ],
+   "sfx": [
+    [
+     "heart",
+     0,
+     0.7
+    ],
+    [
+     "clank",
+     1.033,
+     0.4
+    ],
+    [
+     "servo",
+     1.787,
+     0.3,
+     0.4
+    ]
+   ],
+   "i": 2,
+   "start": 6.949,
+   "words": [
+    [
+     "One",
+     6.934,
+     7.084
+    ],
+    [
+     "soldier.",
+     7.096,
+     7.582
+    ],
+    [
+     "One",
+     7.819,
+     7.982
+    ],
+    [
+     "tube.",
+     7.982,
+     8.317
+    ],
+    [
+     "One",
+     8.563,
+     8.736
+    ],
+    [
+     "shot.",
+     8.736,
+     9.118
+    ]
+   ],
+   "dur": 2.504,
+   "stamps": [],
+   "wl": {
+    "shot": 1.787,
+    "one": -0.015,
+    "tube": 1.033,
+    "soldier": 0.147
+   }
+  },
+  {
+   "shot": "he fires: backblast, warhead streaks to the tank",
+   "say": "It could punch through 200 millimetres of steel.",
+   "pre": 0.15,
+   "post": 0.15,
+   "rate": 1.06,
+   "mus": "hit",
+   "hit": 0.25,
+   "keys": [
+    "200"
+   ],
+   "stamps": [
+    [
+     "200 MM",
+     1.146
+    ]
+   ],
+   "fx": {
+    "shake": [
+     [
+      0.25,
+      0.6
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "blast",
+     0.25,
+     0.8
+    ],
+    [
+     "whizz",
+     0.3,
+     0.6
+    ],
+    [
+     "clank",
+     1.2,
+     0.9
+    ]
+   ],
+   "i": 3,
+   "start": 9.453,
+   "words": [
+    [
+     "It",
+     9.59,
+     9.645
+    ],
+    [
+     "could",
+     9.645,
+     9.755
+    ],
+    [
+     "punch",
+     9.755,
+     10.183
+    ],
+    [
+     "through",
+     10.194,
+     10.479
+    ],
+    [
+     "200",
+     10.599,
+     11.06
+    ],
+    [
+     "millimetres",
+     11.06,
+     11.487
+    ],
+    [
+     "of",
+     11.487,
+     11.542
+    ],
+    [
+     "steel.",
+     11.553,
+     11.97
+    ]
+   ],
+   "dur": 2.736,
+   "wl": {
+    "steel": 2.1,
+    "of": 2.034,
+    "millimetres": 1.607,
+    "200": 1.146,
+    "through": 0.741,
+    "punch": 0.302,
+    "could": 0.192,
+    "it": 0.137
+   }
+  },
+  {
+   "shot": "hull side close, thin plate slab",
+   "say": "A Sherman's side was only 38.",
+   "post": 0.25,
+   "rate": 1.02,
+   "mus": "tension",
+   "keys": [
+    "38"
+   ],
+   "stamps": [
+    [
+     "38 MM",
+     1.207,
+     null,
+     "red"
+    ]
+   ],
+   "sfx": [
+    [
+     "clunk",
+     1.207,
+     0.6
+    ]
+   ],
+   "i": 4,
+   "start": 12.188,
+   "words": [
+    [
+     "A",
+     12.167,
+     12.202
+    ],
+    [
+     "Sherman's",
+     12.202,
+     12.543
+    ],
+    [
+     "side",
+     12.554,
+     12.872
+    ],
+    [
+     "was",
+     12.883,
+     13.133
+    ],
+    [
+     "only",
+     13.145,
+     13.395
+    ],
+    [
+     "38.",
+     13.395,
+     14.133
+    ]
+   ],
+   "dur": 2.299,
+   "wl": {
+    "38": 1.207,
+    "only": 0.957,
+    "was": 0.695,
+    "side": 0.366,
+    "sherman's": 0.014,
+    "a": -0.021
+   }
+  },
+  {
+   "shot": "x-ray: jet stabs in past the crew",
+   "say": "A jet of hot metal sprays inside.",
+   "post": 0.25,
+   "rate": 1.04,
+   "mus": "hit",
+   "hit": 0.038,
+   "keys": [
+    "JET",
+    "INSIDE"
+   ],
+   "fx": {
+    "flash": [
+     0.038
+    ],
+    "shake": [
+     [
+      0.038,
+      0.9
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "clank",
+     0.038,
+     1.0
+    ],
+    [
+     "debris",
+     0.038,
+     0.6
+    ],
+    [
+     "hiss",
+     1.11,
+     0.4,
+     1.0
+    ]
+   ],
+   "i": 5,
+   "start": 14.487,
+   "words": [
+    [
+     "A",
+     14.469,
+     14.525
+    ],
+    [
+     "jet",
+     14.525,
+     14.849
+    ],
+    [
+     "of",
+     14.949,
+     15.016
+    ],
+    [
+     "hot",
+     15.016,
+     15.362
+    ],
+    [
+     "metal",
+     15.362,
+     15.597
+    ],
+    [
+     "sprays",
+     15.597,
+     16.11
+    ],
+    [
+     "inside.",
+     16.121,
+     16.657
+    ]
+   ],
+   "dur": 2.527,
+   "stamps": [],
+   "wl": {
+    "inside": 1.634,
+    "sprays": 1.11,
+    "metal": 0.875,
+    "hot": 0.529,
+    "of": 0.462,
+    "jet": 0.038,
+    "a": -0.018
+   }
+  },
+  {
+   "shot": "tank column, more and more burn",
+   "say": "Tank losses to these weapons more than tripled in two months.",
+   "post": 0.35,
+   "rate": 1.06,
+   "mus": "tension",
+   "keys": [
+    "TRIPLED"
+   ],
+   "stamps": [
+    [
+     "4% \u2192 14%",
+     1.82,
+     null,
+     "red"
+    ]
+   ],
+   "sfx": [
+    [
+     "boom_far",
+     1.82,
+     0.7
+    ],
+    [
+     "boom_far",
+     2.379,
+     0.6
+    ],
+    [
+     "boom_far",
+     2.566,
+     0.6
+    ]
+   ],
+   "i": 6,
+   "start": 17.015,
+   "words": [
+    [
+     "Tank",
+     17.004,
+     17.223
+    ],
+    [
+     "losses",
+     17.223,
+     17.706
+    ],
+    [
+     "to",
+     17.717,
+     17.805
+    ],
+    [
+     "these",
+     17.805,
+     18.002
+    ],
+    [
+     "weapons",
+     18.002,
+     18.364
+    ],
+    [
+     "more",
+     18.375,
+     18.726
+    ],
+    [
+     "than",
+     18.737,
+     18.824
+    ],
+    [
+     "tripled",
+     18.835,
+     19.263
+    ],
+    [
+     "in",
+     19.274,
+     19.383
+    ],
+    [
+     "two",
+     19.394,
+     19.581
+    ],
+    [
+     "months.",
+     19.581,
+     20.118
+    ]
+   ],
+   "dur": 3.545,
+   "wl": {
+    "months": 2.566,
+    "two": 2.379,
+    "in": 2.259,
+    "tripled": 1.82,
+    "than": 1.722,
+    "more": 1.36,
+    "weapons": 0.987,
+    "these": 0.79,
+    "to": 0.702,
+    "losses": 0.208,
+    "tank": -0.011
+   }
+  },
+  {
+   "shot": "crew climbs out onto the stopped tank",
+   "say": "So crews got creative.",
+   "post": 0.05,
+   "rate": 1.02,
+   "mus": "build",
+   "keys": [
+    "CREATIVE"
+   ],
+   "sfx": [
+    [
+     "riser",
+     0.0,
+     0.6,
+     "end"
+    ],
+    [
+     "clank",
+     0.3,
+     0.5
+    ]
+   ],
+   "i": 7,
+   "start": 20.56,
+   "words": [
+    [
+     "So",
+     20.547,
+     20.718
+    ],
+    [
+     "crews",
+     20.729,
+     21.07
+    ],
+    [
+     "got",
+     21.07,
+     21.218
+    ],
+    [
+     "creative.",
+     21.229,
+     21.729
+    ]
+   ],
+   "dur": 1.8,
+   "stamps": [],
+   "wl": {
+    "creative": 0.669,
+    "got": 0.51,
+    "crews": 0.169,
+    "so": -0.013
+   }
+  },
+  {
+   "shot": "track links welded across the front, sparks",
+   "say": [
+    "First, spare track links,",
+    0.1,
+    "welded to the front."
+   ],
+   "post": 0.2,
+   "rate": 1.04,
+   "mus": "reveal",
+   "keys": [
+    "TRACK",
+    "WELDED"
+   ],
+   "stamps": [
+    [
+     "TRACK ARMOUR",
+     0.764
+    ]
+   ],
+   "sfx": [
+    [
+     "clank",
+     0.507,
+     0.6
+    ],
+    [
+     "clank",
+     1.054,
+     0.6
+    ],
+    [
+     "hiss",
+     1.667,
+     0.5,
+     1.2
+    ],
+    [
+     "clank",
+     2.024,
+     0.6
+    ]
+   ],
+   "i": 8,
+   "start": 22.36,
+   "words": [
+    [
+     "First,",
+     22.354,
+     22.711
+    ],
+    [
+     "spare",
+     22.867,
+     23.124
+    ],
+    [
+     "track",
+     23.124,
+     23.403
+    ],
+    [
+     "links,",
+     23.414,
+     23.861
+    ],
+    [
+     "welded",
+     24.027,
+     24.261
+    ],
+    [
+     "to",
+     24.273,
+     24.306
+    ],
+    [
+     "the",
+     24.317,
+     24.384
+    ],
+    [
+     "front.",
+     24.384,
+     24.741
+    ]
+   ],
+   "dur": 2.683,
+   "wl": {
+    "front": 2.024,
+    "the": 1.957,
+    "to": 1.913,
+    "welded": 1.667,
+    "links": 1.054,
+    "track": 0.764,
+    "spare": 0.507,
+    "first": -0.006
+   }
+  },
+  {
+   "shot": "sandbags slap on everywhere",
+   "say": [
+    "Then sandbags.",
+    0.15,
+    "Up to 170 of them."
+   ],
+   "post": 0.3,
+   "rate": 1.04,
+   "mus": "reveal",
+   "keys": [
+    "SANDBAGS",
+    "170"
+   ],
+   "stamps": [
+    [
+     "170 BAGS",
+     1.368
+    ]
+   ],
+   "sfx": [
+    [
+     "clunk",
+     0.141,
+     0.6
+    ],
+    [
+     "clunk",
+     1.368,
+     0.6
+    ],
+    [
+     "clunk",
+     2.183,
+     0.6
+    ]
+   ],
+   "i": 9,
+   "start": 25.043,
+   "words": [
+    [
+     "Then",
+     25.028,
+     25.173
+    ],
+    [
+     "sandbags.",
+     25.184,
+     25.976
+    ],
+    [
+     "Up",
+     26.21,
+     26.311
+    ],
+    [
+     "to",
+     26.322,
+     26.411
+    ],
+    [
+     "170",
+     26.411,
+     27.159
+    ],
+    [
+     "of",
+     27.159,
+     27.226
+    ],
+    [
+     "them.",
+     27.226,
+     27.416
+    ]
+   ],
+   "dur": 2.777,
+   "wl": {
+    "them": 2.183,
+    "of": 2.116,
+    "170": 1.368,
+    "to": 1.279,
+    "up": 1.167,
+    "sandbags": 0.141,
+    "then": -0.015
+   }
+  },
+  {
+   "shot": "x-ray slow-mo: warhead hits bags, sand bursts, jet stops short",
+   "say": "The warhead now explodes in the sand, not on the steel.",
+   "post": 0.3,
+   "rate": 1.02,
+   "mus": "reveal",
+   "hit": 0.908,
+   "keys": [
+    "SAND",
+    "STEEL"
+   ],
+   "stamps": [
+    [
+     "BOOM IN THE SAND",
+     1.578,
+     null,
+     "green"
+    ]
+   ],
+   "fx": {
+    "flash": [
+     0.908
+    ],
+    "shake": [
+     [
+      0.908,
+      0.6
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "blast",
+     0.908,
+     0.7
+    ],
+    [
+     "debris",
+     0.908,
+     0.5
+    ]
+   ],
+   "i": 10,
+   "start": 27.82,
+   "words": [
+    [
+     "The",
+     27.807,
+     27.875
+    ],
+    [
+     "warhead",
+     27.875,
+     28.228
+    ],
+    [
+     "now",
+     28.432,
+     28.728
+    ],
+    [
+     "explodes",
+     28.728,
+     29.284
+    ],
+    [
+     "in",
+     29.284,
+     29.33
+    ],
+    [
+     "the",
+     29.33,
+     29.387
+    ],
+    [
+     "sand,",
+     29.398,
+     29.898
+    ],
+    [
+     "not",
+     30.159,
+     30.364
+    ],
+    [
+     "on",
+     30.364,
+     30.455
+    ],
+    [
+     "the",
+     30.466,
+     30.512
+    ],
+    [
+     "steel.",
+     30.512,
+     30.955
+    ]
+   ],
+   "dur": 3.523,
+   "wl": {
+    "steel": 2.692,
+    "the": -0.013,
+    "on": 2.544,
+    "not": 2.339,
+    "sand": 1.578,
+    "in": 1.464,
+    "explodes": 0.908,
+    "now": 0.612,
+    "warhead": 0.055
+   }
+  },
+  {
+   "shot": "wide: he fires again, sand bursts off, tank rolls on",
+   "say": [
+    "Same hedge.",
+    0.25,
+    "Same shot."
+   ],
+   "pre": 0.2,
+   "post": 0.5,
+   "rate": 0.98,
+   "mus": "silence",
+   "hit": 1.411,
+   "keys": [
+    "SAME"
+   ],
+   "sfx": [
+    [
+     "blast",
+     1.411,
+     0.7
+    ],
+    [
+     "debris",
+     1.411,
+     0.5
+    ],
+    [
+     "engine",
+     0,
+     0.3
+    ]
+   ],
+   "i": 11,
+   "start": 31.343,
+   "words": [
+    [
+     "Same",
+     31.526,
+     31.774
+    ],
+    [
+     "hedge.",
+     31.774,
+     32.199
+    ],
+    [
+     "Same",
+     32.542,
+     32.754
+    ],
+    [
+     "shot.",
+     32.754,
+     33.12
+    ]
+   ],
+   "dur": 2.371,
+   "stamps": [],
+   "wl": {
+    "shot": 1.411,
+    "same": 0.183,
+    "hedge": 0.431
+   }
+  },
+  {
+   "shot": "sandbagged tanks roll past",
+   "say": [
+    "It didn't always work,",
+    0.15,
+    "but one unit said the bags saved at least eight tanks."
+   ],
+   "post": 0.3,
+   "rate": 1.06,
+   "mus": "resolve",
+   "keys": [
+    "EIGHT",
+    "SAVED"
+   ],
+   "stamps": [
+    [
+     "8 TANKS SAVED",
+     3.07,
+     null,
+     "green"
+    ]
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.4
+    ],
+    [
+     "tracks",
+     0,
+     0.3
+    ]
+   ],
+   "i": 12,
+   "start": 33.713,
+   "words": [
+    [
+     "It",
+     33.694,
+     33.749
+    ],
+    [
+     "didn't",
+     33.76,
+     33.903
+    ],
+    [
+     "always",
+     33.903,
+     34.21
+    ],
+    [
+     "work,",
+     34.21,
+     34.637
+    ],
+    [
+     "but",
+     34.886,
+     34.974
+    ],
+    [
+     "one",
+     34.974,
+     35.149
+    ],
+    [
+     "unit",
+     35.149,
+     35.368
+    ],
+    [
+     "said",
+     35.412,
+     35.62
+    ],
+    [
+     "the",
+     35.62,
+     35.675
+    ],
+    [
+     "bags",
+     35.675,
+     35.971
+    ],
+    [
+     "saved",
+     35.971,
+     36.388
+    ],
+    [
+     "at",
+     36.388,
+     36.465
+    ],
+    [
+     "least",
+     36.476,
+     36.772
+    ],
+    [
+     "eight",
+     36.783,
+     36.936
+    ],
+    [
+     "tanks.",
+     36.936,
+     37.441
+    ]
+   ],
+   "dur": 4.129,
+   "wl": {
+    "tanks": 3.223,
+    "eight": 3.07,
+    "least": 2.763,
+    "at": 2.675,
+    "saved": 2.258,
+    "bags": 1.962,
+    "the": 1.907,
+    "said": 1.699,
+    "unit": 1.436,
+    "one": 1.261,
+    "but": 1.173,
+    "work": 0.497,
+    "always": 0.19,
+    "didn't": 0.047,
+    "it": -0.019
+   }
+  },
+  {
+   "shot": "hull sinks on its springs",
+   "say": "But all that sand weighed about three tons.",
+   "post": 0.25,
+   "rate": 1.02,
+   "mus": "tension",
+   "keys": [
+    "THREE",
+    "TONS"
+   ],
+   "stamps": [
+    [
+     "+3 TONS",
+     1.291,
+     null,
+     "red"
+    ]
+   ],
+   "sfx": [
+    [
+     "clunk",
+     1.291,
+     0.8
+    ]
+   ],
+   "i": 13,
+   "start": 37.842,
+   "words": [
+    [
+     "But",
+     37.827,
+     37.883
+    ],
+    [
+     "all",
+     37.883,
+     38.02
+    ],
+    [
+     "that",
+     38.02,
+     38.179
+    ],
+    [
+     "sand",
+     38.179,
+     38.577
+    ],
+    [
+     "weighed",
+     38.69,
+     38.906
+    ],
+    [
+     "about",
+     38.906,
+     39.133
+    ],
+    [
+     "three",
+     39.133,
+     39.497
+    ],
+    [
+     "tons.",
+     39.497,
+     40.043
+    ]
+   ],
+   "dur": 2.544,
+   "wl": {
+    "tons": 1.655,
+    "three": 1.291,
+    "about": 1.064,
+    "weighed": 0.848,
+    "sand": 0.337,
+    "that": 0.178,
+    "all": 0.041,
+    "but": -0.015
+   }
+  },
+  {
+   "shot": "engine deck smoking, crewman looks back",
+   "say": [
+    "General Patton hated it.",
+    0.15,
+    "It wore out engines."
+   ],
+   "post": 0.25,
+   "rate": 1.02,
+   "mus": "tension",
+   "keys": [
+    "PATTON",
+    "ENGINES"
+   ],
+   "sfx": [
+    [
+     "hiss",
+     1.744,
+     0.4,
+     1.5
+    ],
+    [
+     "engine",
+     0,
+     0.3
+    ]
+   ],
+   "i": 14,
+   "start": 40.386,
+   "words": [
+    [
+     "General",
+     40.371,
+     40.609
+    ],
+    [
+     "Patton",
+     40.621,
+     40.962
+    ],
+    [
+     "hated",
+     40.962,
+     41.257
+    ],
+    [
+     "it.",
+     41.268,
+     41.462
+    ],
+    [
+     "It",
+     41.698,
+     41.823
+    ],
+    [
+     "wore",
+     41.823,
+     41.993
+    ],
+    [
+     "out",
+     41.993,
+     42.13
+    ],
+    [
+     "engines.",
+     42.13,
+     42.641
+    ]
+   ],
+   "dur": 2.601,
+   "stamps": [],
+   "wl": {
+    "engines": 1.744,
+    "out": 1.607,
+    "wore": 1.437,
+    "it": 0.882,
+    "hated": 0.576,
+    "patton": 0.235,
+    "general": -0.015
+   }
+  },
+  {
+   "shot": "drone rises over sandbagged tank rolling on",
+   "say": [
+    "Still, many crews kept piling it on.",
+    0.2,
+    "Sand was better than nothing."
+   ],
+   "post": 1.2,
+   "rate": 1.0,
+   "mus": "resolve",
+   "keys": [
+    "SAND",
+    "NOTHING"
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.3
+    ],
+    [
+     "tracks",
+     0,
+     0.2
+    ]
+   ],
+   "i": 15,
+   "start": 42.987,
+   "words": [
+    [
+     "Still,",
+     42.978,
+     43.348
+    ],
+    [
+     "many",
+     43.603,
+     43.811
+    ],
+    [
+     "crews",
+     43.811,
+     44.297
+    ],
+    [
+     "kept",
+     44.309,
+     44.541
+    ],
+    [
+     "piling",
+     44.541,
+     44.911
+    ],
+    [
+     "it",
+     44.922,
+     44.98
+    ],
+    [
+     "on.",
+     44.992,
+     45.27
+    ],
+    [
+     "Sand",
+     45.561,
+     45.792
+    ],
+    [
+     "was",
+     45.792,
+     45.931
+    ],
+    [
+     "better",
+     45.943,
+     46.232
+    ],
+    [
+     "than",
+     46.232,
+     46.371
+    ],
+    [
+     "nothing.",
+     46.371,
+     46.707
+    ]
+   ],
+   "dur": 5.034,
+   "stamps": [],
+   "wl": {
+    "nothing": 3.384,
+    "than": 3.245,
+    "better": 2.956,
+    "was": 2.805,
+    "sand": 2.574,
+    "on": 2.005,
+    "it": 1.935,
+    "piling": 1.554,
+    "kept": 1.322,
+    "crews": 0.824,
+    "many": 0.616,
+    "still": -0.009
+   }
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "title": "Salt Doesn't Make Water Boil Faster",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Does salt make your pasta water boil faster?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Nope. Salt actually makes water boil a little later.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It raises the boiling point.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But a spoonful in a big pot changes it by a tiny bit.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "You'd never notice the difference.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Cooks add it for one reason: flavour.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So salt is for taste, not for faster boiling...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}

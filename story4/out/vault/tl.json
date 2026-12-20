@@ -1,0 +1,1119 @@
+{
+ "total": 33.08085416666667,
+ "lead": 0.0,
+ "edit": 1,
+ "beats": [
+  {
+   "shot": "glowing gold stacks in cages, slow push",
+   "say": "Why is the world's biggest pile of gold hidden under New York?",
+   "pre": 0.05,
+   "post": 0.15,
+   "rate": 1.06,
+   "mus": "tension",
+   "keys": [
+    "GOLD",
+    "HIDDEN"
+   ],
+   "stamps": [
+    [
+     "80 FT UNDERGROUND",
+     0.0
+    ]
+   ],
+   "sfx": [
+    [
+     "rumble",
+     0,
+     0.3
+    ]
+   ],
+   "i": 0,
+   "start": 0.0,
+   "words": [
+    [
+     "Why",
+     0.031,
+     0.163
+    ],
+    [
+     "is",
+     0.163,
+     0.239
+    ],
+    [
+     "the",
+     0.239,
+     0.316
+    ],
+    [
+     "world's",
+     0.316,
+     0.634
+    ],
+    [
+     "biggest",
+     0.744,
+     1.084
+    ],
+    [
+     "pile",
+     1.095,
+     1.457
+    ],
+    [
+     "of",
+     1.467,
+     1.588
+    ],
+    [
+     "gold",
+     1.599,
+     1.895
+    ],
+    [
+     "hidden",
+     1.906,
+     2.268
+    ],
+    [
+     "under",
+     2.367,
+     2.498
+    ],
+    [
+     "New",
+     2.509,
+     2.608
+    ],
+    [
+     "York?",
+     2.608,
+     2.959
+    ]
+   ],
+   "dur": 3.219,
+   "wl": {
+    "york": 2.608,
+    "new": 2.509,
+    "under": 2.367,
+    "hidden": 1.906,
+    "gold": 1.599,
+    "of": 1.467,
+    "pile": 1.095,
+    "biggest": 0.744,
+    "world's": 0.316,
+    "the": 0.239,
+    "is": 0.163,
+    "why": 0.031
+   }
+  },
+  {
+   "shot": "from the street, sink straight down through the cut-away ground",
+   "say": "Under this street, eighty feet down,",
+   "post": 0.0,
+   "rate": 1.04,
+   "mus": "build",
+   "keys": [
+    "EIGHTY"
+   ],
+   "stamps": [
+    [
+     "80 FT",
+     0.915
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.2,
+     0.6
+    ],
+    [
+     "riser",
+     0.0,
+     0.5,
+     "end"
+    ]
+   ],
+   "i": 1,
+   "start": 3.219,
+   "words": [
+    [
+     "Under",
+     3.197,
+     3.353
+    ],
+    [
+     "this",
+     3.353,
+     3.487
+    ],
+    [
+     "street,",
+     3.487,
+     3.889
+    ],
+    [
+     "eighty",
+     4.134,
+     4.313
+    ],
+    [
+     "feet",
+     4.313,
+     4.558
+    ],
+    [
+     "down,",
+     4.558,
+     4.915
+    ]
+   ],
+   "dur": 1.81,
+   "wl": {
+    "down": 1.339,
+    "feet": 1.094,
+    "eighty": 0.915,
+    "street": 0.268,
+    "this": 0.134,
+    "under": -0.022
+   }
+  },
+  {
+   "shot": "compartment after compartment of bars",
+   "say": "sit about half a million gold bars.",
+   "post": 0.2,
+   "rate": 1.04,
+   "mus": "reveal",
+   "hit": 0.308,
+   "keys": [
+    "HALF",
+    "MILLION"
+   ],
+   "stamps": [
+    [
+     "507,000 BARS",
+     0.308
+    ]
+   ],
+   "sfx": [
+    [
+     "clunk",
+     0.308,
+     0.6
+    ],
+    [
+     "whoosh",
+     0.0,
+     0.4
+    ]
+   ],
+   "i": 2,
+   "start": 5.03,
+   "words": [
+    [
+     "sit",
+     5.014,
+     5.114
+    ],
+    [
+     "about",
+     5.114,
+     5.326
+    ],
+    [
+     "half",
+     5.338,
+     5.639
+    ],
+    [
+     "a",
+     5.65,
+     5.695
+    ],
+    [
+     "million",
+     5.695,
+     6.041
+    ],
+    [
+     "gold",
+     6.041,
+     6.275
+    ],
+    [
+     "bars.",
+     6.275,
+     6.744
+    ]
+   ],
+   "dur": 2.0,
+   "wl": {
+    "bars": 1.245,
+    "gold": 1.011,
+    "million": 0.665,
+    "a": 0.62,
+    "half": 0.308,
+    "about": 0.084,
+    "sit": -0.016
+   }
+  },
+  {
+   "shot": "one compartment fills layer by layer",
+   "say": "That's over six thousand tonnes.",
+   "post": 0.25,
+   "rate": 1.0,
+   "mus": "reveal",
+   "keys": [
+    "SIX",
+    "THOUSAND"
+   ],
+   "stamps": [
+    [
+     "6,331 TONNES",
+     0.365
+    ]
+   ],
+   "sfx": [
+    [
+     "clank",
+     0.365,
+     0.5
+    ],
+    [
+     "clank",
+     0.666,
+     0.5
+    ],
+    [
+     "clank",
+     1.025,
+     0.5
+    ]
+   ],
+   "i": 3,
+   "start": 7.029,
+   "words": [
+    [
+     "That's",
+     7.013,
+     7.175
+    ],
+    [
+     "over",
+     7.186,
+     7.383
+    ],
+    [
+     "six",
+     7.394,
+     7.695
+    ],
+    [
+     "thousand",
+     7.695,
+     8.054
+    ],
+    [
+     "tonnes.",
+     8.054,
+     8.563
+    ]
+   ],
+   "dur": 1.876,
+   "wl": {
+    "tonnes": 1.025,
+    "thousand": 0.666,
+    "six": 0.365,
+    "over": 0.157,
+    "that's": -0.016
+   }
+  },
+  {
+   "shot": "side cut: the vault sits on bedrock, rock lights up",
+   "say": [
+    "Why so deep?",
+    0.2,
+    "It sits right on Manhattan's solid bedrock."
+   ],
+   "post": 0.2,
+   "rate": 1.04,
+   "mus": "reveal",
+   "keys": [
+    "BEDROCK"
+   ],
+   "stamps": [
+    [
+     "BEDROCK",
+     2.622
+    ]
+   ],
+   "sfx": [
+    [
+     "rumble",
+     0,
+     0.4
+    ],
+    [
+     "clunk",
+     2.622,
+     0.6
+    ]
+   ],
+   "i": 4,
+   "start": 8.906,
+   "words": [
+    [
+     "Why",
+     8.884,
+     9.029
+    ],
+    [
+     "so",
+     9.04,
+     9.252
+    ],
+    [
+     "deep?",
+     9.264,
+     9.598
+    ],
+    [
+     "It",
+     9.887,
+     9.954
+    ],
+    [
+     "sits",
+     9.954,
+     10.122
+    ],
+    [
+     "right",
+     10.133,
+     10.356
+    ],
+    [
+     "on",
+     10.356,
+     10.445
+    ],
+    [
+     "Manhattan's",
+     10.445,
+     11.115
+    ],
+    [
+     "solid",
+     11.182,
+     11.528
+    ],
+    [
+     "bedrock.",
+     11.528,
+     11.974
+    ]
+   ],
+   "dur": 3.379,
+   "wl": {
+    "bedrock": 2.622,
+    "solid": 2.276,
+    "manhattan's": 1.539,
+    "on": 1.45,
+    "right": 1.227,
+    "sits": 1.048,
+    "it": 0.981,
+    "deep": 0.358,
+    "so": 0.134,
+    "why": -0.022
+   }
+  },
+  {
+   "shot": "the giant steel cylinder door",
+   "say": "And there's only one way in.",
+   "pre": 0.1,
+   "post": 0.2,
+   "rate": 1.0,
+   "mus": "tension",
+   "keys": [
+    "ONE",
+    "WAY"
+   ],
+   "sfx": [
+    [
+     "heart",
+     0,
+     0.5
+    ]
+   ],
+   "i": 5,
+   "start": 12.285,
+   "words": [
+    [
+     "And",
+     12.369,
+     12.416
+    ],
+    [
+     "there's",
+     12.416,
+     12.589
+    ],
+    [
+     "only",
+     12.589,
+     12.856
+    ],
+    [
+     "one",
+     12.856,
+     13.11
+    ],
+    [
+     "way",
+     13.11,
+     13.376
+    ],
+    [
+     "in.",
+     13.376,
+     13.643
+    ]
+   ],
+   "dur": 1.8,
+   "stamps": [],
+   "wl": {
+    "in": 1.091,
+    "way": 0.825,
+    "one": 0.571,
+    "only": 0.304,
+    "there's": 0.131,
+    "and": 0.084
+   }
+  },
+  {
+   "shot": "the cylinder turns to seal, a guard beside it",
+   "say": "A ninety-ton steel cylinder that turns to seal it shut.",
+   "post": 0.3,
+   "rate": 1.04,
+   "mus": "hit",
+   "hit": 2.309,
+   "keys": [
+    "NINETY-TON",
+    "SHUT"
+   ],
+   "stamps": [
+    [
+     "90 TONS",
+     0.021
+    ]
+   ],
+   "fx": {
+    "shake": [
+     [
+      2.309,
+      0.6
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "servo",
+     1.472,
+     0.6,
+     1.2
+    ],
+    [
+     "clank",
+     2.309,
+     1.0
+    ]
+   ],
+   "i": 6,
+   "start": 14.085,
+   "words": [
+    [
+     "A",
+     14.062,
+     14.106
+    ],
+    [
+     "ninety-ton",
+     14.106,
+     14.72
+    ],
+    [
+     "steel",
+     14.731,
+     14.977
+    ],
+    [
+     "cylinder",
+     14.977,
+     15.401
+    ],
+    [
+     "that",
+     15.412,
+     15.557
+    ],
+    [
+     "turns",
+     15.557,
+     15.892
+    ],
+    [
+     "to",
+     15.903,
+     15.981
+    ],
+    [
+     "seal",
+     15.981,
+     16.327
+    ],
+    [
+     "it",
+     16.327,
+     16.383
+    ],
+    [
+     "shut.",
+     16.394,
+     16.807
+    ]
+   ],
+   "dur": 3.077,
+   "wl": {
+    "shut": 2.309,
+    "it": 2.242,
+    "seal": 1.896,
+    "to": 1.818,
+    "turns": 1.472,
+    "that": 1.327,
+    "cylinder": 0.892,
+    "steel": 0.646,
+    "ninetyton": 0.021,
+    "a": -0.023
+   }
+  },
+  {
+   "shot": "slow push on a single bar",
+   "say": "Here's the strange part.",
+   "pre": 0.15,
+   "post": 0.35,
+   "rate": 0.98,
+   "mus": "silence",
+   "keys": [
+    "STRANGE"
+   ],
+   "sfx": [
+    [
+     "riser",
+     0.0,
+     0.4,
+     "end"
+    ]
+   ],
+   "i": 7,
+   "start": 17.162,
+   "words": [
+    [
+     "Here's",
+     17.299,
+     17.452
+    ],
+    [
+     "the",
+     17.464,
+     17.547
+    ],
+    [
+     "strange",
+     17.547,
+     17.912
+    ],
+    [
+     "part.",
+     17.912,
+     18.266
+    ]
+   ],
+   "dur": 1.8,
+   "stamps": [],
+   "wl": {
+    "part": 0.75,
+    "strange": 0.385,
+    "the": 0.302,
+    "here's": 0.137
+   }
+  },
+  {
+   "shot": "high over the stacks",
+   "say": "None of this gold belongs to the bank guarding it.",
+   "post": 0.2,
+   "rate": 1.04,
+   "mus": "reveal",
+   "hit": -0.019,
+   "keys": [
+    "NONE",
+    "BELONGS"
+   ],
+   "stamps": [
+    [
+     "NOT THEIRS",
+     -0.019,
+     null,
+     "red"
+    ]
+   ],
+   "sfx": [
+    [
+     "clunk",
+     -0.019,
+     0.7
+    ]
+   ],
+   "i": 8,
+   "start": 18.962,
+   "words": [
+    [
+     "None",
+     18.943,
+     19.066
+    ],
+    [
+     "of",
+     19.066,
+     19.133
+    ],
+    [
+     "this",
+     19.133,
+     19.278
+    ],
+    [
+     "gold",
+     19.278,
+     19.601
+    ],
+    [
+     "belongs",
+     19.601,
+     19.97
+    ],
+    [
+     "to",
+     19.97,
+     20.037
+    ],
+    [
+     "the",
+     20.037,
+     20.126
+    ],
+    [
+     "bank",
+     20.137,
+     20.472
+    ],
+    [
+     "guarding",
+     20.483,
+     20.785
+    ],
+    [
+     "it.",
+     20.796,
+     20.941
+    ]
+   ],
+   "dur": 2.231,
+   "wl": {
+    "it": 1.834,
+    "guarding": 1.521,
+    "bank": 1.175,
+    "the": 1.075,
+    "to": 1.008,
+    "belongs": 0.639,
+    "gold": 0.316,
+    "this": 0.171,
+    "of": 0.104,
+    "none": -0.019
+   }
+  },
+  {
+   "shot": "green owner tags pop up on the cages",
+   "say": "It belongs to countries and central banks around the world.",
+   "post": 0.15,
+   "rate": 1.08,
+   "mus": "reveal",
+   "keys": [
+    "COUNTRIES",
+    "WORLD"
+   ],
+   "sfx": [
+    [
+     "beep",
+     0.461,
+     0.4
+    ],
+    [
+     "beep",
+     1.54,
+     0.4
+    ],
+    [
+     "beep",
+     2.363,
+     0.4
+    ]
+   ],
+   "i": 9,
+   "start": 21.194,
+   "words": [
+    [
+     "It",
+     21.185,
+     21.238
+    ],
+    [
+     "belongs",
+     21.238,
+     21.548
+    ],
+    [
+     "to",
+     21.548,
+     21.644
+    ],
+    [
+     "countries",
+     21.655,
+     22.221
+    ],
+    [
+     "and",
+     22.232,
+     22.371
+    ],
+    [
+     "central",
+     22.371,
+     22.734
+    ],
+    [
+     "banks",
+     22.734,
+     23.108
+    ],
+    [
+     "around",
+     23.215,
+     23.503
+    ],
+    [
+     "the",
+     23.503,
+     23.556
+    ],
+    [
+     "world.",
+     23.557,
+     23.898
+    ]
+   ],
+   "dur": 2.957,
+   "stamps": [],
+   "wl": {
+    "world": 2.363,
+    "the": 2.309,
+    "around": 2.021,
+    "banks": 1.54,
+    "central": 1.177,
+    "and": 1.038,
+    "countries": 0.461,
+    "to": 0.354,
+    "belongs": 0.044,
+    "it": -0.009
+   }
+  },
+  {
+   "shot": "three workers pop in by a ladder under a flickering bulb",
+   "say": "Even to change a light bulb, three people must be there.",
+   "post": 0.2,
+   "rate": 1.06,
+   "mus": "drive",
+   "keys": [
+    "LIGHT",
+    "BULB",
+    "THREE"
+   ],
+   "stamps": [
+    [
+     "3 PEOPLE",
+     1.354
+    ]
+   ],
+   "sfx": [
+    [
+     "beep",
+     1.354,
+     0.5
+    ],
+    [
+     "clunk",
+     1.672,
+     0.4
+    ]
+   ],
+   "i": 10,
+   "start": 24.151,
+   "words": [
+    [
+     "Even",
+     24.134,
+     24.266
+    ],
+    [
+     "to",
+     24.266,
+     24.299
+    ],
+    [
+     "change",
+     24.299,
+     24.562
+    ],
+    [
+     "a",
+     24.573,
+     24.606
+    ],
+    [
+     "light",
+     24.617,
+     24.902
+    ],
+    [
+     "bulb,",
+     24.902,
+     25.187
+    ],
+    [
+     "three",
+     25.505,
+     25.812
+    ],
+    [
+     "people",
+     25.823,
+     26.119
+    ],
+    [
+     "must",
+     26.119,
+     26.294
+    ],
+    [
+     "be",
+     26.294,
+     26.415
+    ],
+    [
+     "there.",
+     26.415,
+     26.733
+    ]
+   ],
+   "dur": 2.869,
+   "wl": {
+    "there": 2.264,
+    "be": 2.143,
+    "must": 1.968,
+    "people": 1.672,
+    "three": 1.354,
+    "bulb": 0.751,
+    "light": 0.466,
+    "a": 0.422,
+    "change": 0.148,
+    "to": 0.115,
+    "even": -0.017
+   }
+  },
+  {
+   "shot": "a bar drops onto the scale",
+   "say": "Every bar is weighed, to a hundredth of an ounce.",
+   "post": 0.25,
+   "rate": 1.04,
+   "mus": "drive",
+   "keys": [
+    "HUNDREDTH"
+   ],
+   "stamps": [
+    [
+     "0.01 OZ",
+     1.507,
+     null,
+     "green"
+    ]
+   ],
+   "sfx": [
+    [
+     "clank",
+     0.57,
+     0.7
+    ],
+    [
+     "beep",
+     1.507,
+     0.5
+    ]
+   ],
+   "i": 11,
+   "start": 27.02,
+   "words": [
+    [
+     "Every",
+     26.998,
+     27.188
+    ],
+    [
+     "bar",
+     27.188,
+     27.478
+    ],
+    [
+     "is",
+     27.478,
+     27.59
+    ],
+    [
+     "weighed,",
+     27.59,
+     28.036
+    ],
+    [
+     "to",
+     28.36,
+     28.482
+    ],
+    [
+     "a",
+     28.482,
+     28.516
+    ],
+    [
+     "hundredth",
+     28.527,
+     28.929
+    ],
+    [
+     "of",
+     28.929,
+     28.974
+    ],
+    [
+     "an",
+     28.974,
+     29.041
+    ],
+    [
+     "ounce.",
+     29.052,
+     29.509
+    ]
+   ],
+   "dur": 2.816,
+   "wl": {
+    "ounce": 2.032,
+    "an": 1.954,
+    "of": 1.909,
+    "hundredth": 1.507,
+    "a": 1.462,
+    "to": 1.34,
+    "weighed": 0.57,
+    "is": 0.458,
+    "bar": 0.168,
+    "every": -0.022
+   }
+  },
+  {
+   "shot": "rise back up to the busy street",
+   "say": [
+    "The world's gold,",
+    0.2,
+    "under a busy street."
+   ],
+   "post": 1.2,
+   "rate": 1.0,
+   "mus": "resolve",
+   "keys": [
+    "GOLD",
+    "STREET"
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.5
+    ],
+    [
+     "engine",
+     0.5,
+     0.15
+    ]
+   ],
+   "i": 12,
+   "start": 29.836,
+   "words": [
+    [
+     "The",
+     29.821,
+     29.868
+    ],
+    [
+     "world's",
+     29.868,
+     30.203
+    ],
+    [
+     "gold,",
+     30.203,
+     30.539
+    ],
+    [
+     "under",
+     30.826,
+     31.011
+    ],
+    [
+     "a",
+     31.011,
+     31.057
+    ],
+    [
+     "busy",
+     31.069,
+     31.393
+    ],
+    [
+     "street.",
+     31.393,
+     31.786
+    ]
+   ],
+   "dur": 3.245,
+   "stamps": [],
+   "wl": {
+    "street": 1.557,
+    "busy": 1.233,
+    "a": 1.175,
+    "under": 0.99,
+    "gold": 0.367,
+    "world's": 0.032,
+    "the": -0.015
+   }
+  }
+ ]
+}

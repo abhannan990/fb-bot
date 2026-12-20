@@ -1,0 +1,8 @@
+blob 7d11818ea0-ef3cb243 previews/reels3/note-v1.mp4
+{"file": "note-v1.mp4", "dur": 33.5, "fps": 24.0, "frames": 804, "res_med": -1.39, "soft_frac": 1.0, "luma_med": 117.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.86, "noisy_frac": 0.0, "still_run_s": 0.25, "first_s_motion": 7.36, "first_s_cut": true, "shots": 21, "avg_shot_s": 1.6, "flicker_max": 22.2, "ui_text_frac": 0.903, "text_cut_frac": 0.004, "lufs": -14.3, "start_db": -17.4, "pass": false}
+FAIL note-v1.mp4
+  - FAIL SOFT/BLURRY: 100% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
+  - FAIL TEXT UNDER SHORTS BUTTONS: 90% of frames
+  - FAIL NO BLUNDER REVIEW: write story4/post/check/note-v1.review.md (see growth-rules)
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/note-v1.clip.json (props/straps inside skin)
+  - warn FLICKER: brightness jump 22.2 without a cut

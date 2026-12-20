@@ -1,0 +1,1087 @@
+{
+ "total": 30.403708333333334,
+ "lead": 0.0,
+ "edit": 1,
+ "beats": [
+  {
+   "shot": "passenger's hands on the big red door handle, sky in the window",
+   "say": "What if you tried to open a plane door mid-flight?",
+   "pre": 0.05,
+   "post": 0.15,
+   "rate": 1.04,
+   "mus": "tension",
+   "keys": [
+    "DOOR",
+    "MID-FLIGHT"
+   ],
+   "stamps": [
+    [
+     "36,000 FT",
+     0.0
+    ]
+   ],
+   "sfx": [
+    [
+     "rumble",
+     0,
+     0.35
+    ]
+   ],
+   "i": 0,
+   "start": 0.0,
+   "words": [
+    [
+     "What",
+     0.032,
+     0.088
+    ],
+    [
+     "if",
+     0.099,
+     0.143
+    ],
+    [
+     "you",
+     0.155,
+     0.222
+    ],
+    [
+     "tried",
+     0.222,
+     0.467
+    ],
+    [
+     "to",
+     0.478,
+     0.523
+    ],
+    [
+     "open",
+     0.534,
+     0.757
+    ],
+    [
+     "a",
+     0.757,
+     0.802
+    ],
+    [
+     "plane",
+     0.802,
+     1.148
+    ],
+    [
+     "door",
+     1.226,
+     1.561
+    ],
+    [
+     "mid-flight?",
+     1.639,
+     2.275
+    ]
+   ],
+   "dur": 2.443,
+   "wl": {
+    "midflight": 1.639,
+    "door": 1.226,
+    "plane": 0.802,
+    "a": 0.757,
+    "open": 0.534,
+    "to": 0.478,
+    "tried": 0.222,
+    "you": 0.155,
+    "if": 0.099,
+    "what": 0.032
+   }
+  },
+  {
+   "shot": "he leans back and heaves on 'pull'",
+   "say": [
+    "You grab the handle,",
+    0.15,
+    "and pull."
+   ],
+   "post": 0.2,
+   "rate": 1.04,
+   "mus": "tension",
+   "hit": 1.104,
+   "keys": [
+    "PULL"
+   ],
+   "sfx": [
+    [
+     "rumble",
+     0,
+     0.3
+    ],
+    [
+     "clunk",
+     1.104,
+     0.6
+    ],
+    [
+     "clank",
+     0.5,
+     0.0
+    ]
+   ],
+   "i": 1,
+   "start": 2.443,
+   "words": [
+    [
+     "You",
+     2.427,
+     2.527
+    ],
+    [
+     "grab",
+     2.527,
+     2.751
+    ],
+    [
+     "the",
+     2.751,
+     2.795
+    ],
+    [
+     "handle,",
+     2.795,
+     3.219
+    ],
+    [
+     "and",
+     3.458,
+     3.547
+    ],
+    [
+     "pull.",
+     3.547,
+     3.893
+    ]
+   ],
+   "dur": 1.8,
+   "stamps": [],
+   "wl": {
+    "pull": 1.104,
+    "and": 1.015,
+    "handle": 0.352,
+    "the": 0.308,
+    "grab": 0.084,
+    "you": -0.016
+   }
+  },
+  {
+   "shot": "close on his face, straining",
+   "say": [
+    "Nothing.",
+    0.25,
+    "Not even a wiggle."
+   ],
+   "post": 0.3,
+   "rate": 1.0,
+   "mus": "silence",
+   "keys": [
+    "NOTHING"
+   ],
+   "stamps": [
+    [
+     "STUCK",
+     -0.014,
+     null,
+     "red"
+    ]
+   ],
+   "sfx": [
+    [
+     "rumble",
+     0,
+     0.3
+    ],
+    [
+     "heart",
+     0,
+     0.6
+    ]
+   ],
+   "i": 2,
+   "start": 4.243,
+   "words": [
+    [
+     "Nothing.",
+     4.229,
+     4.576
+    ],
+    [
+     "Not",
+     4.921,
+     5.013
+    ],
+    [
+     "even",
+     5.025,
+     5.164
+    ],
+    [
+     "a",
+     5.175,
+     5.222
+    ],
+    [
+     "wiggle.",
+     5.222,
+     5.604
+    ]
+   ],
+   "dur": 1.8,
+   "wl": {
+    "wiggle": 0.979,
+    "a": 0.932,
+    "even": 0.782,
+    "not": 0.678,
+    "nothing": -0.014
+   }
+  },
+  {
+   "shot": "yellow arrows stream across the cabin, press the door",
+   "say": "Because the air inside the cabin is pushing this door outward,",
+   "post": 0.0,
+   "rate": 1.1,
+   "mus": "reveal",
+   "keys": [
+    "AIR",
+    "PUSHING"
+   ],
+   "sfx": [
+    [
+     "hiss",
+     0,
+     0.4,
+     3.0
+    ],
+    [
+     "rumble",
+     0,
+     0.25
+    ]
+   ],
+   "i": 3,
+   "start": 6.043,
+   "words": [
+    [
+     "Because",
+     6.029,
+     6.26
+    ],
+    [
+     "the",
+     6.26,
+     6.344
+    ],
+    [
+     "air",
+     6.354,
+     6.575
+    ],
+    [
+     "inside",
+     6.585,
+     7.016
+    ],
+    [
+     "the",
+     7.016,
+     7.069
+    ],
+    [
+     "cabin",
+     7.069,
+     7.478
+    ],
+    [
+     "is",
+     7.73,
+     7.835
+    ],
+    [
+     "pushing",
+     7.835,
+     8.276
+    ],
+    [
+     "this",
+     8.276,
+     8.455
+    ],
+    [
+     "door",
+     8.455,
+     8.749
+    ],
+    [
+     "outward,",
+     8.823,
+     9.337
+    ]
+   ],
+   "dur": 3.397,
+   "stamps": [],
+   "wl": {
+    "outward": 2.78,
+    "door": 2.412,
+    "this": 2.233,
+    "pushing": 1.792,
+    "is": 1.687,
+    "cabin": 1.026,
+    "the": 0.217,
+    "inside": 0.542,
+    "air": 0.311,
+    "because": -0.014
+   }
+  },
+  {
+   "shot": "outside: the plane flies, the door glows red",
+   "say": "with about ten thousand kilos of force.",
+   "post": 0.3,
+   "rate": 1.04,
+   "mus": "reveal",
+   "hit": 0.335,
+   "keys": [
+    "TEN",
+    "THOUSAND"
+   ],
+   "stamps": [
+    [
+     "10,700 KG",
+     0.335
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.5
+    ],
+    [
+     "clunk",
+     0.335,
+     0.7
+    ],
+    [
+     "rumble",
+     0,
+     0.4
+    ]
+   ],
+   "i": 4,
+   "start": 9.44,
+   "words": [
+    [
+     "with",
+     9.418,
+     9.507
+    ],
+    [
+     "about",
+     9.507,
+     9.764
+    ],
+    [
+     "ten",
+     9.775,
+     10.065
+    ],
+    [
+     "thousand",
+     10.065,
+     10.478
+    ],
+    [
+     "kilos",
+     10.478,
+     10.79
+    ],
+    [
+     "of",
+     10.79,
+     10.846
+    ],
+    [
+     "force.",
+     10.846,
+     11.393
+    ]
+   ],
+   "dur": 2.358,
+   "wl": {
+    "force": 1.406,
+    "of": 1.35,
+    "kilos": 1.038,
+    "thousand": 0.625,
+    "ten": 0.335,
+    "about": 0.067,
+    "with": -0.022
+   }
+  },
+  {
+   "shot": "two elephants drop onto the door slab, tiny man underneath",
+   "say": "That's like lifting two elephants.",
+   "post": 0.4,
+   "rate": 1.02,
+   "mus": "hit",
+   "hit": 0.794,
+   "keys": [
+    "TWO",
+    "ELEPHANTS"
+   ],
+   "stamps": [
+    [
+     "2 ELEPHANTS",
+     0.794
+    ]
+   ],
+   "fx": {
+    "shake": [
+     [
+      0.794,
+      0.6
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "whoosh",
+     -0.3,
+     0.0
+    ],
+    [
+     "clank",
+     0.794,
+     0.9
+    ],
+    [
+     "debris",
+     0.794,
+     0.4
+    ]
+   ],
+   "i": 5,
+   "start": 11.797,
+   "words": [
+    [
+     "That's",
+     11.784,
+     11.898
+    ],
+    [
+     "like",
+     11.898,
+     12.023
+    ],
+    [
+     "lifting",
+     12.034,
+     12.341
+    ],
+    [
+     "two",
+     12.341,
+     12.591
+    ],
+    [
+     "elephants.",
+     12.591,
+     13.227
+    ]
+   ],
+   "dur": 1.939,
+   "wl": {
+    "elephants": 0.794,
+    "two": 0.544,
+    "lifting": 0.237,
+    "like": 0.101,
+    "that's": -0.013
+   }
+  },
+  {
+   "shot": "flyby: plane swoops past",
+   "say": "And there's a second trick.",
+   "pre": 0.1,
+   "post": 0.15,
+   "rate": 1.0,
+   "mus": "build",
+   "keys": [
+    "SECOND"
+   ],
+   "sfx": [
+    [
+     "passby",
+     0.0,
+     0.8
+    ],
+    [
+     "riser",
+     0.0,
+     0.5,
+     "end"
+    ]
+   ],
+   "i": 6,
+   "start": 13.736,
+   "words": [
+    [
+     "And",
+     13.825,
+     13.872
+    ],
+    [
+     "there's",
+     13.872,
+     13.999
+    ],
+    [
+     "a",
+     13.999,
+     14.045
+    ],
+    [
+     "second",
+     14.057,
+     14.404
+    ],
+    [
+     "trick.",
+     14.416,
+     14.751
+    ]
+   ],
+   "dur": 1.8,
+   "stamps": [],
+   "wl": {
+    "trick": 0.68,
+    "second": 0.321,
+    "a": 0.263,
+    "there's": 0.136,
+    "and": 0.089
+   }
+  },
+  {
+   "shot": "top view: the door is wider than its hole",
+   "say": [
+    "The door is a plug.",
+    0.15,
+    "It's bigger than its hole."
+   ],
+   "post": 0.2,
+   "rate": 1.02,
+   "mus": "reveal",
+   "keys": [
+    "PLUG",
+    "BIGGER"
+   ],
+   "stamps": [
+    [
+     "PLUG DOOR",
+     0.494
+    ]
+   ],
+   "sfx": [
+    [
+     "beep",
+     0.494,
+     0.4
+    ],
+    [
+     "beep",
+     1.239,
+     0.4
+    ]
+   ],
+   "i": 7,
+   "start": 15.536,
+   "words": [
+    [
+     "The",
+     15.519,
+     15.598
+    ],
+    [
+     "door",
+     15.61,
+     15.871
+    ],
+    [
+     "is",
+     15.882,
+     15.985
+    ],
+    [
+     "a",
+     15.985,
+     16.03
+    ],
+    [
+     "plug.",
+     16.03,
+     16.405
+    ],
+    [
+     "It's",
+     16.662,
+     16.764
+    ],
+    [
+     "bigger",
+     16.775,
+     17.071
+    ],
+    [
+     "than",
+     17.082,
+     17.173
+    ],
+    [
+     "its",
+     17.173,
+     17.264
+    ],
+    [
+     "hole.",
+     17.264,
+     17.594
+    ]
+   ],
+   "dur": 2.344,
+   "wl": {
+    "hole": 1.728,
+    "its": 1.637,
+    "than": 1.546,
+    "bigger": 1.239,
+    "it's": 1.126,
+    "plug": 0.494,
+    "a": 0.449,
+    "is": 0.346,
+    "door": 0.074,
+    "the": -0.017
+   }
+  },
+  {
+   "shot": "top view on the ground: the door slides into the cabin",
+   "say": "To open it, you must first pull it into the cabin.",
+   "post": 0.15,
+   "rate": 1.06,
+   "mus": "reveal",
+   "keys": [
+    "INTO"
+   ],
+   "stamps": [
+    [
+     "INWARD FIRST",
+     1.464
+    ]
+   ],
+   "sfx": [
+    [
+     "clunk",
+     1.464,
+     0.5
+    ],
+    [
+     "whoosh",
+     1.464,
+     0.4
+    ]
+   ],
+   "i": 8,
+   "start": 17.881,
+   "words": [
+    [
+     "To",
+     17.865,
+     17.975
+    ],
+    [
+     "open",
+     17.975,
+     18.205
+    ],
+    [
+     "it,",
+     18.205,
+     18.315
+    ],
+    [
+     "you",
+     18.534,
+     18.611
+    ],
+    [
+     "must",
+     18.622,
+     18.786
+    ],
+    [
+     "first",
+     18.797,
+     19.093
+    ],
+    [
+     "pull",
+     19.104,
+     19.291
+    ],
+    [
+     "it",
+     19.302,
+     19.334
+    ],
+    [
+     "into",
+     19.345,
+     19.466
+    ],
+    [
+     "the",
+     19.477,
+     19.532
+    ],
+    [
+     "cabin.",
+     19.532,
+     19.927
+    ]
+   ],
+   "dur": 2.287,
+   "wl": {
+    "cabin": 1.651,
+    "the": 1.596,
+    "into": 1.464,
+    "it": 0.324,
+    "pull": 1.223,
+    "first": 0.916,
+    "must": 0.741,
+    "you": 0.653,
+    "open": 0.094,
+    "to": -0.016
+   }
+  },
+  {
+   "shot": "top view in flight: it shudders, arrows hold it, red X",
+   "say": [
+    "Against all that pressure?",
+    0.3,
+    "Impossible."
+   ],
+   "post": 0.35,
+   "rate": 1.0,
+   "mus": "hit",
+   "hit": 1.49,
+   "keys": [
+    "IMPOSSIBLE"
+   ],
+   "stamps": [
+    [
+     "IMPOSSIBLE",
+     1.49,
+     null,
+     "red"
+    ]
+   ],
+   "sfx": [
+    [
+     "clank",
+     0.3,
+     0.4
+    ],
+    [
+     "clank",
+     0.6,
+     0.4
+    ],
+    [
+     "clunk",
+     1.49,
+     0.9
+    ]
+   ],
+   "i": 9,
+   "start": 20.167,
+   "words": [
+    [
+     "Against",
+     20.152,
+     20.441
+    ],
+    [
+     "all",
+     20.499,
+     20.684
+    ],
+    [
+     "that",
+     20.684,
+     20.834
+    ],
+    [
+     "pressure?",
+     20.834,
+     21.274
+    ],
+    [
+     "Impossible.",
+     21.657,
+     22.316
+    ]
+   ],
+   "dur": 2.616,
+   "wl": {
+    "impossible": 1.49,
+    "pressure": 0.667,
+    "that": 0.517,
+    "all": 0.332,
+    "against": -0.015
+   }
+  },
+  {
+   "shot": "plane parked on the ground",
+   "say": "On the ground, the pressure is equal,",
+   "post": 0.0,
+   "rate": 1.04,
+   "mus": "resolve",
+   "keys": [
+    "GROUND",
+    "EQUAL"
+   ],
+   "stamps": [
+    [
+     "EQUAL PRESSURE",
+     1.398,
+     null,
+     "green"
+    ]
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.15
+    ]
+   ],
+   "i": 10,
+   "start": 22.783,
+   "words": [
+    [
+     "On",
+     22.763,
+     22.853
+    ],
+    [
+     "the",
+     22.853,
+     22.908
+    ],
+    [
+     "ground,",
+     22.908,
+     23.355
+    ],
+    [
+     "the",
+     23.366,
+     23.444
+    ],
+    [
+     "pressure",
+     23.455,
+     23.835
+    ],
+    [
+     "is",
+     23.846,
+     24.058
+    ],
+    [
+     "equal,",
+     24.181,
+     24.627
+    ]
+   ],
+   "dur": 1.919,
+   "wl": {
+    "equal": 1.398,
+    "is": 1.063,
+    "pressure": 0.672,
+    "the": 0.07,
+    "ground": 0.125,
+    "on": -0.02
+   }
+  },
+  {
+   "shot": "attendant pulls the door in, turns it, daylight",
+   "say": "so the crew opens it with one hand.",
+   "post": 0.4,
+   "rate": 1.04,
+   "mus": "resolve",
+   "keys": [
+    "ONE",
+    "HAND"
+   ],
+   "sfx": [
+    [
+     "clunk",
+     0.879,
+     0.6
+    ],
+    [
+     "whoosh",
+     1.046,
+     0.5
+    ]
+   ],
+   "i": 11,
+   "start": 24.702,
+   "words": [
+    [
+     "so",
+     24.688,
+     24.777
+    ],
+    [
+     "the",
+     24.777,
+     24.844
+    ],
+    [
+     "crew",
+     24.844,
+     25.123
+    ],
+    [
+     "opens",
+     25.123,
+     25.413
+    ],
+    [
+     "it",
+     25.413,
+     25.458
+    ],
+    [
+     "with",
+     25.469,
+     25.57
+    ],
+    [
+     "one",
+     25.581,
+     25.748
+    ],
+    [
+     "hand.",
+     25.748,
+     26.161
+    ]
+   ],
+   "dur": 1.959,
+   "stamps": [],
+   "wl": {
+    "hand": 1.046,
+    "one": 0.879,
+    "with": 0.767,
+    "it": 0.711,
+    "opens": 0.421,
+    "crew": 0.142,
+    "the": 0.075,
+    "so": -0.014
+   }
+  },
+  {
+   "shot": "the plane climbs away into the clouds",
+   "say": [
+    "Up there,",
+    0.15,
+    "the sky itself keeps the door locked."
+   ],
+   "post": 1.2,
+   "rate": 1.0,
+   "mus": "resolve",
+   "keys": [
+    "SKY",
+    "LOCKED"
+   ],
+   "sfx": [
+    [
+     "rumble",
+     0,
+     0.3
+    ],
+    [
+     "whoosh",
+     0.2,
+     0.3
+    ]
+   ],
+   "i": 12,
+   "start": 26.661,
+   "words": [
+    [
+     "Up",
+     26.638,
+     26.765
+    ],
+    [
+     "there,",
+     26.777,
+     27.066
+    ],
+    [
+     "the",
+     27.302,
+     27.348
+    ],
+    [
+     "sky",
+     27.36,
+     27.649
+    ],
+    [
+     "itself",
+     27.661,
+     28.112
+    ],
+    [
+     "keeps",
+     28.124,
+     28.379
+    ],
+    [
+     "the",
+     28.379,
+     28.46
+    ],
+    [
+     "door",
+     28.46,
+     28.691
+    ],
+    [
+     "locked.",
+     28.703,
+     29.108
+    ]
+   ],
+   "dur": 3.743,
+   "stamps": [],
+   "wl": {
+    "locked": 2.042,
+    "door": 1.799,
+    "the": 0.641,
+    "keeps": 1.463,
+    "itself": 1.0,
+    "sky": 0.699,
+    "there": 0.116,
+    "up": -0.023
+   }
+  }
+ ]
+}

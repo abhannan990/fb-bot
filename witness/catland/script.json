@@ -1,0 +1,144 @@
+{
+ "title": "Why Do Cats Always Land On Their Feet",
+ "duration": 33.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Your cat slips off the balcony, upside down.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Watch what happens.",
+   "at": 2.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "First, its head turns to find which way is down.",
+   "at": 4.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then it bends in the middle, and spins its front half,",
+   "at": 7.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "while the back half twists the other way.",
+   "at": 9.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Back legs swing round. Feet down.",
+   "at": 12.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Then it spreads out, like a furry parachute.",
+   "at": 14.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Its top speed is about a hundred kilometres an hour.",
+   "at": 17.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "In 1987, vets in New York studied a hundred and thirty-two cats that fell from tall buildings.",
+   "at": 19.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "Nine out of ten survived.",
+   "at": 22.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "And cats that fell from above seven floors were often hurt less!",
+   "at": 24.6,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 5
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "At top speed, they relax and spread out to land softer.",
+   "at": 27.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l13",
+   "who": "narrator",
+   "text": "But a fall can still badly hurt your cat, so keep those windows shut.",
+   "at": 30.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

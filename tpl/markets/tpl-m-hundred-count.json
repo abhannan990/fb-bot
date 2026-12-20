@@ -1,0 +1,72 @@
+{
+ "reel": "tpl-m-hundred-count",
+ "channel": "markets",
+ "title": "There Are More $100 Bills Than $1 Bills",
+ "description": "The US Federal Reserve counts more hundred dollar notes in circulation than one dollar notes. The $100 overtook the $1 around 2017. Many hundreds are kept as savings or held in other countries as a safe store of cash, so they rarely come back to banks.\n\nHave you ever held a $100 bill?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "100 dollar bill",
+  "1 dollar bill",
+  "money facts",
+  "federal reserve"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 116
+ },
+ "story": "Which bill is most common? -> $100 passed $1 around 2017 -> kept as savings and abroad -> they never wear out in tills",
+ "beats": [
+  {
+   "text": "Which US bill is printed out there the most?",
+   "scene": "pair",
+   "a": "$100 bill",
+   "b": "banknote",
+   "op": "OR",
+   "label": "MOST COMMON BILL?"
+  },
+  {
+   "text": "Not the one dollar bill. It's the hundred.",
+   "scene": "stamp",
+   "a": "$100 bill",
+   "stamp": "#1",
+   "word": "hundred",
+   "color": "#1aa05a"
+  },
+  {
+   "text": "Around twenty seventeen, hundreds passed ones in number.",
+   "scene": "swap",
+   "a": "banknote",
+   "b": "$100 bill",
+   "word": "passed"
+  },
+  {
+   "text": "People keep them as savings at home.",
+   "scene": "hero",
+   "a": "piggy bank",
+   "tag": "SAVED",
+   "word": "savings"
+  },
+  {
+   "text": "And many are held in other countries as safe cash.",
+   "scene": "count",
+   "a": "cash stack",
+   "n": 12,
+   "tag": "ABROAD",
+   "word": "countries"
+  },
+  {
+   "text": "They sit still, so they rarely wear out or come back.",
+   "scene": "zoom",
+   "a": "vault door",
+   "word": "still"
+  },
+  {
+   "text": "That's why the hundred is now the most common bill...",
+   "scene": "hero",
+   "a": "$100 bill",
+   "tag": "$100",
+   "word": "common"
+  }
+ ]
+}

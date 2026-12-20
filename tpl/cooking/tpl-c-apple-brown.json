@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-c-apple-brown",
+ "channel": "cooking",
+ "title": "Why Cut Apples Turn Brown So Fast",
+ "description": "When you cut an apple you break its cells, and an enzyme inside meets oxygen in the air. That reaction makes brown pigments within minutes. Lemon juice is acidic and slows the enzyme down, so the slices stay pale longer.\n\nDo you use lemon or salt water?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "apple",
+  "kitchen science",
+  "food facts",
+  "cooking tips"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 165,
+  "mode": "major",
+  "bpm": 118
+ },
+ "story": "Why do apples brown? -> cutting breaks cells -> enzyme + oxygen make brown -> lemon acid slows it",
+ "beats": [
+  {
+   "text": "Why does a cut apple turn brown in minutes?",
+   "scene": "swap",
+   "a": "emoji:🍏",
+   "b": "emoji:🍎",
+   "word": "brown",
+   "label": "WHY IT TURNS BROWN"
+  },
+  {
+   "text": "Cutting breaks open millions of tiny cells.",
+   "scene": "zoom",
+   "a": "microscope view",
+   "word": "cells"
+  },
+  {
+   "text": "An enzyme inside spills out and meets the air.",
+   "scene": "hero",
+   "a": "molecule",
+   "tag": "ENZYME",
+   "word": "air"
+  },
+  {
+   "text": "Oxygen plus that enzyme makes brown colour.",
+   "scene": "pair",
+   "a": "molecule",
+   "b": "emoji:🍂",
+   "op": "->",
+   "word": "brown"
+  },
+  {
+   "text": "A squeeze of lemon slows it right down.",
+   "scene": "stamp",
+   "a": "emoji:🍋",
+   "stamp": "SLOWER",
+   "word": "lemon",
+   "color": "#e0b400"
+  },
+  {
+   "text": "So your slices stay fresh for hours.",
+   "scene": "count",
+   "a": "emoji:🍏",
+   "n": 8,
+   "tag": "FRESH",
+   "word": "fresh"
+  },
+  {
+   "text": "And that's why a cut apple turns brown...",
+   "scene": "hero",
+   "a": "emoji:🍎",
+   "tag": "OXYGEN",
+   "word": "brown"
+  }
+ ]
+}

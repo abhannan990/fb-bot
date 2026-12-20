@@ -1,0 +1,76 @@
+{
+ "story": "pine",
+ "res": [
+  720,
+  1280
+ ],
+ "canvas": [
+  1080,
+  1920
+ ],
+ "no_subs": true,
+ "fps": 24,
+ "end_card": 0.0,
+ "end_title": [
+  "",
+  ""
+ ],
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 2.4167,
+   "cost": 1.0
+  },
+  {
+   "shot": 1,
+   "start": 2.4167,
+   "dur": 3.75,
+   "cost": 1.0
+  },
+  {
+   "shot": 2,
+   "start": 6.1667,
+   "dur": 2.375,
+   "cost": 1.0
+  },
+  {
+   "shot": 3,
+   "start": 8.5417,
+   "dur": 2.8333,
+   "cost": 1.0
+  },
+  {
+   "shot": 4,
+   "start": 11.375,
+   "dur": 2.3333,
+   "cost": 1.0
+  },
+  {
+   "shot": 5,
+   "start": 13.7083,
+   "dur": 2.4167,
+   "cost": 1.0
+  },
+  {
+   "shot": 6,
+   "start": 16.125,
+   "dur": 2.25,
+   "cost": 1.0
+  },
+  {
+   "shot": 7,
+   "start": 18.375,
+   "dur": 3.0833,
+   "cost": 1.0
+  },
+  {
+   "shot": 8,
+   "start": 21.4583,
+   "dur": 3.5834,
+   "cost": 1.0
+  }
+ ],
+ "titles": [],
+ "sfx": {}
+}

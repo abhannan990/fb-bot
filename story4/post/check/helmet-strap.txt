@@ -1,0 +1,10 @@
+blob 6b2bde2304-ef3cb243 previews/reels3/helmet-strap.mp4
+{"file": "helmet-strap.mp4", "dur": 36.17, "fps": 24.0, "frames": 868, "res_med": -1.3, "soft_frac": 1.0, "luma_med": 67.4, "dark_frac": 0.156, "black_run_s": 0.0, "noise_med": 1.35, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 9.18, "first_s_cut": false, "shots": 12, "avg_shot_s": 3.01, "flicker_max": 19.2, "ui_text_frac": 0.841, "text_cut_frac": 0.0, "lufs": -14.8, "start_db": -16.9, "pass": false}
+FAIL helmet-strap.mp4
+  - FAIL SOFT/BLURRY: 100% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
+  - FAIL TEXT UNDER SHORTS BUTTONS: 84% of frames
+  - FAIL NO BLUNDER REVIEW: write story4/post/check/helmet-strap.review.md (see growth-rules)
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/helmet-strap.clip.json (props/straps inside skin)
+  - FAIL LENGTH 36.17 s: explainers 18-35 s, story reels 55-90 s (--profile story); 36-54 s is the dead zone
+  - warn SLOW EDIT: average shot 3.01 s
+  - warn FLICKER: brightness jump 19.2 without a cut

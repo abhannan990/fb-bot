@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-f-shirt-swap",
+ "channel": "football",
+ "title": "The 1931 Game That Started Shirt Swaps",
+ "description": "Swapping shirts after a match is usually traced to 1931, when France beat England for the first time. The French players asked for the England shirts as souvenirs of the win. Today the swap is a sign of respect between rivals.\n\nWhose shirt would you swap for?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "football",
+  "shirt swap",
+  "football history",
+  "football culture"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 185,
+  "mode": "major",
+  "bpm": 108
+ },
+ "story": "Why swap shirts? -> 1931 France beat England first time -> asked for shirts as souvenirs -> now a sign of respect",
+ "beats": [
+  {
+   "text": "Why do footballers swap shirts at full time?",
+   "scene": "swap",
+   "a": "emoji:👕",
+   "b": "emoji:🎽",
+   "word": "swap",
+   "label": "WHY SWAP SHIRTS?"
+  },
+  {
+   "text": "It goes back to nineteen thirty-one.",
+   "scene": "stamp",
+   "a": "calendar",
+   "stamp": "1931",
+   "word": "thirty-one"
+  },
+  {
+   "text": "France beat England for the very first time.",
+   "scene": "pair",
+   "a": "football",
+   "b": "goal",
+   "op": ">",
+   "word": "first"
+  },
+  {
+   "text": "The French players wanted something to remember it by.",
+   "scene": "zoom",
+   "a": "gold frame",
+   "word": "remember"
+  },
+  {
+   "text": "So they asked for the English shirts.",
+   "scene": "count",
+   "a": "emoji:👕",
+   "n": 11,
+   "tag": "11 SHIRTS",
+   "word": "shirts"
+  },
+  {
+   "text": "Now it means respect between rivals.",
+   "scene": "stamp",
+   "a": "emoji:🤝",
+   "stamp": "RESPECT",
+   "word": "respect",
+   "color": "#1aa05a"
+  },
+  {
+   "text": "That's why every big match ends with a swap...",
+   "scene": "hero",
+   "a": "emoji:👕",
+   "tag": "SWAP",
+   "word": "swap"
+  }
+ ]
+}

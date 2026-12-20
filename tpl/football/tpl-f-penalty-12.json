@@ -1,0 +1,72 @@
+{
+ "reel": "tpl-f-penalty-12",
+ "channel": "football",
+ "title": "Why a Penalty Is Taken From 12 Yards",
+ "description": "Before 1891, defenders could foul an attacker on the goal line and give away only a free kick. Irish goalkeeper William McCrum suggested a penalty kick, and the rule makers adopted it in 1891. The kick came from 12 yards, which is about 11 metres.\n\nWould you rather take a penalty or save one?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "football",
+  "penalty kick",
+  "football rules",
+  "football history"
+ ],
+ "look": "pitch",
+ "music": {
+  "root": 208,
+  "mode": "major",
+  "bpm": 122
+ },
+ "story": "Why penalties? -> defenders fouled to stop sure goals -> keeper proposed a kick from 12 yards -> rule since 1891",
+ "beats": [
+  {
+   "text": "Why is a penalty taken from exactly twelve yards?",
+   "scene": "hero",
+   "a": "football",
+   "tag": "12 YDS",
+   "label": "WHY 12 YARDS?"
+  },
+  {
+   "text": "Long ago, defenders could foul you right in front of goal.",
+   "scene": "stamp",
+   "a": "goal",
+   "stamp": "FOUL",
+   "word": "foul",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "They only gave away a free kick.",
+   "scene": "swap",
+   "a": "green tick",
+   "b": "red x",
+   "word": "free"
+  },
+  {
+   "text": "An Irish goalkeeper suggested a kick from close range.",
+   "scene": "zoom",
+   "a": "glove",
+   "word": "goalkeeper"
+  },
+  {
+   "text": "In eighteen ninety-one, the penalty became a rule.",
+   "scene": "pair",
+   "a": "rule book",
+   "b": "football",
+   "op": "->",
+   "word": "rule"
+  },
+  {
+   "text": "Twelve yards out, about eleven metres.",
+   "scene": "count",
+   "a": "football",
+   "n": 12,
+   "tag": "11 m",
+   "word": "Twelve"
+  },
+  {
+   "text": "So one foul can still cost a goal from twelve yards...",
+   "scene": "hero",
+   "a": "goal",
+   "tag": "12 YDS",
+   "word": "twelve"
+  }
+ ]
+}

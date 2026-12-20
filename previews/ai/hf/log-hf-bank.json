@@ -1,0 +1,12 @@
+[
+ {
+  "name": "bank_grandma",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 20.3
+ },
+ {
+  "name": "bank_teller",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 19.0
+ }
+]

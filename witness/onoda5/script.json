@@ -1,0 +1,34 @@
+{
+ "title": "onoda trick re-roll",
+ "duration": 9.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "He reads them, and decides they are an enemy trick.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 9
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "He reads them, and decides they are an enemy trick.",
+   "at": 4.5,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 41
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.0
+  ]
+ },
+ "fx": {}
+}

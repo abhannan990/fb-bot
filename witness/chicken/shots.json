@@ -1,0 +1,100 @@
+{
+ "story": "chicken",
+ "res": [
+  720,
+  1280
+ ],
+ "canvas": [
+  1080,
+  1920
+ ],
+ "no_subs": true,
+ "fps": 24,
+ "end_card": 0.0,
+ "end_title": [
+  "",
+  ""
+ ],
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 3.3333,
+   "cost": 1.0
+  },
+  {
+   "shot": 1,
+   "start": 3.3333,
+   "dur": 1.625,
+   "cost": 1.0
+  },
+  {
+   "shot": 2,
+   "start": 4.9583,
+   "dur": 3.2084,
+   "cost": 1.0
+  },
+  {
+   "shot": 3,
+   "start": 8.1667,
+   "dur": 2.5416,
+   "cost": 1.0
+  },
+  {
+   "shot": 4,
+   "start": 10.7083,
+   "dur": 2.5,
+   "cost": 1.0
+  },
+  {
+   "shot": 5,
+   "start": 13.2083,
+   "dur": 0.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 6,
+   "start": 13.2083,
+   "dur": 3.25,
+   "cost": 1.0
+  },
+  {
+   "shot": 7,
+   "start": 16.4583,
+   "dur": 0.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 8,
+   "start": 16.4583,
+   "dur": 2.1667,
+   "cost": 1.0
+  },
+  {
+   "shot": 9,
+   "start": 18.625,
+   "dur": 1.75,
+   "cost": 1.0
+  },
+  {
+   "shot": 10,
+   "start": 20.375,
+   "dur": 3.4167,
+   "cost": 1.0
+  },
+  {
+   "shot": 11,
+   "start": 23.7917,
+   "dur": 0.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 12,
+   "start": 23.7917,
+   "dur": 0.0,
+   "cost": 1.0
+  }
+ ],
+ "titles": [],
+ "sfx": {}
+}

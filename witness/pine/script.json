@@ -1,0 +1,104 @@
+{
+ "title": "This Fruit Eats You Back",
+ "duration": 19.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This pineapple is eating your tongue right now.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It is packed with bromelain, an enzyme that chops up protein.",
+   "at": 2.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "And your tongue is made of protein.",
+   "at": 4.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 5
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "That tingle is the top layer of your mouth getting cut.",
+   "at": 6.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then the acid gets in. Ouch.",
+   "at": 8.8,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Relax, your tongue grows it back fast.",
+   "at": 10.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Cook it, and the heat breaks the bromelain.",
+   "at": 12.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "That is why canned pineapple never stings.",
+   "at": 14.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "But fresh pineapple keeps chewing on you, until you swallow it.",
+   "at": 16.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 21
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.05
+  ]
+ },
+ "fx": {}
+}

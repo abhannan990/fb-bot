@@ -1,0 +1,7 @@
+[
+ {"kind": "photo",
+  "story": {"id": "demo-1", "title": "Demo story", "summary": "", "url": "https://www.bbc.co.uk/sport", "source": "BBC Sport", "sport": "football"},
+  "content": {"importance": 6, "image_headline": "DEMO: NO RESULTS FOUND", "highlight": "DEMO", "image_subline": "Live scores were not reachable, this is a design test",
+   "stat": null, "caption": "Design test", "hashtags": ["#Sports"], "reel_scenes": ["Design test"], "voiceover": "Design test",
+   "people": ["Erling Haaland"], "event_photo_search": "", "photo_keywords": "football stadium", "team_colors": ["#6CABDD"], "image_prompt": "stadium"}}
+]

@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-f-ninety-min",
+ "channel": "football",
+ "title": "Who Decided a Match Lasts 90 Minutes?",
+ "description": "In 1866 a London team played a Sheffield team and both sides agreed the match would last 90 minutes. The length stuck and is now in the Laws of the Game as two halves of 45 minutes.\n\nShould football be longer or shorter?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "football history",
+  "football rules",
+  "90 minutes",
+  "football facts"
+ ],
+ "look": "pitch",
+ "music": {
+  "root": 196,
+  "mode": "minor",
+  "bpm": 118
+ },
+ "story": "Why 90 minutes? -> 1866 London v Sheffield -> agreed 90 -> two halves of 45 ever since",
+ "beats": [
+  {
+   "text": "Why does a football match last exactly ninety minutes?",
+   "scene": "swap",
+   "a": "stopwatch",
+   "b": "football",
+   "word": "ninety",
+   "label": "WHY 90 MINUTES?"
+  },
+  {
+   "text": "Early games had no fixed length at all.",
+   "scene": "stamp",
+   "a": "clock",
+   "stamp": "NO LIMIT",
+   "word": "no",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "In 1866, London played Sheffield.",
+   "scene": "pair",
+   "a": "emoji:🔴",
+   "b": "emoji:🔵",
+   "op": "VS",
+   "word": "London"
+  },
+  {
+   "text": "The two sides agreed to play for ninety minutes.",
+   "scene": "hero",
+   "a": "stopwatch",
+   "tag": "90",
+   "word": "ninety"
+  },
+  {
+   "text": "It worked so well that everyone copied it.",
+   "scene": "count",
+   "a": "football",
+   "n": 12,
+   "tag": "ALL",
+   "word": "copied"
+  },
+  {
+   "text": "Today the rule book says two halves of forty-five.",
+   "scene": "zoom",
+   "a": "rule book",
+   "tag": "45+45",
+   "word": "forty-five"
+  },
+  {
+   "text": "All because of one match, and that's why it lasts ninety minutes...",
+   "scene": "hero",
+   "a": "goal",
+   "tag": "1866",
+   "word": "ninety"
+  }
+ ]
+}

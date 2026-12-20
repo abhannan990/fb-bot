@@ -1,0 +1,3 @@
+{"file": "tpl-m-troy-ounce.mp4", "dur": 26.96, "fps": 24.0, "frames": 647, "res_med": -0.8, "soft_frac": 0.111, "luma_med": 135.9, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.71, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 3.02, "first_s_cut": false, "shots": 16, "avg_shot_s": 1.68, "flicker_max": 7.4, "ui_text_frac": 0.0, "text_cut_frac": 0.06, "lufs": -14.8, "start_db": -15.3, "pass": false}
+FAIL tpl-m-troy-ounce.mp4
+  - FAIL TEXT CUT OFF at the frame edge in 6% of frames (words/banners run off screen)

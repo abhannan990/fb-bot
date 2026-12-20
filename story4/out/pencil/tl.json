@@ -1,0 +1,515 @@
+{
+ "total": 21.685354166666666,
+ "lead": 0.3,
+ "beats": [
+  {
+   "sec": 2.0,
+   "say": "How does the lead get inside a pencil?",
+   "shot": "macro, low angle: a grey rod slides into a groove in pale cedar, camera pushes in fast",
+   "i": 0,
+   "start": 0.0,
+   "words": [
+    [
+     "How",
+     0.37141599999999997,
+     0.416041
+    ],
+    [
+     "does",
+     0.425,
+     0.523208
+    ],
+    [
+     "the",
+     0.523208,
+     0.594624
+    ],
+    [
+     "lead",
+     0.594625,
+     0.8535410000000001
+    ],
+    [
+     "get",
+     0.853583,
+     0.951791
+    ],
+    [
+     "inside",
+     0.951791,
+     1.255374
+    ],
+    [
+     "a",
+     1.255375,
+     1.282166
+    ],
+    [
+     "pencil?",
+     1.291083,
+     1.6482080000000001
+    ]
+   ],
+   "dur": 1.805
+  },
+  {
+   "sec": 1.6,
+   "say": "Nobody drills it in.",
+   "shot": "a drill bit comes at a finished pencil end and freezes; red X flash",
+   "i": 1,
+   "start": 1.805,
+   "words": [
+    [
+     "Nobody",
+     1.925,
+     2.121416
+    ],
+    [
+     "drills",
+     2.130375,
+     2.389291
+    ],
+    [
+     "it",
+     2.398208,
+     2.442833
+    ],
+    [
+     "in.",
+     2.442875,
+     2.639291
+    ]
+   ],
+   "dur": 1.008916
+  },
+  {
+   "sec": 2.8,
+   "say": "It starts as graphite and clay, churned with water for up to three days,",
+   "shot": "top-down into a huge spinning mixing drum, dark slurry",
+   "num": "3 DAYS",
+   "i": 2,
+   "start": 2.813916,
+   "words": [
+    [
+     "It",
+     2.933916,
+     2.987499
+    ],
+    [
+     "starts",
+     2.996416,
+     3.273207
+    ],
+    [
+     "as",
+     3.2821249999999997,
+     3.3625
+    ],
+    [
+     "graphite",
+     3.3625,
+     3.889291
+    ],
+    [
+     "and",
+     3.898208,
+     3.969624
+    ],
+    [
+     "clay,",
+     3.978583,
+     4.371458
+    ],
+    [
+     "churned",
+     4.5857079999999995,
+     4.808915999999999
+    ],
+    [
+     "with",
+     4.808916,
+     4.898207
+    ],
+    [
+     "water",
+     4.907125,
+     5.183916
+    ],
+    [
+     "for",
+     5.183916,
+     5.326791
+    ],
+    [
+     "up",
+     5.326791,
+     5.4071240000000005
+    ],
+    [
+     "to",
+     5.407125,
+     5.4607079999999995
+    ],
+    [
+     "three",
+     5.469625,
+     5.7375
+    ],
+    [
+     "days,",
+     5.746416,
+     6.121416
+    ]
+   ],
+   "dur": 3.3571669999999996
+  },
+  {
+   "sec": 2.0,
+   "say": "squeezed into thin rods,",
+   "shot": "extruder nozzle pushing out an endless rod, tracking alongside",
+   "i": 3,
+   "start": 6.171082999999999,
+   "words": [
+    [
+     "squeezed",
+     6.2910829999999995,
+     6.7732079999999995
+    ],
+    [
+     "into",
+     6.7732079999999995,
+     6.862499
+    ],
+    [
+     "thin",
+     6.871416,
+     7.183916
+    ],
+    [
+     "rods,",
+     7.183916,
+     7.603541
+    ]
+   ],
+   "dur": 1.5714170000000003
+  },
+  {
+   "sec": 2.2,
+   "say": "and baked at nearly one thousand degrees.",
+   "shot": "rods on a tray slide into an orange kiln, heat shimmer",
+   "num": "1,000\u00b0C",
+   "i": 4,
+   "start": 7.7425,
+   "words": [
+    [
+     "and",
+     7.8625,
+     7.951791
+    ],
+    [
+     "baked",
+     7.951791,
+     8.219666
+    ],
+    [
+     "at",
+     8.228583,
+     8.299999
+    ],
+    [
+     "nearly",
+     8.308916,
+     8.594624
+    ],
+    [
+     "one",
+     8.594625,
+     8.853541
+    ],
+    [
+     "thousand",
+     8.8625,
+     9.157125
+    ],
+    [
+     "degrees.",
+     9.157125,
+     9.594625
+    ]
+   ],
+   "dur": 2.0446250000000017
+  },
+  {
+   "sec": 2.6,
+   "say": "Here's the trick: a cedar slat with eight grooves.",
+   "shot": "slat rises into frame, grooves light up one by one",
+   "num": "8",
+   "i": 5,
+   "start": 9.787125000000001,
+   "words": [
+    [
+     "Here's",
+     9.907125,
+     10.058916
+    ],
+    [
+     "the",
+     10.058916,
+     10.112499
+    ],
+    [
+     "trick:",
+     10.1125,
+     10.380375
+    ],
+    [
+     "a",
+     10.675,
+     10.710708
+    ],
+    [
+     "cedar",
+     10.710708,
+     10.960708
+    ],
+    [
+     "slat",
+     10.969625,
+     11.282125
+    ],
+    [
+     "with",
+     11.282125,
+     11.416041
+    ],
+    [
+     "eight",
+     11.523208,
+     11.666083
+    ],
+    [
+     "grooves.",
+     11.675,
+     12.085708
+    ]
+   ],
+   "dur": 2.47325
+  },
+  {
+   "sec": 2.6,
+   "say": "Rods drop in, glue, and a second slat on top.",
+   "shot": "rods fall into grooves in slow motion, glue line, top slat slams down (camera shake)",
+   "i": 6,
+   "start": 12.260375000000002,
+   "words": [
+    [
+     "Rods",
+     12.380375,
+     12.657125
+    ],
+    [
+     "drop",
+     12.657125,
+     12.907125
+    ],
+    [
+     "in,",
+     12.916083,
+     13.094666
+    ],
+    [
+     "glue,",
+     13.103583,
+     13.460708
+    ],
+    [
+     "and",
+     13.657125,
+     13.728541
+    ],
+    [
+     "a",
+     13.728583,
+     13.755374
+    ],
+    [
+     "second",
+     13.764291,
+     14.032124
+    ],
+    [
+     "slat",
+     14.032125,
+     14.210708
+    ],
+    [
+     "on",
+     14.219625,
+     14.308916
+    ],
+    [
+     "top.",
+     14.308916,
+     14.594624
+    ]
+   ],
+   "dur": 2.5089159999999993
+  },
+  {
+   "sec": 2.4,
+   "say": "One sandwich is sliced into eight pencils,",
+   "shot": "saw blades split the sandwich, 8 pencils fan out toward camera",
+   "i": 7,
+   "start": 14.769291,
+   "words": [
+    [
+     "One",
+     14.889291,
+     15.032124
+    ],
+    [
+     "sandwich",
+     15.032125,
+     15.371416
+    ],
+    [
+     "is",
+     15.380375,
+     15.46075
+    ],
+    [
+     "sliced",
+     15.469625,
+     15.782125
+    ],
+    [
+     "into",
+     15.791083,
+     15.880374
+    ],
+    [
+     "eight",
+     15.969625,
+     16.130333
+    ],
+    [
+     "pencils,",
+     16.130375,
+     16.603583
+    ]
+   ],
+   "dur": 1.991083999999999
+  },
+  {
+   "sec": 2.2,
+   "say": "painted up to eight times,",
+   "shot": "pencils spin through a paint curtain, colour flips each pass",
+   "num": "x8",
+   "i": 8,
+   "start": 16.760375,
+   "words": [
+    [
+     "painted",
+     16.880375,
+     17.067875
+    ],
+    [
+     "up",
+     17.067875,
+     17.166083
+    ],
+    [
+     "to",
+     17.175,
+     17.264291
+    ],
+    [
+     "eight",
+     17.273208,
+     17.442833
+    ],
+    [
+     "times,",
+     17.451791,
+     17.871416
+    ]
+   ],
+   "dur": 1.125
+  },
+  {
+   "sec": 2.0,
+   "say": "so the lead was never put in. The pencil was built around it.",
+   "shot": "pull back to the groove shot from beat 1 (loop)",
+   "i": 9,
+   "start": 17.885375,
+   "words": [
+    [
+     "so",
+     18.005375,
+     18.1125
+    ],
+    [
+     "the",
+     18.1125,
+     18.201791
+    ],
+    [
+     "lead",
+     18.201791,
+     18.398207
+    ],
+    [
+     "was",
+     18.398208,
+     18.496416
+    ],
+    [
+     "never",
+     18.496416,
+     18.674999
+    ],
+    [
+     "put",
+     18.675,
+     18.791083
+    ],
+    [
+     "in.",
+     18.791083,
+     18.942874
+    ],
+    [
+     "The",
+     19.2375,
+     19.273208
+    ],
+    [
+     "pencil",
+     19.273208,
+     19.496416
+    ],
+    [
+     "was",
+     19.496416,
+     19.594624
+    ],
+    [
+     "built",
+     19.603583,
+     19.782166
+    ],
+    [
+     "around",
+     19.791083,
+     20.049999
+    ],
+    [
+     "it.",
+     20.05,
+     20.175
+    ]
+   ],
+   "dur": 3.7999791666666667
+  }
+ ]
+}

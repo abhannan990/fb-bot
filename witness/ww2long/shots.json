@@ -1,0 +1,564 @@
+{
+ "story": "ww2long",
+ "res": [
+  1280,
+  720
+ ],
+ "canvas": [
+  1920,
+  1080
+ ],
+ "no_subs": true,
+ "fps": 24,
+ "end_card": 0.0,
+ "end_title": [
+  "",
+  ""
+ ],
+ "beats": [
+  {
+   "shot": 0,
+   "chapter": 0,
+   "start": 0.0,
+   "dur": 9.0417,
+   "cost": 1.0
+  },
+  {
+   "shot": 1,
+   "chapter": 0,
+   "start": 9.0417,
+   "dur": 5.4166,
+   "cost": 1.0
+  },
+  {
+   "shot": 2,
+   "chapter": 0,
+   "start": 14.4583,
+   "dur": 6.5834,
+   "cost": 1.0
+  },
+  {
+   "shot": 3,
+   "chapter": 0,
+   "start": 21.0417,
+   "dur": 5.7916,
+   "cost": 1.0
+  },
+  {
+   "shot": 4,
+   "chapter": 1,
+   "start": 26.8333,
+   "dur": 4.625,
+   "cost": 1.0
+  },
+  {
+   "shot": 5,
+   "chapter": 1,
+   "start": 31.4583,
+   "dur": 6.5834,
+   "cost": 1.0
+  },
+  {
+   "shot": 6,
+   "chapter": 1,
+   "start": 38.0417,
+   "dur": 7.4166,
+   "cost": 1.0
+  },
+  {
+   "shot": 7,
+   "chapter": 1,
+   "start": 45.4583,
+   "dur": 5.375,
+   "cost": 1.0
+  },
+  {
+   "shot": 8,
+   "chapter": 1,
+   "start": 50.8333,
+   "dur": 6.2084,
+   "cost": 1.0
+  },
+  {
+   "shot": 9,
+   "chapter": 1,
+   "start": 57.0417,
+   "dur": 6.2083,
+   "cost": 1.0
+  },
+  {
+   "shot": 10,
+   "chapter": 1,
+   "start": 63.25,
+   "dur": 4.5833,
+   "cost": 1.0
+  },
+  {
+   "shot": 11,
+   "chapter": 1,
+   "start": 67.8333,
+   "dur": 7.4167,
+   "cost": 1.0
+  },
+  {
+   "shot": 12,
+   "chapter": 1,
+   "start": 75.25,
+   "dur": 6.2083,
+   "cost": 1.0
+  },
+  {
+   "shot": 13,
+   "chapter": 1,
+   "start": 81.4583,
+   "dur": 7.7917,
+   "cost": 1.0
+  },
+  {
+   "shot": 14,
+   "chapter": 1,
+   "start": 89.25,
+   "dur": 5.4167,
+   "cost": 1.0
+  },
+  {
+   "shot": 15,
+   "chapter": 1,
+   "start": 94.6667,
+   "dur": 7.375,
+   "cost": 1.0
+  },
+  {
+   "shot": 16,
+   "chapter": 1,
+   "start": 102.0417,
+   "dur": 7.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 17,
+   "chapter": 1,
+   "start": 109.0417,
+   "dur": 5.4166,
+   "cost": 1.0
+  },
+  {
+   "shot": 18,
+   "chapter": 1,
+   "start": 114.4583,
+   "dur": 7.7917,
+   "cost": 1.0
+  },
+  {
+   "shot": 19,
+   "chapter": 1,
+   "start": 122.25,
+   "dur": 9.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 20,
+   "chapter": 2,
+   "start": 131.25,
+   "dur": 5.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 21,
+   "chapter": 2,
+   "start": 136.25,
+   "dur": 6.5833,
+   "cost": 1.0
+  },
+  {
+   "shot": 22,
+   "chapter": 2,
+   "start": 142.8333,
+   "dur": 3.8334,
+   "cost": 1.0
+  },
+  {
+   "shot": 23,
+   "chapter": 2,
+   "start": 146.6667,
+   "dur": 5.375,
+   "cost": 1.0
+  },
+  {
+   "shot": 24,
+   "chapter": 2,
+   "start": 152.0417,
+   "dur": 4.2083,
+   "cost": 1.0
+  },
+  {
+   "shot": 25,
+   "chapter": 2,
+   "start": 156.25,
+   "dur": 7.7917,
+   "cost": 1.0
+  },
+  {
+   "shot": 26,
+   "chapter": 2,
+   "start": 164.0417,
+   "dur": 5.7916,
+   "cost": 1.0
+  },
+  {
+   "shot": 27,
+   "chapter": 2,
+   "start": 169.8333,
+   "dur": 2.5,
+   "cost": 1.0
+  },
+  {
+   "shot": 28,
+   "chapter": 2,
+   "start": 172.3333,
+   "dur": 6.2084,
+   "cost": 1.0
+  },
+  {
+   "shot": 29,
+   "chapter": 2,
+   "start": 178.5417,
+   "dur": 4.2083,
+   "cost": 1.0
+  },
+  {
+   "shot": 30,
+   "chapter": 2,
+   "start": 182.75,
+   "dur": 5.7917,
+   "cost": 1.0
+  },
+  {
+   "shot": 31,
+   "chapter": 2,
+   "start": 188.5417,
+   "dur": 7.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 32,
+   "chapter": 2,
+   "start": 195.5417,
+   "dur": 8.2083,
+   "cost": 1.0
+  },
+  {
+   "shot": 33,
+   "chapter": 2,
+   "start": 203.75,
+   "dur": 8.2083,
+   "cost": 1.0
+  },
+  {
+   "shot": 34,
+   "chapter": 2,
+   "start": 211.9583,
+   "dur": 3.7917,
+   "cost": 1.0
+  },
+  {
+   "shot": 35,
+   "chapter": 2,
+   "start": 215.75,
+   "dur": 7.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 36,
+   "chapter": 2,
+   "start": 222.75,
+   "dur": 2.5833,
+   "cost": 1.0
+  },
+  {
+   "shot": 37,
+   "chapter": 2,
+   "start": 225.3333,
+   "dur": 9.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 38,
+   "chapter": 3,
+   "start": 234.3333,
+   "dur": 2.625,
+   "cost": 1.0
+  },
+  {
+   "shot": 39,
+   "chapter": 3,
+   "start": 236.9583,
+   "dur": 6.2084,
+   "cost": 1.0
+  },
+  {
+   "shot": 40,
+   "chapter": 3,
+   "start": 243.1667,
+   "dur": 9.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 41,
+   "chapter": 3,
+   "start": 252.1667,
+   "dur": 5.7916,
+   "cost": 1.0
+  },
+  {
+   "shot": 42,
+   "chapter": 3,
+   "start": 257.9583,
+   "dur": 5.7917,
+   "cost": 1.0
+  },
+  {
+   "shot": 43,
+   "chapter": 3,
+   "start": 263.75,
+   "dur": 7.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 44,
+   "chapter": 3,
+   "start": 270.75,
+   "dur": 7.7917,
+   "cost": 1.0
+  },
+  {
+   "shot": 45,
+   "chapter": 3,
+   "start": 278.5417,
+   "dur": 5.4166,
+   "cost": 1.0
+  },
+  {
+   "shot": 46,
+   "chapter": 3,
+   "start": 283.9583,
+   "dur": 5.375,
+   "cost": 1.0
+  },
+  {
+   "shot": 47,
+   "chapter": 3,
+   "start": 289.3333,
+   "dur": 5.4167,
+   "cost": 1.0
+  },
+  {
+   "shot": 48,
+   "chapter": 3,
+   "start": 294.75,
+   "dur": 6.5833,
+   "cost": 1.0
+  },
+  {
+   "shot": 49,
+   "chapter": 3,
+   "start": 301.3333,
+   "dur": 8.625,
+   "cost": 1.0
+  },
+  {
+   "shot": 50,
+   "chapter": 3,
+   "start": 309.9583,
+   "dur": 5.7917,
+   "cost": 1.0
+  },
+  {
+   "shot": 51,
+   "chapter": 3,
+   "start": 315.75,
+   "dur": 4.2083,
+   "cost": 1.0
+  },
+  {
+   "shot": 52,
+   "chapter": 3,
+   "start": 319.9583,
+   "dur": 7.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 53,
+   "chapter": 4,
+   "start": 326.9583,
+   "dur": 5.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 54,
+   "chapter": 4,
+   "start": 331.9583,
+   "dur": 8.2084,
+   "cost": 1.0
+  },
+  {
+   "shot": 55,
+   "chapter": 4,
+   "start": 340.1667,
+   "dur": 5.7916,
+   "cost": 1.0
+  },
+  {
+   "shot": 56,
+   "chapter": 4,
+   "start": 345.9583,
+   "dur": 4.5834,
+   "cost": 1.0
+  },
+  {
+   "shot": 57,
+   "chapter": 4,
+   "start": 350.5417,
+   "dur": 3.4166,
+   "cost": 1.0
+  },
+  {
+   "shot": 58,
+   "chapter": 4,
+   "start": 353.9583,
+   "dur": 9.375,
+   "cost": 1.0
+  },
+  {
+   "shot": 59,
+   "chapter": 4,
+   "start": 363.3333,
+   "dur": 5.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 60,
+   "chapter": 4,
+   "start": 368.3333,
+   "dur": 5.8334,
+   "cost": 1.0
+  },
+  {
+   "shot": 61,
+   "chapter": 4,
+   "start": 374.1667,
+   "dur": 6.5833,
+   "cost": 1.0
+  },
+  {
+   "shot": 62,
+   "chapter": 4,
+   "start": 380.75,
+   "dur": 5.4167,
+   "cost": 1.0
+  },
+  {
+   "shot": 63,
+   "chapter": 4,
+   "start": 386.1667,
+   "dur": 5.7916,
+   "cost": 1.0
+  },
+  {
+   "shot": 64,
+   "chapter": 4,
+   "start": 391.9583,
+   "dur": 7.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 65,
+   "chapter": 4,
+   "start": 398.9583,
+   "dur": 3.7917,
+   "cost": 1.0
+  },
+  {
+   "shot": 66,
+   "chapter": 4,
+   "start": 402.75,
+   "dur": 3.4167,
+   "cost": 1.0
+  },
+  {
+   "shot": 67,
+   "chapter": 4,
+   "start": 406.1667,
+   "dur": 5.375,
+   "cost": 1.0
+  },
+  {
+   "shot": 68,
+   "chapter": 9,
+   "start": 411.5417,
+   "dur": 5.7916,
+   "cost": 1.0
+  },
+  {
+   "shot": 69,
+   "chapter": 9,
+   "start": 417.3333,
+   "dur": 8.2084,
+   "cost": 1.0
+  },
+  {
+   "shot": 70,
+   "chapter": 9,
+   "start": 425.5417,
+   "dur": 6.2083,
+   "cost": 1.0
+  },
+  {
+   "shot": 71,
+   "chapter": 9,
+   "start": 431.75,
+   "dur": 5.0833,
+   "cost": 1.0
+  }
+ ],
+ "titles": [],
+ "sfx": {
+  "dies": [],
+  "dies_eng": [],
+  "air": [
+   [
+    0,
+    0
+   ],
+   [
+    436.8333,
+    0
+   ]
+  ],
+  "crackle": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "chimes": [],
+  "pa": 999,
+  "sad": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "sad_end": 0.0,
+  "hope": [],
+  "fade_in": 0.05
+ }
+}

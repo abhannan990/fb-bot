@@ -1,0 +1,94 @@
+{
+ "story": "charge",
+ "res": [
+  720,
+  1280
+ ],
+ "canvas": [
+  1080,
+  1920
+ ],
+ "no_subs": true,
+ "fps": 24,
+ "end_card": 0.0,
+ "end_title": [
+  "",
+  ""
+ ],
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 2.1667,
+   "cost": 1.0
+  },
+  {
+   "shot": 1,
+   "start": 2.1667,
+   "dur": 1.9166,
+   "cost": 1.0
+  },
+  {
+   "shot": 2,
+   "start": 4.0833,
+   "dur": 3.5834,
+   "cost": 1.0
+  },
+  {
+   "shot": 3,
+   "start": 7.6667,
+   "dur": 2.75,
+   "cost": 1.0
+  },
+  {
+   "shot": 4,
+   "start": 10.4167,
+   "dur": 3.75,
+   "cost": 1.0
+  },
+  {
+   "shot": 5,
+   "start": 14.1667,
+   "dur": 2.5,
+   "cost": 1.0
+  },
+  {
+   "shot": 6,
+   "start": 16.6667,
+   "dur": 1.9583,
+   "cost": 1.0
+  },
+  {
+   "shot": 7,
+   "start": 18.625,
+   "dur": 1.875,
+   "cost": 1.0
+  },
+  {
+   "shot": 8,
+   "start": 20.5,
+   "dur": 1.9167,
+   "cost": 1.0
+  },
+  {
+   "shot": 9,
+   "start": 22.4167,
+   "dur": 3.25,
+   "cost": 1.0
+  },
+  {
+   "shot": 10,
+   "start": 25.6667,
+   "dur": 2.2083,
+   "cost": 1.0
+  },
+  {
+   "shot": 11,
+   "start": 27.875,
+   "dur": 4.7917,
+   "cost": 1.0
+  }
+ ],
+ "titles": [],
+ "sfx": {}
+}

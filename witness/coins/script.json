@@ -1,0 +1,124 @@
+{
+ "title": "Why Do Coins Have Ridges?",
+ "duration": 27.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This man is stealing silver... from coins.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Long ago, coins were made of real silver and gold.",
+   "at": 2.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So crooks shaved tiny bits off the edges and spent the coins anyway.",
+   "at": 4.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Melt enough shavings, and you're rich.",
+   "at": 7.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Isaac Newton even hunted these clippers when he ran England's Mint.",
+   "at": 9.8,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The fix? Ridges on the edge.",
+   "at": 12.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Shave a ridged coin, and everyone can see it.",
+   "at": 14.4,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Today, a dime has one hundred eighteen ridges. A quarter has one hundred nineteen.",
+   "at": 16.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Pennies and nickels stay smooth. They were never worth shaving.",
+   "at": 19.6,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "And ridges help people who cannot see tell coins apart by touch.",
+   "at": 22.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "Did you ever count the ridges on your quarter? Tell me below.",
+   "at": 24.6,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

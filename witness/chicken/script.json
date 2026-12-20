@@ -1,0 +1,144 @@
+{
+ "title": "Stop Washing Raw Chicken",
+ "duration": 32.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "She rinses raw chicken before cooking. Most of us do.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.7,
+   "cfg": 0.35,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "But under a UV light...",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "every splash is carrying bacteria.",
+   "at": 4.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The drops fly up to three feet from the sink!",
+   "at": 7.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 5
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Onto the counter, the sponge... her salad.",
+   "at": 9.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In a USDA test, sixty percent of people who washed chicken left germs in the sink.",
+   "at": 11.8,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And one salad in four picked up bacteria from the chicken.",
+   "at": 14.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Those germs can live on a counter for thirty two hours.",
+   "at": 17.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "And the water didn't even clean the chicken.",
+   "at": 20.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "Only heat kills them.",
+   "at": 22.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "Cook it until the inside hits seventy four degrees.",
+   "at": 24.2,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "So skip the rinse. Pat it dry, and wash your hands.",
+   "at": 26.8,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l13",
+   "who": "narrator",
+   "text": "Do you wash your chicken? Be honest, and tell me in the comments!",
+   "at": 29.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.05
+  ]
+ },
+ "fx": {}
+}

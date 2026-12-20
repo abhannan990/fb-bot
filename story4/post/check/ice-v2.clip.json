@@ -1,0 +1,52 @@
+{
+ "tool": "clipscan",
+ "step": 0.33,
+ "from": 0,
+ "to": 24.375,
+ "moments": [
+  {
+   "t": 4.95,
+   "clips": [
+    {
+     "mesh": "|||CylinderGeometry",
+     "bad": 7,
+     "tested": 66,
+     "depth_mm": 11.9
+    }
+   ]
+  },
+  {
+   "t": 5.28,
+   "clips": [
+    {
+     "mesh": "|||CylinderGeometry",
+     "bad": 7,
+     "tested": 66,
+     "depth_mm": 10.8
+    }
+   ]
+  },
+  {
+   "t": 5.61,
+   "clips": [
+    {
+     "mesh": "|||CylinderGeometry",
+     "bad": 7,
+     "tested": 66,
+     "depth_mm": 10.5
+    }
+   ]
+  },
+  {
+   "t": 5.94,
+   "clips": [
+    {
+     "mesh": "|||CylinderGeometry",
+     "bad": 6,
+     "tested": 57,
+     "depth_mm": 13.1
+    }
+   ]
+  }
+ ]
+}

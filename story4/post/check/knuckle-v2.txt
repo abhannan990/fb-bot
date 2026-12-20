@@ -1,0 +1,5 @@
+blob e8717697d0-ef3cb243-r previews/reels3/knuckle-v2.mp4
+{"file": "knuckle-v2.mp4", "dur": 21.33, "fps": 30.0, "frames": 640, "res_med": -0.78, "soft_frac": 0.037, "luma_med": 105.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.66, "noisy_frac": 0.0, "still_run_s": 0.33, "first_s_motion": 6.99, "first_s_cut": true, "shots": 13, "avg_shot_s": 1.64, "flicker_max": 28.5, "ui_text_frac": 0.005, "text_cut_frac": 0.023, "lufs": -14.7, "start_db": -16.7, "pass": false}
+FAIL knuckle-v2.mp4
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/knuckle-v2.clip.json (props/straps inside skin)
+  - warn FLICKER: brightness jump 28.5 without a cut

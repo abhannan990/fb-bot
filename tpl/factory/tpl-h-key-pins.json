@@ -1,0 +1,72 @@
+{
+ "reel": "tpl-h-key-pins",
+ "channel": "factory",
+ "title": "Why Your Key Has Bumps and Cuts",
+ "description": "A common pin tumbler lock has small spring pins of different lengths. When the right key goes in, its cuts lift every pin so the gaps line up exactly at the edge of the turning cylinder. A wrong key leaves at least one pin blocking, so the lock won't turn.\n\nHow many keys are on your keyring?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "keys",
+  "lock",
+  "how it works",
+  "how it's made"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 262,
+  "mode": "major",
+  "bpm": 114
+ },
+ "story": "Why bumpy keys? -> lock hides pins of different heights -> right cuts line every pin up -> cylinder turns",
+ "beats": [
+  {
+   "text": "Why does your key have a row of bumps and cuts?",
+   "scene": "zoom",
+   "a": "keys",
+   "label": "WHY THE BUMPS?"
+  },
+  {
+   "text": "Inside the lock are tiny pins of different heights.",
+   "scene": "count",
+   "a": "pencil",
+   "n": 5,
+   "tag": "5 PINS",
+   "word": "pins"
+  },
+  {
+   "text": "Springs push them down to block the lock.",
+   "scene": "stamp",
+   "a": "metal coil",
+   "stamp": "LOCKED",
+   "word": "block",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Each cut on your key lifts one pin to the perfect height.",
+   "scene": "hero",
+   "a": "keys",
+   "tag": "LIFT",
+   "word": "perfect"
+  },
+  {
+   "text": "When every pin lines up, the lock can turn.",
+   "scene": "swap",
+   "a": "red x",
+   "b": "green tick",
+   "word": "turn"
+  },
+  {
+   "text": "The wrong key leaves one pin in the way.",
+   "scene": "pair",
+   "a": "keys",
+   "b": "house",
+   "op": "->",
+   "word": "wrong"
+  },
+  {
+   "text": "That's what the bumps on your key are for...",
+   "scene": "hero",
+   "a": "keys",
+   "tag": "UNLOCKED",
+   "word": "bumps"
+  }
+ ]
+}

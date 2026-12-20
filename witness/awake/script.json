@@ -1,0 +1,134 @@
+{
+ "title": "He Stayed Awake for 11 Days",
+ "duration": 31.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "In 1964, a seventeen year old stayed awake for eleven days straight.",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It was his science fair project.",
+   "at": 3.0,
+   "post": 0.05,
+   "emo": 0.7,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "By day three, he was forgetting things.",
+   "at": 5.2,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then came the mood swings... the paranoia...",
+   "at": 7.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "and hallucinations.",
+   "at": 10.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "On day ten, he still beat a sleep scientist at pinball.",
+   "at": 12.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "On day eleven, they asked him to count down from one hundred by sevens.",
+   "at": 15.0,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "He stopped at sixty five. He'd forgotten what he was doing.",
+   "at": 17.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "After two hundred sixty four hours... he finally slept.",
+   "at": 20.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "For almost fifteen hours.",
+   "at": 23.2,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "Guinness stopped tracking this record. Too dangerous.",
+   "at": 25.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "What's the longest you've ever stayed awake? Tell me in the comments.",
+   "at": 28.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.0
+  ]
+ },
+ "fx": {}
+}

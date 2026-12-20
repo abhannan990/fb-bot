@@ -1,0 +1,51 @@
+{
+ "title": "Does This Map Trick You About Greenland's Size?",
+ "headline": "THE ON-SCREEN TEST",
+ "tags": [
+  "Greenland",
+  "Argentina",
+  "Geography Facts",
+  "Mercator Projection",
+  "True Scale",
+  "World Comparison",
+  "Aconcagua",
+  "Gap Year"
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "say": "The usual map trick makes Greenland look huge, but is it actually the smaller country?"
+  },
+  {
+   "type": "overlay",
+   "say": "Let's drop Greenland right on top of Argentina at true scale to see the difference."
+  },
+  {
+   "type": "fit",
+   "say": "It actually takes 1.3 copies of Greenland to cover Argentina, because the larger country is just slightly bigger."
+  },
+  {
+   "type": "compare",
+   "metric": "life_expectancy",
+   "say": "But sizes apart, look at life expectancy where Argentina lives about 1.1 years longer than Greenland."
+  },
+  {
+   "type": "fact",
+   "country": "Argentina",
+   "headline": "SEE THE HIGHEST POINT",
+   "metric": "highest_m",
+   "say": "You can see the massive Aconcagua at nearly 7,000 metres standing tall in Argentina."
+  },
+  {
+   "type": "locate",
+   "distance_km": 12000,
+   "say": "Now if you were to fly there, you would have to cover over 12,000 kilometres of distance."
+  },
+  {
+   "type": "outro",
+   "say": "So between the slight size difference and the health gap, which country would you prefer to visit? Comment below and follow for more cool geography."
+  }
+ ],
+ "writer": "@cf/zai-org/glm-4.7-flash",
+ "score": 20.8
+}

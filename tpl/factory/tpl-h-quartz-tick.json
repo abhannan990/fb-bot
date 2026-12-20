@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-quartz-tick",
+ "channel": "factory",
+ "title": "The Tiny Crystal Inside Every Quartz Watch",
+ "description": "Quartz watches and clocks keep time with a tiny piece of quartz crystal. Electricity makes it vibrate 32,768 times a second. A chip counts the vibrations and, after 32,768, moves time on by one second.\n\nDo you still wear a watch?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "quartz watch",
+  "how clocks work",
+  "how it works",
+  "everyday science"
+ ],
+ "look": "night",
+ "music": {
+  "root": 175,
+  "mode": "minor",
+  "bpm": 118
+ },
+ "story": "How does a quartz clock keep time? -> crystal vibrates -> 32,768 times a second -> chip counts to one second",
+ "beats": [
+  {
+   "text": "How does a cheap watch keep almost perfect time?",
+   "scene": "swap",
+   "a": "wall clock",
+   "b": "emoji:💎",
+   "word": "time",
+   "label": "HOW IS IT EXACT?"
+  },
+  {
+   "text": "Inside is a tiny sliver of quartz crystal.",
+   "scene": "zoom",
+   "a": "emoji:💎",
+   "tag": "QUARTZ",
+   "word": "quartz"
+  },
+  {
+   "text": "The battery makes the crystal vibrate.",
+   "scene": "pair",
+   "a": "battery",
+   "b": "emoji:💎",
+   "op": "->",
+   "word": "vibrate"
+  },
+  {
+   "text": "It shakes exactly thirty-two thousand seven hundred sixty-eight times a second.",
+   "scene": "hero",
+   "a": "stopwatch",
+   "tag": "32768",
+   "word": "exactly"
+  },
+  {
+   "text": "A chip counts every shake.",
+   "scene": "count",
+   "a": "emoji:⚡",
+   "n": 16,
+   "tag": "COUNT",
+   "word": "counts"
+  },
+  {
+   "text": "When it hits that number, one second ticks by.",
+   "scene": "stamp",
+   "a": "wall clock",
+   "stamp": "TICK",
+   "word": "second",
+   "color": "#e8b22a"
+  },
+  {
+   "text": "Count, tick, repeat, and that's how a watch keeps time...",
+   "scene": "hero",
+   "a": "wall clock",
+   "tag": "1 SEC",
+   "word": "time"
+  }
+ ]
+}

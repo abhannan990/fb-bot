@@ -1,0 +1,124 @@
+{
+ "title": "Why Money Survives the Washing Machine",
+ "duration": 26.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Dad just washed a twenty in his jeans. Is it ruined?",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Normal paper would turn to mush in there.",
+   "at": 3.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But money isn't paper.",
+   "at": 5.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "It's seventy-five percent cotton and twenty-five percent linen.",
+   "at": 7.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Basically, it's fabric, like your jeans!",
+   "at": 10.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "It even has tiny red and blue fibers mixed in.",
+   "at": 12.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And it takes about four thousand folds to tear one.",
+   "at": 14.6,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So Dad lets it dry flat, and...",
+   "at": 17.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Still worth twenty dollars.",
+   "at": 19.6,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "Yes, he just did real money laundering.",
+   "at": 21.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "What's the most you've ever found in your pockets? Tell me below.",
+   "at": 23.8,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

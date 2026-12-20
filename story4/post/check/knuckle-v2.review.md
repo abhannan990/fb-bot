@@ -1,0 +1,13 @@
+# knuckle-v2 blunder review (Claude, 16 Dec, full frame sheet at 0.5 s + stills of every shot)
+- 0.0-1.15 X-ray hand + yellow question + CRACK: OK (question fixed from 4-line wrap to 2 lines; CRACK moved below it)
+- 1.15-2.6 doctor laces fingers (Kimodo kn_crack): OK (framed above the sweater's dark waist band)
+- 2.6-4.1 punch-in on his face: OK (punch 0.66 crops the waist band out)
+- 4.1-5.6 right hand X-ray, NEVER + year counter: OK
+- 5.6-8.2 36,500 counter, both hands: OK (camera pulled back so both hands fit; was cut)
+- 8.2-9.6 doctor in front of the lightbox: OK (replaced kn_look, which bowed his head, with explain)
+- 9.6-12.2 lightbox, two green checks, NO ARTHRITIS: OK (camera moved back so both films fit)
+- 12.2-14.6 Ig Nobel stage: OK; known: punch-in crops banner edge to "NOBEL PRIZ" for ~1 s (text_cut 2.3%, under limit)
+- 14.6-17.8 joint macro, fluid -> gas bubble: OK (lights fixed from overexposed white; yellow arrow hidden in 2nd angle)
+- 17.8-19.8 stopwatch 0.31 s: OK
+- 19.8-21.3 Want proof? doctor face + cracking, loops to frame 1: OK (head lifted via neck offset on the mocap; was bowed)
+- Story complete: Does knuckle cracking cause arthritis? -> one doctor cracked only his left hand for 60 years (36,000+ cracks), then X-rayed both hands -> no arthritis in either hand, an Ig Nobel Prize, and the crack is a gas bubble forming in the joint fluid in under a third of a second; loop line "Want proof?" runs into frame 1 (re-watched 16 Dec under rule 0, 9 lines / 60 words, ends on the payoff, not cut off)

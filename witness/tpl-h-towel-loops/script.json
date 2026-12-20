@@ -1,0 +1,55 @@
+{
+ "title": "Why Towels Are Covered in Tiny Loops",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why are towels covered in thousands of tiny loops?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Each loop is a little bit of cotton thread.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Together they make a huge surface for water to grab.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Cotton soaks water into every loop.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "A flat sheet of the same size can't hold as much.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "That's why towels feel fluffy and dry you fast.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "All thanks to those tiny loops...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}

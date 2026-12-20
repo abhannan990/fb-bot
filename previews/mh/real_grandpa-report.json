@@ -1,0 +1,164 @@
+{
+ "name": "real_grandpa",
+ "objects": [
+  "real_grandpa",
+  "real_grandpa.eyebrow004",
+  "real_grandpa.eyelashes01",
+  "real_grandpa.high-poly",
+  "real_grandpa.rig",
+  "real_grandpa.shoes06",
+  "real_grandpa.short02",
+  "real_grandpa.teeth_base",
+  "real_grandpa.toigo_fisherman_sweater",
+  "real_grandpa.toigo_wool_pants",
+  "real_grandpa.tongue01"
+ ],
+ "bones": [
+  "Hips",
+  "LHipJoint",
+  "LeftUpLeg",
+  "LeftLeg",
+  "LeftFoot",
+  "LeftToeBase",
+  "LowerBack",
+  "Spine",
+  "Spine1",
+  "LeftShoulder",
+  "LeftArm",
+  "LeftForeArm",
+  "LeftHand",
+  "LThumb",
+  "LeftFingerBase",
+  "LeftHandFinger1",
+  "Neck",
+  "Neck1",
+  "Head",
+  "RightShoulder",
+  "RightArm",
+  "RightForeArm",
+  "RightHand",
+  "RThumb",
+  "RightFingerBase",
+  "RightHandFinger1",
+  "RHipJoint",
+  "RightUpLeg",
+  "RightLeg",
+  "RightFoot",
+  "RightToeBase"
+ ],
+ "clips": [],
+ "prep": {
+  "real_grandpa": {
+   "face_keys": 22,
+   "baked_mods": [
+    44496,
+    22
+   ]
+  },
+  "real_grandpa.eyebrow004": {
+   "baked_mods": [
+    438,
+    0
+   ]
+  },
+  "real_grandpa.eyelashes01": {
+   "baked_mods": [
+    864,
+    0
+   ]
+  },
+  "real_grandpa.high-poly": {
+   "baked_mods": [
+    4164,
+    0
+   ]
+  },
+  "real_grandpa.shoes06": {
+   "face_keys": 0,
+   "baked_mods": [
+    6250,
+    0
+   ]
+  },
+  "real_grandpa.short02": {
+   "face_keys": 6,
+   "baked_mods": [
+    6853,
+    6
+   ]
+  },
+  "real_grandpa.teeth_base": {
+   "baked_mods": [
+    14824,
+    0
+   ]
+  },
+  "real_grandpa.toigo_fisherman_sweater": {
+   "face_keys": 0,
+   "baked_mods": [
+    8419,
+    0
+   ]
+  },
+  "real_grandpa.toigo_wool_pants": {
+   "face_keys": 0,
+   "baked_mods": [
+    5421,
+    0
+   ]
+  },
+  "real_grandpa.tongue01": {
+   "baked_mods": [
+    898,
+    0
+   ]
+  }
+ },
+ "face_key_names": [
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "eyeWideLeft",
+  "eyeWideRight",
+  "eyeSquintLeft",
+  "eyeSquintRight",
+  "browDownLeft",
+  "browDownRight",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthPressLeft",
+  "mouthPucker",
+  "mouthFrownLeft",
+  "mouthShrugUpper",
+  "mouthStretchLeft",
+  "mouthFunnel",
+  "mouthRollLower",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "browInnerUp"
+ ],
+ "mods": {
+  "real_grandpa": [
+   "ARMATURE:Armature"
+  ],
+  "real_grandpa.eyebrow004": [],
+  "real_grandpa.eyelashes01": [],
+  "real_grandpa.high-poly": [],
+  "real_grandpa.shoes06": [
+   "ARMATURE:Armature"
+  ],
+  "real_grandpa.short02": [
+   "ARMATURE:Armature"
+  ],
+  "real_grandpa.teeth_base": [],
+  "real_grandpa.toigo_fisherman_sweater": [
+   "ARMATURE:Armature"
+  ],
+  "real_grandpa.toigo_wool_pants": [
+   "ARMATURE:Armature"
+  ],
+  "real_grandpa.tongue01": []
+ },
+ "glb_mb": 24.17
+}

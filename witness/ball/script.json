@@ -1,0 +1,144 @@
+{
+ "title": "Why Did Bomber Gunners Fly Curled Up Inside a Glass Ball?",
+ "duration": 38.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why did this gunner fly curled up inside a glass ball?",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Nineteen forty-four. A B-17 bomber, seven kilometres up.",
+   "at": 3.0,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Enemy fighters loved to attack from below, where nobody could see them.",
+   "at": 5.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So engineers hung a steel and glass ball under the belly.",
+   "at": 9.0,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Only four feet wide.",
+   "at": 11.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So the smallest man on the crew squeezed inside, knees to his chest.",
+   "at": 13.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "There was no room for his parachute. He left it up in the plane.",
+   "at": 17.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Outside, it was forty below. Only an electric suit kept him from freezing.",
+   "at": 20.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "For up to ten hours, he spun the ball, hunting fighters.",
+   "at": 24.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "To get in or out, the guns had to point straight down.",
+   "at": 27.2,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "And if the wheels jammed, the ball would hit the runway first.",
+   "at": 30.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "So he had to climb out, fast.",
+   "at": 33.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l13",
+   "who": "narrator",
+   "text": "The smallest man, in the loneliest seat of the whole war.",
+   "at": 35.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

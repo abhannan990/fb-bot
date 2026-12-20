@@ -1,0 +1,468 @@
+{
+ "duration": 23.801,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "She rinses raw chicken before cooking. Most of us do.",
+   "start": 0.1,
+   "end": 3.163,
+   "words": [
+    {
+     "w": "She",
+     "s": 0.14,
+     "e": 0.308
+    },
+    {
+     "w": "rinses",
+     "s": 0.364,
+     "e": 0.7
+    },
+    {
+     "w": "raw",
+     "s": 0.756,
+     "e": 0.924
+    },
+    {
+     "w": "chicken",
+     "s": 0.98,
+     "e": 1.371
+    },
+    {
+     "w": "before",
+     "s": 1.427,
+     "e": 1.763
+    },
+    {
+     "w": "cooking.",
+     "s": 1.819,
+     "e": 2.267
+    },
+    {
+     "w": "Most",
+     "s": 2.323,
+     "e": 2.547
+    },
+    {
+     "w": "of",
+     "s": 2.603,
+     "e": 2.715
+    },
+    {
+     "w": "us",
+     "s": 2.771,
+     "e": 2.883
+    },
+    {
+     "w": "do.",
+     "s": 2.939,
+     "e": 3.107
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "But under a UV light...",
+   "start": 3.383,
+   "end": 4.797,
+   "words": [
+    {
+     "w": "But",
+     "s": 3.423,
+     "e": 3.594
+    },
+    {
+     "w": "under",
+     "s": 3.652,
+     "e": 3.938
+    },
+    {
+     "w": "a",
+     "s": 3.995,
+     "e": 4.052
+    },
+    {
+     "w": "UV",
+     "s": 4.11,
+     "e": 4.224
+    },
+    {
+     "w": "light...",
+     "s": 4.281,
+     "e": 4.739
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "every splash is carrying bacteria.",
+   "start": 5.017,
+   "end": 7.992,
+   "words": [
+    {
+     "w": "every",
+     "s": 5.057,
+     "e": 5.476
+    },
+    {
+     "w": "splash",
+     "s": 5.56,
+     "e": 6.063
+    },
+    {
+     "w": "is",
+     "s": 6.147,
+     "e": 6.315
+    },
+    {
+     "w": "carrying",
+     "s": 6.399,
+     "e": 7.07
+    },
+    {
+     "w": "bacteria.",
+     "s": 7.154,
+     "e": 7.908
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The drops fly up to three feet from the sink!",
+   "start": 8.212,
+   "end": 10.557,
+   "words": [
+    {
+     "w": "The",
+     "s": 8.252,
+     "e": 8.403
+    },
+    {
+     "w": "drops",
+     "s": 8.453,
+     "e": 8.703
+    },
+    {
+     "w": "fly",
+     "s": 8.753,
+     "e": 8.904
+    },
+    {
+     "w": "up",
+     "s": 8.954,
+     "e": 9.054
+    },
+    {
+     "w": "to",
+     "s": 9.104,
+     "e": 9.204
+    },
+    {
+     "w": "three",
+     "s": 9.254,
+     "e": 9.505
+    },
+    {
+     "w": "feet",
+     "s": 9.555,
+     "e": 9.755
+    },
+    {
+     "w": "from",
+     "s": 9.805,
+     "e": 10.006
+    },
+    {
+     "w": "the",
+     "s": 10.056,
+     "e": 10.206
+    },
+    {
+     "w": "sink!",
+     "s": 10.256,
+     "e": 10.507
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Onto the counter, the sponge... her salad.",
+   "start": 10.777,
+   "end": 13.051,
+   "words": [
+    {
+     "w": "Onto",
+     "s": 10.817,
+     "e": 11.025
+    },
+    {
+     "w": "the",
+     "s": 11.077,
+     "e": 11.233
+    },
+    {
+     "w": "counter,",
+     "s": 11.285,
+     "e": 11.7
+    },
+    {
+     "w": "the",
+     "s": 11.752,
+     "e": 11.908
+    },
+    {
+     "w": "sponge...",
+     "s": 11.96,
+     "e": 12.428
+    },
+    {
+     "w": "her",
+     "s": 12.48,
+     "e": 12.635
+    },
+    {
+     "w": "salad.",
+     "s": 12.687,
+     "e": 12.999
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In a USDA test, sixty percent of people who washed chicken left germs in the sink.",
+   "start": 13.271,
+   "end": 13.271,
+   "words": [],
+   "dropped": true
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And one salad in four picked up bacteria from the chicken.",
+   "start": 13.271,
+   "end": 16.271,
+   "words": [
+    {
+     "w": "And",
+     "s": 13.311,
+     "e": 13.461
+    },
+    {
+     "w": "one",
+     "s": 13.511,
+     "e": 13.662
+    },
+    {
+     "w": "salad",
+     "s": 13.712,
+     "e": 13.963
+    },
+    {
+     "w": "in",
+     "s": 14.013,
+     "e": 14.114
+    },
+    {
+     "w": "four",
+     "s": 14.164,
+     "e": 14.364
+    },
+    {
+     "w": "picked",
+     "s": 14.415,
+     "e": 14.716
+    },
+    {
+     "w": "up",
+     "s": 14.766,
+     "e": 14.866
+    },
+    {
+     "w": "bacteria",
+     "s": 14.916,
+     "e": 15.318
+    },
+    {
+     "w": "from",
+     "s": 15.368,
+     "e": 15.569
+    },
+    {
+     "w": "the",
+     "s": 15.619,
+     "e": 15.77
+    },
+    {
+     "w": "chicken.",
+     "s": 15.82,
+     "e": 16.221
+    }
+   ]
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Those germs can live on a counter for thirty two hours.",
+   "start": 16.491,
+   "end": 16.491,
+   "words": [],
+   "dropped": true
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "And the water didn't even clean the chicken.",
+   "start": 16.491,
+   "end": 18.475,
+   "words": [
+    {
+     "w": "And",
+     "s": 16.531,
+     "e": 16.661
+    },
+    {
+     "w": "the",
+     "s": 16.704,
+     "e": 16.833
+    },
+    {
+     "w": "water",
+     "s": 16.877,
+     "e": 17.093
+    },
+    {
+     "w": "didn't",
+     "s": 17.136,
+     "e": 17.395
+    },
+    {
+     "w": "even",
+     "s": 17.438,
+     "e": 17.611
+    },
+    {
+     "w": "clean",
+     "s": 17.654,
+     "e": 17.87
+    },
+    {
+     "w": "the",
+     "s": 17.913,
+     "e": 18.043
+    },
+    {
+     "w": "chicken.",
+     "s": 18.086,
+     "e": 18.432
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "Only heat kills them.",
+   "start": 18.695,
+   "end": 20.197,
+   "words": [
+    {
+     "w": "Only",
+     "s": 18.735,
+     "e": 19.001
+    },
+    {
+     "w": "heat",
+     "s": 19.067,
+     "e": 19.333
+    },
+    {
+     "w": "kills",
+     "s": 19.4,
+     "e": 19.732
+    },
+    {
+     "w": "them.",
+     "s": 19.798,
+     "e": 20.131
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "Cook it until the inside hits seventy four degrees.",
+   "start": 20.417,
+   "end": 23.451,
+   "words": [
+    {
+     "w": "Cook",
+     "s": 20.457,
+     "e": 20.687
+    },
+    {
+     "w": "it",
+     "s": 20.745,
+     "e": 20.86
+    },
+    {
+     "w": "until",
+     "s": 20.918,
+     "e": 21.206
+    },
+    {
+     "w": "the",
+     "s": 21.263,
+     "e": 21.436
+    },
+    {
+     "w": "inside",
+     "s": 21.493,
+     "e": 21.839
+    },
+    {
+     "w": "hits",
+     "s": 21.897,
+     "e": 22.127
+    },
+    {
+     "w": "seventy",
+     "s": 22.184,
+     "e": 22.587
+    },
+    {
+     "w": "four",
+     "s": 22.645,
+     "e": 22.875
+    },
+    {
+     "w": "degrees.",
+     "s": 22.933,
+     "e": 23.394
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "So skip the rinse. Pat it dry, and wash your hands.",
+   "start": 23.801,
+   "end": 23.801,
+   "words": [],
+   "dropped": true
+  },
+  {
+   "id": "l13",
+   "who": "narrator",
+   "text": "Do you wash your chicken? Be honest, and tell me in the comments!",
+   "start": 23.801,
+   "end": 23.801,
+   "words": [],
+   "dropped": true
+  }
+ ],
+ "cut_of": "timeline_full.json"
+}

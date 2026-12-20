@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-h-scale-cell",
+ "channel": "factory",
+ "title": "How a Kitchen Scale Knows the Weight",
+ "description": "Inside a digital kitchen scale is a small metal bar called a load cell. When you add weight, the bar bends a tiny amount. Thin wires glued to it stretch, which changes how easily electricity flows. The chip turns that change into grams.\n\nWhat's the strangest thing you've weighed?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "kitchen scale",
+  "load cell",
+  "how it works",
+  "everyday science"
+ ],
+ "look": "mint",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 106
+ },
+ "story": "How does it weigh? -> load cell bends -> wires stretch, electricity changes -> chip shows grams",
+ "beats": [
+  {
+   "text": "How does a flat kitchen scale know what you put on it?",
+   "scene": "pair",
+   "a": "emoji:🍎",
+   "b": "kitchen scale",
+   "op": "->",
+   "label": "HOW IT WEIGHS?"
+  },
+  {
+   "text": "Hidden inside is a small metal bar.",
+   "scene": "zoom",
+   "a": "kitchen scale",
+   "tag": "BAR",
+   "word": "bar"
+  },
+  {
+   "text": "Add weight, and the bar bends a tiny bit.",
+   "scene": "swap",
+   "a": "metal coil",
+   "b": "emoji:↘️",
+   "word": "bends"
+  },
+  {
+   "text": "Thin wires glued on top stretch with it.",
+   "scene": "hero",
+   "a": "metal coil",
+   "tag": "STRETCH",
+   "word": "stretch"
+  },
+  {
+   "text": "Stretched wires change how electricity flows.",
+   "scene": "count",
+   "a": "battery",
+   "n": 4,
+   "tag": "SIGNAL",
+   "word": "electricity"
+  },
+  {
+   "text": "A chip turns that change into grams.",
+   "scene": "stamp",
+   "a": "kitchen scale",
+   "stamp": "250 g",
+   "word": "grams",
+   "color": "#2fae5d"
+  },
+  {
+   "text": "A bending bar, and that's how the scale knows...",
+   "scene": "hero",
+   "a": "kitchen scale",
+   "tag": "GRAMS",
+   "word": "knows"
+  }
+ ]
+}

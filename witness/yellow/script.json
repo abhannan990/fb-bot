@@ -1,0 +1,104 @@
+{
+ "title": "Why Are Pencils Yellow",
+ "duration": 19.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why are almost all pencils yellow?",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In the 1890s, the best pencil graphite came from China.",
+   "at": 1.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "And in China, yellow meant royalty.",
+   "at": 4.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So a pencil maker painted its best pencil yellow.",
+   "at": 6.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Buyers thought yellow meant the best.",
+   "at": 7.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 33
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Everyone copied it.",
+   "at": 9.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 31
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Today, about three out of four pencils sold in America are yellow.",
+   "at": 11.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Lead goes in a wood sandwich, gets cut, then painted yellow.",
+   "at": 14.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "So that yellow pencil in your bag is still copying a royal pencil from the 1890s.",
+   "at": 16.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 31
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

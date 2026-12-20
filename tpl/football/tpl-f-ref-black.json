@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-f-ref-black",
+ "channel": "football",
+ "title": "Why Referees Always Wore Black",
+ "description": "For most of the 20th century, referees wore black, which rarely clashed with team kits. At the 1994 World Cup, referees wore other colours for the first time, partly for colour television. Now referees pick a colour that clashes with neither team.\n\nWhat colour should referees wear?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "referee",
+  "football history",
+  "world cup 1994",
+  "football facts"
+ ],
+ "look": "night",
+ "music": {
+  "root": 174,
+  "mode": "minor",
+  "bpm": 106
+ },
+ "story": "Why black? -> it never clashed with team colours -> 1994 colour TV switch -> now any clashing-free colour",
+ "beats": [
+  {
+   "text": "Why did football referees always dress in black?",
+   "scene": "pair",
+   "a": "emoji:🖤",
+   "b": "emoji:👕",
+   "op": "VS",
+   "label": "WHY ALL BLACK?"
+  },
+  {
+   "text": "Almost no team played in black.",
+   "scene": "hero",
+   "a": "emoji:👕",
+   "tag": "RARE",
+   "word": "black"
+  },
+  {
+   "text": "So the referee never looked like a player.",
+   "scene": "stamp",
+   "a": "emoji:🧍",
+   "stamp": "CLEAR",
+   "word": "never",
+   "color": "#2fae5d"
+  },
+  {
+   "text": "That stayed the rule for most of a century.",
+   "scene": "count",
+   "a": "calendar",
+   "n": 8,
+   "tag": "100 YRS",
+   "word": "century"
+  },
+  {
+   "text": "Then at the 1994 World Cup, referees wore colours for TV.",
+   "scene": "swap",
+   "a": "old computer",
+   "b": "emoji:🌈",
+   "word": "colours"
+  },
+  {
+   "text": "Now they choose any colour that clashes with neither team.",
+   "scene": "zoom",
+   "a": "emoji:🟡",
+   "tag": "NO CLASH",
+   "word": "clashes"
+  },
+  {
+   "text": "But for almost a hundred years, referees dressed in black...",
+   "scene": "hero",
+   "a": "emoji:🖤",
+   "tag": "BLACK",
+   "word": "black"
+  }
+ ]
+}

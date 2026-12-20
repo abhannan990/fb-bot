@@ -1,0 +1,10 @@
+blob 4a17c6bff3-ef3cb243 previews/reels3/onoda-29-years.mp4
+{"file": "onoda-29-years.mp4", "dur": 49.7, "fps": 30.0, "frames": 1491, "res_med": -1.38, "soft_frac": 0.912, "luma_med": 110.7, "dark_frac": 0.005, "black_run_s": 0.0, "noise_med": 1.15, "noisy_frac": 0.0, "still_run_s": 0.03, "first_s_motion": 11.38, "first_s_cut": false, "shots": 15, "avg_shot_s": 3.31, "flicker_max": 26.3, "ui_text_frac": 0.751, "text_cut_frac": 0.028, "lufs": -14.5, "start_db": -15.4, "pass": false}
+FAIL onoda-29-years.mp4
+  - FAIL SOFT/BLURRY: 91% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
+  - FAIL TEXT UNDER SHORTS BUTTONS: 75% of frames
+  - FAIL NO BLUNDER REVIEW: write story4/post/check/onoda-29-years.review.md (see growth-rules)
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/onoda-29-years.clip.json (props/straps inside skin)
+  - FAIL LENGTH 49.7 s: explainers 18-35 s, story reels 55-90 s (--profile story); 36-54 s is the dead zone
+  - warn SLOW EDIT: average shot 3.31 s
+  - warn FLICKER: brightness jump 26.3 without a cut

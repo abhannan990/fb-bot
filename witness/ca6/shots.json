@@ -1,0 +1,256 @@
+{
+ "story": "ca6",
+ "res": [
+  720,
+  1280
+ ],
+ "fps": 24,
+ "end_card": 3.0,
+ "end_title": [
+  "WITNESS",
+  "Would you have trusted the autopilot?"
+ ],
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 5.0
+  },
+  {
+   "shot": 1,
+   "start": 5.0,
+   "dur": 6.0
+  },
+  {
+   "shot": 2,
+   "start": 11.0,
+   "dur": 5.0
+  },
+  {
+   "shot": 3,
+   "start": 16.0,
+   "dur": 5.0
+  },
+  {
+   "shot": 4,
+   "start": 21.0,
+   "dur": 6.0
+  },
+  {
+   "shot": 5,
+   "start": 27.0,
+   "dur": 5.0
+  },
+  {
+   "shot": 6,
+   "start": 32.0,
+   "dur": 6.0
+  },
+  {
+   "shot": 7,
+   "start": 38.0,
+   "dur": 6.0
+  },
+  {
+   "shot": 8,
+   "start": 44.0,
+   "dur": 7.0
+  },
+  {
+   "shot": 9,
+   "start": 51.0,
+   "dur": 7.0
+  }
+ ],
+ "titles": [
+  {
+   "t": 0.4,
+   "end": 4.7,
+   "text": "19 FEB 1985  \u00b7  41,000 FT  \u00b7  274 ON BOARD",
+   "style": "tag"
+  },
+  {
+   "t": 11.5,
+   "end": 15.8,
+   "text": "THE AUTOPILOT WAS HIDING A ROLL",
+   "style": "tag"
+  },
+  {
+   "t": 21.6,
+   "end": 26.6,
+   "text": "IT ROLLED OVER AND DROPPED",
+   "style": "tag"
+  },
+  {
+   "t": 39.0,
+   "end": 43.8,
+   "text": "41,000 FT  \u2192  9,500 FT  IN TWO AND A HALF MINUTES",
+   "style": "tag"
+  },
+  {
+   "t": 51.4,
+   "end": 54.6,
+   "text": "WINGS BENT  \u00b7  PARTS OF THE TAIL TORN OFF",
+   "style": "tag"
+  },
+  {
+   "t": 54.8,
+   "end": 57.9,
+   "text": "ALL 274 PEOPLE SURVIVED",
+   "style": "tag2"
+  }
+ ],
+ "sfx": {
+  "dies": [
+   5.2
+  ],
+  "dies_eng": [
+   4
+  ],
+  "air": [
+   [
+    0,
+    0.8
+   ],
+   [
+    21.0,
+    0.9
+   ],
+   [
+    23.0,
+    1.8
+   ],
+   [
+    39.0,
+    2.0
+   ],
+   [
+    42.0,
+    1.0
+   ],
+   [
+    51.0,
+    0.5
+   ]
+  ],
+  "crackle": [
+   [
+    0,
+    0
+   ]
+  ],
+  "chimes": [
+   16.1,
+   16.9,
+   17.7
+  ],
+  "pa": 999,
+  "score": [
+   [
+    0,
+    0.06
+   ],
+   [
+    11.0,
+    0.1
+   ],
+   [
+    21.0,
+    0.16
+   ],
+   [
+    44.0,
+    0.04
+   ]
+  ],
+  "braams": [
+   [
+    5.3,
+    0.4
+   ],
+   [
+    21.6,
+    0.8
+   ],
+   [
+    35.2,
+    0.7
+   ],
+   [
+    54.8,
+    0.6
+   ]
+  ],
+  "heart": [
+   [
+    11.0,
+    21.0,
+    90
+   ],
+   [
+    27.0,
+    40.0,
+    120
+   ]
+  ],
+  "riser": [
+   [
+    16.0,
+    21.6,
+    0.18
+   ],
+   [
+    32.0,
+    39.0,
+    0.2
+   ]
+  ],
+  "silence": [
+   [
+    46.6,
+    47.3
+   ]
+  ],
+  "hit": 39.0,
+  "hit_amp": 0.2,
+  "sad": [
+   [
+    0,
+    0
+   ],
+   [
+    51.0,
+    0
+   ],
+   [
+    52.0,
+    0.05
+   ]
+  ],
+  "sad_end": 0.0,
+  "hope": [
+   [
+    0,
+    0
+   ],
+   [
+    54.5,
+    0
+   ],
+   [
+    56.0,
+    0.09
+   ],
+   [
+    61.0,
+    0.09
+   ]
+  ],
+  "fade_in": 0.3
+ },
+ "no_subs": true,
+ "canvas": [
+  1080,
+  1920
+ ]
+}

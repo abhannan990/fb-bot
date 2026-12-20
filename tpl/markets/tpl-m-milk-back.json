@@ -1,0 +1,72 @@
+{
+ "reel": "tpl-m-milk-back",
+ "channel": "markets",
+ "title": "Why the Milk Is Always at the Back",
+ "description": "In many supermarkets milk sits at the back. Part of the reason is practical: big fridges are filled from the storeroom behind them. But it also means shoppers walk past many other products, and extra items end up in the basket.\n\nWhat do you always buy that wasn't on your list?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "supermarket",
+  "shopping psychology",
+  "money facts",
+  "saving money"
+ ],
+ "look": "mint",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 100
+ },
+ "story": "Why is milk at the back? -> fridges filled from storeroom -> you walk past everything -> extra items",
+ "beats": [
+  {
+   "text": "Why is the milk always at the very back of the shop?",
+   "scene": "pair",
+   "a": "emoji:🥛",
+   "b": "shop shelf",
+   "op": "->",
+   "label": "WHY SO FAR?"
+  },
+  {
+   "text": "Big fridges are filled from the storeroom behind.",
+   "scene": "hero",
+   "a": "freezer",
+   "tag": "BACKROOM",
+   "word": "fridges"
+  },
+  {
+   "text": "But the walk is long on purpose too.",
+   "scene": "zoom",
+   "a": "clock",
+   "word": "walk"
+  },
+  {
+   "text": "You pass bread, snacks and sweets on the way.",
+   "scene": "count",
+   "a": "chip bag",
+   "n": 9,
+   "tag": "AISLES",
+   "word": "pass"
+  },
+  {
+   "text": "One or two extra things land in your basket.",
+   "scene": "swap",
+   "a": "shopping bag",
+   "b": "money bag",
+   "word": "extra"
+  },
+  {
+   "text": "You came for milk and paid for much more.",
+   "scene": "stamp",
+   "a": "price tag",
+   "stamp": "+$",
+   "word": "more",
+   "color": "#2fae5d"
+  },
+  {
+   "text": "So next time, ask why the milk is at the back...",
+   "scene": "hero",
+   "a": "emoji:🥛",
+   "tag": "BACK",
+   "word": "milk"
+  }
+ ]
+}

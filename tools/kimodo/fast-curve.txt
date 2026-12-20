@@ -1,0 +1,4 @@
+fb_freekick | 5 | A person stands behind a ball, takes three steps back, runs up diagonally and strikes the ball hard with the inside of the right foot, then follows through and watches the ball curve.
+fb_celebrate | 4 | A person watches something far away, then raises both arms and jumps once in celebration.
+fb_point | 4 | A person stands and points at their own right foot, then mimes a curving path in the air with the right hand.
+fb_holdgrin | 5 | A person stands relaxed holding a ball under the right arm against the hip, then nods and grins at the camera.

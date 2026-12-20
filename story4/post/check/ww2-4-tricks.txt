@@ -1,0 +1,4 @@
+blob dad82c9f5b-ef3cb243-r previews/reels3/ww2-4-tricks.mp4
+{"file": "ww2-4-tricks.mp4", "dur": 436.46, "fps": 24.0, "frames": 10475, "res_med": -0.93, "soft_frac": 0.233, "luma_med": 78.0, "dark_frac": 0.114, "black_run_s": 0.04, "noise_med": 0.9, "noisy_frac": 0.0, "still_run_s": 1.04, "first_s_motion": 3.98, "first_s_cut": false, "shots": 80, "avg_shot_s": 5.46, "flicker_max": 37.8, "ui_text_frac": 0.0, "text_cut_frac": 0.001, "lufs": -15.5, "start_db": -16.0, "pass": true}
+PASS ww2-4-tricks.mp4
+  - warn FLICKER: brightness jump 37.8 without a cut

@@ -1,0 +1,12 @@
+# leather-v1 blunder review (Claude, 16 Dec, full reelcheck sheet + stills)
+- Story complete: why did heading the old ball in the rain hurt? -> old balls were leather around a rubber bladder, leather is like a sponge, in the rain it soaked up water and got much heavier -> today's plastic-coated balls can't soak water, same weight rain or shine (loops: "But back then, one header..." -> "Heading this ball in the rain really hurt."). 56 words, 20.5 s.
+- 0.0-0.9 FRAME 1 slow-motion: wet laced leather ball hits his forehead in the rain, water spray, sepia, hook "WHY DID IT HURT?" top 5%: OK (fixed: Kimodo fb_header has no jump, contact re-timed to the head snap at 1.12 s).
+- 0.9-2.8 he staggers back holding his head: OK (fixed: the goal crossbar ran through his neck, goal moved into the fog).
+- 2.8-6.5 x-ray old ball: LEATHER, then shell fades to the red RUBBER BLADDER: OK.
+- 6.5-9.3 rain drops on a leather slab with pores, LIKE A SPONGE (two angles): OK (fixed: sepia washed the water grey, studio sepia lowered to 0.25).
+- 9.3-13.1 pores fill with blue water, then a balance scale tips under the wet leather ball, MUCH HEAVIER: OK (fixed: scale was cut off at the sides and too dark).
+- 13.1-17.4 modern ball in full colour, drops bead and roll off, WATER CAN'T GET IN: OK.
+- 17.4-18.7 scale level with two modern balls, SAME WEIGHT: OK.
+- 18.7-20.5 back on the rainy pitch, he looks up for the next ball: OK, loops into frame 1.
+- Faces natural, mouth closed or slightly open, no limbs through props. Rain reads as rain (reelcheck "noisy" on the pitch shots = rain streaks, intended).
+- Clip scan 16 Dec (tools/clipscan.mjs, 0.25 s steps): PASS. The only first-run hits were the eyeballs and the eyelid-shadow shell sitting in their sockets (by design), now marked noClip in realperson.js; no prop, ball or hand inside skin.

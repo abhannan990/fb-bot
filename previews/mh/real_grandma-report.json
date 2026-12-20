@@ -1,0 +1,153 @@
+{
+ "name": "real_grandma",
+ "objects": [
+  "real_grandma",
+  "real_grandma.braid01",
+  "real_grandma.eyebrow010",
+  "real_grandma.eyelashes01",
+  "real_grandma.female_elegantsuit01",
+  "real_grandma.high-poly",
+  "real_grandma.rig",
+  "real_grandma.teeth_base",
+  "real_grandma.toigo_flats",
+  "real_grandma.tongue01"
+ ],
+ "bones": [
+  "Hips",
+  "LHipJoint",
+  "LeftUpLeg",
+  "LeftLeg",
+  "LeftFoot",
+  "LeftToeBase",
+  "LowerBack",
+  "Spine",
+  "Spine1",
+  "LeftShoulder",
+  "LeftArm",
+  "LeftForeArm",
+  "LeftHand",
+  "LThumb",
+  "LeftFingerBase",
+  "LeftHandFinger1",
+  "Neck",
+  "Neck1",
+  "Head",
+  "RightShoulder",
+  "RightArm",
+  "RightForeArm",
+  "RightHand",
+  "RThumb",
+  "RightFingerBase",
+  "RightHandFinger1",
+  "RHipJoint",
+  "RightUpLeg",
+  "RightLeg",
+  "RightFoot",
+  "RightToeBase"
+ ],
+ "clips": [],
+ "prep": {
+  "real_grandma": {
+   "face_keys": 22,
+   "baked_mods": [
+    43643,
+    22
+   ]
+  },
+  "real_grandma.braid01": {
+   "face_keys": 0,
+   "baked_mods": [
+    14429,
+    0
+   ]
+  },
+  "real_grandma.eyebrow010": {
+   "baked_mods": [
+    438,
+    0
+   ]
+  },
+  "real_grandma.eyelashes01": {
+   "baked_mods": [
+    864,
+    0
+   ]
+  },
+  "real_grandma.female_elegantsuit01": {
+   "face_keys": 0,
+   "baked_mods": [
+    8603,
+    0
+   ]
+  },
+  "real_grandma.high-poly": {
+   "baked_mods": [
+    4164,
+    0
+   ]
+  },
+  "real_grandma.teeth_base": {
+   "baked_mods": [
+    14824,
+    0
+   ]
+  },
+  "real_grandma.toigo_flats": {
+   "face_keys": 0,
+   "baked_mods": [
+    115208,
+    0
+   ]
+  },
+  "real_grandma.tongue01": {
+   "baked_mods": [
+    898,
+    0
+   ]
+  }
+ },
+ "face_key_names": [
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "eyeWideLeft",
+  "eyeWideRight",
+  "eyeSquintLeft",
+  "eyeSquintRight",
+  "browDownLeft",
+  "browDownRight",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthPressLeft",
+  "mouthPucker",
+  "mouthFrownLeft",
+  "mouthShrugUpper",
+  "mouthStretchLeft",
+  "mouthFunnel",
+  "mouthRollLower",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "browInnerUp"
+ ],
+ "mods": {
+  "real_grandma": [
+   "ARMATURE:Armature"
+  ],
+  "real_grandma.braid01": [
+   "ARMATURE:Armature"
+  ],
+  "real_grandma.eyebrow010": [],
+  "real_grandma.eyelashes01": [],
+  "real_grandma.female_elegantsuit01": [
+   "ARMATURE:Armature"
+  ],
+  "real_grandma.high-poly": [],
+  "real_grandma.teeth_base": [],
+  "real_grandma.toigo_flats": [
+   "ARMATURE:Armature"
+  ],
+  "real_grandma.tongue01": []
+ },
+ "glb_mb": 38.18
+}

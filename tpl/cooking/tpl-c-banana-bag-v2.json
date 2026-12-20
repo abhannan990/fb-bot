@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-banana-bag-v2",
+ "channel": "cooking",
+ "title": "Put a Banana in a Paper Bag",
+ "description": "Ripe bananas give off ethylene, a gas that tells fruit to ripen. In a paper bag the gas is trapped around the fruit, so green bananas ripen faster. Paper still lets moisture out, so the fruit doesn't go mushy.\n\nDo you like bananas green or spotty?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "banana",
+  "ethylene",
+  "kitchen science",
+  "food hacks"
+ ],
+ "look": "sunny",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 108
+ },
+ "story": "Why bag a banana? -> bananas give off ethylene gas -> paper bag traps it -> ripens faster",
+ "beats": [
+  {
+   "text": "Why do people put green bananas in a paper bag?",
+   "scene": "swap",
+   "a": "emoji:🍌",
+   "b": "shopping bag",
+   "word": "bag",
+   "label": "BANANA IN A BAG?"
+  },
+  {
+   "text": "Bananas give off an invisible gas.",
+   "scene": "zoom",
+   "a": "molecule",
+   "tag": "GAS",
+   "word": "gas"
+  },
+  {
+   "text": "That gas tells fruit it's time to ripen.",
+   "scene": "count",
+   "a": "emoji:🍌",
+   "n": 6,
+   "tag": "RIPEN",
+   "word": "ripen"
+  },
+  {
+   "text": "In a bag, the gas stays trapped around them.",
+   "scene": "pair",
+   "a": "shopping bag",
+   "b": "emoji:🍌",
+   "op": "=",
+   "word": "trapped"
+  },
+  {
+   "text": "Paper still lets the wet air out.",
+   "scene": "stamp",
+   "a": "shopping bag",
+   "stamp": "PAPER",
+   "word": "Paper",
+   "color": "#c8902a"
+  },
+  {
+   "text": "So a green banana turns yellow days sooner.",
+   "scene": "swap",
+   "a": "emoji:🍏",
+   "b": "emoji:🍌",
+   "word": "yellow"
+  },
+  {
+   "text": "That's the paper bag trick...",
+   "scene": "hero",
+   "a": "shopping bag",
+   "tag": "2X FASTER",
+   "word": "trick"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+# titan-v1 "This Banknote Is Worth £100 Million" (29.4 s loop) - per-shot blunder review, 16 Dec
+- Story complete: why is a £100 million note something nobody can spend? -> the Bank of England calls it a Titan (Giants are £1m); six Scottish/NI banks print their own notes and must back every pound, pound for pound -> part of that backing is giant notes locked in a vault, so a Scottish fiver is as safe as an English one.
+- 0 hook (A4 note turning in a glass case under the vault spotlight, 2 angles): OK. Fixed: camera too close, note edges + "No." text cut at the frame edge -> pulled back; label 50 px so the pop-in fits.
+- 1 can't spend it (red cross stamps on the case glass): OK. Fixed: cross covered the £100,000,000 value, then sat on the left edge -> moved to the top middle.
+- 2 TITAN / GIANT (each note alone, plate stamps on its word): OK. Fixed: stacked notes put the Giant's value under the caption -> two solo angles; word keys lower-case (titan@l3, giants@l3).
+- 3 six banks (generic BANK 1-6 notes fan out, 3 angles): OK. Generic designs, no real bank names. Close angle keeps notes inside the frame.
+- 4 pound for pound (balance, notes vs £1 tokens, beam levels, 3 angles): OK. Fixed: scene too dark -> warm backdrop + floor; pans cut at the frame edge -> wider 3/4 cameras; reelcheck found a 1.6 s still end -> camera drift + beam sway + slow turn.
+- 5 locked away (round vault door shuts on the Titan + Giant, wheel spins, 2 angles): OK. Fixed: hot key light washed the door white -> hemisphere fill, exposure 0.95.
+- 6 Scottish £5 = English £5 + tick, then notes fly into the vault and the camera lands on the opening frame: OK. Fixed: a PointLight add() moved the whole set in front of the hero camera (blue wall); English note sat under the caption -> set lifted into the top 60%.

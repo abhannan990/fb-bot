@@ -1,0 +1,94 @@
+{
+ "title": "Why Do Footballers Get Cramp?",
+ "duration": 16.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "His calf just locked solid.",
+   "at": 0.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "That's a cramp.",
+   "at": 1.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Nerves tell muscle fibres when to pull.",
+   "at": 3.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 31
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "After ninety hard minutes, those nerves get tired and jumpy.",
+   "at": 5.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "They keep firing, so the muscle can't let go.",
+   "at": 7.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Losing lots of sweat may make it worse.",
+   "at": 10.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The fix? Stretch it. Toes up, and it lets go.",
+   "at": 12.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "But one more sprint, and...",
+   "at": 14.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

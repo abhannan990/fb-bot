@@ -1,0 +1,72 @@
+{
+ "reel": "tpl-c-honey-forever",
+ "channel": "cooking",
+ "title": "Why Honey Never Goes Bad",
+ "description": "Honey has very little water and lots of sugar, so it pulls water out of germs and they dry up. It is also acidic, and bees add an enzyme that makes a little hydrogen peroxide. Pots of honey found in ancient Egyptian tombs were still safe to eat.\n\nHas your honey ever gone hard?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "honey",
+  "kitchen science",
+  "food facts",
+  "cooking"
+ ],
+ "look": "sunny",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 104
+ },
+ "story": "Why doesn't honey spoil? -> little water, lots of sugar dries germs -> acid + bee enzyme -> tomb honey still edible",
+ "beats": [
+  {
+   "text": "Why can honey sit on a shelf for thousands of years?",
+   "scene": "hero",
+   "a": "emoji:🍯",
+   "tag": "3000 YRS",
+   "label": "HONEY NEVER SPOILS?"
+  },
+  {
+   "text": "Honey is mostly sugar with very little water.",
+   "scene": "pair",
+   "a": "emoji:🍯",
+   "b": "glass of water",
+   "op": "VS",
+   "word": "water"
+  },
+  {
+   "text": "Germs that land in it get their water pulled out.",
+   "scene": "zoom",
+   "a": "microscope view",
+   "word": "pulled"
+  },
+  {
+   "text": "It's also acidic, and bees add a germ killer.",
+   "scene": "swap",
+   "a": "emoji:🐝",
+   "b": "molecule",
+   "word": "killer"
+  },
+  {
+   "text": "So nothing can grow in it.",
+   "scene": "stamp",
+   "a": "microscope",
+   "stamp": "NO GERMS",
+   "word": "nothing",
+   "color": "#1aa05a"
+  },
+  {
+   "text": "Honey found in ancient Egyptian tombs was still safe to eat.",
+   "scene": "count",
+   "a": "emoji:🍯",
+   "n": 6,
+   "tag": "STILL GOOD",
+   "word": "tombs"
+  },
+  {
+   "text": "That's why honey never goes bad...",
+   "scene": "hero",
+   "a": "emoji:🍯",
+   "tag": "FOREVER",
+   "word": "never"
+  }
+ ]
+}

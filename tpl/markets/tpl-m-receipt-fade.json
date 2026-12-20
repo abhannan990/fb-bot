@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-receipt-fade",
+ "channel": "markets",
+ "title": "Why Shop Receipts Fade to Blank",
+ "description": "Most shop receipts are printed on thermal paper. The printer has no ink: it heats a coating that turns dark. Heat, sunlight and time slowly undo it, so old receipts go blank. Keep a photo of important ones.\n\nHave you lost a receipt you needed?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "receipts",
+  "thermal paper",
+  "shopping facts",
+  "money facts"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 116
+ },
+ "story": "Why do receipts fade? -> no ink, heat-printed coating -> heat and light undo it -> photo your receipts",
+ "beats": [
+  {
+   "text": "Why does your shop receipt slowly fade to nothing?",
+   "scene": "swap",
+   "a": "envelope",
+   "b": "emoji:🧾",
+   "word": "fade",
+   "label": "WHERE DID IT GO?"
+  },
+  {
+   "text": "The printer at the till has no ink at all.",
+   "scene": "stamp",
+   "a": "cash register",
+   "stamp": "NO INK",
+   "word": "ink",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "The paper has a special coating that darkens when it gets hot.",
+   "scene": "zoom",
+   "a": "emoji:🧾",
+   "tag": "HEAT",
+   "word": "hot"
+  },
+  {
+   "text": "Tiny hot dots draw every number.",
+   "scene": "count",
+   "a": "emoji:🔥",
+   "n": 12,
+   "tag": "DOTS",
+   "word": "dots"
+  },
+  {
+   "text": "But sunlight, warm pockets and time break the dark layer.",
+   "scene": "pair",
+   "a": "emoji:☀️",
+   "b": "wallet",
+   "op": "+",
+   "word": "sunlight"
+  },
+  {
+   "text": "So a year later, the words are gone.",
+   "scene": "hero",
+   "a": "calendar",
+   "tag": "1 YEAR",
+   "word": "year"
+  },
+  {
+   "text": "Snap a photo of the ones you need, before the receipt fades again...",
+   "scene": "hero",
+   "a": "phone",
+   "tag": "SNAP IT",
+   "word": "photo"
+  }
+ ]
+}

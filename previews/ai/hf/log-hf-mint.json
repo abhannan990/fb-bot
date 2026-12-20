@@ -1,0 +1,12 @@
+[
+ {
+  "name": "mint_worker",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 44.6
+ },
+ {
+  "name": "mint_kid",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 17.7
+ }
+]

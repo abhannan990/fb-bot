@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-toast-brown",
+ "channel": "cooking",
+ "title": "The Reaction That Turns Toast Brown",
+ "description": "Toast browns because of the Maillard reaction: when bread gets hotter than about 140 C, sugars and proteins react and make hundreds of new flavour molecules and a brown colour. The same reaction browns steak and roasted coffee.\n\nLight toast or dark toast?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "toast",
+  "maillard reaction",
+  "kitchen science",
+  "food facts"
+ ],
+ "look": "sunny",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 116
+ },
+ "story": "Why does toast go brown? -> heat above 140 C -> sugar meets protein -> new flavour and colour",
+ "beats": [
+  {
+   "text": "Why does white bread turn brown in a toaster?",
+   "scene": "swap",
+   "a": "loaf of bread",
+   "b": "emoji:🍞",
+   "word": "brown",
+   "label": "WHY BROWN?"
+  },
+  {
+   "text": "Bread holds sugars and proteins.",
+   "scene": "pair",
+   "a": "molecule",
+   "b": "emoji:🍞",
+   "op": "+",
+   "word": "sugars"
+  },
+  {
+   "text": "Past about one hundred and forty degrees, they start to react.",
+   "scene": "hero",
+   "a": "pressure gauge",
+   "tag": "140°C",
+   "word": "react"
+  },
+  {
+   "text": "Hundreds of new flavour molecules form.",
+   "scene": "count",
+   "a": "molecule",
+   "n": 18,
+   "tag": "NEW",
+   "word": "Hundreds"
+  },
+  {
+   "text": "That's the Maillard reaction, and it paints the bread brown.",
+   "scene": "zoom",
+   "a": "emoji:🍞",
+   "tag": "MAILLARD",
+   "word": "Maillard"
+  },
+  {
+   "text": "It also browns steak and coffee beans.",
+   "scene": "stamp",
+   "a": "emoji:☕",
+   "stamp": "SAME",
+   "word": "coffee",
+   "color": "#8a5a2b"
+  },
+  {
+   "text": "Heat plus sugar plus protein, and white bread turns brown...",
+   "scene": "hero",
+   "a": "emoji:🍞",
+   "tag": "TOAST",
+   "word": "brown"
+  }
+ ]
+}

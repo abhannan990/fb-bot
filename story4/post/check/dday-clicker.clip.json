@@ -1,0 +1,7 @@
+{
+ "tool": "render.mjs clip 0.25 s over 0-29.7 s",
+ "moments": [],
+ "scans": {
+  "clicker": "119 samples 0"
+ }
+}

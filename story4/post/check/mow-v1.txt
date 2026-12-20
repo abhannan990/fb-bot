@@ -1,0 +1,4 @@
+blob 261500c300-ef3cb243-r previews/reels3/mow-v1.mp4
+{"file": "mow-v1.mp4", "dur": 22.23, "fps": 30.0, "frames": 667, "res_med": -0.76, "soft_frac": 0.0, "luma_med": 140.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.77, "noisy_frac": 0.0, "still_run_s": 0.7, "first_s_motion": 7.15, "first_s_cut": false, "shots": 9, "avg_shot_s": 2.47, "flicker_max": 20.2, "ui_text_frac": 0.0, "text_cut_frac": 0.009, "lufs": -14.3, "start_db": -16.6, "pass": true}
+PASS mow-v1.mp4
+  - warn FLICKER: brightness jump 20.2 without a cut

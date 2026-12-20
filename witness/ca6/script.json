@@ -1,0 +1,116 @@
+{
+ "title": "The 747 That Fell Six Miles (WITNESS)",
+ "duration": 58.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "engineer",
+   "text": "Number four is losing power!",
+   "at": 5.4,
+   "post": 0.2,
+   "emo": 1.6,
+   "seed": 7,
+   "cfg": 0.2
+  },
+  {
+   "id": "l2",
+   "who": "captain",
+   "text": "Autopilot is holding her. It's fine.",
+   "at": 8.3,
+   "post": 0.2,
+   "emo": 0.4
+  },
+  {
+   "id": "l3",
+   "who": "fo",
+   "text": "Captain, we're rolling right!",
+   "at": 16.3,
+   "post": 0.2,
+   "emo": 1.6,
+   "cfg": 0.2
+  },
+  {
+   "id": "l4",
+   "who": "captain",
+   "text": "Autopilot off. I have control.",
+   "at": 18.7,
+   "post": 0.2,
+   "emo": 1.0,
+   "cfg": 0.25
+  },
+  {
+   "id": "l5",
+   "who": "passenger",
+   "text": "What's happening to us?!",
+   "at": 27.5,
+   "post": 0.2,
+   "emo": 1.7,
+   "seed": 5,
+   "cfg": 0.2
+  },
+  {
+   "id": "l6",
+   "who": "fo",
+   "text": "I can't tell which way is up!",
+   "at": 32.3,
+   "post": 0.2,
+   "emo": 1.8,
+   "cfg": 0.2
+  },
+  {
+   "id": "l7",
+   "who": "captain",
+   "text": "Pull up! Pull up now!",
+   "at": 35.3,
+   "post": 0.2,
+   "emo": 1.8,
+   "seed": 9,
+   "cfg": 0.2
+  },
+  {
+   "id": "l8",
+   "who": "captain",
+   "text": "San Francisco, condition normal now.",
+   "at": 44.5,
+   "post": 0.2,
+   "fx": "radio",
+   "emo": 0.3
+  },
+  {
+   "id": "l9",
+   "who": "engineer",
+   "text": "Captain... the landing gear is down. We've lost a hydraulic system.",
+   "at": 47.4,
+   "post": 0.2,
+   "emo": 1.2,
+   "cfg": 0.25
+  }
+ ],
+ "voices": {
+  "captain": [
+   "a",
+   "am_onyx",
+   0.95
+  ],
+  "fo": [
+   "a",
+   "am_liam",
+   1.0
+  ],
+  "engineer": [
+   "a",
+   "am_eric",
+   1.05
+  ],
+  "passenger": [
+   "a",
+   "af_nicole",
+   1.0
+  ]
+ },
+ "fx": {
+  "radio": "highpass=f=400,lowpass=f=3000,acrusher=bits=10:mix=0.25,volume=1.4",
+  "far": "highpass=f=500,lowpass=f=2600,acrusher=bits=8:mix=0.45,aecho=0.6:0.4:20:0.2,volume=1.5",
+  "pa": "highpass=f=250,lowpass=f=4500,aecho=0.8:0.6:35:0.25,volume=1.3"
+ }
+}

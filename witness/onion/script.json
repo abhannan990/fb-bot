@@ -1,0 +1,145 @@
+{
+ "title": "Why Onions Make You Cry",
+ "channel": "AH CRICKET",
+ "duration": 31.1,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "You start chopping an onion, and ten seconds later you're crying.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.4,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "But you're not sad. You're under attack!",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.4,
+   "seed": 23
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Every onion cell is a tiny bomb, with two chemicals kept apart.",
+   "at": 4.5,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.4,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Your knife smashes the walls, and they mix.",
+   "at": 7.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.4,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "In seconds, they turn into a stinging gas.",
+   "at": 9.3,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.4,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "It floats up and lands right on your eyes.",
+   "at": 11.7,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.4,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Nerves in your eye feel it burn, and fire a warning to your brain.",
+   "at": 14.1,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.4,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So your brain floods your eyes with tears, to wash it out.",
+   "at": 16.9,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.4,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "A dull knife crushes more cells, and makes more gas.",
+   "at": 19.3,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.4,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "A sharp one slices cleanly.",
+   "at": 21.5,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.4,
+   "seed": 7
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "Chilling the onion first slows the reaction down.",
+   "at": 23.5,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.4,
+   "seed": 7
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "And a fan blows the gas away from your face.",
+   "at": 25.9,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.4,
+   "seed": 7
+  },
+  {
+   "id": "l13",
+   "who": "narrator",
+   "text": "Or you could just do what grandma does... and wear swimming goggles!",
+   "at": 28.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.4,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

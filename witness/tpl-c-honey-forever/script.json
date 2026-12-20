@@ -1,0 +1,55 @@
+{
+ "title": "Why Honey Never Goes Bad",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why can honey sit on a shelf for thousands of years?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Honey is mostly sugar with very little water.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Germs that land in it get their water pulled out.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "It's also acidic, and bees add a germ killer.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So nothing can grow in it.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Honey found in ancient Egyptian tombs was still safe to eat.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's why honey never goes bad...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}

@@ -1,0 +1,153 @@
+{
+ "name": "real_mom",
+ "objects": [
+  "real_mom",
+  "real_mom.eyebrow010",
+  "real_mom.eyelashes01",
+  "real_mom.female_casualsuit01",
+  "real_mom.high-poly",
+  "real_mom.ponytail01",
+  "real_mom.rig",
+  "real_mom.shoes05",
+  "real_mom.teeth_base",
+  "real_mom.tongue01"
+ ],
+ "bones": [
+  "Hips",
+  "LHipJoint",
+  "LeftUpLeg",
+  "LeftLeg",
+  "LeftFoot",
+  "LeftToeBase",
+  "LowerBack",
+  "Spine",
+  "Spine1",
+  "LeftShoulder",
+  "LeftArm",
+  "LeftForeArm",
+  "LeftHand",
+  "LThumb",
+  "LeftFingerBase",
+  "LeftHandFinger1",
+  "Neck",
+  "Neck1",
+  "Head",
+  "RightShoulder",
+  "RightArm",
+  "RightForeArm",
+  "RightHand",
+  "RThumb",
+  "RightFingerBase",
+  "RightHandFinger1",
+  "RHipJoint",
+  "RightUpLeg",
+  "RightLeg",
+  "RightFoot",
+  "RightToeBase"
+ ],
+ "clips": [],
+ "prep": {
+  "real_mom": {
+   "face_keys": 22,
+   "baked_mods": [
+    34109,
+    22
+   ]
+  },
+  "real_mom.eyebrow010": {
+   "baked_mods": [
+    438,
+    0
+   ]
+  },
+  "real_mom.eyelashes01": {
+   "baked_mods": [
+    864,
+    0
+   ]
+  },
+  "real_mom.female_casualsuit01": {
+   "face_keys": 0,
+   "baked_mods": [
+    8633,
+    0
+   ]
+  },
+  "real_mom.high-poly": {
+   "baked_mods": [
+    4164,
+    0
+   ]
+  },
+  "real_mom.ponytail01": {
+   "face_keys": 2,
+   "baked_mods": [
+    12743,
+    2
+   ]
+  },
+  "real_mom.shoes05": {
+   "face_keys": 0,
+   "baked_mods": [
+    6250,
+    0
+   ]
+  },
+  "real_mom.teeth_base": {
+   "baked_mods": [
+    14824,
+    0
+   ]
+  },
+  "real_mom.tongue01": {
+   "baked_mods": [
+    898,
+    0
+   ]
+  }
+ },
+ "face_key_names": [
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "eyeWideLeft",
+  "eyeWideRight",
+  "eyeSquintLeft",
+  "eyeSquintRight",
+  "browDownLeft",
+  "browDownRight",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthPressLeft",
+  "mouthPucker",
+  "mouthFrownLeft",
+  "mouthShrugUpper",
+  "mouthStretchLeft",
+  "mouthFunnel",
+  "mouthRollLower",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "browInnerUp"
+ ],
+ "mods": {
+  "real_mom": [
+   "ARMATURE:Armature"
+  ],
+  "real_mom.eyebrow010": [],
+  "real_mom.eyelashes01": [],
+  "real_mom.female_casualsuit01": [
+   "ARMATURE:Armature"
+  ],
+  "real_mom.high-poly": [],
+  "real_mom.ponytail01": [
+   "ARMATURE:Armature"
+  ],
+  "real_mom.shoes05": [
+   "ARMATURE:Armature"
+  ],
+  "real_mom.teeth_base": [],
+  "real_mom.tongue01": []
+ },
+ "glb_mb": 22.93
+}

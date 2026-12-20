@@ -1,0 +1,4 @@
+# rerun of the GPU-blocked tests (uses HF_TOKEN if the secret exists)
+animate.py nightpose tools/probe/in/night-face.mp4 previews/probe/mix1/ref-nightface.png pose 2 Low_Res
+animate.py nightface tools/probe/in/night-face.mp4 previews/probe/mix1/ref-nightface.png swap 2 Low_Res
+qedit.py nightface tools/probe/in/night-face.png Turn_this_3D_render_into_a_real_photograph_of_a_real_teenage_boy._Keep_the_exact_pose,_framing,_clothes,_hair_and_lighting._Natural_skin_pores,_real_hair,_film_grain.

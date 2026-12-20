@@ -1,0 +1,55 @@
+{
+ "title": "Why Old Cash Registers Rang a Bell",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why did old cash registers ring a bell every time?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In eighteen seventy-nine, a saloon owner kept losing money.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "His workers were slipping cash into their pockets.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So he built a machine to record every sale.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Each time the drawer opened, a bell rang out.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He could hear every payment from across the room.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And that ding still means a sale was made...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

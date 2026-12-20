@@ -1,0 +1,6 @@
+# 15 Dec free-tool tests (thread "Test free tools on real reel people"). One line = one job.
+animate.py nightface tools/probe/in/night-face.mp4 zimage:candid_photo_of_a_16_year_old_boy,_short_messy_dark_hair,_dark_green_jacket_over_a_striped_shirt,_sitting_in_a_dark_bedroom_at_night,_face_lit_by_cool_phone_light_and_a_warm_lamp_behind,_worried_look,_real_skin_texture,_35mm_film_photo swap 2
+animate.py momtalk tools/probe/in/mom-talk.mp4 zimage:photo_of_a_35_year_old_woman_with_brown_hair_in_a_bun,_blue_t-shirt_and_jeans,_standing_in_a_grey_photo_studio,_talking_with_her_hands,_soft_daylight,_real_skin_texture,_full_body,_35mm_photo swap 3
+qedit.py nightface tools/probe/in/night-face.png Turn_this_3D_render_into_a_real_photograph_of_a_real_teenage_boy._Keep_the_exact_pose,_framing,_clothes,_hair_and_lighting._Natural_skin_pores,_real_hair,_film_grain. 20
+trellis.py tank zimage:product_photo_of_a_small_old_military_jeep,_whole_object_centered,_plain_white_background,_soft_light
+zimage.py teen candid_photo_of_a_16_year_old_boy_in_his_bedroom_at_night,_looking_at_his_phone,_scared,_phone_light_on_his_face,_messy_hair,_hoodie,_35mm_photo,_film_grain

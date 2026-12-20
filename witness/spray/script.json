@@ -1,0 +1,84 @@
+{
+ "title": "Why the Referee Spray Disappears",
+ "duration": 14.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This white line is about to vanish.",
+   "at": 0.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Players in a free-kick wall kept creeping closer.",
+   "at": 1.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So the referee sprays a line, nine point one five metres out.",
+   "at": 4.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 31
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Inside the can: mostly water, a little gas, and soap.",
+   "at": 6.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The gas puffs the soapy water into millions of tiny bubbles.",
+   "at": 8.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then the bubbles pop, one by one.",
+   "at": 10.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "In about a minute, the line is gone.",
+   "at": 12.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

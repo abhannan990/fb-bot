@@ -1,0 +1,4629 @@
+{
+ "_note": "First test reel per channel. Narration ~70 words (<30 s at fast pace). Each beat: say (voice), shot (3D direction), num (glowing in-world number), sec (approx). Facts carry their sources.",
+ "pencil": {
+  "channel": "factory",
+  "title": "How does the lead get INSIDE a pencil?",
+  "sources": [
+   "https://www.discoveryuk.com/how-its-made/how-are-pencils-made/",
+   "https://science.howstuffworks.com/innovation/science-questions/question465.htm"
+  ],
+  "beats": [
+   {
+    "sec": 2.0,
+    "say": "How does the lead get inside a pencil?",
+    "shot": "macro, low angle: a grey rod slides into a groove in pale cedar, camera pushes in fast"
+   },
+   {
+    "sec": 1.6,
+    "say": "Nobody drills it in.",
+    "shot": "a drill bit comes at a finished pencil end and freezes; red X flash"
+   },
+   {
+    "sec": 2.8,
+    "say": "It starts as graphite and clay, churned with water for up to three days,",
+    "shot": "top-down into a huge spinning mixing drum, dark slurry",
+    "num": "3 DAYS"
+   },
+   {
+    "sec": 2.0,
+    "say": "squeezed into thin rods,",
+    "shot": "extruder nozzle pushing out an endless rod, tracking alongside"
+   },
+   {
+    "sec": 2.2,
+    "say": "and baked at nearly one thousand degrees.",
+    "shot": "rods on a tray slide into an orange kiln, heat shimmer",
+    "num": "1,000°C"
+   },
+   {
+    "sec": 2.6,
+    "say": "Here's the trick: a cedar slat with eight grooves.",
+    "shot": "slat rises into frame, grooves light up one by one",
+    "num": "8"
+   },
+   {
+    "sec": 2.6,
+    "say": "Rods drop in, glue, and a second slat on top.",
+    "shot": "rods fall into grooves in slow motion, glue line, top slat slams down (camera shake)"
+   },
+   {
+    "sec": 2.4,
+    "say": "One sandwich is sliced into eight pencils,",
+    "shot": "saw blades split the sandwich, 8 pencils fan out toward camera"
+   },
+   {
+    "sec": 2.2,
+    "say": "painted up to eight times,",
+    "shot": "pencils spin through a paint curtain, colour flips each pass",
+    "num": "x8"
+   },
+   {
+    "sec": 2.0,
+    "say": "so the lead was never put in. The pencil was built around it.",
+    "shot": "pull back to the groove shot from beat 1 (loop)"
+   }
+  ]
+ },
+ "armour": {
+  "channel": "military",
+  "title": "Why is tank armour slanted?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sloped_armour",
+   "https://en.wikipedia.org/wiki/T-34"
+  ],
+  "beats": [
+   {
+    "sec": 1.8,
+    "say": "Why is tank armour slanted?",
+    "shot": "shell in slow motion an inch from a sloped steel plate, camera orbiting it"
+   },
+   {
+    "sec": 2.4,
+    "say": "Take a steel plate one hundred millimetres thick.",
+    "shot": "plate stands upright, thickness ruler glows",
+    "num": "100 mm"
+   },
+   {
+    "sec": 2.2,
+    "say": "A shell flying level goes straight through those hundred millimetres.",
+    "shot": "x-ray side view: straight path line through vertical plate"
+   },
+   {
+    "sec": 2.6,
+    "say": "Now tilt the same plate sixty degrees.",
+    "shot": "plate rotates back, angle arc draws",
+    "num": "60°"
+   },
+   {
+    "sec": 3.0,
+    "say": "The shell now has to cross two hundred millimetres of steel.",
+    "shot": "same path line now long and diagonal through the plate, number doubles",
+    "num": "200 mm"
+   },
+   {
+    "sec": 2.4,
+    "say": "The plate didn't get thicker. The path did.",
+    "shot": "split screen: both plates side by side, same thickness markers"
+   },
+   {
+    "sec": 2.4,
+    "say": "Hit steep enough, and shells can even bounce off.",
+    "shot": "shell glances off, sparks, ricochets past camera"
+   },
+   {
+    "sec": 3.0,
+    "say": "That's why the T-34's forty-five millimetre front plate was set at sixty degrees.",
+    "shot": "wide hero shot of a generic WW2-style medium tank front, plate angle highlighted",
+    "num": "45 mm @ 60°"
+   },
+   {
+    "sec": 2.0,
+    "say": "And why almost every tank since is slanted.",
+    "shot": "back to the slow-motion shell from beat 1 (loop)"
+   }
+  ]
+ },
+ "tunnel": {
+  "channel": "whatif",
+  "title": "What if you jumped into a tunnel through the Earth?",
+  "sources": [
+   "https://arxiv.org/abs/1308.1342",
+   "https://www.livescience.com/50312-how-long-to-fall-through-earth.html"
+  ],
+  "assumption": "No air, no heat, tunnel straight through the centre (hypothetical). Peak speed with real Earth density computed from PREM gravity profile: ~9.7 km/s (uniform-density model gives 7.9 km/s).",
+  "beats": [
+   {
+    "sec": 1.8,
+    "say": "What if you jumped into a hole straight through the Earth? Terrible idea. Let's go.",
+    "shot": "realistic person mid-jump over a glowing hole in a street, low angle, camera dives after them"
+   },
+   {
+    "sec": 2.2,
+    "say": "No air down here, so nothing slows you down. You just keep... speeding... up.",
+    "shot": "tracking behind the faller down the tunnel, rings of light whipping past, speed lines"
+   },
+   {
+    "sec": 2.6,
+    "say": "Nineteen minutes later, you pass the centre of the planet. Still screaming.",
+    "shot": "tunnel opens into a cutaway Earth, tiny figure at the core",
+    "num": "19 MIN"
+   },
+   {
+    "sec": 2.8,
+    "say": "Nearly ten kilometres per second. Ten times faster than a rifle bullet. Your phone? Gone.",
+    "shot": "speedometer number racing up beside the faller, motion blur",
+    "num": "9.7 km/s"
+   },
+   {
+    "sec": 2.6,
+    "say": "Then gravity flips, and starts pulling you back. Rude.",
+    "shot": "camera swings around the faller as arrows reverse direction"
+   },
+   {
+    "sec": 2.6,
+    "say": "You slow down all the way up the other side,",
+    "shot": "slowing, rings pass slower, light at the far end"
+   },
+   {
+    "sec": 2.8,
+    "say": "and pop out thirty-eight minutes later, on the other side of the planet. Wave hello.",
+    "shot": "person rises out of a hole on the far side, hangs in the air for a moment",
+    "num": "38 MIN"
+   },
+   {
+    "sec": 2.0,
+    "say": "Then you fall back in. Forever. Should've taken the stairs.",
+    "shot": "they drop back into the hole: cut to beat 1 (loop)"
+   }
+  ],
+  "tone": "sarcastic/funny narrator; numbers kept real"
+ },
+ "pencil2": {
+  "channel": "factory",
+  "title": "How does the lead get INSIDE a pencil?",
+  "speed": 1.05,
+  "tone": "calm, curious, clear",
+  "sources": [
+   "https://www.discoveryuk.com/how-its-made/how-are-pencils-made/",
+   "https://science.howstuffworks.com/innovation/science-questions/question465.htm"
+  ],
+  "scene": "pencil2",
+  "beats": [
+   {
+    "say": "How does the lead get inside a pencil? Nobody drills a hole.",
+    "shot": "s0 macro hero pencil tip, slow push"
+   },
+   {
+    "say": "It starts as graphite and clay, mixed for up to three days.",
+    "shot": "s1 mixing vat, paddle turning paste"
+   },
+   {
+    "say": "The paste is squeezed into thin rods, then baked at about one thousand degrees.",
+    "shot": "s2 extruder rods glow as they enter the kiln"
+   },
+   {
+    "say": "Here's the trick: a cedar slat is cut with eight grooves.",
+    "shot": "s3 gang saw cuts eight grooves"
+   },
+   {
+    "say": "The rods drop into the grooves, and a second slat is glued on top.",
+    "shot": "s4 rods drop in, glue lines, top slat"
+   },
+   {
+    "say": "Then the sandwich is sliced into eight pencils and painted, coat after coat.",
+    "shot": "s5 pencils pass the paint head"
+   },
+   {
+    "say": "So the lead was never put in. The pencil was built around it.",
+    "shot": "s6 payoff glide back to the opening framing"
+   }
+  ]
+ },
+ "door": {
+  "channel": "whatif",
+  "tier": 2,
+  "title": "What if you held the door for someone way too far away?",
+  "speed": 1.05,
+  "tone": "dry, sarcastic, deadpan",
+  "scene": "door",
+  "sources": [],
+  "beats": [
+   {
+    "say": "What if you held the door for someone way too far away?",
+    "shot": "s0 OTS at the door, stranger tiny down the street"
+   },
+   {
+    "say": "He sees you. And now he is trapped.",
+    "shot": "s1 telephoto: he notices and starts jogging"
+   },
+   {
+    "say": "You can't let go. He can't just walk. That's the deal now.",
+    "shot": "s2 low angle on you, holding on"
+   },
+   {
+    "say": "So he sprints. For a door. That you are holding.",
+    "shot": "s3 side tracking shot of him sprinting"
+   },
+   {
+    "say": "Thanks. No problem. Neither of you will ever recover.",
+    "shot": "s4 two-shot at the door"
+   }
+  ]
+ },
+ "door2": {
+  "channel": "whatif",
+  "tier": 2,
+  "title": "What if you held the door for someone way too far away?",
+  "speed": 1.12,
+  "tone": "dry, sarcastic, deadpan",
+  "scene": "door2",
+  "sources": [],
+  "beats": [
+   {
+    "say": "What if you held the door for someone way too far away?",
+    "shot": "b0 over the shoulder at the door, day; he is tiny down the street",
+    "sec": 3.0
+   },
+   {
+    "say": "He sees you. Now he's trapped.",
+    "shot": "b1 telephoto push-in on his face; he freezes",
+    "sec": 3.0
+   },
+   {
+    "say": "He can't just walk. That would be rude.",
+    "shot": "b2 frontal telephoto; awkward jog",
+    "sec": 3.0
+   },
+   {
+    "say": "So he runs.",
+    "shot": "b3 slow-motion side tracking sprint",
+    "sec": 3.0
+   },
+   {
+    "say": "Night falls. You're still holding it.",
+    "shot": "b4 night, rain, push-in to your face",
+    "sec": 3.0
+   },
+   {
+    "say": "Strangers start running behind him.",
+    "shot": "b5 night telephoto: three strangers running behind him",
+    "sec": 3.0
+   },
+   {
+    "say": "Half the city is now sprinting to your door.",
+    "shot": "b6 high wide crane shot of the crowd at dawn",
+    "sec": 3.0
+   },
+   {
+    "say": "He arrives. Barely alive.",
+    "shot": "b7 he reaches the door and falls flat on his face",
+    "sec": 3.0
+   },
+   {
+    "say": "Thanks. No problem.",
+    "shot": "b8 eye-level two-shot; he bows, you nod",
+    "sec": 3.0
+   },
+   {
+    "say": "Then he holds the next door open for you. From very far away.",
+    "shot": "b9 mirror of shot 1: he waves from a far door; now you are trapped",
+    "sec": 3.0
+   }
+  ]
+ },
+ "armour2": {
+  "channel": "military",
+  "title": "Why is tank armour slanted?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sloped_armour",
+   "https://en.wikipedia.org/wiki/T-34"
+  ],
+  "beats": [
+   {
+    "sec": 1.8,
+    "say": "Why is tank armour slanted?",
+    "shot": "shell in slow motion an inch from a sloped steel plate, camera orbiting it"
+   },
+   {
+    "sec": 2.4,
+    "say": "Take a steel plate one hundred millimetres thick.",
+    "shot": "plate stands upright, thickness ruler glows",
+    "num": "100 mm"
+   },
+   {
+    "sec": 2.2,
+    "say": "A shell flying level goes straight through those hundred millimetres.",
+    "shot": "x-ray side view: straight path line through vertical plate"
+   },
+   {
+    "sec": 2.6,
+    "say": "Now tilt the same plate sixty degrees.",
+    "shot": "plate rotates back, angle arc draws",
+    "num": "60°"
+   },
+   {
+    "sec": 3.0,
+    "say": "The shell now has to cross two hundred millimetres of steel.",
+    "shot": "same path line now long and diagonal through the plate, number doubles",
+    "num": "200 mm"
+   },
+   {
+    "sec": 2.4,
+    "say": "The plate didn't get thicker. The path did.",
+    "shot": "split screen: both plates side by side, same thickness markers"
+   },
+   {
+    "sec": 2.4,
+    "say": "Hit steep enough, and shells can even bounce off.",
+    "shot": "shell glances off, sparks, ricochets past camera"
+   },
+   {
+    "sec": 3.0,
+    "say": "That's why the T-34's forty-five millimetre front plate was set at sixty degrees.",
+    "shot": "wide hero shot of a generic WW2-style medium tank front, plate angle highlighted",
+    "num": "45 mm @ 60°"
+   },
+   {
+    "sec": 2.0,
+    "say": "And why almost every tank since is slanted.",
+    "shot": "back to the slow-motion shell from beat 1 (loop)"
+   }
+  ],
+  "scene": "armour2",
+  "speed": 1.12,
+  "tier": 1
+ },
+ "screw": {
+  "channel": "factory",
+  "tier": 1,
+  "title": "How are screws made?",
+  "speed": 1.12,
+  "tone": "curious, confident, light humour",
+  "scene": "screw",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Threading_(manufacturing)",
+   "https://en.wikipedia.org/wiki/Cold_heading"
+  ],
+  "beats": [
+   {
+    "say": "Screw threads aren't cut. They're squeezed.",
+    "shot": "s0 macro down the die gap: thread grows out of the plain blank",
+    "sec": 3.0
+   },
+   {
+    "say": "It starts as a coil of steel wire.",
+    "shot": "s1 big wire coil feeding up into the machine",
+    "sec": 3.0
+   },
+   {
+    "say": "A machine snips off a short piece and hammers one end into a head.",
+    "shot": "s2 cold heading: punch slams, head mushrooms out (label up to 400 a minute)",
+    "sec": 3.0
+   },
+   {
+    "say": "A second punch stamps the cross into the head.",
+    "shot": "s3 cross punch macro",
+    "sec": 3.0
+   },
+   {
+    "say": "Then it rolls between two steel dies. One fixed, one sliding.",
+    "shot": "s4 wider end view of the flat dies",
+    "sec": 3.0
+   },
+   {
+    "say": "The ridges press the steel into a thread. Nothing is cut away.",
+    "shot": "s5 macro of ridges (label 0 chips)",
+    "sec": 3.0
+   },
+   {
+    "say": "That makes rolled threads up to twenty percent stronger.",
+    "shot": "s6 two finished screws rolling on the bed",
+    "sec": 3.0
+   },
+   {
+    "say": "Your screw was never cut. It was squeezed.",
+    "shot": "s7 back to the macro of shot 1 (loop)",
+    "sec": 3.0
+   }
+  ]
+ },
+ "glass": {
+  "channel": "factory",
+  "tier": 1,
+  "title": "How are glass bottles made?",
+  "speed": 1.12,
+  "tone": "curious, confident, light humour",
+  "scene": "glass",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Glass_container_production"
+  ],
+  "beats": [
+   {
+    "say": "This glowing blob is about to become a bottle.",
+    "shot": "s0 slow-motion gob falling past the lens",
+    "sec": 3.0
+   },
+   {
+    "say": "Sand, soda ash and limestone melt in a furnace at up to fifteen hundred degrees.",
+    "shot": "s1 furnace mouth glowing (label 1,575°C)",
+    "sec": 3.0
+   },
+   {
+    "say": "A blade slices the stream into blobs called gobs.",
+    "shot": "s2 shears cut the molten stream",
+    "sec": 3.0
+   },
+   {
+    "say": "Each gob drops into a mould and gets a puff of air.",
+    "shot": "s3 blank mould opens: glowing parison",
+    "sec": 3.0
+   },
+   {
+    "say": "The half-made bottle flips over into a second mould.",
+    "shot": "s4 invert arm flips the parison",
+    "sec": 3.0
+   },
+   {
+    "say": "Another blast of air blows it to full size.",
+    "shot": "s5 cut-away mould: parison inflates into the bottle",
+    "sec": 3.0
+   },
+   {
+    "say": "Then it cools slowly for up to an hour, so it doesn't crack.",
+    "shot": "s6 annealing lehr: bottles fade from orange to clear (label 20-60 minutes)",
+    "sec": 3.0
+   },
+   {
+    "say": "One factory can make up to three million bottles a day.",
+    "shot": "s7 endless rows of green bottles on the belt",
+    "sec": 3.0
+   },
+   {
+    "say": "All from a glowing blob.",
+    "shot": "s8 back to the falling gob (loop)",
+    "sec": 3.0
+   }
+  ]
+ },
+ "sub": {
+  "channel": "military",
+  "title": "How a submarine disappears in 60 seconds",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ballast_tank",
+   "https://en.wikipedia.org/wiki/Submarine#Buoyancy_and_trim"
+  ],
+  "beats": [
+   {
+    "sec": 2.4,
+    "say": "This submarine weighs eight thousand tonnes. Watch it vanish.",
+    "shot": "low dusk shot, sub on the surface",
+    "num": "8,000 TONNES"
+   },
+   {
+    "sec": 2.6,
+    "say": "No motor pulls it down. So how does it sink?",
+    "shot": "camera rises along the hull to the sail"
+   },
+   {
+    "sec": 2.6,
+    "say": "Between its two hulls are giant tanks, full of air.",
+    "shot": "cut-away: ballast tanks",
+    "num": "BALLAST TANKS"
+   },
+   {
+    "sec": 2.4,
+    "say": "Air makes it lighter than the water. So it floats.",
+    "shot": "cut-away wide, waterline",
+    "num": "AIR = FLOATS"
+   },
+   {
+    "sec": 2.4,
+    "say": "Now the crew opens the vents on top.",
+    "shot": "spray shoots out of the vents",
+    "num": "VENTS OPEN"
+   },
+   {
+    "sec": 2.8,
+    "say": "Air rushes out. Seawater floods in from below.",
+    "shot": "cut-away: blue water rising in the tanks",
+    "num": "FLOODING"
+   },
+   {
+    "sec": 2.8,
+    "say": "Now it's heavier than the water around it. And it slips under.",
+    "shot": "waves close over the sail"
+   },
+   {
+    "sec": 2.6,
+    "say": "To come back up, it blasts compressed air into the tanks.",
+    "shot": "underwater: bubbles pour out of the tanks",
+    "num": "BLOW!"
+   },
+   {
+    "sec": 2.4,
+    "say": "Water out. Air in. And it rises again.",
+    "shot": "sub bursts back up through the surface"
+   }
+  ],
+  "scene": "sub",
+  "speed": 1.12,
+  "tier": 1
+ },
+ "stab": {
+  "channel": "military",
+  "title": "How a tank hits a target while racing over rocks",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gun_stabilizer",
+   "https://en.wikipedia.org/wiki/M4_Sherman#Armament"
+  ],
+  "beats": [
+   {
+    "sec": 2.6,
+    "say": "This tank is racing over rocks at fifty kilometres an hour.",
+    "shot": "tank roars past a low camera, then tracking car",
+    "num": "50 KM/H",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.5
+     ],
+     [
+      "tracks",
+      0,
+      0.35
+     ]
+    ]
+   },
+   {
+    "sec": 2.6,
+    "say": "The hull bounces like a boat in a storm. But look at the gun.",
+    "shot": "side tracking: hull pitches, barrel level",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.45
+     ],
+     [
+      "tracks",
+      0,
+      0.3
+     ],
+     [
+      "rumble",
+      1.3,
+      0.45
+     ]
+    ]
+   },
+   {
+    "sec": 2.2,
+    "say": "It doesn't move. It stays locked on the target.",
+    "shot": "camera on the barrel, laser to the target",
+    "num": "LOCKED ON",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.3
+     ],
+     [
+      "tracks",
+      0,
+      0.2
+     ],
+     [
+      "servo",
+      0,
+      0.25
+     ]
+    ]
+   },
+   {
+    "sec": 2.4,
+    "say": "Inside the turret, a gyroscope feels every bump.",
+    "shot": "see-through turret, spinning gyro",
+    "num": "GYROSCOPE",
+    "sfx": [
+     [
+      "gyro",
+      0,
+      0.35
+     ],
+     [
+      "engine",
+      0,
+      0.2
+     ]
+    ]
+   },
+   {
+    "sec": 3.0,
+    "say": "Then motors push the gun the opposite way, many times every second.",
+    "shot": "hull arrow vs gun arrow",
+    "num": "OPPOSITE WAY",
+    "sfx": [
+     [
+      "servo",
+      0,
+      0.4
+     ],
+     [
+      "gyro",
+      0,
+      0.18
+     ],
+     [
+      "engine",
+      0,
+      0.2
+     ]
+    ]
+   },
+   {
+    "sec": 2.4,
+    "say": "Nose up, gun down. Nose down, gun up.",
+    "shot": "rhythm cuts",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.45
+     ],
+     [
+      "tracks",
+      0,
+      0.35
+     ]
+    ]
+   },
+   {
+    "sec": 2.4,
+    "say": "So in the gunner's sight, the target barely moves.",
+    "shot": "sight view off vs on",
+    "sfx": [
+     [
+      "rumble",
+      0,
+      0.35
+     ],
+     [
+      "servo",
+      0.8,
+      0.2
+     ]
+    ]
+   },
+   {
+    "sec": 2.0,
+    "say": "And it fires, without stopping.",
+    "shot": "muzzle blast, hit",
+    "num": "FIRE!",
+    "sfx": [
+     [
+      "radio",
+      -0.8,
+      0.6,
+      null,
+      "Gunner! Fire!",
+      "am_michael"
+     ],
+     [
+      "radio",
+      0.02,
+      0.5,
+      null,
+      "On the way!",
+      "am_eric"
+     ],
+     [
+      "blast",
+      0.35,
+      1.0
+     ],
+     [
+      "whizz",
+      0.42,
+      0.45
+     ],
+     [
+      "boom_far",
+      0.82,
+      0.6
+     ],
+     [
+      "engine",
+      0,
+      0.3
+     ],
+     [
+      "tracks",
+      0,
+      0.2
+     ]
+    ]
+   },
+   {
+    "sec": 2.8,
+    "say": "This trick goes back to World War Two. Today, every modern tank has it.",
+    "shot": "drone rises behind",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.4
+     ],
+     [
+      "tracks",
+      0,
+      0.3
+     ]
+    ]
+   }
+  ],
+  "scene": "stab",
+  "speed": 1.12,
+  "tier": 1
+ },
+ "gunner": {
+  "channel": "military",
+  "title": "How Does a Tank Gunner Hit a Target While Bouncing at 50 km/h?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gun_stabilizer",
+   "https://en.wikipedia.org/wiki/M4_Sherman#Armament",
+   "https://en.wikipedia.org/wiki/Gyroscope"
+  ],
+  "beats": [
+   {
+    "sec": 4.6,
+    "say": "This gunner must hit a tank two kilometres away, while his own tank bounces over rocks at fifty kilometres an hour.",
+    "shot": "gunner face at the sight shaking; tank roars past low camera",
+    "num": "2 KM · 50 KM/H",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.5
+     ],
+     [
+      "tracks",
+      0,
+      0.35
+     ]
+    ]
+   },
+   {
+    "sec": 3.6,
+    "say": "Every bump slams his body around. His sight swings from the sky to the dirt.",
+    "shot": "driver fighting levers; sight view swinging",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.4
+     ],
+     [
+      "tracks",
+      0,
+      0.3
+     ],
+     [
+      "rumble",
+      0,
+      0.4
+     ]
+    ]
+   },
+   {
+    "sec": 3.2,
+    "say": "And that enemy tank is aiming at him too. Whoever hits first, lives.",
+    "shot": "enemy turret swings toward camera",
+    "num": "WHO HITS FIRST?",
+    "sfx": [
+     [
+      "servo",
+      0.3,
+      0.35
+     ],
+     [
+      "rumble",
+      0,
+      0.3
+     ]
+    ]
+   },
+   {
+    "sec": 1.8,
+    "say": "So how can he possibly hit anything?",
+    "shot": "gunner close-up sweating",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.3
+     ]
+    ]
+   },
+   {
+    "sec": 3.6,
+    "say": "The answer is hidden in the turret. A gyroscope, spinning thousands of times a minute.",
+    "shot": "X-ray turret, gyro spins up",
+    "num": "GYROSCOPE",
+    "sfx": [
+     [
+      "gyro",
+      0,
+      0.4
+     ],
+     [
+      "engine",
+      0,
+      0.2
+     ]
+    ]
+   },
+   {
+    "sec": 3.4,
+    "say": "A spinning gyroscope always points the same way. So it feels every bump instantly.",
+    "shot": "gyro steady while hull pitches",
+    "sfx": [
+     [
+      "gyro",
+      0,
+      0.3
+     ],
+     [
+      "engine",
+      0,
+      0.2
+     ]
+    ]
+   },
+   {
+    "sec": 4.4,
+    "say": "It tells powerful motors to push the gun the other way. Nose up, gun down. Nose down, gun up.",
+    "shot": "hull arrow vs gun arrow, rhythm cuts",
+    "num": "OPPOSITE WAY",
+    "sfx": [
+     [
+      "servo",
+      0,
+      0.45
+     ],
+     [
+      "engine",
+      0,
+      0.3
+     ],
+     [
+      "tracks",
+      0,
+      0.25
+     ]
+    ]
+   },
+   {
+    "sec": 3.0,
+    "say": "So while the tank bucks like a wild horse, the gun barely moves.",
+    "shot": "barrel camera, laser locked",
+    "num": "LOCKED ON",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.45
+     ],
+     [
+      "tracks",
+      0,
+      0.35
+     ]
+    ]
+   },
+   {
+    "sec": 2.4,
+    "say": "In his sight, the enemy sits perfectly still.",
+    "shot": "sight view ON",
+    "sfx": [
+     [
+      "rumble",
+      0,
+      0.35
+     ],
+     [
+      "servo",
+      0,
+      0.2
+     ]
+    ]
+   },
+   {
+    "sec": 2.2,
+    "say": "He fires on the move.",
+    "shot": "muzzle blast slow-mo, shell",
+    "num": "FIRE!",
+    "sfx": [
+     [
+      "radio",
+      -0.9,
+      0.6,
+      null,
+      "Gunner! Fire!",
+      "am_michael"
+     ],
+     [
+      "radio",
+      0.0,
+      0.5,
+      null,
+      "On the way!",
+      "am_eric"
+     ],
+     [
+      "blast",
+      0.45,
+      1.0
+     ],
+     [
+      "whizz",
+      0.55,
+      0.45
+     ],
+     [
+      "engine",
+      0,
+      0.3
+     ]
+    ]
+   },
+   {
+    "sec": 5.0,
+    "say": "Direct hit. The first tanks with this trick fought in World War Two. Now almost every tank has it.",
+    "shot": "hit on enemy; drone rises behind",
+    "sfx": [
+     [
+      "boom_far",
+      0.0,
+      0.7
+     ],
+     [
+      "engine",
+      0,
+      0.35
+     ],
+     [
+      "tracks",
+      0,
+      0.25
+     ]
+    ]
+   }
+  ],
+  "scene": "gunner",
+  "speed": 1.08,
+  "tier": 1
+ },
+ "gunner2": {
+  "channel": "military",
+  "title": "How Does a Tank Gunner Hit a Target While Bouncing at 50 km/h?",
+  "edit": 1,
+  "scene": "gunner2",
+  "speed": 1.0,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gun_stabilizer",
+   "https://en.wikipedia.org/wiki/M4_Sherman#Armament",
+   "https://en.wikipedia.org/wiki/Gyroscope"
+  ],
+  "beats": [
+   {
+    "shot": "scope POV, enemy jumping in and out of the reticle",
+    "say": "Hit that tank.",
+    "pre": 0.15,
+    "post": 0.1,
+    "min": 1.6,
+    "rate": 1.12,
+    "mus": "drive",
+    "fx": {
+     "scope": 1,
+     "track": "TARGET"
+    },
+    "keys": [
+     "TANK"
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.55
+     ],
+     [
+      "tracks",
+      0,
+      0.35
+     ],
+     [
+      "clank",
+      0.35,
+      0.6
+     ],
+     [
+      "clank",
+      1.1,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "high behind our tank, enemy far away bracketed",
+    "say": "Two kilometres away.",
+    "post": 0.1,
+    "rate": 1.1,
+    "mus": "drive",
+    "fx": {
+     "track": "ENEMY",
+     "line": "2 KM"
+    },
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.45
+     ],
+     [
+      "tracks",
+      0,
+      0.3
+     ],
+     [
+      "whoosh",
+      -0.15,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "low ground camera, our tank roars past over a bump",
+    "say": "From a tank bouncing over rocks at fifty kilometres an hour.",
+    "post": 0.15,
+    "rate": 1.14,
+    "mus": "drive",
+    "stamps": [
+     [
+      "50 KM/H",
+      "@fifty"
+     ]
+    ],
+    "keys": [
+     "BOUNCING",
+     "FIFTY"
+    ],
+    "pass": "@fifty",
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.5
+     ],
+     [
+      "tracks",
+      0,
+      0.4
+     ],
+     [
+      "passby",
+      "@fifty",
+      0.9
+     ],
+     [
+      "clank",
+      "@rocks",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "x-ray inside: gunner thrown around at every bump",
+    "say": "Every bump throws the gunner around.",
+    "post": 0.1,
+    "rate": 1.12,
+    "mus": "drive",
+    "keys": [
+     "BUMP"
+    ],
+    "fx": {
+     "shake": [
+      [
+       "@bump",
+       0.6
+      ],
+      [
+       "@around",
+       0.5
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.4
+     ],
+     [
+      "rumble",
+      0,
+      0.45
+     ],
+     [
+      "clank",
+      "@bump",
+      0.9
+     ],
+     [
+      "clank",
+      "@around",
+      0.8
+     ]
+    ]
+   },
+   {
+    "shot": "scope whips to the sky on 'sky', to the dirt on 'dirt'",
+    "say": [
+     "His sight shows sky,",
+     0.12,
+     "then dirt."
+    ],
+    "post": 0.15,
+    "rate": 1.08,
+    "mus": "drive",
+    "fx": {
+     "scope": 1
+    },
+    "keys": [
+     "SKY",
+     "DIRT"
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.35
+     ],
+     [
+      "whoosh",
+      "@sky",
+      0.7
+     ],
+     [
+      "clank",
+      "@sky",
+      0.6
+     ],
+     [
+      "whoosh",
+      "@dirt",
+      0.7
+     ],
+     [
+      "clank",
+      "@dirt",
+      0.8
+     ]
+    ]
+   },
+   {
+    "shot": "enemy on the ridge: turret swings round to face us, push in to its barrel",
+    "say": "And that tank is aiming at him too.",
+    "pre": 0.5,
+    "post": 0.2,
+    "rate": 1.0,
+    "mus": "tension",
+    "hit": 0.0,
+    "keys": [
+     "AIMING"
+    ],
+    "stamps": [
+     [
+      "HE'S A TARGET TOO",
+      "@aiming",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "servo",
+      0.05,
+      0.5,
+      1.9
+     ],
+     [
+      "rumble",
+      0,
+      0.35
+     ],
+     [
+      "clunk",
+      "@too",
+      0.8
+     ]
+    ]
+   },
+   {
+    "shot": "gunner face, red light, sweat, slow push in",
+    "say": [
+     "Whoever hits first,",
+     0.4,
+     "lives."
+    ],
+    "post": 0.35,
+    "rate": 0.96,
+    "mus": "tension",
+    "keys": [
+     "FIRST",
+     "LIVES"
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.2
+     ],
+     [
+      "heart",
+      0,
+      0.8
+     ]
+    ]
+   },
+   {
+    "shot": "scope wild again",
+    "say": "So how can he hit anything?",
+    "post": 0.45,
+    "rate": 1.05,
+    "mus": "tension",
+    "cut_music_at": -0.45,
+    "fx": {
+     "scope": 1,
+     "track": "?"
+    },
+    "keys": [
+     "HOW"
+    ],
+    "stamps": [
+     [
+      "HOW?",
+      "@how"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.3
+     ],
+     [
+      "clank",
+      0.4,
+      0.5
+     ],
+     [
+      "clank",
+      1.2,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "camera flies into the see-through turret, toward a glow",
+    "say": "The answer is hidden in the turret.",
+    "post": 0.05,
+    "rate": 1.02,
+    "mus": "build",
+    "keys": [
+     "TURRET"
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.2
+     ],
+     [
+      "riser",
+      0.0,
+      0.6,
+      "end"
+     ]
+    ]
+   },
+   {
+    "shot": "close on the spinning gyroscope",
+    "say": "A gyroscope.",
+    "pre": 0.05,
+    "post": 0.45,
+    "rate": 0.98,
+    "mus": "reveal",
+    "hit": "@gyroscope",
+    "keys": [
+     "GYROSCOPE"
+    ],
+    "stamps": [
+     [
+      "GYROSCOPE",
+      "@gyroscope"
+     ]
+    ],
+    "sfx": [
+     [
+      "gyro",
+      0,
+      0.55
+     ]
+    ]
+   },
+   {
+    "shot": "side view: hull pitches, gyro axis stays level (level line)",
+    "say": "It spins so fast, it always stays level.",
+    "post": 0.15,
+    "rate": 1.05,
+    "mus": "reveal",
+    "keys": [
+     "LEVEL"
+    ],
+    "stamps": [
+     [
+      "ALWAYS LEVEL",
+      "@level"
+     ]
+    ],
+    "sfx": [
+     [
+      "gyro",
+      0,
+      0.35
+     ],
+     [
+      "engine",
+      0,
+      0.2
+     ]
+    ]
+   },
+   {
+    "shot": "gyro flashes red at every bump",
+    "say": "So it feels every bump.",
+    "post": 0.3,
+    "rate": 1.05,
+    "mus": "reveal",
+    "keys": [
+     "BUMP"
+    ],
+    "bleeps": 1,
+    "sfx": [
+     [
+      "gyro",
+      0,
+      0.3
+     ],
+     [
+      "engine",
+      0,
+      0.25
+     ]
+    ]
+   },
+   {
+    "shot": "side wide: gun motors, arrows",
+    "say": "Then motors push the gun the other way.",
+    "post": 0.1,
+    "rate": 1.05,
+    "mus": "reveal",
+    "keys": [
+     "OTHER",
+     "WAY"
+    ],
+    "stamps": [
+     [
+      "OPPOSITE WAY",
+      "@other"
+     ]
+    ],
+    "sfx": [
+     [
+      "servo",
+      0,
+      0.5
+     ],
+     [
+      "engine",
+      0,
+      0.25
+     ]
+    ]
+   },
+   {
+    "shot": "nose rises on 'up', gun dips on 'down'",
+    "say": [
+     "Nose up,",
+     0.2,
+     "gun down."
+    ],
+    "post": 0.15,
+    "rate": 1.0,
+    "mus": "reveal",
+    "keys": [
+     "UP",
+     "DOWN"
+    ],
+    "sfx": [
+     [
+      "servo",
+      "@gun",
+      0.6,
+      0.6
+     ],
+     [
+      "clank",
+      "@up",
+      0.5
+     ],
+     [
+      "engine",
+      0,
+      0.25
+     ]
+    ]
+   },
+   {
+    "shot": "nose dips on 'down', gun rises on 'up'",
+    "say": [
+     "Nose down,",
+     0.2,
+     "gun up."
+    ],
+    "post": 0.25,
+    "rate": 1.0,
+    "mus": "reveal",
+    "keys": [
+     "UP",
+     "DOWN"
+    ],
+    "sfx": [
+     [
+      "servo",
+      "@gun",
+      0.6,
+      0.6
+     ],
+     [
+      "clank",
+      "@down",
+      0.5
+     ],
+     [
+      "engine",
+      0,
+      0.25
+     ]
+    ]
+   },
+   {
+    "shot": "tracking: tank bucking hard, laser from the barrel dead still on the enemy",
+    "say": [
+     "The tank bucks like a wild horse,",
+     0.15,
+     "but the gun stays locked."
+    ],
+    "post": 0.1,
+    "rate": 1.08,
+    "mus": "build",
+    "keys": [
+     "WILD",
+     "HORSE",
+     "LOCKED"
+    ],
+    "stamps": [
+     [
+      "LOCKED ON",
+      "@locked",
+      null,
+      "green"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.5
+     ],
+     [
+      "tracks",
+      0,
+      0.4
+     ],
+     [
+      "clank",
+      0.5,
+      0.6
+     ],
+     [
+      "beep",
+      "@locked",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "scope: steady, enemy dead centre, bracket goes green",
+    "say": "Now the enemy sits perfectly still.",
+    "post": 0.1,
+    "rate": 1.0,
+    "mus": "build",
+    "fx": {
+     "scope": 1,
+     "track": "LOCKED",
+     "track_col": "green"
+    },
+    "keys": [
+     "STILL"
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.25
+     ],
+     [
+      "riser",
+      0.0,
+      0.7,
+      "end"
+     ],
+     [
+      "beep",
+      "@still",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "commander shouts, gunner grips the trigger",
+    "say": "",
+    "min": 2.1,
+    "radio": [
+     [
+      "Gunner! Fire!",
+      "am_michael",
+      0.15
+     ]
+    ],
+    "mus": "silence",
+    "stamps": [
+     [
+      "FIRE!",
+      0.75,
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.25
+     ],
+     [
+      "heart",
+      0,
+      0.7
+     ]
+    ]
+   },
+   {
+    "shot": "slow-motion muzzle blast",
+    "say": "",
+    "min": 2.4,
+    "radio": [
+     [
+      "On the way!",
+      "am_eric",
+      0.0
+     ]
+    ],
+    "fire": 0.75,
+    "mus": "hit",
+    "hit": 0.75,
+    "fx": {
+     "flash": [
+      0.75
+     ],
+     "shake": [
+      [
+       0.75,
+       1.0
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "blast",
+      0.75,
+      1.0
+     ],
+     [
+      "whizz",
+      1.0,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "the shell hits the enemy tank: fireball",
+    "say": "Direct hit.",
+    "pre": 0.75,
+    "post": 0.4,
+    "rate": 1.0,
+    "hitat": 0.3,
+    "mus": "hit",
+    "hit": 0.3,
+    "keys": [
+     "DIRECT",
+     "HIT"
+    ],
+    "stamps": [
+     [
+      "DIRECT HIT",
+      0.35
+     ]
+    ],
+    "fx": {
+     "flash": [
+      0.3
+     ],
+     "shake": [
+      [
+       0.3,
+       0.8
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "boom_far",
+      0.3,
+      0.9
+     ],
+     [
+      "debris",
+      0.45,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "drone rises: our tank rolls on past the burning wreck",
+    "say": [
+     "Tanks have fought like this since World War Two.",
+     0.25,
+     "Today, almost every tank has one."
+    ],
+    "post": 1.2,
+    "rate": 1.04,
+    "mus": "resolve",
+    "keys": [
+     "WORLD",
+     "WAR",
+     "TWO",
+     "EVERY"
+    ],
+    "stamps": [
+     [
+      "SINCE WW2",
+      "@world"
+     ],
+     [
+      "EVERY MODERN TANK",
+      "@every"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.3
+     ],
+     [
+      "tracks",
+      0,
+      0.2
+     ]
+    ]
+   }
+  ],
+  "min_beat": 1.8
+ },
+ "wet": {
+  "channel": "military",
+  "title": "Why Did Tank Crews Keep Their Shells in Water?",
+  "edit": 1,
+  "scene": "wet",
+  "speed": 1.0,
+  "min_beat": 1.8,
+  "sources": [
+   "https://tankmuseum.org/article/the-sherman",
+   "https://www.tankarchives.com/2019/03/wet-ammo-rack-effectiveness.html"
+  ],
+  "beats": [
+   {
+    "shot": "x-ray tank: crew + shells glowing in blue water (frame 1 = hook)",
+    "say": "Why did tank crews keep their shells in water?",
+    "pre": 0.05,
+    "post": 0.15,
+    "rate": 1.05,
+    "mus": "tension",
+    "keys": [
+     "SHELLS",
+     "WATER"
+    ],
+    "stamps": [
+     [
+      "SHELLS IN WATER?",
+      0.0
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.35
+     ],
+     [
+      "bubbles",
+      0,
+      0.45
+     ],
+     [
+      "clank",
+      0.0,
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "behind our tank, enemy far ahead bracketed",
+    "say": "In 1944, they had a terrifying problem.",
+    "post": 0.1,
+    "rate": 1.08,
+    "mus": "drive",
+    "fx": {
+     "track": "ENEMY"
+    },
+    "keys": [
+     "TERRIFYING"
+    ],
+    "stamps": [
+     [
+      "1944",
+      "@1944"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.5
+     ],
+     [
+      "tracks",
+      0,
+      0.35
+     ],
+     [
+      "whoosh",
+      -0.1,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "x-ray: wall racks fill with shells one by one",
+    "say": "About a hundred shells were stacked all around them.",
+    "post": 0.15,
+    "rate": 1.1,
+    "mus": "drive",
+    "keys": [
+     "HUNDRED",
+     "SHELLS"
+    ],
+    "stamps": [
+     [
+      "100 SHELLS",
+      "@hundred"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.35
+     ],
+     [
+      "clank",
+      "@hundred",
+      0.5
+     ],
+     [
+      "clank",
+      "@stacked",
+      0.5
+     ],
+     [
+      "clank",
+      "@around",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "enemy turret swings to us, muzzle blast on 'fires'",
+    "say": "Then an enemy tank fires.",
+    "pre": 0.3,
+    "post": 0.35,
+    "rate": 1.0,
+    "mus": "tension",
+    "hit": "@fires",
+    "keys": [
+     "FIRES"
+    ],
+    "fx": {
+     "shake": [
+      [
+       "@fires",
+       0.7
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "servo",
+      0.0,
+      0.5,
+      1.0
+     ],
+     [
+      "blast",
+      "@fires",
+      0.9
+     ],
+     [
+      "whizz",
+      0.15,
+      0.0
+     ]
+    ]
+   },
+   {
+    "shot": "x-ray: tracer streaks in, hits the shell rack",
+    "say": "The round punches straight through the side.",
+    "post": 0.2,
+    "rate": 1.08,
+    "mus": "hit",
+    "hit": "@punches",
+    "keys": [
+     "PUNCHES"
+    ],
+    "fx": {
+     "flash": [
+      "@punches"
+     ],
+     "shake": [
+      [
+       "@punches",
+       0.9
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "whizz",
+      -0.2,
+      0.6
+     ],
+     [
+      "clank",
+      "@punches",
+      1.0
+     ],
+     [
+      "debris",
+      "@punches",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "close on the rack: glow + flames spread on each word",
+    "say": [
+     "One shell catches fire.",
+     0.15,
+     "Then the next.",
+     0.1,
+     "Then the next."
+    ],
+    "post": 0.2,
+    "rate": 1.08,
+    "mus": "tension",
+    "keys": [
+     "FIRE",
+     "NEXT"
+    ],
+    "fx": {
+     "shake": [
+      [
+       "@next",
+       0.3
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "hiss",
+      "@fire",
+      0.4,
+      2.5
+     ],
+     [
+      "heart",
+      0,
+      0.6
+     ],
+     [
+      "clunk",
+      "@next",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "gunner's face lit by fire behind him",
+    "say": "The crew had seconds to get out.",
+    "post": 0.3,
+    "rate": 1.0,
+    "mus": "tension",
+    "keys": [
+     "SECONDS"
+    ],
+    "stamps": [
+     [
+      "SECONDS",
+      "@seconds",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "heart",
+      0,
+      0.8
+     ],
+     [
+      "hiss",
+      0,
+      0.35
+     ]
+    ]
+   },
+   {
+    "shot": "ten tanks hit: eight catch fire one after another",
+    "say": "Up to eight in every ten hit tanks burned.",
+    "post": 0.45,
+    "rate": 1.02,
+    "mus": "tension",
+    "cut_music_at": -0.45,
+    "keys": [
+     "EIGHT",
+     "TEN",
+     "BURNED"
+    ],
+    "stamps": [
+     [
+      "60-80% BURNED",
+      "@eight",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "boom_far",
+      "@eight",
+      0.7
+     ],
+     [
+      "boom_far",
+      "@ten",
+      0.6
+     ],
+     [
+      "boom_far",
+      "@burned",
+      0.6
+     ],
+     [
+      "debris",
+      "@hit",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "fly in through the see-through hull to the racks",
+    "say": "So engineers tried something strange.",
+    "post": 0.05,
+    "rate": 1.02,
+    "mus": "build",
+    "keys": [
+     "STRANGE"
+    ],
+    "sfx": [
+     [
+      "riser",
+      0.0,
+      0.6,
+      "end"
+     ]
+    ]
+   },
+   {
+    "shot": "every shell slides down and stands in the floor rack on 'down'",
+    "say": [
+     "They moved the shells",
+     0.1,
+     "down to the floor."
+    ],
+    "post": 0.2,
+    "rate": 1.04,
+    "mus": "reveal",
+    "hit": "@down",
+    "keys": [
+     "FLOOR"
+    ],
+    "stamps": [
+     [
+      "LOW = SAFER",
+      "@floor"
+     ]
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      "@down",
+      0.6
+     ],
+     [
+      "clunk",
+      "@floor",
+      0.7
+     ]
+    ]
+   },
+   {
+    "shot": "blue water rises round them on 'water', bubbles",
+    "say": [
+     "And put every shell",
+     0.1,
+     "in a box of water."
+    ],
+    "post": 0.3,
+    "rate": 1.02,
+    "mus": "reveal",
+    "keys": [
+     "WATER"
+    ],
+    "stamps": [
+     [
+      "WATER",
+      "@water",
+      null,
+      "blue"
+     ]
+    ],
+    "sfx": [
+     [
+      "bubbles",
+      "@water",
+      0.6,
+      2.0
+     ],
+     [
+      "hiss",
+      "@water",
+      0.3,
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "same x-ray angle: tracer hits the water rack on 'hit'",
+    "say": [
+     "Same tank.",
+     0.25,
+     "Same hit."
+    ],
+    "pre": 0.2,
+    "post": 0.3,
+    "rate": 0.98,
+    "mus": "silence",
+    "hit": "@hit",
+    "keys": [
+     "SAME"
+    ],
+    "fx": {
+     "flash": [
+      "@hit"
+     ],
+     "shake": [
+      [
+       "@hit",
+       0.9
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "whizz",
+      -0.1,
+      0.0
+     ],
+     [
+      "clank",
+      "@hit",
+      1.0
+     ],
+     [
+      "debris",
+      "@hit",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "close: water sprays over the shells, steam, glow dies",
+    "say": [
+     "This time,",
+     0.1,
+     "the water pours over the shells."
+    ],
+    "post": 0.2,
+    "rate": 1.04,
+    "mus": "reveal",
+    "keys": [
+     "WATER",
+     "POURS"
+    ],
+    "sfx": [
+     [
+      "hiss",
+      0.0,
+      0.7,
+      1.8
+     ],
+     [
+      "bubbles",
+      0.2,
+      0.5,
+      2.0
+     ]
+    ]
+   },
+   {
+    "shot": "seven tanks hit: only one burns",
+    "say": "Burned tanks dropped to about one in seven.",
+    "post": 0.35,
+    "rate": 1.02,
+    "mus": "resolve",
+    "keys": [
+     "ONE",
+     "SEVEN"
+    ],
+    "stamps": [
+     [
+      "ONLY ~15%",
+      "@one",
+      null,
+      "green"
+     ]
+    ],
+    "sfx": [
+     [
+      "boom_far",
+      "@one",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "hatch opens, two crewmen climb out and jump down",
+    "say": "Enough time for the crew to climb out alive.",
+    "post": 0.3,
+    "rate": 1.02,
+    "mus": "resolve",
+    "keys": [
+     "ALIVE"
+    ],
+    "stamps": [
+     [
+      "ALIVE",
+      "@alive",
+      null,
+      "green"
+     ]
+    ],
+    "sfx": [
+     [
+      "clank",
+      0.3,
+      0.6
+     ],
+     [
+      "whoosh",
+      "@alive",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "drone rises: the x-ray tank rolls on, blue rack glowing",
+    "say": [
+     "A box of water",
+     0.2,
+     "saved them from their own shells."
+    ],
+    "post": 1.2,
+    "rate": 1.0,
+    "mus": "resolve",
+    "keys": [
+     "WATER",
+     "OWN"
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.3
+     ],
+     [
+      "tracks",
+      0,
+      0.2
+     ]
+    ]
+   }
+  ]
+ },
+ "stripes": {
+  "channel": "factory",
+  "title": "How Do They Get the Stripes Into Toothpaste?",
+  "edit": 1,
+  "scene": "stripes",
+  "speed": 1.0,
+  "min_beat": 1.8,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Toothpaste",
+   "https://en.wikipedia.org/wiki/Toothpaste_tube"
+  ],
+  "beats": [
+   {
+    "shot": "macro: striped ribbon laying down on the brush",
+    "say": "How do they get the stripes into toothpaste?",
+    "pre": 0.05,
+    "post": 0.15,
+    "rate": 1.04,
+    "mus": "reveal",
+    "keys": [
+     "STRIPES"
+    ],
+    "stamps": [
+     [
+      "HOW?",
+      0.0
+     ]
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0.0,
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "hand squeezes the tube, ribbon comes out striped",
+    "say": "Squeeze the tube, and every bit comes out striped.",
+    "post": 0.15,
+    "rate": 1.06,
+    "mus": "drive",
+    "keys": [
+     "SQUEEZE",
+     "STRIPED"
+    ],
+    "sfx": [
+     [
+      "clunk",
+      "@squeeze",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "orbit; tube turns see-through on 'inside'",
+    "say": "So are the colours mixed up inside?",
+    "post": 0.35,
+    "rate": 1.0,
+    "mus": "tension",
+    "keys": [
+     "INSIDE"
+    ],
+    "stamps": [
+     [
+      "MIXED?",
+      "@mixed"
+     ]
+    ],
+    "sfx": [
+     [
+      "riser",
+      0.0,
+      0.5,
+      "end"
+     ]
+    ]
+   },
+   {
+    "shot": "x-ray: the white paste glows",
+    "say": [
+     "No.",
+     0.2,
+     "It's almost all plain white paste."
+    ],
+    "post": 0.15,
+    "rate": 1.04,
+    "mus": "reveal",
+    "hit": "@no",
+    "keys": [
+     "WHITE"
+    ],
+    "stamps": [
+     [
+      "MOSTLY WHITE",
+      "@white"
+     ]
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      "@white",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "push in on the red at the neck",
+    "say": "The coloured paste sits only up here, at the neck.",
+    "post": 0.15,
+    "rate": 1.05,
+    "mus": "reveal",
+    "keys": [
+     "NECK"
+    ],
+    "stamps": [
+     [
+      "STRIPE PASTE",
+      "@neck",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0.0,
+      0.4
+     ],
+     [
+      "beep",
+      "@neck",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "red turns see-through, pipe lights up gold",
+    "say": "And the trick is this tiny pipe.",
+    "post": 0.25,
+    "rate": 1.0,
+    "mus": "build",
+    "keys": [
+     "PIPE"
+    ],
+    "stamps": [
+     [
+      "THE PIPE",
+      "@pipe"
+     ]
+    ],
+    "sfx": [
+     [
+      "riser",
+      0.0,
+      0.5,
+      "end"
+     ],
+     [
+      "clunk",
+      "@pipe",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "macro on the pipe: holes flash",
+    "say": [
+     "Look closely.",
+     0.15,
+     "It has tiny holes in its sides."
+    ],
+    "post": 0.2,
+    "rate": 1.02,
+    "mus": "reveal",
+    "hit": "@holes",
+    "keys": [
+     "HOLES"
+    ],
+    "stamps": [
+     [
+      "HOLES",
+      "@holes"
+     ]
+    ],
+    "sfx": [
+     [
+      "beep",
+      "@holes",
+      0.5
+     ],
+     [
+      "beep",
+      "@sides",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "hand presses, white blobs race down the pipe",
+    "say": "Squeeze, and the white paste rushes down the pipe.",
+    "post": 0.1,
+    "rate": 1.08,
+    "mus": "drive",
+    "keys": [
+     "SQUEEZE",
+     "RUSHES"
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      "@rushes",
+      0.6
+     ],
+     [
+      "bubbles",
+      0.2,
+      0.3,
+      1.5
+     ]
+    ]
+   },
+   {
+    "shot": "red drops squeeze in through the holes",
+    "say": "The squeeze also pushes the coloured paste in through the holes,",
+    "post": 0.0,
+    "rate": 1.1,
+    "mus": "drive",
+    "keys": [
+     "HOLES"
+    ],
+    "sfx": [
+     [
+      "bubbles",
+      0.0,
+      0.4,
+      2.0
+     ]
+    ]
+   },
+   {
+    "shot": "out of the nozzle: striped ribbon onto the brush",
+    "say": "painting stripes onto the white as it comes out.",
+    "post": 0.3,
+    "rate": 1.06,
+    "mus": "reveal",
+    "keys": [
+     "STRIPES"
+    ],
+    "stamps": [
+     [
+      "STRIPES!",
+      "@stripes"
+     ]
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0.0,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "wide factory line, a worker watching",
+    "say": "But how do you fill a tube like that?",
+    "pre": 0.2,
+    "post": 0.3,
+    "rate": 1.02,
+    "mus": "tension",
+    "keys": [
+     "FILL"
+    ],
+    "stamps": [
+     [
+      "THE FACTORY",
+      0.1
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.25
+     ],
+     [
+      "clank",
+      0.4,
+      0.4
+     ],
+     [
+      "clank",
+      1.2,
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "tubes stand on their caps, open end up",
+    "say": [
+     "Backwards.",
+     0.25,
+     "The cap goes on first."
+    ],
+    "post": 0.2,
+    "rate": 1.02,
+    "mus": "reveal",
+    "hit": "@backwards",
+    "keys": [
+     "BACKWARDS",
+     "CAP"
+    ],
+    "stamps": [
+     [
+      "CAP FIRST",
+      "@cap"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.2
+     ],
+     [
+      "clunk",
+      "@cap",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "tube under the nozzle fills red, then white",
+    "say": "Coloured paste goes in first, then the white, through the open bottom.",
+    "post": 0.25,
+    "rate": 1.08,
+    "mus": "drive",
+    "keys": [
+     "FIRST",
+     "WHITE",
+     "BOTTOM"
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.2
+     ],
+     [
+      "servo",
+      "@first",
+      0.5,
+      0.6
+     ],
+     [
+      "bubbles",
+      "@first",
+      0.5,
+      2.5
+     ]
+    ]
+   },
+   {
+    "shot": "hot jaws slam the end flat, glow, steam",
+    "say": "Then hot jaws squeeze the end flat.",
+    "post": 0.4,
+    "rate": 1.02,
+    "mus": "hit",
+    "hit": "@jaws",
+    "keys": [
+     "HOT",
+     "FLAT"
+    ],
+    "fx": {
+     "shake": [
+      [
+       "@jaws",
+       0.5
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "clank",
+      "@jaws",
+      0.9
+     ],
+     [
+      "hiss",
+      "@flat",
+      0.5,
+      1.2
+     ]
+    ]
+   },
+   {
+    "shot": "studio: the tube turns, crimped end to camera",
+    "say": "That's why the end of your tube is flat.",
+    "post": 1.2,
+    "rate": 1.0,
+    "mus": "resolve",
+    "keys": [
+     "FLAT"
+    ],
+    "stamps": [
+     [
+      "NOW YOU KNOW",
+      "@flat",
+      null,
+      "green"
+     ]
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0.0,
+      0.3
+     ]
+    ]
+   }
+  ]
+ },
+ "planedoor": {
+  "channel": "whatif",
+  "title": "What If You Tried to Open a Plane Door Mid-Flight?",
+  "edit": 1,
+  "scene": "planedoor",
+  "speed": 1.0,
+  "min_beat": 1.8,
+  "sources": [
+   "https://www.livescience.com/59750-can-you-open-plane-door-midflight.html",
+   "https://en.wikipedia.org/wiki/Plug_door"
+  ],
+  "beats": [
+   {
+    "shot": "passenger's hands on the big red door handle, sky in the window",
+    "say": "What if you tried to open a plane door mid-flight?",
+    "pre": 0.05,
+    "post": 0.15,
+    "rate": 1.04,
+    "mus": "tension",
+    "keys": [
+     "DOOR",
+     "MID-FLIGHT"
+    ],
+    "stamps": [
+     [
+      "36,000 FT",
+      0.0
+     ]
+    ],
+    "sfx": [
+     [
+      "rumble",
+      0,
+      0.35
+     ]
+    ]
+   },
+   {
+    "shot": "he leans back and heaves on 'pull'",
+    "say": [
+     "You grab the handle,",
+     0.15,
+     "and pull."
+    ],
+    "post": 0.2,
+    "rate": 1.04,
+    "mus": "tension",
+    "hit": "@pull",
+    "keys": [
+     "PULL"
+    ],
+    "sfx": [
+     [
+      "rumble",
+      0,
+      0.3
+     ],
+     [
+      "clunk",
+      "@pull",
+      0.6
+     ],
+     [
+      "clank",
+      0.5,
+      0.0
+     ]
+    ]
+   },
+   {
+    "shot": "close on his face, straining",
+    "say": [
+     "Nothing.",
+     0.25,
+     "Not even a wiggle."
+    ],
+    "post": 0.3,
+    "rate": 1.0,
+    "mus": "silence",
+    "keys": [
+     "NOTHING"
+    ],
+    "stamps": [
+     [
+      "STUCK",
+      "@nothing",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "rumble",
+      0,
+      0.3
+     ],
+     [
+      "heart",
+      0,
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "yellow arrows stream across the cabin, press the door",
+    "say": "Because the air inside the cabin is pushing this door outward,",
+    "post": 0.0,
+    "rate": 1.1,
+    "mus": "reveal",
+    "keys": [
+     "AIR",
+     "PUSHING"
+    ],
+    "sfx": [
+     [
+      "hiss",
+      0,
+      0.4,
+      3.0
+     ],
+     [
+      "rumble",
+      0,
+      0.25
+     ]
+    ]
+   },
+   {
+    "shot": "outside: the plane flies, the door glows red",
+    "say": "with about ten thousand kilos of force.",
+    "post": 0.3,
+    "rate": 1.04,
+    "mus": "reveal",
+    "hit": "@ten",
+    "keys": [
+     "TEN",
+     "THOUSAND"
+    ],
+    "stamps": [
+     [
+      "10,700 KG",
+      "@ten"
+     ]
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0.0,
+      0.5
+     ],
+     [
+      "clunk",
+      "@ten",
+      0.7
+     ],
+     [
+      "rumble",
+      0,
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "two elephants drop onto the door slab, tiny man underneath",
+    "say": "That's like lifting two elephants.",
+    "post": 0.4,
+    "rate": 1.02,
+    "mus": "hit",
+    "hit": "@elephants",
+    "keys": [
+     "TWO",
+     "ELEPHANTS"
+    ],
+    "stamps": [
+     [
+      "2 ELEPHANTS",
+      "@elephants"
+     ]
+    ],
+    "fx": {
+     "shake": [
+      [
+       "@elephants",
+       0.6
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "whoosh",
+      -0.3,
+      0.0
+     ],
+     [
+      "clank",
+      "@elephants",
+      0.9
+     ],
+     [
+      "debris",
+      "@elephants",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "flyby: plane swoops past",
+    "say": "And there's a second trick.",
+    "pre": 0.1,
+    "post": 0.15,
+    "rate": 1.0,
+    "mus": "build",
+    "keys": [
+     "SECOND"
+    ],
+    "sfx": [
+     [
+      "passby",
+      0.0,
+      0.8
+     ],
+     [
+      "riser",
+      0.0,
+      0.5,
+      "end"
+     ]
+    ]
+   },
+   {
+    "shot": "top view: the door is wider than its hole",
+    "say": [
+     "The door is a plug.",
+     0.15,
+     "It's bigger than its hole."
+    ],
+    "post": 0.2,
+    "rate": 1.02,
+    "mus": "reveal",
+    "keys": [
+     "PLUG",
+     "BIGGER"
+    ],
+    "stamps": [
+     [
+      "PLUG DOOR",
+      "@plug"
+     ]
+    ],
+    "sfx": [
+     [
+      "beep",
+      "@plug",
+      0.4
+     ],
+     [
+      "beep",
+      "@bigger",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "top view on the ground: the door slides into the cabin",
+    "say": "To open it, you must first pull it into the cabin.",
+    "post": 0.15,
+    "rate": 1.06,
+    "mus": "reveal",
+    "keys": [
+     "INTO"
+    ],
+    "stamps": [
+     [
+      "INWARD FIRST",
+      "@into"
+     ]
+    ],
+    "sfx": [
+     [
+      "clunk",
+      "@into",
+      0.5
+     ],
+     [
+      "whoosh",
+      "@into",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "top view in flight: it shudders, arrows hold it, red X",
+    "say": [
+     "Against all that pressure?",
+     0.3,
+     "Impossible."
+    ],
+    "post": 0.35,
+    "rate": 1.0,
+    "mus": "hit",
+    "hit": "@impossible",
+    "keys": [
+     "IMPOSSIBLE"
+    ],
+    "stamps": [
+     [
+      "IMPOSSIBLE",
+      "@impossible",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "clank",
+      0.3,
+      0.4
+     ],
+     [
+      "clank",
+      0.6,
+      0.4
+     ],
+     [
+      "clunk",
+      "@impossible",
+      0.9
+     ]
+    ]
+   },
+   {
+    "shot": "plane parked on the ground",
+    "say": "On the ground, the pressure is equal,",
+    "post": 0.0,
+    "rate": 1.04,
+    "mus": "resolve",
+    "keys": [
+     "GROUND",
+     "EQUAL"
+    ],
+    "stamps": [
+     [
+      "EQUAL PRESSURE",
+      "@equal",
+      null,
+      "green"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.15
+     ]
+    ]
+   },
+   {
+    "shot": "attendant pulls the door in, turns it, daylight",
+    "say": "so the crew opens it with one hand.",
+    "post": 0.4,
+    "rate": 1.04,
+    "mus": "resolve",
+    "keys": [
+     "ONE",
+     "HAND"
+    ],
+    "sfx": [
+     [
+      "clunk",
+      "@one",
+      0.6
+     ],
+     [
+      "whoosh",
+      "@hand",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "the plane climbs away into the clouds",
+    "say": [
+     "Up there,",
+     0.15,
+     "the sky itself keeps the door locked."
+    ],
+    "post": 1.2,
+    "rate": 1.0,
+    "mus": "resolve",
+    "keys": [
+     "SKY",
+     "LOCKED"
+    ],
+    "sfx": [
+     [
+      "rumble",
+      0,
+      0.3
+     ],
+     [
+      "whoosh",
+      0.2,
+      0.3
+     ]
+    ]
+   }
+  ]
+ },
+ "vault": {
+  "channel": "markets",
+  "title": "Why Is the World's Biggest Pile of Gold Hidden Under New York?",
+  "edit": 1,
+  "scene": "vault",
+  "speed": 1.0,
+  "min_beat": 1.8,
+  "sources": [
+   "https://www.newyorkfed.org/aboutthefed/goldvault"
+  ],
+  "beats": [
+   {
+    "shot": "glowing gold stacks in cages, slow push",
+    "say": "Why is the world's biggest pile of gold hidden under New York?",
+    "pre": 0.05,
+    "post": 0.15,
+    "rate": 1.06,
+    "mus": "tension",
+    "keys": [
+     "GOLD",
+     "HIDDEN"
+    ],
+    "stamps": [
+     [
+      "80 FT UNDERGROUND",
+      0.0
+     ]
+    ],
+    "sfx": [
+     [
+      "rumble",
+      0,
+      0.3
+     ]
+    ]
+   },
+   {
+    "shot": "from the street, sink straight down through the cut-away ground",
+    "say": "Under this street, eighty feet down,",
+    "post": 0.0,
+    "rate": 1.04,
+    "mus": "build",
+    "keys": [
+     "EIGHTY"
+    ],
+    "stamps": [
+     [
+      "80 FT",
+      "@eighty"
+     ]
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0.2,
+      0.6
+     ],
+     [
+      "riser",
+      0.0,
+      0.5,
+      "end"
+     ]
+    ]
+   },
+   {
+    "shot": "compartment after compartment of bars",
+    "say": "sit about half a million gold bars.",
+    "post": 0.2,
+    "rate": 1.04,
+    "mus": "reveal",
+    "hit": "@half",
+    "keys": [
+     "HALF",
+     "MILLION"
+    ],
+    "stamps": [
+     [
+      "507,000 BARS",
+      "@half"
+     ]
+    ],
+    "sfx": [
+     [
+      "clunk",
+      "@half",
+      0.6
+     ],
+     [
+      "whoosh",
+      0.0,
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "one compartment fills layer by layer",
+    "say": "That's over six thousand tonnes.",
+    "post": 0.25,
+    "rate": 1.0,
+    "mus": "reveal",
+    "keys": [
+     "SIX",
+     "THOUSAND"
+    ],
+    "stamps": [
+     [
+      "6,331 TONNES",
+      "@six"
+     ]
+    ],
+    "sfx": [
+     [
+      "clank",
+      "@six",
+      0.5
+     ],
+     [
+      "clank",
+      "@thousand",
+      0.5
+     ],
+     [
+      "clank",
+      "@tonnes",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "side cut: the vault sits on bedrock, rock lights up",
+    "say": [
+     "Why so deep?",
+     0.2,
+     "It sits right on Manhattan's solid bedrock."
+    ],
+    "post": 0.2,
+    "rate": 1.04,
+    "mus": "reveal",
+    "keys": [
+     "BEDROCK"
+    ],
+    "stamps": [
+     [
+      "BEDROCK",
+      "@bedrock"
+     ]
+    ],
+    "sfx": [
+     [
+      "rumble",
+      0,
+      0.4
+     ],
+     [
+      "clunk",
+      "@bedrock",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "the giant steel cylinder door",
+    "say": "And there's only one way in.",
+    "pre": 0.1,
+    "post": 0.2,
+    "rate": 1.0,
+    "mus": "tension",
+    "keys": [
+     "ONE",
+     "WAY"
+    ],
+    "sfx": [
+     [
+      "heart",
+      0,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "the cylinder turns to seal, a guard beside it",
+    "say": "A ninety-ton steel cylinder that turns to seal it shut.",
+    "post": 0.3,
+    "rate": 1.04,
+    "mus": "hit",
+    "hit": "@shut",
+    "keys": [
+     "NINETY-TON",
+     "SHUT"
+    ],
+    "stamps": [
+     [
+      "90 TONS",
+      "@ninety-ton"
+     ]
+    ],
+    "fx": {
+     "shake": [
+      [
+       "@shut",
+       0.6
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "servo",
+      "@turns",
+      0.6,
+      1.2
+     ],
+     [
+      "clank",
+      "@shut",
+      1.0
+     ]
+    ]
+   },
+   {
+    "shot": "slow push on a single bar",
+    "say": "Here's the strange part.",
+    "pre": 0.15,
+    "post": 0.35,
+    "rate": 0.98,
+    "mus": "silence",
+    "keys": [
+     "STRANGE"
+    ],
+    "sfx": [
+     [
+      "riser",
+      0.0,
+      0.4,
+      "end"
+     ]
+    ]
+   },
+   {
+    "shot": "high over the stacks",
+    "say": "None of this gold belongs to the bank guarding it.",
+    "post": 0.2,
+    "rate": 1.04,
+    "mus": "reveal",
+    "hit": "@none",
+    "keys": [
+     "NONE",
+     "BELONGS"
+    ],
+    "stamps": [
+     [
+      "NOT THEIRS",
+      "@none",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "clunk",
+      "@none",
+      0.7
+     ]
+    ]
+   },
+   {
+    "shot": "green owner tags pop up on the cages",
+    "say": "It belongs to countries and central banks around the world.",
+    "post": 0.15,
+    "rate": 1.08,
+    "mus": "reveal",
+    "keys": [
+     "COUNTRIES",
+     "WORLD"
+    ],
+    "sfx": [
+     [
+      "beep",
+      "@countries",
+      0.4
+     ],
+     [
+      "beep",
+      "@banks",
+      0.4
+     ],
+     [
+      "beep",
+      "@world",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "three workers pop in by a ladder under a flickering bulb",
+    "say": "Even to change a light bulb, three people must be there.",
+    "post": 0.2,
+    "rate": 1.06,
+    "mus": "drive",
+    "keys": [
+     "LIGHT",
+     "BULB",
+     "THREE"
+    ],
+    "stamps": [
+     [
+      "3 PEOPLE",
+      "@three"
+     ]
+    ],
+    "sfx": [
+     [
+      "beep",
+      "@three",
+      0.5
+     ],
+     [
+      "clunk",
+      "@people",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "a bar drops onto the scale",
+    "say": "Every bar is weighed, to a hundredth of an ounce.",
+    "post": 0.25,
+    "rate": 1.04,
+    "mus": "drive",
+    "keys": [
+     "HUNDREDTH"
+    ],
+    "stamps": [
+     [
+      "0.01 OZ",
+      "@hundredth",
+      null,
+      "green"
+     ]
+    ],
+    "sfx": [
+     [
+      "clank",
+      "@weighed",
+      0.7
+     ],
+     [
+      "beep",
+      "@hundredth",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "rise back up to the busy street",
+    "say": [
+     "The world's gold,",
+     0.2,
+     "under a busy street."
+    ],
+    "post": 1.2,
+    "rate": 1.0,
+    "mus": "resolve",
+    "keys": [
+     "GOLD",
+     "STREET"
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0.0,
+      0.5
+     ],
+     [
+      "engine",
+      0.5,
+      0.15
+     ]
+    ]
+   }
+  ]
+ },
+ "wet-detail": {
+  "channel": "military",
+  "title": "Why Did Tank Crews Keep Their Shells in Water?",
+  "edit": 1,
+  "scene": "wet",
+  "speed": 1.0,
+  "min_beat": 1.8,
+  "sources": [
+   "https://tankmuseum.org/article/the-sherman",
+   "https://www.tankarchives.com/2019/03/wet-ammo-rack-effectiveness.html"
+  ],
+  "beats": [
+   {
+    "shot": "x-ray tank: crew + shells glowing in blue water (frame 1 = hook)",
+    "say": "Why did tank crews keep their shells in water?",
+    "pre": 0.05,
+    "post": 0.15,
+    "rate": 1.05,
+    "mus": "tension",
+    "keys": [
+     "SHELLS",
+     "WATER"
+    ],
+    "stamps": [
+     [
+      "SHELLS IN WATER?",
+      0.0
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.35
+     ],
+     [
+      "bubbles",
+      0,
+      0.45
+     ],
+     [
+      "clank",
+      0.0,
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "behind our tank, enemy far ahead bracketed",
+    "say": "In 1944, they had a terrifying problem.",
+    "post": 0.1,
+    "rate": 1.08,
+    "mus": "drive",
+    "fx": {
+     "track": "ENEMY"
+    },
+    "keys": [
+     "TERRIFYING"
+    ],
+    "stamps": [
+     [
+      "1944",
+      "@1944"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.5
+     ],
+     [
+      "tracks",
+      0,
+      0.35
+     ],
+     [
+      "whoosh",
+      -0.1,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "x-ray: wall racks fill with shells one by one",
+    "say": "About a hundred shells were stacked all around them.",
+    "post": 0.15,
+    "rate": 1.1,
+    "mus": "drive",
+    "keys": [
+     "HUNDRED",
+     "SHELLS"
+    ],
+    "stamps": [
+     [
+      "100 SHELLS",
+      "@hundred"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.35
+     ],
+     [
+      "clank",
+      "@hundred",
+      0.5
+     ],
+     [
+      "clank",
+      "@stacked",
+      0.5
+     ],
+     [
+      "clank",
+      "@around",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "enemy turret swings to us, muzzle blast on 'fires'",
+    "say": "Then an enemy tank fires.",
+    "pre": 0.3,
+    "post": 0.35,
+    "rate": 1.0,
+    "mus": "tension",
+    "hit": "@fires",
+    "keys": [
+     "FIRES"
+    ],
+    "fx": {
+     "shake": [
+      [
+       "@fires",
+       0.7
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "servo",
+      0.0,
+      0.5,
+      1.0
+     ],
+     [
+      "blast",
+      "@fires",
+      0.9
+     ],
+     [
+      "whizz",
+      0.15,
+      0.0
+     ]
+    ]
+   },
+   {
+    "shot": "x-ray: tracer streaks in, hits the shell rack",
+    "say": "The round punches straight through the side.",
+    "post": 0.2,
+    "rate": 1.08,
+    "mus": "hit",
+    "hit": "@punches",
+    "keys": [
+     "PUNCHES"
+    ],
+    "fx": {
+     "flash": [
+      "@punches"
+     ],
+     "shake": [
+      [
+       "@punches",
+       0.9
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "whizz",
+      -0.2,
+      0.6
+     ],
+     [
+      "clank",
+      "@punches",
+      1.0
+     ],
+     [
+      "debris",
+      "@punches",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "close on the rack: glow + flames spread on each word",
+    "say": [
+     "One shell catches fire.",
+     0.15,
+     "Then the next.",
+     0.1,
+     "Then the next."
+    ],
+    "post": 0.2,
+    "rate": 1.08,
+    "mus": "tension",
+    "keys": [
+     "FIRE",
+     "NEXT"
+    ],
+    "fx": {
+     "shake": [
+      [
+       "@next",
+       0.3
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "hiss",
+      "@fire",
+      0.4,
+      2.5
+     ],
+     [
+      "heart",
+      0,
+      0.6
+     ],
+     [
+      "clunk",
+      "@next",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "gunner's face lit by fire behind him",
+    "say": "The crew had seconds to get out.",
+    "post": 0.3,
+    "rate": 1.0,
+    "mus": "tension",
+    "keys": [
+     "SECONDS"
+    ],
+    "stamps": [
+     [
+      "SECONDS",
+      "@seconds",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "heart",
+      0,
+      0.8
+     ],
+     [
+      "hiss",
+      0,
+      0.35
+     ]
+    ]
+   },
+   {
+    "shot": "ten tanks hit: eight catch fire one after another",
+    "say": "Up to eight in every ten hit tanks burned.",
+    "post": 0.45,
+    "rate": 1.02,
+    "mus": "tension",
+    "cut_music_at": -0.45,
+    "keys": [
+     "EIGHT",
+     "TEN",
+     "BURNED"
+    ],
+    "stamps": [
+     [
+      "60-80% BURNED",
+      "@eight",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "boom_far",
+      "@eight",
+      0.7
+     ],
+     [
+      "boom_far",
+      "@ten",
+      0.6
+     ],
+     [
+      "boom_far",
+      "@burned",
+      0.6
+     ],
+     [
+      "debris",
+      "@hit",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "fly in through the see-through hull to the racks",
+    "say": "So engineers tried something strange.",
+    "post": 0.05,
+    "rate": 1.02,
+    "mus": "build",
+    "keys": [
+     "STRANGE"
+    ],
+    "sfx": [
+     [
+      "riser",
+      0.0,
+      0.6,
+      "end"
+     ]
+    ]
+   },
+   {
+    "shot": "every shell slides down and stands in the floor rack on 'down'",
+    "say": [
+     "They moved the shells",
+     0.1,
+     "down to the floor."
+    ],
+    "post": 0.2,
+    "rate": 1.04,
+    "mus": "reveal",
+    "hit": "@down",
+    "keys": [
+     "FLOOR"
+    ],
+    "stamps": [
+     [
+      "LOW = SAFER",
+      "@floor"
+     ]
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      "@down",
+      0.6
+     ],
+     [
+      "clunk",
+      "@floor",
+      0.7
+     ]
+    ]
+   },
+   {
+    "shot": "blue water rises round them on 'water', bubbles",
+    "say": [
+     "And put every shell",
+     0.1,
+     "in a box of water."
+    ],
+    "post": 0.3,
+    "rate": 1.02,
+    "mus": "reveal",
+    "keys": [
+     "WATER"
+    ],
+    "stamps": [
+     [
+      "WATER",
+      "@water",
+      null,
+      "blue"
+     ]
+    ],
+    "sfx": [
+     [
+      "bubbles",
+      "@water",
+      0.6,
+      2.0
+     ],
+     [
+      "hiss",
+      "@water",
+      0.3,
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "same x-ray angle: tracer hits the water rack on 'hit'",
+    "say": [
+     "Same tank.",
+     0.25,
+     "Same hit."
+    ],
+    "pre": 0.2,
+    "post": 0.3,
+    "rate": 0.98,
+    "mus": "silence",
+    "hit": "@hit",
+    "keys": [
+     "SAME"
+    ],
+    "fx": {
+     "flash": [
+      "@hit"
+     ],
+     "shake": [
+      [
+       "@hit",
+       0.9
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "whizz",
+      -0.1,
+      0.0
+     ],
+     [
+      "clank",
+      "@hit",
+      1.0
+     ],
+     [
+      "debris",
+      "@hit",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "close: water sprays over the shells, steam, glow dies",
+    "say": [
+     "This time,",
+     0.1,
+     "the water pours over the shells."
+    ],
+    "post": 0.2,
+    "rate": 1.04,
+    "mus": "reveal",
+    "keys": [
+     "WATER",
+     "POURS"
+    ],
+    "sfx": [
+     [
+      "hiss",
+      0.0,
+      0.7,
+      1.8
+     ],
+     [
+      "bubbles",
+      0.2,
+      0.5,
+      2.0
+     ]
+    ]
+   },
+   {
+    "shot": "seven tanks hit: only one burns",
+    "say": "Burned tanks dropped to about one in seven.",
+    "post": 0.35,
+    "rate": 1.02,
+    "mus": "resolve",
+    "keys": [
+     "ONE",
+     "SEVEN"
+    ],
+    "stamps": [
+     [
+      "ONLY ~15%",
+      "@one",
+      null,
+      "green"
+     ]
+    ],
+    "sfx": [
+     [
+      "boom_far",
+      "@one",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "hatch opens, two crewmen climb out and jump down",
+    "say": "Enough time for the crew to climb out alive.",
+    "post": 0.3,
+    "rate": 1.02,
+    "mus": "resolve",
+    "keys": [
+     "ALIVE"
+    ],
+    "stamps": [
+     [
+      "ALIVE",
+      "@alive",
+      null,
+      "green"
+     ]
+    ],
+    "sfx": [
+     [
+      "clank",
+      0.3,
+      0.6
+     ],
+     [
+      "whoosh",
+      "@alive",
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "drone rises: the x-ray tank rolls on, blue rack glowing",
+    "say": [
+     "A box of water",
+     0.2,
+     "saved them from their own shells."
+    ],
+    "post": 1.2,
+    "rate": 1.0,
+    "mus": "resolve",
+    "keys": [
+     "WATER",
+     "OWN"
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.3
+     ],
+     [
+      "tracks",
+      0,
+      0.2
+     ]
+    ]
+   }
+  ]
+ },
+ "sandbags": {
+  "channel": "military",
+  "title": "Why Did Tank Crews Cover Their Tanks in Sandbags?",
+  "edit": 1,
+  "scene": "sandbag",
+  "speed": 1.0,
+  "min_beat": 1.8,
+  "sources": [
+   "https://www.thearmorylife.com/up-armoring-the-m4-sherman/"
+  ],
+  "beats": [
+   {
+    "shot": "sandbagged Sherman, crewman slaps one more bag on",
+    "say": "Why did tank crews cover their tanks in sandbags?",
+    "pre": 0.05,
+    "post": 0.15,
+    "rate": 1.05,
+    "mus": "tension",
+    "keys": [
+     "SANDBAGS"
+    ],
+    "stamps": [
+     [
+      "SANDBAGS?",
+      0.0
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.3
+     ],
+     [
+      "clunk",
+      0.6,
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "tank rolls down a hedge lane, soldier hidden in hedge bracketed",
+    "say": "In late 1944, a new danger hid in every hedge.",
+    "post": 0.1,
+    "rate": 1.08,
+    "mus": "drive",
+    "fx": {
+     "track": "PANZERFAUST"
+    },
+    "keys": [
+     "DANGER",
+     "HEDGE"
+    ],
+    "stamps": [
+     [
+      "1944",
+      "@1944"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.5
+     ],
+     [
+      "tracks",
+      0,
+      0.35
+     ]
+    ]
+   },
+   {
+    "shot": "close on the soldier: lifts the tube, aims",
+    "say": [
+     "One soldier.",
+     0.15,
+     "One tube.",
+     0.15,
+     "One shot."
+    ],
+    "post": 0.25,
+    "rate": 1.0,
+    "mus": "tension",
+    "keys": [
+     "SOLDIER",
+     "TUBE",
+     "SHOT"
+    ],
+    "sfx": [
+     [
+      "heart",
+      0,
+      0.7
+     ],
+     [
+      "clank",
+      "@tube",
+      0.4
+     ],
+     [
+      "servo",
+      "@shot",
+      0.3,
+      0.4
+     ]
+    ]
+   },
+   {
+    "shot": "he fires: backblast, warhead streaks to the tank",
+    "say": "It could punch through 200 millimetres of steel.",
+    "pre": 0.15,
+    "post": 0.15,
+    "rate": 1.06,
+    "mus": "hit",
+    "hit": 0.25,
+    "keys": [
+     "200"
+    ],
+    "stamps": [
+     [
+      "200 MM",
+      "@200"
+     ]
+    ],
+    "fx": {
+     "shake": [
+      [
+       0.25,
+       0.6
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "blast",
+      0.25,
+      0.8
+     ],
+     [
+      "whizz",
+      0.3,
+      0.6
+     ],
+     [
+      "clank",
+      1.2,
+      0.9
+     ]
+    ]
+   },
+   {
+    "shot": "hull side close, thin plate slab",
+    "say": "A Sherman's side was only 38.",
+    "post": 0.25,
+    "rate": 1.02,
+    "mus": "tension",
+    "keys": [
+     "38"
+    ],
+    "stamps": [
+     [
+      "38 MM",
+      "@38",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "clunk",
+      "@38",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "x-ray: jet stabs in past the crew",
+    "say": "A jet of hot metal sprays inside.",
+    "post": 0.25,
+    "rate": 1.04,
+    "mus": "hit",
+    "hit": "@jet",
+    "keys": [
+     "JET",
+     "INSIDE"
+    ],
+    "fx": {
+     "flash": [
+      "@jet"
+     ],
+     "shake": [
+      [
+       "@jet",
+       0.9
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "clank",
+      "@jet",
+      1.0
+     ],
+     [
+      "debris",
+      "@jet",
+      0.6
+     ],
+     [
+      "hiss",
+      "@sprays",
+      0.4,
+      1.0
+     ]
+    ]
+   },
+   {
+    "shot": "tank column, more and more burn",
+    "say": "Tank losses to these weapons more than tripled in two months.",
+    "post": 0.35,
+    "rate": 1.06,
+    "mus": "tension",
+    "keys": [
+     "TRIPLED"
+    ],
+    "stamps": [
+     [
+      "4% → 14%",
+      "@tripled",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "boom_far",
+      "@tripled",
+      0.7
+     ],
+     [
+      "boom_far",
+      "@two",
+      0.6
+     ],
+     [
+      "boom_far",
+      "@months",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "crew climbs out onto the stopped tank",
+    "say": "So crews got creative.",
+    "post": 0.05,
+    "rate": 1.02,
+    "mus": "build",
+    "keys": [
+     "CREATIVE"
+    ],
+    "sfx": [
+     [
+      "riser",
+      0.0,
+      0.6,
+      "end"
+     ],
+     [
+      "clank",
+      0.3,
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "track links welded across the front, sparks",
+    "say": [
+     "First, spare track links,",
+     0.1,
+     "welded to the front."
+    ],
+    "post": 0.2,
+    "rate": 1.04,
+    "mus": "reveal",
+    "keys": [
+     "TRACK",
+     "WELDED"
+    ],
+    "stamps": [
+     [
+      "TRACK ARMOUR",
+      "@track"
+     ]
+    ],
+    "sfx": [
+     [
+      "clank",
+      "@spare",
+      0.6
+     ],
+     [
+      "clank",
+      "@links",
+      0.6
+     ],
+     [
+      "hiss",
+      "@welded",
+      0.5,
+      1.2
+     ],
+     [
+      "clank",
+      "@front",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "sandbags slap on everywhere",
+    "say": [
+     "Then sandbags.",
+     0.15,
+     "Up to 170 of them."
+    ],
+    "post": 0.3,
+    "rate": 1.04,
+    "mus": "reveal",
+    "keys": [
+     "SANDBAGS",
+     "170"
+    ],
+    "stamps": [
+     [
+      "170 BAGS",
+      "@170"
+     ]
+    ],
+    "sfx": [
+     [
+      "clunk",
+      "@sandbags",
+      0.6
+     ],
+     [
+      "clunk",
+      "@170",
+      0.6
+     ],
+     [
+      "clunk",
+      "@them",
+      0.6
+     ]
+    ]
+   },
+   {
+    "shot": "x-ray slow-mo: warhead hits bags, sand bursts, jet stops short",
+    "say": "The warhead now explodes in the sand, not on the steel.",
+    "post": 0.3,
+    "rate": 1.02,
+    "mus": "reveal",
+    "hit": "@explodes",
+    "keys": [
+     "SAND",
+     "STEEL"
+    ],
+    "stamps": [
+     [
+      "BOOM IN THE SAND",
+      "@sand",
+      null,
+      "green"
+     ]
+    ],
+    "fx": {
+     "flash": [
+      "@explodes"
+     ],
+     "shake": [
+      [
+       "@explodes",
+       0.6
+      ]
+     ]
+    },
+    "sfx": [
+     [
+      "blast",
+      "@explodes",
+      0.7
+     ],
+     [
+      "debris",
+      "@explodes",
+      0.5
+     ]
+    ]
+   },
+   {
+    "shot": "wide: he fires again, sand bursts off, tank rolls on",
+    "say": [
+     "Same hedge.",
+     0.25,
+     "Same shot."
+    ],
+    "pre": 0.2,
+    "post": 0.5,
+    "rate": 0.98,
+    "mus": "silence",
+    "hit": "@shot",
+    "keys": [
+     "SAME"
+    ],
+    "sfx": [
+     [
+      "blast",
+      "@shot",
+      0.7
+     ],
+     [
+      "debris",
+      "@shot",
+      0.5
+     ],
+     [
+      "engine",
+      0,
+      0.3
+     ]
+    ]
+   },
+   {
+    "shot": "sandbagged tanks roll past",
+    "say": [
+     "It didn't always work,",
+     0.15,
+     "but one unit said the bags saved at least eight tanks."
+    ],
+    "post": 0.3,
+    "rate": 1.06,
+    "mus": "resolve",
+    "keys": [
+     "EIGHT",
+     "SAVED"
+    ],
+    "stamps": [
+     [
+      "8 TANKS SAVED",
+      "@eight",
+      null,
+      "green"
+     ]
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.4
+     ],
+     [
+      "tracks",
+      0,
+      0.3
+     ]
+    ]
+   },
+   {
+    "shot": "hull sinks on its springs",
+    "say": "But all that sand weighed about three tons.",
+    "post": 0.25,
+    "rate": 1.02,
+    "mus": "tension",
+    "keys": [
+     "THREE",
+     "TONS"
+    ],
+    "stamps": [
+     [
+      "+3 TONS",
+      "@three",
+      null,
+      "red"
+     ]
+    ],
+    "sfx": [
+     [
+      "clunk",
+      "@three",
+      0.8
+     ]
+    ]
+   },
+   {
+    "shot": "engine deck smoking, crewman looks back",
+    "say": [
+     "General Patton hated it.",
+     0.15,
+     "It wore out engines."
+    ],
+    "post": 0.25,
+    "rate": 1.02,
+    "mus": "tension",
+    "keys": [
+     "PATTON",
+     "ENGINES"
+    ],
+    "sfx": [
+     [
+      "hiss",
+      "@engines",
+      0.4,
+      1.5
+     ],
+     [
+      "engine",
+      0,
+      0.3
+     ]
+    ]
+   },
+   {
+    "shot": "drone rises over sandbagged tank rolling on",
+    "say": [
+     "Still, many crews kept piling it on.",
+     0.2,
+     "Sand was better than nothing."
+    ],
+    "post": 1.2,
+    "rate": 1.0,
+    "mus": "resolve",
+    "keys": [
+     "SAND",
+     "NOTHING"
+    ],
+    "sfx": [
+     [
+      "engine",
+      0,
+      0.3
+     ],
+     [
+      "tracks",
+      0,
+      0.2
+     ]
+    ]
+   }
+  ]
+ }
+}

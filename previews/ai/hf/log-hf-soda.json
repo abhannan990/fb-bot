@@ -1,0 +1,12 @@
+[
+ {
+  "name": "soda_open",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 28.3
+ },
+ {
+  "name": "soda_warm",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 40.3
+ }
+]

@@ -1,0 +1,104 @@
+{
+ "title": "Tropical Cyclone Bertrand: 240 km/h winds right now #shorts",
+ "description": "Something huge is spinning over the Indian Ocean right now, and it has a name: Bertrand.\n\nDrawn from live data (NASA EONET), as of 09 Dec 2026 13:15 UTC.\nGlobe imagery: NASA Blue Marble. Narration voice is AI-generated.\n\n#TropicalCycloneBertrand #storm #stormtoday #spacenews #shorts #science",
+ "tags": [
+  "Tropical Cyclone Bertrand",
+  "storm",
+  "storm today",
+  "space news",
+  "earth today",
+  "science news",
+  "live data",
+  "shorts",
+  "earth and space today",
+  "science news",
+  "shorts"
+ ],
+ "writer": "built-in",
+ "seconds": 45.2,
+ "script": [
+  {
+   "type": "hook",
+   "say": "Something huge is spinning over the Indian Ocean right now, and it has a name: Bertrand."
+  },
+  {
+   "type": "where",
+   "say": "Bertrand was last fixed about 1,400 kilometres southeast of the Maldives, and it's heading southwest."
+  },
+  {
+   "type": "swirl",
+   "say": "Storms like this feed on warm ocean water, pulling bands of cloud into a tight spiral around a calm eye."
+  },
+  {
+   "type": "stat",
+   "stat": "wind_kmh",
+   "say": "Its sustained winds are around 240 kilometres per hour, that's 150 miles per hour, which makes it as strong as a Category 4 hurricane."
+  },
+  {
+   "type": "gauge",
+   "say": "That's Category 4 out of 5 on the hurricane wind scale, a level where forecasters warn that catastrophic damage will occur if it reaches land."
+  },
+  {
+   "type": "outro",
+   "say": "Should we keep tracking Bertrand tomorrow? Tell me in the comments, and follow for daily Earth and space updates."
+  }
+ ],
+ "facts": {
+  "kind": "storm",
+  "event": "Tropical Cyclone Bertrand",
+  "name": "Tropical Cyclone Bertrand",
+  "winds": "240 kilometres per hour, that's 150 miles per hour",
+  "strength": "as strong as a Category 4 hurricane",
+  "scale_meaning": "catastrophic damage will occur",
+  "scale_note": "Category 4 out of 5 on the hurricane wind scale",
+  "where": "over the Indian Ocean",
+  "nearest_land": "the Maldives",
+  "position": "about 1,400 kilometres southeast of the Maldives",
+  "latest_position_observed": "about 7 hours ago (09 December 2026, 06:00 UTC)",
+  "heading": "southwest",
+  "stats": {
+   "wind_kmh": [
+    "240 KM/H",
+    "sustained winds"
+   ],
+   "wind_mph": [
+    "150 MPH",
+    "sustained winds"
+   ],
+   "land_km": [
+    "1,400 KM",
+    "from the Maldives"
+   ]
+  },
+  "gauge": {
+   "label": "hurricane scale",
+   "min": 0,
+   "max": 5,
+   "value": 4,
+   "show": "CATEGORY 4",
+   "ticks": [
+    [
+     1,
+     "1"
+    ],
+    [
+     2,
+     "2"
+    ],
+    [
+     3,
+     "3"
+    ],
+    [
+     4,
+     "4"
+    ],
+    [
+     5,
+     "5"
+    ]
+   ]
+  },
+  "place_short": "Indian Ocean"
+ }
+}

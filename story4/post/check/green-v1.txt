@@ -1,0 +1,10 @@
+blob e3a6c1953e-ef3cb243 previews/reels3/green-v1.mp4
+{"file": "green-v1.mp4", "dur": 35.08, "fps": 24.0, "frames": 842, "res_med": -1.59, "soft_frac": 0.972, "luma_med": 90.8, "dark_frac": 0.015, "black_run_s": 0.0, "noise_med": 1.25, "noisy_frac": 0.011, "still_run_s": 0.62, "first_s_motion": 3.12, "first_s_cut": false, "shots": 10, "avg_shot_s": 3.51, "flicker_max": 25.6, "ui_text_frac": 0.947, "text_cut_frac": 0.004, "lufs": -14.4, "start_db": -14.6, "pass": false}
+FAIL green-v1.mp4
+  - FAIL SOFT/BLURRY: 97% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
+  - FAIL TEXT UNDER SHORTS BUTTONS: 95% of frames
+  - FAIL NO BLUNDER REVIEW: write story4/post/check/green-v1.review.md (see growth-rules)
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/green-v1.clip.json (props/straps inside skin)
+  - FAIL LENGTH 35.08 s: explainers 18-35 s, story reels 55-90 s (--profile story); 36-54 s is the dead zone
+  - warn SLOW EDIT: average shot 3.51 s
+  - warn FLICKER: brightness jump 25.6 without a cut

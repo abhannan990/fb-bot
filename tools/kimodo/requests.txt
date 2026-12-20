@@ -1,0 +1,51 @@
+# setup fixed 15 Dec 18:15 UTC
+# Typed mocap for reels. Push this file (add lines) -> workflow kimodo.yml makes reels3/lib/mocap/kimodo/<name>.bvh (skips names that exist).
+# name | seconds | prompt   (describe one person's body motion in plain English; 2-10 s; Kimodo-SOMA-RP, NVIDIA Open Model License = commercial OK)
+wake_phone | 6 | A person lying in bed on their back slowly reaches to the side, picks up a phone and holds it above the face.
+sit_shock | 6 | A person sits on the edge of a bed looking at a phone in the right hand, then flinches back in shock and covers the mouth with the left hand.
+look_corner | 5 | A person stands still, slowly turns the head and upper body to the left to look at something, then freezes.
+tape_camera | 6 | A person stands at a desk, picks up a small object with both hands and presses it carefully with the thumbs.
+walk_in | 6 | A person walks into a room, stops, and looks around slowly.
+laptop_type | 6 | A person sits at a desk and types on a laptop, then stops and leans toward the screen.
+coin_look | 6 | A person stands holding a small object in the right hand, raises it close to the face and looks at it closely, turns it slowly, then looks up and smiles.
+coin_feel | 5 | A person stands with eyes closed, rubbing a small object between the fingers of the right hand held at chest height, head tilted slightly, concentrating.
+fb_kick | 4 | A person stands still, takes two short steps forward and kicks a ball on the ground hard with the right foot, then stops and watches it.
+fb_squeeze | 6 | A person stands holding a ball in front of the chest with both hands, squeezes it twice with the fingers, then tilts the head with a puzzled look.
+fb_shrug | 4 | A person stands with hands in pockets, then lifts both shoulders and opens both hands outward in a big shrug.
+fb_coldhands | 5 | A person stands shivering in the cold, rubs both hands together quickly, then blows warm air into the cupped hands.
+fb_bounce | 6 | A person stands holding a ball with both hands, drops it to bounce it on the floor, catches it, then pumps one fist in excitement.
+bw_headshake | 5 | A woman stands looking at a wall, frowns, slowly shakes her head no and folds her arms.
+bw_lappop | 6 | A woman sits on a chair with something flat on her lap, presses it with both thumbs again and again, then laughs and leans back.
+bw_look | 5 | A woman stands still, leans forward a little to look closely at something at chest height, then straightens up surprised.
+ck_bite | 6 | A man stands, lifts his right hand to his mouth, takes a quick bite and chews, then freezes with his shoulders up in shock.
+ck_fan | 6 | A man stands in panic, quickly fans his open mouth with his right hand, bounces from foot to foot and stamps one foot.
+ck_cough | 5 | A man stands, suddenly coughs hard and bends forward, one hand on his chest, then straightens up gasping.
+ck_relief | 6 | A man stands bent forward with his hands on his knees, then straightens up slowly, exhales in relief, drops his shoulders and wipes his forehead with the back of his hand.
+ck_ask | 5 | A man stands facing forward, shrugs, opens both palms toward the viewer and tilts his head as if asking a question, then points forward.
+mt_lookbox | 5 | A man stands holding a small box in his left hand at chest height, looks down at it, tilts his head curiously, then looks up and smiles.
+mt_strike | 4 | A man stands and makes one quick striking motion with his right hand across his left hand held at chest height, then pulls the right hand back and up.
+ck_drink | 6 | A man stands, grabs a glass from the table in front of him with his right hand, raises it to his mouth and drinks fast in big gulps with his head tilted back, then lowers it.
+st_duck | 6 | A soldier stands in a deep hole, looks around nervously, then suddenly ducks down fast as if a loud explosion went off nearby, hunches his shoulders and covers the top of his head with both hands, then slowly straightens up again.
+st_peek | 6 | A soldier stands low and tense, slowly raises his head to peek forward, looks left, then right, then back forward, breathing heavily.
+jp_ride | 6 | A man sits upright on a car seat as a passenger with his hands resting on his thighs, his body bouncing gently over a bumpy road, he looks left at the fields, then forward, then right.
+jp_drive | 6 | A man sits upright on a car seat driving, both hands holding a steering wheel in front of his chest, turning it slightly left and right, his body bouncing gently over a bumpy road.
+tc_grab | 5 | A young soldier lunges forward through knee-deep water, grabs the collar of a man in front of him with both hands and wrestles him violently, pushing and twisting, both bodies straining.
+tc_shoved | 5 | A young soldier is grabbed by the collar and violently shoved backward, he struggles, pushes back with both hands against the attacker's chest, twists free and stumbles backward.
+tc_photo | 6 | A young soldier bends down slowly, picks up a small paper photo from the ground with his right hand, straightens up and holds it in front of his face with both hands, looking at it sadly, his shoulders sinking.
+tc_drag | 6 | A man bends forward, grabs something heavy on the ground in front of him with both hands and walks backward slowly, dragging it with great effort.
+vb_climbdown | 5 | A soldier stands on a raised ledge at waist height, turns around, sits on the edge, then jumps down to the ground, landing with bent knees, and stands up stretching his back.
+vb_duckrun | 5 | A soldier standing relaxed hears a loud explosion, flinches and ducks with both arms over his head, then turns and runs fast away in a crouch.
+vb_point | 5 | A soldier suddenly points up and to his left with his right arm outstretched, shouting, his left hand waving others forward, his body tense and urgent.
+vb_dive | 4 | A man runs two steps and throws himself forward onto the ground, landing flat on his stomach with his arms covering his head.
+vb_smoke | 6 | A relaxed soldier stands leaning slightly, brings his right hand to his mouth as if smoking a cigarette, lowers it, laughs and talks with someone beside him, gesturing with his hand.
+# rerun 0342
+vb_radio | 5 | A soldier standing grabs a radio handset with his right hand, presses it to his ear and mouth and shouts urgently into it, leaning forward, his left hand pointing to the side.
+vb_run2 | 4 | A soldier sprints forward fast in panic, slightly crouched, looking back over his shoulder once.
+vb_crawlout | 5 | A man climbs up and out of a hatch, rolls over the edge, drops to the ground and crawls away quickly on hands and knees.
+# The War This Week ep1
+wtw_helpnote | 6 | A tired, cold man stands still and slowly lifts a sheet of paper high above his head with both hands, holds it up toward the sky and waves it gently side to side, looking up.
+wtw_handsup | 5 | A frightened man steps forward slowly and raises both hands high above his head, keeps them up and looks up at the sky.
+wtw_walkup | 8 | An exhausted man walks forward slowly with both hands raised above his head, stumbling a little, looking up now and then.
+wtw_trudge | 8 | An exhausted, cold man trudges forward slowly through deep snow, hunched over, arms hanging, dragging his feet.
+wtw_shiver | 6 | A cold man sits on the ground hugging his knees to his chest and shivers, rocking slightly.
+wtw_kneel | 5 | An exhausted man walks two steps, drops to his knees and lowers his head with relief, hands on his thighs.

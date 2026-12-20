@@ -1,0 +1,12 @@
+[
+ {
+  "name": "nine_shock",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 22.2
+ },
+ {
+  "name": "nine_smirk",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "s": 23.2
+ }
+]

@@ -1,0 +1,4 @@
+# retry 1: Qwen 2511 fast edit + Wan2.2-Animate medium res with the Z-Image ref from mix1
+qedit.py nightface tools/probe/in/night-face.png Turn_this_3D_render_into_a_real_photograph_of_a_real_teenage_boy._Keep_the_exact_pose,_framing,_clothes,_hair_and_lighting._Natural_skin_pores,_real_hair,_film_grain.
+animate.py nightface tools/probe/in/night-face.mp4 previews/probe/mix1/ref-nightface.png swap 2 Medium_Res
+zimage.py teen candid_photo_of_a_16_year_old_boy_in_his_bedroom_at_night,_looking_at_his_phone,_scared,_phone_light_on_his_face,_messy_hair,_hoodie,_35mm_photo,_film_grain

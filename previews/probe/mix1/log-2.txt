@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/runner/work/fb-bot/fb-bot/tools/probe/common.py", line 17, in timed
+    try: r = f(*a, **k); print('ok', round(time.time() - t, 1), 's'); return r
+             ^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gradio_client/client.py", line 606, in predict
+    ).result()
+      ^^^^^^^^
+gradio_client.exceptions.AppError: The requested GPU duration (240s) is larger than the maximum allowed
+FAIL 0.4 s AppError('The requested GPU duration (240s) is larger than the maximum allowed')

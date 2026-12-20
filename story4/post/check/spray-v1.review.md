@@ -1,0 +1,13 @@
+# spray-v1 blunder review (Claude, 16 Dec, full reelcheck sheet + DPR 1.5 stills)
+- 0.0-0.9 low macro along the foam line, bubbles popping, hook "WHY DOES IT VANISH?" top 5%: OK (fixed: hook 54 px ran to the edge, now 46 px; leg cut into frame, camera moved along the line).
+- 0.9-1.7 the wall behind the line: OK (fixed: hook covered both faces; camera raised and pulled back).
+- 1.7-3.4 wall creeps forward (Kimodo fb_creep), front: OK. Removed the goal-net wireframe and ad-board text (read as cut-off text at the edge).
+- 3.4-4.5 side angle, both players stepping forward: OK (fixed: first try was a close of boots with heads cut off).
+- 4.5-6.4 referee crouch-walks, can in his right hand, spray stream onto the line, 9.15 METRES: OK (fixed: Kimodo fb_spray stood upright with the can at chest height -> Quaternius crouch walk + manual travel; can held in the palm, body on the ball side so he never walks through the wall).
+- 6.4-8.2 low close: can, mist stream, foam line growing: OK (slightly soft at 7.0-7.5, readable).
+- 8.2-12.0 x-ray can, WATER -> WATER + GAS -> WATER + GAS + SOAP builds with the voice: OK.
+- 12.0-15.8 nozzle foam jet, bubbles grow, TINY BUBBLES: OK.
+- 15.8-17.9 macro bubbles on grass popping with droplets, POP!: OK.
+- 17.9-20.4 the wall with the line fading, then bare grass, loops to frame 1: OK (fixed: high camera cut the players' heads off).
+- Mouths neutral, no teeth issues, no limbs through props. Facts: ~80% water, ~17% butane, ~1% surfactant; line gone in about a minute (Wikipedia Vanishing spray; LiveScience 2014).
+- Story complete: why does the referee's line vanish? -> walls kept creeping, so refs spray a line; the can is water + a little gas + soap, the gas puffs it into tiny bubbles -> the bubbles pop and in about a minute the line is gone (loops to "This white line is about to vanish"). 63 words, re-watched 16 Dec 11:10 UTC: no abrupt ending, every step shown on screen.

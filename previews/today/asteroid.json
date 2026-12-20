@@ -1,0 +1,78 @@
+{
+ "title": "Asteroid 2026 XZ2 passes closer than the Moon #shorts",
+ "description": "In about 11 hours, a small asteroid will slip between Earth and the Moon.\n\nDrawn from live data (NASA/JPL Center for Near-Earth Object Studies), as of 09 Dec 2026 13:21 UTC.\nGlobe imagery: NASA Blue Marble. Narration voice is AI-generated.\n\n#Asteroid2026XZ2 #asteroid #asteroidtoday #spacenews #shorts #science",
+ "tags": [
+  "Asteroid 2026 XZ2",
+  "asteroid",
+  "asteroid today",
+  "space news",
+  "earth today",
+  "science news",
+  "live data",
+  "shorts",
+  "earth and space today",
+  "science news",
+  "shorts"
+ ],
+ "writer": "built-in",
+ "seconds": 50.0,
+ "script": [
+  {
+   "type": "hook",
+   "say": "In about 11 hours, a small asteroid will slip between Earth and the Moon."
+  },
+  {
+   "type": "orbit",
+   "say": "It's called 2026 XZ2, and at its closest, at 23:47 UTC, it will be about 270,000 kilometres away, only about 70 percent of the distance to the Moon."
+  },
+  {
+   "type": "stat",
+   "stat": "speed_kmh",
+   "say": "It's flying at 10.9 kilometres per second, about 39,000 kilometres per hour, fast enough to fly from London to New York in about 9 minutes."
+  },
+  {
+   "type": "size",
+   "say": "But it's only about 4 metres across, about the size of a car, so it's too small to be dangerous, because a rock this size would break up high in the atmosphere."
+  },
+  {
+   "type": "flyby",
+   "say": "And here's the wild part: astronomers only spotted it in the first half of December 2026."
+  },
+  {
+   "type": "outro",
+   "say": "How many of these do you think pass us every year? Tell me in the comments, and follow for daily Earth and space updates."
+  }
+ ],
+ "facts": {
+  "kind": "asteroid",
+  "event": "Asteroid 2026 XZ2",
+  "time_utc": "09 December 2026, 23:47 UTC",
+  "timing": "in about 11 hours from now (has not happened yet)",
+  "name": "2026 XZ2",
+  "closest_approach": "09 December 2026, 23:47 UTC",
+  "distance": "about 270,000 kilometres",
+  "moon_distance": "384,400 kilometres",
+  "compared_with_moon": "about 70 percent of the distance to the Moon",
+  "speed": "10.9 kilometres per second, about 39,000 kilometres per hour",
+  "size_estimate": "about 4 metres across (estimated from its brightness)",
+  "size_word": "small",
+  "danger": "too small to be dangerous, because a rock this size would break up high in the atmosphere",
+  "discovered": "in the first half of December 2026",
+  "size_compared": "about the size of a car",
+  "distance_compared": "about 7 times around Earth's equator",
+  "speed_compared": "fast enough to fly from London to New York in about 9 minutes",
+  "subs": {
+   "speed_kmh": "LONDON TO NEW YORK IN 9 MIN"
+  },
+  "stats": {
+   "dist_km": [
+    "270,000 KM",
+    "from Earth"
+   ],
+   "speed_kmh": [
+    "39,000 KM/H",
+    "speed"
+   ]
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-f-size-five",
+ "channel": "football",
+ "title": "What 'Size 5' on a Football Means",
+ "description": "A size 5 is the official ball for players aged about 12 and over. The Laws of the Game say it must be 68-70 cm around and weigh 410-450 g at the start of the match. Kids use smaller size 3 and 4 balls that are easier to kick and control.\n\nWhat size ball did you grow up kicking?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "football",
+  "size 5 ball",
+  "football rules",
+  "football facts"
+ ],
+ "look": "sunny",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 114
+ },
+ "story": "What does size 5 mean? -> official adult ball -> 68-70 cm, 410-450 g -> smaller sizes for kids",
+ "beats": [
+  {
+   "text": "What does size five printed on a football actually mean?",
+   "scene": "pair",
+   "a": "football",
+   "b": "emoji:5️⃣",
+   "op": "=",
+   "label": "WHAT IS SIZE 5?"
+  },
+  {
+   "text": "It's the official ball for teens and adults.",
+   "scene": "hero",
+   "a": "football",
+   "tag": "SIZE 5",
+   "word": "official"
+  },
+  {
+   "text": "The rules say it must be sixty-eight to seventy centimetres around.",
+   "scene": "zoom",
+   "a": "football",
+   "tag": "70 cm",
+   "word": "seventy"
+  },
+  {
+   "text": "And it must weigh about as much as a can of beans.",
+   "scene": "swap",
+   "a": "kitchen scale",
+   "b": "soda can",
+   "word": "weigh"
+  },
+  {
+   "text": "Little kids play with size three or four.",
+   "scene": "count",
+   "a": "football",
+   "n": 6,
+   "tag": "3 & 4",
+   "word": "three"
+  },
+  {
+   "text": "Smaller balls are easier to kick and control.",
+   "scene": "stamp",
+   "a": "emoji:🦶",
+   "stamp": "EASY",
+   "word": "easier",
+   "color": "#2fae5d"
+  },
+  {
+   "text": "So next time you pick one up, check for size five...",
+   "scene": "hero",
+   "a": "football",
+   "tag": "SIZE 5",
+   "word": "five"
+  }
+ ]
+}

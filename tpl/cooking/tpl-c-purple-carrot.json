@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-purple-carrot",
+ "channel": "cooking",
+ "title": "Carrots Weren't Always Orange",
+ "description": "Early farmed carrots were mostly purple or yellow. In the 1600s, Dutch growers bred orange carrots, which were sweeter and more reliable, and they spread across Europe. Orange carrots get their colour from beta-carotene.\n\nWould you eat a purple carrot?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "carrots",
+  "food history",
+  "purple carrots",
+  "food facts"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 233,
+  "mode": "minor",
+  "bpm": 102
+ },
+ "story": "Why orange? -> carrots were purple/yellow -> Dutch bred orange in 1600s -> spread everywhere",
+ "beats": [
+  {
+   "text": "What colour were carrots before they were orange?",
+   "scene": "swap",
+   "a": "emoji:🥕",
+   "b": "emoji:🟣",
+   "word": "colour",
+   "label": "NOT ORANGE?"
+  },
+  {
+   "text": "Mostly purple and yellow.",
+   "scene": "pair",
+   "a": "emoji:🟣",
+   "b": "emoji:🟡",
+   "op": "+",
+   "word": "purple"
+  },
+  {
+   "text": "In the sixteen hundreds, Dutch farmers bred orange ones.",
+   "scene": "stamp",
+   "a": "emoji:🥕",
+   "stamp": "1600s",
+   "word": "Dutch",
+   "color": "#f08a24"
+  },
+  {
+   "text": "They were sweeter and grew more reliably.",
+   "scene": "hero",
+   "a": "emoji:🥕",
+   "tag": "SWEET",
+   "word": "sweeter"
+  },
+  {
+   "text": "Soon orange carrots spread across Europe.",
+   "scene": "count",
+   "a": "emoji:🥕",
+   "n": 20,
+   "tag": "EUROPE",
+   "word": "spread"
+  },
+  {
+   "text": "The colour comes from beta-carotene.",
+   "scene": "zoom",
+   "a": "molecule",
+   "tag": "BETA",
+   "word": "beta-carotene"
+  },
+  {
+   "text": "So purple was first, and that's the colour carrots were before...",
+   "scene": "hero",
+   "a": "emoji:🟣",
+   "tag": "PURPLE",
+   "word": "purple"
+  }
+ ]
+}

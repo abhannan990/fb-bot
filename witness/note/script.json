@@ -1,0 +1,134 @@
+{
+ "title": "Can You Spot a Fake $100 Bill?",
+ "duration": 31.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Someone just paid with this hundred. Is it fake?",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "A real one hides secrets. Let's check.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Tilt it. A blue ribbon is woven into the paper,",
+   "at": 4.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "and its bells flip into hundreds as you move it.",
+   "at": 7.8,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "This one? Just printed. Nothing moves.",
+   "at": 10.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The copper bell in the inkwell should turn green.",
+   "at": 12.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It stays copper.",
+   "at": 15.6,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Hold it to the light. A ghost of Franklin should appear.",
+   "at": 17.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "And under a U V lamp, a hidden thread glows pink.",
+   "at": 20.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "Nothing. It is fake!",
+   "at": 23.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "Never hand it back. Keep it, and call the police.",
+   "at": 25.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "Now go check the hundreds in your wallet.",
+   "at": 28.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

@@ -1,0 +1,2 @@
+bw_headshake | 5 | A woman stands looking at a wall, frowns, slowly shakes her head no and folds her arms.
+bw_lappop | 6 | A woman sits on a chair with something flat on her lap, presses it with both thumbs again and again, then laughs and leans back.

@@ -1,0 +1,10 @@
+blob 09cb7080bf-ef3cb243 previews/reels3/shred-v1.mp4
+{"file": "shred-v1.mp4", "dur": 39.0, "fps": 24.0, "frames": 936, "res_med": -1.43, "soft_frac": 0.994, "luma_med": 129.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.02, "noisy_frac": 0.0, "still_run_s": 0.33, "first_s_motion": 3.0, "first_s_cut": false, "shots": 18, "avg_shot_s": 2.17, "flicker_max": 19.3, "ui_text_frac": 0.913, "text_cut_frac": 0.067, "lufs": -14.6, "start_db": -18.4, "pass": false}
+FAIL shred-v1.mp4
+  - FAIL SOFT/BLURRY: 99% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
+  - FAIL TEXT UNDER SHORTS BUTTONS: 91% of frames
+  - FAIL TEXT CUT OFF at the frame edge in 7% of frames (words/banners run off screen)
+  - FAIL NO BLUNDER REVIEW: write story4/post/check/shred-v1.review.md (see growth-rules)
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/shred-v1.clip.json (props/straps inside skin)
+  - FAIL LENGTH 39.0 s: explainers 18-35 s, story reels 55-90 s (--profile story); 36-54 s is the dead zone
+  - warn FLICKER: brightness jump 19.3 without a cut

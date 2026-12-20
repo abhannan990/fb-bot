@@ -1,0 +1,134 @@
+{
+ "title": "You Hear the Bullet Before the Gun. Why?",
+ "duration": 38.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Under fire, you hear the bullet before you hear the gun that fired it. How?",
+   "at": 0.3,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Sound moves at about three hundred and forty metres a second.",
+   "at": 4.0,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But a rifle bullet flies more than twice as fast.",
+   "at": 7.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "It outruns its own bang.",
+   "at": 10.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "As it rips through the air, it drags a cone of shock wave behind it, like the wake of a boat.",
+   "at": 12.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "When that cone sweeps over you, you hear a sharp crack.",
+   "at": 16.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The real bang from the muzzle, the thump, is still on its way.",
+   "at": 19.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And the crack lies. It seems to come from the side, not from the gun.",
+   "at": 22.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "So soldiers wait for the thump, and count the gap.",
+   "at": 25.5,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "One second between crack and thump? The shooter is about six hundred metres away.",
+   "at": 28.5,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "No gap at all? Then the shooter is close.",
+   "at": 32.5,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "Would you trust the crack, or wait for the thump? Tell me in the comments.",
+   "at": 34.5,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_daniel",
+   1.0
+  ]
+ },
+ "fx": {}
+}

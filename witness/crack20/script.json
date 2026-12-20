@@ -1,0 +1,104 @@
+{
+ "title": "Why You Hear a Bullet Before the Gun",
+ "duration": 19.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "You hear the bullet before the gun.",
+   "at": 0.15,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Sound moves at three hundred forty metres a second.",
+   "at": 2.3,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A rifle bullet flies more than twice as fast.",
+   "at": 4.9,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So it outruns its own bang,",
+   "at": 7.3,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "and drags a cone of shock wave behind it.",
+   "at": 8.9,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "That cone hits you first. Crack!",
+   "at": 11.1,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The real bang, the thump, comes later.",
+   "at": 13.1,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "One second gap? The shooter is six hundred metres away.",
+   "at": 15.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "That's why, under fire,",
+   "at": 18.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_daniel",
+   1.0
+  ]
+ },
+ "fx": {}
+}

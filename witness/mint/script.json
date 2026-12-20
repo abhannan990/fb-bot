@@ -1,0 +1,134 @@
+{
+ "title": "America Paid Almost 4 Cents for Every Penny",
+ "duration": 32.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This is one of the last pennies America will ever make.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In November 2025, the Mint stopped, after 232 years.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Here's how a coin is born.",
+   "at": 5.6,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "It starts as a metal coil, fifteen hundred feet long.",
+   "at": 7.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "A press punches out fourteen thousand blanks every minute.",
+   "at": 10.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "They bake in a furnace at sixteen hundred degrees,",
+   "at": 13.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "then a machine squeezes a rim around the edge.",
+   "at": 15.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Then, BANG! Up to a hundred tons of force stamp the design.",
+   "at": 18.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "One press can strike seven hundred fifty coins a minute.",
+   "at": 21.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "Bad coins get crushed in a machine called the waffler!",
+   "at": 23.6,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 21
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "So why stop? Each penny cost almost four cents to make.",
+   "at": 26.4,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "But don't throw yours away. They're still real money.",
+   "at": 29.4,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.3,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

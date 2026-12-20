@@ -1,0 +1,71 @@
+{
+ "reel": "tpl-f-red-yellow",
+ "channel": "football",
+ "title": "A Traffic Light Gave Us Red Cards",
+ "description": "After confusion over bookings at the 1966 World Cup, English referee Ken Aston was driving through London when a traffic light changed. Yellow became caution and red meant off. The cards were first used at the 1970 World Cup in Mexico.\n\nWhich card did you see last weekend?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "football",
+  "red card",
+  "yellow card",
+  "football history"
+ ],
+ "look": "night",
+ "music": {
+  "root": 165,
+  "mode": "minor",
+  "bpm": 118
+ },
+ "story": "Where did red cards come from? -> 1966 booking confusion -> ref saw a traffic light -> cards since 1970",
+ "beats": [
+  {
+   "text": "Why does football use a red card and a yellow card?",
+   "scene": "pair",
+   "a": "emoji:🟨",
+   "b": "emoji:🟥",
+   "op": "OR",
+   "label": "WHERE CARDS CAME FROM"
+  },
+  {
+   "text": "At the nineteen sixty-six World Cup, players didn't know they'd been booked.",
+   "scene": "stamp",
+   "a": "rule book",
+   "stamp": "1966",
+   "word": "booked"
+  },
+  {
+   "text": "Some found out from the next day's newspaper.",
+   "scene": "zoom",
+   "a": "envelope",
+   "tag": "BOOKED?",
+   "word": "newspaper"
+  },
+  {
+   "text": "A referee was driving home when a traffic light changed.",
+   "scene": "hero",
+   "a": "emoji:🚦",
+   "word": "traffic"
+  },
+  {
+   "text": "Yellow means careful. Red means stop.",
+   "scene": "swap",
+   "a": "emoji:🟨",
+   "b": "emoji:🟥",
+   "word": "Red"
+  },
+  {
+   "text": "The cards were first shown at the nineteen seventy World Cup.",
+   "scene": "count",
+   "a": "football",
+   "n": 7,
+   "tag": "1970",
+   "word": "seventy"
+  },
+  {
+   "text": "That's how a traffic light became a red card...",
+   "scene": "hero",
+   "a": "emoji:🟥",
+   "tag": "OFF",
+   "word": "red"
+  }
+ ]
+}

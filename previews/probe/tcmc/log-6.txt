@@ -1,0 +1,3 @@
+HF_TOKEN set: True
+ok 15.8 s
+saved previews/probe/tcmc/zimg-hand1.png 875542

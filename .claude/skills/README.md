@@ -1,0 +1,3 @@
+# Installed skill packs (both MIT)
+- 96 Blender skills from github.com/arjun988/blender-skills (LICENSE-blender-skills). They are written for Blender MCP; here we run Blender headless (bpy), so use them as art-direction and technique guides.
+- anim-* skills from github.com/artemnovitckii/claude-animation-skills (LICENSE-claude-animation-skills): three.js / GSAP reel engines. Their shared kit is in tools/anim-kit (the skills expect it at ../../kit: use KIT=tools/anim-kit). In the cloud sandbox: no GPU, so render with GL=swiftshader (~1 s a frame at 720x1280) and link the preinstalled Playwright instead of installing 1.49.1.

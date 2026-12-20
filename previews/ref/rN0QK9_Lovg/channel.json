@@ -1,0 +1,49 @@
+{
+ "kind": "youtube#channelListResponse",
+ "etag": "OQKrTrpd7h0xHL4qpn3Npc9ohq0",
+ "pageInfo": {
+  "totalResults": 1,
+  "resultsPerPage": 5
+ },
+ "items": [
+  {
+   "kind": "youtube#channel",
+   "etag": "RPRIB-JUKyJ6K2lDu_yzPJYeFtU",
+   "id": "UCrTrOPv7q2ab6_IRwX6EJHA",
+   "snippet": {
+    "title": "PadhaDo",
+    "description": "Hello Everyone Welcome to PadhaDo...\n\nMilestone's  - \n100 Subscriber - 10/06/25\n1000 Subscriber - Up to you... ",
+    "customUrl": "@padhadovashu",
+    "publishedAt": "2025-04-30T23:32:56.78893Z",
+    "thumbnails": {
+     "default": {
+      "url": "https://yt3.ggpht.com/kvKso6obrpjVsn32BtDDXkgOcVF_9WGpIPAiJEQ18memxMGTXW0yU4k8ath8JkucIyO34Szs=s88-c-k-c0x00ffffff-no-rj",
+      "width": 88,
+      "height": 88
+     },
+     "medium": {
+      "url": "https://yt3.ggpht.com/kvKso6obrpjVsn32BtDDXkgOcVF_9WGpIPAiJEQ18memxMGTXW0yU4k8ath8JkucIyO34Szs=s240-c-k-c0x00ffffff-no-rj",
+      "width": 240,
+      "height": 240
+     },
+     "high": {
+      "url": "https://yt3.ggpht.com/kvKso6obrpjVsn32BtDDXkgOcVF_9WGpIPAiJEQ18memxMGTXW0yU4k8ath8JkucIyO34Szs=s800-c-k-c0x00ffffff-no-rj",
+      "width": 800,
+      "height": 800
+     }
+    },
+    "localized": {
+     "title": "PadhaDo",
+     "description": "Hello Everyone Welcome to PadhaDo...\n\nMilestone's  - \n100 Subscriber - 10/06/25\n1000 Subscriber - Up to you... "
+    },
+    "country": "IN"
+   },
+   "statistics": {
+    "viewCount": "2769227",
+    "subscriberCount": "39500",
+    "hiddenSubscriberCount": false,
+    "videoCount": "14"
+   }
+  }
+ ]
+}

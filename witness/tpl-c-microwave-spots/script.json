@@ -1,0 +1,55 @@
+{
+ "title": "Why Microwaves Leave Cold Spots",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why is your microwave food boiling on one side and icy on the other?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Microwaves bounce around inside the box.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "They make a pattern of strong and weak spots.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Food sitting on a weak spot barely heats.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "That's why the plate spins round and round.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "And why you're told to stir halfway.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Because microwaves leave cold spots...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}

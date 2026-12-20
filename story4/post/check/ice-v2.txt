@@ -1,0 +1,5 @@
+blob e90de16fd0-ef3cb243-r previews/reels3/ice-v2.mp4
+{"file": "ice-v2.mp4", "dur": 24.37, "fps": 30.0, "frames": 731, "res_med": -0.74, "soft_frac": 0.0, "luma_med": 107.9, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.64, "noisy_frac": 0.0, "still_run_s": 0.03, "first_s_motion": 8.34, "first_s_cut": true, "shots": 16, "avg_shot_s": 1.52, "flicker_max": 31.8, "ui_text_frac": 0.041, "text_cut_frac": 0.0, "lufs": -13.9, "start_db": -15.2, "pass": false}
+FAIL ice-v2.mp4
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/ice-v2.clip.json (props/straps inside skin)
+  - warn FLICKER: brightness jump 31.8 without a cut

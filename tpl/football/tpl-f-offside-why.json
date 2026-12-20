@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-f-offside-why",
+ "channel": "football",
+ "title": "Offside Was Invented to Stop Goal-Hanging",
+ "description": "Early football rules in England stopped attackers from waiting near the goal for an easy tap-in, known as goal-hanging. The 1863 Football Association rules included an offside law, and it has changed many times since. Today you are offside if you are nearer the goal line than the ball and the second-last defender when the ball is played to you.\n\nShould offside be scrapped?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "offside rule",
+  "football rules",
+  "football history",
+  "football facts"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 122
+ },
+ "story": "Why offside? -> stop goal-hanging -> 1863 rule -> keeps the game moving",
+ "beats": [
+  {
+   "text": "Why can't a striker just wait next to the goal?",
+   "scene": "swap",
+   "a": "goal",
+   "b": "red x",
+   "word": "wait",
+   "label": "WHY OFFSIDE?"
+  },
+  {
+   "text": "Early players tried it. It was called goal-hanging.",
+   "scene": "stamp",
+   "a": "goal",
+   "stamp": "CHEAT",
+   "word": "goal-hanging",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Games became long kicks to the lazy player up front.",
+   "scene": "zoom",
+   "a": "emoji:🥱",
+   "word": "lazy"
+  },
+  {
+   "text": "So the rules of 1863 included an offside law.",
+   "scene": "hero",
+   "a": "rule book",
+   "tag": "1863",
+   "word": "offside"
+  },
+  {
+   "text": "You need two defenders level or nearer the goal than you.",
+   "scene": "count",
+   "a": "emoji:🧍",
+   "n": 2,
+   "tag": "2",
+   "word": "two"
+  },
+  {
+   "text": "That forces teams to pass and move up together.",
+   "scene": "pair",
+   "a": "football",
+   "b": "emoji:🏃",
+   "op": "->",
+   "word": "pass"
+  },
+  {
+   "text": "That's why a striker can't just wait by the goal...",
+   "scene": "hero",
+   "a": "goal",
+   "tag": "OFFSIDE",
+   "word": "wait"
+  }
+ ]
+}

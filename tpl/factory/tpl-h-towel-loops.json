@@ -1,0 +1,72 @@
+{
+ "reel": "tpl-h-towel-loops",
+ "channel": "factory",
+ "title": "Why Towels Are Covered in Tiny Loops",
+ "description": "Bath towels are woven from terry cloth, with thousands of small cotton loops sticking out. The loops give the towel a huge surface for water to cling to, and cotton fibres soak it up. A flat cotton sheet the same size dries you far worse.\n\nFluffy towel or thin towel?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "towel",
+  "how it's made",
+  "cotton",
+  "everyday science"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 174,
+  "mode": "minor",
+  "bpm": 106
+ },
+ "story": "Why loops? -> thousands of loops = huge surface -> cotton soaks water into each one -> dries far better than flat cloth",
+ "beats": [
+  {
+   "text": "Why are towels covered in thousands of tiny loops?",
+   "scene": "zoom",
+   "a": "towel",
+   "label": "WHY TINY LOOPS?"
+  },
+  {
+   "text": "Each loop is a little bit of cotton thread.",
+   "scene": "hero",
+   "a": "cotton plant",
+   "tag": "COTTON",
+   "word": "cotton"
+  },
+  {
+   "text": "Together they make a huge surface for water to grab.",
+   "scene": "count",
+   "a": "water molecule",
+   "n": 20,
+   "tag": "HUGE AREA",
+   "word": "surface"
+  },
+  {
+   "text": "Cotton soaks water into every loop.",
+   "scene": "swap",
+   "a": "glass of water",
+   "b": "towel",
+   "word": "soaks"
+  },
+  {
+   "text": "A flat sheet of the same size can't hold as much.",
+   "scene": "pair",
+   "a": "towel",
+   "b": "emoji:📄",
+   "op": ">",
+   "word": "flat"
+  },
+  {
+   "text": "That's why towels feel fluffy and dry you fast.",
+   "scene": "stamp",
+   "a": "laundry basket",
+   "stamp": "DRY",
+   "word": "dry",
+   "color": "#1aa05a"
+  },
+  {
+   "text": "All thanks to those tiny loops...",
+   "scene": "hero",
+   "a": "towel",
+   "tag": "LOOPS",
+   "word": "loops"
+  }
+ ]
+}

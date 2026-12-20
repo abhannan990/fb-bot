@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-popping-candy",
+ "channel": "cooking",
+ "title": "What Makes Popping Candy Pop?",
+ "description": "Popping candy is made by mixing hot melted sugar with carbon dioxide gas under high pressure. When it cools, tiny bubbles of gas are trapped inside. Your spit melts the sugar, the bubbles burst out, and you hear and feel the pop.\n\nDid you ever try it with soda?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "popping candy",
+  "candy science",
+  "kitchen science",
+  "food facts"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 247,
+  "mode": "major",
+  "bpm": 124
+ },
+ "story": "Why does it pop? -> gas pressed into hot sugar -> trapped bubbles -> spit melts it, bubbles burst",
+ "beats": [
+  {
+   "text": "Why does popping candy crackle on your tongue?",
+   "scene": "swap",
+   "a": "candy box",
+   "b": "emoji:💥",
+   "word": "crackle",
+   "label": "WHY DOES IT POP?"
+  },
+  {
+   "text": "It starts as hot melted sugar.",
+   "scene": "hero",
+   "a": "emoji:🍬",
+   "tag": "SUGAR",
+   "word": "sugar"
+  },
+  {
+   "text": "Factories squeeze fizzy gas into it under huge pressure.",
+   "scene": "pair",
+   "a": "gas tank",
+   "b": "emoji:🍬",
+   "op": "->",
+   "word": "squeeze"
+  },
+  {
+   "text": "When it cools, tiny gas bubbles are locked inside.",
+   "scene": "count",
+   "a": "emoji:🫧",
+   "n": 20,
+   "tag": "TRAPPED",
+   "word": "locked"
+  },
+  {
+   "text": "Your spit melts the sugar walls.",
+   "scene": "zoom",
+   "a": "emoji:👅",
+   "tag": "MELT",
+   "word": "melts"
+  },
+  {
+   "text": "Each bubble bursts free with a tiny snap.",
+   "scene": "stamp",
+   "a": "emoji:💥",
+   "stamp": "POP",
+   "word": "snap",
+   "color": "#e45aa0"
+  },
+  {
+   "text": "Thousands of snaps at once, and that's the crackle on your tongue...",
+   "scene": "hero",
+   "a": "candy box",
+   "tag": "POP!",
+   "word": "crackle"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+blob 696297613b-ef3cb243-r previews/reels3/bread-v2.mp4
+{"file": "bread-v2.mp4", "dur": 24.13, "fps": 30.0, "frames": 724, "res_med": -0.68, "soft_frac": 0.0, "luma_med": 172.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.99, "noisy_frac": 0.0, "still_run_s": 0.03, "first_s_motion": 5.11, "first_s_cut": false, "shots": 11, "avg_shot_s": 2.19, "flicker_max": 19.4, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -14.4, "pass": true}
+PASS bread-v2.mp4
+  - warn FLICKER: brightness jump 19.4 without a cut

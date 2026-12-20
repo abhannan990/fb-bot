@@ -1,0 +1,189 @@
+{
+ "origin": [
+  356,
+  1470
+ ],
+ "scale": 1,
+ "faceSlot": "head",
+ "parts": [
+  {
+   "name": "legL",
+   "img": "legL.svg",
+   "pivot": [
+    320,
+    970
+   ],
+   "at": [
+    320,
+    970
+   ],
+   "parent": null,
+   "z": 1
+  },
+  {
+   "name": "legR",
+   "img": "legR.svg",
+   "pivot": [
+    384,
+    970
+   ],
+   "at": [
+    384,
+    970
+   ],
+   "parent": null,
+   "z": 1
+  },
+  {
+   "name": "torso",
+   "img": "torso.svg",
+   "pivot": [
+    356,
+    960
+   ],
+   "at": [
+    356,
+    960
+   ],
+   "parent": null,
+   "z": 5
+  },
+  {
+   "name": "hairBack",
+   "img": "hairBack.svg",
+   "pivot": [
+    358,
+    346
+   ],
+   "at": [
+    358,
+    346
+   ],
+   "parent": "head",
+   "z": 0
+  },
+  {
+   "name": "head",
+   "img": "head.svg",
+   "pivot": [
+    358,
+    346
+   ],
+   "at": [
+    358,
+    346
+   ],
+   "parent": "torso",
+   "z": 8
+  },
+  {
+   "name": "armL",
+   "img": "armL.svg",
+   "pivot": [
+    270,
+    408
+   ],
+   "at": [
+    270,
+    408
+   ],
+   "parent": "torso",
+   "z": 6
+  },
+  {
+   "name": "foreArmL",
+   "img": "foreArmL.svg",
+   "pivot": [
+    260,
+    612
+   ],
+   "at": [
+    260,
+    612
+   ],
+   "parent": "armL",
+   "z": 6
+  },
+  {
+   "name": "handL",
+   "img": "handL.svg",
+   "pivot": [
+    259,
+    788
+   ],
+   "at": [
+    259,
+    788
+   ],
+   "parent": "foreArmL",
+   "z": 7
+  },
+  {
+   "name": "armR",
+   "img": "armR.svg",
+   "pivot": [
+    444,
+    408
+   ],
+   "at": [
+    444,
+    408
+   ],
+   "parent": "torso",
+   "z": 3
+  },
+  {
+   "name": "foreArmR",
+   "img": "foreArmR.svg",
+   "pivot": [
+    454,
+    612
+   ],
+   "at": [
+    454,
+    612
+   ],
+   "parent": "armR",
+   "z": 3
+  },
+  {
+   "name": "handR",
+   "img": "handR.svg",
+   "pivot": [
+    455,
+    788
+   ],
+   "at": [
+    455,
+    788
+   ],
+   "parent": "foreArmR",
+   "z": 3
+  }
+ ],
+ "face": {
+  "eyes": [
+   0,
+   0
+  ],
+  "mouth": [
+   0,
+   0
+  ]
+ },
+ "mouths": {
+  "rest": "m_rest.svg",
+  "m": "m_m.svg",
+  "e": "m_e.svg",
+  "a": "m_a.svg",
+  "o": "m_o.svg"
+ },
+ "eyes": {
+  "open": "eyes_open.svg",
+  "closed": "eyes_closed.svg"
+ },
+ "extra": [
+  "handRopen.svg"
+ ],
+ "shared": true
+}

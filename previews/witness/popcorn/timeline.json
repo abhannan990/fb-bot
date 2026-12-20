@@ -1,0 +1,439 @@
+{
+ "duration": 22.586,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This tiny seed is about to explode.",
+   "start": 0.1,
+   "end": 2.975,
+   "words": [
+    {
+     "w": "This",
+     "s": 0.14,
+     "e": 0.455
+    },
+    {
+     "w": "tiny",
+     "s": 0.534,
+     "e": 0.849
+    },
+    {
+     "w": "seed",
+     "s": 0.927,
+     "e": 1.242
+    },
+    {
+     "w": "is",
+     "s": 1.321,
+     "e": 1.479
+    },
+    {
+     "w": "about",
+     "s": 1.557,
+     "e": 1.951
+    },
+    {
+     "w": "to",
+     "s": 2.03,
+     "e": 2.187
+    },
+    {
+     "w": "explode.",
+     "s": 2.266,
+     "e": 2.896
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Every popcorn kernel hides a drop of water inside.",
+   "start": 3.195,
+   "end": 6.316,
+   "words": [
+    {
+     "w": "Every",
+     "s": 3.235,
+     "e": 3.537
+    },
+    {
+     "w": "popcorn",
+     "s": 3.597,
+     "e": 4.02
+    },
+    {
+     "w": "kernel",
+     "s": 4.081,
+     "e": 4.443
+    },
+    {
+     "w": "hides",
+     "s": 4.504,
+     "e": 4.806
+    },
+    {
+     "w": "a",
+     "s": 4.866,
+     "e": 4.926
+    },
+    {
+     "w": "drop",
+     "s": 4.987,
+     "e": 5.229
+    },
+    {
+     "w": "of",
+     "s": 5.289,
+     "e": 5.41
+    },
+    {
+     "w": "water",
+     "s": 5.47,
+     "e": 5.772
+    },
+    {
+     "w": "inside.",
+     "s": 5.833,
+     "e": 6.256
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Heat it up, and that water turns to steam.",
+   "start": 6.536,
+   "end": 9.281,
+   "words": [
+    {
+     "w": "Heat",
+     "s": 6.576,
+     "e": 6.828
+    },
+    {
+     "w": "it",
+     "s": 6.891,
+     "e": 7.017
+    },
+    {
+     "w": "up,",
+     "s": 7.079,
+     "e": 7.268
+    },
+    {
+     "w": "and",
+     "s": 7.331,
+     "e": 7.52
+    },
+    {
+     "w": "that",
+     "s": 7.583,
+     "e": 7.834
+    },
+    {
+     "w": "water",
+     "s": 7.897,
+     "e": 8.212
+    },
+    {
+     "w": "turns",
+     "s": 8.275,
+     "e": 8.589
+    },
+    {
+     "w": "to",
+     "s": 8.652,
+     "e": 8.778
+    },
+    {
+     "w": "steam.",
+     "s": 8.841,
+     "e": 9.218
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But the shell is so hard, the steam can't get out.",
+   "start": 9.501,
+   "end": 11.76,
+   "words": [
+    {
+     "w": "But",
+     "s": 9.541,
+     "e": 9.672
+    },
+    {
+     "w": "the",
+     "s": 9.715,
+     "e": 9.846
+    },
+    {
+     "w": "shell",
+     "s": 9.889,
+     "e": 10.107
+    },
+    {
+     "w": "is",
+     "s": 10.15,
+     "e": 10.237
+    },
+    {
+     "w": "so",
+     "s": 10.281,
+     "e": 10.368
+    },
+    {
+     "w": "hard,",
+     "s": 10.411,
+     "e": 10.629
+    },
+    {
+     "w": "the",
+     "s": 10.672,
+     "e": 10.803
+    },
+    {
+     "w": "steam",
+     "s": 10.846,
+     "e": 11.064
+    },
+    {
+     "w": "can't",
+     "s": 11.107,
+     "e": 11.325
+    },
+    {
+     "w": "get",
+     "s": 11.369,
+     "e": 11.499
+    },
+    {
+     "w": "out.",
+     "s": 11.543,
+     "e": 11.717
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The pressure climbs to nine times the air around you.",
+   "start": 11.98,
+   "end": 11.98,
+   "words": [],
+   "dropped": true
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "At about a hundred and eighty degrees...",
+   "start": 11.98,
+   "end": 11.98,
+   "words": [],
+   "dropped": true
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "POP!",
+   "start": 11.98,
+   "end": 12.181,
+   "words": [
+    {
+     "w": "POP!",
+     "s": 12.02,
+     "e": 12.149
+    }
+   ]
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The shell cracks, and the soft starch blows up into foam.",
+   "start": 12.401,
+   "end": 16.398,
+   "words": [
+    {
+     "w": "The",
+     "s": 12.441,
+     "e": 12.646
+    },
+    {
+     "w": "shell",
+     "s": 12.714,
+     "e": 13.055
+    },
+    {
+     "w": "cracks,",
+     "s": 13.123,
+     "e": 13.601
+    },
+    {
+     "w": "and",
+     "s": 13.669,
+     "e": 13.874
+    },
+    {
+     "w": "the",
+     "s": 13.942,
+     "e": 14.146
+    },
+    {
+     "w": "soft",
+     "s": 14.215,
+     "e": 14.488
+    },
+    {
+     "w": "starch",
+     "s": 14.556,
+     "e": 14.965
+    },
+    {
+     "w": "blows",
+     "s": 15.033,
+     "e": 15.374
+    },
+    {
+     "w": "up",
+     "s": 15.443,
+     "e": 15.579
+    },
+    {
+     "w": "into",
+     "s": 15.647,
+     "e": 15.92
+    },
+    {
+     "w": "foam.",
+     "s": 15.988,
+     "e": 16.33
+    }
+   ]
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Forty times bigger, in a fraction of a second.",
+   "start": 16.618,
+   "end": 19.218,
+   "words": [
+    {
+     "w": "Forty",
+     "s": 16.658,
+     "e": 16.93
+    },
+    {
+     "w": "times",
+     "s": 16.985,
+     "e": 17.257
+    },
+    {
+     "w": "bigger,",
+     "s": 17.311,
+     "e": 17.693
+    },
+    {
+     "w": "in",
+     "s": 17.747,
+     "e": 17.856
+    },
+    {
+     "w": "a",
+     "s": 17.911,
+     "e": 17.965
+    },
+    {
+     "w": "fraction",
+     "s": 18.02,
+     "e": 18.455
+    },
+    {
+     "w": "of",
+     "s": 18.51,
+     "e": 18.619
+    },
+    {
+     "w": "a",
+     "s": 18.673,
+     "e": 18.728
+    },
+    {
+     "w": "second.",
+     "s": 18.782,
+     "e": 19.163
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "And the pop sound? That's the steam escaping.",
+   "start": 19.438,
+   "end": 22.236,
+   "words": [
+    {
+     "w": "And",
+     "s": 19.478,
+     "e": 19.658
+    },
+    {
+     "w": "the",
+     "s": 19.718,
+     "e": 19.898
+    },
+    {
+     "w": "pop",
+     "s": 19.958,
+     "e": 20.138
+    },
+    {
+     "w": "sound?",
+     "s": 20.197,
+     "e": 20.557
+    },
+    {
+     "w": "That's",
+     "s": 20.617,
+     "e": 20.977
+    },
+    {
+     "w": "the",
+     "s": 21.037,
+     "e": 21.217
+    },
+    {
+     "w": "steam",
+     "s": 21.277,
+     "e": 21.577
+    },
+    {
+     "w": "escaping.",
+     "s": 21.637,
+     "e": 22.176
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "Kernels that never pop are too dry, or their shell is cracked.",
+   "start": 22.586,
+   "end": 22.586,
+   "words": [],
+   "dropped": true
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "Sweet or salty popcorn? Tell me in the comments!",
+   "start": 22.586,
+   "end": 22.586,
+   "words": [],
+   "dropped": true
+  }
+ ],
+ "cut_of": "timeline_full.json"
+}

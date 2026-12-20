@@ -1,0 +1,1607 @@
+{
+ "total": 48.06143750000001,
+ "lead": 0.0,
+ "edit": 1,
+ "beats": [
+  {
+   "shot": "scope POV, enemy jumping in and out of the reticle",
+   "say": "Hit that tank.",
+   "pre": 0.15,
+   "post": 0.1,
+   "min": 1.6,
+   "rate": 1.12,
+   "mus": "drive",
+   "fx": {
+    "scope": 1,
+    "track": "TARGET"
+   },
+   "keys": [
+    "TANK"
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.55
+    ],
+    [
+     "tracks",
+     0,
+     0.35
+    ],
+    [
+     "clank",
+     0.35,
+     0.6
+    ],
+    [
+     "clank",
+     1.1,
+     0.5
+    ]
+   ],
+   "i": 0,
+   "start": 0.0,
+   "words": [
+    [
+     "Hit",
+     0.138,
+     0.241
+    ],
+    [
+     "that",
+     0.242,
+     0.407
+    ],
+    [
+     "tank.",
+     0.417,
+     0.758
+    ]
+   ],
+   "dur": 1.6,
+   "stamps": [],
+   "wl": {
+    "tank": 0.417,
+    "that": 0.242,
+    "hit": 0.138
+   }
+  },
+  {
+   "shot": "high behind our tank, enemy far away bracketed",
+   "say": "Two kilometres away.",
+   "post": 0.1,
+   "rate": 1.1,
+   "mus": "drive",
+   "fx": {
+    "track": "ENEMY",
+    "line": "2 KM"
+   },
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.45
+    ],
+    [
+     "tracks",
+     0,
+     0.3
+    ],
+    [
+     "whoosh",
+     -0.15,
+     0.5
+    ]
+   ],
+   "i": 1,
+   "start": 1.6,
+   "words": [
+    [
+     "Two",
+     1.582,
+     1.74
+    ],
+    [
+     "kilometres",
+     1.75,
+     2.202
+    ],
+    [
+     "away.",
+     2.202,
+     2.538
+    ]
+   ],
+   "dur": 1.8,
+   "stamps": [],
+   "wl": {
+    "away": 0.602,
+    "kilometres": 0.15,
+    "two": -0.018
+   }
+  },
+  {
+   "shot": "low ground camera, our tank roars past over a bump",
+   "say": "From a tank bouncing over rocks at fifty kilometres an hour.",
+   "post": 0.15,
+   "rate": 1.14,
+   "mus": "drive",
+   "stamps": [
+    [
+     "50 KM/H",
+     1.886
+    ]
+   ],
+   "keys": [
+    "BOUNCING",
+    "FIFTY"
+   ],
+   "pass": 1.886,
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.5
+    ],
+    [
+     "tracks",
+     0,
+     0.4
+    ],
+    [
+     "passby",
+     1.886,
+     0.9
+    ],
+    [
+     "clank",
+     1.225,
+     0.6
+    ]
+   ],
+   "i": 2,
+   "start": 3.4,
+   "words": [
+    [
+     "From",
+     3.385,
+     3.457
+    ],
+    [
+     "a",
+     3.457,
+     3.507
+    ],
+    [
+     "tank",
+     3.507,
+     3.843
+    ],
+    [
+     "bouncing",
+     3.853,
+     4.31
+    ],
+    [
+     "over",
+     4.402,
+     4.625
+    ],
+    [
+     "rocks",
+     4.625,
+     5.022
+    ],
+    [
+     "at",
+     5.133,
+     5.276
+    ],
+    [
+     "fifty",
+     5.286,
+     5.601
+    ],
+    [
+     "kilometres",
+     5.601,
+     6.018
+    ],
+    [
+     "an",
+     6.018,
+     6.068
+    ],
+    [
+     "hour.",
+     6.068,
+     6.394
+    ]
+   ],
+   "dur": 3.233,
+   "wl": {
+    "hour": 2.668,
+    "an": 2.618,
+    "kilometres": 2.201,
+    "fifty": 1.886,
+    "at": 1.733,
+    "rocks": 1.225,
+    "over": 1.002,
+    "bouncing": 0.453,
+    "tank": 0.107,
+    "a": 0.057,
+    "from": -0.015
+   }
+  },
+  {
+   "shot": "x-ray inside: gunner thrown around at every bump",
+   "say": "Every bump throws the gunner around.",
+   "post": 0.1,
+   "rate": 1.12,
+   "mus": "drive",
+   "keys": [
+    "BUMP"
+   ],
+   "fx": {
+    "shake": [
+     [
+      0.219,
+      0.6
+     ],
+     [
+      1.417,
+      0.5
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.4
+    ],
+    [
+     "rumble",
+     0,
+     0.45
+    ],
+    [
+     "clank",
+     0.219,
+     0.9
+    ],
+    [
+     "clank",
+     1.417,
+     0.8
+    ]
+   ],
+   "i": 3,
+   "start": 6.633,
+   "words": [
+    [
+     "Every",
+     6.614,
+     6.842
+    ],
+    [
+     "bump",
+     6.852,
+     7.224
+    ],
+    [
+     "throws",
+     7.369,
+     7.802
+    ],
+    [
+     "the",
+     7.802,
+     7.864
+    ],
+    [
+     "gunner",
+     7.864,
+     8.05
+    ],
+    [
+     "around.",
+     8.05,
+     8.443
+    ]
+   ],
+   "dur": 2.011,
+   "stamps": [],
+   "wl": {
+    "around": 1.417,
+    "gunner": 1.231,
+    "the": 1.169,
+    "throws": 0.736,
+    "bump": 0.219,
+    "every": -0.019
+   }
+  },
+  {
+   "shot": "scope whips to the sky on 'sky', to the dirt on 'dirt'",
+   "say": [
+    "His sight shows sky,",
+    0.12,
+    "then dirt."
+   ],
+   "post": 0.15,
+   "rate": 1.08,
+   "mus": "drive",
+   "fx": {
+    "scope": 1
+   },
+   "keys": [
+    "SKY",
+    "DIRT"
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.35
+    ],
+    [
+     "whoosh",
+     0.598,
+     0.7
+    ],
+    [
+     "clank",
+     0.598,
+     0.6
+    ],
+    [
+     "whoosh",
+     1.371,
+     0.7
+    ],
+    [
+     "clank",
+     1.371,
+     0.8
+    ]
+   ],
+   "i": 4,
+   "start": 8.644,
+   "words": [
+    [
+     "His",
+     8.633,
+     8.719
+    ],
+    [
+     "sight",
+     8.719,
+     8.943
+    ],
+    [
+     "shows",
+     8.954,
+     9.231
+    ],
+    [
+     "sky,",
+     9.242,
+     9.659
+    ],
+    [
+     "then",
+     9.876,
+     10.015
+    ],
+    [
+     "dirt.",
+     10.015,
+     10.304
+    ]
+   ],
+   "dur": 1.916,
+   "stamps": [],
+   "wl": {
+    "dirt": 1.371,
+    "then": 1.232,
+    "sky": 0.598,
+    "shows": 0.31,
+    "sight": 0.075,
+    "his": -0.011
+   }
+  },
+  {
+   "shot": "enemy on the ridge: turret swings round to face us, push in to its barrel",
+   "say": "And that tank is aiming at him too.",
+   "pre": 0.5,
+   "post": 0.2,
+   "rate": 1.0,
+   "mus": "tension",
+   "hit": 0.0,
+   "keys": [
+    "AIMING"
+   ],
+   "stamps": [
+    [
+     "HE'S A TARGET TOO",
+     1.432,
+     null,
+     "red"
+    ]
+   ],
+   "sfx": [
+    [
+     "servo",
+     0.05,
+     0.5,
+     1.9
+    ],
+    [
+     "rumble",
+     0,
+     0.35
+    ],
+    [
+     "clunk",
+     1.872,
+     0.8
+    ]
+   ],
+   "i": 5,
+   "start": 10.56,
+   "words": [
+    [
+     "And",
+     11.043,
+     11.136
+    ],
+    [
+     "that",
+     11.147,
+     11.309
+    ],
+    [
+     "tank",
+     11.309,
+     11.657
+    ],
+    [
+     "is",
+     11.819,
+     11.981
+    ],
+    [
+     "aiming",
+     11.992,
+     12.258
+    ],
+    [
+     "at",
+     12.27,
+     12.339
+    ],
+    [
+     "him",
+     12.339,
+     12.432
+    ],
+    [
+     "too.",
+     12.432,
+     12.733
+    ]
+   ],
+   "dur": 2.482,
+   "wl": {
+    "too": 1.872,
+    "him": 1.779,
+    "at": 1.71,
+    "aiming": 1.432,
+    "is": 1.259,
+    "tank": 0.749,
+    "that": 0.587,
+    "and": 0.483
+   }
+  },
+  {
+   "shot": "gunner face, red light, sweat, slow push in",
+   "say": [
+    "Whoever hits first,",
+    0.4,
+    "lives."
+   ],
+   "post": 0.35,
+   "rate": 0.96,
+   "mus": "tension",
+   "keys": [
+    "FIRST",
+    "LIVES"
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.2
+    ],
+    [
+     "heart",
+     0,
+     0.8
+    ]
+   ],
+   "i": 6,
+   "start": 13.042,
+   "words": [
+    [
+     "Whoever",
+     13.029,
+     13.293
+    ],
+    [
+     "hits",
+     13.305,
+     13.473
+    ],
+    [
+     "first,",
+     13.473,
+     14.014
+    ],
+    [
+     "lives.",
+     14.494,
+     15.107
+    ]
+   ],
+   "dur": 2.522,
+   "stamps": [],
+   "wl": {
+    "lives": 1.452,
+    "first": 0.431,
+    "hits": 0.263,
+    "whoever": -0.013
+   }
+  },
+  {
+   "shot": "scope wild again",
+   "say": "So how can he hit anything?",
+   "post": 0.45,
+   "rate": 1.05,
+   "mus": "tension",
+   "cut_music_at": -0.45,
+   "fx": {
+    "scope": 1,
+    "track": "?"
+   },
+   "keys": [
+    "HOW"
+   ],
+   "stamps": [
+    [
+     "HOW?",
+     0.134
+    ]
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.3
+    ],
+    [
+     "clank",
+     0.4,
+     0.5
+    ],
+    [
+     "clank",
+     1.2,
+     0.5
+    ]
+   ],
+   "i": 7,
+   "start": 15.564,
+   "words": [
+    [
+     "So",
+     15.554,
+     15.698
+    ],
+    [
+     "how",
+     15.698,
+     15.842
+    ],
+    [
+     "can",
+     15.842,
+     15.941
+    ],
+    [
+     "he",
+     15.941,
+     16.019
+    ],
+    [
+     "hit",
+     16.03,
+     16.207
+    ],
+    [
+     "anything?",
+     16.218,
+     16.616
+    ]
+   ],
+   "dur": 1.8,
+   "wl": {
+    "anything": 0.654,
+    "hit": 0.466,
+    "he": 0.377,
+    "can": 0.278,
+    "how": 0.134,
+    "so": -0.01
+   }
+  },
+  {
+   "shot": "camera flies into the see-through turret, toward a glow",
+   "say": "The answer is hidden in the turret.",
+   "post": 0.05,
+   "rate": 1.02,
+   "mus": "build",
+   "keys": [
+    "TURRET"
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.2
+    ],
+    [
+     "riser",
+     0.0,
+     0.6,
+     "end"
+    ]
+   ],
+   "i": 8,
+   "start": 17.364,
+   "words": [
+    [
+     "The",
+     17.35,
+     17.43
+    ],
+    [
+     "answer",
+     17.43,
+     17.816
+    ],
+    [
+     "is",
+     17.827,
+     17.964
+    ],
+    [
+     "hidden",
+     17.975,
+     18.396
+    ],
+    [
+     "in",
+     18.452,
+     18.521
+    ],
+    [
+     "the",
+     18.521,
+     18.589
+    ],
+    [
+     "turret.",
+     18.6,
+     18.986
+    ]
+   ],
+   "dur": 1.8,
+   "stamps": [],
+   "wl": {
+    "turret": 1.236,
+    "the": -0.014,
+    "in": 1.088,
+    "hidden": 0.611,
+    "is": 0.463,
+    "answer": 0.066
+   }
+  },
+  {
+   "shot": "close on the spinning gyroscope",
+   "say": "A gyroscope.",
+   "pre": 0.05,
+   "post": 0.45,
+   "rate": 0.98,
+   "mus": "reveal",
+   "hit": 0.083,
+   "keys": [
+    "GYROSCOPE"
+   ],
+   "stamps": [
+    [
+     "GYROSCOPE",
+     0.083
+    ]
+   ],
+   "sfx": [
+    [
+     "gyro",
+     0,
+     0.55
+    ]
+   ],
+   "i": 9,
+   "start": 19.164,
+   "words": [
+    [
+     "A",
+     19.2,
+     19.247
+    ],
+    [
+     "gyroscope.",
+     19.247,
+     19.919
+    ]
+   ],
+   "dur": 1.8,
+   "wl": {
+    "gyroscope": 0.083,
+    "a": 0.036
+   }
+  },
+  {
+   "shot": "side view: hull pitches, gyro axis stays level (level line)",
+   "say": "It spins so fast, it always stays level.",
+   "post": 0.15,
+   "rate": 1.05,
+   "mus": "reveal",
+   "keys": [
+    "LEVEL"
+   ],
+   "stamps": [
+    [
+     "ALWAYS LEVEL",
+     2.199
+    ]
+   ],
+   "sfx": [
+    [
+     "gyro",
+     0,
+     0.35
+    ],
+    [
+     "engine",
+     0,
+     0.2
+    ]
+   ],
+   "i": 10,
+   "start": 20.964,
+   "words": [
+    [
+     "It",
+     20.95,
+     21.017
+    ],
+    [
+     "spins",
+     21.017,
+     21.315
+    ],
+    [
+     "so",
+     21.315,
+     21.559
+    ],
+    [
+     "fast,",
+     21.559,
+     22.145
+    ],
+    [
+     "it",
+     22.499,
+     22.554
+    ],
+    [
+     "always",
+     22.554,
+     22.864
+    ],
+    [
+     "stays",
+     22.864,
+     23.163
+    ],
+    [
+     "level.",
+     23.163,
+     23.528
+    ]
+   ],
+   "dur": 2.788,
+   "wl": {
+    "level": 2.199,
+    "stays": 1.9,
+    "always": 1.59,
+    "it": -0.014,
+    "fast": 0.595,
+    "so": 0.351,
+    "spins": 0.053
+   }
+  },
+  {
+   "shot": "gyro flashes red at every bump",
+   "say": "So it feels every bump.",
+   "post": 0.3,
+   "rate": 1.05,
+   "mus": "reveal",
+   "keys": [
+    "BUMP"
+   ],
+   "bleeps": 1,
+   "sfx": [
+    [
+     "gyro",
+     0,
+     0.3
+    ],
+    [
+     "engine",
+     0,
+     0.25
+    ]
+   ],
+   "i": 11,
+   "start": 23.752,
+   "words": [
+    [
+     "So",
+     23.736,
+     23.835
+    ],
+    [
+     "it",
+     23.835,
+     23.88
+    ],
+    [
+     "feels",
+     23.891,
+     24.2
+    ],
+    [
+     "every",
+     24.211,
+     24.455
+    ],
+    [
+     "bump.",
+     24.455,
+     24.787
+    ]
+   ],
+   "dur": 1.8,
+   "stamps": [],
+   "wl": {
+    "bump": 0.703,
+    "every": 0.459,
+    "feels": 0.139,
+    "it": 0.083,
+    "so": -0.016
+   },
+   "bumps": [
+    0.146,
+    0.729,
+    1.125,
+    1.667
+   ]
+  },
+  {
+   "shot": "side wide: gun motors, arrows",
+   "say": "Then motors push the gun the other way.",
+   "post": 0.1,
+   "rate": 1.05,
+   "mus": "reveal",
+   "keys": [
+    "OTHER",
+    "WAY"
+   ],
+   "stamps": [
+    [
+     "OPPOSITE WAY",
+     1.175
+    ]
+   ],
+   "sfx": [
+    [
+     "servo",
+     0,
+     0.5
+    ],
+    [
+     "engine",
+     0,
+     0.25
+    ]
+   ],
+   "i": 12,
+   "start": 25.552,
+   "words": [
+    [
+     "Then",
+     25.543,
+     25.631
+    ],
+    [
+     "motors",
+     25.643,
+     26.041
+    ],
+    [
+     "push",
+     26.041,
+     26.295
+    ],
+    [
+     "the",
+     26.295,
+     26.373
+    ],
+    [
+     "gun",
+     26.373,
+     26.627
+    ],
+    [
+     "the",
+     26.638,
+     26.716
+    ],
+    [
+     "other",
+     26.727,
+     26.904
+    ],
+    [
+     "way.",
+     26.915,
+     27.224
+    ]
+   ],
+   "dur": 1.855,
+   "wl": {
+    "way": 1.363,
+    "other": 1.175,
+    "the": 0.743,
+    "gun": 0.821,
+    "push": 0.489,
+    "motors": 0.091,
+    "then": -0.009
+   }
+  },
+  {
+   "shot": "nose rises on 'up', gun dips on 'down'",
+   "say": [
+    "Nose up,",
+    0.2,
+    "gun down."
+   ],
+   "post": 0.15,
+   "rate": 1.0,
+   "mus": "reveal",
+   "keys": [
+    "UP",
+    "DOWN"
+   ],
+   "sfx": [
+    [
+     "servo",
+     0.672,
+     0.6,
+     0.6
+    ],
+    [
+     "clank",
+     0.229,
+     0.5
+    ],
+    [
+     "engine",
+     0,
+     0.25
+    ]
+   ],
+   "i": 13,
+   "start": 27.407,
+   "words": [
+    [
+     "Nose",
+     27.393,
+     27.624
+    ],
+    [
+     "up,",
+     27.636,
+     27.833
+    ],
+    [
+     "gun",
+     28.079,
+     28.206
+    ],
+    [
+     "down.",
+     28.206,
+     28.518
+    ]
+   ],
+   "dur": 1.8,
+   "stamps": [],
+   "wl": {
+    "down": 0.799,
+    "gun": 0.672,
+    "up": 0.229,
+    "nose": -0.014
+   }
+  },
+  {
+   "shot": "nose dips on 'down', gun rises on 'up'",
+   "say": [
+    "Nose down,",
+    0.2,
+    "gun up."
+   ],
+   "post": 0.25,
+   "rate": 1.0,
+   "mus": "reveal",
+   "keys": [
+    "UP",
+    "DOWN"
+   ],
+   "sfx": [
+    [
+     "servo",
+     0.886,
+     0.6,
+     0.6
+    ],
+    [
+     "clank",
+     0.233,
+     0.5
+    ],
+    [
+     "engine",
+     0,
+     0.25
+    ]
+   ],
+   "i": 14,
+   "start": 29.207,
+   "words": [
+    [
+     "Nose",
+     29.185,
+     29.428
+    ],
+    [
+     "down,",
+     29.44,
+     29.798
+    ],
+    [
+     "gun",
+     30.093,
+     30.232
+    ],
+    [
+     "up.",
+     30.232,
+     30.417
+    ]
+   ],
+   "dur": 1.8,
+   "stamps": [],
+   "wl": {
+    "up": 1.025,
+    "gun": 0.886,
+    "down": 0.233,
+    "nose": -0.022
+   }
+  },
+  {
+   "shot": "tracking: tank bucking hard, laser from the barrel dead still on the enemy",
+   "say": [
+    "The tank bucks like a wild horse,",
+    0.15,
+    "but the gun stays locked."
+   ],
+   "post": 0.1,
+   "rate": 1.08,
+   "mus": "build",
+   "keys": [
+    "WILD",
+    "HORSE",
+    "LOCKED"
+   ],
+   "stamps": [
+    [
+     "LOCKED ON",
+     2.36,
+     null,
+     "green"
+    ]
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.5
+    ],
+    [
+     "tracks",
+     0,
+     0.4
+    ],
+    [
+     "clank",
+     0.5,
+     0.6
+    ],
+    [
+     "beep",
+     2.36,
+     0.6
+    ]
+   ],
+   "i": 15,
+   "start": 31.007,
+   "words": [
+    [
+     "The",
+     30.993,
+     31.046
+    ],
+    [
+     "tank",
+     31.046,
+     31.313
+    ],
+    [
+     "bucks",
+     31.313,
+     31.538
+    ],
+    [
+     "like",
+     31.548,
+     31.634
+    ],
+    [
+     "a",
+     31.634,
+     31.666
+    ],
+    [
+     "wild",
+     31.677,
+     32.061
+    ],
+    [
+     "horse,",
+     32.072,
+     32.574
+    ],
+    [
+     "but",
+     32.811,
+     32.864
+    ],
+    [
+     "the",
+     32.875,
+     32.929
+    ],
+    [
+     "gun",
+     32.939,
+     33.121
+    ],
+    [
+     "stays",
+     33.121,
+     33.367
+    ],
+    [
+     "locked.",
+     33.367,
+     33.773
+    ]
+   ],
+   "dur": 2.957,
+   "wl": {
+    "locked": 2.36,
+    "stays": 2.114,
+    "gun": 1.932,
+    "the": -0.014,
+    "but": 1.804,
+    "horse": 1.065,
+    "wild": 0.67,
+    "a": 0.627,
+    "like": 0.541,
+    "bucks": 0.306,
+    "tank": 0.039
+   }
+  },
+  {
+   "shot": "scope: steady, enemy dead centre, bracket goes green",
+   "say": "Now the enemy sits perfectly still.",
+   "post": 0.1,
+   "rate": 1.0,
+   "mus": "build",
+   "fx": {
+    "scope": 1,
+    "track": "LOCKED",
+    "track_col": "green"
+   },
+   "keys": [
+    "STILL"
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.25
+    ],
+    [
+     "riser",
+     0.0,
+     0.7,
+     "end"
+    ],
+    [
+     "beep",
+     1.497,
+     0.5
+    ]
+   ],
+   "i": 16,
+   "start": 33.963,
+   "words": [
+    [
+     "Now",
+     33.944,
+     34.072
+    ],
+    [
+     "the",
+     34.072,
+     34.153
+    ],
+    [
+     "enemy",
+     34.153,
+     34.569
+    ],
+    [
+     "sits",
+     34.581,
+     34.87
+    ],
+    [
+     "perfectly",
+     34.882,
+     35.449
+    ],
+    [
+     "still.",
+     35.46,
+     35.981
+    ]
+   ],
+   "dur": 2.181,
+   "stamps": [],
+   "wl": {
+    "still": 1.497,
+    "perfectly": 0.919,
+    "sits": 0.618,
+    "enemy": 0.19,
+    "the": 0.109,
+    "now": -0.019
+   }
+  },
+  {
+   "shot": "commander shouts, gunner grips the trigger",
+   "say": "",
+   "min": 2.1,
+   "radio": [
+    [
+     "Gunner! Fire!",
+     "am_michael",
+     0.15
+    ]
+   ],
+   "mus": "silence",
+   "stamps": [
+    [
+     "FIRE!",
+     0.75,
+     null,
+     "red"
+    ]
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.25
+    ],
+    [
+     "heart",
+     0,
+     0.7
+    ]
+   ],
+   "i": 17,
+   "start": 36.144,
+   "words": [],
+   "dur": 2.1,
+   "wl": {}
+  },
+  {
+   "shot": "slow-motion muzzle blast",
+   "say": "",
+   "min": 2.4,
+   "radio": [
+    [
+     "On the way!",
+     "am_eric",
+     0.0
+    ]
+   ],
+   "fire": 0.75,
+   "mus": "hit",
+   "hit": 0.75,
+   "fx": {
+    "flash": [
+     0.75
+    ],
+    "shake": [
+     [
+      0.75,
+      1.0
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "blast",
+     0.75,
+     1.0
+    ],
+    [
+     "whizz",
+     1.0,
+     0.5
+    ]
+   ],
+   "i": 18,
+   "start": 38.244,
+   "words": [],
+   "dur": 2.4,
+   "stamps": [],
+   "wl": {}
+  },
+  {
+   "shot": "the shell hits the enemy tank: fireball",
+   "say": "Direct hit.",
+   "pre": 0.75,
+   "post": 0.4,
+   "rate": 1.0,
+   "hitat": 0.3,
+   "mus": "hit",
+   "hit": 0.3,
+   "keys": [
+    "DIRECT",
+    "HIT"
+   ],
+   "stamps": [
+    [
+     "DIRECT HIT",
+     0.35
+    ]
+   ],
+   "fx": {
+    "flash": [
+     0.3
+    ],
+    "shake": [
+     [
+      0.3,
+      0.8
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "boom_far",
+     0.3,
+     0.9
+    ],
+    [
+     "debris",
+     0.45,
+     0.5
+    ]
+   ],
+   "i": 19,
+   "start": 40.644,
+   "words": [
+    [
+     "Direct",
+     41.385,
+     41.628
+    ],
+    [
+     "hit.",
+     41.64,
+     41.883
+    ]
+   ],
+   "dur": 1.8,
+   "wl": {
+    "hit": 0.996,
+    "direct": 0.741
+   }
+  },
+  {
+   "shot": "drone rises: our tank rolls on past the burning wreck",
+   "say": [
+    "Tanks have fought like this since World War Two.",
+    0.25,
+    "Today, almost every tank has one."
+   ],
+   "post": 1.2,
+   "rate": 1.04,
+   "mus": "resolve",
+   "keys": [
+    "WORLD",
+    "WAR",
+    "TWO",
+    "EVERY"
+   ],
+   "stamps": [
+    [
+     "SINCE WW2",
+     1.273
+    ],
+    [
+     "EVERY MODERN TANK",
+     3.309
+    ]
+   ],
+   "sfx": [
+    [
+     "engine",
+     0,
+     0.3
+    ],
+    [
+     "tracks",
+     0,
+     0.2
+    ]
+   ],
+   "i": 20,
+   "start": 42.444,
+   "words": [
+    [
+     "Tanks",
+     42.434,
+     42.579
+    ],
+    [
+     "have",
+     42.579,
+     42.679
+    ],
+    [
+     "fought",
+     42.679,
+     42.936
+    ],
+    [
+     "like",
+     42.947,
+     43.137
+    ],
+    [
+     "this",
+     43.137,
+     43.405
+    ],
+    [
+     "since",
+     43.516,
+     43.717
+    ],
+    [
+     "World",
+     43.717,
+     43.907
+    ],
+    [
+     "War",
+     43.907,
+     44.074
+    ],
+    [
+     "Two.",
+     44.074,
+     44.398
+    ],
+    [
+     "Today,",
+     44.738,
+     45.061
+    ],
+    [
+     "almost",
+     45.285,
+     45.642
+    ],
+    [
+     "every",
+     45.753,
+     46.032
+    ],
+    [
+     "tank",
+     46.032,
+     46.311
+    ],
+    [
+     "has",
+     46.311,
+     46.468
+    ],
+    [
+     "one.",
+     46.468,
+     46.747
+    ]
+   ],
+   "dur": 5.618,
+   "wl": {
+    "one": 4.024,
+    "has": 3.867,
+    "tank": 3.588,
+    "every": 3.309,
+    "almost": 2.841,
+    "today": 2.294,
+    "two": 1.63,
+    "war": 1.463,
+    "world": 1.273,
+    "since": 1.072,
+    "this": 0.693,
+    "like": 0.503,
+    "fought": 0.235,
+    "have": 0.135,
+    "tanks": -0.01
+   }
+  }
+ ]
+}

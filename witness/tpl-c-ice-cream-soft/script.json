@@ -1,0 +1,55 @@
+{
+ "title": "Why Ice Cream Stays Soft in the Freezer",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why is ice cream scoopable when an ice cube is rock hard?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Both are frozen in the same freezer.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But ice cream is full of sugar.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Sugar stops some of the water from freezing.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Churning also whips in tiny bubbles of air.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Liquid bits and air keep it soft.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's why ice cream never freezes like ice...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}

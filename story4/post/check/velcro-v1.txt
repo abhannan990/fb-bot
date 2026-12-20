@@ -1,0 +1,4 @@
+blob 501f143c61-ef3cb243-r previews/reels3/velcro-v1.mp4
+{"file": "velcro-v1.mp4", "dur": 25.58, "fps": 24.0, "frames": 614, "res_med": -0.83, "soft_frac": 0.155, "luma_med": 103.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.96, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 7.26, "first_s_cut": false, "shots": 14, "avg_shot_s": 1.83, "flicker_max": 48.8, "ui_text_frac": 0.054, "text_cut_frac": 0.01, "lufs": -14.7, "start_db": -16.9, "pass": true}
+PASS velcro-v1.mp4
+  - warn FLICKER: brightness jump 48.8 without a cut

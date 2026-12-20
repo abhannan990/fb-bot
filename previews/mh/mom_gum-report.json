@@ -1,0 +1,84 @@
+{
+ "name": "mom_gum",
+ "objects": [
+  "Curves",
+  "hair_to_shoulder",
+  "mom_gum",
+  "mom_gum.eyebrow010",
+  "mom_gum.eyelashes01",
+  "mom_gum.female_casualsuit02",
+  "mom_gum.high-poly",
+  "mom_gum.rig",
+  "mom_gum.shoes05",
+  "mom_gum.teeth_base",
+  "mom_gum.tongue01"
+ ],
+ "bones": [
+  "Hips",
+  "LHipJoint",
+  "LeftUpLeg",
+  "LeftLeg",
+  "LeftFoot",
+  "LeftToeBase",
+  "LowerBack",
+  "Spine",
+  "Spine1",
+  "LeftShoulder",
+  "LeftArm",
+  "LeftForeArm",
+  "LeftHand",
+  "LThumb",
+  "LeftFingerBase",
+  "LeftHandFinger1",
+  "Neck",
+  "Neck1",
+  "Head",
+  "RightShoulder",
+  "RightArm",
+  "RightForeArm",
+  "RightHand",
+  "RThumb",
+  "RightFingerBase",
+  "RightHandFinger1",
+  "RHipJoint",
+  "RightUpLeg",
+  "RightLeg",
+  "RightFoot",
+  "RightToeBase"
+ ],
+ "clips": [],
+ "mods": {
+  "mom_gum": [
+   "ARMATURE:Armature",
+   "MASK:Hide helpers",
+   "NODES:Capture Rest Geometry",
+   "MASK:Delete.female_casualsuit02",
+   "MASK:Delete.shoes05",
+   "SUBSURF:subd"
+  ],
+  "mom_gum.eyebrow010": [
+   "SUBSURF:Subdivision"
+  ],
+  "mom_gum.eyelashes01": [
+   "SUBSURF:Subdivision"
+  ],
+  "mom_gum.female_casualsuit02": [
+   "ARMATURE:Armature",
+   "SUBSURF:Subdivision"
+  ],
+  "mom_gum.high-poly": [
+   "SUBSURF:Subdivision"
+  ],
+  "mom_gum.shoes05": [
+   "ARMATURE:Armature",
+   "SUBSURF:Subdivision"
+  ],
+  "mom_gum.teeth_base": [
+   "SUBSURF:Subdivision"
+  ],
+  "mom_gum.tongue01": [
+   "SUBSURF:Subdivision"
+  ]
+ },
+ "glb_mb": 15.96
+}

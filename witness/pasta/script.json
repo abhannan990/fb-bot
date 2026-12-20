@@ -1,0 +1,114 @@
+{
+ "title": "Why Pasta Water Boils Over",
+ "duration": 24.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This pot of pasta is about to explode all over the stove.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Plain water boils just fine. Its bubbles rise, pop, and they are gone.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But pasta leaks starch into the water.",
+   "at": 5.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 5
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Starch wraps every bubble in a sticky, stretchy skin.",
+   "at": 7.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Now the bubbles can not pop. They pile up into foam.",
+   "at": 10.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The foam climbs higher and higher, until it spills over the edge.",
+   "at": 12.6,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The trick? Lay a wooden spoon across the pot.",
+   "at": 15.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Bubbles that touch the dry wood burst.",
+   "at": 17.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Even better, turn the heat down, and the foam sinks back.",
+   "at": 20.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "Leave it on full heat, and it boils over every time.",
+   "at": 22.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 21
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.05
+  ]
+ },
+ "fx": {}
+}

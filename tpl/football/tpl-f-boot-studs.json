@@ -1,0 +1,72 @@
+{
+ "reel": "tpl-f-boot-studs",
+ "channel": "football",
+ "title": "Why Football Boots Have Studs Underneath",
+ "description": "Studs push into the grass and soil, so the boot grips the ground instead of sliding. That lets players stop, turn and push off hard. Longer studs are used on soft wet pitches and short moulded ones on firm or artificial grass.\n\nLong studs or short studs?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "football",
+  "football boots",
+  "studs",
+  "football science"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 220,
+  "mode": "minor",
+  "bpm": 124
+ },
+ "story": "Why studs? -> flat soles slide on grass -> studs dig in and grip -> stop, turn, sprint",
+ "beats": [
+  {
+   "text": "Why do football boots have little spikes underneath?",
+   "scene": "zoom",
+   "a": "emoji:👟",
+   "label": "WHY THE SPIKES?"
+  },
+  {
+   "text": "A flat shoe slides on wet grass.",
+   "scene": "stamp",
+   "a": "emoji:👟",
+   "stamp": "SLIP",
+   "word": "slides",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Studs push down into the soil.",
+   "scene": "count",
+   "a": "emoji:🔩",
+   "n": 12,
+   "tag": "12 STUDS",
+   "word": "studs"
+  },
+  {
+   "text": "Now the boot grips instead of slipping.",
+   "scene": "swap",
+   "a": "red x",
+   "b": "green tick",
+   "word": "grips"
+  },
+  {
+   "text": "Players can stop, turn and sprint off fast.",
+   "scene": "hero",
+   "a": "football",
+   "tag": "TURN",
+   "word": "turn"
+  },
+  {
+   "text": "Long studs for mud, short ones for hard ground.",
+   "scene": "pair",
+   "a": "emoji:👟",
+   "b": "emoji:👞",
+   "op": "OR",
+   "word": "mud"
+  },
+  {
+   "text": "And that's why every boot has studs...",
+   "scene": "hero",
+   "a": "emoji:👟",
+   "tag": "GRIP",
+   "word": "studs"
+  }
+ ]
+}

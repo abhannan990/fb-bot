@@ -1,0 +1,55 @@
+{
+ "title": "Why ATMs Mostly Give You $20 Bills",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does almost every cash machine hand you twenty dollar bills?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Inside, an ATM has only a few cassettes.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Each one holds just one kind of note.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So banks fill them with the bill people ask for most.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Twenties add up to the usual withdrawal with the fewest notes.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Fewer notes means the machine runs empty less often.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And that's why your cash comes out as twenties...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

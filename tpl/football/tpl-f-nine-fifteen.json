@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-f-nine-fifteen",
+ "channel": "football",
+ "title": "Why the Wall Stands 9.15 Metres Away",
+ "description": "At a free kick, opponents must stay at least 9.15 metres from the ball. That's 10 yards, from the old English rules, turned into metres. The centre circle has the same 9.15 m radius, so players have a visual guide at kick-off.\n\nDoes the wall always cheat forward?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "free kick",
+  "football rules",
+  "centre circle",
+  "football facts"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 262,
+  "mode": "major",
+  "bpm": 120
+ },
+ "story": "Why 9.15 m? -> rule says 10 yards -> 10 yards in metres -> same as centre circle",
+ "beats": [
+  {
+   "text": "Why does the wall stand nine point one five metres away?",
+   "scene": "pair",
+   "a": "emoji:🧱",
+   "b": "football",
+   "op": "->",
+   "label": "WHY 9.15 M?"
+  },
+  {
+   "text": "It looks like a strange number.",
+   "scene": "zoom",
+   "a": "emoji:📏",
+   "tag": "9.15",
+   "word": "strange"
+  },
+  {
+   "text": "But the old English rules said ten yards.",
+   "scene": "hero",
+   "a": "rule book",
+   "tag": "10 YDS",
+   "word": "ten"
+  },
+  {
+   "text": "Ten yards in metres is nine point one five.",
+   "scene": "swap",
+   "a": "emoji:📏",
+   "b": "green tick",
+   "word": "metres"
+  },
+  {
+   "text": "The centre circle uses the same distance from its middle.",
+   "scene": "count",
+   "a": "football",
+   "n": 10,
+   "tag": "9.15",
+   "word": "same"
+  },
+  {
+   "text": "So players can see the gap at kick-off.",
+   "scene": "stamp",
+   "a": "goal",
+   "stamp": "BACK UP",
+   "word": "gap",
+   "color": "#e8b22a"
+  },
+  {
+   "text": "And the wall still has to stand nine point one five away...",
+   "scene": "hero",
+   "a": "emoji:🧱",
+   "tag": "9.15 M",
+   "word": "wall"
+  }
+ ]
+}

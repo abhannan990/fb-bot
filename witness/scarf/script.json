@@ -1,0 +1,104 @@
+{
+ "title": "The Real Reason Fighter Pilots Wore Silk Scarves",
+ "duration": 28.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Fighter pilots did not wear silk scarves to look cool.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 21
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Up here, the enemy you never see is the one that kills you.",
+   "at": 3.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So the pilot keeps turning his head. Left. Right. Behind. Up. Again and again, for hours.",
+   "at": 6.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "His stiff wool collar rubs his neck raw, until it bleeds.",
+   "at": 10.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Silk is smooth. It slides across the skin instead of scraping.",
+   "at": 13.0,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "And the engine sprays hot castor oil back onto his goggles.",
+   "at": 16.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "One wipe with the scarf, and he can see again.",
+   "at": 20.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Just in time. Check your six!",
+   "at": 23.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Would you last one mission up here? Tell me in the comments.",
+   "at": 25.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 23
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.05
+  ]
+ },
+ "fx": {}
+}

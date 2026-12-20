@@ -1,0 +1,104 @@
+{
+ "title": "How A Cochlear Implant Lets Deaf People Hear",
+ "duration": 26.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This man can't hear a single sound.",
+   "at": 0.15,
+   "post": 0.1
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "But this little device",
+   "at": 2.65,
+   "post": 0.1
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "snaps onto his head with a magnet.",
+   "at": 5.0,
+   "post": 0.1
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "A microphone catches the sound,",
+   "at": 7.3,
+   "post": 0.1
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "turns it into tiny electric pulses,",
+   "at": 9.85,
+   "post": 0.1
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "and beams them through his skin.",
+   "at": 12.45,
+   "post": 0.1
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "A thin wire runs deep into his inner ear,",
+   "at": 15.05,
+   "post": 0.1
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "and zaps the nerve at different spots.",
+   "at": 17.85,
+   "post": 0.1
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "His brain hears it as sound.",
+   "at": 20.65,
+   "post": 0.1
+  },
+  {
+   "id": "l10",
+   "who": "woman",
+   "text": "Can you hear me?",
+   "at": 23.2,
+   "post": 0.1,
+   "emo": 0.6
+  },
+  {
+   "id": "l11",
+   "who": "man",
+   "text": "Yes... I can!",
+   "at": 24.8,
+   "post": 0.1,
+   "emo": 1.0,
+   "seed": 11
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ],
+  "woman": [
+   "a",
+   "af_heart",
+   1.0
+  ],
+  "man": [
+   "a",
+   "am_adam",
+   0.95
+  ]
+ },
+ "fx": {}
+}

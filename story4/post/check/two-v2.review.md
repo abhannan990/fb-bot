@@ -1,0 +1,13 @@
+# two-v2 "A Kid Got Sent to Police Over a $2 Bill" (24.5 s loop, full story) - per-shot blunder review, 16 Dec
+- Story complete: why was a kid sent to the police for a $2 bill? -> the lunch line said it was fake; it was her grandma's 1953 note; an officer traced it to a corner shop and a bank -> the bank said real money, the bill went back, but she never got her lunch ($2 bills are so rarely spent people think they're fake).
+- 0 hook (bill slaps the lunch tray, police flash): OK (from v1 review).
+- 1 school police (real dad, Kimodo explain, 2 angles): OK (eyes natural after v1 light fix).
+- 2 lunch line FAKE stamp: OK.
+- 3 1953 note -> grandma face cut: OK. Fixed: the REAL stamp moved out of this beat (the verdict now comes from the bank).
+- 4 corner shop -> bank (note flies from the shop door to the bank, 2 angles): OK. Fixed: "CORNER SHOP" sign was cut at the frame edge, bank too close -> cameras pulled back to 5 m.
+- 5 bank verdict: REAL stamp lands on the word "real": OK.
+- 6 rarely spent (busy $1/$20 stacks vs a dusty $2 stack, 2 angles): OK.
+- 7 bill back on grandma's table + tick, then the empty lunch tray (plate only) with NO LUNCH: OK. Fixed: purse read as a pink blob -> removed; note sat under the caption -> camera target moved so it sits in the upper half.
+- 8 loop: tray slides back into the hook frame: OK.
+- Hook/lunch/loop note was a 1976 blue-seal note while the story's bill is grandma's 1953 red-seal note -> all story shots now show the 1953 note (consistent object).
+- Clip scan (16 Dec 12:50 UTC): only hits were the eyeball spheres inside the eye sockets (officer 2.75-5.75 s, grandma 9.5-10 s) = intended -> marked userData.noClip in realperson.js; checked those frames at 1080: eyes sit in the lids, nothing pokes through. Re-scan PASS.
