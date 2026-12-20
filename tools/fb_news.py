@@ -14,7 +14,7 @@ import datetime as dt, email.utils, html, io, json, os, random, re, sys, textwra
 import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-UA = {"User-Agent": "Mozilla/5.0 (compatible; news-card-bot/1.0)"}
+UA = {"User-Agent": "NewsCardBot/1.0 (defence news image cards; python-urllib)"}
 G = "https://graph.facebook.com/v21.0/"
 FEEDS = [
     ("Defense News", "https://www.defensenews.com/arc/outboundfeeds/rss/"),
@@ -83,7 +83,11 @@ def stories():
             if BAD.search(t + " " + desc) or not GOOD.search(t + " " + desc):
                 continue
             out.append(dict(src=name, title=t, link=link, desc=desc, when=when))
-    out.sort(key=lambda s: s["when"], reverse=True)
+    def score(s):   # visual weapons stories first (a named system, then a kind of machine), newest first within a score
+        t = s["title"]; sys_ = any(re.search(r"(?<![\w-])" + re.escape(x) + r"(?![\w])", t, re.I) for x in SYSTEMS)
+        kind = any(k in t.lower() for k, _ in KIND)
+        return (2 if sys_ else 0) + (1 if kind else 0)
+    out.sort(key=lambda s: (score(s), s["when"]), reverse=True)
     return out
 
 
@@ -96,10 +100,11 @@ def commons(query):
         try:
             data = json.loads(get(api)); break
         except Exception as e:
-            print(f"commons busy ({type(e).__name__}), retry"); time.sleep(4 * (attempt + 1))
+            print(f"commons {query!r}: {type(e).__name__} {getattr(e, 'code', '')}, retry"); time.sleep(6 * (attempt + 1))
     else:
         return None
     pages = sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    print(f"commons {query!r}: {len(pages)} files")
     for p in pages:
         ii = (p.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata") or {}
         lic = clean((md.get("LicenseShortName") or {}).get("value", ""))
