@@ -1,0 +1,94 @@
+{
+ "title": "Why Germany's Tiny Bomb Tank Stopped on D-Day",
+ "duration": 19.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This tiny German tank was a bomb on tracks.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Sixty kilos of explosive, and no crew inside.",
+   "at": 2.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A soldier steered it with a joystick, through a wire up to six hundred and fifty metres long.",
+   "at": 4.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "It crawled under the enemy and blew itself up.",
+   "at": 7.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But it was slow. Slower than a jogger.",
+   "at": 10.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "On D-Day, shellfire cut the wires, and most Goliaths just stopped dead.",
+   "at": 12.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The wire that steered it was its weakness.",
+   "at": 15.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And that is why,",
+   "at": 17.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_daniel",
+   1.1
+  ]
+ },
+ "fx": {}
+}
