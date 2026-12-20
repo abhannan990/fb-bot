@@ -1,0 +1,55 @@
+{
+ "title": "Why Ice Cream Freezes Your Brain",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Cold ice cream can make your forehead ache.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It starts on the roof of your mouth.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The cold makes blood vessels there shrink, then quickly widen.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "A big facial nerve picks up the change.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Your brain reads it as pain in your forehead.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Press your tongue to the roof of your mouth to warm it.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Then the next bite of ice cream won't hurt your forehead...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
