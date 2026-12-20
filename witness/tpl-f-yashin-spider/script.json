@@ -1,0 +1,55 @@
+{
+ "title": "The Only Goalkeeper to Win the Ballon d'Or",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Only one goalkeeper ever won football's top player prize.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Lev Yashin of the Soviet Union won it in 1963.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He wore all black, so fans called him the Black Spider.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He rushed out of his goal to stop attacks, rare back then.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He played at four World Cups.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Today the year's best keeper wins the Yashin Trophy.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And he's still the only goalkeeper to win it...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
