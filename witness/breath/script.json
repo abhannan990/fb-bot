@@ -1,0 +1,94 @@
+{
+ "title": "How He Held His Breath for 29 Minutes",
+ "duration": 20.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This man held his breath underwater for 29 minutes.",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Most of us give up in a minute, and not because oxygen runs out.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Carbon dioxide builds up in your blood, and your brain sounds the alarm.",
+   "at": 5.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Your diaphragm starts jumping, begging you to breathe.",
+   "at": 8.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "In 2025, Vitomir Maricic breathed pure oxygen, then went under.",
+   "at": 10.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 13
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "His heart slowed, and he fought those spasms for 29 minutes.",
+   "at": 13.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Never try this in water. Blackouts kill.",
+   "at": 16.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And yes, this man really...",
+   "at": 18.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 5
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_puck",
+   1.05
+  ]
+ },
+ "fx": {}
+}
