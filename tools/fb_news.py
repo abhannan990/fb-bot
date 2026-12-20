@@ -41,12 +41,15 @@ SYSTEMS = ["F-35", "F-16", "F-15EX", "F-15", "F/A-18", "F-22", "B-21", "B-52", "
            "Osprey", "Ford-class", "Nimitz", "Arleigh Burke", "Virginia-class", "Columbia-class", "Type 26", "Type 45",
            "Queen Elizabeth", "Shahed", "Lancet"]
 KIND = [("submarine", "submarine navy"), ("frigate", "frigate navy ship"), ("destroyer", "destroyer warship"),
-        ("carrier", "aircraft carrier"), ("ship", "warship navy"), ("navy", "warship navy"), ("drone", "military drone uav"),
+        ("carrier", "HMS Queen Elizabeth R08"), ("carrier", "USS Gerald R. Ford CVN-78"), ("carrier", "aircraft carrier"),
+        ("cadet", "army cadets training"), ("drone", "MQ-9 Reaper"), ("drone", "Bayraktar TB2"), ("ship", "warship navy"), ("navy", "warship navy"), ("drone", "military drone uav"),
         ("helicopter", "military helicopter"), ("bomber", "bomber aircraft"), ("fighter", "fighter jet"), ("jet", "fighter jet"),
         ("missile", "missile launch test"), ("rocket", "rocket artillery launch"), ("air defen", "air defense missile launcher"),
         ("howitzer", "self-propelled howitzer"), ("artillery", "howitzer artillery firing"), ("tank", "main battle tank"),
         ("radar", "military radar"), ("rifle", "soldier rifle training"), ("marine", "marines training exercise"),
         ("army", "army exercise armored vehicle"), ("air force", "air force fighter jet")]
+MUST = {"carrier": r"(carrier|CVN|R08|R09|Queen[ _]Elizabeth|Prince[ _]of[ _]Wales|Gerald[ _]R)",
+        "drone": r"(drone|UAV|UAS|Reaper|MQ-9|Bayraktar|TB2)"}
 FREE = re.compile(r"^(CC0|CC BY(-SA)? [\d.]+|CC BY(-SA)?|Public domain|PD.*)", re.I)
 
 
@@ -102,9 +105,12 @@ def commons(query, must=None):
         prop="imageinfo", iiprop="url|size|extmetadata", iiurlwidth=1400))
     for attempt in range(3):
         try:
-            data = json.loads(get(api)); break
+            data = json.loads(get(api))
+            if "query" not in data and "batchcomplete" not in data:
+                raise RuntimeError(str(data.get("error") or data)[:160])
+            break
         except Exception as e:
-            print(f"commons {query!r}: {type(e).__name__} {getattr(e, 'code', '')}, retry"); time.sleep(6 * (attempt + 1))
+            print(f"commons {query!r}: {type(e).__name__} {getattr(e, 'code', '')} {e}, retry"); time.sleep(6 * (attempt + 1))
     else:
         return None
     pages = sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
@@ -145,7 +151,7 @@ def photo_for(title):
     low = title.lower()
     for k, q in KIND:
         if k in low:
-            r = commons(q, must=k.split()[0])
+            r = commons(q, must=MUST.get(k, k.split()[0]))
             if r:
                 return r
     return None
