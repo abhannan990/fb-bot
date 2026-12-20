@@ -80,6 +80,21 @@ elif eng == "qwen_flow":
           "Relaxed, conversational, natural breaths and pauses, emotion in the voice, never like an announcer or a robot.")
     w, sr = md.generate_voice_design(text=P1 + " " + P2, language="English", instruct=VD, temperature=0.9, top_p=0.95)
     f0 = tmpwav(0, "vd0"); sf.write(f0, w[0], sr); fin(["-i", f0], "qwen3-flow-veteran")
+elif eng == "qwen_clone":
+    # clone the person's own voice: ref/me.wav + ref/me.txt (exact words). One take per paragraph.
+    import torch, soundfile as sf
+    from qwen_tts import Qwen3TTSModel
+    torch.set_num_threads(os.cpu_count())
+    P = ["September nineteenth, nineteen forty-four. Germany, just outside Aachen. A jeep stops beside a Sherman tank, and a young soldier jumps out. Paul King. Twenty years old, from Tennessee. \"I'm your loader for the day.\"",
+         "The tank is called In the Mood. Its regular loader has been sent to the back... to see a dentist. And the man in the turret has just been given an order he hates. \"No spearheading today, Pool.\" For eighty-one days, his tank has gone first. Today, for once, it will not. By tonight... that won't matter."]
+    m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32)
+    ref = f"{D}/ref/me.wav"; rt = open(f"{D}/ref/me.txt").read().strip()
+    for seed in (3, 11):
+        fs = []
+        for i, t in enumerate(P):
+            torch.manual_seed(seed); w, sr = m.generate_voice_clone(text=t, language="English", ref_audio=ref, ref_text=rt)
+            f0 = tmpwav(i, f"c{seed}0"); sf.write(f0, w[0], sr); f = tmpwav(i, f"c{seed}"); conv(f0, f); fs.append(f); print("clone", seed, i, flush=True)
+        join(fs, f"clone-your-voice-take{seed}", gap=0.7)
 elif eng == "orpheus":
     from gradio_client import Client
     c = Client("MohamedRashad/Orpheus-TTS", token=os.environ.get("HF_TOKEN"))
