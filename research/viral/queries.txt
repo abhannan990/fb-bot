@@ -1,17 +1,12 @@
 365
-# 20 Dec: WW2 tank + crew long-story demand for Military long videos
-long: tank crew story ww2
-long: tiger tank crew story
-long: sherman tank crew story
-long: t-34 crew story
-long: tank ace ww2 story
-long: last stand tank ww2
-long: tank commander true story
-long: panther tank story
-long: tank battle animated
-long: ww2 tank crew survived
-long: tank crew trapped
-long: king tiger story
-long: tank destroyer crew story
-long: ww2 tank documentary animated
-long: soviet tank crew story
+# 20 Dec: saturation check for WW2 tank-crew long topic candidates
+long: tigerfibel
+long: tiger tank manual comic
+long: why tank crews slept under their tank
+long: life inside a tiger tank crew
+long: 24 hours inside a tiger tank
+long: tank crew winter survival ww2
+long: what happened when a tank was hit crew
+long: sherman crew life inside
+long: tiger tank crew daily life
+long: tank crew bail out ww2
