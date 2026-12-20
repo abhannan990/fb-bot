@@ -1,0 +1,55 @@
+{
+ "title": "The $315 Million Ticket That Ruined a Man",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "He won three hundred fifteen million dollars, then wished he hadn't.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 2002, Jack Whittaker won a record lottery jackpot.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He gave millions to churches and charities.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then a thief stole half a million dollars from his car.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Lawsuits and break-ins followed, year after year.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He said he wished he had torn up the ticket.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So was winning three hundred fifteen million dollars really luck...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
