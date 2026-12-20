@@ -1,0 +1,55 @@
+{
+ "title": "Turkey Isn't What Makes You Sleepy",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Turkey doesn't actually make you sleepy.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "People blame tryptophan, a building block in its protein.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But chicken and cheese have about the same amount.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The real reason is the giant meal.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Big meals, extra carbs and a drink make your body want rest.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So it's the full plate, not the bird, that makes you sleepy.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Next time, don't blame the turkey...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
