@@ -1,0 +1,4 @@
+blob e854d18814-ef3cb243-r previews/reels3/voice-v1.mp4
+{"file": "voice-v1.mp4", "dur": 20.79, "fps": 24.0, "frames": 499, "res_med": -0.71, "soft_frac": 0.024, "luma_med": 147.9, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.89, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 5.15, "first_s_cut": false, "shots": 8, "avg_shot_s": 2.6, "flicker_max": 28.1, "ui_text_frac": 0.048, "text_cut_frac": 0.0, "lufs": -13.9, "start_db": -16.1, "pass": true}
+PASS voice-v1.mp4
+  - warn FLICKER: brightness jump 28.1 without a cut
