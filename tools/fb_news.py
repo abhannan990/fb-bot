@@ -33,13 +33,13 @@ GOOD = re.compile(r"\b(tanks?|jets?|fighters?|aircraft|drones?|uav|missiles?|shi
                   r"orders?|delivers?|deliver(y|ies)|prototype|hypersonic|stealth|troops|soldiers|draft|pay|recruit\w*|pentagon|nato|military|defen[cs]e)\b", re.I)
 # known systems -> Commons search words (first match in the headline wins)
 SYSTEMS = ["F-35", "F-16", "F-15EX", "F-15", "F/A-18", "F-22", "B-21", "B-52", "B-2", "A-10", "C-130", "KC-46", "E-7", "P-8",
-           "Rafale", "Eurofighter", "Typhoon", "Gripen", "Su-57", "Su-35", "Su-34", "MiG-29", "J-20", "J-35", "J-10", "JF-17",
-           "KF-21", "Tempest", "GCAP", "Abrams", "Leopard 2", "Leopard", "Challenger 3", "Challenger 2", "K2 Black Panther",
+           "Rafale", "Eurofighter", "Gripen", "Su-57", "Su-35", "Su-34", "MiG-29", "J-20", "J-35", "J-10", "JF-17",
+           "KF-21", "Abrams", "Leopard 2", "Leopard", "Challenger 3", "Challenger 2", "K2 Black Panther",
            "K9", "T-90", "T-72", "Merkava", "Bradley", "Stryker", "Boxer", "CV90", "Lynx", "Puma", "HIMARS", "M777", "Caesar",
            "PzH 2000", "Patriot", "NASAMS", "IRIS-T", "Iron Dome", "THAAD", "S-400", "Javelin", "Stinger", "Tomahawk",
            "Storm Shadow", "Taurus", "Bayraktar", "MQ-9", "MQ-25", "Global Hawk", "Black Hawk", "Apache", "Chinook", "V-22",
            "Osprey", "Ford-class", "Nimitz", "Arleigh Burke", "Virginia-class", "Columbia-class", "Type 26", "Type 45",
-           "Queen Elizabeth", "AUKUS", "Shahed", "Lancet", "Starlink", "Sentinel"]
+           "Queen Elizabeth", "Shahed", "Lancet"]
 KIND = [("submarine", "submarine navy"), ("frigate", "frigate navy ship"), ("destroyer", "destroyer warship"),
         ("carrier", "aircraft carrier"), ("ship", "warship navy"), ("navy", "warship navy"), ("drone", "military drone uav"),
         ("helicopter", "military helicopter"), ("bomber", "bomber aircraft"), ("fighter", "fighter jet"), ("jet", "fighter jet"),
@@ -68,7 +68,8 @@ def stories():
             root = ET.fromstring(get(url))
         except Exception as e:
             print(f"feed {name}: {type(e).__name__}"); continue
-        for it in root.iter("item"):
+        items = list(root.iter("item")); kept = 0
+        for it in items:
             t = clean(it.findtext("title")); link = (it.findtext("link") or "").strip(); d = it.findtext("pubDate")
             desc = clean(it.findtext("description"))
             try:
@@ -80,9 +81,12 @@ def stories():
             age = (now - when).total_seconds() / 3600
             if not t or not link or age > 36 or age < 0:
                 continue
+            if t.startswith("Then ") or re.search(r"\b(declassified|archives?|in 19\d\d|in 200\d)\b", t + " " + desc[:200], re.I):
+                continue   # history-from-the-archives pieces are not news
             if BAD.search(t + " " + desc) or not GOOD.search(t + " " + desc):
                 continue
-            out.append(dict(src=name, title=t, link=link, desc=desc, when=when))
+            out.append(dict(src=name, title=t, link=link, desc=desc, when=when)); kept += 1
+        print(f"feed {name}: {len(items)} items, {kept} kept")
     def score(s):   # visual weapons stories first (a named system, then a kind of machine), newest first within a score
         t = s["title"]; sys_ = any(re.search(r"(?<![\w-])" + re.escape(x) + r"(?![\w])", t, re.I) for x in SYSTEMS)
         kind = any(k in t.lower() for k, _ in KIND)
@@ -91,7 +95,7 @@ def stories():
     return out
 
 
-def commons(query):
+def commons(query, must=None):
     """first free-licence photo on Wikimedia Commons for the query -> (PIL image, credit) or None"""
     api = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(
         action="query", format="json", generator="search", gsrsearch=f"{query} filetype:bitmap", gsrnamespace=6, gsrlimit=12,
@@ -110,7 +114,9 @@ def commons(query):
         lic = clean((md.get("LicenseShortName") or {}).get("value", ""))
         if not FREE.match(lic) or ii.get("width", 0) < 900 or ii.get("height", 0) < 500:
             continue
-        if re.search(r"(map|logo|diagram|chart|insignia|patch|seal|flag|drawing|svg)", p.get("title", ""), re.I):
+        if re.search(r"(map|logo|diagram|chart|insignia|patch|seal|flag|drawing|svg|ceremony|portrait|group)", p.get("title", ""), re.I):
+            continue
+        if must and not re.search(must, p.get("title", ""), re.I):
             continue
         try:
             im = Image.open(io.BytesIO(get(ii.get("thumburl") or ii["url"], timeout=60))).convert("RGB")
@@ -124,13 +130,13 @@ def commons(query):
 def photo_for(title):
     for s in SYSTEMS:
         if re.search(r"(?<![\w-])" + re.escape(s) + r"(?![\w])", title, re.I):
-            r = commons(s + " military")
+            r = commons(s, must=re.escape(s).replace(r"\-", "[- ]?").replace(r"\ ", "[ _]"))
             if r:
                 return r
     low = title.lower()
     for k, q in KIND:
         if k in low:
-            r = commons(q)
+            r = commons(q, must=k.split()[0])
             if r:
                 return r
     return None
@@ -160,12 +166,12 @@ def card(st, photo, font, out):
     if photo:
         d.text((W - 40 - d.textlength("FILE PHOTO", font=F(28)), 36), "FILE PHOTO", font=F(28), fill=(255, 255, 255, 190))
     head = st["title"].upper()
-    for size in (112, 100, 90, 80, 72, 64):
+    for size in (112, 100, 90, 80, 72, 64, 58, 52):
         lines = textwrap.wrap(head, width=max(10, int(1000 / (size * 0.44))))
         if len(lines) <= 4 and all(d.textlength(l, font=F(size)) <= 1000 for l in lines):
             break
     lh = int(size * 1.02); block = len(lines) * lh
-    y = max(PH - 120, H - 120 - block)   # headline sits in the band, bottom-aligned above the source line
+    y = H - 112 - block   # headline sits in the band, bottom-aligned above the source line
     tag = "MILITARY NEWS"; tw = d.textlength(tag, font=F(50)); d.rectangle([(W - tw) / 2 - 34, y - 96, (W + tw) / 2 + 34, y - 22], fill="#d71f1f")
     d.text(((W - tw) / 2, y - 95), tag, font=F(50), fill="white")
     hi = max(1, len(lines) // 2)
@@ -219,7 +225,7 @@ def main():
     n = 3 if dry else 1
     for i, st in enumerate(cands[:n]):
         ph = photo_for(st["title"]); out = f"out/news-{i}.jpg"; card(st, ph, font, out)
-        summ = st["desc"]; summ = (summ[:420].rsplit(". ", 1)[0] + ".") if len(summ) > 420 else summ
+        summ = re.sub(r"\s*The post .*? (first )?appeared (first )?on .*$", "", st["desc"]).strip(); summ = (summ[:420].rsplit(". ", 1)[0] + ".") if len(summ) > 420 else summ
         cap = f"{st['title']}\n\n{summ}\n\nSource: {st['src']} - {st['link']}\n" + (ph[1] + "\n" if ph else "") + f"\n{tags}"
         open(out.replace(".jpg", ".txt"), "w").write(cap)
         print(f"[{st['src']}] {st['title']}  photo={'yes' if ph else 'radar card'}")
