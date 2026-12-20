@@ -1,33 +1,3 @@
-# 17 Dec Tiger long video: tanks + parts
-Tiger I tank
-Tiger 1 tiger tank
-Panzerkampfwagen VI Tiger interior
-KV-1 tank
-T-34 76 tank
-Churchill tank
-Maybach HL230 engine
-KwK 36 88mm
-railway flatcar wagon
-WW2 tank crew
-# 17 Dec Villers-Bocage 1944 animated story
-Cromwell tank
-Sherman Firefly
-Bren carrier universal carrier
-M3 half-track
-Normandy house
-French village house
-WW2 ruined building
-european town street
-old stone house
-WW2 British soldier
-WW2 soldier rigged
-WW2 German soldier
-church bell tower village
-1940s truck
-# 17 Dec Villers-Bocage vegetation + street props
-realistic oak tree
-poplar tree
-deciduous tree low poly realistic
-hedge bush
-horse cart wooden
-old bicycle 1940s
+M18 Hellcat
+M18 tank destroyer
+Hellcat tank destroyer
