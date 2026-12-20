@@ -12,6 +12,7 @@ const cache = {};
 // real hull lengths (m) without the gun overhang, used to scale each model
 // [file, length m, rotY so the gun points +x, meshes to drop]
 export const MODELS = {
+  pfaust: ['panzerfaust', 1.0, 0],
   tiger: ['tiger1_miron', 8.45, Math.PI / 2], tigerlp: ['tiger1_lowpoly', 8.45], tigerp: ['tiger_p', 9.34], kv1: ['kv1', 6.75, Math.PI],
   t34: ['t34_76', 6.68, Math.PI / 2], churchill: ['churchill_lp', 7.44, Math.PI, ['Object_18', 'Object_19', 'Object_21', 'Object_23']], sherman: ['m4a3_sherman_tosh', 5.84], sherman2: ['m4_sherman', 5.84, Math.PI / 2], pz4: ['panzer4', 7.02, Math.PI / 2, ['fender_low_hull_001_0']],
   hellcat: ['m18_hellcat', 6.65, -Math.PI / 2], shell: ['shell88', 0.87], crew: ['tank_crew', 1.75],

@@ -117,6 +117,7 @@ function s_bomb({ makeStage, W, H }) {
 function s_stick({ makeStage, W, H }) {
   const w = field(makeStage, { gx: 14, sherman: 0 }); const c = cam(W > H ? 40 : 46); const d = D(2), C1 = 1.5;
   const p = soldier(w.scene, -26.4, 0.3, Math.PI / 2 + 0.3, 'real_dad'); const crate = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.42, 0.42), new THREE.MeshStandardMaterial({ color: 0x5a4a30, roughness: 0.9 })); crate.userData.noClip = true; crate.castShadow = true; w.scene.add(crate); let crateSet = false;
+  p.helm.helmet.position.y += 0.03; p.helm.helmet.rotation.x -= 0.08;
   const box = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.1, 0.14), new THREE.MeshStandardMaterial({ color: 0x3e4438, roughness: 0.7 })); box.userData.noClip = true; w.scene.add(box);
   const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.09, 6), new THREE.MeshStandardMaterial({ color: 0x111111 })); stick.position.y = 0.09; stick.userData.noClip = true; box.add(stick);
   return { scene: w.scene, camera: c, update(t) {
@@ -124,8 +125,8 @@ function s_stick({ makeStage, W, H }) {
     if (!crateSet) { p.root.updateMatrixWorld(true); const hip = p.j.spine.getWorldPosition(V()); crate.scale.y = Math.max(0.42, hip.y - 0.16) / 0.42; crate.position.set(hip.x, Math.max(0.21, (hip.y - 0.16) / 2), hip.z); crate.rotation.y = p.root.rotation.y; crateSet = true; }
     const hp = handPos(p, 'r').lerp(handPos(p, 'l'), 0.5); box.position.copy(hp).add(V(0.0, -0.03, 0)); box.rotation.y = p.root.rotation.y; stick.rotation.z = 0.35 * Math.sin(t * 3);
     const x = 14 + t * 0.4; crawl(w, x, t); w.wireM.emissive.setHex(t > C1 ? 0xffc040 : 0x000000); w.wireM.emissiveIntensity = t > C1 ? 0.9 : 0;
-    if (t < C1) { const h = p.headPos ? p.headPos() : hp; place(c, [hp.x + 1.1, hp.y + 0.3, hp.z + 0.9], [hp.x, hp.y + 0.2, hp.z]); addShake(c, t, 1.2, 3); }
-    else { const k = easeInOut(range(t, C1, d)); place(c, [lerp(-24, x - 3, k), lerp(1.6, 3.2, k), lerp(4.0, 6.0, k)], [lerp(-25, x, k), 0.3, 0]); addShake(c, t, 1.5, 3); }
+    if (t < C1) { const h = p.headPos ? p.headPos() : hp; const hd = p.headPos(); const mid = hd.clone().lerp(hp, 0.5); place(c, [mid.x + 1.05, hd.y - 0.08, mid.z + 0.75], [mid.x, mid.y + 0.05, mid.z]); addShake(c, t, 1.2, 3); }
+    else { const k = easeInOut(range(t, C1, C1 + 1.1)); place(c, [lerp(-24, x - 3, k), lerp(1.6, 3.2, k), lerp(4.0, 6.0, k)], [lerp(-25, x, k), 0.3, 0]); addShake(c, t, 1.5, 3); }
     return DAY();
   } };
 }
