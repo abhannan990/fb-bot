@@ -1,0 +1,55 @@
+{
+ "title": "America's Richest Woman Ate Cold Oatmeal",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "America's richest woman lived like she was broke.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Hetty Green was a genius investor on Wall Street.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "She wore the same old black dress for years.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "People said she ate cold oatmeal to save on heating.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Guinness once named her the greatest miser in the world.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "She died in 1916 worth over one hundred million dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So why did America's richest woman live like she was broke...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
