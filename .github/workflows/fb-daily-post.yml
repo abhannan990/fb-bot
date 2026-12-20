@@ -16,6 +16,7 @@ on:
     inputs:
       dry: { description: "1 = list only, post nothing", default: "0" }
       cover_fix: { description: "VIDEO_ID previews/reels3/x.mp4 = only set that reel's cover (My Daily Life)", default: "" }
+      label_all: { description: "1 = add the Meta AI label to every reel already on the pages, post nothing", default: "0" }
       long_branch: { description: "branch holding long/video.mp4, long/title.txt, long/desc.txt, long/page.txt = post one normal video", default: "" }
 
 permissions:
@@ -62,6 +63,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ matrix.yt && secrets[format('YT_{0}_REFRESH_TOKEN', matrix.yt)] || '' }}
           COVER_FIX: ${{ inputs.cover_fix }}
           DRY: ${{ inputs.dry || '0' }}
+          LABEL_ALL: ${{ inputs.label_all || '0' }}
         run: python3 -I ../main/tools/fb_reels.py
 
   long:

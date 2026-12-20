@@ -37,6 +37,18 @@ def gget(path, tok, **p):
     return call(G + path + "?" + urllib.parse.urlencode(p))
 
 
+def ai_label(vid, tok):
+    """Meta AI disclosure ("AI info") on the post of video/reel vid: POST {post-id} is_ai_generated=true. Never fatal."""
+    try:
+        pid = gget(vid, tok, fields="post_id").get("post_id")
+        if pid and "_" not in pid:
+            pid = f"{page}_{pid}"
+        r = call(G + str(pid or vid), {"is_ai_generated": "true", "access_token": tok})
+        print("AI label", vid, "->", r)
+    except SystemExit as e:
+        print("AI label", vid, "failed:", str(e)[:300])
+
+
 # 18 Dec: the first bot reel got 2 views vs 73-90 for hand-posted ones. Facebook picked its LAST frame ("So chop it up")
 # as the cover, and the caption was a long paragraph. Hand-posted reels have a hook cover and a short caption.
 # Cover = one frame (second, hook text). Older reels open without a title sticker, so they get a big hook here.
@@ -113,18 +125,22 @@ if os.environ.get("LONG_FILE"):          # one normal page video (Reels must be 
     sys.exit(0)
 
 # reels already on the page
-posted, last = [], None
+posted, last, ids = [], None, []
 url = G + f"{page}/video_reels?" + urllib.parse.urlencode({"fields": "id,description,created_time", "limit": 100, "access_token": ptok})
 for _ in range(10):
     r = call(url)
     for v in r.get("data", []):
-        posted.append(norm(v.get("description") or ""))
+        posted.append(norm(v.get("description") or "")); ids.append(v["id"])
         t = dt.datetime.strptime(v["created_time"], "%Y-%m-%dT%H:%M:%S%z")
         last = max(last, t) if last else t
     url = (r.get("paging") or {}).get("next")
     if not url:
         break
 print("Reels on page:", len(posted), "| last:", last)
+if os.environ.get("LABEL_ALL") == "1":   # one-off: add the AI label to every reel already on the page
+    for v in ids:
+        ai_label(v, ptok)
+    done("LABEL_ALL done")
 
 q = json.load(open(os.environ.get("QUEUE", "story4/post/cricket.json")))
 def reel_ok(f):                         # Facebook Reels: vertical, 3-90 s (long 16:9 videos in the queue are skipped)
@@ -189,3 +205,4 @@ for _ in range(40):
     time.sleep(15)
 set_cover(vid, m["file"], ptok)
 print("POSTED", m["title"], "-> https://www.facebook.com/reel/" + vid)
+ai_label(vid, ptok)
