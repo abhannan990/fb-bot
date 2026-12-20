@@ -1,0 +1,55 @@
+{
+ "title": "The Secretary Whose $180 Became $7 Million",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A secretary turned one hundred eighty dollars into seven million.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1935, Grace Groner bought three shares of Abbott.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "She never sold them. The shares split again and again.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "She lived in a tiny house and wore second-hand clothes.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "When she died in 2010, they were worth seven million.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "She left it all to her old college.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's how a secretary turned one hundred eighty dollars...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
