@@ -1,0 +1,47 @@
+name: Facebook - hourly military news image post (Asma 6)
+
+# 20 Dec (person): post a military news IMAGE on Asma 6 every hour; reels keep following the YouTube channel (fb-daily-post.yml).
+# tools/fb_news.py: newest defence-tech story from defence outlets (no deaths/casualties/politics), our own 1080x1350 card
+# (free-licence Commons file photo or drawn radar card + headline), caption = headline, outlet summary, source link, photo credit.
+# Started hourly by live-watch (and the cron below as a backup). Pause: Actions variable POST_FB_NEWS = off.
+# Manual: dry=1 renders 3 cards as an artifact and posts nothing.
+on:
+  schedule:
+    - cron: "12 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry: { description: "1 = render cards only, post nothing", default: "0" }
+
+permissions:
+  contents: read
+
+concurrency: { group: fb-news, cancel-in-progress: false }
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Paused?
+        id: p
+        env: { OFF: "${{ vars.POST_FB_NEWS }}" }
+        run: if [ "$OFF" = "off" ]; then echo "Paused"; else echo "go=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.p.outputs.go == '1'
+        with: { sparse-checkout: tools/fb_news.py, sparse-checkout-cone-mode: false }
+      - if: steps.p.outputs.go == '1'
+        run: |
+          pip install -q pillow
+          curl -sSL -o Anton-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf
+      - name: Post one news image (if a new story exists)
+        if: steps.p.outputs.go == '1'
+        env:
+          FB_USER_TOKEN: ${{ secrets.FB_DAILY_TOKEN }}
+          FB_PAGE: "115260938264491"
+          FONT: Anton-Regular.ttf
+          HASHTAGS: "#military #defence #news #army #airforce #navy"
+          DRY: ${{ inputs.dry || '0' }}
+        run: python3 -I tools/fb_news.py
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.p.outputs.go == '1'
+        with: { name: news-cards, path: out/, if-no-files-found: ignore }

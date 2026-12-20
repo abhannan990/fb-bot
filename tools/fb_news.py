@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Hourly military-news IMAGE post for the Asma 6 Facebook page (20 Dec, person: "post(image) every hour").
+
+One post per run: the newest defence-tech story (last 36 h) from trusted defence outlets that the page has not posted yet.
+Image = our own 1080x1350 template (file photo of the system from Wikimedia Commons under a free licence, or a drawn
+radar card when none fits) + big headline. Caption = headline, the outlet's short summary, source link, photo credit.
+Safety: weapons / defence-tech news only; stories about deaths, casualties, attacks on people, elections or hostages are
+skipped (no gore, no taking sides). Never prints a token.
+
+env: FB_USER_TOKEN (user token; page token fetched from it), FB_PAGE (page id), FONT (Anton ttf), DRY=1 (render to
+     out/ and post nothing), HASHTAGS
+"""
+import datetime as dt, email.utils, html, io, json, os, random, re, sys, textwrap, time, urllib.parse, urllib.request
+import xml.etree.ElementTree as ET
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+UA = {"User-Agent": "Mozilla/5.0 (compatible; news-card-bot/1.0)"}
+G = "https://graph.facebook.com/v21.0/"
+FEEDS = [
+    ("Defense News", "https://www.defensenews.com/arc/outboundfeeds/rss/"),
+    ("Breaking Defense", "https://breakingdefense.com/feed/"),
+    ("The War Zone", "https://www.twz.com/feed"),
+    ("Naval News", "https://www.navalnews.com/feed/"),
+    ("UK Defence Journal", "https://ukdefencejournal.org.uk/feed/"),
+    ("The Aviationist", "https://theaviationist.com/feed/"),
+]
+BAD = re.compile(r"\b(kill(s|ed|ing)?|dead|deaths?|died|dies|casualt\w*|massacre|wounded|injur\w*|hostages?|rape|behead\w*|"
+                 r"terror\w*|genocide|election\w*|protest\w*|funeral|obituary|lawsuit|podcast|webinar|sponsored|opinion|op-ed|"
+                 r"letters?|commentary|civilians?|children|bodies)\b", re.I)
+GOOD = re.compile(r"\b(tanks?|jets?|fighters?|aircraft|drones?|uav|missiles?|ships?|frigates?|destroyers?|carriers?|"
+                  r"submarines?|helicopters?|rifles?|howitzers?|artillery|radar|laser|rockets?|bombers?|armou?r\w*|"
+                  r"vehicles?|air defen[cs]e|interceptors?|navy|army|air force|marines?|unveil\w*|tests?|contract\w*|"
+                  r"orders?|delivers?|deliver(y|ies)|prototype|hypersonic|stealth)\b", re.I)
+# known systems -> Commons search words (first match in the headline wins)
+SYSTEMS = ["F-35", "F-16", "F-15EX", "F-15", "F/A-18", "F-22", "B-21", "B-52", "B-2", "A-10", "C-130", "KC-46", "E-7", "P-8",
+           "Rafale", "Eurofighter", "Typhoon", "Gripen", "Su-57", "Su-35", "Su-34", "MiG-29", "J-20", "J-35", "J-10", "JF-17",
+           "KF-21", "Tempest", "GCAP", "Abrams", "Leopard 2", "Leopard", "Challenger 3", "Challenger 2", "K2 Black Panther",
+           "K9", "T-90", "T-72", "Merkava", "Bradley", "Stryker", "Boxer", "CV90", "Lynx", "Puma", "HIMARS", "M777", "Caesar",
+           "PzH 2000", "Patriot", "NASAMS", "IRIS-T", "Iron Dome", "THAAD", "S-400", "Javelin", "Stinger", "Tomahawk",
+           "Storm Shadow", "Taurus", "Bayraktar", "MQ-9", "MQ-25", "Global Hawk", "Black Hawk", "Apache", "Chinook", "V-22",
+           "Osprey", "Ford-class", "Nimitz", "Arleigh Burke", "Virginia-class", "Columbia-class", "Type 26", "Type 45",
+           "Queen Elizabeth", "AUKUS", "Shahed", "Lancet", "Starlink", "Sentinel"]
+KIND = [("submarine", "submarine navy"), ("frigate", "frigate navy ship"), ("destroyer", "destroyer warship"),
+        ("carrier", "aircraft carrier"), ("ship", "warship navy"), ("navy", "warship navy"), ("drone", "military drone uav"),
+        ("helicopter", "military helicopter"), ("bomber", "bomber aircraft"), ("fighter", "fighter jet"), ("jet", "fighter jet"),
+        ("missile", "missile launch test"), ("rocket", "rocket artillery launch"), ("air defen", "air defense missile launcher"),
+        ("howitzer", "self-propelled howitzer"), ("artillery", "howitzer artillery firing"), ("tank", "main battle tank"),
+        ("radar", "military radar"), ("rifle", "soldier rifle training"), ("marine", "marines training exercise"),
+        ("army", "army exercise armored vehicle"), ("air force", "air force fighter jet")]
+FREE = re.compile(r"^(CC0|CC BY(-SA)? [\d.]+|CC BY(-SA)?|Public domain|PD.*)", re.I)
+
+
+def get(url, timeout=30, headers=None):
+    req = urllib.request.Request(url, headers={**UA, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def clean(s):
+    s = html.unescape(re.sub(r"<[^>]+>", " ", s or ""))
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def stories():
+    out, now = [], dt.datetime.now(dt.timezone.utc)
+    for name, url in FEEDS:
+        try:
+            root = ET.fromstring(get(url))
+        except Exception as e:
+            print(f"feed {name}: {type(e).__name__}"); continue
+        for it in root.iter("item"):
+            t = clean(it.findtext("title")); link = (it.findtext("link") or "").strip(); d = it.findtext("pubDate")
+            desc = clean(it.findtext("description"))
+            try:
+                when = email.utils.parsedate_to_datetime(d)
+            except Exception:
+                continue
+            if when.tzinfo is None:
+                when = when.replace(tzinfo=dt.timezone.utc)
+            age = (now - when).total_seconds() / 3600
+            if not t or not link or age > 36 or age < 0:
+                continue
+            if BAD.search(t + " " + desc) or not GOOD.search(t + " " + desc):
+                continue
+            out.append(dict(src=name, title=t, link=link, desc=desc, when=when))
+    out.sort(key=lambda s: s["when"], reverse=True)
+    return out
+
+
+def commons(query):
+    """first free-licence photo on Wikimedia Commons for the query -> (PIL image, credit) or None"""
+    api = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(
+        action="query", format="json", generator="search", gsrsearch=f"{query} filetype:bitmap", gsrnamespace=6, gsrlimit=12,
+        prop="imageinfo", iiprop="url|size|extmetadata", iiurlwidth=1400))
+    for attempt in range(3):
+        try:
+            data = json.loads(get(api)); break
+        except Exception as e:
+            print(f"commons busy ({type(e).__name__}), retry"); time.sleep(4 * (attempt + 1))
+    else:
+        return None
+    pages = sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    for p in pages:
+        ii = (p.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata") or {}
+        lic = clean((md.get("LicenseShortName") or {}).get("value", ""))
+        if not FREE.match(lic) or ii.get("width", 0) < 900 or ii.get("height", 0) < 500:
+            continue
+        if re.search(r"(map|logo|diagram|chart|insignia|patch|seal|flag|drawing|svg)", p.get("title", ""), re.I):
+            continue
+        try:
+            im = Image.open(io.BytesIO(get(ii.get("thumburl") or ii["url"], timeout=60))).convert("RGB")
+        except Exception:
+            continue
+        artist = clean((md.get("Artist") or {}).get("value", "")) or "unknown"
+        return im, f"File photo: {artist[:60]}, {lic}, via Wikimedia Commons"
+    return None
+
+
+def photo_for(title):
+    for s in SYSTEMS:
+        if re.search(r"(?<![\w-])" + re.escape(s) + r"(?![\w])", title, re.I):
+            r = commons(s + " military")
+            if r:
+                return r
+    low = title.lower()
+    for k, q in KIND:
+        if k in low:
+            r = commons(q)
+            if r:
+                return r
+    return None
+
+
+def card(st, photo, font, out):
+    W, H = 1080, 1350
+    if photo:
+        im, _ = photo; s = max(W / im.width, H / im.height); im = im.resize((int(im.width * s) + 1, int(im.height * s) + 1))
+        x0 = (im.width - W) // 2; y0 = max(0, (im.height - H) // 3); im = im.crop((x0, y0, x0 + W, y0 + H))
+    else:   # drawn radar card
+        im = Image.new("RGB", (W, H), (14, 26, 22)); d0 = ImageDraw.Draw(im)
+        for r in range(80, 900, 110):
+            d0.ellipse([W / 2 - r, 520 - r, W / 2 + r, 520 + r], outline=(40, 110, 80), width=3)
+        d0.line([(W / 2, 520), (W / 2 + 760, 100)], fill=(90, 220, 150), width=6)
+        for i in range(0, W, 60):
+            d0.line([(i, 0), (i, H)], fill=(22, 40, 34)); d0.line([(0, i), (W, i)], fill=(22, 40, 34))
+    d = ImageDraw.Draw(im, "RGBA")
+    for y in range(760):   # dark fade under the headline
+        a = int(235 * (y / 760) ** 1.4); d.line([(0, H - 760 + y), (W, H - 760 + y)], fill=(0, 0, 0, a))
+    for y in range(160):
+        d.line([(0, y), (W, y)], fill=(0, 0, 0, int(120 * (1 - y / 160))))
+    F = lambda n: ImageFont.truetype(font, n)
+    chip = "MILITARY NEWS"; d.rectangle([44, 44, 44 + d.textlength(chip, font=F(46)) + 36, 112], fill="#e8231b")
+    d.text((62, 46), chip, font=F(46), fill="white")
+    if photo:
+        d.text((W - 44 - d.textlength("FILE PHOTO", font=F(30)), 62), "FILE PHOTO", font=F(30), fill=(255, 255, 255, 200))
+    head = st["title"].upper()
+    for size in (104, 92, 82, 74, 66, 60):
+        lines = textwrap.wrap(head, width=max(10, int(990 / (size * 0.47))))
+        if len(lines) <= 5 and all(d.textlength(l, font=F(size)) <= 990 for l in lines):
+            break
+    y = H - 120 - len(lines) * int(size * 1.06)
+    for i, l in enumerate(lines):
+        col = "#ffd84a" if i == 0 else "white"
+        d.text((45, y), l, font=F(size), fill=col, stroke_width=4, stroke_fill="black"); y += int(size * 1.06)
+    d.text((45, H - 86), f"Source: {st['src']}  |  {st['when'].strftime('%d %b %Y')}", font=F(40), fill=(230, 230, 230))
+    im.save(out, quality=92)
+
+
+def multipart(fields, fname, data):
+    b = "----newsbot" + str(random.random())[2:]; body = io.BytesIO()
+    for k, v in fields.items():
+        body.write(f"--{b}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode())
+    body.write(f"--{b}\r\nContent-Disposition: form-data; name=\"source\"; filename=\"{fname}\"\r\nContent-Type: image/jpeg\r\n\r\n".encode())
+    body.write(data); body.write(f"\r\n--{b}--\r\n".encode())
+    return body.getvalue(), f"multipart/form-data; boundary={b}"
+
+
+def fb(path, tok, data=None, ctype=None, **p):
+    p["access_token"] = tok; url = G + path + "?" + urllib.parse.urlencode(p)
+    req = urllib.request.Request(url, data=data, headers={"Content-Type": ctype} if ctype else {}, method="POST" if data else "GET")
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"Facebook error {e.code}: {e.read().decode(errors='replace').replace(tok, '***')[:600]}")
+
+
+def main():
+    dry = os.environ.get("DRY", "0") == "1"; font = os.environ.get("FONT", "Anton-Regular.ttf"); os.makedirs("out", exist_ok=True)
+    tags = os.environ.get("HASHTAGS", "#military #defence #news")
+    posted = set()
+    if not dry or os.environ.get("FB_USER_TOKEN"):
+        user = os.environ["FB_USER_TOKEN"]; page = os.environ["FB_PAGE"]
+        acc = [a for a in fb("me/accounts", user, fields="id,name,access_token", limit=100).get("data", []) if a["id"] == page]
+        if not acc:
+            raise SystemExit("page not found for this token")
+        ptok = acc[0]["access_token"]
+        for p in fb(f"{page}/posts", ptok, fields="message,created_time", limit=60).get("data", []):
+            posted.update(re.findall(r"https?://\S+", p.get("message", "")))
+            if not dry and "Source:" in p.get("message", ""):
+                age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.strptime(p["created_time"], "%Y-%m-%dT%H:%M:%S%z")).total_seconds() / 60
+                if age < 50:
+                    print(f"last news post {age:.0f} min ago: wait"); return
+    cands = [s for s in stories() if s["link"] not in posted]
+    print(f"{len(cands)} new stories")
+    if not cands:
+        print("nothing new to post"); return
+    n = 3 if dry else 1
+    for i, st in enumerate(cands[:n]):
+        ph = photo_for(st["title"]); out = f"out/news-{i}.jpg"; card(st, ph, font, out)
+        summ = st["desc"]; summ = (summ[:420].rsplit(". ", 1)[0] + ".") if len(summ) > 420 else summ
+        cap = f"{st['title']}\n\n{summ}\n\nSource: {st['src']} - {st['link']}\n" + (ph[1] + "\n" if ph else "") + f"\n{tags}"
+        open(out.replace(".jpg", ".txt"), "w").write(cap)
+        print(f"[{st['src']}] {st['title']}  photo={'yes' if ph else 'radar card'}")
+        if not dry:
+            body, ct = multipart({"caption": cap, "published": "true"}, "news.jpg", open(out, "rb").read())
+            r = fb(f"{page}/photos", ptok, data=body, ctype=ct)
+            print("posted", r.get("post_id") or r.get("id"))
+
+
+if __name__ == "__main__":
+    main()
