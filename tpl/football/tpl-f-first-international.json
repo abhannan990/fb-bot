@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-f-first-international",
+ "channel": "football",
+ "title": "The First International Ended 0-0",
+ "description": "The first official international football match was Scotland against England in Glasgow on 30 November 1872. About 4,000 fans paid a shilling each. England attacked with up to eight forwards while Scotland passed the ball more, but after 90 minutes the score was still 0-0.\n\nWhat's the most boring match you've ever watched?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "first international",
+  "scotland england",
+  "football history",
+  "1872"
+ ],
+ "look": "mint",
+ "music": {
+  "root": 208,
+  "mode": "major",
+  "bpm": 98
+ },
+ "story": "0-0 in 1872? -> Scotland v England, Glasgow, 4,000 fans -> England 8 forwards, Scotland passed -> nobody scored",
+ "beats": [
+  {
+   "text": "The first ever international match ended nil-nil.",
+   "scene": "swap",
+   "a": "football",
+   "word": "first",
+   "b": "box:0-0",
+   "label": "0-0 IN 1872?"
+  },
+  {
+   "text": "Scotland played England in Glasgow, in November 1872.",
+   "scene": "pair",
+   "a": "box:SCOTLAND",
+   "word": "England",
+   "b": "box:ENGLAND",
+   "op": "VS"
+  },
+  {
+   "text": "About four thousand fans paid a shilling each to watch.",
+   "scene": "count",
+   "a": "coin",
+   "word": "thousand",
+   "n": 20,
+   "tag": "4,000"
+  },
+  {
+   "text": "England attacked with up to eight forwards.",
+   "scene": "hero",
+   "a": "rule book",
+   "word": "eight",
+   "tag": "8 FORWARDS"
+  },
+  {
+   "text": "Scotland passed the ball more, which was new then.",
+   "scene": "zoom",
+   "a": "football",
+   "word": "passed",
+   "tag": "PASS"
+  },
+  {
+   "text": "Still, ninety minutes later, nobody had scored.",
+   "scene": "stamp",
+   "a": "goal",
+   "word": "nobody",
+   "stamp": "0-0"
+  },
+  {
+   "text": "And that's why the first international ended nil-nil...",
+   "scene": "swap",
+   "a": "goal",
+   "word": "first",
+   "b": "box:0-0"
+  }
+ ]
+}

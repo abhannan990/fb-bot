@@ -106,3 +106,27 @@ factory | tpl-h-bandaid-dickson | The First Band-Aid Was Made for His Wife
 factory | tpl-h-dishwasher-cochrane | Broken Plates Made Her Invent the Dishwasher
 factory | tpl-h-finger-clip | How the Finger Clip Sees Inside Your Blood
 factory | tpl-h-liquid-paper | A Typist's Mistake Fix Sold for $47.5 Million
+cooking | tpl-c-appert-can | A Chef Won 12,000 Francs for Canned Food
+cooking | tpl-c-brain-freeze | Why Ice Cream Freezes Your Brain
+cooking | tpl-c-coffee-gut | Why Coffee Sends You to the Toilet
+cooking | tpl-c-epperson-popsicle | An 11-Year-Old Invented the Popsicle
+cooking | tpl-c-lactose | Why Milk Upsets So Many Stomachs
+cooking | tpl-c-turkey-sleep | Turkey Isn't What Makes You Sleepy
+factory | tpl-h-bp-cuff | Why the Blood Pressure Cuff Squeezes So Hard
+factory | tpl-h-carrier-ac | Air Conditioning Was Made for Paper
+factory | tpl-h-cats-eyes | A Cat's Eyes Gave Roads Glowing Studs
+factory | tpl-h-pacemaker | How a Pacemaker Keeps Your Heart on Time
+factory | tpl-h-safety-pin | The Safety Pin Paid Off a $15 Debt
+factory | tpl-h-smoke-alarm | Smoke Alarms Hide a Speck of Radioactive Metal
+football | tpl-f-barassi-shoebox | The World Cup Was Hidden in a Shoebox
+football | tpl-f-dick-kerr | 53,000 Fans Watched These Women in 1920
+football | tpl-f-distance-run | How Far a Footballer Runs in 90 Minutes
+football | tpl-f-first-international | The First International Ended 0-0
+football | tpl-f-hamstring | The Muscle That Injures Footballers Most
+football | tpl-f-sweat-litres | Footballers Sweat Out Litres Every Match
+markets | tpl-m-lustig-eiffel | The Con Man Who Sold the Eiffel Tower
+markets | tpl-m-magie-monopoly | Monopoly's Real Inventor Got Just $500
+markets | tpl-m-newton-bubble | Isaac Newton Lost a Fortune on Shares
+markets | tpl-m-ponzi-coupons | Ponzi Promised 50% Profit in 45 Days
+markets | tpl-m-rockefeller-dimes | Why Rockefeller Handed Strangers Dimes
+markets | tpl-m-wayne-apple | He Sold His Apple Share for $800

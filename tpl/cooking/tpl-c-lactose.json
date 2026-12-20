@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-lactose",
+ "channel": "cooking",
+ "title": "Why Milk Upsets So Many Stomachs",
+ "description": "Milk sugar, lactose, needs an enzyme called lactase to be digested. Babies make plenty of it, but in most people lactase drops after childhood. Undigested lactose feeds gut bacteria, which make gas. About two in three people worldwide have reduced ability to digest lactose.\n\nCan you drink milk with no problems?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "lactose intolerance",
+  "milk",
+  "food science",
+  "body facts"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 175,
+  "mode": "minor",
+  "bpm": 112
+ },
+ "story": "Milk hurts? -> lactose needs lactase -> babies make plenty, most people lose it after childhood -> gut bacteria make gas; about 2 in 3 people",
+ "beats": [
+  {
+   "text": "Most adults on Earth can't fully digest milk.",
+   "scene": "swap",
+   "a": "emoji:🥛",
+   "word": "adults",
+   "b": "emoji:🤢",
+   "label": "MILK HURTS?"
+  },
+  {
+   "text": "Milk sugar, called lactose, needs an enzyme called lactase.",
+   "scene": "pair",
+   "a": "emoji:🥛",
+   "word": "lactase",
+   "b": "molecule",
+   "op": "+"
+  },
+  {
+   "text": "Babies make plenty of it to drink their mother's milk.",
+   "scene": "hero",
+   "a": "emoji:🍼",
+   "word": "Babies",
+   "tag": "BABY"
+  },
+  {
+   "text": "But in most people, lactase drops after childhood.",
+   "scene": "stamp",
+   "a": "molecule",
+   "word": "drops",
+   "stamp": "LOW",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Undigested lactose feeds gut bacteria, which make gas.",
+   "scene": "zoom",
+   "a": "emoji:🦠",
+   "word": "gas",
+   "tag": "GAS"
+  },
+  {
+   "text": "About two in three people worldwide have this problem.",
+   "scene": "count",
+   "a": "emoji:🧍",
+   "word": "two",
+   "n": 15,
+   "tag": "2 IN 3"
+  },
+  {
+   "text": "That's why most adults on Earth can't fully digest milk...",
+   "scene": "swap",
+   "a": "emoji:🦠",
+   "word": "adults",
+   "b": "emoji:🥛"
+  }
+ ]
+}

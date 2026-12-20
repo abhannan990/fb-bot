@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-c-epperson-popsicle",
+ "channel": "cooking",
+ "title": "An 11-Year-Old Invented the Popsicle",
+ "description": "In 1905, 11-year-old Frank Epperson left a cup of fruity soda drink with a stirring stick outside on a cold night. By morning it had frozen onto the stick. In 1924 he patented the frozen treat on a stick, later known as the Popsicle, and he later sold the rights.\n\nWhat's your favourite ice lolly flavour?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "popsicle",
+  "frank epperson",
+  "food history",
+  "inventions"
+ ],
+ "look": "mint",
+ "music": {
+  "root": 247,
+  "mode": "major",
+  "bpm": 116
+ },
+ "story": "Kid's accident? -> 1905 Frank Epperson left soda with a stick outside -> froze overnight -> patented 1924",
+ "beats": [
+  {
+   "text": "An eleven-year-old invented the popsicle by accident.",
+   "scene": "swap",
+   "a": "glass of water",
+   "word": "invented",
+   "b": "emoji:🧊",
+   "label": "KID'S ACCIDENT?"
+  },
+  {
+   "text": "In 1905, Frank Epperson mixed soda powder and water.",
+   "scene": "pair",
+   "a": "box:SODA",
+   "word": "mixed",
+   "b": "glass of water",
+   "op": "+"
+  },
+  {
+   "text": "He left the cup outside with a stirring stick in it.",
+   "scene": "hero",
+   "a": "glass of water",
+   "word": "stick",
+   "tag": "STICK"
+  },
+  {
+   "text": "That night was freezing cold.",
+   "scene": "zoom",
+   "a": "freezer",
+   "word": "freezing",
+   "tag": "COLD"
+  },
+  {
+   "text": "By morning, the drink was frozen onto the stick.",
+   "scene": "stamp",
+   "a": "emoji:🧊",
+   "word": "frozen",
+   "stamp": "FROZEN"
+  },
+  {
+   "text": "In 1924, he patented it and later sold the rights.",
+   "scene": "count",
+   "a": "coin",
+   "word": "patented",
+   "n": 12,
+   "tag": "1924"
+  },
+  {
+   "text": "That's how an eleven-year-old invented the popsicle...",
+   "scene": "swap",
+   "a": "emoji:🧊",
+   "word": "invented",
+   "b": "glass of water"
+  }
+ ]
+}

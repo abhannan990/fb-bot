@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-brain-freeze",
+ "channel": "cooking",
+ "title": "Why Ice Cream Freezes Your Brain",
+ "description": "Brain freeze starts when something very cold touches the roof of your mouth. Blood vessels there shrink and then quickly widen, and a big facial nerve sends that change to your brain, which feels it as pain in your forehead. Pressing your tongue to the roof of your mouth warms it up.\n\nWhat gives you the worst brain freeze?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "brain freeze",
+  "ice cream",
+  "food science",
+  "body facts"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 118
+ },
+ "story": "Why brain freeze? -> cold hits roof of mouth -> vessels shrink then widen, nerve reports pain to forehead -> warm it with your tongue",
+ "beats": [
+  {
+   "text": "Cold ice cream can make your forehead ache.",
+   "scene": "swap",
+   "a": "emoji:🍦",
+   "word": "ice",
+   "b": "brain",
+   "label": "BRAIN FREEZE?"
+  },
+  {
+   "text": "It starts on the roof of your mouth.",
+   "scene": "zoom",
+   "a": "emoji:👄",
+   "word": "roof",
+   "tag": "ROOF"
+  },
+  {
+   "text": "The cold makes blood vessels there shrink, then quickly widen.",
+   "scene": "pair",
+   "a": "freezer",
+   "word": "widen",
+   "b": "heart",
+   "op": "->"
+  },
+  {
+   "text": "A big facial nerve picks up the change.",
+   "scene": "hero",
+   "a": "brain",
+   "word": "nerve",
+   "tag": "NERVE"
+  },
+  {
+   "text": "Your brain reads it as pain in your forehead.",
+   "scene": "stamp",
+   "a": "brain",
+   "word": "pain",
+   "stamp": "OUCH",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Press your tongue to the roof of your mouth to warm it.",
+   "scene": "count",
+   "a": "emoji:🍦",
+   "word": "tongue",
+   "n": 6,
+   "tag": "FIX"
+  },
+  {
+   "text": "Then the next bite of ice cream won't hurt your forehead...",
+   "scene": "swap",
+   "a": "emoji:🍦",
+   "word": "bite",
+   "b": "brain"
+  }
+ ]
+}

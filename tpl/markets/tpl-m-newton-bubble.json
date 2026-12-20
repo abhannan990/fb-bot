@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-newton-bubble",
+ "channel": "markets",
+ "title": "Isaac Newton Lost a Fortune on Shares",
+ "description": "In 1720 almost everyone in Britain was buying South Sea Company shares. Isaac Newton made a profit, sold, then bought back in near the top. When the bubble burst he reportedly lost about £20,000, millions in today's money.\n\nHave you ever sold too early or bought too late?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "isaac newton",
+  "south sea bubble",
+  "stock market history",
+  "money story"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 100
+ },
+ "story": "Genius goes broke? -> 1720 South Sea mania -> Newton sold at profit, bought back near the top -> lost about £20,000",
+ "beats": [
+  {
+   "text": "Even Isaac Newton lost a fortune on shares.",
+   "scene": "swap",
+   "a": "sales chart",
+   "word": "lost",
+   "b": "shredded money",
+   "label": "GENIUS BROKE?"
+  },
+  {
+   "text": "In 1720, everyone was buying South Sea Company shares.",
+   "scene": "count",
+   "a": "emoji:📜",
+   "word": "buying",
+   "n": 18,
+   "tag": "1720"
+  },
+  {
+   "text": "Newton bought in, sold early, and made a profit.",
+   "scene": "pair",
+   "a": "coin",
+   "word": "profit",
+   "b": "money bag",
+   "op": "->"
+  },
+  {
+   "text": "Then the price kept rising, so he bought back in near the top.",
+   "scene": "hero",
+   "a": "sales chart",
+   "word": "top",
+   "tag": "TOP"
+  },
+  {
+   "text": "The bubble burst, and he lost about twenty thousand pounds.",
+   "scene": "stamp",
+   "a": "shredded money",
+   "word": "burst",
+   "stamp": "CRASH",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "That's millions in today's money.",
+   "scene": "zoom",
+   "a": "£50 bundle",
+   "word": "millions",
+   "tag": "£20,000"
+  },
+  {
+   "text": "So even a genius like Isaac Newton lost a fortune...",
+   "scene": "swap",
+   "a": "£50 bundle",
+   "word": "genius",
+   "b": "sales chart"
+  }
+ ]
+}

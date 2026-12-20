@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-m-rockefeller-dimes",
+ "channel": "markets",
+ "title": "Why Rockefeller Handed Strangers Dimes",
+ "description": "John D. Rockefeller, who made his fortune in oil, spent his old age handing out shiny new dimes to adults and nickels to children, telling them to save. Many people kept those coins for the rest of their lives.\n\nWould you keep a coin from the richest man alive?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "rockefeller",
+  "dimes",
+  "saving money",
+  "money story"
+ ],
+ "look": "mint",
+ "music": {
+  "root": 247,
+  "mode": "major",
+  "bpm": 112
+ },
+ "story": "Why free dimes? -> oil fortune -> old Rockefeller carried new dimes, nickels for kids -> lesson: save your money",
+ "beats": [
+  {
+   "text": "Rockefeller handed strangers shiny dimes.",
+   "scene": "swap",
+   "a": "money bag",
+   "word": "handed",
+   "b": "coin",
+   "label": "WHY FREE DIMES?"
+  },
+  {
+   "text": "John D. Rockefeller made his fortune from oil.",
+   "scene": "hero",
+   "a": "gas tank",
+   "word": "oil",
+   "tag": "OIL"
+  },
+  {
+   "text": "In old age, he carried pockets full of new dimes.",
+   "scene": "count",
+   "a": "coin",
+   "word": "dimes",
+   "n": 20,
+   "tag": "10¢"
+  },
+  {
+   "text": "He gave nickels to children and dimes to adults.",
+   "scene": "pair",
+   "a": "coin",
+   "word": "children",
+   "b": "emoji:🧒",
+   "op": "->"
+  },
+  {
+   "text": "His message was simple: save your money.",
+   "scene": "stamp",
+   "a": "piggy bank",
+   "word": "save",
+   "stamp": "SAVE"
+  },
+  {
+   "text": "Many people kept his coins for the rest of their lives.",
+   "scene": "zoom",
+   "a": "glass case",
+   "word": "kept",
+   "tag": "KEPT"
+  },
+  {
+   "text": "That's why Rockefeller handed strangers shiny dimes...",
+   "scene": "swap",
+   "a": "glass case",
+   "word": "handed",
+   "b": "coin"
+  }
+ ]
+}

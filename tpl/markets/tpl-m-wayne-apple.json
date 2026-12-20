@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-wayne-apple",
+ "channel": "markets",
+ "title": "He Sold His Apple Share for $800",
+ "description": "Ronald Wayne co-founded Apple with Steve Jobs and Steve Wozniak in 1976 and drew its first logo. Worried he could be personally liable for the company's debts, he gave up his 10% share after 12 days for $800. That stake would be worth hundreds of billions of dollars today.\n\nWould you have sold?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "ronald wayne",
+  "apple",
+  "steve jobs",
+  "money story"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 110
+ },
+ "story": "Sold 10% of Apple for $800? -> co-founded 1976, drew logo -> feared debts, sold after 12 days -> worth hundreds of billions now",
+ "beats": [
+  {
+   "text": "He sold ten percent of Apple for eight hundred dollars.",
+   "scene": "swap",
+   "a": "emoji:🍎",
+   "word": "sold",
+   "b": "$100 bill",
+   "label": "SOLD FOR $800?"
+  },
+  {
+   "text": "In 1976, Ronald Wayne co-founded Apple with the two Steves.",
+   "scene": "pair",
+   "a": "old computer",
+   "word": "Apple",
+   "b": "emoji:🍎",
+   "op": "+"
+  },
+  {
+   "text": "He even drew the company's very first logo.",
+   "scene": "hero",
+   "a": "pencil",
+   "word": "logo",
+   "tag": "LOGO"
+  },
+  {
+   "text": "But Wayne feared the company's debts could fall on him.",
+   "scene": "stamp",
+   "a": "law book",
+   "word": "debts",
+   "stamp": "DEBT",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Twelve days later, he sold his share for eight hundred dollars.",
+   "scene": "count",
+   "a": "$100 bill",
+   "word": "eight",
+   "n": 8,
+   "tag": "$800"
+  },
+  {
+   "text": "Today that ten percent would be worth hundreds of billions.",
+   "scene": "zoom",
+   "a": "cash stack",
+   "word": "billions",
+   "tag": "$100B+"
+  },
+  {
+   "text": "So why did he sell ten percent of Apple...",
+   "scene": "swap",
+   "a": "cash stack",
+   "word": "sell",
+   "b": "emoji:🍎"
+  }
+ ]
+}

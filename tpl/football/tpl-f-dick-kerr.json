@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-f-dick-kerr",
+ "channel": "football",
+ "title": "53,000 Fans Watched These Women in 1920",
+ "description": "On Boxing Day 1920, about 53,000 fans packed Goodison Park in Liverpool to watch Dick, Kerr Ladies, a team from a Preston factory. In 1921 the FA banned women's teams from its members' grounds, and the ban lasted 50 years until 1971.\n\nHave you ever watched a women's match?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "dick kerr ladies",
+  "womens football",
+  "football history",
+  "fa ban"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 116
+ },
+ "story": "53,000 fans for women? -> Boxing Day 1920, Dick, Kerr Ladies from a Preston factory -> FA ban 1921 -> lasted 50 years",
+ "beats": [
+  {
+   "text": "Fifty-three thousand fans came to watch women play football.",
+   "scene": "swap",
+   "a": "football",
+   "word": "thousand",
+   "b": "emoji:👥",
+   "label": "53,000 FANS?"
+  },
+  {
+   "text": "It was Boxing Day 1920, at Goodison Park in Liverpool.",
+   "scene": "hero",
+   "a": "calendar",
+   "word": "Boxing",
+   "tag": "1920"
+  },
+  {
+   "text": "The team was Dick, Kerr Ladies, from a factory in Preston.",
+   "scene": "pair",
+   "a": "emoji:🏭",
+   "word": "factory",
+   "b": "football",
+   "op": "->"
+  },
+  {
+   "text": "They drew bigger crowds than many men's teams.",
+   "scene": "count",
+   "a": "emoji:👥",
+   "word": "crowds",
+   "n": 30,
+   "tag": "53,000"
+  },
+  {
+   "text": "In 1921, the FA banned women from its members' grounds.",
+   "scene": "stamp",
+   "a": "rule book",
+   "word": "banned",
+   "stamp": "BANNED",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "The ban lasted fifty years, until 1971.",
+   "scene": "zoom",
+   "a": "clock",
+   "word": "fifty",
+   "tag": "50 YEARS"
+  },
+  {
+   "text": "And it all started when fifty-three thousand fans...",
+   "scene": "swap",
+   "a": "clock",
+   "word": "started",
+   "b": "football"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-carrier-ac",
+ "channel": "factory",
+ "title": "Air Conditioning Was Made for Paper",
+ "description": "In 1902 a printing company in Brooklyn had a problem: humid air made its paper swell, so colours printed out of line. Engineer Willis Carrier blew air over cold coils, which pulled water out of the air. Cooler, drier air fixed the paper, and the workers loved it too.\n\nCould you live without air conditioning?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "air conditioning",
+  "willis carrier",
+  "inventions",
+  "how it works"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 104
+ },
+ "story": "Not for people? -> 1902 Brooklyn printing plant, humid air swelled paper -> Willis Carrier blew air over cold coils, pulled water out -> workers loved it too",
+ "beats": [
+  {
+   "text": "Air conditioning wasn't invented to keep people cool.",
+   "scene": "swap",
+   "a": "emoji:🥵",
+   "word": "invented",
+   "b": "emoji:📄",
+   "label": "NOT FOR PEOPLE?"
+  },
+  {
+   "text": "In 1902, a printing plant in Brooklyn had a problem.",
+   "scene": "hero",
+   "a": "emoji:📰",
+   "word": "printing",
+   "tag": "1902"
+  },
+  {
+   "text": "Humid air made the paper swell, so colours printed blurry.",
+   "scene": "stamp",
+   "a": "emoji:📄",
+   "word": "swell",
+   "stamp": "BLURRY",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Engineer Willis Carrier blew air over cold coils.",
+   "scene": "pair",
+   "a": "metal coil",
+   "word": "coils",
+   "b": "emoji:💨",
+   "op": "+"
+  },
+  {
+   "text": "The coils pulled water out of the air.",
+   "scene": "zoom",
+   "a": "emoji:💧",
+   "word": "water",
+   "tag": "DRY AIR"
+  },
+  {
+   "text": "Cooler, drier air fixed the paper, and workers loved it too.",
+   "scene": "count",
+   "a": "emoji:🙂",
+   "word": "workers",
+   "n": 12,
+   "tag": "BONUS"
+  },
+  {
+   "text": "So air conditioning wasn't invented to keep people cool...",
+   "scene": "swap",
+   "a": "emoji:📄",
+   "word": "invented",
+   "b": "emoji:🥵"
+  }
+ ]
+}

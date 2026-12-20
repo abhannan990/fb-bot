@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-ponzi-coupons",
+ "channel": "markets",
+ "title": "Ponzi Promised 50% Profit in 45 Days",
+ "description": "In 1920, Charles Ponzi promised Boston investors a 50% profit in 45 days, claiming he made money from international postal reply coupons. In reality he paid earlier investors with money from newer ones. The scheme collapsed within months, he went to prison, and such scams are now called Ponzi schemes.\n\nHave you ever seen an offer that was too good to be true?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "charles ponzi",
+  "ponzi scheme",
+  "scam",
+  "money story"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 208,
+  "mode": "minor",
+  "bpm": 118
+ },
+ "story": "50% profit in 45 days? -> Ponzi 1920, postal coupons story -> paid old investors with new money -> collapsed, jail, the name stuck",
+ "beats": [
+  {
+   "text": "Fifty percent profit in just forty-five days?",
+   "scene": "swap",
+   "a": "envelope",
+   "word": "profit",
+   "b": "money bag",
+   "label": "50% IN 45 DAYS?"
+  },
+  {
+   "text": "In 1920, Charles Ponzi made that promise in Boston.",
+   "scene": "hero",
+   "a": "gold frame",
+   "word": "promise",
+   "tag": "1920"
+  },
+  {
+   "text": "He claimed profits from cheap postal coupons bought abroad.",
+   "scene": "pair",
+   "a": "envelope",
+   "word": "coupons",
+   "b": "coin",
+   "op": "->"
+  },
+  {
+   "text": "But really, he paid old investors with new investors' money.",
+   "scene": "count",
+   "a": "$10 bill",
+   "word": "new",
+   "n": 20,
+   "tag": "NEW $"
+  },
+  {
+   "text": "Within months the scheme collapsed, and Ponzi went to jail.",
+   "scene": "stamp",
+   "a": "jail bars",
+   "word": "collapsed",
+   "stamp": "BUSTED",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Today any scam like that is called a Ponzi scheme.",
+   "scene": "zoom",
+   "a": "law book",
+   "word": "scheme",
+   "tag": "PONZI"
+  },
+  {
+   "text": "Because no real business pays fifty percent profit in forty-five days...",
+   "scene": "swap",
+   "a": "jail bars",
+   "word": "profit",
+   "b": "money bag"
+  }
+ ]
+}

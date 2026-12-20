@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-c-appert-can",
+ "channel": "cooking",
+ "title": "A Chef Won 12,000 Francs for Canned Food",
+ "description": "France offered a prize for a way to keep food from spoiling for its armies. Chef Nicolas Appert sealed food in glass jars and boiled them, which killed germs decades before anyone knew germs existed. In 1810 he received 12,000 francs, and his idea led to canned food.\n\nWhat canned food do you eat most?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "nicolas appert",
+  "canned food",
+  "food history",
+  "food science"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 165,
+  "mode": "minor",
+  "bpm": 108
+ },
+ "story": "Food that lasts? -> France wanted army food -> Appert sealed jars and boiled them, heat killed germs -> won 12,000 francs in 1810",
+ "beats": [
+  {
+   "text": "A chef won a fortune for keeping food from rotting.",
+   "scene": "swap",
+   "a": "emoji:🍖",
+   "word": "won",
+   "b": "emoji:🥫",
+   "label": "FOOD THAT LASTS?"
+  },
+  {
+   "text": "France wanted food that would last for its armies.",
+   "scene": "hero",
+   "a": "wooden crate",
+   "word": "armies",
+   "tag": "ARMY"
+  },
+  {
+   "text": "Chef Nicolas Appert sealed food in glass jars.",
+   "scene": "pair",
+   "a": "emoji:🥕",
+   "word": "sealed",
+   "b": "box:JAR",
+   "op": "->"
+  },
+  {
+   "text": "Then he boiled the sealed jars for hours.",
+   "scene": "zoom",
+   "a": "fire",
+   "word": "boiled",
+   "tag": "BOIL"
+  },
+  {
+   "text": "The heat killed germs, though nobody knew about germs yet.",
+   "scene": "stamp",
+   "a": "emoji:🦠",
+   "word": "killed",
+   "stamp": "DEAD",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "In 1810 he won twelve thousand francs.",
+   "scene": "count",
+   "a": "coin",
+   "word": "twelve",
+   "n": 24,
+   "tag": "12,000"
+  },
+  {
+   "text": "That's how a chef won a fortune...",
+   "scene": "swap",
+   "a": "coin",
+   "word": "won",
+   "b": "emoji:🥫"
+  }
+ ]
+}

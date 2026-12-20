@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-c-turkey-sleep",
+ "channel": "cooking",
+ "title": "Turkey Isn't What Makes You Sleepy",
+ "description": "Turkey gets blamed for sleepiness because it contains tryptophan, an amino acid. But chicken and cheese have about the same amount. The real cause is the huge meal itself, with lots of carbs and often a drink, which makes your body want to rest.\n\nWho falls asleep first after a big meal in your family?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "turkey",
+  "tryptophan",
+  "food myth",
+  "food science"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 220,
+  "mode": "minor",
+  "bpm": 100
+ },
+ "story": "Turkey nap myth? -> tryptophan blamed -> chicken and cheese have about as much -> the giant meal and carbs do it",
+ "beats": [
+  {
+   "text": "Turkey doesn't actually make you sleepy.",
+   "scene": "swap",
+   "a": "emoji:🦃",
+   "word": "Turkey",
+   "b": "emoji:😴",
+   "label": "TURKEY NAP MYTH?"
+  },
+  {
+   "text": "People blame tryptophan, a building block in its protein.",
+   "scene": "zoom",
+   "a": "molecule",
+   "word": "tryptophan",
+   "tag": "TRYPTOPHAN"
+  },
+  {
+   "text": "But chicken and cheese have about the same amount.",
+   "scene": "pair",
+   "a": "emoji:🍗",
+   "word": "same",
+   "b": "emoji:🧀",
+   "op": "="
+  },
+  {
+   "text": "The real reason is the giant meal.",
+   "scene": "hero",
+   "a": "plate",
+   "word": "giant",
+   "tag": "HUGE"
+  },
+  {
+   "text": "Big meals, extra carbs and a drink make your body want rest.",
+   "scene": "stamp",
+   "a": "loaf of bread",
+   "word": "carbs",
+   "stamp": "CARBS"
+  },
+  {
+   "text": "So it's the full plate, not the bird, that makes you sleepy.",
+   "scene": "count",
+   "a": "plate",
+   "word": "plate",
+   "n": 8,
+   "tag": "FULL"
+  },
+  {
+   "text": "Next time, don't blame the turkey...",
+   "scene": "swap",
+   "a": "plate",
+   "word": "turkey",
+   "b": "emoji:🦃"
+  }
+ ]
+}

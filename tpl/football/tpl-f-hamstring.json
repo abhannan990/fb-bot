@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-f-hamstring",
+ "channel": "football",
+ "title": "The Muscle That Injures Footballers Most",
+ "description": "The hamstrings run down the back of your thigh. They bend the knee and brake the leg at the end of each sprinting stride, when the muscle is both stretched and pulling hard. That is when fibres can tear, and hamstring strains are the most common injury in professional football.\n\nHave you ever pulled a hamstring?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "hamstring",
+  "football injury",
+  "sports science",
+  "muscle"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 165,
+  "mode": "minor",
+  "bpm": 110
+ },
+ "story": "Which muscle? -> hamstring at back of thigh brakes the leg -> stretches and pulls hard in a sprint, fibres tear -> No.1 injury",
+ "beats": [
+  {
+   "text": "One muscle sends more footballers off injured than any other.",
+   "scene": "swap",
+   "a": "emoji:🦵",
+   "word": "muscle",
+   "b": "muscle fibres",
+   "label": "WHICH MUSCLE?"
+  },
+  {
+   "text": "It's the hamstring, at the back of your thigh.",
+   "scene": "zoom",
+   "a": "muscle fibres",
+   "word": "back",
+   "tag": "HAMSTRING"
+  },
+  {
+   "text": "It bends your knee and brakes your leg mid-sprint.",
+   "scene": "hero",
+   "a": "emoji:🏃",
+   "word": "brakes",
+   "tag": "BRAKE"
+  },
+  {
+   "text": "In a sprint, it stretches hard while pulling hard.",
+   "scene": "pair",
+   "a": "stopwatch",
+   "word": "stretches",
+   "b": "muscle fibres",
+   "op": "+"
+  },
+  {
+   "text": "That's when its fibres can tear.",
+   "scene": "stamp",
+   "a": "emoji:🦵",
+   "word": "tear",
+   "stamp": "TEAR",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Hamstring strains are the most common injury in pro football.",
+   "scene": "count",
+   "a": "emoji:🩹",
+   "word": "common",
+   "n": 14,
+   "tag": "No.1"
+  },
+  {
+   "text": "That's why one muscle sends more footballers off...",
+   "scene": "swap",
+   "a": "emoji:🩹",
+   "word": "muscle",
+   "b": "emoji:🦵"
+  }
+ ]
+}

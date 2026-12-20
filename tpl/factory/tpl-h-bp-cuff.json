@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-bp-cuff",
+ "channel": "factory",
+ "title": "Why the Blood Pressure Cuff Squeezes So Hard",
+ "description": "A blood pressure cuff pumps up until it briefly stops blood flowing in your arm, then slowly lets the air out. The pressure when blood first pushes through is the top number, and the pressure when it flows freely again is the bottom number. A healthy adult reading is under 120 over 80.\n\nDo you know your blood pressure?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "blood pressure",
+  "cuff",
+  "medical device",
+  "how it works"
+ ],
+ "look": "mint",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 106
+ },
+ "story": "Why so tight? -> cuff stops the blood in your arm -> lets air out slowly: first flow = top number, free flow = bottom -> healthy under 120/80",
+ "beats": [
+  {
+   "text": "Squeezing your arm hard is how the cuff reads you.",
+   "scene": "swap",
+   "a": "emoji:💪",
+   "word": "Squeezing",
+   "b": "pressure gauge",
+   "label": "WHY SO TIGHT?"
+  },
+  {
+   "text": "It pumps up until it stops the blood in your arm.",
+   "scene": "stamp",
+   "a": "emoji:💪",
+   "word": "stops",
+   "stamp": "STOP",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Then it slowly lets the air out.",
+   "scene": "zoom",
+   "a": "pressure gauge",
+   "word": "slowly",
+   "tag": "RELEASE"
+  },
+  {
+   "text": "When blood first squeezes through, that's the top number.",
+   "scene": "pair",
+   "a": "heart",
+   "word": "top",
+   "b": "pressure gauge",
+   "op": "->"
+  },
+  {
+   "text": "When it flows freely again, that's the bottom number.",
+   "scene": "hero",
+   "a": "heart",
+   "word": "bottom",
+   "tag": "BOTTOM"
+  },
+  {
+   "text": "A healthy reading is under one-twenty over eighty.",
+   "scene": "count",
+   "a": "emoji:💓",
+   "word": "eighty",
+   "n": 12,
+   "tag": "120/80"
+  },
+  {
+   "text": "So next time the cuff starts squeezing your arm...",
+   "scene": "swap",
+   "a": "emoji:💓",
+   "word": "squeezing",
+   "b": "emoji:💪"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-h-safety-pin",
+ "channel": "factory",
+ "title": "The Safety Pin Paid Off a $15 Debt",
+ "description": "In 1849, Walter Hunt owed a friend $15. He twisted a piece of wire into a pin with a coiled spring and a clasp that covered the sharp point, then sold the patent for $400. The company that bought it made millions.\n\nWhat tiny object could you not live without?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "safety pin",
+  "walter hunt",
+  "inventions",
+  "how it's made"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 110
+ },
+ "story": "Pin for a debt? -> 1849 Walter Hunt owed $15, twisted wire -> coil spring + clasp -> sold patent for $400, buyer made millions",
+ "beats": [
+  {
+   "text": "The safety pin was invented to pay off a fifteen-dollar debt.",
+   "scene": "swap",
+   "a": "emoji:🧷",
+   "word": "safety",
+   "b": "$10 bill",
+   "label": "PIN FOR A DEBT?"
+  },
+  {
+   "text": "In 1849, Walter Hunt owed a friend fifteen dollars.",
+   "scene": "hero",
+   "a": "envelope",
+   "word": "owed",
+   "tag": "$15"
+  },
+  {
+   "text": "He twisted a piece of wire for three hours.",
+   "scene": "count",
+   "a": "metal coil",
+   "word": "three",
+   "n": 3,
+   "tag": "3 HOURS"
+  },
+  {
+   "text": "One coil made a spring, and a clasp hid the sharp point.",
+   "scene": "zoom",
+   "a": "emoji:🧷",
+   "word": "clasp",
+   "tag": "CLASP"
+  },
+  {
+   "text": "He sold the patent for just four hundred dollars.",
+   "scene": "pair",
+   "a": "law book",
+   "word": "four",
+   "b": "$100 bill",
+   "op": "->"
+  },
+  {
+   "text": "The buyer went on to make millions from it.",
+   "scene": "stamp",
+   "a": "cash stack",
+   "word": "millions",
+   "stamp": "MILLIONS"
+  },
+  {
+   "text": "All because Walter Hunt needed fifteen dollars...",
+   "scene": "swap",
+   "a": "cash stack",
+   "word": "fifteen",
+   "b": "emoji:🧷"
+  }
+ ]
+}

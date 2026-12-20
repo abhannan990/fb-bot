@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-h-pacemaker",
+ "channel": "factory",
+ "title": "How a Pacemaker Keeps Your Heart on Time",
+ "description": "Your heart has its own electrical spark that starts every beat. If that signal gets too slow, you can feel tired and dizzy. A pacemaker is a small battery-powered device placed under the skin near the collarbone, with a thin wire into the heart, and it sends a tiny electrical pulse whenever a beat comes late.\n\nDo you know someone with a pacemaker?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "pacemaker",
+  "heart",
+  "medical device",
+  "how it works"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 220,
+  "mode": "minor",
+  "bpm": 102
+ },
+ "story": "Battery heart? -> heart's own spark starts each beat -> too slow = dizzy -> pacemaker under collarbone, wire to heart, sends a pulse when a beat is late",
+ "beats": [
+  {
+   "text": "A tiny battery can keep your heart on time.",
+   "scene": "swap",
+   "a": "heart",
+   "word": "battery",
+   "b": "battery",
+   "label": "BATTERY HEART?"
+  },
+  {
+   "text": "Your heart has its own spark that starts each beat.",
+   "scene": "zoom",
+   "a": "heart",
+   "word": "spark",
+   "tag": "SPARK"
+  },
+  {
+   "text": "If it gets too slow, you feel dizzy.",
+   "scene": "stamp",
+   "a": "emoji:😵",
+   "word": "slow",
+   "stamp": "SLOW",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "A pacemaker sits under the skin near your collarbone.",
+   "scene": "hero",
+   "a": "battery",
+   "word": "pacemaker",
+   "tag": "PACEMAKER"
+  },
+  {
+   "text": "A thin wire runs from it into the heart.",
+   "scene": "pair",
+   "a": "battery",
+   "word": "wire",
+   "b": "heart",
+   "op": "->"
+  },
+  {
+   "text": "When a beat is late, it sends a tiny electric pulse.",
+   "scene": "count",
+   "a": "glow stick",
+   "word": "pulse",
+   "n": 8,
+   "tag": "PULSE"
+  },
+  {
+   "text": "That's how a tiny battery keeps your heart on time...",
+   "scene": "swap",
+   "a": "glow stick",
+   "word": "battery",
+   "b": "heart"
+  }
+ ]
+}

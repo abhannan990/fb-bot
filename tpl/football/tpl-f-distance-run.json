@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-f-distance-run",
+ "channel": "football",
+ "title": "How Far a Footballer Runs in 90 Minutes",
+ "description": "Outfield players in top matches usually cover about 10 to 13 km, and midfielders often run the most. It is not steady jogging: players make hundreds of sprints, stops and turns, and their heart rate can go above 90% of its maximum. Goalkeepers cover around 5 km.\n\nHow far do you think you run in a game?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "football fitness",
+  "distance covered",
+  "sports science",
+  "football facts"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 120
+ },
+ "story": "10 km a match? -> midfielders 11+ -> hundreds of sprints, stops, turns; heart near max -> keepers only ~5 km",
+ "beats": [
+  {
+   "text": "A footballer runs about ten kilometres in one match.",
+   "scene": "swap",
+   "a": "football",
+   "word": "runs",
+   "b": "emoji:🏃",
+   "label": "10 KM A MATCH?"
+  },
+  {
+   "text": "Midfielders usually run the most, often eleven or more.",
+   "scene": "hero",
+   "a": "emoji:👟",
+   "word": "most",
+   "tag": "11+ KM"
+  },
+  {
+   "text": "But it's not steady jogging.",
+   "scene": "stamp",
+   "a": "stopwatch",
+   "word": "jogging",
+   "stamp": "NO"
+  },
+  {
+   "text": "Players make hundreds of sprints, stops and turns.",
+   "scene": "count",
+   "a": "yellow arrow",
+   "word": "hundreds",
+   "n": 24,
+   "tag": "100s"
+  },
+  {
+   "text": "Your heart can hit over ninety percent of its max.",
+   "scene": "zoom",
+   "a": "heart",
+   "word": "ninety",
+   "tag": "90%"
+  },
+  {
+   "text": "Goalkeepers run least, around five kilometres.",
+   "scene": "pair",
+   "a": "glove",
+   "word": "least",
+   "b": "emoji:🏃",
+   "op": "VS"
+  },
+  {
+   "text": "Now picture running ten kilometres... in one match.",
+   "scene": "swap",
+   "a": "glove",
+   "word": "running",
+   "b": "football"
+  }
+ ]
+}

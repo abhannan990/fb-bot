@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-h-cats-eyes",
+ "channel": "factory",
+ "title": "A Cat's Eyes Gave Roads Glowing Studs",
+ "description": "Percy Shaw patented the road reflector stud in 1934; the story goes that a cat's eyes shining in his headlights on a foggy night gave him the idea. Each stud has glass reflectors set in a rubber dome, which squeezes down when a car drives over it and wipes the glass clean. Shaw sold millions of them.\n\nHave you ever followed cat's eyes on a dark road?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "cats eyes",
+  "percy shaw",
+  "road safety",
+  "how it works"
+ ],
+ "look": "night",
+ "music": {
+  "root": 175,
+  "mode": "minor",
+  "bpm": 118
+ },
+ "story": "Cat's eyes? -> 1934 Percy Shaw road reflector, story of a cat in his headlights -> glass beads in rubber, self-cleaning when driven over -> sold millions",
+ "beats": [
+  {
+   "text": "A cat's glowing eyes inspired the studs on your roads.",
+   "scene": "swap",
+   "a": "emoji:🐈",
+   "word": "glowing",
+   "b": "light bulb",
+   "label": "CAT'S EYES?"
+  },
+  {
+   "text": "In 1934, Percy Shaw patented the road reflector.",
+   "scene": "hero",
+   "a": "car",
+   "word": "patented",
+   "tag": "1934"
+  },
+  {
+   "text": "The story goes a cat's eyes shone in his headlights one foggy night.",
+   "scene": "zoom",
+   "a": "emoji:🐈",
+   "word": "shone",
+   "tag": "SHINE"
+  },
+  {
+   "text": "Each stud has glass reflectors set in rubber.",
+   "scene": "pair",
+   "a": "box:GLASS",
+   "word": "rubber",
+   "b": "tyre",
+   "op": "+"
+  },
+  {
+   "text": "When a car drives over, the rubber squeezes and wipes the glass clean.",
+   "scene": "stamp",
+   "a": "sponge",
+   "word": "wipes",
+   "stamp": "WIPE"
+  },
+  {
+   "text": "Shaw sold millions of them and became rich.",
+   "scene": "count",
+   "a": "emoji:💡",
+   "word": "millions",
+   "n": 24,
+   "tag": "MILLIONS"
+  },
+  {
+   "text": "All thanks to a cat's glowing eyes...",
+   "scene": "swap",
+   "a": "emoji:💡",
+   "word": "glowing",
+   "b": "emoji:🐈"
+  }
+ ]
+}

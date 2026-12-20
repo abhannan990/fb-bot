@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-magie-monopoly",
+ "channel": "markets",
+ "title": "Monopoly's Real Inventor Got Just $500",
+ "description": "Lizzie Magie patented The Landlord's Game in 1904 to show how landlords could get rich while renters went broke. Decades later Charles Darrow sold a version of it as Monopoly to Parker Brothers and became a millionaire, while Parker Brothers paid Magie just $500 for her patent.\n\nWho wins when your family plays Monopoly?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "lizzie magie",
+  "monopoly",
+  "board game history",
+  "money story"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 104
+ },
+ "story": "Inventor got $500? -> Lizzie Magie's Landlord's Game 1904 -> Darrow sold a version, became a millionaire -> her patent bought for $500",
+ "beats": [
+  {
+   "text": "Monopoly's inventor got just five hundred dollars.",
+   "scene": "swap",
+   "a": "emoji:🎲",
+   "word": "inventor",
+   "b": "$100 bill",
+   "label": "ONLY $500?"
+  },
+  {
+   "text": "In 1904, Lizzie Magie patented The Landlord's Game.",
+   "scene": "hero",
+   "a": "house",
+   "word": "patented",
+   "tag": "1904"
+  },
+  {
+   "text": "She made it to show how greedy landlords hurt renters.",
+   "scene": "stamp",
+   "a": "keys",
+   "word": "greedy",
+   "stamp": "GREED",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Years later, Charles Darrow sold a version to Parker Brothers.",
+   "scene": "pair",
+   "a": "cardboard box",
+   "word": "sold",
+   "b": "box:MONOPOLY",
+   "op": "->"
+  },
+  {
+   "text": "Darrow became a millionaire from the game.",
+   "scene": "count",
+   "a": "cash stack",
+   "word": "millionaire",
+   "n": 16,
+   "tag": "$1M+"
+  },
+  {
+   "text": "Parker Brothers bought Magie's patent for five hundred dollars.",
+   "scene": "zoom",
+   "a": "$100 bill",
+   "word": "five",
+   "tag": "$500"
+  },
+  {
+   "text": "So the woman who invented Monopoly got just five hundred dollars...",
+   "scene": "swap",
+   "a": "cash stack",
+   "word": "woman",
+   "b": "emoji:🎲"
+  }
+ ]
+}

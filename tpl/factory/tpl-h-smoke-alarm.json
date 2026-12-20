@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-h-smoke-alarm",
+ "channel": "factory",
+ "title": "Smoke Alarms Hide a Speck of Radioactive Metal",
+ "description": "Ionisation smoke alarms contain a tiny speck of americium, a radioactive metal, sealed inside and far too small to harm you. It lets a tiny electric current flow across the air in a little chamber. When smoke gets in, the current drops and the alarm sounds. These alarms react quickly to flaming fires.\n\nWhen did you last test your smoke alarm?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "smoke alarm",
+  "americium",
+  "how it works",
+  "home safety"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 208,
+  "mode": "minor",
+  "bpm": 114
+ },
+ "story": "Radioactive? -> americium, too small to harm -> it lets a tiny current flow through air -> smoke drops the current, alarm sounds; fast on flames",
+ "beats": [
+  {
+   "text": "Many smoke alarms hold a tiny speck of radioactive metal.",
+   "scene": "swap",
+   "a": "emoji:🚨",
+   "word": "alarms",
+   "b": "molecule",
+   "label": "RADIOACTIVE?"
+  },
+  {
+   "text": "It's americium, and it's far too small to harm you.",
+   "scene": "stamp",
+   "a": "molecule",
+   "word": "harm",
+   "stamp": "SAFE"
+  },
+  {
+   "text": "It lets a tiny electric current flow across the air inside.",
+   "scene": "zoom",
+   "a": "battery",
+   "word": "current",
+   "tag": "CHAMBER"
+  },
+  {
+   "text": "When smoke gets in, the current suddenly drops.",
+   "scene": "pair",
+   "a": "emoji:💨",
+   "word": "drops",
+   "b": "battery",
+   "op": "->"
+  },
+  {
+   "text": "The alarm notices the drop and screams.",
+   "scene": "hero",
+   "a": "emoji:🔊",
+   "word": "screams",
+   "tag": "BEEP"
+  },
+  {
+   "text": "These are called ionisation alarms, and they react fast to flames.",
+   "scene": "count",
+   "a": "fire",
+   "word": "flames",
+   "n": 8,
+   "tag": "FAST"
+  },
+  {
+   "text": "So that tiny speck of radioactive metal...",
+   "scene": "swap",
+   "a": "fire",
+   "word": "speck",
+   "b": "emoji:🚨"
+  }
+ ]
+}

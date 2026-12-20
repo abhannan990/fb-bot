@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-f-barassi-shoebox",
+ "channel": "football",
+ "title": "The World Cup Was Hidden in a Shoebox",
+ "description": "Italy won the World Cup in 1938, and then World War Two stopped the tournament. FIFA vice-president Ottorino Barassi feared the trophy would be taken, so he moved it from a bank in Rome to his home and kept it in a shoebox under his bed. It came out safe for the 1950 World Cup.\n\nWhere would you have hidden it?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "world cup trophy",
+  "jules rimet",
+  "football history",
+  "barassi"
+ ],
+ "look": "night",
+ "music": {
+  "root": 175,
+  "mode": "minor",
+  "bpm": 108
+ },
+ "story": "Trophy in a shoebox? -> Italy won 1938, war came -> Barassi took it home, under his bed -> out safe for 1950",
+ "beats": [
+  {
+   "text": "A shoebox once hid the World Cup trophy.",
+   "scene": "swap",
+   "a": "cardboard box",
+   "word": "shoebox",
+   "b": "emoji:🏆",
+   "label": "TROPHY IN A BOX?"
+  },
+  {
+   "text": "Italy won the cup in 1938, then war came.",
+   "scene": "hero",
+   "a": "emoji:🏆",
+   "word": "won",
+   "tag": "1938"
+  },
+  {
+   "text": "Football official Ottorino Barassi feared soldiers would take it.",
+   "scene": "stamp",
+   "a": "emoji:🏆",
+   "word": "feared",
+   "stamp": "DANGER",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "He moved it from a bank to his home.",
+   "scene": "pair",
+   "a": "vault door",
+   "word": "home",
+   "b": "house",
+   "op": "->"
+  },
+  {
+   "text": "It sat in a shoebox under his bed through the war.",
+   "scene": "zoom",
+   "a": "cardboard box",
+   "word": "bed",
+   "tag": "UNDER BED"
+  },
+  {
+   "text": "In 1950, it came out safe for the World Cup.",
+   "scene": "count",
+   "a": "football",
+   "word": "safe",
+   "n": 12,
+   "tag": "1950"
+  },
+  {
+   "text": "So one man's shoebox saved the World Cup...",
+   "scene": "swap",
+   "a": "cardboard box",
+   "word": "shoebox",
+   "b": "emoji:🏆"
+  }
+ ]
+}

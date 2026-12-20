@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-lustig-eiffel",
+ "channel": "markets",
+ "title": "The Con Man Who Sold the Eiffel Tower",
+ "description": "In 1925, con man Victor Lustig posed as a French government official and told scrap dealers the Eiffel Tower was too costly to keep. Dealer Andre Poisson paid him, Lustig fled to Austria with the cash, and Poisson was too embarrassed to go to the police.\n\nWould you have fallen for it?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "victor lustig",
+  "eiffel tower",
+  "con man",
+  "scam story"
+ ],
+ "look": "night",
+ "music": {
+  "root": 175,
+  "mode": "minor",
+  "bpm": 116
+ },
+ "story": "Con man sold the Eiffel Tower? -> posed as official, 1925 -> dealer paid, Lustig fled -> victim too embarrassed to report",
+ "beats": [
+  {
+   "text": "A con man sold the Eiffel Tower for scrap.",
+   "scene": "swap",
+   "a": "emoji:🗼",
+   "word": "sold",
+   "b": "coin pile",
+   "label": "TOWER FOR SALE?"
+  },
+  {
+   "text": "In 1925, Victor Lustig posed as a French government official.",
+   "scene": "hero",
+   "a": "envelope",
+   "word": "official",
+   "tag": "1925"
+  },
+  {
+   "text": "He told scrap dealers the tower was too costly to repair.",
+   "scene": "pair",
+   "a": "emoji:🗼",
+   "word": "costly",
+   "b": "money bag",
+   "op": "->"
+  },
+  {
+   "text": "One dealer, Andre Poisson, paid him a fortune for it.",
+   "scene": "count",
+   "a": "cash bundle",
+   "word": "paid",
+   "n": 12,
+   "tag": "PAID"
+  },
+  {
+   "text": "Lustig fled to Austria with the cash.",
+   "scene": "zoom",
+   "a": "money bag",
+   "word": "fled",
+   "tag": "GONE"
+  },
+  {
+   "text": "Poisson was too embarrassed to tell the police.",
+   "scene": "stamp",
+   "a": "police hat",
+   "word": "embarrassed",
+   "stamp": "SILENT",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "That's how a con man sold the Eiffel Tower...",
+   "scene": "swap",
+   "a": "money bag",
+   "word": "sold",
+   "b": "emoji:🗼"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-c-coffee-gut",
+ "channel": "cooking",
+ "title": "Why Coffee Sends You to the Toilet",
+ "description": "Coffee makes the muscles of the large intestine squeeze, about as strongly as a full meal does in some studies. The urge can start within about four minutes, and even decaf does it for some people, so caffeine is not the only cause. Roughly three in ten people notice it.\n\nDoes coffee do this to you?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "coffee",
+  "gut",
+  "food science",
+  "body facts"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 104
+ },
+ "story": "Why toilet run? -> coffee wakes colon muscles like a meal -> works in ~4 min, even decaf -> about 3 in 10 people feel it",
+ "beats": [
+  {
+   "text": "Coffee can send you to the toilet within minutes.",
+   "scene": "swap",
+   "a": "emoji:☕",
+   "word": "send",
+   "b": "emoji:🚽",
+   "label": "WHY TOILET RUN?"
+  },
+  {
+   "text": "It wakes up the muscles in your large intestine.",
+   "scene": "zoom",
+   "a": "muscle fibres",
+   "word": "wakes",
+   "tag": "GUT"
+  },
+  {
+   "text": "Studies found coffee squeezes the colon like a full meal does.",
+   "scene": "pair",
+   "a": "emoji:☕",
+   "word": "squeezes",
+   "b": "plate",
+   "op": "="
+  },
+  {
+   "text": "It can work in as little as four minutes.",
+   "scene": "count",
+   "a": "stopwatch",
+   "word": "four",
+   "n": 4,
+   "tag": "4 MIN"
+  },
+  {
+   "text": "Even decaf does it for some people, so it's not only caffeine.",
+   "scene": "stamp",
+   "a": "box:DECAF",
+   "word": "decaf",
+   "stamp": "TOO"
+  },
+  {
+   "text": "About three in ten people feel this push.",
+   "scene": "hero",
+   "a": "emoji:👥",
+   "word": "three",
+   "tag": "3 IN 10"
+  },
+  {
+   "text": "That's why coffee can send you to the toilet...",
+   "scene": "swap",
+   "a": "emoji:🚽",
+   "word": "coffee",
+   "b": "emoji:☕"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-f-sweat-litres",
+ "channel": "football",
+ "title": "Footballers Sweat Out Litres Every Match",
+ "description": "Working muscles make lots of heat, and sweat evaporating from the skin carries it away. Footballers often lose one to two litres of sweat in a match, and more than three in hot weather. Losing too much water hurts speed and decisions, so many teams weigh players before and after games.\n\nDo you drink enough water when you play?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "sweat",
+  "hydration",
+  "football fitness",
+  "sports science"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 262,
+  "mode": "minor",
+  "bpm": 106
+ },
+ "story": "2 litres gone? -> sweat dumps muscle heat by evaporating -> hot games 3 L+ -> too much slows legs and brain, so teams weigh players",
+ "beats": [
+  {
+   "text": "Players can sweat out two litres in one match.",
+   "scene": "swap",
+   "a": "water bottle",
+   "word": "sweat",
+   "b": "emoji:💧",
+   "label": "2 LITRES GONE?"
+  },
+  {
+   "text": "Sweat is how your body dumps heat from working muscles.",
+   "scene": "hero",
+   "a": "muscle fibres",
+   "word": "heat",
+   "tag": "HEAT"
+  },
+  {
+   "text": "Water on your skin evaporates and carries that heat away.",
+   "scene": "zoom",
+   "a": "emoji:💧",
+   "word": "evaporates",
+   "tag": "COOL"
+  },
+  {
+   "text": "In hot games, some players lose over three litres.",
+   "scene": "count",
+   "a": "water bottle",
+   "word": "three",
+   "n": 6,
+   "tag": "3 L+"
+  },
+  {
+   "text": "Lose too much and your legs and brain slow down.",
+   "scene": "pair",
+   "a": "brain",
+   "word": "slow",
+   "b": "emoji:🦵",
+   "op": "+"
+  },
+  {
+   "text": "That's why teams weigh players before and after games.",
+   "scene": "stamp",
+   "a": "scale",
+   "word": "weigh",
+   "stamp": "WEIGH"
+  },
+  {
+   "text": "Because in one match, players can sweat out two litres...",
+   "scene": "swap",
+   "a": "scale",
+   "word": "sweat",
+   "b": "water bottle"
+  }
+ ]
+}
