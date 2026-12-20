@@ -144,7 +144,7 @@ function s_nails({ makeStage, W, H }) {
   return { scene: w.scene, camera: c, update(t) {
     w.nails.userData.set(easeOut(range(t, 0.1, 1.3)));
     if (t < CU) { const k = easeOut(range(t, 0, CU)); place(c, [w.tb.min.x - lerp(2.0, 1.5, k), lerp(4.2, 3.8, k), lerp(2.8, 2.4, k)], [w.tb.min.x + 1.2, 1.5, 0]); }
-    else { const k = easeOut(range(t, CU, d)); place(c, [w.tb.min.x + lerp(0.1, 0.3, k), 1.85, lerp(1.2, 1.0, k)], [w.tb.min.x + 1.0, 1.6, 0.3]); }
+    else { const k = easeOut(range(t, CU, d)); place(c, [w.tb.min.x + lerp(0.0, 0.2, k), 2.35, lerp(1.4, 1.2, k)], [w.tb.min.x + 1.1, 1.65, 0.2]); }
     addShake(c, t, 1.2, 5);
     return DAY();
   } };
@@ -152,14 +152,14 @@ function s_nails({ makeStage, W, H }) {
 // 5 a bomb on the roof just rolled away: a satchel lands on the nails, tips and rolls off the side, bursts in the sand
 function s_roll({ makeStage, W, H }) {
   const w = island(makeStage); const c = cam(W > H ? 40 : 46); const d = D(5); const sb = satchel(); sb.scale.setScalar(1.7); w.scene.add(sb); const gl = glowRing(0xff6a3a); sb.add(gl);
-  const top = V(w.tb.min.x + 1.3, 1.75, 0.3), edge = V(w.tb.min.x + 1.3, 1.6, w.zs + 0.1), ground_ = V(w.tb.min.x + 1.3, 0.08, w.zs + 1.4); const A = V(top.x - 2, 3.2, top.z - 3);
+  const top = V(w.tb.min.x + 1.3, 1.75, 0.3), edge = V(w.tb.min.x + 1.3, 1.6, w.zs + 0.1), ground_ = V(w.tb.min.x + 1.3, 0.08, w.zs + 1.4); const A = V(top.x - 0.8, 2.9, top.z - 1.0);
   const bm = boom(w.scene, ground_.clone().add(V(0, 0, 0.4)), 0.9, 6); const tB = d * 0.72;
   return { scene: w.scene, camera: c, update(t) {
     if (t < 0.45) { const k = range(t, 0, 0.45); sb.position.copy(A).lerp(top, k); sb.position.y += Math.sin(k * Math.PI) * 0.8; sb.rotation.set(t * 6, t * 3, 0); }
     else if (t < 1.0) { const k = easeIn(range(t, 0.45, 1.0)); sb.position.copy(top).lerp(edge, k); sb.position.y += 0.05 * Math.abs(Math.sin(k * 12)); sb.rotation.set(k * 4, 0, k * 2); }
     else { const u = t - 1.0; sb.position.set(edge.x, Math.max(0.08, edge.y - 4.9 * u * u), edge.z + u * 1.4); sb.rotation.set(4 + u * 6, 0, 2); }
     sb.visible = t < tB + 0.05; bm.set(t > tB ? t - tB : -1);
-    const sp = t < tB ? sb.position : ground_; place(c, [top.x - 2.4, 3.3, top.z + 4.4], [lerp(top.x, sp.x, 0.6), lerp(1.6, sp.y, 0.6), lerp(top.z + 0.5, sp.z, 0.6)]); addShake(c, t, t > tB && t < tB + 0.4 ? 9 : 1.4, 6);
+    const sp = t < 0.45 ? top : t < tB ? sb.position : ground_; place(c, [top.x - 2.4, 3.3, top.z + 4.4], [lerp(top.x, sp.x, 0.5), lerp(1.5, sp.y, 0.5), lerp(top.z + 0.5, sp.z, 0.5)]); addShake(c, t, t > tB && t < tB + 0.4 ? 9 : 1.4, 6);
     return DAY();
   } };
 }
