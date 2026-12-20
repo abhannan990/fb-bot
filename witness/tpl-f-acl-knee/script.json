@@ -1,0 +1,55 @@
+{
+ "title": "The Tiny Rope Inside Your Knee",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "One twist can snap a rope inside your knee.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It's the ACL, a tough band joining thigh and shin.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It stops your shin sliding forward under your knee.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Most tears happen with no tackle at all.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "A sudden stop plus a twist on a planted foot does it.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Recovery after surgery often takes nine months or more.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So protect that knee, because one twist can snap...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
