@@ -1,0 +1,3 @@
+{"file": "tpl-h-cats-eyes.mp4", "dur": 25.25, "fps": 24.0, "frames": 606, "res_med": -0.68, "soft_frac": 0.089, "luma_med": 102.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.64, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 6.18, "first_s_cut": true, "shots": 11, "avg_shot_s": 2.3, "flicker_max": 29.3, "ui_text_frac": 0.04, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -18.9, "pass": true}
+PASS tpl-h-cats-eyes.mp4
+  - warn FLICKER: brightness jump 29.3 without a cut

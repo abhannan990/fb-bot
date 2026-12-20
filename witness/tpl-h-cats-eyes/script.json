@@ -1,0 +1,55 @@
+{
+ "title": "A Cat's Eyes Gave Roads Glowing Studs",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A cat's glowing eyes inspired the studs on your roads.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1934, Percy Shaw patented the road reflector.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The story goes a cat's eyes shone in his headlights one foggy night.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Each stud has glass reflectors set in rubber.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "When a car drives over, the rubber squeezes and wipes the glass clean.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Shaw sold millions of them and became rich.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "All thanks to a cat's glowing eyes...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
