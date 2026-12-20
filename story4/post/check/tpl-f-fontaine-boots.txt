@@ -1,0 +1,2 @@
+{"file": "tpl-f-fontaine-boots.mp4", "dur": 20.17, "fps": 24.0, "frames": 484, "res_med": -0.64, "soft_frac": 0.049, "luma_med": 159.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.82, "noisy_frac": 0.0, "still_run_s": 0.17, "first_s_motion": 2.47, "first_s_cut": false, "shots": 9, "avg_shot_s": 2.24, "flicker_max": 17.7, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.6, "start_db": -16.4, "pass": true}
+PASS tpl-f-fontaine-boots.mp4

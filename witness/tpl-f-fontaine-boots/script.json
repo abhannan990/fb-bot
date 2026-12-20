@@ -1,0 +1,55 @@
+{
+ "title": "13 World Cup Goals in Borrowed Boots",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Borrowed boots. Thirteen World Cup goals. Still a record.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1958, French striker Just Fontaine's boots broke.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A teammate lent him a spare pair that fitted.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "In six games, he scored thirteen goals.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "No player has scored more at one World Cup since.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "France finished third that year.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "All of it in borrowed boots...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
