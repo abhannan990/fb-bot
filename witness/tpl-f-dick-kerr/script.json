@@ -1,0 +1,55 @@
+{
+ "title": "53,000 Fans Watched These Women in 1920",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Fifty-three thousand fans came to watch women play football.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It was Boxing Day 1920, at Goodison Park in Liverpool.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The team was Dick, Kerr Ladies, from a factory in Preston.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "They drew bigger crowds than many men's teams.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "In 1921, the FA banned women from its members' grounds.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The ban lasted fifty years, until 1971.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And it all started when fifty-three thousand fans...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
