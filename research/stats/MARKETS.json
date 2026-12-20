@@ -3,14 +3,119 @@
  "subs": "10",
  "videos": [
   {
+   "id": "z-X5hjQBNq0",
+   "title": "Why Some Coins Have Ridges on the Edge #shorts",
+   "published": "2026-12-20T00:28:55Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "758",
+   "likes": "12",
+   "dur": "PT27S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "WTWWhwBKOyE",
+   "title": "Why Paying by Card Feels Painless #shorts",
+   "published": "2026-12-19T19:41:19Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "236",
+   "likes": "1",
+   "dur": "PT27S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "ZICgLKFEyz8",
+   "title": "Why Gold Uses a Heavier Ounce #shorts",
+   "published": "2026-12-19T15:55:28Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "822",
+   "likes": "11",
+   "dur": "PT28S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "vuwoexxNriw",
+   "title": "Before Price Tags, You Had to Haggle #shorts",
+   "published": "2026-12-19T11:54:19Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "342",
+   "likes": "4",
+   "dur": "PT25S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "SxdGmaYqJrg",
+   "title": "Why the Milk Is Always at the Back #shorts",
+   "published": "2026-12-19T08:05:01Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "243",
+   "likes": "2",
+   "dur": "PT25S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
    "id": "HRA7uLNfibk",
    "title": "The Bridges on Euro Notes Didn't Exist #shorts",
    "published": "2026-12-19T04:04:52Z",
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "74",
-   "likes": "1",
+   "views": "118",
+   "likes": "2",
    "dur": "PT26S",
    "status": {
     "privacyStatus": "public",
@@ -30,8 +135,8 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "320",
-   "likes": "4",
+   "views": "428",
+   "likes": "6",
    "dur": "PT28S",
    "status": {
     "privacyStatus": "public",
@@ -51,7 +156,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "949",
+   "views": "953",
    "likes": "11",
    "dur": "PT27S",
    "status": {
@@ -72,7 +177,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "896",
+   "views": "897",
    "likes": "8",
    "dur": "PT26S",
    "status": {
@@ -93,8 +198,8 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "459",
-   "likes": "9",
+   "views": "516",
+   "likes": "11",
    "dur": "PT24S",
    "status": {
     "privacyStatus": "public",
@@ -114,8 +219,8 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "480",
-   "likes": "8",
+   "views": "516",
+   "likes": "9",
    "dur": "PT23S",
    "status": {
     "privacyStatus": "public",
@@ -135,7 +240,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "1134",
+   "views": "1139",
    "likes": "15",
    "dur": "PT26S",
    "status": {
@@ -156,7 +261,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "1140",
+   "views": "1144",
    "likes": "20",
    "dur": "PT27S",
    "status": {
@@ -177,7 +282,7 @@
    "cat": "27",
    "tags": 7,
    "lang": "en",
-   "views": "1114",
+   "views": "1115",
    "likes": "20",
    "dur": "PT31S",
    "status": {
@@ -198,7 +303,7 @@
    "cat": "27",
    "tags": 7,
    "lang": "en",
-   "views": "1216",
+   "views": "1221",
    "likes": "21",
    "dur": "PT30S",
    "status": {
@@ -240,7 +345,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1944",
+   "views": "1957",
    "likes": "25",
    "dur": "PT19S",
    "status": {
@@ -282,7 +387,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1286",
+   "views": "1288",
    "likes": "27",
    "dur": "PT33S",
    "status": {
@@ -303,7 +408,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1312",
+   "views": "1314",
    "likes": "40",
    "dur": "PT40S",
    "status": {
@@ -366,7 +471,7 @@
    "cat": "27",
    "tags": 8,
    "lang": "en",
-   "views": "1355",
+   "views": "1356",
    "likes": "22",
    "dur": "PT34S",
    "status": {
@@ -387,7 +492,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1457",
+   "views": "1458",
    "likes": "35",
    "dur": "PT42S",
    "status": {
@@ -429,7 +534,7 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "1398",
+   "views": "1400",
    "likes": "33",
    "dur": "PT40S",
    "status": {
@@ -450,7 +555,7 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "875",
+   "views": "878",
    "likes": "21",
    "dur": "PT40S",
    "status": {
