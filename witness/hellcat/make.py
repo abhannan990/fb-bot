@@ -10,7 +10,7 @@ E = lambda emo=0.7, cfg=0.35, seed=7: {'emo': emo, 'cfg': cfg, 'seed': seed}
 # (shot, dur, [(offset, who, text, extra)])   shots live in reels3/hellcat/src/shots.js
 BEATS = [   # rule 0: hook -> problem -> trick steps -> payoff -> loop line
     (0, 2.6, [(0.1, N, 'This American tank had no roof, and armour as thin as a book.', E(0.9, 0.35, 31))]),
-    (1, 2.4, [(0.0, N, 'A German Panther could punch right through it.', E(0.85))]),
+    (1, 2.4, [(0.0, N, 'One German tank shell could punch right through it.', E(0.85))]),
     (2, 2.8, [(0.0, N, 'So the M18 Hellcat traded armour for speed. Fifty-five miles an hour.', E(0.9))]),
     (3, 2.2, [(0.0, N, 'With no roof, the crew could see everything.', E(0.85))]),
     (4, 2.8, [(0.0, N, 'Hide. Fire first. Then race away before the enemy could turn.', E(0.9))]),
