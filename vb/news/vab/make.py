@@ -59,6 +59,27 @@ elif eng in ("qwen_design", "qwen_custom"):
                 t0 = time.time(); w, sr = m.generate_custom_voice(text=t, language="English", speaker=spk, instruct=MOOD[mood])
                 f0 = tmpwav(i, spk + "0"); sf.write(f0, w[0], sr); f = tmpwav(i, spk); conv(f0, f); fs.append(f); print(spk, i, round(time.time() - t0), flush=True)
             join(fs, f"qwen3-{spk.lower()}")
+elif eng == "qwen_flow":
+    # one take per paragraph (no per-line resets): natural flow
+    import torch, soundfile as sf, time
+    from qwen_tts import Qwen3TTSModel
+    torch.set_num_threads(os.cpu_count())
+    P1 = "September nineteenth, nineteen forty-four. Germany, just outside Aachen. A jeep stops beside a Sherman tank, and a young soldier jumps out. Paul King. Twenty years old, from Tennessee. \"I'm your loader for the day.\""
+    P2 = "The tank is called In the Mood. Its regular loader has been sent to the back... to see a dentist. And the man in the turret has just been given an order he hates. \"No spearheading today, Pool.\" For eighty-one days, his tank has gone first. Today, for once, it will not. By tonight... that won't matter."
+    INS = ("Speak like a real person telling a true story to a friend late at night, not like an announcer. Natural, conversational, "
+           "varied rhythm, small pauses, slightly hushed, a hint of emotion, never flat or robotic.")
+    m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", device_map="cpu", dtype=torch.float32)
+    for spk in ("Ryan", "Aiden"):
+        fs = []
+        for i, t in enumerate((P1, P2)):
+            torch.manual_seed(11); w, sr = m.generate_custom_voice(text=t, language="English", speaker=spk, instruct=INS, temperature=0.9, top_p=0.95)
+            f0 = tmpwav(i, spk + "0"); sf.write(f0, w[0], sr); f = tmpwav(i, spk); conv(f0, f); fs.append(f); print(spk, i, flush=True)
+        join(fs, f"qwen3-flow-{spk.lower()}", gap=0.7)
+    md = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.float32)
+    VD = ("A man in his late fifties with a low, slightly gravelly American voice, warm and human, like an old veteran quietly telling a story he knows by heart. "
+          "Relaxed, conversational, natural breaths and pauses, emotion in the voice, never like an announcer or a robot.")
+    w, sr = md.generate_voice_design(text=P1 + " " + P2, language="English", instruct=VD, temperature=0.9, top_p=0.95)
+    f0 = tmpwav(0, "vd0"); sf.write(f0, w[0], sr); fin(["-i", f0], "qwen3-flow-veteran")
 elif eng == "orpheus":
     from gradio_client import Client
     c = Client("MohamedRashad/Orpheus-TTS", token=os.environ.get("HF_TOKEN"))

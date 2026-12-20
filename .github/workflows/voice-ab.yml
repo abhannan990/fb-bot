@@ -7,10 +7,9 @@ on:
 permissions: { contents: write }
 jobs:
   cpu:
-    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 150
-    strategy: { fail-fast: false, matrix: { eng: [qwen_design, qwen_custom] } }
+    strategy: { fail-fast: false, matrix: { eng: [qwen_flow] } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "vb", sparse-checkout-cone-mode: false }
@@ -28,6 +27,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: "vab-${{ matrix.eng }}", path: vb/news/vab/out }
   spaces:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
