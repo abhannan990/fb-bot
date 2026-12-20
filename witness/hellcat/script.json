@@ -1,0 +1,94 @@
+{
+ "title": "Why America's Fastest Tank Had No Roof",
+ "duration": 19.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This American tank had no roof, and armour as thin as a book.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "A German Panther could punch right through it.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So the M18 Hellcat traded armour for speed. Fifty-five miles an hour.",
+   "at": 5.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "With no roof, the crew could see everything.",
+   "at": 7.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Hide. Fire first. Then race away before the enemy could turn.",
+   "at": 10.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "At Arracourt, one Hellcat knocked out six German tanks.",
+   "at": 12.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "But a grenade could drop straight in.",
+   "at": 15.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And that is why,",
+   "at": 18.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_lewis",
+   1.1
+  ]
+ },
+ "fx": {}
+}
