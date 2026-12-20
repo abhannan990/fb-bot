@@ -2,6 +2,7 @@
 # Full render of the clicker reel: 4 parallel parts (frame-aligned) -> mix -> 1080x1920 + 720p
 set -e
 export DPR=${DPR:-1.5}   # clarity_patch: real 1080x1920 render, no upscale
+export DPR=${DPR:-1.5}   # clarity_patch: real 1080x1920 render, no upscale
 cd "$(dirname "$0")/.."; O=${OUT:-/tmp/jumbofin}; rm -rf $O; mkdir -p $O
 END=$(python3 -c "import json;b=json.load(open('../../witness/jumbo/shots.json'))['beats'][-1];print(b['start']+b['dur'])"); P=4
 NF=$(python3 -c "import math;print(math.ceil($END*24))")
