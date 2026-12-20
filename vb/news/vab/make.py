@@ -36,6 +36,29 @@ elif eng == "higgs":
             r = c.predict(txt, handle_file(ref) if ref else None, "", 0.7, 0.95, 50, 4096, 7, api_name="/synthesize")
             src = r if isinstance(r, str) else r[0]; fin(["-i", src], name)
         except Exception as e: print("FAIL", name, repr(e)[:400], flush=True)
+elif eng in ("qwen_design", "qwen_custom"):
+    import torch, soundfile as sf, time
+    from qwen_tts import Qwen3TTSModel
+    torch.set_num_threads(os.cpu_count())
+    BASE = "A deep, weathered American male documentary narrator in his fifties, warm low voice, unhurried, like telling a true war story by a fire. "
+    MOOD = {"quiet": "Quiet and close, almost hushed, slow.", "light": "Lighter, a friendly young soldier's voice, a small smile.",
+            "slow": "Slow, heavy, building suspense.", "firm": "Firm and clipped, like an officer giving an order.",
+            "low": "Very low and grave, almost a whisper, ominous.", "": "Calm, steady storytelling with natural pauses."}
+    if eng == "qwen_design":
+        m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.float32)
+        fs = []
+        for i, (mood, t) in enumerate(L):
+            t0 = time.time(); w, sr = m.generate_voice_design(text=t, language="English", instruct=BASE + MOOD[mood])
+            f0 = tmpwav(i, "qd0"); sf.write(f0, w[0], sr); f = tmpwav(i, "qd"); conv(f0, f); fs.append(f); print("design", i, round(time.time() - t0), flush=True)
+        join(fs, "qwen3-voicedesign-narrator")
+    else:
+        m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", device_map="cpu", dtype=torch.float32)
+        for spk in ("Ryan", "Aiden"):
+            fs = []
+            for i, (mood, t) in enumerate(L):
+                t0 = time.time(); w, sr = m.generate_custom_voice(text=t, language="English", speaker=spk, instruct=MOOD[mood])
+                f0 = tmpwav(i, spk + "0"); sf.write(f0, w[0], sr); f = tmpwav(i, spk); conv(f0, f); fs.append(f); print(spk, i, round(time.time() - t0), flush=True)
+            join(fs, f"qwen3-{spk.lower()}")
 elif eng == "orpheus":
     from gradio_client import Client
     c = Client("MohamedRashad/Orpheus-TTS", token=os.environ.get("HF_TOKEN"))

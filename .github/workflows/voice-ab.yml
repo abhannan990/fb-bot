@@ -8,8 +8,8 @@ permissions: { contents: write }
 jobs:
   cpu:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy: { fail-fast: false, matrix: { eng: [kokoro, chatterbox] } }
+    timeout-minutes: 150
+    strategy: { fail-fast: false, matrix: { eng: [qwen_design, qwen_custom] } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "vb", sparse-checkout-cone-mode: false }
@@ -21,10 +21,13 @@ jobs:
         run: pip install -q "kokoro>=0.9" soundfile "misaki[en]"
       - if: matrix.eng == 'chatterbox'
         run: pip install -q chatterbox-tts
+      - if: startsWith(matrix.eng, 'qwen')
+        run: pip install -q -U qwen-tts soundfile
       - run: python vb/news/vab/make.py ${{ matrix.eng }} vb/news/vab/out
       - uses: actions/upload-artifact@v4
         with: { name: "vab-${{ matrix.eng }}", path: vb/news/vab/out }
   spaces:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
@@ -38,7 +41,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: "vab-spaces", path: vb/news/vab/out }
   save:
-    needs: [cpu, spaces]
+    needs: [cpu]
     if: always()
     runs-on: ubuntu-latest
     steps:
