@@ -1,0 +1,55 @@
+{
+ "title": "An 11-Year-Old Invented the Popsicle",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "An eleven-year-old invented the popsicle by accident.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1905, Frank Epperson mixed soda powder and water.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He left the cup outside with a stirring stick in it.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "That night was freezing cold.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "By morning, the drink was frozen onto the stick.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In 1924, he patented it and later sold the rights.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's how an eleven-year-old invented the popsicle...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
