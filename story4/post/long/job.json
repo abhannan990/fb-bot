@@ -1,20 +1,22 @@
 {
- "branch": "media-spy",
- "asset": "spy-by-post-1080p.mp4",
- "title": "He Mailed NATO Secrets to Russia.",
- "thumb": "story4/post/long/spy-thumb.jpg",
+ "branch": "media-wardaddy",
+ "asset": "war-daddy-1080p.mp4",
+ "title": "His Loader Was Only There for One Day",
+ "thumb": "story4/post/long/wardaddy-thumb.jpg",
  "privacy": "public",
  "tags": [
-  "spy",
-  "MI5",
-  "NATO",
-  "Russia",
-  "espionage",
-  "false flag",
-  "Royal Mail",
-  "FBI",
-  "true spy stories",
-  "spy story"
+  "Lafayette Pool",
+  "War Daddy",
+  "Sherman tank",
+  "In the Mood",
+  "3rd Armored Division",
+  "WW2 tank crew",
+  "Siegfried Line",
+  "Stolberg 1944",
+  "tank commander",
+  "WW2 history",
+  "animated history",
+  "WW2 story"
  ],
- "description": "A US Army lieutenant colonel at a NATO base in England is accused of posting a letter to the Russian embassy, offering to spy. The reply, officials say, came from MI5. He has not been convicted; these are allegations. Then three real cases where the same trick worked: a British embassy guard in Berlin, a US Navy engineer who hid memory cards in a sandwich, and an NSA worker in a Denver train station.\n\nAll scenes are 3D reconstructions. No real footage. Narration uses a synthetic voice.\n\nChapters\n0:00 The letter\n0:49 Someone writes back\n1:23 The arrest\n2:06 Berlin: \"Dmitry\" and \"Irina\"\n3:15 The sandwich drops\n4:21 \"My friends!\"\n5:19 Four men, one mistake\n\nSources\nTyner: ThePrint, citing The Washington Post: https://theprint.in/world/no-digital-trail-just-royal-mail-how-a-us-army-officers-alleged-russia-spy-bid-unravelled/3129734/\nTyner: IBTimes UK: https://www.ibtimes.co.uk/suspected-russia-spy-transferred-us-military-custody-1833158\nDavid Smith: ITV News: https://www.itv.com/news/2023-02-17/spy-jailed-for-passing-secrets-to-russia-from-british-embassy-in-germany\nDavid Smith: Al Jazeera: https://www.aljazeera.com/news/2023/2/17/british-embassy-guard-jailed-for-spying-for-moscow\nToebbe: US Justice Department: https://www.justice.gov/opa/pr/maryland-nuclear-engineer-and-wife-sentenced-espionage-related-offenses\nToebbe: USNI News: https://news.usni.org/2021/10/10/fbi-arrests-navy-nuclear-engineer-wife-accused-of-selling-submarine-secrets\nDalke: US Justice Department: https://www.justice.gov/opa/pr/former-nsa-employee-sentenced-over-21-years-prison-attempted-espionage\nDalke: NBC News: https://www.nbcnews.com/politics/national-security/former-nsa-worker-gets-nearly-22-years-prison-selling-secrets-undercov-rcna149913\nDalke: CPR News: https://www.cpr.org/2024/04/29/former-nsa-worker-gets-nearly-22-years-in-prison-for-selling-secrets-to-undercover-fbi-agent/\n\nCredits\nMusic: \"Perpetual Tension\" by Zander Noriega, \"Tactical Pursuit\" by Matthew Pablo, \"Decision\" by Alexandr Zhelanov (CC BY 3.0, OpenGameArt.org)\nThumbnail photos (Wikimedia Commons): \"RIAN archive 100306 Vladimir Putin, FSB Director\", Sergey Subbotin / RIA Novosti, CC BY-SA 3.0; Thames House by Txllxt TxllxT, CC BY-SA 4.0\n\n#spy #MI5 #espionage"
+ "description": "On 19 September 1944, Sergeant Lafayette \"War Daddy\" Pool was ordered to hang back for once. His usual loader was at the dentist. A 20-year-old named Paul King jumped off a jeep and said: \"I'm your loader for the day.\"\n\nThe true story of Pool's Sherman crew in the 3rd Armored Division: three tanks all named In the Mood, a P-38 that mistook them for Germans, and the ravine near Stolberg. The 2014 film Fury is fiction; it only shares Pool's nickname.\n\n0:00 19 September 1944\n0:30 A boxer from Texas\n0:57 The crew of In the Mood\n1:26 Normandy: the first tank\n1:42 Shot by our own plane\n1:59 Leading the column\n2:33 The ravine at Munsterbusch\n3:14 \"Take care of my tank\"\n3:31 Coming back\n3:58 The loader for the day\n\nSources: Wikipedia \"Lafayette G. Pool\"; HistoryNet, \"Tanker Ace 'War Daddy': His Final Fight\"; Military Times (Stephen L. Moore, 2023); War History Online. Credited totals are wartime claims.\n\nNarration: AI voice (Qwen3-TTS, Apache 2.0; OpenVoice V2, MIT). All scenes are 3D animation made for this video, not real footage.\n3D model: \"M4 Sherman\" by barking_dogo (CC BY), sketchfab.com/3d-models/m4-sherman-8766b7d04637437e884c511f89126a98\nMusic (opengameart.org): \"Perpetual Tension\" Zander Noriega (CC-BY 3.0); \"Lament of the War\" Cethiel (CC0); \"Death Is Just Another Path\" Otto Halm\u00e9n (CC-BY 3.0); \"Tactical Pursuit\" Matthew Pablo (CC-BY 3.0); \"Decision\" Alexandr Zhelanov (CC-BY 3.0); \"Elegy\" Yubatake (CC-BY 4.0); \"Heroic Demise\" Matthew Pablo (CC-BY 3.0).\nMap: Natural Earth (public domain).\nThumbnail photos: Lafayette G. Pool, 1949 (US Army Signal Corps, public domain, Wikimedia Commons); \"Cobra Coutances\", US Shermans in Coutances, July 1944 (US Army Signal Corps, public domain, Wikimedia Commons).\n\n#ww2 #history #shermantank #tankcrew #wardaddy"
 }
