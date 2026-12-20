@@ -1,0 +1,7 @@
+Sounds and music from OpenGameArt.org (licences allow commercial use; credit in video descriptions where required):
+- winter.ogg: "Battle in the winter / Battle theme A mix" by Johan Brodd (jobromedia) + cynicmusic.com / pixelsphere.org, CC-BY 3.0 - https://opengameart.org/content/battle-in-the-winter-battle-theme-a-pixelsphere-vs-jobromedia
+- piano.mp3: "Emotional piano loop" by extenz, CC0 - https://opengameart.org/content/emotional-piano-loop
+- lmg_fire01.mp3: "Light machine gun" by KuraiWolf, CC-BY 4.0 - https://opengameart.org/content/light-machine-gun
+- SnowWalk.ogg: "Walking on snow sound" by IgnasD, CC0 - https://opengameart.org/content/walking-on-snow-sound
+- wind_0.ogg: "Breeze" by Sharm, CC-BY 3.0 - https://opengameart.org/content/breeze
+- metal_hit_0*.ogg, metal_slam_01.ogg: "100 CC0 metal and wood SFX" by rubberduck, CC0 - https://opengameart.org/content/100-cc0-metal-and-wood-sfx

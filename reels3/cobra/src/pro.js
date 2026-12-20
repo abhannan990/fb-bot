@@ -1,0 +1,62 @@
+// Pro Sketchfab soldiers (Mixamo skeleton) driven by our CMU/Kimodo/Quaternius mocap library (20 Dec 2026).
+// "WW2 Panzergrenadier 2k" by britdawgmasterfunk (CC BY) re-dressed as a US soldier: uniform atlas re-dyed olive drab,
+// German scrim + helmet + pouches hidden, a code M1 helmet on the Head bone.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { loadBVH, makeRig } from './mocap.js';
+
+const MAP = { Hips: 'Hips', Spine: 'LowerBack', Spine1: 'Spine', Spine2: 'Spine1', Neck: 'Neck', Head: 'Head',
+  LeftShoulder: 'LeftShoulder', LeftArm: 'LeftArm', LeftForeArm: 'LeftForeArm', LeftHand: 'LeftHand',
+  RightShoulder: 'RightShoulder', RightArm: 'RightArm', RightForeArm: 'RightForeArm', RightHand: 'RightHand',
+  LeftUpLeg: 'LeftUpLeg', LeftLeg: 'LeftLeg', LeftFoot: 'LeftFoot', LeftToeBase: 'LeftToeBase',
+  RightUpLeg: 'RightUpLeg', RightLeg: 'RightLeg', RightFoot: 'RightFoot', RightToeBase: 'RightToeBase' };
+const GL = {}, CL = {};
+export async function loadPros(names, clips = {}) {
+  for (const n of names) if (!GL[n]) GL[n] = await new GLTFLoader().loadAsync(`./assets/${n}.glb`);
+  for (const k in clips) CL[k] = await loadBVH(clips[k]);
+}
+const dyed = {};
+// re-dye grey-green wool to US olive drab; skin, leather, metal, eyes keep their colours
+function odTexture(tex, hue) {
+  const key = tex.uuid + hue; if (dyed[key]) return dyed[key];
+  const img = tex.image, c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height), a = d.data; const [R, G, B] = hue;
+  for (let i = 0; i < a.length; i += 4) { const r = a[i], g = a[i + 1], b = a[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    const skin = r > g + 18 && r > b + 30; const dark = mx < 40; if (skin || dark || mx - mn > 46) continue;
+    const l = (r * 0.3 + g * 0.55 + b * 0.15) / 128; a[i] = Math.min(255, R * l); a[i + 1] = Math.min(255, G * l); a[i + 2] = Math.min(255, B * l); }
+  x.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.flipY = tex.flipY; t.wrapS = tex.wrapS; t.wrapT = tex.wrapT; t.anisotropy = 8; return dyed[key] = t;
+}
+function m1Shell() {
+  const prof = [[0, 1], [0.3, 0.975], [0.58, 0.885], [0.79, 0.72], [0.92, 0.5], [0.985, 0.25], [1.0, 0.05], [1.03, -0.03], [1.1, -0.085], [1.15, -0.11]].map(([r, y]) => new THREE.Vector2(r, y));
+  const g = new THREE.LatheGeometry(prof, 64); const P = g.attributes.position;
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), rr = Math.hypot(x, z) || 1, sx = x / rr, cz = z / rr; const low = 1 - Math.min(1, Math.max(0, y / 0.9));
+    P.setY(i, y - (0.3 * sx * sx + 0.12 * Math.max(0, -cz)) * low * 0.9); }
+  g.computeVertexNormals();
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x4f5232, roughness: 0.78, metalness: 0.2, side: THREE.DoubleSide })); m.castShadow = true; return m;
+}
+// opts: {who, height, hue [r,g,b] OD dye, helmet: 'm1'|'none'|'own', cap: true (tanker soft cap)}
+export function makePro(scene, opts = {}) {
+  const src = GL[opts.who || 'pzgren']; const m = SkeletonUtils.clone(src.scene); const g = new THREE.Group(); g.add(m);
+  const B = {}; let helmet = null;
+  m.traverse(o => { if (o.isBone) { const mm = o.name.match(/mixamorig:?([A-Za-z]+?)(_\d+)?$/); if (mm && MAP[mm[1]] && !B[MAP[mm[1]]]) B[MAP[mm[1]]] = o; }
+    if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; const mn = (o.material && o.material.name) || '';
+      if (/scrim|ammopouches/.test(mn)) o.visible = false;
+      if (/helmet/.test(mn)) { helmet = o; if (opts.helmet !== 'own') o.visible = false; }
+      if (/Material\.003/.test(mn) && o.material.map && opts.hue) { o.material = o.material.clone(); o.material.map = odTexture(o.material.map, opts.hue); }
+      if (o.material) { o.material = o.material.clone(); o.material.roughness = Math.max(0.6, o.material.roughness ?? 0.8); o.material.metalness = Math.min(0.1, o.material.metalness ?? 0); } } });
+  g.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(m); m.scale.multiplyScalar((opts.height || 1.78) / (bb.max.y - bb.min.y)); g.updateMatrixWorld(true);
+  // code helmet where the German one sat (same centre/size), parented to the Head bone
+  if (helmet && opts.helmet !== 'own' && opts.helmet !== 'none') {
+    const hb = new THREE.Box3().setFromObject(helmet), c = hb.getCenter(new THREE.Vector3()), s = hb.getSize(new THREE.Vector3());
+    const H = B.Head; const sh = m1Shell(); if (opts.cap) { sh.material.color.set(0x3a3424); }
+    const w = new THREE.Group(); w.add(sh); sh.scale.set(s.x * 0.47, s.y * 0.62, s.z * 0.44); sh.position.y = -s.y * 0.06;
+    w.position.copy(c); H.updateMatrixWorld(true); H.attach(w); }
+  for (const n in B) B[n].name = n;
+  const rig = makeRig(g, B); scene.add(g);
+  return { root: g, B, rig,
+    pose(clip, t, o = {}) { rig.pose(CL[clip], t, o); g.updateMatrixWorld(true); },
+    headPos() { return B.Head.getWorldPosition(new THREE.Vector3()); },
+    hand(s = 'r') { return (s === 'l' ? B.LeftHand : B.RightHand).getWorldPosition(new THREE.Vector3()); } };
+}
+export const OD = [104, 100, 64], OD_DARK = [86, 82, 54];
