@@ -1,0 +1,55 @@
+{
+ "title": "Why the Blood Pressure Cuff Squeezes So Hard",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Squeezing your arm hard is how the cuff reads you.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It pumps up until it stops the blood in your arm.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then it slowly lets the air out.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "When blood first squeezes through, that's the top number.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "When it flows freely again, that's the bottom number.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "A healthy reading is under one-twenty over eighty.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So next time the cuff starts squeezing your arm...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
