@@ -1,0 +1,94 @@
+{
+ "title": "The Woman Who Can Smell Parkinson\u2019s",
+ "duration": 19.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This woman smelled a disease twelve years before doctors found it.",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Joy Milne noticed her husband Les had a new, musky smell.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Years later, he was diagnosed with Parkinson's.",
+   "at": 5.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Scientists tested her with twelve worn T-shirts.",
+   "at": 7.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "She picked all six Parkinson's shirts, plus one more.",
+   "at": 10.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 13
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Eight months later, that person was diagnosed too.",
+   "at": 12.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Her nose led to a new skin swab test for Parkinson's.",
+   "at": 15.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "All because this woman...",
+   "at": 17.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 5
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bf_alice",
+   1.05
+  ]
+ },
+ "fx": {}
+}
