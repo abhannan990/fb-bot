@@ -218,6 +218,12 @@ def leader(text):
 SHIP = re.compile(r"\b(INS|HMS|HMCS|HMAS|HMNZS|USS|USNS|JS|ROKS|PNS|FS|HNLMS|ITS|TCG|KRI|BRP)\s+([A-Z][\w'-]+(?:\s[A-Z][\w'-]+)?)")
 
 
+NAVY = [(r"\bindia(n)?\b|\b(?-i:INS)\b", "INS"), (r"\bcanad(a|ian)\b|\b(?-i:HMCS)\b", "HMCS"),
+        (r"\baustralia(n)?\b|\b(?-i:HMAS)\b", "HMAS"), (r"\b((?-i:UK|HMS)|britain|british|royal navy)\b", "HMS"),
+        (r"\bnew zealand\b", "HMNZS"), (r"\bjapan(ese)?\b", "JS"), (r"\bsouth korea(n)?\b", "ROKS"), (r"\bpakistan(i)?\b", "PNS"),
+        (r"\bturk(ey|iye|ish)\b", "TCG"), (r"\bphilippine", "BRP"), (r"\b((?-i:US|U\.S\.|USS)|american|united states)\b", "USS")]
+
+
 def photo_for(title):
     m = SHIP.search(title)
     if m:
@@ -230,6 +236,10 @@ def photo_for(title):
             if r:
                 return r
     low = title.lower()
+    navy = [pre for rx, pre in NAVY if re.search(rx, title, re.I)]
+    if navy and re.search(r"\b(ship|navy|naval|frigate|destroyer|submarine|carrier|craft|vessel|corvette|patrol)", low):
+        r = commons(f"{navy[0]} ship at sea", must=r"\b" + navy[0] + r"\b")   # that country's own ships only
+        return r
     for k, q in KIND:
         if k in low:
             r = commons(q, must=MUST.get(k, k.split()[0]))
@@ -250,7 +260,7 @@ def fit_words(d, words, font, maxw):
 def hot_words(title):
     """words of the headline to paint yellow: systems, ship names, countries, leaders, numbers, money"""
     spans = []
-    pats = [re.escape(x) for x in SYSTEMS] + [r"\b(INS|HMS|HMCS|HMAS|USS|USNS)\s+[A-Z][\w'-]+", r"[$£€]?\d[\d,.]*\s?(%|bn|billion|million|m|k)?"]
+    pats = [re.escape(x) for x in SYSTEMS] + [r"\b(INS|HMS|HMCS|HMAS|USS|USNS)\s+[A-Z][\w'-]+", r"[$£€]?\d[\d,.]*(\s?(%|bn|billion|million)\b)?"]
     pats += [rx for rx, _ in COUNTRIES] + [rx for rx, _, _ in LEADERS]
     for pt in pats:
         for m in re.finditer(pt, title, re.I):
@@ -311,7 +321,10 @@ def card(st, photo, font, out, lead=None):
     d.text((W / 2 - tw / 2, yd - 25), tag, font=F(30), fill="white")
     # headline + fact line, sized to fill the band
     words = hot_words(st["title"].strip())
-    fact = re.split(r"(?<=[.!?])\s", st.get("fact", "").strip())[0][:170]
+    fact = re.sub(r"\s*\([^)]{1,30}\)", "", st.get("fact", "")).replace("[…]", "").replace("…", "").strip()
+    sents = re.split(r"(?<![A-Z][a-z]{2}\.)(?<![A-Z]\.)(?<=[.!?])\s+(?=[A-Z])", fact); fact = sents[0] if sents else ""
+    if len(fact) > 190 or not fact.endswith((".", "!", "?")):
+        fact = fact[:190].rsplit(" ", 1)[0].rstrip(",;:") + "..."
     top, bottom = yd + 52, H - 84
     for size in (84, 78, 72, 66, 60, 56, 52, 48, 44):
         hf = F(size); lines = fit_words(d, words, hf, 1010); lh = int(size * 1.16)
