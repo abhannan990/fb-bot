@@ -38,13 +38,13 @@ jobs:
       - if: steps.live.outputs.ok == '1'
         run: |
           pip install -q pillow
-          curl -sSL -o Anton-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf
+          curl -sSL -o Oswald.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/oswald/Oswald%5Bwght%5D.ttf"
       - name: Post one news image (if a new story exists)
         if: steps.live.outputs.ok == '1'
         env:
           FB_USER_TOKEN: ${{ secrets.FB_DAILY_TOKEN }}
           FB_PAGE: "115260938264491"
-          FONT: Anton-Regular.ttf
+          FONT: Oswald.ttf
           HASHTAGS: "#military #defence #news #army #airforce #navy"
           DRY: ${{ inputs.dry || '0' }}
         run: python3 tools/fb_news.py   # not -I: pillow is in the user site-packages

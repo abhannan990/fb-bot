@@ -99,6 +99,9 @@ def stories():
     return out
 
 
+USED = set()   # Commons file pages already on the page (from captions) or used in this run
+
+
 def commons(query, must=None):
     """first free-licence photo on Wikimedia Commons for the query -> (PIL image, credit) or None"""
     api = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(
@@ -125,6 +128,9 @@ def commons(query, must=None):
             continue
         if must and not re.search(must, p.get("title", ""), re.I):
             continue
+        link = "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(p.get("title", "").replace(" ", "_"))
+        if link in USED:
+            continue   # never the same photo twice
         when = clean((md.get("DateTimeOriginal") or md.get("DateTime") or {}).get("value", "")); yr = re.search(r"(19|20)\d\d", when)
         if not yr or int(yr.group()) < 2008:
             continue   # modern photos only: old/WW2 pictures would mislead on a news card
@@ -139,7 +145,8 @@ def commons(query, must=None):
         if sat < 0.12:
             continue   # black-and-white / washed-out
         artist = clean((md.get("Artist") or {}).get("value", "")) or "unknown"
-        return im, f"File photo: {artist[:60]}, {lic}, via Wikimedia Commons"
+        USED.add(link)
+        return im, f"File photo: {artist[:60]}, {lic}, Wikimedia Commons {link}"
     return None
 
 
@@ -153,6 +160,35 @@ LEADERS = [(r"\btrump\b|white house", "Donald_Trump", "TRUMP"), (r"\bputin\b|kre
            (r"kim jong", "Kim_Jong_Un", "KIM JONG UN"), (r"khamenei", "Ali_Khamenei", "KHAMENEI"),
            (r"shehbaz|shahbaz", "Shehbaz_Sharif", "SHEHBAZ SHARIF"), (r"asim munir", "Asim_Munir", "ASIM MUNIR"),
            (r"\bvance\b", "JD_Vance", "VANCE"), (r"\brubio\b", "Marco_Rubio", "RUBIO")]
+
+
+COUNTRIES = [(r"\b((?-i:U\.?S\.?)|united states|american|pentagon|usaf|marine corps)\b", "United_States"),
+             (r"\b((?-i:UK|U\.K\.|RAF|MoD|MOD|HMS)|britain|british|royal navy)\b", "the_United_Kingdom"), (r"\bindia(n)?\b|\b(?-i:INS)\b", "India"),
+             (r"\bcanad(a|ian)\b|\b(?-i:HMCS)\b", "Canada"), (r"\brussia(n)?\b", "Russia"), (r"\bukrain(e|ian)\b", "Ukraine"),
+             (r"\bchina\b|\bchinese\b|\b(?-i:PLA)\b", "the_People's_Republic_of_China"), (r"\bisrael(i)?\b|\b(?-i:IDF)\b", "Israel"),
+             (r"\biran(ian)?\b", "Iran"), (r"\bpakistan(i)?\b", "Pakistan"), (r"\bgerman(y)?\b|\bbundeswehr\b", "Germany"),
+             (r"\bfrance\b|\bfrench\b", "France"), (r"\bjapan(ese)?\b", "Japan"), (r"\bsouth korea(n)?\b", "South_Korea"),
+             (r"\btaiwan(ese)?\b", "the_Republic_of_China"), (r"\baustralia(n)?\b|\b(?-i:HMAS)\b", "Australia"),
+             (r"\bpoland\b|\bpolish\b", "Poland"), (r"\bturk(ey|iye|ish)\b", "Turkey"), (r"\b(?-i:NATO)\b", "NATO"),
+             (r"\bnorth korea(n)?\b", "North_Korea"), (r"\bsaudi\b", "Saudi_Arabia"), (r"\bital(y|ian)\b", "Italy"),
+             (r"\bsweden\b|\bswedish\b", "Sweden"), (r"\bnorway\b|\bnorwegian\b", "Norway"), (r"\bphilippine", "the_Philippines")]
+
+
+def flag(text):
+    """(flag image, label, credit) for the first country the HEADLINE names (then the summary)"""
+    for rx, name in COUNTRIES:
+        if not re.search(rx, text, re.I):
+            continue
+        try:
+            q = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(
+                action="query", format="json", titles=f"File:Flag of {name.replace('_', ' ')}.svg", prop="imageinfo",
+                iiprop="url", iiurlwidth=700))))
+            ii = next(iter(q["query"]["pages"].values()))["imageinfo"][0]
+            im = Image.open(io.BytesIO(get(ii["thumburl"], timeout=60))).convert("RGB")
+            print(f"flag {name}"); return im, None, None
+        except Exception as e:
+            print(f"flag {name}: {type(e).__name__} {e}")
+    return None
 
 
 def leader(text):
@@ -179,7 +215,15 @@ def leader(text):
     return None
 
 
+SHIP = re.compile(r"\b(INS|HMS|HMCS|HMAS|HMNZS|USS|USNS|JS|ROKS|PNS|FS|HNLMS|ITS|TCG|KRI|BRP)\s+([A-Z][\w'-]+(?:\s[A-Z][\w'-]+)?)")
+
+
 def photo_for(title):
+    m = SHIP.search(title)
+    if m:
+        r = commons(f"{m.group(1)} {m.group(2)}", must=re.escape(m.group(2).split()[0]))
+        if r:
+            return r
     for s in SYSTEMS:
         if re.search(r"(?<![\w-])" + re.escape(s) + r"(?![\w])", title, re.I):
             r = commons(s, must=re.escape(s).replace(r"\-", "[- ]?").replace(r"\ ", "[ _]"))
@@ -194,10 +238,37 @@ def photo_for(title):
     return None
 
 
+def fit_words(d, words, font, maxw):
+    lines, cur = [], []
+    for w in words:
+        if cur and d.textlength(" ".join(x for x, _ in cur + [w]), font=font) > maxw:
+            lines.append(cur); cur = []
+        cur.append(w)
+    return lines + ([cur] if cur else [])
+
+
+def hot_words(title):
+    """words of the headline to paint yellow: systems, ship names, countries, leaders, numbers, money"""
+    spans = []
+    pats = [re.escape(x) for x in SYSTEMS] + [r"\b(INS|HMS|HMCS|HMAS|USS|USNS)\s+[A-Z][\w'-]+", r"[$£€]?\d[\d,.]*\s?(%|bn|billion|million|m|k)?"]
+    pats += [rx for rx, _ in COUNTRIES] + [rx for rx, _, _ in LEADERS]
+    for pt in pats:
+        for m in re.finditer(pt, title, re.I):
+            spans.append((m.start(), m.end()))
+    out, pos = [], 0
+    for w in title.split():
+        i = title.index(w, pos); pos = i + len(w)
+        out.append((w, any(a < pos and i < b for a, b in spans)))
+    if not any(h for _, h in out):   # nothing named: light up the first 3 words
+        out = [(w, k < 3) for k, (w, _) in enumerate(out)]
+    return out
+
+
 def card(st, photo, font, out, lead=None):
-    """1080x1350 like the big news pages: full photo on top, black band, red tag, huge centred headline, source line"""
-    W, H, PH = 1080, 1350, 930
-    im = Image.new("RGB", (W, H), (8, 8, 10))
+    """1080x1350 v2 (person 20 Dec: richer, like big news pages): photo on top with a round inset (leader or flag),
+    divider with tag, mixed-case headline with key words in yellow, one-line fact from the story, source line"""
+    W, H, PH = 1080, 1350, 800
+    im = Image.new("RGB", (W, H), (6, 6, 8))
     if photo:
         p, _ = photo; s_ = max(W / p.width, PH / p.height); p = p.resize((int(p.width * s_) + 1, int(p.height * s_) + 1))
         x0 = (p.width - W) // 2; y0 = max(0, (p.height - PH) // 3); im.paste(p.crop((x0, y0, x0 + W, y0 + PH)), (0, 0))
@@ -205,42 +276,64 @@ def card(st, photo, font, out, lead=None):
         d0 = ImageDraw.Draw(im)
         for i in range(0, W, 60):
             d0.line([(i, 0), (i, PH)], fill=(18, 36, 30)); d0.line([(0, i), (W, i)], fill=(18, 36, 30))
-        for r in range(90, 760, 110):
-            d0.ellipse([W / 2 - r, 470 - r, W / 2 + r, 470 + r], outline=(40, 120, 85), width=3)
-        d0.pieslice([W / 2 - 650, 470 - 650, W / 2 + 650, 470 + 650], -60, -20, fill=(30, 90, 60))
-        d0.line([(W / 2, 470), (W / 2 + 560, 470 - 320)], fill=(110, 240, 160), width=6)
-        for (x, y) in [(700, 300), (380, 620), (820, 560)]:
-            d0.ellipse([x - 10, y - 10, x + 10, y + 10], fill=(150, 255, 190))
+        for r in range(90, 700, 110):
+            d0.ellipse([W / 2 + 120 - r, 420 - r, W / 2 + 120 + r, 420 + r], outline=(40, 120, 85), width=3)
+        d0.pieslice([W / 2 + 120 - 650, 420 - 650, W / 2 + 120 + 650, 420 + 650], -60, -20, fill=(30, 90, 60))
     d = ImageDraw.Draw(im, "RGBA")
-    for y in range(330):   # photo fades into the black band
-        d.line([(0, PH - 330 + y), (W, PH - 330 + y)], fill=(8, 8, 10, int(255 * (y / 330) ** 1.6)))
-    F = lambda n: ImageFont.truetype(font, n)
+    for y in range(120):   # soft fade at the bottom of the photo
+        d.line([(0, PH - 120 + y), (W, PH - 120 + y)], fill=(6, 6, 8, int(255 * (y / 120) ** 1.8)))
+    def F(n, wt="Bold"):
+        f = ImageFont.truetype(font, n)
+        try:
+            f.set_variation_by_name(wt)
+        except Exception:
+            pass
+        return f
     if photo:
-        d.text((W - 40 - d.textlength("FILE PHOTO", font=F(28)), 36), "FILE PHOTO", font=F(28), fill=(255, 255, 255, 190))
-    if lead:   # small round leader photo, bottom-left of the picture, with a name bar
-        src, label, _ = lead; side = min(src.width, src.height); top = int(min(src.height - side, src.height * 0.04))
-        face = src.crop(((src.width - side) // 2, top, (src.width - side) // 2 + side, top + side)).resize((250, 250))
-        mask = Image.new("L", (250, 250), 0); ImageDraw.Draw(mask).ellipse([0, 0, 249, 249], fill=255)
-        cx, cy = 50, PH - 520
-        d.ellipse([cx - 9, cy - 9, cx + 259, cy + 259], fill="white"); im.paste(face, (cx, cy), mask)
-        lw = d.textlength(label, font=F(38)); bx = cx + 125 - lw / 2 - 16
-        d.rectangle([bx, cy + 236, bx + lw + 32, cy + 290], fill="#d71f1f"); d.text((bx + 16, cy + 238), label, font=F(38), fill="white")
-    head = st["title"].upper()
-    for size in (112, 100, 90, 80, 72, 64, 58, 52):
-        lines = textwrap.wrap(head, width=max(10, int(1000 / (size * 0.44))))
-        if len(lines) <= 4 and all(d.textlength(l, font=F(size)) <= 1000 for l in lines):
+        d.text((W - 36 - d.textlength("FILE PHOTO", font=F(24, "Medium")), 30), "FILE PHOTO", font=F(24, "Medium"), fill=(255, 255, 255, 200))
+    if lead:   # round inset like the big pages: leader the story names, else the country's flag
+        src, label, _ = lead; R = 400
+        if label:
+            side = min(src.width, src.height); top = int(min(src.height - side, src.height * 0.03))
+            face = src.crop(((src.width - side) // 2, top, (src.width - side) // 2 + side, top + side))
+        else:
+            side = min(src.width, src.height); face = src.crop(((src.width - side) // 2, (src.height - side) // 2, (src.width + side) // 2, (src.height + side) // 2))
+        face = face.resize((R, R)); mask = Image.new("L", (R, R), 0); ImageDraw.Draw(mask).ellipse([0, 0, R - 1, R - 1], fill=255)
+        cx, cy = 34, 150
+        d.ellipse([cx - 10, cy - 10, cx + R + 10, cy + R + 10], fill="white"); im.paste(face, (cx, cy), mask)
+        if label:
+            lw = d.textlength(label, font=F(40)); bx = cx + R / 2 - lw / 2 - 18
+            d.rounded_rectangle([bx, cy + R - 30, bx + lw + 36, cy + R + 30], 8, fill="#d71f1f"); d.text((bx + 18, cy + R - 32), label, font=F(40), fill="white")
+    # divider with the tag in the middle
+    yd = PH + 22; tag = "MILITARY NEWS"; tw = d.textlength(tag, font=F(30))
+    d.line([(24, yd), (W / 2 - tw / 2 - 40, yd)], fill="white", width=2); d.line([(W / 2 + tw / 2 + 40, yd), (W - 24, yd)], fill="white", width=2)
+    d.rounded_rectangle([W / 2 - tw / 2 - 24, yd - 26, W / 2 + tw / 2 + 24, yd + 26], 6, fill="#d71f1f")
+    d.text((W / 2 - tw / 2, yd - 25), tag, font=F(30), fill="white")
+    # headline + fact line, sized to fill the band
+    words = hot_words(st["title"].strip())
+    fact = re.split(r"(?<=[.!?])\s", st.get("fact", "").strip())[0][:170]
+    top, bottom = yd + 52, H - 84
+    for size in (84, 78, 72, 66, 60, 56, 52, 48, 44):
+        hf = F(size); lines = fit_words(d, words, hf, 1010); lh = int(size * 1.16)
+        ff = F(max(30, int(size * 0.46)), "Regular"); flines = textwrap.wrap(fact, width=int(1000 / (ff.size * 0.43))) if fact else []
+        fl = int(ff.size * 1.3); hgt = len(lines) * lh + (18 + len(flines) * fl if flines else 0)
+        if hgt <= bottom - top and len(flines) <= 3:
             break
-    lh = int(size * 1.02); block = len(lines) * lh
-    y = H - 112 - block   # headline sits in the band, bottom-aligned above the source line
-    tag = "MILITARY NEWS"; tw = d.textlength(tag, font=F(50)); d.rectangle([(W - tw) / 2 - 34, y - 96, (W + tw) / 2 + 34, y - 22], fill="#d71f1f")
-    d.text(((W - tw) / 2, y - 95), tag, font=F(50), fill="white")
-    hi = max(1, len(lines) // 2)
-    for i, l in enumerate(lines):
-        w = d.textlength(l, font=F(size)); d.text(((W - w) / 2, y), l, font=F(size), fill="#ffd84a" if i < hi else "white"); y += lh
-    src = f"{st['src'].upper()}  |  {st['when'].strftime('%d %b %Y').upper()}"; sw = d.textlength(src, font=F(34))
-    d.text(((W - sw) / 2, H - 70), src, font=F(34), fill=(190, 190, 190))
-    d.line([(60, H - 50), ((W - sw) / 2 - 24, H - 50)], fill=(200, 30, 30), width=3); d.line([((W + sw) / 2 + 24, H - 50), (W - 60, H - 50)], fill=(200, 30, 30), width=3)
-    im.save(out, quality=92)
+    y = top + (bottom - top - hgt) // 2
+    for ln in lines:
+        x = (W - d.textlength(" ".join(w for w, _ in ln), font=hf)) / 2
+        for w, hot in ln:
+            d.text((x + 3, y + 3), w, font=hf, fill=(0, 0, 0, 160)); d.text((x, y), w, font=hf, fill="#ffd400" if hot else "white")
+            x += d.textlength(w + " ", font=hf)
+        y += lh
+    if flines:
+        y += 18
+        for fl_ in flines:
+            d.text(((W - d.textlength(fl_, font=ff)) / 2, y), fl_, font=ff, fill=(200, 200, 205)); y += fl
+    src = f"{st['src'].upper()}  |  {st['when'].strftime('%d %b %Y').upper()}"; sf = F(28, "Medium"); sw = d.textlength(src, font=sf)
+    d.text(((W - sw) / 2, H - 56), src, font=sf, fill=(160, 160, 165))
+    d.line([(60, H - 40), ((W - sw) / 2 - 24, H - 40)], fill=(200, 30, 30), width=3); d.line([((W + sw) / 2 + 24, H - 40), (W - 60, H - 40)], fill=(200, 30, 30), width=3)
+    im.save(out, quality=93)
 
 
 def multipart(fields, fname, data):
@@ -274,6 +367,7 @@ def main():
         ptok = acc[0]["access_token"]
         for p in fb(f"{page}/posts", ptok, fields="message,created_time", limit=60).get("data", []):
             posted.update(re.findall(r"https?://\S+", p.get("message", "")))
+            USED.update(re.findall(r"https://commons\.wikimedia\.org/wiki/\S+", p.get("message", "")))
             if not dry and "Source:" in p.get("message", ""):
                 age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.strptime(p["created_time"], "%Y-%m-%dT%H:%M:%S%z")).total_seconds() / 60
                 if age < 50:
@@ -285,9 +379,10 @@ def main():
     n = 3 if dry else 1
     for i, st in enumerate(cands[:n]):
         ph = photo_for(st["title"]); out = f"out/news-{i}.jpg"
-        ld = leader(st["title"] + " " + st["desc"][:400]); card(st, ph, font, out, ld)
         summ = re.sub(r"\s*The post .*? (first )?appeared (first )?on .*$", "", st["desc"]).strip(); summ = (summ[:420].rsplit(". ", 1)[0] + ".") if len(summ) > 420 else summ
-        cap = f"{st['title']}\n\n{summ}\n\nSource: {st['src']} - {st['link']}\n" + (ph[1] + "\n" if ph else "") + (ld[2] + "\n" if ld else "") + f"\n{tags}"
+        st["fact"] = summ
+        ld = leader(st["title"] + " " + summ[:400]) or flag(st["title"]) or flag(summ[:300]); card(st, ph, font, out, ld)
+        cap = f"{st['title']}\n\n{summ}\n\nSource: {st['src']} - {st['link']}\n" + (ph[1] + "\n" if ph else "") + (ld[2] + "\n" if ld and ld[2] else "") + f"\n{tags}"
         open(out.replace(".jpg", ".txt"), "w").write(cap)
         print(f"[{st['src']}] {st['title']}  photo={'yes' if ph else 'radar card'}")
         if not dry:
@@ -295,7 +390,7 @@ def main():
             r = fb(f"{page}/photos", ptok, data=body, ctype=ct)
             print("posted", r.get("post_id") or r.get("id"))
     if dry:   # preview of the leader badge even when no story names a leader
-        ld = leader("trump"); card(cands[0], photo_for(cands[0]["title"]), font, "out/leader-test.jpg", ld)
+        c0 = dict(cands[0], fact=cands[0].get("fact", "")); card(c0, photo_for(c0["title"]), font, "out/leader-test.jpg", leader("trump"))
 
 
 if __name__ == "__main__":
