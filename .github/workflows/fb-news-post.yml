@@ -26,15 +26,21 @@ jobs:
         id: p
         env: { OFF: "${{ vars.POST_FB_NEWS }}" }
         run: if [ "$OFF" = "off" ]; then echo "Paused"; else echo "go=1" >> "$GITHUB_OUTPUT"; fi
-      - uses: actions/checkout@v4
+      - name: Live switch (real posts only once tools/FB_NEWS_LIVE exists on main; dry runs always allowed)
+        id: live
         if: steps.p.outputs.go == '1'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if [ "${{ inputs.dry }}" = "1" ] || gh api "repos/${{ github.repository }}/contents/tools/FB_NEWS_LIVE?ref=main" >/dev/null 2>&1; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "Not live yet (no tools/FB_NEWS_LIVE)"; fi
+      - uses: actions/checkout@v4
+        if: steps.live.outputs.ok == '1'
         with: { sparse-checkout: tools/fb_news.py, sparse-checkout-cone-mode: false }
-      - if: steps.p.outputs.go == '1'
+      - if: steps.live.outputs.ok == '1'
         run: |
           pip install -q pillow
           curl -sSL -o Anton-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf
       - name: Post one news image (if a new story exists)
-        if: steps.p.outputs.go == '1'
+        if: steps.live.outputs.ok == '1'
         env:
           FB_USER_TOKEN: ${{ secrets.FB_DAILY_TOKEN }}
           FB_PAGE: "115260938264491"
