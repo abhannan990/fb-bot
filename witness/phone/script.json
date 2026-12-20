@@ -1,0 +1,94 @@
+{
+ "title": "Why Marines Had a Phone on the Back of Their Tanks",
+ "duration": 19.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This Marine picked up a phone on the back of a tank.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Inside, the crew was sealed in and could barely see.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So from nineteen forty-three, Marines bolted a field phone to the back of their Shermans.",
+   "at": 5.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Often inside an old ammo can, wired to the crew intercom.",
+   "at": 8.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Now he talked straight to the commander.",
+   "at": 10.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Using the big gun as a pointer. Left. Up. Fire.",
+   "at": 13.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The Marine became the tank's eyes.",
+   "at": 15.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And that is why,",
+   "at": 18.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.12
+  ]
+ },
+ "fx": {}
+}
