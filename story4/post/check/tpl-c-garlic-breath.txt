@@ -1,2 +1,3 @@
+blob 773093f910-ef3cb243-r previews/reels3/tpl-c-garlic-breath.mp4
 {"file": "tpl-c-garlic-breath.mp4", "dur": 22.17, "fps": 24.0, "frames": 532, "res_med": -0.62, "soft_frac": 0.034, "luma_med": 158.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.73, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 3.71, "first_s_cut": false, "shots": 9, "avg_shot_s": 2.46, "flicker_max": 14.9, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.6, "start_db": -15.2, "pass": true}
 PASS tpl-c-garlic-breath.mp4

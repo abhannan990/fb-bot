@@ -28,6 +28,12 @@
 | cricket.json | tpl-c-onion-tears | PASS |  |
 | cricket.json | tpl-c-popcorn-steam | PASS |  |
 | cricket.json | tpl-c-toast-brown-v2 | PASS |  |
+| cricket.json | tpl-c-beet-pee | PASS |  |
+| cricket.json | tpl-c-carrot-radar | PASS |  |
+| cricket.json | tpl-c-garlic-breath | PASS |  |
+| cricket.json | tpl-c-spencer-chocolate | PASS |  |
+| cricket.json | tpl-c-spinach-teeth | PASS |  |
+| cricket.json | tpl-c-wakefield-cookie | PASS |  |
 | factory.json | gum-v3 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.7 s |
 | factory.json | bolt | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.27 s |
 | factory.json | sneeze | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN |
@@ -47,6 +53,7 @@
 | factory.json | plane-v1 | PASS |  |
 | factory.json | beam-v1 | PASS |  |
 | factory.json | growl-v1 | PASS |  |
+| factory.json | memory-v1 | PASS |  |
 | football.json | lategoals-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 43% of frames (words/banners run off screen); NO BLUNDER REVIEW; NO CLIP SCAN |
 | football.json | spit-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 53% of frames (words/banners run off screen); NO BLUNDER REVIEW; NO CLIP SCAN |
 | football.json | telstar-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN |
@@ -73,6 +80,12 @@
 | football.json | tpl-f-heavy-legs | PASS |  |
 | football.json | tpl-f-pickles-dog | PASS |  |
 | football.json | tpl-f-shirt-numbers | PASS |  |
+| football.json | tpl-f-acl-knee | PASS |  |
+| football.json | tpl-f-fontaine-boots | PASS |  |
+| football.json | tpl-f-shin-pads | PASS |  |
+| football.json | tpl-f-sock-holes | PASS |  |
+| football.json | tpl-f-wharton-fast | PASS |  |
+| football.json | tpl-f-yashin-spider | PASS |  |
 | markets.json | cash-v2 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 38.12 s |
 | markets.json | burn-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.0 s |
 | markets.json | shred-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 7% of frames (words/banners run off screen); NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.0 s |
@@ -107,6 +120,11 @@
 | markets.json | tpl-m-pygg-bank | PASS |  |
 | markets.json | tpl-m-receipt-fade | PASS |  |
 | markets.json | tpl-m-wallet-back | PASS |  |
+| markets.json | tpl-m-groner-shares | PASS |  |
+| markets.json | tpl-m-hetty-green | PASS |  |
+| markets.json | tpl-m-howells-landfill | PASS |  |
+| markets.json | tpl-m-mansa-gold | PASS |  |
+| markets.json | tpl-m-whittaker-ticket | PASS |  |
 | military.json | ww2-4-tricks | PASS |  |
 | military.json | dday-clicker | PASS |  |
 | military.json | invasion-stripes | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 43.53 s |
@@ -155,6 +173,13 @@
 | whatif.json | tpl-h-match-strike | PASS |  |
 | whatif.json | tpl-h-reading-glasses | PASS |  |
 | whatif.json | tpl-h-zip-teeth | PASS |  |
+| whatif.json | tpl-h-bandaid-dickson | PASS |  |
+| whatif.json | tpl-h-dishwasher-cochrane | PASS |  |
+| whatif.json | tpl-h-finger-clip | PASS |  |
+| whatif.json | tpl-h-forehead-thermo | PASS |  |
+| whatif.json | tpl-h-liquid-paper | PASS |  |
+| whatif.json | tpl-h-noise-cancel | PASS |  |
+| whatif.json | tpl-h-sunscreen | PASS |  |
 | queue.json | money-race | FAIL | WEAK HOOK; NO BLUNDER REVIEW; LOUDNESS -20.3 LUFS (want -14) |
 | queue.json | ball-escape | FAIL | NO BLUNDER REVIEW; LOUDNESS -18.3 LUFS (want -14) |
 | queue.json | glass-puzzle | PASS |  |

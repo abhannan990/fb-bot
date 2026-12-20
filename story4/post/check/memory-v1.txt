@@ -1,0 +1,4 @@
+blob 7d0b2b0ade-ef3cb243-r previews/reels3/memory-v1.mp4
+{"file": "memory-v1.mp4", "dur": 23.96, "fps": 24.0, "frames": 575, "res_med": -0.76, "soft_frac": 0.042, "luma_med": 151.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.07, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 4.88, "first_s_cut": false, "shots": 11, "avg_shot_s": 2.18, "flicker_max": 18.7, "ui_text_frac": 0.047, "text_cut_frac": 0.0, "lufs": -14.7, "start_db": -18.7, "pass": true}
+PASS memory-v1.mp4
+  - warn FLICKER: brightness jump 18.7 without a cut

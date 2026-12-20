@@ -1,3 +1,4 @@
+blob a81865ba15-ef3cb243-r previews/reels3/tpl-h-noise-cancel.mp4
 {"file": "tpl-h-noise-cancel.mp4", "dur": 23.79, "fps": 24.0, "frames": 571, "res_med": -0.64, "soft_frac": 0.073, "luma_med": 112.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.72, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 9.2, "first_s_cut": true, "shots": 10, "avg_shot_s": 2.38, "flicker_max": 26.3, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -15.0, "pass": true}
 PASS tpl-h-noise-cancel.mp4
   - warn FLICKER: brightness jump 26.3 without a cut

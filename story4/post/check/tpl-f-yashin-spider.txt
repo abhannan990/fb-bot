@@ -1,3 +1,4 @@
+blob d42dc79e5a-ef3cb243-r previews/reels3/tpl-f-yashin-spider.mp4
 {"file": "tpl-f-yashin-spider.mp4", "dur": 23.29, "fps": 24.0, "frames": 559, "res_med": -0.68, "soft_frac": 0.149, "luma_med": 101.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.65, "noisy_frac": 0.025, "still_run_s": 0.21, "first_s_motion": 5.81, "first_s_cut": true, "shots": 13, "avg_shot_s": 1.79, "flicker_max": 21.7, "ui_text_frac": 0.043, "text_cut_frac": 0.0, "lufs": -14.6, "start_db": -15.8, "pass": true}
 PASS tpl-f-yashin-spider.mp4
   - warn FLICKER: brightness jump 21.7 without a cut

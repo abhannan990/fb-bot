@@ -1,3 +1,4 @@
+blob f459e7e612-ef3cb243-r previews/reels3/tpl-f-wharton-fast.mp4
 {"file": "tpl-f-wharton-fast.mp4", "dur": 23.25, "fps": 24.0, "frames": 558, "res_med": -0.77, "soft_frac": 0.204, "luma_med": 136.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.71, "noisy_frac": 0.036, "still_run_s": 0.04, "first_s_motion": 5.8, "first_s_cut": false, "shots": 9, "avg_shot_s": 2.58, "flicker_max": 22.6, "ui_text_frac": 0.048, "text_cut_frac": 0.0, "lufs": -14.8, "start_db": -15.6, "pass": true}
 PASS tpl-f-wharton-fast.mp4
   - warn FLICKER: brightness jump 22.6 without a cut

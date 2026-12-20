@@ -1,3 +1,4 @@
+blob 2a61f4e84b-ef3cb243-r previews/reels3/tpl-m-whittaker-ticket.mp4
 {"file": "tpl-m-whittaker-ticket.mp4", "dur": 28.12, "fps": 24.0, "frames": 675, "res_med": -0.78, "soft_frac": 0.177, "luma_med": 105.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.7, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 6.8, "first_s_cut": true, "shots": 16, "avg_shot_s": 1.76, "flicker_max": 27.1, "ui_text_frac": 0.058, "text_cut_frac": 0.036, "lufs": -14.7, "start_db": -14.0, "pass": true}
 PASS tpl-m-whittaker-ticket.mp4
   - warn FLICKER: brightness jump 27.1 without a cut

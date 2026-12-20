@@ -1,2 +1,3 @@
+blob b452478c6a-ef3cb243-r previews/reels3/tpl-c-wakefield-cookie.mp4
 {"file": "tpl-c-wakefield-cookie.mp4", "dur": 26.46, "fps": 24.0, "frames": 635, "res_med": -0.64, "soft_frac": 0.094, "luma_med": 173.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.8, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 5.05, "first_s_cut": true, "shots": 11, "avg_shot_s": 2.41, "flicker_max": 14.3, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.6, "start_db": -16.1, "pass": true}
 PASS tpl-c-wakefield-cookie.mp4

@@ -1,2 +1,3 @@
+blob b5f3d05b22-ef3cb243-r previews/reels3/tpl-c-beet-pee.mp4
 {"file": "tpl-c-beet-pee.mp4", "dur": 25.29, "fps": 24.0, "frames": 607, "res_med": -0.74, "soft_frac": 0.069, "luma_med": 148.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.66, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 7.2, "first_s_cut": true, "shots": 10, "avg_shot_s": 2.53, "flicker_max": 14.5, "ui_text_frac": 0.01, "text_cut_frac": 0.015, "lufs": -14.4, "start_db": -15.4, "pass": true}
 PASS tpl-c-beet-pee.mp4

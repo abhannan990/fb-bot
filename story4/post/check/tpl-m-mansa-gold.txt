@@ -1,3 +1,4 @@
+blob 60b39ba590-ef3cb243-r previews/reels3/tpl-m-mansa-gold.mp4
 {"file": "tpl-m-mansa-gold.mp4", "dur": 28.12, "fps": 24.0, "frames": 675, "res_med": -0.63, "soft_frac": 0.0, "luma_med": 149.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.73, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 5.35, "first_s_cut": false, "shots": 12, "avg_shot_s": 2.34, "flicker_max": 18.8, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.7, "start_db": -14.7, "pass": true}
 PASS tpl-m-mansa-gold.mp4
   - warn FLICKER: brightness jump 18.8 without a cut
