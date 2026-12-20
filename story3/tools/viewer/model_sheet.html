@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000"><script type="importmap">{"imports":{"three":"/reels3/ball/node_modules/three/build/three.module.js","three/addons/":"/reels3/ball/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const W=600,H=900; const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(W,H); r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.ACESFilmicToneMapping; r.shadowMap.enabled=true; document.body.appendChild(r.domElement);
+window.shoot=async(url)=>{ const s=new THREE.Scene(); s.background=new THREE.Color(0xc9b49a); s.fog=new THREE.Fog(0xc9b49a,8,30);
+ const pm=new THREE.PMREMGenerator(r); s.environment=pm.fromScene(new RoomEnvironment(),0.04).texture; s.environmentIntensity=0.5;
+ const sun=new THREE.DirectionalLight(0xffd2a0,3.2); sun.position.set(-3,4,3); sun.castShadow=true; s.add(sun); s.add(new THREE.HemisphereLight(0xbfd0e0,0x5a4a38,0.8));
+ const g=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshStandardMaterial({color:0x7a6a52,roughness:1})); g.rotation.x=-Math.PI/2; g.receiveShadow=true; s.add(g);
+ const gl=await new GLTFLoader().loadAsync(url); const m=gl.scene; let skins=0,bones=0,tris=0; m.traverse(o=>{if(o.isSkinnedMesh){skins++;bones=Math.max(bones,o.skeleton.bones.length)} if(o.isMesh){o.castShadow=true; tris+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3}});
+ m.updateMatrixWorld(true); let b=new THREE.Box3().setFromObject(m); const sz=b.getSize(new THREE.Vector3()); const k=1.8/Math.max(sz.y,0.01); m.scale.multiplyScalar(k); m.updateMatrixWorld(true); b=new THREE.Box3().setFromObject(m); const c=b.getCenter(new THREE.Vector3()); m.position.x-=c.x; m.position.z-=c.z; m.position.y-=b.min.y; s.add(m);
+ const cam=new THREE.PerspectiveCamera(30,W/H,0.05,100); const out=[];
+ cam.position.set(1.6,1.2,5.2); cam.lookAt(0,0.92,0); r.render(s,cam); out.push(r.domElement.toDataURL('image/jpeg',0.9));
+ cam.position.set(0.35,1.66,0.95); cam.lookAt(0,1.6,0); r.render(s,cam); out.push(r.domElement.toDataURL('image/jpeg',0.9));
+ return {out,skins,bones,tris:Math.round(tris),anims:gl.animations.length,size:[sz.x,sz.y,sz.z].map(v=>+v.toFixed(2))}; };
+window.ready=true;
+</script></body></html>
