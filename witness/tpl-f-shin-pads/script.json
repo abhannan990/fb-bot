@@ -1,0 +1,55 @@
+{
+ "title": "A Cricketer Invented Football Shin Pads",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Your shin bone has almost no padding. Who fixed that?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Your shin bone sits right under the skin.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Early players got kicked there all the time.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "In 1874, Sam Widdowson of Nottingham Forest had an idea.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He cut down cricket pads and strapped them over his socks.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "People laughed, but now shin pads are a rule.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "All because your shin bone has almost no padding...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}

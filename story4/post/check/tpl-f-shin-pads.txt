@@ -1,0 +1,2 @@
+{"file": "tpl-f-shin-pads.mp4", "dur": 22.79, "fps": 24.0, "frames": 547, "res_med": -0.64, "soft_frac": 0.043, "luma_med": 137.9, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.67, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 4.55, "first_s_cut": true, "shots": 14, "avg_shot_s": 1.63, "flicker_max": 13.7, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.8, "start_db": -15.8, "pass": true}
+PASS tpl-f-shin-pads.mp4
