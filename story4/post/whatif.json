@@ -440,5 +440,96 @@
    "shorts"
   ],
   "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-bandaid-dickson.mp4",
+  "title": "The First Band-Aid Was Made for His Wife #shorts",
+  "description": "In 1920 Josephine Dickson often cut her fingers while cooking, and big bandages were hard to put on alone. Her husband Earle, who worked at Johnson & Johnson, stuck small squares of gauze onto strips of tape so she could do it herself. His company began selling it as the Band-Aid.\n\nHow many plasters do you go through?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "band-aid",
+   "invention story",
+   "earle dickson",
+   "how it was made",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-dishwasher-cochrane.mp4",
+  "title": "Broken Plates Made Her Invent the Dishwasher #shorts",
+  "description": "Josephine Cochrane of Illinois held dinner parties and was upset when her fine china got chipped. She designed wire racks shaped to hold each plate, set inside a wheel, while hot soapy water sprayed up from below. She patented it in 1886, and hotels and restaurants were the first buyers.\n\nDo you wash up by hand or by machine?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "dishwasher",
+   "josephine cochrane",
+   "invention story",
+   "how it works",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-finger-clip.mp4",
+  "title": "How the Finger Clip Sees Inside Your Blood #shorts",
+  "description": "A pulse oximeter clips on your finger and shines red and infrared light through it. Blood rich in oxygen absorbs these two kinds of light differently from blood low in oxygen, so a sensor can work out your oxygen level many times a second. Most healthy people read about 95 to 100 percent.\n\nHave you ever worn one?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "pulse oximeter",
+   "how it works",
+   "your body",
+   "blood oxygen",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-forehead-thermo.mp4",
+  "title": "How a Thermometer Reads You Without Touching #shorts",
+  "description": "Your warm skin gives off invisible infrared light. A no-touch forehead thermometer has a small sensor that measures that infrared and a chip that turns it into a temperature in about a second. Held too far away, it can read too low.\n\nHave you had your temperature taken this way?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "infrared thermometer",
+   "how it works",
+   "forehead thermometer",
+   "your body",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-liquid-paper.mp4",
+  "title": "A Typist's Mistake Fix Sold for $47.5 Million #shorts",
+  "description": "In the 1950s Bette Nesmith Graham worked as a typist in Texas, and mistakes on electric typewriters were hard to erase. She mixed white paint at home and brushed it over her errors. Other typists wanted bottles, her business grew into Liquid Paper, and in 1979 Gillette bought it for $47.5 million.\n\nHave you ever used correction fluid?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "liquid paper",
+   "bette nesmith graham",
+   "invention story",
+   "correction fluid",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-noise-cancel.mp4",
+  "title": "How Headphones Erase Noise With Noise #shorts",
+  "description": "Sound is a pressure wave in the air. Noise-cancelling headphones use small microphones to pick up outside sound, and a chip plays the opposite wave so the two cancel out. It works best on steady sounds like engine hum and less well on sudden noises like voices.\n\nDo you use noise-cancelling headphones?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "noise cancelling",
+   "headphones",
+   "how it works",
+   "sound waves",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-sunscreen.mp4",
+  "title": "How Sunscreen Shields Your Skin #shorts",
+  "description": "Sunlight carries invisible UV rays that damage skin cells and cause sunburn. Mineral sunscreens use tiny zinc oxide or titanium dioxide particles that block and scatter UV, while other sunscreens absorb UV and release it as a little heat. SPF 30 blocks about 97% of burning UVB rays when applied properly; reapply every two hours.\n\nDo you wear sunscreen every day?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "sunscreen",
+   "how it works",
+   "skin",
+   "uv rays",
+   "shorts"
+  ],
+  "template": true
  }
 ]
