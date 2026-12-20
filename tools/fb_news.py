@@ -142,6 +142,42 @@ def commons(query, must=None):
     return None
 
 
+# named leaders: shown as a small round photo only when the story itself names them (or the White House for Trump)
+LEADERS = [(r"\btrump\b|white house", "Donald_Trump", "TRUMP"), (r"\bputin\b|kremlin", "Vladimir_Putin", "PUTIN"),
+           (r"zelensk", "Volodymyr_Zelenskyy", "ZELENSKYY"), (r"\bhegseth\b", "Pete_Hegseth", "HEGSETH"),
+           (r"\bstarmer\b", "Keir_Starmer", "STARMER"), (r"\bxi jinping\b|\bpresident xi\b", "Xi_Jinping", "XI JINPING"),
+           (r"\bnetanyahu\b", "Benjamin_Netanyahu", "NETANYAHU"), (r"\brutte\b", "Mark_Rutte", "RUTTE"),
+           (r"\bmodi\b", "Narendra_Modi", "MODI"), (r"\bmacron\b", "Emmanuel_Macron", "MACRON"),
+           (r"\bmerz\b", "Friedrich_Merz", "MERZ"), (r"erdo[gğ]an", "Recep_Tayyip_Erdoğan", "ERDOGAN"),
+           (r"kim jong", "Kim_Jong_Un", "KIM JONG UN"), (r"khamenei", "Ali_Khamenei", "KHAMENEI"),
+           (r"shehbaz|shahbaz", "Shehbaz_Sharif", "SHEHBAZ SHARIF"), (r"asim munir", "Asim_Munir", "ASIM MUNIR"),
+           (r"\bvance\b", "JD_Vance", "VANCE"), (r"\brubio\b", "Marco_Rubio", "RUBIO")]
+
+
+def leader(text):
+    """(round-crop source image, label, credit) for the first leader the story names, from the Wikipedia lead photo if free"""
+    for rx, page, label in LEADERS:
+        if not re.search(rx, text, re.I):
+            continue
+        try:
+            q = json.loads(get("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(dict(
+                action="query", format="json", prop="pageimages", piprop="name", redirects=1, titles=page))))
+            name = next(iter(q["query"]["pages"].values())).get("pageimage")
+            ii = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(
+                action="query", format="json", titles="File:" + name, prop="imageinfo", iiprop="url|extmetadata", iiurlwidth=600))))
+            ii = next(iter(ii["query"]["pages"].values()))["imageinfo"][0]; md = ii.get("extmetadata") or {}
+            lic = clean((md.get("LicenseShortName") or {}).get("value", ""))
+            if not FREE.match(lic):
+                print(f"leader {label}: licence {lic!r}, skipped"); continue
+            im = Image.open(io.BytesIO(get(ii.get("thumburl") or ii["url"], timeout=60))).convert("RGB")
+            artist = clean((md.get("Artist") or {}).get("value", "")) or "unknown"
+            print(f"leader {label}: {name} ({lic})")
+            return im, label, f"{label.title()} photo: {artist[:50]}, {lic}, via Wikimedia Commons"
+        except Exception as e:
+            print(f"leader {label}: {type(e).__name__} {e}")
+    return None
+
+
 def photo_for(title):
     for s in SYSTEMS:
         if re.search(r"(?<![\w-])" + re.escape(s) + r"(?![\w])", title, re.I):
@@ -157,7 +193,7 @@ def photo_for(title):
     return None
 
 
-def card(st, photo, font, out):
+def card(st, photo, font, out, lead=None):
     """1080x1350 like the big news pages: full photo on top, black band, red tag, huge centred headline, source line"""
     W, H, PH = 1080, 1350, 930
     im = Image.new("RGB", (W, H), (8, 8, 10))
@@ -180,6 +216,14 @@ def card(st, photo, font, out):
     F = lambda n: ImageFont.truetype(font, n)
     if photo:
         d.text((W - 40 - d.textlength("FILE PHOTO", font=F(28)), 36), "FILE PHOTO", font=F(28), fill=(255, 255, 255, 190))
+    if lead:   # small round leader photo, bottom-left of the picture, with a name bar
+        src, label, _ = lead; side = min(src.width, src.height); top = int(min(src.height - side, src.height * 0.04))
+        face = src.crop(((src.width - side) // 2, top, (src.width - side) // 2 + side, top + side)).resize((250, 250))
+        mask = Image.new("L", (250, 250), 0); ImageDraw.Draw(mask).ellipse([0, 0, 249, 249], fill=255)
+        cx, cy = 50, PH - 520
+        d.ellipse([cx - 9, cy - 9, cx + 259, cy + 259], fill="white"); im.paste(face, (cx, cy), mask)
+        lw = d.textlength(label, font=F(38)); bx = cx + 125 - lw / 2 - 16
+        d.rectangle([bx, cy + 236, bx + lw + 32, cy + 290], fill="#d71f1f"); d.text((bx + 16, cy + 238), label, font=F(38), fill="white")
     head = st["title"].upper()
     for size in (112, 100, 90, 80, 72, 64, 58, 52):
         lines = textwrap.wrap(head, width=max(10, int(1000 / (size * 0.44))))
@@ -239,15 +283,18 @@ def main():
         print("nothing new to post"); return
     n = 3 if dry else 1
     for i, st in enumerate(cands[:n]):
-        ph = photo_for(st["title"]); out = f"out/news-{i}.jpg"; card(st, ph, font, out)
+        ph = photo_for(st["title"]); out = f"out/news-{i}.jpg"
+        ld = leader(st["title"] + " " + st["desc"][:400]); card(st, ph, font, out, ld)
         summ = re.sub(r"\s*The post .*? (first )?appeared (first )?on .*$", "", st["desc"]).strip(); summ = (summ[:420].rsplit(". ", 1)[0] + ".") if len(summ) > 420 else summ
-        cap = f"{st['title']}\n\n{summ}\n\nSource: {st['src']} - {st['link']}\n" + (ph[1] + "\n" if ph else "") + f"\n{tags}"
+        cap = f"{st['title']}\n\n{summ}\n\nSource: {st['src']} - {st['link']}\n" + (ph[1] + "\n" if ph else "") + (ld[2] + "\n" if ld else "") + f"\n{tags}"
         open(out.replace(".jpg", ".txt"), "w").write(cap)
         print(f"[{st['src']}] {st['title']}  photo={'yes' if ph else 'radar card'}")
         if not dry:
             body, ct = multipart({"caption": cap, "published": "true"}, "news.jpg", open(out, "rb").read())
             r = fb(f"{page}/photos", ptok, data=body, ctype=ct)
             print("posted", r.get("post_id") or r.get("id"))
+    if dry:   # preview of the leader badge even when no story names a leader
+        ld = leader("trump"); card(cands[0], photo_for(cands[0]["title"]), font, "out/leader-test.jpg", ld)
 
 
 if __name__ == "__main__":
