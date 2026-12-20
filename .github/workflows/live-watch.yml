@@ -48,6 +48,10 @@ jobs:
               gh api -X POST "repos/$REPO/actions/workflows/fb-daily-post.yml/dispatches" -f ref=main \
                 && echo "$(date -u +%H:%M) fb daily poster started" || echo "$(date -u +%H:%M) could not start the fb daily poster"
             fi
+            if [ $((n % 12)) -eq 9 ]; then      # Asma 6 hourly military news image post (20 Dec)
+              gh api -X POST "repos/$REPO/actions/workflows/fb-news-post.yml/dispatches" -f ref=main \
+                && echo "$(date -u +%H:%M) fb news post started" || echo "$(date -u +%H:%M) could not start the fb news post"
+            fi
             if [ $((n % 12)) -eq 1 ]; then      # Shorts poster every hour (it only posts when a channel's last upload is 4 h old)
               gh api -X POST "repos/$REPO/actions/workflows/shorts-post.yml/dispatches" -f ref=main \
                 && echo "$(date -u +%H:%M) shorts poster started" || echo "$(date -u +%H:%M) could not start the shorts poster"
