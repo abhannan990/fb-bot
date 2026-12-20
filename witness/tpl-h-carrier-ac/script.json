@@ -1,0 +1,55 @@
+{
+ "title": "Air Conditioning Was Made for Paper",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Air conditioning wasn't invented to keep people cool.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1902, a printing plant in Brooklyn had a problem.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Humid air made the paper swell, so colours printed blurry.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Engineer Willis Carrier blew air over cold coils.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The coils pulled water out of the air.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Cooler, drier air fixed the paper, and workers loved it too.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So air conditioning wasn't invented to keep people cool...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
