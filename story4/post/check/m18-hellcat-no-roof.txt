@@ -1,0 +1,4 @@
+blob 8741b64303-ef3cb243-r previews/reels3/m18-hellcat-no-roof.mp4
+{"file": "m18-hellcat-no-roof.mp4", "dur": 24.62, "fps": 24.0, "frames": 591, "res_med": -0.67, "soft_frac": 0.0, "luma_med": 164.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.12, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 8.95, "first_s_cut": false, "shots": 11, "avg_shot_s": 2.24, "flicker_max": 31.5, "ui_text_frac": 0.005, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -16.5, "pass": true}
+PASS m18-hellcat-no-roof.mp4
+  - warn FLICKER: brightness jump 31.5 without a cut
