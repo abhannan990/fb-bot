@@ -1,0 +1,94 @@
+{
+ "title": "Why Marines Covered Their Shermans in Wood and Nails",
+ "duration": 19.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why did Marines nail wooden boards to their tanks?",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Japanese soldiers ran straight at Shermans with magnetic mines.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A magnet will not stick to wood.",
+   "at": 5.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So crews bolted planks to the sides, and poured concrete behind them.",
+   "at": 7.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "On top, hundreds of nails, welded point up.",
+   "at": 10.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "A bomb on the roof just rolled away.",
+   "at": 13.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "On Iwo Jima, the tanks looked like wooden boxes.",
+   "at": 15.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And that is why,",
+   "at": 18.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_fable",
+   1.1
+  ]
+ },
+ "fx": {}
+}
