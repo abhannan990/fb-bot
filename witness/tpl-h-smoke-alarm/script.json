@@ -1,0 +1,55 @@
+{
+ "title": "Smoke Alarms Hide a Speck of Radioactive Metal",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Many smoke alarms hold a tiny speck of radioactive metal.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It's americium, and it's far too small to harm you.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It lets a tiny electric current flow across the air inside.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "When smoke gets in, the current suddenly drops.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The alarm notices the drop and screams.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "These are called ionisation alarms, and they react fast to flames.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So that tiny speck of radioactive metal...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
