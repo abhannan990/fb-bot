@@ -1,0 +1,94 @@
+{
+ "title": "Why Your Recorded Voice Sounds Weird",
+ "duration": 18.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does your voice sound so weird on a recording?",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "When you talk, the sound reaches your ears two ways.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Through the air, like everyone else hears it.",
+   "at": 5.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "And through the bones of your skull.",
+   "at": 7.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Your skull boosts the deep, low tones, so you sound richer to yourself.",
+   "at": 9.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 13
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "A recording only catches the air.",
+   "at": 12.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That thin voice on the recording? That is the real you.",
+   "at": 14.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So next time you wonder...",
+   "at": 16.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 5
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_sky",
+   1.05
+  ]
+ },
+ "fx": {}
+}
