@@ -42,7 +42,7 @@ SYSTEMS = ["F-35", "F-16", "F-15EX", "F-15", "F/A-18", "F-22", "B-21", "B-52", "
            "Queen Elizabeth", "Shahed", "Lancet"]
 KIND = [("submarine", "submarine navy"), ("frigate", "frigate navy ship"), ("destroyer", "destroyer warship"),
         ("carrier", "HMS Queen Elizabeth R08"), ("carrier", "USS Gerald R. Ford CVN-78"), ("carrier", "aircraft carrier"),
-        ("cadet", "army cadets training"), ("drone", "MQ-9 Reaper"), ("drone", "Bayraktar TB2"), ("ship", "warship navy"), ("navy", "warship navy"), ("drone", "military drone uav"),
+        ("drone", "MQ-9 Reaper"), ("drone", "Bayraktar TB2"), ("ship", "warship navy"), ("navy", "warship navy"), ("drone", "military drone uav"),
         ("helicopter", "military helicopter"), ("bomber", "bomber aircraft"), ("fighter", "fighter jet"), ("jet", "fighter jet"),
         ("missile", "missile launch test"), ("rocket", "rocket artillery launch"), ("air defen", "air defense missile launcher"),
         ("howitzer", "self-propelled howitzer"), ("artillery", "howitzer artillery firing"), ("tank", "main battle tank"),
