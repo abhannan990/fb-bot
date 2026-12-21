@@ -6,7 +6,7 @@ for line in open("research/sb/specs.txt"):
     if len(p) < 3: continue
     vid, secs, spec = p[0], int(p[1]), p[2]
     parts = spec.split("|"); base = parts[0]; L = len(parts) - 2; lv = parts[-1].split("#")
-    w, h, n, cols, rows = map(int, lv[:5]); sigh = lv[7].split("rs$")[1]
+    w, h, n, cols, rows = map(int, lv[:5]); sigh = lv[7].replace("$", "%24")
     od = f"research/sb/{vid}"; os.makedirs(od, exist_ok=True)
     for k in range(math.ceil(n / (cols * rows))):
         u = base.replace("$L", str(L)).replace("$N", f"M{k}") + "&sigh=" + sigh
