@@ -187,9 +187,9 @@ function caption(x, t) {
 // ---------- shots ----------
 const S = [];
 // 0 HOOK: on the 1897 portrait, loupe lands on the black dress; payoff text readable on mute from frame 1
-S[0] = { cam: (k, b) => keyed([[0, { ...pt(at('hetty1897', 0.5, 0.56)), z: 1.62, r: 0.06 }], [0.7, { ...pt(at('hetty1897', 0.5, 0.52)), z: 1.32, r: 0.03 }], [b.d, { ...pt(at('hetty1897', 0.5, 0.5)), z: 1.24, r: 0.03 }]], k),
+S[0] = { cam: (k, b) => keyed([[0, { ...pt(at('hetty1897', 0.5, 0.56)), z: 1.62, r: 0.06 }], [0.7, { ...pt(at('hetty1897', 0.5, 0.52)), z: 1.32, r: 0.03 }], [b.d, { ...pt(at('hetty1897', 0.5, 0.62)), z: 1.38, r: 0.0 }]], k),
   draw(x, k, b) {
-    pinLabel(x, at('hetty1897', 0.6, 0.74), 'ONE BLACK DRESS', seg(k, 0.25, 1.1), 1, 150);
+    pinLabel(x, at('hetty1897', 0.62, 0.8), 'ONE BLACK DRESS', seg(k, 0.25, 1.1), -1, 120);
     hookText(x, 1);
   } };
 // 1 MAP: glide to the map, pin New Bedford, name card
@@ -228,7 +228,7 @@ S[4] = { cam: (k, b) => keyed([[0, { ...pt(at('quote', 0.4, 0.6)), z: 1.1, r: 0.
     if (grow < 1) loupe(x, at('wallst', 0.5, 0.6), lerp(140, 900, grow), lerp(2.0, 1.15, grow), land);
     if (grow > 0) intoPhoto(x, 'wallst', grow, seg(k, 1.4, b.d));
     pinLabel(x, at('wallst', 0.5, 0.2), 'WALL STREET, 1907', seg(k, 0.9, 1.6) * (1 - seg(k, 2.2, 2.5)), -1, 60);
-    if (k > 2.4) { const c = seg(k, 3.6, 5.0); reading(x, 960, 'LOAN TO NEW YORK CITY', money(eout(c) * 1100000), 'Panic of 1907', seg(k, 3.3, 3.6)); }
+    if (k > 2.4) { const c = seg(k, 3.3, 4.6); reading(x, 960, 'LOAN TO NEW YORK CITY', money(eout(c) * 1100000), 'Panic of 1907', seg(k, 3.3, 3.6)); }
     stamp(x, 'PANIC', seg(k, 0.6, 0.9) * (1 - seg(k, 2.4, 2.7)));
   } };
 // 5 FORTUNE: the 1905 portrait, $100,000,000+ counts up
@@ -241,7 +241,7 @@ S[5] = { cam: (k, b) => keyed([[0, { ...pt(at('wallst', 0.6, 0.5)), z: 1.1, r: -
 S[6] = { cam: (k, b) => keyed([[0, { ...pt(at('hetty1905', 0.3, 0.6)), z: 1.2, r: 0.03 }], [0.5, { ...pt(at('sylvia', 0.5, 0.45)), z: 1.2, r: -0.03 }], [1.9, { ...pt(at('sylvia', 0.5, 0.42)), z: 1.28, r: -0.03 }], [2.6, { x: 860, y: 600, z: 0.36, r: 0 }], [b.d, { x: 860, y: 600, z: 0.34, r: 0 }]], k),
   draw(x, k, b) {
     pinLabel(x, at('sylvia', 0.5, 0.06), 'HER DAUGHTER SYLVIA', seg(k, 0.5, 1.2) * (1 - seg(k, 1.9, 2.2)), -1, 50);
-    gifts(x, seg(k, 2.3, b.d - 0.4));
+    gifts(x, seg(k, 2.3, Math.max(3.4, b.d - 1.1)));
   } };
 
 function pt(p) { return { x: p[0], y: p[1] }; }

@@ -41,7 +41,7 @@ def tick():
 TK = tick()
 def hum(sec):   # light-table ballast hum: 100 Hz and harmonics, very quiet
     x = np.arange(int(sec * SR)) / SR; w = (0.6 * np.sin(2 * np.pi * 100 * x) + 0.3 * np.sin(2 * np.pi * 200 * x) + 0.12 * np.sin(2 * np.pi * 300 * x)).astype(np.float32); return np.stack([w, w], 1)
-sweep = lambda s=0.55: noise(s, 700, 6500, lambda x: np.sin(np.pi * x) ** 1.5)          # paper sweep on a glide
+sweep = lambda s=0.55: noise(s, 700, 6500, lambda x: np.abs(np.sin(np.pi * x)) ** 1.5)          # paper sweep on a glide
 pen = lambda s=0.5: noise(s, 2200, 7000, lambda x: (0.55 + 0.45 * np.sin(x * 60)) * np.sin(np.pi * x))   # pen stroke
 def clack(t, g=0.32): put(fx, wh(2.31, 0.3), t, g); put(fx, chime(2640, 0.6), t + 0.005, g * 0.25)   # loupe on glass
 def ticks(t0, t1, g=0.09):
@@ -62,7 +62,7 @@ put(fx, pen(0.7), B[2] + 0.9, 0.08); put(fx, TK, B[2] + 0.65, 0.15); put(fx, TK,
 put(fx, pen(0.6), B[3] + 0.7, 0.1); put(fx, pen(0.6), B[3] + 2.0, 0.1); put(fx, TK, B[3] + 0.35, 0.15); put(fx, bing, B[3] + 2.05, 0.07, length=0.5)
 # 4 1907: loupe lands, PANIC stamp thump, into the picture (low swell), $1.1M counter
 clack(B[4] + 0.6); put(fx, wh(3.4, 0.4), B[4] + 0.62, 0.42); put(fx, noise(1.0, 80, 1200, lambda x: np.sin(np.pi * x)), B[4] + 1.4, 0.12)
-ticks(B[4] + 3.6, B[4] + 5.0); put(fx, bing, B[4] + 5.0, 0.16)
+ticks(B[4] + 3.3, B[4] + 4.6); put(fx, bing, B[4] + 4.6, 0.16)
 # 5 fortune counter
 put(fx, TK, B[5] + 0.4, 0.15); ticks(B[5] + 0.6, B[5] + 2.0); put(fx, bing, B[5] + 2.0, 0.16)
 # 6 daughter, then 64 gifts fly in (soft ticks), a warm two-note end
@@ -70,8 +70,8 @@ put(fx, TK, B[6] + 0.5, 0.15); ticks(B[6] + 2.3, B[6] + DU[6] - 0.4, 0.07)
 put(fx, chime(880, 1.6), B[6] + DU[6] - 0.4, 0.12); put(fx, chime(1320, 1.4), B[6] + DU[6] - 0.25, 0.08)
 # music: CC0 "November Snow" (cynicmusic), calm; a little lift for the twist
 ns = load(os.path.join(OGA, 'november_snow.ogg'))
-ns = np.tile(ns, (int(END * SR) // len(ns) + 2, 1))[:int((END + 0.5) * SR)].copy(); g = np.ones(len(ns), np.float32) * 0.5
-i6 = int(B[6] * SR); g[i6:] = 0.66; f0 = int(0.25 * SR); ns[:f0] *= np.linspace(0, 1, f0)[:, None]; ns *= g[:, None]
+ns = np.tile(ns, (int(END * SR) // len(ns) + 2, 1))[:int((END + 0.5) * SR)].copy(); g = np.ones(len(ns), np.float32) * 0.75
+i6 = int(B[6] * SR); g[i6:] = 0.95; f0 = int(0.25 * SR); ns[:f0] *= np.linspace(0, 1, f0)[:, None]; ns *= g[:, None]
 put(mus, ns, 0, 1.0, fade=0.6)
 
 os.makedirs(os.path.join(ROOT, 'audio'), exist_ok=True)
