@@ -1,0 +1,55 @@
+{
+ "title": "She Won the Lottery Four Times",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "One woman won the lottery four times. Luck, or maths?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Joan Ginther won Texas jackpots in four different years.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Together, the prizes came to about twenty million dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The odds of even one win are millions to one.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "She had a doctorate in statistics from Stanford.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "She never explained, and she rarely spoke to reporters.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So, luck or maths, when one woman won the lottery four times...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
