@@ -104,3 +104,28 @@ export function scatter(scene, names, n, { area = [-60, 60, -60, 60], size = [0.
     if (tintC) p.traverse(m => { if (m.isMesh && m.material) { m.material = m.material.clone(); m.material.color.multiply(new THREE.Color(tintC)); } });
     scene.add(p); out.push(p); i++; }
   return out; }
+
+// impostor tree: render a heavy scanned model ONCE into an alpha texture (front + side views), then draw it as
+// crossed cards. A 1-2M triangle scanned tree costs 2 quads per copy, so a whole forest renders fast.
+const imp = {};
+export function impostor(n, { res = 1024 } = {}) {
+  if (imp[n]) return imp[n];
+  const r = globalThis.__renderer; const src = mdl[n]; const b = new THREE.Box3().setFromObject(src), q = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
+  const sc = new THREE.Scene(); const o = src.clone(true); sc.add(o);
+  sc.add(new THREE.HemisphereLight(0xfff6e0, 0x5a5a40, 1.3)); const dl = new THREE.DirectionalLight(0xfff0d0, 2.0); dl.position.set(3, 6, 5); sc.add(dl);
+  const views = [0, Math.PI / 2].map(a => {
+    const w = Math.max(q.x, q.z) * 1.02, h = q.y * 1.02; const cam = new THREE.OrthographicCamera(-w / 2, w / 2, h / 2, -h / 2, 0.01, 100);
+    cam.position.set(c.x + Math.sin(a) * 50, c.y, c.z + Math.cos(a) * 50); cam.lookAt(c.x, c.y, c.z);
+    const rt = new THREE.WebGLRenderTarget(Math.round(res * w / h), res, { samples: 4 }); rt.texture.colorSpace = THREE.SRGBColorSpace;
+    const tm = r.toneMapping; r.toneMapping = THREE.NoToneMapping; const cc = r.getClearColor(new THREE.Color()), ca = r.getClearAlpha();
+    r.setRenderTarget(rt); r.setClearColor(0x000000, 0); r.clear(); r.render(sc, cam); r.setRenderTarget(null); r.setClearColor(cc, ca); r.toneMapping = tm;
+    return { tex: rt.texture, w, h }; });
+  imp[n] = { views, h: q.y, foot: b.min.y - c.y }; return imp[n];
+}
+// a card tree of height `size` m (two crossed quads, lit softly, casts shadow through alphaTest)
+export function cardTree(n, size = 8, tint = 0xb8c49a) {
+  const I = impostor(n); const k = size / I.h; const g = new THREE.Group();
+  I.views.forEach((v, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(v.w * k, v.h * k), new THREE.MeshStandardMaterial({ map: v.tex, color: tint, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.9 }));
+    m.position.y = v.h * k / 2; m.rotation.y = i * Math.PI / 2; m.castShadow = true; m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: v.tex, alphaTest: 0.45 }); g.add(m); });
+  return g;
+}

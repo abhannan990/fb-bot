@@ -40,7 +40,10 @@ for k in range(9): put(fx, dexp, 0.9 + k * 2.1, 0.18)
 # 0 the charge: bow MG rakes the sand, shells land, running boots
 for k in range(6): put(fx, mg, B[0] + 0.2 + k * 0.7, 0.24, length=0.5)
 put(fx, expl, B[0] + 0.35, 0.5); put(fx, expl, B[0] + 1.6, 0.42)
-for k in range(int(DU[0] / 0.3)): put(fx, step, B[0] + 0.1 + k * 0.3, 0.32, length=0.25)
+for k in range(int(3.6 / 0.3)): put(fx, step, B[0] + 0.1 + k * 0.3, 0.32, length=0.25)
+dexp = load(os.path.join(REC, 'distant_expl.wav'))
+put(fx, dexp, B[0] + 3.67, 0.6)   # slow-mo insert on the mine: one deep muffled hit, steps stop
+for k in range(3): put(fx, step, B[0] + 3.75 + k * 0.85, 0.18, length=0.35)   # slowed footfalls
 # 1 welding the nails on: arc crackle + a fast run of clinks
 loop(fx, fire, B[1] + 0.1, B[2] - 0.1, 0.22, 0.2)
 for k in range(int((DU[1] - 0.4) / 0.16)): put(fx, clink, B[1] + 0.2 + k * 0.16, 0.18 + 0.1 * (k % 3 == 0))
@@ -62,6 +65,7 @@ loop(fx, forest, B[5], B[7] + 0.4, 0.45, 0.5)
 put(fx, bing, B[6] + 0.2, 0.22); put(fx, bing, B[6] + DU[6] * 0.62, 0.5)
 # 7 museum: slow footsteps, then quiet
 for k in range(5): put(fx, step, B[7] + 0.1 + k * 0.42, 0.25, length=0.3)
+put(fx, mh[1], B[7] + 3.1, 0.12)   # his palm on the steel
 
 # music: "The Tread of War" drives the battle; a beat of silence as the war ends; "Solemn March" carries the years and the reunion
 bat = load(os.path.join(OGA, 'tread_of_war.mp3'), 3.0, B[5] + 1.0)

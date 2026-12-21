@@ -14,7 +14,7 @@ document.getElementById('stage').style.width = W + 'px'; document.getElementById
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 const PR = Math.max(1, window.devicePixelRatio || 1); // clarity_patch: DPR=1.5 -> real 1080x1920
 renderer.setPixelRatio(PR);
-renderer.setSize(W, H);
+renderer.setSize(W, H); globalThis.__renderer = renderer;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true;

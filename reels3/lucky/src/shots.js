@@ -8,8 +8,8 @@ import { preload, model, ground, setSky, smoke, flare, glowTex, boom, sparkBurst
 import { lerp, easeOut, easeIn, easeInOut, range, clamp, V, cam, place, shake } from './anim.js';
 import { BEATS, CAPS } from './timing.js';
 import { loadPros, makePro, OD, OD_DARK } from './pro.js';
-import { loadWorld, realSky, terrain, scatter, prop } from './world.js';
-await loadWorld({ hdris: ['belfast_sunset_puresky_4k', 'industrial_sunset_puresky_4k'], texs: ['rock_ground', 'burned_ground_01'], models: ['namaqualand_boulder_02', 'namaqualand_boulder_04', 'rock_07', 'rock_09', 'dead_tree_trunk', 'dead_tree_trunk_02', 'tree_stump_01', 'tree_stump_02', 'old_military_crate', 'wooden_military_crate', 'metal_jerrycan_green'] });
+import { loadWorld, realSky, terrain, scatter, prop, cardTree } from './world.js';
+await loadWorld({ hdris: ['belfast_sunset_puresky_4k', 'kloofendal_48d_partly_cloudy_puresky_2k'], texs: ['rock_ground', 'burned_ground_01', 'forest_ground_04', 'leaves_forest_ground'], models: ['tree_small_02', 'island_tree_02', 'namaqualand_boulder_02', 'namaqualand_boulder_04', 'rock_07', 'rock_09', 'dead_tree_trunk', 'dead_tree_trunk_02', 'tree_stump_01', 'tree_stump_02', 'old_military_crate', 'wooden_military_crate', 'metal_jerrycan_green'] });
 
 globalThis.NOAO = new URLSearchParams(location.search).has('noao');
 const K = n => `./assets/kimodo/${n}.bvh`;
@@ -22,7 +22,7 @@ export const CAPTIONS = CAPS;
 export const FADES = [];
 const B = i => BEATS[i][0], D = i => BEATS[i][1] - BEATS[i][0];
 export const LABELS = [
-  [B(1) + 0.1, B(2) - 0.05, 'IWO JIMA, 1945', 52],
+  [B(1) + 0.1, B(1) + 1.5, 'IWO JIMA, 1945', 52],
 ];
 const backOut = (v, s = 1.5) => { v = clamp(v); const c3 = s + 1; return 1 + c3 * (v - 1) ** 3 + s * (v - 1) ** 2; };
 const addShake = (c, t, amp, seed = 0) => { const s = shake(t, amp, seed); c.position.x += s[0]; c.position.y += s[1]; c.position.z += s[2]; };
@@ -235,8 +235,9 @@ const MINE = () => { const g = new THREE.Group(); const kh = new THREE.MeshStand
   const f = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.06, 8), mg); f.position.y = 0.08; g.add(f); const band = new THREE.Mesh(new THREE.CylinderGeometry(0.152, 0.152, 0.025, 20), new THREE.MeshStandardMaterial({ color: 0xb02020, roughness: 0.7 })); g.add(band); g.scale.setScalar(1.35); g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.userData.noClip = true; } }); return g; };
 const marine = (sc, o = {}) => makePro(sc, { who: 'pzgren', hue: o.hue || MARINE, height: o.height || 1.78 });
 const japSoldier = sc => makePro(sc, { who: 'pzgren', hue: JAP, height: 1.66, helmetColor: 0x6e6644 });
-const greyBoom = b => { const s0 = b.set; b.set = a => { s0(a); if (a < 0) return; b.g.children.forEach(o => { if (o.isSprite && o.material.blending !== THREE.AdditiveBlending) { o.material.color.set(0x8a847c); o.material.opacity *= 0.35; o.position.multiplyScalar(1.6); } }); }; return b; };
+const greyBoom = b => { const s0 = b.set; b.set = a => { s0(a); if (a < 0) return; b.g.children.forEach(o => { if (o.isPointLight) o.intensity *= 0.28; if (o.isSprite && o.material.blending !== THREE.AdditiveBlending) { o.material.color.set(0x8a847c); o.material.opacity *= 0.35; o.position.multiplyScalar(1.6); } }); }; return b; };
 const IWO = (o = {}) => ({ exposure: 1.2, bloom: 0.35, ao: !globalThis.NOAO, film: 1, ...o });
+const SEG = (t, cuts) => cuts.filter(x => t >= x).length;   // which edit segment we are in
 const tickW = (w, t) => { if (w.scene.userData.drift) w.scene.userData.drift(t); if (w.scene.userData.dustP) w.scene.userData.dustP.position.set(Math.sin(t * 0.3) * 0.6, -((t * 0.15) % 1) * 0.6, t * 0.25); };
 
 // 0 hook: a Japanese soldier sprints at a Sherman, a mine held up in his hands; MG tracers rip past, shells land
@@ -244,12 +245,17 @@ function l_charge({ makeStage, W, H }) {
   const w = iwo(makeStage, { sunAz: 1.9 }); const c = cam(W > H ? 40 : 46); const d = D(0); const js = japSoldier(w.scene); const mn = MINE(); w.scene.add(mn);
   w.T.rotation.y = Math.PI; w.T.position.set(9.5, 0, 0);   // tank faces -x, toward the runner
   const g = guns(w, [V(-30, 1.2, -1.5), V(-30, 1.6, 2.0), V(-30, 1.0, -3.2)]); const bm1 = greyBoom(boom(w.scene, V(4, 0, -6.5), 1.2, 3)), bm2 = greyBoom(boom(w.scene, V(-2, 0, -7.5), 1.0, 8));
-  return { scene: w.scene, camera: c, update(t) { TT = t; tickW(w, t); w.T.position.x = 9.5 - t * 0.5; w.T.userData.dust(t);
+  const C0 = [2.08, 3.67];
+  return { scene: w.scene, camera: c, update(t0) { const sg = SEG(t0, C0); const t = sg < 2 ? t0 : C0[1] + (t0 - C0[1]) * 0.35;   // speed ramp into the insert
+    TT = t0; tickW(w, t); w.T.position.x = 9.5 - t * 0.5; w.T.userData.dust(t);
     const x = Math.min(-8 + t * 2.0, w.T.position.x - w.tb.max.x - 2.4); js.root.position.set(x, 0, 0.9); js.pose('fb_sprint', t, { from: 0.2, face: Math.PI / 2, inPlace: true, loop: true });
     const hl = js.hand('l'), hr = js.hand('r'); mn.position.copy(hl.clone().lerp(hr, 0.5)).add(V(0.12, 0.02, 0)); mn.rotation.set(0.25, 0.4, 1.35);
     g.set(t, [0.9]); bm1.set(t - 0.35); bm2.set(t - 1.6);
-    const dk = lerp(3.4, 2.7, easeOut(range(t, 0, d))); place(c, [x + dk, 1.5, 1.5], [x, 1.15, 0.75]);   // the crew's view: he runs straight at us addShake(c, t, (t > 0.35 && t < 0.8) || (t > 1.6 && t < 2.0) ? 9 : 3.2, 1);
-    return IWO({ gfx: HOOK(W, H, t, 'A MINE IN<br>HIS HANDS') + TAG(c, W, H, mn.position.clone(), 'MAGNETIC MINE', -40, 300, '#ff6a4a', 1.0) });
+    const dk = lerp(3.4, 2.7, easeOut(range(t, 0, d))); place(c, [x + dk, 1.5, 1.5], [x, 1.15, 0.75]);
+    if (sg === 1) { const u = range(t0, C0[0], C0[1]); place(c, [x - 2.3 + u * 0.5, 0.6, 2.5], [w.T.position.x, 1.4, -0.4]); }   // low, over his shoulder: the Sherman looms
+    if (sg === 2) { const m = mn.position; const u = range(t0, C0[1], d); place(c, [m.x + 0.95 - u * 0.15, m.y + 0.12, m.z + 0.55], [m.x, m.y, m.z]); }
+    addShake(c, t, sg === 2 ? 0 : (t > 0.35 && t < 0.8) || (t > 1.6 && t < 2.0) ? 9 : 3.2, 1);
+    return IWO({ dof: sg === 2 ? { focus: 1.1, aperture: 0.012, maxblur: 0.012 } : undefined, gfx: HOOK(W, H, t0, 'A MINE IN<br>HIS HANDS') + (sg !== 1 ? TAG(c, W, H, mn.position.clone(), 'MAGNETIC MINE', -40, 300, '#ff6a4a', sg === 2 ? C0[1] : 1.0) : '') });
   } };
 }
 // 1 the crew turns Lucky into a porcupine: two Marines kneel on the deck welding, nails sweep on in a wave of sparks
@@ -259,13 +265,17 @@ function l_weld({ makeStage, W, H }) {
   const cm = commander(w, 'kn_look');
   const arcs = [0, 1].map(i => { const f = flare(w.scene, [0, 0, 0], 0xb8e0ff, 0.45, 5); return f; }); const sp = [0, 1, 2, 3].map(i => sparkBurst(w.scene, V(0, 0, 0), V(0.3, 1, 0.2), { n: 40, len: 0.6, seed: 3 + i }));
   const nm = textPlane('LUCKY', 1.2, 0.3, { color: '#f2efe0', font: '900 70px Lab, sans-serif' }); nm.position.copy(SIDE(w, w.tb.max.x - 2.2, 1.55)); w.T.add(nm);
-  return { scene: w.scene, camera: c, update(t) { TT = t; tickW(w, t); const k = range(t, 0.15, d - 0.3); P.grow(k);
+  const C1 = [3.27];
+  return { scene: w.scene, camera: c, update(t) { TT = t; tickW(w, t); const sg = SEG(t, C1); const k = range(t, 0.15, d - 0.3); P.grow(k);
     m2.pose('q_Interact', (t * 0.8) % 1.6, { from: 0.2, face: Math.PI / 2, inPlace: true, ground: false }); cm.pose('kn_look', t, { from: 0.6, face: Math.PI / 2 + 0.5, ground: false, inPlace: true });
     const front = w.T.localToWorld(V(lerp(w.tb.min.x + 0.4, w.tb.max.x - 1.0, clamp(k * 1.25)), 2.0, Math.sin(t * 7) * 0.4));
     arcs[0].position.copy(m2.hand('r')).add(V(0.15, -0.1, 0)); arcs[0].userData.light.visible = false; arcs[1].position.copy(front); arcs.forEach((a, i) => { const fl = 0.5 + 0.5 * Math.sin(t * (37 + i * 11)); a.material.opacity = 0.5 + 0.5 * fl; a.userData.light.intensity = 3 + 4 * fl; a.userData.light.position.copy(a.position); });
     sp.forEach((s, i) => { const a = (t * 2 + i * 0.25) % 1; s.set(a * 0.7); }); 
-    const k2 = easeInOut(range(t, 0, d)); place(c, [lerp(6.2, 5.4, k2), lerp(4.4, 4.0, k2), lerp(7.6, 6.8, k2)], [1.0, 1.5, 0.2]); addShake(c, t, 0.8, 2);
-    return IWO({ gfx: TAG(c, W, H, w.T.localToWorld(nm.position.clone()), 'SHERMAN "LUCKY"', 40, 260, '#ffd400', 0.2) + (t > d * 0.55 ? BIG(H, 'PORCUPINE', t - d * 0.55) : '') });
+    const k2 = easeInOut(range(t, 0, d)); place(c, [lerp(6.6, 6.0, k2), lerp(4.5, 4.2, k2), lerp(8.4, 7.6, k2)], [1.7, 1.5, 0.2]);
+    const np = w.T.localToWorld(nm.position.clone());
+    if (sg === 1) { const u = easeOut(range(t, C1[0], d)); place(c, [lerp(1.6, 1.2, u), lerp(7.2, 6.4, u), lerp(3.4, 2.6, u)], [0.2, 1.8, 0]); }   // high above: a deck full of nails
+    addShake(c, t, 0.8, 2);
+    return IWO({ gfx: (sg === 0 ? TAG(c, W, H, np, 'SHERMAN "LUCKY"', 40, 260, '#ffd400', 0.2) : '') + (sg === 1 ? BIG(H, 'PORCUPINE', t - C1[0]) : '') });
   } };
 }
 // 2 a magnetic mine slaps onto the nails, rocks on the points, slides off and blows up in the sand (slow motion)
@@ -278,8 +288,10 @@ function l_mine({ makeStage, W, H }) {
     if (sl < tL) { const u = sl / tL; mn.position.copy(top).add(V(-0.6 * (1 - u), 1.6 * (1 - u * u), 0.4 * (1 - u))); mn.rotation.set(0.6 * (1 - u), 0, 0.4 * (1 - u)); }
     else if (t < tS) { const a = t - tL; mn.position.copy(top).add(V(0, Math.abs(Math.sin(a * 14)) * 0.06 * Math.exp(-a * 3), 0)); mn.rotation.set(Math.sin(a * 9) * 0.35 * Math.exp(-a * 1.2), 0, Math.cos(a * 7) * 0.3 + 0.25 * a); }
     else { const a = range(t, tS, tB); mn.position.copy(top.clone().lerp(side, a)).add(V(0, Math.sin(a * Math.PI) * 0.35, 0)); mn.rotation.set(a * 4, 0, 0.5 + a * 3); mn.visible = t < tB; }
-    bm.set(t - tB); 
-    const k = easeOut(range(t, 0, d)); place(c, [top.x + lerp(1.7, 2.1, k), top.y + lerp(0.75, 1.0, k), top.z + lerp(2.1, 2.7, k)], [top.x - 0.1, top.y - 0.2, top.z + 0.4]); addShake(c, t, t > tB && t < tB + 0.5 ? 10 : 0.5, 3);
+    bm.set(t - tB);
+    const k = easeOut(range(t, 0, d)); place(c, [top.x + lerp(1.7, 2.1, k), top.y + lerp(0.75, 1.0, k), top.z + lerp(2.1, 2.7, k)], [top.x - 0.1, top.y - 0.2, top.z + 0.4]);
+    if (t >= tS) { const u = range(t, tS, d); place(c, [top.x + 3.2 - u * 0.4, 1.5, top.z + 8.6], [top.x - 0.2, 1.1, top.z + 1.6]); }
+    addShake(c, t, t > tB && t < tB + 0.5 ? 10 : 0.5, 3);
     return IWO({ gfx: TAG(c, W, H, mn.position.clone(), 'MAGNETIC MINE', -60, 300, '#ff6a4a', 0.15) + (t > tS - 0.3 ? BIG(H, "CAN'T STICK", t - tS + 0.3) : '') });
   } };
 }
@@ -288,56 +300,80 @@ function l_armour({ makeStage, W, H }) {
   const w = iwo(makeStage); const c = cam(W > H ? 40 : 46); const d = D(3); porcupine(w); const pl = planks(w), ft = frontTracks(w); const t1 = d * 0.42;
   const sp1 = sparkBurst(w.scene, w.front.clone(), V(1, 0.5, 0), { n: 60, len: 1.0, seed: 5 });
   return { scene: w.scene, camera: c, update(t) { TT = t; tickW(w, t); pl.set(range(t, 0.05, 0.95)); ft.set(range(t, t1, t1 + 0.8)); sp1.set(t > t1 + 0.5 ? t - t1 - 0.5 : -1);
-    const k = easeInOut(range(t, 0, d)); place(c, [w.tb.max.x + lerp(5.2, 4.8, k), lerp(2.9, 2.7, k), lerp(6.8, 6.2, k)], [w.tb.max.x - 2.6, 1.3, 0.3]); addShake(c, t, (t > 0.4 && t < 0.7) || (t > t1 + 0.4 && t < t1 + 0.7) ? 4 : 0.5, 3);
-    return IWO({ gfx: TAG(c, W, H, w.T.localToWorld(V(-0.8, 1.35, w.tb.max.z + 0.1)), 'WOOD PLANKS', -60, 260, '#ffd400', 0.5) + TAG(c, W, H, w.front.clone(), 'SPARE TRACKS', 30, -320, '#ffd400', t1 + 0.4) });
+    const k = easeInOut(range(t, 0, d)); place(c, [w.tb.max.x + lerp(5.6, 5.2, k), lerp(3.0, 2.8, k), lerp(7.6, 7.0, k)], [w.tb.max.x - 1.9, 1.3, 0.3]);
+    if (t >= 1.3) { const u = easeOut(range(t, 1.3, d)); const f = w.front; place(c, [f.x + 2.6 - u * 0.3, f.y + 0.9, f.z + 1.9 - u * 0.2], [f.x - 0.2, f.y, f.z]); }   // front close: tracks slam on
+    addShake(c, t, (t > 0.4 && t < 0.7) || (t > t1 + 0.4 && t < t1 + 0.7) ? 4 : 0.5, 3);
+    return IWO({ gfx: (t < 1.3 ? TAG(c, W, H, w.T.localToWorld(V(-0.8, 1.35, w.tb.max.z + 0.1)), 'WOOD PLANKS', -60, 260, '#ffd400', 0.5) : TAG(c, W, H, w.front.clone(), 'SPARE TRACKS', -60, 300, '#ffd400', t1 + 0.4)) });
   } };
 }
 // 4 Willhite drops from Lucky's front, sprints through fire to the burning Sherman "Jeannie"
 function l_rescue({ makeStage, W, H }) {
   const w = iwo(makeStage); const c = cam(W > H ? 40 : 46); const d = D(4); porcupine(w); planks(w).set(1); frontTracks(w).set(1);
   const J = model('sherman2'); J.position.set(11, 0, -3.2); J.rotation.y = 0.5; w.scene.add(J); J.updateMatrixWorld(true); const jb = new THREE.Box3().setFromObject(J); const jc = jb.getCenter(V());
-  const fire = flare(w.scene, [jc.x - 1.2, jb.max.y - 0.5, jc.z], 0xff7a28, 4.5, 80); const fire2 = flare(w.scene, [jc.x - 1.6, jb.max.y - 0.2, jc.z + 0.4], 0xffb050, 2.6, 0); const sm = smoke(w.scene, [jc.x, jb.max.y, jc.z], { n: 26, r: 1, h: 9, size: 4.5, color: 0x2a2624, op: 0.7, seed: 4 });
+  const fire = flare(w.scene, [jc.x - 1.2, jb.max.y - 0.5, jc.z], 0xff7a28, 4.5, 30); const C4 = [2.06, 3.17]; const fire2 = flare(w.scene, [jc.x - 1.6, jb.max.y - 0.2, jc.z + 0.4], 0xffb050, 2.6, 0); const sm = smoke(w.scene, [jc.x, jb.max.y, jc.z], { n: 26, r: 1, h: 9, size: 4.5, color: 0x2a2624, op: 0.7, seed: 4 });
   const wh = marine(w.scene); const sx = w.tb.max.x + 0.8, ex = jc.x - 2.6;
   const trs = [0, 1, 2, 3].map(i => tracer(w.scene, V(40, 1.2 + i * 0.3, -14 + i * 2), V(-20, 0.6 + i * 0.2, 6 - i * 1.5), 0xffb060, 3));
   const bms = [[6, -7.5, 0.35], [10, -6.5, 1.3], [17, -8.5, 2.2]].map(([x, z, tt], i) => ({ b: greyBoom(boom(w.scene, V(x, 0, z), 0.9, 4 + i)), tt }));
   return { scene: w.scene, camera: c, update(t) { TT = t; tickW(w, t); sm.children.forEach(p => { p.position.y = p.userData.base.y + ((t * 1.2 + p.userData.k * 9) % 9); p.position.x = p.userData.base.x + ((t * 1.2 + p.userData.k * 9) % 9) * 0.25; });
-    fire.material.opacity = 0.75 + 0.25 * Math.sin(t * 23); fire2.material.opacity = 0.6 + 0.4 * Math.sin(t * 31 + 1); fire2.scale.setScalar(2.6 + 0.6 * Math.sin(t * 13)); fire.userData.light.intensity = 45 + 15 * Math.sin(t * 17);
+    fire.material.opacity = 0.75 + 0.25 * Math.sin(t * 23); fire2.material.opacity = 0.6 + 0.4 * Math.sin(t * 31 + 1); fire2.scale.setScalar(2.6 + 0.6 * Math.sin(t * 13)); fire.userData.light.intensity = 18 + 6 * Math.sin(t * 17);
     const u = range(t, 0.2, d - 0.2); const x = lerp(sx, ex, u); wh.root.position.set(x, 0, lerp(1.4, 0.2, u)); wh.pose('fb_sprint', t, { from: 0.1, face: Math.PI / 2 - 0.1, inPlace: true, loop: true });
     trs.forEach((tr, i) => tr.set((t * 1.6 + i * 0.27) % 1)); bms.forEach(o => o.b.set(t - o.tt));
-    place(c, [x - 0.8, 1.7, 6.6], [x + 1.1, 1.1, -0.6]); addShake(c, t, bms.some(o => t > o.tt && t < o.tt + 0.4) ? 8 : 2.6, 4);
-    return IWO({ gfx: TAG(c, W, H, wh.headPos().add(V(0, 0.2, 0)), 'LEIGHTON WILLHITE', -40, -290, '#ffd400', 0.25) + TAG(c, W, H, V(jc.x, jb.max.y + 0.3, jc.z), 'TRAPPED CREW', 30, -200, '#ff6a4a', 1.0) });
+    const sg = SEG(t, C4); const wz = wh.root.position.z;
+    if (sg === 0) place(c, [x + 2.4, 1.45, wz + 1.9], [x, 1.35, wz]);   // close, in front of him as he runs
+    else if (sg === 1) place(c, [x - 1.4, 1.8, 8.2], [x + 1.6, 1.1, -0.6]);   // wide: across the open ground under fire
+    else place(c, [x - 2.6, 1.6, wz + 2.0], [jc.x - 0.5, jb.max.y - 1.3, jc.z]);   // over his shoulder: the burning tank ahead
+    addShake(c, t, bms.some(o => t > o.tt && t < o.tt + 0.4) ? 8 : 2.6, 4);
+    return IWO({ gfx: (sg < 2 ? TAG(c, W, H, wh.headPos().add(V(0, 0.2, 0)), 'LEIGHTON WILLHITE', -40, -290, '#ffd400', 0.25) : '') + (sg === 2 ? TAG(c, W, H, V(jc.x, jb.max.y + 0.3, jc.z), 'TRAPPED CREW', -40, -200, '#ff6a4a', C4[1]) : '') });
   } };
 }
 // leafy tree for the North Carolina woods
 const TREE = (() => { const g = new THREE.Group(); const tr = new THREE.MeshStandardMaterial({ color: 0x4a3a2c, roughness: 1 }); const lv = [0x3e6a2e, 0x4e7a34, 0x5a8a3a].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95 }));
   const t = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.24, 5, 7), tr); t.position.y = 2.5; t.castShadow = true; g.add(t);
   [[0, 5.4, 0, 1.9], [0.9, 4.7, 0.3, 1.4], [-0.8, 4.9, -0.4, 1.5], [0.2, 6.3, -0.2, 1.3], [0.6, 5.8, -0.7, 1.1], [-0.5, 6.0, 0.6, 1.2]].forEach(([x, y, z, r], i) => { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 3), lv[i % 3]); b.position.set(x, y, z); b.castShadow = true; g.add(b); }); return g; })();
+// the North Carolina woods: scanned forest floor, photo sky, crossed-card scanned trees
+function forestWorld(sc, seed = 31, n = 90) {
+  sc.children.filter(o => o.isMesh && o.geometry && (o.geometry.type === 'PlaneGeometry' && o.geometry.parameters.width === 400)).forEach(o => o.visible = false);
+  const key = sc.userData.key; key.color.set(0xfff0d8); key.intensity = 3.4; realSky(sc, 'kloofendal_48d_partly_cloudy_puresky_2k', { az: 2.4, bg: 0.9, env: 0.6, key, blur: 0.04 });
+  const kc = key.shadow.camera; kc.left = kc.bottom = -16; kc.right = kc.top = 16; kc.far = 60; kc.updateProjectionMatrix(); key.shadow.mapSize.set(2048, 2048);
+  terrain(sc, { a: 'leaves_forest_ground', b: 'forest_ground_04', tint: 0x9a8a78, tintB: 0x8a7e6c, rep: 2.6, amp: 0.8, flat: [[0, 0, 5]], craters: 0, seed: 12 }); sc.fog = new THREE.FogExp2(0xc0c2a4, 0.02);
+  let s = seed; const rn = () => (s = (s * 16807) % 2147483647) / 2147483647; const hAt = sc.userData.heightAt; const TN = ['tree_small_02', 'island_tree_02'];
+  for (let i = 0; i < n; i++) { const a = rn() * 6.28, r = 8 + rn() * 34; const x = Math.cos(a) * r, z = Math.sin(a) * r - 4; if (x > -3 && z > -2 && Math.abs(x * 0.73 - z * 0.69) < 6) continue;
+    const tr = cardTree(TN[i % 2], 6 + rn() * 6); tr.position.set(x, hAt(x, z) - 0.1, z); tr.rotation.y = rn() * 6; sc.add(tr); }
+  scatter(sc, ['tree_stump_01', 'tree_stump_02', 'dead_tree_trunk'], 14, { area: [-25, 25, -25, 25], size: [0.6, 2.2], clear: [[0, 0, 6], [6, 6, 5]], seed: 8, sink: 0.05, tilt: 0.3 });
+  scatter(sc, ['rock_07', 'rock_09'], 30, { area: [-20, 20, -20, 20], size: [0.2, 0.7], clear: [[0, 0, 5.5], [7, 7, 4]], seed: 9, sink: 0.2, tilt: 0.6, tintC: 0x8a8a80 });
+  return { rn, hAt, TN }; }
 // 5 left to rot: Lucky in a forest clearing, time-lapse 1946 -> 2002: sun cycles, trees grow in, the paint rusts, leaves pile up
 function l_forest({ makeStage, W, H }) {
   const w = field(makeStage, { links: 0 }); const sc = w.scene; const c = cam(W > H ? 40 : 46); const d = D(5); porcupine(w); planks(w).set(1); frontTracks(w).set(1);
-  sc.children.filter(o => o.isMesh && o.geometry && (o.geometry.type === 'IcosahedronGeometry' || (o.geometry.type === 'BoxGeometry' && o.geometry.parameters.width === 80))).forEach(o => o.visible = false);
-  setSky(sc, 0x5a7ab0, 0xa8c0d8, 0xf0d8a8, 0x5a6a3a); ground(sc, '#5e6a34', '#3e4824', { rep: 30, seed: 5 }); sc.fog = new THREE.Fog(0xb8c4a8, 18, 80);
-  let s = 31; const rn = () => (s = (s * 16807) % 2147483647) / 2147483647; const young = [];
-  for (let i = 0; i < 70; i++) { const tr = TREE.clone(); const a = rn() * 6.28, r = 9 + rn() * 30; tr.position.set(Math.cos(a) * r, 0, Math.sin(a) * r - 4); if (tr.position.x > -3 && tr.position.z > -2 && Math.abs(tr.position.x * 0.73 - tr.position.z * 0.69) < 6) continue; tr.scale.setScalar(0.9 + rn() * 0.7); tr.rotation.y = rn() * 6; sc.add(tr); }
-  for (let i = 0; i < 10; i++) { const tr = TREE.clone(); tr.position.set(-7 + rn() * 12, 0, -(3.4 + rn() * 3)); tr.userData.s = 0.4 + rn() * 0.5; sc.add(tr); young.push(tr); }
+  sc.children.filter(o => o.isMesh && o.geometry && (o.geometry.type === 'IcosahedronGeometry' || (o.geometry.type === 'BoxGeometry' && o.geometry.parameters.width === 80) || (o.geometry.type === 'PlaneGeometry' && o.geometry.parameters.width === 400))).forEach(o => o.visible = false);
+  const key = sc.userData.key; key.color.set(0xfff0d8); key.intensity = 3.4; realSky(sc, 'kloofendal_48d_partly_cloudy_puresky_2k', { az: 2.4, bg: 0.9, env: 0.6, key, blur: 0.04 });
+  const kc = key.shadow.camera; kc.left = kc.bottom = -16; kc.right = kc.top = 16; kc.far = 60; kc.updateProjectionMatrix(); key.shadow.mapSize.set(2048, 2048);
+  terrain(sc, { a: 'leaves_forest_ground', b: 'forest_ground_04', tint: 0x9a8a78, tintB: 0x8a7e6c, rep: 2.6, amp: 0.8, flat: [[0, 0, 5]], craters: 0, seed: 12 }); sc.fog = new THREE.FogExp2(0xc0c2a4, 0.02);
+  let s = 31; const rn = () => (s = (s * 16807) % 2147483647) / 2147483647; const young = []; const hAt = sc.userData.heightAt;
+  const TN = ['tree_small_02', 'island_tree_02'];
+  for (let i = 0; i < 90; i++) { const a = rn() * 6.28, r = 8 + rn() * 34; const x = Math.cos(a) * r, z = Math.sin(a) * r - 4; if (x > -3 && z > -2 && Math.abs(x * 0.73 - z * 0.69) < 6) continue;
+    const tr = cardTree(TN[i % 2], 6 + rn() * 6); tr.position.set(x, hAt(x, z) - 0.1, z); tr.rotation.y = rn() * 6; sc.add(tr); }
+  for (let i = 0; i < 10; i++) { const tr = cardTree(TN[i % 2], 4.5); const x = -7 + rn() * 12, z = -(3.4 + rn() * 3); tr.position.set(x, hAt(x, z), z); tr.rotation.y = rn() * 6; tr.userData.s = 0.5 + rn() * 0.5; sc.add(tr); young.push(tr); }
+  scatter(sc, ['tree_stump_01', 'tree_stump_02', 'dead_tree_trunk'], 14, { area: [-25, 25, -25, 25], size: [0.6, 2.2], clear: [[0, 0, 6], [6, 6, 5]], seed: 8, sink: 0.05, tilt: 0.3 });
+  scatter(sc, ['rock_07', 'rock_09'], 30, { area: [-20, 20, -20, 20], size: [0.2, 0.7], clear: [[0, 0, 5.5], [7, 7, 4]], seed: 9, sink: 0.2, tilt: 0.6, tintC: 0x8a8a80 });
   const leaf = new THREE.MeshStandardMaterial({ color: 0x8a5a2a, roughness: 1, transparent: true }); const lp = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), leaf); const leaves = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.14, 0.1), leaf, 500); const M = new THREE.Matrix4();
   for (let i = 0; i < 500; i++) { const x = w.tb.min.x + rn() * (w.tb.max.x - w.tb.min.x), z = (rn() - 0.5) * 2.6; M.makeRotationFromEuler(new THREE.Euler(-Math.PI / 2, 0, rn() * 6)); M.setPosition(x, 1.95 + rn() * 0.02, z); leaves.setMatrixAt(i, M); } w.T.add(leaves); leaves.userData.noClip = true;
   const sun = sc.children.find(o => o.isDirectionalLight), hemi = sc.children.find(o => o.isHemisphereLight); const sun0 = sun.intensity, hemi0 = hemi.intensity;
   const tankM = []; w.T.traverse(o => { if (o.isMesh && o.material && o.material.color && o !== leaves) { o.material = o.material.clone(); tankM.push([o.material, o.material.color.clone()]); } });
   return { scene: sc, camera: c, update(t) { TT = t; const k = range(t, 0, d), cyc = t * 2.0;
-    const day = 0.5 + 0.5 * Math.cos(cyc * Math.PI * 2); sun.intensity = sun0 * (0.2 + 0.8 * day); hemi.intensity = hemi0 * (0.45 + 0.55 * day); sun.position.set(-8 * Math.cos(cyc * 6.28), 6 + 3 * Math.sin(cyc * 6.28), 4);
+    const day = 0.5 + 0.5 * Math.cos(cyc * Math.PI * 2); sun.intensity = sun0 * (0.2 + 0.8 * day); hemi.intensity = hemi0 * (0.45 + 0.55 * day); sc.backgroundIntensity = 0.9 * (0.35 + 0.65 * day); sc.environmentIntensity = 0.6 * (0.4 + 0.6 * day); sun.position.set(-8 * Math.cos(cyc * 6.28), 6 + 3 * Math.sin(cyc * 6.28), 4);
     tankM.forEach(([m, c0]) => m.color.copy(c0).lerp(new THREE.Color(0x7a4a2a), easeIn(k) * 0.55)); leaves.material.opacity = clamp(k * 1.6);
     young.forEach(tr => tr.scale.setScalar(Math.max(0.01, tr.userData.s * easeOut(k) * 1.4)));
     const k2 = easeInOut(k); place(c, [lerp(8.5, 7.6, k2), lerp(3.4, 3.0, k2), lerp(9.0, 8.2, k2)], [0, 1.2, 0]);
     const yr = Math.round(lerp(1946, 2002, k));
-    return { exposure: 1.15, bloom: 0.35, gfx: `<div style="position:absolute;left:0;right:0;top:${H * 0.08}px;text-align:center;font:900 120px/1 Lab;color:#fff;-webkit-text-stroke:7px #000;paint-order:stroke fill">${yr}</div>` + TAG(c, W, H, w.T.localToWorld(V(-0.5, 2.0, 0.6)), 'FORGOTTEN', -40, 300, '#e8e8e8', 0.6) };
+    return { exposure: 1.15, bloom: 0.35, ao: !globalThis.NOAO, film: 1, gfx: `<div style="position:absolute;left:0;right:0;top:${H * 0.08}px;text-align:center;font:900 120px/1 Lab;color:#fff;-webkit-text-stroke:7px #000;paint-order:stroke fill">${yr}</div>` + TAG(c, W, H, w.T.localToWorld(V(-0.5, 2.0, 0.6)), 'FORGOTTEN', -40, 300, '#e8e8e8', 0.6) };
   } };
 }
 // 6 2002: close on the rusty deck, the nails are gone; a scan line lights up every weld scar, then MATCH
 function l_scars({ makeStage, W, H }) {
   const w = field(makeStage, { links: 0 }); const sc = w.scene; const c = cam(W > H ? 40 : 46); const d = D(6);
   sc.children.filter(o => o.isMesh && o.geometry && (o.geometry.type === 'IcosahedronGeometry' || (o.geometry.type === 'BoxGeometry' && o.geometry.parameters.width === 80))).forEach(o => o.visible = false);
-  setSky(sc, 0x6a7a90, 0xa0a8b0, 0xd8d0c0, 0x4a4a40); ground(sc, '#5a5a48', '#3e3e30', { rep: 24, seed: 8 }); sc.fog = new THREE.Fog(0xa8aca0, 14, 60);
+  forestWorld(sc, 41, 50);
   w.T.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material = o.material.clone(); o.material.color.lerp(new THREE.Color(0x7a4a2a), 0.5); } });
   const P = porcupine(w, { step: 0.2 }); P.im.visible = false; P.head.visible = false;
   const scarM = new THREE.MeshStandardMaterial({ color: 0x3a2a1e, roughness: 0.7, metalness: 0.4 }); const scars = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.022, 0.03, 0.012, 8), scarM, P.pts.length); const dots = new THREE.InstancedMesh(new THREE.CircleGeometry(0.045, 12), glow(0x6ad8ff, 3), P.pts.length);
@@ -346,9 +382,10 @@ function l_scars({ makeStage, W, H }) {
   const scan = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 3.2), glow(0x6ad8ff, 3)); scan.rotation.x = -Math.PI / 2; scan.userData.noClip = true; w.T.add(scan); const tM = d * 0.62;
   return { scene: sc, camera: c, update(t) { TT = t; const sx = lerp(w.tb.min.x + 0.2, w.tb.max.x - 0.4, range(t, 0.2, tM)); scan.position.set(sx, 2.75, 0); scan.visible = t > 0.2 && t < tM + 0.1;
     P.pts.forEach((p, i) => { const on = p.x < sx || t > tM; const s = on ? 1 + 0.25 * Math.sin(t * 8 + i) : 0.001; M.compose(p.clone().add(V(0, 0.012, 0)), R, V(s, s, s)); dots.setMatrixAt(i, M); }); dots.instanceMatrix.needsUpdate = true;
-    const k = easeInOut(range(t, 0, d)); place(c, [lerp(1.8, 4.2, k), lerp(4.6, 5.4, k), lerp(3.6, 6.4, k)], [lerp(-0.6, -0.2, k), 1.9, 0]);
+    const k = easeInOut(range(t, 0, 2.13)); place(c, [lerp(1.8, 3.0, k), lerp(4.6, 5.0, k), lerp(3.6, 5.0, k)], [lerp(-0.6, -0.4, k), 1.9, 0]);
+    if (t >= 2.13) { const u = easeOut(range(t, 2.13, d)); place(c, [lerp(-6.0, -5.2, u), lerp(3.0, 2.8, u), lerp(7.4, 6.6, u)], [0, 1.7, 0]); }   // wide reveal: every nail marked, in the woods
     const match = t > tM ? `<div style="position:absolute;left:0;right:0;top:${H * 0.1}px;text-align:center"><span style="display:inline-block;background:linear-gradient(135deg,rgba(10,30,16,.92),rgba(20,60,30,.85));border:3px solid #5aff8a;border-radius:16px;padding:16px 30px;font:900 52px/1.1 Lab;color:#fff;box-shadow:0 0 30px #5aff8a66;opacity:${eo((t - tM) / 0.25)}">NAIL SCARS<br><span style="color:#5aff8a">IT'S LUCKY ✓</span></span></div>` : '';
-    return { exposure: 1.15, bloom: 0.5, gfx: match + TAG(c, W, H, w.T.localToWorld(P.pts[Math.floor(P.pts.length * 0.3)].clone()), 'WELD SCARS', -40, 260, '#6ad8ff', 0.5) };
+    return { exposure: 1.15, bloom: 0.5, ao: !globalThis.NOAO, film: 1, gfx: match + TAG(c, W, H, w.T.localToWorld(P.pts[Math.floor(P.pts.length * 0.3)].clone()), 'WELD SCARS', -40, 260, '#6ad8ff', 0.5) };
   } };
 }
 // 100-year-old veteran: white hair, navy jacket (re-dye the MakeHuman clothes like gi())
@@ -383,11 +420,15 @@ function l_reunion({ makeStage, W, H }) {
     vet.tick(t); if (t < tA) vet.useClip('walk_in', 0.3 + t * 0.7, 0.7); else vet.useClip('ch_pat', t - tA, 0.8);
     face(vet, t, { smile: t > tA + 0.6 ? 0.45 : 0.1, brow: 0.35 }, 3); vet.root.updateMatrixWorld(true);
     if (t > tA + 0.2) vet.reach('l', V(goal.x + 0.06, lerp(0.95, 1.12, easeOut(range(t, tA + 0.2, tA + 0.9))), goal.z - 0.36));
-    const k = easeInOut(range(t, 0, d)); place(c, [goal.x + lerp(2.9, 2.3, k), lerp(1.7, 1.6, k), goal.z + lerp(1.5, 1.0, k)], [goal.x - lerp(0.2, 0.3, k), 1.35, goal.z - 0.35]);
-    return { exposure: 1.2, bloom: 0.45, gfx: TAG(c, W, H, vet.root.position.clone().add(V(0, 1.75, 0)), 'WILLHITE, AGE 100', -40, -260, '#ffd400', 0.3) };
+    const C7 = [1.7, 3.05, 4.55], sg = SEG(t, C7); const k = easeInOut(range(t, C7[0], C7[1]));
+    if (sg === 0) { const u = easeOut(range(t, 0, C7[0])); place(c, [goal.x + lerp(7.5, 6.6, u), lerp(2.6, 2.4, u), goal.z + lerp(6.0, 5.2, u)], [goal.x - 1.6, 1.3, goal.z - 1.2]); }   // wide: the museum, Lucky under the lights, he walks in
+    else if (sg === 1) place(c, [goal.x + lerp(2.9, 2.3, k), lerp(1.7, 1.6, k), goal.z + lerp(1.5, 1.0, k)], [goal.x - lerp(0.2, 0.3, k), 1.35, goal.z - 0.35]);
+    else if (sg === 2) { vet.root.updateMatrixWorld(true); const hp = vet.j.lWr.getWorldPosition(V()); const u = range(t, C7[1], C7[2]); const hd = vet.headPos(); const tg = hp.clone().lerp(hd, 0.45); place(c, [tg.x + 1.5 - u * 0.15, tg.y + 0.15, tg.z + 1.35 - u * 0.15], [tg.x - 0.1, tg.y, tg.z - 0.1]); }   // his hand on the steel
+    else { const hd = vet.headPos(); const u = easeOut(range(t, C7[2], d)); place(c, [hd.x + lerp(1.5, 1.2, u), hd.y - 0.05, hd.z + lerp(1.1, 0.9, u)], [hd.x - 0.2, hd.y - 0.12, hd.z - 0.15]); }   // slow push on his face
+    return { exposure: 1.2, bloom: 0.45, ao: !globalThis.NOAO, film: 1, dof: sg === 2 ? { focus: 2.0, aperture: 0.006, maxblur: 0.008 } : undefined, gfx: sg === 1 ? TAG(c, W, H, vet.root.position.clone().add(V(0, 1.75, 0)), 'WILLHITE, AGE 100', -40, -260, '#ffd400', C7[0]) : '' };
   } };
 }
 const BUILD = [l_charge, l_weld, l_mine, l_armour, l_rescue, l_forest, l_scars, l_reunion];
-const CUTS = [[], [], [], [], [], [], [], []];
+const CUTS = [[2.08, 3.67], [3.27], [1.9], [1.3], [2.06, 3.17], [], [2.13], [1.7, 3.05, 4.55]];
 export const SHOTS = BUILD.map((build, i) => ({ start: B(i), end: B(i) + D(i), build, cuts: CUTS[i] }));
 export const BUILDERS = Object.fromEntries(BUILD.map(f => [f.name, f]));
