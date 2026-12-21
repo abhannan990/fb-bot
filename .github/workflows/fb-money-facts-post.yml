@@ -1,0 +1,58 @@
+name: Facebook - Did you know money fact posts (Finance page)
+
+# 21 Dec (person): second FB page = Finance as true money stories + "did you know" money facts (no tips, advice, crypto
+# calls or links). Same card maker as Asma 6 (tools/fb_facts.py) with tools/fb_money_facts.json (hand-checked).
+# Page id: repo variable FB_MONEY_PAGE. Real posts only while tools/FB_MONEY_LIVE exists on main and the variable is set.
+# Manual: dry=1 renders every card and pushes them to branch fb-money-preview (nothing posted).
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry: { description: "1 = render cards only, post nothing", default: "0" }
+      only: { description: "dry: comma-separated fact ids (empty = all)", default: "" }
+
+permissions:
+  contents: write
+
+concurrency: { group: fb-money-facts, cancel-in-progress: false }
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Live switch
+        id: live
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if [ "${{ inputs.dry }}" = "1" ] || { [ -n "${{ vars.FB_MONEY_PAGE }}" ] && gh api "repos/${{ github.repository }}/contents/tools/FB_MONEY_LIVE?ref=main" >/dev/null 2>&1; }; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "Not live (no tools/FB_MONEY_LIVE or no FB_MONEY_PAGE variable)"; fi
+      - uses: actions/checkout@v4
+        if: steps.live.outputs.ok == '1'
+        with: { sparse-checkout: "tools/fb_facts.py\ntools/fb_money_facts.json", sparse-checkout-cone-mode: false }
+      - if: steps.live.outputs.ok == '1'
+        run: |
+          pip install -q pillow
+          curl -sSL -o Anton.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf"
+          curl -sSL -o Oswald.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/oswald/Oswald%5Bwght%5D.ttf"
+          curl -sSL -o Outfit.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/outfit/Outfit%5Bwght%5D.ttf"
+      - name: Post one fact (or render all on a dry run)
+        if: steps.live.outputs.ok == '1'
+        env:
+          FB_USER_TOKEN: ${{ secrets.FB_DAILY_TOKEN }}
+          FB_PAGE: ${{ vars.FB_MONEY_PAGE }}
+          FACTS_FILE: fb_money_facts.json
+          HASHTAGS: "#didyouknow #money #moneystories #history #truestory"
+          HOOK_FONT: Anton.ttf
+          BODY_FONT: Oswald.ttf
+          POSTER_FONT: Outfit.ttf
+          GAP_MIN: "170"
+          DRY: ${{ inputs.dry || '0' }}
+          ONLY: ${{ inputs.only || '' }}
+        run: python3 tools/fb_facts.py
+      - name: Dry run - push cards to branch fb-money-preview
+        if: inputs.dry == '1'
+        run: |
+          mkdir -p /tmp/pv && cp -r out/. /tmp/pv/ && cd /tmp/pv && git init -q && git checkout -q -b fb-money-preview
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "fact card preview"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fb-money-preview
