@@ -50,3 +50,13 @@ model/hanging_industrial_lamp: Poly Haven (polyhaven.com), CC0
 model/painted_wooden_chair_01: Poly Haven (polyhaven.com), CC0
 model/dining_table: Poly Haven (polyhaven.com), CC0
 model/metal_trash_can: Poly Haven (polyhaven.com), CC0
+tex/snow_02: Poly Haven (polyhaven.com), CC0
+tex/snow_03: Poly Haven (polyhaven.com), CC0
+tex/snow_field_aerial: Poly Haven (polyhaven.com), CC0
+hdri/snow_field_puresky: Poly Haven (polyhaven.com), CC0
+hdri/winter_sky: Poly Haven (polyhaven.com), CC0
+hdri/winter_evening: Poly Haven (polyhaven.com), CC0
+model/wooden_bucket_01: Poly Haven (polyhaven.com), CC0
+model/barrel_03: Poly Haven (polyhaven.com), CC0
+model/oil_tin: Poly Haven (polyhaven.com), CC0
+model/wooden_axe: Poly Haven (polyhaven.com), CC0
