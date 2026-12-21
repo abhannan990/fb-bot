@@ -35,6 +35,7 @@ jobs:
           pip install -q pillow
           curl -sSL -o Anton.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf"
           curl -sSL -o Oswald.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/oswald/Oswald%5Bwght%5D.ttf"
+          curl -sSL -o Outfit.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/outfit/Outfit%5Bwght%5D.ttf"
       - name: Post one fact (or render all on a dry run)
         if: steps.live.outputs.ok == '1'
         env:
@@ -42,6 +43,7 @@ jobs:
           FB_PAGE: "115260938264491"
           HOOK_FONT: Anton.ttf
           BODY_FONT: Oswald.ttf
+          POSTER_FONT: Outfit.ttf
           GAP_MIN: "170"
           DRY: ${{ inputs.dry || '0' }}
           ONLY: ${{ inputs.only || '' }}
