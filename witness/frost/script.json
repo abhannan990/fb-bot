@@ -1,0 +1,84 @@
+{
+ "title": "German Crews Lit Fires Under Their Own Tanks",
+ "duration": 22.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "These German soldiers are lighting a fire under their own tank. Here's why.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Russia, winter nineteen forty-one. Forty degrees below zero.",
+   "at": 2.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The engine oil froze thick as tar. The engines would not turn.",
+   "at": 6.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So every morning, crews lit fires under their tanks, and waited for hours.",
+   "at": 9.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Right under the fuel and the shells.",
+   "at": 13.2,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Even the grease on every shell froze, and had to be scraped off by hand.",
+   "at": 15.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "This was the army that planned to win before winter came.",
+   "at": 19.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.12
+  ]
+ },
+ "fx": {}
+}
