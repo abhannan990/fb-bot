@@ -1,0 +1,61 @@
+{
+ "title": "Forgotten Dough Became Breakfast Cereal",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Someone forgot the wheat, and breakfast changed forever.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1894, the Kellogg brothers cooked for patients in Michigan.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A pot of boiled wheat was left out and went stale.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Throwing it away cost money, so they rolled it anyway.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Every single grain came out as its own thin flake.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "They toasted the flakes until they were crisp.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The patients asked for more.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Later they tried corn, and a mistake filled every breakfast bowl.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
