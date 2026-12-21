@@ -1,0 +1,55 @@
+{
+ "title": "The Con Man Who Sold the Eiffel Tower",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A con man sold the Eiffel Tower for scrap.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1925, Victor Lustig posed as a French government official.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He told scrap dealers the tower was too costly to repair.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "One dealer, Andre Poisson, paid him a fortune for it.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Lustig fled to Austria with the cash.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Poisson was too embarrassed to tell the police.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's how a con man sold the Eiffel Tower...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
