@@ -1,0 +1,64 @@
+name: Cut-away studio render (Cycles)
+
+# Push cutaway/job.json -> renders the shot list with cutaway/scene.py over N runners -> previews/cutaway/<name>.mp4
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["cutaway/job.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { parts: "${{ steps.p.outputs.parts }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: cutaway }
+      - id: p
+        run: echo "parts=$(python3 -c 'import json; print(json.dumps(list(range(json.load(open("cutaway/job.json"))["parts"]))))')" >> $GITHUB_OUTPUT
+  render:
+    needs: plan
+    strategy: { fail-fast: false, matrix: { part: "${{ fromJson(needs.plan.outputs.parts) }}" } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "cutaway\nstory3/assets/sketchfab", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Install Blender (bpy)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 > /dev/null || true
+          pip install -q "bpy==5.3.*"
+      - name: Render part
+        run: |
+          P=${{ matrix.part }}
+          python3 - <<'PY' > /tmp/env.sh
+          import json; j=json.load(open('cutaway/job.json')); json.dump(j['shots'],open('/tmp/shots.json','w'))
+          T=sum(s['n'] for s in j['shots']); N=j['parts']; P=${{ matrix.part }}
+          print(f"FS={1+P*T//N}; FE={(P+1)*T//N}; GLB={j['glb']}; ARGS='{j['args']}'")
+          PY
+          . /tmp/env.sh; mkdir -p /tmp/frames
+          python cutaway/scene.py -- f=$GLB $ARGS anim=/tmp/shots.json fs=$FS fe=$FE o=/tmp/frames/f_ shots='[]' 2>&1 | grep -E "Saved|Error|Traceback|line " | tail -20
+          ls /tmp/frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "frames-${{ matrix.part }}", path: /tmp/frames, retention-days: 3 }
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: cutaway }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", path: /tmp/fr, merge-multiple: true }
+      - name: Encode + save
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          NAME=$(python3 -c 'import json; print(json.load(open("cutaway/job.json"))["name"])'); FPS=$(python3 -c 'import json; print(json.load(open("cutaway/job.json"))["fps"])')
+          mkdir -p previews/cutaway; ls /tmp/fr | wc -l
+          ffmpeg -v error -y -framerate $FPS -pattern_type glob -i '/tmp/fr/f_*.png' -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p "previews/cutaway/$NAME.mp4"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add previews/cutaway && git commit -qm "cutaway: $NAME [skip ci]" && for i in 1 2 3 4; do git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i*5)); done
