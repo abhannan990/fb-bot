@@ -1,0 +1,5 @@
+blob 288313a5a3-ef3cb243-r previews/reels3/wojtek-bear-v2.mp4
+{"file": "wojtek-bear-v2.mp4", "dur": 31.67, "fps": 24.0, "frames": 760, "res_med": -0.84, "soft_frac": 0.055, "luma_med": 175.8, "dark_frac": 0.004, "black_run_s": 0.0, "noise_med": 2.83, "noisy_frac": 0.001, "still_run_s": 0.04, "first_s_motion": 6.38, "first_s_cut": false, "shots": 2, "avg_shot_s": 15.83, "flicker_max": 32.3, "ui_text_frac": 0.075, "text_cut_frac": 0.02, "lufs": -14.3, "start_db": -17.7, "pass": true}
+PASS wojtek-bear-v2.mp4
+  - warn SLOW EDIT: average shot 15.83 s
+  - warn FLICKER: brightness jump 32.3 without a cut

@@ -1,7 +1,7 @@
 | queue | reel | result | fails |
 |---|---|---|---|
 | asma6-fb.json | millin-dday-piper | PASS |  |
-| asma6-fb.json | wojtek-bear | PASS |  |
+| asma6-fb.json | wojtek-bear-v2 | PASS |  |
 | cricket.json | grease-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN |
 | cricket.json | mwegg-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 37.33 s |
 | cricket.json | onion-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 41.73 s |
