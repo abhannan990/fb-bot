@@ -1,19 +1,18 @@
-"""Read-only: compare reels on My Daily Life (bot vs hand-posted). Never prints a token."""
+"""Read-only: list pages the FB_DAILY_TOKEN reaches + the newest posts on the renamed Rich or Broke page. Never prints a token."""
 import json, os, urllib.parse, urllib.request
 G = "https://graph.facebook.com/v21.0/"
-U = os.environ["FB_DAILY_TOKEN"]; PAGE = "102463732895689"
+U = os.environ["FB_DAILY_TOKEN"]
 def get(path, tok, **p):
     p["access_token"] = tok
     try:
         with urllib.request.urlopen(G + path + "?" + urllib.parse.urlencode(p), timeout=60) as r: return json.load(r)
     except urllib.error.HTTPError as e: return {"error": json.load(e).get("error", {}).get("message")}
-pt = next(p["access_token"] for p in get("me/accounts", U, fields="id,access_token", limit=100)["data"] if p["id"] == PAGE)
-def show(o): print(json.dumps(o, indent=1, ensure_ascii=False).replace(pt, "***").replace(U, "***"))
-reels = get(f"{PAGE}/video_reels", pt, fields="id,description,created_time,updated_time,length,permalink_url,published,status,privacy,is_crossposting_eligible,content_category,source,from,application,post_id,custom_labels,universal_video_id", limit=50)
-for v in reels.get("data", []):
-    v.pop("source", None)
-    print("=" * 60); show(v)
-    show({"insights": get(f"{v['id']}/video_insights", pt).get("data", [{}])[:12] and [{k["name"]: k["values"][0]["value"]} for k in get(f"{v['id']}/video_insights", pt).get("data", [])][:15]})
-    show({"thumbs": [{"pref": t.get("is_preferred"), "uri": t.get("uri", "")[:60]} for t in get(f"{v['id']}/thumbnails", pt).get("data", [])][:3]})
-    if v.get("post_id"):
-        show({"post": get(f"{PAGE}_{v['post_id']}", pt, fields="privacy,is_published,status_type,message,application,is_eligible_for_promotion")})
+acc = get("me/accounts", U, fields="id,name,category,fan_count,followers_count,tasks,access_token", limit=100).get("data", [])
+for a in acc: print(a["id"], "|", a["name"], "|", a.get("category"), "| fans", a.get("fan_count"), "| followers", a.get("followers_count"), "|", ",".join(a.get("tasks", [])))
+for a in acc:
+    if a["id"] == "100094757330603" or "rich" in a["name"].lower():
+        pt = a["access_token"]; print("== page", a["id"], a["name"])
+        for p in get(f"{a['id']}/posts", pt, fields="message,created_time,status_type", limit=15).get("data", []):
+            print(p["created_time"][:10], p.get("status_type"), "|", (p.get("message") or "").split("\n")[0][:90])
+        r = get(f"{a['id']}/video_reels", pt, fields="description,created_time", limit=10)
+        print("reels:", len(r.get("data", [])), [ (v["created_time"][:10], (v.get("description") or "")[:50]) for v in r.get("data", [])])
