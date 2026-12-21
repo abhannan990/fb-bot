@@ -4,3 +4,4 @@ File:Haft-Hohlladung granare 3kg.jpg
 Hafthohlladung
 Bundesarchiv Tiger Zimmerit
 Bundesarchiv Panther Zimmerit
+# r2 standard thumb width

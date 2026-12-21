@@ -4,7 +4,7 @@ H = {"User-Agent": "zm-photo-fetch/1.0 (research script)"}; API = "https://commo
 qs = [l.strip() for l in open("vb/news/zm/photos.txt") if l.strip() and not l.startswith("#")]
 os.makedirs("vb/news/zm/ph", exist_ok=True); out = []; seen = set()
 for q in qs:
-    time.sleep(2); ps = dict(action="query", format="json", prop="imageinfo", iiprop="url|extmetadata|size", iiurlwidth=1600)
+    time.sleep(2); ps = dict(action="query", format="json", prop="imageinfo", iiprop="url|extmetadata|size", iiurlwidth=1280)
     if q.startswith("File:"): ps.update(titles=q)
     elif q.startswith("Category:"): ps.update(generator="categorymembers", gcmtitle=q, gcmtype="file", gcmlimit=15)
     else: ps.update(generator="search", gsrsearch=f"filetype:bitmap {q}", gsrnamespace=6, gsrlimit=8)
