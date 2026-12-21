@@ -380,6 +380,183 @@
     }
    ],
    "long": "^BERNIE MADOFF^ RAN THE BIGGEST PONZI SCHEME EVER: *$65 BILLION* ON PAPER. HE GOT ~150 YEARS~ IN PRISON."
+  },
+  {
+   "id": "hetty-green-dress",
+   "fmt": "hero",
+   "hook": "The richest woman in America wore *one black dress*",
+   "sub": "Hetty Green, the 'Witch of Wall Street'.",
+   "text": "Hetty Green (1834-1916) was called the richest woman in America. She wore the same black dress until it wore out and rented small flats in Hoboken to avoid New York's property tax. In the Panic of 1907 she lent New York City $1.1 million. She died worth an estimated $100 to $200 million.",
+   "ask": "Is being careful with money smart, or did she go too far?",
+   "imgs": [
+    {
+     "q": "Hetty Green",
+     "must": "Hetty|Hettie"
+    }
+   ],
+   "long": "^HETTY GREEN^ WAS THE RICHEST WOMAN IN AMERICA. SHE WORE *ONE BLACK DRESS* UNTIL IT WORE OUT, THEN LENT NEW YORK CITY ~$1.1 MILLION~ IN 1907."
+  },
+  {
+   "id": "carnegie-libraries",
+   "fmt": "stat",
+   "stat": "2,509",
+   "unit": "LIBRARIES HE PAID FOR",
+   "hook": "The steel king who *gave his fortune away*",
+   "sub": "Andrew Carnegie said dying rich was a disgrace.",
+   "text": "Andrew Carnegie arrived in America as a poor Scottish boy and worked as a bobbin boy in a cotton mill. In 1901 he sold his steel company for $480 million. He then gave away about $350 million, including money for 2,509 public libraries around the world.",
+   "ask": "Did you ever study in a Carnegie library?",
+   "imgs": [
+    {
+     "q": "Andrew Carnegie",
+     "must": "Carnegie",
+     "not": "hall|library|building"
+    }
+   ],
+   "long": "^ANDREW CARNEGIE^ SOLD HIS STEEL COMPANY FOR *$480 MILLION*, THEN GAVE AWAY ABOUT ~$350 MILLION~, INCLUDING 2,509 LIBRARIES."
+  },
+  {
+   "id": "candler-coke",
+   "fmt": "split",
+   "labels": [
+    "ABOUT $2,300",
+    "$25 MILLION, 1919"
+   ],
+   "hook": "He bought *Coca-Cola* for about *$2,300*",
+   "sub": "Then his family sold it for $25 million.",
+   "text": "Atlanta businessman Asa Candler bought the rights to Coca-Cola for about $2,300 between 1888 and 1891. He turned a drugstore drink into a national brand. In 1919 his family sold the company to a group of investors for $25 million.",
+   "ask": "What would you have bought for $2,300?",
+   "imgs": [
+    {
+     "q": "Asa Griggs Candler",
+     "must": "Candler"
+    },
+    {
+     "q": "Coca-Cola bottle 1915",
+     "must": "Coca"
+    }
+   ],
+   "long": "^ASA CANDLER^ BOUGHT THE RIGHTS TO COCA-COLA FOR ABOUT *$2,300*. IN 1919 HIS FAMILY SOLD IT FOR ~$25 MILLION~."
+  },
+  {
+   "id": "rockefeller-first-job",
+   "fmt": "stat",
+   "stat": "50¢",
+   "unit": "A DAY, HIS FIRST JOB",
+   "hook": "America's first billionaire started on *50 cents a day*",
+   "sub": "John D. Rockefeller kept his first ledger all his life.",
+   "text": "In 1855, at 16, John D. Rockefeller became an assistant bookkeeper in Cleveland. He was paid $16 for his first three months, about 50 cents a day. He wrote down every cent he earned and spent in a small book he called Ledger A, and kept it for the rest of his life.",
+   "ask": "Do you write down what you spend?",
+   "imgs": [
+    {
+     "q": "John D. Rockefeller young",
+     "must": "Rockefeller"
+    },
+    {
+     "q": "John D. Rockefeller",
+     "must": "Rockefeller"
+    }
+   ],
+   "long": "^JOHN D. ROCKEFELLER^ STARTED AS A BOOKKEEPER ON ABOUT *50 CENTS A DAY* AND WROTE DOWN ~EVERY CENT~ IN HIS LEDGER A."
+  },
+  {
+   "id": "ginther-4-wins",
+   "fmt": "stat",
+   "stat": "4×",
+   "unit": "LOTTERY JACKPOTS",
+   "hook": "She won the lottery *four times*",
+   "sub": "Joan Ginther from Texas, $20.4 million in total.",
+   "text": "Between 1993 and 2010 Joan Ginther won four big Texas lottery prizes worth about $20.4 million in total, three of them from scratch-off tickets. She had a PhD in statistics, which made many people wonder how she did it. She never explained.",
+   "ask": "Luck, or maths?",
+   "imgs": [
+    {
+     "q": "scratch card lottery ticket",
+     "must": "scratch|lottery"
+    }
+   ],
+   "long": "^JOAN GINTHER^ WON THE TEXAS LOTTERY *FOUR TIMES*, ABOUT ~$20.4 MILLION~ IN TOTAL."
+  },
+  {
+   "id": "newton-south-sea",
+   "fmt": "hero",
+   "hook": "Even *Isaac Newton* lost a fortune on a stock bubble",
+   "sub": "The South Sea Bubble of 1720.",
+   "text": "In 1720 shares of Britain's South Sea Company shot up and then crashed. Isaac Newton, one of the greatest scientists ever, bought back in near the top and is said to have lost about 20,000 pounds, a huge fortune at the time.",
+   "ask": "Have you ever bought something just because everyone else was?",
+   "imgs": [
+    {
+     "q": "Isaac Newton portrait Kneller",
+     "must": "Newton"
+    }
+   ],
+   "long": "IN THE 1720 SOUTH SEA BUBBLE, ^ISAAC NEWTON^ IS SAID TO HAVE LOST ABOUT *£20,000*. GENIUS ~DID NOT SAVE HIM~."
+  },
+  {
+   "id": "buffett-house",
+   "fmt": "stat",
+   "stat": "$31,500",
+   "unit": "HIS HOUSE, BOUGHT 1958",
+   "hook": "A billionaire who still lives in his *1958 house*",
+   "sub": "Warren Buffett never moved.",
+   "text": "In 1958 Warren Buffett bought a house in Omaha, Nebraska, for $31,500. He became one of the richest people in the world, but he still lives in the same house. He has called it one of his best investments because of the life his family had there.",
+   "ask": "Would you move if you became rich?",
+   "imgs": [
+    {
+     "q": "Warren Buffett",
+     "must": "Buffett"
+    }
+   ],
+   "long": "^WARREN BUFFETT^ BOUGHT HIS HOUSE IN 1958 FOR *$31,500*. HE IS A BILLIONAIRE AND ~STILL LIVES THERE~."
+  },
+  {
+   "id": "kamprad-volvo",
+   "fmt": "hero",
+   "hook": "The IKEA billionaire drove the same *old Volvo* for 20 years",
+   "sub": "Ingvar Kamprad was famous for being thrifty.",
+   "text": "Ingvar Kamprad started IKEA in Sweden in 1943 at age 17. He became one of the richest men in Europe, yet he drove an old Volvo for about two decades, flew economy and liked to shop at flea markets. He said he was setting an example for his staff.",
+   "ask": "What is the oldest thing you still use every day?",
+   "imgs": [
+    {
+     "q": "Ingvar Kamprad",
+     "must": "Kamprad"
+    }
+   ],
+   "long": "^IKEA^ FOUNDER INGVAR KAMPRAD WAS A BILLIONAIRE BUT DROVE THE SAME *OLD VOLVO* FOR ~ABOUT 20 YEARS~."
+  },
+  {
+   "id": "feeney-8b",
+   "fmt": "stat",
+   "stat": "$8B",
+   "unit": "GIVEN AWAY IN SECRET",
+   "hook": "He gave away *$8 billion* and kept about *$2 million*",
+   "sub": "Chuck Feeney, co-founder of Duty Free Shoppers.",
+   "text": "Chuck Feeney made his fortune with airport duty free shops. For years he gave money away in secret through his foundation, more than $8 billion to universities, hospitals and charities. When the foundation closed in 2020, he and his wife kept about $2 million for retirement and lived in a rented flat.",
+   "ask": "Would you give it all away while you are still alive?",
+   "imgs": [
+    {
+     "q": "Chuck Feeney",
+     "must": "Feeney"
+    },
+    {
+     "q": "Duty Free Shoppers airport shop",
+     "must": "Duty"
+    }
+   ],
+   "long": "^CHUCK FEENEY^ SECRETLY GAVE AWAY *$8 BILLION*. HE KEPT ABOUT ~$2 MILLION~ AND LIVED IN A RENTED FLAT."
+  },
+  {
+   "id": "rowling-list",
+   "fmt": "hero",
+   "hook": "She gave so much away she *dropped off* the billionaire list",
+   "sub": "J.K. Rowling, Forbes, 2012.",
+   "text": "Before Harry Potter, J.K. Rowling was a single mother living on state benefits in Edinburgh. The books made her a billionaire. In 2012 Forbes took her off its billionaires list, saying she had given about $160 million to charity and paid high UK taxes.",
+   "ask": "Which would you choose: the list or the giving?",
+   "imgs": [
+    {
+     "q": "J. K. Rowling",
+     "must": "Rowling"
+    }
+   ],
+   "long": "^J.K. ROWLING^ WENT FROM STATE BENEFITS TO BILLIONAIRE, THEN GAVE SO MUCH AWAY SHE ~DROPPED OFF~ THE FORBES LIST."
   }
  ]
 }
