@@ -2,7 +2,7 @@ name: Facebook - Did you know money fact posts (Finance page)
 
 # 21 Dec (person): second FB page = Finance as true money stories + "did you know" money facts (no tips, advice, crypto
 # calls or links). Same card maker as Asma 6 (tools/fb_facts.py) with tools/fb_money_facts.json (hand-checked).
-# Page id: repo variable FB_MONEY_PAGE. Real posts only while tools/FB_MONEY_LIVE exists on main and the variable is set.
+# Page: Rich or Broke (115741144883524). Real posts only while tools/FB_MONEY_LIVE exists on main.
 # Manual: dry=1 renders every card and pushes them to branch fb-money-preview (nothing posted).
 on:
   schedule:
@@ -26,7 +26,7 @@ jobs:
         id: live
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          if [ "${{ inputs.dry }}" = "1" ] || { [ -n "${{ vars.FB_MONEY_PAGE }}" ] && gh api "repos/${{ github.repository }}/contents/tools/FB_MONEY_LIVE?ref=main" >/dev/null 2>&1; }; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "Not live (no tools/FB_MONEY_LIVE or no FB_MONEY_PAGE variable)"; fi
+          if [ "${{ inputs.dry }}" = "1" ] || gh api "repos/${{ github.repository }}/contents/tools/FB_MONEY_LIVE?ref=main" >/dev/null 2>&1; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "Not live (no tools/FB_MONEY_LIVE)"; fi
       - uses: actions/checkout@v4
         if: steps.live.outputs.ok == '1'
         with: { sparse-checkout: "tools/fb_facts.py\ntools/fb_money_facts.json", sparse-checkout-cone-mode: false }
@@ -40,7 +40,7 @@ jobs:
         if: steps.live.outputs.ok == '1'
         env:
           FB_USER_TOKEN: ${{ secrets.FB_DAILY_TOKEN }}
-          FB_PAGE: ${{ vars.FB_MONEY_PAGE }}
+          FB_PAGE: "115741144883524"   # Rich or Broke (was Asma 66, renamed by the person 21 Dec)
           FACTS_FILE: fb_money_facts.json
           HASHTAGS: "#didyouknow #money #moneystories #history #truestory"
           BRAND: "RICH OR BROKE"
