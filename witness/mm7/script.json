@@ -1,0 +1,94 @@
+{
+ "title": "He Had 7 Seconds to Escape This Tank",
+ "duration": 28.3,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "He just stuck a bomb on this tank. Now he has seven seconds.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Normandy, nineteen forty-four. His only weapon is a magnetic mine, and it only works by hand.",
+   "at": 2.9,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So he runs straight at the tank.",
+   "at": 7.3,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Sounds like suicide. But the closer he gets, the safer he is.",
+   "at": 9.5,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Up close, the guns can't point this low, and the crew can't see him.",
+   "at": 12.9,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He slaps the mine on. Pulls the cord.",
+   "at": 16.7,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Seven seconds.",
+   "at": 19.3,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The safest place near a tank? Right next to it.",
+   "at": 23.7,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.12
+  ]
+ },
+ "fx": {}
+}
