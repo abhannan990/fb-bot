@@ -55,9 +55,9 @@ def main(spec_p, queue=True, skip_voice=False):
         os.makedirs(pdir, exist_ok=True)
         for f in ('voice.mp3', 'voice.flac', 'timeline.json'): shutil.copy(f'/tmp/tplv_{R}/{f}', pdir)
     TL = json.load(open(os.path.join(pdir, 'timeline.json')))['lines']
-    # 2. beats = line starts on the 24 fps grid; loop tail 0.15 s
+    # 2. beats = line starts on the 24 fps grid; end hold 2 s (person 21 Dec: no abrupt endings, last shot holds while music fades)
     st = [0.0] + [round(round((l['start'] - 0.05) * 24) / 24, 4) for l in TL[1:]]
-    end = round(round((TL[-1]['end'] + 0.15) * 24) / 24, 4)
+    end = round(round((TL[-1]['end'] + 2.0) * 24) / 24, 4)
     beats = [{'shot': i, 'start': st[i], 'dur': round((st[i + 1] if i + 1 < len(st) else end) - st[i], 4)} for i in range(len(st))]
     sfx = {'dies': [], 'dies_eng': [], 'air': [(0, 0), (end, 0)], 'crackle': [(0, 0), (1, 0)], 'chimes': [], 'pa': 999,
            'sad': [(0, 0), (1, 0)], 'sad_end': 0.0, 'hope': [], 'fade_in': 0.05}
@@ -93,8 +93,8 @@ def main(spec_p, queue=True, skip_voice=False):
         if b.get('sfx'): foley.append([wt or t0 + 0.3, b['sfx'], 0.3])
     m = S.get('music') or {}; root, mode, bpm = m.get('root', 196), m.get('mode', 'major'), m.get('bpm', 108)
     G = [[0.0, beats[len(beats) // 2]['start'], bpm, 0.034, root, mode, 2], [beats[len(beats) // 2]['start'], end, bpm + 8, 0.036, root, mode, 3]]
-    sfx.update({'pluck': [], 'groove': G, 'foley': foley, 'score': [[0, 0.0], [end, 0.0]], 'riser': [[end - 1.0, end, 0.06]],
-                'braams': [[0.05, 0.15]], 'hit': 0.1, 'hit_amp': 0.08, 'heart': [], 'silence': [], 'fade_out': 0.3})
+    sfx.update({'pluck': [], 'groove': G, 'foley': foley, 'score': [[0, 0.0], [end, 0.0]], 'riser': [[end - 3.0, end - 2.0, 0.06]],
+                'braams': [[0.05, 0.15]], 'hit': 0.1, 'hit_amp': 0.08, 'heart': [], 'silence': [], 'fade_out': 2.0})
     os.makedirs(os.path.join(ENG, 'audio'), exist_ok=True); cp = os.path.join(ENG, 'audio', 'sound.json'); json.dump(dict(shots, sfx=sfx), open(cp, 'w'))
     sh([sys.executable, '-m', 'witness.sfx', cp, os.path.join(pdir, 'voice.flac'), os.path.join(ENG, 'audio', 'mix.wav')], cwd=REPO)
     # 4. render: 4 parallel parts at DPR 1.5 (real 1080x1920)
