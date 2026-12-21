@@ -1,0 +1,55 @@
+{
+ "title": "How Far a Footballer Runs in 90 Minutes",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A footballer runs about ten kilometres in one match.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Midfielders usually run the most, often eleven or more.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But it's not steady jogging.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Players make hundreds of sprints, stops and turns.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Your heart can hit over ninety percent of its max.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Goalkeepers run least, around five kilometres.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Now picture running ten kilometres... in one match.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
