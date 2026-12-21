@@ -242,6 +242,10 @@ S[6] = { cam: (k, b) => keyed([[0, { ...pt(at('hetty1905', 0.3, 0.6)), z: 1.2, r
   draw(x, k, b) {
     pinLabel(x, at('sylvia', 0.5, 0.06), 'HER DAUGHTER SYLVIA', seg(k, 0.5, 1.2) * (1 - seg(k, 1.9, 2.2)), -1, 50);
     gifts(x, seg(k, 2.3, Math.max(3.4, b.d - 1.1)));
+    const e = seg(k, b.d - 2.0, b.d - 1.4);   // closing call-back line under the index
+    if (e > 0) { x.save(); x.globalAlpha = eout(e); x.textAlign = 'center'; plate(x, 40, 1000, W - 80, 120); x.fillStyle = SIG; x.fillRect(40, 1116, W - 80, 4);
+      x.fillStyle = '#fff'; textFit(x, 'FROM ONE BLACK DRESS', W - 120, 50, '$px Head'); x.fillText('FROM ONE BLACK DRESS', W / 2, 1052);
+      x.fillStyle = SIG; textFit(x, 'TO 64 GIFTS', W - 120, 50, '$px Head'); x.fillText('TO 64 GIFTS', W / 2, 1104); x.restore(); }
   } };
 
 function pt(p) { return { x: p[0], y: p[1] }; }
@@ -304,6 +308,6 @@ window.renderAt = (t) => {
   g.save(); g.globalAlpha = 0.045; g.globalCompositeOperation = 'overlay'; const ox = (t * 977) % 256, oy = (t * 613) % 256;
   g.translate(-ox, -oy); g.fillStyle = g.createPattern(GRAIN, 'repeat'); g.fillRect(0, 0, W + 256, H + 256); g.restore();
   // fade from/to nothing only at the very end
-  if (t > DUR - 0.35) { g.fillStyle = `rgba(0,0,0,${seg(t, DUR - 0.35, DUR)})`; g.fillRect(0, 0, W, H); }
+  if (t > DUR - 0.7) { g.fillStyle = `rgba(0,0,0,${seg(t, DUR - 0.7, DUR)})`; g.fillRect(0, 0, W, H); }
 };
 window.ready = true;

@@ -71,7 +71,7 @@ put(fx, chime(880, 1.6), B[6] + DU[6] - 0.4, 0.12); put(fx, chime(1320, 1.4), B[
 # music: CC0 "November Snow" (cynicmusic), calm; a little lift for the twist
 ns = load(os.path.join(OGA, 'november_snow.ogg'))
 ns = np.tile(ns, (int(END * SR) // len(ns) + 2, 1))[:int((END + 0.5) * SR)].copy(); g = np.ones(len(ns), np.float32) * 0.75
-i6 = int(B[6] * SR); g[i6:] = 0.95; f0 = int(0.25 * SR); ns[:f0] *= np.linspace(0, 1, f0)[:, None]; ns *= g[:, None]
+i6 = int(B[6] * SR); g[i6:] = 0.95; fo = int(1.8 * SR); g[int(END * SR) - fo:int(END * SR)] *= np.linspace(1, 0, fo); g[int(END * SR):] = 0; f0 = int(0.25 * SR); ns[:f0] *= np.linspace(0, 1, f0)[:, None]; ns *= g[:, None]
 put(mus, ns, 0, 1.0, fade=0.6)
 
 os.makedirs(os.path.join(ROOT, 'audio'), exist_ok=True)
@@ -82,7 +82,7 @@ voice = os.path.join(REPO, 'previews/witness/hetty/voice.flac')
 # voice compressed + lifted; music ducks hard under it; fx duck lightly; loudness -14 LUFS
 # VOICE FIRST (person 21 Dec: music/fx drowned the voice): bed low + hard duck + 2.8 kHz dip; voice compressed and lifted
 WTS = os.environ.get('WTS', '1 1 1'); LN = '' if os.environ.get('NOLN') else ',loudnorm=I=-14:TP=-1.5:LRA=7'
-fc = ('[0:a]aformat=channel_layouts=stereo,asplit=3[v][vk][vk2];[1:a]adelay=60:all=1,volume=0.42,equalizer=f=2800:t=q:w=1.2:g=-6[m0];[m0][vk]sidechaincompress=threshold=0.008:ratio=20:attack=5:release=450:makeup=1[md];'
+fc = ('[0:a]aformat=channel_layouts=stereo,apad,asplit=3[v][vk][vk2];[1:a]adelay=60:all=1,volume=0.42,equalizer=f=2800:t=q:w=1.2:g=-6[m0];[m0][vk]sidechaincompress=threshold=0.008:ratio=20:attack=5:release=450:makeup=1[md];'
       '[2:a]adelay=60:all=1,volume=0.6,equalizer=f=2800:t=q:w=1.2:g=-4[f0];[f0][vk2]sidechaincompress=threshold=0.01:ratio=8:attack=5:release=300[fd];'
       '[v]highpass=f=90,acompressor=threshold=0.06:ratio=4:attack=4:release=120:makeup=2.6,equalizer=f=3000:t=q:w=1.5:g=2[v2];'
       f'[md][fd][v2]amix=inputs=3:normalize=0:weights={WTS}{LN}[o]')
