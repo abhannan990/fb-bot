@@ -5,6 +5,7 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 const { SHOTS, CAPTIONS, DURATION, FADES, LABELS } = await import(new URLSearchParams(location.search).has('long') ? './longshots.js' : './shots.js');
 
 const WIDE = new URLSearchParams(location.search).has('wide');
@@ -90,21 +91,29 @@ const renderPass = new RenderPass(dummyScene, dummyCam);
 const bokeh = new BokehPass(dummyScene, dummyCam, { focus: 2, aperture: 0.002, maxblur: 0.01 });
 const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.25, 0.4, 1.6);
 const grade = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, uAsp: { value: W / H }, uTime: { value: 0 }, uVig: { value: 0.45 }, uSepia: { value: 0 }, uNight: { value: 1 } },
+  uniforms: { tDiffuse: { value: null }, uAsp: { value: W / H }, uTime: { value: 0 }, uVig: { value: 0.45 }, uSepia: { value: 0 }, uNight: { value: 1 }, uFilm: { value: 0 } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float uAsp, uTime, uVig, uSepia, uNight; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uAsp, uTime, uVig, uSepia, uNight, uFilm; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + uTime*7.13) * 43758.5453); }
-    void main(){ vec4 c = texture2D(tDiffuse, vUv);
-      vec2 q = vUv - 0.5; q.x *= uAsp;
+    void main(){ vec2 q = vUv - 0.5; float e = dot(q, q);
+      vec4 c = texture2D(tDiffuse, vUv); c.r = texture2D(tDiffuse, vUv - q * e * 0.012).r; c.b = texture2D(tDiffuse, vUv + q * e * 0.012).b;
+      float l0 = dot(c.rgb, vec3(0.2126,0.7152,0.0722));
+      c.rgb = mix(c.rgb, c.rgb * vec3(0.92, 0.98, 1.08) + vec3(0.006, 0.010, 0.016), (1.0 - smoothstep(0.0, 0.35, l0)) * uFilm);   // teal shadows, lifted blacks
+      c.rgb = mix(c.rgb, c.rgb * vec3(1.06, 1.0, 0.9), smoothstep(0.45, 1.0, l0) * uFilm);   // warm highlights
+      c.rgb = mix(c.rgb, smoothstep(0.0, 1.0, c.rgb) * 1.04 + c.rgb * -0.02, 0.45 * uFilm);   // gentle S-curve contrast
+      q.x *= uAsp;
       c.rgb *= 1.0 - uVig * smoothstep(0.18, 0.62, length(q));
       float l = dot(c.rgb, vec3(0.299,0.587,0.114)); c.rgb = mix(c.rgb, vec3(l*1.07, l*0.9, l*0.68), uSepia * 0.7);
       float lu = dot(c.rgb, vec3(0.299,0.587,0.114));
       vec3 night = mix(c.rgb * vec3(0.8, 0.92, 1.18), c.rgb * vec3(1.0, 1.02, 1.08), smoothstep(0.25, 0.8, lu));   // moonlight: blue shadows, silver highlights
       c.rgb = mix(c.rgb, night, uNight);
-      c.rgb += (h(vUv*1280.0) - 0.5) * (0.022 + uSepia * 0.03);
+      c.rgb += (h(vUv*1280.0) - 0.5) * (0.022 + uSepia * 0.03 + uFilm * 0.018);
       gl_FragColor = c; }`,
 });
 composer.addPass(renderPass);
+const gtao = new GTAOPass(dummyScene, dummyCam, W, H); gtao.blendIntensity = 0.85; gtao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.4, thickness: 1.2, scale: 1 }); gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 }); // AO must ignore smoke sprites, glows and other see-through things (they rendered as black blocks)
+gtao._overrideVisibility = function () { const cache = this._visibilityCache; this.scene.traverse(o => { if (o.visible && (o.isPoints || o.isLine || o.isSprite || (o.material && !Array.isArray(o.material) && (o.material.transparent || o.material.isShaderMaterial)))) { o.visible = false; cache.push(o); } }); };
+composer.addPass(gtao);
 window.__scene = () => renderPass.scene; window.__cam = () => renderPass.camera; // clipscan hooks
 composer.addPass(bokeh);
 composer.addPass(bloom);
@@ -139,9 +148,10 @@ window.renderAt = (t) => {
   const baseFov = cam.fov;
   cam.fov = baseFov * (1 - 0.1 * Math.exp(-since * 9));
   cam.aspect = W / H; cam.updateProjectionMatrix();
-  shot.scene.userData.sky.position.copy(cam.position);
-  renderPass.scene = bokeh.scene = shot.scene;
-  renderPass.camera = bokeh.camera = cam;
+  shot.scene.userData.sky && shot.scene.userData.sky.position.copy(cam.position);
+  renderPass.scene = bokeh.scene = gtao.scene = shot.scene;
+  renderPass.camera = bokeh.camera = gtao.camera = cam;
+  gtao.enabled = !!r.ao; grade.uniforms.uFilm.value = r.film ?? 0;
   const dof = r.dof || { focus: 3, aperture: 0, maxblur: 0 };
   bokeh.enabled = dof.aperture > 0;
   bokeh.uniforms.focus.value = dof.focus;

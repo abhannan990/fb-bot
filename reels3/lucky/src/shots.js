@@ -8,7 +8,10 @@ import { preload, model, ground, setSky, smoke, flare, glowTex, boom, sparkBurst
 import { lerp, easeOut, easeIn, easeInOut, range, clamp, V, cam, place, shake } from './anim.js';
 import { BEATS, CAPS } from './timing.js';
 import { loadPros, makePro, OD, OD_DARK } from './pro.js';
+import { loadWorld, realSky, terrain, scatter, prop } from './world.js';
+await loadWorld({ hdris: ['belfast_sunset_puresky_4k', 'industrial_sunset_puresky_4k'], texs: ['rock_ground', 'burned_ground_01'], models: ['namaqualand_boulder_02', 'namaqualand_boulder_04', 'rock_07', 'rock_09', 'dead_tree_trunk', 'dead_tree_trunk_02', 'tree_stump_01', 'tree_stump_02', 'old_military_crate', 'wooden_military_crate', 'metal_jerrycan_green'] });
 
+globalThis.NOAO = new URLSearchParams(location.search).has('noao');
 const K = n => `./assets/kimodo/${n}.bvh`;
 await loadCast(['real_grandpa'], { walk_in: K('walk_in'), ch_pat: K('ch_pat'), kn_proud: K('kn_proud') });
 await preload(['sherman2', 'tiger', 'shell']);
@@ -165,32 +168,37 @@ const MARINE = [92, 98, 64], MARINE_D = [78, 84, 56], JAP = [150, 128, 78];
 // Iwo Jima: black volcanic sand terraces, Mount Suribachi in the haze, shell craters, wrecked pillboxes, burnt stumps, smoke columns
 function iwo(makeStage, opts = {}) {
   const w = field(makeStage, { links: 0 }); const sc = w.scene;
-  sc.children.filter(o => o.isMesh && o.geometry && (o.geometry.type === 'IcosahedronGeometry' || (o.geometry.type === 'BoxGeometry' && o.geometry.parameters.width === 80))).forEach(o => o.visible = false);
-  setSky(sc, 0x56667e, 0x9c8c84, 0xf0b47c, 0x4a403a); ground(sc, '#433d38', '#2a2623', { rep: 34, seed: 7 }); sc.fog = new THREE.Fog(0xb89c80, 26, 130);
-  sc.children.filter(o => o.isDirectionalLight).forEach((l, i) => { if (i === 0) l.color.set(0xffc488); });
-  sc.children.filter(o => o.isHemisphereLight).forEach(h => { h.color.set(0xe8dccc); h.groundColor.set(0x5a5048); h.intensity = 1.25; });
-  let s = 13; const rn = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  const sand = new THREE.MeshStandardMaterial({ color: 0x48423c, roughness: 1, map: noiseTex('#4a443e', '#302c28', { seed: 2, rep: 6, blobs: 900 }) });
-  // Suribachi: jagged volcano lathe far behind (-x, -z)
-  const prof = []; for (let i = 0; i <= 14; i++) { const u = i / 14; prof.push(new THREE.Vector2(lerp(60, 9, u) + (i % 3 - 1) * 1.6, 46 * Math.pow(u, 0.8) * (1 - 0.05 * Math.sin(i * 2)))); } prof.push(new THREE.Vector2(0.1, 44));
-  const sm = new THREE.Mesh(new THREE.LatheGeometry(prof, 40), new THREE.MeshStandardMaterial({ color: 0x7a6c60, roughness: 1, map: noiseTex('#7e7064', '#5a4e44', { seed: 6, rep: 3, blobs: 1200, streak: 1 }) })); sm.position.set(-95, -2, -80); sc.add(sm);
-  // sand terraces / dunes
-  for (let i = 0; i < 26; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 10), sand); d.scale.set(6 + rn() * 10, 0.8 + rn() * 1.4, 4 + rn() * 6); d.position.set(-50 + rn() * 110, -0.3, (i % 2 ? 1 : -1) * (10 + rn() * 30)); d.receiveShadow = true; sc.add(d); }
-  // craters (dark rings) + rocks
-  const rim = new THREE.MeshStandardMaterial({ color: 0x4a4440, roughness: 1 }), rock = new THREE.MeshStandardMaterial({ color: 0x3e3a38, roughness: 0.95 });
-  for (let i = 0; i < 30; i++) { const c = new THREE.Mesh(new THREE.TorusGeometry(0.9 + rn() * 1.4, 0.3, 6, 18), rim); c.rotation.x = Math.PI / 2; c.scale.z = 0.5; c.position.set(-40 + rn() * 90, 0.05, (rn() - 0.5) * 50); if (Math.abs(c.position.z) < 4) c.position.z += 8; sc.add(c); }
-  for (let i = 0; i < 60; i++) { const r = new THREE.Mesh(new THREE.DodecahedronGeometry(0.2 + rn() * 0.5, 0), rock); r.position.set(-45 + rn() * 100, 0.1, (rn() - 0.5) * 50); if (Math.abs(r.position.z) < 7) r.position.z += Math.sign(r.position.z || 1) * 8; r.rotation.set(rn() * 3, rn() * 3, 0); r.castShadow = true; sc.add(r); }
-  // burnt tree stumps
-  const burnt = new THREE.MeshStandardMaterial({ color: 0x2a2420, roughness: 1 });
-  for (let i = 0; i < 22; i++) { const h = 1.5 + rn() * 3.5; const st = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.16, h, 6), burnt); st.position.set(-40 + rn() * 90, h / 2, (i % 2 ? 1 : -1) * (7 + rn() * 22)); st.rotation.z = (rn() - 0.5) * 0.4; st.castShadow = true; sc.add(st); }
-  // wrecked Japanese pillboxes
-  const conc = new THREE.MeshStandardMaterial({ color: 0x8a8278, roughness: 0.95, map: noiseTex('#8e867c', '#6a625a', { seed: 9, rep: 2, blobs: 700 }) });
-  for (const [x, z] of [[16, -11], [-14, 12], [30, 9]]) { const pb = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.6, 1.6, 8), conc); pb.position.set(x, 0.6, z); pb.castShadow = true; sc.add(pb); const sl = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.22, 0.3), new THREE.MeshBasicMaterial({ color: 0x0a0a0a })); sl.position.set(x, 0.95, z + Math.sign(-z) * 2.3); sc.add(sl); }
-  // smoke columns drifting on the horizon
-  const cols = [[-30, -40], [20, -46], [45, 30], [-38, 36]].map(([x, z], i) => smoke(sc, [x, 0, z], { n: 18, r: 3, h: 14, size: 9, color: 0x6a625c, op: 0.45, seed: 3 + i }));
+  // drop every cheap primitive from the base field (hedges, banks, flat ground plane)
+  sc.children.filter(o => o.isMesh && o.geometry && (o.geometry.type === 'IcosahedronGeometry' || (o.geometry.type === 'BoxGeometry' && o.geometry.parameters.width === 80) || (o.geometry.type === 'PlaneGeometry' && o.geometry.parameters.width === 400))).forEach(o => o.visible = false);
+  const key = sc.userData.key; key.color.set(0xffbf7a); key.intensity = 4.2;
+  realSky(sc, opts.sky || 'belfast_sunset_puresky_4k', { az: opts.sunAz ?? 2.6, bg: 0.9, env: 0.55, key });
+  sc.children.filter(o => o.isHemisphereLight).forEach(h => { h.color.set(0xc8c4d0); h.groundColor.set(0x3a3430); h.intensity = 0.35; });
+  sc.children.filter(o => o.isDirectionalLight && o !== key).forEach(l => { l.intensity = 0.5; l.color.set(0xa8b8d8); });
+  // shadow box follows the action, soft and wide
+  const c = key.shadow.camera; c.left = c.bottom = -16; c.right = c.top = 16; c.far = 60; c.updateProjectionMatrix(); key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 3;
+  // black volcanic ash: scanned gravel darkened + burnt patches, real dips and shell craters, flat where the tank drives
+  terrain(sc, { a: 'rock_ground', b: 'burned_ground_01', tint: 0x6e6862, tintB: 0x8a8078, rep: 3.0, amp: 1.2, flat: [[0, 0, 10], [-14, 0, 6], [14, 0, 6]], craters: 34, seed: 7 });
+  sc.fog = new THREE.FogExp2(0xb4a090, opts.fog ?? 0.0065);
+  // Suribachi on the horizon: big jagged volcano, hazy
+  // Suribachi on the horizon: smooth volcanic cone with eroded gullies and a flat crater rim, hazed by the fog
+  const prof = []; for (let i = 0; i <= 40; i++) { const u = i / 40; prof.push(new THREE.Vector2(lerp(80, 18, Math.pow(u, 0.8)), 40 * Math.sin(u * Math.PI / 2) * (1 - 0.12 * Math.sin(u * 9)))); } prof.push(new THREE.Vector2(12, 39), new THREE.Vector2(0.1, 36));
+  const mg = new THREE.LatheGeometry(prof, 160); const mp = mg.attributes.position;
+  for (let i = 0; i < mp.count; i++) { const x = mp.getX(i), y = mp.getY(i), z = mp.getZ(i), a = Math.atan2(z, x); const gul = Math.pow(Math.abs(Math.sin(a * 23 + Math.sin(a * 7) * 1.5)), 4) * 5.5 + Math.sin(a * 61 + y * 0.2) * 0.5;
+    const r = Math.hypot(x, z); const k = r > 1 ? (r - gul * Math.min(1, y / 20) * (1 - y / 70)) / r : 1; mp.setXYZ(i, x * k, y + Math.sin(a * 5) * 1.5 * (y / 58), z * k); }
+  mg.computeVertexNormals();
+  const sm = new THREE.Mesh(mg, new THREE.MeshStandardMaterial({ color: 0x8a7a6c, roughness: 1 })); sm.position.set(-170, -6, -150); sc.add(sm);
+  // scanned boulders + small rocks, splintered palm/tree trunks, Marine supply crates and jerrycans
+  const clr = [[0, 0, 9], [-14, 0, 5], [14, 0, 5], [-24, 0, 4], [24, 0, 4]];
+  scatter(sc, ['namaqualand_boulder_02', 'namaqualand_boulder_04'], 26, { area: [-70, 70, -70, 70], size: [1.2, 3.6], clear: clr.map(([x, z, r]) => [x, z, r + 4]), seed: 11, sink: 0.25, tintC: 0x6a6460 });
+  scatter(sc, ['rock_07', 'rock_09'], 90, { area: [-40, 40, -30, 30], size: [0.15, 0.7], clear: clr, seed: 5, sink: 0.2, tilt: 0.6, tintC: 0x5a5652 });
+  scatter(sc, ['dead_tree_trunk', 'dead_tree_trunk_02', 'tree_stump_01', 'tree_stump_02'], 22, { area: [-70, 70, -60, 60], size: [1.2, 4.5], clear: clr.map(([x, z, r]) => [x, z, r + 3]), seed: 17, sink: 0.05, tilt: 0.5, tintC: 0x4a4440 });
+  for (const [x, z, r] of [[-6, -6.5, 0.4], [-7.2, -7.4, 1.4], [5, 6.8, 2.2]]) { const cr = prop('wooden_military_crate', 0.9); cr.position.set(x, 0, z); cr.rotation.y = r; sc.add(cr); }
+  for (const [x, z, r] of [[-5.2, -7.2, 0.3], [6.1, 6.3, 1.0]]) { const j = prop('metal_jerrycan_green', 0.48); j.position.set(x, 0, z); j.rotation.y = r; sc.add(j); }
+  // smoke columns drifting on the horizon (lit, not black)
+  const cols = [[-30, -40], [20, -46], [45, 30], [-38, 36]].map(([x, z], i) => smoke(sc, [x, 0, z], { n: 22, r: 3, h: 16, size: 10, color: 0x8a8078, op: 0.38, seed: 3 + i }));
   sc.userData.drift = t => cols.forEach(g => g.children.forEach(p => { p.position.y = p.userData.base.y + ((t * 0.8 + p.userData.k * 14) % 14); p.position.x = p.userData.base.x + t * 0.5; }));
-  // floating dust motes in the light
-  const dust = snowfall(sc, [0, 0, 0], { n: 900, r: 22, h: 8, size: 0.05, seed: 4 }); dust.material.color.set(0xe8d2b4); dust.material.opacity = 0.5; sc.userData.dustP = dust;
+  // floating ash motes catching the low sun
+  const dust = snowfall(sc, [0, 0, 0], { n: 900, r: 22, h: 8, size: 0.04, seed: 4 }); dust.material.color.set(0xf0d8b8); dust.material.opacity = 0.45; sc.userData.dustP = dust;
   return w;
 }
 // welded nails point-up over the deck + turret top (InstancedMesh); .grow(k) 0..1 sweeps them on from the rear
@@ -228,12 +236,12 @@ const MINE = () => { const g = new THREE.Group(); const kh = new THREE.MeshStand
 const marine = (sc, o = {}) => makePro(sc, { who: 'pzgren', hue: o.hue || MARINE, height: o.height || 1.78 });
 const japSoldier = sc => makePro(sc, { who: 'pzgren', hue: JAP, height: 1.66, helmetColor: 0x6e6644 });
 const greyBoom = b => { const s0 = b.set; b.set = a => { s0(a); if (a < 0) return; b.g.children.forEach(o => { if (o.isSprite && o.material.blending !== THREE.AdditiveBlending) { o.material.color.set(0x8a847c); o.material.opacity *= 0.35; o.position.multiplyScalar(1.6); } }); }; return b; };
-const IWO = (o = {}) => ({ exposure: 1.2, bloom: 0.45, ...o });
+const IWO = (o = {}) => ({ exposure: 1.2, bloom: 0.35, ao: !globalThis.NOAO, film: 1, ...o });
 const tickW = (w, t) => { if (w.scene.userData.drift) w.scene.userData.drift(t); if (w.scene.userData.dustP) w.scene.userData.dustP.position.set(Math.sin(t * 0.3) * 0.6, -((t * 0.15) % 1) * 0.6, t * 0.25); };
 
 // 0 hook: a Japanese soldier sprints at a Sherman, a mine held up in his hands; MG tracers rip past, shells land
 function l_charge({ makeStage, W, H }) {
-  const w = iwo(makeStage); const c = cam(W > H ? 40 : 46); const d = D(0); const js = japSoldier(w.scene); const mn = MINE(); w.scene.add(mn);
+  const w = iwo(makeStage, { sunAz: 1.9 }); const c = cam(W > H ? 40 : 46); const d = D(0); const js = japSoldier(w.scene); const mn = MINE(); w.scene.add(mn);
   w.T.rotation.y = Math.PI; w.T.position.set(9.5, 0, 0);   // tank faces -x, toward the runner
   const g = guns(w, [V(-30, 1.2, -1.5), V(-30, 1.6, 2.0), V(-30, 1.0, -3.2)]); const bm1 = greyBoom(boom(w.scene, V(4, 0, -6.5), 1.2, 3)), bm2 = greyBoom(boom(w.scene, V(-2, 0, -7.5), 1.0, 8));
   return { scene: w.scene, camera: c, update(t) { TT = t; tickW(w, t); w.T.position.x = 9.5 - t * 0.5; w.T.userData.dust(t);
