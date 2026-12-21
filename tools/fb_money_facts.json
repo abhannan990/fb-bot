@@ -64,7 +64,9 @@
      "must": "Ponzi"
     }
    ],
-   "long": "IN 1920 ^CHARLES PONZI^ PROMISED *50% PROFIT IN 45 DAYS*. HE PAID OLD INVESTORS WITH NEW INVESTORS' MONEY, AND THE SCAM STILL CARRIES ~HIS NAME~."
+   "long": "IN 1920 ^CHARLES PONZI^ PROMISED *50% PROFIT IN 45 DAYS*. HE PAID OLD INVESTORS WITH NEW INVESTORS' MONEY, AND THE SCAM STILL CARRIES ~HIS NAME~.",
+   "hold": true,
+   "hold_why": "no free-licence photo found on Commons (21 Dec); add a {file} spec to release"
   },
   {
    "id": "monopoly-magie",

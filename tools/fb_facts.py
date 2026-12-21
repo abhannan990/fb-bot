@@ -355,10 +355,14 @@ def main():
     if not poster and len(done) >= 2:
         prev = next((hooks[(p.get("message") or "").split("\n", 1)[0].strip()] for p in posts[1:] if (p.get("message") or "").split("\n", 1)[0].strip() in hooks and hooks[(p.get("message") or "").split("\n", 1)[0].strip()]["id"] != last[0]["id"]), None)
     nxt = next((f for f in todo if poster or not prev or f["fmt"] != prev["fmt"]), todo[0])
-    print(f"posting [{nxt['id']}] {'poster' if poster else nxt['fmt']} ({len(todo) - 1} left after this)")
-    r = build(nxt, fonts, "out/fact.jpg", poster=poster)
+    r = None
+    for cand in [nxt] + [f for f in todo if f is not nxt]:   # a fact whose photos can't be found today must not block the queue
+        print(f"posting [{cand['id']}] {'poster' if poster else cand['fmt']} ({len(todo) - 1} left after this)")
+        USED.clear(); r = build(cand, fonts, "out/fact.jpg", poster=poster)
+        if r:
+            break
     if not r:
-        return
+        print("no fact could be built (photo search failed)"); return
     body, ct = multipart({"caption": r[1], "published": "true"}, "fact.jpg", open("out/fact.jpg", "rb").read())
     res = fb(f"{page}/photos", ptok, data=body, ctype=ct); print("posted", res.get("post_id") or res.get("id"))
 
