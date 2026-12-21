@@ -1,0 +1,61 @@
+{
+ "title": "Why Toothpaste Ruins Your Orange Juice",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Toothpaste turns sweet orange juice into something horrible.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The foam in most toothpaste comes from a kind of soap.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It spreads over the taste buds on your tongue.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "First, it dulls the ones that taste sugar.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then it washes off the fats that hide bitter tastes.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Now all you get is the sour and the bitter.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Your spit slowly rinses the soap away.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The juice never changed, only your tongue did.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
