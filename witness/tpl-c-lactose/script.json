@@ -1,0 +1,55 @@
+{
+ "title": "Why Milk Upsets So Many Stomachs",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Most adults on Earth can't fully digest milk.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Milk sugar, called lactose, needs an enzyme called lactase.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Babies make plenty of it to drink their mother's milk.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But in most people, lactase drops after childhood.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Undigested lactose feeds gut bacteria, which make gas.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "About two in three people worldwide have this problem.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's why most adults on Earth can't fully digest milk...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
