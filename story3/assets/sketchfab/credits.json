@@ -453,5 +453,33 @@
   "author": "610member",
   "license": "CC Attribution",
   "url": "https://sketchfab.com/3d-models/pzkpfw-vi-ausf-h1-tiger-with-full-interior-b86bbbc8eb8a40368a96d09725f381fc"
+ },
+ "panther_g": {
+  "uid": "f76129fb212e4f70b76dbb34d770d823",
+  "title": "Panther G",
+  "author": "brow.wes",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/panther-g-f76129fb212e4f70b76dbb34d770d823"
+ },
+ "panther_v": {
+  "uid": "a876fc53e6ec4c849adebe1bce1ce887",
+  "title": "Panzerkampfwagen V Panther",
+  "author": "brow.wes",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/panzerkampfwagen-v-panther-a876fc53e6ec4c849adebe1bce1ce887"
+ },
+ "pershing_e7": {
+  "uid": "7a90f9f5250a4ab28c744684e7055558",
+  "title": "M26 Pershing \"Eagle 7\" tank model V2",
+  "author": "Artemis03",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/m26-pershing-eagle-7-tank-model-v2-7a90f9f5250a4ab28c744684e7055558"
+ },
+ "pershing_jt": {
+  "uid": "5eec91d696f041e6b82a6795ff6109f8",
+  "title": "Pershing Medium Tank - Toshueyi",
+  "author": "Joanthan To",
+  "license": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/pershing-medium-tank-toshueyi-5eec91d696f041e6b82a6795ff6109f8"
  }
 }
