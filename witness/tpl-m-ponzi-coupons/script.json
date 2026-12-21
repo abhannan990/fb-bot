@@ -1,0 +1,55 @@
+{
+ "title": "Ponzi Promised 50% Profit in 45 Days",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Fifty percent profit in just forty-five days?",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1920, Charles Ponzi made that promise in Boston.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He claimed profits from cheap postal coupons bought abroad.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But really, he paid old investors with new investors' money.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Within months the scheme collapsed, and Ponzi went to jail.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Today any scam like that is called a Ponzi scheme.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Because no real business pays fifty percent profit in forty-five days...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
