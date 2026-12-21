@@ -9,3 +9,4 @@ tread_of_war.mp3 - "The Tread of War" (RPG Orchestral Essentials) by Jonathan Sh
 solemnmarch.ogg - "Solemn March" by yubatake, CC BY 4.0, https://opengameart.org/content/solemn-march
 forest_amb.mp3 - "Forest Ambience" by TinyWorlds, CC0, https://opengameart.org/content/forest-ambience
 wood_hits.mp3 - "35 wooden cracks/hits/destructions" by qubodup (independent.nu ljudbank), CC0, https://opengameart.org/content/35-wooden-crackshitsdestructions
+scotland_brave_usaf.oga: "Scotland the Brave", United States Air Force Reserve Band Pipe Band - public domain (US Government work), Wikimedia Commons

@@ -179,8 +179,8 @@ function m_rule({ makeStage, W, H }) {
   const men = [0, 1, 2, 3, 4].map(i => commando(sc, { h: (i % 3) * 0.03 })); const bm = greyBoom(boom(sc, V(9, 0, 4), 1.1, 4));
   return { scene: sc, camera: c, update(t) { TT = t; tickW(w, t); pp.root.position.set(-3 + t * 0.9, 0, -6.5 + t * 0.6); pp.play(t + 1, { face: 0.9 });
     men.forEach((m, i) => { m.root.position.set(-6 + i * 2.1, 0, -7 + (t * 3.2 + i * 1.3) % 9); m.pose('run', t + i * 0.4, { face: 0, inPlace: true, loop: true }); }); bm.set(t - 0.8);
-    const u = easeInOut(range(t, 0, d)); place(c, [lerp(4.5, 4.0, u), 1.6, lerp(2.5, 2.0, u)], [pp.root.position.x - 0.5, 1.1, pp.root.position.z]);
-    return FX({ gfx: TAG(c, W, H, pp.headPos().add(V(0, 0.2, 0)), 'PIPES: BANNED IN BATTLE', -60, -300, '#ff6a4a', 0.4) });
+    const u = easeInOut(range(t, 0, d)); const px = pp.root.position; place(c, [px.x + lerp(3.4, 2.9, u), 1.55, px.z + lerp(3.6, 3.1, u)], [px.x - 0.3, 1.15, px.z]);
+    return FX({ gfx: BIG(H, 'PIPES BANNED<br>IN BATTLE', t - 0.35) });
   } };
 }
 // 2 Lord Lovat turns to him: "That's the English War Office. You and I are Scottish."
@@ -188,9 +188,9 @@ function m_lovat({ makeStage, W, H }) {
   const w = sword(makeStage); const sc = w.scene; const c = cam(W > H ? 40 : 46); const d = D(2); const pp = piper(sc); const lv = commando(sc, { h: 0.12 });
   const C2 = [WORD['that@l4'] !== undefined ? WORD['that@l4'] - B(2) - 0.1 : 1.3];
   return { scene: sc, camera: c, update(t) { TT = t; tickW(w, t); pp.root.position.set(0.5, 0, -3); pp.play(t * 0.25, { clip: 'idle', face: -Math.PI / 2 }); lv.root.position.set(-0.6, 0, -3); lv.pose('talk', t, { face: Math.PI / 2, inPlace: true, loop: true });
-    if (SEG(t, C2) === 0) place(c, [0.0, 1.55, -0.2], [0, 1.5, -3]);   // two-shot: commander and piper face to face
+    if (SEG(t, C2) === 0) place(c, [0.0, 1.5, 1.4], [0, 1.35, -3]);   // two-shot: commander and piper face to face
     else { const hp = lv.headPos(); place(c, [hp.x + 1.0, hp.y - 0.05, hp.z + 1.05], [hp.x, hp.y - 0.08, hp.z]); }   // over the piper's shoulder onto Lovat as he says it
-    return FX({ gfx: TAG(c, W, H, lv.headPos().add(V(0, 0.2, 0)), 'LORD LOVAT', -60, -280, '#ffd400', 0.2) });
+    return FX({ gfx: TAG(c, W, H, lv.headPos().add(V(0, 0.2, 0)), 'LORD LOVAT', 60, -260, '#ffd400', 0.2) });
   } };
 }
 // 3 he marches up and down the beach playing while the landing goes on around him: tracking shot, bursts, men diving
@@ -238,7 +238,7 @@ function m_statue({ makeStage, W, H }) {
   pp.root.position.set(0, 1.5, 4); pp.play(0.6, { face: -0.4 }); pp.pose('march', 0.6, { face: -0.4, inPlace: true, loop: true, ground: false }); pp.play(0.6, { face: -0.4 });
   return { scene: sc, camera: c, update(t) { TT = t; tickW(w, t); pp.root.position.set(0, 1.5, 4); pp.play(0.6, { face: -0.4 });
     const a = lerp(0.9, 0.35, easeInOut(range(t, 0, d))); place(c, [Math.sin(a) * 4.2, 2.0, 4 + Math.cos(a) * 4.2], [0, 2.4, 4]);
-    return FX({ exposure: 1.2, gfx: TAG(c, W, H, V(0, 1.5, 4.7), 'NORMANDY, TODAY', -60, 300, '#ffd400', 0.4) });
+    return FX({ exposure: 1.2, gfx: TAG(c, W, H, V(0, 3.4, 4), 'NORMANDY, TODAY', -40, -220, '#ffd400', 0.4) });
   } };
 }
 // debug turntable of the piper (index.html?dbg=1&ang=deg&dist=m&y=m)

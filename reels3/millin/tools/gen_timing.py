@@ -1,10 +1,10 @@
-"""witness/lucky/shots.json + previews/witness/lucky/timeline.json -> reels3/lucky/src/timing.js (BEATS, CAPS, WORD, VO_END)
-python3 reels3/lucky/tools/gen_timing.py"""
+"""witness/millin/shots.json + previews/witness/millin/timeline.json -> reels3/millin/src/timing.js (BEATS, CAPS, WORD, VO_END)
+python3 reels3/millin/tools/gen_timing.py"""
 import json, os, re
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REPO = os.path.dirname(os.path.dirname(R))
-S = json.load(open(os.path.join(REPO, 'witness/lucky/shots.json')))
+S = json.load(open(os.path.join(REPO, 'witness/millin/shots.json')))
 B = [[b['start'], round(b['start'] + b['dur'], 4)] for b in S['beats']]
-TL = os.path.join(REPO, 'previews/witness/lucky/timeline.json')
+TL = os.path.join(REPO, 'previews/witness/millin/timeline.json')
 caps, word, end = [], {}, B[-1][1] - 0.8
 if os.path.exists(TL):
     SMALL = {'a', 'an', 'the', 'at', 'to', 'of', 'in', 'on', 'and', 'or', 'for', 'with', 'by', 'it', 'is', 'so', 'your', 'you', 'can'}
