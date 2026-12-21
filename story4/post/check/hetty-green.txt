@@ -1,0 +1,8 @@
+blob f5cd73c635-ef3cb243-r previews/reels3/hetty-green.mp4
+{"file": "hetty-green.mp4", "dur": 34.04, "fps": 24.0, "frames": 817, "res_med": -0.92, "soft_frac": 0.38, "luma_med": 157.5, "dark_frac": 0.005, "black_run_s": 0.0, "noise_med": 1.96, "noisy_frac": 0.165, "still_run_s": 0.5, "first_s_motion": 5.66, "first_s_cut": false, "shots": 4, "avg_shot_s": 8.51, "flicker_max": 48.6, "ui_text_frac": 0.535, "text_cut_frac": 0.103, "lufs": -14.3, "start_db": -16.4, "pass": false}
+FAIL hetty-green.mp4
+  - FAIL SOFT/BLURRY: 38% of frames have no 1080p detail (rendered small and upscaled; render at 1080x1920, DPR=1.5)
+  - FAIL TEXT UNDER SHORTS BUTTONS: 54% of frames
+  - FAIL TEXT CUT OFF at the frame edge in 10% of frames (words/banners run off screen)
+  - warn SLOW EDIT: average shot 8.51 s
+  - warn FLICKER: brightness jump 48.6 without a cut
