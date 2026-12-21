@@ -1,0 +1,17 @@
+name: zm photo fetch
+on:
+  push:
+    branches: ["claude/military-news"]
+    paths: ["vb/news/zm/photos.txt"]
+permissions: { contents: write }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python vb/news/zm/photos.py
+      - run: |
+          git config user.name "research-bot"; git config user.email "actions@users.noreply.github.com"
+          git add vb/news/zm/ph; git commit -qm "zm photos [skip ci]" || true
+          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
