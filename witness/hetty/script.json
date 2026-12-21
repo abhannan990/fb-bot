@@ -1,0 +1,84 @@
+{
+ "title": "The Richest Woman Who Wore One Dress",
+ "duration": 28.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The richest woman in America wore one black dress, until it fell apart.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Hetty Green. New Bedford, Massachusetts.",
+   "at": 3.4,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "She rented tiny flats in Hoboken, just to dodge New York's property tax.",
+   "at": 6.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Her rule: buy when nobody wants it. Keep cash ready.",
+   "at": 10.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "In the Panic of nineteen-oh-seven, New York City needed cash. She lent it one point one million dollars.",
+   "at": 14.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "She died worth over one hundred million.",
+   "at": 20.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And her daughter gave almost all of it away, to sixty-four colleges, churches and hospitals.",
+   "at": 23.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.03
+  ]
+ },
+ "fx": {}
+}
