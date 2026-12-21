@@ -1,0 +1,3 @@
+{"file": "tpl-m-newton-bubble.mp4", "dur": 27.62, "fps": 24.0, "frames": 663, "res_med": -0.78, "soft_frac": 0.009, "luma_med": 132.1, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.74, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 3.73, "first_s_cut": false, "shots": 11, "avg_shot_s": 2.51, "flicker_max": 26.2, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -17.8, "pass": true}
+PASS tpl-m-newton-bubble.mp4
+  - warn FLICKER: brightness jump 26.2 without a cut

@@ -1,0 +1,55 @@
+{
+ "title": "Isaac Newton Lost a Fortune on Shares",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Even Isaac Newton lost a fortune on shares.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1720, everyone was buying South Sea Company shares.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Newton bought in, sold early, and made a profit.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then the price kept rising, so he bought back in near the top.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The bubble burst, and he lost about twenty thousand pounds.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "That's millions in today's money.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So even a genius like Isaac Newton lost a fortune...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
