@@ -19,3 +19,9 @@ model/old_military_crate: Poly Haven (polyhaven.com), CC0
 model/wooden_military_crate: Poly Haven (polyhaven.com), CC0
 model/metal_jerrycan_green: Poly Haven (polyhaven.com), CC0
 model/bark_debris_01: Poly Haven (polyhaven.com), CC0
+model/pine_tree_01: Poly Haven (polyhaven.com), CC0
+model/fir_tree_01: Poly Haven (polyhaven.com), CC0
+model/tree_small_02: Poly Haven (polyhaven.com), CC0
+model/island_tree_02: Poly Haven (polyhaven.com), CC0
+tex/forest_ground_04: Poly Haven (polyhaven.com), CC0
+tex/leaves_forest_ground: Poly Haven (polyhaven.com), CC0
