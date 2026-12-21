@@ -14,8 +14,8 @@ BEATS = [   # one thread: the surprise -> who -> how she lived -> her rule -> 19
     (0, 3.4, [(0.1, N, 'The richest woman in America wore one black dress, until it fell apart.', E(0.9, 0.35, 31))]),
     (1, 2.6, [(0.0, N, 'Hetty Green. New Bedford, Massachusetts.', E(0.75))]),
     (2, 4.2, [(0.0, N, "She rented tiny flats in Hoboken, just to dodge New York's property tax.", E(0.8))]),
-    (3, 3.8, [(0.0, N, 'Her rule: buy when nobody wants it. Keep cash ready.', E(0.85))]),
-    (4, 6.4, [(0.0, N, 'In the Panic of nineteen-oh-seven, New York City needed cash. She lent it one point one million dollars.', E(0.9))]),
+    (3, 3.8, [(0.0, N, 'Her secret: buy when nobody wants it. Keep cash ready.', E(0.85))]),
+    (4, 6.4, [(0.0, N, 'In the Panic of nineteen-oh-seven, New York City needed cash. She loaned the city one point one million dollars.', E(0.9))]),
     (5, 2.8, [(0.0, N, 'She died worth over one hundred million.', E(0.8))]),
     (6, 5.0, [(0.0, N, 'And her daughter gave almost all of it away, to sixty-four colleges, churches and hospitals.', E(0.8))]),
 ]
