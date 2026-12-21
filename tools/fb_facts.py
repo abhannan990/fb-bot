@@ -214,7 +214,7 @@ def render(fact, pics, fmt, fonts, out):
         y = hook_block(im, fact["hook"], 640 + s * 1.2 + 80, H - 110, fonts, sizes=(76, 70, 64, 58, 52)); subline(im, fonts, fact["sub"], y + 6, 36)
     if fact.get("arrow"):
         a = fact["arrow"]; arrow(im, tuple(a[:2]), tuple(a[2:4]))
-    d = ImageDraw.Draw(im, "RGBA"); f = F(fonts[1], 26, "Medium"); t = "MILITARY MACHINES 3D"
+    d = ImageDraw.Draw(im, "RGBA"); f = F(fonts[1], 26, "Medium"); t = os.environ.get("BRAND", "MILITARY MACHINES 3D")
     d.text((W - 30 - d.textlength(t, font=f), H - 40), t, font=f, fill=(255, 255, 255, 150))
     im.save(out, quality=94, subsampling=0)
 

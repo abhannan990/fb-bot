@@ -43,6 +43,7 @@ jobs:
           FB_PAGE: ${{ vars.FB_MONEY_PAGE }}
           FACTS_FILE: fb_money_facts.json
           HASHTAGS: "#didyouknow #money #moneystories #history #truestory"
+          BRAND: "RICH OR BROKE"
           HOOK_FONT: Anton.ttf
           BODY_FONT: Oswald.ttf
           POSTER_FONT: Outfit.ttf

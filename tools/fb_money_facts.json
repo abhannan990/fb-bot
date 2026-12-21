@@ -9,8 +9,16 @@
    "text": "Ronald Read pumped gas and worked as a janitor in Brattleboro, Vermont. He drove an old car, wore a safety pin in his coat and quietly bought stocks for decades. When he died in 2014 at 92, his estate was worth about $8 million, and he left $4.8 million to the local hospital and $1.2 million to the town library.",
    "ask": "Would you have lived like him, or spent it?",
    "imgs": [
-    {"q": "Brooks Memorial Library Brattleboro", "must": "Brooks|Brattleboro"},
-    {"q": "Brattleboro Vermont Main Street", "must": "Brattleboro"}
+    {
+     "q": "Brattleboro Vermont downtown Main Street",
+     "must": "Brattleboro",
+     "not": "mandala|monk|interior|library"
+    },
+    {
+     "q": "Brattleboro Vermont",
+     "must": "Brattleboro",
+     "not": "mandala|monk|interior"
+    }
    ],
    "long": "^RONALD READ^ PUMPED GAS AND CLEANED FLOORS IN VERMONT. WHEN HE DIED, HIS TOWN FOUND OUT HE HAD *$8 MILLION* AND HAD LEFT ~$6 MILLION~ TO ITS HOSPITAL AND LIBRARY."
   },
@@ -24,8 +32,14 @@
    "text": "On 22 May 2010, programmer Laszlo Hanyecz in Florida paid 10,000 bitcoins for two Papa John's pizzas. Back then the coins were worth about $41. Years later the same coins were worth hundreds of millions of dollars. People still mark 22 May as Bitcoin Pizza Day.",
    "ask": "Would you have kept the coins or eaten the pizza?",
    "imgs": [
-    {"q": "Papa John's pizza box", "must": "Papa|pizza"},
-    {"q": "pepperoni pizza", "must": "pizza"}
+    {
+     "q": "Papa John's pizza box",
+     "must": "Papa|pizza"
+    },
+    {
+     "q": "pepperoni pizza",
+     "must": "pizza"
+    }
    ],
    "long": "IN 2010 ^LASZLO HANYECZ^ PAID *10,000 BITCOINS* FOR TWO PIZZAS. YEARS LATER THOSE COINS WERE WORTH ~HUNDREDS OF MILLIONS~ OF DOLLARS."
   },
@@ -37,21 +51,41 @@
    "text": "In 1920 Charles Ponzi told people in Boston he could pay them 50% profit in just 45 days by trading postal reply coupons. There was no real profit: he paid old investors with new investors' money. When it collapsed, thousands lost their savings, and every scam like it is still called a Ponzi scheme.",
    "ask": "Have you ever been offered a deal that sounded too good to be true?",
    "imgs": [
-    {"q": "Charles Ponzi", "must": "Ponzi"}
+    {
+     "q": "Charles Ponzi",
+     "must": "Ponzi"
+    },
+    {
+     "q": "Ponzi 1920",
+     "must": "Ponzi"
+    },
+    {
+     "q": "Ponzi Boston",
+     "must": "Ponzi"
+    }
    ],
    "long": "IN 1920 ^CHARLES PONZI^ PROMISED *50% PROFIT IN 45 DAYS*. HE PAID OLD INVESTORS WITH NEW INVESTORS' MONEY, AND THE SCAM STILL CARRIES ~HIS NAME~."
   },
   {
    "id": "monopoly-magie",
    "fmt": "split",
-   "labels": ["THE LANDLORD'S GAME, 1904", "MONOPOLY"],
+   "labels": [
+    "THE LANDLORD'S GAME, 1904",
+    "MONOPOLY"
+   ],
    "hook": "Monopoly was invented to show *landlords are bad*",
    "sub": "A woman patented the idea 31 years before Monopoly.",
    "text": "In 1904 Lizzie Magie patented The Landlord's Game, a board game meant to show how renting land makes landlords rich and tenants poor. Decades later a version of it was sold to Parker Brothers as Monopoly in 1935, and for years the credit went to a man, Charles Darrow.",
    "ask": "Did you know Monopoly was a warning, not a dream?",
    "imgs": [
-    {"q": "Landlord's Game Magie patent", "must": "Landlord|Magie"},
-    {"q": "Monopoly board game", "must": "Monopoly"}
+    {
+     "q": "Landlord's Game Magie patent",
+     "must": "Landlord|Magie"
+    },
+    {
+     "q": "Monopoly board game",
+     "must": "Monopoly"
+    }
    ],
    "long": "^MONOPOLY^ STARTED AS *THE LANDLORD'S GAME*, PATENTED IN 1904 BY ~LIZZIE MAGIE~ TO SHOW HOW LANDLORDS GET RICH WHILE TENANTS GO BROKE."
   },
@@ -65,22 +99,38 @@
    "text": "In April 1976 Ronald Wayne co-founded Apple with Steve Jobs and Steve Wozniak and owned 10% of it. Twelve days later he sold his share back for $800, because he was afraid of the company's debts. A 10% stake in today's Apple would be worth hundreds of billions of dollars. He has said he does not regret it.",
    "ask": "Would you have stayed in?",
    "imgs": [
-    {"q": "Apple I computer", "must": "Apple"},
-    {"q": "Apple Park Cupertino", "must": "Apple"}
+    {
+     "q": "Apple I computer",
+     "must": "Apple"
+    },
+    {
+     "q": "Apple Park Cupertino",
+     "must": "Apple"
+    }
    ],
    "long": "^RONALD WAYNE^ CO-FOUNDED APPLE IN 1976 AND OWNED 10%. TWELVE DAYS LATER HE SOLD IT FOR *$800*."
   },
   {
    "id": "lustig-eiffel",
    "fmt": "split",
-   "labels": ["VICTOR LUSTIG", "EIFFEL TOWER"],
+   "labels": [
+    "VICTOR LUSTIG",
+    "EIFFEL TOWER"
+   ],
    "hook": "The conman who *sold the Eiffel Tower*",
    "sub": "He sold it to a scrap dealer in 1925.",
    "text": "In 1925 Victor Lustig posed as a French government official and told scrap-metal dealers that Paris could no longer afford to repair the Eiffel Tower and would sell it for scrap. One dealer, Andre Poisson, paid him. Poisson was too embarrassed to go to the police, so Lustig is said to have tried the same trick again.",
    "ask": "Would you have believed him?",
    "imgs": [
-    {"q": "Victor Lustig", "must": "Lustig"},
-    {"q": "Eiffel Tower 1920s", "must": "Eiffel"}
+    {
+     "q": "Victor Lustig",
+     "must": "Lustig"
+    },
+    {
+     "q": "Eiffel Tower 1920s photograph",
+     "must": "Eiffel",
+     "not": "Citro|night|illumin"
+    }
    ],
    "long": "IN 1925 ^VICTOR LUSTIG^ PRETENDED TO BE A GOVERNMENT MAN AND *SOLD THE EIFFEL TOWER* FOR SCRAP. THE BUYER WAS ~TOO EMBARRASSED~ TO TELL THE POLICE."
   },
@@ -92,7 +142,10 @@
    "text": "The largest bill the US ever printed was the $100,000 gold certificate of 1934, with President Woodrow Wilson on the front. It was used only to move money between Federal Reserve banks and was never meant for the public. It is still illegal for collectors to own one.",
    "ask": "What would you buy with one bill?",
    "imgs": [
-    {"q": "100000 dollar gold certificate", "must": "100,?000|100000"}
+    {
+     "q": "100000 dollar gold certificate",
+     "must": "100,?000|100000"
+    }
    ],
    "long": "THE US ONCE PRINTED A *$100,000 BILL* WITH ^WOODROW WILSON^ ON IT. ONLY BANKS COULD USE IT, AND IT IS STILL ~ILLEGAL TO OWN~."
   },
@@ -106,7 +159,10 @@
    "text": "By 2024 it cost the US Mint about 3.7 cents to make and ship a single 1-cent coin, so every new penny lost money. In 2025 the US Treasury stopped ordering new pennies, and the Mint struck its last circulating penny in November 2025. Old pennies are still legal money.",
    "ask": "Do you still use pennies?",
    "imgs": [
-    {"q": "United States one cent coin Lincoln shield", "must": "cent|penny"}
+    {
+     "q": "United States one cent coin Lincoln shield",
+     "must": "cent|penny"
+    }
    ],
    "long": "EVERY ^PENNY^ COST THE US *ALMOST 4 CENTS* TO MAKE. IN 2025 AMERICA ~STOPPED MAKING THEM~."
   },
@@ -118,21 +174,26 @@
    "text": "In 1324 Mansa Musa, the king of the Mali Empire, travelled to Mecca through Cairo with a huge caravan carrying gold. He spent and gave away so much of it in Cairo that the value of gold there dropped, and writers said it still had not recovered about 12 years later.",
    "ask": "Can you imagine being that rich?",
    "imgs": [
-    {"q": "Catalan Atlas Mansa Musa", "must": "Catalan|Musa"}
+    {
+     "q": "Catalan Atlas Mansa Musa",
+     "must": "Catalan|Musa"
+    }
    ],
    "long": "IN 1324 KING ^MANSA MUSA^ OF MALI GAVE AWAY SO MUCH GOLD IN CAIRO THAT *THE PRICE OF GOLD FELL* FOR ~ABOUT 12 YEARS~."
   },
   {
    "id": "buffett-11",
-   "fmt": "split",
-   "labels": ["WARREN BUFFETT", "BERKSHIRE HATHAWAY"],
+   "fmt": "hero",
    "hook": "He bought his *first stock at 11*",
    "sub": "Almost all of his fortune came after he turned 50.",
    "text": "Warren Buffett bought his first stock in 1942 at age 11: three shares of Cities Service for $38 each. The price dropped, then rose, and he sold too early for a tiny profit, a lesson he says he never forgot. Almost all of his wealth came after his 50th birthday, because it kept growing for decades.",
    "ask": "How old were you when you first saved money?",
    "imgs": [
-    {"q": "Warren Buffett", "must": "Buffett"},
-    {"q": "Berkshire Hathaway Omaha", "must": "Berkshire|Omaha"}
+    {
+     "q": "Warren Buffett",
+     "must": "Buffett",
+     "not": "Kiewit|building|plaza"
+    }
    ],
    "long": "^WARREN BUFFETT^ BOUGHT HIS FIRST STOCK *AT 11*. ALMOST ALL OF HIS FORTUNE CAME ~AFTER HE TURNED 50~."
   }
