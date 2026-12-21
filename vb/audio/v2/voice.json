@@ -1,58 +1,128 @@
 {
- "tag": "news-spy-voice2",
+ "tag": "zm-voice1",
  "variants": [
   {
-   "name": "spydx",
-   "script": "vb/audio/news/spy_d.json",
+   "name": "zmax",
+   "script": "vb/audio/zm/zm_a.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.9,
    "cfg": 0.3
   },
   {
-   "name": "spydy",
-   "script": "vb/audio/news/spy_d.json",
+   "name": "zmay",
+   "script": "vb/audio/zm/zm_a.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.75,
    "cfg": 0.3
   },
   {
-   "name": "spygx",
-   "script": "vb/audio/news/spy_g.json",
+   "name": "zmbx",
+   "script": "vb/audio/zm/zm_b.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.9,
    "cfg": 0.3
   },
   {
-   "name": "spygy",
-   "script": "vb/audio/news/spy_g.json",
+   "name": "zmby",
+   "script": "vb/audio/zm/zm_b.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.75,
    "cfg": 0.3
   },
   {
-   "name": "spyex",
-   "script": "vb/audio/news/spy_e.json",
+   "name": "zmcx",
+   "script": "vb/audio/zm/zm_c.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.9,
    "cfg": 0.3
   },
   {
-   "name": "spyey",
-   "script": "vb/audio/news/spy_e.json",
+   "name": "zmcy",
+   "script": "vb/audio/zm/zm_c.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.75,
    "cfg": 0.3
   },
   {
-   "name": "spyfx",
-   "script": "vb/audio/news/spy_f.json",
+   "name": "zmdx",
+   "script": "vb/audio/zm/zm_d.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.9,
    "cfg": 0.3
   },
   {
-   "name": "spyfy",
-   "script": "vb/audio/news/spy_f.json",
+   "name": "zmdy",
+   "script": "vb/audio/zm/zm_d.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.75,
+   "cfg": 0.3
+  },
+  {
+   "name": "zmex",
+   "script": "vb/audio/zm/zm_e.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.9,
+   "cfg": 0.3
+  },
+  {
+   "name": "zmey",
+   "script": "vb/audio/zm/zm_e.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.75,
+   "cfg": 0.3
+  },
+  {
+   "name": "zmfx",
+   "script": "vb/audio/zm/zm_f.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.9,
+   "cfg": 0.3
+  },
+  {
+   "name": "zmfy",
+   "script": "vb/audio/zm/zm_f.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.75,
+   "cfg": 0.3
+  },
+  {
+   "name": "zmgx",
+   "script": "vb/audio/zm/zm_g.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.9,
+   "cfg": 0.3
+  },
+  {
+   "name": "zmgy",
+   "script": "vb/audio/zm/zm_g.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.75,
+   "cfg": 0.3
+  },
+  {
+   "name": "zmhx",
+   "script": "vb/audio/zm/zm_h.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.9,
+   "cfg": 0.3
+  },
+  {
+   "name": "zmhy",
+   "script": "vb/audio/zm/zm_h.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.75,
+   "cfg": 0.3
+  },
+  {
+   "name": "zmix",
+   "script": "vb/audio/zm/zm_i.json",
+   "ref": "vb/audio/v2/ref_lewis.wav",
+   "ex": 0.9,
+   "cfg": 0.3
+  },
+  {
+   "name": "zmiy",
+   "script": "vb/audio/zm/zm_i.json",
    "ref": "vb/audio/v2/ref_lewis.wav",
    "ex": 0.75,
    "cfg": 0.3
