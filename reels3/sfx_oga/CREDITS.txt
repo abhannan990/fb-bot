@@ -10,3 +10,4 @@ solemnmarch.ogg - "Solemn March" by yubatake, CC BY 4.0, https://opengameart.org
 forest_amb.mp3 - "Forest Ambience" by TinyWorlds, CC0, https://opengameart.org/content/forest-ambience
 wood_hits.mp3 - "35 wooden cracks/hits/destructions" by qubodup (independent.nu ljudbank), CC0, https://opengameart.org/content/35-wooden-crackshitsdestructions
 scotland_brave_usaf.oga: "Scotland the Brave", United States Air Force Reserve Band Pipe Band - public domain (US Government work), Wikimedia Commons
+- november_snow.ogg: "November Snow" by cynicmusic (cynicmusic.com / pixelsphere.org), CC0 - https://opengameart.org/content/november-snow (50 s excerpt from 0:20)
