@@ -198,6 +198,188 @@
     }
    ],
    "long": "^WARREN BUFFETT^ BOUGHT HIS FIRST STOCK *AT 11*. ALMOST ALL OF HIS FORTUNE CAME ~AFTER HE TURNED 50~."
+  },
+  {
+   "id": "groner-180",
+   "fmt": "stat",
+   "stat": "$180",
+   "unit": "TURNED INTO $7 MILLION",
+   "hook": "A secretary turned *$180* into *$7 million*",
+   "sub": "She never sold her three shares.",
+   "text": "In 1935 Grace Groner, a secretary at Abbott Laboratories in Illinois, bought three shares of her company's stock for $180. She never sold them and lived simply in a one-bedroom house. When she died in 2010 at 100, the shares had grown to about $7 million, and she left it to her old college, Lake Forest College.",
+   "ask": "Could you hold something for 75 years without selling?",
+   "imgs": [
+    {
+     "q": "Lake Forest College",
+     "must": "Lake[ _]Forest"
+    }
+   ],
+   "long": "IN 1935 ^GRACE GRONER^ BOUGHT THREE SHARES FOR *$180*. SHE NEVER SOLD THEM, AND THEY GREW TO ~$7 MILLION~."
+  },
+  {
+   "id": "scheiber-5000",
+   "fmt": "hero",
+   "hook": "A tax worker turned *$5,000* into *$22 million*",
+   "sub": "She worked for the IRS and was never promoted.",
+   "text": "Anne Scheiber was an auditor at the IRS who retired in 1944 with about $5,000 in savings. She invested it in stocks and lived in a tiny rented apartment in New York. When she died in 1995 at 101, her money had grown to about $22 million, and she left almost all of it to Yeshiva University for women students.",
+   "ask": "What would you do with $22 million?",
+   "imgs": [
+    {
+     "q": "Yeshiva University",
+     "must": "Yeshiva"
+    }
+   ],
+   "long": "^ANNE SCHEIBER^ RETIRED FROM THE IRS WITH *$5,000*. WHEN SHE DIED AT 101, IT HAD GROWN TO ~$22 MILLION~."
+  },
+  {
+   "id": "ford-5-day",
+   "fmt": "split",
+   "labels": [
+    "HENRY FORD",
+    "FORD FACTORY, 1914"
+   ],
+   "hook": "Henry Ford *doubled* his workers' pay overnight",
+   "sub": "In 1914 he paid $5 a day, about twice the usual wage.",
+   "text": "In January 1914 Henry Ford announced he would pay his factory workers $5 a day, roughly double the usual wage. Thousands lined up outside his plant. Workers stopped quitting, and many of them could now afford to buy the cars they were building.",
+   "ask": "Would a boss do this today?",
+   "imgs": [
+    {
+     "q": "Henry Ford portrait",
+     "must": "Ford"
+    },
+    {
+     "q": "Highland Park Ford Plant assembly line",
+     "must": "Highland|Ford"
+    }
+   ],
+   "long": "IN 1914 ^HENRY FORD^ PAID *$5 A DAY*, ABOUT DOUBLE THE USUAL WAGE. HIS WORKERS COULD NOW ~BUY THE CARS~ THEY BUILT."
+  },
+  {
+   "id": "first-atm",
+   "fmt": "hero",
+   "hook": "The first cash machine was opened by a *TV actor*",
+   "sub": "London, 1967.",
+   "text": "The world's first cash machine opened outside a Barclays bank in Enfield, north London, on 27 June 1967. The first person to take money out was the comedy actor Reg Varney. It did not use cards: customers used special paper vouchers, and the most it gave out was 10 pounds.",
+   "ask": "When did you last use cash?",
+   "imgs": [
+    {
+     "q": "Enfield Barclays first cash machine plaque",
+     "must": "Enfield|Barclays|cash"
+    }
+   ],
+   "long": "THE WORLD'S ^FIRST CASH MACHINE^ OPENED IN LONDON IN 1967. THE FIRST MAN TO USE IT WAS *A TV ACTOR*, AND IT GAVE OUT ~10 POUNDS AT MOST~."
+  },
+  {
+   "id": "blockbuster-netflix",
+   "fmt": "split",
+   "labels": [
+    "BLOCKBUSTER",
+    "NETFLIX"
+   ],
+   "hook": "Blockbuster could have bought Netflix for *$50 million*",
+   "sub": "In 2000 they said no.",
+   "text": "In 2000 the founders of Netflix offered to sell their small company to Blockbuster for $50 million. Blockbuster's bosses turned them down. Ten years later Blockbuster went bankrupt, while Netflix grew into one of the biggest entertainment companies in the world.",
+   "ask": "Would you have said yes?",
+   "imgs": [
+    {
+     "q": "Blockbuster video store",
+     "must": "Blockbuster"
+    },
+    {
+     "q": "Netflix headquarters",
+     "must": "Netflix"
+    }
+   ],
+   "long": "IN 2000 ^BLOCKBUSTER^ COULD HAVE BOUGHT NETFLIX FOR *$50 MILLION*. IT SAID NO, AND ~WENT BANKRUPT~ TEN YEARS LATER."
+  },
+  {
+   "id": "kodak-digital",
+   "fmt": "hero",
+   "hook": "Kodak invented the *digital camera*, then went broke",
+   "sub": "Its own engineer built it in 1975.",
+   "text": "In 1975 Kodak engineer Steve Sasson built the first digital camera. It was the size of a toaster and took 23 seconds to save one black-and-white photo. Kodak was afraid it would hurt its film business and held back. In 2012, after the world switched to digital, Kodak filed for bankruptcy.",
+   "ask": "Do you still have photos on film?",
+   "imgs": [
+    {
+     "q": "Kodak first digital camera Sasson",
+     "must": "Kodak|Sasson"
+    },
+    {
+     "q": "Kodak Tower Rochester",
+     "must": "Kodak"
+    }
+   ],
+   "long": "^KODAK^ BUILT THE *FIRST DIGITAL CAMERA* IN 1975, BUT KEPT SELLING FILM. IN 2012 IT ~WENT BANKRUPT~."
+  },
+  {
+   "id": "leeson-barings",
+   "fmt": "stat",
+   "stat": "£827M",
+   "unit": "LOST BY ONE TRADER",
+   "hook": "One trader *broke a 233-year-old bank*",
+   "sub": "Barings Bank collapsed in 1995.",
+   "text": "Nick Leeson was a 28-year-old trader in Singapore for Barings, Britain's oldest merchant bank, founded in 1762. He hid his losing bets in a secret account. By February 1995 the losses reached about 827 million pounds, and the bank collapsed. Leeson went to prison in Singapore.",
+   "ask": "How could nobody notice?",
+   "imgs": [
+    {
+     "q": "Singapore International Monetary Exchange",
+     "must": "Singapore"
+    },
+    {
+     "q": "Barings Bank",
+     "must": "Barings"
+    }
+   ],
+   "long": "IN 1995 ONE TRADER, ^NICK LEESON^, LOST *827 MILLION POUNDS* IN SECRET AND ~BROKE A 233-YEAR-OLD BANK~."
+  },
+  {
+   "id": "whittaker-powerball",
+   "fmt": "stat",
+   "stat": "$314.9M",
+   "unit": "ONE LOTTERY TICKET, 2002",
+   "hook": "He won *$315 million* and wished he hadn't",
+   "sub": "The biggest single-ticket jackpot of its time.",
+   "text": "On Christmas Day 2002, Jack Whittaker from West Virginia won a $314.9 million Powerball jackpot, then the largest ever won on a single ticket. In the years after, he was robbed, sued and lost people close to him. He later said he wished he had torn up the ticket.",
+   "ask": "Would you still want to win?",
+   "imgs": [
+    {
+     "q": "Powerball lottery ticket",
+     "must": "Powerball|lottery"
+    }
+   ],
+   "long": "IN 2002 ^JACK WHITTAKER^ WON *$314.9 MILLION* IN THE LOTTERY. YEARS LATER HE SAID HE WISHED HE HAD ~TORN UP THE TICKET~."
+  },
+  {
+   "id": "tyson-broke",
+   "fmt": "hero",
+   "hook": "He earned over *$300 million* and still went *broke*",
+   "sub": "Mike Tyson filed for bankruptcy in 2003.",
+   "text": "Mike Tyson earned more than $300 million during his boxing career. He spent it on mansions, cars and even pet tigers, and owed millions in taxes. In 2003 he filed for bankruptcy. He later rebuilt his money with films, shows and a cannabis business.",
+   "ask": "What is the first thing you would cut back on?",
+   "imgs": [
+    {
+     "q": "Mike Tyson",
+     "must": "Tyson"
+    }
+   ],
+   "long": "^MIKE TYSON^ EARNED OVER *$300 MILLION* FROM BOXING. IN 2003 HE ~FILED FOR BANKRUPTCY~."
+  },
+  {
+   "id": "madoff-65b",
+   "fmt": "stat",
+   "stat": "$65B",
+   "unit": "ON PAPER, GONE",
+   "hook": "The biggest *Ponzi scheme* in history",
+   "sub": "Bernie Madoff got 150 years in prison.",
+   "text": "For decades Bernie Madoff, a former chairman of the Nasdaq stock market, told clients he made steady profits. In fact he paid old clients with new clients' money. When it collapsed in 2008, client accounts showed about $65 billion that did not exist. In 2009 he was sentenced to 150 years in prison.",
+   "ask": "Have you ever trusted the wrong person with money?",
+   "imgs": [
+    {
+     "q": "Bernard Madoff",
+     "must": "Madoff"
+    }
+   ],
+   "long": "^BERNIE MADOFF^ RAN THE BIGGEST PONZI SCHEME EVER: *$65 BILLION* ON PAPER. HE GOT ~150 YEARS~ IN PRISON."
   }
  ]
 }
