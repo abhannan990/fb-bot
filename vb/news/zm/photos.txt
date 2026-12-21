@@ -5,3 +5,4 @@ Hafthohlladung
 Bundesarchiv Tiger Zimmerit
 Bundesarchiv Panther Zimmerit
 # r2 standard thumb width
+# r3
