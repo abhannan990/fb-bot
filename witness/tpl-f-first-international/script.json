@@ -1,0 +1,55 @@
+{
+ "title": "The First International Ended 0-0",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The first ever international match ended nil-nil.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Scotland played England in Glasgow, in November 1872.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "About four thousand fans paid a shilling each to watch.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "England attacked with up to eight forwards.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Scotland passed the ball more, which was new then.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Still, ninety minutes later, nobody had scored.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And that's why the first international ended nil-nil...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
