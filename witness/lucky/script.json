@@ -1,0 +1,109 @@
+{
+ "title": "The Marine Tank That Became a Porcupine",
+ "duration": 21.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "On Iwo Jima, Japanese soldiers charged tanks with mines in their hands.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "So the crew of a Sherman called Lucky turned it into a porcupine.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Nails on top, so magnetic mines could not sit flat.",
+   "at": 5.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Wood on the sides. Spare tracks on the front.",
+   "at": 7.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Its driver, Leighton Willhite, jumped out under fire to save a trapped crew.",
+   "at": 10.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "After the war, Lucky was left to rot in a forest.",
+   "at": 12.8,
+   "post": 0.05,
+   "emo": 0.7,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Found in 2002, its nail scars helped prove which tank it was.",
+   "at": 15.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "In 2025, Willhite, aged one hundred, touched it again.",
+   "at": 17.6,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l9",
+   "who": "vet",
+   "text": "That tank was my life.",
+   "at": 20.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.3,
+   "seed": 17
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.12
+  ],
+  "vet": [
+   "a",
+   "am_onyx",
+   0.92
+  ]
+ },
+ "fx": {}
+}
