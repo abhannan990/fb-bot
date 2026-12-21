@@ -7,7 +7,7 @@ name: Facebook - post reels to pages every 4 hours (My Daily Life cooking, Asma 
 # Queues live on claude/explainer-shorts; posted in queue order as Facebook Reels, one every 4 h per page.
 # Reels already on a page are skipped by title; long 16:9 queue entries are skipped (Reels = vertical, <= 90 s).
 # Token: secret FB_DAILY_TOKEN (user token; page tokens are fetched from it).
-# Pause: Actions variable POST_FB_DAILY = off (cooking) / POST_FB_ASMA6 = off (military).
+# Pause: Actions variable POST_FB_DAILY = off (cooking) / POST_FB_ASMA6 = off (military) / POST_FB_ASMA6FB = off (FB-only reels).
 # Manual run: dry=1 lists only; cover_fix re-covers a reel; long_branch posts one normal video (see job "long").
 on:
   schedule:
@@ -31,9 +31,11 @@ jobs:
         include:
           - { name: DAILY, page: "102463732895689", queue: story4/post/cricket.json, tags: "#food #foodie" }
           - { name: ASMA6, page: "115260938264491", queue: story4/post/military.json, tags: "#ww2 #military #history", yt: MILITARY, gap: "1" }
+          # 21 Dec (person): Facebook-only reels for Asma 6 (veteran stories etc.), not on YouTube; they fill the page when its last reel is 3 h old
+          - { name: ASMA6FB, page: "115260938264491", queue: story4/post/asma6-fb.json, tags: "#ww2 #military #history", gap: "3" }
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    concurrency: { group: "fb-post-${{ matrix.name }}", cancel-in-progress: false }
+    concurrency: { group: "fb-post-${{ matrix.page }}", cancel-in-progress: false }   # one poster per page at a time (ASMA6 + ASMA6FB share a page)
     steps:
       - name: Paused?
         id: p
