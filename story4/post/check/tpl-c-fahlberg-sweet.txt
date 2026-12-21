@@ -1,0 +1,2 @@
+{"file": "tpl-c-fahlberg-sweet.mp4", "dur": 29.83, "fps": 24.0, "frames": 716, "res_med": -0.65, "soft_frac": 0.025, "luma_med": 100.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.64, "noisy_frac": 0.0, "still_run_s": 0.21, "first_s_motion": 5.76, "first_s_cut": true, "shots": 18, "avg_shot_s": 1.66, "flicker_max": 11.9, "ui_text_frac": 0.033, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -19.7, "pass": true}
+PASS tpl-c-fahlberg-sweet.mp4
