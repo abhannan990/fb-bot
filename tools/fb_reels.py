@@ -186,6 +186,11 @@ m = todo[0]
 title = re.sub(r"\s*#shorts\b", "", m["title"], flags=re.I).strip()
 tags = " ".join("#" + re.sub(r"\W+", "", t) for t in (m.get("tags") or [])[:2] if 2 < len(re.sub(r"\W+", "", t)) <= 20)
 caption = title + "\n" + os.environ.get("AI_NOTE", "3D animation with AI narration") + "\n" + (tags + " " + os.environ.get("HASHTAGS", "#food #foodie")).strip()     # short; AI disclosure line (Meta AI-content rules, person 20 Dec)
+# 21 Dec (person): Facebook packaging = a short mini-story + one question under the title. Queue field "fb_text"; never links.
+fbt = (m.get("fb_text") or "").strip()
+if fbt:
+    assert not re.search(r"https?://|www\.|\.com\b", fbt, re.I), "fb_text must not contain links"
+    caption = title + "\n\n" + fbt + "\n\n" + os.environ.get("AI_NOTE", "3D animation with AI narration") + "\n" + (tags + " " + os.environ.get("HASHTAGS", "#food #foodie")).strip()
 size = os.path.getsize(m["file"])
 s = call(G + f"{page}/video_reels", {"upload_phase": "start", "access_token": ptok})
 vid = s["video_id"]
