@@ -1,0 +1,5 @@
+blob ddebe90d8e-ef3cb243-r previews/reels3/sherman-lucky-v3.mp4
+{"file": "sherman-lucky-v3.mp4", "dur": 33.21, "fps": 24.0, "frames": 797, "res_med": -0.82, "soft_frac": 0.0, "luma_med": 85.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 2.41, "noisy_frac": 0.072, "still_run_s": 0.04, "first_s_motion": 29.21, "first_s_cut": false, "shots": 9, "avg_shot_s": 3.69, "flicker_max": 25.2, "ui_text_frac": 0.083, "text_cut_frac": 0.034, "lufs": -14.1, "start_db": -15.9, "pass": true}
+PASS sherman-lucky-v3.mp4
+  - warn SLOW EDIT: average shot 3.69 s
+  - warn FLICKER: brightness jump 25.2 without a cut

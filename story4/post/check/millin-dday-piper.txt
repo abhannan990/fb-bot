@@ -1,0 +1,4 @@
+blob 43c426a418-ef3cb243-r previews/reels3/millin-dday-piper.mp4
+{"file": "millin-dday-piper.mp4", "dur": 30.54, "fps": 24.0, "frames": 733, "res_med": -0.83, "soft_frac": 0.008, "luma_med": 166.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.6, "noisy_frac": 0.001, "still_run_s": 0.21, "first_s_motion": 5.51, "first_s_cut": false, "shots": 11, "avg_shot_s": 2.78, "flicker_max": 33.7, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.0, "start_db": -16.9, "pass": true}
+PASS millin-dday-piper.mp4
+  - warn FLICKER: brightness jump 33.7 without a cut

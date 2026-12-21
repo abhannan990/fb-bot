@@ -1,5 +1,6 @@
 | queue | reel | result | fails |
 |---|---|---|---|
+| asma6-fb.json | millin-dday-piper | PASS |  |
 | cricket.json | grease-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN |
 | cricket.json | mwegg-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 37.33 s |
 | cricket.json | onion-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 41.73 s |
@@ -172,6 +173,7 @@
 | military.json | m18-hellcat-no-roof | PASS |  |
 | military.json | goliath-bomb-tank-dday | PASS |  |
 | military.json | sherman-cobra-king-bastogne | PASS |  |
+| military.json | sherman-lucky-v3 | PASS |  |
 | whatif.json | cherry-v1 | FAIL | SOFT/BLURRY; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.43 s |
 | whatif.json | egg-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 40.5 s |
 | whatif.json | soda-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 40.8 s |
