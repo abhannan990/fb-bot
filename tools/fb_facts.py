@@ -70,6 +70,8 @@ def photo(spec):
         if not spec.get("file"):
             if spec.get("must") and not re.search(spec["must"], t, re.I):
                 continue
+            if spec.get("not") and re.search(spec["not"], t, re.I):
+                continue
             if re.search(r"(map|logo|diagram|chart|insignia|patch|seal|flag|drawing|svg|stamp|poster|coin|badge|schematic|plan[ _]view)", t, re.I):
                 continue
         try:

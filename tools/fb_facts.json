@@ -218,8 +218,16 @@
    "ask": "Did you know animals fought in the wars?",
    "imgs": [
     {
-     "q": "Cher Ami pigeon",
-     "must": "Cher[ _]Ami"
+     "q": "Cher Ami pigeon Smithsonian",
+     "must": "Cher[ _]Ami",
+     "not": "Stubby|dog",
+     "bw": true
+    },
+    {
+     "q": "Cher Ami",
+     "must": "pigeon|Cher[ _]Ami",
+     "not": "Stubby|dog",
+     "bw": true
     }
    ],
    "long": "IN 1918 A PIGEON NAMED ^CHER AMI^ WAS SHOT BUT KEPT FLYING. HER MESSAGE STOPPED THE SHELLING AND HELPED SAVE *194 AMERICAN SOLDIERS*."
@@ -241,25 +249,28 @@
   },
   {
    "id": "code-talkers",
-   "fmt": "trio",
+   "fmt": "split",
    "hook": "The code the enemy *never broke*",
    "sub": "Navajo Code Talkers sent Marine messages in their own language.",
    "text": "In WW2 the US Marines used Navajo speakers to send battle messages in a code built on the Navajo language. At Iwo Jima, six Code Talkers sent and received more than 800 messages without a mistake. Japan never broke the code.",
    "ask": "Did you learn about the Code Talkers in school?",
    "imgs": [
     {
-     "q": "Navajo code talkers",
+     "q": "Navajo code talkers 1943",
      "must": "Navajo|code[ _]?talker",
+     "not": "school|class|student|visit|ceremony|parade",
      "bw": true
     },
     {
-     "q": "Navajo code talker",
+     "q": "Navajo code talkers Saipan",
      "must": "Navajo|code[ _]?talker",
+     "not": "school|class|student|visit",
      "bw": true
     },
     {
-     "q": "Navajo code talkers Marines radio",
+     "q": "Navajo code talker radio Marine",
      "must": "Navajo|code[ _]?talker",
+     "not": "school|class|student|visit",
      "bw": true
     }
    ],
@@ -269,11 +280,7 @@
    "id": "deck-colours",
    "fmt": "trio",
    "hook": "Why carrier crews wear *7 colours*",
-   "labels": [
-    "YELLOW: DIRECT",
-    "PURPLE: FUEL",
-    "RED: BOMBS"
-   ],
+   "labels": [],
    "sub": "The shirt colour tells everyone your job on deck.",
    "text": "On a US aircraft carrier deck, colour is a language. Yellow shirts direct the planes, purple pump fuel, red handle bombs and crashes, green run the catapults, blue move planes, brown look after one jet each, and white mean safety and medical. In the noise, nobody has to shout.",
    "ask": "Which colour job would you pick?",
@@ -343,8 +350,14 @@
    "ask": "Speed or armour: which would you choose?",
    "imgs": [
     {
+     "q": "M18 Hellcat tank destroyer",
+     "must": "M18|Hellcat",
+     "bw": true
+    },
+    {
      "q": "M18 Hellcat",
-     "must": "M18|Hellcat"
+     "must": "Hellcat|M18",
+     "bw": true
     }
    ],
    "long": "THE ^M18 HELLCAT^ COULD HIT *55 MPH* ON A ROAD, FASTER THAN ANY OTHER TRACKED FIGHTING VEHICLE OF WW2. ITS TURRET ~HAD NO ROOF~."
@@ -381,8 +394,9 @@
    "ask": "Would you ride one onto a beach?",
    "imgs": [
     {
-     "q": "LCVP Higgins boat",
-     "must": "LCVP|Higgins",
+     "q": "LCVP landing craft Normandy 1944",
+     "must": "LCVP|Higgins|landing[ _]craft",
+     "not": "wreck|hangar|model",
      "bw": true
     }
    ],
@@ -454,33 +468,35 @@
    "ask": "Strangest army mascot you know? Tell us.",
    "imgs": [
     {
-     "q": "Wojtek bear",
-     "must": "Wojtek",
+     "q": "Wojtek bear soldiers",
+     "must": "Wojtek|Voytek",
      "bw": true
+    },
+    {
+     "q": "Wojtek statue",
+     "must": "Wojtek|Voytek"
     }
    ],
    "long": "A BROWN BEAR NAMED ^WOJTEK^ WAS *ENLISTED IN THE POLISH ARMY* IN WW2, AND SOLDIERS SAID HE ~CARRIED CRATES OF SHELLS~."
   },
   {
    "id": "doss",
-   "fmt": "split",
+   "fmt": "hero",
    "hook": "He saved *75 men* without a gun",
-   "labels": [
-    "DESMOND DOSS",
-    ""
-   ],
+   "labels": [],
    "sub": "Army medic Desmond Doss refused to carry a weapon.",
    "text": "Desmond Doss was a US Army medic who would not carry a rifle. On Okinawa in 1945 he stayed on top of a cliff under fire and lowered about 75 wounded soldiers down to safety, one by one. He received the Medal of Honor.",
    "ask": "Have you seen Hacksaw Ridge?",
    "imgs": [
     {
-     "q": "Desmond Doss",
+     "q": "Desmond Doss Medal of Honor",
      "must": "Doss",
+     "not": "memorial|statue|grave",
      "bw": true
     },
     {
-     "q": "Maeda Escarpment Okinawa",
-     "must": "Maeda|Okinawa|Hacksaw",
+     "q": "Desmond Doss",
+     "must": "Doss",
      "bw": true
     }
    ],
@@ -495,8 +511,10 @@
    "ask": "Have you ever heard the real sound?",
    "imgs": [
     {
-     "q": "Junkers Ju 87 Stuka",
-     "must": "87|Stuka"
+     "q": "Junkers Ju 87 Stuka flight",
+     "must": "87|Stuka",
+     "not": "wreck|underwater|diver|model|replica",
+     "bw": true
     }
    ],
    "long": "THE GERMAN ^STUKA^ DIVE BOMBER HAD A *SIREN THAT SCREAMED* AS IT DIVED, JUST TO SCARE THE SOLDIERS BELOW. PILOTS CALLED IT THE ~TRUMPET OF JERICHO~."
@@ -512,8 +530,9 @@
    "ask": "Would you serve on a carrier?",
    "imgs": [
     {
-     "q": "USS Nimitz CVN-68 underway",
-     "must": "Nimitz|CVN[ _-]?68"
+     "q": "USS Nimitz CVN-68 underway aerial",
+     "must": "Nimitz|CVN[ _-]?68",
+     "not": "weld|sailor|crew|hangar|interior|deck[ _]crew|mess|galley|class"
     }
    ],
    "long": "A ^NIMITZ-CLASS^ CARRIER HAS A *4.5 ACRE* FLIGHT DECK, IS AS TALL AS A 20-STOREY BUILDING AND IS HOME TO ~ABOUT 5,000 PEOPLE~."
@@ -531,7 +550,8 @@
      "must": "M1|helmet"
     }
    ],
-   "long": "WW2 ^AMERICAN GIs^ USED THEIR STEEL HELMETS TO *COOK, SHAVE, WASH AND DIG*. IT WAS ~A HAT, A SINK AND A POT~ IN ONE."
+   "long": "WW2 ^AMERICAN GIs^ USED THEIR STEEL HELMETS TO *COOK, SHAVE, WASH AND DIG*. IT WAS ~A HAT, A SINK AND A POT~ IN ONE.",
+   "hold": true
   },
   {
    "id": "lucky-nails",
