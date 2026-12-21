@@ -1,0 +1,99 @@
+{
+ "title": "The D-Day Piper Nobody Shot",
+ "duration": 18.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "D-Day, 1944. One soldier stormed the beach with no rifle. Only bagpipes.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Army rules banned pipes in battle.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "His commander, Lord Lovat, said:",
+   "at": 5.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "lovat",
+   "text": "That's the English War Office. You and I are Scottish.",
+   "at": 6.4,
+   "post": 0.05,
+   "emo": 0.7,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So Bill Millin, aged twenty-one, marched up and down Sword Beach playing, as men fell around him.",
+   "at": 8.0,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Later, captured German snipers told him why they never shot him.",
+   "at": 11.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "They thought he had gone mad.",
+   "at": 13.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Today, a bronze Bill Millin still plays his pipes beside that beach.",
+   "at": 15.4,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.12
+  ],
+  "lovat": [
+   "b",
+   "bm_lewis",
+   0.95
+  ]
+ },
+ "fx": {}
+}
