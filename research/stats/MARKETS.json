@@ -1,7 +1,154 @@
 {
  "channel": "AH MARKETS",
- "subs": "10",
+ "subs": "12",
  "videos": [
+  {
+   "id": "vYwO2H0l4EI",
+   "title": "The Secretary Whose $180 Became $7 Million #shorts",
+   "published": "2026-12-21T05:17:09Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "5",
+   "likes": "0",
+   "dur": "PT29S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "9gdsWzZ4mNI",
+   "title": "Your Back Pocket Wallet Is Hurting You #shorts",
+   "published": "2026-12-21T00:33:38Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "248",
+   "likes": "2",
+   "dur": "PT26S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "f4Q_8Bnth1M",
+   "title": "Why Shop Receipts Fade to Blank #shorts",
+   "published": "2026-12-20T20:28:41Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "183",
+   "likes": "0",
+   "dur": "PT26S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "a62E7TmWNjc",
+   "title": "Why Piggy Banks Are Shaped Like Pigs #shorts",
+   "published": "2026-12-20T16:41:40Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "928",
+   "likes": "9",
+   "dur": "PT26S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "4pagf2PZigs",
+   "title": "Two Pizzas Cost Him 10,000 Bitcoin #shorts",
+   "published": "2026-12-20T12:55:27Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "904",
+   "likes": "8",
+   "dur": "PT29S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "wiOAV3BCIXE",
+   "title": "The Janitor Who Secretly Left $8 Million #shorts",
+   "published": "2026-12-20T08:55:39Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "963",
+   "likes": "12",
+   "dur": "PT30S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "ZntS-lyXAVQ",
+   "title": "Why Coins Make Your Fingers Smell #shorts",
+   "published": "2026-12-20T05:08:34Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "953",
+   "likes": "4",
+   "dur": "PT24S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
   {
    "id": "z-X5hjQBNq0",
    "title": "Why Some Coins Have Ridges on the Edge #shorts",
@@ -9,7 +156,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "758",
+   "views": "1057",
    "likes": "12",
    "dur": "PT27S",
    "status": {
@@ -30,7 +177,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "236",
+   "views": "260",
    "likes": "1",
    "dur": "PT27S",
    "status": {
@@ -51,7 +198,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "822",
+   "views": "849",
    "likes": "11",
    "dur": "PT28S",
    "status": {
@@ -72,7 +219,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "342",
+   "views": "435",
    "likes": "4",
    "dur": "PT25S",
    "status": {
@@ -93,8 +240,8 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "243",
-   "likes": "2",
+   "views": "430",
+   "likes": "5",
    "dur": "PT25S",
    "status": {
     "privacyStatus": "public",
@@ -114,8 +261,8 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "118",
-   "likes": "2",
+   "views": "255",
+   "likes": "3",
    "dur": "PT26S",
    "status": {
     "privacyStatus": "public",
@@ -135,8 +282,8 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "428",
-   "likes": "6",
+   "views": "557",
+   "likes": "7",
    "dur": "PT28S",
    "status": {
     "privacyStatus": "public",
@@ -156,8 +303,8 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "953",
-   "likes": "11",
+   "views": "1195",
+   "likes": "13",
    "dur": "PT27S",
    "status": {
     "privacyStatus": "public",
@@ -177,7 +324,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "897",
+   "views": "900",
    "likes": "8",
    "dur": "PT26S",
    "status": {
@@ -198,8 +345,8 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "516",
-   "likes": "11",
+   "views": "517",
+   "likes": "10",
    "dur": "PT24S",
    "status": {
     "privacyStatus": "public",
@@ -303,7 +450,7 @@
    "cat": "27",
    "tags": 7,
    "lang": "en",
-   "views": "1221",
+   "views": "1220",
    "likes": "21",
    "dur": "PT30S",
    "status": {
@@ -324,7 +471,7 @@
    "cat": "27",
    "tags": 7,
    "lang": "en",
-   "views": "1183",
+   "views": "1185",
    "likes": "9",
    "dur": "PT21S",
    "status": {
@@ -345,7 +492,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1957",
+   "views": "1955",
    "likes": "25",
    "dur": "PT19S",
    "status": {
@@ -534,7 +681,7 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "1400",
+   "views": "1401",
    "likes": "33",
    "dur": "PT40S",
    "status": {
@@ -555,7 +702,7 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "878",
+   "views": "881",
    "likes": "21",
    "dur": "PT40S",
    "status": {
@@ -639,7 +786,7 @@
    "cat": "17",
    "tags": 27,
    "lang": "en-US",
-   "views": "3",
+   "views": "8",
    "likes": "0",
    "dur": "PT8H59M19S",
    "status": {
