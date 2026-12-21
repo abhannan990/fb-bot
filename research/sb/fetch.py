@@ -3,7 +3,7 @@ import os, requests, math
 S = requests.Session(); S.headers["User-Agent"] = "Mozilla/5.0"
 for line in open("research/sb/specs.txt"):
     p = line.split()
-    if len(p) < 3: continue
+    if len(p) < 3 or p[0].startswith("#"): continue
     vid, secs, spec = p[0], int(p[1]), p[2]
     parts = spec.split("|"); base = parts[0]; L = len(parts) - 2; lv = parts[-1].split("#")
     w, h, n, cols, rows = map(int, lv[:5]); sigh = lv[7].replace("$", "%24")
