@@ -1,0 +1,55 @@
+{
+ "title": "Monopoly's Real Inventor Got Just $500",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Monopoly's inventor got just five hundred dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1904, Lizzie Magie patented The Landlord's Game.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "She made it to show how greedy landlords hurt renters.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Years later, Charles Darrow sold a version to Parker Brothers.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Darrow became a millionaire from the game.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Parker Brothers bought Magie's patent for five hundred dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So the woman who invented Monopoly got just five hundred dollars...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
