@@ -41,21 +41,21 @@ for k in range(11): put(fx, dexp, 0.9 + k * 2.2, 0.16)
 for k in range(6): put(fx, mh[k % 5], B[0] + 0.2 + k * 0.35, 0.1)
 put(fx, slam, B[0] + 2.45, 0.35)
 # 1 the charge: MG rakes the sand, shells, boots; slow-mo insert on the mine at C0[1]
-for k in range(7): put(fx, mg, B[1] + 0.2 + k * 0.7, 0.22, length=0.5)
-put(fx, expl, B[1] + 0.35, 0.5); put(fx, expl, B[1] + 1.6, 0.42)
+for k in range(7): put(fx, mg, B[1] + 0.2 + k * 0.7, 0.12, length=0.5)
+put(fx, expl, B[1] + 0.35, 0.28); put(fx, expl, B[1] + 1.6, 0.24)
 for k in range(int(5.3 / 0.3)): put(fx, step, B[1] + 0.1 + k * 0.3, 0.3, length=0.25)
 put(fx, dexp, B[1] + 5.4, 0.6)
 for k in range(2): put(fx, step, B[1] + 5.5 + k * 0.7, 0.18, length=0.35)
 # 2 danger: the mine clamps flat on bare steel (hard clank), a beat, then it blows
-put(fx, mh[0], B[2] + 0.45, 1.0); put(fx, slam, B[2] + 0.47, 0.5); put(fx, expl, B[2] + DU[2] - 0.55, 0.95)
+put(fx, mh[0], B[2] + 0.45, 1.0); put(fx, slam, B[2] + 0.47, 0.5); put(fx, expl, B[2] + DU[2] - 0.55, 0.5)
 # 3 welding the nails on
 loop(fx, fire, B[3] + 0.1, B[4] - 0.1, 0.22, 0.2)
-for k in range(int((DU[3] - 0.4) / 0.16)): put(fx, clink, B[3] + 0.2 + k * 0.16, 0.18 + 0.1 * (k % 3 == 0))
+for k in range(int((DU[3] - 0.4) / 0.16)): put(fx, clink, B[3] + 0.2 + k * 0.16, 0.12 + 0.06 * (k % 3 == 0))
 # 4 the mine lands on the nails, rattles, slides off, blows up in the sand
 put(fx, mh[0], B[4] + 0.5, 0.9); put(fx, mh[3], B[4] + 0.95, 0.5); put(fx, mh[4], B[4] + 1.6, 0.4); put(fx, mh[2], B[4] + 2.3, 0.3); put(fx, slam, B[4] + 3.0, 0.35)
-put(fx, expl, B[4] + 3.9, 0.75)
+put(fx, expl, B[4] + 3.9, 0.4)
 # 5 it worked: Lucky rolls out of the smoke
-put(fx, dexp, B[5] + 0.1, 0.4); put(fx, can, B[5] + 1.2, 0.35)
+put(fx, dexp, B[5] + 0.1, 0.22); put(fx, can, B[5] + 1.2, 0.2)
 # 6 museum: slow footsteps, then his palm on the steel
 for k in range(9): put(fx, step, B[6] + 0.1 + k * 0.46, 0.22, length=0.3)
 put(fx, mh[1], B[6] + 4.75, 0.12)
@@ -70,11 +70,14 @@ def wav(a, p): subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 
 wav(fx, os.path.join(tmp, 'fx.wav')); wav(mus, os.path.join(tmp, 'mus.wav'))
 voice = os.path.join(REPO, 'previews/witness/lucky2/voice.flac')
 # voice compressed + lifted; music ducks hard under it; fx duck lightly; loudness -14 LUFS
-fc = ('[0:a]aformat=channel_layouts=stereo,asplit=3[v][vk][vk2];[1:a]volume=0.7[m0];[m0][vk]sidechaincompress=threshold=0.02:ratio=10:attack=8:release=380[md];'
-      '[2:a]volume=0.9[f0];[f0][vk2]sidechaincompress=threshold=0.03:ratio=3:attack=10:release=250[fd];'
-      '[v]acompressor=threshold=0.1:ratio=3:attack=5:release=120:makeup=1.8[v2];'
-      '[md][fd][v2]amix=inputs=3:normalize=0:weights=1 1 1,loudnorm=I=-14:TP=-1.5:LRA=9[o]')
+# VOICE FIRST (person 21 Dec: music/fx drowned the voice): bed low + hard duck + 2.8 kHz dip; voice compressed and lifted
+WTS = os.environ.get('WTS', '1 1 1'); LN = '' if os.environ.get('NOLN') else ',loudnorm=I=-14:TP=-1.5:LRA=7'
+fc = ('[0:a]aformat=channel_layouts=stereo,asplit=3[v][vk][vk2];[1:a]adelay=60:all=1,volume=0.42,equalizer=f=2800:t=q:w=1.2:g=-6[m0];[m0][vk]sidechaincompress=threshold=0.008:ratio=20:attack=5:release=450:makeup=1[md];'
+      '[2:a]adelay=60:all=1,volume=0.6,equalizer=f=2800:t=q:w=1.2:g=-4[f0];[f0][vk2]sidechaincompress=threshold=0.01:ratio=8:attack=5:release=300[fd];'
+      '[v]highpass=f=90,acompressor=threshold=0.06:ratio=4:attack=4:release=120:makeup=2.6,equalizer=f=3000:t=q:w=1.5:g=2[v2];'
+      f'[md][fd][v2]amix=inputs=3:normalize=0:weights={WTS}{LN}[o]')
+OUT = os.environ.get('OUT', os.path.join(tmp, 'mix.wav'))
 subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', voice, '-i', os.path.join(tmp, 'mus.wav'), '-i', os.path.join(tmp, 'fx.wav'),
-                '-filter_complex', fc, '-map', '[o]', '-ar', '48000', '-t', f'{END + 0.3:.3f}', os.path.join(tmp, 'mix.wav')], check=True)
+                '-filter_complex', fc, '-map', '[o]', '-ar', '48000', '-t', f'{END + 0.3:.3f}', OUT], check=True)
 os.remove(os.path.join(tmp, 'fx.wav')); os.remove(os.path.join(tmp, 'mus.wav'))
 print('mix', round(END, 2))

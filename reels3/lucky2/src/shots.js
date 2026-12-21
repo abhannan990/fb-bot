@@ -230,9 +230,9 @@ function frontTracks(w) { const g = new THREE.Group(); w.T.add(g); const out = [
   for (let r = 0; r < 4; r++) for (const z of [-0.66, -0.22, 0.22, 0.66]) { const l = LINK.clone(); l.scale.setScalar(1.15); l.quaternion.copy(q); const p = w.plateBase.clone().addScaledVector(w.plateUp, -0.28 + r * 0.19).addScaledVector(w.plateN, 0.05); p.z = z; l.position.copy(p); l.userData.p0 = p.clone(); l.userData.i = r * 4 + (z + 0.66) / 0.44; g.add(l); out.push(l); }
   return { g, set(k) { out.forEach(l => { const u = backOut(clamp(k * 1.5 - l.userData.i * 0.03), 1.4); l.position.copy(l.userData.p0).addScaledVector(w.plateN, (1 - u) * 1.4); l.visible = u > 0.001; }); } }; }
 // Type 99 magnetic mine ("hakobakurai"): khaki canvas disc + 4 magnets + fuse
-const MINE = () => { const g = new THREE.Group(); const kh = new THREE.MeshStandardMaterial({ color: 0xd8c488, roughness: 0.85, emissive: 0x2a2208, map: noiseTex('#d0bc80', '#a89660', { seed: 3, rep: 1, blobs: 200 }) }), mg = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, metalness: 0.8, roughness: 0.4 });
+const MINE = () => { const g = new THREE.Group(); const kh = new THREE.MeshStandardMaterial({ color: 0xa89868, roughness: 0.9, map: noiseTex('#a08c5c', '#7a6a44', { seed: 3, rep: 1, blobs: 200 }) }), mg = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, metalness: 0.8, roughness: 0.4 });
   const d = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.11, 20), kh); g.add(d); for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.04, 0.06), mg); const a = i * Math.PI / 2 + 0.4; m.position.set(Math.cos(a) * 0.15, -0.055, Math.sin(a) * 0.15); g.add(m); }
-  const f = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.06, 8), mg); f.position.y = 0.08; g.add(f); const band = new THREE.Mesh(new THREE.CylinderGeometry(0.152, 0.152, 0.025, 20), new THREE.MeshStandardMaterial({ color: 0xb02020, roughness: 0.7 })); g.add(band); g.scale.setScalar(1.35); g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.userData.noClip = true; } }); return g; };
+  const f = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.06, 8), mg); f.position.y = 0.08; g.add(f); g.scale.setScalar(1.1); /* Type 99 style: khaki canvas charge, four magnets (no toy colours) */ g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.userData.noClip = true; } }); return g; };
 const marine = (sc, o = {}) => makePro(sc, { who: 'pzgren', hue: o.hue || MARINE, height: o.height || 1.78 });
 const japSoldier = sc => makePro(sc, { who: 'pzgren', hue: JAP, height: 1.66, helmetColor: 0x6e6644 });
 const greyBoom = b => { const s0 = b.set; b.set = a => { s0(a); if (a < 0) return; b.g.children.forEach(o => { if (o.isPointLight) o.intensity *= 0.28; if (o.isSprite && o.material.blending !== THREE.AdditiveBlending) { o.material.color.set(0x8a847c); o.material.opacity *= 0.35; o.position.multiplyScalar(1.6); } }); }; return b; };
@@ -248,7 +248,7 @@ function l_charge({ makeStage, W, H }) {
   const C0 = [2.95, 5.4];
   return { scene: w.scene, camera: c, update(t0) { const sg = SEG(t0, C0); const t = sg < 2 ? t0 : C0[1] + (t0 - C0[1]) * 0.35;   // speed ramp into the insert
     TT = t0; tickW(w, t); w.T.position.x = 9.5 - t * 0.5; w.T.userData.dust(t);
-    const x = Math.min(-8 + t * 2.0, w.T.position.x - w.tb.max.x - 2.4); js.root.position.set(x, 0, 0.9); js.pose('fb_sprint', t, { from: 0.2, face: Math.PI / 2, inPlace: true, loop: true });
+    const x = Math.min(-8.6 + t * 2.9, w.T.position.x - w.tb.max.x - 2.4); js.root.position.set(x, 0, 0.9); js.pose('fb_sprint', t, { from: 0.2, face: Math.PI / 2, inPlace: true, loop: true });
     const hl = js.hand('l'), hr = js.hand('r'); mn.position.copy(hl.clone().lerp(hr, 0.5)).add(V(0.12, 0.02, 0)); mn.rotation.set(0.25, 0.4, 1.35);
     g.set(t, [0.9]); bm1.set(t - 0.35); bm2.set(t - 1.6);
     const dk = lerp(3.4, 2.7, easeOut(range(t, 0, d))); place(c, [x + dk, 1.5, 1.5], [x, 1.15, 0.75]);

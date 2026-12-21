@@ -77,7 +77,7 @@ function sword(makeStage, { sky = 'kloofendal_overcast_puresky_4k', az = 2.2 } =
   const steel = pbr('green_metal_rust', 1, { metal: 0.7, color: 0x8a7a6a });
   const hog = () => { const g = new THREE.Group(); for (const r of [[0, 0, 0.9], [0.9, 0, 0], [0, 0.9, 0]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.2, 0.14), steel); b.rotation.set(r[0], r[1], r[2]); b.position.y = 0.62; b.castShadow = true; g.add(b); } return g; };
   let s = 9; const rn = () => (s = (s * 16807) % 2147483647) / 2147483647; const hAt = sc.userData.heightAt;
-  for (let i = 0; i < 26; i++) { const x = -40 + i * 3.2 + rn() * 1.5, z = -6 - rn() * 6; if (Math.abs(x) < 4 && z > -9) continue; const h = hog(); h.position.set(x, hAt(x, z) - 0.15, z); h.rotation.y = rn() * 3; sc.add(h); }
+  for (let i = 0; i < 26; i++) { const x = -40 + i * 3.2 + rn() * 1.5, z = -6 - rn() * 6; if (Math.abs(x) < 5.5) continue; const h = hog(); h.position.set(x, hAt(x, z) - 0.15, z); h.rotation.y = rn() * 3; sc.add(h); }
   // stakes, crates and debris washed up
   scatter(sc, ['wooden_military_crate'], 6, { area: [-30, 30, -6, 6], size: [0.6, 0.9], clear: [[0, 0, 5]], seed: 3, sink: 0.1, tilt: 0.4 });
   scatter(sc, ['rock_07', 'rock_09'], 30, { area: [-40, 40, 8, 20], size: [0.2, 0.8], clear: [[0, 0, 6]], seed: 6, sink: 0.25, tilt: 0.5, tintC: 0x8a8274 });
@@ -185,7 +185,7 @@ function m_hook({ makeStage, W, H }) {
     if (T0 < A1) { pp.root.position.set(0.6, 0, -2.2 + T0 * 0.9); pp.play(T0 + 2, { face: 0 }); const hp = pp.headPos(); place(c, [hp.x - 1.5 + T0 * 0.2, 1.05, hp.z + 3.7 - T0 * 0.3], [hp.x + 1.3, 1.6, hp.z - 2]);
       men.forEach(m => m.root.position.set(0, -50, 0)); const s = shake(T0, T0 > 0.15 && T0 < 0.6 ? 10 : 2, 1); c.position.x += s[0]; c.position.y += s[1];
       return FX({ gfx: HOOK(W, H, T0, 'NO RIFLE.<br>ONLY BAGPIPES') + LAB_DD(W, H) }); }
-    men.forEach((m, i) => { const u = Math.max(0, t - 0.5 - i * 0.28); m.root.position.set((i % 2 ? 0.7 : -0.7), 0, -12.5 + u * 4.2); m.pose('run', t * 1.1 + i * 0.3, { face: 0, inPlace: true, loop: true }); });
+    men.forEach((m, i) => { const u = Math.max(0, t - 0.5 - i * 0.28); m.root.position.set((i % 2 ? 0.7 : -0.7), 0, -12.5 + u * 4.2); m.pose('jog', t * 1.1 + i * 0.3, { face: 0, inPlace: true, loop: true }); });
     const pu = Math.max(0, T0 - C0[0] + 0.2); pp.root.position.set(0.1, 0, -10.6 + Math.min(pu * 1.1, 2.2)); pp.play(t, { face: 0 });
     bm[0].set(t - 0.9); bm[1].set(t - 2.1);
     if (sg === 0) { place(c, [0.0, 1.35, -16.0 + t * 0.35], [0, 0.9, -4]); }   // from the back of the boat: the ramp drops, the beach, men run out

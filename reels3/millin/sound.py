@@ -42,13 +42,13 @@ for kk in range(10): put(fx, dexp, 1.3 + kk * 2.3, 0.16)   # the landing all alo
 put(fx, slam, B[0] + 0.3, 0.9); put(fx, mh[0], B[0] + 0.33, 0.5)
 for kk in range(10): put(fx, step, B[0] + 0.6 + kk * 0.28, 0.3, length=0.22)
 for kk in range(5): put(fx, mg, B[0] + 0.4 + kk * 0.9, 0.2, length=0.5)
-put(fx, expl, B[0] + 0.9, 0.55); put(fx, expl, B[0] + 2.1, 0.45)
+put(fx, expl, B[0] + 0.15, 0.55); put(fx, expl, B[0] + 2.1, 0.22)
 # 1 rule: a shell lands as he marches out
-put(fx, expl, B[1] + 0.8, 0.5); put(fx, mg, B[1] + 1.4, 0.16, length=0.6)
+put(fx, expl, B[1] + 0.8, 0.32); put(fx, mg, B[1] + 1.4, 0.16, length=0.6)
 # 2 Lovat: battle further off so the line is clear
 put(fx, dexp, B[2] + 0.5, 0.3)
 # 3 the march: shells, tracers, men diving
-for at in (0.5, 1.7, 2.6, 4.4): put(fx, expl, B[3] + at, 0.5)
+for at in (0.5, 1.7, 2.6, 4.4): put(fx, expl, B[3] + at, 0.32)
 for kk in range(6): put(fx, mg, B[3] + 0.2 + kk * 0.95, 0.2, length=0.5)
 # 4 sniper: bolt clicks, breath of wind
 put(fx, clink, B[4] + 0.6, 0.5); put(fx, clink, B[4] + 0.75, 0.4); put(fx, mh[2], B[4] + 1.45, 0.12)
@@ -67,11 +67,15 @@ def wav(a, p): subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 
 wav(fx, os.path.join(tmp, 'fx.wav')); wav(mus, os.path.join(tmp, 'mus.wav'))
 voice = os.path.join(REPO, 'previews/witness/millin/voice.flac')
 # voice compressed + lifted; music ducks hard under it; fx duck lightly; loudness -14 LUFS
-fc = ('[0:a]aformat=channel_layouts=stereo,asplit=3[v][vk][vk2];[1:a]volume=0.7[m0];[m0][vk]sidechaincompress=threshold=0.02:ratio=10:attack=8:release=380[md];'
-      '[2:a]volume=0.9[f0];[f0][vk2]sidechaincompress=threshold=0.03:ratio=3:attack=10:release=250[fd];'
-      '[v]acompressor=threshold=0.1:ratio=3:attack=5:release=120:makeup=1.8[v2];'
-      '[md][fd][v2]amix=inputs=3:normalize=0:weights=1 1 1,loudnorm=I=-14:TP=-1.5:LRA=9[o]')
+# VOICE FIRST (person 21 Dec: music/fx drowned the voice). Bed sits ~15 dB under the voice while he talks:
+# music low + hard sidechain duck + a 2-4 kHz dip (where words live), fx ducked too; voice compressed and lifted.
+WTS = os.environ.get('WTS', '1 1 1'); LN = '' if os.environ.get('NOLN') else ',loudnorm=I=-14:TP=-1.5:LRA=7'
+fc = ('[0:a]aformat=channel_layouts=stereo,asplit=3[v][vk][vk2];[1:a]adelay=60:all=1,volume=0.42,equalizer=f=2800:t=q:w=1.2:g=-6[m0];[m0][vk]sidechaincompress=threshold=0.008:ratio=20:attack=5:release=450:makeup=1[md];'
+      '[2:a]adelay=60:all=1,volume=0.6,equalizer=f=2800:t=q:w=1.2:g=-4[f0];[f0][vk2]sidechaincompress=threshold=0.01:ratio=8:attack=5:release=300[fd];'
+      '[v]highpass=f=90,acompressor=threshold=0.06:ratio=4:attack=4:release=120:makeup=2.6,equalizer=f=3000:t=q:w=1.5:g=2[v2];'
+      f'[md][fd][v2]amix=inputs=3:normalize=0:weights={WTS}{LN}[o]')
+OUT = os.environ.get('OUT', os.path.join(tmp, 'mix.wav'))
 subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', voice, '-i', os.path.join(tmp, 'mus.wav'), '-i', os.path.join(tmp, 'fx.wav'),
-                '-filter_complex', fc, '-map', '[o]', '-ar', '48000', '-t', f'{END + 0.3:.3f}', os.path.join(tmp, 'mix.wav')], check=True)
+                '-filter_complex', fc, '-map', '[o]', '-ar', '48000', '-t', f'{END + 0.3:.3f}', OUT], check=True)
 os.remove(os.path.join(tmp, 'fx.wav')); os.remove(os.path.join(tmp, 'mus.wav'))
 print('mix', round(END, 2))
