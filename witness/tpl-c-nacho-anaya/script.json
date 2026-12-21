@@ -1,0 +1,61 @@
+{
+ "title": "Nachos Are Named After a Real Man",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Nacho was a real man, and he had no cook.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1943, hungry guests walked into a restaurant in Mexico.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The kitchen was empty, because the cook had gone out.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So Ignacio Anaya grabbed fried tortillas and cheese.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He melted it all under the grill.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then he put a slice of hot pepper on every piece.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The guests loved it and asked what it was called.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Ignacio's nickname was Nacho, so it became Nacho's Special.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
