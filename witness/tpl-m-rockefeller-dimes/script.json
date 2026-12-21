@@ -1,0 +1,55 @@
+{
+ "title": "Why Rockefeller Handed Strangers Dimes",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Rockefeller handed strangers shiny dimes.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "John D. Rockefeller made his fortune from oil.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In old age, he carried pockets full of new dimes.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He gave nickels to children and dimes to adults.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "His message was simple: save your money.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Many people kept his coins for the rest of their lives.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That's why Rockefeller handed strangers shiny dimes...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
