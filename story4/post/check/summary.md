@@ -149,6 +149,7 @@
 | markets.json | tpl-m-wayne-apple | PASS |  |
 | military-hold.json | sherman-iwo-wood-nails | PASS |  |
 | military-hold.json | sherman-spare-track-armour | PASS |  |
+| military-hold.json | sherman-lucky-iwo-jima | PASS |  |
 | military.json | ww2-4-tricks | PASS |  |
 | military.json | dday-clicker | PASS |  |
 | military.json | invasion-stripes | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 43.53 s |
@@ -171,7 +172,6 @@
 | military.json | m18-hellcat-no-roof | PASS |  |
 | military.json | goliath-bomb-tank-dday | PASS |  |
 | military.json | sherman-cobra-king-bastogne | PASS |  |
-| military.json | sherman-lucky-iwo-jima | PASS |  |
 | whatif.json | cherry-v1 | FAIL | SOFT/BLURRY; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.43 s |
 | whatif.json | egg-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 40.5 s |
 | whatif.json | soda-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 40.8 s |
