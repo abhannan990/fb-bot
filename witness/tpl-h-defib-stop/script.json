@@ -1,0 +1,61 @@
+{
+ "title": "A Defibrillator Actually Stops Your Heart",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "That shock machine doesn't start your heart, it stops it.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "A healthy heart squeezes in one smooth beat.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In many cardiac arrests, it only shivers.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Every muscle cell is firing at its own time.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So no blood gets to the brain.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The shock hits all of those cells at once.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "For a moment, everything goes quiet.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "In that silence, the heart's own pacemaker can begin again.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
