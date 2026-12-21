@@ -10,6 +10,7 @@ import { lerp, easeOut, easeIn, easeInOut, range, clamp, V, cam, place, shake } 
 import { BEATS, CAPS, WORD } from './timing.js';
 import { loadPros, makePro } from './pro.js';
 import { loadWorld, realSky, terrain, scatter, prop } from './world.js';
+import { LAND } from './mapdata.js';
 await loadWorld({ hdris: ['kloofendal_overcast_puresky_4k', 'kloofendal_misty_morning_puresky_4k'], texs: ['coast_sand_01', 'damp_beach_sand', 'green_metal_rust', 'metal_plate', 'concrete_layers', 'chipped_concrete'], models: ['wooden_military_crate', 'rock_07', 'rock_09'] });
 globalThis.NOAO = new URLSearchParams(location.search).has('noao');
 const K = n => `./assets/kimodo/${n}.bvh`, Q = n => `./assets/quaternius/${n}.bvh`;
@@ -157,20 +158,40 @@ function craft(sc, at) { const g = new THREE.Group(); g.position.copy(at); sc.ad
 // ---------- TAG (explainer callout) is in the header; scope overlay for the sniper ----------
 const SCOPE = (W, H, k = 1) => `<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 42%, transparent 0, transparent ${W * 0.34}px, rgba(0,0,0,.96) ${W * 0.35}px);opacity:${k}"></div><svg style="position:absolute;left:0;top:0;opacity:${k}" width="${W}" height="${H}"><line x1="${W * 0.16}" y1="${H * 0.42}" x2="${W * 0.84}" y2="${H * 0.42}" stroke="#000" stroke-width="3"/><line x1="${W * 0.5}" y1="${H * 0.42 - W * 0.34}" x2="${W * 0.5}" y2="${H * 0.42 + W * 0.34}" stroke="#000" stroke-width="3"/><line x1="${W * 0.5}" y1="${H * 0.42}" x2="${W * 0.5}" y2="${H * 0.42 + W * 0.34}" stroke="#000" stroke-width="9"/></svg>`;
 
+// ---------- MAP: Natural Earth coastline as an SVG overlay; zooms from the Channel to Sword Beach, the fleet's arrow crosses ----------
+const LAB_DD = (W, H) => `<div style="position:absolute;left:${W * 0.06}px;top:${H * 0.235}px;padding:10px 22px;background:#111;border-left:8px solid #ffd400;font:900 44px Lab;color:#fff;letter-spacing:2px">D-DAY, 6 JUNE 1944</div>`;
+function MAP(W, H, k, a = 1) {
+  const z = easeInOut(clamp(k)); const cx = lerp(-1.0, -0.33, z), cy = lerp(50.2, 49.32, z), span = lerp(5.2, 1.1, z);   // degrees of longitude across the frame
+  const s = W / span, ky = s / Math.cos(cy * Math.PI / 180) * 0.66 * 1.0; const P = (lo, la) => [(lo - cx) * s + W / 2, (cy - la) * s * 1.52 + H * 0.46];
+  let d = ''; for (const r of LAND) { d += 'M' + r.map(([x, y]) => P(x, y).map(v => v.toFixed(1)).join(',')).join('L') + 'Z'; }
+  const A = P(-1.09, 50.78), Bp = P(-0.31, 49.335); const ar = clamp(k * 1.6); const mx = A[0] + (Bp[0] - A[0]) * ar, my = A[1] + (Bp[1] - A[1]) * ar;
+  const lab = (lo, la, txt, sz, col = '#2a2418') => { const [x, y] = P(lo, la); return `<text x="${x}" y="${y}" font-family="Lab" font-weight="900" font-size="${sz}" fill="${col}" text-anchor="middle" letter-spacing="3">${txt}</text>`; };
+  const pin = k > 0.55 ? `<circle cx="${Bp[0]}" cy="${Bp[1]}" r="${10 + 40 * ((k * 3) % 1)}" fill="none" stroke="#ff3b2f" stroke-width="5" opacity="${1 - ((k * 3) % 1)}"/><circle cx="${Bp[0]}" cy="${Bp[1]}" r="13" fill="#ff3b2f" stroke="#fff" stroke-width="4"/>` +
+    `<g transform="translate(${Bp[0]},${Bp[1] - 70})"><rect x="-190" y="-44" width="380" height="64" rx="10" fill="#111" stroke="#ffd400" stroke-width="4"/><text x="0" y="0" font-family="Lab" font-weight="900" font-size="38" fill="#ffd400" text-anchor="middle">SWORD BEACH</text></g>` : '';
+  return `<svg style="position:absolute;left:0;top:0;opacity:${a}" width="${W}" height="${H}"><defs><radialGradient id="sea" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#2f5d7c"/><stop offset="1" stop-color="#12283a"/></radialGradient></defs>
+    <rect width="${W}" height="${H}" fill="url(#sea)"/><path d="${d}" fill="#d8cca8" stroke="#5a4a30" stroke-width="2.5" fill-rule="evenodd"/>
+    ${lab(-1.6, 51.35, 'ENGLAND', 54)}${z < 0.5 ? lab(-0.9, 49.0, 'FRANCE', 54) : ''}${z < 0.6 ? lab(-1.2, 50.05, 'ENGLISH CHANNEL', 30, '#bcd4e4') : ''}
+    <line x1="${A[0]}" y1="${A[1]}" x2="${mx}" y2="${my}" stroke="#ff3b2f" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 26"/>${pin}</svg>`;
+}
 // 0 hook: inside the landing craft the ramp slams down onto Sword Beach; commandos pour out; then the piper steps up with his pipes
 function m_hook({ makeStage, W, H }) {
   const w = sword(makeStage); const sc = w.scene; const c = cam(W > H ? 40 : 46); const d = D(0);
   const L = craft(sc, V(0, 0.05, -11)); L.g.rotation.y = 0; const men = [0, 1, 2, 3].map(i => commando(sc, { h: (i % 2) * 0.04 })); const pp = piper(sc);
   const bm = [greyBoom(boom(sc, V(-6, 0, 3), 1.0, 3)), greyBoom(boom(sc, V(7, 0, 6), 0.9, 6))];
   const C0 = [WORD['only@l1'] - B(0) - 0.15];
-  return { scene: sc, camera: c, update(t) { TT = t; tickW(w, t); const sg = SEG(t, C0); L.set(easeOut(range(t, 0.0, 0.55)));
+  const A1 = 1.25, MT = 2.4;   // FB order: 0-1.25 s the strongest moment (piper playing as a shell bursts), 1.25-2.4 s the map, then the landing
+  const bA = greyBoom(boom(sc, V(4.2, 0, -5.0), 1.7, 11));
+  return { scene: sc, camera: c, update(T0) { const t = Math.max(0, T0 - MT); TT = T0; tickW(w, T0); const sg = SEG(T0, C0); L.set(easeOut(range(t, 0.0, 0.55))); bA.set(T0 - 0.12);
+    if (T0 < A1) { pp.root.position.set(0.6, 0, -2.2 + T0 * 0.9); pp.play(T0 + 2, { face: 0 }); const hp = pp.headPos(); place(c, [hp.x - 1.5 + T0 * 0.2, 1.05, hp.z + 3.7 - T0 * 0.3], [hp.x + 1.3, 1.6, hp.z - 2]);
+      men.forEach(m => m.root.position.set(0, -50, 0)); const s = shake(T0, T0 > 0.15 && T0 < 0.6 ? 10 : 2, 1); c.position.x += s[0]; c.position.y += s[1];
+      return FX({ gfx: HOOK(W, H, T0, 'NO RIFLE.<br>ONLY BAGPIPES') + LAB_DD(W, H) }); }
     men.forEach((m, i) => { const u = Math.max(0, t - 0.5 - i * 0.28); m.root.position.set((i % 2 ? 0.7 : -0.7), 0, -12.5 + u * 4.2); m.pose('run', t * 1.1 + i * 0.3, { face: 0, inPlace: true, loop: true }); });
-    const pu = Math.max(0, t - C0[0] + 0.2); pp.root.position.set(0.1, 0, -10.6 + Math.min(pu * 1.1, 2.2)); pp.play(t, { face: 0 });
+    const pu = Math.max(0, T0 - C0[0] + 0.2); pp.root.position.set(0.1, 0, -10.6 + Math.min(pu * 1.1, 2.2)); pp.play(t, { face: 0 });
     bm[0].set(t - 0.9); bm[1].set(t - 2.1);
     if (sg === 0) { place(c, [0.0, 1.35, -16.0 + t * 0.35], [0, 0.9, -4]); }   // from the back of the boat: the ramp drops, the beach, men run out
-    else { const u = easeOut(range(t, C0[0], d)); const hp = pp.headPos(); place(c, [hp.x + 1.1 - u * 0.2, hp.y - 0.25, hp.z + 1.6 - u * 0.25], [hp.x - 0.05, hp.y - 0.35, hp.z]); }   // his face and pipes as he steps up
+    else { const u = easeOut(range(T0, C0[0], d)); const hp = pp.headPos(); place(c, [hp.x + 1.1 - u * 0.2, hp.y - 0.25, hp.z + 1.6 - u * 0.25], [hp.x - 0.05, hp.y - 0.35, hp.z]); }   // his face and pipes as he steps up
     const s = shake(t, (t > 0.45 && t < 0.75) ? 9 : 1.8, 1); c.position.x += s[0]; c.position.y += s[1];
-    return FX({ dof: sg ? { focus: 1.8, aperture: 0.004, maxblur: 0.008 } : undefined, gfx: HOOK(W, H, t, 'NO RIFLE.<br>ONLY BAGPIPES') + (sg ? TAG(c, W, H, pp.pipes.children[0].getWorldPosition(V()), 'BAGPIPES', 60, 250, '#ffd400', C0[0] + 0.2) : '') });
+    return FX({ dof: sg ? { focus: 1.8, aperture: 0.004, maxblur: 0.008 } : undefined, gfx: (T0 < MT + 0.12 ? MAP(W, H, (T0 - A1) / (MT - A1), T0 < MT ? 1 : 1 - (T0 - MT) / 0.12) : '') + HOOK(W, H, T0, 'NO RIFLE.<br>ONLY BAGPIPES') + (sg ? TAG(c, W, H, pp.pipes.children[0].getWorldPosition(V()), 'BAGPIPES', 60, 250, '#ffd400', C0[0] + 0.2) : '') });
   } };
 }
 // 1 the rule: wide on the beach, the piper marches out of the craft into the chaos; label + BANNED stamp
@@ -217,7 +238,7 @@ function m_sniper({ makeStage, W, H }) {
   return { scene: sc, camera: c, update(t) { TT = t; tickW(w, t); pp.root.position.set(-6 + t * 0.9, 0, -4); pp.play(t, { face: Math.PI / 2 });
     sn.root.position.set(-2, 0.15, 16.5); sn.pose('crouch', t, { face: Math.PI, inPlace: true, loop: true }); const hl = sn.hand('l'), hr = sn.hand('r'); rifle.position.copy(hl.clone().lerp(hr, 0.5)); rifle.lookAt(pp.headPos()); rifle.rotateX(Math.PI / 2);
     const sg = SEG(t, C4);
-    if (sg === 0) { const hp = sn.headPos(); place(c, [hp.x + 0.9, hp.y + 0.1, hp.z + 1.2], [hp.x - 0.3, hp.y - 0.15, hp.z - 2]); }   // behind the sniper in the bunker slit
+    if (sg === 0) { const hp = sn.headPos(); const u = easeOut(range(t, 0, C4[0])); place(c, [hp.x + 0.5 - u * 0.2, hp.y + 0.3, 13.0 + u * 0.4], [hp.x, hp.y - 0.05, hp.z]); }   // behind the sniper in the bunker slit
     else { const tg = pp.headPos(); const from = V(-2, 1.4, 14); const dir = tg.clone().sub(from).normalize(); c.fov = 9; place(c, [from.x, from.y, from.z], [tg.x, tg.y - 0.25, tg.z]); }   // through the scope
     return FX({ gfx: (sg ? SCOPE(W, H, eo((t - C4[0]) / 0.2)) : '') + (sg === 0 ? TAG(c, W, H, sn.headPos().add(V(0, 0.2, 0)), 'GERMAN SNIPER', -60, -280, '#ff6a4a', 0.2) : '') });
   } };

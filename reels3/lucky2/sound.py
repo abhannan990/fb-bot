@@ -33,45 +33,36 @@ wood = load(os.path.join(OGA, 'wood_hits.mp3')); WOOD = [2.31, 3.4, 5.43, 10.66,
 def wh(k): return wood[int((WOOD[k] - 0.02) * SR):int((WOOD[k] + 0.55) * SR)]
 forest = load(os.path.join(OGA, 'forest_amb.mp3'))
 
-# beds: battle wind + far guns on Iwo Jima (0-4), engine idle under the tank shots
-loop(fx, wind, 0, B[5] + 0.3, 0.14, 0.3)
-for i, g in [(0, 0.18), (1, 0.14), (3, 0.16), (4, 0.12)]: loop(fx, eng, B[i], B[i] + DU[i], g, 0.15)
-for k in range(9): put(fx, dexp, 0.9 + k * 2.1, 0.18)
-# 0 the charge: bow MG rakes the sand, shells land, running boots
-for k in range(6): put(fx, mg, B[0] + 0.2 + k * 0.7, 0.24, length=0.5)
-put(fx, expl, B[0] + 0.35, 0.5); put(fx, expl, B[0] + 1.6, 0.42)
-for k in range(int(3.6 / 0.3)): put(fx, step, B[0] + 0.1 + k * 0.3, 0.32, length=0.25)
-dexp = load(os.path.join(REC, 'distant_expl.wav'))
-put(fx, dexp, B[0] + 3.67, 0.6)   # slow-mo insert on the mine: one deep muffled hit, steps stop
-for k in range(3): put(fx, step, B[0] + 3.75 + k * 0.85, 0.18, length=0.35)   # slowed footfalls
-# 1 welding the nails on: arc crackle + a fast run of clinks
-loop(fx, fire, B[1] + 0.1, B[2] - 0.1, 0.22, 0.2)
-for k in range(int((DU[1] - 0.4) / 0.16)): put(fx, clink, B[1] + 0.2 + k * 0.16, 0.18 + 0.1 * (k % 3 == 0))
-# 2 the mine: lands on the nails, rattles, slides off, blows up in the sand
-put(fx, mh[0], B[2] + 0.5, 0.9); put(fx, mh[3], B[2] + 0.85, 0.5); put(fx, mh[4], B[2] + 1.3, 0.4); put(fx, slam, B[2] + 1.95, 0.35)
-put(fx, expl, B[2] + 2.75, 0.75)
-# 3 planks slam on, then the track links
-for k, at in enumerate((0.25, 0.42, 0.6)): put(fx, wh(k), B[3] + at, 0.9)
-t1 = DU[3] * 0.42
-for k in range(4): put(fx, mh[k % 3], B[3] + t1 + 0.35 + k * 0.09, 0.55)
-put(fx, slam, B[3] + t1 + 0.5, 0.6)
-# 4 the rescue: fire roaring on Jeannie, shells and MG, Willhite running
-loop(fx, fire, B[4], B[5], 0.4, 0.2)
-for at in (0.35, 1.3, 2.2): put(fx, expl, B[4] + at, 0.5)
-for k in range(5): put(fx, mg, B[4] + 0.1 + k * 0.85, 0.22, length=0.45)
-for k in range(int(DU[4] / 0.32)): put(fx, step, B[4] + 0.2 + k * 0.32, 0.3, length=0.25)
-# 5-6 the forest years: birds and leaves; 6 scan + match
-loop(fx, forest, B[5], B[7] + 0.4, 0.45, 0.5)
-put(fx, bing, B[6] + 0.2, 0.22); put(fx, bing, B[6] + DU[6] * 0.62, 0.5)
-# 7 museum: slow footsteps, then quiet
-for k in range(5): put(fx, step, B[7] + 0.1 + k * 0.42, 0.25, length=0.3)
-put(fx, mh[1], B[7] + 3.1, 0.12)   # his palm on the steel
-
-# music: "The Tread of War" drives the battle; a beat of silence as the war ends; "Solemn March" carries the years and the reunion
-bat = load(os.path.join(OGA, 'tread_of_war.mp3'), 3.0, B[5] + 1.0)
-f0 = int(0.05 * SR); bat[:f0] *= np.linspace(0, 1, f0)[:, None]; put(mus, bat[:int((B[5] - 0.05) * SR)], 0, 0.5, fade=0.35)
-sol = load(os.path.join(OGA, 'solemnmarch.ogg'), 0.0, END - B[5] + 1)
-pf = int(0.8 * SR); sol[:pf] *= np.linspace(0, 1, pf)[:, None]; put(mus, sol, B[5] + 0.4, 0.6, fade=0.6, length=END - B[5])
+# v3 (7 beats): hook nails / charge / danger on a plain tank / welding / mine can't stick / it worked / reunion
+loop(fx, wind, 0, B[6] + 0.3, 0.14, 0.3)
+for i, g in [(0, 0.12), (2, 0.16), (3, 0.12), (4, 0.12), (5, 0.3)]: loop(fx, eng, B[i], B[i] + DU[i], g, 0.15)
+for k in range(11): put(fx, dexp, 0.9 + k * 2.2, 0.16)
+# 0 hook: gliding over the nail points; metal ticks, one heavy settle as we rise
+for k in range(6): put(fx, mh[k % 5], B[0] + 0.2 + k * 0.35, 0.1)
+put(fx, slam, B[0] + 2.45, 0.35)
+# 1 the charge: MG rakes the sand, shells, boots; slow-mo insert on the mine at C0[1]
+for k in range(7): put(fx, mg, B[1] + 0.2 + k * 0.7, 0.22, length=0.5)
+put(fx, expl, B[1] + 0.35, 0.5); put(fx, expl, B[1] + 1.6, 0.42)
+for k in range(int(5.3 / 0.3)): put(fx, step, B[1] + 0.1 + k * 0.3, 0.3, length=0.25)
+put(fx, dexp, B[1] + 5.4, 0.6)
+for k in range(2): put(fx, step, B[1] + 5.5 + k * 0.7, 0.18, length=0.35)
+# 2 danger: the mine clamps flat on bare steel (hard clank), a beat, then it blows
+put(fx, mh[0], B[2] + 0.45, 1.0); put(fx, slam, B[2] + 0.47, 0.5); put(fx, expl, B[2] + DU[2] - 0.55, 0.95)
+# 3 welding the nails on
+loop(fx, fire, B[3] + 0.1, B[4] - 0.1, 0.22, 0.2)
+for k in range(int((DU[3] - 0.4) / 0.16)): put(fx, clink, B[3] + 0.2 + k * 0.16, 0.18 + 0.1 * (k % 3 == 0))
+# 4 the mine lands on the nails, rattles, slides off, blows up in the sand
+put(fx, mh[0], B[4] + 0.5, 0.9); put(fx, mh[3], B[4] + 0.95, 0.5); put(fx, mh[4], B[4] + 1.6, 0.4); put(fx, mh[2], B[4] + 2.3, 0.3); put(fx, slam, B[4] + 3.0, 0.35)
+put(fx, expl, B[4] + 3.9, 0.75)
+# 5 it worked: Lucky rolls out of the smoke
+put(fx, dexp, B[5] + 0.1, 0.4); put(fx, can, B[5] + 1.2, 0.35)
+# 6 museum: slow footsteps, then his palm on the steel
+for k in range(9): put(fx, step, B[6] + 0.1 + k * 0.46, 0.22, length=0.3)
+put(fx, mh[1], B[6] + 4.75, 0.12)
+bat = load(os.path.join(OGA, 'tread_of_war.mp3'), 3.0, B[6] + 1.0)
+f0 = int(0.05 * SR); bat[:f0] *= np.linspace(0, 1, f0)[:, None]; put(mus, bat[:int((B[6] - 0.05) * SR)], 0, 0.5, fade=0.35)
+sol = load(os.path.join(OGA, 'solemnmarch.ogg'), 0.0, END - B[6] + 1)
+pf = int(0.8 * SR); sol[:pf] *= np.linspace(0, 1, pf)[:, None]; put(mus, sol, B[6] + 0.2, 0.6, fade=0.6, length=END - B[6])
 
 os.makedirs(os.path.join(ROOT, 'audio'), exist_ok=True)
 tmp = os.path.join(ROOT, 'audio')

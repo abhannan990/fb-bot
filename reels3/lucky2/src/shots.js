@@ -245,7 +245,7 @@ function l_charge({ makeStage, W, H }) {
   const w = iwo(makeStage, { sunAz: 1.9 }); const c = cam(W > H ? 40 : 46); const d = D(1); const js = japSoldier(w.scene); const mn = MINE(); w.scene.add(mn);
   w.T.rotation.y = Math.PI; w.T.position.set(9.5, 0, 0);   // tank faces -x, toward the runner
   const g = guns(w, [V(-30, 1.2, -1.5), V(-30, 1.6, 2.0), V(-30, 1.0, -3.2)]); const bm1 = greyBoom(boom(w.scene, V(4, 0, -6.5), 1.2, 3)), bm2 = greyBoom(boom(w.scene, V(-2, 0, -7.5), 1.0, 8));
-  const C0 = [2.08, 3.67];
+  const C0 = [2.95, 5.4];
   return { scene: w.scene, camera: c, update(t0) { const sg = SEG(t0, C0); const t = sg < 2 ? t0 : C0[1] + (t0 - C0[1]) * 0.35;   // speed ramp into the insert
     TT = t0; tickW(w, t); w.T.position.x = 9.5 - t * 0.5; w.T.userData.dust(t);
     const x = Math.min(-8 + t * 2.0, w.T.position.x - w.tb.max.x - 2.4); js.root.position.set(x, 0, 0.9); js.pose('fb_sprint', t, { from: 0.2, face: Math.PI / 2, inPlace: true, loop: true });
@@ -264,8 +264,8 @@ function l_weld({ makeStage, W, H }) {
     const m2 = marine(w.T, { hue: MARINE_D }); const dk = surf(w.T, V(w.tb.min.x + 0.9, 8, -0.45), V(0, -1, 0)) || V(w.tb.min.x + 0.9, 1.9, -0.45); m2.root.position.copy(dk); m2.root.traverse(o => { if (o.isMesh) o.userData.noClip = true; });
   const cm = commander(w, 'kn_look');
   const arcs = [0, 1].map(i => { const f = flare(w.scene, [0, 0, 0], 0xb8e0ff, 0.45, 5); return f; }); const sp = [0, 1, 2, 3].map(i => sparkBurst(w.scene, V(0, 0, 0), V(0.3, 1, 0.2), { n: 40, len: 0.6, seed: 3 + i }));
-  const nm = textPlane('LUCKY', 1.2, 0.3, { color: '#f2efe0', font: '900 70px Lab, sans-serif' }); nm.position.copy(SIDE(w, w.tb.max.x - 2.2, 1.55)); w.T.add(nm);
-  const C1 = [3.27];
+  const nm = textPlane('LUCKY', 1.2, 0.3, { color: '#f2efe0', font: '900 70px Lab, sans-serif' }); nm.position.copy(SIDE(w, w.tb.max.x - 3.1, 1.5)).add(V(0, 0, 0.05)); w.T.add(nm);
+  const C1 = [3.3];
   return { scene: w.scene, camera: c, update(t) { TT = t; tickW(w, t); const sg = SEG(t, C1); const k = range(t, 0.15, d - 0.3); P.grow(k);
     m2.pose('q_Interact', (t * 0.8) % 1.6, { from: 0.2, face: Math.PI / 2, inPlace: true, ground: false }); cm.pose('kn_look', t, { from: 0.6, face: Math.PI / 2 + 0.5, ground: false, inPlace: true });
     const front = w.T.localToWorld(V(lerp(w.tb.min.x + 0.4, w.tb.max.x - 1.0, clamp(k * 1.25)), 2.0, Math.sin(t * 7) * 0.4));
@@ -282,7 +282,7 @@ function l_weld({ makeStage, W, H }) {
 function l_mine({ makeStage, W, H }) {
   const w = iwo(makeStage); const c = cam(W > H ? 40 : 46); const d = D(4); const P = porcupine(w); const mn = MINE(); w.scene.add(mn);
   const top = w.T.localToWorld((surf(w.T, V(w.tb.min.x + 1.3, 8, -0.2), V(0, -1, 0)) || V(w.tb.min.x + 1.3, 1.95, -0.2)).add(V(0, 0.17, 0)));
-  const side = V(top.x, 0.08, w.tb.max.z + 1.3); const bm = greyBoom(boom(w.scene, side.clone().add(V(0, 0, 1.2)), 0.9, 6)); const tL = 0.5, tS = 1.9, tB = 2.75;
+  const side = V(top.x, 0.08, w.tb.max.z + 1.3); const bm = greyBoom(boom(w.scene, side.clone().add(V(0, 0, 1.2)), 0.9, 6)); const tL = 0.5, tS = 3.0, tB = 3.9;
   return { scene: w.scene, camera: c, update(t) { TT = t; tickW(w, t);
     const sl = t < tL ? t : tL + (t - tL) * 0.55;   // slow motion after the landing
     if (sl < tL) { const u = sl / tL; mn.position.copy(top).add(V(-0.6 * (1 - u), 1.6 * (1 - u * u), 0.4 * (1 - u))); mn.rotation.set(0.6 * (1 - u), 0, 0.4 * (1 - u)); }
@@ -406,10 +406,10 @@ function l_hook2({ makeStage, W, H }) {
   const w = iwo(makeStage, { sunAz: 2.3 }); const c = cam(W > H ? 40 : 46); const d = D(0); const P = porcupine(w); P.grow(1);
   const top = w.T.localToWorld((surf(w.T, V(w.tb.min.x + 1.2, 8, 0), V(0, -1, 0)) || V(w.tb.min.x + 1.2, 1.95, 0)));
   return { scene: w.scene, camera: c, update(t) { TT = t; tickW(w, t); const u = easeInOut(range(t, 0, d));
-    if (t < 1.25) { const a = range(t, 0, 1.25); place(c, [top.x - 1.4 + a * 2.2, top.y + 0.22, top.z + 0.7 - a * 0.3], [top.x + 0.2 + a * 2.2, top.y + 0.02, top.z - 0.4]); }   // skimming the nail points
-    else { const a = easeOut(range(t, 1.25, d)); place(c, [w.tb.max.x + lerp(1.5, 4.6, a), lerp(2.6, 3.4, a), lerp(2.4, 6.6, a)], [w.tb.max.x - 2.2, 1.4, 0]); }   // rise: the whole tank
+    if (t < 2.4) { const a = range(t, 0, 2.4); place(c, [top.x - 1.4 + a * 2.2, top.y + 0.22, top.z + 0.7 - a * 0.3], [top.x + 0.2 + a * 2.2, top.y + 0.02, top.z - 0.4]); }   // skimming the nail points
+    else { const a = easeOut(range(t, 2.4, d)); place(c, [w.tb.max.x + lerp(1.5, 4.6, a), lerp(2.6, 3.4, a), lerp(2.4, 6.6, a)], [w.tb.max.x - 2.2, 1.4, 0]); }   // rise: the whole tank
     addShake(c, t, 0.8, 1);
-    return IWO({ dof: t < 1.25 ? { focus: 0.9, aperture: 0.01, maxblur: 0.01 } : undefined, gfx: HOOK(W, H, t, 'WHY THE<br>NAILS?') + (t > 1.4 ? TAG(c, W, H, top.clone().add(V(0.4, 0.1, 0)), 'NAILS', -40, 300, '#ffd400', 1.4) : '') });
+    return IWO({ dof: t < 2.4 ? { focus: 0.9, aperture: 0.01, maxblur: 0.01 } : undefined, gfx: HOOK(W, H, t, 'WHY THE<br>NAILS?') + (t > 2.5 ? TAG(c, W, H, top.clone().add(V(0.4, 0.1, 0)), 'NAILS', -40, 300, '#ffd400', 2.5) : '') });
   } };
 }
 // v3 2 the danger: a plain Sherman (no nails); a magnetic mine clamps flat on the roof, the crew inside, then it blows
@@ -423,22 +423,22 @@ function l_danger({ makeStage, W, H }) {
     const k = easeOut(range(t, 0, tB)); place(c, [top.x + lerp(1.6, 2.6, k), top.y + lerp(0.6, 1.3, k), top.z + lerp(2.0, 3.6, k)], [top.x - 0.2, top.y - 0.35, top.z]);
     addShake(c, t, t > tB && t < tB + 0.5 ? 12 : (t > tL && t < tL + 0.15 ? 5 : 0.5), 3);
     const pulse = t > tL ? '' : '';
-    return IWO({ gfx: (t < tB ? TAG(c, W, H, mn.position.clone(), 'STUCK', -60, 300, '#ff6a4a', tL) : '') + (t > tL + 0.5 && t < tB ? TAG(c, W, H, w.T.localToWorld(V(0, 1.2, w.tb.max.z)), '5 MEN INSIDE', 40, -320, '#ffd400', tL + 0.5) : '') + pulse });
+    return IWO({ gfx: (t < tB ? TAG(c, W, H, mn.position.clone(), 'STUCK', -60, 300, '#ff6a4a', tL) : '') + (t > 1.2 && t < tB ? TAG(c, W, H, w.T.localToWorld(V(0, 1.2, w.tb.max.z)), '5 MEN INSIDE', 40, -320, '#ffd400', 1.2) : '') + pulse });
   } };
 }
 // v3 5 it worked: Lucky, nails and all, rolls out of the smoke toward us
 function l_survive({ makeStage, W, H }) {
   const w = iwo(makeStage, { sunAz: 2.3 }); const c = cam(W > H ? 40 : 46); const d = D(5); const P = porcupine(w); P.grow(1);
-  const nm = textPlane('LUCKY', 1.2, 0.3, { color: '#f2efe0', font: '900 70px Lab, sans-serif' }); nm.position.copy(SIDE(w, w.tb.max.x - 2.2, 1.55)); w.T.add(nm);
+  const nm = textPlane('LUCKY', 1.2, 0.3, { color: '#f2efe0', font: '900 70px Lab, sans-serif' }); nm.position.copy(SIDE(w, w.tb.max.x - 3.1, 1.5)).add(V(0, 0, 0.05)); w.T.add(nm);
   const bms = [greyBoom(boom(w.scene, V(-6, 0, -5), 1.1, 4)), greyBoom(boom(w.scene, V(-9, 0, 3), 1.0, 7))];
   return { scene: w.scene, camera: c, update(t) { TT = t; tickW(w, t); w.T.position.x = -3 + t * 1.3; w.T.userData.dust(t); bms[0].set(t + 0.6); bms[1].set(t - 0.4);
     const f = w.T.position.x + w.tb.max.x; place(c, [f + 4.2 - t * 0.6, 1.1, 5.2], [f - 1.6, 1.4, 0.2]); addShake(c, t, 1.6, 2);
-    return IWO({ gfx: BIG(H, 'IT WORKED', t - 0.6) });
+    return IWO({ gfx: BIG(H, 'IT WORKED', t - 0.2) });
   } };
 }
 // 7 2025, museum: Lucky restored under spotlights; Willhite, aged 100, walks up and lays his hand on it
 function l_reunion({ makeStage, W, H }) {
-  const w = field(makeStage, { links: 0 }); const sc = w.scene; const c = cam(W > H ? 40 : 46); const d = D(6); porcupine(w); planks(w).set(1); frontTracks(w).set(1);
+  const w = field(makeStage, { links: 0 }); const sc = w.scene; const c = cam(W > H ? 40 : 46); const d = D(6); porcupine(w);
   sc.children.filter(o => o.isMesh && o.geometry && (o.geometry.type === 'IcosahedronGeometry' || (o.geometry.type === 'BoxGeometry' && o.geometry.parameters.width === 80))).forEach(o => o.visible = false);
   setSky(sc, 0x16181c, 0x22252a, 0x2e3036, 0x2e3036); sc.fog = null; ground(sc, '#4a4c50', '#36383c', { rep: 20, seed: 3, rough: 0.35 });
   sc.children.filter(o => o.isDirectionalLight).forEach(l => l.intensity *= 0.3); sc.children.filter(o => o.isHemisphereLight).forEach(h => h.intensity *= 0.5);
@@ -448,14 +448,14 @@ function l_reunion({ makeStage, W, H }) {
   const eg = textPlane('U.S. MARINES', 4.6, 0.8, { color: '#ffd24a', font: '900 64px Lab, sans-serif' }); eg.position.set(-6.5, 5.2, -8.85); sc.add(eg);
   const brass = new THREE.MeshStandardMaterial({ color: 0xc8a050, metalness: 0.9, roughness: 0.3 }), rope = new THREE.MeshStandardMaterial({ color: 0x8a1a1a, roughness: 0.6 });
   for (let i = 0; i < 6; i++) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1, 10), brass); p.position.set(-9 + i * 2.4, 0.5, 4.2); sc.add(p); if (i < 5) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.4, 6), rope); r.rotation.z = Math.PI / 2; r.position.set(-7.8 + i * 2.4, 0.85, 4.2); sc.add(r); } }
-  const nm = textPlane('LUCKY', 1.2, 0.3, { color: '#f2efe0', font: '900 70px Lab, sans-serif' }); nm.position.copy(SIDE(w, w.tb.max.x - 2.2, 1.55)); w.T.add(nm);
-  const vet = makeReal({ who: 'real_grandpa', height: 1.66, idle: [0.4, 0.2], iris: 0x5a6a7a }); sc.add(vet.root); oldMan(vet); const tA = 1.7;
+  const nm = textPlane('LUCKY', 1.2, 0.3, { color: '#f2efe0', font: '900 70px Lab, sans-serif' }); nm.position.copy(SIDE(w, w.tb.max.x - 3.1, 1.5)).add(V(0, 0, 0.05)); w.T.add(nm);
+  const vet = makeReal({ who: 'real_grandpa', height: 1.66, idle: [0.4, 0.2], iris: 0x5a6a7a }); sc.add(vet.root); oldMan(vet); const tA = 4.2;
   const goal = w.T.localToWorld(V(w.tb.max.x - 1.6, 0, w.tb.max.z + 0.48));
   return { scene: sc, camera: c, update(t) { TT = t; const u = easeOut(range(Math.min(t, tA), 0, tA)); vet.root.position.set(goal.x + lerp(-2.6, 0, u), 0, goal.z + lerp(0.5, 0, u)); vet.root.rotation.y = lerp(-Math.PI / 2, -0.2, easeInOut(range(t, tA - 0.5, tA + 0.3)));
     vet.tick(t); if (t < tA) vet.useClip('walk_in', 0.3 + t * 0.7, 0.7); else vet.useClip('ch_pat', t - tA, 0.8);
     face(vet, t, { smile: t > tA + 0.6 ? 0.45 : 0.1, brow: 0.35 }, 3); vet.root.updateMatrixWorld(true);
     if (t > tA + 0.2) vet.reach('l', V(goal.x + 0.06, lerp(0.95, 1.12, easeOut(range(t, tA + 0.2, tA + 0.9))), goal.z - 0.36));
-    const C7 = [1.7, 3.05, 4.55], sg = SEG(t, C7); const k = easeInOut(range(t, C7[0], C7[1]));
+    const C7 = [2.2, 4.7, 5.95], sg = SEG(t, C7); const k = easeInOut(range(t, C7[0], C7[1]));
     if (sg === 0) { const u = easeOut(range(t, 0, C7[0])); place(c, [goal.x + lerp(7.5, 6.6, u), lerp(2.6, 2.4, u), goal.z + lerp(6.0, 5.2, u)], [goal.x - 1.6, 1.3, goal.z - 1.2]); }   // wide: the museum, Lucky under the lights, he walks in
     else if (sg === 1) place(c, [goal.x + lerp(2.9, 2.3, k), lerp(1.7, 1.6, k), goal.z + lerp(1.5, 1.0, k)], [goal.x - lerp(0.2, 0.3, k), 1.35, goal.z - 0.35]);
     else if (sg === 2) { vet.root.updateMatrixWorld(true); const hp = vet.j.lWr.getWorldPosition(V()); const u = range(t, C7[1], C7[2]); const hd = vet.headPos(); const tg = hp.clone().lerp(hd, 0.45); place(c, [tg.x + 1.5 - u * 0.15, tg.y + 0.15, tg.z + 1.35 - u * 0.15], [tg.x - 0.1, tg.y, tg.z - 0.1]); }   // his hand on the steel
@@ -464,6 +464,6 @@ function l_reunion({ makeStage, W, H }) {
   } };
 }
 const BUILD = [l_hook2, l_charge, l_danger, l_weld, l_mine, l_survive, l_reunion];
-const CUTS = [[1.25], [2.08, 3.67], [], [3.27], [1.9], [], [1.7, 3.05, 4.55]];
+const CUTS = [[2.4], [2.95, 5.4], [], [3.3], [3.0], [], [2.2, 4.7, 5.95]];
 export const SHOTS = BUILD.map((build, i) => ({ start: B(i), end: B(i) + D(i), build, cuts: CUTS[i] }));
 export const BUILDERS = Object.fromEntries(BUILD.map(f => [f.name, f]));

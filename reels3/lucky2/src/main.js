@@ -134,7 +134,23 @@ function getShot(i) {
 }
 
 window.DURATION = DURATION;
+// motion blur (21 Dec): ?mb=K renders K sub-frames across a 180-degree shutter (1/48 s) and averages them on an overlay
+// canvas; sub-frames never reach back across a cut, so cuts stay clean
+const MB = +(new URLSearchParams(location.search).get('mb') || 0);
+let mbCv = null, mbCx = null;
+if (MB > 1) { mbCv = document.createElement('canvas'); mbCv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none';
+  renderer.domElement.after(mbCv); mbCx = mbCv.getContext('2d'); }
 window.renderAt = (t) => {
+  if (MB > 1) {
+    let idx = SHOTS.findIndex(s => t >= s.start && t < s.end); if (idx < 0) idx = SHOTS.length - 1; const def = SHOTS[idx], lt = t - def.start;
+    const lastCut = Math.max(0, ...[0, ...(def.cuts || [])].filter(x => x <= lt)); const t0 = Math.max(def.start + lastCut, t - 1 / 48);
+    const cv = renderer.domElement; if (mbCv.width !== cv.width) { mbCv.width = cv.width; mbCv.height = cv.height; }
+    let r; for (let k = 0; k < MB; k++) { r = renderOne(t0 + (t - t0) * (k / (MB - 1))); mbCx.globalAlpha = 1 / (k + 1); mbCx.drawImage(cv, 0, 0); }
+    mbCx.globalAlpha = 1; return r;   // the last sub-frame is t itself, so captions/labels show t
+  }
+  return renderOne(t);
+};
+const renderOne = (t) => {
   let idx = SHOTS.findIndex(s => t >= s.start && t < s.end);
   if (idx < 0) idx = SHOTS.length - 1;
   const def = SHOTS[idx];
