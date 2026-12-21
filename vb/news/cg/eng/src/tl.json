@@ -1,0 +1,102 @@
+{
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Cologne, Germany. March the sixth, nineteen forty-five.",
+   "start": 0.9,
+   "end": 4.807
+  },
+  {
+   "id": "l2",
+   "text": "In front of the great cathedral, a German Panther tank is waiting in the shadows.",
+   "start": 5.357,
+   "end": 9.878
+  },
+  {
+   "id": "l3",
+   "text": "Minutes ago, it knocked out an American Sherman. Three of the five men inside were killed.",
+   "start": 10.378,
+   "end": 16.142
+  },
+  {
+   "id": "l4",
+   "text": "Now a new American tank comes up the street. An M twenty-six Pershing. One of only twenty in all of Europe.",
+   "start": 16.892,
+   "end": 23.293
+  },
+  {
+   "id": "l5",
+   "text": "Its crew call it Eagle Seven. The gunner is a twenty-one-year-old from Pennsylvania. Clarence Smoyer.",
+   "start": 23.793,
+   "end": 30.043
+  },
+  {
+   "id": "l6",
+   "text": "And in a window above the street, an army cameraman, Jim Bates, is filming.",
+   "start": 30.543,
+   "end": 35.461
+  },
+  {
+   "id": "l7",
+   "text": "The Panther's commander sees the Pershing. He thinks it is a German tank. He holds his fire.",
+   "start": 36.161,
+   "end": 41.787
+  },
+  {
+   "id": "l8",
+   "text": "Smoyer does not. He fires three times.",
+   "start": 42.337,
+   "end": 45.785
+  },
+  {
+   "id": "l9",
+   "text": "Every second was caught on film. This is the story of Eagle Seven, and the duel at the cathedral.",
+   "start": 46.685,
+   "end": 53.027
+  }
+ ],
+ "beats": [
+  {
+   "start": 0.0,
+   "dur": 5.125
+  },
+  {
+   "start": 5.125,
+   "dur": 5.0
+  },
+  {
+   "start": 10.125,
+   "dur": 6.5
+  },
+  {
+   "start": 16.625,
+   "dur": 6.9167
+  },
+  {
+   "start": 23.5417,
+   "dur": 6.75
+  },
+  {
+   "start": 30.2917,
+   "dur": 5.625
+  },
+  {
+   "start": 35.9167,
+   "dur": 6.1666
+  },
+  {
+   "start": 42.0833,
+   "dur": 4.3334
+  },
+  {
+   "start": 46.4167,
+   "dur": 9.625
+  }
+ ],
+ "s3d": {
+  "fps": 24,
+  "dur": 6.5,
+  "xr0": 1.2,
+  "xr1": 2.2
+ }
+}
