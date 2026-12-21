@@ -1,0 +1,99 @@
+{
+ "title": "Why This Tank Was Covered in Nails",
+ "duration": 22.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This American tank was covered in nails. Here's why.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Iwo Jima, 1945. Japanese soldiers ran at American tanks holding magnetic mines.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "One mine stuck on the roof could kill the whole crew inside.",
+   "at": 6.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So the crew of a Sherman named Lucky welded nails all over the roof.",
+   "at": 9.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Now a mine could not lie flat on the steel. It could not stick.",
+   "at": 12.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "It worked. Lucky survived the battle.",
+   "at": 15.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Eighty years later, its driver, Leighton Willhite, aged one hundred, touched it again.",
+   "at": 17.8,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "vet",
+   "text": "That tank was my life.",
+   "at": 21.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.3,
+   "seed": 17
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.12
+  ],
+  "vet": [
+   "a",
+   "am_onyx",
+   0.92
+  ]
+ },
+ "fx": {}
+}
