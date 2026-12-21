@@ -1,0 +1,55 @@
+{
+ "title": "He Sold His Apple Share for $800",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "He sold ten percent of Apple for eight hundred dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1976, Ronald Wayne co-founded Apple with the two Steves.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He even drew the company's very first logo.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But Wayne feared the company's debts could fall on him.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Twelve days later, he sold his share for eight hundred dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Today that ten percent would be worth hundreds of billions.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So why did he sell ten percent of Apple...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
