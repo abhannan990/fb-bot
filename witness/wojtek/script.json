@@ -1,0 +1,74 @@
+{
+ "title": "The Bear Who Joined the Army",
+ "duration": 27.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This Polish soldier had a paybook, a rank, and four paws.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Wojtek. A bear cub that Polish soldiers bought in Iran, in nineteen forty-two.",
+   "at": 3.2,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But British ships banned pets. So the army signed him up as a private.",
+   "at": 7.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "At Monte Cassino in nineteen forty-four, soldiers say he carried crates of shells, and never dropped one.",
+   "at": 12.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "His company made a bear with a shell its badge.",
+   "at": 18.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Corporal Wojtek lived out his days in Edinburgh Zoo, still answering to Polish.",
+   "at": 22.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.03
+  ]
+ },
+ "fx": {}
+}
