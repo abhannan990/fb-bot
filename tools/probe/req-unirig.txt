@@ -1,0 +1,3 @@
+# UniRig auto-rig on the unrigged WW2 US Ranger (21 Dec). Two Spaces running the same app; first one that works wins.
+unirig.py Faisal786U/unirig-api story3/assets/sketchfab/ww2_ranger.glb
+unirig.py Yosun/unirig-api story3/assets/sketchfab/ww2_ranger.glb
