@@ -11,12 +11,12 @@ Photos: free-licence Wikimedia Commons files only, credited by author + licence 
 A fact counts as posted when its hook line is already in a page post.
 
 env: FB_USER_TOKEN, FB_PAGE, HOOK_FONT (Anton ttf), BODY_FONT (Oswald ttf), DRY=1 (render every fact to out/, post nothing),
-     ONLY=id1,id2 (dry: just these), GAP_MIN (default 170), HASHTAGS
+     ONLY=id1,id2 (dry: just these), GAP_MIN (default 170), HASHTAGS, FACTS_FILE (default fb_facts.json; tools/fb_money_facts.json = Finance page)
 """
 import datetime as dt, html, io, json, os, random, re, time, urllib.parse, urllib.request
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-UA = {"User-Agent": "FactCardBot/1.0 (military fact image cards; python-urllib)"}
+UA = {"User-Agent": "FactCardBot/1.0 (fact image cards; python-urllib)"}
 G = "https://graph.facebook.com/v21.0/"
 FREE = re.compile(r"^(CC0|CC BY(-SA)? [\d.]+|CC BY(-SA)?|Public domain|PD.*|No restrictions)", re.I)
 W, H = 1080, 1350
@@ -319,7 +319,7 @@ def fb(path, tok, data=None, ctype=None, **p):
 def main():
     dry = os.environ.get("DRY", "0") == "1"; os.makedirs("out", exist_ok=True)
     fonts = (os.environ.get("HOOK_FONT", "Anton.ttf"), os.environ.get("BODY_FONT", "Oswald.ttf"), os.environ.get("POSTER_FONT", "Outfit.ttf"))
-    facts = [f for f in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fb_facts.json")))["facts"] if not f.get("hold")]
+    facts = [f for f in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get("FACTS_FILE", "fb_facts.json"))))["facts"] if not f.get("hold")]
     if dry:
         only = [x for x in os.environ.get("ONLY", "").split(",") if x]
         for f in facts:
