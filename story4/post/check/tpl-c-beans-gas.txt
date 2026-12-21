@@ -1,0 +1,2 @@
+{"file": "tpl-c-beans-gas.mp4", "dur": 29.17, "fps": 24.0, "frames": 700, "res_med": -0.75, "soft_frac": 0.034, "luma_med": 161.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.72, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 3.95, "first_s_cut": false, "shots": 11, "avg_shot_s": 2.65, "flicker_max": 16.8, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -16.4, "pass": true}
+PASS tpl-c-beans-gas.mp4

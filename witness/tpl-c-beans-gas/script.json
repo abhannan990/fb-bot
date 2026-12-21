@@ -1,0 +1,61 @@
+{
+ "title": "What Beans Really Do Inside Your Gut",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Beans don't make gas, something living inside you does.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Beans are packed with a strange kind of sugar.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Your body has no tool to cut that sugar up.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So it slides through your stomach untouched.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then it reaches your large gut, home to trillions of bacteria.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "For them, it's an all you can eat buffet.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "As they feast, they puff out gas.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So that noise is only your bacteria, saying thanks for dinner.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
