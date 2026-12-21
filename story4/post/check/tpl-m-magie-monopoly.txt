@@ -1,3 +1,4 @@
+blob a25ac2e030-ef3cb243-r previews/reels3/tpl-m-magie-monopoly.mp4
 {"file": "tpl-m-magie-monopoly.mp4", "dur": 29.29, "fps": 24.0, "frames": 703, "res_med": -0.79, "soft_frac": 0.059, "luma_med": 119.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.69, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 4.54, "first_s_cut": false, "shots": 11, "avg_shot_s": 2.66, "flicker_max": 24.9, "ui_text_frac": 0.055, "text_cut_frac": 0.043, "lufs": -14.4, "start_db": -17.0, "pass": true}
 PASS tpl-m-magie-monopoly.mp4
   - warn FLICKER: brightness jump 24.9 without a cut

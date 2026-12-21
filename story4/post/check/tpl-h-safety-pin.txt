@@ -1,2 +1,3 @@
+blob b01e5b8bc0-ef3cb243-r previews/reels3/tpl-h-safety-pin.mp4
 {"file": "tpl-h-safety-pin.mp4", "dur": 24.17, "fps": 24.0, "frames": 580, "res_med": -0.74, "soft_frac": 0.072, "luma_med": 150.1, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.76, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 5.27, "first_s_cut": true, "shots": 14, "avg_shot_s": 1.73, "flicker_max": 9.6, "ui_text_frac": 0.0, "text_cut_frac": 0.021, "lufs": -14.2, "start_db": -17.6, "pass": true}
 PASS tpl-h-safety-pin.mp4

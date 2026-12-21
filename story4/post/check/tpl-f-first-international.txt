@@ -1,2 +1,3 @@
+blob 6b23599da5-ef3cb243-r previews/reels3/tpl-f-first-international.mp4
 {"file": "tpl-f-first-international.mp4", "dur": 23.0, "fps": 24.0, "frames": 552, "res_med": -0.82, "soft_frac": 0.065, "luma_med": 154.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.72, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 5.6, "first_s_cut": true, "shots": 9, "avg_shot_s": 2.56, "flicker_max": 16.8, "ui_text_frac": 0.0, "text_cut_frac": 0.016, "lufs": -14.2, "start_db": -18.0, "pass": true}
 PASS tpl-f-first-international.mp4

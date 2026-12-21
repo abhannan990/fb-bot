@@ -1,2 +1,3 @@
+blob 54c07503a8-ef3cb243-r previews/reels3/tpl-m-wayne-apple.mp4
 {"file": "tpl-m-wayne-apple.mp4", "dur": 28.25, "fps": 24.0, "frames": 678, "res_med": -0.71, "soft_frac": 0.027, "luma_med": 149.1, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.79, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 6.24, "first_s_cut": true, "shots": 13, "avg_shot_s": 2.17, "flicker_max": 14.2, "ui_text_frac": 0.027, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -18.3, "pass": true}
 PASS tpl-m-wayne-apple.mp4

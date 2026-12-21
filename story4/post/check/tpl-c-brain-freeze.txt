@@ -1,3 +1,4 @@
+blob eec7181b4a-ef3cb243-r previews/reels3/tpl-c-brain-freeze.mp4
 {"file": "tpl-c-brain-freeze.mp4", "dur": 21.79, "fps": 24.0, "frames": 523, "res_med": -0.61, "soft_frac": 0.057, "luma_med": 140.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.65, "noisy_frac": 0.0, "still_run_s": 0.17, "first_s_motion": 5.57, "first_s_cut": false, "shots": 9, "avg_shot_s": 2.42, "flicker_max": 21.5, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -13.9, "start_db": -16.0, "pass": true}
 PASS tpl-c-brain-freeze.mp4
   - warn FLICKER: brightness jump 21.5 without a cut

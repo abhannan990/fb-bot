@@ -1,2 +1,3 @@
+blob ab68bea19e-ef3cb243-r previews/reels3/tpl-h-bp-cuff.mp4
 {"file": "tpl-h-bp-cuff.mp4", "dur": 21.17, "fps": 24.0, "frames": 508, "res_med": -0.69, "soft_frac": 0.059, "luma_med": 157.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.76, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 7.3, "first_s_cut": true, "shots": 13, "avg_shot_s": 1.63, "flicker_max": 14.0, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.0, "start_db": -16.5, "pass": true}
 PASS tpl-h-bp-cuff.mp4
