@@ -1,0 +1,55 @@
+{
+ "title": "The World Cup Was Hidden in a Shoebox",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A shoebox once hid the World Cup trophy.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Italy won the cup in 1938, then war came.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Football official Ottorino Barassi feared soldiers would take it.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He moved it from a bank to his home.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It sat in a shoebox under his bed through the war.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In 1950, it came out safe for the World Cup.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So one man's shoebox saved the World Cup...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
