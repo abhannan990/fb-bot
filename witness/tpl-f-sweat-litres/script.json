@@ -1,0 +1,55 @@
+{
+ "title": "Footballers Sweat Out Litres Every Match",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Players can sweat out two litres in one match.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Sweat is how your body dumps heat from working muscles.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Water on your skin evaporates and carries that heat away.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "In hot games, some players lose over three litres.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Lose too much and your legs and brain slow down.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "That's why teams weigh players before and after games.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Because in one match, players can sweat out two litres...",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
