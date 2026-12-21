@@ -176,6 +176,7 @@
 | military.json | sherman-cobra-king-bastogne | PASS |  |
 | military.json | sherman-lucky-v3 | PASS |  |
 | military.json | wojtek-bear-v2 | PASS |  |
+| military.json | frost-fires | PASS |  |
 | rich-or-broke.json | read-janitor-8m | PASS |  |
 | rich-or-broke.json | hetty-green | PASS |  |
 | whatif.json | cherry-v1 | FAIL | SOFT/BLURRY; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.43 s |

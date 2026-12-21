@@ -1,0 +1,5 @@
+blob 9591aaf9a9-ef3cb243-r previews/reels3/frost-fires.mp4
+{"file": "frost-fires.mp4", "dur": 32.25, "fps": 24.0, "frames": 774, "res_med": -0.76, "soft_frac": 0.054, "luma_med": 154.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.98, "noisy_frac": 0.0, "still_run_s": 0.38, "first_s_motion": 11.83, "first_s_cut": false, "shots": 7, "avg_shot_s": 4.61, "flicker_max": 43.3, "ui_text_frac": 0.023, "text_cut_frac": 0.019, "lufs": -14.2, "start_db": -15.3, "pass": true}
+PASS frost-fires.mp4
+  - warn SLOW EDIT: average shot 4.61 s
+  - warn FLICKER: brightness jump 43.3 without a cut
