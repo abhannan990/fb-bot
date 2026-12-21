@@ -1,5 +1,5 @@
-blob d008da3ee3-ef3cb243-r previews/reels3/sherman-lucky-iwo-jima.mp4
-{"file": "sherman-lucky-iwo-jima.mp4", "dur": 33.46, "fps": 24.0, "frames": 803, "res_med": -0.79, "soft_frac": 0.0, "luma_med": 128.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.62, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 3.86, "first_s_cut": false, "shots": 8, "avg_shot_s": 4.18, "flicker_max": 24.9, "ui_text_frac": 0.104, "text_cut_frac": 0.022, "lufs": -14.5, "start_db": -14.7, "pass": true}
+blob b669c09fff-ef3cb243-r previews/reels3/sherman-lucky-iwo-jima.mp4
+{"file": "sherman-lucky-iwo-jima.mp4", "dur": 33.46, "fps": 24.0, "frames": 803, "res_med": -0.79, "soft_frac": 0.0, "luma_med": 85.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 2.77, "noisy_frac": 0.061, "still_run_s": 0.17, "first_s_motion": 7.4, "first_s_cut": false, "shots": 8, "avg_shot_s": 4.18, "flicker_max": 48.8, "ui_text_frac": 0.112, "text_cut_frac": 0.034, "lufs": -14.5, "start_db": -14.7, "pass": true}
 PASS sherman-lucky-iwo-jima.mp4
   - warn SLOW EDIT: average shot 4.18 s
-  - warn FLICKER: brightness jump 24.9 without a cut
+  - warn FLICKER: brightness jump 48.8 without a cut
