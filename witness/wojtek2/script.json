@@ -1,6 +1,6 @@
 {
  "title": "The Bear Who Never Forgot His Soldiers",
- "duration": 24.2,
+ "duration": 27.0,
  "lines": [
   {
    "id": "l1",
@@ -35,7 +35,7 @@
   {
    "id": "l4",
    "who": "narrator",
-   "text": "At Monte Cassino, soldiers say he carried shell crates.",
+   "text": "At Monte Cassino in nineteen forty-four, soldiers say he carried crates of shells, and never dropped one.",
    "at": 11.4,
    "post": 0.05,
    "emo": 0.85,
@@ -46,7 +46,7 @@
    "id": "l5",
    "who": "narrator",
    "text": "After the war, his company broke up. Wojtek went to Edinburgh Zoo.",
-   "at": 14.8,
+   "at": 17.6,
    "post": 0.05,
    "emo": 0.7,
    "cfg": 0.35,
@@ -56,7 +56,7 @@
    "id": "l6",
    "who": "narrator",
    "text": "For years, old soldiers came and called to him in Polish. And he still came to them.",
-   "at": 18.8,
+   "at": 21.6,
    "post": 0.05,
    "emo": 0.75,
    "cfg": 0.35,

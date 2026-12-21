@@ -1,0 +1,8 @@
+Wojtek (Military FB story 1) - all photos public domain, via Wikimedia Commons:
+- p_bear.jpg: "Wojtek the bear.jpg" (Imperial War Museum, PD) https://commons.wikimedia.org/wiki/File:Wojtek_the_bear.jpg
+- p_iran.jpg: "Polish Soldier in Iran wojtek.jpeg" (PD) https://commons.wikimedia.org/wiki/File:Polish_Soldier_in_Iran_wojtek.jpeg
+- p_badge.jpg: "The badge of the 22nd Artillery Support Company of the 2nd Polish Corps.jpg" (PD) https://commons.wikimedia.org/wiki/File:The_badge_of_the_22nd_Artillery_Support_Company_of_the_2nd_Polish_Corps.jpg
+- p_scotland.jpg: "Wojtek at Winfield Aerodrome on Sunwick Farm, near Hutton in Berwickshire after the war.jpg" (PD) https://commons.wikimedia.org/wiki/File:Wojtek_at_Winfield_Aerodrome_on_Sunwick_Farm,_near_Hutton_in_Berwickshire_after_the_war.jpg
+- p_cassino.jpg: "Flagi polska i brytyjska na ruinach klasztoru na Monte Cassino NAC 24-452-15.jpg" (NAC, PD) https://commons.wikimedia.org/wiki/File:Flagi_polska_i_brytyjska_na_ruinach_klasztoru_na_Monte_Cassino_NAC_24-452-15.jpg
+- ne.json: Natural Earth 1:50m countries (public domain)
+- music: "The Tread of War" by Jonathan Shaw (jshaw.co.uk), CC BY 3.0, https://opengameart.org/content/the-tread-of-war-rpg-orchestral-essentials-military-music

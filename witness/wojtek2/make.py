@@ -4,7 +4,8 @@ fed condensed milk from a vodka bottle; British transport ships to Italy banned 
 22nd Artillery Supply Company (2nd Polish Corps) with paybook, rank and serial number; at Monte Cassino 1944 he is said to have carried
 crates of 25-pounder shells; loved beer, ate cigarettes, wrestled soldiers, saluted; 22nd Company demobilised in Scotland 1947, Wojtek to Edinburgh Zoo, visited by former Polish soldiers, still responded to Polish and recognised many of his unit, never dropping one (one British witness account); company emblem = bear carrying a shell; promoted to
 corporal; Edinburgh Zoo from 1947 until death 2 Dec 1963; still responded to Polish.
-python3 witness/wojtek2/make.py"""
+python3 witness/wojtek2/make.py
+VOICE NOTE: line 4 audio is spliced from witness/wojtek (v2 take slurred 'Monte' -> 'Mati'); same voice/settings."""
 import json, os
 H = os.path.dirname(os.path.abspath(__file__))
 N = 'narrator'
@@ -14,7 +15,7 @@ BEATS = [   # v2 (person 21 Dec: reels are only information, nobody rewatches): 
     (0, 3.6, [(0.1, N, 'This Polish soldier loved beer, ate cigarettes, and wrestled his friends for fun.', E(0.95, 0.35, 31))]),
     (1, 4.2, [(0.0, N, 'He was a bear. Wojtek. Bought as a cub in Iran, in nineteen forty-two.', E(0.8))]),
     (2, 3.6, [(0.0, N, 'When British ships banned pets, the army made him a private.', E(0.85))]),
-    (3, 3.4, [(0.0, N, 'At Monte Cassino, soldiers say he carried shell crates.', E(0.85))]),
+    (3, 6.2, [(0.0, N, 'At Monte Cassino in nineteen forty-four, soldiers say he carried crates of shells, and never dropped one.', E(0.85))]),
     (4, 4.0, [(0.0, N, 'After the war, his company broke up. Wojtek went to Edinburgh Zoo.', E(0.7))]),
     (5, 5.4, [(0.0, N, 'For years, old soldiers came and called to him in Polish. And he still came to them.', E(0.75))]),
 ]
