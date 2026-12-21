@@ -6,7 +6,7 @@ related to the post, 2-3 pictures when needed, not the same format every time.
 
 Facts are hand-written and checked by Claude in tools/fb_facts.json (hook, short line on the image, caption text, comment
 question, Commons photo searches). One post per run, at most one every GAP_MIN minutes. Formats rotate (never the same
-twice in a row): hero (1 big photo), split (2 photos + labels), trio (3 photos), stat (photo + huge number).
+twice in a row), every other post in the poster layout the person picked: hero (1 big photo), split (2 photos + labels), trio (3 photos), stat (photo + huge number).
 Photos: free-licence Wikimedia Commons files only, credited by author + licence in the caption (no URLs anywhere).
 A fact counts as posted when its hook line is already in a page post.
 
@@ -183,11 +183,11 @@ def render(fact, pics, fmt, fonts, out):
     im = Image.new("RGB", (W, H), (8, 8, 10)); fy = fact.get("fy", [0.38] * 3)
     if fmt == "hero":
         im.paste(cover(pics[0][0], W, H, fy[0]), (0, 0)); shade(im, 0, 260, 120, 0); shade(im, 640, H, 0, 245)
-        badge(im, fonts); y = hook_block(im, fact["hook"], 800, 1180, fonts); subline(im, fonts, fact["sub"], min(y + 18, 1210))
+        badge(im, fonts); y = hook_block(im, fact["hook"], 800, 1180, fonts); subline(im, fonts, fact["sub"], min(y + 18, 1200), 46)
     elif fmt == "split":
         im.paste(cover(pics[0][0], W, 560, fy[0]), (0, 0)); im.paste(cover(pics[1][0], W, 560, fy[1]), (0, H - 560))
         d = ImageDraw.Draw(im); d.rectangle([0, 556, W, H - 556], fill=(10, 10, 12)); d.rectangle([0, 556, W, 562], fill=YEL); d.rectangle([0, H - 562, W, H - 556], fill=YEL)
-        badge(im, fonts); y = hook_block(im, fact["hook"], 574, H - 574 - 52, fonts, sizes=(92, 84, 76, 70, 64, 58)); subline(im, fonts, fact["sub"], y + 4, 34)
+        badge(im, fonts); y = hook_block(im, fact["hook"], 574, H - 574 - 52, fonts, sizes=(92, 84, 76, 70, 64, 58)); subline(im, fonts, fact["sub"], y + 4, 38)
         labs = fact.get("labels") or []
         if len(labs) > 0 and labs[0]:
             label(im, fonts, labs[0], 30, 470)
@@ -201,7 +201,7 @@ def render(fact, pics, fmt, fonts, out):
         for i, (x, y) in enumerate([(30, 680), (20, 1030), (564, 1030)]):
             if i < len(labs) and labs[i]:
                 label(im, fonts, labs[i], x, y)
-        y = hook_block(im, fact["hook"], 1112, H - 70, fonts, sizes=(84, 76, 70, 64, 58, 52)); subline(im, fonts, fact["sub"], y, 32)
+        y = hook_block(im, fact["hook"], 1112, H - 70, fonts, sizes=(84, 76, 70, 64, 58, 52)); subline(im, fonts, fact["sub"], y, 36)
     else:   # stat
         im.paste(cover(pics[0][0], W, 860, fy[0]), (0, 0)); shade(im, 0, 260, 120, 0); shade(im, 520, 860, 0, 255, (8, 8, 10)); badge(im, fonts)
         d = ImageDraw.Draw(im); n = fact["stat"]; s = 250
@@ -209,7 +209,7 @@ def render(fact, pics, fmt, fonts, out):
             s -= 10
         f = F(fonts[0], s); d.text(((W - d.textlength(n, font=f)) / 2, 640), n, font=f, fill=YEL, stroke_width=8, stroke_fill=(0, 0, 0))
         u = fact.get("unit", ""); fu = F(fonts[1], 54, "Bold"); d.text(((W - d.textlength(u, font=fu)) / 2, 640 + s * 1.2), u, font=fu, fill="white")
-        y = hook_block(im, fact["hook"], 640 + s * 1.2 + 80, H - 110, fonts, sizes=(76, 70, 64, 58, 52)); subline(im, fonts, fact["sub"], y + 6, 32)
+        y = hook_block(im, fact["hook"], 640 + s * 1.2 + 80, H - 110, fonts, sizes=(76, 70, 64, 58, 52)); subline(im, fonts, fact["sub"], y + 6, 36)
     if fact.get("arrow"):
         a = fact["arrow"]; arrow(im, tuple(a[:2]), tuple(a[2:4]))
     d = ImageDraw.Draw(im, "RGBA"); f = F(fonts[1], 26, "Medium"); t = "MILITARY MACHINES 3D"
@@ -217,10 +217,59 @@ def render(fact, pics, fmt, fonts, out):
     im.save(out, quality=94, subsampling=0)
 
 
+CYAN, PRED = (92, 214, 236), (242, 72, 60)
+
+
+def colour_words(txt):
+    """'THE *GAU-8* IS ^LONG^ AND ~FAST~' -> [(word, colour)]: *yellow* ^cyan^ ~red~"""
+    out, col = [], "white"; marks = {"*": YEL, "^": CYAN, "~": PRED}
+    for w in txt.split():
+        if w[0] in marks:
+            col = marks[w[0]]; w = w[1:]
+        end = None
+        core = w.rstrip(".,!?:;'")
+        if core and core[-1] in marks:
+            end = True; w = core[:-1] + w[len(core):]
+        out.append((w, col))
+        if end:
+            col = "white"
+    return out
+
+
+def render_poster(fact, pics, fonts, out):
+    """person's pick (21 Dec reference): big photo(s) on top with rounded bottom corners, black band with a long
+    bold uppercase line, key words in yellow / blue / red"""
+    im = Image.new("RGB", (W, H), (0, 0, 0)); fy = fact.get("fy", [0.38] * 3); d = ImageDraw.Draw(im)
+    ws = colour_words(fact["long"]); band_pad = 46
+    for size in (76, 72, 68, 64, 60, 56, 52, 48):
+        f = F(fonts[2], size, "ExtraBold"); ls = fit(d, ws, f, 960); lh = int(size * 1.22)
+        if len(ls) * lh <= 470:
+            break
+    PH = H - (len(ls) * lh + band_pad * 2 + 20)
+    top = Image.new("RGB", (W, PH), (0, 0, 0))
+    if len(pics) == 1:
+        top.paste(cover(pics[0][0], W, PH, fy[0]), (0, 0))
+    elif len(pics) == 2:
+        top.paste(cover(pics[0][0], 536, PH, fy[0]), (0, 0)); top.paste(cover(pics[1][0], 536, PH, fy[1]), (544, 0))
+    else:
+        top.paste(cover(pics[0][0], 640, PH, fy[0]), (0, 0)); h2 = (PH - 8) // 2
+        top.paste(cover(pics[1][0], 432, h2, fy[1]), (648, 0)); top.paste(cover(pics[2][0], 432, PH - h2 - 8, fy[2]), (648, h2 + 8))
+    mask = Image.new("L", (W, PH), 0); ImageDraw.Draw(mask).rounded_rectangle([0, -60, W - 1, PH - 1], 44, fill=255)
+    im.paste(top, (0, 0), mask)
+    badge(im, fonts, 30, 30)
+    y = PH + band_pad + (H - PH - band_pad * 2 - len(ls) * lh) // 2
+    for ln in ls:
+        x = (W - d.textlength(" ".join(w for w, _ in ln), font=f)) / 2
+        for w, c in ln:
+            d.text((x, y), w, font=f, fill=c); x += d.textlength(w + " ", font=f)
+        y += lh
+    im.save(out, quality=94, subsampling=0)
+
+
 NEED = {"hero": 1, "stat": 1, "split": 2, "trio": 3}
 
 
-def build(fact, fonts, out):
+def build(fact, fonts, out, poster=False):
     fmt = fact["fmt"]; pics = []
     for spec in fact["imgs"]:
         if len(pics) >= NEED[fmt]:
@@ -228,12 +277,16 @@ def build(fact, fonts, out):
         p = photo(spec)
         if p:
             pics.append(p)
-    if len(pics) < NEED[fmt]:   # fall back to a format the photos can fill
+    if poster and pics:
+        fmt = "poster"; pics = pics[:max(1, NEED[fact["fmt"]])]
+        render_poster(fact, pics, fonts, out)
+    elif len(pics) < NEED[fmt]:   # fall back to a format the photos can fill
         fmt = {3: "trio", 2: "split", 1: "stat" if fact.get("stat") else "hero"}.get(len(pics))
         if not fmt:
             print(f"  no photo for {fact['id']}: skipped"); return None
         print(f"  format -> {fmt} ({len(pics)} photos)")
-    render(fact, pics, fmt, fonts, out)
+    if fmt != "poster":
+        render(fact, pics, fmt, fonts, out)
     cred = "; ".join(dict.fromkeys(p[1] for p in pics))
     hook = fact["hook"].replace("*", "")
     cap = f"{hook}\n\n{fact['text']}\n\n{fact['ask']}\n\nPhoto{'s' if len(pics) > 1 else ''}: {cred}\n\n{os.environ.get('HASHTAGS', '#didyouknow #military #history #militaryhistory #army #ww2')}"
@@ -263,16 +316,17 @@ def fb(path, tok, data=None, ctype=None, **p):
 
 def main():
     dry = os.environ.get("DRY", "0") == "1"; os.makedirs("out", exist_ok=True)
-    fonts = (os.environ.get("HOOK_FONT", "Anton.ttf"), os.environ.get("BODY_FONT", "Oswald.ttf"))
+    fonts = (os.environ.get("HOOK_FONT", "Anton.ttf"), os.environ.get("BODY_FONT", "Oswald.ttf"), os.environ.get("POSTER_FONT", "Outfit.ttf"))
     facts = [f for f in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fb_facts.json")))["facts"] if not f.get("hold")]
     if dry:
         only = [x for x in os.environ.get("ONLY", "").split(",") if x]
         for f in facts:
             if only and f["id"] not in only:
                 continue
-            print(f"[{f['id']}] {f['fmt']}"); r = build(f, fonts, f"out/{f['id']}.jpg")
+            print(f"[{f['id']}] {f['fmt']}"); USED.clear(); r = build(f, fonts, f"out/{f['id']}.jpg")
             if r:
                 print(f"  -> {r[0]}")
+            USED.clear(); r = build(f, fonts, f"out/{f['id']}-poster.jpg", poster=True)
         return
     user = os.environ["FB_USER_TOKEN"]; page = os.environ["FB_PAGE"]; gap = int(os.environ.get("GAP_MIN", "170"))
     acc = [a for a in fb("me/accounts", user, fields="id,name,access_token", limit=100).get("data", []) if a["id"] == page]
@@ -294,9 +348,13 @@ def main():
     todo = [f for f in facts if f["id"] not in done]
     if not todo:
         print("all facts posted: add more to tools/fb_facts.json"); return
-    nxt = next((f for f in todo if not last or f["fmt"] != last[0]["fmt"]), todo[0])   # never the same format twice in a row
-    print(f"posting [{nxt['id']}] {nxt['fmt']} ({len(todo) - 1} left after this)")
-    r = build(nxt, fonts, "out/fact.jpg")
+    # every other post uses the person's poster layout; the rest rotate hero/split/trio/stat (never the same twice in a row)
+    poster = len(done) % 2 == 0; prev = facts_fmt = None
+    if not poster and len(done) >= 2:
+        prev = next((hooks[(p.get("message") or "").split("\n", 1)[0].strip()] for p in posts[1:] if (p.get("message") or "").split("\n", 1)[0].strip() in hooks and hooks[(p.get("message") or "").split("\n", 1)[0].strip()]["id"] != last[0]["id"]), None)
+    nxt = next((f for f in todo if poster or not prev or f["fmt"] != prev["fmt"]), todo[0])
+    print(f"posting [{nxt['id']}] {'poster' if poster else nxt['fmt']} ({len(todo) - 1} left after this)")
+    r = build(nxt, fonts, "out/fact.jpg", poster=poster)
     if not r:
         return
     body, ct = multipart({"caption": r[1], "published": "true"}, "fact.jpg", open("out/fact.jpg", "rb").read())
