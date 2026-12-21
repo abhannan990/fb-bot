@@ -61,4 +61,4 @@ jobs:
           mkdir -p previews/cutaway; ls /tmp/fr | wc -l
           ffmpeg -v error -y -framerate $FPS -pattern_type glob -i '/tmp/fr/f_*.png' -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p "previews/cutaway/$NAME.mp4"
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add previews/cutaway && git commit -qm "cutaway: $NAME [skip ci]" && for i in 1 2 3 4; do git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i*5)); done
+          git add --sparse previews/cutaway && git commit -qm "cutaway: $NAME [skip ci]" && for i in 1 2 3 4; do git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i*5)); done
