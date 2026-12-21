@@ -1,0 +1,61 @@
+{
+ "title": "She Invented the Wiper and Earned Nothing",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The woman behind every car wiper earned nothing from it.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "On a snowy day, Mary Anderson was riding a New York tram.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The driver kept stopping to clear the glass by hand.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So she drew a rubber blade, moved by a lever inside.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "In 1903, she got the patent.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "A company told her it wasn't worth selling.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "By 1920, her patent had run out.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Today there's a wiper on every car, and few people know her name.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
