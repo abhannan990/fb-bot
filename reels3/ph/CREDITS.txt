@@ -60,3 +60,7 @@ model/wooden_bucket_01: Poly Haven (polyhaven.com), CC0
 model/barrel_03: Poly Haven (polyhaven.com), CC0
 model/oil_tin: Poly Haven (polyhaven.com), CC0
 model/wooden_axe: Poly Haven (polyhaven.com), CC0
+hdri/qwantani_moonrise_puresky: Poly Haven (polyhaven.com), CC0
+hdri/snow_field_2_puresky: Poly Haven (polyhaven.com), CC0
+model/wooden_crate_01: Poly Haven (polyhaven.com), CC0
+model/metal_jerrycan: Poly Haven (polyhaven.com), CC0

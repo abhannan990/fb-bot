@@ -31,7 +31,8 @@ TL = os.path.join(H, '..', '..', 'previews', 'witness', 'mm7', 'timeline.json')
 if os.path.exists(TL):   # real voice timing -> every beat starts where its line starts (frame grid)
     tl = {l['id']: l for l in json.load(open(TL))['lines']}
     starts = [0.0] + [round(round((tl[f'l{first[i]}']['start'] - 0.05) * 24) / 24, 4) for i in range(1, len(BEATS))]
-    end = round(round((tl[f'l{n}']['end'] + 0.15) * 24) / 24, 4)
+    end = round(round((tl[f'l{n}']['end'] + 2.1) * 24) / 24, 4)
+    starts[7] = round(round((starts[7] - 0.55) * 24) / 24, 4)   # the blast lands ~1.3 s before the last line (no explosion under the words)
     for i, b in enumerate(beats):
         b['start'] = starts[i]; b['dur'] = round((starts[i + 1] if i + 1 < len(beats) else end) - starts[i], 4)
     t = end

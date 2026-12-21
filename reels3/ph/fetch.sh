@@ -10,3 +10,7 @@ for m in tree_small_02 island_tree_02 namaqualand_boulder_02 namaqualand_boulder
 for h in decor_shop old_room lythwood_room cabin auto_service pretville_street; do python3 tools/polyhaven_fetch.py hdri $h 2k; done
 for t in old_wood_floor wood_table_worn concrete_floor_worn_001 asphalt_02; do python3 tools/polyhaven_fetch.py tex $t 2k; done
 for m in plastic_broom dining_table painted_wooden_chair_01 Rockingchair_01 hanging_industrial_lamp metal_trash_can; do python3 tools/polyhaven_fetch.py model $m 1k; done
+# FROZEN no-narration Military sample (reels3/frost, 21 Dec): night snow world
+for t in snow_02 snow_03; do python3 tools/polyhaven_fetch.py tex $t 2k; done
+for h in qwantani_moonrise_puresky snow_field_2_puresky; do python3 tools/polyhaven_fetch.py hdri $h 2k; done
+for m in fir_tree_01 wooden_bucket_01 wooden_crate_01 metal_jerrycan; do python3 tools/polyhaven_fetch.py model $m 1k; done
