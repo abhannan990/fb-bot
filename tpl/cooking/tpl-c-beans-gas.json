@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-c-beans-gas",
+ "channel": "cooking",
+ "title": "What Beans Really Do Inside Your Gut",
+ "description": "Beans contain sugars called raffinose and stachyose, and your body has no enzyme to break them down. They reach the large gut whole, where trillions of bacteria feast on them and give off gas. It is a normal sign that your gut bacteria are being fed.\n\nBeans on toast, yes or no?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "beans",
+  "gut bacteria",
+  "digestion",
+  "food science"
+ ],
+ "look": "mint",
+ "music": {
+  "root": 174,
+  "mode": "major",
+  "bpm": 108
+ },
+ "story": "Why do beans make gas? -> they hold sugars your body can't break down -> the sugars reach the large gut whole, where bacteria eat them -> the bacteria make the gas",
+ "beats": [
+  {
+   "text": "Beans don't make gas, something living inside you does.",
+   "scene": "swap",
+   "a": "box:BEANS",
+   "word": "gas",
+   "b": "emoji:💨",
+   "label": "WHO MAKES GAS?"
+  },
+  {
+   "text": "Beans are packed with a strange kind of sugar.",
+   "scene": "hero",
+   "a": "box:BEANS",
+   "word": "sugar",
+   "tag": "SUGAR"
+  },
+  {
+   "text": "Your body has no tool to cut that sugar up.",
+   "scene": "pair",
+   "a": "scissors",
+   "word": "tool",
+   "b": "box:BEANS",
+   "op": "?"
+  },
+  {
+   "text": "So it slides through your stomach untouched.",
+   "scene": "stamp",
+   "a": "box:BEANS",
+   "word": "untouched",
+   "stamp": "UNTOUCHED",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Then it reaches your large gut, home to trillions of bacteria.",
+   "scene": "zoom",
+   "a": "microscope view",
+   "word": "bacteria",
+   "tag": "TRILLIONS"
+  },
+  {
+   "text": "For them, it's an all you can eat buffet.",
+   "scene": "count",
+   "a": "emoji:🦠",
+   "word": "buffet",
+   "n": 30,
+   "tag": "BUFFET"
+  },
+  {
+   "text": "As they feast, they puff out gas.",
+   "scene": "hero",
+   "a": "emoji:💨",
+   "word": "puff",
+   "tag": "GAS"
+  },
+  {
+   "text": "So that noise is only your bacteria, saying thanks for dinner.",
+   "scene": "swap",
+   "a": "emoji:💨",
+   "word": "thanks",
+   "b": "emoji:🦠"
+  }
+ ]
+}

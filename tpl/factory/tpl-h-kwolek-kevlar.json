@@ -1,0 +1,82 @@
+{
+ "reel": "tpl-h-kwolek-kevlar",
+ "channel": "factory",
+ "title": "The Cloudy Liquid That Stops Bullets",
+ "description": "In the 1960s DuPont chemist Stephanie Kwolek made a thin, cloudy liquid that looked like a bad batch. A coworker first refused to spin it, afraid it would clog his machine. The fibre that came out was about five times stronger than steel of the same weight. It became Kevlar, used in bulletproof vests.\n\nWould you have thrown it away?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "kevlar",
+  "stephanie kwolek",
+  "inventions",
+  "materials"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 165,
+  "mode": "minor",
+  "bpm": 116
+ },
+ "story": "Bad batch? -> 1960s, chemist Stephanie Kwolek made a thin cloudy liquid most would throw away -> a coworker feared it would clog his machine but spun it -> fibres 5x stronger than steel by weight",
+ "beats": [
+  {
+   "text": "This cloudy liquid looked ruined, but it could stop a bullet.",
+   "scene": "swap",
+   "a": "emoji:🧪",
+   "word": "liquid",
+   "b": "emoji:🦺",
+   "label": "RUINED BATCH?"
+  },
+  {
+   "text": "In the 1960s, chemist Stephanie Kwolek was making new fibres.",
+   "scene": "hero",
+   "a": "microscope",
+   "word": "chemist",
+   "tag": "1960S"
+  },
+  {
+   "text": "One batch came out thin and cloudy, like a mistake.",
+   "scene": "stamp",
+   "a": "emoji:🧪",
+   "word": "mistake",
+   "stamp": "BAD BATCH?",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "A coworker feared it would clog his spinning machine.",
+   "scene": "pair",
+   "a": "emoji:🧪",
+   "word": "clog",
+   "b": "metal coil",
+   "op": "->"
+  },
+  {
+   "text": "She kept asking until he gave in and spun it.",
+   "scene": "zoom",
+   "a": "metal coil",
+   "word": "spun",
+   "tag": "SPIN IT"
+  },
+  {
+   "text": "Weight for weight, the thread was five times stronger than steel.",
+   "scene": "pair",
+   "a": "emoji:🧵",
+   "word": "stronger",
+   "b": "metal coil",
+   "op": ">"
+  },
+  {
+   "text": "It became Kevlar, the fibre in bulletproof vests.",
+   "scene": "count",
+   "a": "emoji:🦺",
+   "word": "Kevlar",
+   "n": 20,
+   "tag": "KEVLAR"
+  },
+  {
+   "text": "Thousands of people are alive because she didn't pour it away.",
+   "scene": "swap",
+   "a": "emoji:🧪",
+   "word": "alive",
+   "b": "heart"
+  }
+ ]
+}

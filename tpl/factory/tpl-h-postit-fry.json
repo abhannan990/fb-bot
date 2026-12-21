@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-h-postit-fry",
+ "channel": "factory",
+ "title": "A Glue That Failed Became the Sticky Note",
+ "description": "In 1968 3M scientist Spencer Silver was after a strong glue and got one that barely stuck and peeled off cleanly. Years later his colleague Art Fry, tired of bookmarks falling out of his hymn book, put that glue on paper. Sticky notes went on sale across the United States in 1980.\n\nWhere is your nearest sticky note?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "sticky notes",
+  "spencer silver",
+  "art fry",
+  "inventions"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 112
+ },
+ "story": "A failed glue? -> 1968, Spencer Silver wanted strong glue and made weak glue -> years later Art Fry's bookmarks kept falling out of his hymn book -> weak glue + paper = sticky note",
+ "beats": [
+  {
+   "text": "This failed glue is on your desk right now.",
+   "scene": "swap",
+   "a": "box:GLUE",
+   "word": "glue",
+   "b": "emoji:📒",
+   "label": "FAILED GLUE?"
+  },
+  {
+   "text": "In 1968, Spencer Silver tried to make a very strong glue.",
+   "scene": "hero",
+   "a": "molecule",
+   "word": "strong",
+   "tag": "1968"
+  },
+  {
+   "text": "He got one so weak that you could peel it off.",
+   "scene": "stamp",
+   "a": "box:GLUE",
+   "word": "weak",
+   "stamp": "TOO WEAK",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "For years, nobody knew what to do with it.",
+   "scene": "zoom",
+   "a": "calendar",
+   "word": "nobody",
+   "tag": "NO USE"
+  },
+  {
+   "text": "Then Art Fry's bookmarks kept falling out of his song book.",
+   "scene": "pair",
+   "a": "emoji:📖",
+   "word": "bookmarks",
+   "b": "emoji:🔖",
+   "op": "->"
+  },
+  {
+   "text": "He needed paper that stuck, but didn't tear the page.",
+   "scene": "hero",
+   "a": "emoji:📄",
+   "word": "paper",
+   "tag": "NO TEARING"
+  },
+  {
+   "text": "He remembered the weak glue, and the sticky note was born.",
+   "scene": "count",
+   "a": "emoji:📒",
+   "word": "sticky",
+   "n": 24,
+   "tag": "IT WORKS"
+  },
+  {
+   "text": "Its one big fault was exactly what people wanted.",
+   "scene": "swap",
+   "a": "red x",
+   "word": "fault",
+   "b": "green tick"
+  }
+ ]
+}

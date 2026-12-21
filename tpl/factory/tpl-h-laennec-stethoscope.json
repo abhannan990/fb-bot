@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-h-laennec-stethoscope",
+ "channel": "factory",
+ "title": "A Shy Doctor Rolled Up Paper to Hear a Heart",
+ "description": "In 1816 doctors listened to a heart by pressing an ear to the chest. Rene Laennec felt that was improper with a young woman patient, so he rolled paper into a tube. Her heartbeat came through louder and clearer than ever. He then made a wooden version, the first stethoscope.\n\nHave you ever heard your own heartbeat?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "stethoscope",
+  "rene laennec",
+  "medical history",
+  "inventions"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 196,
+  "mode": "minor",
+  "bpm": 104
+ },
+ "story": "Too shy? -> 1816, doctors pressed an ear on the chest, Rene Laennec felt awkward with a young woman -> he rolled paper into a tube and her heart was louder -> stethoscope",
+ "beats": [
+  {
+   "text": "One awkward doctor rolled up paper and heard a heart.",
+   "scene": "swap",
+   "a": "emoji:📄",
+   "word": "doctor",
+   "b": "heart",
+   "label": "TOO SHY?"
+  },
+  {
+   "text": "In 1816, doctors pressed an ear right on your chest.",
+   "scene": "hero",
+   "a": "emoji:👂",
+   "word": "ear",
+   "tag": "1816"
+  },
+  {
+   "text": "Rene Laennec's patient was a young woman, and he felt embarrassed.",
+   "scene": "stamp",
+   "a": "emoji:😳",
+   "word": "embarrassed",
+   "stamp": "AWKWARD",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "So he rolled some paper into a tube.",
+   "scene": "pair",
+   "a": "emoji:📄",
+   "word": "tube",
+   "b": "emoji:📜",
+   "op": "->"
+  },
+  {
+   "text": "He put one end to her chest and one to his ear.",
+   "scene": "zoom",
+   "a": "heart",
+   "word": "chest",
+   "tag": "LISTEN"
+  },
+  {
+   "text": "The heartbeat was louder than he had ever heard.",
+   "scene": "count",
+   "a": "heart",
+   "word": "louder",
+   "n": 16,
+   "tag": "LOUDER"
+  },
+  {
+   "text": "He built the same thing out of wood.",
+   "scene": "hero",
+   "a": "cardboard box",
+   "word": "wood",
+   "tag": "WOOD"
+  },
+  {
+   "text": "Every stethoscope started with a doctor who was too shy.",
+   "scene": "swap",
+   "a": "emoji:😳",
+   "word": "stethoscope",
+   "b": "emoji:🩺"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "reel": "tpl-h-defib-stop",
+ "channel": "factory",
+ "title": "A Defibrillator Actually Stops Your Heart",
+ "description": "In many cardiac arrests the heart is not still, it quivers and pumps no blood. A defibrillator shock makes nearly all the heart muscle fire at once and go quiet for a moment. That gives the heart's own natural pacemaker a chance to restart a steady beat. In an emergency, call for help and start chest compressions.\n\nDo you know where your nearest one is?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "defibrillator",
+  "aed",
+  "human heart",
+  "how it works"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 122
+ },
+ "story": "It stops it? -> in cardiac arrest the heart often shivers instead of beating -> the shock makes every muscle cell stop at once -> the heart's own pacemaker can then start a clean beat",
+ "beats": [
+  {
+   "text": "That shock machine doesn't start your heart, it stops it.",
+   "scene": "swap",
+   "a": "emoji:⚡",
+   "word": "shock",
+   "b": "heart",
+   "label": "IT STOPS IT?"
+  },
+  {
+   "text": "A healthy heart squeezes in one smooth beat.",
+   "scene": "hero",
+   "a": "heart",
+   "word": "beat",
+   "tag": "BEAT"
+  },
+  {
+   "text": "In many cardiac arrests, it only shivers.",
+   "scene": "stamp",
+   "a": "heart",
+   "word": "shivers",
+   "stamp": "SHIVERING",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Every muscle cell is firing at its own time.",
+   "scene": "count",
+   "a": "emoji:⚡",
+   "word": "firing",
+   "n": 24,
+   "tag": "CHAOS"
+  },
+  {
+   "text": "So no blood gets to the brain.",
+   "scene": "zoom",
+   "a": "brain",
+   "word": "brain",
+   "tag": "NO BLOOD"
+  },
+  {
+   "text": "The shock hits all of those cells at once.",
+   "scene": "pair",
+   "a": "emoji:⚡",
+   "word": "once",
+   "b": "heart",
+   "op": "->"
+  },
+  {
+   "text": "For a moment, everything goes quiet.",
+   "scene": "stamp",
+   "a": "heart",
+   "word": "quiet",
+   "stamp": "SILENCE",
+   "color": "#2b7fd6"
+  },
+  {
+   "text": "In that silence, the heart's own pacemaker can begin again.",
+   "scene": "hero",
+   "a": "heart",
+   "word": "begin",
+   "tag": "RESTART"
+  }
+ ]
+}

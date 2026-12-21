@@ -1,0 +1,82 @@
+{
+ "reel": "tpl-h-anderson-wiper",
+ "channel": "factory",
+ "title": "She Invented the Wiper and Earned Nothing",
+ "description": "On a snowy day in New York, Mary Anderson watched a streetcar driver keep stopping to clear his window by hand. In 1903 she patented a wiper worked by a lever inside. A Canadian firm said it had no real commercial value, her patent ran out in 1920, and she never made money from it.\n\nWho should be more famous than they are?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "mary anderson",
+  "windscreen wiper",
+  "car history",
+  "inventions"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 174,
+  "mode": "minor",
+  "bpm": 106
+ },
+ "story": "She earned nothing? -> on a snowy New York tram Mary Anderson saw the driver keep stopping to clear the glass -> patented a hand-cranked wiper in 1903 -> turned down, patent expired in 1920",
+ "beats": [
+  {
+   "text": "The woman behind every car wiper earned nothing from it.",
+   "scene": "swap",
+   "a": "car",
+   "word": "woman",
+   "b": "purse",
+   "label": "EARNED NOTHING?"
+  },
+  {
+   "text": "On a snowy day, Mary Anderson was riding a New York tram.",
+   "scene": "hero",
+   "a": "emoji:🚋",
+   "word": "snowy",
+   "tag": "NEW YORK"
+  },
+  {
+   "text": "The driver kept stopping to clear the glass by hand.",
+   "scene": "stamp",
+   "a": "emoji:🚋",
+   "word": "stopping",
+   "stamp": "STOP",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "So she drew a rubber blade, moved by a lever inside.",
+   "scene": "pair",
+   "a": "pencil",
+   "word": "rubber",
+   "b": "emoji:📄",
+   "op": "->"
+  },
+  {
+   "text": "In 1903, she got the patent.",
+   "scene": "hero",
+   "a": "gold seal",
+   "word": "patent",
+   "tag": "1903"
+  },
+  {
+   "text": "A company told her it wasn't worth selling.",
+   "scene": "stamp",
+   "a": "envelope",
+   "word": "worth",
+   "stamp": "NO VALUE",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "By 1920, her patent had run out.",
+   "scene": "zoom",
+   "a": "calendar",
+   "word": "1920",
+   "tag": "EXPIRED"
+  },
+  {
+   "text": "Today there's a wiper on every car, and few people know her name.",
+   "scene": "count",
+   "a": "car",
+   "word": "every",
+   "n": 24,
+   "tag": "EVERY CAR"
+  }
+ ]
+}

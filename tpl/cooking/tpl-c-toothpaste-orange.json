@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-c-toothpaste-orange",
+ "channel": "cooking",
+ "title": "Why Toothpaste Ruins Your Orange Juice",
+ "description": "Most toothpaste foams because of a detergent called sodium lauryl sulfate. It dulls the taste buds that sense sweetness and breaks up fatty molecules that normally hold back bitter tastes. So the same juice tastes sharp and bitter until your saliva clears it away.\n\nDo you brush before or after breakfast?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "toothpaste",
+  "orange juice",
+  "taste buds",
+  "food science"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 233,
+  "mode": "minor",
+  "bpm": 120
+ },
+ "story": "Why so bitter? -> toothpaste foam contains a soap called SLS -> it dulls your sweet taste buds and strips the fats that hide bitterness -> juice tastes bitter until saliva resets it",
+ "beats": [
+  {
+   "text": "Toothpaste turns sweet orange juice into something horrible.",
+   "scene": "swap",
+   "a": "emoji:🍊",
+   "word": "sweet",
+   "b": "emoji:🤢",
+   "label": "WHY SO BITTER?"
+  },
+  {
+   "text": "The foam in most toothpaste comes from a kind of soap.",
+   "scene": "hero",
+   "a": "toothpaste tube",
+   "word": "foam",
+   "tag": "SOAP"
+  },
+  {
+   "text": "It spreads over the taste buds on your tongue.",
+   "scene": "zoom",
+   "a": "emoji:👅",
+   "word": "tongue",
+   "tag": "TASTE BUDS"
+  },
+  {
+   "text": "First, it dulls the ones that taste sugar.",
+   "scene": "stamp",
+   "a": "emoji:🍬",
+   "word": "sugar",
+   "stamp": "MUTED",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Then it washes off the fats that hide bitter tastes.",
+   "scene": "pair",
+   "a": "emoji:👅",
+   "word": "fats",
+   "b": "sponge",
+   "op": "+"
+  },
+  {
+   "text": "Now all you get is the sour and the bitter.",
+   "scene": "count",
+   "a": "emoji:🍋",
+   "word": "bitter",
+   "n": 20,
+   "tag": "BITTER"
+  },
+  {
+   "text": "Your spit slowly rinses the soap away.",
+   "scene": "hero",
+   "a": "emoji:💧",
+   "word": "rinses",
+   "tag": "WAIT"
+  },
+  {
+   "text": "The juice never changed, only your tongue did.",
+   "scene": "swap",
+   "a": "emoji:🤢",
+   "word": "tongue",
+   "b": "emoji:🍊"
+  }
+ ]
+}

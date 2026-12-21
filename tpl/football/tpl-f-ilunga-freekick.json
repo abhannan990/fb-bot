@@ -1,0 +1,82 @@
+{
+ "reel": "tpl-f-ilunga-freekick",
+ "channel": "football",
+ "title": "Why He Kicked Away the Other Team's Free Kick",
+ "description": "At the 1974 World Cup, Zaire defender Mwepu Ilunga ran out of the wall and booted away Brazil's free kick. He got a yellow card and people laughed for years. He later said he knew the rules and wanted to be sent off, in protest at officials he said were keeping the players' money.\n\nDid you know the real reason?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "mwepu ilunga",
+  "1974 world cup",
+  "zaire",
+  "football history"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 196,
+  "mode": "minor",
+  "bpm": 118
+ },
+ "story": "Why kick it away? -> 1974 World Cup, Brazil's free kick, Zaire's Mwepu Ilunga ran out and booted it -> people laughed, he got a yellow -> he later said it was a protest over unpaid money",
+ "beats": [
+  {
+   "text": "The defender kicked away a free kick that wasn't his.",
+   "scene": "swap",
+   "a": "football",
+   "word": "defender",
+   "b": "red x",
+   "label": "WHY KICK IT?"
+  },
+  {
+   "text": "It was the 1974 World Cup, and Brazil had the ball.",
+   "scene": "hero",
+   "a": "football",
+   "word": "Brazil",
+   "tag": "1974"
+  },
+  {
+   "text": "Before they could shoot, Zaire's Mwepu Ilunga ran out and booted it.",
+   "scene": "pair",
+   "a": "emoji:👟",
+   "word": "booted",
+   "b": "football",
+   "op": "->"
+  },
+  {
+   "text": "The referee showed him a yellow card.",
+   "scene": "stamp",
+   "a": "rule book",
+   "word": "yellow",
+   "stamp": "YELLOW",
+   "color": "#e0a800"
+  },
+  {
+   "text": "The world laughed, sure that he didn't know the rules.",
+   "scene": "count",
+   "a": "emoji:😂",
+   "word": "laughed",
+   "n": 24,
+   "tag": "LAUGHED"
+  },
+  {
+   "text": "Years later, he said he knew them perfectly.",
+   "scene": "zoom",
+   "a": "rule book",
+   "word": "knew",
+   "tag": "HE KNEW"
+  },
+  {
+   "text": "He said the players' money was being kept from them.",
+   "scene": "pair",
+   "a": "cash stack",
+   "word": "money",
+   "b": "red x",
+   "op": "="
+  },
+  {
+   "text": "He wanted a red card, and the joke was really a protest.",
+   "scene": "hero",
+   "a": "emoji:✊",
+   "word": "protest",
+   "tag": "PROTEST"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "reel": "tpl-f-jimmy-glass",
+ "channel": "football",
+ "title": "The Goalkeeper Whose Goal Saved a Club",
+ "description": "On 8 May 1999 Carlisle United were drawing 1-1 with Plymouth and about to drop out of the Football League. In stoppage time goalkeeper Jimmy Glass, only there on loan, ran up for a corner and scored. Carlisle won 2-1 and stayed up.\n\nWhat is the best last minute goal you have seen?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "jimmy glass",
+  "carlisle united",
+  "goalkeeper goal",
+  "football history"
+ ],
+ "look": "night",
+ "music": {
+  "root": 174,
+  "mode": "major",
+  "bpm": 124
+ },
+ "story": "A keeper scored? -> 8 May 1999, Carlisle were seconds from dropping out of the league -> on-loan keeper Jimmy Glass ran up for a corner -> he scored and kept them up",
+ "beats": [
+  {
+   "text": "A goalkeeper scored the goal that saved his whole club.",
+   "scene": "swap",
+   "a": "glove",
+   "word": "goalkeeper",
+   "b": "goal",
+   "label": "KEEPER SCORED?"
+  },
+  {
+   "text": "In May 1999, Carlisle United had to win their last game.",
+   "scene": "hero",
+   "a": "calendar",
+   "word": "win",
+   "tag": "MUST WIN"
+  },
+  {
+   "text": "It was one all, and the ninety minutes were over.",
+   "scene": "stamp",
+   "a": "stopwatch",
+   "word": "over",
+   "stamp": "TIME UP",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "They were seconds from falling out of the league.",
+   "scene": "zoom",
+   "a": "stopwatch",
+   "word": "seconds",
+   "tag": "SECONDS LEFT"
+  },
+  {
+   "text": "Then they won a corner, and keeper Jimmy Glass ran forward.",
+   "scene": "pair",
+   "a": "glove",
+   "word": "forward",
+   "b": "goal",
+   "op": "->"
+  },
+  {
+   "text": "The whole stadium held its breath as the ball dropped loose.",
+   "scene": "count",
+   "a": "heart",
+   "word": "breath",
+   "n": 20,
+   "tag": "SILENCE"
+  },
+  {
+   "text": "Glass swung his boot and scored.",
+   "scene": "stamp",
+   "a": "goal",
+   "word": "scored",
+   "stamp": "GOAL!",
+   "color": "#1f9d55"
+  },
+  {
+   "text": "He was only there on loan, and he had saved the club.",
+   "scene": "hero",
+   "a": "glove",
+   "word": "saved",
+   "tag": "SAVED"
+  }
+ ]
+}

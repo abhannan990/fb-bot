@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-f-castro-one-arm",
+ "channel": "football",
+ "title": "A One-Armed Man Scored in the First Final",
+ "description": "Hector Castro lost his right forearm in an accident with an electric saw when he was 13. He kept playing, joined Uruguay's national team, and in 1930 scored the last goal of the first World Cup final as Uruguay beat Argentina 4-2.\n\nHad you heard of him before?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "hector castro",
+  "1930 world cup",
+  "uruguay",
+  "football history"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 208,
+  "mode": "minor",
+  "bpm": 110
+ },
+ "story": "One arm? -> Hector Castro lost his forearm to an electric saw at 13 -> he still became a striker for Uruguay -> scored the last goal of the first World Cup final in 1930",
+ "beats": [
+  {
+   "text": "A one-armed striker scored in the first World Cup final.",
+   "scene": "swap",
+   "a": "football",
+   "word": "striker",
+   "b": "emoji:🏆",
+   "label": "ONLY ONE ARM?"
+  },
+  {
+   "text": "Hector Castro was a boy in Uruguay who loved football.",
+   "scene": "hero",
+   "a": "football",
+   "word": "boy",
+   "tag": "URUGUAY"
+  },
+  {
+   "text": "At thirteen, an electric saw took his right forearm.",
+   "scene": "stamp",
+   "a": "emoji:🪚",
+   "word": "saw",
+   "stamp": "AGE 13",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "He went back to the pitch and learned to balance again.",
+   "scene": "pair",
+   "a": "emoji:👟",
+   "word": "balance",
+   "b": "football",
+   "op": "+"
+  },
+  {
+   "text": "In 1930, Uruguay met Argentina in the first ever final.",
+   "scene": "hero",
+   "a": "calendar",
+   "word": "first",
+   "tag": "1930"
+  },
+  {
+   "text": "Near the end it was three two, and Argentina were pushing.",
+   "scene": "zoom",
+   "a": "wall clock",
+   "word": "three",
+   "tag": "3 - 2"
+  },
+  {
+   "text": "Then Castro put the ball in the net.",
+   "scene": "stamp",
+   "a": "goal",
+   "word": "put",
+   "stamp": "4 - 2",
+   "color": "#1f9d55"
+  },
+  {
+   "text": "The boy who lost an arm lifted his country to the World Cup.",
+   "scene": "swap",
+   "a": "emoji:🪚",
+   "word": "lifted",
+   "b": "emoji:🏆"
+  }
+ ]
+}

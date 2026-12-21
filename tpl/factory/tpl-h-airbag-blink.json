@@ -1,0 +1,82 @@
+{
+ "reel": "tpl-h-airbag-blink",
+ "channel": "factory",
+ "title": "An Airbag Opens Faster Than You Can Blink",
+ "description": "When a car crashes, a sensor fires a small charge that makes gas. The bag fills in roughly 30 thousandths of a second, while a blink takes about 100 or more. Vents then let the gas out so your head sinks in instead of bouncing off. It works together with a seat belt.\n\nDid you know it empties as you hit it?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "airbag",
+  "car safety",
+  "how it works",
+  "crash science"
+ ],
+ "look": "night",
+ "music": {
+  "root": 208,
+  "mode": "minor",
+  "bpm": 124
+ },
+ "story": "Faster than a blink? -> a sensor feels the crash -> a tiny charge makes gas that fills the bag in about 30 thousandths of a second -> it is already emptying as your head lands",
+ "beats": [
+  {
+   "text": "Blink once, and an airbag has already saved you.",
+   "scene": "swap",
+   "a": "emoji:👀",
+   "word": "Blink",
+   "b": "emoji:🎈",
+   "label": "QUICKER THAN YOU?"
+  },
+  {
+   "text": "In a crash, your car stops, but your head keeps going.",
+   "scene": "hero",
+   "a": "car",
+   "word": "head",
+   "tag": "CRASH"
+  },
+  {
+   "text": "A tiny sensor feels the stop.",
+   "scene": "zoom",
+   "a": "microscope view",
+   "word": "sensor",
+   "tag": "SENSOR"
+  },
+  {
+   "text": "It fires a small charge that makes a burst of gas.",
+   "scene": "pair",
+   "a": "emoji:💥",
+   "word": "charge",
+   "b": "emoji:💨",
+   "op": "->"
+  },
+  {
+   "text": "The bag fills in about thirty thousandths of a second.",
+   "scene": "count",
+   "a": "emoji:🎈",
+   "word": "thirty",
+   "n": 20,
+   "tag": "0.03 SEC"
+  },
+  {
+   "text": "A blink takes at least three times longer.",
+   "scene": "pair",
+   "a": "emoji:👀",
+   "word": "blink",
+   "b": "emoji:🎈",
+   "op": ">"
+  },
+  {
+   "text": "Then holes let the gas out, so the bag goes soft.",
+   "scene": "stamp",
+   "a": "emoji:🎈",
+   "word": "soft",
+   "stamp": "SOFT",
+   "color": "#2b7fd6"
+  },
+  {
+   "text": "Your head sinks into it, before you even knew you'd crashed.",
+   "scene": "hero",
+   "a": "heart",
+   "word": "sinks",
+   "tag": "SAFE"
+  }
+ ]
+}

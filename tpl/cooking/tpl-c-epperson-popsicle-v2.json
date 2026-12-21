@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-c-epperson-popsicle-v2",
+ "channel": "cooking",
+ "title": "An 11-Year-Old Invented the Popsicle",
+ "description": "In 1905 eleven-year-old Frank Epperson left a cup of soda powder and water outside with a stirring stick in it. The night was freezing and the drink froze to the stick. In 1924 he patented his frozen treat, and later sold the rights.\n\nWhich flavour is the best?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "popsicle",
+  "frank epperson",
+  "ice lolly",
+  "food history"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 116
+ },
+ "story": "A kid's accident? -> 1905, Frank Epperson left soda with a stirring stick outside -> it froze overnight -> he patented it in 1924",
+ "beats": [
+  {
+   "text": "This kid invented the popsicle by leaving his drink outside.",
+   "scene": "swap",
+   "a": "emoji:🥤",
+   "word": "kid",
+   "b": "emoji:🍭",
+   "label": "KID'S ACCIDENT?"
+  },
+  {
+   "text": "In 1905, Frank Epperson was eleven, mixing soda powder and water.",
+   "scene": "hero",
+   "a": "soda can",
+   "word": "eleven",
+   "tag": "AGE 11"
+  },
+  {
+   "text": "He left the cup outside, with the stirring stick still in it.",
+   "scene": "pair",
+   "a": "emoji:🥤",
+   "word": "stick",
+   "b": "pencil",
+   "op": "+"
+  },
+  {
+   "text": "That night was freezing cold.",
+   "scene": "zoom",
+   "a": "freezer",
+   "word": "freezing",
+   "tag": "FREEZING"
+  },
+  {
+   "text": "By morning, the drink was stuck solid to the stick.",
+   "scene": "stamp",
+   "a": "emoji:🧊",
+   "word": "solid",
+   "stamp": "SOLID",
+   "color": "#2b7fd6"
+  },
+  {
+   "text": "He pulled it out and licked it.",
+   "scene": "hero",
+   "a": "emoji:👅",
+   "word": "licked",
+   "tag": "YUM"
+  },
+  {
+   "text": "In 1924 he patented it, and later sold the rights.",
+   "scene": "count",
+   "a": "emoji:🍭",
+   "word": "patented",
+   "n": 24,
+   "tag": "1924"
+  },
+  {
+   "text": "All because one boy forgot to bring in his drink.",
+   "scene": "swap",
+   "a": "emoji:🍭",
+   "word": "forgot",
+   "b": "emoji:🥤"
+  }
+ ]
+}

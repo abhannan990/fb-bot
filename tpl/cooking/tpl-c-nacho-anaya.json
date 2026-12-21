@@ -1,0 +1,82 @@
+{
+ "reel": "tpl-c-nacho-anaya",
+ "channel": "cooking",
+ "title": "Nachos Are Named After a Real Man",
+ "description": "In 1943 a group of American army wives came to the Victory Club in Piedras Negras, Mexico, when the cook was away. Ignacio Anaya, known as Nacho, melted cheese over fried tortilla pieces and added jalapeno. The dish went on the menu as Nacho's Especiales.\n\nWhat is the best nacho topping?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "nachos",
+  "ignacio anaya",
+  "mexican food",
+  "food history"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 118
+ },
+ "story": "Who is Nacho? -> 1943 in Piedras Negras, Mexico, hungry guests and no cook -> Ignacio 'Nacho' Anaya melted cheese on tortilla chips with jalapeno -> menu called it Nacho's Special",
+ "beats": [
+  {
+   "text": "Nacho was a real man, and he had no cook.",
+   "scene": "swap",
+   "a": "emoji:👨",
+   "word": "Nacho",
+   "b": "emoji:🧀",
+   "label": "WHO IS NACHO?"
+  },
+  {
+   "text": "In 1943, hungry guests walked into a restaurant in Mexico.",
+   "scene": "hero",
+   "a": "plate",
+   "word": "guests",
+   "tag": "1943"
+  },
+  {
+   "text": "The kitchen was empty, because the cook had gone out.",
+   "scene": "stamp",
+   "a": "stove knob",
+   "word": "empty",
+   "stamp": "NO COOK",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "So Ignacio Anaya grabbed fried tortillas and cheese.",
+   "scene": "pair",
+   "a": "potato chip",
+   "word": "cheese",
+   "b": "emoji:🧀",
+   "op": "+"
+  },
+  {
+   "text": "He melted it all under the grill.",
+   "scene": "zoom",
+   "a": "oven",
+   "word": "melted",
+   "tag": "MELT"
+  },
+  {
+   "text": "Then he put a slice of hot pepper on every piece.",
+   "scene": "count",
+   "a": "emoji:🫑",
+   "word": "pepper",
+   "n": 18,
+   "tag": "PEPPER"
+  },
+  {
+   "text": "The guests loved it and asked what it was called.",
+   "scene": "hero",
+   "a": "heart",
+   "word": "loved",
+   "tag": "LOVED IT"
+  },
+  {
+   "text": "Ignacio's nickname was Nacho, so it became Nacho's Special.",
+   "scene": "pair",
+   "a": "emoji:👨",
+   "word": "nickname",
+   "b": "emoji:🧀",
+   "op": "="
+  }
+ ]
+}

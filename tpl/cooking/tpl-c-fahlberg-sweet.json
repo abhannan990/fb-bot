@@ -1,0 +1,82 @@
+{
+ "reel": "tpl-c-fahlberg-sweet",
+ "channel": "cooking",
+ "title": "Dirty Hands at Dinner Found a Sweetener",
+ "description": "In the late 1870s chemist Constantin Fahlberg noticed at dinner that his bread tasted strangely sweet. It came from his own hands, which he had not washed after work. He went back and tasted what was in his lab dishes until he found it. It was saccharin, hundreds of times sweeter than sugar. Never taste anything in a lab.\n\nDo you use sweetener or sugar?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "saccharin",
+  "constantin fahlberg",
+  "sweetener",
+  "food history"
+ ],
+ "look": "night",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 106
+ },
+ "story": "Why was his bread sweet? -> chemist Constantin Fahlberg went home from the lab without washing his hands -> he traced the taste back by licking his lab glassware -> it was saccharin",
+ "beats": [
+  {
+   "text": "His bread tasted sweet, but nobody had added sugar.",
+   "scene": "swap",
+   "a": "loaf of bread",
+   "word": "bread",
+   "b": "emoji:🍬",
+   "label": "SWEET BREAD?"
+  },
+  {
+   "text": "Constantin Fahlberg was a chemist, home from a day at the lab.",
+   "scene": "hero",
+   "a": "emoji:🧪",
+   "word": "chemist",
+   "tag": "1870S"
+  },
+  {
+   "text": "The sweetness was coming from his own fingers.",
+   "scene": "zoom",
+   "a": "emoji:✋",
+   "word": "fingers",
+   "tag": "HIS FINGERS"
+  },
+  {
+   "text": "He had forgotten to wash his hands.",
+   "scene": "stamp",
+   "a": "sink",
+   "word": "forgotten",
+   "stamp": "NOT WASHED",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "So he ran back and tasted everything on his bench.",
+   "scene": "pair",
+   "a": "emoji:👅",
+   "word": "tasted",
+   "b": "emoji:🧪",
+   "op": "->"
+  },
+  {
+   "text": "That could easily have killed him.",
+   "scene": "stamp",
+   "a": "emoji:💀",
+   "word": "killed",
+   "stamp": "DEADLY",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "One dish held saccharin, hundreds of times sweeter than sugar.",
+   "scene": "count",
+   "a": "emoji:🍬",
+   "word": "sweeter",
+   "n": 30,
+   "tag": "300X"
+  },
+  {
+   "text": "A famous sweetener began with one unwashed dinner.",
+   "scene": "swap",
+   "a": "emoji:✋",
+   "word": "began",
+   "b": "loaf of bread"
+  }
+ ]
+}

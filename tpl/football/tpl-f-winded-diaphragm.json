@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-f-winded-diaphragm",
+ "channel": "football",
+ "title": "Hit in the Stomach? Why You Can't Breathe",
+ "description": "A hard ball to the belly can make your diaphragm, the breathing muscle under your lungs, go into a cramp. For a moment it can't pull air in, which feels frightening. It usually relaxes by itself within a minute or two. Get medical help if the pain or trouble breathing does not pass.\n\nHas a ball ever knocked the wind out of you?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "winded",
+  "diaphragm",
+  "football body",
+  "human body"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 116
+ },
+ "story": "Why can't you breathe? -> a ball to the belly shocks nerves behind the stomach -> the diaphragm cramps and stops pulling air -> it relaxes by itself, usually within a minute or two",
+ "beats": [
+  {
+   "text": "One ball to the belly and your breathing just stops.",
+   "scene": "swap",
+   "a": "football",
+   "word": "ball",
+   "b": "emoji:😮",
+   "label": "CAN'T BREATHE?"
+  },
+  {
+   "text": "Under your lungs sits a wide muscle called the diaphragm.",
+   "scene": "hero",
+   "a": "emoji:🫁",
+   "word": "lungs",
+   "tag": "DIAPHRAGM"
+  },
+  {
+   "text": "When it pulls down, air rushes into your lungs.",
+   "scene": "pair",
+   "a": "emoji:💨",
+   "word": "air",
+   "b": "emoji:🫁",
+   "op": "->"
+  },
+  {
+   "text": "A hard shot hits the bundle of nerves behind your stomach.",
+   "scene": "zoom",
+   "a": "football",
+   "word": "nerves",
+   "tag": "NERVES HIT"
+  },
+  {
+   "text": "The shock makes that breathing muscle cramp.",
+   "scene": "stamp",
+   "a": "muscle fibres",
+   "word": "cramp",
+   "stamp": "CRAMP",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "You try to breathe in, but nothing moves.",
+   "scene": "hero",
+   "a": "emoji:🫁",
+   "word": "nothing",
+   "tag": "STUCK"
+  },
+  {
+   "text": "Usually, within a minute or two, the cramp lets go.",
+   "scene": "count",
+   "a": "stopwatch",
+   "word": "minute",
+   "n": 6,
+   "tag": "WAIT"
+  },
+  {
+   "text": "Then the air comes back, and so do you.",
+   "scene": "swap",
+   "a": "emoji:😮",
+   "word": "air",
+   "b": "emoji:🫁"
+  }
+ ]
+}

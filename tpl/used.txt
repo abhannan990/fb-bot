@@ -130,3 +130,28 @@ markets | tpl-m-newton-bubble | Isaac Newton Lost a Fortune on Shares
 markets | tpl-m-ponzi-coupons | Ponzi Promised 50% Profit in 45 Days
 markets | tpl-m-rockefeller-dimes | Why Rockefeller Handed Strangers Dimes
 markets | tpl-m-wayne-apple | He Sold His Apple Share for $800
+markets | tpl-m-thomas-password | Two Guesses Left to Save 7,002 Bitcoin
+markets | tpl-m-sanders-kfc | He Was Broke at 65, Then Sold KFC
+markets | tpl-m-macgregor-poyais | He Sold Land in a Made-Up Country
+markets | tpl-m-wells-monte-carlo | The Gambler Who Emptied the Casino Table
+markets | tpl-m-drake-oil | He Found Oil First and Ended Up Poor
+markets | tpl-m-fenn-treasure | The Poem That Hid a Million Dollar Chest
+football | tpl-f-ilunga-freekick | Why He Kicked Away the Other Team's Free Kick
+football | tpl-f-kaiser-never-played | A Footballer for 10 Years, With No Matches
+football | tpl-f-jimmy-glass | The Goalkeeper Whose Goal Saved a Club
+football | tpl-f-castro-one-arm | A One-Armed Man Scored in the First Final
+football | tpl-f-winded-diaphragm | Hit in the Stomach? Why You Can't Breathe
+football | tpl-f-freeze-spray | What That Magic Spray Does to Your Leg
+cooking | tpl-c-ando-noodles | He Built Instant Noodles in a Garden Shed
+cooking | tpl-c-nacho-anaya | Nachos Are Named After a Real Man
+cooking | tpl-c-fahlberg-sweet | Dirty Hands at Dinner Found a Sweetener
+cooking | tpl-c-kellogg-flakes | Forgotten Dough Became Breakfast Cereal
+cooking | tpl-c-toothpaste-orange | Why Toothpaste Ruins Your Orange Juice
+cooking | tpl-c-beans-gas | What Beans Really Do Inside Your Gut
+factory | tpl-h-postit-fry | A Glue That Failed Became the Sticky Note
+factory | tpl-h-anderson-wiper | She Invented the Wiper and Earned Nothing
+factory | tpl-h-kwolek-kevlar | The Cloudy Liquid That Stops Bullets
+factory | tpl-h-laennec-stethoscope | A Shy Doctor Rolled Up Paper to Hear a Heart
+factory | tpl-h-defib-stop | A Defibrillator Actually Stops Your Heart
+factory | tpl-h-airbag-blink | An Airbag Opens Faster Than You Can Blink
+cooking | tpl-c-epperson-popsicle-v2 | An 11-Year-Old Invented the Popsicle

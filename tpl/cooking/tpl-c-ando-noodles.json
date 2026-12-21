@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-c-ando-noodles",
+ "channel": "cooking",
+ "title": "He Built Instant Noodles in a Garden Shed",
+ "description": "After the war Momofuku Ando saw people in Osaka queue in the cold for a bowl of noodles. Working in a shed behind his house, he found that frying noodles in hot oil drives out the water and leaves tiny holes. In 1958 he launched instant noodles that hot water brings back to life.\n\nWhat do you add to your instant noodles?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "momofuku ando",
+  "instant noodles",
+  "ramen",
+  "food history"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 110
+ },
+ "story": "Noodles from a shed? -> Momofuku Ando saw hungry people queue for ramen after the war -> worked in a shed until frying noodles in oil dried them -> 1958, noodles ready with hot water",
+ "beats": [
+  {
+   "text": "A garden shed gave the world instant noodles.",
+   "scene": "swap",
+   "a": "house",
+   "word": "shed",
+   "b": "emoji:🍜",
+   "label": "MADE IN A SHED?"
+  },
+  {
+   "text": "After the war, Momofuku Ando saw hungry people queue for soup.",
+   "scene": "hero",
+   "a": "emoji:🍜",
+   "word": "queue",
+   "tag": "JAPAN"
+  },
+  {
+   "text": "He wanted noodles that needed only hot water.",
+   "scene": "pair",
+   "a": "emoji:🍜",
+   "word": "hot",
+   "b": "fire",
+   "op": "+"
+  },
+  {
+   "text": "In his shed, batch after batch went wrong.",
+   "scene": "stamp",
+   "a": "emoji:🍝",
+   "word": "wrong",
+   "stamp": "FAILED",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Then he dropped noodles into hot oil.",
+   "scene": "zoom",
+   "a": "frying pan",
+   "word": "oil",
+   "tag": "HOT OIL"
+  },
+  {
+   "text": "The water burst out and left tiny holes behind.",
+   "scene": "count",
+   "a": "emoji:💧",
+   "word": "water",
+   "n": 24,
+   "tag": "TINY HOLES"
+  },
+  {
+   "text": "Hot water could run back into those holes and soften them.",
+   "scene": "hero",
+   "a": "kitchen timer",
+   "word": "soften",
+   "tag": "2 MINUTES"
+  },
+  {
+   "text": "In 1958, his shed noodles went on sale, and nobody had to queue.",
+   "scene": "swap",
+   "a": "house",
+   "word": "sale",
+   "b": "emoji:🍜"
+  }
+ ]
+}

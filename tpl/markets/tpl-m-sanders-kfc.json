@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-m-sanders-kfc",
+ "channel": "markets",
+ "title": "He Was Broke at 65, Then Sold KFC",
+ "description": "Harland Sanders ran a busy restaurant in Corbin, Kentucky, until a new highway took the traffic away. He sold up in the mid 1950s, aged about 65, and lived on a small pension while driving from restaurant to restaurant offering his fried chicken recipe. In 1964 he sold the company for 2 million dollars, and his face is still on the bucket.\n\nWould you start again at 65?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "colonel sanders",
+  "kfc history",
+  "money story",
+  "business story"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 116
+ },
+ "story": "Broke at 65? -> a new highway killed Harland Sanders' restaurant -> he drove around selling his chicken recipe to other restaurants -> sold the company for $2 million in 1964",
+ "beats": [
+  {
+   "text": "At sixty-five, Colonel Sanders had almost nothing left.",
+   "scene": "swap",
+   "a": "cash stack",
+   "word": "Colonel",
+   "b": "emoji:🍗",
+   "label": "BROKE AT 65?"
+  },
+  {
+   "text": "He ran a busy restaurant beside a road in Kentucky.",
+   "scene": "hero",
+   "a": "emoji:🍗",
+   "word": "restaurant",
+   "tag": "KENTUCKY"
+  },
+  {
+   "text": "Then a new highway took the cars away.",
+   "scene": "stamp",
+   "a": "car",
+   "word": "highway",
+   "stamp": "GONE",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "He sold up, put his chicken recipe in the car and drove.",
+   "scene": "zoom",
+   "a": "car",
+   "word": "recipe",
+   "tag": "RECIPE"
+  },
+  {
+   "text": "Restaurants paid him a nickel for each chicken they sold.",
+   "scene": "count",
+   "a": "emoji:🍗",
+   "word": "chicken",
+   "n": 24,
+   "tag": "5 CENTS EACH"
+  },
+  {
+   "text": "In 1964, he sold the company for two million dollars.",
+   "scene": "hero",
+   "a": "cash stack",
+   "word": "million",
+   "tag": "$2 MILLION"
+  },
+  {
+   "text": "Today, his face is on every bucket.",
+   "scene": "swap",
+   "a": "car",
+   "word": "bucket",
+   "b": "emoji:🍗"
+  }
+ ]
+}

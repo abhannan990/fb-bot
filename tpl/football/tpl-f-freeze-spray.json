@@ -1,0 +1,82 @@
+{
+ "reel": "tpl-f-freeze-spray",
+ "channel": "football",
+ "title": "What That Magic Spray Does to Your Leg",
+ "description": "The spray physios use on a kicked leg is a very cold liquid. It turns to gas the moment it lands and takes heat from the skin, which numbs the nerves for a short time. It does not heal anything, so a real injury still needs rest and a proper check.\n\nDid you think it was medicine?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "freeze spray",
+  "football physio",
+  "sports injury",
+  "human body"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 165,
+  "mode": "major",
+  "bpm": 112
+ },
+ "story": "Magic spray? -> it is a cold liquid that turns to gas on the skin -> that steals heat and numbs the pain nerves -> the injury is still there, only the pain signal is quiet",
+ "beats": [
+  {
+   "text": "A hurt player gets sprayed, then runs like nothing happened.",
+   "scene": "swap",
+   "a": "emoji:🤕",
+   "word": "hurt",
+   "b": "emoji:🏃",
+   "label": "MAGIC SPRAY?"
+  },
+  {
+   "text": "The can holds a liquid that boils at a very low temperature.",
+   "scene": "hero",
+   "a": "box:SPRAY",
+   "word": "liquid",
+   "tag": "LIQUID"
+  },
+  {
+   "text": "On warm skin, it turns to gas in an instant.",
+   "scene": "pair",
+   "a": "emoji:🦵",
+   "word": "gas",
+   "b": "emoji:💨",
+   "op": "->"
+  },
+  {
+   "text": "That steals heat, so the skin turns icy cold.",
+   "scene": "zoom",
+   "a": "emoji:🥶",
+   "word": "icy",
+   "tag": "ICY COLD"
+  },
+  {
+   "text": "Cold nerves send weaker pain signals to the brain.",
+   "scene": "stamp",
+   "a": "brain",
+   "word": "weaker",
+   "stamp": "NUMB",
+   "color": "#2b7fd6"
+  },
+  {
+   "text": "For a few minutes, the kick hardly hurts.",
+   "scene": "count",
+   "a": "stopwatch",
+   "word": "minutes",
+   "n": 5,
+   "tag": "MINUTES"
+  },
+  {
+   "text": "But nothing has been healed.",
+   "scene": "stamp",
+   "a": "emoji:🦵",
+   "word": "healed",
+   "stamp": "NOT HEALED",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "The magic isn't in the leg, it's in what the brain can't feel.",
+   "scene": "hero",
+   "a": "brain",
+   "word": "brain",
+   "tag": "NO PAIN"
+  }
+ ]
+}

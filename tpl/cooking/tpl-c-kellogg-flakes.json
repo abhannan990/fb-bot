@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-c-kellogg-flakes",
+ "channel": "cooking",
+ "title": "Forgotten Dough Became Breakfast Cereal",
+ "description": "In 1894 the Kellogg brothers ran the kitchen of a health centre in Battle Creek, Michigan. Boiled wheat was left out and went stale. They rolled it anyway and each grain came out as its own thin flake, which they toasted. Will Kellogg later did the same with corn and built a cereal company.\n\nMilk first or cereal first?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "corn flakes",
+  "kellogg",
+  "breakfast",
+  "food history"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 208,
+  "mode": "major",
+  "bpm": 114
+ },
+ "story": "Flakes by mistake? -> 1894, the Kellogg brothers left boiled wheat sitting out -> it went stale, they rolled it anyway and each grain became a flake -> later done with corn",
+ "beats": [
+  {
+   "text": "Someone forgot the wheat, and breakfast changed forever.",
+   "scene": "swap",
+   "a": "clock",
+   "word": "forgot",
+   "b": "emoji:🥣",
+   "label": "STALE BREAKFAST?"
+  },
+  {
+   "text": "In 1894, the Kellogg brothers cooked for patients in Michigan.",
+   "scene": "hero",
+   "a": "emoji:🌾",
+   "word": "brothers",
+   "tag": "1894"
+  },
+  {
+   "text": "A pot of boiled wheat was left out and went stale.",
+   "scene": "stamp",
+   "a": "emoji:🌾",
+   "word": "stale",
+   "stamp": "STALE",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Throwing it away cost money, so they rolled it anyway.",
+   "scene": "pair",
+   "a": "emoji:🌾",
+   "word": "rolled",
+   "b": "plate",
+   "op": "->"
+  },
+  {
+   "text": "Every single grain came out as its own thin flake.",
+   "scene": "count",
+   "a": "potato chip",
+   "word": "flake",
+   "n": 30,
+   "tag": "FLAKES"
+  },
+  {
+   "text": "They toasted the flakes until they were crisp.",
+   "scene": "zoom",
+   "a": "oven",
+   "word": "toasted",
+   "tag": "TOASTED"
+  },
+  {
+   "text": "The patients asked for more.",
+   "scene": "hero",
+   "a": "emoji:🥣",
+   "word": "more",
+   "tag": "MORE!"
+  },
+  {
+   "text": "Later they tried corn, and a mistake filled every breakfast bowl.",
+   "scene": "swap",
+   "a": "emoji:🌽",
+   "word": "corn",
+   "b": "emoji:🥣"
+  }
+ ]
+}

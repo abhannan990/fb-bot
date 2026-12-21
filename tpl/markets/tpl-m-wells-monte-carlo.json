@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-wells-monte-carlo",
+ "channel": "markets",
+ "title": "The Gambler Who Emptied the Casino Table",
+ "description": "In 1891 Charles Wells won so much at Monte Carlo that his table ran out of money, which is called breaking the bank. He said he had an infallible system. In January 1892 he returned and lost about 100,000 francs, and in 1893 a London court jailed him for fraud.\n\nDo you believe anyone can beat a casino?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "charles wells",
+  "monte carlo",
+  "casino history",
+  "money story"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 220,
+  "mode": "minor",
+  "bpm": 120
+ },
+ "story": "Broke the bank? -> Charles Wells won so much in 1891 that the table ran out of cash -> he claimed a secret system, came back in 1892 and lost about 100,000 francs -> jailed for fraud",
+ "beats": [
+  {
+   "text": "One gambler emptied the casino table.",
+   "scene": "swap",
+   "a": "emoji:🎰",
+   "word": "gambler",
+   "b": "cash stack",
+   "label": "BROKE THE BANK?"
+  },
+  {
+   "text": "In 1891, Charles Wells walked into Monte Carlo.",
+   "scene": "hero",
+   "a": "emoji:🎩",
+   "word": "Wells",
+   "tag": "1891"
+  },
+  {
+   "text": "He won so much that his table ran out of cash.",
+   "scene": "count",
+   "a": "coin pile",
+   "word": "won",
+   "n": 16,
+   "tag": "BROKE THE BANK"
+  },
+  {
+   "text": "He said his system couldn't fail, and came back.",
+   "scene": "pair",
+   "a": "money bag",
+   "word": "back",
+   "b": "emoji:🎰",
+   "op": "->"
+  },
+  {
+   "text": "This time, he lost about a hundred thousand francs.",
+   "scene": "stamp",
+   "a": "money bag",
+   "word": "lost",
+   "stamp": "LOST IT",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "A year later, he was in prison for cheating investors.",
+   "scene": "hero",
+   "a": "jail bars",
+   "word": "prison",
+   "tag": "FRAUD"
+  },
+  {
+   "text": "The only system that never fails belongs to the casino.",
+   "scene": "swap",
+   "a": "jail bars",
+   "word": "casino",
+   "b": "emoji:🎰"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-drake-oil",
+ "channel": "markets",
+ "title": "He Found Oil First and Ended Up Poor",
+ "description": "In 1859 Edwin Drake drilled for oil in Titusville, Pennsylvania, while locals called it Drake's Folly. He struck oil at about 69 feet and set off an oil rush. He never patented his drilling method and lost his savings in oil speculation. Pennsylvania later voted him 1,500 dollars a year.\n\nShould he have been rich?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "edwin drake",
+  "oil history",
+  "first oil well",
+  "money story"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 108
+ },
+ "story": "Oil made him poor? -> Edwin Drake drilled for oil in 1859 while people laughed -> struck oil at 69 feet but never patented his method -> lost his savings, state gave him a pension",
+ "beats": [
+  {
+   "text": "He struck oil first, and it left him poor.",
+   "scene": "swap",
+   "a": "gas tank",
+   "word": "oil",
+   "b": "purse",
+   "label": "OIL BUT BROKE?"
+  },
+  {
+   "text": "In 1859, Edwin Drake drilled in Pennsylvania.",
+   "scene": "hero",
+   "a": "shovel",
+   "word": "drilled",
+   "tag": "1859"
+  },
+  {
+   "text": "People laughed and called it Drake's Folly.",
+   "scene": "stamp",
+   "a": "emoji:😂",
+   "word": "laughed",
+   "stamp": "FOLLY",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "At sixty-nine feet, black oil rose up the hole.",
+   "scene": "zoom",
+   "a": "gas tank",
+   "word": "oil",
+   "tag": "69 FEET"
+  },
+  {
+   "text": "But Drake never patented his way of drilling.",
+   "scene": "pair",
+   "a": "law book",
+   "word": "patented",
+   "b": "red x",
+   "op": "="
+  },
+  {
+   "text": "Then he lost his savings betting on oil.",
+   "scene": "stamp",
+   "a": "piggy bank",
+   "word": "lost",
+   "stamp": "EMPTY",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "In the end, the state gave him a small pension, out of thanks.",
+   "scene": "hero",
+   "a": "envelope",
+   "word": "pension",
+   "tag": "$1,500 A YEAR"
+  }
+ ]
+}

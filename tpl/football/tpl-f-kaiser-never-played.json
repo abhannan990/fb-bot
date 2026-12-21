@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-f-kaiser-never-played",
+ "channel": "football",
+ "title": "A Footballer for 10 Years, With No Matches",
+ "description": "Carlos Henrique Raposo, known as Kaiser, joined several big Brazilian clubs in the 1980s and by his own account never played a proper match. He faked injuries and used a toy phone to fake calls from other clubs. Told to go on for Bangu, he started a fight with fans and was sent off before he played. Most of the story comes from Kaiser himself.\n\nGenius or cheat?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "carlos kaiser",
+  "football con man",
+  "brazil football",
+  "football stories"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 122
+ },
+ "story": "Pro with no games? -> Carlos Kaiser joined big Brazilian clubs in the 1980s but couldn't play well -> faked injuries and phone calls -> sent on, he fought fans and got a red card first",
+ "beats": [
+  {
+   "text": "This footballer had a ten year career and never played.",
+   "scene": "swap",
+   "a": "football",
+   "word": "footballer",
+   "b": "red x",
+   "label": "ZERO MATCHES?"
+  },
+  {
+   "text": "Carlos Kaiser signed for big clubs in Brazil in the 1980s.",
+   "scene": "hero",
+   "a": "pen",
+   "word": "signed",
+   "tag": "SIGNED"
+  },
+  {
+   "text": "His secret was that he wasn't good enough.",
+   "scene": "stamp",
+   "a": "football",
+   "word": "secret",
+   "stamp": "NO GOOD",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "So in training, he grabbed his leg and faked an injury.",
+   "scene": "pair",
+   "a": "emoji:🦵",
+   "word": "faked",
+   "b": "emoji:🤕",
+   "op": "="
+  },
+  {
+   "text": "He even used a toy phone to fake calls from other clubs.",
+   "scene": "zoom",
+   "a": "phone",
+   "word": "phone",
+   "tag": "TOY PHONE"
+  },
+  {
+   "text": "One day, his club boss ordered him onto the pitch.",
+   "scene": "hero",
+   "a": "stopwatch",
+   "word": "ordered",
+   "tag": "GO ON"
+  },
+  {
+   "text": "Warming up, he picked a fight with fans and was sent off.",
+   "scene": "stamp",
+   "a": "emoji:🥊",
+   "word": "sent",
+   "stamp": "RED CARD",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "That's his own story, and he never had to kick a ball.",
+   "scene": "swap",
+   "a": "red x",
+   "word": "kick",
+   "b": "football"
+  }
+ ]
+}

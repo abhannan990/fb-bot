@@ -1,0 +1,82 @@
+{
+ "reel": "tpl-m-macgregor-poyais",
+ "channel": "markets",
+ "title": "He Sold Land in a Made-Up Country",
+ "description": "In the 1820s Gregor MacGregor told people in Britain he ruled Poyais, a rich country in Central America, and sold them land there. About 250 settlers sailed out and found untouched jungle. At least 180 of them died. MacGregor was later tried in France and found not guilty.\n\nWould you have checked the map first?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "gregor macgregor",
+  "poyais",
+  "con man",
+  "money history"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 165,
+  "mode": "minor",
+  "bpm": 104
+ },
+ "story": "A fake country? -> Gregor MacGregor invented Poyais and sold its land in the 1820s -> about 250 people sailed there and found jungle -> at least 180 died and he was never convicted",
+ "beats": [
+  {
+   "text": "This man invented a whole country, then sold it.",
+   "scene": "swap",
+   "a": "emoji:📜",
+   "word": "invented",
+   "b": "money bag",
+   "label": "A FAKE COUNTRY?"
+  },
+  {
+   "text": "Gregor MacGregor said he ruled a land called Poyais.",
+   "scene": "hero",
+   "a": "emoji:👑",
+   "word": "ruled",
+   "tag": "POYAIS"
+  },
+  {
+   "text": "He promised mansions, and sold land to families.",
+   "scene": "pair",
+   "a": "house",
+   "word": "mansions",
+   "b": "cash stack",
+   "op": "="
+  },
+  {
+   "text": "About 250 people packed up and sailed there.",
+   "scene": "count",
+   "a": "emoji:⛵",
+   "word": "sailed",
+   "n": 20,
+   "tag": "250 PEOPLE"
+  },
+  {
+   "text": "They found no town at all, only jungle.",
+   "scene": "stamp",
+   "a": "emoji:🌴",
+   "word": "jungle",
+   "stamp": "NO TOWN",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "At least 180 of them died.",
+   "scene": "zoom",
+   "a": "candle",
+   "word": "died",
+   "tag": "180 DIED"
+  },
+  {
+   "text": "MacGregor went on trial, and walked free.",
+   "scene": "stamp",
+   "a": "jail bars",
+   "word": "free",
+   "stamp": "NOT GUILTY",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Their new country had only ever existed on paper.",
+   "scene": "hero",
+   "a": "emoji:📜",
+   "word": "paper",
+   "tag": "FAKE"
+  }
+ ]
+}

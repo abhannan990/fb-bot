@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-fenn-treasure",
+ "channel": "markets",
+ "title": "The Poem That Hid a Million Dollar Chest",
+ "description": "Around 2010 art dealer Forrest Fenn hid a chest of gold and jewels in the Rocky Mountains and published a poem with the clues. Many thousands of people searched and five died looking. In June 2020 Jack Stuef found it in Wyoming, and Fenn died three months later.\n\nWould you have gone looking?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "forrest fenn",
+  "treasure hunt",
+  "hidden gold",
+  "money story"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 208,
+  "mode": "minor",
+  "bpm": 114
+ },
+ "story": "A real treasure map? -> Forrest Fenn hid a chest of gold in the Rockies and wrote a poem -> thousands searched for ten years, five died -> Jack Stuef found it in Wyoming in 2020",
+ "beats": [
+  {
+   "text": "This poem led to a real chest of gold.",
+   "scene": "swap",
+   "a": "emoji:📜",
+   "word": "poem",
+   "b": "treasure chest",
+   "label": "REAL TREASURE?"
+  },
+  {
+   "text": "Forrest Fenn hid a million dollars in the Rocky Mountains.",
+   "scene": "hero",
+   "a": "emoji:🗻",
+   "word": "hid",
+   "tag": "$1 MILLION+"
+  },
+  {
+   "text": "His only clues were in a poem of twenty-four lines.",
+   "scene": "pair",
+   "a": "emoji:📜",
+   "word": "clues",
+   "b": "magnifier",
+   "op": "+"
+  },
+  {
+   "text": "Thousands of people searched for years.",
+   "scene": "count",
+   "a": "emoji:🥾",
+   "word": "searched",
+   "n": 30,
+   "tag": "10 YEARS"
+  },
+  {
+   "text": "Five of them died looking.",
+   "scene": "stamp",
+   "a": "candle",
+   "word": "died",
+   "stamp": "5 DIED",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "In 2020, Jack Stuef finally found it in Wyoming.",
+   "scene": "hero",
+   "a": "shovel",
+   "word": "found",
+   "tag": "FOUND"
+  },
+  {
+   "text": "Three months later Fenn died, his poem finally solved.",
+   "scene": "swap",
+   "a": "treasure chest",
+   "word": "solved",
+   "b": "emoji:📜"
+  }
+ ]
+}
