@@ -10,8 +10,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests && python vb/news/zm/photos.py
-      - run: |
+      - run: pip install -q requests && timeout 480 python -u vb/news/zm/photos.py
+        continue-on-error: true
+      - if: always()
+        run: |
           git config user.name "research-bot"; git config user.email "actions@users.noreply.github.com"
           git add vb/news/zm/ph; git commit -qm "zm photos [skip ci]" || true
           for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

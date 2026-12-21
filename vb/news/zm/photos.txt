@@ -1,8 +1,6 @@
 File:Bundesarchiv Bild 146-1971-033-09, Volkssturm-Ausbildung mit Panzer V (Panther) (cropped).jpg
 File:Bundesarchiv Bild 146-1971-033-09, Volkssturm-Ausbildung mit Panzer V (Panther).jpg
 File:Haft-Hohlladung granare 3kg.jpg
-Category:Hafthohlladung
-Category:Zimmerit
+Hafthohlladung
 Bundesarchiv Tiger Zimmerit
-Bundesarchiv Panzer VI Tiger Russland 1944
-Bundesarchiv Panther Zimmerit 1944
+Bundesarchiv Panther Zimmerit

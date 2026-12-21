@@ -6,8 +6,8 @@ os.makedirs("vb/news/zm/ph", exist_ok=True); out = []; seen = set()
 for q in qs:
     time.sleep(2); ps = dict(action="query", format="json", prop="imageinfo", iiprop="url|extmetadata|size", iiurlwidth=1600)
     if q.startswith("File:"): ps.update(titles=q)
-    elif q.startswith("Category:"): ps.update(generator="categorymembers", gcmtitle=q, gcmtype="file", gcmlimit=40)
-    else: ps.update(generator="search", gsrsearch=f"filetype:bitmap {q}", gsrnamespace=6, gsrlimit=20)
+    elif q.startswith("Category:"): ps.update(generator="categorymembers", gcmtitle=q, gcmtype="file", gcmlimit=15)
+    else: ps.update(generator="search", gsrsearch=f"filetype:bitmap {q}", gsrnamespace=6, gsrlimit=8)
     for k in range(4):
         try: r = requests.get(API, headers=H, timeout=30, params=ps).json(); break
         except Exception as e: print("retry", e); time.sleep(10)
@@ -17,10 +17,14 @@ for q in qs:
         if p["title"] in seen or not ii.get("thumburl"): continue
         seen.add(p["title"]); n = len(out)
         for k in range(4):
-            try: img = requests.get(ii["thumburl"], headers=H, timeout=60); assert img.status_code == 200; open(f"vb/news/zm/ph/{n:02d}.jpg", "wb").write(img.content); break
-            except Exception as e: print("dl retry", e); time.sleep(6)
+            try:
+                img = requests.get(ii["thumburl"], headers=H, timeout=40)
+                if img.status_code == 429: w = int(img.headers.get("retry-after", "20") or 20); print("429 wait", w, flush=True); time.sleep(min(w, 40)); continue
+                assert img.status_code == 200, img.status_code; open(f"vb/news/zm/ph/{n:02d}.jpg", "wb").write(img.content); time.sleep(1.5); break
+            except Exception as e: print("dl retry", e, flush=True); time.sleep(5)
         else: continue
         out.append(dict(n=n, q=q, title=p["title"], license=lic, w=ii.get("width"), h=ii.get("height"), page=ii.get("descriptionurl"),
                         credit=re.sub("<[^>]+>", "", md.get("Artist", {}).get("value", ""))[:120], desc=re.sub("<[^>]+>", "", md.get("ImageDescription", {}).get("value", ""))[:200]))
-        print(n, lic, p["title"][:100])
+        print(n, lic, p["title"][:100], flush=True)
+        json.dump(out, open("vb/news/zm/ph/list.json", "w"), indent=1)
 json.dump(out, open("vb/news/zm/ph/list.json", "w"), indent=1)
