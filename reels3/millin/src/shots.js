@@ -247,7 +247,7 @@ function m_sniper({ makeStage, W, H }) {
 function m_mad({ makeStage, W, H }) {
   const w = sword(makeStage); const sc = w.scene; const c = cam(W > H ? 40 : 46); const d = D(5); const pp = piper(sc);
   return { scene: sc, camera: c, update(t) { TT = t; tickW(w, t); pp.root.position.set(-1 + t * 0.9, 0, -4); pp.play(t + 3, { face: Math.PI / 2 });
-    const hp = pp.headPos(); const u = easeOut(range(t, 0, d)); place(c, [hp.x + 1.9 - u * 0.5, hp.y - 0.35, hp.z + 1.4 - u * 0.3], [hp.x, hp.y - 0.3, hp.z]);
+    const hp = pp.headPos(); const u = easeOut(range(t, 0, d)); place(c, [hp.x + 2.6 - u * 0.4, hp.y - 0.05, hp.z + 2.3 - u * 0.3], [hp.x, hp.y - 0.05, hp.z]);   // face sits below the BIG text
     return FX({ gfx: BIG(H, "\"HE'S MAD!\"", t - 0.3) });
   } };
 }
