@@ -8,3 +8,4 @@ Story complete: How did the richest woman in America live? -> one black dress, t
 - 23.6-26.3 1905 portrait, "DIED 1916", $100,000,000+ counter. OK.
 - 26.3-34.0 newspaper clipping of Hetty and Sylvia, pull back, 64 gift tiles fly in, "FROM ONE BLACK DRESS / TO 64 GIFTS", 2 s hold + music fade. OK (person: video ended suddenly -> 2.2 s tail added).
 Sound: voice 26.1 dB median above bed, 0.6% windows < 10 dB, -14.1 LUFS. ASR check: words clear after re-voice ("rule"->"secret", "lent it"->"loaned the city").
+- Gate fixes 21 Dec: number cards moved to the top (were under the Reels buttons), closing line moved above the bottom zone, map labels/stamp kept inside the frame, quote signature dropped, film grain at full 1080 detail. reelcheck PASS.

@@ -56,7 +56,7 @@ const MAP = paper(MW, MH, (x, w, h) => {
     x.fillStyle = '#efe7d6'; x.fill(); x.strokeStyle = 'rgba(40,40,40,.45)'; x.lineWidth = 2; x.stroke();
   }
   x.font = '600 30px Mono'; x.fillStyle = 'rgba(30,30,30,.55)'; x.textAlign = 'center';
-  for (const [n, lo, la] of [['MASSACHUSETTS', -72.0, 42.45], ['NEW YORK', -74.8, 42.7], ['CONNECTICUT', -72.75, 41.65], ['NEW JERSEY', -74.65, 40.2], ['ATLANTIC OCEAN', -71.2, 40.3]]) { const [a, b] = mxy(lo, la); x.fillText(n, a, b); }
+  for (const [n, lo, la] of [['MASSACHUSETTS', -72.35, 42.45], ['NEW YORK', -74.8, 42.7], ['NEW JERSEY', -74.65, 40.2], ['ATLANTIC OCEAN', -72.3, 40.3]]) { const [a, b] = mxy(lo, la); x.fillText(n, a, b); }
   x.strokeStyle = 'rgba(20,20,20,.6)'; x.lineWidth = 6; x.strokeRect(3, 3, w - 6, h - 6);
 });
 const PIN = { bedford: mxy(-70.93, 41.64), nyc: mxy(-73.99, 40.72), hoboken: mxy(-74.03, 40.745) };
@@ -66,7 +66,6 @@ const QUOTE = ['"I buy when things are low', 'and nobody wants them.', 'I keep t
 const QCARD = paper(QW, QH, (x, w, h) => {
   x.fillStyle = '#2a2622'; x.font = '600 58px Serif'; x.textAlign = 'left';
   QUOTE.forEach((l, i) => x.fillText(l, 80, 170 + i * 105));
-  x.font = '600 34px Mono'; x.fillStyle = 'rgba(40,36,30,.7)'; x.fillText('HETTY GREEN', 80, 640);
 });
 
 // ---------- the table: objects in world units (1 unit = 1 px at zoom 1) ----------
@@ -78,10 +77,10 @@ function put(name, im, x, y, w, rot = 0, kind = 'photo') {
 put('hetty1897', A.hetty1897, 0, 0, 520, -0.03);
 put('map', MAP, 700, -40, 640, 0.02, 'paper');
 put('hoboken', A.hoboken, 1420, 420, 500, -0.04);
-put('quote', QCARD, 700, 560, 560, -0.02, 'paper');
-put('wallst', A.wallst1907, 20, 760, 600, 0.03);
-put('hetty1905', A.hetty1905, 1450, 1060, 430, 0.04);
-put('sylvia', A.sylvia, 820, 1120, 420, -0.03);
+put('quote', QCARD, 760, 900, 560, -0.02, 'paper');
+put('wallst', A.wallst1907, -20, 1040, 600, 0.03);
+put('hetty1905', A.hetty1905, 1460, 1260, 430, 0.04);
+put('sylvia', A.sylvia, 1480, 1900, 420, -0.03);
 const ORDER = ['hetty1897', 'map', 'hoboken', 'quote', 'wallst', 'hetty1905', 'sylvia'];
 // point inside an object (u,v in 0..1 of its picture) -> world
 function at(name, u, v) { const o = O[name], c = Math.cos(o.rot), s = Math.sin(o.rot); const dx = (u - 0.5) * o.w, dy = (v - 0.5) * o.h; return [o.x + dx * c - dy * s, o.y + dx * s + dy * c]; }
@@ -129,10 +128,10 @@ function pinLabel(x, p, text, k, up = -1, len = 120, side = 0) {
   x.save(); x.strokeStyle = SIG; x.fillStyle = SIG; x.lineWidth = 3;
   x.beginPath(); x.arc(sx, sy, 7, 0, 7); x.fill(); x.beginPath(); x.arc(sx, sy, 15 + 4 * Math.sin(k * 9), 0, 7); x.stroke();
   x.beginPath(); x.moveTo(sx, sy + up * 16); x.lineTo(sx, ey); x.stroke();
-  x.font = '700 34px Mono'; const tw = x.measureText(text).width; const wipe = eout((k - 0.15) * 2.5);
+  x.font = '700 34px Mono'; const tw = x.measureText(text).width; const wipe = clamp(eout(clamp((k - 0.3) * 3.0)));
   let tx = sx - tw / 2 + side; tx = clamp(tx, 30, W - 30 - tw - 28);
   const ty = up < 0 ? ey - 58 : ey + 6;
-  plate(x, tx - 14, ty, (tw + 28) * wipe, 54, wipe ? 1 : 0);
+  if (wipe > 0.03) plate(x, tx - 14, ty, (tw + 28) * wipe, 54);
   x.save(); x.beginPath(); x.rect(tx - 14, ty, (tw + 28) * wipe, 54); x.clip(); x.fillStyle = '#fff'; x.fillText(text, tx, ty + 39); x.restore();
   x.restore();
 }
@@ -218,34 +217,33 @@ S[3] = { cam: (k, b) => keyed([[0, { ...pt(at('quote', 0.5, 0.45)), z: 1.0, r: 0
     const u = seg(k, 0.7, 1.3), v = seg(k, 2.0, 2.6);
     underline(x, 'quote', 170 / QH, 0.07, 0.78, u); underline(x, 'quote', 275 / QH, 0.07, 0.62, u);
     underline(x, 'quote', 380 / QH, 0.07, 0.82, v * 0.5); 
-    pinLabel(x, at('quote', 0.92, 0.1), 'HER SECRET', seg(k, 0.3, 1.0), -1, 70, -70);
-    reading(x, 980, 'KEEP', 'CASH READY', 'so she could buy in a panic', seg(k, 2.0, 2.3));
+    pinLabel(x, at('quote', 0.92, 0.1), 'HER SECRET', seg(k, 0.3, 1.0) * (1 - seg(k, 1.8, 2.0)), -1, 70, -70);
+    reading(x, 130, 'KEEP', 'CASH READY', 'so she could buy in a panic', seg(k, 2.0, 2.3));
   } };
 // 4 PANIC OF 1907: loupe on the Wall Street crowd, then into the photograph, then the $1.1M reading counts up
-S[4] = { cam: (k, b) => keyed([[0, { ...pt(at('quote', 0.4, 0.6)), z: 1.1, r: 0.02 }], [0.6, { ...pt(at('wallst', 0.5, 0.5)), z: 1.05, r: -0.03 }], [b.d, { ...pt(at('wallst', 0.52, 0.5)), z: 1.15, r: -0.03 }]], k),
+S[4] = { cam: (k, b) => keyed([[0, { ...pt(at('wallst', 0.5, 0.5)), z: 1.05, r: -0.03 }], [b.d, { ...pt(at('wallst', 0.52, 0.5)), z: 1.15, r: -0.03 }]], k),
   draw(x, k, b) {
     const land = seg(k, 0.6, 1.05), grow = ss(seg(k, 1.4, 2.4));
     if (grow < 1) loupe(x, at('wallst', 0.5, 0.6), lerp(140, 900, grow), lerp(2.0, 1.15, grow), land);
     if (grow > 0) intoPhoto(x, 'wallst', grow, seg(k, 1.4, b.d));
     pinLabel(x, at('wallst', 0.5, 0.2), 'WALL STREET, 1907', seg(k, 0.9, 1.6) * (1 - seg(k, 2.2, 2.5)), -1, 60);
-    if (k > 2.4) { const c = seg(k, 3.3, 4.6); reading(x, 960, 'LOAN TO NEW YORK CITY', money(eout(c) * 1100000), 'Panic of 1907', seg(k, 3.3, 3.6)); }
+    if (k > 2.4) { const c = seg(k, 3.3, 4.6); reading(x, 130, 'LOAN TO NEW YORK CITY', money(eout(c) * 1100000), 'Panic of 1907', seg(k, 3.3, 3.6)); }
     stamp(x, 'PANIC', seg(k, 0.6, 0.9) * (1 - seg(k, 2.4, 2.7)));
   } };
 // 5 FORTUNE: the 1905 portrait, $100,000,000+ counts up
-S[5] = { cam: (k, b) => keyed([[0, { ...pt(at('wallst', 0.6, 0.5)), z: 1.1, r: -0.02 }], [0.5, { ...pt(at('hetty1905', 0.5, 0.42)), z: 1.25, r: 0.04 }], [b.d, { ...pt(at('hetty1905', 0.5, 0.4)), z: 1.32, r: 0.04 }]], k),
+S[5] = { cam: (k, b) => keyed([[0, { ...pt(at('wallst', 0.6, 0.5)), z: 1.1, r: -0.02 }], [0.5, { ...pt(at('hetty1905', 0.5, 0.6)), z: 1.0, r: 0.04 }], [b.d, { ...pt(at('hetty1905', 0.5, 0.58)), z: 1.07, r: 0.04 }]], k),
   draw(x, k) {
-    pinLabel(x, at('hetty1905', 0.5, 0.06), 'DIED 1916', seg(k, 0.4, 1.0), -1, 50);
-    reading(x, 930, 'FORTUNE AT DEATH', money(eout(seg(k, 0.6, 2.0)) * 100000000) + '+', 'estimates: $100-200 million', seg(k, 0.5, 0.8));
+    reading(x, 565, 'FORTUNE AT DEATH, 1916', money(eout(seg(k, 0.6, 2.0)) * 100000000) + '+', 'estimates: $100-200 million', seg(k, 0.5, 0.8));
   } };
 // 6 TWIST: her daughter Sylvia, then the table becomes the index: 64 gifts
-S[6] = { cam: (k, b) => keyed([[0, { ...pt(at('hetty1905', 0.3, 0.6)), z: 1.2, r: 0.03 }], [0.5, { ...pt(at('sylvia', 0.5, 0.45)), z: 1.2, r: -0.03 }], [1.9, { ...pt(at('sylvia', 0.5, 0.42)), z: 1.28, r: -0.03 }], [2.6, { x: 860, y: 600, z: 0.36, r: 0 }], [b.d, { x: 860, y: 600, z: 0.34, r: 0 }]], k),
+S[6] = { cam: (k, b) => keyed([[0, { ...pt(at('hetty1905', 0.3, 0.6)), z: 1.2, r: 0.03 }], [0.5, { ...pt(at('sylvia', 0.5, 0.45)), z: 1.2, r: -0.03 }], [1.9, { ...pt(at('sylvia', 0.5, 0.42)), z: 1.28, r: -0.03 }], [2.6, { x: 760, y: 760, z: 0.33, r: 0 }], [b.d, { x: 760, y: 760, z: 0.31, r: 0 }]], k),
   draw(x, k, b) {
     pinLabel(x, at('sylvia', 0.5, 0.06), 'HER DAUGHTER SYLVIA', seg(k, 0.5, 1.2) * (1 - seg(k, 1.9, 2.2)), -1, 50);
     gifts(x, seg(k, 2.3, Math.max(3.4, b.d - 1.1)));
     const e = seg(k, b.d - 2.0, b.d - 1.4);   // closing call-back line under the index
-    if (e > 0) { x.save(); x.globalAlpha = eout(e); x.textAlign = 'center'; plate(x, 40, 1000, W - 80, 120); x.fillStyle = SIG; x.fillRect(40, 1116, W - 80, 4);
-      x.fillStyle = '#fff'; textFit(x, 'FROM ONE BLACK DRESS', W - 120, 50, '$px Head'); x.fillText('FROM ONE BLACK DRESS', W / 2, 1052);
-      x.fillStyle = SIG; textFit(x, 'TO 64 GIFTS', W - 120, 50, '$px Head'); x.fillText('TO 64 GIFTS', W / 2, 1104); x.restore(); }
+    if (e > 0) { x.save(); x.globalAlpha = eout(e); x.textAlign = 'center'; plate(x, 40, 790, W - 80, 120); x.fillStyle = SIG; x.fillRect(40, 906, W - 80, 4);
+      x.fillStyle = '#fff'; textFit(x, 'FROM ONE BLACK DRESS', W - 120, 50, '$px Head'); x.fillText('FROM ONE BLACK DRESS', W / 2, 842);
+      x.fillStyle = SIG; textFit(x, 'TO 64 GIFTS', W - 120, 50, '$px Head'); x.fillText('TO 64 GIFTS', W / 2, 894); x.restore(); }
   } };
 
 function pt(p) { return { x: p[0], y: p[1] }; }
@@ -267,7 +265,7 @@ function nameCard(x, k) {
   x.font = '700 30px Mono'; x.fillStyle = 'rgba(255,255,255,.75)'; x.fillText('1834 \u2013 1916', W / 2, 248 - (1 - a) * 20); x.restore();
 }
 function stamp(x, s, k) {
-  if (k <= 0) return; x.save(); x.globalAlpha = clamp(k * 2); x.translate(W - 160, 360); x.rotate(-0.16); x.scale(lerp(1.6, 1, eout(k)), lerp(1.6, 1, eout(k)));
+  if (k <= 0) return; x.save(); x.globalAlpha = clamp(k * 2); x.translate(W - 200, 360); x.rotate(-0.16); x.scale(lerp(1.25, 1, eout(k)), lerp(1.25, 1, eout(k)));
   x.strokeStyle = SIG; x.lineWidth = 6; x.strokeRect(-125, -46, 250, 92); x.fillStyle = SIG; x.font = '64px Head'; x.textAlign = 'center'; x.fillText(s, 0, 24); x.restore();
 }
 // the photograph fills the frame with a slow push (no fake parallax on people)
@@ -280,13 +278,13 @@ function intoPhoto(x, name, a, k) {
 }
 // 64 gift tags fly into one index, counter lands on 64
 function gifts(x, k) {
-  if (k <= 0) return; const n = Math.floor(eout(k) * 64 + 0.001), cols = 8, cell = 62, X0 = (W - cols * cell) / 2 + 4, Y0 = 330;
+  if (k <= 0) return; const n = Math.floor(eout(k) * 64 + 0.001), cols = 8, cell = 54, X0 = (W - cols * cell) / 2 + 4, Y0 = 330;
   x.save(); x.globalAlpha = clamp(k * 4); plate(x, X0 - 30, Y0 - 150, cols * cell + 52, 8 * cell + 190); x.restore();
   x.save(); x.globalAlpha = clamp(k * 4); x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = '64px Head'; x.fillText(String(n) + ' GIFTS', W / 2, Y0 - 70);
   x.font = '700 24px Mono'; x.fillStyle = 'rgba(255,255,255,.7)'; x.fillText('COLLEGES \u00b7 CHURCHES \u00b7 HOSPITALS', W / 2, Y0 - 28);
   for (let i = 0; i < 64; i++) {
     const r = Math.floor(i / cols), c = i % cols, tx = X0 + c * cell, ty = Y0 + r * cell, p = clamp(eout(k) * 64 - i);
-    if (p <= 0) continue; const fx = lerp(W / 2 + (c - 3.5) * 140, tx, eout(p)), fy = lerp(H + 60, ty, eout(p));
+    if (p <= 0) continue; const fx = lerp(W / 2 + (c - 3.5) * 60, tx, eout(p)), fy = lerp(H + 60, ty, eout(p));
     x.fillStyle = i % 3 === 0 ? SIG : i % 3 === 1 ? '#f2ede2' : '#c9d6dc'; x.fillRect(fx, fy, cell - 10, cell - 10);
   }
   x.restore();
@@ -305,8 +303,8 @@ window.renderAt = (t) => {
   sh.draw(g, k, b);
   caption(g, t);
   // fine moving grain
-  g.save(); g.globalAlpha = 0.045; g.globalCompositeOperation = 'overlay'; const ox = (t * 977) % 256, oy = (t * 613) % 256;
-  g.translate(-ox, -oy); g.fillStyle = g.createPattern(GRAIN, 'repeat'); g.fillRect(0, 0, W + 256, H + 256); g.restore();
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 0.22; g.globalCompositeOperation = 'overlay'; const ox = (t * 977) % 256, oy = (t * 613) % 256;
+  g.translate(-ox, -oy); g.fillStyle = g.createPattern(GRAIN, 'repeat'); g.fillRect(0, 0, W * DPR + 256, H * DPR + 256); g.restore();  // grain in device pixels = real 1080 detail
   // fade from/to nothing only at the very end
   if (t > DUR - 0.7) { g.fillStyle = `rgba(0,0,0,${seg(t, DUR - 0.7, DUR)})`; g.fillRect(0, 0, W, H); }
 };
