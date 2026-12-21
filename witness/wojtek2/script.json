@@ -1,0 +1,74 @@
+{
+ "title": "The Bear Who Never Forgot His Soldiers",
+ "duration": 24.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This Polish soldier loved beer, ate cigarettes, and wrestled his friends for fun.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "He was a bear. Wojtek. Bought as a cub in Iran, in nineteen forty-two.",
+   "at": 3.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "When British ships banned pets, the army made him a private.",
+   "at": 7.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "At Monte Cassino, soldiers say he carried shell crates.",
+   "at": 11.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "After the war, his company broke up. Wojtek went to Edinburgh Zoo.",
+   "at": 14.8,
+   "post": 0.05,
+   "emo": 0.7,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "For years, old soldiers came and called to him in Polish. And he still came to them.",
+   "at": 18.8,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.03
+  ]
+ },
+ "fx": {}
+}
