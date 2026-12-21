@@ -1,0 +1,61 @@
+{
+ "title": "A Shy Doctor Rolled Up Paper to Hear a Heart",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "One awkward doctor rolled up paper and heard a heart.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1816, doctors pressed an ear right on your chest.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Rene Laennec's patient was a young woman, and he felt embarrassed.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So he rolled some paper into a tube.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He put one end to her chest and one to his ear.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The heartbeat was louder than he had ever heard.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He built the same thing out of wood.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Every stethoscope started with a doctor who was too shy.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
