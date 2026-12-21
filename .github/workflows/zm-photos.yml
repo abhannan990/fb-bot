@@ -15,5 +15,5 @@ jobs:
       - if: always()
         run: |
           git config user.name "research-bot"; git config user.email "actions@users.noreply.github.com"
-          git add vb/news/zm/ph; git commit -qm "zm photos [skip ci]" || true
+          git add vb/news/zm/ph vb/news/cg/ph 2>/dev/null; git commit -qm "zm photos [skip ci]" || true
           for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

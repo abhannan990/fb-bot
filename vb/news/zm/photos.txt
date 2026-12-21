@@ -1,8 +1,14 @@
-File:Bundesarchiv Bild 146-1971-033-09, Volkssturm-Ausbildung mit Panzer V (Panther) (cropped).jpg
-File:Bundesarchiv Bild 146-1971-033-09, Volkssturm-Ausbildung mit Panzer V (Panther).jpg
-File:Haft-Hohlladung granare 3kg.jpg
-Hafthohlladung
-Bundesarchiv Tiger Zimmerit
-Bundesarchiv Panther Zimmerit
-# r2 standard thumb width
-# r3
+#out vb/news/cg/ph
+# Cologne cathedral tank duel, 6 March 1945 (Eagle 7)
+File:Burning German Panzer V Panther in front of Köln Cathedral, 6 March 1945 (342-FH-3A21086-B56707AC).jpg
+File:Burning German Panzer V Panther tank in Köln, Germany, circa in March 1945 (342-FH-3A19912-56711AC).jpg
+File:Major General Maurice Rose, Commanding General 3rd Armored Division, First U.S. Army, whose unit was first to enter the city of Cologne, makes a radio check-up on the position from his jeep in a Cologne street, on March 6, 1945.jpg
+File:Koeln 1945 rework2.jpg
+File:111-SC-401648 - Combat infantrymen of Company G, 415th Infantry Regiment, 104th Infantry Division, 4th U.S. Army, are resting in rubble. Cologne, Germany.jpg
+File:Bundesarchiv Bild 146-1971-053-63, Köln, US-Truppen vor zerstörten Gebäude.jpg
+M26 Pershing 1945 Germany
+T26E3 Pershing
+Panther tank Cologne
+Cologne cathedral 1945
+Sherman tank Cologne 1945
+Signal Corps combat cameraman 1945
