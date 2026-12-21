@@ -5,3 +5,7 @@ Sounds and music from OpenGameArt.org (licences allow commercial use; credit in 
 - SnowWalk.ogg: "Walking on snow sound" by IgnasD, CC0 - https://opengameart.org/content/walking-on-snow-sound
 - wind_0.ogg: "Breeze" by Sharm, CC-BY 3.0 - https://opengameart.org/content/breeze
 - metal_hit_0*.ogg, metal_slam_01.ogg: "100 CC0 metal and wood SFX" by rubberduck, CC0 - https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+tread_of_war.mp3 - "The Tread of War" (RPG Orchestral Essentials) by Jonathan Shaw (jshaw.co.uk), CC BY 3.0, https://opengameart.org/content/the-tread-of-war-rpg-orchestral-essentials-military-music
+solemnmarch.ogg - "Solemn March" by yubatake, CC BY 4.0, https://opengameart.org/content/solemn-march
+forest_amb.mp3 - "Forest Ambience" by TinyWorlds, CC0, https://opengameart.org/content/forest-ambience
+wood_hits.mp3 - "35 wooden cracks/hits/destructions" by qubodup (independent.nu ljudbank), CC0, https://opengameart.org/content/35-wooden-crackshitsdestructions
