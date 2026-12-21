@@ -1,3 +1,4 @@
+import os
 """Zimmerit ep2 shot plan: P[(part, i)] = [(kind, params), ...] per spoken line. kind '3d' -> engine builder params (b + p);
 other kinds = light-table cards drawn by zm/render.py. Camera coords: world metres; T-34 drives +x along z=0, its camera side is +z
 (trench at z~6); the Tiger stands at the origin facing +x with its camera side -z."""
@@ -22,14 +23,14 @@ P = {
  ("a", 6): [lt("count", n=7, unit="SECONDS", sub="yellow fuse", dur=1.8),
             east(tx0=2.0, tv=0.2, mine=1, blast=0.5, fov=40, shake=0.6, **cam([10, 2.2, 14], [2.5, 1.0, 0], [9.5, 2.1, 13.5], [2.5, 1.2, 0]))],
  ("a", 7): [lt("words", w=["NO GUN.", "NO ROCKET.", "JUST A MAGNET."])],
- ("b", 0): [lt("photo", img="mine", title="HAFTHOHLLADUNG", sub="\"sticky hollow charge\"", src="Photo: baku13, CC BY-SA 3.0, Deutsches Panzermuseum", loupe=(0.5, 0.88))],
+ ("b", 0): [lt("stat", big="HAFTHOHLLADUNG", sub="the sticky hollow charge", src="Wikipedia: Hafthohlladung")] if not os.path.exists("/tmp/zm/ph/mine.jpg") else [lt("photo", img="mine", title="HAFTHOHLLADUNG", sub="\"sticky hollow charge\"", src="Photo: baku13, CC BY-SA 3.0, Deutsches Panzermuseum", loupe=(0.5, 0.88))],
  ("b", 1): [mh(r=1.2, y=0.15), lt("stat", big="3.5 KG", sub="3 magnets", src="Wikipedia: Hafthohlladung")],
  ("b", 2): [lt("count", n=547000, unit="MADE", sub="1942 to 1944", dur=2.0)],
  ("b", 3): [lt("badge")],
- ("b", 4): [east(tx0=-1, tv=0.0, mine=1, glow=1, follow=1, fov=28, dusk=1, **cam([2.6, 1.9, 2.7], [0.6, 1.6, 1.3], [2.2, 1.85, 2.3], [0.6, 1.6, 1.3]))],
+ ("b", 4): [east(tx0=0, tv=0.0, mine=1, glow=1, blast=2.5, shake=0.4, fov=36, dusk=1, **cam([14, 3.2, 16], [0, 1.6, 0], [10, 2.6, 11], [0, 1.8, 0]))],
  ("b", 5): [tiger(dusk=1, fov=34, **cam([-7, 1.2, -9], [0, 1.8, 0], [-6, 1.0, -8], [0, 2.0, 0]))],
  ("b", 6): [tiger(mines=1, mgap=0.22, red=1, fov=40, **cam([4.8, 1.6, -5.0], [0.3, 1.6, -1.5], [-1.6, 2.2, -8.0], [0, 1.4, 0]))],
- ("c", 0): [tiger(fov=36, **cam([-9, 0.6, -6], [0, 1.6, 0], [-7, 0.7, -7.5], [0, 1.8, 0]))],
+ ("c", 0): [tiger(fov=40, **cam([-3, 7, -4], [0, 2.2, 0], [-1.2, 4.6, -1.8], [0, 2.2, 0]))],
  ("c", 1): [tiger(fov=34, **cam([10, 1.2, -4], [0, 1.6, 0], [9, 1.0, -6], [0, 1.6, 0])), lt("stat", big="57 TONNES", sub="100 mm of armour at the front", src="Tiger I")],
  ("c", 2): [tiger(fov=30, **cam([0.6, 1.8, -4.2], [0.6, 1.7, -1.5], [0.6, 1.8, -3.4], [0.6, 1.7, -1.5]))],
  ("c", 3): [tiger(stick=0.6, fov=30, **cam([1.9, 1.95, -3.0], [0.6, 1.72, -1.6], [1.6, 1.85, -2.6], [0.6, 1.72, -1.6], "out")), lt("words", w=["1 SOLDIER", "1 MAGNET", "7 SECONDS"])],
@@ -60,7 +61,7 @@ P = {
  ("g", 3): [lt("photo", img="bazooka", title="BAZOOKA", sub="fired from a distance", src="US Army, 1944, public domain", loupe=(0.5, 0.35)), lt("words", w=["BRITISH: PIAT", "NO TOUCHING NEEDED"])],
  ("g", 4): [tiger(paste=1, drive=1.2, follow=1, tx0=-6, fov=38, **cam([2, 1.0, -9], [0, 1.6, 0], [0, 1.2, -8.5], [0, 1.6, 0]))],
  ("g", 5): [tiger(paste=1, fov=40, dusk=1, **cam([-10, 3, -8], [0, 1.3, 0], [-12, 4.5, -10], [0, 1.3, 0]))],
- ("h", 0): [tiger(paste=1, dusk=1, fov=36, **cam([6, 1.4, -8], [0, 1.6, 0], [3, 1.2, -9], [0, 1.6, 0]))],
+ ("h", 0): [tiger(paste=1, dusk=1, fov=30, **cam([-1.5, 1.8, -4.0], [0.5, 1.8, -1.6], [0.5, 1.8, -3.6], [1.5, 1.8, -1.6]))],
  ("h", 1): [tiger(paste=1, dusk=1, hit=0.6, fov=34, **cam([-3.5, 2.0, -6.0], [-0.4, 1.9, -1.5], [-3.0, 1.9, -5.4], [-0.4, 1.9, -1.5]))],
  ("h", 2): [lt("order", rows=[("9 SEPT 1944", "factories stop"), ("7 OCT 1944", "field units stop")])],
  ("h", 3): [lt("stamp", text="FALSE", sub="hardened Zimmerit does not burn")],
@@ -73,8 +74,8 @@ P = {
  ("i", 2): [lt("xcards", items=["CAMOUFLAGE?", "GRIP?"])],
  ("i", 3): [lt("words", w=["NEITHER."])],
  ("i", 4): [mus(fov=36, **cam([4, 1.0, -6], [0, 1.6, 0], [2, 0.8, -7], [0, 1.8, 0]))],
- ("i", 6): [east(tx0=-3, tv=1.4, man="run", mx=6, fov=38, **cam([9, 1.5, 12], [3, 1.1, 3], [8, 1.4, 11], [2, 1.1, 2]))],
- ("i", 7): [east(tx0=0.3, tv=0.25, mine=1, glow=1, follow=1, fov=30, **cam([2.4, 1.85, 2.6], [0.6, 1.6, 1.3], [5.5, 2.8, 7.5], [0.4, 1.4, 1.2], "out"))],
+ ("i", 6): [east(tx0=-3, tv=1.4, man="run", mx=6, dusk=1, fov=36, **cam([10, 2.4, 13], [3, 1.1, 3], [8.5, 1.9, 11.5], [2, 1.1, 2]))],
+ ("i", 7): [east(tx0=0.3, tv=0.0, mine=1, glow=1, dusk=1, fov=34, **cam([2.2, 1.8, 2.4], [0.6, 1.6, 1.3], [10, 7, 14], [0, 1.2, 0], "out"))],
 }
 SRC = {"a": "Source: Wikipedia, Hafthohlladung", "b": "Source: Wikipedia, Hafthohlladung", "c": "Tiger I: 57 t, 100 mm front", "d": "Source: Wikipedia, Zimmerit",
        "e": "Source: The Tank Museum, Zimmerit and Why", "f": "Source: The Tank Museum", "g": "Source: Wikipedia, Zimmerit", "h": "Source: Wikipedia, Zimmerit", "i": "Source: The Tank Museum"}

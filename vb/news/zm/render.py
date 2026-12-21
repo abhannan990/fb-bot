@@ -89,7 +89,7 @@ def lt_static(sg):
         sg["_ph"] = (cx - 180, cy + 10, ph.size)
     elif k in ("count", "stat"):
         c = card(1100, 560, border=1); dc = ImageDraw.Draw(c); dc.rectangle([0, 0, 1099, 14], fill=(*SIG, 255)); pin(b, c, cx, cy, -1.2)
-        if k == "stat": ttext(d, (cx, cy - 40), p["big"], font(A, 200)); ttext(d, (cx, cy + 130), p["sub"], font(CV, 64), (60, 62, 66)); ttext(d, (cx, cy + 240), p.get("src", ""), font(O, 26), (110, 112, 116))
+        if k == "stat": ttext(d, (cx, cy - 40), p["big"], font(A, min(200, int(200 * 9 / max(9, len(p["big"])))))); ttext(d, (cx, cy + 130), p["sub"], font(CV, 64), (60, 62, 66)); ttext(d, (cx, cy + 240), p.get("src", ""), font(O, 26), (110, 112, 116))
     elif k == "words":
         pass
     elif k == "badge":
