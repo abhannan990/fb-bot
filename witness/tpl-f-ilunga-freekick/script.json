@@ -1,0 +1,61 @@
+{
+ "title": "Why He Kicked Away the Other Team's Free Kick",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The defender kicked away a free kick that wasn't his.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It was the 1974 World Cup, and Brazil had the ball.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Before they could shoot, Zaire's Mwepu Ilunga ran out and booted it.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The referee showed him a yellow card.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The world laughed, sure that he didn't know the rules.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Years later, he said he knew them perfectly.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He said the players' money was being kept from them.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "He wanted a red card, and the joke was really a protest.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}

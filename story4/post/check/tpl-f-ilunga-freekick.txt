@@ -1,0 +1,2 @@
+{"file": "tpl-f-ilunga-freekick.mp4", "dur": 28.46, "fps": 24.0, "frames": 683, "res_med": -0.65, "soft_frac": 0.088, "luma_med": 160.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.73, "noisy_frac": 0.0, "still_run_s": 0.17, "first_s_motion": 3.81, "first_s_cut": true, "shots": 10, "avg_shot_s": 2.85, "flicker_max": 14.7, "ui_text_frac": 0.009, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -17.2, "pass": true}
+PASS tpl-f-ilunga-freekick.mp4
