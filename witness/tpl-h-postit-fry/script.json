@@ -1,0 +1,61 @@
+{
+ "title": "A Glue That Failed Became the Sticky Note",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This failed glue is on your desk right now.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1968, Spencer Silver tried to make a very strong glue.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He got one so weak that you could peel it off.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "For years, nobody knew what to do with it.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then Art Fry's bookmarks kept falling out of his song book.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He needed paper that stuck, but didn't tear the page.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He remembered the weak glue, and the sticky note was born.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Its one big fault was exactly what people wanted.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
