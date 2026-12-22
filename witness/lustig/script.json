@@ -1,0 +1,84 @@
+{
+ "title": "He Sold the Eiffel Tower for Scrap",
+ "duration": 27.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This man sold the Eiffel Tower. Then he came back, and tried to sell it again.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Paris, nineteen twenty-five. Victor Lustig read that the tower cost too much to repair.",
+   "at": 3.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He forged government letters, and invited scrap metal dealers to a fancy hotel.",
+   "at": 7.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He told them Paris would secretly sell the tower, for scrap.",
+   "at": 11.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "One dealer paid him for it, plus a bribe. Lustig fled to Austria with the money.",
+   "at": 15.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The dealer was too ashamed to tell the police. So Lustig came back, to do it again.",
+   "at": 19.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He ended up on Alcatraz. The tower is still standing.",
+   "at": 23.8,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.03
+  ]
+ },
+ "fx": {}
+}

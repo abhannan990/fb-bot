@@ -1,0 +1,84 @@
+{
+ "title": "He Made $250,000 a Day. He Died With $75.",
+ "duration": 28.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "In nineteen twenty, this man made two hundred and fifty thousand dollars a day.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Charles Ponzi promised Boston fifty percent profit, in forty-five days.",
+   "at": 4.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He said it came from cheap postage coupons, bought abroad.",
+   "at": 7.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "In truth, he paid old investors with new investors money.",
+   "at": 11.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "When panic hit, he handed the crowd coffee and doughnuts. Many kept their money with him.",
+   "at": 15.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Weeks later, it all collapsed. His name became the word for it. A Ponzi scheme.",
+   "at": 20.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He died poor in Brazil. He left seventy-five dollars.",
+   "at": 24.8,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.03
+  ]
+ },
+ "fx": {}
+}

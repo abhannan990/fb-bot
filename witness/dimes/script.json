@@ -1,0 +1,74 @@
+{
+ "title": "The Richest Man in America Handed Out Dimes",
+ "duration": 22.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The richest man in America walked around, handing out dimes.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "John D. Rockefeller made his fortune in oil.",
+   "at": 3.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In old age, wherever he went, he gave dimes to adults, and nickels to children.",
+   "at": 6.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He even gave dimes to other rich men, like the tire maker Harvey Firestone.",
+   "at": 11.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "In total, he gave away about five hundred and thirty million dollars.",
+   "at": 15.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "But people still remember the dimes.",
+   "at": 19.4,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.03
+  ]
+ },
+ "fx": {}
+}
