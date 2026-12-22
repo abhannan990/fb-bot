@@ -1,0 +1,84 @@
+{
+ "title": "The Richest Man on the Titanic Couldn't Buy a Seat",
+ "duration": 23.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "He lived in a seventy-five room mansion. He died three hundred thousand dollars in debt.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Charles Schwab, the steel king, started out driving stakes at a steel works.",
+   "at": 3.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "At thirty-five, he ran Carnegie Steel. Then he built Bethlehem Steel.",
+   "at": 6.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "His fortune reached forty million dollars.",
+   "at": 10.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "And he spent it. A private train car. Gambling in Monte Carlo.",
+   "at": 13.2,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then the crash of nineteen twenty-nine took the rest. He died in debt.",
+   "at": 16.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Nobody wanted his mansion. Not even the mayor. It was torn down.",
+   "at": 20.4,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.03
+  ]
+ },
+ "fx": {}
+}
