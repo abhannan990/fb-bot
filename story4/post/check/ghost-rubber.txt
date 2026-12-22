@@ -1,3 +1,4 @@
+blob eb6dbedeec-ef3cb243-r previews/reels3/ghost-rubber.mp4
 {"file": "ghost-rubber.mp4", "dur": 33.42, "fps": 24.0, "frames": 802, "res_med": -0.74, "soft_frac": 0.0, "luma_med": 117.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 3.5, "noisy_frac": 0.438, "still_run_s": 0.33, "first_s_motion": 10.17, "first_s_cut": false, "shots": 4, "avg_shot_s": 8.35, "flicker_max": 30.3, "ui_text_frac": 0.131, "text_cut_frac": 0.0, "lufs": -14.0, "start_db": -18.2, "pass": true}
 PASS ghost-rubber.mp4
   - warn NOISY: 44% of frames grainy/fireflies
