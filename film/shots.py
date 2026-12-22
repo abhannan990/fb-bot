@@ -51,7 +51,7 @@ def burst(l,A,s):
     V.body(p.x,p.y,yw(p,t)+w*.05,(0,0,abs(w)*.03-.02),lean=.10+.05*en,tw=w*.10,T=l*1.8,br=2.2);V.feet((0,-.10*w,.03*max(0,w)),(0,.10*w,.03*max(0,-w)))
     lo=ky(l,(.9,0),(1.15,-1),(1.7,-1),(2.0,1),(3.4,.8));V.head((.45,.6+lo*.5,.95),k=.8,p=.02);op,_=m.lipv('v1',l-.7);V.face('v1',.7,l,brow=-1,smile=-.5,up=.1,low=.4)
     pn=m.prop('pin',m.pin);sh=.03*math.sin(l*21)*op
-    V.hand('R',(-.31,-.20,1.52+sh),(-.05,-.35,.95),(.35,-.9,-.1),1.25,True);m.held(pn,V,'R',(.085,0,.035),(math.pi/2,0,0));V.hand('L',(.30,-.22+sh,1.02),(.05,-1,-.1),(-1,0,0),1.2,True)
+    V.hand('R',(-.36,-.20,1.40+sh),(.10,-.95,.30),(.95,.10,.15),1.25,True);m.held(pn,V,'R',(.085,.19,.035),(math.pi/2,0,0));V.hand('L',(.36,-.20+sh,.95),(.05,-.75,-.65),(-1,0,0),1.2,True)
     h=eye(A,'voss');m.camera((.34,.62,1.16),Vector((-.95,-.12,1.36)).lerp(h,.35),34,2.8,foc=h,sh=.004+.006*op);m.keyl((.6,-.3,1.35),h,26,(1,.60,.30),size=.5);m.riml((-1.9,-1.4,2.2),h,45,(.45,.62,1))
 @shot('shield','room',['rosa','lily','mia','voss'],3.8)
 def shield(l,A,s):
@@ -161,7 +161,7 @@ def steal(l,A,s):
 @shot('shout','bakeryN',['lily','voss'],3.2)
 def shout(l,A,s):
     m=S_();ky=m.ky;m.vis('voss');V=A['voss'];VP=(.42,.72);t0=yw(VP,(1.1,3));t1=yw(VP,(-.4,-1));k=ky(l,(.12,0),(.55,1));t=Vector((-.5,-1.6,1.1));V.body(*VP,t1*k+(t0-6.283 if t0-t1>3.1 else t0)*(1-k),lean=.02+.12*k+.035*math.sin(l*8.5)*k*ky(l,(.6,0),(.8,1),(2.5,1),(2.9,.3)),T=l*2,br=2.4);op,_=m.lipv('v0',l-.65);sh=.05*math.sin(l*17)*k*ky(l,(.6,0),(.8,1),(2.5,1),(2.9,.3))
-    V.head(t,k=.8) if k>.5 else V.head();V.face('v0',.65,l,brow=-1*k,up=.35*(1-k),smile=-.5*k,low=.3);pn=m.prop('pin',m.pin);V.hand('R',Vector((-.25,-.30,1.0)).lerp(Vector((-.31,-.18,1.52+sh)),k),(-.05,-.35,.95) if k>.4 else (0,-1,.1),(.35,-.9,-.1),1.25,True);m.held(pn,V,'R',(.085,0,.035),(math.pi/2,0,0));V.hand('L',(.24,-.36-.10*k,1.06+.18*k+sh*.5),(-.1,-1,.12*k),(-.2,0,-1),.25,True)
+    V.head(t,k=.8) if k>.5 else V.head();V.face('v0',.65,l,brow=-1*k,up=.35*(1-k),smile=-.5*k,low=.3);pn=m.prop('pin',m.pin);V.hand('R',Vector((-.25,-.30,1.0)).lerp(Vector((-.36,-.20,1.40+sh)),k),(.10,-.95,.12+.18*k),(.95,.10,.15),1.25,True);m.held(pn,V,'R',(.085,.19,.035),(math.pi/2,0,0));V.hand('L',(.24,-.36-.10*k,1.06+.18*k+sh*.5),(-.1,-1,.12*k),(-.2,0,-1),.25,True)
     h=eye(A,'voss');m.camera((-.22,-1.02+.05*l,1.36),(.36,.70,1.42),42,2.8,foc=h,sh=.002+.006*op);bk(m,h,24)
 
 @shot('morning','bakeryD',['lily','mia','rosa','voss'],3.6)
