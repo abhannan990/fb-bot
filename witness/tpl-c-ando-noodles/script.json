@@ -1,0 +1,61 @@
+{
+ "title": "He Built Instant Noodles in a Garden Shed",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A garden shed gave the world instant noodles.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "After the war, Momofuku Ando saw hungry people queue for soup.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He wanted noodles that needed only hot water.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "In his shed, batch after batch went wrong.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then he dropped noodles into hot oil.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The water burst out and left tiny holes behind.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Hot water could run back into those holes and soften them.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "In 1958, his shed noodles went on sale, and nobody had to queue.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
