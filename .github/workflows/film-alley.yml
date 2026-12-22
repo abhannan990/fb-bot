@@ -15,7 +15,7 @@ jobs:
           sudo mkdir -p /home/user/bl/ch/spring /home/user/bl/ch/snow /home/user/bl/ch/x; sudo chown -R $USER /home/user; cp -r film/* /home/user/bl/; cd /home/user/bl/ch
           curl -fsSL --retry 3 "https://studio.blender.org/download-source/files/ec/a3/eca33a5611bd4ac174e6e03c4e5f4c7d-4.blend" -o rain.dl; cp rain.dl x/rain.blend
           curl -fsSL --retry 3 "https://studio.blender.org/download-source/files/1b/1bffff08b464375d842e7da43b4f5293/1bffff08b464375d842e7da43b4f5293.zip" -o s.zip; unzip -q s.zip -d spring; rm s.zip
-          curl -fsSL --retry 3 "https://studio.blender.org/download-source/files/8b/8b8cfa3e2d0781c893d952513152347f/8b8cfa3e2d0781c893d952513152347f.zip" -o n.zip; unzip -q n.zip -d snow; rm n.zip; ls snow; cd ..
+          curl -fsSL --retry 3 "https://studio.blender.org/download-source/files/f0/18/f018ab9b9af1b33ce5ce1ae13fa7582b-6.zip" -o n.zip; unzip -q n.zip -d snow; rm n.zip; ls snow; cd ..
           python mk.py; python uniform.py
           for w in voss rosa crane mia; do python cast.py $w > cast_$w.log 2>&1 || { tail -30 cast_$w.log; exit 1; }; done
           python export.py dana voss rosa crane mia | grep ^OUT; python slim.py lily dana voss rosa crane mia | grep ^Q; ls -la *.blend; test $(ls cast_*.blend | wc -l) = 6
