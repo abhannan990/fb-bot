@@ -58,3 +58,5 @@ ds_jump | 4 | a soldier crouching on a high ledge jumps down to the ground, land
 gh_lift | 5 | a soldier stands bent forward gripping a wide heavy object at knee height with both hands, then straightens up lifting it to chest height and holds it there steadily
 gh_pump | 5 | a man pumps a tall hand air pump, pushing the handle down with both hands and pulling it up again in a steady rhythm
 fb_read | 6 | a soldier sits on a low crate holding a small open book in both hands at chest height, reads it, turns a page, then laughs and shakes his head
+st_stuck | 5 | a soldier standing looks down in panic at a ball stuck to the front of his jacket, grabs it with his right hand and tugs hard several times, leaning back, but it will not come off
+st_pull | 5 | a soldier standing holds a ball against his chest with his right hand, keeps his right thumb pressed down, and with his left hand slowly peels it away from his jacket, very carefully, then holds it out at arm length
