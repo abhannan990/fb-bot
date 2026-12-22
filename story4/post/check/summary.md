@@ -201,6 +201,7 @@
 | military.json | tiger-comic | PASS |  |
 | military.json | sticky-bomb | PASS |  |
 | military.json | tank-sleep | PASS |  |
+| military.json | tiger131-lucky-shot | PASS |  |
 | rich-or-broke.json | read-janitor-8m | PASS |  |
 | rich-or-broke.json | hetty-green | PASS |  |
 | rich-or-broke.json | lustig-eiffel | PASS |  |
