@@ -1,14 +1,14 @@
 """Military Short (22 Dec 2026): the Ghost Army's rubber Sherman, Normandy 1944 (feeling: laugh).
 Facts: en.wikipedia Ghost Army (23rd Headquarters Special Troops, 1,100 men; inflatable tanks; many were artists from New York and
 Philadelphia art schools; sonic deception: recorded armor sounds played to the enemy); Smithsonian "When an Army of Artists Fooled Hitler"
-(two Frenchmen on bicycles saw four GIs lift a 40-ton Sherman; told "The Americans are very strong"). python3 witness/ghost/make.py"""
+(two Frenchmen on bicycles saw four GIs lift a 40-ton Sherman (we say thirty: an M4 weighs about 30 t); told "The Americans are very strong"). python3 witness/ghost/make.py"""
 import json, os
 H = os.path.dirname(os.path.abspath(__file__))
 N = 'narrator'
 E = lambda emo=0.7, cfg=0.35, seed=7: {'emo': emo, 'cfg': cfg, 'seed': seed}
 # (shot, dur, [(offset, who, text, extra)])   shots live in reels3/lucky/src/shots.js
 BEATS = [   # one feeling: laugh -> the punchline calls back to the opening image
-    (0, 3.6, [(0.1, N, 'France, 1944. Two Frenchmen on bicycles watched four American soldiers lift a forty-ton Sherman tank.', E(1.0, 0.35, 31))]),
+    (0, 3.6, [(0.1, N, 'France, 1944. Two Frenchmen on bicycles watched four American soldiers lift a thirty-ton Sherman tank.', E(1.0, 0.35, 31))]),
     (1, 2.4, [(0.0, N, 'With their bare hands.', E(0.9))]),
     (2, 3.0, [(0.0, N, 'Because the tank was made of rubber. It was a balloon.', E(0.95))]),
     (3, 3.4, [(0.0, N, 'These men were the Ghost Army. Many of them were artists from art schools.', E(0.9))]),
@@ -37,7 +37,7 @@ S = {'story': 'ghost', 'res': [720, 1280], 'canvas': [1080, 1920], 'no_subs': Tr
      'end_title': ['', ''], 'beats': beats, 'titles': [], 'sfx': {'dies': [], 'dies_eng': [], 'air': [(0, 0), (t, 0)], 'crackle': [(0, 0), (1, 0)],
      'chimes': [], 'pa': 999, 'sad': [(0, 0), (1, 0)], 'sad_end': 0.0, 'hope': [], 'fade_in': 0.05}}
 json.dump(S, open(os.path.join(H, 'shots.json'), 'w'), indent=1)
-script = {'title': "Four GIs Lifted a 40-Ton Sherman", 'duration': round(script_t, 2), 'lines': lines,
+script = {'title': "Four GIs Lifted a 30-Ton Sherman", 'duration': round(script_t, 2), 'lines': lines,
           'voices': {N: ['b', 'bm_george', 1.12]}, 'fx': {}}
 json.dump(script, open(os.path.join(H, 'script.json'), 'w'), indent=1)
 print('reel', round(t, 2), 's', len(beats), 'beats', len(lines), 'lines')
