@@ -64,3 +64,11 @@ hdri/qwantani_moonrise_puresky: Poly Haven (polyhaven.com), CC0
 hdri/snow_field_2_puresky: Poly Haven (polyhaven.com), CC0
 model/wooden_crate_01: Poly Haven (polyhaven.com), CC0
 model/metal_jerrycan: Poly Haven (polyhaven.com), CC0
+tex/grass_path_2: Poly Haven (polyhaven.com), CC0
+tex/aerial_grass_rock: Poly Haven (polyhaven.com), CC0
+model/grass_medium_01: Poly Haven (polyhaven.com), CC0
+hdri/farm_field_puresky: Poly Haven (polyhaven.com), CC0
+model/shrub_01: Poly Haven (polyhaven.com), CC0
+model/shrub_02: Poly Haven (polyhaven.com), CC0
+model/shrub_04: Poly Haven (polyhaven.com), CC0
+model/tire_pump: Poly Haven (polyhaven.com), CC0
