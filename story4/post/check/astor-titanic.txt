@@ -1,0 +1,4 @@
+{"file": "astor-titanic.mp4", "dur": 32.42, "fps": 24.0, "frames": 778, "res_med": -0.93, "soft_frac": 0.208, "luma_med": 187.6, "dark_frac": 0.004, "black_run_s": 0.0, "noise_med": 3.38, "noisy_frac": 0.071, "still_run_s": 0.04, "first_s_motion": 3.59, "first_s_cut": false, "shots": 8, "avg_shot_s": 4.05, "flicker_max": 25.0, "ui_text_frac": 0.012, "text_cut_frac": 0.008, "lufs": -14.3, "start_db": -17.4, "pass": true}
+PASS astor-titanic.mp4
+  - warn SLOW EDIT: average shot 4.05 s
+  - warn FLICKER: brightness jump 25.0 without a cut
