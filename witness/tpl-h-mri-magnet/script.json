@@ -1,0 +1,61 @@
+{
+ "title": "An MRI Turns Your Body Into Tiny Magnets",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This magnet can photograph your brain without a single cut.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Your body is mostly water, and water holds hydrogen.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The magnet is thirty thousand times stronger than Earth's.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Inside it, some of that hydrogen falls into line.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then a radio pulse knocks it over.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "As it swings back, it sends out a tiny signal.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "A computer turns those signals into a picture.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So the scan is really your own water answering.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
