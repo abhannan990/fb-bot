@@ -147,7 +147,7 @@ def show(n):
 def pose(t):
     sh=next((s for s in SH if t<s[1]+s[2]),SH[-1]);n,st,L,v,vo=sh;show(n);l=t-st;op,wd=lip(v,l-vo);D,S=CAST
     # ---- child
-    shiver=(ns(t*9,1)*.004);br=math.sin(t*3.1)
+    talk=n in'BD' and -.1<l-vo<len(VO[v][0])/48+.1;shiver=ns(t*9,1)*.0045*(0 if talk else sm(math.sin(t*2.6+.6)*3-1.4));br=math.sin(t*3.1)
     S.place(*PS);sad,fear=.75,.6;hp,hy,hr=.05,.0,.0;look=(0,.12);cr=0;bl=blinkf(t,1.3,4.15,5.9,9.9,11.6)
     if n=='A':back=ky(l,(0,.0),(.9,.0),(1.5,1));sad,fear=.35,1;hp=-.10+.03*ns(t,2);hy=.06*ns(t,1);cr=.035;look=(.02,.14)
     elif n=='B':

@@ -37,7 +37,7 @@ def jo(p):
     x=abs(p.x)
     if x>.22: return .020+.012*max(0,min(1,(x-.36)/.14))+.004*math.sin(x*90)*math.sin(p.y*60+1)   # sleeve with soft wrinkles
     return .026+.010*max(0,(1.0-p.z)/.2)
-j=mk('GEO-rain-body','GEO-uniform',lambda p:p.z>.80 and abs(p.x)<.515 and not(p.z>1.262 and math.hypot(p.x,(p.y+.012))<.060),navy,jo,('ARMATURE',))
+j=mk('GEO-rain-body','GEO-uniform',lambda p:p.z>.92 and abs(p.x)<.515 and not(p.z>1.262 and math.hypot(p.x,(p.y+.012))<.060),navy,jo,('ARMATURE',))
 cs=j.modifiers.new('cs','CORRECTIVE_SMOOTH');cs.iterations=6;cs.use_only_smooth=False
 so=j.modifiers.new('so','SOLIDIFY');so.thickness=.007;so.offset=1
 sb=j.modifiers.new('sub','SUBSURF');sb.levels=1;sb.render_levels=2
@@ -72,20 +72,14 @@ def front(x,z,d=.008):
     h=bv.ray_cast(Vector((x,-1,z)),Vector((0,1,0)));return (x,(h[0].y if h[0] else -.1)-d,z)
 # collar + tie + shirt vee
 def E(rx,ry,cy,z,tilt=0):return lambda a:(rx*math.sin(a),cy-ry*math.cos(a),z+tilt*math.cos(a))
-rings('col',[E(.064,.066,-.012,1.272,-.018),E(.060,.062,-.012,1.312,-.020),E(.078,.084,-.012,1.306,-.030),E(.108,.118,-.014,1.262,-.050)],shirt,'DEF-Spine3',thick=.004,sub=1)
-tz=[1.262,1.248,1.236,1.228,1.18,1.11,1.05,1.025];tw=[.013,.016,.012,.009,.013,.018,.020,.002]
-V=[];F=[]
-for i,(z,w) in enumerate(zip(tz,tw)):
-    p=front(0,min(z,1.25),.012);V+=[(-w,p[1]+.004,z),(0,p[1]-(.007 if i<3 else .002),z),(w,p[1]+.004,z)]
-for i in range(len(tz)-1):
-    for k in(0,1):a=i*3+k;F.append((a,a+1,a+4,a+3))
-mesh('tie',V,F,mat('PTIE',(.02,.008,.012),.55),'DEF-Spine2',thick=.004,sub=1).vertex_groups.new(name='x')
+rings('white',[E(.054,.058,-.008,1.290,-.018),E(.053,.057,-.008,1.332,-.020),E(.058,.062,-.008,1.332,-.020),E(.060,.064,-.008,1.290,-.018)],shirt,'DEF-Neck1' if 'DEF-Neck1' in rig.data.bones else 'DEF-Spine3',sub=2,seg=48)
+rings('col',[E(.150,.120,-.004,1.262,-.050),E(.126,.116,-.006,1.296,-.046),E(.092,.096,-.008,1.312,-.034),E(.069,.074,-.008,1.304,-.024),E(.064,.069,-.008,1.324,-.021),E(.060,.065,-.008,1.325,-.021)],navy,'DEF-Spine3',thick=.006,sub=2,seg=48)
 def disk(n,x,z,r,m,bone,d=.012,star=False):
     c=front(x,z,d);V=[(x,c[1]-r*.35,z)];k=20
     for i in range(k):
         a=i*math.tau/k;rr=r*(1 if not star else (1.0,.8,.62,.8)[i%4]);V.append((x+rr*math.sin(a),c[1],z+rr*math.cos(a)*(1.15 if star else 1)))
     return mesh(n,V,[(0,1+i,1+(i+1)%k) for i in range(k)],m,bone,sub=0 if star else 1,smooth=not star)
-for z in(1.13,1.06,.99):disk('btn',.036,z,.0085,gold,'DEF-Spine2')
+for z in(1.17,1.11,1.05,.99):disk('btn',0,z,.0085,gold,'DEF-Spine2')
 disk('badge',.082,1.165,.027,gold,'DEF-Spine3',.014,True)
 for s in(-1,1):   # pocket flaps + epaulettes
     x0=.082*s;V=[front(x0+dx,z,.010) for z,dxs in((1.128 if s>0 else 1.15,(-.032,0,.032)),(1.105 if s>0 else 1.125,(-.032,0,.032))) for dx in dxs]
@@ -97,6 +91,8 @@ def bel(z,g):
         d=Vector((math.sin(a),-math.cos(a),0));h=bv.ray_cast(Vector((0,-.02,z))+d*.5,-d);p=h[0]+d*g if h[0] else Vector((0,-.02,z))+d*.14;return tuple(p)
     return f
 rings('belt',[bel(.915,.004),bel(.915,.016),bel(.955,.016),bel(.955,.004)],blk,'DEF-Spine1',seg=48,sub=1)
+pep=lambda z,g:(lambda a:((.146+g+.004*math.sin(a*8))*math.sin(a),-.022-(.108+g+.004*math.sin(a*8))*math.cos(a),z))
+rings('peplum',[pep(.945,-.012),pep(.92,.0),pep(.87,.018),pep(.815,.030),pep(.790,.033)],navy,'DEF-Spine1',thick=.007,sub=2,seg=64)
 c=front(0,.935,.024);mesh('buck',[(x*.028,c[1]-.0,.935+z*.026) for x,z in((-1,-1),(1,-1),(1,1),(-1,1))],[(0,1,2,3)],gold,'DEF-Spine1',sub=0,thick=.008,smooth=False)
 # cap: band, flared crown, visor, badge
 cx,cy=0,-.012

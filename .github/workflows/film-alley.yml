@@ -1,6 +1,6 @@
 name: film-alley
 on: {push: {branches: [claude/film-alley]}}
-permissions: {contents: read}
+permissions: {contents: read, actions: read}
 env: {LIBS: "libxi6 libsm6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libgl1 libegl1"}
 jobs:
   prep:
@@ -12,19 +12,25 @@ jobs:
       - run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq $LIBS
           pip install -q bpy==5.3.1 numpy
-          sudo mkdir -p /home/user/bl/ch/spring; sudo chown -R $USER /home/user; cp -r film/* /home/user/bl/; cd /home/user/bl/ch
-          curl -fsSL --retry 3 "https://studio.blender.org/download-source/files/ec/a3/eca33a5611bd4ac174e6e03c4e5f4c7d-4.blend" -o rain.dl
-          curl -fsSL --retry 3 "https://studio.blender.org/download-source/files/1b/1bffff08b464375d842e7da43b4f5293/1bffff08b464375d842e7da43b4f5293.zip" -o s.zip; unzip -q s.zip -d spring; cd ..
-          python mk.py; python uniform.py; ls -la scene2.blend
+          sudo mkdir -p /home/user/bl/ch/spring /home/user/bl/ch/snow /home/user/bl/ch/x; sudo chown -R $USER /home/user; cp -r film/* /home/user/bl/; cd /home/user/bl/ch
+          curl -fsSL --retry 3 "https://studio.blender.org/download-source/files/ec/a3/eca33a5611bd4ac174e6e03c4e5f4c7d-4.blend" -o rain.dl; cp rain.dl x/rain.blend
+          curl -fsSL --retry 3 "https://studio.blender.org/download-source/files/1b/1bffff08b464375d842e7da43b4f5293/1bffff08b464375d842e7da43b4f5293.zip" -o s.zip; unzip -q s.zip -d spring; rm s.zip
+          curl -fsSL --retry 3 "https://studio.blender.org/download-source/files/8b/8b8cfa3e2d0781c893d952513152347f/8b8cfa3e2d0781c893d952513152347f.zip" -o n.zip; unzip -q n.zip -d snow; rm n.zip; ls snow; cd ..
+          python mk.py; python uniform.py
+          for w in voss rosa crane mia; do python cast.py $w > cast_$w.log 2>&1 || { tail -30 cast_$w.log; exit 1; }; done
+          python export.py dana voss rosa crane mia | grep ^OUT; python slim.py lily dana voss rosa crane mia | grep ^Q; ls -la *.blend; test $(ls cast_*.blend | wc -l) = 6
+      - uses: actions/upload-artifact@v4
+        with: {name: cast, path: "/home/user/bl/cast_*.blend", retention-days: 2, compression-level: 1}
       - uses: actions/upload-artifact@v4
         with: {name: scene, path: /home/user/bl/scene2.blend, retention-days: 2, compression-level: 1}
   render:
     needs: prep
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 37
-      matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36]}
+      max-parallel: 36
+      matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,8 +40,13 @@ jobs:
           pip install -q bpy==5.3.1 numpy
           sudo mkdir -p /home/user/bl; sudo chown -R $USER /home/user; cp -r film/* /home/user/bl/
       - uses: actions/download-artifact@v4
-        with: {name: scene, path: /home/user/bl}
-      - run: cd /home/user/bl && python $(cat job.txt) -- seg ${{ matrix.i }} 37 24
+        with: {name: cast, path: /home/user/bl}
+      - run: cd /home/user/bl && python story.py -- seg ${{ matrix.i }} 36 $(cat mode.txt)
+      - if: always()
+        run: |
+          cd /home/user/bl; [ "$(cat mode.txt)" = full ] || exit 0
+          rm -f cast_*.blend; gh run download ${{ github.run_id }} -R ${{ github.repository }} -n scene -D . && python film.py -- seg ${{ matrix.i }} 36 24
+        env: {GH_TOKEN: "${{ github.token }}"}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "fr-${{ matrix.i }}", path: /home/user/bl/fr, retention-days: 2}
+        with: {name: "fr-${{ matrix.i }}", path: /home/user/bl/fr, retention-days: 3}
