@@ -60,3 +60,7 @@ gh_pump | 5 | a man pumps a tall hand air pump, pushing the handle down with bot
 fb_read | 6 | a soldier sits on a low crate holding a small open book in both hands at chest height, reads it, turns a page, then laughs and shakes his head
 st_stuck | 5 | a soldier standing looks down in panic at a ball stuck to the front of his jacket, grabs it with his right hand and tugs hard several times, leaning back, but it will not come off
 st_pull | 5 | a soldier standing holds a ball against his chest with his right hand, keeps his right thumb pressed down, and with his left hand slowly peels it away from his jacket, very carefully, then holds it out at arm length
+sl_sleep | 6 | a man lies flat on his back on the ground asleep, hands resting on his stomach, chest slowly breathing, he turns his head slightly to one side
+sl_crawl | 5 | a soldier kneels down, lowers himself onto his stomach and crawls forward on his elbows, then rolls onto his back and lies still
+sl_kneel | 5 | a soldier walks forward slowly, stops, kneels on one knee and looks down at the ground in shock, then bows his head and takes off his helmet
+sl_tarp | 5 | a soldier stands and pulls a rope tight with both hands, then reaches up and stretches a sheet over his head
