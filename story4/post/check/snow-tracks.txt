@@ -1,0 +1,5 @@
+blob f2f8414012-ef3cb243-r previews/reels3/snow-tracks.mp4
+{"file": "snow-tracks.mp4", "dur": 33.88, "fps": 24.0, "frames": 813, "res_med": -0.81, "soft_frac": 0.0, "luma_med": 145.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 2.1, "noisy_frac": 0.007, "still_run_s": 0.33, "first_s_motion": 8.99, "first_s_cut": false, "shots": 1, "avg_shot_s": 33.88, "flicker_max": 34.2, "ui_text_frac": 0.096, "text_cut_frac": 0.033, "lufs": -14.4, "start_db": -16.8, "pass": true}
+PASS snow-tracks.mp4
+  - warn SLOW EDIT: average shot 33.88 s
+  - warn FLICKER: brightness jump 34.2 without a cut
