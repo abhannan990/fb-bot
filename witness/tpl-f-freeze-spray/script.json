@@ -1,0 +1,61 @@
+{
+ "title": "What That Magic Spray Does to Your Leg",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A hurt player gets sprayed, then runs like nothing happened.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The can holds a liquid that boils at a very low temperature.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "On warm skin, it turns to gas in an instant.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "That steals heat, so the skin turns icy cold.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Cold nerves send weaker pain signals to the brain.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "For a few minutes, the kick hardly hurts.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "But nothing has been healed.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The magic isn't in the leg, it's in what the brain can't feel.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
