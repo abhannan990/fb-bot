@@ -1,0 +1,84 @@
+{
+ "title": "Four GIs Lifted a 40-Ton Sherman",
+ "duration": 22.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "France, 1944. Two Frenchmen on bicycles watched four American soldiers lift a forty-ton Sherman tank.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "With their bare hands.",
+   "at": 3.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Because the tank was made of rubber. It was a balloon.",
+   "at": 6.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "These men were the Ghost Army. Many of them were artists from art schools.",
+   "at": 9.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Overnight they pumped up fake tanks and played recorded tank sounds through loudspeakers.",
+   "at": 12.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "German scouts saw an armored division that was not there.",
+   "at": 16.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And the two Frenchmen? A soldier just told them, Americans are very strong.",
+   "at": 19.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.12
+  ]
+ },
+ "fx": {}
+}
