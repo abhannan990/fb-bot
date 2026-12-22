@@ -1,0 +1,61 @@
+{
+ "title": "Volvo Gave Away the Seat Belt for Free",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This car part saved a million lives, and it was free.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Nils Bohlin used to design ejection seats for planes.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Old car belts were one strap that could crush your belly.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "His V shape holds your chest and your hips.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Those strong bones take the force.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "And it closes with one hand, in one second.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Volvo owned the patent, but let every rival use it.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "That is why it is in nearly every car today.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
