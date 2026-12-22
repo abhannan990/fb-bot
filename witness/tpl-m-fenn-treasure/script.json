@@ -1,0 +1,55 @@
+{
+ "title": "The Poem That Hid a Million Dollar Chest",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This poem led to a real chest of gold.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Forrest Fenn hid a million dollars in the Rocky Mountains.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "His only clues were in a poem of twenty-four lines.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Thousands of people searched for years.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Five of them died looking.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In 2020, Jack Stuef finally found it in Wyoming.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Three months later Fenn died, his poem finally solved.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
