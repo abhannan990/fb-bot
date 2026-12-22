@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>zach-d-films</title>
+<style>
+  @font-face { font-family: 'Cap'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 720px; height: 1280px; }
+  canvas { display: block; }
+  #cap {
+    position: absolute; left: 96px; right: 96px; top: 840px; text-align: center;
+    font: 700 56px/1.1 'Cap', sans-serif; color: #f2f6ff; letter-spacing: 0.3px; text-transform: none;
+    text-shadow: 0 0 2px rgba(0,0,0,.8), 0 3px 10px rgba(0,0,0,.7), 0 0 26px rgba(120,160,255,.35);
+    -webkit-text-stroke: 0.8px rgba(0,0,0,.4);
+    -webkit-text-stroke: 5px #000; paint-order: stroke fill; /* clarity_patch */
+  }
+  @font-face { font-family: 'Lab'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2') format('woff2'); font-weight: 900; }
+  #lab { position: absolute; left: 50%; top: 210px; white-space: nowrap; transform-origin: 50% 50%;
+    font: 900 64px/1 'Lab', 'Cap', sans-serif; color: #ffffff; padding: 14px 28px 12px 24px; letter-spacing: 3px;
+    background: rgba(10,20,48,.88); border-left: 12px solid #e0b24a; border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.6), 0 0 30px rgba(110,150,255,.25); opacity: 0; }
+  #gfx { position: absolute; inset: 0; pointer-events: none; font-family: 'Lab', 'Cap', sans-serif; color: #fff; }
+  #flash { position: absolute; inset: 0; pointer-events: none; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+  #hud { position: fixed; left: 730px; top: 10px; color: #aaa; font: 13px monospace; }
+  body.wide #cap { top: 612px; font-size: 32px; color: #fff; text-transform: none; letter-spacing: 0; font-family: 'Cap', sans-serif; font-weight: 700; -webkit-text-stroke: 4px #000; paint-order: stroke fill; text-shadow: 0 3px 10px rgba(0,0,0,.9); }
+  body.wide #hud { display: none; }
+  body.wide #lab { top: 52px; font-size: 44px !important; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"><div id="flash"></div><div id="fade"></div><div id="gfx"></div><div id="lab"></div><div id="cap"></div></div>
+<div id="hud"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
