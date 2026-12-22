@@ -1,0 +1,74 @@
+{
+ "title": "He Doubled His Workers Pay to Save Money",
+ "duration": 23.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "In nineteen fourteen, Henry Ford more than doubled his workers pay. To save money.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "His factory paid two dollars and thirty-four cents a day, for nine hours on the line.",
+   "at": 3.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The work was so dull, men kept quitting. He had to hire and train new ones, again and again.",
+   "at": 7.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So Ford paid five dollars, for an eight-hour day.",
+   "at": 11.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The best mechanics in Detroit came to him. Almost nobody quit anymore.",
+   "at": 15.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Ford later called the raise one of the finest cost-cutting moves he ever made.",
+   "at": 19.4,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.03
+  ]
+ },
+ "fx": {}
+}
