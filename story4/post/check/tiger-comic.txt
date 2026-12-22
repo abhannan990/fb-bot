@@ -1,0 +1,4 @@
+{"file": "tiger-comic.mp4", "dur": 28.92, "fps": 24.0, "frames": 694, "res_med": -0.67, "soft_frac": 0.095, "luma_med": 143.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 3.14, "noisy_frac": 0.218, "still_run_s": 0.33, "first_s_motion": 6.96, "first_s_cut": false, "shots": 1, "avg_shot_s": 28.92, "flicker_max": 33.8, "ui_text_frac": 0.06, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -16.6, "pass": true}
+PASS tiger-comic.mp4
+  - warn SLOW EDIT: average shot 28.92 s
+  - warn FLICKER: brightness jump 33.8 without a cut
