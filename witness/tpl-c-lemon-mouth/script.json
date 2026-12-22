@@ -1,0 +1,61 @@
+{
+ "title": "Why a Lemon Makes Your Mouth Flood",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "One lemon slice, and your mouth starts to flood.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Your tongue tastes sour, and sour means acid.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Acid can soften the hard shell of your teeth.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So your brain sounds the alarm.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Glands in your cheeks and under your tongue open up.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Out rushes a wave of watery saliva.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It thins the acid and washes it away.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "That flood is a shield for your smile.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
