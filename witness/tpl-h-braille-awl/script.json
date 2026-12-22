@@ -1,0 +1,61 @@
+{
+ "title": "The Tool That Blinded Him Became His Alphabet",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A sharp tool took his sight, then gave him reading.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Louis Braille was three, playing in his father's workshop.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The tool slipped, and he slowly went blind.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "At school, there were almost no books for him.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So at fifteen, he built letters from just six bumps.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "One fingertip can feel a whole letter at once.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And he punched them with the same kind of sharp tool.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Today, blind people all over the world read his dots.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
