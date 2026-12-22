@@ -12,7 +12,7 @@ jobs:
       - run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq $LIBS
           pip install -q bpy==5.3.1 numpy
-          sudo mkdir -p /home/user/bl/ch/spring; sudo chown -R $USER /home/user; cp film/* /home/user/bl/; cd /home/user/bl/ch
+          sudo mkdir -p /home/user/bl/ch/spring; sudo chown -R $USER /home/user; cp -r film/* /home/user/bl/; cd /home/user/bl/ch
           curl -fsSL --retry 3 "https://studio.blender.org/download-source/files/ec/a3/eca33a5611bd4ac174e6e03c4e5f4c7d-4.blend" -o rain.dl
           curl -fsSL --retry 3 "https://studio.blender.org/download-source/files/1b/1bffff08b464375d842e7da43b4f5293/1bffff08b464375d842e7da43b4f5293.zip" -o s.zip; unzip -q s.zip -d spring; cd ..
           python mk.py; python uniform.py; ls -la scene2.blend
@@ -32,10 +32,10 @@ jobs:
       - run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq $LIBS
           pip install -q bpy==5.3.1 numpy
-          sudo mkdir -p /home/user/bl; sudo chown -R $USER /home/user; cp film/* /home/user/bl/
+          sudo mkdir -p /home/user/bl; sudo chown -R $USER /home/user; cp -r film/* /home/user/bl/
       - uses: actions/download-artifact@v4
         with: {name: scene, path: /home/user/bl}
-      - run: cd /home/user/bl && python film.py -- seg ${{ matrix.i }} 37 24
+      - run: cd /home/user/bl && python $(cat job.txt) -- seg ${{ matrix.i }} 37 24
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "fr-${{ matrix.i }}", path: /home/user/bl/fr, retention-days: 2}
