@@ -1,3 +1,4 @@
+blob 642c4aa7b7-ef3cb243-r previews/reels3/firefly-paint.mp4
 {"file": "firefly-paint.mp4", "dur": 25.79, "fps": 24.0, "frames": 619, "res_med": -0.7, "soft_frac": 0.0, "luma_med": 89.3, "dark_frac": 0.002, "black_run_s": 0.0, "noise_med": 1.86, "noisy_frac": 0.241, "still_run_s": 0.17, "first_s_motion": 9.16, "first_s_cut": false, "shots": 4, "avg_shot_s": 6.45, "flicker_max": 51.2, "ui_text_frac": 0.034, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -17.5, "pass": true}
 PASS firefly-paint.mp4
   - warn SLOW EDIT: average shot 6.45 s
