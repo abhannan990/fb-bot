@@ -1,0 +1,6 @@
+blob 13e35659aa-ef3cb243-r previews/reels3/morgan-1907.mp4
+{"file": "morgan-1907.mp4", "dur": 31.29, "fps": 24.0, "frames": 751, "res_med": -0.79, "soft_frac": 0.024, "luma_med": 169.7, "dark_frac": 0.007, "black_run_s": 0.0, "noise_med": 2.85, "noisy_frac": 0.055, "still_run_s": 0.04, "first_s_motion": 6.51, "first_s_cut": false, "shots": 3, "avg_shot_s": 10.43, "flicker_max": 26.5, "ui_text_frac": 0.012, "text_cut_frac": 0.02, "lufs": -14.3, "start_db": -16.6, "pass": false}
+FAIL morgan-1907.mp4
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/morgan-1907.clip.json (props/straps inside skin)
+  - warn SLOW EDIT: average shot 10.43 s
+  - warn FLICKER: brightness jump 26.5 without a cut
