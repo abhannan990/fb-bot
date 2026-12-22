@@ -1,0 +1,5 @@
+blob 96df7fe842-ef3cb243-r previews/reels3/lustig-eiffel.mp4
+{"file": "lustig-eiffel.mp4", "dur": 33.79, "fps": 24.0, "frames": 811, "res_med": -0.82, "soft_frac": 0.279, "luma_med": 199.3, "dark_frac": 0.005, "black_run_s": 0.04, "noise_med": 2.8, "noisy_frac": 0.001, "still_run_s": 0.04, "first_s_motion": 6.36, "first_s_cut": false, "shots": 6, "avg_shot_s": 5.63, "flicker_max": 59.3, "ui_text_frac": 0.026, "text_cut_frac": 0.03, "lufs": -14.0, "start_db": -16.2, "pass": true}
+PASS lustig-eiffel.mp4
+  - warn SLOW EDIT: average shot 5.63 s
+  - warn FLICKER: brightness jump 59.3 without a cut

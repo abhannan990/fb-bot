@@ -1,3 +1,4 @@
+blob c330a5ee2f-ef3cb243-r previews/reels3/tpl-f-kaiser-never-played.mp4
 {"file": "tpl-f-kaiser-never-played.mp4", "dur": 29.08, "fps": 24.0, "frames": 698, "res_med": -0.65, "soft_frac": 0.017, "luma_med": 150.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.69, "noisy_frac": 0.0, "still_run_s": 0.17, "first_s_motion": 4.58, "first_s_cut": true, "shots": 15, "avg_shot_s": 1.94, "flicker_max": 18.1, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -18.4, "pass": true}
 PASS tpl-f-kaiser-never-played.mp4
   - warn FLICKER: brightness jump 18.1 without a cut

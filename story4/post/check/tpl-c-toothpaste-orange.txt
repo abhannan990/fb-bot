@@ -1,2 +1,3 @@
+blob 22aeaac5e0-ef3cb243-r previews/reels3/tpl-c-toothpaste-orange.mp4
 {"file": "tpl-c-toothpaste-orange.mp4", "dur": 27.67, "fps": 24.0, "frames": 664, "res_med": -0.61, "soft_frac": 0.036, "luma_med": 133.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.71, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 3.09, "first_s_cut": false, "shots": 17, "avg_shot_s": 1.63, "flicker_max": 16.8, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -19.2, "pass": true}
 PASS tpl-c-toothpaste-orange.mp4

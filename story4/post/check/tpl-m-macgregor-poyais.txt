@@ -1,3 +1,4 @@
+blob 5ef043840f-ef3cb243-r previews/reels3/tpl-m-macgregor-poyais.mp4
 {"file": "tpl-m-macgregor-poyais.mp4", "dur": 31.0, "fps": 24.0, "frames": 744, "res_med": -0.61, "soft_frac": 0.008, "luma_med": 163.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.79, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 3.16, "first_s_cut": false, "shots": 10, "avg_shot_s": 3.1, "flicker_max": 13.5, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -18.1, "pass": true}
 PASS tpl-m-macgregor-poyais.mp4
   - warn SLOW EDIT: average shot 3.1 s
