@@ -1,0 +1,55 @@
+{
+ "title": "He Was Broke at 65, Then Sold KFC",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "At sixty-five, Colonel Sanders had almost nothing left.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "He ran a busy restaurant beside a road in Kentucky.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then a new highway took the cars away.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He sold up, put his chicken recipe in the car and drove.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Restaurants paid him a nickel for each chicken they sold.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In 1964, he sold the company for two million dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Today, his face is on every bucket.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
