@@ -1,0 +1,61 @@
+{
+ "title": "Why Your Pen Has a Tiny Ball Inside",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A newspaper gave us the pen in your pocket.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Laszlo Biro was a journalist, sick of smudged ink.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He saw that newspaper ink dried almost at once.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But it was too thick for a normal pen.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So he put a tiny metal ball in the tip.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "As it rolls, it picks up ink and lays it on the page.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He patented it in 1938.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And many people still call the pen by his name.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
