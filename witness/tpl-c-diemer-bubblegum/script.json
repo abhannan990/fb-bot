@@ -1,0 +1,61 @@
+{
+ "title": "An Accountant Accidentally Made Gum Pink",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "An accountant is the reason bubble gum is pink.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Walter Diemer kept the books at a gum company.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "For fun, he tested gum recipes after work.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "One batch came out stretchy, and blew perfect bubbles.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But it was an ugly grey, so he reached for some colour.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The only bottle around was pink.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The first test batch sold out in a day.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Everyone copied it, and gum stayed pink.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
