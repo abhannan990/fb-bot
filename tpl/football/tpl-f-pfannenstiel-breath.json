@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-f-pfannenstiel-breath",
+ "channel": "football",
+ "title": "His Breathing Stopped Three Times Mid-Match",
+ "description": "On Boxing Day 2002 goalkeeper Lutz Pfannenstiel, playing for Bradford Park Avenue in England, was hit in the chest in a collision. His breathing stopped three times and he was brought back on the pitch. He later played again and became known for playing professionally on six continents.\n\nWould you ever play again after that?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "lutz pfannenstiel",
+  "goalkeeper",
+  "football history",
+  "true story"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 174,
+  "mode": "minor",
+  "bpm": 116
+ },
+ "story": "How did he survive? -> a knee hit Lutz Pfannenstiel in the chest -> his breathing stopped three times and he was revived on the pitch -> he played on, across six continents",
+ "beats": [
+  {
+   "text": "This keeper stopped breathing three times in one match.",
+   "scene": "swap",
+   "a": "glove",
+   "word": "keeper",
+   "b": "heart",
+   "label": "HE STOPPED 3X?"
+  },
+  {
+   "text": "It was Boxing Day, and Lutz Pfannenstiel was playing in England.",
+   "scene": "hero",
+   "a": "calendar",
+   "word": "Boxing",
+   "tag": "BOXING DAY 2002"
+  },
+  {
+   "text": "A striker crashed into his chest.",
+   "scene": "stamp",
+   "a": "emoji:💥",
+   "word": "crashed",
+   "stamp": "CRASH",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "His lungs simply stopped working.",
+   "scene": "zoom",
+   "a": "emoji:🫁",
+   "word": "lungs",
+   "tag": "NO BREATH"
+  },
+  {
+   "text": "On the grass, people pushed air back into him.",
+   "scene": "pair",
+   "a": "emoji:💨",
+   "word": "air",
+   "b": "emoji:🫁",
+   "op": "->"
+  },
+  {
+   "text": "He stopped three times, and three times he came back.",
+   "scene": "count",
+   "a": "heart",
+   "word": "three",
+   "n": 3,
+   "tag": "3 TIMES"
+  },
+  {
+   "text": "Later, he was playing again.",
+   "scene": "stamp",
+   "a": "football",
+   "word": "playing",
+   "stamp": "BACK IN GOAL"
+  },
+  {
+   "text": "He went on to play on six continents.",
+   "scene": "hero",
+   "a": "glove",
+   "word": "continents",
+   "tag": "6 CONTINENTS"
+  }
+ ]
+}

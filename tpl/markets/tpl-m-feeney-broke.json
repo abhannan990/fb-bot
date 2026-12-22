@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-m-feeney-broke",
+ "channel": "markets",
+ "title": "The Billionaire Who Wanted to Die Broke",
+ "description": "Chuck Feeney made billions as a co-founder of Duty Free Shoppers. He secretly moved his fortune to his foundation and gave away about 8 billion dollars in his lifetime. He lived in a rented apartment and wore a cheap plastic watch. The foundation closed in 2020 with the money spent, and he died in 2023.\n\nWhat would you give your billions to?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "chuck feeney",
+  "billionaire",
+  "giving",
+  "money story"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 108
+ },
+ "story": "Why would a billionaire want to be broke? -> Chuck Feeney secretly gave his airport shop fortune away -> he rented a flat and wore a cheap watch -> 8 billion gone, goal reached",
+ "beats": [
+  {
+   "text": "This billionaire wanted to die broke.",
+   "scene": "swap",
+   "a": "money bag",
+   "word": "billionaire",
+   "b": "wallet",
+   "label": "DIE BROKE?"
+  },
+  {
+   "text": "Chuck Feeney got rich from airport shops.",
+   "scene": "hero",
+   "a": "shop shelf",
+   "word": "airport",
+   "tag": "CHUCK FEENEY"
+  },
+  {
+   "text": "Then he secretly gave the money away.",
+   "scene": "pair",
+   "a": "vault door",
+   "word": "secretly",
+   "b": "emoji:🤫",
+   "op": "->"
+  },
+  {
+   "text": "He wore a cheap plastic watch and rented his home.",
+   "scene": "zoom",
+   "a": "clock",
+   "word": "watch",
+   "tag": "CHEAP WATCH"
+  },
+  {
+   "text": "Schools and hospitals got about eight billion dollars.",
+   "scene": "count",
+   "a": "cash stack",
+   "word": "billion",
+   "n": 30,
+   "tag": "$8 BILLION"
+  },
+  {
+   "text": "In 2020, his foundation was finally empty.",
+   "scene": "stamp",
+   "a": "bank window",
+   "word": "empty",
+   "stamp": "ALL GIVEN",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "He said giving is more fun while you are alive.",
+   "scene": "hero",
+   "a": "heart",
+   "word": "alive"
+  }
+ ]
+}

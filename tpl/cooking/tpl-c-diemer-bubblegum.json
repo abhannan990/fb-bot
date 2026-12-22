@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-c-diemer-bubblegum",
+ "channel": "cooking",
+ "title": "An Accountant Accidentally Made Gum Pink",
+ "description": "In 1928 Walter Diemer, an accountant at the Fleer gum company in Philadelphia, was testing recipes in his spare time. One batch was stretchy and good for bubbles. Pink was the food colouring he had to hand, and pink became the usual bubble gum colour.\n\nWhat colour should bubble gum have been?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "bubble gum",
+  "walter diemer",
+  "food history",
+  "why gum is pink"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 120
+ },
+ "story": "Why is bubble gum pink? -> accountant Walter Diemer mixed a stretchy gum for fun -> pink was the colouring at hand -> it sold out and pink stuck",
+ "beats": [
+  {
+   "text": "An accountant is the reason bubble gum is pink.",
+   "scene": "swap",
+   "a": "calendar",
+   "word": "accountant",
+   "b": "gum piece",
+   "label": "WHY PINK?"
+  },
+  {
+   "text": "Walter Diemer kept the books at a gum company.",
+   "scene": "hero",
+   "a": "gum pack",
+   "word": "Walter",
+   "tag": "1928"
+  },
+  {
+   "text": "For fun, he tested gum recipes after work.",
+   "scene": "zoom",
+   "a": "emoji:🧪",
+   "word": "recipes",
+   "tag": "JUST FOR FUN"
+  },
+  {
+   "text": "One batch came out stretchy, and blew perfect bubbles.",
+   "scene": "stamp",
+   "a": "gum piece",
+   "word": "stretchy",
+   "stamp": "IT STRETCHED",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "But it was an ugly grey, so he reached for some colour.",
+   "scene": "pair",
+   "a": "emoji:⚪",
+   "word": "grey",
+   "b": "gum piece",
+   "op": "->"
+  },
+  {
+   "text": "The only bottle around was pink.",
+   "scene": "hero",
+   "a": "emoji:🎨",
+   "word": "pink",
+   "tag": "ONLY PINK"
+  },
+  {
+   "text": "The first test batch sold out in a day.",
+   "scene": "stamp",
+   "a": "shop shelf",
+   "word": "sold",
+   "stamp": "SOLD OUT"
+  },
+  {
+   "text": "Everyone copied it, and gum stayed pink.",
+   "scene": "count",
+   "a": "gum piece",
+   "word": "copied",
+   "n": 24,
+   "tag": "PINK FOREVER"
+  }
+ ]
+}

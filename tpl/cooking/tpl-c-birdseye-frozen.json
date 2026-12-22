@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-c-birdseye-frozen",
+ "channel": "cooking",
+ "title": "Frozen Fish in the Arctic Made Him Rich",
+ "description": "Around 1912 to 1915 Clarence Birdseye worked in Labrador, Canada. He saw Inuit people freeze fish almost at once in the icy wind, and it tasted fresh months later. Fast freezing makes smaller ice crystals, which do less damage to food. He built machines that copied it and the business sold for 22 million dollars in 1929.\n\nWhat is always in your freezer?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "clarence birdseye",
+  "frozen food",
+  "food history",
+  "kitchen science"
+ ],
+ "look": "night",
+ "music": {
+  "root": 174,
+  "mode": "minor",
+  "bpm": 108
+ },
+ "story": "Why did this fish stay fresh? -> Clarence Birdseye saw Inuit fishers freeze fish in seconds -> fast freezing makes tiny crystals that do not tear food -> he copied it and sold for 22 million dollars",
+ "beats": [
+  {
+   "text": "A frozen fish started your whole freezer aisle.",
+   "scene": "swap",
+   "a": "emoji:🐟",
+   "word": "fish",
+   "b": "freezer",
+   "label": "FROZEN = FRESH?"
+  },
+  {
+   "text": "Clarence Birdseye was working in icy northern Canada.",
+   "scene": "hero",
+   "a": "emoji:🥶",
+   "word": "Clarence",
+   "tag": "LABRADOR, 1912"
+  },
+  {
+   "text": "He saw Inuit fishers freeze a catch almost at once.",
+   "scene": "pair",
+   "a": "emoji:🐟",
+   "word": "Inuit",
+   "b": "emoji:🧊",
+   "op": "->"
+  },
+  {
+   "text": "Cooked months later, it still tasted fresh.",
+   "scene": "stamp",
+   "a": "emoji:🍲",
+   "word": "months",
+   "stamp": "STILL FRESH"
+  },
+  {
+   "text": "Slow freezing grows big crystals that tear food apart.",
+   "scene": "zoom",
+   "a": "emoji:🧊",
+   "word": "slow",
+   "tag": "BIG CRYSTALS"
+  },
+  {
+   "text": "Fast freezing makes only tiny ones.",
+   "scene": "count",
+   "a": "emoji:🧊",
+   "word": "tiny",
+   "n": 30,
+   "tag": "TINY CRYSTALS"
+  },
+  {
+   "text": "So he built a machine to copy the Arctic wind.",
+   "scene": "hero",
+   "a": "freezer",
+   "word": "machine",
+   "tag": "HIS MACHINE"
+  },
+  {
+   "text": "In 1929, the business sold for 22 million dollars.",
+   "scene": "stamp",
+   "a": "cash stack",
+   "word": "million",
+   "stamp": "$22 MILLION"
+  }
+ ]
+}

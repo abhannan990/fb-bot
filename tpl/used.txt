@@ -155,3 +155,27 @@ factory | tpl-h-laennec-stethoscope | A Shy Doctor Rolled Up Paper to Hear a Hea
 factory | tpl-h-defib-stop | A Defibrillator Actually Stops Your Heart
 factory | tpl-h-airbag-blink | An Airbag Opens Faster Than You Can Blink
 cooking | tpl-c-epperson-popsicle-v2 | An 11-Year-Old Invented the Popsicle
+markets | tpl-m-leeson-barings | One Trader Broke a 233-Year-Old Bank
+markets | tpl-m-larson-whammy | He Memorised a Game Show and Won $110,237
+markets | tpl-m-ratner-joke | A 10-Second Joke Cost Him £500 Million
+markets | tpl-m-selbee-lotto | Retired Shopkeepers Out-Mathed the Lottery
+markets | tpl-m-winston-hope | The Hope Diamond Was Sent in the Mail
+markets | tpl-m-feeney-broke | The Billionaire Who Wanted to Die Broke
+football | tpl-f-pfannenstiel-breath | His Breathing Stopped Three Times Mid-Match
+football | tpl-f-ali-dia | One Fake Phone Call Got Him a Premier League Game
+football | tpl-f-poll-three-yellows | The Player Booked Three Times in One Match
+football | tpl-f-garrincha-legs | His Bent Legs Made Him Impossible to Stop
+football | tpl-f-christmas-truce | Enemy Soldiers Stopped a War to Play Football
+football | tpl-f-bruise-colours | Why a Football Bruise Turns Green
+cooking | tpl-c-diemer-bubblegum | An Accountant Accidentally Made Gum Pink
+cooking | tpl-c-plunkett-teflon | The Empty Gas Bottle That Gave Us Non-Stick
+cooking | tpl-c-birdseye-frozen | Frozen Fish in the Arctic Made Him Rich
+cooking | tpl-c-scoville-tasters | Five Burning Tongues Invented the Chilli Scale
+cooking | tpl-c-stomach-growl | Your Stomach Growls Because It's Cleaning
+cooking | tpl-c-lemon-mouth | Why a Lemon Makes Your Mouth Flood
+factory | tpl-h-rontgen-hand | The First X-Ray Photo Scared His Own Wife
+factory | tpl-h-otis-rope | He Cut His Own Lift Rope in Front of a Crowd
+factory | tpl-h-braille-awl | The Tool That Blinded Him Became His Alphabet
+factory | tpl-h-bohlin-belt | Volvo Gave Away the Seat Belt for Free
+factory | tpl-h-biro-ink | Why Your Pen Has a Tiny Ball Inside
+factory | tpl-h-mri-magnet | An MRI Turns Your Body Into Tiny Magnets

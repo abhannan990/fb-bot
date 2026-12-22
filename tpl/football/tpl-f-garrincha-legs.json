@@ -1,0 +1,82 @@
+{
+ "reel": "tpl-f-garrincha-legs",
+ "channel": "football",
+ "title": "His Bent Legs Made Him Impossible to Stop",
+ "description": "Brazilian winger Garrincha was born with bent legs, and one was about six centimetres shorter than the other. Defenders struggled to read which way he would go. He won the World Cup in 1958 and 1962, and Brazil never lost a match in which both he and Pele played.\n\nWho is the best dribbler you have ever seen?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "garrincha",
+  "brazil football",
+  "world cup 1962",
+  "football history"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 122
+ },
+ "story": "Could a man with bent legs play? -> Garrincha's legs curved and one was 6 cm shorter -> defenders could not read his moves -> two World Cups",
+ "beats": [
+  {
+   "text": "These bent legs won two World Cups.",
+   "scene": "swap",
+   "a": "emoji:🦵",
+   "word": "legs",
+   "b": "emoji:🏆",
+   "label": "BENT LEGS?"
+  },
+  {
+   "text": "Garrincha of Brazil was born with both legs curved.",
+   "scene": "hero",
+   "a": "emoji:🦵",
+   "word": "Garrincha",
+   "tag": "GARRINCHA"
+  },
+  {
+   "text": "One was about six centimetres shorter than the other.",
+   "scene": "pair",
+   "a": "emoji:📏",
+   "word": "shorter",
+   "b": "emoji:🦵",
+   "op": "6 CM"
+  },
+  {
+   "text": "He looked like a man who could never play.",
+   "scene": "stamp",
+   "a": "football",
+   "word": "never",
+   "stamp": "NO CHANCE?",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "But defenders could not tell which way he would go.",
+   "scene": "swap",
+   "a": "yellow arrow",
+   "word": "defenders",
+   "b": "red x"
+  },
+  {
+   "text": "He dribbled past them with the same trick, again and again.",
+   "scene": "zoom",
+   "a": "football",
+   "word": "dribbled",
+   "tag": "SAME TRICK"
+  },
+  {
+   "text": "He became world champion in 1958 and in 1962.",
+   "scene": "count",
+   "a": "emoji:🏆",
+   "word": "champion",
+   "n": 2,
+   "tag": "1958 + 1962"
+  },
+  {
+   "text": "His weakness was really his weapon.",
+   "scene": "stamp",
+   "a": "emoji:🦵",
+   "word": "weakness",
+   "stamp": "HIS WEAPON",
+   "color": "#d23b3b"
+  }
+ ]
+}

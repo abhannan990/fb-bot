@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-c-stomach-growl",
+ "channel": "cooking",
+ "title": "Your Stomach Growls Because It's Cleaning",
+ "description": "When your stomach and gut have been empty for a while, waves of muscle squeezing sweep leftovers along. They return about every 90 minutes to two hours between meals. Air and liquid pushed through make the rumble, and with no food to muffle it, it sounds louder.\n\nWhen did your stomach growl at the worst moment?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "stomach growling",
+  "human body",
+  "digestion",
+  "food science"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 208,
+  "mode": "major",
+  "bpm": 114
+ },
+ "story": "Why does your stomach growl? -> after a meal is gone, muscles sweep the empty gut -> air and liquid get pushed and rumble -> it is a cleaning cycle",
+ "beats": [
+  {
+   "text": "That growl is your stomach cleaning itself.",
+   "scene": "swap",
+   "a": "emoji:🔊",
+   "word": "growl",
+   "b": "sponge",
+   "label": "WHY SO LOUD?"
+  },
+  {
+   "text": "A while after a meal, your stomach is empty.",
+   "scene": "hero",
+   "a": "plate",
+   "word": "meal",
+   "tag": "MEAL GONE"
+  },
+  {
+   "text": "So its muscles squeeze, and sweep the leftovers along.",
+   "scene": "pair",
+   "a": "muscle fibres",
+   "word": "muscles",
+   "b": "sponge",
+   "op": "="
+  },
+  {
+   "text": "Air and liquid get pushed through the tube.",
+   "scene": "zoom",
+   "a": "emoji:💨",
+   "word": "air",
+   "tag": "AIR + LIQUID"
+  },
+  {
+   "text": "That makes the rumble.",
+   "scene": "stamp",
+   "a": "emoji:🔊",
+   "word": "rumble",
+   "stamp": "RUMBLE",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "With no food inside to muffle it, everyone hears it.",
+   "scene": "swap",
+   "a": "loaf of bread",
+   "word": "food",
+   "b": "emoji:🔊"
+  },
+  {
+   "text": "The sweep comes back about every ninety minutes.",
+   "scene": "stamp",
+   "a": "clock",
+   "word": "ninety",
+   "stamp": "EVERY 90 MIN",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "So a noisy belly just means the cleaners are in.",
+   "scene": "hero",
+   "a": "sponge",
+   "word": "cleaners"
+  }
+ ]
+}

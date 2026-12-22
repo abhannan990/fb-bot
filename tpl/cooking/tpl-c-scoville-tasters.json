@@ -1,0 +1,82 @@
+{
+ "reel": "tpl-c-scoville-tasters",
+ "channel": "cooking",
+ "title": "Five Burning Tongues Invented the Chilli Scale",
+ "description": "In 1912 pharmacist Wilbur Scoville wanted to measure how hot peppers are. He mixed pepper extract with sugar water and kept diluting it until a panel of five tasters could no longer feel the burn. A score of 5,000 means it had to be diluted about 5,000 times. Labs now use machines, but the scale keeps his name.\n\nWhat is the hottest thing you have eaten?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "scoville scale",
+  "chilli",
+  "wilbur scoville",
+  "kitchen science"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 122
+ },
+ "story": "How do you measure burning? -> Wilbur Scoville watered pepper down with sugar water -> five tasters sipped until the burn was gone -> the number of dilutions is the heat score",
+ "beats": [
+  {
+   "text": "Every chilli has a number, thanks to five burning tongues.",
+   "scene": "swap",
+   "a": "emoji:🌶",
+   "word": "chilli",
+   "b": "emoji:🔥",
+   "label": "HOW HOT?"
+  },
+  {
+   "text": "In 1912, Wilbur Scoville wanted to measure heat.",
+   "scene": "hero",
+   "a": "emoji:🧪",
+   "word": "Wilbur",
+   "tag": "1912"
+  },
+  {
+   "text": "He mixed pepper into sugar water.",
+   "scene": "pair",
+   "a": "emoji:🌶",
+   "word": "sugar",
+   "b": "glass of water",
+   "op": "+"
+  },
+  {
+   "text": "Then five tasters had to sip it.",
+   "scene": "count",
+   "a": "emoji:👅",
+   "word": "five",
+   "n": 5,
+   "tag": "5 TASTERS"
+  },
+  {
+   "text": "If it burned, he added more water.",
+   "scene": "stamp",
+   "a": "emoji:🔥",
+   "word": "burned",
+   "stamp": "STILL HOT",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "He went on until nobody could feel the burn.",
+   "scene": "zoom",
+   "a": "glass of water",
+   "word": "nobody",
+   "tag": "NO BURN"
+  },
+  {
+   "text": "A jalapeno needs around five thousand parts of water.",
+   "scene": "hero",
+   "a": "emoji:🌶",
+   "word": "thousand",
+   "tag": "5,000"
+  },
+  {
+   "text": "Machines do the job now, but the scale is still his.",
+   "scene": "stamp",
+   "a": "emoji:👅",
+   "word": "machines",
+   "stamp": "SAME SCALE",
+   "color": "#d23b3b"
+  }
+ ]
+}

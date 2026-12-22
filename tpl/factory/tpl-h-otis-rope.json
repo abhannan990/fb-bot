@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-h-otis-rope",
+ "channel": "factory",
+ "title": "He Cut His Own Lift Rope in Front of a Crowd",
+ "description": "In 1854 in New York, Elisha Otis stood on a raised platform and had its only rope cut. A spring under tension was released, and it pushed catches into toothed rails on both sides, so the platform dropped only a little. People began to trust lifts, and tall buildings became practical.\n\nWould you have stood on that platform?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "elisha otis",
+  "elevator",
+  "lift safety",
+  "invention story"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 116
+ },
+ "story": "How do you prove a lift is safe? -> Elisha Otis had his own rope cut -> a spring pushed catches into toothed rails -> people trusted lifts and cities grew up",
+ "beats": [
+  {
+   "text": "He had the rope cut while he stood on the lift.",
+   "scene": "swap",
+   "a": "scissors",
+   "word": "rope",
+   "b": "emoji:😱",
+   "label": "CUT THE ROPE?"
+  },
+  {
+   "text": "Elisha Otis was high above a New York crowd.",
+   "scene": "hero",
+   "a": "wooden crate",
+   "word": "Otis",
+   "tag": "NEW YORK, 1854"
+  },
+  {
+   "text": "The rope snapped, and everybody gasped.",
+   "scene": "stamp",
+   "a": "emoji:😱",
+   "word": "gasped",
+   "stamp": "SNAP",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "But a spring pushed metal catches into teeth on the rails.",
+   "scene": "pair",
+   "a": "metal coil",
+   "word": "spring",
+   "b": "emoji:🔩",
+   "op": "->"
+  },
+  {
+   "text": "The platform locked, after dropping only a little.",
+   "scene": "zoom",
+   "a": "metal coil",
+   "word": "locked",
+   "tag": "LOCKED"
+  },
+  {
+   "text": "All safe, he told them.",
+   "scene": "stamp",
+   "a": "green tick",
+   "word": "safe",
+   "stamp": "ALL SAFE"
+  },
+  {
+   "text": "People trusted lifts, so buildings grew taller.",
+   "scene": "count",
+   "a": "brick",
+   "word": "taller",
+   "n": 36,
+   "tag": "UP AND UP"
+  },
+  {
+   "text": "One cut rope helped build every city skyline.",
+   "scene": "hero",
+   "a": "emoji:🏢",
+   "word": "skyline"
+  }
+ ]
+}

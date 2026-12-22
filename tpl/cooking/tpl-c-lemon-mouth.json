@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-c-lemon-mouth",
+ "channel": "cooking",
+ "title": "Why a Lemon Makes Your Mouth Flood",
+ "description": "Sour food is acidic, and acid can soften the hard outer layer of your teeth. When your tongue senses sour, nerves tell the glands in your cheeks and under your tongue to release much more saliva. The saliva dilutes the acid and helps bring your mouth back to normal.\n\nCan you eat a lemon slice without pulling a face?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "lemon",
+  "saliva",
+  "human body",
+  "food science"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 116
+ },
+ "story": "Why does a lemon make your mouth water? -> your tongue senses acid -> glands pour out saliva to thin it -> it protects your teeth",
+ "beats": [
+  {
+   "text": "One lemon slice, and your mouth starts to flood.",
+   "scene": "swap",
+   "a": "emoji:🍋",
+   "word": "lemon",
+   "b": "emoji:💦",
+   "label": "MOUTH FLOOD?"
+  },
+  {
+   "text": "Your tongue tastes sour, and sour means acid.",
+   "scene": "hero",
+   "a": "emoji:👅",
+   "word": "sour",
+   "tag": "SOUR = ACID"
+  },
+  {
+   "text": "Acid can soften the hard shell of your teeth.",
+   "scene": "stamp",
+   "a": "emoji:🦷",
+   "word": "teeth",
+   "stamp": "DANGER",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "So your brain sounds the alarm.",
+   "scene": "zoom",
+   "a": "brain",
+   "word": "alarm",
+   "tag": "ALARM"
+  },
+  {
+   "text": "Glands in your cheeks and under your tongue open up.",
+   "scene": "pair",
+   "a": "brain",
+   "word": "glands",
+   "b": "emoji:💦",
+   "op": "->"
+  },
+  {
+   "text": "Out rushes a wave of watery saliva.",
+   "scene": "count",
+   "a": "emoji:💧",
+   "word": "saliva",
+   "n": 30,
+   "tag": "SALIVA RUSH"
+  },
+  {
+   "text": "It thins the acid and washes it away.",
+   "scene": "swap",
+   "a": "emoji:🍋",
+   "word": "thins",
+   "b": "glass of water"
+  },
+  {
+   "text": "That flood is a shield for your smile.",
+   "scene": "stamp",
+   "a": "emoji:🦷",
+   "word": "shield",
+   "stamp": "PROTECTED"
+  }
+ ]
+}

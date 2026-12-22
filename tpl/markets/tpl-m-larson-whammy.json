@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-larson-whammy",
+ "channel": "markets",
+ "title": "He Memorised a Game Show and Won $110,237",
+ "description": "In 1984 Michael Larson, an ice cream truck driver from Ohio, went on the US game show Press Your Luck. He had recorded episodes and found that the flashing board only used a few set patterns. He won 110,237 dollars in cash and prizes. The network looked into it, found no broken rule and paid him.\n\nWas it cheating or just clever?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "michael larson",
+  "press your luck",
+  "game show",
+  "money story"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 118
+ },
+ "story": "How did he beat the board? -> Michael Larson taped the show and spotted repeating patterns -> he pressed at the right moment over and over -> 110,237 dollars and no rule broken",
+ "beats": [
+  {
+   "text": "The flashing board looked random, but it was not.",
+   "scene": "swap",
+   "a": "red x",
+   "word": "board",
+   "b": "cash stack",
+   "label": "HE BEAT TV?"
+  },
+  {
+   "text": "Michael Larson drove an ice cream truck.",
+   "scene": "hero",
+   "a": "delivery truck",
+   "word": "ice",
+   "tag": "OHIO, 1984"
+  },
+  {
+   "text": "He recorded the show and watched it again and again.",
+   "scene": "zoom",
+   "a": "emoji:📺",
+   "word": "recorded",
+   "tag": "HE TAPED IT"
+  },
+  {
+   "text": "The lights only followed a few patterns.",
+   "scene": "pair",
+   "a": "magnifier",
+   "word": "patterns",
+   "b": "clock",
+   "op": "="
+  },
+  {
+   "text": "On the show, he kept hitting cash.",
+   "scene": "count",
+   "a": "cash bundle",
+   "word": "kept",
+   "n": 24,
+   "tag": "HIT AFTER HIT"
+  },
+  {
+   "text": "He won over 110 thousand dollars.",
+   "scene": "hero",
+   "a": "cash stack",
+   "word": "thousand",
+   "tag": "$110,237"
+  },
+  {
+   "text": "The network found no rule broken, so he got paid.",
+   "scene": "stamp",
+   "a": "rule book",
+   "word": "broken",
+   "stamp": "NO RULE BROKEN",
+   "color": "#d23b3b"
+  }
+ ]
+}

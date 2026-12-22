@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-f-ali-dia",
+ "channel": "football",
+ "title": "One Fake Phone Call Got Him a Premier League Game",
+ "description": "In November 1996 Southampton manager Graeme Souness got a call from someone pretending to be the star George Weah, recommending his cousin Ali Dia. None of it was true. Dia came on after 32 minutes against Leeds and was taken off again in the 85th. He was released after two weeks. Who made the call is still disputed.\n\nHow long would you last in a Premier League match?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "ali dia",
+  "premier league",
+  "football history",
+  "true story"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 118
+ },
+ "story": "How did an unknown play in the Premier League? -> a hoax caller posed as George Weah -> Ali Dia came on against Leeds and looked lost -> taken off again and released",
+ "beats": [
+  {
+   "text": "One phone call put an unknown man in the Premier League.",
+   "scene": "swap",
+   "a": "phone",
+   "word": "call",
+   "b": "football",
+   "label": "FAKE FOOTBALLER?"
+  },
+  {
+   "text": "The caller claimed to be the star George Weah.",
+   "scene": "hero",
+   "a": "phone",
+   "word": "star",
+   "tag": "1996"
+  },
+  {
+   "text": "He said his cousin, Ali Dia, was a top player.",
+   "scene": "pair",
+   "a": "emoji:👤",
+   "word": "cousin",
+   "b": "emoji:⭐",
+   "op": "="
+  },
+  {
+   "text": "None of it was true.",
+   "scene": "stamp",
+   "a": "rule book",
+   "word": "true",
+   "stamp": "ALL FAKE",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Then a Southampton star got injured, and Dia was sent on.",
+   "scene": "swap",
+   "a": "emoji:🤕",
+   "word": "injured",
+   "b": "emoji:👕"
+  },
+  {
+   "text": "He looked lost, and was taken off again.",
+   "scene": "zoom",
+   "a": "stopwatch",
+   "word": "lost",
+   "tag": "53 MINUTES"
+  },
+  {
+   "text": "Two weeks after signing, he was gone.",
+   "scene": "stamp",
+   "a": "emoji:👕",
+   "word": "weeks",
+   "stamp": "RELEASED",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "And it all began with one fake phone call.",
+   "scene": "hero",
+   "a": "phone",
+   "word": "fake"
+  }
+ ]
+}

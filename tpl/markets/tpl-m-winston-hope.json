@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-m-winston-hope",
+ "channel": "markets",
+ "title": "The Hope Diamond Was Sent in the Mail",
+ "description": "In November 1958 jeweller Harry Winston gave the 45-carat Hope Diamond to the Smithsonian museum in Washington. He sent it from New York by registered mail in a plain brown paper package. The postage was 2 dollars 44 cents, and with insurance he paid 145 dollars 29 cents. The wrapper is kept by the museum too.\n\nWould you trust the post with a famous diamond?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "hope diamond",
+  "harry winston",
+  "smithsonian",
+  "money story"
+ ],
+ "look": "night",
+ "music": {
+  "root": 220,
+  "mode": "minor",
+  "bpm": 106
+ },
+ "story": "How do you move a priceless diamond? -> Harry Winston put it in brown paper -> registered mail, 2.44 dollars postage plus insurance -> it arrived safely and even the wrapper is in a museum",
+ "beats": [
+  {
+   "text": "In this box was the famous Hope Diamond.",
+   "scene": "swap",
+   "a": "cardboard box",
+   "word": "box",
+   "b": "emoji:💎",
+   "label": "DIAMOND BY POST?"
+  },
+  {
+   "text": "In 1958, jeweller Harry Winston gave it to a museum.",
+   "scene": "hero",
+   "a": "emoji:💎",
+   "word": "Harry",
+   "tag": "1958"
+  },
+  {
+   "text": "He did not hire an armoured truck.",
+   "scene": "stamp",
+   "a": "delivery truck",
+   "word": "armoured",
+   "stamp": "NO GUARD VAN",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "He wrapped it in brown paper and posted it.",
+   "scene": "pair",
+   "a": "envelope",
+   "word": "wrapped",
+   "b": "emoji:💎",
+   "op": "+"
+  },
+  {
+   "text": "The postage cost two dollars and forty-four cents.",
+   "scene": "zoom",
+   "a": "price tag",
+   "word": "cost",
+   "tag": "$2.44"
+  },
+  {
+   "text": "Most of the bill was insurance.",
+   "scene": "stamp",
+   "a": "law book",
+   "word": "insurance",
+   "stamp": "INSURED"
+  },
+  {
+   "text": "It arrived safely, and now the wrapper is in a museum too.",
+   "scene": "swap",
+   "a": "cardboard box",
+   "word": "arrived",
+   "b": "glass case"
+  }
+ ]
+}

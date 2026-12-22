@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-f-christmas-truce",
+ "channel": "football",
+ "title": "Enemy Soldiers Stopped a War to Play Football",
+ "description": "At Christmas 1914, during the First World War, British and German soldiers in parts of the front stopped fighting. They met between the trenches, sang, swapped gifts and buried their dead. Letters and diaries describe small kickabouts in some places. The fighting then started again.\n\nWhat would you have swapped with the other side?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "christmas truce",
+  "1914",
+  "football history",
+  "first world war"
+ ],
+ "look": "night",
+ "music": {
+  "root": 208,
+  "mode": "major",
+  "bpm": 98
+ },
+ "story": "Can football stop a war? -> Christmas 1914, soldiers left their trenches -> they swapped gifts and some kicked a ball about -> then the war went on",
+ "beats": [
+  {
+   "text": "The guns stopped, and a football came out.",
+   "scene": "swap",
+   "a": "emoji:💥",
+   "word": "guns",
+   "b": "football",
+   "label": "WAR PAUSED?"
+  },
+  {
+   "text": "It was Christmas 1914, in the First World War.",
+   "scene": "hero",
+   "a": "calendar",
+   "word": "Christmas",
+   "tag": "1914"
+  },
+  {
+   "text": "In the dark, both sides started singing carols.",
+   "scene": "zoom",
+   "a": "candle",
+   "word": "singing",
+   "tag": "CAROLS"
+  },
+  {
+   "text": "Then soldiers climbed out and shook hands with the enemy.",
+   "scene": "pair",
+   "a": "emoji:👋",
+   "word": "climbed",
+   "b": "emoji:🤝",
+   "op": "->"
+  },
+  {
+   "text": "They swapped food, buttons and hats.",
+   "scene": "swap",
+   "a": "emoji:🍫",
+   "word": "swapped",
+   "b": "emoji:🎩"
+  },
+  {
+   "text": "And letters home tell of men kicking a ball about.",
+   "scene": "stamp",
+   "a": "football",
+   "word": "letters",
+   "stamp": "KICKABOUT",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Soon it was over, and the fighting began again.",
+   "scene": "hero",
+   "a": "emoji:🌙",
+   "word": "over",
+   "tag": "SOON OVER"
+  },
+  {
+   "text": "But for one day, enemies played like friends.",
+   "scene": "zoom",
+   "a": "football",
+   "word": "day"
+  }
+ ]
+}

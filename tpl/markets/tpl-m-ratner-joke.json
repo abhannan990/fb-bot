@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-ratner-joke",
+ "channel": "markets",
+ "title": "A 10-Second Joke Cost Him £500 Million",
+ "description": "In April 1991 Gerald Ratner, boss of a giant British jewellery chain, joked in a speech that one of his products was so cheap because it was rubbish (he used a ruder word). Newspapers printed it, shoppers stayed away and about 500 million pounds was wiped off the company's value. He lost his job and the group changed its name to Signet.\n\nWhat is the worst joke you ever made at work?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "gerald ratner",
+  "jewellery",
+  "business story",
+  "money story"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 110
+ },
+ "story": "How can a joke cost 500 million? -> Gerald Ratner mocked his own cheap products in a speech -> newspapers printed it and shoppers left -> he lost his job and the name was dropped",
+ "beats": [
+  {
+   "text": "This joke cost 500 million pounds.",
+   "scene": "swap",
+   "a": "emoji:😂",
+   "word": "joke",
+   "b": "red x",
+   "label": "£500M JOKE?"
+  },
+  {
+   "text": "Gerald Ratner ran a giant British jewellery chain.",
+   "scene": "hero",
+   "a": "emoji:💍",
+   "word": "jewellery",
+   "tag": "GERALD RATNER"
+  },
+  {
+   "text": "In a 1991 speech, he said one product was cheap because it was rubbish.",
+   "scene": "pair",
+   "a": "price tag",
+   "word": "cheap",
+   "b": "emoji:💩",
+   "op": "="
+  },
+  {
+   "text": "The room laughed, but newspapers printed it.",
+   "scene": "stamp",
+   "a": "emoji:📰",
+   "word": "newspapers",
+   "stamp": "FRONT PAGE",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Insulted shoppers stopped coming.",
+   "scene": "swap",
+   "a": "shopping bag",
+   "word": "shoppers",
+   "b": "red x"
+  },
+  {
+   "text": "The company's value crashed.",
+   "scene": "zoom",
+   "a": "sales chart",
+   "word": "crashed",
+   "tag": "-£500M"
+  },
+  {
+   "text": "He lost his job, and his name came off the company.",
+   "scene": "stamp",
+   "a": "emoji:💍",
+   "word": "name",
+   "stamp": "NAME GONE",
+   "color": "#d23b3b"
+  }
+ ]
+}

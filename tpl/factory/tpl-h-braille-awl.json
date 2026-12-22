@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-h-braille-awl",
+ "channel": "factory",
+ "title": "The Tool That Blinded Him Became His Alphabet",
+ "description": "Louis Braille hurt his eye at the age of three while playing with a sharp awl in his father's leather workshop in France, and an infection took the sight of both eyes. As a teenager he turned a complicated night-writing system for soldiers into a simple code of six raised dots. He punched the dots with a tool much like the awl that had hurt him.\n\nHave you ever noticed the dots on lift buttons or medicine boxes?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "louis braille",
+  "braille",
+  "invention story",
+  "how things work"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 208,
+  "mode": "minor",
+  "bpm": 104
+ },
+ "story": "Who made reading by touch? -> Louis Braille was blinded by a sharp workshop tool at three -> at 15 he made a six-dot code -> punched with a similar pointed tool",
+ "beats": [
+  {
+   "text": "A sharp tool took his sight, then gave him reading.",
+   "scene": "swap",
+   "a": "pencil",
+   "word": "tool",
+   "b": "emoji:👀",
+   "label": "SIX DOTS?"
+  },
+  {
+   "text": "Louis Braille was three, playing in his father's workshop.",
+   "scene": "hero",
+   "a": "hard hat",
+   "word": "three",
+   "tag": "AGE 3"
+  },
+  {
+   "text": "The tool slipped, and he slowly went blind.",
+   "scene": "stamp",
+   "a": "emoji:👀",
+   "word": "blind",
+   "stamp": "BLIND",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "At school, there were almost no books for him.",
+   "scene": "zoom",
+   "a": "emoji:📖",
+   "word": "books",
+   "tag": "NO WAY TO READ"
+  },
+  {
+   "text": "So at fifteen, he built letters from just six bumps.",
+   "scene": "count",
+   "a": "emoji:⚫",
+   "word": "six",
+   "n": 6,
+   "tag": "6 DOTS"
+  },
+  {
+   "text": "One fingertip can feel a whole letter at once.",
+   "scene": "pair",
+   "a": "emoji:👆",
+   "word": "fingertip",
+   "b": "emoji:📖",
+   "op": "="
+  },
+  {
+   "text": "And he punched them with the same kind of sharp tool.",
+   "scene": "stamp",
+   "a": "pencil",
+   "word": "punched",
+   "stamp": "SAME KIND",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Today, blind people all over the world read his dots.",
+   "scene": "hero",
+   "a": "emoji:📖",
+   "word": "world"
+  }
+ ]
+}

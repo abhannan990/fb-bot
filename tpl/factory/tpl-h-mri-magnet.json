@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-h-mri-magnet",
+ "channel": "factory",
+ "title": "An MRI Turns Your Body Into Tiny Magnets",
+ "description": "Your body is mostly water, and water contains hydrogen. A common hospital MRI magnet is about 30,000 times stronger than Earth's magnetic field. It lines up some of that hydrogen, short radio pulses tip it over, and as it swings back it sends out faint signals. A computer turns them into a picture. No X-rays are used.\n\nHave you ever been inside one?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "mri scanner",
+  "human body",
+  "how things work",
+  "magnet"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 233,
+  "mode": "minor",
+  "bpm": 110
+ },
+ "story": "How does an MRI see inside you? -> a huge magnet lines up the hydrogen in your water -> radio waves tip it over -> it answers with signals that become a picture",
+ "beats": [
+  {
+   "text": "This magnet can photograph your brain without a single cut.",
+   "scene": "swap",
+   "a": "emoji:🧲",
+   "word": "magnet",
+   "b": "brain",
+   "label": "SEE INSIDE YOU?"
+  },
+  {
+   "text": "Your body is mostly water, and water holds hydrogen.",
+   "scene": "hero",
+   "a": "water molecule",
+   "word": "water",
+   "tag": "MOSTLY WATER"
+  },
+  {
+   "text": "The magnet is thirty thousand times stronger than Earth's.",
+   "scene": "stamp",
+   "a": "emoji:🧲",
+   "word": "thirty",
+   "stamp": "30,000X",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Inside it, some of that hydrogen falls into line.",
+   "scene": "count",
+   "a": "yellow arrow",
+   "word": "line",
+   "n": 24,
+   "tag": "LINED UP"
+  },
+  {
+   "text": "Then a radio pulse knocks it over.",
+   "scene": "pair",
+   "a": "emoji:📻",
+   "word": "radio",
+   "b": "water molecule",
+   "op": "->"
+  },
+  {
+   "text": "As it swings back, it sends out a tiny signal.",
+   "scene": "zoom",
+   "a": "water molecule",
+   "word": "signal",
+   "tag": "TINY SIGNAL"
+  },
+  {
+   "text": "A computer turns those signals into a picture.",
+   "scene": "stamp",
+   "a": "old computer",
+   "word": "computer",
+   "stamp": "PICTURE",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "So the scan is really your own water answering.",
+   "scene": "hero",
+   "a": "brain",
+   "word": "answering"
+  }
+ ]
+}

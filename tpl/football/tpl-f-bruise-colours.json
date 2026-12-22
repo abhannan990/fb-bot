@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-f-bruise-colours",
+ "channel": "football",
+ "title": "Why a Football Bruise Turns Green",
+ "description": "A kick breaks tiny blood vessels under the skin and blood leaks out. The body breaks down the red pigment in that blood step by step. One step is a green substance and the next is a yellow one, so the bruise changes colour before it fades, often in about two weeks.\n\nWhat colour was your worst bruise?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "bruise",
+  "football injury",
+  "human body",
+  "why bruises change colour"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 196,
+  "mode": "minor",
+  "bpm": 112
+ },
+ "story": "Why does a bruise go green? -> a kick breaks tiny vessels and blood leaks -> the body breaks the red pigment into green, then yellow -> the colours show it healing",
+ "beats": [
+  {
+   "text": "Your bruise can turn green, and that is good news.",
+   "scene": "swap",
+   "a": "emoji:🟣",
+   "word": "bruise",
+   "b": "emoji:🟢",
+   "label": "GREEN SKIN?"
+  },
+  {
+   "text": "A kick to the shin breaks tiny blood tubes.",
+   "scene": "stamp",
+   "a": "emoji:🦵",
+   "word": "kick",
+   "stamp": "KICK",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Blood leaks out and gets stuck under your skin.",
+   "scene": "zoom",
+   "a": "emoji:🩸",
+   "word": "leaks",
+   "tag": "BLOOD LEAK"
+  },
+  {
+   "text": "At first, it looks red, then purple.",
+   "scene": "pair",
+   "a": "emoji:🔴",
+   "word": "purple",
+   "b": "emoji:🟣",
+   "op": "->"
+  },
+  {
+   "text": "Then clean-up cells start breaking the old blood down.",
+   "scene": "hero",
+   "a": "emoji:🦠",
+   "word": "cells",
+   "tag": "CLEAN-UP CREW"
+  },
+  {
+   "text": "That makes a green chemical, and then a yellow one.",
+   "scene": "swap",
+   "a": "emoji:🟢",
+   "word": "green",
+   "b": "emoji:🟡"
+  },
+  {
+   "text": "In about two weeks, it is usually gone.",
+   "scene": "stamp",
+   "a": "calendar",
+   "word": "weeks",
+   "stamp": "2 WEEKS",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "So those strange colours are your leg healing.",
+   "scene": "hero",
+   "a": "emoji:🦵",
+   "word": "healing"
+  }
+ ]
+}

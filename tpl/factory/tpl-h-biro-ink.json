@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-h-biro-ink",
+ "channel": "factory",
+ "title": "Why Your Pen Has a Tiny Ball Inside",
+ "description": "Hungarian journalist Laszlo Biro noticed that newspaper ink dried fast while fountain pen ink smudged. The thick ink would not flow through a normal nib, so he put a small ball in the tip that rolls and picks up ink as it turns. He patented it in 1938 and many countries still call the pen a biro.\n\nWhat do you call this pen in your country?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "ballpoint pen",
+  "laszlo biro",
+  "invention story",
+  "how things work"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 118
+ },
+ "story": "Why is there a ball in your pen? -> Laszlo Biro wanted ink that dries fast like newspaper ink -> it was too thick for a nib -> a rolling ball carries it out",
+ "beats": [
+  {
+   "text": "A newspaper gave us the pen in your pocket.",
+   "scene": "swap",
+   "a": "emoji:📰",
+   "word": "newspaper",
+   "b": "pen",
+   "label": "BALL IN A PEN?"
+  },
+  {
+   "text": "Laszlo Biro was a journalist, sick of smudged ink.",
+   "scene": "hero",
+   "a": "emoji:📰",
+   "word": "journalist",
+   "tag": "LASZLO BIRO"
+  },
+  {
+   "text": "He saw that newspaper ink dried almost at once.",
+   "scene": "pair",
+   "a": "stopwatch",
+   "word": "dried",
+   "b": "emoji:📰",
+   "op": "="
+  },
+  {
+   "text": "But it was too thick for a normal pen.",
+   "scene": "stamp",
+   "a": "pen",
+   "word": "thick",
+   "stamp": "STUCK",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "So he put a tiny metal ball in the tip.",
+   "scene": "zoom",
+   "a": "emoji:⚫",
+   "word": "ball",
+   "tag": "TINY BALL"
+  },
+  {
+   "text": "As it rolls, it picks up ink and lays it on the page.",
+   "scene": "swap",
+   "a": "emoji:🔄",
+   "word": "rolls",
+   "b": "pen"
+  },
+  {
+   "text": "He patented it in 1938.",
+   "scene": "stamp",
+   "a": "calendar",
+   "word": "patented",
+   "stamp": "1938",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "And many people still call the pen by his name.",
+   "scene": "hero",
+   "a": "pen",
+   "word": "name",
+   "tag": "A BIRO"
+  }
+ ]
+}

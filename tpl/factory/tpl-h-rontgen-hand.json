@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-h-rontgen-hand",
+ "channel": "factory",
+ "title": "The First X-Ray Photo Scared His Own Wife",
+ "description": "In late 1895 Wilhelm Rontgen saw a screen glow across his dark lab while his tube was fully covered. He called the unknown rays X. On 22 December he took a picture of the hand of his wife, Anna Bertha, showing her bones and ring. She is said to have replied that she had seen her own death. He won the first Nobel Prize in Physics in 1901.\n\nHave you ever had an X-ray?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "x-ray",
+  "wilhelm rontgen",
+  "invention story",
+  "how things work"
+ ],
+ "look": "night",
+ "music": {
+  "root": 174,
+  "mode": "minor",
+  "bpm": 104
+ },
+ "story": "Who took the first X-ray of a person? -> Rontgen saw a screen glow through black card -> he tried the rays on his wife's hand -> bones and ring appeared, and medicine changed",
+ "beats": [
+  {
+   "text": "This hand was the first to show its bones alive.",
+   "scene": "swap",
+   "a": "emoji:✋",
+   "word": "hand",
+   "b": "emoji:🦴",
+   "label": "SEE YOUR BONES?"
+  },
+  {
+   "text": "In 1895, Wilhelm Rontgen was testing a glass tube.",
+   "scene": "hero",
+   "a": "emoji:💡",
+   "word": "Rontgen",
+   "tag": "1895"
+  },
+  {
+   "text": "He covered it up, but a screen across the room still glowed.",
+   "scene": "pair",
+   "a": "cardboard box",
+   "word": "covered",
+   "b": "emoji:💡",
+   "op": "?"
+  },
+  {
+   "text": "Unknown rays were passing through, so he called them X.",
+   "scene": "stamp",
+   "a": "emoji:❓",
+   "word": "unknown",
+   "stamp": "X = UNKNOWN",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Then he asked his wife to hold her hand still.",
+   "scene": "hero",
+   "a": "old camera",
+   "word": "wife",
+   "tag": "HER HAND"
+  },
+  {
+   "text": "The photo showed her bones, and her ring.",
+   "scene": "zoom",
+   "a": "emoji:💍",
+   "word": "ring",
+   "tag": "BONES + RING"
+  },
+  {
+   "text": "She said she had seen her own death.",
+   "scene": "stamp",
+   "a": "emoji:💀",
+   "word": "death",
+   "stamp": "HER WORDS",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Since then, that scary picture has saved millions of lives.",
+   "scene": "swap",
+   "a": "emoji:💀",
+   "word": "saved",
+   "b": "heart"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-selbee-lotto",
+ "channel": "markets",
+ "title": "Retired Shopkeepers Out-Mathed the Lottery",
+ "description": "Jerry Selbee, a retired shop owner from Michigan, read a lottery leaflet in 2003 and noticed that in some weeks the unwon jackpot was shared among smaller prizes. In those weeks a big pile of tickets was worth more than it cost. With his wife Marge and a group of friends he took in over 26 million dollars, nearly 8 million of it profit before tax. It was legal, and those games were later closed.\n\nWould you spend days sorting tickets for that?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "jerry selbee",
+  "marge selbee",
+  "lottery",
+  "money story"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 208,
+  "mode": "major",
+  "bpm": 114
+ },
+ "story": "Can maths beat a lottery? -> Jerry Selbee saw that unwon jackpots rolled down to small prizes -> in those weeks bulk tickets were worth more than their price -> nearly 8 million dollars profit",
+ "beats": [
+  {
+   "text": "A lottery leaflet made this retired couple millions.",
+   "scene": "swap",
+   "a": "envelope",
+   "word": "leaflet",
+   "b": "cash stack",
+   "label": "LOTTO LOOPHOLE?"
+  },
+  {
+   "text": "Jerry Selbee needed three minutes to spot the flaw.",
+   "scene": "hero",
+   "a": "stopwatch",
+   "word": "three",
+   "tag": "3 MINUTES"
+  },
+  {
+   "text": "Some weeks, the unwon jackpot was split into smaller prizes.",
+   "scene": "pair",
+   "a": "treasure chest",
+   "word": "jackpot",
+   "b": "coin pile",
+   "op": "->"
+  },
+  {
+   "text": "Then, a pile of tickets was worth more than it cost.",
+   "scene": "stamp",
+   "a": "emoji:🎫",
+   "word": "worth",
+   "stamp": "WORTH MORE",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "So he and Marge bought them by the thousands.",
+   "scene": "count",
+   "a": "emoji:🎫",
+   "word": "thousands",
+   "n": 36,
+   "tag": "BULK BUY"
+  },
+  {
+   "text": "Their group made nearly eight million dollars.",
+   "scene": "zoom",
+   "a": "cash stack",
+   "word": "eight",
+   "tag": "$8M PROFIT"
+  },
+  {
+   "text": "And every bit of it was legal.",
+   "scene": "stamp",
+   "a": "law book",
+   "word": "legal",
+   "stamp": "ALL LEGAL"
+  }
+ ]
+}

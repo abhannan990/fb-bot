@@ -1,0 +1,82 @@
+{
+ "reel": "tpl-h-bohlin-belt",
+ "channel": "factory",
+ "title": "Volvo Gave Away the Seat Belt for Free",
+ "description": "Nils Bohlin worked on ejection seats for aircraft before joining Volvo. In 1959 he designed the three-point seat belt, which goes over the chest and the hips and closes with one hand. Volvo let other car makers use the patent for free. The company says it has saved more than one million lives.\n\nDo you buckle up on short trips too?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "seat belt",
+  "nils bohlin",
+  "volvo",
+  "how things work"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 185,
+  "mode": "major",
+  "bpm": 112
+ },
+ "story": "Why is the seat belt V-shaped? -> Nils Bohlin came from ejection seats -> the V spreads the force over chest and hips -> Volvo opened the patent to all",
+ "beats": [
+  {
+   "text": "This car part saved a million lives, and it was free.",
+   "scene": "swap",
+   "a": "car",
+   "word": "car",
+   "b": "heart",
+   "label": "FREE FOR ALL?"
+  },
+  {
+   "text": "Nils Bohlin used to design ejection seats for planes.",
+   "scene": "hero",
+   "a": "emoji:🛫",
+   "word": "Nils",
+   "tag": "NILS BOHLIN"
+  },
+  {
+   "text": "Old car belts were one strap that could crush your belly.",
+   "scene": "stamp",
+   "a": "car",
+   "word": "belts",
+   "stamp": "1 STRAP",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "His V shape holds your chest and your hips.",
+   "scene": "pair",
+   "a": "emoji:🦴",
+   "word": "chest",
+   "b": "emoji:🫁",
+   "op": "+"
+  },
+  {
+   "text": "Those strong bones take the force.",
+   "scene": "zoom",
+   "a": "emoji:🦴",
+   "word": "strong",
+   "tag": "STRONG BONES"
+  },
+  {
+   "text": "And it closes with one hand, in one second.",
+   "scene": "stamp",
+   "a": "stopwatch",
+   "word": "hand",
+   "stamp": "ONE CLICK",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Volvo owned the patent, but let every rival use it.",
+   "scene": "hero",
+   "a": "envelope",
+   "word": "patent",
+   "tag": "FREE PATENT"
+  },
+  {
+   "text": "That is why it is in nearly every car today.",
+   "scene": "count",
+   "a": "car",
+   "word": "every",
+   "n": 24,
+   "tag": "EVERY CAR"
+  }
+ ]
+}

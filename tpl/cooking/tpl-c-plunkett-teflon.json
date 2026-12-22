@@ -1,0 +1,82 @@
+{
+ "reel": "tpl-c-plunkett-teflon",
+ "channel": "cooking",
+ "title": "The Empty Gas Bottle That Gave Us Non-Stick",
+ "description": "In 1938 chemist Roy Plunkett opened a cylinder of gas and nothing came out, yet it still weighed as much as a full one. He had it sawn open and found a slippery white powder. The gas had joined into long chains by itself. It became Teflon, later used on non-stick pans.\n\nWhat food always sticks in your kitchen?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "teflon",
+  "roy plunkett",
+  "non stick pan",
+  "kitchen science"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 110
+ },
+ "story": "Where did non-stick come from? -> Roy Plunkett's gas bottle seemed empty but was still heavy -> sawn open, it held slippery white powder -> Teflon, now on pans",
+ "beats": [
+  {
+   "text": "This gas bottle became your non-stick pan.",
+   "scene": "swap",
+   "a": "gas tank",
+   "word": "bottle",
+   "b": "frying pan",
+   "label": "EMPTY OR NOT?"
+  },
+  {
+   "text": "In 1938, chemist Roy Plunkett opened it, but no gas came out.",
+   "scene": "hero",
+   "a": "emoji:🧪",
+   "word": "chemist",
+   "tag": "ROY PLUNKETT"
+  },
+  {
+   "text": "Strangely, it was still as heavy as a full one.",
+   "scene": "pair",
+   "a": "gas tank",
+   "word": "heavy",
+   "b": "scale",
+   "op": "?"
+  },
+  {
+   "text": "So his team sawed it open.",
+   "scene": "stamp",
+   "a": "emoji:🪚",
+   "word": "sawed",
+   "stamp": "CUT OPEN",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Inside was a slippery white powder.",
+   "scene": "zoom",
+   "a": "emoji:⚪",
+   "word": "powder",
+   "tag": "WHITE POWDER"
+  },
+  {
+   "text": "The gas had joined itself into long chains.",
+   "scene": "count",
+   "a": "molecule",
+   "word": "joined",
+   "n": 18,
+   "tag": "LONG CHAINS"
+  },
+  {
+   "text": "Almost nothing stuck to it.",
+   "scene": "stamp",
+   "a": "frying pan",
+   "word": "stuck",
+   "stamp": "NOTHING STICKS",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Now that mistake helps your breakfast slide off the pan.",
+   "scene": "swap",
+   "a": "gas tank",
+   "word": "breakfast",
+   "b": "emoji:🍳"
+  }
+ ]
+}

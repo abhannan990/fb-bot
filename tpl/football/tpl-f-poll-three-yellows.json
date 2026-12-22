@@ -1,0 +1,75 @@
+{
+ "reel": "tpl-f-poll-three-yellows",
+ "channel": "football",
+ "title": "The Player Booked Three Times in One Match",
+ "description": "At the 2006 World Cup, referee Graham Poll showed Croatia's Josip Simunic a second yellow card against Australia but did not send him off. He had written that booking under Australia's number 3 by mistake. Simunic got a third yellow after the final whistle and only then the red. Poll was not picked for another match at that tournament.\n\nHave you ever seen a bigger referee mistake?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "graham poll",
+  "world cup 2006",
+  "yellow card",
+  "referee"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 120
+ },
+ "story": "How can a player get three yellows? -> referee Graham Poll booked Croatia's number 3 twice -> he wrote one booking under Australia's number 3 -> red only came after the third card",
+ "beats": [
+  {
+   "text": "Two yellow cards mean red, but not in this match.",
+   "scene": "swap",
+   "a": "emoji:🟨",
+   "word": "yellow",
+   "b": "emoji:🟥",
+   "label": "3 YELLOWS?"
+  },
+  {
+   "text": "It was Croatia against Australia at the 2006 World Cup.",
+   "scene": "hero",
+   "a": "emoji:🏆",
+   "word": "World",
+   "tag": "WORLD CUP 2006"
+  },
+  {
+   "text": "Croatia's number three got a second yellow, and stayed on.",
+   "scene": "pair",
+   "a": "emoji:🟨",
+   "word": "second",
+   "b": "emoji:🟨",
+   "op": "+"
+  },
+  {
+   "text": "In his notebook, referee Graham Poll had written the wrong team.",
+   "scene": "zoom",
+   "a": "law book",
+   "word": "notebook",
+   "tag": "WRONG TEAM"
+  },
+  {
+   "text": "Australia had a number three as well.",
+   "scene": "stamp",
+   "a": "emoji:👕",
+   "word": "Australia",
+   "stamp": "NUMBER 3",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "The player got a third yellow before he saw red.",
+   "scene": "count",
+   "a": "emoji:🟨",
+   "word": "third",
+   "n": 3,
+   "tag": "3RD YELLOW"
+  },
+  {
+   "text": "Poll was not given another match at that World Cup.",
+   "scene": "stamp",
+   "a": "law book",
+   "word": "another",
+   "stamp": "NO MORE GAMES",
+   "color": "#d23b3b"
+  }
+ ]
+}
