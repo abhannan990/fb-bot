@@ -1,0 +1,5 @@
+blob 80bf867b3a-ef3cb243-r previews/reels3/ponzi-75.mp4
+{"file": "ponzi-75.mp4", "dur": 33.04, "fps": 24.0, "frames": 793, "res_med": -0.62, "soft_frac": 0.0, "luma_med": 172.2, "dark_frac": 0.005, "black_run_s": 0.04, "noise_med": 2.9, "noisy_frac": 0.023, "still_run_s": 0.04, "first_s_motion": 6.09, "first_s_cut": false, "shots": 2, "avg_shot_s": 16.52, "flicker_max": 74.2, "ui_text_frac": 0.098, "text_cut_frac": 0.011, "lufs": -14.0, "start_db": -16.7, "pass": true}
+PASS ponzi-75.mp4
+  - warn SLOW EDIT: average shot 16.52 s
+  - warn FLICKER: brightness jump 74.2 without a cut
