@@ -196,7 +196,8 @@ if __name__=='__main__':
     if a[0]=='seg':   # seg I N : every N-th frame starting at I
         import os
         i,n=int(a[1]),int(a[2]);start(pct=150,spp=int(a[3]),thr=4,sub=2,ch=1);os.makedirs('/home/user/bl/fr',exist_ok=True);F=int(TOT*FPS);k=-(-F//n)
-        for x in range(i*k,min(F,(i+1)*k)):
+        al='/home/user/bl/alist.txt';XS=[int(v) for v in open(al).read().split()][i::n] if os.path.exists(al) else range(i*k,min(F,(i+1)*k))
+        for x in XS:
             q=time.time();pose(x/FPS);alley.shot(f'/home/user/bl/fr/{x:04d}.jpg');print('T',x,round(time.time()-q,1),flush=True)
     if a[0]=='local':   # coarse-to-fine, resumable
         import os
