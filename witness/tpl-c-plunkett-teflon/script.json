@@ -1,0 +1,61 @@
+{
+ "title": "The Empty Gas Bottle That Gave Us Non-Stick",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This gas bottle became your non-stick pan.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1938, chemist Roy Plunkett opened it, but no gas came out.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Strangely, it was still as heavy as a full one.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So his team sawed it open.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Inside was a slippery white powder.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The gas had joined itself into long chains.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Almost nothing stuck to it.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Now that mistake helps your breakfast slide off the pan.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
