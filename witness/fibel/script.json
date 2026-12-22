@@ -1,0 +1,84 @@
+{
+ "title": "Why Was the Tiger's Manual a Comic Book?",
+ "duration": 23.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This German tank manual from World War Two looks like a comic book.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Most German tank manuals were long and dull.",
+   "at": 3.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But the one for the Tiger used cartoons and funny rhyming poems.",
+   "at": 6.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "It taught the crew to drive, aim and care for the tank, one rhyme at a time.",
+   "at": 9.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The Panther tank got a comic manual too.",
+   "at": 13.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "And General Guderian approved it with a rhyme of his own.",
+   "at": 16.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The Panther primer is approved. Who knows it not will be removed.",
+   "at": 19.4,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.12
+  ]
+ },
+ "fx": {}
+}
