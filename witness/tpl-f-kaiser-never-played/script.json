@@ -1,0 +1,61 @@
+{
+ "title": "A Footballer for 10 Years, With No Matches",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This footballer had a ten year career and never played.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Carlos Kaiser signed for big clubs in Brazil in the 1980s.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "His secret was that he wasn't good enough.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So in training, he grabbed his leg and faked an injury.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He even used a toy phone to fake calls from other clubs.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "One day, his club boss ordered him onto the pitch.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Warming up, he picked a fight with fans and was sent off.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "That's his own story, and he never had to kick a ball.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
