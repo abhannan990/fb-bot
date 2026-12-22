@@ -1,0 +1,5 @@
+{"file": "tank-sleep.mp4", "dur": 31.17, "fps": 24.0, "frames": 748, "res_med": -0.7, "soft_frac": 0.0, "luma_med": 78.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 3.67, "noisy_frac": 0.321, "still_run_s": 0.25, "first_s_motion": 10.88, "first_s_cut": false, "shots": 4, "avg_shot_s": 7.79, "flicker_max": 26.6, "ui_text_frac": 0.112, "text_cut_frac": 0.0, "lufs": -14.0, "start_db": -14.3, "pass": true}
+PASS tank-sleep.mp4
+  - warn NOISY: 32% of frames grainy/fireflies
+  - warn SLOW EDIT: average shot 7.79 s
+  - warn FLICKER: brightness jump 26.6 without a cut
