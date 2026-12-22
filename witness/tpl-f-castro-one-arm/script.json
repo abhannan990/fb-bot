@@ -1,0 +1,61 @@
+{
+ "title": "A One-Armed Man Scored in the First Final",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A one-armed striker scored in the first World Cup final.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Hector Castro was a boy in Uruguay who loved football.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "At thirteen, an electric saw took his right forearm.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He went back to the pitch and learned to balance again.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "In 1930, Uruguay met Argentina in the first ever final.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Near the end it was three two, and Argentina were pushing.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Then Castro put the ball in the net.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The boy who lost an arm lifted his country to the World Cup.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
