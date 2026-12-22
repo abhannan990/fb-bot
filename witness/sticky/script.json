@@ -1,0 +1,84 @@
+{
+ "title": "Britain's Bomb That Stuck to Its Own Soldiers",
+ "duration": 20.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This British anti-tank bomb was a glass ball covered in glue.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "You ran up to an enemy tank and stuck it on by hand.",
+   "at": 3.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But the glue stuck to anything, including your own uniform.",
+   "at": 5.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then you had to pull it off while holding down the lever.",
+   "at": 8.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The army experts refused to approve it.",
+   "at": 11.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "But Winston Churchill ordered it made anyway.",
+   "at": 14.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "About two and a half million sticky bombs were built.",
+   "at": 17.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.12
+  ]
+ },
+ "fx": {}
+}
