@@ -1,0 +1,61 @@
+{
+ "title": "The Cloudy Liquid That Stops Bullets",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This cloudy liquid looked ruined, but it could stop a bullet.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In the 1960s, chemist Stephanie Kwolek was making new fibres.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "One batch came out thin and cloudy, like a mistake.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "A coworker feared it would clog his spinning machine.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "She kept asking until he gave in and spun it.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Weight for weight, the thread was five times stronger than steel.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It became Kevlar, the fibre in bulletproof vests.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Thousands of people are alive because she didn't pour it away.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
