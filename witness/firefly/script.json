@@ -1,0 +1,84 @@
+{
+ "title": "This Sherman Hid Half Its Gun With Paint",
+ "duration": 21.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This British Sherman had a gun so long, German gunners shot at it first.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It was the Firefly. Its huge gun could knock out a Tiger.",
+   "at": 3.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So the enemy picked it out from far away.",
+   "at": 6.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The crews had a trick. They painted the front half of the barrel.",
+   "at": 9.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "White underneath, dark green on top.",
+   "at": 12.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "From far away, the end of the gun seemed to vanish.",
+   "at": 14.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And the Firefly looked like just another ordinary Sherman.",
+   "at": 17.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.12
+  ]
+ },
+ "fx": {}
+}
