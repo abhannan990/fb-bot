@@ -148,8 +148,11 @@ def load(who):
     for w in who:A[w]=Act(w)
     return A
 CUR=[None];A={};LAST=[None]
+RND0={}
 def scene(st,who,w=720,h=1280,pct=150,spp=24,thr=4,sub=2,ch=1):
     global A
+    if 'st' not in RND0:RND0.update(st=sets.R.getstate(),al=alley.R.getstate())
+    sets.R.setstate(RND0['st']);alley.R.setstate(RND0['al'])      # same planks, loaves and books whichever machine builds the set
     q=time.time();alley.reset();alley.INK=None;HEAD.clear();sets.SET[st]();alley.setup(w,h,pct,spp);s=bpy.context.scene;s.render.use_simplify=True;s.render.simplify_subdivision_render=sub;s.render.simplify_child_particles_render=ch;s.render.threads_mode='FIXED';s.render.threads=thr;s.cycles.max_bounces=4;s.view_settings.exposure=.42 if st=='bakeryD' else .15
     film.KEY=alley.light('AREA',(0,0,2),(1,.74,.47),20,.7,name='KEY');film.RIM=alley.light('AREA',(0,0,2),(.45,.62,1),30,.9,name='RIM');film.KEY.visible_camera=film.RIM.visible_camera=False;alley.cam((0,0,1),(0,1,1));A=load(who);CUR[0]=(st,tuple(who));print('T scene',st,who,round(time.time()-q,1),HEAD,flush=True);return A
 def vis(*on):
@@ -203,7 +206,7 @@ if __name__=='__main__':
         for x in ORDER:
             for f in range(0,round(SHOTS[x]['len']*FPS),st):J.append((x,f,2.0 if set(SPR)&set(SHOTS[x]['on']) else 1.0))
         W=np.cumsum([j[2] for j in J]);J=[j for j,w in zip(J,W) if int((w-1e-6)/W[-1]*n)==i];
-        if md=='list':q=[x.rsplit('_',1) for x in open('/home/user/bl/list.txt').read().split()];J=[(x,int(f),1) for x,f in q[len(q)*i//n:len(q)*(i+1)//n]]
+        if md=='list':q=[x.rsplit('_',1) for x in open('/home/user/bl/list.txt').read().split()];J=[(x,int(f),2.0 if set(SPR)&set(SHOTS[x]['on']) else 1.0) for x,f in q];W=np.cumsum([j[2] for j in J]);J=[j for j,w in zip(J,W) if int((w-1e-6)/W[-1]*n)==i]
         os.makedirs('/home/user/bl/fr',exist_ok=True)
         for x,f,_ in J:
             s=SHOTS[x];p=f'/home/user/bl/fr/{x}_{f:04d}.jpg';who=s['on']
