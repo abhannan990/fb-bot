@@ -41,8 +41,10 @@ jobs:
           sudo mkdir -p /home/user/bl; sudo chown -R $USER /home/user; cp -r film/* /home/user/bl/
       - uses: actions/download-artifact@v4
         with: {name: cast, path: /home/user/bl}
-      - run: cd /home/user/bl && python story.py -- seg ${{ matrix.i }} 36 $(cat mode.txt)
+      - timeout-minutes: 270
+        run: cd /home/user/bl && python story.py -- seg ${{ matrix.i }} 36 $(cat mode.txt)
       - if: always()
+        timeout-minutes: 45
         run: |
           cd /home/user/bl; [ "$(cat mode.txt)" = full ] || exit 0
           rm -f cast_*.blend; gh run download ${{ github.run_id }} -R ${{ github.repository }} -n scene -D . && python film.py -- seg ${{ matrix.i }} 36 24

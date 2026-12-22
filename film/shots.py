@@ -80,14 +80,13 @@ def low(a,l,p,yaw,at,k,**f):
 KP=(-.10,.34)     # Voss kneels here, in front of Rosa
 @shot('hug','room',['rosa','lily','mia','voss'],5.6)
 def hug(l,A,s):
-    m=S_();ky=m.ky;m.vis('voss','rosa','lily','mia');V=A['voss'];k=ky(l,(0,.35),(.9,1));t=Vector((CH[0],CH[1]+.28,1.10));low(V,l,KP,yw(KP,CH)*.8,t,k,lean=.10,T=l*1.6,br=2)
+    m=S_();ky=m.ky;m.vis('voss','rosa');V=A['voss'];k=ky(l,(0,.35),(.9,1));t=Vector((CH[0],CH[1]+.28,1.10));low(V,l,KP,yw(KP,CH)*.8,t,k,lean=.10,T=l*1.6,br=2)
     re=eye(A,'rosa');to=ky(l,(1.7,0),(2.9,1));sob=math.sin(l*7)*.01*ky(l,(1,0),(2,1),(4.6,1),(5.6,.4))
     V.head(t,k=.9,r=.10*to,p=.02+sob);V.face('v3',1.0,l,brow=1,up=.4,smile=-.2+.75*ky(l,(2.8,0),(4.6,1)),low=.6,lid=.15*to);ve=eye(A,'voss')
     a=rosasit(A,l,ve,hands=None,lean=.20+.05*to,r=.08*to,brow=.8,up=.35,smile=.85,low=.8,lid=.12)
     c=ve+Vector((0,0,-.075));a.hand('L',Vector((CH[0]+.16,CH[1]-.10,.74)).lerp(c+Vector((.105,.075,-.075)),to),(-.05,-.55,.8) if to>.3 else (.2,-1,.3),(-1,-.15,0),.12);a.hand('R',(CH[0]-.12,CH[1]-.16,.735),(.7,-.7,.1),(0,0,-1),.3)
     V.hand('L',(CH[0]+.17,CH[1]-.20,.78),(-.3,.9,-.1),(-.2,0,-1),.5);V.hand('R',(CH[0]-.24,CH[1]-.14,.72),(.3,.9,-.1),(.2,0,-1),.5)
-    L=A['lily'];LP=(-.80,.66);L.body(*LP,yw(LP,ve),T=l);L.arms();L.head(ve.lerp(re,.5));L.face(l=l,sad=.35-.7*ky(l,(2,0),(4,1)),fear=.2);M=A['mia'];MP=(-.60,1.02);M.body(*MP,yw(MP,ve),T=l);M.arms();M.head(ve,k=.85);M.face(l=l,sad=.3-.8*ky(l,(1.6,0),(3.4,1)),fear=.2)
-    m.camera((1.78-.05*l,.36+.02*l,1.16),(.0,.66,1.03),38,3.0,foc=ve.lerp(re,.5));roomlight(m,24,(1.45,1.0,1.7),(0,.6,1.0),34,(-1.6,-.4,2.1));m.upd();m.tear(V,1);m.tear(a,.85)
+    m.camera((1.78-.05*l,.36+.02*l,1.16),(.0,.70,1.03),38,3.0,foc=ve.lerp(re,.5));roomlight(m,24,(1.45,1.0,1.7),(0,.6,1.0),34,(-1.6,-.4,2.1));m.upd();m.tear(V,1);m.tear(a,.85)
 @shot('paid','room',['rosa','lily','mia','voss'],3.4)
 def paid(l,A,s):
     m=S_();ky=m.ky;m.vis('voss','rosa');V=A['voss'];t=Vector((.62,.15,.98));low(V,l,KP,yw(KP,t)*.75,t,1,lean=.05,tw=.15,T=l*1.6,br=2);op,_=m.lipv('v4',l-.35);b=ky(l,(1.5,0),(1.75,1),(2.4,1),(2.9,.6))
@@ -161,7 +160,7 @@ def steal(l,A,s):
     h=Vector((-.02,-.60,.97));m.camera((-.30+.03*l,1.34-.06*l,1.27),(.14,-.55,1.06),43,2.8,foc=h);m.keyl((-.95,.35,1.9),h,17,(1,.70,.40),size=.6);m.riml((.9,-1.9,2.1),h,34,(.45,.62,1))
 @shot('shout','bakeryN',['lily','voss'],3.2)
 def shout(l,A,s):
-    m=S_();ky=m.ky;m.vis('voss');V=A['voss'];VP=(.42,.72);t0=yw(VP,(1.1,3));t1=yw(VP,(-.4,-1));k=ky(l,(.12,0),(.55,1));t=Vector((-.5,-1.6,1.1));V.body(*VP,t1*k+(t0-6.283 if t0-t1>3.1 else t0)*(1-k),lean=.02+.12*k,T=l*2,br=2.4);op,_=m.lipv('v0',l-.65);sh=.035*math.sin(l*22)*op
+    m=S_();ky=m.ky;m.vis('voss');V=A['voss'];VP=(.42,.72);t0=yw(VP,(1.1,3));t1=yw(VP,(-.4,-1));k=ky(l,(.12,0),(.55,1));t=Vector((-.5,-1.6,1.1));V.body(*VP,t1*k+(t0-6.283 if t0-t1>3.1 else t0)*(1-k),lean=.02+.12*k+.035*math.sin(l*8.5)*k*ky(l,(.6,0),(.8,1),(2.5,1),(2.9,.3)),T=l*2,br=2.4);op,_=m.lipv('v0',l-.65);sh=.05*math.sin(l*17)*k*ky(l,(.6,0),(.8,1),(2.5,1),(2.9,.3))
     V.head(t,k=.8) if k>.5 else V.head();V.face('v0',.65,l,brow=-1*k,up=.35*(1-k),smile=-.5*k,low=.3);pn=m.prop('pin',m.pin);V.hand('R',Vector((-.25,-.30,1.0)).lerp(Vector((-.31,-.18,1.52+sh)),k),(-.05,-.35,.95) if k>.4 else (0,-1,.1),(.35,-.9,-.1),1.25,True);m.held(pn,V,'R',(.085,0,.035),(math.pi/2,0,0));V.hand('L',(.24,-.36-.10*k,1.06+.18*k+sh*.5),(-.1,-1,.12*k),(-.2,0,-1),.25,True)
     h=eye(A,'voss');m.camera((-.22,-1.02+.05*l,1.36),(.36,.70,1.42),42,2.8,foc=h,sh=.002+.006*op);bk(m,h,24)
 
@@ -199,7 +198,7 @@ def stay(l,A,s):
     M.head(ve,k=.85,r=.08);M.face('m3',.4,l,sad=.30-1.0*ky(l,(4.2,0),(4.9,1)),fear=.3);L.head(ve,k=.85);L.face(l=l,sad=.2-.85*ky(l,(4.2,0),(4.9,1)),fear=.2);no=ky(l,(1.9,0),(2.4,1),(2.9,1),(3.6,0));t=eye(A,'mia').lerp(eye(A,'lily'),ky(l,(3.4,0),(4.0,1),(5,.5)))
     V.head(t,k=.85,y=.05*math.sin(l*9)*no,r=.05*hg);V.face('v11',2.1,l,brow=.4+.3*no,up=.3,smile=-.35*no+1.0*ky(l,(3.2,0),(4.0,1)),low=.6,lid=.12*hg)
     op=hg
-    for h,g,p in(('L',1,LP),('R',-1,MP)):V.hand(h,(V.M()@Vector((g*.13,-.23,.47))).lerp(Vector((p[0]+g*.13,p[1]-.02,.66)),op),(-g*.6*op,-.8+.2*op,-.45*(1-op)),(-g*.8*op,.2*op,-1+.8*op),.3)
+    for h,g,p in(('L',1,LP),('R',-1,MP)):V.hand(h,(V.M()@Vector((g*.05,-.21,.60+.012*g))).lerp(Vector((p[0]+g*.13,p[1]-.02,.66)),op),(-g*(.85-.25*op),-.35-.25*op,-.15*(1-op)),(-g*.8*op,.6-.4*op,-.7*(1-op)-.2*op),.35)
     R=A['rosa'];RP=(-.36,-.36);R.body(*RP,yw(RP,(.1,-1.4)),lean=.05,T=l)
     for q,g in(('L',1),('R',-1)):R.hand(q,(g*.045,-.245,1.0+.02*g),(-g*.85,-.35,.2),(0,.6,-.7),.45,True)
     R.head(ve,k=.85);R.face(l=l,brow=.4,up=.4,smile=.9,low=.7);m.camera((.10+.02*l,-3.12+.05*l,1.12),(.14,-.70,.98),34,3.6,foc=ve);bk(m,(0,-.9,1.0),58,(-1.0,-2.8,2.2),50,(1.5,.6,2.3),True)
@@ -207,7 +206,7 @@ def stay(l,A,s):
 def again(l,A,s):
     m=S_();ky=m.ky;m.vis('rosa','voss');R=A['rosa'];V=A['voss'];RP=(-.32,-1.0);VP=(.27,-.92);V.body(*VP,yw(VP,(-.35,-1.60)),lean=.03,T=l);R.body(*RP,yw(RP,(.35,-1.60)),lean=.04,T=l);sd=ky(l,(1.9,0),(2.6,1));wm=ky(l,(3.6,0),(4.8,1));to=ky(l,(3.0,0),(3.8,1))
     R.head(eye(A,'voss'),k=.85,r=-.08);R.face('r5',.7,l,brow=.55,up=.55,smile=.35+.5*wm,low=.3+.4*wm);V.head(eye(A,'rosa'),k=.85,r=.05,p=.02);V.face('v9',3.1,l,brow=.35+.6*sd,up=.35,smile=.55-.65*sd+.8*wm,low=.5,lid=.08)
-    V.hand('R',(V.M()@Vector((-.26,-.06,.86))),(0,-.2,-1),(1,0,0),.45);V.hand('L',(V.M()@Vector((.27,-.06,.86))),(0,-.2,-1),(-1,0,0),.45);[R.hand(q,(g*.045,-.245,1.0+.02*g),(-g*.85,-.35,.2),(0,.6,-.7),.45,True) for q,g in(('L',1),('R',-1))]
+    V.hand('R',(V.M()@Vector((-.26,-.06,.86))),(0,-.2,-1),(1,0,0),.45);V.hand('L',(V.M()@Vector((.27,-.06,.86))),(0,-.2,-1),(-1,0,0),.45);tk=ky(l,(3.3,0),(4.2,1));R.hand('R',(-.045+.02*tk,-.245+.045*tk,.98),(.85,-.35,.2),(0,.6,-.7),.45,True);P=Vector((.045,-.245,1.02)).lerp(R.M().inverted()@(V.M()@Vector((-.13,-.185,1.12))+Vector((-.015,-.075,.02))),tk);P.y-=.05*math.sin(math.pi*tk);R.hand('L',P,Vector((-.85,-.35,.2)).lerp(Vector((.38,.05,.92)),tk),Vector((0,.6,-.7)).lerp(Vector((.75,.45,-.35)),tk),.45-.2*tk,True)
     e=eye(A,'rosa').lerp(eye(A,'voss'),.5);m.camera((-.03,-2.88+.07*l,1.44),(-.02,-.95,1.36),41,3,foc=eye(A,'rosa').lerp(eye(A,'voss'),sd));bk(m,e,48,(-.9,-2.7,2.1),50,(1.3,.3,2.2),True);m.upd();m.tear(V,ky(l,(3.4,0),(6.2,.85)))
 @shot('forgot','bakeryD',['voss'],3.0)
 def forgot(l,A,s):
@@ -220,8 +219,8 @@ def laugh(l,A,s):
     L.head(t,k=.85,p=-.05*j+bn*2,r=.06*j);L.face(l=l,op=.05+.42*j*(1-ky(l,(3,0),(4.2,.75))),sad=.45*(1-j)-1.0*j,fear=.9*(1-j)+.15*j,lid=.12*j);M.body(*MP,yw(MP,(.6,-.6)),T=l*1.4);h_=.03*abs(math.sin(l*8))*j
     for h,g in(('L',1),('R',-1)):M.hand(h,(g*.05,-.17,.76+.05*j+h_),(-g*.45,-.15,.85),(0,1,.1),.5,True)
     M.head(t.lerp(eye(A,'lily'),ky(l,(1.6,0),(2.2,1))),k=.8);M.face(l=l,op=.4*j*(1-ky(l,(3,0),(4.2,.7))),sad=.3-.95*j,fear=.4)
-    e=eye(A,'lily').lerp(eye(A,'mia'),.4);m.camera((.42-.02*l,-.50-.01*l,1.20),e+Vector((.02,0,-.12)),33,3.2,foc=eye(A,'lily'));bk(m,e,34,(1.1,-1.3,1.9),44,(-1.5,-2.6,2.2),True)
+    e=eye(A,'lily').lerp(eye(A,'mia'),.4);m.camera((.44-.02*l,-.46-.01*l,1.00),e+Vector((.01,0,-.07)),36,3.2,foc=eye(A,'lily'));bk(m,e,34,(1.1,-1.3,1.9),44,(-1.5,-2.6,2.2),True)
 
 ORDER='steal shout give bridge burst shield button melt hug paid kids takeme greed lie hello panic thief morning sorry hungry stay again forgot laugh'.split()
-ON=dict(steal='lily voss',shout='voss',give='rosa lily mia',bridge='dana',burst='voss',shield='rosa lily mia',button='rosa',melt='voss',hug='rosa lily mia voss',paid='voss rosa',kids='lily mia',takeme='voss',greed='crane',lie='crane dana',hello='dana rosa voss',panic='crane',thief='crane dana',morning='lily mia rosa voss',sorry='lily voss',hungry='lily',stay='lily mia rosa voss',again='rosa voss',forgot='voss',laugh='lily mia')
+ON=dict(steal='lily voss',shout='voss',give='rosa lily mia',bridge='dana',burst='voss',shield='rosa lily mia',button='rosa',melt='voss',hug='rosa voss',paid='voss rosa',kids='lily mia',takeme='voss',greed='crane',lie='crane dana',hello='dana rosa voss',panic='crane',thief='crane dana',morning='lily mia rosa voss',sorry='lily voss',hungry='lily',stay='lily mia rosa voss',again='rosa voss',forgot='voss',laugh='lily mia')
 for k,v in ON.items():SHOTS[k]['on']=v.split()

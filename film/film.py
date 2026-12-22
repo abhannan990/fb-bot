@@ -111,11 +111,11 @@ def tears(S,amt):
         for p_ in m.polygons:p_.use_smooth=True
 def faceS(S,e,op=0,wd=0,blink=0,look=(0,0)):
     """e: sad, fear, soft(0-1)"""
-    sad,fear=e
+    sad,fear=e;h=max(0,-sad);sad=max(0,sad)     # negative sad = happy
     for s,g in(('L',1),('R',-1)):
         S.loc('brow_ctrl_1_'+s,-.003*g*sad,0,.013*sad+.007*fear);S.loc('brow_ctrl_3_'+s,0,0,-.008*sad+.006*fear);S.loc('brow_ctrl_'+s,0,0,.005*fear+.003*sad)
-        S.loc('eyelid_up_ctrl_'+s,0,0,-.050*blink-.007*sad*(1-blink)+.004*fear*(1-blink));S.loc('eyelid_low_ctrl_'+s,0,0,.009*sad*(1-blink))
-        S.loc('mouth_corner_'+s,g*(-.007*sad*(1-wd)-.004*op+.006*wd*op),0,-.0085*sad*(1-.4*op));S.loc('cheek_ctrl_'+s,0,0,.004*sad)
+        S.loc('eyelid_up_ctrl_'+s,0,0,-.050*blink-(.007*sad+.006*h)*(1-blink)+.004*fear*(1-blink));S.loc('eyelid_low_ctrl_'+s,0,0,(.009*sad+.008*h)*(1-blink))
+        S.loc('mouth_corner_'+s,g*(-.007*sad*(1-wd)-.004*op+.006*wd*op+.013*h),0,-.0085*sad*(1-.4*op)+.017*h);S.loc('cheek_ctrl_'+s,.003*g*h,0,.004*sad+.013*h)
     S.loc('frown_ctrl',0,0,-.004*sad);S.loc('mouth_ctrl',0,0,-.024*op*(1-.35*wd));S.loc('look',look[0],0,look[1]*.42)
 def faceD(D,stern,soft,op=0,wd=0,blink=0,look=(0,0)):
     for s,g in(('.L',1),('.R',-1)):

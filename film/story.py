@@ -16,7 +16,7 @@ class Act:
         if s.sp:s.R=Rig('RIG-'+w,{'L':('hand_ik_ctrl_L',(.8,0,-.55),(-.55,0,-.8)),'R':('hand_ik_ctrl_R',(-.8,0,-.55),(.55,0,-.8))},'master')
         else:
             k='IK-Wrist' if w in('voss','crane') else 'IK-Hand';s.R=Rig('RIG-'+w,{'L':(k+'.L',(1,0,0),(0,0,-1)),'R':(k+'.R',(-1,0,0),(0,0,-1))})
-        s.off=(0,0,0);s.tw=0;s.seed=sum(map(ord,w));s.sc=SC[w];R=s.R.r
+        s.off=(0,0,0);s.tw=0;s.lean=0;s.T=0;s.ey=(0,0);s.seed=sum(map(ord,w));s.sc=SC[w];R=s.R.r
         if R.animation_data:R.animation_data.action=None
         if w in('rosa','dana'):R.pose.bones['Properties_Character_Rain']['Scarf']=False
         s.rest()
@@ -139,7 +139,7 @@ def load(who):
     import bmesh
     for w in who:     # the rig's hair bun sits inside the hats: cut it off
         if w in('voss','crane'):
-            me=O[f'GEO-{w}-hair_base'].data;bm=bmesh.new();bm.from_mesh(me);bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z>1.735],context='VERTS');bm.to_mesh(me);bm.free()
+            me=O[f'GEO-{w}-hair_base'].data;bm=bmesh.new();bm.from_mesh(me);bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z>1.735 or (v.co.y>.105 and v.co.z>1.66)],context='VERTS');bm.to_mesh(me);bm.free()
     if 'voss' in who:     # apron never lets the knees through
         for o in OBJ['voss']:
             if o.name.startswith('apron') and not o.modifiers.get('knee'):
@@ -147,7 +147,7 @@ def load(who):
                 o.modifiers.move(i,1)
     for w in who:A[w]=Act(w)
     return A
-CUR=[None];A={}
+CUR=[None];A={};LAST=[None]
 def scene(st,who,w=720,h=1280,pct=150,spp=24,thr=4,sub=2,ch=1):
     global A
     q=time.time();alley.reset();alley.INK=None;HEAD.clear();sets.SET[st]();alley.setup(w,h,pct,spp);s=bpy.context.scene;s.render.use_simplify=True;s.render.simplify_subdivision_render=sub;s.render.simplify_child_particles_render=ch;s.render.threads_mode='FIXED';s.render.threads=thr;s.cycles.max_bounces=4;s.view_settings.exposure=.42 if st=='bakeryD' else .15
@@ -189,7 +189,7 @@ if __name__=='__main__':
             try:
                 importlib.reload(shots);VEN.update(json.load(open('/home/user/bl/env_all.json')));SHOTS=shots.SHOTS;r=bpy.context.scene;r.render.resolution_percentage=int(c[1]);r.cycles.samples=int(c[2])
                 for q in c[0].split(','):
-                    i,t=q.split(':');k=time.time();SHOTS[i]['f'](float(t),A,SHOTS[i]);u=time.time();alley.shot(f'/home/user/bl/f/S_{i}_{t}.jpg');print('T',i,t,'pose',round(u-k,1),'rend',round(time.time()-u,1),flush=True)
+                    i,t=q.split(':');k=time.time();SHOTS[i]['f'](float(t),A,SHOTS[i]);SHOTS[i]['f'](float(t),A,SHOTS[i]);u=time.time();alley.shot(f'/home/user/bl/f/S_{i}_{t}.jpg');print('T',i,t,'pose',round(u-k,1),'rend',round(time.time()-u,1),flush=True)
             except Exception:traceback.print_exc()
             print('DONE',flush=True);open(f+'.done','w').write('1')
     if a[0]=='still':
@@ -206,4 +206,14 @@ if __name__=='__main__':
         for x,f,_ in J:
             s=SHOTS[x];p=f'/home/user/bl/fr/{x}_{f:04d}.jpg';who=s['on']
             if CUR[0]!=(s['set'],tuple(who)):scene(s['set'],who,pct=50 if md=='prev' else 150,spp=6 if md=='prev' else 24,thr=4,sub=1 if md=='prev' else 2,ch=.4 if md=='prev' else 1)
-            q=time.time();s['f'](f/FPS,A,s);u=time.time();alley.shot(p);print('T',x,f,round(u-q,1),round(time.time()-u,1),flush=True)
+            q=time.time()
+            if LAST[0]!=x:s['f'](f/FPS,A,s);LAST[0]=x      # people look at each other: settle once
+            s['f'](f/FPS,A,s);u=time.time();alley.shot(p);print('T',x,f,round(u-q,1),round(time.time()-u,1),flush=True)
+
+    if a[0]=='mot':
+        os.makedirs('/home/user/bl/pvl',exist_ok=True)
+        for x in a[1].split(','):
+            s=SHOTS[x]
+            if CUR[0]!=(s['set'],tuple(s['on'])):scene(s['set'],s['on'],w=360,h=640,pct=60,spp=3,thr=2,sub=0,ch=.1)
+            s['f'](0,A,s)
+            for f in range(0,round(s['len']*FPS),4):s['f'](f/FPS,A,s);alley.shot(f'/home/user/bl/pvl/{x}_{f:04d}.jpg');print('T',x,f,flush=True)
