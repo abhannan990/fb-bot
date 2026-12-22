@@ -11,7 +11,7 @@ E = lambda emo=0.7, cfg=0.35, seed=7: {'emo': emo, 'cfg': cfg, 'seed': seed}
 BEATS = [
     (0, 4.0, [(0.0 if 0 else 0.1, N, 'In nineteen twenty, this man made two hundred and fifty thousand dollars a day.', E(0.95, 0.35, 31))]),
     (1, 3.8, [(0.0 if 1 else 0.1, N, 'Charles Ponzi promised Boston fifty percent profit, in forty-five days.', E(0.8, 0.35, 7))]),
-    (2, 3.8, [(0.0 if 2 else 0.1, N, 'He said it came from cheap postage coupons, bought abroad.', E(0.8, 0.35, 7))]),
+    (2, 3.8, [(0.0 if 2 else 0.1, N, 'He said the profit came from postage coupons, bought in other countries.', E(0.8, 0.35, 7))]),
     (3, 3.8, [(0.0 if 3 else 0.1, N, 'In truth, he paid old investors with new investors money.', E(0.85, 0.35, 7))]),
     (4, 5.0, [(0.0 if 4 else 0.1, N, 'When panic hit, he handed the crowd coffee and doughnuts. Many kept their money with him.', E(0.9, 0.35, 7))]),
     (5, 4.4, [(0.0 if 5 else 0.1, N, 'Weeks later, it all collapsed. His name became the word for it. A Ponzi scheme.', E(0.85, 0.35, 7))]),
