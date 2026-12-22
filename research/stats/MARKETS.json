@@ -3,13 +3,139 @@
  "subs": "12",
  "videos": [
   {
+   "id": "I5mdkSM5e8Y",
+   "title": "The Con Man Who Sold the Eiffel Tower #shorts",
+   "published": "2026-12-22T04:28:11Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "18",
+   "likes": "0",
+   "dur": "PT27S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "aY1hcy8STSA",
+   "title": "She Won the Lottery Four Times #shorts",
+   "published": "2026-12-22T00:20:35Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "1",
+   "likes": "0",
+   "dur": "PT29S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "NMaOCbKItHQ",
+   "title": "The $315 Million Ticket That Ruined a Man #shorts",
+   "published": "2026-12-21T20:33:43Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "51",
+   "likes": "0",
+   "dur": "PT29S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "RHbIzOP8G2A",
+   "title": "The King Who Gave Away Too Much Gold #shorts",
+   "published": "2026-12-21T16:46:35Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "13",
+   "likes": "0",
+   "dur": "PT29S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "HzS1CUpX-0k",
+   "title": "He Threw 8,000 Bitcoin Into the Rubbish #shorts",
+   "published": "2026-12-21T12:55:49Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "10",
+   "likes": "0",
+   "dur": "PT28S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "toZvAOBIeJY",
+   "title": "America's Richest Woman Ate Cold Oatmeal #shorts",
+   "published": "2026-12-21T09:04:21Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "25",
+   "likes": "0",
+   "dur": "PT29S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
    "id": "vYwO2H0l4EI",
    "title": "The Secretary Whose $180 Became $7 Million #shorts",
    "published": "2026-12-21T05:17:09Z",
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "5",
+   "views": "22",
    "likes": "0",
    "dur": "PT29S",
    "status": {
@@ -30,7 +156,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "248",
+   "views": "270",
    "likes": "2",
    "dur": "PT26S",
    "status": {
@@ -51,7 +177,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "183",
+   "views": "187",
    "likes": "0",
    "dur": "PT26S",
    "status": {
@@ -72,7 +198,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "928",
+   "views": "926",
    "likes": "9",
    "dur": "PT26S",
    "status": {
@@ -93,7 +219,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "904",
+   "views": "911",
    "likes": "8",
    "dur": "PT29S",
    "status": {
@@ -115,7 +241,7 @@
    "tags": 5,
    "lang": "en",
    "views": "963",
-   "likes": "12",
+   "likes": "13",
    "dur": "PT30S",
    "status": {
     "privacyStatus": "public",
@@ -135,7 +261,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "953",
+   "views": "978",
    "likes": "4",
    "dur": "PT24S",
    "status": {
@@ -156,7 +282,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "1057",
+   "views": "1061",
    "likes": "12",
    "dur": "PT27S",
    "status": {
@@ -198,7 +324,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "849",
+   "views": "853",
    "likes": "11",
    "dur": "PT28S",
    "status": {
@@ -219,7 +345,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "435",
+   "views": "436",
    "likes": "4",
    "dur": "PT25S",
    "status": {
@@ -261,7 +387,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "255",
+   "views": "253",
    "likes": "3",
    "dur": "PT26S",
    "status": {
@@ -282,7 +408,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "557",
+   "views": "555",
    "likes": "7",
    "dur": "PT28S",
    "status": {
@@ -303,7 +429,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "1195",
+   "views": "1198",
    "likes": "13",
    "dur": "PT27S",
    "status": {
@@ -387,7 +513,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "1139",
+   "views": "1141",
    "likes": "15",
    "dur": "PT26S",
    "status": {
@@ -429,7 +555,7 @@
    "cat": "27",
    "tags": 7,
    "lang": "en",
-   "views": "1115",
+   "views": "1120",
    "likes": "20",
    "dur": "PT31S",
    "status": {
@@ -450,7 +576,7 @@
    "cat": "27",
    "tags": 7,
    "lang": "en",
-   "views": "1220",
+   "views": "1223",
    "likes": "21",
    "dur": "PT30S",
    "status": {
@@ -492,7 +618,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1955",
+   "views": "1956",
    "likes": "25",
    "dur": "PT19S",
    "status": {
@@ -924,48 +1050,6 @@
     "license": "youtube",
     "embeddable": false,
     "publicStatsViewable": false
-   }
-  },
-  {
-   "id": "M1xH9Nfn8Ew",
-   "title": "Minimum Wage Around the World: Germany Is #1 (8 Countries) #shorts",
-   "published": "2026-12-09T16:41:38Z",
-   "cat": "27",
-   "tags": 16,
-   "lang": "en",
-   "views": "276",
-   "likes": "0",
-   "dur": "PT39S",
-   "status": {
-    "privacyStatus": "public",
-    "uploadStatus": "processed",
-    "madeForKids": false,
-    "selfDeclaredMadeForKids": false,
-    "containsSyntheticMedia": null,
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": true
-   }
-  },
-  {
-   "id": "M5cfrf7Oia4",
-   "title": "Where $100 Buys the Least (8 Countries) #shorts",
-   "published": "2026-12-09T16:36:19Z",
-   "cat": "27",
-   "tags": 19,
-   "lang": "en",
-   "views": "0",
-   "likes": "0",
-   "dur": "PT43S",
-   "status": {
-    "privacyStatus": "private",
-    "uploadStatus": "processed",
-    "madeForKids": false,
-    "selfDeclaredMadeForKids": false,
-    "containsSyntheticMedia": null,
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": true
    }
   }
  ],
