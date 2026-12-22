@@ -29,7 +29,7 @@ def roomlight(m,k=26,kp=(1.5,.2,1.35),t=(.2,.9,1.0),r=30,rp=(-1.2,2.0,2.1)):
 def give(l,A,s):
     m=S_();ky=m.ky;m.vis('rosa','lily','mia',*(['dana'] if 'dana' in A else []));gv=ky(l,(0,0),(1.0,0),(2.0,1));tk=ky(l,(2.1,0),(2.8,1));ea=ky(l,(3.4,0),(4.3,1))
     L=A['lily'];LP=(.62,.42);L.body(*LP,yw(LP,(CH[0]+.02,CH[1]+.30)),(0,-.02*gv,0),lean=.10+.10*gv,T=l);L.feet((0,0,0),(0,0,0))
-    rosasit(A,l,(.45,.45,.92) if ea<.5 else (.3,.5,.6),hands=None,lean=.12+.05*tk,r=-.06,brow=.55,up=.4,smile=.15+.55*tk,low=.4,yaw=.18)
+    rosasit(A,l,tuple(Vector((.45,.45,.92)).lerp(Vector((.3,.5,.6)),ky(l,(3.7,0),(4.0,1)))),hands=None,lean=.12+.05*tk,r=-.06,brow=.55,up=.4,smile=.15+.55*tk,low=.4,yaw=.18)
     R=A['rosa'];b=m.prop('BR',lambda:m.sets.loaf((0,0,0)));re=eye(A,'rosa');le=eye(A,'lily')
     c0=Vector((.52,.52,.72));c1=Vector((.34,.72,.80));c=c0.lerp(c1,gv);c.z+=.02*tk
     b.location=c;b.rotation_euler=(.25,-.12,yw(LP,CH)+.15)
