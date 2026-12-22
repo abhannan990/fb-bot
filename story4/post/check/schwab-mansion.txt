@@ -1,4 +1,6 @@
-{"file": "schwab-mansion.mp4", "dur": 30.42, "fps": 24.0, "frames": 730, "res_med": -0.86, "soft_frac": 0.279, "luma_med": 186.1, "dark_frac": 0.008, "black_run_s": 0.04, "noise_med": 3.31, "noisy_frac": 0.162, "still_run_s": 0.04, "first_s_motion": 5.57, "first_s_cut": false, "shots": 6, "avg_shot_s": 5.07, "flicker_max": 43.2, "ui_text_frac": 0.066, "text_cut_frac": 0.025, "lufs": -14.3, "start_db": -15.9, "pass": true}
-PASS schwab-mansion.mp4
+blob 10c7867d57-ef3cb243-r previews/reels3/schwab-mansion.mp4
+{"file": "schwab-mansion.mp4", "dur": 30.42, "fps": 24.0, "frames": 730, "res_med": -0.86, "soft_frac": 0.279, "luma_med": 186.1, "dark_frac": 0.008, "black_run_s": 0.04, "noise_med": 3.31, "noisy_frac": 0.162, "still_run_s": 0.04, "first_s_motion": 5.57, "first_s_cut": false, "shots": 6, "avg_shot_s": 5.07, "flicker_max": 43.2, "ui_text_frac": 0.066, "text_cut_frac": 0.025, "lufs": -14.3, "start_db": -15.9, "pass": false}
+FAIL schwab-mansion.mp4
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/schwab-mansion.clip.json (props/straps inside skin)
   - warn SLOW EDIT: average shot 5.07 s
   - warn FLICKER: brightness jump 43.2 without a cut
