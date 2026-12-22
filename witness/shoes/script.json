@@ -1,0 +1,84 @@
+{
+ "title": "German Tanks Sank in the Snow. T-34s Didn't.",
+ "duration": 23.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "In the Russian snow, this German tank sank. The Soviet T-34 drove right over.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 1.0,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The difference was under the tank. The tracks.",
+   "at": 2.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A Panzer Four had tracks forty centimetres wide. The T-34 had fifty-five.",
+   "at": 6.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Wider tracks spread the same weight over more snow, like snowshoes.",
+   "at": 9.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So the T-34 pressed down softer, and stayed on top.",
+   "at": 13.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The Germans noticed. They bolted wider tracks onto their tanks, called east tracks.",
+   "at": 16.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "In Russia, even the Panzers had to wear bigger shoes.",
+   "at": 20.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.12
+  ]
+ },
+ "fx": {}
+}
