@@ -1,4 +1,6 @@
-{"file": "durant-gm.mp4", "dur": 34.92, "fps": 24.0, "frames": 838, "res_med": -0.78, "soft_frac": 0.171, "luma_med": 187.0, "dark_frac": 0.008, "black_run_s": 0.0, "noise_med": 2.74, "noisy_frac": 0.001, "still_run_s": 0.04, "first_s_motion": 3.83, "first_s_cut": false, "shots": 1, "avg_shot_s": 34.92, "flicker_max": 42.8, "ui_text_frac": 0.011, "text_cut_frac": 0.036, "lufs": -14.1, "start_db": -17.5, "pass": true}
-PASS durant-gm.mp4
+blob 204b9b1e43-ef3cb243-r previews/reels3/durant-gm.mp4
+{"file": "durant-gm.mp4", "dur": 34.92, "fps": 24.0, "frames": 838, "res_med": -0.78, "soft_frac": 0.171, "luma_med": 187.0, "dark_frac": 0.008, "black_run_s": 0.0, "noise_med": 2.74, "noisy_frac": 0.001, "still_run_s": 0.04, "first_s_motion": 3.83, "first_s_cut": false, "shots": 1, "avg_shot_s": 34.92, "flicker_max": 42.8, "ui_text_frac": 0.011, "text_cut_frac": 0.036, "lufs": -14.1, "start_db": -17.5, "pass": false}
+FAIL durant-gm.mp4
+  - FAIL NO CLIP SCAN: run tools/clipscan.mjs with CLIP_OUT=story4/post/check/durant-gm.clip.json (props/straps inside skin)
   - warn SLOW EDIT: average shot 34.92 s
   - warn FLICKER: brightness jump 42.8 without a cut
