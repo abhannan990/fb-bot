@@ -1,0 +1,55 @@
+{
+ "title": "Two Guesses Left to Save 7,002 Bitcoin",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Two guesses stand between this man and a fortune.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 2011, Stefan Thomas got seven thousand bitcoin for making a video.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He locked them on a drive, with the password on paper.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then he lost the paper.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The drive locks forever after ten wrong guesses.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "By 2021, he had already used eight.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "About 220 million dollars, and only two guesses were left.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
