@@ -1,0 +1,61 @@
+{
+ "title": "Your Stomach Growls Because It's Cleaning",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "That growl is your stomach cleaning itself.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "A while after a meal, your stomach is empty.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So its muscles squeeze, and sweep the leftovers along.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Air and liquid get pushed through the tube.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "That makes the rumble.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "With no food inside to muffle it, everyone hears it.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The sweep comes back about every ninety minutes.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So a noisy belly just means the cleaners are in.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
