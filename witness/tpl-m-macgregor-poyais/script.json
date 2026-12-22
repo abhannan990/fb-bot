@@ -1,0 +1,61 @@
+{
+ "title": "He Sold Land in a Made-Up Country",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This man invented a whole country, then sold it.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Gregor MacGregor said he ruled a land called Poyais.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He promised mansions, and sold land to families.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "About 250 people packed up and sailed there.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "They found no town at all, only jungle.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "At least 180 of them died.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "MacGregor went on trial, and walked free.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Their new country had only ever existed on paper.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

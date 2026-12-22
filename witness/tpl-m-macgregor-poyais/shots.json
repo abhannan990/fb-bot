@@ -1,0 +1,100 @@
+{
+ "story": "tpl-m-macgregor-poyais",
+ "res": [
+  720,
+  1280
+ ],
+ "canvas": [
+  1080,
+  1920
+ ],
+ "no_subs": true,
+ "fps": 24,
+ "end_card": 0.0,
+ "end_title": [
+  "",
+  ""
+ ],
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 3.75
+  },
+  {
+   "shot": 1,
+   "start": 3.75,
+   "dur": 4.1667
+  },
+  {
+   "shot": 2,
+   "start": 7.9167,
+   "dur": 3.9583
+  },
+  {
+   "shot": 3,
+   "start": 11.875,
+   "dur": 3.875
+  },
+  {
+   "shot": 4,
+   "start": 15.75,
+   "dur": 3.125
+  },
+  {
+   "shot": 5,
+   "start": 18.875,
+   "dur": 3.0
+  },
+  {
+   "shot": 6,
+   "start": 21.875,
+   "dur": 3.25
+  },
+  {
+   "shot": 7,
+   "start": 25.125,
+   "dur": 5.9583
+  }
+ ],
+ "titles": [],
+ "sfx": {
+  "dies": [],
+  "dies_eng": [],
+  "air": [
+   [
+    0,
+    0
+   ],
+   [
+    31.0833,
+    0
+   ]
+  ],
+  "crackle": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "chimes": [],
+  "pa": 999,
+  "sad": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "sad_end": 0.0,
+  "hope": [],
+  "fade_in": 0.05
+ }
+}
