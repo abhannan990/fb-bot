@@ -1,0 +1,84 @@
+{
+ "title": "The Richest Man on the Titanic Couldn't Buy a Seat",
+ "duration": 24.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "He was the richest man on the Titanic. And money could not buy him a seat.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "John Jacob Astor was worth about eighty-seven million dollars.",
+   "at": 3.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "When the ship began to sink, he helped his pregnant wife into lifeboat four.",
+   "at": 6.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He asked to go with her. The officer said no. Women and children first.",
+   "at": 10.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Astor did not argue. He kissed her, and said he would take another boat.",
+   "at": 13.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "A week later, his body was found. In his pocket, over two thousand dollars in cash.",
+   "at": 17.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "His son kept his gold watch, and wore it for the rest of his life.",
+   "at": 21.0,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.03
+  ]
+ },
+ "fx": {}
+}
