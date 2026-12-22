@@ -1,0 +1,18 @@
+name: Facebook - read comments on the Military page (read-only)
+# Push tools/voice/fb_comments.run on claude/military-voice. Keeps the comment texts as a 3-day artifact; posts nothing.
+on:
+  push:
+    branches: ["claude/military-voice"]
+    paths: ["tools/voice/fb_comments.run"]
+permissions: { contents: read }
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/voice, sparse-checkout-cone-mode: true }
+      - run: python3 -I tools/voice/fb_comments.py
+        env: { FB_USER_TOKEN: "${{ secrets.FB_DAILY_TOKEN }}", FB_PAGE: "115260938264491", OUT: comments.json }
+      - uses: actions/upload-artifact@v4
+        with: { name: comments, path: comments.json, retention-days: 3 }
