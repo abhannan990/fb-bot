@@ -6,6 +6,7 @@ name: Shorts - post next reel every 4 hours (Military, How It's Made, AH MARKETS
 # Empty queue = nothing posted (a slot is skipped rather than filled with a weak reel).
 # Reel check (16 Dec): a queued reel that fails tools/reelcheck.py is skipped; the next passing one is posted.
 # Pause one channel: Actions variable POST_MILITARY / POST_FACTORY / POST_MARKETS / POST_WHATIF / POST_CRICKET / POST_FOOTBALL = off.
+# Slow one channel: Actions variable GAP_MARKETS (etc.) = hours between uploads (default 4). 22-29 Dec: template channels 24 h (code below).
 # CRICKET = AH CRICKET channel (cooking reels, story4/post/cricket.json); it uses the original cricket token YT_REFRESH_TOKEN.
 # FOOTBALL = AH FOOTBALL channel (football Shorts only, story4/post/football.json, secret YT_FOOTBALL_REFRESH_TOKEN). Lives stay off.
 on:
@@ -50,7 +51,7 @@ jobs:
         if: steps.q.outputs.go == '1'
         env:
           CH: ${{ matrix.ch }}
-          GAP_H: "4"      # person 16 Dec 10:08 UTC: a reel every 4 h on each channel (only reels that pass the frame check)
+          GAP_H: ${{ vars[format('GAP_{0}', matrix.ch)] || '4' }}   # person 16 Dec: every 4 h per channel; 22 Dec: Actions variable GAP_<CH> overrides (24 = 1/day)
           REEL_GATE: ${{ vars.REEL_GATE || 'block' }}
           YT_CLIENT_ID: ${{ secrets[format('YT_{0}_CLIENT_ID', matrix.ch)] || secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets[format('YT_{0}_CLIENT_SECRET', matrix.ch)] || secrets.YT_CLIENT_SECRET }}
@@ -68,9 +69,12 @@ jobs:
           if not q: print("Queue empty: every queued reel is already on the channel."); raise SystemExit
           now = dt.datetime.now(dt.timezone.utc)
           last = max([t for v in hist for t in (v["uploaded"], v["publish_at"]) if t and t <= now], default=None)
-          gap = float(os.environ["GAP_H"]) - 0.25          # hourly cron jitter
+          gap_h = float(os.environ["GAP_H"])
+          # person 22 Dec 15:35 UTC: template channels lost reach -> 1 reel a day for a week (until 29 Dec 16:00 UTC)
+          if os.environ["CH"] in ("MARKETS", "WHATIF", "CRICKET", "FOOTBALL") and now < dt.datetime(2026, 12, 29, 16, tzinfo=dt.timezone.utc): gap_h = max(gap_h, 24)
+          gap = gap_h - 0.25          # hourly cron jitter
           if last and (now - last).total_seconds() < gap * 3600:
-              print(f"Last upload {last:%H:%M} UTC, under {os.environ['GAP_H']} h ago: wait."); raise SystemExit
+              print(f"Last upload {last:%H:%M} UTC, under {gap_h:g} h ago: wait."); raise SystemExit
           # 16 Dec: every reel must pass tools/reelcheck.py (all frames: 1080p sharpness, dark/black/frozen frames,
           # first-second hook, captions under the Shorts title/buttons, loudness). Failing reels are skipped, never posted.
           # Actions variable REEL_GATE: block (default) | warn (log only) | off.
