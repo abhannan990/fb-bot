@@ -1,0 +1,84 @@
+{
+ "title": "He Founded General Motors. Then He Ran a Bowling Alley.",
+ "duration": 25.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "He founded General Motors. And he ended up running a bowling alley.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Billy Durant started with two thousand dollars, and built the biggest carriage company in America.",
+   "at": 3.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then he bet on cars. In nineteen oh eight, he created General Motors.",
+   "at": 7.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He was worth about ninety million dollars.",
+   "at": 11.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "In nineteen twenty, GM's stock began to fall. He borrowed money to hold it up. Six months later, all ninety million was gone.",
+   "at": 13.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "At seventy-eight, he opened a bowling alley in Flint, hoping to start again.",
+   "at": 18.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He died almost broke. GM's new boss quietly helped pay his bills.",
+   "at": 22.0,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.03
+  ]
+ },
+ "fx": {}
+}
