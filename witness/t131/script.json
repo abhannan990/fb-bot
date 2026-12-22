@@ -1,0 +1,84 @@
+{
+ "title": "The Lucky Shot That Captured a Tiger Tank",
+ "duration": 23.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This Tiger tank was beaten by one lucky shot. And it still drives today.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Tunisia, April nineteen forty-three. British Churchill tanks fired at a Tiger on a hill.",
+   "at": 3.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "One small shell hit the Tiger's gun barrel, and bounced into the turret ring.",
+   "at": 7.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The turret jammed. The Tiger could not aim its gun.",
+   "at": 10.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The crew bailed out, and left the tank behind. It could still drive.",
+   "at": 13.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The British shipped it home. Even the King and Churchill came to see it.",
+   "at": 16.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Today it is Tiger one three one. The only Tiger in the world that still runs.",
+   "at": 19.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.12
+  ]
+ },
+ "fx": {}
+}
