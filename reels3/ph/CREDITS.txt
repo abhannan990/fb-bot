@@ -72,3 +72,4 @@ model/shrub_01: Poly Haven (polyhaven.com), CC0
 model/shrub_02: Poly Haven (polyhaven.com), CC0
 model/shrub_04: Poly Haven (polyhaven.com), CC0
 model/tire_pump: Poly Haven (polyhaven.com), CC0
+tex/dry_ground_01: Poly Haven (polyhaven.com), CC0
