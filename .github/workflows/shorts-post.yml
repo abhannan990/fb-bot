@@ -6,6 +6,7 @@ name: Shorts - post next reel every 4 hours (Military, How It's Made, AH MARKETS
 # Empty queue = nothing posted (a slot is skipped rather than filled with a weak reel).
 # Reel check (16 Dec): a queued reel that fails tools/reelcheck.py is skipped; the next passing one is posted.
 # Pause one channel: Actions variable POST_MILITARY / POST_FACTORY / POST_MARKETS / POST_WHATIF / POST_CRICKET / POST_FOOTBALL = off.
+# Slow one channel: Actions variable GAP_MARKETS (etc.) = hours between uploads (default 4).
 # CRICKET = AH CRICKET channel (cooking reels, story4/post/cricket.json); it uses the original cricket token YT_REFRESH_TOKEN.
 # FOOTBALL = AH FOOTBALL channel (football Shorts only, story4/post/football.json, secret YT_FOOTBALL_REFRESH_TOKEN). Lives stay off.
 on:
@@ -50,7 +51,7 @@ jobs:
         if: steps.q.outputs.go == '1'
         env:
           CH: ${{ matrix.ch }}
-          GAP_H: "4"      # person 16 Dec 10:08 UTC: a reel every 4 h on each channel (only reels that pass the frame check)
+          GAP_H: ${{ vars[format('GAP_{0}', matrix.ch)] || '4' }}   # person 16 Dec: every 4 h per channel; 22 Dec: Actions variable GAP_<CH> overrides (24 = 1/day)
           REEL_GATE: ${{ vars.REEL_GATE || 'block' }}
           YT_CLIENT_ID: ${{ secrets[format('YT_{0}_CLIENT_ID', matrix.ch)] || secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets[format('YT_{0}_CLIENT_SECRET', matrix.ch)] || secrets.YT_CLIENT_SECRET }}
