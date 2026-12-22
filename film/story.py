@@ -202,7 +202,9 @@ if __name__=='__main__':
         i,n,md=int(a[1]),int(a[2]),a[3];from shots import ORDER;st=4 if md=='prev' else 1;J=[]
         for x in ORDER:
             for f in range(0,round(SHOTS[x]['len']*FPS),st):J.append((x,f,2.0 if set(SPR)&set(SHOTS[x]['on']) else 1.0))
-        W=np.cumsum([j[2] for j in J]);J=[j for j,w in zip(J,W) if int((w-1e-6)/W[-1]*n)==i];os.makedirs('/home/user/bl/fr',exist_ok=True)
+        W=np.cumsum([j[2] for j in J]);J=[j for j,w in zip(J,W) if int((w-1e-6)/W[-1]*n)==i];
+        if md=='list':q=[x.rsplit('_',1) for x in open('/home/user/bl/list.txt').read().split()];J=[(x,int(f),1) for x,f in q[len(q)*i//n:len(q)*(i+1)//n]]
+        os.makedirs('/home/user/bl/fr',exist_ok=True)
         for x,f,_ in J:
             s=SHOTS[x];p=f'/home/user/bl/fr/{x}_{f:04d}.jpg';who=s['on']
             if CUR[0]!=(s['set'],tuple(who)):scene(s['set'],who,pct=50 if md=='prev' else 150,spp=6 if md=='prev' else 24,thr=4,sub=1 if md=='prev' else 2,ch=.4 if md=='prev' else 1)
