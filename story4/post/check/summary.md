@@ -194,6 +194,7 @@
 | military.json | sherman-lucky-v3 | PASS |  |
 | military.json | wojtek-bear-v2 | PASS |  |
 | military.json | frost-fires | PASS |  |
+| military.json | white-tanks | PASS |  |
 | rich-or-broke.json | read-janitor-8m | PASS |  |
 | rich-or-broke.json | hetty-green | PASS |  |
 | rich-or-broke.json | lustig-eiffel | PASS |  |
