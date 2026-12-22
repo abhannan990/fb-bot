@@ -198,6 +198,7 @@
 | military.json | snow-tracks | PASS |  |
 | military.json | ghost-rubber | PASS |  |
 | military.json | firefly-paint | PASS |  |
+| military.json | tiger-comic | PASS |  |
 | rich-or-broke.json | read-janitor-8m | PASS |  |
 | rich-or-broke.json | hetty-green | PASS |  |
 | rich-or-broke.json | lustig-eiffel | PASS |  |
