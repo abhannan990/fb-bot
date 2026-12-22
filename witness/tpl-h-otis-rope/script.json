@@ -1,0 +1,61 @@
+{
+ "title": "He Cut His Own Lift Rope in Front of a Crowd",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "He had the rope cut while he stood on the lift.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Elisha Otis was high above a New York crowd.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The rope snapped, and everybody gasped.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But a spring pushed metal catches into teeth on the rails.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The platform locked, after dropping only a little.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "All safe, he told them.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "People trusted lifts, so buildings grew taller.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "One cut rope helped build every city skyline.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
