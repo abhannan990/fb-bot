@@ -1,0 +1,5 @@
+blob 1c2c10a6df-ef3cb243-r previews/reels3/ford-5-day.mp4
+{"file": "ford-5-day.mp4", "dur": 31.17, "fps": 24.0, "frames": 748, "res_med": -0.47, "soft_frac": 0.024, "luma_med": 141.4, "dark_frac": 0.009, "black_run_s": 0.04, "noise_med": 3.11, "noisy_frac": 0.004, "still_run_s": 0.04, "first_s_motion": 5.18, "first_s_cut": false, "shots": 1, "avg_shot_s": 31.17, "flicker_max": 29.0, "ui_text_frac": 0.0, "text_cut_frac": 0.004, "lufs": -14.4, "start_db": -16.9, "pass": true}
+PASS ford-5-day.mp4
+  - warn SLOW EDIT: average shot 31.17 s
+  - warn FLICKER: brightness jump 29.0 without a cut
