@@ -1,0 +1,61 @@
+{
+ "title": "Hit in the Stomach? Why You Can't Breathe",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "One ball to the belly and your breathing just stops.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Under your lungs sits a wide muscle called the diaphragm.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "When it pulls down, air rushes into your lungs.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "A hard shot hits the bundle of nerves behind your stomach.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The shock makes that breathing muscle cramp.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "You try to breathe in, but nothing moves.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Usually, within a minute or two, the cramp lets go.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Then the air comes back, and so do you.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}

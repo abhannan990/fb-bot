@@ -1,0 +1,2 @@
+{"file": "tpl-f-winded-diaphragm.mp4", "dur": 25.83, "fps": 24.0, "frames": 620, "res_med": -0.63, "soft_frac": 0.01, "luma_med": 127.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.71, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 7.5, "first_s_cut": true, "shots": 19, "avg_shot_s": 1.36, "flicker_max": 14.9, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -15.7, "pass": true}
+PASS tpl-f-winded-diaphragm.mp4
