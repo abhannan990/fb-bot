@@ -12,7 +12,7 @@ BEATS = [   # one feeling: "huh, clever" -> payoff loop (white tank turns grey a
     (1, 3.4, [(0.0, N, 'Dark grey stood out on the snow. Soviet gunners could spot it from far away.', E(0.9))]),
     (2, 3.4, [(0.0, N, 'In the first winter, nineteen forty-one, the crews had no white paint.', E(0.9))]),
     (3, 3.6, [(0.0, N, 'So they used what they had. Chalk, lime, even white bedsheets.', E(0.9))]),
-    (4, 3.4, [(0.0, N, 'Brushed on by hand, the tank faded into the snow.', E(0.95))]),
+    (4, 3.4, [(0.0, N, 'They painted it on by hand, and the tank faded into the snow.', E(0.95))]),
     (5, 3.4, [(0.0, N, 'Later, the army sent white paint that washed off with water.', E(0.85))]),
     (6, 3.6, [(0.0, N, 'Because in spring, the snow melted, and every tank had to turn grey again.', E(0.8))]),
 ]
