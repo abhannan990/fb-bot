@@ -1,0 +1,84 @@
+{
+ "title": "The Richest Man on the Titanic Couldn't Buy a Seat",
+ "duration": 22.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "He left school after the fourth grade. Then he gave his fortune to a school.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Milton Hershey's first two candy shops closed.",
+   "at": 3.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then he made caramels, and sold that company for one million dollars.",
+   "at": 6.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He used the money to make chocolate bars.",
+   "at": 9.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He and his wife Kitty never had children.",
+   "at": 12.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So in nineteen oh nine, they opened a free school for orphan boys.",
+   "at": 15.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Nine years later, he gave most of his fortune to that school. It still runs today.",
+   "at": 19.2,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.03
+  ]
+ },
+ "fx": {}
+}
