@@ -1,0 +1,55 @@
+{
+ "title": "One Trader Broke a 233-Year-Old Bank",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This bank was sold for just one pound.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Nick Leeson was its young trader in Singapore.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "When his bets lost money, he hid them in a secret account.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then he made bigger bets to win it back.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "By 1995, the hole was 827 million pounds.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Barings Bank could not pay.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "One hidden account ended 233 years of history.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
