@@ -6,6 +6,7 @@
    "id": "l1",
    "who": "narrator",
    "text": "In eighteen seventy three, Frank Woolworth worked three months for free, just to get a job in a shop.",
+   "style": "serious",
    "at": 0.1,
    "post": 0.05
   },
@@ -13,6 +14,7 @@
    "id": "l2",
    "who": "narrator",
    "text": "His boss said he was too green to sell.",
+   "style": "thinking",
    "at": 4.0,
    "post": 0.05
   },
@@ -20,6 +22,7 @@
    "id": "l3",
    "who": "narrator",
    "text": "Then the shop tried a table where everything cost five cents. It was a hit.",
+   "style": "happy",
    "at": 6.8,
    "post": 0.05
   },
@@ -27,6 +30,7 @@
    "id": "l4",
    "who": "narrator",
    "text": "So he opened his own five cent store. Within months, it failed.",
+   "style": "serious",
    "at": 10.4,
    "post": 0.05
   },
@@ -34,6 +38,7 @@
    "id": "l5",
    "who": "narrator",
    "text": "He tried again in Lancaster. On the first day, he sold a hundred and twenty eight dollars.",
+   "style": "excited",
    "at": 13.8,
    "post": 0.05
   },
@@ -41,6 +46,7 @@
    "id": "l6",
    "who": "narrator",
    "text": "Thirty four years later, he built the tallest building in the world.",
+   "style": "excited",
    "at": 17.6,
    "post": 0.05
   },
@@ -48,6 +54,7 @@
    "id": "l7",
    "who": "narrator",
    "text": "And he paid for all of it, thirteen and a half million dollars, in cash.",
+   "style": "excited",
    "at": 20.6,
    "post": 0.05
   }
