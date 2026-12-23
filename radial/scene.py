@@ -248,7 +248,7 @@ def ramp(m,stops):
     for i,(p,c) in enumerate(stops):
         e=cr.elements[0] if i==0 else cr.elements.new(p); e.position=p; e.color=(*c,1)
 COLD=[(.38,(0,0,0)),(.55,(.0,.045,.12)),(.75,(.01,.24,.46))]
-HOT=[(.40,(0,0,0)),(.50,(.30,.012,.0)),(.60,(1,.30,.0)),(.76,(1.3,.75,.03)),(.95,(2,1.6,.45))]
+HOT=[(.40,(0,0,0)),(.50,(.22,.03,0)),(.60,(.75,.24,.0)),(.74,(1,.56,.03)),(.95,(1.25,1.05,.28))]
 SMK=[(.40,(0,0,0)),(.6,(.07,.05,.04)),(.8,(.22,.18,.15))]
 def setgas(f):
     b=tl.beat(f); al,P,lift=K(f); rt=tl.rate(b); bt=b%1; fast=min(1,max(0,(rt-3)/20))
@@ -259,9 +259,9 @@ def setgas(f):
         t=p/80/max(rt,.01)
         for o in SPK[k]: o.hide_render=not(fast<.5 and (t<.14 or p>712))
         if fast>.5:
-            pul=.55+.75*math.exp(-bt*5); fl=.6+.4*math.sin(f*2.1+k*2.4); ramp(m,HOT); em.inputs[1].default_value=2.6*pul*fl; lt.energy=150*pul*fl; continue
+            pul=.55+.75*math.exp(-bt*5); fl=.6+.4*math.sin(f*2.1+k*2.4); ramp(m,HOT); em.inputs[1].default_value=1.25*pul*fl; lt.energy=150*pul*fl; continue
         mz=m.node_tree.nodes['mz']; mz.inputs[1].default_value=0; mz.inputs[2].default_value=0
-        if p<180: a=math.exp(-t*1.5); mz.inputs[1].default_value=.38; mz.inputs[2].default_value=-.22+.30*math.exp(-t*2.2); ramp(m,HOT); em.inputs[1].default_value=1.2+2.9*a; lt.energy=50+1100*math.exp(-t*3.2)
+        if p<180: a=math.exp(-t*1.5); mz.inputs[1].default_value=.38; mz.inputs[2].default_value=-.22+.30*math.exp(-t*2.2); ramp(m,HOT); em.inputs[1].default_value=.85+1.5*a; lt.energy=50+1100*math.exp(-t*3.2)
         elif p<360: ramp(m,SMK); em.inputs[1].default_value=1.0*(1-(p-180)/260)+.9*math.exp(-(p-180)/30); lt.energy=60*math.exp(-(p-180)/40)
         elif p<540: ramp(m,COLD); em.inputs[1].default_value=.9*min(1,(p-360)/60); lt.energy=0
         else: ramp(m,COLD); em.inputs[1].default_value=.9*(1+1.4*((p-540)/180)**2); lt.energy=0
@@ -277,7 +277,7 @@ area((0,-14,-9),(0,0,0),5,350,(1,.9,.8)); area((2.5,-17,5),(0,0,0),7,2300,(1,.97
 cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); COL.objects.link(co); sc.camera=co; cam.sensor_fit='HORIZONTAL'; cam.sensor_width=24; tgt=bpy.data.objects.new('t',None); COL.objects.link(tgt)
 def ease(x): x=max(0,min(1,x)); return x*x*(3-2*x)
 def lerp(a,b,x): return tuple(p+(q-p)*x for p,q in zip(a,b))
-SH=[(0,8,(-8.0,-12.4,3.4),(0,0,.2),(-2.4,-11.6,2.6),(0,0,1.0),28,0),
+SH=[(0,8,(-4.2,-7.4,3.6),(0,0,1.9),(-3.0,-12.6,2.6),(0,0,.5),28,0),
     (8,20,(1.5,-8.2,4.5),(0,0,3.0),(-1.3,-7.0,4.2),(0,0,3.2),34,0),
     (20,32,(0,-15.4,.6),(0,0,.1),(0,-14.4,.2),(0,0,.1),30,0),
     (32,36,(3.4,-6.2,2.4),(0,0,.35),(.8,-5.4,1.4),(0,0,.25),24,0),
@@ -287,7 +287,7 @@ SH=[(0,8,(-8.0,-12.4,3.4),(0,0,.2),(-2.4,-11.6,2.6),(0,0,1.0),28,0),
 def setcam(b):
     for a0,b0,c0,l0,c1,l1,ln,fs in SH:
         if b<b0: break
-    x=ease((b-a0)/(b0-a0)); c=V(lerp(c0,c1,x)); t=V(lerp(l0,l1,x)); co.location=c; co.rotation_euler=(t-c).to_track_quat('-Z','Y').to_euler(); cam.lens=ln
+    x=(b-a0)/(b0-a0); x=1-(1-x)**2.6 if a0==0 else ease(x); c=V(lerp(c0,c1,x)); t=V(lerp(l0,l1,x)); co.location=c; co.rotation_euler=(t-c).to_track_quat('-Z','Y').to_euler(); cam.lens=ln
 # ---------- the tank: Sherman by barking_dogo (CC BY), engine bay sliced open with a moving clip
 TK=[]; CLIP=[]
 if A.get('glb'):
