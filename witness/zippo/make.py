@@ -41,6 +41,6 @@ S = {'story': 'zippo', 'res': [720, 1280], 'canvas': [1080, 1920], 'no_subs': Tr
      'chimes': [], 'pa': 999, 'sad': [(0, 0), (1, 0)], 'sad_end': 0.0, 'hope': [], 'fade_in': 0.05}}
 json.dump(S, open(os.path.join(H, 'shots.json'), 'w'), indent=1)
 script = {'title': "This Sherman Had No Cannon. It Shot Fire.", 'duration': round(script_t, 2), 'lines': lines,
-          'voices': {N: ['a', 'am_michael', 1.05]}, 'fx': {}}
+          'voices': {N: ['b', 'bm_george', 1.12]}, 'fx': {}}
 json.dump(script, open(os.path.join(H, 'script.json'), 'w'), indent=1)
 print('reel', round(t, 2), 's', len(beats), 'beats', len(lines), 'lines')
