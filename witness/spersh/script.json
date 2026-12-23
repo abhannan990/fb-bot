@@ -1,0 +1,84 @@
+{
+ "title": "The Lucky Shot That Captured a Tiger Tank",
+ "duration": 23.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This American tank wore armour cut from a German tank.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In nineteen forty-five, the US Army sent one Super Pershing to fight King Tigers.",
+   "at": 3.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Its crew wanted more armour. So they cut the front plate off a wrecked Panther,",
+   "at": 7.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "and welded it right over their gun.",
+   "at": 10.4,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So heavy at the front, they welded a one-ton box on the back to balance it.",
+   "at": 13.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In April, it hit a German tank fifteen hundred yards away.",
+   "at": 16.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "There was only ever one. After the war, it ended in a scrap yard.",
+   "at": 19.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.12
+  ]
+ },
+ "fx": {}
+}
