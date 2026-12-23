@@ -1,0 +1,74 @@
+{
+ "title": "Why German Tank Crews Wore Black",
+ "duration": 19.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "German tank crews wore black. It was not to look scary.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Inside a tank, oil and petrol splashed on everything.",
+   "at": 3.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "On a grey uniform, every stain showed. On black, nobody could see it.",
+   "at": 6.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Their black beret even hid a padded crash helmet, so their heads did not crack on the steel.",
+   "at": 9.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The army dropped that beret in nineteen forty-one.",
+   "at": 13.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So the most feared uniform of the war was really about laundry.",
+   "at": 15.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.12
+  ]
+ },
+ "fx": {}
+}
