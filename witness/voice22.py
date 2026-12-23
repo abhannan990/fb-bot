@@ -4,7 +4,8 @@ python -m witness.voice22 CARAMEL_DIR witness/<story>/script22.json OUT_DIR   (r
 script22.json = the same fields as script.json (lines with id, who, text, at, pre, post; "voices" and "emo" are ignored). Extra, optional:
   "speed": 1.08                 how much faster than the raw voice (1.08 = our reel pace)
   "fit_to": "<timeline.json>"   re-voice a finished reel: every line goes on the old line's start time and length
-Every line is checked with speech recognition; a line with a wrong word is recorded again (3 seeds, best one kept).
+  line "say"                    respelled text for the voice when it says a word wrong ("woar" for "wore"); captions keep "text"
+Every line is checked with speech recognition; a line with a wrong word is recorded again (4 seeds, best one kept).
 Writes OUT_DIR/voice.flac + voice.mp3 + timeline.json (24 kHz mono, same shape as witness/voice.py) and lines/<id>.wav."""
 import difflib, json, os, re, subprocess, sys
 from pathlib import Path
@@ -19,9 +20,13 @@ nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand 
 
 
 def plain(text):
-    """words without punctuation; numbers dropped, because the recogniser writes 'nineteen forty-five' as 1945"""
-    words = re.sub(r"[^a-z0-9' ]", " ", text.lower().replace("’", "'").replace("-", " ")).split()
-    return [w.replace("'", "") for w in words if w not in NUMBERS and not w[0].isdigit()]
+    """words without punctuation; every number becomes one '#', because the recogniser writes 'nineteen forty-five' as 1945"""
+    out = []
+    for w in re.sub(r"[^a-z0-9 ]", " ", re.sub(r"['’,](?=\w)", "", text.lower())).split():
+        w = "#" if w in NUMBERS or w[0].isdigit() else w
+        if w != "#" or out[-1:] != ["#"]:
+            out.append(w)
+    return out
 
 
 def ffmpeg(audio, chain):
@@ -50,20 +55,21 @@ def resample16(audio):
     return np.frombuffer(raw, np.float32).copy()
 
 
-def record(engine, asr, line, folder):
-    """-> (audio, match 0-1, what was heard); stops at the first take with every word right"""
+def record(engine, asr, line, folder, want=None):
+    """-> (audio, match 0-1, what was heard); stops at the first take with every word right (and, with want, about that many seconds)"""
     best = None
-    for seed in (697, 11, 42):
+    for seed in (697, 11, 42, 5):
         path = folder / f"{line['id']}_{seed}.wav"
-        engine.generate(line["text"], voice=VOICE, style=STYLE, seed=seed, best_of=4, output=path)
+        engine.generate(line.get("say", line["text"]), voice=VOICE, style=STYLE, seed=seed, best_of=4, output=path)
         audio = load(path)
         said = " ".join(w.word.strip() for w in heard(asr, audio))
         match = difflib.SequenceMatcher(None, plain(line["text"]), plain(said)).ratio()
-        if best is None or match > best[1]:
-            best = (audio, match, said)
-        if match == 1:
+        off = abs(np.log(len(audio) / SR / want)) if want else 0
+        if best is None or (match, -off) > (best[1], -best[3]):
+            best = (audio, match, said, off)
+        if match == 1 and off < 0.12:
             break
-    return best
+    return best[:3]
 
 
 def word_times(text, start, length):
@@ -86,14 +92,14 @@ def main(caramel_dir, script_path, out_dir):
     (out / "lines").mkdir(exist_ok=True)
     script = json.loads(Path(script_path).read_text())
     old = {l["id"]: l for l in json.loads(Path(script["fit_to"]).read_text())["lines"]} if script.get("fit_to") else {}
-    engine, asr = CaramelEngine(), WhisperModel("small.en", device="cpu", compute_type="int8")
+    engine, asr = CaramelEngine(), WhisperModel("medium.en", device="cpu", compute_type="int8")
 
     track, timeline, t, wrong = [], [], 0.0, []
     for line in script["lines"]:
-        audio, match, said = record(engine, asr, line, out / "takes")
+        was = old.get(line["id"])
+        audio, match, said = record(engine, asr, line, out / "takes", was["end"] - was["start"] if was else None)
         speed = script.get("speed", 1.08)
-        if old:
-            was = old[line["id"]]
+        if was:
             speed = min(1.2, max(0.94, len(audio) / SR / (was["end"] - was["start"])))
         audio = ffmpeg(audio, f"atempo={speed:.4f}")
         start = old[line["id"]]["start"] if old else line["at"] if "at" in line else t + line.get("pre", 0.0)
