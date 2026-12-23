@@ -1,8 +1,12 @@
-# Real-footage Short sample (23 Dec): US flame-thrower tanks on Iwo Jima / Okinawa
-ia: title:("to the shores of iwo jima")
-ia: flame thrower tank 1945
-ia: title:(okinawa) AND date:[1945-01-01 TO 1946-12-31]
-ia: universal newsreel iwo jima
-commons: flame tank Iwo Jima
-commons: flamethrower tank Okinawa
-commons: Iwo Jima 1945 film
+# Real-footage Short sample (23 Dec): Iwo Jima flame tanks - full-quality cuts
+cut: ToTheShoresOfIwoJima 28 72 iwo_globe_map
+cut: ToTheShoresOfIwoJima 540 560 iwo_suribachi
+cut: ToTheShoresOfIwoJima 585 615 iwo_flame1
+cut: ToTheShoresOfIwoJima 685 730 iwo_tanks1
+cut: ToTheShoresOfIwoJima 780 815 iwo_tankfire
+cut: ToTheShoresOfIwoJima 935 1060 iwo_flame2
+cut: NPC-11028 250 420 iwo_bw_tankslit
+cut: NPC-11028 375 415 iwo_bw_crew
+cut: NPC-11022 270 330 oki_bw_periscope
+cut: NPC-11022 515 545 oki_bw_flame
+# rerun 1933

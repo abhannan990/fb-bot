@@ -1,164 +1,62 @@
 {
- "ToTheShoresOfIwoJima": {
-  "src": "ia",
-  "title": "To The Shores of Iwo Jima",
-  "date": "",
-  "rights": "http://creativecommons.org/licenses/publicdomain/",
-  "sheet": "sheets/ToTheShoresOfIwoJima.jpg",
-  "dur": 1219.8,
-  "file": "ToTheShoresOfIwoJima_512kb.mp4"
+ "cut:iwo_globe_map": {
+  "src": "ToTheShoresOfIwoJima",
+  "a": "28",
+  "b": "72",
+  "size": "544,444"
  },
- "NPC-11028": {
-  "src": "ia",
-  "title": "Japanese POW, Marine Tanks On Iwo Jima, 1945",
-  "date": "1945",
-  "rights": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "sheet": "sheets/NPC-11028.jpg",
-  "dur": 526.2,
-  "file": "NPC-11028.mp4"
+ "cut:iwo_suribachi": {
+  "src": "ToTheShoresOfIwoJima",
+  "a": "540",
+  "b": "560",
+  "size": "544,444"
  },
- "NPC-8623": {
-  "src": "ia",
-  "title": "Marine Action & 5th Marine Div. Hospital On Iwo Jima, 03/27/1945",
-  "date": "1945-02-27",
-  "rights": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "sheet": "sheets/NPC-8623.jpg",
-  "dur": 465.6,
-  "file": "NPC-8623.mp4"
+ "cut:iwo_flame1": {
+  "src": "ToTheShoresOfIwoJima",
+  "a": "585",
+  "b": "615",
+  "size": "544,444"
  },
- "NPC-11022": {
-  "src": "ia",
-  "title": "Inside Marine Tanks Maneuvering On Okinawa, 1945",
-  "date": "1945",
-  "rights": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "sheet": "sheets/NPC-11022.jpg",
-  "dur": 660.9,
-  "file": "NPC-11022.mp4"
+ "cut:iwo_tanks1": {
+  "src": "ToTheShoresOfIwoJima",
+  "a": "685",
+  "b": "730",
+  "size": "544,444"
  },
- "NPC-13083": {
-  "src": "ia",
-  "title": "6th Marines In Action On Okinawa, 07/10/1945",
-  "date": "1945-07-10",
-  "rights": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "sheet": "sheets/NPC-13083.jpg",
-  "dur": 414.6,
-  "file": "NPC-13083.mp4"
+ "cut:iwo_tankfire": {
+  "src": "ToTheShoresOfIwoJima",
+  "a": "780",
+  "b": "815",
+  "size": "544,444"
  },
- "NPC-7064": {
-  "src": "ia",
-  "title": "Official US Navy Film On Invasion Of Kwajalein By Fifth Amphibious Force, 02/1944",
-  "date": "1944-02",
-  "rights": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "sheet": "sheets/NPC-7064.jpg",
-  "dur": 602.0,
-  "file": "NPC-7064.mp4"
+ "cut:iwo_flame2": {
+  "src": "ToTheShoresOfIwoJima",
+  "a": "935",
+  "b": "1060",
+  "size": "544,444"
  },
- "10874germannewsreeleuropesfightagainstbolshevismimosvwr": {
-  "src": "ia",
-  "title": "1941 OPERATION BARBAROSSA NEWSREEL  GERMAN ASSAULT ON LATVIA & LITHUANIA  EASTERN FRONT WWII  10874",
-  "date": "",
-  "rights": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-  "sheet": "sheets/10874germannewsreeleuropesfightagainstbolshevismimosvwr.jpg",
-  "dur": 385.8,
-  "file": "10874+German+Newsreel+Europes+Fight+Against+Bolshevism+I_mos_vwr.mp4"
+ "cut:iwo_bw_tankslit": {
+  "src": "NPC-11028",
+  "a": "250",
+  "b": "420",
+  "size": "1280,720"
  },
- "428-npc-13003": {
-  "src": "ia",
-  "title": "MARINE ACTION, OKINAWA",
-  "date": "1945",
-  "rights": "",
-  "sheet": "sheets/428-npc-13003.jpg",
-  "dur": 570.6,
-  "file": "428-npc-13003.mp4"
+ "cut:iwo_bw_crew": {
+  "src": "NPC-11028",
+  "a": "375",
+  "b": "415",
+  "size": "1280,720"
  },
- "428-npc-13077": {
-  "src": "ia",
-  "title": "MARINES ON OKINAWA, LAST PICTURES OF GEN S. B. BUCKNER, USA, JUST BEFORE BEING KILLED",
-  "date": "07/05/45",
-  "rights": "",
-  "sheet": "sheets/428-npc-13077.jpg",
-  "dur": 389.8,
-  "file": "428-npc-13077.mp4"
+ "cut:oki_bw_periscope": {
+  "src": "NPC-11022",
+  "a": "270",
+  "b": "330",
+  "size": "1280,720"
  },
- "7-yanks-battle-for-okinawa-1945": {
-  "src": "ia",
-  "title": "Yanks Battle For Okinawa, 1945",
-  "date": "1945-01-01",
-  "rights": "",
-  "sheet": "sheets/7-yanks-battle-for-okinawa-1945.jpg",
-  "dur": 564.4,
-  "file": "7-yanks battle for okinawa 1945.mp4"
- },
- "1945-04-09_Landings_On_Okinawa": {
-  "src": "ia",
-  "title": "Landings On Okinawa, 1945/04/09",
-  "date": "1945",
-  "rights": "http://creativecommons.org/licenses/publicdomain/",
-  "sheet": "sheets/1945-04-09_Landings_On_Okinawa.jpg",
-  "dur": 442.6,
-  "file": "1945-04-09_Landings_On_Okinawa_512kb.mp4"
- },
- "ADC-4894": {
-  "src": "ia",
-  "title": "Mass Surrender Of Japanese Troops, Okinawa, Ryukyu Islands, 06/25/1945 - 07/03/1945",
-  "date": "1945-06-25",
-  "rights": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "sheet": "sheets/ADC-4894.jpg",
-  "dur": 556.9,
-  "file": "ADC-4894.mp4"
- },
- "111-adc-3820": {
-  "src": "ia",
-  "title": "MISCELLANEOUS SCENES, OKINAWA, RYUKYU ISLANDS, TULAGI AND GUADALCANAL, SOLOMON ISLANDS",
-  "date": "March 10, 1945\u2013April 2, 1945",
-  "rights": "",
-  "sheet": "sheets/111-adc-3820.jpg",
-  "dur": 564.7,
-  "file": "111-adc-3820.mp4"
- },
- "1945-03-19_Carriers_Hit_Tokyo": {
-  "src": "ia",
-  "title": "Carriers Hit Tokyo!  1945/03/19",
-  "date": "1945",
-  "rights": "http://creativecommons.org/licenses/publicdomain/",
-  "sheet": "sheets/1945-03-19_Carriers_Hit_Tokyo.jpg",
-  "dur": 319.8,
-  "file": "1945-03-19_Carriers_Hit_Tokyo_512kb.mp4"
- },
- "youtube-BaucH7w7hJo": {
-  "src": "ia",
-  "title": "WORLD WAR II  U.S. TREASURY DEPARTMENT WAR BOND PROMO NEWSREELS   5TH, 6TH, 7TH WAR LOAN  79284",
-  "date": "2022-02-03",
-  "rights": "",
-  "sheet": "sheets/youtube-BaucH7w7hJo.jpg",
-  "dur": 780.6,
-  "file": "BaucH7w7hJo.mp4"
- },
- "1945-05-17_U-Boat_Menace_Ended": {
-  "src": "ia",
-  "title": "U-Boat Menace Ended,  1945/05/17",
-  "date": "1945",
-  "rights": "http://creativecommons.org/licenses/publicdomain/",
-  "sheet": "sheets/1945-05-17_U-Boat_Menace_Ended.jpg",
-  "dur": 443.6,
-  "file": "1945-05-17_U-Boat_Menace_Ended_512kb.mp4"
- },
- "79284-bad-news-no-news": {
-  "src": "ia",
-  "title": "WORLD WAR II  U.S. TREASURY DEPARTMENT WAR BOND PROMO NEWSREELS   5TH, 6TH, 7TH WAR LOAN  79284",
-  "date": "",
-  "rights": "",
-  "sheet": "sheets/79284-bad-news-no-news.jpg",
-  "dur": 780.6,
-  "file": "79284 Bad News No News.mp4"
- },
- "1945-05-10_Funeral_Pyres_of_Nazidom": {
-  "src": "ia",
-  "title": "Funeral Pyres of Nazidom, 1945/05/10",
-  "date": "1945",
-  "rights": "http://creativecommons.org/licenses/publicdomain/",
-  "sheet": "sheets/1945-05-10_Funeral_Pyres_of_Nazidom.jpg",
-  "dur": 521.5,
-  "file": "1945-05-10_Funeral_Pyres_of_Nazidom_512kb.mp4"
+ "cut:oki_bw_flame": {
+  "src": "NPC-11022",
+  "a": "515",
+  "b": "545",
+  "size": "1280,720"
  }
 }
