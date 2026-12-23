@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-h-wichterle-lens",
+ "channel": "factory",
+ "title": "Soft Contact Lenses Came From a Toy Set",
+ "description": "At Christmas 1961 Czech chemist Otto Wichterle built a machine at home from his children's Merkur construction set, with a bicycle dynamo as the motor. It spun drops of liquid plastic into smooth curved lenses, and he made his first four soft contact lenses. The American rights were later passed on to Bausch and Lomb.\n\nDo you wear glasses, lenses or neither?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "contact lenses",
+  "otto wichterle",
+  "inventor story",
+  "how things work"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 116
+ },
+ "story": "How were soft lenses first made? -> Otto Wichterle built a spinning machine from a toy set at Christmas 1961 -> spinning shaped soft plastic into a curve -> millions now wear them",
+ "beats": [
+  {
+   "text": "A child's toy made the first soft contact lenses.",
+   "scene": "swap",
+   "a": "toy robot",
+   "word": "toy",
+   "b": "emoji:👀",
+   "label": "TOY MADE THESE?"
+  },
+  {
+   "text": "Christmas, nineteen sixty-one, and Czech chemist Otto Wichterle was working at home.",
+   "scene": "hero",
+   "a": "emoji:🎄",
+   "word": "Christmas",
+   "tag": "OTTO WICHTERLE"
+  },
+  {
+   "text": "He took his children's metal building set and a bicycle dynamo.",
+   "scene": "pair",
+   "a": "toy robot",
+   "word": "bicycle",
+   "b": "emoji:🚲",
+   "op": "+"
+  },
+  {
+   "text": "At home, he built a tiny spinning machine.",
+   "scene": "stamp",
+   "a": "metal coil",
+   "word": "spinning",
+   "stamp": "HOME MADE"
+  },
+  {
+   "text": "A drop of liquid plastic went in, and began to spin.",
+   "scene": "zoom",
+   "a": "emoji:💧",
+   "word": "drop",
+   "tag": "LIQUID PLASTIC"
+  },
+  {
+   "text": "Spinning pushed it outward, into a perfect curve.",
+   "scene": "hero",
+   "a": "plate",
+   "word": "curve",
+   "tag": "PERFECT CURVE"
+  },
+  {
+   "text": "That Christmas, he made his first four lenses.",
+   "scene": "count",
+   "a": "emoji:🔵",
+   "word": "four",
+   "n": 4,
+   "tag": "FIRST FOUR"
+  },
+  {
+   "text": "Now millions of people see through his toy box idea.",
+   "scene": "stamp",
+   "a": "emoji:👀",
+   "word": "millions",
+   "stamp": "MILLIONS"
+  }
+ ]
+}

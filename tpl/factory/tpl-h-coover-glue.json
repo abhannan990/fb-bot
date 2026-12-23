@@ -1,0 +1,82 @@
+{
+ "reel": "tpl-h-coover-glue",
+ "channel": "factory",
+ "title": "He Rejected Super Glue for Being Too Sticky",
+ "description": "In 1942 Harry Coover's team was testing clear plastics for gun sights and dropped one chemical because it stuck to everything. In 1951, at Eastman Kodak, the same chemical glued two expensive lab prisms together. This time he saw its use. It went on sale in 1958. It sets when it touches tiny traces of moisture.\n\nWhat have you glued by accident?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "super glue",
+  "harry coover",
+  "inventor story",
+  "how things work"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 118
+ },
+ "story": "Why was super glue rejected? -> in 1942 it stuck to everything -> nine years later it glued two costly prisms together -> he saw that sticky was the point",
+ "beats": [
+  {
+   "text": "Too sticky, they said, and threw this idea away.",
+   "scene": "swap",
+   "a": "emoji:💧",
+   "word": "sticky",
+   "b": "red x",
+   "label": "TOO STICKY?"
+  },
+  {
+   "text": "In nineteen forty-two, Harry Coover wanted clear plastic for gun sights.",
+   "scene": "hero",
+   "a": "emoji:🔎",
+   "word": "Harry",
+   "tag": "HARRY COOVER"
+  },
+  {
+   "text": "One mix ruined everything it touched.",
+   "scene": "stamp",
+   "a": "emoji:🧪",
+   "word": "ruined",
+   "stamp": "REJECTED",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Nine years went by.",
+   "scene": "count",
+   "a": "calendar",
+   "word": "Nine",
+   "n": 9,
+   "tag": "9 YEARS"
+  },
+  {
+   "text": "Then his team put it between two expensive glass prisms.",
+   "scene": "pair",
+   "a": "emoji:💎",
+   "word": "prisms",
+   "b": "emoji:💎",
+   "op": "+"
+  },
+  {
+   "text": "They would not come apart.",
+   "scene": "stamp",
+   "a": "emoji:💎",
+   "word": "apart",
+   "stamp": "STUCK",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Tiny traces of water make it lock solid in seconds.",
+   "scene": "zoom",
+   "a": "water molecule",
+   "word": "water",
+   "tag": "WATER LOCKS IT"
+  },
+  {
+   "text": "The worst thing about it was the whole point.",
+   "scene": "stamp",
+   "a": "green tick",
+   "word": "point",
+   "stamp": "SUPER GLUE"
+  }
+ ]
+}

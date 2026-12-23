@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-c-priestley-fizz",
+ "channel": "cooking",
+ "title": "Fizzy Water Began Above a Beer Tank",
+ "description": "In 1767 Joseph Priestley lived next to a brewery in Leeds, England. A layer of carbon dioxide gas floated above the fermenting beer. He hung water over the vats and it picked up the gas, giving him a pleasant sparkling drink. He published how to make it in 1772. Johann Jacob Schweppe later built a business on fizzy water.\n\nFizzy or still?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "fizzy water",
+  "joseph priestley",
+  "food history",
+  "kitchen science"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 120
+ },
+ "story": "Who made water fizzy? -> Priestley lived beside a brewery with gas floating over the beer -> he held water in that gas and it fizzed -> others turned it into the soda business",
+ "beats": [
+  {
+   "text": "Beer gave us the very first soda.",
+   "scene": "swap",
+   "a": "emoji:🍺",
+   "word": "Beer",
+   "b": "soda can",
+   "label": "BEER TO SODA?"
+  },
+  {
+   "text": "In seventeen sixty-seven, Joseph Priestley lived beside a brewery.",
+   "scene": "hero",
+   "a": "house",
+   "word": "brewery",
+   "tag": "LEEDS, 1767"
+  },
+  {
+   "text": "A strange, invisible gas floated above the beer.",
+   "scene": "zoom",
+   "a": "emoji:🍺",
+   "word": "gas",
+   "tag": "INVISIBLE GAS"
+  },
+  {
+   "text": "A burning candle held in it went out.",
+   "scene": "stamp",
+   "a": "candle",
+   "word": "out",
+   "stamp": "OUT"
+  },
+  {
+   "text": "So he hung bowls of water in that gas.",
+   "scene": "pair",
+   "a": "glass of water",
+   "word": "water",
+   "b": "emoji:🍺",
+   "op": "+"
+  },
+  {
+   "text": "The gas slipped in, and the water sparkled.",
+   "scene": "count",
+   "a": "emoji:🔵",
+   "word": "sparkled",
+   "n": 30,
+   "tag": "BUBBLES"
+  },
+  {
+   "text": "It was carbon dioxide, the same gas in your soda.",
+   "scene": "stamp",
+   "a": "soda can",
+   "word": "carbon",
+   "stamp": "SAME GAS"
+  },
+  {
+   "text": "He gave the recipe away, and other people got rich.",
+   "scene": "hero",
+   "a": "cash stack",
+   "word": "rich",
+   "tag": "NOT PRIESTLEY"
+  }
+ ]
+}

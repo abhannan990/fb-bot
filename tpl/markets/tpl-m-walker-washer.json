@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-walker-washer",
+ "channel": "markets",
+ "title": "She Washed Clothes, Then Made a Million",
+ "description": "Sarah Breedlove was born in 1867 to parents who had been enslaved. She was an orphan by seven and later worked as a washerwoman. After losing much of her hair she began selling hair products as Madam C. J. Walker and trained thousands of women to sell them. She is widely recorded as America's first self-made woman millionaire.\n\nWhat problem would you turn into a business?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "madam c j walker",
+  "business history",
+  "self made",
+  "true story"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 118
+ },
+ "story": "How did a washerwoman get rich? -> her hair was falling out -> she sold a treatment door to door and trained thousands of sellers -> America's first self-made woman millionaire",
+ "beats": [
+  {
+   "text": "Dirty laundry paid her about a dollar a day.",
+   "scene": "swap",
+   "a": "laundry basket",
+   "word": "laundry",
+   "b": "coin",
+   "label": "$1 A DAY?"
+  },
+  {
+   "text": "Sarah Breedlove was an orphan at seven.",
+   "scene": "hero",
+   "a": "house",
+   "word": "orphan",
+   "tag": "BORN IN 1867"
+  },
+  {
+   "text": "Then her hair began falling out.",
+   "scene": "stamp",
+   "a": "emoji:💇",
+   "word": "falling",
+   "stamp": "HAIR LOSS",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "She worked on a treatment, and took the name Madam C. J. Walker.",
+   "scene": "zoom",
+   "a": "emoji:🧴",
+   "word": "treatment",
+   "tag": "MADAM WALKER"
+  },
+  {
+   "text": "She sold it door to door.",
+   "scene": "pair",
+   "a": "emoji:🧴",
+   "word": "door",
+   "b": "emoji:🚪",
+   "op": "->"
+  },
+  {
+   "text": "Then she trained thousands of women to sell it too.",
+   "scene": "count",
+   "a": "emoji:👩",
+   "word": "thousands",
+   "n": 30,
+   "tag": "THOUSANDS"
+  },
+  {
+   "text": "The washerwoman became America's first self-made woman millionaire.",
+   "scene": "swap",
+   "a": "laundry basket",
+   "word": "millionaire",
+   "b": "cash stack"
+  }
+ ]
+}

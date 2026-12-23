@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-f-barbosa-posts",
+ "channel": "football",
+ "title": "He Burned the Goalposts That Ruined His Life",
+ "description": "Moacir Barbosa was Brazil's goalkeeper when they lost the deciding match of the 1950 World Cup 2-1 to Uruguay at the Maracana. He was blamed for the rest of his life. In 1963 he was given the old wooden goalposts and burned them. In 2000 he said the longest sentence in Brazil was 30 years, but he had paid for 50.\n\nIs it ever fair to blame one player?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "moacir barbosa",
+  "world cup 1950",
+  "brazil football",
+  "true story"
+ ],
+ "look": "night",
+ "music": {
+  "root": 165,
+  "mode": "minor",
+  "bpm": 98
+ },
+ "story": "Why did he burn the goalposts? -> Barbosa let in the goal that cost Brazil the 1950 World Cup -> the country blamed him for life -> he was given the posts and burned them",
+ "beats": [
+  {
+   "text": "These goalposts ended up in his fire.",
+   "scene": "swap",
+   "a": "goal",
+   "word": "goalposts",
+   "b": "fire",
+   "label": "WHY BURN THEM?"
+  },
+  {
+   "text": "In nineteen fifty, Barbosa was Brazil's goalkeeper.",
+   "scene": "hero",
+   "a": "glove",
+   "word": "Barbosa",
+   "tag": "BARBOSA, 1950"
+  },
+  {
+   "text": "They only needed a draw to win the World Cup.",
+   "scene": "stamp",
+   "a": "emoji:🏆",
+   "word": "draw",
+   "stamp": "JUST A DRAW"
+  },
+  {
+   "text": "Then Uruguay scored one late goal past him.",
+   "scene": "zoom",
+   "a": "football",
+   "word": "late",
+   "tag": "79th MINUTE"
+  },
+  {
+   "text": "A huge crowd went silent, and all of Brazil blamed him.",
+   "scene": "count",
+   "a": "emoji:😢",
+   "word": "blamed",
+   "n": 30,
+   "tag": "ALL HIS FAULT"
+  },
+  {
+   "text": "Years later, he was given the old wooden posts.",
+   "scene": "pair",
+   "a": "emoji:🎁",
+   "word": "posts",
+   "b": "goal",
+   "op": "="
+  },
+  {
+   "text": "He took them home and burned them.",
+   "scene": "stamp",
+   "a": "fire",
+   "word": "burned",
+   "stamp": "BURNED",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "The longest prison sentence was thirty years, he said, but he had paid for fifty.",
+   "scene": "hero",
+   "a": "jail bars",
+   "word": "fifty",
+   "tag": "50 YEARS"
+  }
+ ]
+}

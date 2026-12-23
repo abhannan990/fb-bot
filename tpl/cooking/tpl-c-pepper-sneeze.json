@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-c-pepper-sneeze",
+ "channel": "cooking",
+ "title": "What Pepper Does Inside Your Nose",
+ "description": "Black pepper contains piperine, which irritates nerve endings in the lining of the nose. The nerves signal the brain stem, which sets off a sneeze: a deep breath, a squeeze of the chest muscles, and a fast blast of air to push the irritant out.\n\nHow many times do you sneeze in a row?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "black pepper",
+  "sneeze",
+  "human body",
+  "food science"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 247,
+  "mode": "major",
+  "bpm": 122
+ },
+ "story": "Why does pepper make you sneeze? -> pepper dust carries piperine -> it irritates nerves in your nose and the brain fires a sneeze -> your body is throwing the pepper out",
+ "beats": [
+  {
+   "text": "A pinch of pepper can set off an explosion.",
+   "scene": "swap",
+   "a": "box:PEPPER",
+   "word": "pepper",
+   "b": "emoji:💥",
+   "label": "PEPPER BLAST?"
+  },
+  {
+   "text": "The explosion is your sneeze.",
+   "scene": "hero",
+   "a": "emoji:🤧",
+   "word": "sneeze",
+   "tag": "ACHOO"
+  },
+  {
+   "text": "Pepper holds a sharp chemical called piperine.",
+   "scene": "zoom",
+   "a": "molecule",
+   "word": "piperine",
+   "tag": "PIPERINE"
+  },
+  {
+   "text": "Its fine dust floats up and lands inside your nose.",
+   "scene": "count",
+   "a": "emoji:⚫",
+   "word": "dust",
+   "n": 34,
+   "tag": "PEPPER DUST"
+  },
+  {
+   "text": "There, it annoys tiny nerve endings.",
+   "scene": "stamp",
+   "a": "emoji:👃",
+   "word": "nerve",
+   "stamp": "IRRITATED",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "They send an alarm to your brain.",
+   "scene": "pair",
+   "a": "emoji:👃",
+   "word": "alarm",
+   "b": "brain",
+   "op": "->"
+  },
+  {
+   "text": "You gulp in air, and your chest squeezes hard.",
+   "scene": "hero",
+   "a": "emoji:🎈",
+   "word": "squeezes",
+   "tag": "PRESSURE UP"
+  },
+  {
+   "text": "One blast of air, and the pepper is thrown out.",
+   "scene": "stamp",
+   "a": "emoji:💨",
+   "word": "thrown",
+   "stamp": "GET OUT"
+  }
+ ]
+}

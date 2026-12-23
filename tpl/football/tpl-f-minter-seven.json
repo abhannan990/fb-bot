@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-f-minter-seven",
+ "channel": "football",
+ "title": "He Scored 7 Goals and Still Lost",
+ "description": "On 22 November 1922 Billy Minter scored seven goals for St Albans City in an FA Cup qualifying replay at Dulwich Hamlet. It was 7-7 after ninety minutes, and Dulwich won 8-7 late in extra time. It is still the most goals by a player on the losing side in an FA Cup tie.\n\nWhat is the unluckiest match you have seen?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "fa cup",
+  "billy minter",
+  "football history",
+  "true story"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 196,
+  "mode": "minor",
+  "bpm": 118
+ },
+ "story": "How do you score seven and lose? -> Billy Minter scored all seven for St Albans -> it was 7-7 after ninety minutes -> the other team won 8-7 in extra time",
+ "beats": [
+  {
+   "text": "Seven goals from one man, and his team still lost.",
+   "scene": "swap",
+   "a": "football",
+   "word": "goals",
+   "b": "emoji:😭",
+   "label": "7 GOALS, LOST?"
+  },
+  {
+   "text": "In nineteen twenty-two, Billy Minter played for St Albans.",
+   "scene": "hero",
+   "a": "emoji:👟",
+   "word": "Billy",
+   "tag": "BILLY MINTER"
+  },
+  {
+   "text": "It was an F A Cup replay, away from home.",
+   "scene": "zoom",
+   "a": "emoji:🏆",
+   "word": "Cup",
+   "tag": "FA CUP REPLAY"
+  },
+  {
+   "text": "He scored again and again, until he had seven.",
+   "scene": "count",
+   "a": "football",
+   "word": "seven",
+   "n": 7,
+   "tag": "7 GOALS"
+  },
+  {
+   "text": "But the other team had seven too.",
+   "scene": "pair",
+   "a": "goal",
+   "word": "seven",
+   "b": "goal",
+   "op": "7-7"
+  },
+  {
+   "text": "So they played extra time.",
+   "scene": "stamp",
+   "a": "stopwatch",
+   "word": "extra",
+   "stamp": "EXTRA TIME"
+  },
+  {
+   "text": "Near the end, the other side scored once more.",
+   "scene": "pair",
+   "a": "football",
+   "word": "once",
+   "b": "goal",
+   "op": "8-7"
+  },
+  {
+   "text": "Nobody has ever scored more in the Cup and lost.",
+   "scene": "hero",
+   "a": "football",
+   "word": "lost",
+   "tag": "STILL A RECORD"
+  }
+ ]
+}

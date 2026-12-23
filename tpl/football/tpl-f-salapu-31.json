@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-f-salapu-31",
+ "channel": "football",
+ "title": "The Goalkeeper Who Let In 31 Goals",
+ "description": "On 11 April 2001 Australia beat American Samoa 31-0 in a World Cup qualifier, a record for an international match. Goalkeeper Nicky Salapu was haunted by it and used to replay the match on his games console. In November 2011 he was in goal when American Samoa beat Tonga 2-1, their first win in a full FIFA match.\n\nCould you go back in goal after that?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "nicky salapu",
+  "american samoa",
+  "football history",
+  "true story"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 174,
+  "mode": "minor",
+  "bpm": 106
+ },
+ "story": "What happens after you let in 31? -> Nicky Salapu kept goal in the record 31-0 defeat -> it haunted him for ten years -> he came back and won 2-1",
+ "beats": [
+  {
+   "text": "Thirty-one goals went past him in a single match.",
+   "scene": "swap",
+   "a": "football",
+   "word": "goals",
+   "b": "goal",
+   "label": "31 GOALS?"
+  },
+  {
+   "text": "Nicky Salapu was the goalkeeper for tiny American Samoa.",
+   "scene": "hero",
+   "a": "glove",
+   "word": "Nicky",
+   "tag": "NICKY SALAPU"
+  },
+  {
+   "text": "In two thousand and one, Australia beat them thirty-one nil.",
+   "scene": "stamp",
+   "a": "goal",
+   "word": "nil",
+   "stamp": "31-0",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "He hid his tears from his teammates.",
+   "scene": "zoom",
+   "a": "emoji:😢",
+   "word": "tears",
+   "tag": "HE HID IT"
+  },
+  {
+   "text": "At home, he replayed the match on a video game.",
+   "scene": "pair",
+   "a": "emoji:🎮",
+   "word": "video",
+   "b": "football",
+   "op": "VS"
+  },
+  {
+   "text": "Ten years went by.",
+   "scene": "count",
+   "a": "calendar",
+   "word": "years",
+   "n": 10,
+   "tag": "10 YEARS"
+  },
+  {
+   "text": "Then he went back in goal, against Tonga.",
+   "scene": "hero",
+   "a": "glove",
+   "word": "Tonga",
+   "tag": "TONGA, 2011"
+  },
+  {
+   "text": "They won two one, their first full international win.",
+   "scene": "stamp",
+   "a": "emoji:🏆",
+   "word": "win",
+   "stamp": "2-1"
+  }
+ ]
+}

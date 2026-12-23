@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-m-lawes-hammer",
+ "channel": "markets",
+ "title": "He Looked for a Hammer and Found Roman Gold",
+ "description": "In November 1992 Eric Lawes used his metal detector to look for a hammer that farmer Peter Whatling had lost in a Suffolk field. He found the Hoxne Hoard, with 14,865 Roman coins. He reported it at once. The hoard was valued at 1.75 million pounds, and Lawes shared the reward with the farmer. The hammer was found too.\n\nWould you have reported it?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "hoxne hoard",
+  "eric lawes",
+  "treasure",
+  "true story"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 208,
+  "mode": "major",
+  "bpm": 112
+ },
+ "story": "What was under the field? -> Eric Lawes was looking for a farmer's lost hammer -> he found nearly 15,000 Roman coins -> 1.75 million pounds, shared with the farmer",
+ "beats": [
+  {
+   "text": "One lost hammer led to a Roman fortune.",
+   "scene": "swap",
+   "a": "emoji:🔨",
+   "word": "hammer",
+   "b": "treasure chest",
+   "label": "LOST HAMMER?"
+  },
+  {
+   "text": "In nineteen ninety-two, a farmer dropped it in his field.",
+   "scene": "hero",
+   "a": "emoji:🚜",
+   "word": "farmer",
+   "tag": "ENGLAND, 1992"
+  },
+  {
+   "text": "His friend Eric Lawes came to help, with a metal detector.",
+   "scene": "zoom",
+   "a": "magnifier",
+   "word": "detector",
+   "tag": "ERIC LAWES"
+  },
+  {
+   "text": "Beep. Gold and silver coins, nearly fifteen thousand of them.",
+   "scene": "count",
+   "a": "coin",
+   "word": "fifteen",
+   "n": 36,
+   "tag": "14,865 COINS"
+  },
+  {
+   "text": "He stopped digging and reported it straight away.",
+   "scene": "stamp",
+   "a": "phone",
+   "word": "reported",
+   "stamp": "REPORTED IT"
+  },
+  {
+   "text": "The reward was over one and a half million pounds, and he shared it with the farmer.",
+   "scene": "pair",
+   "a": "£50 bundle",
+   "word": "shared",
+   "b": "£50 bundle",
+   "op": "+"
+  },
+  {
+   "text": "And yes, they found the hammer.",
+   "scene": "stamp",
+   "a": "emoji:🔨",
+   "word": "hammer",
+   "stamp": "FOUND"
+  }
+ ]
+}

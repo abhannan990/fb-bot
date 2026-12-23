@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-f-stitch-side",
+ "channel": "football",
+ "title": "What a Stitch in Your Side Really Is",
+ "description": "The sharp pain in your side when you run is called exercise-related transient abdominal pain. Scientists are still not certain what causes it. A leading idea is that the thin lining of the belly gets irritated, and a full stomach or a big drink just before exercise makes it more likely. It normally fades soon after you slow down.\n\nWhere do you get yours, left or right?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "side stitch",
+  "running",
+  "human body",
+  "football science"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 116
+ },
+ "story": "What is a stitch? -> running shakes a belly full of food and drink -> the lining of the belly probably rubs and gets sore -> slow down and it fades",
+ "beats": [
+  {
+   "text": "A stitch feels like a knife in your side.",
+   "scene": "swap",
+   "a": "emoji:🏃",
+   "word": "stitch",
+   "b": "emoji:🔪",
+   "label": "STABBING PAIN?"
+  },
+  {
+   "text": "It hits when you run, often after a big drink.",
+   "scene": "hero",
+   "a": "water bottle",
+   "word": "drink",
+   "tag": "DRINK, THEN RUN"
+  },
+  {
+   "text": "Doctors are still not completely sure why.",
+   "scene": "stamp",
+   "a": "microscope",
+   "word": "sure",
+   "stamp": "STILL A MYSTERY"
+  },
+  {
+   "text": "But the best clue is a thin lining inside your belly.",
+   "scene": "zoom",
+   "a": "magnifier",
+   "word": "lining",
+   "tag": "THIN LINING"
+  },
+  {
+   "text": "With every step, a full stomach shakes and pulls.",
+   "scene": "pair",
+   "a": "emoji:🍔",
+   "word": "stomach",
+   "b": "emoji:🏃",
+   "op": "+"
+  },
+  {
+   "text": "That lining probably rubs, and it gets sore.",
+   "scene": "stamp",
+   "a": "fire",
+   "word": "rubs",
+   "stamp": "OUCH",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Its nerves send sharp pain signals to your brain.",
+   "scene": "count",
+   "a": "yellow arrow",
+   "word": "nerves",
+   "n": 18,
+   "tag": "PAIN SIGNALS"
+  },
+  {
+   "text": "Slow down, breathe deep, and the knife goes away.",
+   "scene": "hero",
+   "a": "green tick",
+   "word": "breathe",
+   "tag": "IT FADES"
+  }
+ ]
+}

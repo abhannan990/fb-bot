@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-m-getty-payphone",
+ "channel": "markets",
+ "title": "The Oil Billionaire With a Payphone at Home",
+ "description": "J. Paul Getty was named the richest living American by Fortune in 1957. At Sutton Place, his mansion in England, he had a coin payphone put in for guests, because visitors and workers were making long-distance calls on his bill. He later wrote about it and defended the idea.\n\nFair, or far too mean?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "j paul getty",
+  "billionaire",
+  "money history",
+  "true story"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 108
+ },
+ "story": "Why did a billionaire have a payphone? -> visitors ran up long calls on his bill -> he locked the phones and put in a coin box -> the richest American charged guests for calls",
+ "beats": [
+  {
+   "text": "One phone call at his mansion cost you a coin.",
+   "scene": "swap",
+   "a": "phone",
+   "word": "phone",
+   "b": "coin",
+   "label": "PAY TO CALL?"
+  },
+  {
+   "text": "J Paul Getty was an oil billionaire.",
+   "scene": "hero",
+   "a": "gas tank",
+   "word": "oil",
+   "tag": "J. PAUL GETTY"
+  },
+  {
+   "text": "In nineteen fifty-seven, he was named America's richest man.",
+   "scene": "stamp",
+   "a": "cash stack",
+   "word": "richest",
+   "stamp": "THE RICHEST"
+  },
+  {
+   "text": "He bought a giant old mansion in England.",
+   "scene": "zoom",
+   "a": "emoji:🏰",
+   "word": "mansion",
+   "tag": "SUTTON PLACE"
+  },
+  {
+   "text": "But visitors and workers kept making long calls on his bill.",
+   "scene": "count",
+   "a": "phone",
+   "word": "calls",
+   "n": 16,
+   "tag": "HIS BILL"
+  },
+  {
+   "text": "So he put locks on the phones.",
+   "scene": "stamp",
+   "a": "keys",
+   "word": "locks",
+   "stamp": "LOCKED",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Then he added a payphone for his guests.",
+   "scene": "pair",
+   "a": "phone",
+   "word": "payphone",
+   "b": "coin pile",
+   "op": "+"
+  },
+  {
+   "text": "One of the richest men alive was charging for phone calls.",
+   "scene": "stamp",
+   "a": "purse",
+   "word": "charging",
+   "stamp": "BRING COINS"
+  }
+ ]
+}

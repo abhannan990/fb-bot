@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-c-bailey-grapefruit",
+ "channel": "cooking",
+ "title": "The Fruit That Can Supercharge a Pill",
+ "description": "In 1989 a team led by David Bailey in Canada used grapefruit juice to hide the taste of alcohol in a blood pressure drug study. The drug levels came out far too high. Grapefruit blocks an enzyme in the gut that normally breaks down some medicines. Always follow the label and ask a pharmacist about your own medicine.\n\nDid you know some pill boxes warn about grapefruit?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "grapefruit",
+  "medicine",
+  "david bailey",
+  "food science"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 196,
+  "mode": "minor",
+  "bpm": 110
+ },
+ "story": "How can a fruit change a pill? -> Bailey used grapefruit juice to hide a taste in a drug test -> drug levels shot up -> the fruit switches off the gut enzyme that breaks some pills down",
+ "beats": [
+  {
+   "text": "Some pills get much stronger with this fruit.",
+   "scene": "swap",
+   "a": "emoji:💊",
+   "word": "pills",
+   "b": "box:GRAPEFRUIT",
+   "label": "FRUIT VS PILL?"
+  },
+  {
+   "text": "In the nineteen eighties, David Bailey was testing a blood pressure drug.",
+   "scene": "hero",
+   "a": "emoji:💊",
+   "word": "testing",
+   "tag": "DAVID BAILEY"
+  },
+  {
+   "text": "He used grapefruit juice to hide the taste of alcohol.",
+   "scene": "pair",
+   "a": "box:GRAPEFRUIT",
+   "word": "juice",
+   "b": "emoji:🍷",
+   "op": "+"
+  },
+  {
+   "text": "Then the drug levels in the blood came out far too high.",
+   "scene": "stamp",
+   "a": "emoji:🩸",
+   "word": "high",
+   "stamp": "TOO HIGH",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "So he drank it himself, and his blood pressure dropped.",
+   "scene": "zoom",
+   "a": "pressure gauge",
+   "word": "dropped",
+   "tag": "TESTED ON SELF"
+  },
+  {
+   "text": "Your gut normally breaks down part of a pill.",
+   "scene": "hero",
+   "a": "scissors",
+   "word": "breaks",
+   "tag": "GUT ENZYME"
+  },
+  {
+   "text": "Grapefruit switches that helper off.",
+   "scene": "stamp",
+   "a": "box:GRAPEFRUIT",
+   "word": "off",
+   "stamp": "SWITCHED OFF",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "That's why some medicine boxes now say, no grapefruit.",
+   "scene": "hero",
+   "a": "box:MEDICINE",
+   "word": "no",
+   "tag": "NO GRAPEFRUIT"
+  }
+ ]
+}

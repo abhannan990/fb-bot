@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-h-farnsworth-field",
+ "channel": "factory",
+ "title": "A Farm Boy Saw Television in a Potato Field",
+ "description": "Philo Farnsworth said he was 14 when straight rows in a field gave him the idea of sending a picture as lines, one after another. In 1927, aged 21, his team sent the first all-electronic television image, a simple line. When RCA challenged his patent, a drawing he had made for his school teacher helped him win.\n\nWhat idea did you have at 14?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "philo farnsworth",
+  "television",
+  "inventor story",
+  "how things work"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 208,
+  "mode": "major",
+  "bpm": 110
+ },
+ "story": "Where did TV come from? -> a 14-year-old saw field rows and thought of a picture cut into lines -> at 21 he sent one line across a room -> his school drawing beat a giant company",
+ "beats": [
+  {
+   "text": "This field gave a boy the idea for television.",
+   "scene": "swap",
+   "a": "emoji:🥔",
+   "word": "field",
+   "b": "old computer",
+   "label": "TV FROM A FARM?"
+  },
+  {
+   "text": "Philo Farnsworth was fourteen, working on a farm.",
+   "scene": "hero",
+   "a": "emoji:🚜",
+   "word": "Philo",
+   "tag": "PHILO, AGE 14"
+  },
+  {
+   "text": "He looked at the rows, and imagined a picture cut into lines.",
+   "scene": "count",
+   "a": "yellow arrow",
+   "word": "rows",
+   "n": 20,
+   "tag": "LINE BY LINE"
+  },
+  {
+   "text": "He drew the plan for his teacher.",
+   "scene": "zoom",
+   "a": "school desk",
+   "word": "drew",
+   "tag": "SCHOOL SKETCH"
+  },
+  {
+   "text": "At twenty-one, he sent the first electronic picture, one single line.",
+   "scene": "stamp",
+   "a": "old computer",
+   "word": "line",
+   "stamp": "IT WORKS"
+  },
+  {
+   "text": "Then a giant company fought him over who invented it.",
+   "scene": "pair",
+   "a": "emoji:👦",
+   "word": "fought",
+   "b": "emoji:🏢",
+   "op": "VS"
+  },
+  {
+   "text": "But his teacher had kept that old drawing.",
+   "scene": "hero",
+   "a": "pencil",
+   "word": "drawing",
+   "tag": "HE KEPT IT"
+  },
+  {
+   "text": "It helped the farm boy win.",
+   "scene": "stamp",
+   "a": "law book",
+   "word": "win",
+   "stamp": "PHILO WINS"
+  }
+ ]
+}

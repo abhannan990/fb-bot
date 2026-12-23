@@ -1,0 +1,82 @@
+{
+ "reel": "tpl-h-helmet-crush",
+ "channel": "factory",
+ "title": "A Bike Helmet Saves You by Breaking",
+ "description": "A bike helmet is mostly stiff foam made of tiny air-filled beads. In a crash the foam crushes, so your head stops over a slightly longer time and the force on your brain is lower. Crushed foam does not spring back, so a helmet should be replaced after a crash even if it looks fine. A helmet reduces risk but cannot prevent every injury.\n\nWhen did you last replace yours?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "bike helmet",
+  "brain",
+  "safety",
+  "how things work"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 247,
+  "mode": "minor",
+  "bpm": 114
+ },
+ "story": "Why should a helmet break? -> in a crash your head stops suddenly but your brain keeps moving -> foam beads crush and stretch out the stop -> it works once, so it must be replaced",
+ "beats": [
+  {
+   "text": "Your helmet is built to be crushed.",
+   "scene": "swap",
+   "a": "hard hat",
+   "word": "helmet",
+   "b": "red x",
+   "label": "BUILT TO BREAK?"
+  },
+  {
+   "text": "In a crash, your head stops, but your brain keeps moving.",
+   "scene": "hero",
+   "a": "brain",
+   "word": "brain",
+   "tag": "STILL MOVING"
+  },
+  {
+   "text": "The faster the stop, the harder the hit.",
+   "scene": "pair",
+   "a": "stopwatch",
+   "word": "stop",
+   "b": "brick wall",
+   "op": "="
+  },
+  {
+   "text": "Inside the shell is stiff foam.",
+   "scene": "zoom",
+   "a": "sponge",
+   "word": "foam",
+   "tag": "STIFF FOAM"
+  },
+  {
+   "text": "It's made of thousands of tiny beads, full of air.",
+   "scene": "count",
+   "a": "emoji:⚪",
+   "word": "beads",
+   "n": 36,
+   "tag": "AIR BEADS"
+  },
+  {
+   "text": "On impact, they crush flat, one after another.",
+   "scene": "stamp",
+   "a": "sponge",
+   "word": "crush",
+   "stamp": "CRUSHED",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "That gives your head a slower, softer stop.",
+   "scene": "hero",
+   "a": "pressure gauge",
+   "word": "softer",
+   "tag": "SOFTER STOP"
+  },
+  {
+   "text": "But flat beads never puff up again, so one crash means a new helmet.",
+   "scene": "stamp",
+   "a": "hard hat",
+   "word": "new",
+   "stamp": "USE IT ONCE",
+   "color": "#d23b3b"
+  }
+ ]
+}

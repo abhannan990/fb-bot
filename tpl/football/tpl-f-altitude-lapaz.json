@@ -1,0 +1,82 @@
+{
+ "reel": "tpl-f-altitude-lapaz",
+ "channel": "football",
+ "title": "Why This Stadium Leaves You Gasping",
+ "description": "The Hernando Siles stadium in La Paz, Bolivia, sits about 3,600 metres above sea level. The air pressure is only about two thirds of the pressure at sea level, so each breath brings in less oxygen. Over days and weeks the body makes more red blood cells, but visiting teams rarely have that long.\n\nHave you ever been out of breath on a mountain?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "la paz",
+  "altitude",
+  "human body",
+  "football science"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 110
+ },
+ "story": "Why do players gasp in La Paz? -> the stadium is 3,600 metres up and the air is thin -> each breath holds about a third less oxygen -> locals' bodies have adapted, visitors have not",
+ "beats": [
+  {
+   "text": "In this stadium, players reach for oxygen.",
+   "scene": "swap",
+   "a": "goal",
+   "word": "stadium",
+   "b": "gas tank",
+   "label": "NO AIR LEFT?"
+  },
+  {
+   "text": "It's in La Paz, Bolivia, high in the mountains.",
+   "scene": "hero",
+   "a": "emoji:🗻",
+   "word": "mountains",
+   "tag": "3,600 METRES UP"
+  },
+  {
+   "text": "Up there, each breath holds about a third less oxygen.",
+   "scene": "pair",
+   "a": "emoji:🎈",
+   "word": "third",
+   "b": "emoji:🎈",
+   "op": ">"
+  },
+  {
+   "text": "Your heart beats faster to make up for it.",
+   "scene": "zoom",
+   "a": "heart",
+   "word": "heart",
+   "tag": "HEART RACING"
+  },
+  {
+   "text": "Your legs burn, and your head starts to ache.",
+   "scene": "stamp",
+   "a": "muscle fibres",
+   "word": "burn",
+   "stamp": "LEGS BURN",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "After weeks, your body builds extra red blood cells.",
+   "scene": "count",
+   "a": "emoji:🔴",
+   "word": "red",
+   "n": 32,
+   "tag": "MORE RED CELLS"
+  },
+  {
+   "text": "The home team has them, but visitors just flew in.",
+   "scene": "pair",
+   "a": "house",
+   "word": "home",
+   "b": "emoji:🛫",
+   "op": "VS"
+  },
+  {
+   "text": "So the mountain plays for Bolivia too.",
+   "scene": "stamp",
+   "a": "emoji:🗻",
+   "word": "mountain",
+   "stamp": "12TH PLAYER"
+  }
+ ]
+}

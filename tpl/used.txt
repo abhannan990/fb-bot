@@ -179,3 +179,28 @@ factory | tpl-h-braille-awl | The Tool That Blinded Him Became His Alphabet
 factory | tpl-h-bohlin-belt | Volvo Gave Away the Seat Belt for Free
 factory | tpl-h-biro-ink | Why Your Pen Has a Tiny Ball Inside
 factory | tpl-h-mri-magnet | An MRI Turns Your Body Into Tiny Magnets
+markets | tpl-m-wood-recluse | A Hotel Recluse Had $500,000 in Her Dress
+markets | tpl-m-mandel-tickets | He Tried to Buy Every Lottery Ticket
+markets | tpl-m-lawes-hammer | He Looked for a Hammer and Found Roman Gold
+markets | tpl-m-post-ruined | His Own Brother Wanted His Lottery Money
+markets | tpl-m-walker-washer | She Washed Clothes, Then Made a Million
+markets | tpl-m-getty-payphone | The Oil Billionaire With a Payphone at Home
+football | tpl-f-minter-seven | He Scored 7 Goals and Still Lost
+football | tpl-f-salapu-31 | The Goalkeeper Who Let In 31 Goals
+football | tpl-f-barbosa-posts | He Burned the Goalposts That Ruined His Life
+football | tpl-f-ahn-sacked | His World Cup Goal Cost Him His Job
+football | tpl-f-stitch-side | What a Stitch in Your Side Really Is
+football | tpl-f-altitude-lapaz | Why This Stadium Leaves You Gasping
+cooking | tpl-c-ikeda-umami | A Bowl of Soup Revealed the Fifth Taste
+cooking | tpl-c-rohwedder-sliced | Fire Destroyed the First Bread Slicer
+cooking | tpl-c-priestley-fizz | Fizzy Water Began Above a Beer Tank
+cooking | tpl-c-coriander-soap | Why Coriander Tastes Like Soap to Some
+cooking | tpl-c-bailey-grapefruit | The Fruit That Can Supercharge a Pill
+cooking | tpl-c-pepper-sneeze | What Pepper Does Inside Your Nose
+cooking | tpl-c-birdseye-frozen-v2 | Frozen Fish in the Arctic Made Him Rich
+factory | tpl-h-wichterle-lens | Soft Contact Lenses Came From a Toy Set
+factory | tpl-h-goodyear-stove | He Dropped Rubber on a Stove and Got It Right
+factory | tpl-h-maison-inhaler | A 13-Year-Old Asked for a Better Inhaler
+factory | tpl-h-coover-glue | He Rejected Super Glue for Being Too Sticky
+factory | tpl-h-farnsworth-field | A Farm Boy Saw Television in a Potato Field
+factory | tpl-h-helmet-crush | A Bike Helmet Saves You by Breaking

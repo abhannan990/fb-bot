@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-c-ikeda-umami",
+ "channel": "cooking",
+ "title": "A Bowl of Soup Revealed the Fifth Taste",
+ "description": "In 1908 Japanese chemist Kikunae Ikeda wanted to know why seaweed broth tasted so good, since it was not simply sweet, sour, salty or bitter. He separated out crystals of glutamate from kombu seaweed and named the taste umami. Glutamate is also found in tomatoes and aged cheese.\n\nWhat is the most umami food you know?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "umami",
+  "kikunae ikeda",
+  "food history",
+  "kitchen science"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 208,
+  "mode": "major",
+  "bpm": 108
+ },
+ "story": "What is the fifth taste? -> Ikeda tasted something new in seaweed soup -> he boiled seaweed down to glutamate crystals -> umami, also in cheese and tomatoes",
+ "beats": [
+  {
+   "text": "This soup was hiding a brand new taste.",
+   "scene": "swap",
+   "a": "emoji:🍲",
+   "word": "soup",
+   "b": "emoji:👅",
+   "label": "A 5TH TASTE?"
+  },
+  {
+   "text": "People knew four: sweet, sour, salty and bitter.",
+   "scene": "count",
+   "a": "emoji:👅",
+   "word": "four",
+   "n": 4,
+   "tag": "ONLY 4 TASTES"
+  },
+  {
+   "text": "But in Japan, Professor Ikeda tasted something else in his broth.",
+   "scene": "hero",
+   "a": "emoji:🍜",
+   "word": "Ikeda",
+   "tag": "IKEDA, 1908"
+  },
+  {
+   "text": "The broth was made with seaweed.",
+   "scene": "pair",
+   "a": "emoji:🌿",
+   "word": "seaweed",
+   "b": "emoji:🍲",
+   "op": "->"
+  },
+  {
+   "text": "So he boiled down a mountain of it, until crystals were left.",
+   "scene": "zoom",
+   "a": "emoji:🧪",
+   "word": "crystals",
+   "tag": "CRYSTALS"
+  },
+  {
+   "text": "It was glutamate, and he called the taste umami.",
+   "scene": "stamp",
+   "a": "molecule",
+   "word": "umami",
+   "stamp": "UMAMI"
+  },
+  {
+   "text": "Your tongue finds it in tomatoes and old cheese too.",
+   "scene": "pair",
+   "a": "emoji:🍅",
+   "word": "tomatoes",
+   "b": "emoji:🧀",
+   "op": "+"
+  },
+  {
+   "text": "That is one reason pizza tastes so good.",
+   "scene": "hero",
+   "a": "emoji:🍕",
+   "word": "pizza",
+   "tag": "UMAMI BOMB"
+  }
+ ]
+}

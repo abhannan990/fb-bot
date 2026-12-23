@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-mandel-tickets",
+ "channel": "markets",
+ "title": "He Tried to Buy Every Lottery Ticket",
+ "description": "In 1992 Stefan Mandel's group tried to buy every one of the 7.1 million number combinations in the Virginia lottery at one dollar each. The jackpot was 27 million dollars. They ran out of time after buying roughly five million tickets, but they held the winning one.\n\nIs that clever or cheating?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "stefan mandel",
+  "lottery",
+  "maths",
+  "true story"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 196,
+  "mode": "minor",
+  "bpm": 116
+ },
+ "story": "Can you buy every ticket? -> 7.1 million combinations at a dollar each -> the jackpot was 27 million -> he ran out of time but still held the winner",
+ "beats": [
+  {
+   "text": "Every lottery ticket was for sale, so he tried to buy them all.",
+   "scene": "swap",
+   "a": "emoji:🎫",
+   "word": "lottery",
+   "b": "cash stack",
+   "label": "BUY THEM ALL?"
+  },
+  {
+   "text": "Stefan Mandel was good at maths.",
+   "scene": "hero",
+   "a": "emoji:🧮",
+   "word": "maths",
+   "tag": "STEFAN MANDEL"
+  },
+  {
+   "text": "In Virginia, there were seven million possible number choices.",
+   "scene": "count",
+   "a": "emoji:🎫",
+   "word": "seven",
+   "n": 36,
+   "tag": "7.1 MILLION"
+  },
+  {
+   "text": "That cost seven million dollars, but the jackpot was twenty-seven.",
+   "scene": "pair",
+   "a": "money bag",
+   "word": "jackpot",
+   "b": "treasure chest",
+   "op": "<"
+  },
+  {
+   "text": "His team printed tickets and carried stacks into shops.",
+   "scene": "zoom",
+   "a": "cardboard box",
+   "word": "stacks",
+   "tag": "STACKS OF 10,000"
+  },
+  {
+   "text": "Then time ran out, with about two million left to buy.",
+   "scene": "stamp",
+   "a": "stopwatch",
+   "word": "time",
+   "stamp": "OUT OF TIME",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "But the winning ticket was already in his pile.",
+   "scene": "swap",
+   "a": "emoji:🎫",
+   "word": "winning",
+   "b": "emoji:🏆"
+  }
+ ]
+}

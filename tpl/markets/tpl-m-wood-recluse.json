@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-m-wood-recluse",
+ "channel": "markets",
+ "title": "A Hotel Recluse Had $500,000 in Her Dress",
+ "description": "In the 1907 panic Ida Wood took nearly one million dollars in cash out of her bank. She then lived in New York's Herald Square Hotel for about 24 years and hardly went out. In 1931 lawyers found about 247,000 dollars in a shoebox, and a nurse found 500,000 dollars in a pocket sewn into her dress.\n\nWhere would you hide a million dollars?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "ida wood",
+  "hidden money",
+  "new york history",
+  "true story"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 174,
+  "mode": "minor",
+  "bpm": 104
+ },
+ "story": "What was she hiding? -> Ida Wood emptied her bank in 1907 -> hid in a hotel for 24 years -> cash in a shoebox and half a million sewn into her dress",
+ "beats": [
+  {
+   "text": "Her old dress was hiding half a million dollars.",
+   "scene": "swap",
+   "a": "dress",
+   "word": "dress",
+   "b": "cash stack",
+   "label": "WHOSE DRESS?"
+  },
+  {
+   "text": "In nineteen oh seven, banks were failing, and Ida Wood got scared.",
+   "scene": "hero",
+   "a": "bank window",
+   "word": "banks",
+   "tag": "IDA WOOD"
+  },
+  {
+   "text": "She took out nearly a million dollars in cash.",
+   "scene": "stamp",
+   "a": "cash bundle",
+   "word": "million",
+   "stamp": "ALL OF IT"
+  },
+  {
+   "text": "Then she locked herself inside a New York hotel.",
+   "scene": "zoom",
+   "a": "keys",
+   "word": "locked",
+   "tag": "24 YEARS INSIDE"
+  },
+  {
+   "text": "When lawyers finally got in, a shoebox was stuffed with cash.",
+   "scene": "pair",
+   "a": "cardboard box",
+   "word": "shoebox",
+   "b": "cash bundle",
+   "op": "="
+  },
+  {
+   "text": "Then a nurse found fifty more bills, worth ten thousand each.",
+   "scene": "count",
+   "a": "banknote",
+   "word": "fifty",
+   "n": 30,
+   "tag": "50 x $10,000"
+  },
+  {
+   "text": "They were in a secret pocket, sewn into her dress.",
+   "scene": "stamp",
+   "a": "dress",
+   "word": "sewn",
+   "stamp": "$500,000"
+  }
+ ]
+}

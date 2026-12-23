@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-c-rohwedder-sliced",
+ "channel": "cooking",
+ "title": "Fire Destroyed the First Bread Slicer",
+ "description": "Otto Rohwedder, a jeweller, sold his shops to build a bread slicing machine. In 1917 a factory fire destroyed his prototype and blueprints. He started again, and the first commercially sold sliced loaf from his machine went on sale on 7 July 1928 in Chillicothe, Missouri. By 1933 American bakeries sold more sliced than unsliced bread.\n\nDo you buy sliced or whole?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "sliced bread",
+  "otto rohwedder",
+  "food history",
+  "inventor story"
+ ],
+ "look": "night",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 112
+ },
+ "story": "Who made sliced bread? -> Otto Rohwedder's machine burned in a 1917 fire -> he spent years starting again -> it went on sale in 1928 and took over",
+ "beats": [
+  {
+   "text": "This loaf cost one man his whole business.",
+   "scene": "swap",
+   "a": "loaf of bread",
+   "word": "loaf",
+   "b": "fire",
+   "label": "SLICED BREAD?"
+  },
+  {
+   "text": "Otto Rohwedder was a jeweller with a strange dream.",
+   "scene": "hero",
+   "a": "emoji:💍",
+   "word": "jeweller",
+   "tag": "OTTO ROHWEDDER"
+  },
+  {
+   "text": "He sold his shops to build a bread slicing machine.",
+   "scene": "stamp",
+   "a": "shop shelf",
+   "word": "sold",
+   "stamp": "SOLD"
+  },
+  {
+   "text": "Then, in nineteen seventeen, a fire burned the machine and all his plans.",
+   "scene": "swap",
+   "a": "pencil",
+   "word": "burned",
+   "b": "fire"
+  },
+  {
+   "text": "It took him about ten more years.",
+   "scene": "count",
+   "a": "calendar",
+   "word": "ten",
+   "n": 10,
+   "tag": "10 MORE YEARS"
+  },
+  {
+   "text": "In nineteen twenty-eight, one small bakery tried it.",
+   "scene": "hero",
+   "a": "loaf of bread",
+   "word": "bakery",
+   "tag": "MISSOURI, 1928"
+  },
+  {
+   "text": "Five years later, most bread in America came sliced.",
+   "scene": "stamp",
+   "a": "loaf of bread",
+   "word": "sliced",
+   "stamp": "SLICED WINS"
+  },
+  {
+   "text": "That is why we still say, the best thing since sliced bread.",
+   "scene": "zoom",
+   "a": "emoji:🍞",
+   "word": "best",
+   "tag": "THE BEST THING"
+  }
+ ]
+}

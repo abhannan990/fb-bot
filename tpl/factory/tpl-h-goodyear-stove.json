@@ -1,0 +1,82 @@
+{
+ "reel": "tpl-h-goodyear-stove",
+ "channel": "factory",
+ "title": "He Dropped Rubber on a Stove and Got It Right",
+ "description": "Early rubber melted in summer and cracked in winter. In 1839 Charles Goodyear found that rubber mixed with sulphur and heated stayed strong and stretchy, by his account after some touched a hot stove. He died in 1860 with debts of about 200,000 dollars. The Goodyear tyre company was named after him decades later and he never owned any of it.\n\nWhat would you do without rubber?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "charles goodyear",
+  "rubber",
+  "inventor story",
+  "how things work"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 174,
+  "mode": "minor",
+  "bpm": 106
+ },
+ "story": "Who fixed melting rubber? -> Goodyear's mix of rubber and sulphur touched a hot stove -> heat locked it together, so it stayed stretchy -> he died in debt while his name went on tyres",
+ "beats": [
+  {
+   "text": "Rubber once melted into goo every summer.",
+   "scene": "swap",
+   "a": "tyre",
+   "word": "Rubber",
+   "b": "emoji:💧",
+   "label": "MELTING TYRES?"
+  },
+  {
+   "text": "In winter, it cracked.",
+   "scene": "pair",
+   "a": "emoji:🌞",
+   "word": "cracked",
+   "b": "emoji:⛄",
+   "op": "/"
+  },
+  {
+   "text": "Charles Goodyear spent years trying to fix it.",
+   "scene": "hero",
+   "a": "emoji:🧪",
+   "word": "Charles",
+   "tag": "GOODYEAR"
+  },
+  {
+   "text": "Then, in eighteen thirty-nine, his rubber and sulphur mix touched a hot stove.",
+   "scene": "stamp",
+   "a": "stove knob",
+   "word": "stove",
+   "stamp": "OOPS",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "It didn't melt. It turned tough and stretchy.",
+   "scene": "zoom",
+   "a": "fire",
+   "word": "tough",
+   "tag": "TOUGH NOW"
+  },
+  {
+   "text": "Heat had tied its long chains together.",
+   "scene": "count",
+   "a": "molecule",
+   "word": "chains",
+   "n": 18,
+   "tag": "CHAINS LOCKED"
+  },
+  {
+   "text": "But he died deep in debt.",
+   "scene": "stamp",
+   "a": "wallet",
+   "word": "debt",
+   "stamp": "$200,000 DEBT",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "The famous tyre company only borrowed his name.",
+   "scene": "hero",
+   "a": "tyre",
+   "word": "name",
+   "tag": "JUST HIS NAME"
+  }
+ ]
+}

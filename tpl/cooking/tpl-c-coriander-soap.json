@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-c-coriander-soap",
+ "channel": "cooking",
+ "title": "Why Coriander Tastes Like Soap to Some",
+ "description": "Coriander leaves, also called cilantro, contain aldehydes. Similar chemicals are found in some soaps. A genetic study linked the soapy taste to a spot near a group of smell genes that includes OR6A2, which responds to aldehydes. Genes are only part of the story, because people who eat it often tend to like it more.\n\nDoes it taste like soap to you?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "coriander",
+  "cilantro",
+  "genetics",
+  "food science"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 114
+ },
+ "story": "Why does a leaf taste of soap? -> coriander shares smell chemicals with soap -> some people carry a smell gene that picks them up strongly -> same leaf, different nose",
+ "beats": [
+  {
+   "text": "This herb tastes like soap to some people.",
+   "scene": "swap",
+   "a": "emoji:🌿",
+   "word": "herb",
+   "b": "box:SOAP",
+   "label": "SOAP LEAF?"
+  },
+  {
+   "text": "It's coriander, also called cilantro.",
+   "scene": "hero",
+   "a": "emoji:🌿",
+   "word": "coriander",
+   "tag": "CORIANDER"
+  },
+  {
+   "text": "Its leaves hold smelly chemicals called aldehydes.",
+   "scene": "zoom",
+   "a": "molecule",
+   "word": "aldehydes",
+   "tag": "ALDEHYDES"
+  },
+  {
+   "text": "Some soaps contain very similar ones.",
+   "scene": "pair",
+   "a": "emoji:🌿",
+   "word": "similar",
+   "b": "box:SOAP",
+   "op": "="
+  },
+  {
+   "text": "Most of what you taste is really smell.",
+   "scene": "hero",
+   "a": "emoji:👃",
+   "word": "smell",
+   "tag": "IT IS YOUR NOSE"
+  },
+  {
+   "text": "And your nose has hundreds of tiny smell detectors, built by your genes.",
+   "scene": "count",
+   "a": "emoji:👃",
+   "word": "hundreds",
+   "n": 24,
+   "tag": "HUNDREDS"
+  },
+  {
+   "text": "One version seems to pick up that soapy smell far more strongly.",
+   "scene": "stamp",
+   "a": "magnifier",
+   "word": "strongly",
+   "stamp": "SOAP ALERT",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "So you're not fussy, you just have a different nose.",
+   "scene": "hero",
+   "a": "emoji:👃",
+   "word": "fussy",
+   "tag": "NOT FUSSY"
+  }
+ ]
+}

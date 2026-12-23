@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-h-maison-inhaler",
+ "channel": "factory",
+ "title": "A 13-Year-Old Asked for a Better Inhaler",
+ "description": "In 1955 Susie Maison, 13, asked her father why her asthma medicine could not come in a spray can like hairspray. George Maison ran Riker Laboratories. His team, led by chemist Irving Porush, built the first metered-dose inhaler in about two months. A valve lets out the same small dose every time. It was approved by March 1956.\n\nDo you know someone who carries one?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "asthma inhaler",
+  "george maison",
+  "inventor story",
+  "how things work"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 112
+ },
+ "story": "Who thought of the inhaler? -> Susie, 13, asked why her medicine was not a spray like hairspray -> her father's lab added a valve that measures each puff -> it is now in pockets everywhere",
+ "beats": [
+  {
+   "text": "Hairspray gave a teenager a brilliant idea.",
+   "scene": "swap",
+   "a": "box:HAIRSPRAY",
+   "word": "Hairspray",
+   "b": "emoji:💡",
+   "label": "HAIRSPRAY IDEA?"
+  },
+  {
+   "text": "Susie Maison was thirteen, and she had asthma.",
+   "scene": "hero",
+   "a": "emoji:👧",
+   "word": "Susie",
+   "tag": "SUSIE, AGE 13"
+  },
+  {
+   "text": "Her medicine came in an awkward glass squeeze pump.",
+   "scene": "stamp",
+   "a": "box:MEDICINE",
+   "word": "awkward",
+   "stamp": "AWKWARD",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Why not a spray can, she asked, like hairspray?",
+   "scene": "pair",
+   "a": "emoji:💊",
+   "word": "spray",
+   "b": "box:HAIRSPRAY",
+   "op": "+"
+  },
+  {
+   "text": "Her dad ran a medicine company.",
+   "scene": "hero",
+   "a": "emoji:🧪",
+   "word": "dad",
+   "tag": "GEORGE MAISON"
+  },
+  {
+   "text": "His team added a tiny valve that measures every puff.",
+   "scene": "zoom",
+   "a": "pressure gauge",
+   "word": "valve",
+   "tag": "SAME DOSE"
+  },
+  {
+   "text": "It took them about two months.",
+   "scene": "count",
+   "a": "calendar",
+   "word": "two",
+   "n": 2,
+   "tag": "2 MONTHS"
+  },
+  {
+   "text": "Her question now sits in millions of pockets.",
+   "scene": "stamp",
+   "a": "jeans",
+   "word": "millions",
+   "stamp": "MILLIONS"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "reel": "tpl-c-birdseye-frozen",
+ "reel": "tpl-c-birdseye-frozen-v2",
  "channel": "cooking",
  "title": "Frozen Fish in the Arctic Made Him Rich",
  "description": "Around 1912 to 1915 Clarence Birdseye worked in Labrador, Canada. He saw Inuit people freeze fish almost at once in the icy wind, and it tasted fresh months later. Fast freezing makes smaller ice crystals, which do less damage to food. He built machines that copied it and the business sold for 22 million dollars in 1929.\n\nWhat is always in your freezer?\n\nAnimated explainer (3D animation and AI voice, simplified).",
@@ -15,7 +15,7 @@
   "mode": "minor",
   "bpm": 108
  },
- "story": "Why did this fish stay fresh? -> Clarence Birdseye saw Inuit fishers freeze fish in seconds -> fast freezing makes tiny crystals that do not tear food -> he copied it and sold for 22 million dollars",
+ "story": "Why did this fish stay fresh? -> Clarence Birdseye saw Inuit fishers freeze fish almost at once -> fast freezing makes tiny crystals that do not tear food -> he copied it and sold for 22 million dollars",
  "beats": [
   {
    "text": "A frozen fish started your whole freezer aisle.",
@@ -28,7 +28,7 @@
   {
    "text": "Clarence Birdseye was working in icy northern Canada.",
    "scene": "hero",
-   "a": "emoji:🥶",
+   "a": "emoji:🗻",
    "word": "Clarence",
    "tag": "LABRADOR, 1912"
   },
@@ -37,29 +37,29 @@
    "scene": "pair",
    "a": "emoji:🐟",
    "word": "Inuit",
-   "b": "emoji:🧊",
+   "b": "freezer",
    "op": "->"
   },
   {
    "text": "Cooked months later, it still tasted fresh.",
    "scene": "stamp",
-   "a": "emoji:🍲",
+   "a": "frying pan",
    "word": "months",
    "stamp": "STILL FRESH"
   },
   {
    "text": "Slow freezing grows big crystals that tear food apart.",
    "scene": "zoom",
-   "a": "emoji:🧊",
+   "a": "water molecule",
    "word": "slow",
    "tag": "BIG CRYSTALS"
   },
   {
    "text": "Fast freezing makes only tiny ones.",
    "scene": "count",
-   "a": "emoji:🧊",
+   "a": "water molecule",
    "word": "tiny",
-   "n": 30,
+   "n": 14,
    "tag": "TINY CRYSTALS"
   },
   {

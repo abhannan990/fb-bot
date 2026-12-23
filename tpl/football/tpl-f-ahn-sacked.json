@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-f-ahn-sacked",
+ "channel": "football",
+ "title": "His World Cup Goal Cost Him His Job",
+ "description": "At the 2002 World Cup Ahn Jung-hwan of South Korea scored the golden goal that knocked out Italy. He was on loan at the Italian club Perugia. The club's owner, Luciano Gaucci, angrily said he would not keep him. After criticism the club changed its mind, but Ahn did not go back.\n\nShould clubs be able to do that?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "world cup 2002",
+  "ahn jung-hwan",
+  "perugia",
+  "true story"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 208,
+  "mode": "minor",
+  "bpm": 114
+ },
+ "story": "How can a goal cost you your job? -> he scored to knock Italy out of the 2002 World Cup -> he played for an Italian club -> the owner threw him out",
+ "beats": [
+  {
+   "text": "One golden goal got this striker thrown out of his club.",
+   "scene": "swap",
+   "a": "football",
+   "word": "golden",
+   "b": "red x",
+   "label": "GOAL = SACKED?"
+  },
+  {
+   "text": "It was the two thousand and two World Cup, South Korea against Italy.",
+   "scene": "hero",
+   "a": "emoji:🏆",
+   "word": "Korea",
+   "tag": "WORLD CUP 2002"
+  },
+  {
+   "text": "Early on, he missed a penalty.",
+   "scene": "stamp",
+   "a": "goal",
+   "word": "missed",
+   "stamp": "MISSED",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "Then, in extra time, he jumped and headed the winner.",
+   "scene": "zoom",
+   "a": "football",
+   "word": "headed",
+   "tag": "117th MINUTE"
+  },
+  {
+   "text": "Italy were out.",
+   "scene": "stamp",
+   "a": "emoji:😭",
+   "word": "out",
+   "stamp": "ITALY OUT",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "But his day job was at a club in Italy.",
+   "scene": "pair",
+   "a": "emoji:👟",
+   "word": "club",
+   "b": "emoji:🍕",
+   "op": "="
+  },
+  {
+   "text": "The furious owner said he would not pay him any more.",
+   "scene": "hero",
+   "a": "wallet",
+   "word": "owner",
+   "tag": "THE OWNER"
+  },
+  {
+   "text": "Later they asked him back, and he said no.",
+   "scene": "stamp",
+   "a": "envelope",
+   "word": "no",
+   "stamp": "NO THANKS"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "reel": "tpl-m-post-ruined",
+ "channel": "markets",
+ "title": "His Own Brother Wanted His Lottery Money",
+ "description": "William Bud Post had 2.46 dollars in the bank when he pawned a ring for 40 dollars and won a 16.2 million dollar lottery share in 1988. Within three months of the first payment he owed about half a million. His brother was arrested for hiring a hitman to kill him. Post later lived on a small monthly payment and food stamps.\n\nWhat would you do first after a big win?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "william post",
+  "lottery winner",
+  "true story",
+  "money lessons"
+ ],
+ "look": "night",
+ "music": {
+  "root": 165,
+  "mode": "minor",
+  "bpm": 100
+ },
+ "story": "What did a jackpot do to him? -> Bud Post had $2.46 and won 16.2 million -> huge debts and a brother who hired a killer -> he ended up on food stamps",
+ "beats": [
+  {
+   "text": "This ring turned into sixteen million dollars.",
+   "scene": "swap",
+   "a": "emoji:💍",
+   "word": "ring",
+   "b": "cash stack",
+   "label": "LUCKY RING?"
+  },
+  {
+   "text": "Bud Post had two dollars and forty-six cents in the bank.",
+   "scene": "hero",
+   "a": "wallet",
+   "word": "cents",
+   "tag": "$2.46 LEFT"
+  },
+  {
+   "text": "So he pawned a ring, and forty dollars went on lottery tickets.",
+   "scene": "pair",
+   "a": "emoji:💍",
+   "word": "pawned",
+   "b": "emoji:🎫",
+   "op": "->"
+  },
+  {
+   "text": "In nineteen eighty-eight, he hit the jackpot.",
+   "scene": "stamp",
+   "a": "money bag",
+   "word": "jackpot",
+   "stamp": "$16.2 MILLION"
+  },
+  {
+   "text": "Within three months, he owed half a million.",
+   "scene": "count",
+   "a": "price tag",
+   "word": "owed",
+   "n": 20,
+   "tag": "DEBT: $500,000"
+  },
+  {
+   "text": "Then his own brother hired a man to kill him.",
+   "scene": "stamp",
+   "a": "jail bars",
+   "word": "brother",
+   "stamp": "ARRESTED",
+   "color": "#d23b3b"
+  },
+  {
+   "text": "He ended up on food stamps, and said he was happier when he was broke.",
+   "scene": "zoom",
+   "a": "wallet",
+   "word": "broke",
+   "tag": "HAPPIER BROKE"
+  }
+ ]
+}
