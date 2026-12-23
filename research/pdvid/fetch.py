@@ -3,6 +3,7 @@ query.txt lines:
   ia: <archive.org search>      -> contact sheets of the top hits
   iaid: <identifier>            -> contact sheet of that item
   commons: <search>             -> contact sheets of Commons videos (public-domain licences only)
+  full: <ia identifier> <name>  -> whole film (720p) in the run's artifact "full", not committed
   cut: <ia identifier or Commons File:...> <from s> <to s> <name>   -> best-quality clip <name>.mp4
 Output: out/ (sheets/<id>.jpg with time labels, list.json, clips/) pushed to orphan branch media-pd-footage."""
 import json, os, re, subprocess, time, requests
@@ -79,6 +80,12 @@ def main():
                     dl(ii["url"], src); safe = re.sub(r"[^A-Za-z0-9_-]", "_", p["title"][5:])[:60]; d = sheet(src, safe); os.remove(src)
                     items[p["title"]] = dict(src="commons", title=p["title"], rights=lic, page=ii.get("descriptionurl"), sheet=f"sheets/{safe}.jpg", dur=round(d, 1))
                     print("sheet", p["title"], round(d))
+            elif k == "full":   # whole film, best source, 720p-height h264 -> out/full (artifact only, not committed)
+                ident, name = v.split()[:2]; os.makedirs(f"{OUT}/full", exist_ok=True)
+                meta, vids = ia_files(ident); f = pick(vids, True); src = "/tmp/full" + os.path.splitext(f["name"])[1]
+                dl(f"https://archive.org/download/{ident}/{requests.utils.quote(f['name'])}", src)
+                sh("ffmpeg", "-v", "error", "-y", "-i", src, "-vf", "scale=-2:'min(720,ih)'", "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", f"{OUT}/full/{name}.mp4")
+                os.remove(src); items["full:" + name] = dict(src=ident, title=str(meta.get("title"))[:150], dur=round(dur(f"{OUT}/full/{name}.mp4"), 1)); print("full", name)
             elif k == "cut":
                 ident, a, b, name = v.split()[:4]
                 if ident.startswith("File:"):

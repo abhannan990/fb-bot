@@ -16,7 +16,10 @@ jobs:
           git fetch -q --depth=1 origin media-pd-footage && git worktree add -q /tmp/media FETCH_HEAD || { mkdir -p /tmp/media; }
           mkdir -p /tmp/media/out; cp research/pdvid/query.txt research/pdvid/fetch.py /tmp/media/
           cd /tmp/media && python fetch.py
+      - uses: actions/upload-artifact@v4
+        with: { name: full, path: /tmp/media/out/full, if-no-files-found: ignore, retention-days: 7, compression-level: 0 }
       - run: |
+          rm -rf /tmp/media/out/full
           cd /tmp/media; [ -e .git ] || git init -q
           git config user.name "research-bot"; git config user.email "actions@users.noreply.github.com"
           git checkout -q -B media-pd-footage; git add --sparse out query.txt; git commit -qm "pd footage [skip ci]" || true
