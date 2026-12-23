@@ -41,6 +41,17 @@ def plain(text):
     return re.sub(r"#(?: #)+", "#", said).split()       # "$128. 34 years": two amounts side by side
 
 
+def differences(want, got):
+    """where the take differs from the script; "Panzer Faust" is Panzerfaust, and a long name may be spelled a little differently"""
+    out = []
+    for op, a, b, c, d in difflib.SequenceMatcher(None, want, got, autojunk=False).get_opcodes():
+        x, y = "".join(want[a:b]), "".join(got[c:d])
+        near = len(x) >= 8 and b - a == 1 and difflib.SequenceMatcher(None, x, y).ratio() >= 0.75
+        if op != "equal" and x != y and not near:
+            out.append(f"{' '.join(want[a:b]) or '-'} -> {' '.join(got[c:d]) or '-'}")
+    return out
+
+
 def spoken(line):
     return line.get("say", line["text"])
 
@@ -110,9 +121,7 @@ def record(model, asr, lines, folder, name):
                              capture_output=True, check=True).stdout
         audio = np.frombuffer(raw, np.float32).copy()
         said = " ".join(w.word.strip() for w in heard(asr, audio))
-        got = plain(said)
-        diff = [f"{' '.join(want[a:b]) or '-'} -> {' '.join(got[c:d]) or '-'}"
-                for op, a, b, c, d in difflib.SequenceMatcher(None, want, got, autojunk=False).get_opcodes() if op != "equal"]
+        diff = differences(want, plain(said))
         print(f"take {name} seed {seed}: {len(audio) / SR:.1f}s, {len(diff)} differences {diff}\n  heard: {said}", flush=True)
         if best is None or len(diff) < len(best[1]):
             best = (audio, diff)
