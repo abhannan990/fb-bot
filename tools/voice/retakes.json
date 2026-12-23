@@ -1,0 +1,22 @@
+{
+ "black": {
+  "l1": ["German tank crews wore black. It was not to look scary.", "German tank crews woar black. It was not to look scary.", "German tank crews, wore black. It was not to look scary."],
+  "l4": ["Their black beret even hid a padded crash helmet, so their heads did not crack on the steel.", "Their black beret even hidd a padded crash helmet, so their heads did not crack on the steel."]
+ },
+ "black2": {
+  "l3": ["On a grey uniform, every stain showed. On black, nobody could see it.", "On a gray uniform every stain showed. On black nobody could see it."],
+  "l5": ["The army dropped that beret in nineteen forty-one.", "The army dropped that beret in 1941."]
+ },
+ "cologne": {
+  "l1": ["In nineteen forty-five, this tank duel was filmed in front of Kuh-lone Cathedral.", "In 1945, this tank duel was filmed in front of Cologne Cathedral.", "In nineteen forty-five, this tank duel was filmed in front of Colone Cathedral."],
+  "l7": ["He told him: the war is over. Now we can be friends.", "He told him, the war is over. Now we can be friends."]
+ },
+ "cologne2": {
+  "l3": ["Then a new Pershing rolled in. Its gunner was Clarence Smoyer, age twenty-one.", "Then a new Purshing rolled in. Its gunner was Clarence Smoyer, age 21."],
+  "l4": ["He fired first. Three hits. The Panther burned.", "He fired first. Three hits; the Panther burned."]
+ },
+ "berge": {
+  "l5": ["There were never enough. Many tanks that could be fixed were lost in the retreat."],
+  "l7": ["The Bergepanther. Its only job was to bring tanks home.", "The Bairga-panther. Its only job was to bring tanks home."]
+ }
+}
