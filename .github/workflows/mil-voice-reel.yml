@@ -1,0 +1,46 @@
+name: Military voice test - full reel script
+# Push tools/voice/reel.run on claude/military-voice. Takes stay in 5-day artifacts; posts nothing.
+on:
+  push:
+    branches: ["claude/military-voice"]
+    paths: ["tools/voice/reel.run"]
+permissions: { contents: read }
+jobs:
+  gemini:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/voice }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - run: python tools/voice/gemini_reel.py tools/voice/sleep.json Algenib Sadaltager Enceladus
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: gemini-reel, path: out, retention-days: 5, if-no-files-found: ignore }
+  old-voice-calm:
+    # the current reel voice (witness/voice.py, unchanged) with emotion 0.4 in place of 0.8-0.9
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/voice, path: test }
+      - uses: actions/checkout@v4
+        with: { ref: claude/explainer-shorts, sparse-checkout: "/witness/*.py", sparse-checkout-cone-mode: false, path: reels, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        id: py311
+        with: { python-version: "3.11" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install (same versions as witness-voice.yml)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg > /dev/null
+          (${{ steps.py311.outputs.python-path }} -m venv /tmp/cb && /tmp/cb/bin/pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu && /tmp/cb/bin/pip install -q chatterbox-tts) & cb=$!
+          pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9" soundfile "misaki[en]"
+          wait $cb
+      - run: cd reels && EMO_PY=/tmp/cb/bin/python python -m witness.voice ../test/tools/voice/sleep-calm.json /tmp/v
+      - uses: actions/upload-artifact@v4
+        with: { name: old-voice-calm, path: "/tmp/v/voice.flac\n/tmp/v/timeline.json", retention-days: 5 }

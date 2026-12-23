@@ -1,0 +1,84 @@
+{
+ "title": "Why Tank Crews Stopped Sleeping Under Their Tanks",
+ "duration": 22.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Normandy, nineteen forty-four. Every night, German shells fell on the tank crews.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.4,
+   "cfg": 0.5,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "So some crews crawled under their tanks to sleep. Thirty tons of steel made a perfect roof.",
+   "at": 3.8,
+   "post": 0.05,
+   "emo": 0.4,
+   "cfg": 0.5,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then the rain came, and did not stop.",
+   "at": 7.4,
+   "post": 0.05,
+   "emo": 0.4,
+   "cfg": 0.5,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Night after night, the ground under the tanks turned to mud.",
+   "at": 9.6,
+   "post": 0.05,
+   "emo": 0.4,
+   "cfg": 0.5,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "And while the men slept, the steel above them slowly sank.",
+   "at": 12.6,
+   "post": 0.05,
+   "emo": 0.4,
+   "cfg": 0.5,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In the morning, some were found crushed under their own tank.",
+   "at": 15.6,
+   "post": 0.05,
+   "emo": 0.4,
+   "cfg": 0.5,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "After that, most crews slept beside their tank, under a sheet of canvas.",
+   "at": 18.6,
+   "post": 0.05,
+   "emo": 0.4,
+   "cfg": 0.5,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.12
+  ]
+ },
+ "fx": {}
+}
