@@ -1,0 +1,94 @@
+{
+ "title": "Why Your Stomach Doesn\u2019t Digest Itself",
+ "duration": 22.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Your stomach acid can dissolve metal. So why doesn't it eat you?",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Your stomach is lined with a thick, slimy wall of mucus.",
+   "at": 3.4,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "That mucus is packed with bicarbonate. Basically, baking soda.",
+   "at": 6.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "It neutralizes the acid before it touches you.",
+   "at": 8.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But some acid still gets through, and burns the cells below.",
+   "at": 11.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 13
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So your stomach grows a brand new lining every few days.",
+   "at": 13.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "If the shield breaks, the acid burns a hole. That's an ulcer.",
+   "at": 16.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Your stomach isn't acid-proof. It just rebuilds faster than it gets eaten.",
+   "at": 18.4,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 5
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "af_nova",
+   1.0
+  ]
+ },
+ "fx": {}
+}
