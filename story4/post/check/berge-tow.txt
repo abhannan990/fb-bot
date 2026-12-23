@@ -1,3 +1,4 @@
-blob b9ffcaf289-c19c74a9-r previews/reels3/berge-tow.mp4
+blob b9ffcaf289-ef3cb243-r previews/reels3/berge-tow.mp4
 {"file": "berge-tow.mp4", "dur": 31.92, "fps": 24.0, "frames": 766, "res_med": -0.72, "soft_frac": 0.0, "luma_med": 147.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 3.44, "noisy_frac": 0.197, "still_run_s": 0.33, "first_s_motion": 8.15, "first_s_cut": false, "shots": 1, "avg_shot_s": 31.92, "flicker_max": 16.5, "ui_text_frac": 0.004, "text_cut_frac": 0.039, "lufs": -14.1, "start_db": -17.2, "pass": true}
 PASS berge-tow.mp4
+  - warn SLOW EDIT: average shot 31.92 s

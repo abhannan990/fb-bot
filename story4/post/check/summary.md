@@ -225,6 +225,7 @@
 | military.json | super-pershing | PASS |  |
 | military.json | cologne-duel-friends | PASS |  |
 | military.json | black-uniform | PASS |  |
+| military.json | berge-tow | PASS |  |
 | rich-or-broke.json | read-janitor-8m | PASS |  |
 | rich-or-broke.json | hetty-green | PASS |  |
 | rich-or-broke.json | lustig-eiffel | PASS |  |
