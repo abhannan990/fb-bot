@@ -17,7 +17,7 @@ PLAN = [
     (1, 'film', 'iwo_globe_map', 37.0, None, 1.0),  # cut-away model of the tunnels
     (2, 'film', 'iwo_tankfire', 2.0, 1.5, 1.0),     # rockets fire
     (2, 'film', 'iwo_tankfire', 10.0, None, 1.0),   # barrage hits the rock
-    (3, '3d', 'swap', 0.0, None, 1 / 1.5),          # cannon out, flamethrower in (4 s render played at 2/3 speed)
+    (3, '3d', 'swap', 0.0, None, None),          # cannon out, flamethrower in (4 s render played at 2/3 speed)
     (4, '3d', 'xray', 0.35, 1.9, 0.55),              # hull turns to glass, fuel tanks glow
     (4, 'film', 'iwo_flame2', 81.0, None, 1.0),     # fire into the cave mouth
     (5, 'film', 'iwo_tanks1', 14.0, None, 1.0),     # Sherman rolls forward with Marines beside it
@@ -25,12 +25,18 @@ PLAN = [
     (6, 'film', 'iwo_flame2', 133.0, 2.5, 1.0) if False else (6, 'film', 'iwo_flame2', 93.0, 2.6, 1.0),   # burning ridge, smoke columns
     (6, 'film', 'iwo_flame2', 101.0, None, 1.0),    # end hold = the opening shot (loop)
 ]
-# labels: (from, to, text, y, colour)
+# labels: (from, to, text, y, colour) on the voice-22 cut; LABEL_SHIFT moves each to the same place in its beat for another voice
+OLDB = [0.0, 3.6667, 10.5833, 13.5833, 19.5833, 23.1667, 27.0833]
 LABELS = [(0.15, 3.6, 'NO CANNON.  JUST FIRE.', 230, 'white'),
           (3.9, 6.6, 'IWO JIMA, 1945', 230, 'white'), (7.9, 10.5, '11 MILES OF TUNNELS', 230, '0xffd24a'),
           (13.8, 16.4, 'CANNON OUT', 230, 'white'), (16.6, 19.5, 'FLAMETHROWER IN', 230, '0x6fe3ff'),
           (19.9, 21.4, 'FUEL TANKS', 230, '0xffa040'), (21.6, 23.1, '400 FEET OF FIRE', 230, '0xffd24a'),
           (27.2, 32.0, '"MORE THAN ANY', 160, 'white'), (27.2, 32.0, 'OTHER WEAPON"', 270, 'white')]
+def mv(x):
+    i = max(k for k in range(len(OLDB)) if OLDB[k] <= x + 1e-6); return round(B[i][0] + (x - OLDB[i]) * (B[i][1] / OB[i]), 3)
+OB = [3.6667, 6.9166, 3.0, 6.0, 3.5834, 3.9166, 6.9584]
+LABELS = [(mv(a), mv(b - 0.001), t, y, c) for a, b, t, y, c in LABELS]
+LABELS = [(a, min(b, B[4][0] + 1.85) if t == 'FUEL TANKS' else b, t, y, c) if t != '400 FEET OF FIRE' else (B[4][0] + 1.95, b, t, y, c) for a, b, t, y, c in LABELS]   # labels stay on their own shot
 def run(*a): subprocess.run(a, check=True)
 def esc(t): return t.replace("'", "\u2019").replace(':', '\\:').replace(',', '\\,')
 segs = []; t_cursor = {}
@@ -39,6 +45,7 @@ for i, (bi, kind, src, a, ln, sp) in enumerate(PLAN):
     nxt = [p for p in PLAN[i + 1:] if p[0] == bi]
     dur = ln if (ln is not None and nxt) else (bs + bd - start)
     t_cursor[bi] = start + dur
+    sp = sp if sp is not None else 3.96 / dur
     o = f'{OUT}/s{i:02d}.mp4'; srcdur = dur * sp
     if kind == 'film':
         f = f'{CLIPS}/{src}.mp4'
