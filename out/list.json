@@ -1,112 +1,28 @@
 {
- "full:shores": {
-  "src": "ToTheShoresOfIwoJima",
-  "title": "To The Shores of Iwo Jima",
-  "dur": 1219.8
- },
- "full:npc11028": {
-  "src": "NPC-11028",
-  "title": "Japanese POW, Marine Tanks On Iwo Jima, 1945",
-  "dur": 526.2
- },
- "43964castlefilmmacarthurliberatesmanila": {
-  "src": "ia",
-  "title": "\" MACARTHUR LIBERATES MANILA \"   1945 NEWSREEL   BATTLE OF LUZON & MANILA  ASSAULT ON IWO JIMA  43964",
-  "date": "",
-  "rights": "",
-  "sheet": "sheets/43964castlefilmmacarthurliberatesmanila.jpg",
-  "dur": 577.1,
-  "file": "43964 Castle Film Macarthur Liberates Manila.mp4"
- },
- "56374a-the-naval-workers-digest-corregidor-to-iwo-jima-vwr": {
-  "src": "ia",
-  "title": "\"CORREGIDOR TO IWO JIMA\"  WWII DOCUMENTARY  1945 U.S. OFFENSIVE OPERATIONS IN PACIFIC THEATER  56374a",
-  "date": "",
-  "rights": "",
-  "sheet": "sheets/56374a-the-naval-workers-digest-corregidor-to-iwo-jima-vwr.jpg",
-  "dur": 624.4,
-  "file": "56374a+The+Naval+Workers+Digest+Corregidor+To+Iwo+Jima_vwr.mp4"
- },
- "82214UdeySaipanWounded1944Mos": {
-  "src": "ia",
-  "title": "EVACUATION OF WOUNDED U.S. MARINES FROM SAIPAN 1944 82214",
-  "date": "",
-  "rights": "",
-  "sheet": "sheets/82214UdeySaipanWounded1944Mos.jpg",
-  "dur": 919.4,
-  "file": "82214 Udey Saipan Wounded 1944_mos.mp4"
- },
- "youtube-EX4nzBceONQ": {
-  "src": "ia",
-  "title": "U.S. Marines WW2 Combat Footage",
-  "date": "2016-07-29",
-  "rights": "",
-  "sheet": "sheets/youtube-EX4nzBceONQ.jpg",
-  "dur": 167.1,
-  "file": "U.S._Marines_WW2_Combat_Footage-EX4nzBceONQ.mp4"
- },
- "NPC-8552": {
-  "src": "ia",
+ "full:npc8552": {
+  "src": "NPC-8552",
   "title": "Marine Combat On Iwo Jima, 2/26/1945",
-  "date": "1945-02-27",
-  "rights": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "sheet": "sheets/NPC-8552.jpg",
-  "dur": 621.2,
-  "file": "NPC-8552.mp4"
+  "dur": 621.2
  },
- "NPC-8553": {
-  "src": "ia",
+ "full:npc8553": {
+  "src": "NPC-8553",
   "title": "Marine Combat On Iwo Jima, 1945 D+8",
-  "date": "1945-02-27",
-  "rights": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "sheet": "sheets/NPC-8553.jpg",
-  "dur": 627.9,
-  "file": "NPC-8553.mp4"
+  "dur": 627.9
  },
- "24984aforceinreadiness": {
-  "src": "ia",
-  "title": "U.S. MARINE CORPS \"A FORCE IN READINESS\" 1961 RECRUITING FILM w/ JACK WEBB  24984",
-  "date": "",
-  "rights": "",
-  "sheet": "sheets/24984aforceinreadiness.jpg",
-  "dur": 1535.1,
-  "file": "24984 A Force In Readiness.mp4"
- },
- "NPC-11028": {
-  "src": "ia",
-  "title": "Japanese POW, Marine Tanks On Iwo Jima, 1945",
-  "date": "1945",
-  "rights": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "sheet": "sheets/NPC-11028.jpg",
-  "dur": 526.2,
-  "file": "NPC-11028.mp4"
- },
- "21124ToTheShoresOfIWOJimaVwr": {
-  "src": "ia",
-  "title": "TO THE SHORES OF IWO JIMA WWII COLOR FILM & PERSONAL MESSAGE FROM JAMES FORRESTAL 21124",
-  "date": "",
-  "rights": "",
-  "sheet": "sheets/21124ToTheShoresOfIWOJimaVwr.jpg",
-  "dur": 1807.8,
-  "file": "21124+To+The+Shores+Of+IWO+Jima_vwr.mp4"
- },
- "jGQden0rwqvF799et1VENDgo9lHKqI": {
-  "src": "ia",
-  "title": "\" MAIN ARMAMENT FLAME THROWER IN MEDIUM TANK\"  WWII ERA U.S. ARMY TRAINING FILM    XD6092",
-  "date": "",
-  "rights": "",
-  "sheet": "sheets/jGQden0rwqvF799et1VENDgo9lHKqI.jpg",
-  "dur": 1020.1,
-  "file": "tmp0wl4oyxy.mp4"
- },
- "NPC-8614": {
-  "src": "ia",
+ "full:npc8614": {
+  "src": "NPC-8614",
   "title": "25th Marines In Action On Iwo Jima 03/25 - 3/28 1945",
-  "date": "1945-02-25",
-  "rights": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "sheet": "sheets/NPC-8614.jpg",
-  "dur": 662.5,
-  "file": "NPC-8614.mp4"
+  "dur": 662.5
+ },
+ "full:npc8549": {
+  "src": "NPC-8549",
+  "title": "Air Strip #1, Marine Combat On Iwo Jima, 1945, D+4 - D+8",
+  "dur": 645.1
+ },
+ "full:npc11022": {
+  "src": "NPC-11022",
+  "title": "Inside Marine Tanks Maneuvering On Okinawa, 1945",
+  "dur": 660.9
  },
  "NPC-8549": {
   "src": "ia",
@@ -116,77 +32,5 @@
   "sheet": "sheets/NPC-8549.jpg",
   "dur": 645.1,
   "file": "NPC-8549.mp4"
- },
- "79284-bad-news-no-news": {
-  "src": "ia",
-  "title": "WORLD WAR II  U.S. TREASURY DEPARTMENT WAR BOND PROMO NEWSREELS   5TH, 6TH, 7TH WAR LOAN  79284",
-  "date": "",
-  "rights": "",
-  "sheet": "sheets/79284-bad-news-no-news.jpg",
-  "dur": 780.6,
-  "file": "79284 Bad News No News.mp4"
- },
- "1945-03-19_Carriers_Hit_Tokyo": {
-  "src": "ia",
-  "title": "Carriers Hit Tokyo!  1945/03/19",
-  "date": "1945",
-  "rights": "http://creativecommons.org/licenses/publicdomain/",
-  "sheet": "sheets/1945-03-19_Carriers_Hit_Tokyo.jpg",
-  "dur": 319.8,
-  "file": "1945-03-19_Carriers_Hit_Tokyo_512kb.mp4"
- },
- "1945-05-10_Funeral_Pyres_of_Nazidom": {
-  "src": "ia",
-  "title": "Funeral Pyres of Nazidom, 1945/05/10",
-  "date": "1945",
-  "rights": "http://creativecommons.org/licenses/publicdomain/",
-  "sheet": "sheets/1945-05-10_Funeral_Pyres_of_Nazidom.jpg",
-  "dur": 521.5,
-  "file": "1945-05-10_Funeral_Pyres_of_Nazidom_512kb.mp4"
- },
- "1945-05-17_U-Boat_Menace_Ended": {
-  "src": "ia",
-  "title": "U-Boat Menace Ended,  1945/05/17",
-  "date": "1945",
-  "rights": "http://creativecommons.org/licenses/publicdomain/",
-  "sheet": "sheets/1945-05-17_U-Boat_Menace_Ended.jpg",
-  "dur": 443.6,
-  "file": "1945-05-17_U-Boat_Menace_Ended_512kb.mp4"
- },
- "youtube-BaucH7w7hJo": {
-  "src": "ia",
-  "title": "WORLD WAR II  U.S. TREASURY DEPARTMENT WAR BOND PROMO NEWSREELS   5TH, 6TH, 7TH WAR LOAN  79284",
-  "date": "2022-02-03",
-  "rights": "",
-  "sheet": "sheets/youtube-BaucH7w7hJo.jpg",
-  "dur": 780.6,
-  "file": "BaucH7w7hJo.mp4"
- },
- "62104IWOJimaHomeFootageMos": {
-  "src": "ia",
-  "title": "1946 HOME MOVIE FROM TRIP TO GUAM & IWO JIMA AIRPLANE WRECKAGE 62104",
-  "date": "",
-  "rights": "",
-  "sheet": "sheets/62104IWOJimaHomeFootageMos.jpg",
-  "dur": 635.8,
-  "file": "62104 IWO Jima Home Footage_mos.mp4"
- },
- "CS-3360": {
-  "src": "ia",
-  "title": "78th FS, 15th FG, Mustang P-51s Fly To Iwo Jima 3/8/45",
-  "date": "1945-03-08",
-  "rights": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "sheet": "sheets/CS-3360.jpg",
-  "dur": 530.7,
-  "file": "CS-3360.mp4"
- },
- "xd-59834-100-years-western-electric-vwr": {
-  "src": "ia",
-  "title": "\u201c100 YEARS\u201d 1969 WESTERN ELECTRIC CO. CENTENNIAL  TELEGRAPH TO TELEPHONE COMMUNICATIONS    XD59834",
-  "date": "",
-  "rights": "",
-  "sheet": "sheets/xd-59834-100-years-western-electric-vwr.jpg",
-  "dur": 669.2,
-  "file": "XD59834+100+Years+Western+Electric_vwr.mp4"
  }
 }

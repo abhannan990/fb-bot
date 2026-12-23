@@ -1,7 +1,8 @@
-# Long video (24 Dec): Iwo Jima flame tanks - whole films + more Iwo sources
-full: ToTheShoresOfIwoJima shores
-full: NPC-11028 npc11028
-ia: Iwo Jima 1945 marines combat
-ia: Iwo Jima tanks flame thrower
-ia: Universal Newsreel Iwo Jima
-ia: Iwo Jima Suribachi film
+# Long video (24 Dec): NARA Iwo Jima reels, whole
+full: NPC-8552 npc8552
+full: NPC-8553 npc8553
+full: NPC-8614 npc8614
+full: NPC-8549 npc8549
+full: NPC-11022 npc11022
+ia: Seabees flame thrower tank 1945
+ia: Iwo Jima Kuribayashi caves tunnels film
