@@ -128,6 +128,9 @@ def main(caramel_dir, script_path, out_dir):
     sf.write(out / "voice.flac", voice, SR)
     (out / "timeline.json").write_text(json.dumps({"duration": round(t, 3), "lines": timeline}, indent=1))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out / "voice.flac"), "-af", "loudnorm=I=-16:TP=-1.5", "-b:a", "160k", str(out / "voice.mp3")], check=True)
+    numbers = [l["id"] for l in script["lines"] if "#" in plain(l["text"])]
+    if numbers:
+        print("NUMBERS are not checked, read what was heard above for:", ", ".join(numbers))
     print("CHECK BY EAR OR ASR:", ", ".join(wrong) if wrong else "none, every word matched")
 
 
