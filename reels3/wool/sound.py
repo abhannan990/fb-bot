@@ -81,6 +81,10 @@ put(fx, chime(660, 1.8), END - 2.2, 0.06)
 ns = load(os.path.join(OGA, 'piano.mp3'))
 n = int((END + 0.5) * SR); ns = np.tile(ns, (n // len(ns) + 2, 1))[:n].copy(); gm = np.ones(n, np.float32) * 0.36
 f0 = int(0.2 * SR); gm[:f0] *= np.linspace(0, 1, f0); e = int(END * SR); fo = int(2.4 * SR); gm[e - fo:e] *= np.linspace(1, 0, fo); gm[e:] = 0
+# music follows the story (abdul 24 Dec): piano falls almost silent at 'it failed' and through the pause, comes back with the comeback, swells at the tower + cash
+def ramp(t0, t1, a, b): i0, i1 = int(t0 * SR), int(t1 * SR); gm[i0:i1] *= np.linspace(a, b, i1 - i0)
+tf = WT('failed', 3, 0.8); ramp(tf - 0.3, tf + 0.2, 1, 0.08); gm[int((tf + 0.2) * SR):int(B[4] * SR)] *= 0.08; ramp(B[4], B[4] + 2.0, 0.08, 1)
+ramp(B[5], B[5] + 1.5, 1, 1.35); gm[int((B[5] + 1.5) * SR):e] *= 1.35
 put(mus, ns * gm[:, None], 0, 1.0, fade=0.3)
 
 os.makedirs(os.path.join(ROOT, 'audio'), exist_ok=True)
