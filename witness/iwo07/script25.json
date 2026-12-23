@@ -1,0 +1,66 @@
+{
+ "title": "Flame tanks of Iwo Jima - The enemy answers",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The Japanese answered.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Their gunners hid anti tank guns in the rocks, and waited until a Sherman showed its side.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "They buried mines in the soft sand, where the mine detectors barely worked. Engineers had to find them by poking the ground with bayonets.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "And soldiers crawled up to the tanks carrying explosive charges, ready to die under the tracks.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The tank crews fought back with whatever they had.",
+   "post": 0.45
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "They nailed wooden planks to their tanks, so magnetic mines could not stick to the steel.",
+   "post": 0.45
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Some flame tanks were covered in a thick layer of concrete.",
+   "post": 0.45
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Others carried sandbags and spare tracks as extra armour.",
+   "post": 0.45
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Forty four American tanks were destroyed on Iwo Jima.",
+   "post": 0.45
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "But the crews kept dragging damaged tanks back, fixing them, and sending them forward again.",
+   "post": 0.8
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "title": "Flame tanks of Iwo Jima - The problem",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This was the problem.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "A Sherman could fire its cannon straight into a cave opening. The shell would explode on the rock.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The men inside simply moved deeper into the tunnel, waited for the smoke to clear, and came back to their gun.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Artillery did the same nothing.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So the job fell to men on foot.",
+   "post": 0.45
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "One Marine would crawl up to the cave with a flamethrower on his back.",
+   "post": 0.45
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The fuel tanks were heavy. The flame was short, so he had to get close.",
+   "post": 0.45
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And the moment he fired, every gun nearby knew exactly where he was.",
+   "post": 0.45
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "On Iwo Jima, the flamethrower teams of one battalion lost ninety two percent of their men.",
+   "post": 0.45
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "The Marines needed a flamethrower that could reach a cave from far away.",
+   "post": 0.45
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "And it needed armour around it.",
+   "post": 0.8
+  }
+ ]
+}

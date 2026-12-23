@@ -1,0 +1,66 @@
+{
+ "title": "Flame tanks of Iwo Jima - Hook",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "In February, nineteen forty five, a company of Marines on Iwo Jima stopped its attack.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Not because of an order. They were waiting.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Waiting for one machine.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "It looked like a Sherman tank. But it had no real cannon.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Inside the barrel was a nozzle. And when it fired, the hill in front of it turned into fire.",
+   "post": 0.45
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Only eight of these tanks landed on Iwo Jima.",
+   "post": 0.45
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "By the end of the battle, Marines would not attack a cave until one of them showed up.",
+   "post": 0.45
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "One captain said this tank, more than any other weapon, won the battle.",
+   "post": 0.45
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "This is the story of the flame tanks of Iwo Jima.",
+   "post": 0.45
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "And to understand why the Marines needed them so badly, you have to understand what was waiting for them under the ground.",
+   "post": 0.8
+  }
+ ]
+}

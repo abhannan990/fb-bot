@@ -1,0 +1,66 @@
+{
+ "title": "Flame tanks of Iwo Jima - The Meat Grinder",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "In late February, the Marines reached the worst ground on the island.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "A maze of ridges, gullies and bunkers they called the Meat Grinder.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Hill three eighty two. A rock fortress called Turkey Knob. A bowl of stone called the Amphitheater.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So the Marines put the tanks of all three divisions together, into one armoured force.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It was the biggest Marine tank force of the whole war, and the flame tanks were at its center.",
+   "post": 0.45
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "By now, the riflemen had learned something. If a flame tank was coming, they waited for it.",
+   "post": 0.45
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Some units would not start an attack until one showed up.",
+   "post": 0.45
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The flame tanks burned their way through one cave after another.",
+   "post": 0.45
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Near the end of the battle, the flame tanks of one division were using up to ten thousand gallons of fuel a day.",
+   "post": 0.45
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "And every gallon had to come ashore over the same black sand beaches.",
+   "post": 0.8
+  }
+ ]
+}

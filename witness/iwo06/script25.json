@@ -1,0 +1,66 @@
+{
+ "title": "Flame tanks of Iwo Jima - First fire",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Eight of these tanks landed on Iwo Jima on the first day. Four in each of two tank battalions.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "At first, they were held back. Nobody was quite sure how to use them.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then, on the third day, they went into action.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The crews learned to work as one team with the riflemen.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Regular Shermans fired at a bunker to keep the defenders' heads down.",
+   "post": 0.45
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Marines on foot guarded the tank from men sneaking up with explosives.",
+   "post": 0.45
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And the flame tank rolled forward, aimed at the opening, and fired.",
+   "post": 0.45
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "A few seconds were enough. The fire went deep into the cave, where no shell could reach.",
+   "post": 0.45
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Positions that had stopped a whole company for a day were finished in minutes.",
+   "post": 0.45
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "Word spread fast along the line.",
+   "post": 0.8
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "title": "Flame tanks of Iwo Jima - The end",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "On March sixteenth, the island was declared secure. But it was not over.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "On the night of March twenty fifth, about three hundred Japanese soldiers came out of the tunnels for one last attack.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The next morning, the battle of Iwo Jima was officially over. It had lasted thirty six days.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Almost seven thousand Americans were killed.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Of about twenty one thousand defenders, only two hundred and sixteen were taken alive during the battle.",
+   "post": 0.45
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "General Kuribayashi's body was never found.",
+   "post": 0.45
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Later, a company commander from the twenty sixth Marines, Captain Frank Caldwell, looked back at all of it.",
+   "post": 0.45
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The battleships. The bombers. The artillery.",
+   "post": 0.45
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "And he said this.",
+   "post": 0.45
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "In my view, it was the flame tank, more than any other supporting arm, that won this battle.",
+   "post": 0.45
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "Eight tanks. Built by mechanics, out of tanks whose guns they had pulled out.",
+   "post": 0.45
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "The tank with no cannon became the weapon the Marines would not fight without.",
+   "post": 0.8
+  }
+ ]
+}
