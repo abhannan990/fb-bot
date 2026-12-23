@@ -186,14 +186,14 @@ function s_weight({ makeStage, W, H }) {
 // 6 the fix: a burnt-out wreck behind, a steel plate cut from it now on the Sherman's side; a GI welds, sparks fly; end title
 function s_weld({ makeStage, W, H }) {
   const w = field(makeStage, { az: 1.8, flats: [[0, 0, 14], [-9, -7, 8]], seed: 10 }); const T = sher(w, 0, 0, 0.25); const E = ends(T); const b = T.userData.b; const WR = sher(w, -9, -7, 2.4, 0.28); const wsm = smk(w, V(-9, 2.2, -7), { n: 12, color: 0x2a2826 });
-  const pm = new THREE.MeshStandardMaterial({ map: noiseTex('#5e6250', '#40443a', { seed: 21, blobs: 700, rep: 2 }), roughness: 0.55, metalness: 0.5 }); const plate = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.75, 0.06), pm); plate.castShadow = true; plate.userData.noClip = true;
-  const side = V(E.f - 2.2, 1.15, b.max.z + 0.01); plate.position.copy(side).add(V(0, 0, 0.05)); T.add(plate);
-  const p = gi(w.scene); const wp = T.localToWorld(side.clone().add(V(0.4, 0, 0.7))); const face = Math.atan2(T.localToWorld(side.clone()).x - wp.x, T.localToWorld(side.clone()).z - wp.z); at(w, p, wp.x, wp.z, face);
-  const spk = [0, 1, 2].map(i => sparkBurst(w.scene, T.localToWorld(side.clone().add(V(-0.7 + i * 0.7, -0.36, 0.06))), V(0.3, 0.5, 1), { n: 40, len: 0.8, seed: 4 + i }));
+  const pm = new THREE.MeshStandardMaterial({ map: noiseTex('#5e6250', '#40443a', { seed: 21, blobs: 700, rep: 2 }), roughness: 0.55, metalness: 0.5 }); const plate = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.55, 0.06), pm); plate.castShadow = true; plate.userData.noClip = true;
+  const side = V(E.f - 2.3, 1.42, b.max.z - 0.02); plate.position.copy(side).add(V(0, 0, 0.05)); T.add(plate);
+  const p = gi(w.scene); const wp = T.localToWorld(side.clone().add(V(-0.1, 0, 0.75))); const face = Math.atan2(T.localToWorld(side.clone()).x - wp.x, T.localToWorld(side.clone()).z - wp.z) + Math.PI / 2; at(w, p, wp.x, wp.z, face);
+  const spk = [0, 1, 2].map(i => sparkBurst(w.scene, T.localToWorld(side.clone().add(V(-0.7 + i * 0.7, -0.26, 0.06))), V(0.3, 0.5, 1), { n: 40, len: 0.8, seed: 4 + i }));
   const c = cam(W > H ? 34 : 40); const d = D(6); const tw = WD('wrecked@l7', 6, 0.35), tl = WD('welded@l7', 6, 0.7);
   return { scene: w.scene, camera: c, update(t) { TT = t; drift(wsm, t, 0.3, 3); p.pose('weld', t, { face }); spk.forEach((s, i) => s.set(t > tl - 0.3 ? ((t - tl + 0.3 + i * 0.23) % 0.7) : -1)); plate.visible = t > tw;
     const u = easeInOut(range(t, 0, d)); const sp = T.localToWorld(side.clone()); place(c, [lerp(sp.x + 4.5, sp.x + 3.2, u), sp.y + lerp(1.6, 1.1, u), sp.z + lerp(8.5, 6.4, u)], [lerp(-3, sp.x, range(t, 0, tw + 0.4)), 1.0, lerp(-4, sp.z, range(t, 0, tw + 0.4))]); addShake(c, t, 0.08, 7);
-    return LOOK({ gfx: (t < tw ? TAG(c, W, H, V(-9, 2.0, -7), 'WRECKED TANK', 40, -150, '#ffd400', 0.2) : '') + (t > tl - 0.4 ? BIG(H, 'REAL STEEL<br>INSTEAD OF SAND', t - tl + 0.4, '#ffd84a') : '') });
+    return LOOK({ gfx: (t < tw ? TAG(c, W, H, V(-9, 2.0, -7), 'WRECKED TANK', 40, -150, '#ffd400', 0.2) : '') + (t > tl - 0.4 ? HOOK(W, H, t - tl + 0.4, 'REAL STEEL<br>NOT SAND') : '') });
   } };
 }
 const BUILD = [s_hook, s_pf, s_one, s_build, s_test, s_weight, s_weld];
