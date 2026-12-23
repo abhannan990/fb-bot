@@ -31,7 +31,7 @@ TL = os.path.join(H, '..', '..', 'previews', 'witness', 'frozen', 'timeline.json
 if os.path.exists(TL) and len(json.load(open(TL))['lines']) == n:
     tl = {l['id']: l for l in json.load(open(TL))['lines']}
     starts = [0.0] + [round(round((tl[f'l{i + 1}']['start'] - 0.05) * 24) / 24, 4) for i in range(1, len(BEATS))]
-    end = round(round((tl[f'l{n}']['end'] + 2.0) * 24) / 24, 4)   # hold the last shot ~2 s while the music fades (rule 4)
+    end = round(round((tl[f'l{n}']['end'] + 1.8) * 24) / 24, 4)   # hold the last shot ~2 s while the music fades (rule 4)
     for i, b in enumerate(beats):
         b['start'] = starts[i]; b['dur'] = round((starts[i + 1] if i + 1 < len(beats) else end) - starts[i], 4)
     t = end
