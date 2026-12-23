@@ -1,0 +1,61 @@
+{
+ "title": "Enemy Soldiers Stopped a War to Play Football",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The guns stopped, and a football came out.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It was Christmas 1914, in the First World War.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In the dark, both sides started singing carols.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then soldiers climbed out and shook hands with the enemy.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "They swapped food, buttons and hats.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "And letters home tell of men kicking a ball about.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Soon it was over, and the fighting began again.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "But for one day, enemies played like friends.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
