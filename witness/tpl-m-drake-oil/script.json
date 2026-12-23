@@ -1,0 +1,55 @@
+{
+ "title": "He Found Oil First and Ended Up Poor",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "He struck oil first, and it left him poor.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1859, Edwin Drake drilled in Pennsylvania.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "People laughed and called it Drake's Folly.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "At sixty-nine feet, black oil rose up the hole.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But Drake never patented his way of drilling.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then he lost his savings betting on oil.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "In the end, the state gave him a small pension, out of thanks.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
