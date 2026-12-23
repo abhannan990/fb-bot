@@ -1,0 +1,41 @@
+{
+ "title": "Why Tiger Crews Couldn't Tow Each Other",
+ "fit_to": "previews/witness/berge/timeline.json",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This Tiger broke down. Its crew was not allowed to tow it with another Tiger."
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It weighed almost sixty tons, and the gearbox could not take the strain."
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Two Tigers pulling one could leave all three broken."
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So crews chained up two or three of the biggest half-tracks instead."
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "There were never enough. Many tanks that could be fixed were lost in the retreat."
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So Germany built a tank with no gun, just a forty-ton winch."
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The Bergepanther. Its only job was to bring tanks home."
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+name: Voice 22 (Caramel-2 narrator, all channels)
+# Push witness/<story>/script22.json (same fields as script.json) -> previews/witness/<story>/voice.flac + voice.mp3 + timeline.json + lines/.
+# Do NOT push script.json for the same story: that starts the old voice (witness-voice.yml), which writes the same files.
+# With "fit_to" in script22.json (finished reel) the result is saved as voice22.flac + timeline22.json and the old voice stays.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["witness/*/script22.json"]
+  workflow_dispatch:
+    inputs: { stories: { description: "story folders, space separated", required: true } }
+permissions: { contents: write }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { stories: "${{ steps.p.outputs.stories }}" }
+    steps:
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASKED: ${{ github.event.inputs.stories }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -z "$ASKED" ]; then
+            ASKED=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$GITHUB_SHA" -q '.files[]|select(.status!="removed")|.filename' | sed -nE 's#^witness/([^/]+)/script22\.json$#\1#p')
+          fi
+          echo "stories=$(echo "$ASKED" | tr ' ' '\n' | jq -Rnc '[inputs|select(test("^[A-Za-z0-9_-]+$"))]')" | tee -a "$GITHUB_OUTPUT"
+  voice:
+    needs: plan
+    if: needs.plan.outputs.stories != '[]'
+    runs-on: macos-15
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: { story: "${{ fromJson(needs.plan.outputs.stories) }}" }
+    env: { STORY: "${{ matrix.story }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /witness/*.py
+            /witness/${{ matrix.story }}/
+            /previews/witness/${{ matrix.story }}/
+      - uses: actions/checkout@v4
+        with: { repository: naklecha/caramel-2, ref: f44268ee688ffb1d857c65905e0e35a5e5dd30f8, path: caramel-2, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          (command -v ffmpeg > /dev/null || brew install -q ffmpeg) & b=$!
+          pip install -q -r caramel-2/requirements.txt faster-whisper
+          hf download naklecha/caramel-2 config.json tokenizer.json model.safetensors vocoder.safetensors voices.safetensors --local-dir caramel-2/weights > /dev/null
+          wait $b
+      - name: Voice
+        run: python -m witness.voice22 caramel-2 "witness/$STORY/script22.json" "$RUNNER_TEMP/v"
+      - name: Save
+        run: |
+          V="$RUNNER_TEMP/v"; P="previews/witness/$STORY"; mkdir -p "$P/lines"
+          if grep -q '"fit_to"' "witness/$STORY/script22.json"; then
+            cp "$V/voice.flac" "$P/voice22.flac"; cp "$V/timeline.json" "$P/timeline22.json"
+          else
+            cp "$V/voice.flac" "$V/voice.mp3" "$V/timeline.json" "$P/"
+            for f in "$V"/lines/*.wav; do ffmpeg -v error -y -i "$f" -b:a 128k "$P/lines/emo_$(basename "$f" .wav).mp3"; done
+            python -m witness.face mouth "$STORY" || true   # lip movement data for the renders
+          fi
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add --sparse "$P"; git commit -qm "voice 22: $STORY [skip ci]" || exit 0
+          for i in 1 2 3 4 5 6; do git pull -q --rebase -X theirs origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep $((i * 4)); done
+          exit 1
