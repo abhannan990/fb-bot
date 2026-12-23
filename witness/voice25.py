@@ -8,9 +8,9 @@ script25.json = the same fields as script22.json (lines with id, who, text, at, 
   "speed": 1.08                 fixed speed; without it every reel gets the same words per second
   "fit_to": "<timeline.json>"   re-voice a finished reel: every line goes on the old line's start time and length
   line "say"                    respelled text for the voice; needed when "text" has digits ("nineteen forty five" for "1945")
-Every word is checked with speech recognition; a take with a wrong word is recorded again (4 seeds, best one kept).
+Every word is checked with speech recognition; a take with a wrong word is recorded again (up to 4 seeds, best one kept).
 Writes OUT_DIR/voice.flac + voice.mp3 + timeline.json (24 kHz mono, same shape as witness/voice22.py, word times measured) and lines/<id>.wav."""
-import difflib, json, re, subprocess, sys
+import difflib, json, re, subprocess, sys, time
 from pathlib import Path
 
 import numpy as np
@@ -26,6 +26,7 @@ PACE = 3.4          # words per second of the sample abdul picked
 LOUDNESS = -16      # LUFS of voice.flac
 MAX_WORDS = 120     # longer scripts are read in parts of about 40 s, split between lines
 HOP = SR // 100
+BEGAN, RETAKE_UNTIL = time.time(), 45 * 60     # no more retakes after 45 minutes, so a long script still finishes
 ENDS = "silenceremove=start_periods=1:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_threshold=-42dB,areverse"
 PAUSES = "silenceremove=stop_periods=-1:stop_duration=0.3:stop_silence=0.3:stop_threshold=-42dB"
 
@@ -34,9 +35,15 @@ ORDINALS = set("""third fourth fifth sixth seventh eighth ninth tenth eleventh t
 eighteenth nineteenth twentieth thirtieth""".split())
 
 
+def american(word):
+    """one spelling for armour/armor, sulphur/sulfur, metres/meters, realised/realized (used on both sides, so it only has to be the same)"""
+    word = re.sub(r"our(?=s?$|ed$)", "or", word.replace("ph", "f"))
+    return re.sub(r"is(?=e[sd]?$|ing$)", "iz", re.sub(r"(?<=[^aeiou])re(?=s?$)", "er", word))
+
+
 def plain(text):
     """words_only, and a whole amount is one '#' too, because the recogniser writes 'a hundred and twenty eight dollars' as $128"""
-    said = " ".join("#" if w in ORDINALS else w for w in words_only(text))
+    said = " ".join("#" if w in ORDINALS else american(w) for w in words_only(text))
     said = re.sub(r"(?<!\S)(?:a )?#(?: and a half| and| point| #)*(?: dollars| percent)?(?!\S)", "#", said)
     return re.sub(r"#(?: #)+", "#", said).split()       # "$128. 34 years": two amounts side by side
 
@@ -109,7 +116,7 @@ def level(audio):
 def record(model, asr, lines, folder, name):
     """one take of these lines -> (audio with long pauses cut, differences to the script)"""
     import torch
-    text, best = " ".join(spoken(l) for l in lines), None
+    text, best, seen = " ".join(spoken(l) for l in lines), None, set()
     want = plain(" ".join(l["text"] for l in lines))
     for seed in SEEDS:
         path = folder / f"{name}_{seed}.wav"
@@ -125,8 +132,9 @@ def record(model, asr, lines, folder, name):
         print(f"take {name} seed {seed}: {len(audio) / SR:.1f}s, {len(diff)} differences {diff}\n  heard: {said}", flush=True)
         if best is None or len(diff) < len(best[1]):
             best = (audio, diff)
-        if not diff:
+        if time.time() - BEGAN > RETAKE_UNTIL or set(diff) <= seen:       # all right, or heard the same way twice: that is spelling (sulphur/sulfur) or needs "say", not a new take
             break
+        seen |= set(diff)
     return best
 
 
