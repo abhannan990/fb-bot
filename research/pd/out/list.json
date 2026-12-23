@@ -1,10 +1,18 @@
 [
  {
   "n": 0,
-  "q": "File:Andrew Carnegie, three-quarter length portrait, seated, facing slightly left, 1913-crop.jpg",
-  "title": "File:Andrew Carnegie, three-quarter length portrait, seated, facing slightly left, 1913-crop.jpg",
+  "q": "File:View of Woolworth Building fixed.jpg",
+  "title": "File:View of Woolworth Building fixed.jpg",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Andrew_Carnegie,_three-quarter_length_portrait,_seated,_facing_slightly_left,_1913-crop.jpg",
-  "credit": "Theodore C. Marceau"
+  "page": "https://commons.wikimedia.org/wiki/File:View_of_Woolworth_Building_fixed.jpg",
+  "credit": "Copyright by The Pictorial News Co., N.Y. No. NN 98. {{PD-US}}"
+ },
+ {
+  "n": 1,
+  "q": "Frank Winfield Woolworth portrait",
+  "title": "File:Portrait photo of Frank Winfield Woolworth.jpg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_photo_of_Frank_Winfield_Woolworth.jpg",
+  "credit": "J. J. Oade"
  }
 ]
