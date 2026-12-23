@@ -1,0 +1,27 @@
+name: Military voice test - Caramel-2 full script
+# Push tools/voice/caramel-reel.run on claude/military-voice. No secrets used; takes stay in 5-day artifacts; posts nothing.
+on:
+  push:
+    branches: ["claude/military-voice"]
+    paths: ["tools/voice/caramel-reel.run"]
+permissions: { contents: read }
+jobs:
+  caramel:
+    runs-on: macos-15
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix: { style: [serious, normal] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/voice }
+      - uses: actions/checkout@v4
+        with: { repository: naklecha/caramel-2, ref: f44268ee688ffb1d857c65905e0e35a5e5dd30f8, path: caramel-2, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r caramel-2/requirements.txt
+      - run: hf download naklecha/caramel-2 config.json tokenizer.json model.safetensors vocoder.safetensors voices.safetensors --local-dir caramel-2/weights
+      - run: python tools/voice/caramel_reel.py caramel-2 tools/voice/sleep.json ${{ matrix.style }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "caramel-reel-${{ matrix.style }}", path: out, retention-days: 5, if-no-files-found: ignore }
