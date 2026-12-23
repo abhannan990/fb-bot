@@ -1,0 +1,2 @@
+{"file": "tpl-f-garrincha-legs.mp4", "dur": 27.25, "fps": 24.0, "frames": 654, "res_med": -0.62, "soft_frac": 0.037, "luma_med": 161.9, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.74, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 4.18, "first_s_cut": false, "shots": 12, "avg_shot_s": 2.27, "flicker_max": 15.4, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -16.7, "pass": true}
+PASS tpl-f-garrincha-legs.mp4

@@ -1,0 +1,61 @@
+{
+ "title": "His Bent Legs Made Him Impossible to Stop",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "These bent legs won two World Cups.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Garrincha of Brazil was born with both legs curved.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "One was about six centimetres shorter than the other.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He looked like a man who could never play.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But defenders could not tell which way he would go.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He dribbled past them with the same trick, again and again.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He became world champion in 1958 and in 1962.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "His weakness was really his weapon.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
