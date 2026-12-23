@@ -1,0 +1,61 @@
+{
+ "title": "One Fake Phone Call Got Him a Premier League Game",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "One phone call put an unknown man in the Premier League.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The caller claimed to be the star George Weah.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He said his cousin, Ali Dia, was a top player.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "None of it was true.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then a Southampton star got injured, and Dia was sent on.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He looked lost, and was taken off again.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Two weeks after signing, he was gone.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And it all began with one fake phone call.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}

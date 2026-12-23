@@ -1,0 +1,3 @@
+{"file": "tpl-f-ali-dia.mp4", "dur": 23.0, "fps": 24.0, "frames": 552, "res_med": -0.74, "soft_frac": 0.0, "luma_med": 114.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.59, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 7.75, "first_s_cut": true, "shots": 14, "avg_shot_s": 1.64, "flicker_max": 32.1, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -15.5, "pass": true}
+PASS tpl-f-ali-dia.mp4
+  - warn FLICKER: brightness jump 32.1 without a cut
