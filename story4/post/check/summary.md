@@ -218,6 +218,7 @@
 | military.json | tank-sleep | PASS |  |
 | military.json | tiger131-lucky-shot | PASS |  |
 | military.json | super-pershing | PASS |  |
+| military.json | cologne-duel-friends | PASS |  |
 | rich-or-broke.json | read-janitor-8m | PASS |  |
 | rich-or-broke.json | hetty-green | PASS |  |
 | rich-or-broke.json | lustig-eiffel | PASS |  |
