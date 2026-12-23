@@ -1,0 +1,61 @@
+{
+ "title": "The Goalkeeper Whose Goal Saved a Club",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A goalkeeper scored the goal that saved his whole club.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In May 1999, Carlisle United had to win their last game.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It was one all, and the ninety minutes were over.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "They were seconds from falling out of the league.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then they won a corner, and keeper Jimmy Glass ran forward.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The whole stadium held its breath as the ball dropped loose.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Glass swung his boot and scored.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "He was only there on loan, and he had saved the club.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
