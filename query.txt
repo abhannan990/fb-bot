@@ -1,0 +1,8 @@
+# Real-footage Short sample (23 Dec): US flame-thrower tanks on Iwo Jima / Okinawa
+ia: title:("to the shores of iwo jima")
+ia: flame thrower tank 1945
+ia: title:(okinawa) AND date:[1945-01-01 TO 1946-12-31]
+ia: universal newsreel iwo jima
+commons: flame tank Iwo Jima
+commons: flamethrower tank Okinawa
+commons: Iwo Jima 1945 film
