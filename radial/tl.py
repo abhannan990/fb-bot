@@ -3,13 +3,13 @@ FPS=30; FB=15; BEATS=52; N=BEATS*FB
 FAST=90.0
 LN=math.log(FAST)
 def rate(b):
-    if b<4 or b>=42: return FAST
+    if b<4 or b>=40: return FAST
     if b<8: return FAST**(1-(b-4)/4)
     if b<13: return 1.0
     if b<18: return 0.5
     if b<20: return 1.0
     if b<36: return 1.0
-    return FAST**((b-36)/6)
+    return FAST**((b-36)/4)
 def s(b):
     if b<4: return -5-4*(FAST-1)/LN-(4-b)*FAST
     if b<8:
@@ -18,8 +18,8 @@ def s(b):
     if b<18: return (b-13)*0.5
     if b<20: return 2.5+(b-18)
     if b<36: return b-20.0
-    if b<42: return 16+6*(FAST**((b-36)/6)-1)/LN
-    return 16+6*(FAST-1)/LN+(b-42)*FAST
+    if b<40: return 16+4*(FAST**((b-36)/4)-1)/LN
+    return 16+4*(FAST-1)/LN+(b-40)*FAST
 def beat(f): return (f-1)/FB
 def phase(j,b):
     n=(5*j)%9
