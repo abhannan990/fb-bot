@@ -1,0 +1,4 @@
+blob 1e32bb8352-ef3cb243-r previews/reels3/frozen-v1.mp4
+{"file": "frozen-v1.mp4", "dur": 34.79, "fps": 24.0, "frames": 835, "res_med": -0.74, "soft_frac": 0.021, "luma_med": 149.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.75, "noisy_frac": 0.0, "still_run_s": 0.21, "first_s_motion": 4.22, "first_s_cut": false, "shots": 8, "avg_shot_s": 4.35, "flicker_max": 10.5, "ui_text_frac": 0.014, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -16.6, "pass": true}
+PASS frozen-v1.mp4
+  - warn SLOW EDIT: average shot 4.35 s
