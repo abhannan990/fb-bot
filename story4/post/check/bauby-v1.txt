@@ -1,0 +1,5 @@
+blob 6d556d7dc2-ef3cb243-r previews/reels3/bauby-v1.mp4
+{"file": "bauby-v1.mp4", "dur": 28.62, "fps": 24.0, "frames": 687, "res_med": -0.77, "soft_frac": 0.0, "luma_med": 107.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.21, "noisy_frac": 0.0, "still_run_s": 0.83, "first_s_motion": 2.68, "first_s_cut": false, "shots": 8, "avg_shot_s": 3.58, "flicker_max": 18.4, "ui_text_frac": 0.07, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -15.5, "pass": true}
+PASS bauby-v1.mp4
+  - warn SLOW EDIT: average shot 3.58 s
+  - warn FLICKER: brightness jump 18.4 without a cut
