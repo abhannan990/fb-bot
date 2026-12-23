@@ -83,7 +83,9 @@ const gi = (sc, o = {}) => makePro(sc, { who: 'pzgren', hue: OD, height: 1.76 + 
 // ================= helpers for this story =================
 const FG = [86, 88, 80];   // German field grey
 const at = (w, p, x, z, face) => { p.root.position.set(x, w.hAt(x, z), z); p.root.rotation.y = face; };
-const sher = (w, x, z, ry, dim = 1) => { const T = model('sherman2'); T.position.set(x, w.hAt(x, z), z); T.rotation.y = ry; w.scene.add(T); if (dim !== 1) T.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(m => { if (m.color) { m.color = m.color.clone().multiplyScalar(dim); } }); }); T.updateMatrixWorld(true); T.userData.b = tbox(T); return T; };
+// field-worn running gear: dull mud instead of shiny bare-metal edges
+const mud = T => T.traverse(o => { if (o.isMesh && /Tracks|Suspension/.test(o.material.name || '')) { const m = o.material.clone(); m.color.set(/Tracks/.test(m.name) ? 0x8a7658 : 0x9a9078); m.metalnessMap = m.roughnessMap = null; m.metalness = 0.05; m.roughness = 1; m.normalScale?.set(0.35, 0.35); m.envMapIntensity = 0.4; o.material = m; } });
+const sher = (w, x, z, ry, dim = 1) => { const T = model('sherman2'); T.position.set(x, w.hAt(x, z), z); T.rotation.y = ry; w.scene.add(T); mud(T); if (dim !== 1) T.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(m => { if (m.color) { m.color = m.color.clone().multiplyScalar(dim); } }); }); T.updateMatrixWorld(true); T.userData.b = tbox(T); return T; };
 // hull ends from rays (front = the end with the longer gun overhang)
 function ends(T) { if (T.userData.E) return T.userData.E; const b = T.userData.b; T.updateMatrixWorld(true); const hp = surf(T, V(b.max.x + 3, 0.9, 0), V(-1, 0, 0)), hm = surf(T, V(b.min.x - 3, 0.9, 0), V(1, 0, 0));
   return T.userData.E = { sg: 1, f: hp ? hp.x : b.max.x - 0.6, r: hm ? hm.x : b.min.x }; }   // sherman2 faces +x (checked from above)
