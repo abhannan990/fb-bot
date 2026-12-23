@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      matrix: { kind: [clone, ryan], seed: [2, 5] }
+      matrix: { kind: [aiden, veteran, british, deep], seed: [2, 5] }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools/voice }
