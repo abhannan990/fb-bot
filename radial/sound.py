@@ -57,7 +57,7 @@ for b,n in fired:
     big=abs(b-13)<.02; k=n%9; v=1/(1+max(0,tl.rate(b)-1)*.35)
     add(fx,zap(),b,.42*v); add(fx,boom(),b,(1.0 if big else .34)*v**.6)
     if b>=36 or b<8: add(fx,hit[n%5],b,.22*v); add(dr,kick(.3),b,.75*v**.6)
-    elif 20<=b<32: add(ml,pluck(D*8*2**(sc[k]/12)),b,.42); add(ml,pluck(D*16*2**(sc[k]/12)),b,.12)
+    elif 20<=b<32: add(ml,pluck(D*8*2**(sc[k]/12)),b,.62); add(ml,pluck(D*16*2**(sc[k]/12)),b,.12)
     elif not big: add(ml,pluck(D*8*2**(sc[k]/12),.8),b,.16)
 for b in np.arange(8,36,1.): add(dr,kick(.5,110,40),b,.55 if b<20 else .75)
 for b in np.arange(20,36,.5): add(dr,hat(.04),b+.25*0+.0,.07 if b%1==0 else .13)
