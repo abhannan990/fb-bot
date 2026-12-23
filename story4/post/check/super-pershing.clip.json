@@ -1,0 +1,7 @@
+{
+ "tool": "clipscan",
+ "step": 0.25,
+ "from": 0,
+ "to": 32.5833,
+ "moments": []
+}
