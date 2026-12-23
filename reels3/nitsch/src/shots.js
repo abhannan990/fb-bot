@@ -230,7 +230,7 @@ const FN = [
     return { exposure: 1.2, gfx: Q(t) + gfxBox(depthChip(830 * k), 50) }; },
   // 1 Herbert Nitsch rode a heavy sled down a rope into the dark: side wide, the sled slides down the rope into the dark
   (t, T) => { base(t, 'uw'); suit(true); const y = -1 - 1.2 * t; ride(t, y); NIT({ blink: 1 }); deep(0.55 + 0.15 * smooth(t / T.dur)); trail(t, y, true, 2);
-    key(VIT, V(0.4, 0.5, 0.7), 2.0); shotCam(UO.clone().add(V(-1.6, y + 0.9, 2.4)).add(hand(t, 2)), UO.clone().add(V(0.05, y + 0.6, 0)), 44, 0.0);
+    key(VIT, V(0.4, 0.5, 0.7), 2.0); shotCam(UO.clone().add(V(-1.8, y + 1.15, 2.7)).add(hand(t, 2)), UO.clone().add(V(0.05, y + 0.95, 0)), 50, 0.0);
     return { exposure: 1.2, gfx: gfxBox(chip('HERBERT NITSCH', '#ffd23f', '#111', 60 * pop(t, 0.05)) + '<br><br>' + chip('SLED + ROPE', '#fff', '#111', 50 * pop(t, 0.7)), 8) }; },
   // 2 the water squeezed his lungs to the size of lemons: X-ray chest, the lungs shrink hard
   (t, T) => { base(t, 'xr'); const k = smooth(range(t, 0.2, T.dur * 0.6)); for (const l of ORG.lungs) { l.scale.set(1 - 0.55 * k, 1 - 0.6 * k, 1 - 0.55 * k); l.position.y = 0.02 * k; } MATS.lung.emissiveIntensity = 0.25 + 0.6 * k; MATS.lung.opacity = 0.45 + 0.3 * k;
