@@ -1,0 +1,4 @@
+blob e45038ee9c-ef3cb243-r previews/reels3/acid-v1.mp4
+{"file": "acid-v1.mp4", "dur": 31.0, "fps": 24.0, "frames": 744, "res_med": -0.72, "soft_frac": 0.0, "luma_med": 105.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.65, "noisy_frac": 0.0, "still_run_s": 0.54, "first_s_motion": 2.41, "first_s_cut": false, "shots": 8, "avg_shot_s": 3.88, "flicker_max": 11.2, "ui_text_frac": 0.06, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -16.2, "pass": true}
+PASS acid-v1.mp4
+  - warn SLOW EDIT: average shot 3.88 s
