@@ -1,0 +1,3 @@
+{"file": "tpl-m-larson-whammy.mp4", "dur": 25.5, "fps": 24.0, "frames": 612, "res_med": -0.8, "soft_frac": 0.147, "luma_med": 113.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.67, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 3.92, "first_s_cut": false, "shots": 13, "avg_shot_s": 1.96, "flicker_max": 21.0, "ui_text_frac": 0.103, "text_cut_frac": 0.0, "lufs": -14.5, "start_db": -19.9, "pass": true}
+PASS tpl-m-larson-whammy.mp4
+  - warn FLICKER: brightness jump 21.0 without a cut

@@ -1,0 +1,55 @@
+{
+ "title": "He Memorised a Game Show and Won $110,237",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The flashing board looked random, but it was not.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Michael Larson drove an ice cream truck.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He recorded the show and watched it again and again.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The lights only followed a few patterns.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "On the show, he kept hitting cash.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He won over 110 thousand dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The network found no rule broken, so he got paid.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
