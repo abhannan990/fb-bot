@@ -1,3 +1,4 @@
-blob 0da8fe92be-0d5f8d46-r previews/reels3/carnegie-gave-away.mp4
+blob 0da8fe92be-ef3cb243-r previews/reels3/carnegie-gave-away.mp4
 {"file": "carnegie-gave-away.mp4", "dur": 26.79, "fps": 24.0, "frames": 643, "res_med": -0.9, "soft_frac": 0.148, "luma_med": 189.9, "dark_frac": 0.006, "black_run_s": 0.0, "noise_med": 3.39, "noisy_frac": 0.149, "still_run_s": 0.04, "first_s_motion": 2.65, "first_s_cut": false, "shots": 8, "avg_shot_s": 3.35, "flicker_max": 17.6, "ui_text_frac": 0.028, "text_cut_frac": 0.028, "lufs": -13.9, "start_db": -15.5, "pass": true}
 PASS carnegie-gave-away.mp4
+  - warn SLOW EDIT: average shot 3.35 s
