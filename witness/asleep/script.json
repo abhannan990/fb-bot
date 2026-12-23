@@ -1,0 +1,94 @@
+{
+ "title": "What Really Happens When Your Foot Falls Asleep",
+ "duration": 23.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Kneel on your feet too long, and they fizz like TV static. Why?",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Your weight squeezes the nerves running down your leg.",
+   "at": 3.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It also pinches the tiny blood vessels that feed them.",
+   "at": 5.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Starved of blood, the nerves stop sending messages. Your foot goes numb.",
+   "at": 8.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then you stand up, and blood rushes back in.",
+   "at": 11.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 13
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The waking nerves all fire at once, a scrambled mess.",
+   "at": 13.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Your brain hears that noise as pins and needles.",
+   "at": 16.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Give it a couple of minutes. The static fades, and your foot comes back online.",
+   "at": 19.2,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 5
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_fable",
+   1.0
+  ]
+ },
+ "fx": {}
+}
