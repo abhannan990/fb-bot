@@ -45,4 +45,5 @@ for k, desc in WHO.items():
         fetch(url, f"out/{k}.aac")
     except Exception as e:
         bad += 1; print(k, "FAILED", type(e).__name__, str(e)[:500], flush=True)
-sys.exit(bad == len(WHO))
+        break  # the free daily quota is small: never record more takes while saving is broken
+sys.exit(bool(bad))
