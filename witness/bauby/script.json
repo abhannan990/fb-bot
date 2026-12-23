@@ -1,0 +1,94 @@
+{
+ "title": "He Wrote a Whole Book With One Eyelid",
+ "duration": 25.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This man wrote a whole book using only one eyelid.",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Jean-Dominique Bauby edited a famous magazine in Paris.",
+   "at": 3.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "At forty-three, a stroke hit his brainstem.",
+   "at": 5.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He woke up unable to move or speak. Only his left eye could blink.",
+   "at": 8.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So a helper read the alphabet out loud. At the right letter, he blinked.",
+   "at": 11.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 13
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Letter by letter. About two hundred thousand blinks.",
+   "at": 15.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "In 1997 the book came out, and became a bestseller.",
+   "at": 17.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "He died just days later. But every page was written with one eye.",
+   "at": 20.4,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 5
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_daniel",
+   1.0
+  ]
+ },
+ "fx": {}
+}
