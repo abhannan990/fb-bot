@@ -1,0 +1,84 @@
+{
+ "title": "Why Did Mark Twain Go Broke at 58?",
+ "duration": 22.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Mark Twain was the most famous writer in America. At fifty eight, he was broke.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "He had put three hundred thousand dollars into a typesetting machine.",
+   "at": 3.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A simpler machine beat it. His publishing company failed too.",
+   "at": 6.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "In eighteen ninety four, he went bankrupt, owing ninety six people.",
+   "at": 9.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He did not have to pay them all back. He did anyway.",
+   "at": 12.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He sailed around the world, telling jokes on stage in city after city.",
+   "at": 15.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "By eighteen ninety eight, every person was paid in full. Honor, he said, is a harder master than the law.",
+   "at": 19.2,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.03
+  ]
+ },
+ "fx": {}
+}
