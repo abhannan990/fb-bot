@@ -1,0 +1,5 @@
+blob fc5d0256e5-ef3cb243-r previews/reels3/asleep-v1.mp4
+{"file": "asleep-v1.mp4", "dur": 26.62, "fps": 24.0, "frames": 639, "res_med": -0.7, "soft_frac": 0.0, "luma_med": 127.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.71, "noisy_frac": 0.0, "still_run_s": 0.46, "first_s_motion": 3.05, "first_s_cut": false, "shots": 4, "avg_shot_s": 6.66, "flicker_max": 22.5, "ui_text_frac": 0.033, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -17.1, "pass": true}
+PASS asleep-v1.mp4
+  - warn SLOW EDIT: average shot 6.66 s
+  - warn FLICKER: brightness jump 22.5 without a cut
