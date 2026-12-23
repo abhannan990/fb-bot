@@ -1,0 +1,61 @@
+{
+ "title": "Why a Football Bruise Turns Green",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Your bruise can turn green, and that is good news.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "A kick to the shin breaks tiny blood tubes.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Blood leaks out and gets stuck under your skin.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "At first, it looks red, then purple.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then clean-up cells start breaking the old blood down.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "That makes a green chemical, and then a yellow one.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "In about two weeks, it is usually gone.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So those strange colours are your leg healing.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
