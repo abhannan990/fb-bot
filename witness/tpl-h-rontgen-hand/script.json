@@ -1,0 +1,61 @@
+{
+ "title": "The First X-Ray Photo Scared His Own Wife",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This hand was the first to show its bones alive.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1895, Wilhelm Rontgen was testing a glass tube.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He covered it up, but a screen across the room still glowed.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Unknown rays were passing through, so he called them X.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then he asked his wife to hold her hand still.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The photo showed her bones, and her ring.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "She said she had seen her own death.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Since then, that scary picture has saved millions of lives.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
