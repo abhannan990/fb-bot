@@ -1,0 +1,55 @@
+{
+ "title": "The Hope Diamond Was Sent in the Mail",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "In this box was the famous Hope Diamond.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1958, jeweller Harry Winston gave it to a museum.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He did not hire an armoured truck.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He wrapped it in brown paper and posted it.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The postage cost two dollars and forty-four cents.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Most of the bill was insurance.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It arrived safely, and now the wrapper is in a museum too.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
