@@ -1,0 +1,61 @@
+{
+ "title": "Five Burning Tongues Invented the Chilli Scale",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Every chilli has a number, thanks to five burning tongues.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1912, Wilbur Scoville wanted to measure heat.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He mixed pepper into sugar water.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then five tasters had to sip it.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "If it burned, he added more water.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He went on until nobody could feel the burn.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "A jalapeno needs around five thousand parts of water.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Machines do the job now, but the scale is still his.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
