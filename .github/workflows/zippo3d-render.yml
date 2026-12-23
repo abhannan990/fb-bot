@@ -32,7 +32,7 @@ jobs:
           mkdir -p /tmp/frames
           python3 - <<'PY' > /tmp/todo.txt
           import json; j=json.load(open('zippo3d/job.json')); P=${{ matrix.part }}; N=j['parts']
-          fr=[(s['shot'],i) for s in j['shots'] for i in range(1,s['n']+1)]; T=len(fr); mine=fr[P*T//N:(P+1)*T//N]
+          fr=[(s['shot'],i) for s in j['shots'] for i in range(s.get('fs',1),s['n']+1)]; T=len(fr); mine=fr[P*T//N:(P+1)*T//N]
           from itertools import groupby
           for sh,g in groupby(mine,key=lambda x:x[0]):
               g=list(g); print(sh,g[0][1],g[-1][1], j['args'])

@@ -1,1 +1,1 @@
-{"name": "iwo3d", "parts": 30, "args": "w=1920 h=1080 s=36 nswap=120 nxray=120 norbit=144", "shots": [{"shot": "swap", "n": 120}, {"shot": "xray", "n": 120}, {"shot": "orbit", "n": 144}]}
+{"name": "iwo3dfix", "parts": 13, "args": "w=1920 h=1080 s=36 nswap=120 nxray=120 norbit=144", "shots": [{"shot": "swap", "fs": 77, "n": 89}]}
