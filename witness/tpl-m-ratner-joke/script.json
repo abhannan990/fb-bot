@@ -1,0 +1,55 @@
+{
+ "title": "A 10-Second Joke Cost Him \u00a3500 Million",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This joke cost 500 million pounds.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Gerald Ratner ran a giant British jewellery chain.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In a 1991 speech, he said one product was cheap because it was rubbish.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The room laughed, but newspapers printed it.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Insulted shoppers stopped coming.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The company's value crashed.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He lost his job, and his name came off the company.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
