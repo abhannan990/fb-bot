@@ -1,3 +1,4 @@
+blob 3c7ff84fa5-ef3cb243-r previews/reels3/tpl-f-christmas-truce.mp4
 {"file": "tpl-f-christmas-truce.mp4", "dur": 25.17, "fps": 24.0, "frames": 604, "res_med": -0.75, "soft_frac": 0.02, "luma_med": 122.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.7, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 8.27, "first_s_cut": true, "shots": 14, "avg_shot_s": 1.8, "flicker_max": 23.9, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -15.5, "pass": true}
 PASS tpl-f-christmas-truce.mp4
   - warn FLICKER: brightness jump 23.9 without a cut

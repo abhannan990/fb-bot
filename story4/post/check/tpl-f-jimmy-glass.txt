@@ -1,3 +1,4 @@
+blob 2dcba1b1ae-ef3cb243-r previews/reels3/tpl-f-jimmy-glass.mp4
 {"file": "tpl-f-jimmy-glass.mp4", "dur": 28.12, "fps": 24.0, "frames": 675, "res_med": -0.79, "soft_frac": 0.124, "luma_med": 110.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.72, "noisy_frac": 0.111, "still_run_s": 0.21, "first_s_motion": 5.82, "first_s_cut": true, "shots": 16, "avg_shot_s": 1.76, "flicker_max": 21.3, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -17.1, "pass": true}
 PASS tpl-f-jimmy-glass.mp4
   - warn FLICKER: brightness jump 21.3 without a cut

@@ -1,3 +1,4 @@
+blob 53fb51c1af-ef3cb243-r previews/reels3/tpl-c-lemon-mouth.mp4
 {"file": "tpl-c-lemon-mouth.mp4", "dur": 26.67, "fps": 24.0, "frames": 640, "res_med": -0.63, "soft_frac": 0.019, "luma_med": 123.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.67, "noisy_frac": 0.0, "still_run_s": 0.17, "first_s_motion": 6.17, "first_s_cut": true, "shots": 13, "avg_shot_s": 2.05, "flicker_max": 23.4, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.5, "start_db": -16.7, "pass": true}
 PASS tpl-c-lemon-mouth.mp4
   - warn FLICKER: brightness jump 23.4 without a cut

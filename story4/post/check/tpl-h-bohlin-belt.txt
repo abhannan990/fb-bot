@@ -1,3 +1,4 @@
+blob bd813eabc9-ef3cb243-r previews/reels3/tpl-h-bohlin-belt.mp4
 {"file": "tpl-h-bohlin-belt.mp4", "dur": 27.79, "fps": 24.0, "frames": 667, "res_med": -0.69, "soft_frac": 0.027, "luma_med": 132.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.66, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 5.79, "first_s_cut": true, "shots": 10, "avg_shot_s": 2.78, "flicker_max": 25.0, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -18.6, "pass": true}
 PASS tpl-h-bohlin-belt.mp4
   - warn FLICKER: brightness jump 25.0 without a cut

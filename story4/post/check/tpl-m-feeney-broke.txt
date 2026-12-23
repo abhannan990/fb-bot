@@ -1,3 +1,4 @@
+blob 4d99afa078-ef3cb243-r previews/reels3/tpl-m-feeney-broke.mp4
 {"file": "tpl-m-feeney-broke.mp4", "dur": 25.79, "fps": 24.0, "frames": 619, "res_med": -0.66, "soft_frac": 0.029, "luma_med": 152.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.68, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 5.47, "first_s_cut": true, "shots": 11, "avg_shot_s": 2.34, "flicker_max": 26.0, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -17.2, "pass": true}
 PASS tpl-m-feeney-broke.mp4
   - warn FLICKER: brightness jump 26.0 without a cut

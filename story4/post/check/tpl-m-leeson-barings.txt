@@ -1,3 +1,4 @@
+blob b01c79959c-ef3cb243-r previews/reels3/tpl-m-leeson-barings.mp4
 {"file": "tpl-m-leeson-barings.mp4", "dur": 28.0, "fps": 24.0, "frames": 672, "res_med": -0.74, "soft_frac": 0.009, "luma_med": 136.4, "dark_frac": 0.001, "black_run_s": 0.04, "noise_med": 0.64, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 10.51, "first_s_cut": true, "shots": 18, "avg_shot_s": 1.56, "flicker_max": 21.3, "ui_text_frac": 0.022, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -17.9, "pass": true}
 PASS tpl-m-leeson-barings.mp4
   - warn FLICKER: brightness jump 21.3 without a cut

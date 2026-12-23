@@ -1,2 +1,3 @@
+blob 8c151c1d92-ef3cb243-r previews/reels3/tpl-c-stomach-growl.mp4
 {"file": "tpl-c-stomach-growl.mp4", "dur": 27.12, "fps": 24.0, "frames": 651, "res_med": -0.66, "soft_frac": 0.009, "luma_med": 161.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.72, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 5.68, "first_s_cut": false, "shots": 14, "avg_shot_s": 1.94, "flicker_max": 16.0, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -17.3, "pass": true}
 PASS tpl-c-stomach-growl.mp4

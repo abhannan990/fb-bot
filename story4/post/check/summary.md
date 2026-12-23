@@ -48,6 +48,10 @@
 | cricket.json | tpl-c-kellogg-flakes | PASS |  |
 | cricket.json | tpl-c-nacho-anaya | PASS |  |
 | cricket.json | tpl-c-toothpaste-orange | PASS |  |
+| cricket.json | tpl-c-diemer-bubblegum | PASS |  |
+| cricket.json | tpl-c-lemon-mouth | PASS |  |
+| cricket.json | tpl-c-plunkett-teflon | PASS |  |
+| cricket.json | tpl-c-stomach-growl | PASS |  |
 | factory.json | gum-v3 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.7 s |
 | factory.json | bolt | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.27 s |
 | factory.json | sneeze | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN |
@@ -115,6 +119,11 @@
 | football.json | tpl-f-ilunga-freekick | PASS |  |
 | football.json | tpl-f-kaiser-never-played | PASS |  |
 | football.json | tpl-f-winded-diaphragm | PASS |  |
+| football.json | tpl-f-bruise-colours | PASS |  |
+| football.json | tpl-f-christmas-truce | PASS |  |
+| football.json | tpl-f-garrincha-legs | PASS |  |
+| football.json | tpl-f-jimmy-glass | PASS |  |
+| football.json | tpl-f-poll-three-yellows | PASS |  |
 | markets.json | cash-v2 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 38.12 s |
 | markets.json | burn-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.0 s |
 | markets.json | shred-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 7% of frames (words/banners run off screen); NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.0 s |
@@ -166,6 +175,12 @@
 | markets.json | tpl-m-sanders-kfc | PASS |  |
 | markets.json | tpl-m-thomas-password | PASS |  |
 | markets.json | tpl-m-wells-monte-carlo | PASS |  |
+| markets.json | tpl-m-feeney-broke | PASS |  |
+| markets.json | tpl-m-larson-whammy | PASS |  |
+| markets.json | tpl-m-leeson-barings | PASS |  |
+| markets.json | tpl-m-ratner-joke | PASS |  |
+| markets.json | tpl-m-selbee-lotto | PASS |  |
+| markets.json | tpl-m-winston-hope | PASS |  |
 | military-hold.json | sherman-iwo-wood-nails | PASS |  |
 | military-hold.json | sherman-spare-track-armour | PASS |  |
 | military-hold.json | sherman-lucky-iwo-jima | PASS |  |
@@ -202,6 +217,7 @@
 | military.json | sticky-bomb | PASS |  |
 | military.json | tank-sleep | PASS |  |
 | military.json | tiger131-lucky-shot | PASS |  |
+| military.json | super-pershing | PASS |  |
 | rich-or-broke.json | read-janitor-8m | PASS |  |
 | rich-or-broke.json | hetty-green | PASS |  |
 | rich-or-broke.json | lustig-eiffel | PASS |  |
@@ -260,6 +276,12 @@
 | whatif.json | tpl-h-defib-stop | PASS |  |
 | whatif.json | tpl-h-laennec-stethoscope | PASS |  |
 | whatif.json | tpl-h-postit-fry | PASS |  |
+| whatif.json | tpl-h-biro-ink | PASS |  |
+| whatif.json | tpl-h-bohlin-belt | PASS |  |
+| whatif.json | tpl-h-braille-awl | PASS |  |
+| whatif.json | tpl-h-kwolek-kevlar | PASS |  |
+| whatif.json | tpl-h-mri-magnet | PASS |  |
+| whatif.json | tpl-h-otis-rope | PASS |  |
 | queue.json | money-race | FAIL | WEAK HOOK; NO BLUNDER REVIEW; LOUDNESS -20.3 LUFS (want -14) |
 | queue.json | ball-escape | FAIL | NO BLUNDER REVIEW; LOUDNESS -18.3 LUFS (want -14) |
 | queue.json | glass-puzzle | PASS |  |
