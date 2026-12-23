@@ -1,0 +1,84 @@
+{
+ "title": "The Richest Man on the Titanic Couldn't Buy a Seat",
+ "duration": 23.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This boy worked in a cotton mill for one dollar twenty a week.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Andrew Carnegie had no money for books.",
+   "at": 3.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But a rich man let working boys borrow his books every Saturday.",
+   "at": 6.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Fifty years later, Andrew sold his steel company for three hundred million dollars.",
+   "at": 9.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then he gave almost all of it away.",
+   "at": 13.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He paid for about three thousand free libraries, for poor boys like him.",
+   "at": 16.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He wrote: the man who dies rich, dies disgraced.",
+   "at": 19.6,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.03
+  ]
+ },
+ "fx": {}
+}
