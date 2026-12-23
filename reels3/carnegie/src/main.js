@@ -74,18 +74,49 @@ const GOSPEL = paper(900, 900, (x, w, h) => {
   x.fillStyle = '#2a2219'; x.font = 'italic 600 48px Serif'; ['\u201cThe man who', 'dies thus rich', 'dies disgraced.\u201d'].forEach((l, i) => x.fillText(l, w / 2, 470 + i * 78));
   x.fillStyle = 'rgba(30,26,20,.3)'; for (let r = 0; r < 3; r++) x.fillRect(110, 720 + r * 34, 680 - (r % 2) * 90, 10); ILL(x, w, h);
 }, '#e9e2cf');
-const BOYP = paper(700, 860, (x, w, h) => { x.fillStyle = '#2a2219'; x.textAlign = 'center'; x.font = '700 44px Serif'; x.fillText('ANDREW CARNEGIE', w / 2, 120); x.font = '600 26px Mono'; x.fillText('BORN 1835 \u00b7 DUNFERMLINE', w / 2, 170); x.fillText('CAME TO AMERICA AT 12', w / 2, 220); ILL(x, w, h); }, '#ece2c8');
+// a cotton-mill bobbin (illustration): what the boy changed all day
+const BOBBIN = paper(700, 860, (x, w, h) => {
+  x.fillStyle = '#2a2219'; x.textAlign = 'center'; x.font = '700 44px Serif'; x.fillText('THE BOBBIN', w / 2, 100); x.font = '600 24px Mono'; x.fillText('COTTON MILL \u00b7 1848', w / 2, 144);
+  const cx = w / 2; x.fillStyle = '#b08a5a'; x.strokeStyle = '#2a2219'; x.lineWidth = 4;
+  x.beginPath(); x.ellipse(cx, 230, 150, 34, 0, 0, 7); x.fill(); x.stroke(); x.beginPath(); x.ellipse(cx, 690, 150, 34, 0, 0, 7); x.fill(); x.stroke();
+  x.fillStyle = '#efe9dc'; x.fillRect(cx - 110, 240, 220, 440); x.strokeRect(cx - 110, 240, 220, 440);
+  x.strokeStyle = 'rgba(60,50,40,.55)'; x.lineWidth = 2; for (let y = 252; y < 676; y += 9) { x.beginPath(); x.moveTo(cx - 108, y); x.lineTo(cx + 108, y + 5); x.stroke(); }
+  x.strokeStyle = '#2a2219'; x.lineWidth = 3; x.beginPath(); x.moveTo(cx + 110, 300); x.bezierCurveTo(cx + 200, 320, cx + 230, 420, cx + 300, 400); x.stroke();
+  x.fillStyle = '#2a2219'; x.font = '600 28px Serif'; x.fillText('12 hours a day', w / 2, 790); ILL(x, w, h);
+}, '#ece2c8');
+// where the money went (drawn ledger, real gifts)
+const GIFTS = paper(900, 980, (x, w, h) => {
+  x.fillStyle = '#2a2219'; x.textAlign = 'center'; x.font = '700 48px Serif'; x.fillText('WHERE IT WENT', w / 2, 116); x.font = '600 24px Mono'; x.fillText('ANDREW CARNEGIE \u00b7 1835-1919', w / 2, 158);
+  x.fillStyle = 'rgba(40,36,30,.4)'; x.fillRect(80, 190, w - 160, 3); x.fillStyle = '#2a2219';
+  [['Free libraries', '~3,000'], ['Carnegie Hall', '1891'], ['A science school', '1900'], ['Teachers\u2019 pensions', '1905'], ['A fund for peace', '1910']].forEach(([a, v], i) => {
+    x.textAlign = 'left'; x.font = '600 38px Serif'; x.fillText('\u2014  ' + a, 80, 290 + i * 120); x.textAlign = 'right'; x.font = '700 34px Mono'; x.fillText(v, w - 80, 290 + i * 120); });
+  ILL(x, w, h);
+}, '#efe6cf');
+// a Carnegie library front (illustration): "FREE TO THE PEOPLE"
+const LIBD = paper(1000, 760, (x, w, h) => {
+  x.fillStyle = '#2a2219'; x.textAlign = 'center'; x.font = '700 46px Serif'; x.fillText('PUBLIC LIBRARY', w / 2, 96); x.font = '600 24px Mono'; x.fillText('GIFT OF ANDREW CARNEGIE', w / 2, 136);
+  x.strokeStyle = '#2a2219'; x.lineWidth = 4; x.fillStyle = '#e4d8bc';
+  x.beginPath(); x.moveTo(250, 300); x.lineTo(500, 190); x.lineTo(750, 300); x.closePath(); x.fill(); x.stroke();
+  x.fillRect(250, 300, 500, 40); x.strokeRect(250, 300, 500, 40); x.fillStyle = '#2a2219'; x.font = '700 30px Serif'; x.fillText('FREE TO THE PEOPLE', w / 2, 330);
+  x.fillStyle = '#e4d8bc'; for (let c = 0; c < 4; c++) { x.fillRect(285 + c * 130, 340, 44, 260); x.strokeRect(285 + c * 130, 340, 44, 260); }
+  x.fillRect(120, 380, 130, 220); x.strokeRect(120, 380, 130, 220); x.fillRect(750, 380, 130, 220); x.strokeRect(750, 380, 130, 220);
+  x.lineWidth = 2; for (const X of [150, 780]) for (let r = 0; r < 2; r++) x.strokeRect(X, 410 + r * 90, 70, 60);
+  x.fillStyle = '#5a4a36'; x.fillRect(470, 470, 60, 130); x.fillStyle = '#d6c9aa'; for (let st = 0; st < 4; st++) { x.fillRect(220 - st * 20, 600 + st * 16, 560 + st * 40, 16); x.strokeRect(220 - st * 20, 600 + st * 16, 560 + st * 40, 16); }
+  ILL(x, w, h);
+}, '#ece2c8');
+const BOYP = BOBBIN;
+
 
 // ---------- the table: one row, 1000 apart ----------
 const O = {};
 function put(name, im, x, y, w, rot = 0, kind = 'photo') { O[name] = { im, x, y, w, h: w * im.height / im.width, rot, kind }; }
-put('mill', MILL, 0, 0, 600, -0.02, 'paper');
-if (A.boy) put('boy', A.boy, 1000, 0, 460, 0.03); else put('boy', BOYP, 1000, 0, 520, 0.03, 'paper');
-put('books', BOOKS, 2000, 0, 580, -0.02, 'paper');
-put('sale', SALE, 3000, 0, 560, 0.02, 'paper');
-put('old', A.old || BOYP, 4000, 0, 480, -0.02, A.old ? 'photo' : 'paper');
-if (A.lib) put('lib', A.lib, 5000, 0, 640, 0.02);
-put('gospel', GOSPEL, 6000, 0, 580, -0.02, 'paper');
+put('mill', MILL, 0, 0, 520, -0.02, 'paper');
+if (A.boy) put('boy', A.boy, 1000, 0, 460, 0.03); else put('boy', BOYP, 1000, 0, 460, 0.03, 'paper');
+put('books', BOOKS, 2000, 0, 520, -0.02, 'paper');
+put('sale', SALE, 3000, 0, 500, 0.02, 'paper');
+if (A.old) put('old', A.old, 4000, 0, 480, -0.02); else put('old', GIFTS, 4000, 0, 490, -0.02, 'paper');
+if (A.lib) put('lib', A.lib, 5000, 0, 640, 0.02); else put('lib', LIBD, 5000, 0, 600, 0.02, 'paper');
+put('gospel', GOSPEL, 6000, 0, 520, -0.02, 'paper');
 const ORDER = Object.keys(O);
 function at(name, u, v) { const o = O[name], c = Math.cos(o.rot), s = Math.sin(o.rot); const dx = (u - 0.5) * o.w, dy = (v - 0.5) * o.h; return [o.x + dx * c - dy * s, o.y + dx * s + dy * c]; }
 
@@ -228,23 +259,23 @@ const LIB = O.lib ? 'lib' : 'old';
 S[0] = { cam: (k, b) => keyed([[0, C('mill', 0.5, 0.38, 1.12, 0.02)], [1.8, C('mill', 0.5, 0.4, 1.15, 0)], [b.d, C('mill', 0.5, 0.42, 1.08, -0.01)]], k),
   draw(x, k, b) { hookText(x, 1, 'HE MADE $1.20 A WEEK', 'THEN GAVE IT ALL AWAY'); const tp = WT('dollar', b, 0.7); underline(x, 'mill', MR(3), 0.08, 0.92, seg(k, tp - 0.2, tp + 0.4)); stamp(x, '$1.20 A WEEK', seg(k, tp, tp + 0.3), W / 2, 680, -0.08, 54); } };
 // 1 Andrew Carnegie had no money for books
-S[1] = { cam: (k, b) => keyed([[0, C('mill', 0.5, 0.42, 1.08, -0.01)], [0.6, C('boy', 0.5, 0.42, 1.1, 0.03)], [b.d, C('boy', 0.5, 0.38, 1.2, 0.03)]], k),
-  draw(x, k, b) { nameCard(x, seg(k, 0.4, 0.7) * (1 - seg(k, 1.8, 2.0)), 'Andrew Carnegie', 'BOBBIN BOY \u00b7 AGE 12'); const tm = WT('money', b, 0.6); stamp(x, 'NO BOOKS', seg(k, tm, tm + 0.3), W / 2, 660, -0.07, 60); } };
+S[1] = { cam: (k, b) => keyed([[0, C('mill', 0.5, 0.42, 1.08, -0.01)], [0.45, C('boy', 0.5, 0.42, 1.1, 0.03)], [b.d, C('boy', 0.5, 0.38, 1.2, 0.03)]], k),
+  draw(x, k, b) { nameCard(x, seg(k, 0.4, 0.7) * (1 - seg(k, 2.2, 2.4)), 'Andrew Carnegie', 'BOBBIN BOY \u00b7 AGE 12'); const tm = WT('money', b, 0.6); stamp(x, 'NO BOOKS', seg(k, tm, tm + 0.3), W / 2, 660, -0.07, 60); } };
 // 2 a rich man let working boys borrow his books every Saturday
-S[2] = { cam: (k, b) => keyed([[0, C('boy', 0.5, 0.38, 1.2, 0.03)], [0.6, C('books', 0.5, 0.42, 1.02, -0.02)], [b.d, C('books', 0.5, 0.46, 1.1, -0.02)]], k),
+S[2] = { cam: (k, b) => keyed([[0, C('boy', 0.5, 0.38, 1.2, 0.03)], [0.45, C('books', 0.5, 0.42, 1.02, -0.02)], [b.d, C('books', 0.5, 0.46, 1.1, -0.02)]], k),
   draw(x, k, b) { const tw = WT('working', b, 0.5), ts = WT('saturday', b, 0.85); underline(x, 'books', (250 + 3 * 92 + 12) / 900, 0.25, 0.75, seg(k, tw, tw + 0.5)); underline(x, 'books', (250 + 4 * 92 + 12) / 900, 0.27, 0.73, seg(k, ts - 0.2, ts + 0.3)); } };
 // 3 fifty years later: sold his steel company for $300 million
-S[3] = { cam: (k, b) => keyed([[0, C('books', 0.5, 0.46, 1.1, -0.02)], [0.6, C('sale', 0.5, 0.42, 1.0, 0.02)], [b.d, C('sale', 0.5, 0.46, 1.08, 0.02)]], k),
+S[3] = { cam: (k, b) => keyed([[0, C('books', 0.5, 0.46, 1.1, -0.02)], [0.45, C('sale', 0.5, 0.42, 1.0, 0.02)], [b.d, C('sale', 0.5, 0.46, 1.08, 0.02)]], k),
   draw(x, k, b) { const tf = WT('three', b, 0.65); underline(x, 'sale', (680 + 12) / 980, 0.2, 0.8, seg(k, tf + 0.6, tf + 1.1)); counter(x, 110, 'SOLD FOR', lerp(0, 300000000, ss(seg(k, tf - 0.3, tf + 0.9))), seg(k, tf - 0.5, tf - 0.2)); } };
 // 4 then he gave almost all of it away
-S[4] = { cam: (k, b) => keyed([[0, C('sale', 0.5, 0.46, 1.08, 0.02)], [0.6, C('old', 0.5, 0.42, 1.1, -0.02)], [b.d, C('old', 0.5, 0.38, 1.22, -0.02)]], k),
+S[4] = { cam: (k, b) => keyed([[0, C('sale', 0.5, 0.46, 1.08, 0.02)], [0.45, C('old', 0.5, 0.42, 1.1, -0.02)], [b.d, C('old', 0.5, 0.38, 1.22, -0.02)]], k),
   draw(x, k, b) { const tg = WT('gave', b, 0.4); counter(x, 110, 'GIVEN AWAY', lerp(0, 350000000, ss(seg(k, tg - 0.1, tg + 1.0))), seg(k, tg - 0.3, tg)); stamp(x, 'ALMOST ALL OF IT', seg(k, tg + 0.5, tg + 0.8), W / 2, 640, -0.07, 50); } };
 // 5 about 3,000 free libraries, for poor boys like him
-S[5] = { cam: (k, b) => keyed([[0, C('old', 0.5, 0.38, 1.22, -0.02)], [0.6, C(LIB, 0.5, 0.42, 1.0, 0.02)], [b.d, C(LIB, 0.5, 0.46, 1.08, 0.02)]], k),
+S[5] = { cam: (k, b) => keyed([[0, C('old', 0.5, 0.38, 1.22, -0.02)], [0.45, C(LIB, 0.5, 0.42, 1.0, 0.02)], [b.d, C(LIB, 0.5, 0.46, 1.08, 0.02)]], k),
   draw(x, k, b) { const tt = WT('thousand', b, 0.4), tp = WT('poor', b, 0.8); tally(x, 110, 'FREE LIBRARIES', lerp(0, 3000, ss(seg(k, tt - 0.4, tt + 0.7))), seg(k, tt - 0.6, tt - 0.3));
-    if (O.lib) pinLabel(x, at('lib', 0.5, 0.55), 'A CARNEGIE LIBRARY', seg(k, 0.7, 1.6), 1, 90); stamp(x, 'FOR POOR BOYS', seg(k, tp - 0.3, tp), W / 2, 640, -0.06, 50); } };
+    if (A.lib) pinLabel(x, at('lib', 0.5, 0.55), 'A CARNEGIE LIBRARY', seg(k, 0.7, 1.6), 1, 90); else underline(x, 'lib', 346 / 760, 0.32, 0.68, seg(k, 0.8, 1.4)); stamp(x, 'FOR POOR BOYS', seg(k, tp - 0.3, tp), W / 2, 640, -0.06, 50); } };
 // 6 payoff: his own words; then glide back to the pay slip (callback) and hold
-S[6] = { cam: (k, b) => keyed([[0, C(LIB, 0.5, 0.46, 1.08, 0.02)], [0.6, C('gospel', 0.5, 0.44, 1.0, -0.02)], [1.9, C('gospel', 0.5, 0.5, 1.12, -0.02)], [2.8, C('mill', 0.5, 0.34, 1.0, -0.01)], [b.d, C('mill', 0.5, 0.32, 1.06, -0.01)]], k),
+S[6] = { cam: (k, b) => keyed([[0, C(LIB, 0.5, 0.46, 1.08, 0.02)], [0.45, C('gospel', 0.5, 0.44, 1.0, -0.02)], [1.9, C('gospel', 0.5, 0.5, 1.12, -0.02)], [2.8, C('mill', 0.5, 0.34, 1.0, -0.01)], [b.d, C('mill', 0.5, 0.32, 1.06, -0.01)]], k),
   draw(x, k, b) { const td = WT('disgraced', b, 0.8); underline(x, 'gospel', (470 + 2 * 78 + 14) / 900, 0.22, 0.78, seg(k, td - 0.3, td + 0.3));
     const e = seg(k, 2.6, 3.0); if (e <= 0) return;
     x.save(); x.globalAlpha = eout(e); x.textAlign = 'center'; plate(x, 40, 110, W - 80, 200); x.fillStyle = SIG; x.fillRect(40, 306, W - 80, 4);
