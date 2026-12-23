@@ -1,0 +1,55 @@
+{
+ "title": "The Player Booked Three Times in One Match",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Two yellow cards mean red, but not in this match.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It was Croatia against Australia at the 2006 World Cup.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Croatia's number three got a second yellow, and stayed on.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "In his notebook, referee Graham Poll had written the wrong team.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Australia had a number three as well.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The player got a third yellow before he saw red.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Poll was not given another match at that World Cup.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}

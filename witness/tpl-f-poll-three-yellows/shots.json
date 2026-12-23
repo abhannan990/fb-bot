@@ -1,0 +1,95 @@
+{
+ "story": "tpl-f-poll-three-yellows",
+ "res": [
+  720,
+  1280
+ ],
+ "canvas": [
+  1080,
+  1920
+ ],
+ "no_subs": true,
+ "fps": 24,
+ "end_card": 0.0,
+ "end_title": [
+  "",
+  ""
+ ],
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 3.0
+  },
+  {
+   "shot": 1,
+   "start": 3.0,
+   "dur": 4.4167
+  },
+  {
+   "shot": 2,
+   "start": 7.4167,
+   "dur": 3.4583
+  },
+  {
+   "shot": 3,
+   "start": 10.875,
+   "dur": 3.875
+  },
+  {
+   "shot": 4,
+   "start": 14.75,
+   "dur": 2.4167
+  },
+  {
+   "shot": 5,
+   "start": 17.1667,
+   "dur": 2.9583
+  },
+  {
+   "shot": 6,
+   "start": 20.125,
+   "dur": 5.2917
+  }
+ ],
+ "titles": [],
+ "sfx": {
+  "dies": [],
+  "dies_eng": [],
+  "air": [
+   [
+    0,
+    0
+   ],
+   [
+    25.4167,
+    0
+   ]
+  ],
+  "crackle": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "chimes": [],
+  "pa": 999,
+  "sad": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "sad_end": 0.0,
+  "hope": [],
+  "fade_in": 0.05
+ }
+}
