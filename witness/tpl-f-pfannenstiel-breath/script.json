@@ -1,0 +1,61 @@
+{
+ "title": "His Breathing Stopped Three Times Mid-Match",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This keeper stopped breathing three times in one match.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It was Boxing Day, and Lutz Pfannenstiel was playing in England.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A striker crashed into his chest.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "His lungs simply stopped working.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "On the grass, people pushed air back into him.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He stopped three times, and three times he came back.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Later, he was playing again.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "He went on to play on six continents.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
