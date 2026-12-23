@@ -141,7 +141,7 @@ f = area('fill', (5, -4, 1.5), (0, 0, 0), 6, 350, (1, 1, 1)); aim(f, (0, 0, 1))
 top = area('top', (0, 0, 7), (0, 0, 0), 8, 600, (1, 0.95, 0.9))
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0.004, 0.004, 0.005, 1)
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
-cam.data.lens = 40; cam.data.sensor_width = 36; cam.data.clip_start = 0.05
+cam.data.lens = 32 if W > H else 40; cam.data.sensor_width = 36; cam.data.clip_start = 0.05
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = S; sc.cycles.use_denoising = True
 sc.cycles.filter_width = 1.0; sc.render.resolution_x = W; sc.render.resolution_y = H; sc.render.film_transparent = False
 sc.view_settings.view_transform = 'AgX'; 
@@ -151,7 +151,7 @@ def lerp(a, b, u): return a + (b - a) * u
 def setcam(p, l):
     cam.location = V(p); cam.rotation_euler = (V(l) - cam.location).to_track_quat('-Z', 'Y').to_euler()
 def set_glow(m, v): m.node_tree.nodes['S'].outputs[0].default_value = v
-N = 96
+N = int(A.get('n' + SHOT, 96))
 for fr in range(FS, FE + 1):
     u = (fr - 1) / (N - 1)
     if SHOT == 'swap':
@@ -163,12 +163,18 @@ for fr in range(FS, FE + 1):
         FG.location = FG_HOME + DIR * ((1 - b) * 2.4)
         set_glow(CY, lerp(9.0, 4.0, ease((u - 0.8) / 0.2)))
         for o in FUEL: o.hide_render = True
-        setcam(P(lerp(7.6, 6.8, u), lerp(-4.4, -3.9, u), lerp(2.2, 2.0, u)), P(1.5, 0, 1.25))
+        setcam(P(lerp(7.6, 6.8, u), lerp(-4.4, -3.9, u), lerp(2.2, 2.0, u)), P(1.1 if W > H else 1.5, 0, 1.25))
+    elif SHOT == 'orbit':   # hero turn around the finished flame tank (long video), low camera, glow settles
+        BAR.hide_render = True; FG.location = FG_HOME
+        for o in FUEL: o.hide_render = True
+        set_glow(CY, 4.0)
+        ang = math.radians(lerp(-35, 55, ease(u))); r = lerp(9.6, 8.8, u)
+        setcam(P(r * math.cos(ang), -r * math.sin(ang) * 1.0, lerp(1.5, 1.9, u)), P(0.8, 0, 1.15))
     else:   # xray: side view, hull fades to ghost, tanks + pipe + flame gun glow
         BAR.hide_render = True; FG.location = FG_HOME
         x = ease((u - 0.12) / 0.3)
         for v in XR: v.outputs[0].default_value = 0.9 * x
         for o in FUEL: o.hide_render = x < 0.02
         set_glow(AM, lerp(0.0, 7.0, x)); set_glow(CY, lerp(2.0, 6.0, x))
-        setcam(P(lerp(1.0, 0.3, u), lerp(-11.0, -10.2, u), lerp(2.4, 2.2, u)), P(0.4, 0, 1.25))
+        setcam(P(lerp(1.0, 0.3, u), lerp(-11.0, -10.2, u), lerp(2.4, 2.2, u)), P(-0.15 if W > H else 0.4, 0, 1.2))
     sc.render.filepath = f'{OUT}{SHOT}_{fr:03d}.png'; bpy.ops.render.render(write_still=True)

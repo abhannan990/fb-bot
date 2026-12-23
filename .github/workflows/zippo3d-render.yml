@@ -52,6 +52,7 @@ jobs:
         with: { pattern: "frames-*", path: /tmp/fr, merge-multiple: true }
       - run: |
           sudo apt-get install -y -qq ffmpeg > /dev/null; mkdir -p previews/zippo3d; ls /tmp/fr | wc -l
-          for SH in swap xray; do ffmpeg -v error -y -framerate 24 -pattern_type glob -i "/tmp/fr/f_${SH}_*.png" -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p "previews/zippo3d/$SH.mp4"; done
+          D=previews/$(jq -r .name zippo3d/job.json); mkdir -p $D
+          for SH in $(jq -r '.shots[].shot' zippo3d/job.json); do ffmpeg -v error -y -framerate 24 -pattern_type glob -i "/tmp/fr/f_${SH}_*.png" -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p "$D/$SH.mp4"; done
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --sparse previews/zippo3d && git commit -qm "zippo3d renders [skip ci]" && for i in 1 2 3 4; do git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i*5)); done
+          git add --sparse previews && git commit -qm "zippo3d renders [skip ci]" && for i in 1 2 3 4; do git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i*5)); done
