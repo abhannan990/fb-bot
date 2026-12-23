@@ -1,0 +1,84 @@
+{
+ "title": "Bankrupt and Arrested at 31. Then Came Ketchup.",
+ "duration": 22.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "In eighteen seventy five, Henry Heinz went bankrupt at thirty one.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "He had even mortgaged his father's brickyard.",
+   "at": 3.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then he was falsely accused, and arrested. It made the papers.",
+   "at": 6.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So he wrote down every debt, and called the list his Debt of Honor.",
+   "at": 9.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Out of his own pay, he paid back his share, with interest.",
+   "at": 13.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "And at the new family company, he tried one new product.",
+   "at": 16.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Tomato ketchup. Today, his name is on the bottle.",
+   "at": 19.2,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.03
+  ]
+ },
+ "fx": {}
+}
