@@ -21,9 +21,9 @@ const WD = (w, i, f = 0.3) => (WORD && WORD[w] != null ? WORD[w] - B(i) : D(i) *
 export const LABELS = [];
 const backOut = (v, s = 1.5) => { v = clamp(v); const c3 = s + 1; return 1 + c3 * (v - 1) ** 3 + s * (v - 1) ** 2; };
 const addShake = (c, t, amp, seed = 0) => { const s = shake(t, amp, seed); c.position.x += s[0]; c.position.y += s[1]; c.position.z += s[2]; };
-const HOOK = (W, H, t, a = 'ALWAYS<br>FIRST?', col = '#ffd84a') => `<div style="position:absolute;left:0;right:0;top:${H * 0.08}px;text-align:center;font:900 ${W > H ? 64 : 78}px/1.02 Lab;color:${col};-webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:0 6px 20px rgba(0,0,0,.6);transform:scale(${1.22 - 0.22 * backOut(range(t, 0, 0.35))})">${a}</div>`;
+const HOOK = (W, H, t, a = 'ALWAYS<br>FIRST?', col = '#ffd84a') => `<div style="position:absolute;left:0;right:0;top:${H * 0.08}px;text-align:center;font:900 ${W > H ? 64 : 68}px/1.02 Lab;color:${col};-webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:0 6px 20px rgba(0,0,0,.6);transform:scale(${1.22 - 0.22 * backOut(range(t, 0, 0.35))})">${a}</div>`;
 const DAY = (o = {}) => ({ exposure: 1.25, bloom: 0.4, ...o });
-const BIG = (H, txt, t, col = '#ffd84a') => `<div style="position:absolute;left:0;right:0;top:${H * 0.28}px;text-align:center;font:900 78px/1 Lab;color:${col};-webkit-text-stroke:7px #000;paint-order:stroke fill;transform:scale(${1.25 - 0.25 * backOut(range(t, 0, 0.3))})">${txt}</div>`;
+const BIG = (H, txt, t, col = '#ffd84a') => `<div style="position:absolute;left:0;right:0;top:${H * 0.28}px;text-align:center;font:900 70px/1 Lab;color:${col};-webkit-text-stroke:7px #000;paint-order:stroke fill;transform:scale(${1.25 - 0.25 * backOut(range(t, 0, 0.3))})">${txt}</div>`;
 
 // plain explainer tag: dot on the 3D point, line, solid label box (readable at phone size)
 let TT = 0;   // shot-local time, set at the top of every update (drives the motion graphics)
@@ -132,7 +132,7 @@ function s_pf({ makeStage, W, H }) {
   const c = cam(W > H ? 30 : 36); const d = D(1); const tp = WD('panzerfaust@l2', 1, 0.6);
   return { scene: w.scene, camera: c, update(t) { TT = t; const u = easeInOut(range(t, 0, d)); const a = lerp(0.9, 1.5, u), r = lerp(1.6, 1.25, u);
     place(c, [hw.x + Math.cos(a) * r, fy + lerp(0.55, 0.35, u), hw.z + Math.sin(a) * r], [lerp(0, hw.x, 0.6), fy + 0.02, lerp(0, hw.z, 0.6)]); addShake(c, t, 0.05, 2);
-    return LOOK({ exposure: 1.1, gfx: (t < tp - 0.2 ? BIG(H, 'AFRAID OF ONE WEAPON', t + 0.3, '#ffffff') : BIG(H, 'PANZERFAUST', t - tp + 0.2, '#ff6a3a')) + (t > tp + 0.3 ? TAG(c, W, H, hw, 'ANTI-TANK WARHEAD', -40, -170, '#ffd400', tp + 0.3) : '') });
+    return LOOK({ exposure: 1.1, gfx: (t < tp - 0.2 ? HOOK(W, H, t + 0.3, 'AFRAID OF<br>ONE WEAPON', '#ffffff') : HOOK(W, H, t - tp + 0.2, 'PANZERFAUST', '#ff6a3a')) + (t > tp + 0.3 ? TAG(c, W, H, hw, 'ANTI-TANK WARHEAD', -40, -170, '#ffd400', tp + 0.3) : '') });
   } };
 }
 // 2 one man, one tank: a German crouches in the hedge with a Panzerfaust; a plain Sherman rolls past; flash, the rocket streaks, a hit on the side
@@ -146,7 +146,7 @@ function s_one({ makeStage, W, H }) {
     const hp = V(x + E2.sg * 0.5, w.hAt(x, -2) + 1.1, -2 + 1.35); tr.l.geometry; const k = range(t, fire, hit); if (t > fire && t < hit) { const a = p.headPos().add(V(0, -0.1, -0.4)); tr.set(k); tr.l.geometry.attributes.position.setXYZ(0, lerp(a.x, hp.x, Math.max(0, k - 0.2)), lerp(a.y, hp.y, Math.max(0, k - 0.2)), lerp(a.z, hp.z, Math.max(0, k - 0.2))); tr.l.geometry.attributes.position.setXYZ(1, lerp(a.x, hp.x, k), lerp(a.y, hp.y, k), lerp(a.z, hp.z, k)); tr.l.geometry.attributes.position.needsUpdate = true; tr.l.visible = true; } else tr.l.visible = false;
     bm.g.position.copy(hp).add(V(0, -1.1, 0)); bm.set(t - hit); sm.position.set(hp.x, 0, hp.z); sm.visible = t > hit + 0.3; drift(sm, t, 0.4, 2.5);
     const u = easeInOut(range(t, 0, d)); place(c, [lerp(-4.0, -3.6, u), w.hAt(0, 7) + 1.6, lerp(11.6, 11.0, u)], [lerp(-2.0, 0.5, u), 0.9, 0]); addShake(c, t, t > hit && t < hit + 0.5 ? 0.6 : 0.1, 3);
-    return LOOK({ gfx: t > hit - 0.1 ? BIG(H, 'ONE MAN, ONE TANK', t - hit + 0.1, '#ff6a3a') : '' });
+    return LOOK({ gfx: t > hit - 0.1 ? BIG(H, 'ONE MAN,<br>ONE TANK', t - hit + 0.1, '#ff6a3a') : '' });
   } };
 }
 // 3 walls of sand: GIs lift, bags drop onto the hull one by one; counter to 170, then 3 TONS
@@ -178,9 +178,9 @@ function s_weight({ makeStage, W, H }) {
   const w = field(makeStage, { az: 2.3, flats: [[0, 0, 18]], seed: 9 }); const T = sher(w, -2, 0, 0.0); const S = sandbags(T); const E = ends(T); const b = T.userData.b;
   const eng = V(E.r + E.sg * 1.1, 1.0, 0); const gm = new THREE.MeshBasicMaterial({ color: 0xff3a1a, transparent: true, opacity: 0, depthTest: false, toneMapped: false }); const G = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.8, 1.4), gm); G.position.copy(eng); G.renderOrder = 10; G.userData.noClip = true; T.add(G);
   const sm = smk(w, T.localToWorld(V(E.r + E.sg * 0.6, b.max.y * 0.62, 0)), { n: 10, color: 0x4a4846 }); const c = cam(W > H ? 34 : 40); const d = D(5); const tp = WD('patton@l6', 5, 0.2), te = WD('engines@l6', 5, 0.8);
-  return { scene: w.scene, camera: c, update(t) { TT = t; S.set(1); const x = -2 + t * 0.35; T.position.x = x; T.position.y = w.hAt(x, 0) - 0.04 - 0.02 * Math.sin(t * 9); T.updateMatrixWorld(true); sm.position.x = x + 2; drift(sm, t, 0.35, 2.4); gm.opacity = t > te - 0.4 ? 0.45 + 0.25 * Math.sin(t * 12) : 0;
+  return { scene: w.scene, camera: c, update(t) { TT = t; S.set(1); const x = -2 + t * 0.35; T.position.x = x; T.position.y = w.hAt(x, 0) - 0.04 - 0.02 * Math.sin(t * 9); T.updateMatrixWorld(true); sm.position.x = x + 2; drift(sm, t, 0.35, 2.4); gm.opacity = 0;
     const u = easeInOut(range(t, 0, d)); const f = T.localToWorld(V(E.f + lerp(6.5, 5.0, u), 0, lerp(5.5, 4.4, u))); const l = T.localToWorld(V(E.f - 2.6, 1.0, 0)); place(c, [f.x, w.hAt(0, 0) + 2.6, f.z], [l.x, l.y, l.z]); addShake(c, t, 0.12, 6);
-    return LOOK({ gfx: (t > tp - 0.2 && t < te - 0.4 ? BIG(H, 'PATTON:<br>TOO HEAVY', t - tp + 0.2, '#ffffff') : '') + (t > te - 0.4 ? BIG(H, 'ENGINES WORN OUT', t - te + 0.4, '#ff6a3a') : '') });
+    return LOOK({ gfx: (t > tp - 0.2 && t < te - 0.4 ? BIG(H, 'PATTON:<br>TOO HEAVY', t - tp + 0.2, '#ffffff') : '') + (t > te - 0.4 ? BIG(H, 'ENGINES<br>WORN OUT', t - te + 0.4, '#ff6a3a') : '') });
   } };
 }
 // 6 the fix: a burnt-out wreck behind, a steel plate cut from it now on the Sherman's side; a GI welds, sparks fly; end title
