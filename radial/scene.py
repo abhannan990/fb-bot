@@ -331,7 +331,7 @@ EL=[o for o in COL.objects if o.type=='LIGHT' and o not in TL and o.parent!=ENG]
 sc.render.engine='CYCLES'; cy=sc.cycles; cy.device='CPU'; cy.samples=int(A.get('spp','32')); cy.use_adaptive_sampling=True; cy.adaptive_threshold=.03; cy.use_denoising=True; cy.denoiser='OPENIMAGEDENOISE'; cy.max_bounces=5; cy.diffuse_bounces=2; cy.glossy_bounces=4; cy.volume_bounces=0; cy.transparent_max_bounces=24; cy.sample_clamp_indirect=4; cy.caustics_reflective=False; cy.caustics_refractive=False
 sc.render.resolution_x=1080; sc.render.resolution_y=1920; sc.render.resolution_percentage=int(A.get('pct','100')); sc.render.film_transparent=False; sc.view_settings.view_transform=A.get('vt','Khronos_PBR_Neutral').replace('_',' '); sc.view_settings.look='AgX - Medium High Contrast' if A.get('vt','Khronos_PBR_Neutral')=='AgX' else 'None'; sc.view_settings.exposure=float(A.get('ev','0')); sc.render.fps=30; sc.render.use_persistent_data=True
 sc.render.image_settings.file_format='PNG'
-fr=eval(A['frames']) if 'frames' in A else range(int(A['fs']),int(A['fe'])+1)
+fr=[] if 'dump' in A else eval(A['frames']) if 'frames' in A else range(int(A['fs']),int(A['fe'])+1)
 if 'dump' in A:
     import json
     from bpy_extras.object_utils import world_to_camera_view as wc
