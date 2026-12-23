@@ -1,0 +1,57 @@
+name: Zippo flame-tank studio render (Cycles)
+# Push zippo3d/job.json -> zippo3d/scene.py shots over N runners -> previews/zippo3d/<shot>.mp4 (one mp4 per shot)
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["zippo3d/job.json"]
+permissions: { contents: write }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { parts: "${{ steps.p.outputs.parts }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: zippo3d }
+      - id: p
+        run: echo "parts=$(python3 -c 'import json; print(json.dumps(list(range(json.load(open("zippo3d/job.json"))["parts"]))))')" >> $GITHUB_OUTPUT
+  render:
+    needs: plan
+    strategy: { fail-fast: false, matrix: { part: "${{ fromJson(needs.plan.outputs.parts) }}" } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "zippo3d\nstory3/assets/sketchfab/m4a3_sherman_tosh.glb", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 > /dev/null || true
+          pip install -q "bpy==5.3.*"
+      - name: Render part
+        run: |
+          mkdir -p /tmp/frames
+          python3 - <<'PY' > /tmp/todo.txt
+          import json; j=json.load(open('zippo3d/job.json')); P=${{ matrix.part }}; N=j['parts']
+          fr=[(s['shot'],i) for s in j['shots'] for i in range(1,s['n']+1)]; T=len(fr); mine=fr[P*T//N:(P+1)*T//N]
+          from itertools import groupby
+          for sh,g in groupby(mine,key=lambda x:x[0]):
+              g=list(g); print(sh,g[0][1],g[-1][1], j['args'])
+          PY
+          cat /tmp/todo.txt
+          while read SH A B ARGS; do python zippo3d/scene.py -- f=story3/assets/sketchfab/m4a3_sherman_tosh.glb shot=$SH fs=$A fe=$B o=/tmp/frames/f_ $ARGS 2>&1 | grep -E "Saved|Error|Traceback|line " | tail -5; done < /tmp/todo.txt
+          ls /tmp/frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "frames-${{ matrix.part }}", path: /tmp/frames, retention-days: 3 }
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: zippo3d }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", path: /tmp/fr, merge-multiple: true }
+      - run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null; mkdir -p previews/zippo3d; ls /tmp/fr | wc -l
+          for SH in swap xray; do ffmpeg -v error -y -framerate 24 -pattern_type glob -i "/tmp/fr/f_${SH}_*.png" -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p "previews/zippo3d/$SH.mp4"; done
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse previews/zippo3d && git commit -qm "zippo3d renders [skip ci]" && for i in 1 2 3 4; do git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i*5)); done

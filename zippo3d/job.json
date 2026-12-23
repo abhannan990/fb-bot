@@ -1,0 +1,1 @@
+{"name": "zippo3d", "parts": 12, "args": "w=1080 h=1920 s=40", "shots": [{"shot": "swap", "n": 96}, {"shot": "xray", "n": 96}]}
