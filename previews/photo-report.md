@@ -1,6 +1,6 @@
 # Photos and logos for upcoming matches
 
-Checked 2026-12-23 13:39 UTC. To fix a missing photo, put a picture named after the player (e.g. `finn-allen.jpg`) in `assets/players/`. To fix a missing logo, put `team-name.png` in `assets/logos/`.
+Checked 2026-12-23 22:52 UTC. To fix a missing photo, put a picture named after the player (e.g. `finn-allen.jpg`) in `assets/players/`. To fix a missing logo, put `team-name.png` in `assets/logos/`.
 
 ## Melbourne Renegades v Hobart Hurricanes
 Starts 2026-12-24T08:15:00Z
