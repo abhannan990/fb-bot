@@ -1,0 +1,41 @@
+{
+ "title": "Bankrupt and Arrested at 31. Then Came Ketchup.",
+ "fit_to": "previews/witness/heinz/timeline.json",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "In eighteen seventy five, Henry Heinz went bankrupt at thirty one."
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "He had even mortgaged his father's brickyard."
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then he was falsely accused, and arrested. It made the papers."
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So he wrote down every debt, and called the list his Debt of Honor."
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Out of his own pay, he paid back his share, with interest."
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "And at the new family company, he tried one new product."
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Tomato ketchup. Today, his name is on the bottle."
+  }
+ ]
+}
