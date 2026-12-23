@@ -5,6 +5,7 @@ script22.json = the same fields as script.json (lines with id, who, text, at, pr
   "speed": 1.08                 how much faster than the raw voice (1.08 = our reel pace)
   "fit_to": "<timeline.json>"   re-voice a finished reel: every line goes on the old line's start time and length
   line "say"                    respelled text for the voice when it says a word wrong ("woar" for "wore"); captions keep "text"
+  line "style"                  tone of that line: serious (default), normal, thinking, happy, excited or shout
 Every line is checked with speech recognition; a line with a wrong word is recorded again (4 seeds, best one kept).
 Writes OUT_DIR/voice.flac + voice.mp3 + timeline.json (24 kHz mono, same shape as witness/voice.py) and lines/<id>.wav."""
 import difflib, json, os, re, subprocess, sys
@@ -60,7 +61,7 @@ def record(engine, asr, line, folder, want=None):
     best = None
     for seed in (697, 11, 42, 5):
         path = folder / f"{line['id']}_{seed}.wav"
-        engine.generate(line.get("say", line["text"]), voice=VOICE, style=STYLE, seed=seed, best_of=4, output=path)
+        engine.generate(line.get("say", line["text"]), voice=VOICE, style=line.get("style", STYLE), seed=seed, best_of=4, output=path)
         audio = load(path)
         said = " ".join(w.word.strip() for w in heard(asr, audio))
         match = difflib.SequenceMatcher(None, plain(line["text"]), plain(said)).ratio()
@@ -84,7 +85,7 @@ def word_times(text, start, length):
 
 def main(caramel_dir, script_path, out_dir):
     sys.path.insert(0, str(Path(caramel_dir).resolve()))
-    from caramel import CaramelEngine
+    from caramel import STYLES, CaramelEngine
     from faster_whisper import WhisperModel
 
     out = Path(out_dir).resolve()
@@ -92,6 +93,9 @@ def main(caramel_dir, script_path, out_dir):
     (out / "lines").mkdir(exist_ok=True)
     script = json.loads(Path(script_path).read_text())
     old = {l["id"]: l for l in json.loads(Path(script["fit_to"]).read_text())["lines"]} if script.get("fit_to") else {}
+    unknown = {l["style"] for l in script["lines"] if "style" in l} - set(STYLES)
+    if unknown:
+        raise SystemExit(f"unknown style {sorted(unknown)}, use one of {sorted(STYLES)}")
     engine, asr = CaramelEngine(), WhisperModel("medium.en", device="cpu", compute_type="int8")
 
     track, timeline, t, wrong = [], [], 0.0, []
@@ -113,7 +117,7 @@ def main(caramel_dir, script_path, out_dir):
         track.append(audio)
         t += length
         late = f"  LATE {t - was['end']:.2f}s" if old and t - was["end"] > 0.1 else ""
-        print(f"{line['id']:4s} {timeline[-1]['start']:7.2f}-{t:7.2f} speed {speed:.2f} match {match:.2f}{late}  {said}", flush=True)
+        print(f"{line['id']:4s} {timeline[-1]['start']:7.2f}-{t:7.2f} {line.get('style', STYLE)} speed {speed:.2f} match {match:.2f}{late}  {said}", flush=True)
         if match < 1:
             wrong.append(line["id"])
         if not old:
