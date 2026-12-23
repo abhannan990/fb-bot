@@ -9,18 +9,19 @@ import json, os
 H = os.path.dirname(os.path.abspath(__file__))
 N = 'narrator'
 BEATS = [
-    (0, 4.0, 'In eighteen seventy three, Frank Woolworth worked three months for free, just to get a job in a shop.'),
-    (1, 2.8, 'His boss said he was too green to sell.'),
-    (2, 3.6, 'Then the shop tried a table where everything cost five cents. It was a hit.'),
-    (3, 3.4, 'So he opened his own five cent store. Within months, it failed.'),
-    (4, 3.8, 'He tried again in Lancaster. On the first day, he sold a hundred and twenty eight dollars.'),
-    (5, 3.0, 'Thirty four years later, he built the tallest building in the world.'),
-    (6, 3.6, 'And he paid for all of it, thirteen and a half million dollars, in cash.'),
+    # (shot, dur, text, tone) tones = Caramel-2 styles; the voice follows the story: struggle -> hit -> failure -> comeback -> triumph
+    (0, 4.0, 'In eighteen seventy three, Frank Woolworth worked three months for free, just to get a job in a shop.', 'serious'),
+    (1, 2.8, 'His boss said he was too green to sell.', 'thinking'),
+    (2, 3.6, 'Then the shop tried a table where everything cost five cents. It was a hit.', 'happy'),
+    (3, 3.4, 'So he opened his own five cent store. Within months, it failed.', 'serious'),
+    (4, 3.8, 'He tried again in Lancaster. On the first day, he sold a hundred and twenty eight dollars.', 'excited'),
+    (5, 3.0, 'Thirty four years later, he built the tallest building in the world.', 'excited'),
+    (6, 3.6, 'And he paid for all of it, thirteen and a half million dollars, in cash.', 'excited'),
 ]
 beats, lines, t = [], [], 0.0
-for i, (shot, dur, text) in enumerate(BEATS):
+for i, (shot, dur, text, tone) in enumerate(BEATS):
     beats.append({'shot': shot, 'start': round(t, 3), 'dur': dur})
-    lines.append({'id': f'l{i + 1}', 'who': N, 'text': text, 'at': round(t + (0.1 if i == 0 else 0), 3), 'post': 0.05})
+    lines.append({'id': f'l{i + 1}', 'who': N, 'text': text, 'style': tone, 'at': round(t + (0.1 if i == 0 else 0), 3), 'post': 0.05})
     t += dur
 TL = os.path.join(H, '..', '..', 'previews', 'witness', 'wool', 'timeline.json')
 if os.path.exists(TL):   # real voice timing -> every beat starts where its line starts (frame grid), 2.4 s end hold
