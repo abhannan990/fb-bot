@@ -1,0 +1,84 @@
+{
+ "title": "This Sherman Had No Cannon. It Shot Fire.",
+ "duration": 25.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This Sherman has no cannon. It shoots fire.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 11
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Iwo Jima, nineteen forty-five. Japanese soldiers are hiding in eleven miles of tunnels and caves.",
+   "at": 2.6,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Shells hit the rock, and the men inside just wait.",
+   "at": 7.0,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So Navy Seabees pull out the tank's cannon, and put a flamethrower in its place.",
+   "at": 9.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It throws burning fuel over a hundred yards, deep into the caves.",
+   "at": 13.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Soon, Marines would not attack a cave until a flame tank showed up.",
+   "at": 17.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "One Marine captain said this tank, more than any other weapon, won the battle.",
+   "at": 20.8,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.05
+  ]
+ },
+ "fx": {}
+}
