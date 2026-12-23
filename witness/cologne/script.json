@@ -1,0 +1,84 @@
+{
+ "title": "The Lucky Shot That Captured a Tiger Tank",
+ "duration": 23.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "In nineteen forty-five, this tank duel was filmed in front of Cologne Cathedral.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "A German Panther had just knocked out two American Shermans.",
+   "at": 3.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then a new Pershing rolled in. Its gunner was Clarence Smoyer, age twenty-one.",
+   "at": 6.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He fired first. Three hits. The Panther burned.",
+   "at": 10.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "An Army cameraman filmed it, and the world saw it.",
+   "at": 12.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Sixty-eight years later, Clarence came back to Cologne. He met a German tank man from that same fight.",
+   "at": 15.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He told him: the war is over. Now we can be friends.",
+   "at": 20.0,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "bm_george",
+   1.12
+  ]
+ },
+ "fx": {}
+}
