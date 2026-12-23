@@ -1,0 +1,23 @@
+name: Public-domain footage finder
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["research/pdvid/query.txt"]
+permissions: { contents: write }
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: research/pdvid, fetch-depth: 1 }
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg fonts-dejavu-core >/dev/null && pip install -q requests
+      - run: |
+          git fetch -q --depth=1 origin media-pd-footage && git worktree add -q /tmp/media FETCH_HEAD || { mkdir -p /tmp/media; }
+          mkdir -p /tmp/media/out; cp research/pdvid/query.txt research/pdvid/fetch.py /tmp/media/
+          cd /tmp/media && python fetch.py
+      - run: |
+          cd /tmp/media; [ -e .git ] || git init -q
+          git config user.name "research-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -q -B media-pd-footage; git add out query.txt; git commit -qm "pd footage [skip ci]" || true
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:media-pd-footage
