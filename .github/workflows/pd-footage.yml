@@ -19,5 +19,5 @@ jobs:
       - run: |
           cd /tmp/media; [ -e .git ] || git init -q
           git config user.name "research-bot"; git config user.email "actions@users.noreply.github.com"
-          git checkout -q -B media-pd-footage; git add out query.txt; git commit -qm "pd footage [skip ci]" || true
+          git checkout -q -B media-pd-footage; git add --sparse out query.txt; git commit -qm "pd footage [skip ci]" || true
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:media-pd-footage

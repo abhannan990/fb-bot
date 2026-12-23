@@ -9,3 +9,4 @@ cut: NPC-11028 250 420 iwo_bw_tankslit
 cut: NPC-11028 375 415 iwo_bw_crew
 cut: NPC-11022 270 330 oki_bw_periscope
 cut: NPC-11022 515 545 oki_bw_flame
+# rerun 1933
