@@ -3,13 +3,55 @@
  "subs": "12",
  "videos": [
   {
+   "id": "6BvGcZL31mQ",
+   "title": "Isaac Newton Lost a Fortune on Shares #shorts",
+   "published": "2026-12-22T13:12:13Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "66",
+   "likes": "1",
+   "dur": "PT28S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "wPW8HOpgJzM",
+   "title": "Monopoly's Real Inventor Got Just $500 #shorts",
+   "published": "2026-12-22T09:09:21Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "12",
+   "likes": "0",
+   "dur": "PT30S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
    "id": "I5mdkSM5e8Y",
    "title": "The Con Man Who Sold the Eiffel Tower #shorts",
    "published": "2026-12-22T04:28:11Z",
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "18",
+   "views": "12",
    "likes": "0",
    "dur": "PT27S",
    "status": {
@@ -30,8 +72,8 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "1",
-   "likes": "0",
+   "views": "5",
+   "likes": "1",
    "dur": "PT29S",
    "status": {
     "privacyStatus": "public",
@@ -51,7 +93,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "51",
+   "views": "52",
    "likes": "0",
    "dur": "PT29S",
    "status": {
@@ -72,7 +114,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "13",
+   "views": "14",
    "likes": "0",
    "dur": "PT29S",
    "status": {
@@ -93,7 +135,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "10",
+   "views": "9",
    "likes": "0",
    "dur": "PT28S",
    "status": {
@@ -114,7 +156,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "25",
+   "views": "28",
    "likes": "0",
    "dur": "PT29S",
    "status": {
@@ -198,8 +240,8 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "926",
-   "likes": "9",
+   "views": "937",
+   "likes": "10",
    "dur": "PT26S",
    "status": {
     "privacyStatus": "public",
@@ -219,7 +261,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "911",
+   "views": "916",
    "likes": "8",
    "dur": "PT29S",
    "status": {
@@ -240,7 +282,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "963",
+   "views": "972",
    "likes": "13",
    "dur": "PT30S",
    "status": {
@@ -261,7 +303,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "978",
+   "views": "977",
    "likes": "4",
    "dur": "PT24S",
    "status": {
@@ -282,7 +324,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "1061",
+   "views": "1063",
    "likes": "12",
    "dur": "PT27S",
    "status": {
@@ -303,7 +345,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "260",
+   "views": "261",
    "likes": "1",
    "dur": "PT27S",
    "status": {
@@ -555,7 +597,7 @@
    "cat": "27",
    "tags": 7,
    "lang": "en",
-   "views": "1120",
+   "views": "1125",
    "likes": "20",
    "dur": "PT31S",
    "status": {
@@ -576,7 +618,7 @@
    "cat": "27",
    "tags": 7,
    "lang": "en",
-   "views": "1223",
+   "views": "1224",
    "likes": "21",
    "dur": "PT30S",
    "status": {
@@ -660,7 +702,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1288",
+   "views": "1289",
    "likes": "27",
    "dur": "PT33S",
    "status": {
@@ -849,7 +891,7 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "1325",
+   "views": "1326",
    "likes": "31",
    "dur": "PT39S",
    "status": {
@@ -1008,48 +1050,6 @@
     "license": "youtube",
     "embeddable": true,
     "publicStatsViewable": true
-   }
-  },
-  {
-   "id": "_L3vCAa5rgY",
-   "title": "Bitcoin Live $47,519 | Crypto & Gold Prices 24/7, Live Charts, Market News",
-   "published": "2026-12-09T19:27:36Z",
-   "cat": "17",
-   "tags": 20,
-   "lang": "en-US",
-   "views": "0",
-   "likes": "0",
-   "dur": "PT40M14S",
-   "status": {
-    "privacyStatus": "public",
-    "uploadStatus": "processed",
-    "madeForKids": false,
-    "selfDeclaredMadeForKids": false,
-    "containsSyntheticMedia": null,
-    "license": "youtube",
-    "embeddable": false,
-    "publicStatsViewable": false
-   }
-  },
-  {
-   "id": "0AMlc0Q0crs",
-   "title": "Bitcoin Live $48,346 | Crypto, Gold, Forex & Oil Prices 24/7, Live Charts, Market News",
-   "published": "2026-12-09T19:23:08Z",
-   "cat": "17",
-   "tags": 27,
-   "lang": "en-US",
-   "views": "1",
-   "likes": "0",
-   "dur": "PT5H44M57S",
-   "status": {
-    "privacyStatus": "public",
-    "uploadStatus": "processed",
-    "madeForKids": false,
-    "selfDeclaredMadeForKids": false,
-    "containsSyntheticMedia": null,
-    "license": "youtube",
-    "embeddable": false,
-    "publicStatsViewable": false
    }
   }
  ],
