@@ -1,0 +1,84 @@
+{
+ "title": "He Lost His Hit Cartoon. So He Drew a Mouse.",
+ "duration": 22.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "At twenty one, Walt Disney's first cartoon studio went bankrupt.",
+   "at": 0.1,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 31
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "He went to Hollywood with forty dollars, and started again.",
+   "at": 3.4,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He made a hit cartoon: Oswald the Lucky Rabbit.",
+   "at": 6.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then in nineteen twenty eight, his producer took Oswald, and his animators too.",
+   "at": 9.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Disney did not own his own cartoon.",
+   "at": 13.2,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "On the train home, he started drawing a new character. A mouse.",
+   "at": 15.8,
+   "post": 0.05,
+   "emo": 0.8,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Later that year, the whole world met Mickey Mouse.",
+   "at": 19.2,
+   "post": 0.05,
+   "emo": 0.75,
+   "cfg": 0.35,
+   "seed": 7
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.03
+  ]
+ },
+ "fx": {}
+}
