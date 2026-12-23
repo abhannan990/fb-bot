@@ -1,0 +1,94 @@
+{
+ "title": "The Man Who Lived With No Heartbeat",
+ "duration": 25.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Doctors listened to this man's chest and heard no heartbeat at all.",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "But Craig Lewis was awake, and talking.",
+   "at": 3.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A rare disease had wrecked his heart. He had about twelve hours left.",
+   "at": 5.8,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So two Texas surgeons took his whole heart out.",
+   "at": 9.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "In its place, two small pumps with spinning blades.",
+   "at": 11.6,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 13
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "They don't beat. They push blood in one smooth, nonstop stream.",
+   "at": 14.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "His heart line went flat. No pulse at his wrist.",
+   "at": 17.8,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "He lived over a month like that. Put an ear to his chest, and you heard no beat. Just a hum.",
+   "at": 20.8,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 5
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "am_onyx",
+   1.0
+  ]
+ },
+ "fx": {}
+}
