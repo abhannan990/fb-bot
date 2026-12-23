@@ -199,9 +199,9 @@ BURST.position.copy(STC); BURST.userData.noClip = true; BURST.renderOrder = 9; H
 
 // ======================= office extras: magazine covers on the wall + paper stack + books =======================
 { const covers = [['#e8505b', '#2b2b6e'], ['#f6c445', '#c8323a'], ['#3a8fd8', '#ffffff'], ['#8a4a7a', '#ffd23f']];
-  covers.slice(0, 3).forEach(([bg, fg], i) => { const [c, x] = canvas(300, 400); x.fillStyle = bg; x.fillRect(0, 0, 300, 400); x.fillStyle = fg; x.font = `900 64px ${FONT}`; x.textAlign = 'center'; x.fillText('MODE', 150, 74);
+  covers.slice(0, 2).forEach(([bg, fg], i) => { const [c, x] = canvas(300, 400); x.fillStyle = bg; x.fillRect(0, 0, 300, 400); x.fillStyle = fg; x.font = `900 64px ${FONT}`; x.textAlign = 'center'; x.fillText('MODE', 150, 74);
     x.fillStyle = 'rgba(255,255,255,0.85)'; x.beginPath(); x.ellipse(150, 205, 52, 64, 0, 0, 6.3); x.fill(); x.fillRect(80, 265, 140, 135); x.fillStyle = fg; x.font = `700 26px ${FONT}`; x.fillText('PARIS 1995', 150, 380);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.48), new THREE.MeshStandardMaterial({ map: tx(c), roughness: 0.6 })); m.position.set(-0.55 + i * 0.42, 1.55, -1.38); lab.add(m); }); }
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.43), new THREE.MeshStandardMaterial({ map: tx(c), roughness: 0.6 })); m.position.set(-0.4 + i * 0.42, 1.55, -1.38); lab.add(m); }); }
 const DESK = V(1.0, 0.775, -1.0);
 const pageM = std(0xfbf8f0, { roughness: 0.9 });
 const STACK = new THREE.Group(); lab.add(STACK); STACK.position.set(0.95, 0.775, -0.92);
@@ -212,8 +212,8 @@ const coverTex = (() => { const [c, x] = canvas(420, 640); const g = x.createLin
   x.fillStyle = '#ff9f43'; x.beginPath(); x.ellipse(170, 450, 50, 34, -0.5, 0, 6.3); x.ellipse(250, 450, 50, 34, 0.5, 0, 6.3); x.fill(); x.fillStyle = '#fff'; x.font = `700 28px ${FONT}`; x.fillText('J.-D. BAUBY', 210, 590); return tx(c); })();
 const bookMats = [std(0xf4efe6), std(0xf4efe6), std(0xf4efe6), std(0xf4efe6), new THREE.MeshStandardMaterial({ map: coverTex, roughness: 0.5 }), std(0x0d2445)];
 const BOOKS = new THREE.Group(); lab.add(BOOKS); BOOKS.position.set(0.95, 0.775, -0.95);
-const BK = []; for (let i = 0; i < 7; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.22, 0.03), bookMats); b.castShadow = true; BOOKS.add(b); BK.push(b); }
-function books(t, k) { BK.forEach((b, i) => { const at = 0.1 + i * 0.4, u = smooth(range(t, at, 0.3)); b.visible = t > at; const row = i < 4; const x = row ? -0.24 + i * 0.16 : -0.16 + (i - 4) * 0.16;
+const BK = []; for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.22, 0.03), bookMats); b.castShadow = true; BOOKS.add(b); BK.push(b); }
+function books(t, k) { BK.forEach((b, i) => { const at = 0.1 + i * 0.4, u = smooth(range(t, at, 0.3)); b.visible = t > at; const row = false; const x = -0.16 + i * 0.16;
   b.position.set(x, 0.11 + (row ? 0 : 0) + 0.3 * (1 - u), row ? -0.05 : 0.08); b.rotation.set(row ? -0.12 : -0.5, 0, 0); }); }
 
 // ======================= hospital room (pale green walls, bed, window, his chair) =======================
@@ -253,7 +253,7 @@ const strip = (hi) => `<div style="position:absolute;left:0;right:0;top:27%;text
 const BUT = new THREE.Group(); scene.add(BUT); BUT.visible = false;
 { const [c, x] = canvas(256, 256); x.fillStyle = '#ffb020'; x.beginPath(); x.ellipse(128, 100, 110, 80, 0, 0, 6.3); x.fill(); x.fillStyle = '#ff7a20'; x.beginPath(); x.ellipse(128, 190, 70, 55, 0, 0, 6.3); x.fill(); x.fillStyle = '#3a1a08'; x.beginPath(); x.ellipse(170, 90, 22, 18, 0, 0, 6.3); x.fill();
   const wm = new THREE.MeshStandardMaterial({ map: tx(c), side: THREE.DoubleSide, transparent: true, alphaTest: 0.5, roughness: 0.6, emissive: 0xff8a20, emissiveIntensity: 0.25 });
-  for (const s of [-1, 1]) { const piv = new THREE.Group(); BUT.add(piv); const w = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.1), wm); w.position.x = 0.05 * s; if (s < 0) w.scale.x = -1; piv.add(w); piv.userData.s = s; }
+  for (const s of [-1, 1]) { const piv = new THREE.Group(); BUT.add(piv); const w = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 0.05), wm); w.position.x = 0.025 * s; if (s < 0) w.scale.x = -1; piv.add(w); piv.userData.s = s; }
   const body = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.05, 6), std(0x2a1408)); body.rotation.x = Math.PI / 2; BUT.add(body); BUT.traverse(o => { o.userData.noClip = true; }); }
 function butterfly(t, from, to, k) { BUT.visible = true; BUT.position.copy(L3(from, to, smooth(k))).add(V(0, 0.02 * Math.sin(t * 7), 0)); BUT.rotation.set(0.3, 0.4, 0.2);
   BUT.children.forEach(p => { if (p.userData.s) p.rotation.y = p.userData.s * (0.2 + 0.9 * Math.abs(Math.sin(t * 14))); }); }
@@ -291,12 +291,12 @@ const FN = [
     return { exposure: 1.05, gfx: gfxBox(chip(n.toLocaleString('en-US'), '#ffd23f', '#111', 70) + `<div style="font:900 46px Montserrat,Cap,sans-serif;color:#fff;-webkit-text-stroke:4px #000;paint-order:stroke fill;margin-top:10px">BLINKS</div>`, 8) }; },
   // 6 in 1997 the book came out and became a bestseller: copies drop onto the desk
   (t, T) => { base(t, 'lab'); BOOKS.visible = true; books(t, 1);
-    shotCam(W2(V(0.92, 1.45, -0.05), LO).add(hand(t, 1)), W2(V(0.95, 0.86, -0.98), LO), 40, 0.0);
+    shotCam(W2(V(0.95, 1.5, 0.2), LO).add(hand(t, 1)), W2(V(0.95, 0.88, -0.9), LO), 40, 0.0);
     return { exposure: 1.05, gfx: gfxBox(chip('1997', '#fff', '#111', 60 * pop(t, 0.05)) + '<br><br>' + chip('BESTSELLER', '#ffd23f', '#111', 62 * pop(t, 1.0)), 8) }; },
   // 7 he died days later, but every page was written with one eye: his face, the eye slowly closes, a paper butterfly lifts off past him (held ~2 s)
   (t, T) => { base(t, 'hs'); const close = smooth(range(t, T.dur - 2.6, 1.0)); bauby(t, Math.max(close, blinkEv(t, 0.6))); key(HEN, V(0.3, 0.35, 0.8));
     const hp = HEN.headPos(); const k = smooth(t / T.dur); shotCam(hp.clone().add(V(0.12, 0.02, lerp(0.75, 0.6, k))).add(hand(t, 1)), hp.clone().add(V(0.02, -0.06, 0)), 36, 0.01);
-    const bk = range(t, T.dur - 2.3, 2.2); if (bk > 0) butterfly(t, hp.clone().add(V(0.16, -0.2, 0.3)), hp.clone().add(V(0.32, 0.4, 0.35)), bk);
+    const bk = range(t, T.dur - 2.3, 2.2); if (bk > 0) butterfly(t, hp.clone().add(V(0.12, -0.04, 0.02)), hp.clone().add(V(0.17, 0.1, 0.06)), bk);
     return { exposure: 1.05, gfx: t > T.dur - 2.4 ? gfxBox(chip('ONE EYE. ONE BOOK.', '#fff', '#111', 54 * pop(t, T.dur - 2.4)), 8) : '' }; },
 ];
 const CUTS = {};
