@@ -1,0 +1,94 @@
+{
+ "title": "Her Heart Stopped for Over Two Hours",
+ "duration": 25.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Her heart stopped for over two hours. And she lived.",
+   "at": 0.05,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1999, doctor Anna Bagenholm went skiing in Norway.",
+   "at": 3.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "She fell head first through the ice, into a freezing stream.",
+   "at": 5.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 9
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "She found an air pocket and fought for forty minutes. Then her heart stopped.",
+   "at": 8.6,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 11
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Rescuers cut her out after eighty minutes. Her body was down to fifty-seven degrees.",
+   "at": 12.0,
+   "post": 0.05,
+   "emo": 0.85,
+   "cfg": 0.3,
+   "seed": 13
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "But the cold had slowed everything, so her brain needed almost no oxygen.",
+   "at": 15.2,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.35,
+   "seed": 7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Over a hundred doctors and nurses warmed her blood in a machine, for nine hours.",
+   "at": 18.0,
+   "post": 0.05,
+   "emo": 0.9,
+   "cfg": 0.3,
+   "seed": 7
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Then her heart beat again. She went on to work as a doctor at the hospital that saved her.",
+   "at": 21.0,
+   "post": 0.05,
+   "emo": 0.95,
+   "cfg": 0.3,
+   "seed": 5
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "b",
+   "af_river",
+   1.0
+  ]
+ },
+ "fx": {}
+}
