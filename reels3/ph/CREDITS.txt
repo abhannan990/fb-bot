@@ -73,3 +73,6 @@ model/shrub_02: Poly Haven (polyhaven.com), CC0
 model/shrub_04: Poly Haven (polyhaven.com), CC0
 model/tire_pump: Poly Haven (polyhaven.com), CC0
 tex/dry_ground_01: Poly Haven (polyhaven.com), CC0
+tex/cobblestone_floor_08: Poly Haven (polyhaven.com), CC0
+tex/castle_brick_07: Poly Haven (polyhaven.com), CC0
+tex/broken_wall: Poly Haven (polyhaven.com), CC0
