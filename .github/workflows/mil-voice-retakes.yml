@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      matrix: { story: [black, black2, cologne, cologne2, berge] }
+      matrix: { story: [berge2] }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools/voice }
