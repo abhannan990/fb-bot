@@ -1,0 +1,58 @@
+{
+ "title": "Why Shermans Wore 170 Sandbags #shorts",
+ "speed": 1.08,
+ "duration": 25.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "American crews piled up to a hundred and seventy sandbags on one Sherman.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "They were afraid of one weapon. The Panzerfaust.",
+   "at": 4.0,
+   "post": 0.05,
+   "say": "They were afraid of one weapon. The Panzer-fowst."
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "One German soldier could knock out a tank with it, from close range.",
+   "at": 7.0,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So the crews built walls of sand. Up to three tons of it.",
+   "at": 10.2,
+   "post": 0.25
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Some crews swore it saved them. But in tests, a Panzerfaust still punched through the side.",
+   "at": 13.4,
+   "post": 0.3,
+   "say": "Some crews swore it saved them. But in tests, a Panzer-fowst still punched through the side."
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "And General Patton hated the weight. It wore out the engines.",
+   "at": 17.6,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So his crews cut armour off wrecked tanks, and welded it onto their own.",
+   "at": 21.0,
+   "post": 0.05
+  }
+ ]
+}
