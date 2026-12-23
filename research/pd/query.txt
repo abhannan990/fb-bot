@@ -1,4 +1,2 @@
-# Carnegie reel (23 Dec), exact files only (search runs time out on 429s)
+# Carnegie reel (23 Dec), one exact file
 File:Andrew Carnegie, three-quarter length portrait, seated, facing slightly left, 1913-crop.jpg
-File:Andrew Carnegie at age 16 with his brother Thomas.jpg
-Category:Andrew Carnegie in the 1860s
