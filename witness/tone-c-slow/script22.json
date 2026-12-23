@@ -1,0 +1,37 @@
+{
+ "speed": 0.97,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "N",
+   "text": "In eighteen seventy three, Frank Woolworth worked three months for free, just to get a job in a shop.",
+   "style": "serious",
+   "at": 0,
+   "post": 0.5
+  },
+  {
+   "id": "l2",
+   "who": "N",
+   "text": "His boss said he was too green to sell.",
+   "style": "serious",
+   "at": 0,
+   "post": 0.5
+  },
+  {
+   "id": "l3",
+   "who": "N",
+   "text": "Then the shop tried a table where everything cost five cents. It was a hit.",
+   "style": "serious",
+   "at": 0,
+   "post": 0.5
+  },
+  {
+   "id": "l4",
+   "who": "N",
+   "text": "So he opened his own five cent store. Within months, it failed.",
+   "style": "serious",
+   "at": 0,
+   "post": 0.5
+  }
+ ]
+}
