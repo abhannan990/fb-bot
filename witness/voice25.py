@@ -37,7 +37,8 @@ eighteenth nineteenth twentieth thirtieth""".split())
 def plain(text):
     """words_only, and a whole amount is one '#' too, because the recogniser writes 'a hundred and twenty eight dollars' as $128"""
     said = " ".join("#" if w in ORDINALS else w for w in words_only(text))
-    return re.sub(r"(?<!\S)(?:a )?#(?: and a half| and| point| #)*(?: dollars| percent)?(?!\S)", "#", said).split()
+    said = re.sub(r"(?<!\S)(?:a )?#(?: and a half| and| point| #)*(?: dollars| percent)?(?!\S)", "#", said)
+    return re.sub(r"#(?: #)+", "#", said).split()       # "$128. 34 years": two amounts side by side
 
 
 def spoken(line):
