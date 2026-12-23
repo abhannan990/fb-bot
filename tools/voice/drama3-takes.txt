@@ -1,0 +1,4 @@
+grandpa https://fishaudio-drama-3.hf.space/gradio_api/stream/b307d175-79ea-45f0-bfff-5991511b11ae/064b469ee6c940129769ed36ba779ba2/108/playlist.m3u8
+documentary https://fishaudio-drama-3.hf.space/gradio_api/stream/b307d175-79ea-45f0-bfff-5991511b11ae/c47154d70ced4b77be2ec2b37207ed7f/108/playlist.m3u8
+friend https://fishaudio-drama-3.hf.space/gradio_api/stream/b307d175-79ea-45f0-bfff-5991511b11ae/4390a68f44a14c1f9eb7d666384bfff5/108/playlist.m3u8
+british https://fishaudio-drama-3.hf.space/gradio_api/stream/b307d175-79ea-45f0-bfff-5991511b11ae/bd4af90fb5b245b5ae7ca40133555c44/108/playlist.m3u8
