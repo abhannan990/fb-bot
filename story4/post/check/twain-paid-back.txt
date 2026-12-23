@@ -1,0 +1,3 @@
+blob ab4b136ab8-079b7ad0-r previews/reels3/twain-paid-back.mp4
+{"file": "twain-paid-back.mp4", "dur": 31.92, "fps": 24.0, "frames": 766, "res_med": -0.8, "soft_frac": 0.023, "luma_med": 204.0, "dark_frac": 0.005, "black_run_s": 0.0, "noise_med": 3.24, "noisy_frac": 0.005, "still_run_s": 0.04, "first_s_motion": 2.74, "first_s_cut": false, "shots": 8, "avg_shot_s": 3.99, "flicker_max": 15.9, "ui_text_frac": 0.02, "text_cut_frac": 0.035, "lufs": -13.9, "start_db": -16.1, "pass": true}
+PASS twain-paid-back.mp4
