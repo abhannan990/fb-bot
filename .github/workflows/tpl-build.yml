@@ -1,10 +1,8 @@
 name: Template reels (build, check, queue)
 # Template mode (16 Dec): push tpl/<channel>/<reel>.json -> Kokoro voice -> reels3/tpl render (1080x1920) -> clipscan + reelcheck
 # -> PASS reels are committed and appended to their channel queue (markets/football/cricket/whatif.json). No Claude in the loop.
+# 23 Dec: push trigger moved to tpl-build22.yml (voice 22). This old Kokoro build runs only by hand now.
 on:
-  push:
-    branches: ["claude/explainer-shorts"]
-    paths: ["tpl/*/*.json"]
   workflow_dispatch:
     inputs: { specs: { description: "space-separated spec paths (empty = every spec without a built mp4)", default: "" } }
 permissions: { contents: write }
