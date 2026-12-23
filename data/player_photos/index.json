@@ -53,6 +53,12 @@
   "name": "Adam Milne",
   "team": "Sharjah Warriorz"
  },
+ "adam-zampa": {
+  "checked": 1798006134,
+  "file": null,
+  "name": "Adam Zampa",
+  "team": "Hobart Hurricanes"
+ },
  "adil-rashid": {
   "check": "ok",
   "checked": 1796753541,
@@ -257,13 +263,13 @@
   "team": "Perth Scorchers"
  },
  "asitha-fernando": {
-  "checked": 1797789432,
+  "checked": 1798006604,
   "file": null,
   "name": "Asitha Fernando",
   "team": "Sri Lanka"
  },
  "avishka-fernando": {
-  "checked": 1797789469,
+  "checked": 1798006642,
   "file": null,
   "name": "Avishka Fernando",
   "team": "Sri Lanka"
@@ -302,6 +308,12 @@
   "source": "espn",
   "team": "Desert Vipers"
  },
+ "beau-webster": {
+  "checked": 1798006174,
+  "file": null,
+  "name": "Beau Webster",
+  "team": "Hobart Hurricanes"
+ },
  "ben-duckett": {
   "checked": 1797682152,
   "file": null,
@@ -325,6 +337,12 @@
   "source": "web",
   "team": "Melbourne Renegades"
  },
+ "ben-mcdermott": {
+  "checked": 1798006211,
+  "file": null,
+  "name": "Ben McDermott",
+  "team": "Hobart Hurricanes"
+ },
  "ben-stokes": {
   "check": "espn studio headshot",
   "checked": 1797466967,
@@ -346,6 +364,12 @@
   "score": 28.3,
   "source": "web",
   "team": "England Under-19s"
+ },
+ "billy-stanlake": {
+  "checked": 1798006250,
+  "file": null,
+  "name": "Billy Stanlake",
+  "team": "Hobart Hurricanes"
  },
  "bjorn-fortuin": {
   "check": "ok, white kit 55%",
@@ -408,7 +432,7 @@
   "team": "Perth Scorchers"
  },
  "cameron-bancroft": {
-  "checked": 1797572315,
+  "checked": 1798005585,
   "file": null,
   "name": "Cameron Bancroft",
   "team": "Sydney Thunder"
@@ -456,7 +480,7 @@
   "team": "West Indies Women"
  },
  "chris-green": {
-  "checked": 1797572352,
+  "checked": 1798005624,
   "file": null,
   "name": "Chris Green",
   "team": "Sydney Thunder"
@@ -545,7 +569,7 @@
   "team": "England"
  },
  "daniel-sams": {
-  "checked": 1797572390,
+  "checked": 1798005663,
   "file": null,
   "name": "Daniel Sams",
   "team": "Sydney Thunder"
@@ -964,7 +988,7 @@
   "team": "Melbourne Renegades"
  },
  "harry-nielsen": {
-  "checked": 1797571849,
+  "checked": 1798005275,
   "file": null,
   "name": "Harry Nielsen",
   "team": "Adelaide Strikers"
@@ -1060,7 +1084,7 @@
   "team": "Adelaide Strikers"
  },
  "hugo-burdon": {
-  "checked": 1797572467,
+  "checked": 1798005702,
   "file": null,
   "name": "Hugo Burdon",
   "team": "Sydney Thunder"
@@ -1194,7 +1218,7 @@
   "team": "West Indies Women"
  },
  "jake-fraser-mcgurk": {
-  "checked": 1797788746,
+  "checked": 1798006018,
   "file": null,
   "name": "Jake Fraser-McGurk",
   "team": "Melbourne Renegades"
@@ -1214,6 +1238,17 @@
   "score": 37.72,
   "source": "web",
   "team": "Bangladesh"
+ },
+ "james-bazley": {
+  "check": "ok, turn 0.13",
+  "checked": 1798005743,
+  "credit": "NAPARAZZI / CC BY-SA 2.0 / Wikimedia Commons",
+  "ctx": "BBL",
+  "file": "james-bazley.jpg",
+  "name": "James Bazley",
+  "score": 21.31,
+  "source": "wikimedia-lead",
+  "team": "Sydney Thunder"
  },
  "james-vince": {
   "checked": 1796981129,
@@ -1250,7 +1285,7 @@
   "team": "Abu Dhabi Knight Riders"
  },
  "jason-sangha": {
-  "checked": 1797571888,
+  "checked": 1798005317,
   "file": null,
   "name": "Jason Sangha",
   "team": "Adelaide Strikers"
@@ -1278,7 +1313,7 @@
   "team": "India Women"
  },
  "jerrssis-wadia": {
-  "checked": 1797571928,
+  "checked": 1798005355,
   "file": null,
   "name": "Jerrssis Wadia",
   "team": "Adelaide Strikers"
@@ -1395,7 +1430,7 @@
   "team": "Sydney Sixers"
  },
  "josh-brown": {
-  "checked": 1797788784,
+  "checked": 1798006057,
   "file": null,
   "name": "Josh Brown",
   "team": "Melbourne Renegades"
@@ -1429,7 +1464,7 @@
   "team": "South Africa"
  },
  "kamindu-mendis": {
-  "checked": 1797789507,
+  "checked": 1798006681,
   "file": null,
   "name": "Kamindu Mendis",
   "team": "Sri Lanka"
@@ -1548,7 +1583,7 @@
   "team": "MI Emirates"
  },
  "lachlan-bangs": {
-  "checked": 1797571966,
+  "checked": 1798005392,
   "file": null,
   "name": "Lachlan Bangs",
   "team": "Adelaide Strikers"
@@ -1621,13 +1656,13 @@
   "team": "Bangladesh"
  },
  "lloyd-pope": {
-  "checked": 1797572008,
+  "checked": 1798005431,
   "file": null,
   "name": "Lloyd Pope",
   "team": "Adelaide Strikers"
  },
  "lockie-ferguson": {
-  "checked": 1797572503,
+  "checked": 1798005780,
   "file": null,
   "name": "Lockie Ferguson",
   "team": "Sydney Thunder"
@@ -1684,7 +1719,7 @@
   "team": "Sharjah Warriorz"
  },
  "mackenzie-harvey": {
-  "checked": 1797572046,
+  "checked": 1798005470,
   "file": null,
   "name": "Mackenzie Harvey",
   "team": "Adelaide Strikers"
@@ -1703,6 +1738,12 @@
   "file": null,
   "name": "Marco Jansen",
   "team": "South Africa"
+ },
+ "marcus-bean": {
+  "checked": 1798006288,
+  "file": null,
+  "name": "Marcus Bean",
+  "team": "Hobart Hurricanes"
  },
  "marcus-stoinis": {
   "check": "ok, turn 0.20",
@@ -1738,7 +1779,7 @@
   "team": "Dubai Capitals"
  },
  "mark-chapman": {
-  "checked": 1797572083,
+  "checked": 1798005507,
   "file": null,
   "name": "Mark Chapman",
   "team": "Adelaide Strikers"
@@ -1762,7 +1803,7 @@
   "team": "Gulf Giants"
  },
  "matt-hennig": {
-  "checked": 1797788821,
+  "checked": 1798006095,
   "file": null,
   "name": "Matt Hennig",
   "team": "Melbourne Renegades"
@@ -1796,13 +1837,13 @@
   "team": "New Zealand"
  },
  "matthew-gilkes": {
-  "checked": 1797572541,
+  "checked": 1798005819,
   "file": null,
   "name": "Matthew Gilkes",
   "team": "Sydney Thunder"
  },
  "matthew-short": {
-  "checked": 1797572122,
+  "checked": 1798005545,
   "file": null,
   "name": "Matthew Short",
   "team": "Adelaide Strikers"
@@ -2082,9 +2123,14 @@
   "team": "New Zealand"
  },
  "nic-maddinson": {
-  "checked": 1797572579,
-  "file": null,
+  "check": "ok, turn 0.25",
+  "checked": 1798005863,
+  "credit": "NAPARAZZI / CC BY-SA 2.0 / Wikimedia Commons",
+  "ctx": "BBL",
+  "file": "nic-maddinson.jpg",
   "name": "Nic Maddinson",
+  "score": 12.46,
+  "source": "wikimedia",
   "team": "Sydney Thunder"
  },
  "nicholas-pooran": {
@@ -2097,6 +2143,18 @@
   "score": 15.730000000000004,
   "source": "web",
   "team": "MI Emirates"
+ },
+ "nick-hobson": {
+  "checked": 1798006325,
+  "file": null,
+  "name": "Nick Hobson",
+  "team": "Hobart Hurricanes"
+ },
+ "nikhil-chaudhary": {
+  "checked": 1798006363,
+  "file": null,
+  "name": "Nikhil Chaudhary",
+  "team": "Hobart Hurricanes"
  },
  "niqab-shafiq": {
   "check": "ok, turn 0.09",
@@ -2378,10 +2436,10 @@
   "team": "Bangladesh"
  },
  "rishad-hossain": {
-  "checked": 1797169762,
+  "checked": 1798006401,
   "file": null,
   "name": "Rishad Hossain",
-  "team": "Bangladesh"
+  "team": "Hobart Hurricanes"
  },
  "rizwanullah": {
   "check": "ok, turn 0.24",
@@ -2502,7 +2560,7 @@
   "team": "Dubai Capitals"
  },
  "sam-konstas": {
-  "checked": 1797572617,
+  "checked": 1798005903,
   "file": null,
   "name": "Sam Konstas",
   "team": "Sydney Thunder"
@@ -2597,6 +2655,12 @@
   "score": 24.13,
   "source": "wikimedia-lead",
   "team": "Pakistan"
+ },
+ "shai-hope": {
+  "checked": 1798006440,
+  "file": null,
+  "name": "Shai Hope",
+  "team": "Hobart Hurricanes"
  },
  "shakib-al-hasan": {
   "checked": 1796566315,
@@ -2834,7 +2898,7 @@
   "team": "Abu Dhabi Knight Riders"
  },
  "tanveer-sangha": {
-  "checked": 1797572654,
+  "checked": 1798005941,
   "file": null,
   "name": "Tanveer Sangha",
   "team": "Sydney Thunder"
@@ -2897,6 +2961,12 @@
   "source": "web",
   "team": "South Africa"
  },
+ "tim-david": {
+  "checked": 1798006477,
+  "file": null,
+  "name": "Tim David",
+  "team": "Hobart Hurricanes"
+ },
  "tim-seifert": {
   "check": "ok",
   "checked": 1796753695,
@@ -2907,6 +2977,12 @@
   "score": 25.72,
   "source": "web",
   "team": "Sharjah Warriorz"
+ },
+ "tom-andrews": {
+  "checked": 1798005978,
+  "file": null,
+  "name": "Tom Andrews",
+  "team": "Sydney Thunder"
  },
  "tom-banton": {
   "check": "ok",
@@ -3120,7 +3196,7 @@
   "team": "Sharjah Warriorz"
  },
  "washington-sundar": {
-  "checked": 1797789394,
+  "checked": 1798006564,
   "file": null,
   "name": "Washington Sundar",
   "team": "India"
@@ -3152,6 +3228,12 @@
   "score": 46.07,
   "source": "web",
   "team": "New Zealand"
+ },
+ "will-prestwidge": {
+  "checked": 1798006515,
+  "file": null,
+  "name": "Will Prestwidge",
+  "team": "Hobart Hurricanes"
  },
  "will-sutherland": {
   "check": "ok, turn 0.11, white kit 79%",
