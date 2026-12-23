@@ -40,7 +40,7 @@ const TAG = (c, W, H, at, text, dx = 160, dy = -160, col = '#ffd400', t0 = 0) =>
     + `background:linear-gradient(135deg,rgba(16,20,14,.9),rgba(44,50,36,.78));border:2px solid ${col}aa;border-left:12px solid ${col};border-radius:12px;box-shadow:0 0 26px ${col}55,0 10px 26px rgba(0,0,0,.55);`
     + `color:#fff;font:900 44px/1 Lab;letter-spacing:1px;padding:14px 22px 14px 18px;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.6)">${text}</div>`; };
 // comparison panel: glass card, bars grow and numbers count up (t0 per row)
-const surf = (T, from, dir) => { const ms = []; T.traverse(o => { if (o.isMesh && !o.userData.noClip && o.visible) ms.push(o); }); const rc = new THREE.Raycaster(T.localToWorld(from.clone()), dir.clone().normalize()); const h = rc.intersectObjects(ms, false)[0]; return h ? T.worldToLocal(h.point.clone()) : null; };
+const surf = (T, from, dir) => { const ms = []; T.traverse(o => { if (o.isMesh && !o.userData.noClip && o.visible) ms.push(o); }); const rc = new THREE.Raycaster(T.localToWorld(from.clone()), dir.clone().transformDirection(T.matrixWorld)); const h = rc.intersectObjects(ms, false)[0]; return h ? T.worldToLocal(h.point.clone()) : null; };
 const SEG = (t, cuts) => cuts.filter(x => t >= x).length;   // which edit segment we are in
 
 const RN = seed => { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
@@ -87,27 +87,24 @@ const sher = (w, x, z, ry, dim = 1) => { const T = model('sherman2'); T.position
 // hull ends from rays (front = the end with the longer gun overhang)
 function ends(T) { if (T.userData.E) return T.userData.E; const b = T.userData.b; T.updateMatrixWorld(true); const hp = surf(T, V(b.max.x + 3, 0.9, 0), V(-1, 0, 0)), hm = surf(T, V(b.min.x - 3, 0.9, 0), V(1, 0, 0));
   return T.userData.E = { sg: 1, f: hp ? hp.x : b.max.x - 0.6, r: hm ? hm.x : b.min.x }; }   // sherman2 faces +x (checked from above)
-// burlap sandbags laid on the hull: front plate + the side sponsons (rays from above), two layers; .set(k) = how many are on (they drop in)
+// burlap sandbags stacked in staggered rows like a wall: against the front plate and both hull sides (horizontal rays, so nothing lands on the gun); .set(k) = share that is on
 const BAGTEX = () => noiseTex('#a8946a', '#7e6c4a', { seed: 12, blobs: 1500, rep: 2, streak: 1 });
-function sandbags(T, { max = 170, drop = 0.5 } = {}) {
-  const b = T.userData.b, E = ends(T), sg = E.sg, Hh = b.max.y - b.min.y, turretY = b.min.y + Hh * 0.66; const Wd = b.max.z - b.min.z; const pts = [];
-  const hullL = Math.abs(E.f - E.r); const ms = []; T.traverse(o => { if (o.isMesh && !o.userData.noClip && o.visible) ms.push(o); });
-  const rc = new THREE.Raycaster(); const down = V(0, -1, 0);
-  for (let layer = 0; layer < 2; layer++) for (let ix = 0; ix < 44; ix++) for (let iz = 0; iz < 14; iz++) {
-    const fx = ix / 43, x = E.r + sg * hullL * fx, z = b.min.z + 0.2 + (Wd - 0.4) * (iz + (layer ? 0.5 : 0)) / 13;
-    const front = fx > 0.66, side = Math.abs(z) > Wd / 2 - 0.55; if (!front && !side) continue; if (ix % 2 !== layer % 2 && !front) continue;
-    rc.set(T.localToWorld(V(x, b.max.y + 3, z)), down); const h = rc.intersectObjects(ms, false)[0]; if (!h) continue; const lp = T.worldToLocal(h.point.clone()); if (lp.y > turretY || lp.y < b.min.y + Hh * 0.28) continue;
-    const n = h.face ? h.face.normal.clone().transformDirection(h.object.matrixWorld).transformDirection(T.matrixWorld.clone().invert()) : V(0, 1, 0); if (n.y < 0.5) continue;
-    pts.push({ p: lp.add(n.clone().multiplyScalar(0.07 + layer * 0.13)), n, r: (ix * 7 + iz * 13 + layer * 5) % 10 / 10 });
+function bagGeo() { const g = new THREE.SphereGeometry(1, 20, 14), p = g.attributes.position; const sq = (v, e) => Math.sign(v) * Math.abs(v) ** e;   // pillow shape, pinched ends
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); const pinch = 1 - 0.25 * Math.abs(x) ** 6; p.setXYZ(i, sq(x, 0.6) * 0.27, sq(y, 0.75) * 0.085 * pinch, sq(z, 0.65) * 0.15 * pinch); }
+  g.computeVertexNormals(); return g; }
+function sandbags(T, { max = 170 } = {}) {
+  const b = T.userData.b, E = ends(T), P = [], rn = RN(77); const add = (p, yaw) => P.push({ p, yaw: yaw + (rn() - 0.5) * 0.16, roll: (rn() - 0.5) * 0.1, s: 0.93 + rn() * 0.14 });
+  const y0 = 1.08, dy = 0.145;
+  for (let layer = 0; layer < 2; layer++) {
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) { const z = (c - 2 + (r % 2 ? 0.25 : -0.25)) * 0.5, y = y0 + r * dy; const h = surf(T, V(b.max.x + 3, y, z), V(-1, 0, 0)); if (h && h.x > E.f - 2.2) add(V(h.x + 0.13 + layer * 0.27, y, z), Math.PI / 2); }
+    for (const s of [-1, 1]) for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++) { const x = E.r + 0.55 + (c + (r % 2 ? 0.5 : 0)) * 0.52, y = y0 + 0.08 + r * dy; const h = surf(T, V(x, y, s * (b.max.z + 3)), V(0, 0, -s)); if (h && Math.abs(h.z) > 0.8) add(V(x, y, h.z + s * (0.13 + layer * 0.27)), 0); }
   }
-  pts.sort((a, c) => (sg * c.p.x - sg * a.p.x) || (a.p.z - c.p.z)); const P = pts.slice(0, max);
-  const g = new THREE.SphereGeometry(1, 12, 8); g.scale(0.25, 0.075, 0.15);
-  const mat = new THREE.MeshStandardMaterial({ map: BAGTEX(), roughness: 0.95, color: 0xffffff });
-  const M = new THREE.InstancedMesh(g, mat, P.length); M.castShadow = true; M.receiveShadow = true; M.userData.noClip = true; T.add(M);
-  const q = new THREE.Quaternion(), m4 = new THREE.Matrix4(), one = V(1, 1, 1), up = V(0, 1, 0);
-  const set = (k, t = 99) => { const nOn = k >= 1 ? P.length + 8 : k * (P.length + 8); P.forEach((o, i) => { const on = i < nOn; const fall = on ? Math.min(1, Math.max(0, (i - (nOn - 8)) / 8)) : 1;
-    q.setFromUnitVectors(up, o.n).multiply(new THREE.Quaternion().setFromAxisAngle(up, (o.r - 0.5) * 0.5)); const p = o.p.clone(); p.y += fall * 0.9; m4.compose(p, q, on ? one : V(0.001, 0.001, 0.001)); M.setMatrixAt(i, m4); }); M.instanceMatrix.needsUpdate = true; };
-  set(1); return { set, n: P.length, M, front: () => { const f = P.filter(o => Math.abs(o.p.z) < 0.4); return f.length ? f[0].p.clone() : V(E.f, 1.2, 0); } };
+  P.sort((a, c) => (a.p.y - c.p.y) || (c.p.x - a.p.x)); P.length = Math.min(P.length, max); console.log('BAGS', P.length);
+  const M = new THREE.InstancedMesh(bagGeo(), new THREE.MeshStandardMaterial({ map: BAGTEX(), roughness: 0.95 }), P.length); M.castShadow = M.receiveShadow = true; M.userData.noClip = true; M.frustumCulled = false;
+  P.forEach((o, i) => M.setColorAt(i, new THREE.Color().setScalar(0.8 + 0.25 * ((i * 37) % 17) / 17))); T.add(M);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+  const set = k => { const n = k * (P.length + 8); P.forEach((o, i) => { const on = i < n, fall = k >= 1 ? 0 : clamp((i - (n - 8)) / 8); const p = o.p.clone(); p.y += fall * 0.9; q.setFromEuler(e.set(o.roll, o.yaw, 0)); m4.compose(p, q, V(1, 1, 1).multiplyScalar(on ? o.s : 0.0001)); M.setMatrixAt(i, m4); }); M.instanceMatrix.needsUpdate = true; };
+  set(1); return { set, n: P.length, M };
 }
 // the Panzerfaust on the German's right shoulder (tube points where he looks)
 function pfaust(w, p) { const F = model('pfaust'); F.scale.multiplyScalar(1.0); w.scene.add(F); return { F, set() { const hp = p.headPos(), hd = p.root.rotation.y; const fw = V(Math.sin(hd), 0, Math.cos(hd)), rt = V(Math.cos(hd), 0, -Math.sin(hd));
@@ -119,8 +116,8 @@ const COUNT = (H, n, t, label) => `<div style="position:absolute;left:0;right:0;
 // 0 HOOK: a Sherman buried in sandbags in a Normandy field; fast push-in; "170 SANDBAGS ON ONE TANK" from frame 1
 function s_hook({ makeStage, W, H }) {
   const w = field(makeStage, { az: 2.0, flats: [[0, 0, 16]] }); const T = sher(w, 0, 0, 0.5); const S = sandbags(T); const b = T.userData.b; const E = ends(T);
-  const p = gi(w.scene); const pp = T.localToWorld(V(E.f + E.sg * 1.6, 0, 2.2)); at(w, p, pp.x, pp.z, 2.2); const c = cam(W > H ? 34 : 40); const d = D(0);
-  return { scene: w.scene, camera: c, update(t) { TT = t; p.pose('lift', t, { face: 2.2 }); S.set(1);
+  const p = gi(w.scene); const pp = T.localToWorld(V(E.f - 2.6, 0, b.max.z + 1.7)); at(w, p, pp.x, pp.z, 2.6); const c = cam(W > H ? 34 : 40); const d = D(0);
+  return { scene: w.scene, camera: c, update(t) { TT = t; p.pose('lift', t, { face: 2.6 }); S.set(1);
     const u = easeOut(range(t, 0, 1.1)), v = easeInOut(range(t, 1.1, d)); const f = T.localToWorld(V(E.f + E.sg * lerp(10, 6.2, u) + E.sg * v * 0.7, 0, lerp(7.5, 4.8, u) + v * 0.5)); const l = T.localToWorld(V(E.f - E.sg * 1.6, 1.3, 0));
     place(c, [f.x, w.hAt(0, 0) + lerp(1.2, 2.0, u), f.z], [l.x, l.y, l.z]); addShake(c, t, 0.14, 1);
     return LOOK({ gfx: HOOK(W, H, t, '170 SANDBAGS<br>ON ONE TANK') });
@@ -155,9 +152,9 @@ function s_one({ makeStage, W, H }) {
 // 3 walls of sand: GIs lift, bags drop onto the hull one by one; counter to 170, then 3 TONS
 function s_build({ makeStage, W, H }) {
   const w = field(makeStage, { az: 2.1, flats: [[0, 0, 16]], seed: 7 }); const T = sher(w, 0, 0, 0.35); const S = sandbags(T); const E = ends(T); const b = T.userData.b;
-  const ps = [gi(w.scene), gi(w.scene, { h: 0.04 })]; const pp = [T.localToWorld(V(E.f + E.sg * 1.5, 0, 1.6)), T.localToWorld(V(0, 0, b.max.z + 1.3))]; ps.forEach((p, i) => at(w, p, pp[i].x, pp[i].z, [2.0, 3.6][i]));
+  const ps = [gi(w.scene), gi(w.scene, { h: 0.04 })]; const pp = [T.localToWorld(V(E.f - 1.8, 0, b.max.z + 1.5)), T.localToWorld(V(-1.2, 0, b.max.z + 1.4))]; ps.forEach((p, i) => at(w, p, pp[i].x, pp[i].z, [2.9, 3.6][i]));
   const c = cam(W > H ? 34 : 40); const d = D(3); const tt = WD('three@l4', 3, 0.7);
-  return { scene: w.scene, camera: c, update(t) { TT = t; const k = easeInOut(range(t, 0.1, tt - 0.2)); S.set(k); ps.forEach((p, i) => p.pose('lift', t + i * 0.7, { face: [2.0, 3.6][i] }));
+  return { scene: w.scene, camera: c, update(t) { TT = t; const k = easeInOut(range(t, 0.1, tt - 0.2)); S.set(k); ps.forEach((p, i) => p.pose('lift', t + i * 0.7, { face: [2.9, 3.6][i] }));
     const u = easeInOut(range(t, 0, d)); const f = T.localToWorld(V(E.f + E.sg * lerp(7.6, 6.2, u), 0, lerp(6.4, 5.6, u))); const l = T.localToWorld(V(E.f - E.sg * 2.2, 1.1, 0)); place(c, [f.x, w.hAt(0, 0) + lerp(3.2, 2.7, u), f.z], [l.x, l.y, l.z]); addShake(c, t, 0.12, 4);
     return LOOK({ gfx: t < tt - 0.2 ? COUNT(H, Math.round(170 * k), t, 'SANDBAGS') : COUNT(H, '3 TONS', t, 'OF SAND') });
   } };
@@ -167,12 +164,12 @@ function s_test({ makeStage, W, H }) {
   const w = field(makeStage, { az: 1.6, flats: [[0, 0, 16]], seed: 8 }); const T = sher(w, 0, 0, 0); const S = sandbags(T); const E = ends(T); const b = T.userData.b;
   const tb = WD('but@l5', 4, 0.45), hit = WD('punched@l5', 4, 0.8) - 0.15; const fly = hit - 0.35; const sideZ = b.max.z; const hp = T.localToWorld(V(E.r + E.sg * 2.6, 1.15, sideZ));
   const tr = tracer(w.scene, V(hp.x, hp.y, hp.z + 18), hp, 0xffc060, 2.0); const bm = boom(w.scene, hp.clone().add(V(0, -0.9, 0.3)), 0.55, 11);
-  const jm = new THREE.MeshBasicMaterial({ color: 0xff3a1a, transparent: true, opacity: 0, depthTest: false, toneMapped: false }); const jet = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.12, 1, 10), jm); jet.rotation.x = Math.PI / 2; jet.renderOrder = 12; w.scene.add(jet);
+  const jm = new THREE.MeshBasicMaterial({ color: 0xff3a1a, transparent: true, opacity: 0, depthTest: false, toneMapped: false }); const jet = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.03, 1, 12), jm); jet.rotation.x = Math.PI / 2; jet.renderOrder = 12; w.scene.add(jet);
   const xm = xrayMat(0x5ab8ff, 0.35, 0.05); const orig = new Map(); T.traverse(o => { if (o.isMesh && !o.isInstancedMesh) orig.set(o, o.material); });
   const c = cam(W > H ? 34 : 40); const d = D(4);
   return { scene: w.scene, camera: c, update(t) { TT = t; S.set(1); const k = range(t, fly, hit); tr.set(t > fly && t < hit ? k : -1); bm.set(t - hit);
     const xr = t > hit + 0.15; orig.forEach((m, o) => { o.material = xr ? xm : m; }); const jk = easeOut(range(t, hit + 0.1, hit + 0.5)); jet.scale.set(1, 1, 1); jet.scale.y = Math.max(0.01, jk * 2.4); jet.position.set(hp.x, hp.y, hp.z - jk * 1.2); jm.opacity = xr ? 0.95 : 0;
-    const u = easeInOut(range(t, 0, d)); const sx = t < tb ? lerp(4, 2, range(t, 0, tb)) : lerp(1, 0, range(t, tb, d)); place(c, [hp.x + sx + 1.0, hp.y + lerp(1.6, 0.8, u), hp.z + lerp(9.5, 7.6, u)], [hp.x - 0.4, hp.y - 0.1, hp.z - 1]); addShake(c, t, t > hit && t < hit + 0.5 ? 0.5 : 0.1, 5);
+    const u = easeInOut(range(t, 0, d)); const cl = t < tb; place(c, [hp.x + (cl ? lerp(5, 3.4, range(t, 0, tb)) : lerp(5.8, 5.2, range(t, tb, d))), hp.y + (cl ? 1.4 : 2.3), hp.z + (cl ? 8.6 : lerp(6.2, 5.4, range(t, tb, d)))], [hp.x - 0.4, hp.y - 0.1, hp.z - 1]); addShake(c, t, t > hit && t < hit + 0.5 ? 0.5 : 0.1, 5);
     return LOOK({ gfx: (t < tb ? BIG(H, '"IT SAVED US"', t + 0.3, '#ffffff') : '') + (t > hit + 0.1 ? BIG(H, 'STILL WENT THROUGH', t - hit - 0.1, '#ff6a3a') : (t > tb ? BIG(H, 'THE TEST', t - tb, '#ffd84a') : '')) });
   } };
 }
