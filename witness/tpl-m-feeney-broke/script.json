@@ -1,0 +1,55 @@
+{
+ "title": "The Billionaire Who Wanted to Die Broke",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This billionaire wanted to die broke.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Chuck Feeney got rich from airport shops.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then he secretly gave the money away.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He wore a cheap plastic watch and rented his home.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Schools and hospitals got about eight billion dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In 2020, his foundation was finally empty.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He said giving is more fun while you are alive.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
