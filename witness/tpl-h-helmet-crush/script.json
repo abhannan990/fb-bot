@@ -1,0 +1,61 @@
+{
+ "title": "A Bike Helmet Saves You by Breaking",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Your helmet is built to be crushed.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In a crash, your head stops, but your brain keeps moving.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The faster the stop, the harder the hit.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Inside the shell is stiff foam.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It's made of thousands of tiny beads, full of air.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "On impact, they crush flat, one after another.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That gives your head a slower, softer stop.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "But flat beads never puff up again, so one crash means a new helmet.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
