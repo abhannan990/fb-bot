@@ -25,5 +25,5 @@ if os.path.exists(TL):
     for i, b in enumerate(beats): b['start'] = starts[i]; b['dur'] = round((starts[i + 1] if i + 1 < len(beats) else end) - starts[i], 4)
     t = end
 json.dump({'story': 'grant', 'res': [720, 1280], 'fps': 24, 'beats': beats}, open(os.path.join(H, 'shots.json'), 'w'), indent=1)
-json.dump({'title': 'He Had $80 Left. His Last Book Earned $450,000.', 'lines': lines}, open(os.path.join(H, 'script31.json'), 'w'), indent=1)
+json.dump({'title': 'He Had $80 Left. His Last Book Earned $450,000.', 'take': 2, 'lines': lines}, open(os.path.join(H, 'script31.json'), 'w'), indent=1)
 print('reel', round(t, 2), 's')
