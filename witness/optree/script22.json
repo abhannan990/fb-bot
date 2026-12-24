@@ -1,0 +1,63 @@
+{
+ "title": "How a Dead Tree Became a Spy #shorts",
+ "speed": 1.08,
+ "duration": 35.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "There is a soldier hiding inside this dead tree. And he is watching the enemy.",
+   "at": 0.1,
+   "post": 0.15
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "World War One. If you looked over the trench, a sniper shot you.",
+   "at": 4.2,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But out in the mud stood dead trees. And nobody looks twice at a dead tree.",
+   "at": 8.6,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So one night, an army artist crawled out and sketched one. Every crack, every branch.",
+   "at": 13.0,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then a workshop built an exact copy. Painted canvas outside, and a steel tube inside.",
+   "at": 17.4,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Next, the big guns opened fire. Not to hit anything. Just to make noise.",
+   "at": 22.0,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Because under that noise, soldiers cut down the real tree, and put up the fake one.",
+   "at": 26.0,
+   "post": 0.1
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "In the morning, nothing had changed. Except now, the tree was looking back.",
+   "at": 30.4,
+   "post": 0.05
+  }
+ ]
+}
