@@ -1,0 +1,55 @@
+{
+ "title": "He Tried to Buy Every Lottery Ticket",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Every lottery ticket was for sale, so he tried to buy them all.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Stefan Mandel was good at maths.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In Virginia, there were seven million possible number choices.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "That cost seven million dollars, but the jackpot was twenty-seven.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "His team printed tickets and carried stacks into shops.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then time ran out, with about two million left to buy.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "But the winning ticket was already in his pile.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
