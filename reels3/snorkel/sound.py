@@ -87,7 +87,7 @@ put(fx, hiss(1.1), tr_, 0.10)
 # 3 the tube: three steel sections click up, then a deep breath in
 loop(fx, eng, B[3], B[4], 0.08, 0.2); put(fx, grind(1.1), tu, 0.05)
 for q in range(3): put(fx, mh[q], tu + 0.35 + q * 0.38, 0.17)
-put(fx, noise(1.0, 200, 3200, lambda x: np.sin(np.pi * x) ** 1.4), te, 0.13)
+put(fx, noise(1.0, 200, 3200, lambda x: np.abs(np.sin(np.pi * x)) ** 1.4), te, 0.13)
 # 4 water rushes into the rooms, hot metal hisses, the engine calms
 put(fx, deep(DU[4]), B[4], 0.32, fade=0.15); put(fx, noise(max(0.9, tp + 0.7 - tf), 150, 3400, lambda x: np.minimum(1, x * 5) * np.minimum(1, (1 - x) * 4)), tf, 0.26); bubs(tf, B[5], 0.08, 28); put(fx, slam, tp, 0.12); put(fx, hiss(1.0), tc, 0.07); loop(fx, eng, B[4], B[5], 0.09, 0.2)
 # 5 quiet river, only the tube; then the engine coughs and stops, hull groans in the dark

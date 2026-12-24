@@ -12,7 +12,7 @@ BEATS = [   # tank on a river bed -> why -> seal it -> snorkel -> flood it on pu
     (2, 5.6, 'So the crew locked the gun forward, sealed every hatch with rubber, and pumped up a ring under the turret.'),
     (3, 3.6, 'A steel tube went up at the back, so the engine could breathe.'),
     (4, 4.8, 'Then they let the river in. On purpose. The water kept the engine cool.'),
-    (5, 4.6, 'Now it could go thirteen feet under. Break down here, and the crew could drown.'),
+    (5, 4.6, 'Now it could vanish under a river. Only the tube showed. Break down here, and the crew could drown.'),
     (6, 6.2, 'It worked. But it cost too much. After four hundred ninety five Tigers, it was gone. The rest had to find a stronger bridge.'),
 ]
 beats, lines, t = [], [], 0.0
