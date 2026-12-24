@@ -1,5 +1,5 @@
-"""Sound for the Tiger snorkel Short -> reels3/snorkel/audio/mix.wav  (24 Dec 2026, real recordings)
-python3 reels3/snorkel/sound.py
+"""Sound for the tank-that-became-a-bridge Short -> reels3/ark/audio/mix.wav  (24 Dec 2026, real recordings)
+python3 reels3/ark/sound.py
 Recordings: vb/sfx_rec (engine, explosions, fire, clinks, bing) + reels3/sfx_oga (MG, metal hits, wood hits, wind, steps, forest,
 music "The Tread of War" by Jonathan Shaw, CC BY 3.0). Credits in CREDITS.txt there.
 """
@@ -7,7 +7,7 @@ import json, os, subprocess
 import numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(ROOT))
 SR = 44100
-shots = json.load(open(os.path.join(REPO, 'witness/snorkel/shots.json')))
+shots = json.load(open(os.path.join(REPO, 'witness/arkbridge/shots.json')))
 B = [b['start'] for b in shots['beats']]; DU = [b['dur'] for b in shots['beats']]; END = B[-1] + DU[-1]
 REC, OGA = os.path.join(REPO, 'vb/sfx_rec'), os.path.join(REPO, 'reels3/sfx_oga')
 
@@ -48,7 +48,7 @@ def pumps(t0, t1, g=0.12):
     t = t0
     while t < t1: put(fx, noise(0.32, 400, 3000, lambda x: np.sin(np.pi * x) ** 2), t, g); put(fx, clink, t + 0.3, g * 0.8); t += 0.62
 # swim (7 beats): at sea / air tubes + canvas / propellers underwater / rough launch / canvas folds, sinking / the captain / onto the sand
-TL = json.load(open(os.path.join(REPO, 'previews/witness/snorkel/timeline_t.json')))
+TL = json.load(open(os.path.join(REPO, 'previews/witness/arkbridge/timeline_t.json')))
 WT = {}
 for ln in TL['lines']:
     for w in ln['words']: WT.setdefault(w['w'].lower().strip('.,!?') + '@' + ln['id'], w['s'])
@@ -67,33 +67,34 @@ def bubs(t0, t1, g=0.05, rate=16):
     t = t0
     while t < t1:
         n = int(0.07 * SR); x = np.arange(n) / SR; f0 = 320 + 900 * rng.random(); w = (np.sin(2 * np.pi * (f0 * x + f0 * 4 * x * x)) * np.exp(-x * 55)).astype(np.float32); put(fx, np.stack([w, w], 1), t, g * (0.4 + 0.6 * rng.random())); t += rng.exponential(1 / rate)
-t5, t3, tb = wd('fifty@l2', 1, 0.28) - 0.1, wd('small@l2', 1, 0.55) - 0.1, wd('could@l2', 1, 0.7) - 0.1
-ts, tr_ = wd('sealed@l3', 2, 0.32) - 0.15, wd('pumped@l3', 2, 0.62) - 0.15
-tu, te = wd('went@l4', 3, 0.3) - 0.2, wd('engine@l4', 3, 0.65) - 0.1
-tf, tp, tc = wd('river@l5', 4, 0.22) - 0.35, wd('purpose@l5', 4, 0.42) - 0.15, wd('engine@l5', 4, 0.8) - 0.3
-tk, td = wd('break@l6', 5, 0.52) - 0.12, wd('drown@l6', 5, 0.88) - 0.55
-tco, t4, trs = wd('but@l7', 6, 0.18) - 0.05, wd('four@l7', 6, 0.42) - 0.12, wd('rest@l7', 6, 0.72) - 0.15
-# 0 on the river bed: muffled water, engine through the hull, bubbles
-put(fx, deep(DU[0] + 0.1), 0, 0.40, fade=0.15); loop(fx, eng, 0, B[1], 0.11, 0.2); bubs(0, B[1], 0.06, 18); put(fx, slam, 0.0, 0.16)
-# 1 the bridge: engine, timber complaining, then it goes
-loop(fx, eng, B[1], tb + 0.5, 0.15, 0.15); put(fx, surf(DU[1], rate=0.4), B[1], 0.07, fade=0.2); put(fx, slam, t5, 0.14); put(fx, slam, t3, 0.14)
-for q, g in ((0.3, 0.12), (1.3, 0.16), (2.3, 0.2)): put(fx, creak(0.9), B[1] + q, g)
-for q in range(6): put(fx, wh(q % 5), tb + 0.02 + q * 0.10, 0.34 - q * 0.04)
-put(fx, thud(), tb + 0.1, 0.4); put(fx, splash(1.6), tb + 0.45, 0.40)
-# 2 sealing: turret motor stops with a clank, four rubber thumps, air hiss into the ring
-loop(fx, eng, B[2], B[3], 0.05, 0.2); put(fx, grind(max(0.5, ts - B[2] - 0.3)), B[2] + 0.1, 0.07); put(fx, slam, ts - 0.25, 0.20)
-for q in range(4): put(fx, thud(), ts + 0.05 + q * 0.16, 0.30); put(fx, mh[q % 3], ts + 0.05 + q * 0.16, 0.05)
-put(fx, hiss(1.1), tr_, 0.10)
-# 3 the tube: three steel sections click up, then a deep breath in
-loop(fx, eng, B[3], B[4], 0.08, 0.2); put(fx, grind(1.1), tu, 0.05)
-for q in range(3): put(fx, mh[q], tu + 0.35 + q * 0.38, 0.17)
-put(fx, noise(1.0, 200, 3200, lambda x: np.abs(np.sin(np.pi * x)) ** 1.4), te, 0.13)
-# 4 water rushes into the rooms, hot metal hisses, the engine calms
-put(fx, deep(DU[4]), B[4], 0.32, fade=0.15); put(fx, noise(max(0.9, tp + 0.7 - tf), 150, 3400, lambda x: np.minimum(1, x * 5) * np.minimum(1, (1 - x) * 4)), tf, 0.26); bubs(tf, B[5], 0.08, 28); put(fx, slam, tp, 0.12); put(fx, hiss(1.0), tc, 0.07); loop(fx, eng, B[4], B[5], 0.09, 0.2)
-# 5 quiet river, only the tube; then the engine coughs and stops, hull groans in the dark
-put(fx, surf(max(0.6, tk - B[5]), rate=0.4), B[5], 0.13, fade=0.05); loop(fx, eng, B[5], tk, 0.05, 0.2); put(fx, slam, tk, 0.20); put(fx, deep(B[6] - tk), tk, 0.42, fade=0.1); bubs(tk, B[6], 0.07, 20); put(fx, creak(1.2), tk + 0.3, 0.26); put(fx, creak(0.9), td + 0.15, 0.24); put(fx, thud(), td, 0.4)
-# 6 out of the river, water pouring off; then a Tiger waits at the bridge
-loop(fx, eng, B[6], END, 0.18, 0.2); put(fx, splash(1.8), B[6] + 0.05, 0.34); put(fx, grind(max(0.8, trs - B[6])), B[6], 0.04); put(fx, slam, tco, 0.12); put(fx, slam, t4, 0.16); put(fx, slam, trs, 0.14); put(fx, creak(0.8), trs + 0.6, 0.12)
+tb, ts = wd('blowing@l2', 1, 0.42), wd('tanks@l2', 1, 0.76) - 0.12
+tl, tg = wd('lifted@l3', 2, 0.55) - 0.12, wd('gun@l3', 2, 0.85) - 0.1
+tf, tr = wd('front@l4', 3, 0.45) - 0.35, wd('another@l4', 3, 0.6) - 0.1
+td = wd('dropped@l5', 4, 0.62) - 0.15; t2 = wd('whole@l6', 5, 0.5) - 0.12; tk = wd('second@l7', 6, 0.45) - 0.35; tn = wd('top@l8', 7, 0.55) - 0.15
+# 0 engine flat out, down the bank, into the water, then it idles
+loop(fx, eng, 0, B[1], 0.20, 0.1); put(fx, slam, 0.0, 0.16); put(fx, splash(1.7), 0.35, 0.42); put(fx, splash(1.4), 1.2, 0.26); put(fx, surf(DU[0], rate=0.4), 0, 0.06, fade=0.2); put(fx, slam, 2.9, 0.16)
+# 1 the bridge blows, timber lands in the water, two tanks brake
+put(fx, surf(DU[1], rate=0.4), B[1], 0.06, fade=0.2); put(fx, expl, tb, 0.62, length=2.4, fade=0.8)
+for q in range(6): put(fx, wh(q % 5), tb + 0.15 + q * 0.12, 0.26 - q * 0.03)
+put(fx, splash(1.5), tb + 0.7, 0.30); loop(fx, eng, B[1], B[2], 0.10, 0.2); put(fx, creak(0.7), ts + 0.1, 0.16)
+# 2 chains take the weight, turret lifts off
+put(fx, grind(1.7), tl, 0.07); put(fx, slam, tl, 0.22); put(fx, creak(1.4), tl + 0.2, 0.24)
+for q in range(8): put(fx, clink, tl + 0.1 + q * 0.2, 0.09)
+put(fx, forest, B[2], 0.05, length=DU[2] + DU[3]); put(fx, slam, tg, 0.10)
+# 3 two ramps bolted on
+for q in (tf, tr): put(fx, whoosh, q - 0.1, 0.08); put(fx, slam, q + 0.4, 0.34); put(fx, mh[1], q + 0.4, 0.16); put(fx, thud(), q + 0.4, 0.3); put(fx, clink, q + 0.75, 0.10)
+# 4 into the water, both ramps fall
+loop(fx, eng, B[4], td + 0.2, 0.19, 0.1); put(fx, splash(1.5), B[4] + 0.1, 0.36); put(fx, surf(DU[4], rate=0.4), B[4], 0.06, fade=0.2)
+for q in (td + 0.75, td + 0.93): put(fx, slam, q, 0.42); put(fx, thud(), q, 0.5); put(fx, mh[3], q, 0.14)
+put(fx, creak(0.6), td + 0.1, 0.18)
+# 5 tanks roll over it: engine, tracks on steel, groaning ramps
+loop(fx, eng, B[5], B[6], 0.21, 0.1); put(fx, grind(DU[5]), B[5], 0.07)
+for q in range(int(DU[5] / 0.45)): put(fx, mh[q % 5], B[5] + 0.15 + q * 0.45, 0.06)
+put(fx, creak(1.0), B[5] + 0.6, 0.20); put(fx, creak(0.9), t2 + 0.5, 0.20)
+# 6 the second one drives on top of the first
+loop(fx, eng, tk, B[7], 0.20, 0.15); put(fx, grind(1.3), tk, 0.08); put(fx, slam, tk + 1.75, 0.42); put(fx, thud(), tk + 1.75, 0.5); put(fx, creak(0.9), tk + 0.6, 0.22)
+# 7 the column crosses the Savio
+loop(fx, eng, B[7], END, 0.19, 0.2); put(fx, grind(DU[7] - 0.4), B[7], 0.06); put(fx, surf(DU[7], rate=0.4), B[7], 0.06, fade=0.3); put(fx, creak(1.0), B[7] + 1.2, 0.18); put(fx, creak(1.1), tn + 0.3, 0.20)
 ns = load(os.path.join(OGA, 'tread_of_war.mp3'), 0.0, END + 1)   # The Tread of War, Jonathan Shaw, CC BY 3.0
 ns = ns[:int(END * SR)].copy(); fo = int(2.4 * SR); ns[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.5; fi = int(0.3 * SR); ns[:fi] *= np.linspace(0, 1, fi)[:, None]
 put(mus, ns, 0, 0.24, fade=0.05)
@@ -103,7 +104,7 @@ os.makedirs(os.path.join(ROOT, 'audio'), exist_ok=True)
 tmp = os.path.join(ROOT, 'audio')
 def wav(a, p): subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', p], input=np.clip(a, -1, 1).astype(np.float32).tobytes(), check=True)
 wav(fx, os.path.join(tmp, 'fx.wav')); wav(mus, os.path.join(tmp, 'mus.wav'))
-voice = os.path.join(REPO, 'previews/witness/snorkel/voice_t.flac')
+voice = os.path.join(REPO, 'previews/witness/arkbridge/voice_t.flac')
 # voice compressed + lifted; music ducks hard under it; fx duck lightly; loudness -14 LUFS
 # VOICE FIRST (person 21 Dec: music/fx drowned the voice): bed low + hard duck + 2.8 kHz dip; voice compressed and lifted
 WTS = os.environ.get('WTS', '1 1 1'); LN = '' if os.environ.get('NOLN') else ',loudnorm=I=-14:TP=-1.5:LRA=7'
