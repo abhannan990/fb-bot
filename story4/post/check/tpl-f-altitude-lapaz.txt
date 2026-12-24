@@ -1,0 +1,4 @@
+{"file": "tpl-f-altitude-lapaz.mp4", "dur": 27.12, "fps": 24.0, "frames": 651, "res_med": -0.69, "soft_frac": 0.037, "luma_med": 130.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.66, "noisy_frac": 0.0, "still_run_s": 0.17, "first_s_motion": 4.61, "first_s_cut": false, "shots": 9, "avg_shot_s": 3.01, "flicker_max": 22.1, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -15.8, "pass": true}
+PASS tpl-f-altitude-lapaz.mp4
+  - warn SLOW EDIT: average shot 3.01 s
+  - warn FLICKER: brightness jump 22.1 without a cut

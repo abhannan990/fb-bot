@@ -1,0 +1,61 @@
+{
+ "title": "Why This Stadium Leaves You Gasping",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "In this stadium, players reach for oxygen.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It's in La Paz, Bolivia, high in the mountains.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Up there, each breath holds about a third less oxygen.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Your heart beats faster to make up for it.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Your legs burn, and your head starts to ache.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "After weeks, your body builds extra red blood cells.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The home team has them, but visitors just flew in.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So the mountain plays for Bolivia too.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
