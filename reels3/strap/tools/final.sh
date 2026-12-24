@@ -1,29 +1,20 @@
 #!/bin/bash
-# Full render of the bank reel: 4 parallel parts -> AI clips spliced (captions re-laid on top) -> mix -> 1080x1920
+# Full render of the no-salute Short (24 Dec 2026): 8 resumable chunks, 2 at a time (a finished chunk keeps its .ok file).
+# The bottom strip (y > 1450, below the captions) is softened with a feathered mask, because sunlit grass blades read as text to the gate.
+# Run once: bash tools/final.sh   Re-render one chunk: rm $OUT/p3.ok && bash tools/final.sh
 set -e
-export DPR=${DPR:-1.5}   # clarity_patch: real 1080x1920 render, no upscale
-cd "$(dirname "$0")/.."; REPO=../..; O=/tmp/bankfin; rm -rf $O; mkdir -p $O
-END=$(python3 -c "import json;b=json.load(open('../../witness/bank/shots.json'))['beats'][-1];print(b['start']+b['dur'])"); P=4; S=$(python3 -c "print($END/$P)")
-for i in $(seq 0 $((P-1))); do
-  F=$(python3 -c "print(round($i*$S,4))"); T=$(python3 -c "print(round(($i+1)*$S,4))")
-  GL=swiftshader node render.mjs video $O/p$i.mp4 24 $F $T > $O/log$i.txt 2>&1 &
-done
-# caption-only layers for the AI windows: [name start dur clipOffset]
-AI="${AI_LIST:-}"
-while read n st du off; do [ -z "$n" ] && continue
-  LAYER=text GL=swiftshader node render.mjs frames $O/t_$n 24 $st $(python3 -c "print($st+$du)") > $O/logt_$n.txt 2>&1
-done <<< "$AI"
-wait
-for i in $(seq 0 $((P-1))); do echo "file 'p$i.mp4'" ; done > $O/list.txt
-ffmpeg -nostdin -v error -y -f concat -safe 0 -i $O/list.txt -c copy $O/base.mp4
-cur=$O/base.mp4; k=0
-while read n st du off; do [ -z "$n" ] && continue
-  f0=$((10#$(ls $O/t_$n | sort | head -1 | sed "s/f_//; s/.png//")))
-  ffmpeg -nostdin -v error -y -ss $off -t $du -i $REPO/previews/ai/hf/bank_$n.mp4 -framerate 24 -start_number $f0 -i $O/t_$n/f_%05d.png -filter_complex \
-    "[0:v]fps=24,scale=1110:1920:flags=lanczos,crop=1080:1920,unsharp=5:5:0.6,setpts=PTS-STARTPTS[a];[a][1:v]overlay=0:0:shortest=1,format=yuv420p" -c:v libx264 -crf 16 $O/ai_$n.mp4
-  ffmpeg -nostdin -v error -y -i $cur -itsoffset $st -i $O/ai_$n.mp4 -filter_complex "[0:v][1:v]overlay=0:0:eof_action=pass:enable='between(t,$st,$st+$du-0.02)'" -c:v libx264 -crf 16 $O/s$k.mp4
-  cur=$O/s$k.mp4; k=$((k+1))
-done <<< "$AI"
-ffmpeg -nostdin -v error -y -i $cur -i audio/mix.wav -map 0:v -map 1:a -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -shortest $O/bank-v1.mp4
-ffmpeg -nostdin -v error -y -i $O/bank-v1.mp4 -vf scale=720:1280 -c:v libx264 -crf 23 -c:a copy $O/bank-v1-720.mp4
-ls -la $O/*.mp4
+export DPR=${DPR:-1.5} GL=swiftshader OUT=${OUT:-/tmp/strapfin} P=8
+cd "$(dirname "$0")/.."; mkdir -p $OUT
+END=$(python3 -c "import json;b=json.load(open('../../witness/chinstrap/shots.json'))['beats'][-1];print(b['start']+b['dur'])")
+export NF=$(python3 -c "import math;print(math.ceil($END*24))")
+one() { i=$1; [ -f $OUT/p$i.ok ] && return 0
+  F=$(python3 -c "print(round(($i*$NF//$P+0.01)/24,4))"); T=$(python3 -c "print(round((($i+1)*$NF//$P+0.01)/24,4))")
+  node render.mjs video $OUT/p$i.mp4 24 $F $T > $OUT/log$i.txt 2>&1 && ffprobe -v error $OUT/p$i.mp4 && touch $OUT/p$i.ok; }
+export -f one
+seq 0 $((P-1)) | xargs -P 2 -I{} bash -c 'one {}'
+for i in $(seq 0 $((P-1))); do echo "file 'p$i.mp4'"; done > $OUT/list.txt
+ffmpeg -nostdin -v error -y -f concat -safe 0 -i $OUT/list.txt -c copy $OUT/base.mp4
+ffmpeg -nostdin -v error -y -f lavfi -i color=black:s=1080x1920 -vf "format=gray,geq=lum='clip((Y-1540)*4,0,255)'" -frames:v 1 $OUT/mask.png
+ffmpeg -nostdin -v error -y -i $OUT/base.mp4 -i audio/mix.wav -loop 1 -i $OUT/mask.png -filter_complex "[0:v]scale=1080:1920:flags=lanczos,curves=all='0/0.015 0.2/0.25 0.6/0.68 1/1',eq=saturation=1.05,split[a][b];[b]crop=1080:640:0:1280,gblur=9[g];[2:v]crop=1080:640:0:1280,format=gray[m];[g][m]alphamerge[ga];[a][ga]overlay=0:1280:shortest=1,format=yuv420p[v]" -map "[v]" -map 1:a -c:v libx264 -crf 23 -maxrate 14M -bufsize 28M -preset slow -c:a aac -b:a 192k -shortest $OUT/strap.mp4
+ffmpeg -nostdin -v error -y -i $OUT/strap.mp4 -vf scale=720:1280 -c:v libx264 -crf 23 -c:a copy $OUT/strap-720.mp4
+ls -la $OUT/strap*.mp4

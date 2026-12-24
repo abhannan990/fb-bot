@@ -72,20 +72,35 @@ pop = lambda: noise(0.13, 300, 5000, lambda x: np.exp(-x * 10))
 def beat_(t, g=0.5):   # heart: two low thumps
     for q, k in ((0, 1.0), (0.24, 0.7)):
         n = int(0.2 * SR); x = np.arange(n) / SR; w = (np.sin(2 * np.pi * (52 + 30 * np.exp(-x * 40)) * x) * np.exp(-x * 20)).astype(np.float32); put(fx, np.stack([w, w], 1), t + q, g * k)
-t0, tk = W('trouble', 0, .85) - .45, W('killed', 1, .85) - .4; ts = W('salute', 1, .3) - .35
-c1, c2, c3 = W('same', 2, .55) - .15, W('helmet', 2, .75) - .15, W('uniform', 2, .92) - .2; th, tn = W('hand', 3, .25) - .1, W('knows', 3, .6) - .2; te = W('nothing', 4, .7) - .2
-for q in (0.02, t0, B[1], tk, B[2], c1, c2, c3, B[3], tn, B[4], te): put(fx, pop(), q, 0.26); put(fx, thud(), q + 0.04, 0.34)
-def boots(t0, t1, g=0.16):
+hx = [0.0, 1.02, B[1], B[2], W('seventy', 2, .4) - .1, B[3], B[4], W('liked', 4, .4) - .3, B[5], B[6], W('went', 6, .2) - .05, B[7], B[8], B[9], W('break', 9, .4) - .1]
+# timeline ids follow the spoken lines, not the scenes
+def T(key, f): return WT.get(key, f)
+hx[4] = T('seventy@l2', B[2] + 1.5) - .1; hx[7] = T('liked@l3', B[4] + 1.9) - .3; tg = T('gunshot@l4', B[5] + 1.1); tf = T('went@l4', B[6] + 1.2) - .05; hx[10] = tf; tw = T('whistle@l3', B[4] + 3.6) - .2; tb = T('break@l5', B[9] + .7) - .1; hx[14] = tb
+for q in hx: put(fx, pop(), max(q, 0.02), 0.22); put(fx, thud(), max(q, 0.02) + 0.04, 0.26)
+plank = lambda: noise(0.16, 90, 900, lambda x: np.exp(-x * 11))   # a boot on a wooden deck
+def march(t0, t1, g, wood_=True, per=0.52, loose=0):
     t = t0
-    while t < t1: put(fx, thud(), t, g); put(fx, step, t, g * 0.5, length=0.3); t += 0.52
-boots(0.2, t0); boots(B[4] + 0.1, END - 1.0, 0.15)
-put(fx, slam, t0, 0.14); put(fx, whoosh, ts - 0.05, 0.16); put(fx, whoosh, tk - 0.1, 0.18); put(fx, mh[2], tk + 0.12, 0.16)
-loop(fx, wind, B[1], B[4], 0.12, 0.3)
-t = B[2] + 0.2
-while t < B[4] - 0.3: beat_(t, 0.42); t += 0.95 if t < th else 0.7
-put(fx, whoosh, th - 0.05, 0.15); put(fx, mh[1], tn + 0.2, 0.20); put(fx, mh[3], tn + 0.42, 0.16)   # bolt closes
-put(fx, dexp, B[1] + 0.8, 0.12, length=2.2, fade=0.8); put(fx, dexp, B[4] + 1.4, 0.12, length=2.2, fade=0.8)
-ns = load(os.path.join(OGA, 'november_snow.ogg'), 0.0, END + 1)   # November Snow, cynicmusic, CC0
+    while t < t1:
+        for k in range(5 if not loose else 4): put(fx, plank() if wood_ else thud(), t + (0.012 * rng.random() if not loose else loose * rng.random()), g * (0.35 + 0.25 * rng.random()))
+        put(fx, step, t, g * 0.30, length=0.22); t += per
+march(0.05, B[1], 0.42, False); march(B[1], B[2], 0.26, loose=0.45); march(B[2], B[3], 0.30); march(B[3], B[4], 0.46); march(B[4], tw, 0.40); march(tw, B[5], 0.24); march(B[6], tf, 0.34)
+march(B[9], tb, 0.36); march(tb + .1, END - 0.5, 0.30, loose=0.45)
+t = B[4]
+while t < B[6] + 0.8:   # the deck groans on every bounce
+    put(fx, creak(0.7), t, 0.13 + 0.05 * (t - B[4]) / 5); t += 0.95
+def whistle(notes, t, g):   # a cheerful tune made here: pure tone with vibrato and a little breath
+    for f0, d in notes:
+        n = int(d * SR); x = np.arange(n) / SR; ph = 2 * np.pi * np.cumsum(f0 * (1 + 0.010 * np.sin(2 * np.pi * 6 * x))) / SR; env = np.minimum(1, x / 0.03) * np.minimum(1, (d - x) / 0.05); w = (np.sin(ph) * env).astype(np.float32); br = rng.standard_normal(n).astype(np.float32) * 0.03 * env.astype(np.float32)
+        put(fx, np.stack([w + br, w + br], 1), t, g); t += d
+whistle([(1568, .16), (1760, .16), (1976, .24), (1568, .16), (1976, .16), (2349, .30)], tw + 0.05, 0.10)
+put(fx, creak(1.0), B[5], 0.2); put(fx, can, tg, 0.34, length=1.4, fade=0.8); put(fx, slam, tg + 0.02, 0.34); put(fx, mh[1], tg + 0.05, 0.3); put(fx, bing, tg + 0.1, 0.12); put(fx, clink, tg + 0.75, 0.2)
+put(fx, creak(1.0), B[6], 0.26); put(fx, whoosh, tf, 0.3); put(fx, slam, tf + 0.5, 0.26)
+for k in WOOD[:0] or range(5): put(fx, wh(k), tf + 0.18 + 0.11 * k, 0.30)
+put(fx, dexp, tf + 0.45, 0.22, length=1.6, fade=0.8)
+for k in range(9): put(fx, splash(), tf + 0.86 + 0.045 * k + 0.05 * rng.random(), 0.17)
+put(fx, surf(B[8] - B[7]), B[7], 0.10, fade=0.2); bubs(B[7], B[8] - 0.2, 0.04)
+loop(fx, wind, B[1], B[8], 0.07, 0.3)
+ns = load(os.path.join(OGA, 'solemnmarch.ogg'), 0.0, END + 1)   # credits in reels3/sfx_oga/CREDITS.txt
 ns = ns[:int(END * SR)].copy(); fo = int(2.4 * SR); ns[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.5; fi = int(0.3 * SR); ns[:fi] *= np.linspace(0, 1, fi)[:, None]
 put(mus, ns, 0, 0.24, fade=0.05)
 fo2 = int(2.2 * SR); fx[-fo2:] *= np.linspace(1, 0.15, fo2)[:, None]

@@ -49,6 +49,7 @@ export function makeReal(opts = {}) {
   g.traverse(o => { if (!o.isMesh) return; o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; const m = o.material; if (!m) return;
     m.side = THREE.FrontSide; if (m.transparent) { m.transparent = false; m.alphaTest = 0.5; m.depthWrite = true; }
     if (/^Curves/.test(o.name)) o.visible = false;
+    if (/shoe|boot/i.test(o.name + ' ' + (m.name || ''))) { o.material = m.clone(); o.material.map = null; o.material.color = new THREE.Color(0x2a1d14); o.material.roughness = 0.6; }   /* 16 Dec: blue sneakers -> brown leather boots */
     if (/casualsuit|sportsuit|elegantsuit|sweater|suit|dress|short0|shoes|jeans|shirt|pants/i.test(o.name)) { m.polygonOffset = true; if (m.alphaTest) m.alphaTest = 0.05; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -8; }
     if (/short0|long0|bob0|ponytail|braid|afro/i.test(o.name)) { const h = new THREE.MeshPhysicalMaterial({ map: m.map, alphaTest: 0.02, alphaToCoverage: true, side: THREE.DoubleSide, roughness: 0.55,
       sheen: 0.8, sheenColor: new THREE.Color(0.3, 0.22, 0.16), sheenRoughness: 0.4, specularIntensity: 0.4, color: new THREE.Color(0.52, 0.47, 0.44) }); h.name = m.name; o.material = h; o.userData.hair = 1;
