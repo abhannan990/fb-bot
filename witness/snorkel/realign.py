@@ -16,4 +16,6 @@ for tag, i1, i2, j1, j2 in sm.get_opcodes():
     else:   # spoken numbers written as digits: share the measured span by letters
         s = H[j1][1] if j2 > j1 else H[j1 - 1][2]; e = H[j2 - 1][2] if j2 > j1 else (H[j1][1] if j1 < len(H) else s + 0.3); n = [len(w['w']) for w in W[i1:i2]]; q = s
         for w, k in zip(W[i1:i2], n): d = (e - s) * k / sum(n); w['s'], w['e'] = round(q, 3), round(q + d, 3); q += d
+for l in T['lines']:
+    for w in l['words']: w['s'] = round(min(max(w['s'], l['start']), l['end'] - 0.1), 3); w['e'] = round(min(max(w['e'], w['s'] + 0.05), l['end'] + 0.05), 3)
 json.dump(T, open(os.path.join(D, 'timeline_t.json'), 'w'), indent=1)

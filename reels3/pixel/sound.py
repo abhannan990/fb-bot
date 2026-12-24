@@ -89,19 +89,20 @@ def typing(t0, n):   # keys as the headline types in (34 letters a second on scr
 def beep(t, f=880, g=0.14, s=0.12): put(fx, sq(f, s, 0.5, 8), t, g)
 def load_in(t): 
     for i in range(6): put(fx, sq(300 + 170 * i, 0.03, 0.5, 20), t + i * 0.035, 0.05)   # new picture loads
-put(fx, sq(1000, 0.16, 0.5, 4), 0.0, 0.2)      # the start-up beep
+put(fx, sq(1000, 0.16, 0.5, 4), 0.0, 0.2)
+for q in (0.08, 0.25, 0.42): beep(q, 196, 0.16, 0.08)      # the start-up beep
 for q in B[1:]: load_in(q)
 beep(tTen, 990); beep(tTen + 0.12, 1320); typing(B[1], 12)
 n = 11
 for i in range(n): put(fx, TK, B[1] + (tSold - 0.1 - B[1]) * (i + 1) / 12, 0.22)              # calendar days
-put(fx, sq(900, 0.4, 0.5, 3, 260), tSold - 0.05, 0.12); typing(tEight - 0.15, 13); coins(tEight, tEight + 0.6, 0.06)
-typing(B[2] - 0.02, 4); beep(B[2] + 0.1, 330, 0.16, 0.3); typing(tFif - 0.35, 15); coins(tFif, tFif + 0.7, 0.05)
+put(fx, sq(900, 0.4, 0.5, 3, 260), tSold - 0.05, 0.12); typing(tSold - 0.15, 10); typing(tEight - 0.15, 4); coins(tEight, tEight + 0.6, 0.06)
+typing(B[2] - 0.02, 4); beep(B[2] + 0.1, 330, 0.16, 0.3); typing(tJobs - 0.1, 10); typing(tFif - 0.35, 15); coins(tFif, tFif + 0.7, 0.05)
 typing(B[3], 24); put(fx, sq(520, 0.42, 0.5, 2, 110), tDebt - 0.2, 0.16); thump(tDebt + 0.2, 0.45)
 typing(tHouse - 0.25, 13)
 for q in (tHouse, tCar, tSav): beep(q, 620, 0.15, 0.09); beep(q + 0.13, 620, 0.15, 0.09)
 typing(B[4], 18); put(fx, pen(0.5), tName - 0.1, 0.30); beep(tName + 0.42, 220, 0.14, 0.25)
 for i in range(9): beep(B[5] + 0.1 + (tHun + 0.2 - B[5]) * i / 9, 330 * 2 ** (i / 6), 0.10, 0.10)
-beep(tHun + 0.3, 1320, 0.16, 0.3); typing(B[6], 21); typing(tFive - 0.35, 17); put(fx, sweep(0.6), tToo - 0.05, 0.12); coins(tFive, tFive + 0.45, 0.06)
+beep(tHun + 0.3, 1320, 0.16, 0.3); typing(B[6], 21); typing(tToo - 0.1, 13); typing(tFive - 0.12, 4); put(fx, sweep(0.6), tToo - 0.05, 0.12); coins(tFive, tFive + 0.45, 0.06)
 for i in range(6): beep(B[7] + 0.1 + (tOne - B[7] - 0.1) * i / 7, 440 * 2 ** (i / 8), 0.12, 0.08)
 put(fx, wh(2.31, 0.3), tOne, 0.55); put(fx, wh(3.4, 0.3), tOne + 0.01, 0.4); beep(tOne + 0.15, 1320, 0.12, 0.3)   # the hammer
 typing(B[8], 24); beep(tNot + 0.1, 240, 0.14, 0.22); typing(tReg - 0.1, 19); beep(tReg + 0.45, 880); beep(tReg + 0.57, 1320, 0.14, 0.3)

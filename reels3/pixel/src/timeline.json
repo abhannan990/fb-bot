@@ -1,1 +1,611 @@
-{"lines": [{"text": "This man owned ten percent of Apple.", "start": 0.1, "end": 3.0, "words": []}, {"text": "Twelve days later, he sold it for eight hundred dollars.", "start": 3.3000000000000003, "end": 6.3999999999999995, "words": []}, {"text": "Why? Because Steve Jobs had just borrowed fifteen thousand dollars.", "start": 6.699999999999999, "end": 10.4, "words": []}, {"text": "If Apple failed, the debt could land on Ron Wayne. He had a house, a car and savings to lose.", "start": 10.7, "end": 15.600000000000001, "words": []}, {"text": "So he took his name off the contract.", "start": 15.9, "end": 18.400000000000002, "words": []}, {"text": "Today, that share could be worth hundreds of billions.", "start": 18.700000000000003, "end": 22.200000000000003, "words": []}, {"text": "He still had the paper they all signed. He sold that too, for five hundred dollars.", "start": 22.5, "end": 26.2, "words": []}, {"text": "Years later, it sold for one point six million.", "start": 26.5, "end": 29.4, "words": []}, {"text": "He says he does not regret selling his share of Apple. He regrets selling the paper.", "start": 29.700000000000003, "end": 34.0, "words": []}]}
+{
+ "duration": 31.04,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This man owned ten percent of Apple.",
+   "start": 0.1,
+   "end": 1.93,
+   "words": [
+    {
+     "w": "This",
+     "s": 0.12,
+     "e": 0.24
+    },
+    {
+     "w": "man",
+     "s": 0.32,
+     "e": 0.48
+    },
+    {
+     "w": "owned",
+     "s": 0.56,
+     "e": 0.74
+    },
+    {
+     "w": "ten",
+     "s": 0.841,
+     "e": 1.001
+    },
+    {
+     "w": "percent",
+     "s": 1.081,
+     "e": 1.381
+    },
+    {
+     "w": "of",
+     "s": 1.421,
+     "e": 1.461
+    },
+    {
+     "w": "Apple.",
+     "s": 1.581,
+     "e": 1.781
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Twelve days later, he sold it for eight hundred dollars.",
+   "start": 2.08,
+   "end": 4.66,
+   "words": [
+    {
+     "w": "Twelve",
+     "s": 2.091,
+     "e": 2.352
+    },
+    {
+     "w": "days",
+     "s": 2.392,
+     "e": 2.592
+    },
+    {
+     "w": "later,",
+     "s": 2.652,
+     "e": 2.852
+    },
+    {
+     "w": "he",
+     "s": 3.032,
+     "e": 3.092
+    },
+    {
+     "w": "sold",
+     "s": 3.192,
+     "e": 3.392
+    },
+    {
+     "w": "it",
+     "s": 3.432,
+     "e": 3.493
+    },
+    {
+     "w": "for",
+     "s": 3.533,
+     "e": 3.613
+    },
+    {
+     "w": "eight",
+     "s": 3.713,
+     "e": 3.853
+    },
+    {
+     "w": "hundred",
+     "s": 3.933,
+     "e": 4.173
+    },
+    {
+     "w": "dollars.",
+     "s": 4.233,
+     "e": 4.533
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Why? Because Steve Jobs had just borrowed fifteen thousand dollars.",
+   "start": 4.94,
+   "end": 8.46,
+   "words": [
+    {
+     "w": "Why?",
+     "s": 4.964,
+     "e": 5.184
+    },
+    {
+     "w": "Because",
+     "s": 5.604,
+     "e": 5.824
+    },
+    {
+     "w": "Steve",
+     "s": 5.884,
+     "e": 6.104
+    },
+    {
+     "w": "Jobs",
+     "s": 6.184,
+     "e": 6.465
+    },
+    {
+     "w": "had",
+     "s": 6.505,
+     "e": 6.585
+    },
+    {
+     "w": "just",
+     "s": 6.625,
+     "e": 6.765
+    },
+    {
+     "w": "borrowed",
+     "s": 6.805,
+     "e": 7.105
+    },
+    {
+     "w": "fifteen",
+     "s": 7.185,
+     "e": 7.525
+    },
+    {
+     "w": "thousand",
+     "s": 7.606,
+     "e": 7.966
+    },
+    {
+     "w": "dollars.",
+     "s": 8.006,
+     "e": 8.346
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "If Apple failed, the debt could land on Ron Wayne. He had a house, a car and savings to lose.",
+   "start": 8.6,
+   "end": 14.48,
+   "words": [
+    {
+     "w": "If",
+     "s": 8.807,
+     "e": 8.867
+    },
+    {
+     "w": "Apple",
+     "s": 9.007,
+     "e": 9.207
+    },
+    {
+     "w": "failed,",
+     "s": 9.327,
+     "e": 9.667
+    },
+    {
+     "w": "the",
+     "s": 9.867,
+     "e": 9.947
+    },
+    {
+     "w": "debt",
+     "s": 10.047,
+     "e": 10.228
+    },
+    {
+     "w": "could",
+     "s": 10.308,
+     "e": 10.448
+    },
+    {
+     "w": "land",
+     "s": 10.508,
+     "e": 10.768
+    },
+    {
+     "w": "on",
+     "s": 10.928,
+     "e": 10.968
+    },
+    {
+     "w": "Ron",
+     "s": 11.068,
+     "e": 11.288
+    },
+    {
+     "w": "Wayne.",
+     "s": 11.348,
+     "e": 11.609
+    },
+    {
+     "w": "He",
+     "s": 11.929,
+     "e": 12.009
+    },
+    {
+     "w": "had",
+     "s": 12.089,
+     "e": 12.189
+    },
+    {
+     "w": "a",
+     "s": 12.249,
+     "e": 12.269
+    },
+    {
+     "w": "house,",
+     "s": 12.329,
+     "e": 12.569
+    },
+    {
+     "w": "a",
+     "s": 12.75,
+     "e": 12.77
+    },
+    {
+     "w": "car",
+     "s": 12.83,
+     "e": 13.07
+    },
+    {
+     "w": "and",
+     "s": 13.19,
+     "e": 13.27
+    },
+    {
+     "w": "savings",
+     "s": 13.37,
+     "e": 13.75
+    },
+    {
+     "w": "to",
+     "s": 13.81,
+     "e": 13.91
+    },
+    {
+     "w": "lose.",
+     "s": 13.97,
+     "e": 14.271
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So he took his name off the contract.",
+   "start": 14.53,
+   "end": 16.46,
+   "words": [
+    {
+     "w": "So",
+     "s": 14.581,
+     "e": 14.661
+    },
+    {
+     "w": "he",
+     "s": 14.741,
+     "e": 14.781
+    },
+    {
+     "w": "took",
+     "s": 14.841,
+     "e": 14.981
+    },
+    {
+     "w": "his",
+     "s": 15.021,
+     "e": 15.121
+    },
+    {
+     "w": "name",
+     "s": 15.201,
+     "e": 15.381
+    },
+    {
+     "w": "off",
+     "s": 15.542,
+     "e": 15.662
+    },
+    {
+     "w": "the",
+     "s": 15.722,
+     "e": 15.782
+    },
+    {
+     "w": "contract.",
+     "s": 15.842,
+     "e": 16.282
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Today, that share could be worth hundreds of billions.",
+   "start": 16.58,
+   "end": 19.38,
+   "words": [
+    {
+     "w": "Today,",
+     "s": 16.602,
+     "e": 16.903
+    },
+    {
+     "w": "that",
+     "s": 17.173,
+     "e": 17.313
+    },
+    {
+     "w": "share",
+     "s": 17.413,
+     "e": 17.613
+    },
+    {
+     "w": "could",
+     "s": 17.673,
+     "e": 17.793
+    },
+    {
+     "w": "be",
+     "s": 17.813,
+     "e": 17.873
+    },
+    {
+     "w": "worth",
+     "s": 17.953,
+     "e": 18.134
+    },
+    {
+     "w": "hundreds",
+     "s": 18.254,
+     "e": 18.594
+    },
+    {
+     "w": "of",
+     "s": 18.634,
+     "e": 18.674
+    },
+    {
+     "w": "billions.",
+     "s": 18.774,
+     "e": 19.174
+    }
+   ]
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He still had the paper they all signed. He sold that too, for five hundred dollars.",
+   "start": 19.5,
+   "end": 23.76,
+   "words": [
+    {
+     "w": "He",
+     "s": 19.525,
+     "e": 19.585
+    },
+    {
+     "w": "still",
+     "s": 19.685,
+     "e": 19.925
+    },
+    {
+     "w": "had",
+     "s": 19.965,
+     "e": 20.065
+    },
+    {
+     "w": "the",
+     "s": 20.105,
+     "e": 20.165
+    },
+    {
+     "w": "paper",
+     "s": 20.205,
+     "e": 20.445
+    },
+    {
+     "w": "they",
+     "s": 20.505,
+     "e": 20.605
+    },
+    {
+     "w": "all",
+     "s": 20.685,
+     "e": 20.786
+    },
+    {
+     "w": "signed.",
+     "s": 20.866,
+     "e": 21.186
+    },
+    {
+     "w": "He",
+     "s": 21.496,
+     "e": 21.556
+    },
+    {
+     "w": "sold",
+     "s": 21.636,
+     "e": 21.816
+    },
+    {
+     "w": "that",
+     "s": 21.876,
+     "e": 22.016
+    },
+    {
+     "w": "too,",
+     "s": 22.057,
+     "e": 22.177
+    },
+    {
+     "w": "for",
+     "s": 22.397,
+     "e": 22.477
+    },
+    {
+     "w": "five",
+     "s": 22.597,
+     "e": 22.857
+    },
+    {
+     "w": "hundred",
+     "s": 22.917,
+     "e": 23.137
+    },
+    {
+     "w": "dollars.",
+     "s": 23.178,
+     "e": 23.538
+    }
+   ]
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Years later, it sold for one point six million.",
+   "start": 23.88,
+   "end": 26.53,
+   "words": [
+    {
+     "w": "Years",
+     "s": 23.958,
+     "e": 24.178
+    },
+    {
+     "w": "later,",
+     "s": 24.258,
+     "e": 24.519
+    },
+    {
+     "w": "it",
+     "s": 24.799,
+     "e": 24.839
+    },
+    {
+     "w": "sold",
+     "s": 24.959,
+     "e": 25.179
+    },
+    {
+     "w": "for",
+     "s": 25.239,
+     "e": 25.319
+    },
+    {
+     "w": "one",
+     "s": 25.459,
+     "e": 25.539
+    },
+    {
+     "w": "point",
+     "s": 25.599,
+     "e": 25.779
+    },
+    {
+     "w": "six",
+     "s": 25.88,
+     "e": 26.02
+    },
+    {
+     "w": "million.",
+     "s": 26.16,
+     "e": 26.48
+    }
+   ]
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "He says he does not regret selling his share of Apple. He regrets selling the paper.",
+   "start": 26.88,
+   "end": 30.99,
+   "words": [
+    {
+     "w": "He",
+     "s": 26.9,
+     "e": 26.98
+    },
+    {
+     "w": "says",
+     "s": 27.06,
+     "e": 27.241
+    },
+    {
+     "w": "he",
+     "s": 27.301,
+     "e": 27.361
+    },
+    {
+     "w": "does",
+     "s": 27.421,
+     "e": 27.561
+    },
+    {
+     "w": "not",
+     "s": 27.621,
+     "e": 27.761
+    },
+    {
+     "w": "regret",
+     "s": 27.821,
+     "e": 28.141
+    },
+    {
+     "w": "selling",
+     "s": 28.261,
+     "e": 28.562
+    },
+    {
+     "w": "his",
+     "s": 28.602,
+     "e": 28.722
+    },
+    {
+     "w": "share",
+     "s": 28.782,
+     "e": 29.002
+    },
+    {
+     "w": "of",
+     "s": 29.062,
+     "e": 29.102
+    },
+    {
+     "w": "Apple.",
+     "s": 29.202,
+     "e": 29.422
+    },
+    {
+     "w": "He",
+     "s": 29.742,
+     "e": 29.802
+    },
+    {
+     "w": "regrets",
+     "s": 29.883,
+     "e": 30.243
+    },
+    {
+     "w": "selling",
+     "s": 30.303,
+     "e": 30.543
+    },
+    {
+     "w": "the",
+     "s": 30.583,
+     "e": 30.643
+    },
+    {
+     "w": "paper.",
+     "s": 30.683,
+     "e": 30.963
+    }
+   ]
+  }
+ ]
+}

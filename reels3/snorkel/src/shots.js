@@ -158,10 +158,10 @@ function s_hook({ makeStage, W, H }) {
 }
 // 1 why: 56 tons on a 35-ton bridge
 function s_bridge({ makeStage, W, H }) {
-  const w = river(makeStage, { az: 2.4, clear: [[-24, 0, 9], [24, 0, 9], [0, 17, 14]] }), Br = bridge(w.scene), T = tig(w.scene, { snork: 0 }), c = cam(44), d = D(1), t5 = WD('fifty@l2', 1, 0.28) - 0.1, t3 = WD('small@l2', 1, 0.55) - 0.1, tb = WD('thirty@l2', 1, 0.85) - 0.1, sp = spray(w.scene, 30, 5);
-  return { scene: w.scene, camera: c, update(t) { TT = t; w.tick(t + 3); const go = t < tb ? t : tb + (1 - Math.exp(-(t - tb) * 3)) / 3 * 0.8, x = -13.0 + go * 2.3, on = range(x, -19, -9), br = easeIn(range(t, tb - 0.05, tb + 0.75)), k = 0.42 * on + 0.75 * br; Br.set(x + 1.2, k, br); T.go(a => Br.y(a, x + 1.2, k) + 0.12 - (a > x ? 1.1 * br : 0), x, 0, 0, 0.01 * Math.sin(t * 23)); sp(t * 1.2, x + 3.6, 0.0, 0, br > 0.55 ? 1.6 * (1 - range(t, tb + 1.0, tb + 2.2)) : 0.001, 2.2);
+  const w = river(makeStage, { az: 2.4, clear: [[-24, 0, 9], [24, 0, 9], [0, 17, 14]] }), Br = bridge(w.scene), T = tig(w.scene, { snork: 0 }), c = cam(44), d = D(1), t5 = WD('fifty@l2', 1, 0.28) - 0.1, t3 = WD('small@l2', 1, 0.55) - 0.1, tb = WD('could@l2', 1, 0.7) - 0.1, sp = spray(w.scene, 30, 5);
+  return { scene: w.scene, camera: c, update(t) { TT = t; w.tick(t + 3); const go = t < tb ? t : tb + (1 - Math.exp(-(t - tb) * 3)) / 3 * 0.8, x = -13.0 + go * 2.3, on = range(x, -19, -9), br = easeIn(range(t, tb - 0.05, tb + 0.65)), k = 0.42 * on + 0.75 * br; Br.set(x + 1.2, k, br); T.go(a => Br.y(a, x + 1.2, k) + 0.12 - (a > x ? 1.1 * br : 0), x, 0, 0, 0.01 * Math.sin(t * 23)); sp(t * 1.2, x + 3.6, 0.0, 0, br > 0.55 ? 1.6 * (1 - range(t, tb + 1.0, tb + 2.2)) : 0.001, 2.2);
     const u = easeInOut(range(t, 0, d)); place(c, [x + lerp(8.4, 9.6, u), lerp(3.1, 2.3, u), lerp(12.0, 11.0, u)], [x + lerp(0.8, 1.6, u), 1.6, 0]); addShake(c, t, 0.14 + (t > tb ? 0.8 * Math.exp(-(t - tb) * 2) : 0), 2);
-    return LOOK({ gfx: t < t5 ? HOOK(W, H, t + 0.1, 'TOO HEAVY', '#ffffff') : t < t3 ? COUNT(H, '56 TONS', 'THE TIGER') : COUNT(H, '35 TONS', 'THE BRIDGE', '#ff6a3a') }); } };
+    return LOOK({ gfx: t < t5 ? HOOK(W, H, t + 0.1, 'TOO HEAVY', '#ffffff') : t < t3 ? COUNT(H, '<span style="font-size:128px">56 TONS</span>', 'THE TIGER') : COUNT(H, '<span style="font-size:128px">35 TONS</span>', 'THE BRIDGE', '#ff6a3a') }); } };
 }
 // 2 sealing: gun forward, rubber on the hatches, air ring under the turret
 const HATCH = [[-0.40, 2.80, -0.52, 0.36], [-0.13, 2.70, 0.60, 0.27], [1.72, 1.93, 0.9, 0.27], [1.72, 1.93, -0.9, 0.27]], RING = [0.1, 0.05, 1.22];
@@ -201,9 +201,9 @@ function s_danger({ makeStage, W, H }) {
 // 6 it climbs out; 495 had the gear; the rest stand in front of a bridge
 function s_out({ makeStage, W, H }) {
   const w = river(makeStage, { az: 2.2, seed: 6, clear: [[22, 0, 10], [18, 12, 13], [28, 8, 8]] }), w2 = river(makeStage, { az: 2.4, seed: 3, clear: [[-24, 0, 9], [-12, 14, 12], [24, 0, 9]] }), T = tig(w.scene), T2 = tig(w2.scene, { snork: 0 }); bridge(w2.scene).set(); const c = cam(44), d = D(6), t4 = WD('four@l7', 6, 0.42) - 0.12, tr = WD('rest@l7', 6, 0.72) - 0.15, tc = WD('but@l7', 6, 0.18) - 0.05, sp = spray(w.scene, 34, 7);
-  const out = { scene: w.scene, camera: c, update(t) { TT = t; if (t < tr) { out.scene = w.scene; w.tick(t + 2); const x = 10.5 + easeOut(range(t, 0, tr + 0.6)) * 11.0, u = easeInOut(range(t, 0, tr)); T.go(hAt, x, 0, 0, 0.012 * Math.sin(t * 22)); sp(t, Math.min(x + 1.2, 16.2), 0.0, 0, 1.0 * (1 - range(x, 17, 20)) + 0.001, 1.9); place(c, [lerp(24.5, 30, u), lerp(1.9, 3.4, u), lerp(8.4, 9.6, u)], [lerp(13.5, 21.0, u), lerp(0.4, 2.0, u), 0]); addShake(c, t, 0.16, 7); }
+  const out = { scene: w.scene, camera: c, update(t) { TT = t; if (t < tr) { out.scene = w.scene; w.tick(t + 2); const x = 13.4 + easeOut(range(t, 0, tr + 0.6)) * 8.1, u = easeInOut(range(t, 0, tr)); T.go(hAt, x, 0, 0, 0.012 * Math.sin(t * 22)); sp(t, Math.min(x + 1.2, 16.2), 0.0, 0, 1.0 * (1 - range(x, 17, 20)) + 0.001, 1.9); place(c, [lerp(24.0, 30, u), lerp(3.7, 3.6, u), lerp(9.0, 9.6, u)], [lerp(15.2, 21.0, u), lerp(0.9, 2.0, u), 0]); addShake(c, t, 0.16, 7); }
     else { out.scene = w2.scene; w2.tick(t); const q = t - tr, u = easeInOut(range(t, tr, d)); T2.go(hAt, -25.0 + 1.6 * (1 - Math.exp(-q * 1.6)), 0); place(c, [lerp(-12.6, -11.8, u), lerp(4.2, 4.8, u), lerp(13.4, 14.6, u)], [-20.9, 1.5, 0]); addShake(c, t, 0.05, 7); }
-    return LOOK({ gfx: t < tc ? HOOK(W, H, t + 0.1, 'IT WORKED', '#ffffff') : t < t4 ? HOOK(W, H, t - tc, 'BUT IT COST<br>TOO MUCH') : t < tr ? COUNT(H, '495', 'TIGERS HAD IT') : HOOK(W, H, t - tr, 'THE REST<br>NEEDED A BRIDGE') }); } }; return out;
+    return LOOK({ gfx: t < tc ? HOOK(W, H, t + 0.1, 'IT WORKED', '#ffffff') : t < t4 ? HOOK(W, H, t - tc, 'BUT IT COST<br>TOO MUCH') : t < tr ? COUNT(H, '495', 'TIGERS HAD IT') : HOOK(W, H, t - tr, 'THE REST<br>NEED A BRIDGE') }); } }; return out;
 }
 const BUILD = [s_hook, s_bridge, s_seal, s_tube, s_flood, s_danger, s_out];
 const cutsOf = i => i === 2 ? [WD('sealed@l3', 2, 0.32) - 0.15, WD('pumped@l3', 2, 0.62) - 0.15] : i === 5 ? [WD('break@l6', 5, 0.52) - 0.12] : i === 6 ? [WD('rest@l7', 6, 0.72) - 0.15] : [];

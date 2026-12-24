@@ -67,7 +67,7 @@ def bubs(t0, t1, g=0.05, rate=16):
     t = t0
     while t < t1:
         n = int(0.07 * SR); x = np.arange(n) / SR; f0 = 320 + 900 * rng.random(); w = (np.sin(2 * np.pi * (f0 * x + f0 * 4 * x * x)) * np.exp(-x * 55)).astype(np.float32); put(fx, np.stack([w, w], 1), t, g * (0.4 + 0.6 * rng.random())); t += rng.exponential(1 / rate)
-t5, t3, tb = wd('fifty@l2', 1, 0.28) - 0.1, wd('small@l2', 1, 0.55) - 0.1, wd('thirty@l2', 1, 0.85) - 0.1
+t5, t3, tb = wd('fifty@l2', 1, 0.28) - 0.1, wd('small@l2', 1, 0.55) - 0.1, wd('could@l2', 1, 0.7) - 0.1
 ts, tr_ = wd('sealed@l3', 2, 0.32) - 0.15, wd('pumped@l3', 2, 0.62) - 0.15
 tu, te = wd('went@l4', 3, 0.3) - 0.2, wd('engine@l4', 3, 0.65) - 0.1
 tf, tp, tc = wd('river@l5', 4, 0.22) - 0.35, wd('purpose@l5', 4, 0.42) - 0.15, wd('engine@l5', 4, 0.8) - 0.3
