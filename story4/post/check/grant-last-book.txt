@@ -1,3 +1,5 @@
-blob 8bb3096292-19862d87-r previews/reels3/grant-last-book.mp4
+blob 8bb3096292-ef3cb243-r previews/reels3/grant-last-book.mp4
 {"file": "grant-last-book.mp4", "dur": 29.29, "fps": 24.0, "frames": 703, "res_med": -0.73, "soft_frac": 0.068, "luma_med": 78.1, "dark_frac": 0.014, "black_run_s": 0.08, "noise_med": 2.76, "noisy_frac": 0.007, "still_run_s": 0.04, "first_s_motion": 4.37, "first_s_cut": false, "shots": 7, "avg_shot_s": 4.18, "flicker_max": 20.5, "ui_text_frac": 0.051, "text_cut_frac": 0.034, "lufs": -14.2, "start_db": -15.9, "pass": true}
 PASS grant-last-book.mp4
+  - warn SLOW EDIT: average shot 4.18 s
+  - warn FLICKER: brightness jump 20.5 without a cut
