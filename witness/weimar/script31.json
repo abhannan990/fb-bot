@@ -4,7 +4,7 @@
   {
    "id": "l1",
    "who": "narrator",
-   "text": "This woman is burning money. Because it is cheaper than wood.",
+   "text": "This woman is lighting her stove with money. It is not even worth saving.",
    "at": 0.1,
    "post": 0.05
   },
@@ -32,7 +32,7 @@
   {
    "id": "l5",
    "who": "narrator",
-   "text": "Workers were paid twice a day, and ran to the shops before prices went up again.",
+   "text": "Workers were paid every day, and ran to the shops before prices went up again.",
    "at": 16.4,
    "post": 0.05
   },
