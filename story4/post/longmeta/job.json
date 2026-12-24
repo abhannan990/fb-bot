@@ -1,1 +1,27 @@
-{"n": 6, "ids": ["on5AtI7EsCk"]}
+{
+ "n": 7,
+ "ids": [
+  "on5AtI7EsCk",
+  "moq2Wowsfto",
+  "OW7Rsgk43yc",
+  "fDBCz_-ub0I",
+  "4wbKPbzqvbo",
+  "_SLHFKqh3M8"
+ ],
+ "channel": {
+  "description": "True military stories, told in 3D animation and real archive footage.\n\nThe tank that drove under a river. The tank that won a battle without its big gun. The small tricks that kept soldiers alive. Every video tells one story about the soldiers, tanks, weapons and machines behind it, from World War 2 to today.\n\nA new Short every few hours, and longer stories too.\n\nNarration uses a synthetic voice. We do not glorify war.",
+  "keywords": "\"military history\" \"military stories\" tanks"
+ },
+ "playlist": {
+  "title": "Military Stories",
+  "description": "Full-length true military stories: tanks, soldiers, spies and the strange tricks of war.",
+  "videos": [
+   "on5AtI7EsCk",
+   "moq2Wowsfto",
+   "OW7Rsgk43yc",
+   "fDBCz_-ub0I",
+   "4wbKPbzqvbo",
+   "_SLHFKqh3M8"
+  ]
+ }
+}

@@ -29,6 +29,22 @@ jobs:
           a = read(); json.dump(a, open(f"{D}before-{os.environ['GITHUB_RUN_NUMBER']}.json", "w"), indent=1)
           KEEP = ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage")
           bad = 0
+          H = {"Authorization": f"Bearer {tok}"}; Y = "https://www.googleapis.com/youtube/v3/"
+          def send(m, ep, body):
+              r = requests.request(m, Y + ep, headers=H, json=body, timeout=60); print(m, ep, r.status_code, r.text[:300] if r.status_code > 299 else ""); r.raise_for_status(); return r.json()
+          if j.get("channel"):   # {"description","keywords"}: everything else on the channel page stays
+              c = U._get("channels?part=brandingSettings&mine=true", tok)["items"][0]; b = c["brandingSettings"]["channel"]; b.update(j["channel"])
+              send("PUT", "channels?part=brandingSettings", {"id": c["id"], "brandingSettings": {"channel": b}})
+          if j.get("playlist"):  # {"title","description","videos":[ids]}: made once, missing videos added
+              q = j["playlist"]; pl = next((p["id"] for p in U._get("playlists?part=snippet&mine=true&maxResults=50", tok).get("items", []) if p["snippet"]["title"] == q["title"]), None)
+              pl = pl or send("POST", "playlists?part=snippet,status", {"snippet": {"title": q["title"], "description": q["description"], "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}})["id"]
+              import time; time.sleep(5)
+              r = requests.get(Y + f"playlistItems?part=contentDetails&maxResults=50&playlistId={pl}", headers=H, timeout=60).json()
+              have = {x["contentDetails"]["videoId"] for x in r.get("items", [])}
+              for v in q["videos"]:
+                  if v not in have: send("POST", "playlistItems?part=snippet", {"snippet": {"playlistId": pl, "resourceId": {"kind": "youtube#video", "videoId": v}}})
+              time.sleep(5); r = requests.get(Y + f"playlistItems?part=snippet&maxResults=50&playlistId={pl}", headers=H, timeout=60).json()
+              json.dump({"id": pl, "videos": [x["snippet"]["title"] for x in r.get("items", [])]}, open(D + "playlist.json", "w"), indent=1)
           # channel settings: country, channel keywords, playlists (read only)
           ch = U._get("channels?part=snippet,brandingSettings,status,statistics&mine=true", tok)["items"][0]; ch["playlists"] = [(p["snippet"]["title"], p["contentDetails"]["itemCount"]) for p in U._get("playlists?part=snippet,contentDetails&mine=true&maxResults=50", tok).get("items", [])]
           json.dump(ch, open(D + "channel.json", "w"), indent=1)

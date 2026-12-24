@@ -1,0 +1,59 @@
+{
+ "kind": "youtube#channel",
+ "etag": "FCPC0AdzkCXUpZZQCC5b2T7AJqM",
+ "id": "UCARAeYxxnu3EWMcYddZCgEA",
+ "snippet": {
+  "title": "Military Machines 3D",
+  "description": "How does a tank's armour stop a shell? How does a fighter jet turn so fast? Military Machines 3D explains the engineering inside tanks, jets, ships, submarines and radar, with clear 3D animation and real published specs.\n\nEducation only. No combat footage, and no glorifying of war.\n\nNew 3D reel every day.\n\nVisuals are 3D animation. Narration uses a synthetic voice.\n",
+  "customUrl": "@militarymachines3d",
+  "publishedAt": "2026-12-10T08:25:14.985235Z",
+  "thumbnails": {
+   "default": {
+    "url": "https://yt3.ggpht.com/IzDCWMotxQj1QDGIEH85MiAFoqFILTPbrRq97WfbiQZSujCC4tmE8Wa5DV46C9fjz5WYoql6=s88-c-k-c0x00ffffff-no-rj",
+    "width": 88,
+    "height": 88
+   },
+   "medium": {
+    "url": "https://yt3.ggpht.com/IzDCWMotxQj1QDGIEH85MiAFoqFILTPbrRq97WfbiQZSujCC4tmE8Wa5DV46C9fjz5WYoql6=s240-c-k-c0x00ffffff-no-rj",
+    "width": 240,
+    "height": 240
+   },
+   "high": {
+    "url": "https://yt3.ggpht.com/IzDCWMotxQj1QDGIEH85MiAFoqFILTPbrRq97WfbiQZSujCC4tmE8Wa5DV46C9fjz5WYoql6=s800-c-k-c0x00ffffff-no-rj",
+    "width": 800,
+    "height": 800
+   }
+  },
+  "defaultLanguage": "en",
+  "localized": {
+   "title": "Military Machines 3D",
+   "description": "How does a tank's armour stop a shell? How does a fighter jet turn so fast? Military Machines 3D explains the engineering inside tanks, jets, ships, submarines and radar, with clear 3D animation and real published specs.\n\nEducation only. No combat footage, and no glorifying of war.\n\nNew 3D reel every day.\n\nVisuals are 3D animation. Narration uses a synthetic voice.\n"
+  },
+  "country": "PK"
+ },
+ "statistics": {
+  "viewCount": "160080",
+  "subscriberCount": "79",
+  "hiddenSubscriberCount": false,
+  "videoCount": "54"
+ },
+ "status": {
+  "privacyStatus": "public",
+  "isLinked": true,
+  "longUploadsStatus": "allowed",
+  "isChannelMonetizationEnabled": false
+ },
+ "brandingSettings": {
+  "channel": {
+   "title": "Military Machines 3D",
+   "description": "How does a tank's armour stop a shell? How does a fighter jet turn so fast? Military Machines 3D explains the engineering inside tanks, jets, ships, submarines and radar, with clear 3D animation and real published specs.\n\nEducation only. No combat footage, and no glorifying of war.\n\nNew 3D reel every day.\n\nVisuals are 3D animation. Narration uses a synthetic voice.\n",
+   "keywords": "\"military technology\" \"military engineering\" \"how tanks work\" \"fighter jets explained\" \"navy ships\" submarines radar \"defense technology\" \"3D animation\" \"engineering explained\"",
+   "defaultLanguage": "en",
+   "country": "PK"
+  },
+  "image": {
+   "bannerExternalUrl": "https://yt3.googleusercontent.com/AYeD-zgLg1FZ4Qecz9w5wZnKdy24b4-XyRlHxil7F7WWgyb5bTOl_XdQR6N9oHa0L9k450C9dw"
+  }
+ },
+ "playlists": []
+}
