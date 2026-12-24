@@ -59,7 +59,7 @@ elif cmd == 'join':
     dip = f"volume='0.6*(1-0.75*between(t,{vow-0.4:.2f},{vow+1.6:.2f}))':eval=frame" if has_fx else 'volume=0.6'
     fc = (f"[1:a]adelay={int(LEAD*1000)}|{int(LEAD*1000)},apad,aformat=channel_layouts=stereo,asplit=3[v][k][k2];[2:a]{dip},afade=t=out:st={dur-2.2}:d=2.2[m0];"
           f"[m0][k]sidechaincompress=threshold=0.02:ratio=6:attack=5:release=500[md];")
-    if has_fx: fc += f"[3:a]volume={os.environ.get('FXV', '1.0')}[f0];[f0][k2]sidechaincompress=threshold=0.03:ratio=3:attack=5:release=300[fd];[v][md][fd]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5[a]"
+    if has_fx: fc += f"[3:a]volume={os.environ.get('FXV', '0.5')}[f0];[f0][k2]sidechaincompress=threshold=0.03:ratio=3:attack=5:release=300[fd];[v][md][fd]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5[a]"
     else: fc += "[k2]anullsink;[v][md]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5[a]"
     run('ffmpeg', '-v', 'error', '-y', '-i', os.path.join(W, 'video.mp4'), '-i', os.path.join(vd, 'voice.flac'), '-stream_loop', '-1', '-i', music, *(['-i', fx] if has_fx else []),
         '-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-t', str(dur), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', os.path.join(W, 'sample.mp4'))

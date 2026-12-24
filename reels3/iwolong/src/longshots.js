@@ -252,7 +252,7 @@ B.suribachi = ({ makeStage }) => {   // Suribachi cut open: seven floors
     camAt(cam, [lerp(1.4, 0.4, t / 4.1), lerp(1.4, 1.0, t / 4.1), lerp(5.6, 4.6, eio(t / 4.1))], [0, 0.75, 0]);
     const hs = hit('seven', 9), st0 = Math.max(0.3, hs - 2.0); let n = 0; floors.forEach((f, i) => { const k = eo(rg(t, st0 + (6 - i) * (hs - st0) / 6.5, st0 + 0.25 + (6 - i) * (hs - st0) / 6.5)); f.scale.x = Math.max(0.001, k); f.visible = k > 0; if (k > 0.5) n++; });
     shaft.scale.y = Math.max(0.001, eo(rg(t, 0.3, 2.6))); shaft.position.y = 1.5 - 0.65 * shaft.scale.y;
-    return { gfx: big(`${n} FLOORS DEEP`, eo(rg(t, 0.4, 0.8)), 'INSIDE MOUNT SURIBACHI', 40), night: 0, bloom: 1.0, exposure: 1.2 };
+    return { gfx: big(`${Math.max(1, n)} ${n > 1 ? "FLOORS" : "FLOOR"} DEEP`, eo(rg(t, 0.4, 0.8)), 'INSIDE MOUNT SURIBACHI', 40), night: 0, bloom: 1.0, exposure: 1.2 };
   } };
 };
 B.bunker = ({ makeStage }) => {   // dusk: a concrete pillbox, the gun slit, push in to black; the vow
@@ -311,19 +311,19 @@ B.tunnel = ({}) => {   // inside: one cave, 800 feet, lantern light, sulphur haz
     const beam = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.16, 0.16), wood); beam.position.y = 0.72; g.add(beam); scene.add(g); frames.push(g);
     if (i % 4 === 2) { const l = new THREE.PointLight(0xffa040, 6, 6, 1.6); l.position.set(0.62, 0.45, 0).applyMatrix4(g.matrixWorld.clone()); g.updateMatrixWorld(); l.position.copy(new THREE.Vector3(0.62, 0.45, 0.1).applyMatrix4(g.matrixWorld)); scene.add(l);
       const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffc070, toneMapped: false })); bulb.position.copy(l.position); scene.add(bulb); lamps.push(l); } }
-  const shafts = []; for (let i = 0; i < 14; i++) { const u = 0.12 + i * 0.055, p = path.getPointAt(u);
-    const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.55, 1.9, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff0c0, transparent: true, opacity: 0.05, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+  const shafts = []; for (let i = 0; i < 14; i++) { const u = 0.12 + i * 0.055, p0 = path.getPointAt(u), tn0 = path.getTangentAt(u), side = new THREE.Vector3(-tn0.z, 0, tn0.x).normalize().multiplyScalar(i % 2 ? 0.55 : -0.55), p = p0.clone().add(side);
+    const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.38, 1.9, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff0c0, transparent: true, opacity: 0.05, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
     sh.position.set(p.x, p.y + 0.05, p.z); scene.add(sh);
-    const hole = new THREE.Mesh(new THREE.CircleGeometry(0.2, 20), new THREE.MeshBasicMaterial({ color: 0xfff6d8, toneMapped: false })); hole.position.set(p.x, p.y + 0.97, p.z); hole.rotation.x = Math.PI / 2; scene.add(hole);
-    const spot = new THREE.Mesh(new THREE.CircleGeometry(0.45, 24), new THREE.MeshBasicMaterial({ color: 0xffe7a8, transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending })); spot.position.set(p.x, p.y - 0.86, p.z); spot.rotation.x = -Math.PI / 2; scene.add(spot);
+    const hole = new THREE.Mesh(new THREE.CircleGeometry(0.13, 20), new THREE.MeshBasicMaterial({ color: 0xfff6d8, toneMapped: false })); hole.position.set(p.x, p.y + 0.97, p.z); hole.rotation.x = Math.PI / 2; scene.add(hole);
+    const spot = new THREE.Mesh(new THREE.CircleGeometry(0.32, 24), new THREE.MeshBasicMaterial({ color: 0xffe7a8, transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending })); spot.position.set(p.x, p.y - 0.86, p.z); spot.rotation.x = -Math.PI / 2; scene.add(spot);
     shafts.push([u, sh]); }
   const dust = new THREE.BufferGeometry(), DP = new Float32Array(900 * 3); for (let i = 0; i < 900; i++) { const p = path.getPointAt(Math.random()); DP.set([p.x + (Math.random() - 0.5) * 1.6, p.y + (Math.random() - 0.5) * 1.4, p.z + (Math.random() - 0.5) * 1.6], i * 3); }
-  dust.setAttribute('position', new THREE.BufferAttribute(DP, 3)); scene.add(new THREE.Points(dust, new THREE.PointsMaterial({ color: 0xffd890, size: 0.02, transparent: true, opacity: 0.7 })));
+  dust.setAttribute('position', new THREE.BufferAttribute(DP, 3)); scene.add(new THREE.Points(dust, new THREE.PointsMaterial({ color: 0xffd890, size: 0.011, transparent: true, opacity: 0.6 })));
   const cam = new THREE.PerspectiveCamera(62, W / H, 0.02, 200);
   return { scene, camera: cam, update(t) {
     const hx = hit('exits', 8), u = 0.06 + 0.86 * eio(rg(t, 0, hx + 0.6)) * 0.95; const p = path.getPointAt(u), a = path.getPointAt(Math.min(1, u + 0.03));
     cam.position.set(p.x, p.y - 0.12 + Math.sin(t * 2.1) * 0.02, p.z); cam.lookAt(a.x, a.y - 0.05, a.z); cam.rotateZ(Math.sin(t * 0.9) * 0.03);
-    let n = 0; shafts.forEach(([su]) => { if (su < u + 0.01) n++; });
+    const n = Math.round(14 * rg(t, 0.4, hit('fourteen', 8)));
     lamps.forEach((l, i) => l.intensity = 6 * (0.85 + 0.15 * Math.sin(t * 13 + i * 2.7) * Math.sin(t * 7.3 + i)));
     const he = hit('eight', 8), k = eo(rg(t, he - 0.1, he + 0.3));
     const g = `<div style="position:absolute;right:70px;top:60px;text-align:right;${F}opacity:${k}"><div style="font-size:76px;color:#ffd23f;line-height:1;-webkit-text-stroke:4px #000;paint-order:stroke fill">800 FT</div>
