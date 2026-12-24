@@ -3,10 +3,8 @@ name: Template reels, voice 22 (build, check, queue)
 # runner (witness/voice22.py, every line checked with speech recognition). tpl-build.yml now runs only by hand (old Kokoro voice).
 # Template mode (16 Dec): push tpl/<channel>/<reel>.json -> voice 22 -> reels3/tpl render (1080x1920) -> clipscan + reelcheck
 # -> PASS reels are committed and appended to their channel queue (markets/football/cricket/whatif.json). No Claude in the loop.
+# 24 Dec: push trigger moved to tpl-build31.yml (voice 31). This voice 22 build runs only by hand now.
 on:
-  push:
-    branches: ["claude/explainer-shorts"]
-    paths: ["tpl/*/*.json"]
   workflow_dispatch:
     inputs: { specs: { description: "space-separated spec paths (empty = every spec without a built mp4)", default: "" } }
 permissions: { contents: write }

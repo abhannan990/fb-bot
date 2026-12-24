@@ -1,0 +1,113 @@
+name: Template reels, voice 31 (build, check, queue)
+# 24 Dec (abdul: "everything move to 31"): same as tpl-build22.yml, but the narrator is voice 31 (Qwen3-TTS British narrator,
+# witness/voice25.py VOICE=31 + flow31.py, every word checked with speech recognition) on a Linux runner.
+# tpl-build22.yml (voice 22) and tpl-build.yml (Kokoro) now run only by hand.
+# Template mode (16 Dec): push tpl/<channel>/<reel>.json -> voice 22 -> reels3/tpl render (1080x1920) -> clipscan + reelcheck
+# -> PASS reels are committed and appended to their channel queue (markets/football/cricket/whatif.json). No Claude in the loop.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["tpl/*/*.json"]
+  workflow_dispatch:
+    inputs: { specs: { description: "space-separated spec paths (empty = every spec without a built mp4)", default: "" } }
+permissions: { contents: write }
+concurrency: { group: tpl-build31, cancel-in-progress: false }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { specs: "${{ steps.p.outputs.specs }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "tpl\nstory4/post\n", sparse-checkout-cone-mode: false }
+      - id: p
+        run: |
+          python3 - "${{ github.event.inputs.specs }}" <<'E' >> $GITHUB_OUTPUT
+          import glob, json, os, sys, subprocess
+          want = sys.argv[1].split() if len(sys.argv) > 1 and sys.argv[1].strip() else sorted(glob.glob('tpl/*/*.json'))
+          built = set(subprocess.run(['git', 'ls-tree', '--name-only', 'HEAD', 'previews/reels3/'], capture_output=True, text=True).stdout.split())
+          forced = len(sys.argv) > 1 and bool(sys.argv[1].strip())
+          todo = [s for s in want if os.path.exists(s) and (forced or f"previews/reels3/{json.load(open(s)).get('reel')}.mp4" not in built)][:40]
+          print('specs=' + json.dumps(todo))
+          E
+          cat $GITHUB_OUTPUT
+  voice:
+    needs: plan
+    if: needs.plan.outputs.specs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { spec: "${{ fromJson(needs.plan.outputs.specs) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "tools\nwitness/*.py\nwitness/voice31_ref.wav\ntpl\n", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          (command -v ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -qq -y ffmpeg sox > /dev/null)) & b=$!
+          pip install -q qwen-tts==0.1.1 torch torchaudio faster-whisper --extra-index-url https://download.pytorch.org/whl/cpu
+          wait $b
+      - id: v
+        name: Voice 31
+        env: { SPEC: "${{ matrix.spec }}", VOICE: "31" }
+        run: |
+          R=$(python3 -c "import json,os;print(json.load(open(os.environ['SPEC']))['reel'])"); echo "reel=$R" >> $GITHUB_OUTPUT
+          mkdir -p "witness/$R" "previews/witness/$R/v31"
+          python3 tools/tpl_voice31.py "$SPEC" "witness/$R/script31.json"
+          python -m witness.voice25 none "witness/$R/script31.json" "$RUNNER_TEMP/v"
+          cp "$RUNNER_TEMP"/v/voice.flac "$RUNNER_TEMP"/v/voice.mp3 "$RUNNER_TEMP"/v/timeline.json "previews/witness/$R/v31/"
+          python witness/flow31.py "$R"     # no stops inside a sentence (same as witness-voice31.yml)
+          mkdir -p "$RUNNER_TEMP/out" && cp "previews/witness/$R/v31/"voice.flac "previews/witness/$R/v31/"voice.mp3 "previews/witness/$R/v31/"timeline.json "$RUNNER_TEMP/out/"
+      - uses: actions/upload-artifact@v4
+        with: { name: "v31-${{ steps.v.outputs.reel }}", path: "${{ runner.temp }}/out/", retention-days: 3 }
+  build:
+    needs: [plan, voice]
+    if: always() && needs.plan.outputs.specs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { spec: "${{ fromJson(needs.plan.outputs.specs) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "tools\nwitness/*.py\nreels3/tpl\nstory4/post\ntpl\n", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg fonts-noto-color-emoji > /dev/null
+          pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9" soundfile "misaki[en]" numpy scipy "opencv-python-headless<5" imageio-ffmpeg
+          cd reels3/tpl && rm -f node_modules && npm i -q --no-save three@0.187.0 @fontsource/montserrat@5 playwright@1.63.0 && npx playwright install --with-deps chromium > /dev/null
+      - uses: actions/download-artifact@v4
+        with: { pattern: "v31-*", path: "${{ runner.temp }}/v31" }
+        continue-on-error: true
+      - name: Build + gate
+        env: { SPEC: "${{ matrix.spec }}" }
+        run: |
+          R=$(python3 -c "import json,os;print(json.load(open(os.environ['SPEC']))['reel'])")
+          # voice 31 only: no voice file (voice job failed) = no reel, never fall back to an old voice
+          [ -f "$RUNNER_TEMP/v31/v31-$R/timeline.json" ] || { echo "No voice 31 for $R: skipped"; exit 0; }
+          mkdir -p "previews/witness/$R" && cp "$RUNNER_TEMP/v31/v31-$R/"* "previews/witness/$R/"
+          python3 tools/tpl_build.py "$SPEC" --no-queue --skip-voice || true
+      - name: Save
+        run: |
+          R=$(python3 -c "import json;print(json.load(open('${{ matrix.spec }}'))['reel'])")
+          git config user.name "tpl-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -- reels3/tpl 2>/dev/null || true
+          git add --sparse -f previews/reels3/$R.mp4 witness/$R previews/witness/$R story4/post/check/$R.*
+          git commit -qm "tpl: $R built [skip ci]" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase --autostash origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i * 5)); done
+  enqueue:
+    needs: [plan, voice, build]
+    if: always() && needs.plan.outputs.specs != '[]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "tools\ntpl\nstory4/post\n", sparse-checkout-cone-mode: false }
+      - name: Queue the reels that passed
+        env: { SPECS: "${{ needs.plan.outputs.specs }}" }
+        run: |
+          git pull -q origin "${GITHUB_REF_NAME}"
+          python3 tools/tpl_build.py --enqueue $(python3 -c "import json,os;print(' '.join(json.loads(os.environ['SPECS'])))")
+          git config user.name "tpl-bot"; git config user.email "actions@users.noreply.github.com"
+          git add story4/post/*.json && git commit -qm "tpl: queue passed template reels" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase --autostash origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i * 5)); done
