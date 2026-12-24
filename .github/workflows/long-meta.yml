@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "explainer\nstory4/post/longmeta", sparse-checkout-cone-mode: true }
+        with: { sparse-checkout: "explainer\nbot\nstory4/post/longmeta", sparse-checkout-cone-mode: true }
       - run: pip install -q -r requirements.txt
       - env:
           CH: MILITARY
