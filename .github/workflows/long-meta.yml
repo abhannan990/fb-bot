@@ -35,6 +35,7 @@ jobs:
               if s.get("tags"): sn["tags"] = s["tags"]
               r = requests.put("https://www.googleapis.com/youtube/v3/videos?part=snippet", headers={"Authorization": f"Bearer {tok}"}, json={"id": i, "snippet": sn}, timeout=60)
               print(i, r.status_code, r.text[:300] if r.status_code > 299 else ""); bad += r.status_code > 299
+          import time; time.sleep(20)
           if j.get("set"): json.dump(read(), open(D + "after.json", "w"), indent=1)
           # "search": what the most-watched videos for a phrase call themselves (search has its own daily quota, uploads are not touched)
           import collections
