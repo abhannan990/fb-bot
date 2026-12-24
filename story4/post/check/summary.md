@@ -267,7 +267,7 @@
 | rich-or-broke.json | disney-mouse | PASS |  |
 | rich-or-broke.json | heinz-ketchup | PASS |  |
 | rich-or-broke.json | goodyear-debt | PASS |  |
-| rich-or-broke.json | woolworth-cash | PASS |  |
+| rich-or-broke.json | woolworth-cash | FAIL | TEXT UNDER SHORTS BUTTONS |
 | rich-or-broke.json | grant-last-book | PASS |  |
 | whatif.json | cherry-v1 | FAIL | SOFT/BLURRY; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.43 s |
 | whatif.json | egg-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 40.5 s |

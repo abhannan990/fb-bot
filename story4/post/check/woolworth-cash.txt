@@ -1,3 +1,4 @@
-blob 127ed73eb1-50957e40-r previews/reels3/woolworth-cash.mp4
-{"file": "woolworth-cash.mp4", "dur": 28.04, "fps": 24.0, "frames": 673, "res_med": -0.72, "soft_frac": 0.009, "luma_med": 63.8, "dark_frac": 0.042, "black_run_s": 0.08, "noise_med": 2.74, "noisy_frac": 0.004, "still_run_s": 0.04, "first_s_motion": 3.3, "first_s_cut": false, "shots": 14, "avg_shot_s": 2.0, "flicker_max": 20.2, "ui_text_frac": 0.102, "text_cut_frac": 0.04, "lufs": -14.1, "start_db": -15.5, "pass": true}
-PASS woolworth-cash.mp4
+blob f24861d09a-ef3cb243-r previews/reels3/woolworth-cash.mp4
+{"file": "woolworth-cash.mp4", "dur": 28.04, "fps": 24.0, "frames": 673, "res_med": -0.82, "soft_frac": 0.195, "luma_med": 80.5, "dark_frac": 0.039, "black_run_s": 0.04, "noise_med": 2.04, "noisy_frac": 0.001, "still_run_s": 0.04, "first_s_motion": 7.1, "first_s_cut": false, "shots": 12, "avg_shot_s": 2.34, "flicker_max": 17.5, "ui_text_frac": 0.276, "text_cut_frac": 0.0, "lufs": -14.0, "start_db": -15.6, "pass": false}
+FAIL woolworth-cash.mp4
+  - FAIL TEXT UNDER SHORTS BUTTONS: 28% of frames
