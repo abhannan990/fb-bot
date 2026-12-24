@@ -1,3 +1,6 @@
-blob e16c55b919-ca6d7e88-r previews/reels3/wayne-apple.mp4
+blob e16c55b919-ef3cb243-r previews/reels3/wayne-apple.mp4
 {"file": "wayne-apple.mp4", "dur": 33.0, "fps": 24.0, "frames": 792, "res_med": -0.54, "soft_frac": 0.0, "luma_med": 51.1, "dark_frac": 0.037, "black_run_s": 0.0, "noise_med": 3.36, "noisy_frac": 0.258, "still_run_s": 0.25, "first_s_motion": 4.13, "first_s_cut": false, "shots": 1, "avg_shot_s": 33.0, "flicker_max": 32.6, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -16.2, "pass": true}
 PASS wayne-apple.mp4
+  - warn NOISY: 26% of frames grainy/fireflies
+  - warn SLOW EDIT: average shot 33.0 s
+  - warn FLICKER: brightness jump 32.6 without a cut
