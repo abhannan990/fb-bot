@@ -1,7 +1,7 @@
 """Sound for the tank-that-became-a-bridge Short -> reels3/tree/audio/mix.wav  (24 Dec 2026, real recordings)
 python3 reels3/tree/sound.py
 Recordings: vb/sfx_rec (engine, explosions, fire, clinks, bing) + reels3/sfx_oga (MG, metal hits, wood hits, wind, steps, forest,
-music "The Tread of War" by Jonathan Shaw, CC BY 3.0). Credits in CREDITS.txt there.
+music "Solemn March" by yubatake, CC BY 4.0). Credits in CREDITS.txt there.
 """
 import json, os, subprocess
 import numpy as np
@@ -67,35 +67,33 @@ def bubs(t0, t1, g=0.05, rate=16):
     t = t0
     while t < t1:
         n = int(0.07 * SR); x = np.arange(n) / SR; f0 = 320 + 900 * rng.random(); w = (np.sin(2 * np.pi * (f0 * x + f0 * 4 * x * x)) * np.exp(-x * 55)).astype(np.float32); put(fx, np.stack([w, w], 1), t, g * (0.4 + 0.6 * rng.random())); t += rng.exponential(1 / rate)
-tb, ts = wd('blowing@l2', 1, 0.42), wd('tanks@l2', 1, 0.76) - 0.12
-tl, tg = wd('lifted@l3', 2, 0.55) - 0.12, wd('gun@l3', 2, 0.85) - 0.1
-tf, tr = wd('front@l4', 3, 0.45) - 0.35, wd('another@l4', 3, 0.6) - 0.1
-td = wd('dropped@l5', 4, 0.62) - 0.15; t2 = wd('whole@l6', 5, 0.5) - 0.12; tk = wd('second@l7', 6, 0.45) - 0.35; tn = wd('top@l8', 7, 0.55) - 0.15
-# 0 engine flat out, down the bank, into the water, then it idles
-loop(fx, eng, 0, B[1], 0.20, 0.1); put(fx, slam, 0.0, 0.16); put(fx, splash(1.7), 0.35, 0.42); put(fx, splash(1.4), 1.2, 0.26); put(fx, surf(DU[0], rate=0.4), 0, 0.06, fade=0.2); put(fx, slam, 2.9, 0.16)
-# 1 the bridge blows, timber lands in the water, two tanks brake
-put(fx, surf(DU[1], rate=0.4), B[1], 0.06, fade=0.2); put(fx, expl, tb, 0.62, length=2.4, fade=0.8)
-for q in range(6): put(fx, wh(q % 5), tb + 0.15 + q * 0.12, 0.26 - q * 0.03)
-put(fx, splash(1.5), tb + 0.7, 0.30); loop(fx, eng, B[1], B[2], 0.10, 0.2); put(fx, creak(0.7), ts + 0.1, 0.16)
-# 2 chains take the weight, turret lifts off
-put(fx, grind(1.7), tl, 0.07); put(fx, slam, tl, 0.22); put(fx, creak(1.4), tl + 0.2, 0.24)
-for q in range(8): put(fx, clink, tl + 0.1 + q * 0.2, 0.09)
-put(fx, forest, B[2], 0.05, length=DU[2] + DU[3]); put(fx, slam, tg, 0.10)
-# 3 two ramps bolted on
-for q in (tf, tr): put(fx, whoosh, q - 0.1, 0.08); put(fx, slam, q + 0.4, 0.34); put(fx, mh[1], q + 0.4, 0.16); put(fx, thud(), q + 0.4, 0.3); put(fx, clink, q + 0.75, 0.10)
-# 4 into the water, both ramps fall
-loop(fx, eng, B[4], td + 0.2, 0.19, 0.1); put(fx, splash(1.5), B[4] + 0.1, 0.36); put(fx, surf(DU[4], rate=0.4), B[4], 0.06, fade=0.2)
-for q in (td + 0.75, td + 0.93): put(fx, slam, q, 0.42); put(fx, thud(), q, 0.5); put(fx, mh[3], q, 0.14)
-put(fx, creak(0.6), td + 0.1, 0.18)
-# 5 tanks roll over it: engine, tracks on steel, groaning ramps
-loop(fx, eng, B[5], B[6], 0.21, 0.1); put(fx, grind(DU[5]), B[5], 0.07)
-for q in range(int(DU[5] / 0.45)): put(fx, mh[q % 5], B[5] + 0.15 + q * 0.45, 0.06)
-put(fx, creak(1.0), B[5] + 0.6, 0.20); put(fx, creak(0.9), t2 + 0.5, 0.20)
-# 6 the second one drives on top of the first
-loop(fx, eng, tk, B[7], 0.20, 0.15); put(fx, grind(1.3), tk, 0.08); put(fx, slam, tk + 1.75, 0.42); put(fx, thud(), tk + 1.75, 0.5); put(fx, creak(0.9), tk + 0.6, 0.22)
-# 7 the column crosses the Savio
-loop(fx, eng, B[7], END, 0.19, 0.2); put(fx, grind(DU[7] - 0.4), B[7], 0.06); put(fx, surf(DU[7], rate=0.4), B[7], 0.06, fade=0.3); put(fx, creak(1.0), B[7] + 1.2, 0.18); put(fx, creak(1.1), tn + 0.3, 0.20)
-ns = load(os.path.join(OGA, 'tread_of_war.mp3'), 0.0, END + 1)   # The Tread of War, Jonathan Shaw, CC BY 3.0
+tw = wd('watching@l1', 0, 0.66) - 0.12; tsn = wd('sniper@l2', 1, 0.72) - 0.05; tn = wd('nobody@l3', 2, 0.55) - 0.12
+tk = wd('sketched@l4', 3, 0.5) - 0.2; tc, tst = wd('painted@l5', 4, 0.45) - 0.1, wd('steel@l5', 4, 0.75) - 0.15
+tg, tno = wd('fire@l6', 5, 0.32) - 0.12, wd('noise@l6', 5, 0.88) - 0.15; td, tu = wd('cut@l7', 6, 0.42) - 0.05, wd('fake@l7', 6, 0.85) - 0.75; te = wd('except@l8', 7, 0.5) - 0.12
+pencil = lambda sec: noise(sec, 1800, 7500, lambda x: (0.25 + 0.75 * np.abs(np.sin(x * sec * 13)) ** 1.5) * np.minimum(1, x * 12) * np.minimum(1, (1 - x) * 8))
+rip = lambda sec=0.5: noise(sec, 700, 8000, lambda x: np.minimum(1, x * 10) * (1 - x) ** 0.7 * (0.6 + 0.4 * np.sin(x * 160)))
+crackle = lambda sec: noise(sec, 150, 3500, lambda x: (np.sin(x * 211) * np.sin(x * 97) > 0.35) * (0.4 + 0.6 * x))
+# wind over everything outdoors, far guns by day
+loop(fx, wind, 0, B[4], 0.11, 0.2); loop(fx, wind, B[5], END, 0.10, 0.2)
+for q in (0.9, B[2] + 0.6, B[2] + 2.7, B[7] + 0.5): put(fx, dexp, q, 0.16, length=2.5, fade=0.8)
+# 0 the bark tears open; 1 he steps up, a shot cracks into the sandbags
+put(fx, rip(0.75), 0.0, 0.34); put(fx, wh(0), 0.02, 0.30); put(fx, whoosh, tw - 0.15, 0.12)
+put(fx, step, B[1] + 0.15, 0.12, length=0.5); put(fx, can, tsn - 0.02, 0.46, length=0.9, fade=0.5); put(fx, thud(), tsn, 0.55); put(fx, mh[4], tsn + 0.02, 0.10); put(fx, step, tsn + 0.35, 0.12, length=0.7)
+# 2 creaking dead wood; 3 crawling, pencil on paper
+put(fx, creak(1.2), B[2] + 1.0, 0.16); put(fx, whoosh, tn - 0.15, 0.12); put(fx, creak(1.0), tn + 0.3, 0.16)
+for q in (0.1, 0.8, 1.5): put(fx, step, B[3] + q, 0.09, length=0.5)
+put(fx, whoosh, tk - 0.1, 0.14); put(fx, pencil(max(0.8, B[4] - tk - 0.5)), tk + 0.2, 0.13)
+# 4 the workshop: hammering, brush on canvas, the skin opens on steel
+for q in (0.15, 0.55, 0.95, 1.35): put(fx, wh(int(q * 7) % 5), B[4] + q, 0.20)
+strokes(tc, tst - 0.2, 0.10); put(fx, rip(0.5), tst, 0.26); put(fx, slam, tst + 0.35, 0.28); put(fx, mh[1], tst + 0.35, 0.12)
+# 5 the barrage
+for q, g in ((tg, 0.7), (tg + 0.32, 0.5), (tg + 0.62, 0.4), (tg + 1.25, 0.55), (tg + 1.5, 0.42), (tg + 1.8, 0.36), (tno, 0.7), (tno + 0.16, 0.55), (tno + 0.3, 0.45)): put(fx, can, q, g, length=1.5, fade=0.8); put(fx, thud(), q, g * 0.7)
+# 6 guns go on in the distance; saw, the tree cracks and falls, ropes haul the copy up
+for q, g in ((0.2, .4), (0.9, .32), (1.5, .4), (2.1, .3), (2.9, .4), (3.5, .32), (4.2, .3)): put(fx, dexp, B[6] + q, g * 0.7, length=2.2, fade=0.8)
+put(fx, crackle(0.9), td - 0.1, 0.30); put(fx, wh(3), td, 0.36); put(fx, thud(), td + 0.92, 0.7); put(fx, slam, td + 0.92, 0.16); put(fx, creak(1.3), tu, 0.30); put(fx, thud(), tu + 1.1, 0.5); put(fx, slam, tu + 1.1, 0.22)
+# 7 quiet morning, then the eyes
+put(fx, whoosh, te - 0.1, 0.16); put(fx, deep(1.6), te + 0.2, 0.34); put(fx, creak(1.2), te + 1.0, 0.20)
+ns = load(os.path.join(OGA, 'solemnmarch.ogg'), 0.0, END + 1)   # Solemn March, yubatake, CC BY 4.0
 ns = ns[:int(END * SR)].copy(); fo = int(2.4 * SR); ns[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.5; fi = int(0.3 * SR); ns[:fi] *= np.linspace(0, 1, fi)[:, None]
 put(mus, ns, 0, 0.24, fade=0.05)
 fo2 = int(2.2 * SR); fx[-fo2:] *= np.linspace(1, 0.15, fo2)[:, None]
