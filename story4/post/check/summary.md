@@ -52,6 +52,7 @@
 | cricket.json | tpl-c-lemon-mouth | PASS |  |
 | cricket.json | tpl-c-plunkett-teflon | PASS |  |
 | cricket.json | tpl-c-stomach-growl | PASS |  |
+| cricket.json | tpl-c-scoville-tasters | PASS |  |
 | factory.json | gum-v3 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.7 s |
 | factory.json | bolt | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.27 s |
 | factory.json | sneeze | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN |
@@ -130,6 +131,8 @@
 | football.json | tpl-f-garrincha-legs | PASS |  |
 | football.json | tpl-f-jimmy-glass | PASS |  |
 | football.json | tpl-f-poll-three-yellows | PASS |  |
+| football.json | tpl-f-ali-dia | PASS |  |
+| football.json | tpl-f-pfannenstiel-breath | PASS |  |
 | markets.json | cash-v2 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 38.12 s |
 | markets.json | burn-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.0 s |
 | markets.json | shred-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 7% of frames (words/banners run off screen); NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.0 s |
@@ -187,6 +190,7 @@
 | markets.json | tpl-m-ratner-joke | PASS |  |
 | markets.json | tpl-m-selbee-lotto | PASS |  |
 | markets.json | tpl-m-winston-hope | PASS |  |
+| markets.json | tpl-m-drake-oil | PASS |  |
 | military-hold.json | sherman-iwo-wood-nails | PASS |  |
 | military-hold.json | sherman-spare-track-armour | PASS |  |
 | military-hold.json | sherman-lucky-iwo-jima | PASS |  |
@@ -227,6 +231,7 @@
 | military.json | cologne-duel-friends | PASS |  |
 | military.json | black-uniform | PASS |  |
 | military.json | berge-tow | PASS |  |
+| military.json | sandbag-sherman | PASS |  |
 | rich-or-broke.json | read-janitor-8m | PASS |  |
 | rich-or-broke.json | hetty-green | PASS |  |
 | rich-or-broke.json | lustig-eiffel | PASS |  |
@@ -296,6 +301,7 @@
 | whatif.json | tpl-h-kwolek-kevlar | PASS |  |
 | whatif.json | tpl-h-mri-magnet | PASS |  |
 | whatif.json | tpl-h-otis-rope | PASS |  |
+| whatif.json | tpl-h-rontgen-hand | PASS |  |
 | queue.json | money-race | FAIL | WEAK HOOK; NO BLUNDER REVIEW; LOUDNESS -20.3 LUFS (want -14) |
 | queue.json | ball-escape | FAIL | NO BLUNDER REVIEW; LOUDNESS -18.3 LUFS (want -14) |
 | queue.json | glass-puzzle | PASS |  |

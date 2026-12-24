@@ -1,2 +1,3 @@
+blob 95b4781c16-ef3cb243-r previews/reels3/tpl-f-pfannenstiel-breath.mp4
 {"file": "tpl-f-pfannenstiel-breath.mp4", "dur": 23.5, "fps": 24.0, "frames": 564, "res_med": -0.68, "soft_frac": 0.032, "luma_med": 139.9, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.63, "noisy_frac": 0.0, "still_run_s": 0.21, "first_s_motion": 4.99, "first_s_cut": true, "shots": 11, "avg_shot_s": 2.14, "flicker_max": 11.6, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -18.9, "pass": true}
 PASS tpl-f-pfannenstiel-breath.mp4
