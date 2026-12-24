@@ -1,0 +1,61 @@
+{
+ "title": "He Burned the Goalposts That Ruined His Life",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "These goalposts ended up in his fire.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In nineteen fifty, Barbosa was Brazil's goalkeeper.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "They only needed a draw to win the World Cup.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then Uruguay scored one late goal past him.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "A huge crowd went silent, and all of Brazil blamed him.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Years later, he was given the old wooden posts.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He took them home and burned them.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The longest prison sentence was thirty years, he said, but he had paid for fifty.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
