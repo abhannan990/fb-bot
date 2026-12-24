@@ -7,4 +7,4 @@ Story complete: how did the man whose name is on millions of tires die $200,000 
 - 4 comic: 1839 stove, TSSS!, DIDN'T MELT!: OK.
 - 5 painted portrait, patent tag, COPIED stamps: OK.
 - 6 Akron plant postcard, 38 YEARS AFTER HE DIED, back to the portrait, THEY ONLY BORROWED HIS NAME: OK. Fixed: rows of factory windows at the photo edges read as cut-off letters (sides darkened).
-- Voice 22 (Caramel-2), pauses tightened + 4% faster, ASR all words correct, +29 dB over the bed. 33.5 s.
+- Voice 31 (Qwen3 British narrator), all words right, +29.5 dB over the bed. 33.5 s.
