@@ -1,3 +1,4 @@
-blob 9b185a15dc-134d1f50-r previews/reels3/bent-rifle.mp4
+blob 9b185a15dc-ef3cb243-r previews/reels3/bent-rifle.mp4
 {"file": "bent-rifle.mp4", "dur": 31.5, "fps": 24.0, "frames": 756, "res_med": -0.78, "soft_frac": 0.0, "luma_med": 153.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.61, "noisy_frac": 0.0, "still_run_s": 0.83, "first_s_motion": 2.26, "first_s_cut": false, "shots": 7, "avg_shot_s": 4.5, "flicker_max": 12.7, "ui_text_frac": 0.123, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -16.0, "pass": true}
 PASS bent-rifle.mp4
+  - warn SLOW EDIT: average shot 4.5 s

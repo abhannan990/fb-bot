@@ -263,6 +263,7 @@
 | military.json | dustbin-tank | PASS |  |
 | military.json | stolen-sand | PASS |  |
 | military.json | tank-log | PASS |  |
+| military.json | bent-rifle | PASS |  |
 | rich-or-broke.json | read-janitor-8m | PASS |  |
 | rich-or-broke.json | hetty-green | PASS |  |
 | rich-or-broke.json | lustig-eiffel | PASS |  |
