@@ -1,0 +1,2 @@
+{ "name": "hetty", "private": true, "type": "module",
+  "dependencies": { "@fontsource/ibm-plex-mono": "^5", "@fontsource/inter": "^5", "@fontsource/playfair-display": "^5", "@fontsource/anton": "^5" } }
