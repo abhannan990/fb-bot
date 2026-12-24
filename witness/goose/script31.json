@@ -1,0 +1,62 @@
+{
+ "title": "What Goosebumps Really Are",
+ "duration": 26.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Get cold or scared, and your skin turns into a plucked chicken. Why?",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Next to every hair is a tiny muscle, thinner than a thread.",
+   "at": 3.4,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Cold air or a scary moment sends a signal down your nerves.",
+   "at": 6.4,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Every tiny muscle pulls, and the hair stands straight up.",
+   "at": 9.4,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The skin around it bunches into a bump. Goosebumps.",
+   "at": 12.4,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "For furry animals, this trapped warm air, or made them look bigger to scare off enemies.",
+   "at": 15.4,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "We lost the fur, but kept the trick.",
+   "at": 19.4,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So when a song gives you chills, your body is still trying to fluff up fur you don't have.",
+   "at": 21.8,
+   "post": 0.05
+  }
+ ]
+}

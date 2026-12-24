@@ -1,0 +1,63 @@
+{
+ "title": "She Fell Two Miles and Walked Out of the Jungle",
+ "duration": 29.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "She fell two miles from the sky, still buckled into her seat. And she lived.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Christmas Eve, 1971. Seventeen-year-old Juliane Koepcke was flying over the Amazon.",
+   "at": 3.6,
+   "post": 0.05,
+   "say": "Christmas Eve, nineteen seventy-one. Seventeen-year-old Yoo-lee-ahna Kup-keh was flying over the Amazon."
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Lightning hit the plane, and it broke apart in the air.",
+   "at": 7.2,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Her row of seats fell into the rainforest, and the thick trees broke her fall.",
+   "at": 10.0,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "She woke up alone, with a broken collarbone and one sandal.",
+   "at": 13.6,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Her father had taught her: find water, and follow it downstream. People live by rivers.",
+   "at": 16.6,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "For eleven days she waded through streams, until she found a hut, and loggers found her.",
+   "at": 20.2,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "She was the only survivor. Years later, she came back to that same jungle, to protect it.",
+   "at": 24.0,
+   "post": 0.05
+  }
+ ]
+}
