@@ -14,7 +14,7 @@ BEATS = [   # tank drives into a river -> why -> turret off -> ramps on -> into 
     (4, 4.4, 'The crew drove it straight into the gap, and dropped the ramps.'),
     (5, 4.4, 'The tank was now a bridge. And the whole army drove over its back.'),
     (6, 3.8, 'Too deep? They parked a second one on top of the first.'),
-    (7, 5.2, 'That is how these tank destroyers crossed the Savio River. On top of a tank with no gun.'),
+    (7, 5.2, 'That is how Allied armour crossed the Savio River. On top of a tank with no gun.'),
 ]
 beats, lines, t = [], [], 0.0
 for i, (shot, dur, text) in enumerate(BEATS):
