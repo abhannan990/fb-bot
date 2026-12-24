@@ -1,27 +1,14 @@
 {
- "n": 7,
+ "n": 8,
  "ids": [
-  "on5AtI7EsCk",
-  "moq2Wowsfto",
-  "OW7Rsgk43yc",
-  "fDBCz_-ub0I",
-  "4wbKPbzqvbo",
-  "_SLHFKqh3M8"
+  "moq2Wowsfto"
  ],
- "channel": {
-  "description": "True military stories, told in 3D animation and real archive footage.\n\nThe tank that drove under a river. The tank that won a battle without its big gun. The small tricks that kept soldiers alive. Every video tells one story about the soldiers, tanks, weapons and machines behind it, from World War 2 to today.\n\nA new Short every few hours, and longer stories too.\n\nNarration uses a synthetic voice. We do not glorify war.",
-  "keywords": "\"military history\" \"military stories\" tanks"
+ "old_titles": {
+  "moq2Wowsfto": "He Mailed NATO Secrets to Russia."
  },
- "playlist": {
-  "title": "Military Stories",
-  "description": "Full-length true military stories: tanks, soldiers, spies and the strange tricks of war.",
-  "videos": [
-   "on5AtI7EsCk",
-   "moq2Wowsfto",
-   "OW7Rsgk43yc",
-   "fDBCz_-ub0I",
-   "4wbKPbzqvbo",
-   "_SLHFKqh3M8"
-  ]
+ "set": {
+  "moq2Wowsfto": {
+   "title": "The Spy Letter That MI5 Answered"
+  }
  }
 }
