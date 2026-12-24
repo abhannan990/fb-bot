@@ -59,7 +59,7 @@ PLAN = [
  ('iwo04.l8', 'IMG', 0, dict(img='flamethrower_iwo.jpg', z=(1.0, 1.12), cx=0.1, fx='mg')),
  ('iwo04.l9', 'S', 741.5, {}),
  ('iwo04.l10', 'S', 925.0, {}),
- ('iwo04.l11', 'N28', 379.0, {}),                                    # tank man
+ ('iwo04.l11', 'S', 680.2, dict(hd=1, sp=0.55, z=(1.0, 1.08))),   # tank in the smoke (time in the HD scan; N28 379 was washed out)
  # 5. the machine
  ('iwo05.l1', 'ORBIT', 1.5, dict(sp=0.7)),
  ('iwo05.l2', 'S', 909.2, {}),                                       # hands on a gun breech

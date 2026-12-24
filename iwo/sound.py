@@ -89,8 +89,8 @@ def wav(p, a):
     a = np.clip(a, -1, 1); w = wave.open(p, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((a * 32767).astype('<i2').tobytes()); w.close()
 wav(os.path.join(W, 'mus.wav'), mus * 0.9); wav(os.path.join(W, 'fx.wav'), fx * 0.7)
 WTS = os.environ.get('WTS', '1 1 1'); LN = '' if os.environ.get('NOLN') else ',loudnorm=I=-14:TP=-1.5:LRA=9'
-fc = ('[0:a]aformat=channel_layouts=stereo,apad=pad_dur=4,asplit=3[v][vk][vk2];[1:a]volume=2.6,equalizer=f=2800:t=q:w=1.2:g=-6[m0];[m0][vk]sidechaincompress=threshold=0.01:ratio=6:attack=5:release=500:makeup=1[md];'
-      '[2:a]volume=1.6,equalizer=f=2800:t=q:w=1.2:g=-4[f0];[f0][vk2]sidechaincompress=threshold=0.01:ratio=4:attack=5:release=300[fd];'
+fc = (f'[0:a]aformat=channel_layouts=stereo,apad=pad_dur=4,asplit=3[v][vk][vk2];[1:a]volume={os.environ.get("MUSV", "1.8")},equalizer=f=2800:t=q:w=1.2:g=-6[m0];[m0][vk]sidechaincompress=threshold=0.01:ratio=6:attack=5:release=500:makeup=1[md];'
+      f'[2:a]volume={os.environ.get("FXV", "1.1")},equalizer=f=2800:t=q:w=1.2:g=-4[f0];[f0][vk2]sidechaincompress=threshold=0.01:ratio=4:attack=5:release=300[fd];'
       '[v]highpass=f=80,acompressor=threshold=0.06:ratio=3:attack=4:release=120:makeup=2.4,equalizer=f=3000:t=q:w=1.5:g=1.5[v2];'
       f'[md][fd][v2]amix=inputs=3:normalize=0:weights={WTS}{LN}[o]')
 OUT = os.environ.get('OUT', os.path.join(W, 'mix.wav'))

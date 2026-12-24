@@ -14,7 +14,7 @@ def load(p):
 parts, lines, t = [], [], LEAD
 parts.append(np.zeros(int(LEAD * SR), np.float32))
 for c in CH:
-    d = os.path.join(REPO, 'previews/witness', c); a = load(os.path.join(d, 'voice.flac')); tl = json.load(open(os.path.join(d, 'timeline.json')))
+    d = os.path.join(REPO, 'previews/witness', c, os.environ.get('VDIR', '')); a = load(os.path.join(d, 'voice.flac')); tl = json.load(open(os.path.join(d, 'timeline.json')))
     for l in tl['lines']:
         lines.append(dict(id=f"{c}.{l['id']}", ch=c, text=l['text'], start=round(t + l['start'], 3), end=round(t + l['end'], 3),
                           words=[dict(w=w['w'], s=round(t + w['s'], 3), e=round(t + w['e'], 3)) for w in l.get('words', [])]))

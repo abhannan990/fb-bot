@@ -16,7 +16,13 @@ SRC = dict(S=f'{FULL}/shores.mp4', N28=f'{FULL}/npc11028.mp4', N52=f'{FULL}/npc8
            SWAP=f'{D3}/swap.mp4', XRAY=f'{D3}/xray.mp4', ORBIT=f'{D3}/orbit.mp4')
 BW = {'IMG', 'N28', 'N52', 'N53', 'N14', 'N49', 'N22'}; WIDE = {'SWAP', 'XRAY', 'ORBIT'}
 FPS = 30
-IDX = {k: json.load(open(f'/tmp/iwo/idx/{v}.json')) for k, v in dict(S='shores', N28='npc11028', N52='npc8552', N53='npc8553', N14='npc8614', N49='npc8549', N22='npc11022').items() if os.path.exists(f'/tmp/iwo/idx/{v}.json')}
+# SHD=1 (24 Dec, abdul: "quality is like 240p"): S comes from the National Archives' 720p scan (980x718 picture, cropped from 1280x720)
+# instead of the 544x444 copy. Plan times stay in the old copy's clock; SHDMAP (old time -> scan time, matched frame by frame) converts them.
+SHD = os.environ.get('SHD') == '1'
+if SHD:
+    SRC['S'] = os.environ.get('SHDSRC', f'{FULL}/shoreshd.mp4')
+    SHDMAP = {float(k): v for k, v in json.load(open(os.environ.get('SHDMAP', '/tmp/iwo/shdmap.json'))).items()}
+IDX = {k: json.load(open(f'/tmp/iwo/idx/{v}.json')) for k, v in dict(S='shoreshd' if SHD else 'shores', N28='npc11028', N52='npc8552', N53='npc8553', N14='npc8614', N49='npc8549', N22='npc11022').items() if os.path.exists(f'/tmp/iwo/idx/{v}.json')}
 
 def at(a):
     if isinstance(a, (int, float)): return float(a)
@@ -40,6 +46,7 @@ def seg(i, t0, t1, src, tin, o):
     key = repr((round(t0, 3), round(t1, 3), src, tin, sorted(o.items())))
     if os.environ.get('REUSE') and os.path.exists(out) and os.path.exists(out + '.key') and open(out + '.key').read() == key: return out, round(d * FPS)
     sp = o.get('sp', 1.0); z0, z1 = o.get('z', (1.0, 1.06))
+    if SHD and src not in WIDE: z0, z1 = 1 + (z0 - 1) * 0.5, 1 + (z1 - 1) * 0.5     # half the push-in: zoom blows old film up
     fx, fy = o.get('cx', 0.5), o.get('cy', 0.5)
     n = max(1, round(d * FPS))
     zoom = (f"zoompan=z='{z0}+({z1}-{z0})*on/{n}':x='(iw-iw/zoom)*{fx}':y='(ih-ih/zoom)*{fy}':d=1:fps={FPS}:s=WxH")
@@ -47,7 +54,9 @@ def seg(i, t0, t1, src, tin, o):
     if src in WIDE:
         vf = f"[0:v]{pre},scale=1920:1080,{zoom.replace('WxH', '1920x1080')},setsar=1[v]"
     else:
-        grade = ("eq=contrast=1.32:brightness=-0.05:gamma=0.95,curves=all='0/0 0.1/0.06 0.9/0.94 1/1'" if src in BW else
+        grade = ("eq=contrast=1.04:saturation=1.06:gamma=1.18:brightness=0.03" if SHD and src == 'S' else   # abdul 24 Dec: "make some bright"
+                 "deblock=filter=strong:block=8,hqdn3d=1.5:1.5:3:3,eq=contrast=1.22:brightness=0.02:gamma=1.1,curves=all='0/0 0.1/0.07 0.9/0.95 1/1'" if SHD and src in BW else
+                 "eq=contrast=1.32:brightness=-0.05:gamma=0.95,curves=all='0/0 0.1/0.06 0.9/0.94 1/1'" if src in BW else
                  "eq=contrast=1.08:saturation=1.12:gamma=0.97,colorbalance=rs=0.03:bs=-0.04:rm=0.02:bm=-0.03")
         crop = o.get('crop', '')      # e.g. "iw:ih*0.92:0:0" cuts a burned-in edge
         cr = f"crop={crop}," if crop else ""
@@ -55,8 +64,8 @@ def seg(i, t0, t1, src, tin, o):
         fw = min(1920, int(round(1080 * aspect(path) / 2)) * 2)
         vf = (f"[0:v]{pre},{cr}{grade},split[a][b];"
               f"[a]scale=480:270:force_original_aspect_ratio=increase,crop=480:270,gblur=sigma=12,eq=brightness=-0.16:saturation=0.75,scale=1920:1080,setsar=1[bg];"
-              f"[b]scale={fw}:1080,setsar=1,{zoom.replace('WxH', f'{fw}x1080')}[fg];"
-              f"[bg][fg]overlay=(W-w)/2:0,setsar=1[v]")
+              f"[b]scale={fw}:1080:flags=lanczos,setsar=1,{zoom.replace('WxH', f'{fw}x1080')}[fg];"
+              f"[bg][fg]overlay=(W-w)/2:0,setsar=1" + (",unsharp=5:5:0.5" if SHD else "") + "[v]")
     inp = (['-loop', '1', '-framerate', str(FPS), '-t', f'{d + 0.5:.3f}', '-i', os.path.join(REPO, 'iwo/photos', o['img'])] if src == 'IMG' else
            ['-ss', f'{tin:.3f}', '-t', f'{d * sp + 0.5:.3f}', '-i', SRC[src]])
     cmd = ['ffmpeg', '-v', 'error', '-y'] + inp + [ '-filter_complex', vf, '-map', '[v]',
@@ -95,7 +104,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def main():
     os.makedirs(os.path.join(W, 'seg'), exist_ok=True)
     have = lambda a: not isinstance(a, str) or a.split(':')[0].split('+')[0] in LINES or a.split('+')[0] in ('', '0')
-    rows = [(at(a), s, t, o) for a, s, t, o in PLAN if have(a)]
+    rows = [(at(a), s, SHDMAP[float(t)] if SHD and s == 'S' and not o.get('hd') else t, o) for a, s, t, o in PLAN if have(a)]
     rows.sort(key=lambda r: r[0])
     jobs = []
     # frame-exact cut points so the segments add up to the timeline
@@ -114,7 +123,7 @@ def main():
     labels()
     fonts = os.path.join(REPO, 'assets/fonts')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', os.path.join(W, 'segs.txt'),
-                    '-vf', f"noise=alls=3:allf=t,vignette=PI/6,ass={os.path.join(W, 'labels.ass')}:fontsdir={fonts},fade=t=in:st=0:d=0.4,fade=t=out:st={END - 1.6}:d=1.6",
+                    '-vf', f"noise=alls=3:allf=t,vignette=PI/{8 if SHD else 6},ass={os.path.join(W, 'labels.ass')}:fontsdir={fonts},fade=t=in:st=0:d=0.4,fade=t=out:st={END - 1.6}:d=1.6",
                     '-c:v', 'libx264', '-preset', os.environ.get('PRESET', 'medium'), '-crf', '21', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p', '-r', str(FPS), os.path.join(W, 'video.mp4')], check=True)
     print('video', os.path.join(W, 'video.mp4'), sum(n for _, n in res) / FPS, 's of', END)
 main()
