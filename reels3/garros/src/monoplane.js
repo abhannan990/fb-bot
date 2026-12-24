@@ -22,14 +22,14 @@ function wood() { const r = rng(8); const map = canvasTex(256, 64, (x, w, h) => 
   for (let i = 0; i < 60; i++) { x.strokeStyle = `rgba(40,20,5,${0.1 + r() * 0.2})`; x.beginPath(); const y = r() * h; x.moveTo(0, y); x.bezierCurveTo(w / 3, y + (r() - 0.5) * 8, w * 2 / 3, y + (r() - 0.5) * 8, w, y); x.stroke(); } });
   return new THREE.MeshPhysicalMaterial({ map, roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.2 }); }
 function roundel(r, cols) { const g = new THREE.Group(); cols.forEach((c, i) => { const m = new THREE.Mesh(new THREE.CircleGeometry(r * (1 - i / cols.length), 48), std(c, { roughness: 0.7 })); m.position.z = i * 0.001; g.add(m); }); return g; }
-function ironCross(s) { const g = new THREE.Group(); const sh = new THREE.Shape(); const a = 0.5 * s, b = 0.13 * s, c = 0.3 * s;
+function ironCross(s) { const g = new THREE.Group(); const sh = new THREE.Shape(); const a = 0.5 * s, b = 0.11 * s, c = 0.19 * s;
   // cross pattée outline (historical WWI marking)
   const P = [[b, b], [c, a], [-c, a], [-b, b], [-a, c], [-a, -c], [-b, -b], [-c, -a], [c, -a], [b, -b], [a, -c], [a, c]]; P.forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y));
   const w = new THREE.Mesh(new THREE.PlaneGeometry(s * 1.15, s * 1.15), std(0xf2efe6)); g.add(w);
   const k = new THREE.Mesh(new THREE.ShapeGeometry(sh), std(0x111111)); k.position.z = 0.002; g.add(k); return g; }
 
 // Morane-Saulnier type G look (1915): one shoulder wing held by wires from a mast, one gun, plain linen
-export function mono({ wedges = true, guns = true } = {}) { const enemy = false;
+export function mono({ wedges = true, guns = true, enemy = false } = {}) {
   const g = new THREE.Group(), r = rng(enemy ? 5 : 2);
   const skin = enemy ? linen('#5e6a3a', 'rgba(0,0,0,0.12)', [4, 1], 18) : linen('#d9c9a0', 'rgba(0,0,0,0.12)', [4, 1], 18);
   const under = linen(enemy ? '#9fb2c0' : '#e4d8b6', 'rgba(0,0,0,0.08)', [4, 1], 18);
@@ -64,7 +64,7 @@ export function mono({ wedges = true, guns = true } = {}) { const enemy = false;
   const wingTop = linen('#dccda6', 'rgba(0,0,0,0.14)', [1, 1], 22, false), wingUnder = under;
   const mkWing = (span, chord, y, z) => { const grp = new THREE.Group(); const w = new THREE.Mesh(new THREE.BoxGeometry(span, 0.09, chord, 1, 1, 1), [wingUnder, wingUnder, wingTop, wingUnder, wingUnder, wingUnder]); grp.add(w);
     const le = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, span, 12), wingTop); le.rotation.z = Math.PI / 2; le.position.z = chord / 2; grp.add(le); grp.position.set(0, y, z); g.add(grp); return grp; };
-  for (const s of [-1, 1]) { const wg = mkWing(4.25, 1.75, -0.10, 0.55); wg.position.x = s * 2.55; wg.rotation.z = s * 0.035; const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.875, 0.875, 0.09, 40, 1, false, 0, Math.PI), wingTop); tip.scale.set(0.55, 1, 1); tip.rotation.y = s > 0 ? 0 : Math.PI; tip.position.set(s * 2.125, 0, 0); wg.add(tip); const mark = roundel(0.55, [0xb8201a, 0xf2efe6, 0x1d3a7a]); mark.rotation.x = -Math.PI / 2; mark.position.set(s * 1.0, 0.055, 0); wg.add(mark); const m2 = roundel(0.55, [0xb8201a, 0xf2efe6, 0x1d3a7a]); m2.rotation.x = Math.PI / 2; m2.position.set(s * 1.0, -0.055, 0); wg.add(m2); }
+  for (const s of [-1, 1]) { const wg = mkWing(4.25, 1.75, -0.10, 0.55); wg.position.x = s * 2.55; wg.rotation.z = s * 0.035; const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.875, 0.875, 0.09, 40, 1, false, 0, Math.PI), wingTop); tip.scale.set(0.55, 1, 1); tip.rotation.y = s > 0 ? 0 : Math.PI; tip.position.set(s * 2.125, 0, 0); wg.add(tip); const mark = enemy ? ironCross(1.25) : roundel(0.55, [0xb8201a, 0xf2efe6, 0x1d3a7a]); mark.rotation.x = -Math.PI / 2; mark.position.set(s * 1.0, 0.055, 0); wg.add(mark); const m2 = enemy ? ironCross(1.25) : roundel(0.55, [0xb8201a, 0xf2efe6, 0x1d3a7a]); m2.rotation.x = Math.PI / 2; m2.position.set(s * 1.0, -0.055, 0); wg.add(m2); }
   const wm = std(0x3a3a3a, { metalness: 0.5 }), rod = (a, b, r = 0.005, mt = wm) => { const A = V(...a), Bq = V(...b), q = new THREE.Mesh(new THREE.CylinderGeometry(r, r, A.distanceTo(Bq), 8), mt); q.position.copy(A).add(Bq).multiplyScalar(0.5); q.quaternion.setFromUnitVectors(V(0, 1, 0), Bq.sub(A).normalize()); g.add(q); };
   for (const s of [-1, 1]) { rod([s * 0.28, 0.02, 0.62], [0, 0.95, 0.72], 0.022, strutM); for (const x of [1.7, 3.3, 4.4]) for (const z of [1.2, 0.0]) { rod([0, 0.95, 0.72], [s * x, -0.04 + x * 0.035, z]); rod([0, -1.25, 0.9], [s * x, -0.16 + x * 0.035, z]); } rod([s * 0.35, -0.75, 1.35], [s * 0.62, -1.5, 1.1], 0.03, strutM); rod([s * 0.35, -0.75, 0.55], [s * 0.62, -1.5, 1.1], 0.03, strutM); const wh = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.045, 12, 36), dark); wh.rotation.y = Math.PI / 2; wh.position.set(s * 0.74, -1.5, 1.1); g.add(wh); const disc2 = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.05, 32), under); disc2.rotation.z = Math.PI / 2; disc2.position.copy(wh.position); g.add(disc2); } rod([-0.74, -1.5, 1.1], [0.74, -1.5, 1.1], 0.03, wm);
   // tail
