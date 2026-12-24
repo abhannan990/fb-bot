@@ -270,6 +270,8 @@ def setgas(f):
         pul=.55+.75*math.exp(-((b-tl.C_END)*2%1)*5); fl=.6+.4*math.sin(f*2.1+k*2.4); ramp(m,HOT); em.inputs[1].default_value=1.25*pul*fl; lt.energy=150*pul*fl
 # ---------- oil
 OIL=mat('oil',(.30,.080,.002),.07,0.0,0,0,.03,1.0,0.0); q=OIL.node_tree.nodes['Principled BSDF']; q.inputs['Emission Color'].default_value=(.75,.19,.004,1); q.inputs['Emission Strength'].default_value=.17
+nt=OIL.node_tree; g_=nt.nodes.new('ShaderNodeNewGeometry'); x_=nt.nodes.new('ShaderNodeSeparateXYZ'); m_=nt.nodes.new('ShaderNodeMapRange'); m_.inputs['From Min'].default_value=-4.35; m_.inputs['From Max'].default_value=-2.75; r_=nt.nodes.new('ShaderNodeValToRGB'); r_.color_ramp.elements[0].color=(.05,.007,.0005,1); r_.color_ramp.elements[1].color=(.42,.115,.003,1)
+nt.links.new(g_.outputs['Position'],x_.inputs[0]); nt.links.new(x_.outputs['Z'],m_.inputs['Value']); nt.links.new(m_.outputs[0],r_.inputs[0]); nt.links.new(r_.outputs[0],q.inputs['Base Color']); nt.links.new(r_.outputs[0],q.inputs['Emission Color']); q.inputs['Emission Strength'].default_value=.24
 OB=[(k,obj('oil%d'%k,bpy.data.meshes.new('oil%d'%k),OIL,ENG)) for k in(4,5)]
 def dome_(x): return 3.72+.50*math.sqrt(max(0,1-(x/.632)**2))
 XS=[-.628+1.256*i/40 for i in range(41)]
@@ -459,7 +461,7 @@ if 'hdr' in X: wd.node_tree.nodes['Background'].inputs[1].default_value=0
 if 'link' in X:
     for o in COL.objects:
         if o.type=='LIGHT': o.light_linking.receiver_collection=None
-SHOW0={o.name for o in RT.objects if (o.parent==ENG or (o.parent and o.parent.parent==ENG)) and not o.name.startswith(('oil','dr','stream','half','gas','spk','fpm','rod5'))}
+SHOW0={o.name for o in RT.objects if (o.parent==ENG or (o.parent and o.parent.parent==ENG)) and not o.name.startswith(('oil','dr','stream','half','gas','spk','rod5'))}
 for f in fr:
     t0=time.time(); b=tl.t(f); ff=tl.fast(b); setcam(b); tk=tl.mode(b)=='tank'; rear=tk and (b<tl.C_OPEN or tl.C_LAST<=b<tl.C_END)
     for o in TK+TL+[flo,bk]: o.hide_render=not tk

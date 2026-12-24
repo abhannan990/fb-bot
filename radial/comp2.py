@@ -14,7 +14,7 @@ T=[ # from, to, big lines at the top
  (0,q.C_CRANK,[("SHERMAN TANK",150,YE),("CRANKED BY HAND, 50 TIMES",76,WH)]),
  (q.L[1]-.03,W(2,"it")-.05,[("NOT TO START IT",120,WH)]),(W(2,"it")-.05,q.C_OPEN,[("TO SAVE IT",150,YE)]),
  (q.C_OPEN,q.C_NINE,[("AIRPLANE ENGINE",138,YE),("INSIDE THE SHERMAN",84,WH)]),
- (q.C_NINE,q.C_OIL,[("9 CYLINDERS",150,YE)]),
+ (q.C_NINE,W(4,"upside")-.05,[("9 CYLINDERS",150,YE)]),(W(4,"upside")-.05,q.C_OIL,[("UPSIDE DOWN",150,WH)]),
  (W(5,'start')-.05,q.WALL-.02,[("STARTER ON",130,WH)]),
  (q.SNAP,q.C_SLOW,[("SNAPPED ROD",160,RD)]),
  (q.C_END+.35,q.END+1,[("50 TURNS. READY.",140,YE)])]
@@ -30,7 +30,7 @@ def caps():
     for a,b in zip(out,out[1:]): a[1]=b[0] if b[0]-a[2][-1]['s']<1.1 else a[2][-1]['s']+.9
     out[-1][1]=out[-1][2][-1]['s']+1.0
     return out
-CAP=caps()
+_v=q.J; q.J=json.load(open(H+'/voice_edit.json')); CAP=caps(); q.J=_v          # captions follow the tightened voice, the picture keeps its cuts
 def arrow(d,a,b,col,w=12):
     ang=math.atan2(b[1]-a[1],b[0]-a[0]); h=40; m=(b[0]-math.cos(ang)*h*.8,b[1]-math.sin(ang)*h*.8)
     pts=[(b[0]+math.cos(ang+r)*h*(1 if r==0 else 1.1)-(math.cos(ang)*h if r==0 else 0),b[1]+math.sin(ang+r)*h*(1 if r==0 else 1.1)-(math.sin(ang)*h if r==0 else 0)) for r in(0,math.pi-.55,math.pi+.55)]
@@ -49,6 +49,7 @@ def frame(f):
     for a,z,ls in T:
         if a<=t<z:
             pop=1+.10*math.exp(-(t-a)*14)*(a>0); y=236
+            if q.C_HIT<=t<q.C_SLOW: w=ft(A_,ls[0][1]).getlength(ls[0][0])/2+44; d.rounded_rectangle((540-w,222,540+w,250+ls[0][1]*1.12),20,fill=(6,14,16,238),outline=ls[0][2],width=6)
             for s,sz,c in ls: fo=ft(A_,int(sz*pop)); text(d,(540,y+sz*.55),s,fo,c); y+=sz*1.22
     n=int(q.turns(t)+1e-6)
     if t<q.C_OPEN: badge(d,'HAND TURNS',f'{min(50,n+1)} / 50',YE)
@@ -58,10 +59,8 @@ def frame(f):
         for k in range(9):
             b=t0+k*.085
             if t>=b: x,y=cylp(f,k,3.95); r=40*(1+.5*math.exp(-(t-b)*12)); d.ellipse((x-r,y-r,x+r,y+r),fill=YE,outline=INK,width=5); d.text((x,y),str(k+1),font=ft(B_,46),fill=(20,10,0,255),anchor='mm')
-        u=W(4,'upside')
-        if t>=u-.1:
-            for k in(4,5): x,y=cylp(f,k,5.0); s=-1 if k==5 else 1; arrow(d,(x+s*20,y+20),(x+s*60,y+150),WH,16)
-            text(d,(540,cylp(f,4,5.0)[1]+215),'UPSIDE DOWN',ft(A_,84),WH)
+        if t>=W(4,'bottom'):                                  # the two that hang upside down
+            for k in(4,5): x,y=cylp(f,k,3.95); r=58+6*math.sin(t*9); d.ellipse((x-r,y-r,x+r,y+r),outline=INK,width=16); d.ellipse((x-r+3,y-r+3,x+r-3,y+r-3),outline=WH,width=9)
     if W(4,'oil')-.05<=t<q.C_HIT: o_=(540,cylp(f,4,5.0)[1]+30); arrow(d,o_,cylp(f,4,3.95),AM); tag(d,o_,'OIL',cylp(f,5,3.95),AM,84)
     if q.C_HIT<=t<W(5,'start')-.05: tag(d,(790,cylp(f,4,5.0)[1]+40),"CAN'T BE SQUEEZED",cylp(f,5,3.8),AM,54)
     if t>=q.SNAP+.15 and t<q.C_SLOW: x,y=P[f][10]; r=125; d.ellipse((x-r-5,y-r-5,x+r+5,y+r+5),outline=INK,width=21); d.ellipse((x-r,y-r,x+r,y+r),outline=RD,width=11)
