@@ -1,0 +1,61 @@
+{
+ "title": "Fizzy Water Began Above a Beer Tank",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Beer gave us the very first soda.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In seventeen sixty-seven, Joseph Priestley lived beside a brewery.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A strange, invisible gas floated above the beer.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "A burning candle held in it went out.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So he hung bowls of water in that gas.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The gas slipped in, and the water sparkled.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It was carbon dioxide, the same gas in your soda.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "He gave the recipe away, and other people got rich.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
