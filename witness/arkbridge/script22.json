@@ -1,0 +1,63 @@
+{
+ "title": "How a Tank Became a Bridge #shorts",
+ "speed": 1.08,
+ "duration": 35.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This tank just drove into a river. And it was built to stay there.",
+   "at": 0.1,
+   "post": 0.15
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Italy, nineteen forty four. The Germans were blowing up the bridges, and the tanks were stuck.",
+   "at": 4.0,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So army workshops took a Churchill tank, and lifted the turret off. Gun and all.",
+   "at": 9.0,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then they put a steel ramp on the front, and another one on the back.",
+   "at": 13.6,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The crew drove it straight into the gap, and dropped the ramps.",
+   "at": 17.8,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The tank was now a bridge. And the whole army drove over its back.",
+   "at": 22.2,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Too deep? They parked a second one on top of the first.",
+   "at": 26.6,
+   "post": 0.1
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "That is how these tank destroyers crossed the Savio River. On top of a tank with no gun.",
+   "at": 30.4,
+   "post": 0.05
+  }
+ ]
+}
