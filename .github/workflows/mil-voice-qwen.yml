@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      matrix: { kind: [aiden, veteran, british, deep], seed: [2, 5] }
+      matrix: { ref: [now, smooth], seed: [2, 5, 11] }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools/voice }
@@ -19,7 +19,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: sudo apt-get install -qq -y sox > /dev/null || true
       - run: pip install -q qwen-tts==0.1.1 torch torchaudio --extra-index-url https://download.pytorch.org/whl/cpu
-      - run: python tools/voice/qwen_take.py ${{ matrix.kind }} ${{ matrix.seed }} out
+      - run: python tools/voice/qwen_ref.py ${{ matrix.ref }} ${{ matrix.seed }} out
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "qwen-${{ matrix.kind }}-${{ matrix.seed }}", path: out, retention-days: 5, if-no-files-found: ignore }
+        with: { name: "qwen-${{ matrix.ref }}-${{ matrix.seed }}", path: out, retention-days: 5, if-no-files-found: ignore }
