@@ -342,7 +342,8 @@ def setoil(f):
 BSIDE=-1; BRK=[0,0,0]
 dme=bpy.data.meshes.new('drop'); bm=bmesh.new(); bmesh.ops.create_uvsphere(bm,u_segments=16,v_segments=10,radius=.042); bm.to_mesh(dme); bm.free(); smooth(dme,80); dme.materials.append(OIL)
 DR=[(k,i,obj('dr%d%d'%(k,i),dme,par=ENG)) for k in(4,5) for i in range(6)]
-ST=obj('stream',bpy.data.meshes.new('stream'),OIL,ENG)
+OILS=mat('oils',(.42,.115,.003),.07,0.0,0,0,.03,1.0,0.0); q=OILS.node_tree.nodes['Principled BSDF']; q.inputs['Emission Color'].default_value=(.42,.115,.003,1); q.inputs['Emission Strength'].default_value=.30
+ST=obj('stream',bpy.data.meshes.new('stream'),OILS,ENG)
 fp=[lathe('fp',[(0,4.20),(.035,4.20),(.035,4.28),(.085,4.28),(.085,4.62),(.16,4.64),(.16,4.82),(.10,4.84),(.10,4.86),(0,4.86)],STEEL,32),lathe('fp',[(0,4.85),(.085,4.85),(.085,5.25),(.06,5.30),(0,5.30)],WHITE,32),cyl('fp',.045,5.28,5.40,BRASS)]
 fpm=join(fp,'FP'); FP=[]
 for k in range(9):
