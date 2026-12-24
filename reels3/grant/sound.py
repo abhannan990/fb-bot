@@ -68,7 +68,7 @@ sw5 = lambda i: put(fx, sweep(0.5), B[i] + 0.0, 0.14)
 # 1 coins into the safe, then the door swings open: empty
 sw5(1); thump(B[1] + 0.12, 0.3); ts = WT('swindle', 1, 0.85); coins(B[1] + 0.5, B[1] + 2.4); put(fx, slam, ts - 0.05, 0.36); put(fx, noise(0.7, 40, 300, lambda x: (1 - x) ** 3), ts, 0.4)
 # 2 no cure: one low hit
-sw5(2); tn = WT('cured', 2, 0.9); thump(tn - 0.1, 0.45)
+sw5(2); tn = WT('could', 2, 0.75); thump(tn - 0.1, 0.45)
 # 3 card lands, the pen scratches
 sw5(3); tp = WT('picked', 3, 0.7); thump(tp - 0.2, 0.25); put(fx, noise(1.0, 2500, 7000, lambda x: 0.35 + 0.65 * np.abs(np.sin(x * 38))), tp, 0.10)
 # 4 nine pages land, the word counter runs

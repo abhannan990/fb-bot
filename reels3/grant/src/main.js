@@ -109,7 +109,7 @@ S[1] = (x, k, b) => { comicBg(x); x.save(); zoom(x, 1, 1.1, k / b.d); const ts =
   box(x, ['His money went', 'to a banker'], 58, 84, 42, seg(k, 0.1, 0.35)); x.restore(); burst(x, 'SWINDLE!', 235, 672, 150, seg(k, ts, ts + 0.2), RED, '#fff', 66); };
 // 2 THE ILLNESS (documentary): 1885, Grant in a blanket on the porch steps
 S[2] = (x, k, b) => { base(x); photo(x, IM.steps_doc, 0, 190, W, 880, lerp(2.05, 2.35, ss(k / b.d)), 0.375, 0.34); vignette(x, 0.8); topFade(x, 185, 130); botFade(x, 880, 190);
-  const tc = WT('throat', b, 0.5), tn = WT('cured', b, 0.9); headline(x, [['Then:', '#fff'], ['throat cancer.', YEL]], 60, 72, seg(k, tc - 0.15, tc + 0.3)); if (k < tc - 0.15) tag(x, 'MOUNT McGREGOR, NEW YORK \u00b7 1885', 46, 120, seg(k, 0, 0.35));
+  const tc = WT('throat', b, 0.5), tn = WT('could', b, 0.75); headline(x, [['Then:', '#fff'], ['throat cancer.', YEL]], 60, 72, seg(k, tc - 0.15, tc + 0.3)); if (k < tc - 0.15) tag(x, 'MOUNT McGREGOR, NEW YORK \u00b7 1885', 46, 120, seg(k, 0, 0.35));
   stamp(x, 'NO CURE', seg(k, tn - 0.1, tn + 0.1), W / 2 - 150, 775, -0.07, 80, RED, 'rgba(13,15,18,.9)'); };
 // 3 THE FAMILY (documentary): the same photo opens out to everyone; then the pen starts writing
 S[3] = (x, k, b) => { base(x); const tp = WT('picked', b, 0.7); photo(x, IM.steps_doc, 0, 190, W, 880, lerp(1.75, 1.0, eout(k / 1.6)), lerp(0.375, 0.42, k / b.d), 0.45); vignette(x, 0.75); topFade(x, 185, 130); botFade(x, 880, 190);
