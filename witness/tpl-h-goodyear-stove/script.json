@@ -1,0 +1,61 @@
+{
+ "title": "He Dropped Rubber on a Stove and Got It Right",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Rubber once melted into goo every summer.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In winter, it cracked.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Charles Goodyear spent years trying to fix it.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then, in eighteen thirty-nine, his rubber and sulphur mix touched a hot stove.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It didn't melt. It turned tough and stretchy.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Heat had tied its long chains together.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "But he died deep in debt.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The famous tyre company only borrowed his name.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
