@@ -9,7 +9,7 @@ END=$(python3 -c "import json;b=json.load(open('../../witness/bobbin/shots.json'
 export NF=$(python3 -c "import math;print(math.ceil($END*24))")
 one() { i=$1; [ -f $OUT/p$i.ok ] && return 0
   F=$(python3 -c "print(round(($i*$NF//$P+0.01)/24,4))"); T=$(python3 -c "print(round((($i+1)*$NF//$P+0.01)/24,4))")
-  node render.mjs video $OUT/p$i.mp4 24 $F $T > $OUT/log$i.txt 2>&1 && touch $OUT/p$i.ok; }
+  node render.mjs video $OUT/p$i.mp4 24 $F $T > $OUT/log$i.txt 2>&1 && ffprobe -v error $OUT/p$i.mp4 && touch $OUT/p$i.ok; }
 export -f one
 seq 0 $((P-1)) | xargs -P 2 -I{} bash -c 'one {}'
 for i in $(seq 0 $((P-1))); do echo "file 'p$i.mp4'"; done > $OUT/list.txt
