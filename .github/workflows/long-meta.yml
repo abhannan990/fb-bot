@@ -29,6 +29,9 @@ jobs:
           a = read(); json.dump(a, open(f"{D}before-{os.environ['GITHUB_RUN_NUMBER']}.json", "w"), indent=1)
           KEEP = ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage")
           bad = 0
+          # channel settings: country, channel keywords, playlists (read only)
+          ch = U._get("channels?part=snippet,brandingSettings,status,statistics&mine=true", tok)["items"][0]; ch["playlists"] = [(p["snippet"]["title"], p["contentDetails"]["itemCount"]) for p in U._get("playlists?part=snippet,contentDetails&mine=true&maxResults=50", tok).get("items", [])]
+          json.dump(ch, open(D + "channel.json", "w"), indent=1)
           for i, s in j.get("set", {}).items():
               sn = {k: a[i]["snippet"][k] for k in KEEP if k in a[i]["snippet"]}
               if s.get("title"): sn["title"] = s["title"]
