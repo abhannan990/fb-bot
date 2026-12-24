@@ -1,0 +1,78 @@
+{
+ "reel": "tpl-f-ice-bath",
+ "channel": "football",
+ "title": "What an Ice Bath Does to Your Legs",
+ "description": "Cold water narrows the blood vessels in your skin and muscles and numbs sore nerves, so legs feel less sore after a hard match. A 2015 study found that cold baths after every strength session led to smaller muscle gains over 12 weeks.\n\nCould you last ten minutes in ice water?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "ice bath",
+  "muscle recovery",
+  "football science",
+  "your body"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 220,
+  "mode": "minor",
+  "bpm": 98
+ },
+ "story": "Why sit in ice after a match? -> cold squeezes blood vessels and numbs nerves -> less sore -> but too often it can slow muscle growth",
+ "beats": [
+  {
+   "text": "Hot legs, straight into ice, right after the match.",
+   "scene": "swap",
+   "a": "emoji:🦵",
+   "word": "legs",
+   "b": "emoji:🧊",
+   "label": "WHY THE ICE?"
+  },
+  {
+   "text": "Ninety minutes of running leaves your muscles sore.",
+   "scene": "zoom",
+   "a": "muscle fibres",
+   "word": "sore",
+   "tag": "SORE MUSCLE"
+  },
+  {
+   "text": "Icy water makes your blood vessels squeeze tight.",
+   "scene": "stamp",
+   "a": "emoji:🩸",
+   "word": "squeeze",
+   "stamp": "SQUEEZE"
+  },
+  {
+   "text": "It also numbs the nerves that shout pain.",
+   "scene": "hero",
+   "a": "emoji:⚡",
+   "word": "numbs",
+   "tag": "PAIN DOWN"
+  },
+  {
+   "text": "So tomorrow, your legs feel fresher.",
+   "scene": "pair",
+   "a": "emoji:🦵",
+   "word": "fresher",
+   "b": "green tick"
+  },
+  {
+   "text": "But there is a catch.",
+   "scene": "stamp",
+   "a": "emoji:🧊",
+   "word": "catch",
+   "stamp": "WAIT"
+  },
+  {
+   "text": "Do it after every gym session, and your muscles can grow less.",
+   "scene": "hero",
+   "a": "muscle fibres",
+   "word": "less",
+   "tag": "LESS GROWTH"
+  },
+  {
+   "text": "Ice helps you play again soon, not get stronger.",
+   "scene": "stamp",
+   "a": "stopwatch",
+   "word": "soon",
+   "stamp": "PLAY AGAIN"
+  }
+ ]
+}

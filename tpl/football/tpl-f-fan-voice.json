@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-f-fan-voice",
+ "channel": "football",
+ "title": "Why Your Voice Disappears After a Match",
+ "description": "Your voice comes from two small folds in your throat that clap together more than 100 times a second. Shouting makes them hit harder, so they swell and no longer close neatly, and your voice turns hoarse. Rest and water let them recover.\n\nWhich match made you lose your voice?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "voice loss",
+  "football fans",
+  "vocal cords",
+  "your body"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 247,
+  "mode": "major",
+  "bpm": 120
+ },
+ "story": "Where does your voice go? -> two folds clap over 100 times a second -> shouting makes them swell -> air leaks and you croak -> rest brings it back",
+ "beats": [
+  {
+   "text": "Your shouting is loud today, and gone tomorrow.",
+   "scene": "swap",
+   "a": "emoji:😮",
+   "word": "shouting",
+   "b": "emoji:🤐",
+   "label": "VOICE GONE?"
+  },
+  {
+   "text": "Inside your throat are two tiny folds.",
+   "scene": "zoom",
+   "a": "emoji:👄",
+   "word": "two",
+   "tag": "2 TINY FOLDS"
+  },
+  {
+   "text": "When you talk, they clap together over a hundred times a second.",
+   "scene": "count",
+   "a": "emoji:👏",
+   "word": "hundred",
+   "n": 25,
+   "tag": "100+ A SECOND"
+  },
+  {
+   "text": "When you scream at the referee, they smash together much harder.",
+   "scene": "stamp",
+   "a": "emoji:😱",
+   "word": "smash",
+   "stamp": "SMASH"
+  },
+  {
+   "text": "After ninety minutes, they are puffy and swollen.",
+   "scene": "hero",
+   "a": "stopwatch",
+   "word": "swollen",
+   "tag": "SWOLLEN"
+  },
+  {
+   "text": "Now they cannot close, so air leaks out as a croak.",
+   "scene": "pair",
+   "a": "emoji:💨",
+   "word": "croak",
+   "b": "emoji:🐸",
+   "op": "="
+  },
+  {
+   "text": "Rest and water let them heal, just in time for the next match.",
+   "scene": "hero",
+   "a": "water bottle",
+   "word": "rest",
+   "tag": "REST + WATER"
+  }
+ ]
+}

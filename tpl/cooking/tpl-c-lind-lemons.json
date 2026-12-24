@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-c-lind-lemons",
+ "channel": "cooking",
+ "title": "The Lemon Test That Saved Sailors' Lives",
+ "description": "In 1747 ship's doctor James Lind gave six pairs of sick sailors six different treatments for scurvy. The pair who ate oranges and lemons recovered fastest. The British navy only ordered lemon juice for its ships in 1795. Scurvy is caused by a lack of vitamin C.\n\nWhich would you rather drink: sea water or vinegar?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "james lind",
+  "scurvy",
+  "vitamin c",
+  "food history"
+ ],
+ "look": "sunny",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 110
+ },
+ "story": "What stops scurvy? -> James Lind tests six cures on twelve sailors -> only the citrus pair recover fast -> the navy waits over 40 years",
+ "beats": [
+  {
+   "text": "One lemon did what no ship's doctor could.",
+   "scene": "swap",
+   "a": "emoji:🍋",
+   "word": "lemon",
+   "b": "emoji:💊",
+   "label": "FRUIT OR PILL?"
+  },
+  {
+   "text": "On long trips, sailors' gums bled and their teeth fell out.",
+   "scene": "stamp",
+   "a": "emoji:🦷",
+   "word": "bled",
+   "stamp": "SCURVY"
+  },
+  {
+   "text": "In seventeen forty-seven, James Lind tested twelve sick men.",
+   "scene": "count",
+   "a": "emoji:🤒",
+   "word": "twelve",
+   "n": 12,
+   "tag": "12 SAILORS"
+  },
+  {
+   "text": "Some got vinegar, and some got sea water.",
+   "scene": "pair",
+   "a": "box:VINEGAR",
+   "word": "sea",
+   "b": "emoji:🌊",
+   "op": "OR"
+  },
+  {
+   "text": "Two got oranges and lemons.",
+   "scene": "zoom",
+   "a": "emoji:🍊",
+   "word": "oranges"
+  },
+  {
+   "text": "Within days, those two were almost well.",
+   "scene": "stamp",
+   "a": "green tick",
+   "word": "days",
+   "stamp": "CURED"
+  },
+  {
+   "text": "The secret was vitamin C.",
+   "scene": "hero",
+   "a": "emoji:🍋",
+   "word": "vitamin",
+   "tag": "VITAMIN C"
+  },
+  {
+   "text": "Yet the navy waited more than forty years to use it.",
+   "scene": "stamp",
+   "a": "emoji:⛵",
+   "word": "forty",
+   "stamp": "TOO SLOW"
+  }
+ ]
+}

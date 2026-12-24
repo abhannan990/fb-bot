@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-h-cooper-call",
+ "channel": "factory",
+ "title": "The First Mobile Call Was to Annoy a Rival",
+ "description": "On April 3, 1973, Motorola engineer Martin Cooper made the first public call on a handheld mobile phone from a New York street. He rang Joel Engel, his rival at Bell Labs. The phone weighed over one kilogram, and a charge gave roughly half an hour of talk.\n\nWho would you have called first?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "martin cooper",
+  "first mobile phone",
+  "motorola",
+  "invention story"
+ ],
+ "look": "night",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 118
+ },
+ "story": "Who got the first mobile call? -> Martin Cooper of Motorola walks out with a one-kilo phone -> he rings his rival at Bell Labs -> silence",
+ "beats": [
+  {
+   "text": "This brick made the first mobile phone call.",
+   "scene": "swap",
+   "a": "brick",
+   "word": "brick",
+   "b": "phone",
+   "label": "CALLING WHO?"
+  },
+  {
+   "text": "In nineteen seventy-three, two companies were racing to build one.",
+   "scene": "pair",
+   "a": "phone",
+   "word": "racing",
+   "b": "phone",
+   "op": "VS"
+  },
+  {
+   "text": "Martin Cooper, from Motorola, got there first.",
+   "scene": "hero",
+   "a": "emoji:🏆",
+   "word": "cooper",
+   "tag": "MARTIN COOPER"
+  },
+  {
+   "text": "His phone weighed more than a kilo.",
+   "scene": "stamp",
+   "a": "kitchen scale",
+   "word": "kilo",
+   "stamp": "OVER 1 KG"
+  },
+  {
+   "text": "The battery gave about half an hour of talking.",
+   "scene": "zoom",
+   "a": "battery",
+   "word": "half",
+   "tag": "30 MINUTES"
+  },
+  {
+   "text": "He stood on a New York street and dialled a number.",
+   "scene": "hero",
+   "a": "phone",
+   "word": "dialled",
+   "tag": "RING RING"
+  },
+  {
+   "text": "It was his rival, the man building the other phone.",
+   "scene": "stamp",
+   "a": "emoji:😳",
+   "word": "rival",
+   "stamp": "HIS RIVAL"
+  },
+  {
+   "text": "Cooper said the line went very quiet.",
+   "scene": "hero",
+   "a": "emoji:🔇",
+   "word": "quiet",
+   "tag": "SILENCE"
+  }
+ ]
+}

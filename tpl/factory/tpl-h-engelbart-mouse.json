@@ -1,0 +1,72 @@
+{
+ "reel": "tpl-h-engelbart-mouse",
+ "channel": "factory",
+ "title": "The First Computer Mouse Was Made of Wood",
+ "description": "Douglas Engelbart and Bill English built the first computer mouse at the Stanford Research Institute in 1964, in a wooden case. He showed it to the public in 1968. The patent belonged to his employer and ran out in 1987, and he earned no royalties from it.\n\nDo you still use a mouse?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "douglas engelbart",
+  "computer mouse",
+  "invention story",
+  "tech history"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 208,
+  "mode": "major",
+  "bpm": 110
+ },
+ "story": "What was the first mouse made of? -> Douglas Engelbart's wooden block on wheels -> shown in 1968 -> patent runs out before the boom, he earns nothing",
+ "beats": [
+  {
+   "text": "A wooden block became the thing under your hand.",
+   "scene": "swap",
+   "a": "wooden crate",
+   "word": "block",
+   "b": "emoji:🐁",
+   "label": "A WOODEN MOUSE?"
+  },
+  {
+   "text": "In the nineteen sixties, you typed every order to a computer.",
+   "scene": "hero",
+   "a": "old computer",
+   "word": "typed",
+   "tag": "TYPE IT ALL"
+  },
+  {
+   "text": "Douglas Engelbart wanted to just point.",
+   "scene": "stamp",
+   "a": "yellow arrow",
+   "word": "point",
+   "stamp": "POINT"
+  },
+  {
+   "text": "His team put two wheels and a button in a wooden box.",
+   "scene": "zoom",
+   "a": "wooden crate",
+   "word": "wheels",
+   "tag": "2 WHEELS INSIDE"
+  },
+  {
+   "text": "The wire looked like a tail, so they called it a mouse.",
+   "scene": "pair",
+   "a": "emoji:🐁",
+   "word": "tail",
+   "b": "metal coil",
+   "op": "="
+  },
+  {
+   "text": "But the patent ran out in nineteen eighty-seven.",
+   "scene": "stamp",
+   "a": "calendar",
+   "word": "patent",
+   "stamp": "EXPIRED"
+  },
+  {
+   "text": "Billions were sold, and he earned nothing from them.",
+   "scene": "hero",
+   "a": "wallet",
+   "word": "nothing",
+   "tag": "$0"
+  }
+ ]
+}

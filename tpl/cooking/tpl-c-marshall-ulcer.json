@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-c-marshall-ulcer",
+ "channel": "cooking",
+ "title": "He Drank Bacteria to Prove Doctors Wrong",
+ "description": "For years many doctors blamed stomach ulcers on stress and spicy food. In 1984 Barry Marshall drank a culture of the bacteria Helicobacter pylori and soon had an inflamed stomach. He and Robin Warren won the Nobel Prize in 2005. Never copy this experiment.\n\nDid your family blame spicy food too?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "barry marshall",
+  "stomach ulcer",
+  "spicy food",
+  "medical history"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 174,
+  "mode": "minor",
+  "bpm": 116
+ },
+ "story": "Does spicy food cause ulcers? -> Barry Marshall blames a germ -> nobody believes him so he drinks it -> he gets sick -> Nobel Prize",
+ "beats": [
+  {
+   "text": "Spicy chillies got the blame for a germ's crime.",
+   "scene": "swap",
+   "a": "emoji:🌶",
+   "word": "chillies",
+   "b": "emoji:🦠",
+   "label": "CHILLI OR GERM?"
+  },
+  {
+   "text": "For years, doctors blamed stomach ulcers on stress and spicy food.",
+   "scene": "hero",
+   "a": "emoji:🥵",
+   "word": "stomach",
+   "tag": "WRONG"
+  },
+  {
+   "text": "Barry Marshall blamed a tiny germ.",
+   "scene": "zoom",
+   "a": "microscope view",
+   "word": "germ",
+   "tag": "ONE GERM"
+  },
+  {
+   "text": "Few believed him.",
+   "scene": "stamp",
+   "a": "red x",
+   "word": "believed",
+   "stamp": "NO WAY"
+  },
+  {
+   "text": "So in nineteen eighty-four, he drank a cup of it.",
+   "scene": "pair",
+   "a": "emoji:🦠",
+   "word": "drank",
+   "b": "emoji:🥤",
+   "op": ">"
+  },
+  {
+   "text": "Within days, he was vomiting, and his stomach was inflamed.",
+   "scene": "stamp",
+   "a": "emoji:🤢",
+   "word": "vomiting",
+   "stamp": "SICK"
+  },
+  {
+   "text": "Now a simple course of pills can cure most ulcers.",
+   "scene": "count",
+   "a": "emoji:💊",
+   "word": "pills",
+   "n": 16,
+   "tag": "PILLS"
+  },
+  {
+   "text": "And that horrible drink won a Nobel Prize.",
+   "scene": "hero",
+   "a": "gold seal",
+   "word": "nobel",
+   "tag": "NOBEL PRIZE"
+  }
+ ]
+}

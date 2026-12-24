@@ -1,0 +1,71 @@
+{
+ "reel": "tpl-f-bergkamp-flying",
+ "channel": "football",
+ "title": "The Football Star Who Refused to Fly",
+ "description": "Dennis Bergkamp decided never to fly again after the 1994 World Cup. At Arsenal he went to some away games by car or train and missed others. A statue outside Arsenal's stadium, unveiled in 2014, shows him in mid-air controlling the ball.\n\nHow far would you travel by train for one match?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "dennis bergkamp",
+  "arsenal history",
+  "fear of flying",
+  "football story"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 165,
+  "mode": "minor",
+  "bpm": 102
+ },
+ "story": "Why would a star not fly? -> Bergkamp's bad flights in small planes and in 1994 -> goes by car or train or stays home -> his statue shows him flying",
+ "beats": [
+  {
+   "text": "No planes for this football star, only cars and trains.",
+   "scene": "swap",
+   "a": "emoji:🛫",
+   "word": "planes",
+   "b": "emoji:🚋",
+   "label": "SCARED OF WHAT?"
+  },
+  {
+   "text": "Dennis Bergkamp hated flying in small, shaky planes to matches.",
+   "scene": "hero",
+   "a": "emoji:🛫",
+   "word": "bergkamp",
+   "tag": "BERGKAMP"
+  },
+  {
+   "text": "After the nineteen ninety-four World Cup, he said never again.",
+   "scene": "stamp",
+   "a": "calendar",
+   "word": "never",
+   "stamp": "NEVER AGAIN"
+  },
+  {
+   "text": "At Arsenal, some far away games meant a very long drive.",
+   "scene": "zoom",
+   "a": "car",
+   "word": "long",
+   "tag": "LONG DRIVE"
+  },
+  {
+   "text": "Others he had to miss completely.",
+   "scene": "stamp",
+   "a": "goal",
+   "word": "miss",
+   "stamp": "STAYED HOME"
+  },
+  {
+   "text": "He still became one of the club's greatest players.",
+   "scene": "hero",
+   "a": "emoji:⭐",
+   "word": "greatest",
+   "tag": "LEGEND"
+  },
+  {
+   "text": "Now his statue stands outside the stadium, and it shows him flying.",
+   "scene": "pair",
+   "a": "emoji:🏆",
+   "word": "flying",
+   "b": "football"
+  }
+ ]
+}

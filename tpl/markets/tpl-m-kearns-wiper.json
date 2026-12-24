@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-m-kearns-wiper",
+ "channel": "markets",
+ "title": "He Took On Ford by Himself and Won",
+ "description": "Robert Kearns filed his first patent for a wiper that pauses between wipes in 1964. He sued Ford in 1978, and Ford agreed to pay 10.2 million dollars in 1990. Chrysler was later ordered to pay 18.7 million dollars plus interest.\n\nWould you fight for 12 years over one idea?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "robert kearns",
+  "inventor story",
+  "ford",
+  "patent"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 174,
+  "mode": "minor",
+  "bpm": 104
+ },
+ "story": "Can one man beat Ford? -> Robert Kearns builds a wiper that blinks like an eye -> Ford uses the idea, he sues for 12 years -> wins 10.2 million",
+ "beats": [
+  {
+   "text": "One blinking eye cost Ford ten million dollars.",
+   "scene": "swap",
+   "a": "emoji:👀",
+   "word": "eye",
+   "b": "car",
+   "label": "AN EYE BEAT FORD"
+  },
+  {
+   "text": "Old car wipers could not pause between wipes.",
+   "scene": "hero",
+   "a": "car",
+   "word": "pause",
+   "tag": "NO PAUSE"
+  },
+  {
+   "text": "Robert Kearns noticed that our eyes blink, then rest.",
+   "scene": "zoom",
+   "a": "emoji:👀",
+   "word": "blink",
+   "tag": "BLINK, REST"
+  },
+  {
+   "text": "So he built a wiper that waits.",
+   "scene": "stamp",
+   "a": "green tick",
+   "word": "waits",
+   "stamp": "IT WORKS"
+  },
+  {
+   "text": "He showed Ford, and later Ford sold cars with wipers that paused.",
+   "scene": "pair",
+   "a": "emoji:💡",
+   "word": "later",
+   "b": "car",
+   "op": ">"
+  },
+  {
+   "text": "He sued, and the fight took twelve years.",
+   "scene": "count",
+   "a": "calendar",
+   "word": "twelve",
+   "n": 12,
+   "tag": "12 YEARS"
+  },
+  {
+   "text": "In nineteen ninety, Ford paid him over ten million.",
+   "scene": "stamp",
+   "a": "cash stack",
+   "word": "ten",
+   "stamp": "$10.2 MILLION"
+  }
+ ]
+}

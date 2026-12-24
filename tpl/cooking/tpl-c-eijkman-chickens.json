@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-c-eijkman-chickens",
+ "channel": "cooking",
+ "title": "Sick Chickens Showed Why Brown Rice Matters",
+ "description": "In the 1890s Christiaan Eijkman saw his laboratory chickens grow weak while eating polished white rice. When the feed changed to unpolished rice they recovered. The outer layer holds vitamin B1, which prevents the disease beriberi. He shared the Nobel Prize in 1929.\n\nWhite rice or brown rice?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "christiaan eijkman",
+  "brown rice",
+  "vitamin b1",
+  "food science"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 108
+ },
+ "story": "Why did the chickens fall ill? -> they ate leftover white rice -> a new cook changes it and they recover -> the brown layer holds vitamin B1 -> Nobel Prize",
+ "beats": [
+  {
+   "text": "White rice made these chickens fall over.",
+   "scene": "swap",
+   "a": "emoji:🍚",
+   "word": "rice",
+   "b": "emoji:🐔",
+   "label": "DANGEROUS RICE?"
+  },
+  {
+   "text": "Doctor Christiaan Eijkman was hunting for a germ that made people weak.",
+   "scene": "hero",
+   "a": "microscope",
+   "word": "germ",
+   "tag": "DR EIJKMAN"
+  },
+  {
+   "text": "Then his chickens got weak too.",
+   "scene": "stamp",
+   "a": "emoji:🐔",
+   "word": "weak",
+   "stamp": "WEAK LEGS"
+  },
+  {
+   "text": "They were eating leftover white rice.",
+   "scene": "zoom",
+   "a": "emoji:🍚",
+   "word": "leftover",
+   "tag": "LEFTOVERS"
+  },
+  {
+   "text": "A new cook stopped it, so they got brown rice.",
+   "scene": "pair",
+   "a": "emoji:🍚",
+   "word": "brown",
+   "b": "emoji:🌾",
+   "op": ">"
+  },
+  {
+   "text": "In days, the birds were fine.",
+   "scene": "stamp",
+   "a": "green tick",
+   "word": "fine",
+   "stamp": "CURED"
+  },
+  {
+   "text": "The brown skin held vitamin B one, and white rice had lost it.",
+   "scene": "hero",
+   "a": "emoji:🌾",
+   "word": "vitamin",
+   "tag": "VITAMIN B1"
+  },
+  {
+   "text": "Those chickens led him to a Nobel Prize.",
+   "scene": "stamp",
+   "a": "gold seal",
+   "word": "nobel",
+   "stamp": "NOBEL PRIZE"
+  }
+ ]
+}

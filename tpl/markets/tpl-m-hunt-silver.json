@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-m-hunt-silver",
+ "channel": "markets",
+ "title": "Two Brothers Tried to Buy the World's Silver",
+ "description": "By the end of 1979 Bunker and Herbert Hunt and their partners controlled about 195 million ounces of silver, half of it through contracts. The price passed 50 dollars in January 1980, then fell to 10.80 dollars on March 27, known as Silver Thursday. Both brothers filed for bankruptcy in 1988.\n\nWhat would you collect if you had billions?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "hunt brothers",
+  "silver thursday",
+  "money history",
+  "true story"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 110
+ },
+ "story": "Can you buy all the silver? -> the Hunt brothers pile up 195 million ounces -> price jumps to 50 dollars -> crashes to 11 -> bankrupt",
+ "beats": [
+  {
+   "text": "Two silver coins became a mountain that crushed two brothers.",
+   "scene": "swap",
+   "a": "coin",
+   "word": "coins",
+   "b": "coin pile",
+   "label": "BUY ALL SILVER?"
+  },
+  {
+   "text": "Bunker and Herbert Hunt were Texas oil billionaires.",
+   "scene": "hero",
+   "a": "emoji:🎩",
+   "word": "hunt",
+   "tag": "THE HUNTS"
+  },
+  {
+   "text": "They kept buying silver, almost two hundred million ounces.",
+   "scene": "count",
+   "a": "coin",
+   "word": "two",
+   "n": 36,
+   "tag": "195M OUNCES"
+  },
+  {
+   "text": "The price jumped from under ten dollars to fifty.",
+   "scene": "stamp",
+   "a": "sales chart",
+   "word": "fifty",
+   "stamp": "$50 AN OUNCE"
+  },
+  {
+   "text": "But much of it was bought with borrowed money.",
+   "scene": "pair",
+   "a": "bank window",
+   "word": "borrowed",
+   "b": "money bag",
+   "op": ">"
+  },
+  {
+   "text": "In March nineteen eighty, silver crashed to eleven dollars.",
+   "scene": "stamp",
+   "a": "coin pile",
+   "word": "crashed",
+   "stamp": "CRASH"
+  },
+  {
+   "text": "Eight years later, both brothers were bankrupt.",
+   "scene": "hero",
+   "a": "wallet",
+   "word": "bankrupt",
+   "tag": "BANKRUPT"
+  }
+ ]
+}

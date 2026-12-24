@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-m-livermore-crash",
+ "channel": "markets",
+ "title": "He Made $100 Million From the 1929 Crash",
+ "description": "Jesse Livermore started at 14, writing share prices on a board. He is reported to have made about 100 million dollars betting that prices would fall in the crash of 1929. In 1934 he went bankrupt for the third time, listing 84,000 dollars in assets and 2.5 million in debts.\n\nWould you have quit in 1929?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "jesse livermore",
+  "1929 crash",
+  "wall street history",
+  "money story"
+ ],
+ "look": "night",
+ "music": {
+  "root": 165,
+  "mode": "minor",
+  "bpm": 100
+ },
+ "story": "Who got rich in the crash? -> Jesse Livermore bets that prices will fall -> makes about 100 million -> bankrupt again five years later",
+ "beats": [
+  {
+   "text": "Everyone's money burned, but this man got richer.",
+   "scene": "swap",
+   "a": "flying bills",
+   "word": "money",
+   "b": "cash stack",
+   "label": "RICH IN A CRASH?"
+  },
+  {
+   "text": "Jesse Livermore began at fourteen, writing share prices on a board.",
+   "scene": "hero",
+   "a": "school desk",
+   "word": "livermore",
+   "tag": "AGE 14"
+  },
+  {
+   "text": "In nineteen twenty-nine, he bet that prices would fall.",
+   "scene": "pair",
+   "a": "sales chart",
+   "word": "fall",
+   "b": "emoji:📉",
+   "op": ">"
+  },
+  {
+   "text": "The market crashed.",
+   "scene": "stamp",
+   "a": "sales chart",
+   "word": "crashed",
+   "stamp": "CRASH"
+  },
+  {
+   "text": "He made about one hundred million dollars.",
+   "scene": "count",
+   "a": "cash bundle",
+   "word": "hundred",
+   "n": 25,
+   "tag": "$100 MILLION"
+  },
+  {
+   "text": "But he kept on betting, and the bets went wrong.",
+   "scene": "zoom",
+   "a": "flying bills",
+   "word": "wrong"
+  },
+  {
+   "text": "Five years later, he owed two and a half million.",
+   "scene": "swap",
+   "a": "money bag",
+   "word": "owed",
+   "b": "red x"
+  },
+  {
+   "text": "He was bankrupt for the third time.",
+   "scene": "stamp",
+   "a": "wallet",
+   "word": "third",
+   "stamp": "BROKE AGAIN"
+  }
+ ]
+}

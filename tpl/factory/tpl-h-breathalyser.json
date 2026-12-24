@@ -1,0 +1,72 @@
+{
+ "reel": "tpl-h-breathalyser",
+ "channel": "factory",
+ "title": "How a Breath Test Finds Beer in Your Blood",
+ "description": "Alcohol in your blood passes into the air deep in your lungs. Many breath testers use a fuel cell, which turns that alcohol into a small electric current: more alcohol, more current. Mints cannot hide it, because the alcohol comes from the lungs.\n\nDid you think mints would work?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "breathalyser",
+  "how it works",
+  "lungs",
+  "blood alcohol"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 114
+ },
+ "story": "How can breath show blood? -> alcohol passes from blood to lung air -> a fuel cell turns it into electricity -> mints cannot hide it",
+ "beats": [
+  {
+   "text": "Your breath can tell on your blood.",
+   "scene": "swap",
+   "a": "emoji:💨",
+   "word": "breath",
+   "b": "emoji:🩸",
+   "label": "BREATH TELLS?"
+  },
+  {
+   "text": "When you drink beer, alcohol goes into your blood.",
+   "scene": "pair",
+   "a": "emoji:🍺",
+   "word": "alcohol",
+   "b": "emoji:🩸",
+   "op": ">"
+  },
+  {
+   "text": "Your blood flows past tiny air bags in your lungs.",
+   "scene": "zoom",
+   "a": "emoji:🫁",
+   "word": "lungs",
+   "tag": "TINY AIR BAGS"
+  },
+  {
+   "text": "Some of the alcohol slips across, into the air.",
+   "scene": "stamp",
+   "a": "emoji:💨",
+   "word": "slips",
+   "stamp": "IT LEAKS"
+  },
+  {
+   "text": "Blow into the tester, and it turns that alcohol into electricity.",
+   "scene": "hero",
+   "a": "battery",
+   "word": "electricity",
+   "tag": "ELECTRICITY"
+  },
+  {
+   "text": "More alcohol makes more current, so the number climbs.",
+   "scene": "stamp",
+   "a": "pressure gauge",
+   "word": "climbs",
+   "stamp": "TOO HIGH"
+  },
+  {
+   "text": "Mints cannot hide it, because it comes from deep inside you.",
+   "scene": "hero",
+   "a": "candy box",
+   "word": "mints",
+   "tag": "NO HIDING"
+  }
+ ]
+}

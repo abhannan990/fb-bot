@@ -1,0 +1,72 @@
+{
+ "reel": "tpl-c-albius-vanilla",
+ "channel": "cooking",
+ "title": "A 12-Year-Old Gave the World Vanilla",
+ "description": "In 1841 Edmond Albius, an enslaved boy of about 12 on the island of Reunion, worked out how to pollinate vanilla flowers by hand with a thin stick and his thumb. Nearly all vanilla is still pollinated this way. He died in poverty in 1880.\n\nDid you know his name before today?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "edmond albius",
+  "vanilla",
+  "food history",
+  "true story"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 208,
+  "mode": "major",
+  "bpm": 104
+ },
+ "story": "Who unlocked vanilla? -> vines gave flowers but no pods -> Edmond Albius, 12, uses a stick and thumb -> still done today, he died poor",
+ "beats": [
+  {
+   "text": "This vanilla ice cream exists because of a child.",
+   "scene": "swap",
+   "a": "emoji:🍦",
+   "word": "vanilla",
+   "b": "emoji:👦",
+   "label": "THANK A CHILD?"
+  },
+  {
+   "text": "Far from Mexico, vanilla plants grew flowers, but almost never any pods.",
+   "scene": "hero",
+   "a": "emoji:🌼",
+   "word": "flowers",
+   "tag": "NO PODS"
+  },
+  {
+   "text": "In eighteen forty-one, Edmond Albius was twelve, and enslaved.",
+   "scene": "stamp",
+   "a": "calendar",
+   "word": "twelve",
+   "stamp": "ONLY 12"
+  },
+  {
+   "text": "He lifted a tiny flap with a stick.",
+   "scene": "zoom",
+   "a": "emoji:🌼",
+   "word": "flap",
+   "tag": "TINY FLAP"
+  },
+  {
+   "text": "Then he pressed the pollen in with his thumb.",
+   "scene": "pair",
+   "a": "emoji:🌼",
+   "word": "thumb",
+   "b": "emoji:👍"
+  },
+  {
+   "text": "Vanilla farmers still copy him, flower by flower.",
+   "scene": "count",
+   "a": "emoji:🌼",
+   "word": "farmers",
+   "n": 25,
+   "tag": "BY HAND"
+  },
+  {
+   "text": "Others got rich, but Edmond died poor.",
+   "scene": "hero",
+   "a": "coin",
+   "word": "poor",
+   "tag": "EDMOND ALBIUS"
+  }
+ ]
+}

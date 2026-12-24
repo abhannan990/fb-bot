@@ -204,3 +204,27 @@ factory | tpl-h-maison-inhaler | A 13-Year-Old Asked for a Better Inhaler
 factory | tpl-h-coover-glue | He Rejected Super Glue for Being Too Sticky
 factory | tpl-h-farnsworth-field | A Farm Boy Saw Television in a Potato Field
 factory | tpl-h-helmet-crush | A Bike Helmet Saves You by Breaking
+markets | tpl-m-karas-run | He Turned $50 Into $40 Million, Then Lost It
+markets | tpl-m-saunders-piggly | He Invented the Supermarket and Lost It All
+markets | tpl-m-kearns-wiper | He Took On Ford by Himself and Won
+markets | tpl-m-dexter-pans | He Shipped Bed Warmers to a Hot Island
+markets | tpl-m-livermore-crash | He Made $100 Million From the 1929 Crash
+markets | tpl-m-hunt-silver | Two Brothers Tried to Buy the World's Silver
+football | tpl-f-canizares-bottle | A Perfume Bottle Cost Him the World Cup
+football | tpl-f-ceni-goals | This Goalkeeper Scored Over 100 Goals
+football | tpl-f-panenka-bet | He Practised This Penalty to Win Chocolate
+football | tpl-f-bergkamp-flying | The Football Star Who Refused to Fly
+football | tpl-f-ice-bath | What an Ice Bath Does to Your Legs
+football | tpl-f-fan-voice | Why Your Voice Disappears After a Match
+cooking | tpl-c-albius-vanilla | A 12-Year-Old Gave the World Vanilla
+cooking | tpl-c-lind-lemons | The Lemon Test That Saved Sailors' Lives
+cooking | tpl-c-eijkman-chickens | Sick Chickens Showed Why Brown Rice Matters
+cooking | tpl-c-marshall-ulcer | He Drank Bacteria to Prove Doctors Wrong
+cooking | tpl-c-miracle-berry | This Berry Makes Lemons Taste Like Candy
+cooking | tpl-c-fizz-burn | Why Fizzy Drinks Sting Your Tongue
+factory | tpl-h-kolff-kidney | He Built a Kidney From Sausage Skins
+factory | tpl-h-cooper-call | The First Mobile Call Was to Annoy a Rival
+factory | tpl-h-greenwood-ears | Cold Ears Made This Teenager a Fortune
+factory | tpl-h-engelbart-mouse | The First Computer Mouse Was Made of Wood
+factory | tpl-h-breathalyser | How a Breath Test Finds Beer in Your Blood
+factory | tpl-h-hand-warmer | The Pocket Heater That Runs on Rust

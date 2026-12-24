@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-f-ceni-goals",
+ "channel": "football",
+ "title": "This Goalkeeper Scored Over 100 Goals",
+ "description": "Rogerio Ceni was the goalkeeper of Sao Paulo in Brazil until 2015. He took his team's free kicks and penalties and scored more than 120 goals. His 100th was a free kick against Corinthians on March 27, 2011, in a match they won.\n\nShould more goalkeepers take free kicks?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "rogerio ceni",
+  "goalkeeper goals",
+  "brazil football",
+  "free kick"
+ ],
+ "look": "sunny",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 118
+ },
+ "story": "How does a keeper score 100? -> Rogerio Ceni practises free kicks -> takes his team's free kicks and penalties -> number 100 against big rivals",
+ "beats": [
+  {
+   "text": "These gloves scored more goals than many strikers.",
+   "scene": "swap",
+   "a": "glove",
+   "word": "gloves",
+   "b": "football",
+   "label": "KEEPER SCORES?"
+  },
+  {
+   "text": "Rogerio Ceni was the goalkeeper for Sao Paulo, in Brazil.",
+   "scene": "hero",
+   "a": "goal",
+   "word": "goalkeeper",
+   "tag": "ROGERIO CENI"
+  },
+  {
+   "text": "But he was also brilliant at free kicks.",
+   "scene": "zoom",
+   "a": "football",
+   "word": "free",
+   "tag": "FREE KICK"
+  },
+  {
+   "text": "So he ran the whole pitch to take them.",
+   "scene": "stamp",
+   "a": "emoji:🏃",
+   "word": "whole",
+   "stamp": "ALL THE WAY"
+  },
+  {
+   "text": "He took the penalties too.",
+   "scene": "pair",
+   "a": "football",
+   "word": "penalties",
+   "b": "goal",
+   "op": ">"
+  },
+  {
+   "text": "In twenty eleven, he curled in goal number one hundred.",
+   "scene": "count",
+   "a": "football",
+   "word": "hundred",
+   "n": 36,
+   "tag": "100 GOALS"
+  },
+  {
+   "text": "It was against his club's big rivals, and it helped win the match.",
+   "scene": "stamp",
+   "a": "emoji:🏆",
+   "word": "win",
+   "stamp": "WINNER"
+  }
+ ]
+}

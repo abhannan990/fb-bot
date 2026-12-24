@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-c-fizz-burn",
+ "channel": "cooking",
+ "title": "Why Fizzy Drinks Sting Your Tongue",
+ "description": "An enzyme on your tongue turns carbon dioxide into a weak acid, and nerves feel it as a tingle or sting. Mountain climbers taking a medicine that blocks this enzyme noticed that beer tasted flat. In pressure chambers, people still felt the bite even without bubbles.\n\nDo you like the sting or let it go flat?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "fizzy drinks",
+  "soda",
+  "tongue",
+  "food science"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 262,
+  "mode": "major",
+  "bpm": 122
+ },
+ "story": "Why does soda sting? -> not the bubbles popping -> your tongue turns the gas into acid -> climbers on a pill that blocks it found beer flat",
+ "beats": [
+  {
+   "text": "Popping bubbles are not what stings your tongue.",
+   "scene": "swap",
+   "a": "soda can",
+   "word": "bubbles",
+   "b": "emoji:👅",
+   "label": "NOT THE BUBBLES?"
+  },
+  {
+   "text": "The gas in fizzy drinks is carbon dioxide.",
+   "scene": "hero",
+   "a": "molecule",
+   "word": "carbon",
+   "tag": "THE GAS"
+  },
+  {
+   "text": "Your tongue quickly turns that gas into a weak acid.",
+   "scene": "pair",
+   "a": "molecule",
+   "word": "acid",
+   "b": "emoji:🧪",
+   "op": ">"
+  },
+  {
+   "text": "Nerves feel the acid as a tiny sting.",
+   "scene": "stamp",
+   "a": "emoji:⚡",
+   "word": "sting",
+   "stamp": "OUCH"
+  },
+  {
+   "text": "Mountain climbers found a strange clue.",
+   "scene": "zoom",
+   "a": "emoji:🗻",
+   "word": "climbers",
+   "tag": "A CLUE"
+  },
+  {
+   "text": "They took a pill that blocks this trick.",
+   "scene": "hero",
+   "a": "emoji:💊",
+   "word": "blocks",
+   "tag": "BLOCKED"
+  },
+  {
+   "text": "Their beer was full of bubbles, but it tasted flat.",
+   "scene": "stamp",
+   "a": "emoji:🍺",
+   "word": "flat",
+   "stamp": "FLAT"
+  },
+  {
+   "text": "So that fizz you love is really a little bit of pain.",
+   "scene": "hero",
+   "a": "soda can",
+   "word": "pain",
+   "tag": "TASTY PAIN"
+  }
+ ]
+}

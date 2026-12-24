@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-m-saunders-piggly",
+ "channel": "markets",
+ "title": "He Invented the Supermarket and Lost It All",
+ "description": "Clarence Saunders opened the first self-service Piggly Wiggly in Memphis on September 6, 1916. In 1923 he borrowed about 10 million dollars to fight traders betting against his shares. He lost, and gave up his stock and his pink marble mansion, which became a museum.\n\nWould you have fought back or let it go?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "piggly wiggly",
+  "clarence saunders",
+  "supermarket history",
+  "business story"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 108
+ },
+ "story": "Who invented the supermarket? -> Clarence Saunders lets shoppers pick their own food -> fights Wall Street with borrowed money -> loses the company and his pink palace",
+ "beats": [
+  {
+   "text": "This shopping bag made one man rich, then ruined him.",
+   "scene": "swap",
+   "a": "shopping bag",
+   "word": "bag",
+   "b": "red x",
+   "label": "RICH OR RUINED?"
+  },
+  {
+   "text": "Before nineteen sixteen, a clerk fetched your groceries for you.",
+   "scene": "hero",
+   "a": "cash register",
+   "word": "clerk",
+   "tag": "PLEASE WAIT"
+  },
+  {
+   "text": "Clarence Saunders let shoppers pick their own.",
+   "scene": "stamp",
+   "a": "shop shelf",
+   "word": "own",
+   "stamp": "HELP YOURSELF"
+  },
+  {
+   "text": "His Piggly Wiggly grew to over twelve hundred shops.",
+   "scene": "count",
+   "a": "shopping bag",
+   "word": "twelve",
+   "n": 30,
+   "tag": "1,200+ SHOPS"
+  },
+  {
+   "text": "Then traders bet that his shares would fall.",
+   "scene": "zoom",
+   "a": "sales chart",
+   "word": "fall"
+  },
+  {
+   "text": "He borrowed ten million dollars to fight them.",
+   "scene": "stamp",
+   "a": "money bag",
+   "word": "ten",
+   "stamp": "$10 MILLION"
+  },
+  {
+   "text": "He lost his company, and even his pink marble mansion.",
+   "scene": "pair",
+   "a": "house",
+   "word": "lost",
+   "b": "red x",
+   "op": ">"
+  },
+  {
+   "text": "But every supermarket still works his way.",
+   "scene": "hero",
+   "a": "green tick",
+   "word": "supermarket",
+   "tag": "HIS IDEA"
+  }
+ ]
+}

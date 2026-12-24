@@ -1,0 +1,71 @@
+{
+ "reel": "tpl-f-canizares-bottle",
+ "channel": "football",
+ "title": "A Perfume Bottle Cost Him the World Cup",
+ "description": "Spain goalkeeper Santiago Canizares was expected to start at the 2002 World Cup. Just before it, a bottle of aftershave fell and the glass cut a tendon in his foot. He missed the whole tournament, and young Iker Casillas played instead.\n\nWhat is the unluckiest injury you have heard of?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "santiago canizares",
+  "world cup 2002",
+  "goalkeeper",
+  "football story"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 174,
+  "mode": "minor",
+  "bpm": 106
+ },
+ "story": "How can perfume end a World Cup? -> Canizares drops a glass bottle -> glass cuts a tendon in his foot -> Casillas takes his place",
+ "beats": [
+  {
+   "text": "A falling bottle knocked this goalkeeper out of the World Cup.",
+   "scene": "swap",
+   "a": "emoji:🧴",
+   "word": "bottle",
+   "b": "red x",
+   "label": "PERFUME INJURY?"
+  },
+  {
+   "text": "Santiago Canizares was set to be Spain's keeper in two thousand and two.",
+   "scene": "hero",
+   "a": "glove",
+   "word": "keeper",
+   "tag": "SPAIN'S NUMBER 1"
+  },
+  {
+   "text": "Before the first game, he dropped his aftershave.",
+   "scene": "zoom",
+   "a": "emoji:💧",
+   "word": "dropped",
+   "tag": "OOPS"
+  },
+  {
+   "text": "The glass smashed right on his foot.",
+   "scene": "stamp",
+   "a": "emoji:🦶",
+   "word": "smashed",
+   "stamp": "SMASH"
+  },
+  {
+   "text": "It cut a tendon, the cord that lifts your toe.",
+   "scene": "pair",
+   "a": "emoji:🦶",
+   "word": "tendon",
+   "b": "scissors"
+  },
+  {
+   "text": "His World Cup was over.",
+   "scene": "stamp",
+   "a": "calendar",
+   "word": "over",
+   "stamp": "OUT"
+  },
+  {
+   "text": "A young keeper called Iker Casillas took the gloves instead.",
+   "scene": "hero",
+   "a": "emoji:⭐",
+   "word": "casillas",
+   "tag": "CASILLAS"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-c-miracle-berry",
+ "channel": "cooking",
+ "title": "This Berry Makes Lemons Taste Like Candy",
+ "description": "Miracle berries contain a protein called miraculin. It sticks to the sweet sensors on your tongue, and acid switches it on, so sour food tastes sweet for around half an hour or longer. The food itself does not change.\n\nWhat sour food would you try first?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "miracle berry",
+  "taste buds",
+  "food science",
+  "your tongue"
+ ],
+ "look": "mint",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 112
+ },
+ "story": "How can a lemon taste sweet? -> a protein sticks to sweet sensors -> acid switches it on -> sour reads as sweet, but the lemon is unchanged",
+ "beats": [
+  {
+   "text": "Sour lemon turns into candy, after one small berry.",
+   "scene": "swap",
+   "a": "emoji:🍋",
+   "word": "lemon",
+   "b": "emoji:🍬",
+   "label": "SWEET LEMON?"
+  },
+  {
+   "text": "It is called the miracle berry, from West Africa.",
+   "scene": "hero",
+   "a": "emoji:🍒",
+   "word": "miracle",
+   "tag": "MIRACLE BERRY"
+  },
+  {
+   "text": "Alone, it hardly tastes of anything.",
+   "scene": "stamp",
+   "a": "emoji:🍒",
+   "word": "hardly",
+   "stamp": "BORING"
+  },
+  {
+   "text": "But something in it sticks to your tongue's sweet sensors.",
+   "scene": "zoom",
+   "a": "emoji:👅",
+   "word": "sticks",
+   "tag": "STUCK ON"
+  },
+  {
+   "text": "Then you bite a lemon, and the acid switches them on.",
+   "scene": "pair",
+   "a": "emoji:🍋",
+   "word": "acid",
+   "b": "emoji:👅",
+   "op": ">"
+  },
+  {
+   "text": "Your brain shouts sugar.",
+   "scene": "stamp",
+   "a": "brain",
+   "word": "sugar",
+   "stamp": "SUGAR"
+  },
+  {
+   "text": "It can last for half an hour or more.",
+   "scene": "count",
+   "a": "kitchen timer",
+   "word": "half",
+   "n": 9,
+   "tag": "30+ MINUTES"
+  },
+  {
+   "text": "The lemon never changed. Only your tongue did.",
+   "scene": "hero",
+   "a": "emoji:👅",
+   "word": "tongue",
+   "tag": "TRICKED"
+  }
+ ]
+}

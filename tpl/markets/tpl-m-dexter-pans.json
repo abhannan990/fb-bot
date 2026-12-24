@@ -1,0 +1,72 @@
+{
+ "reel": "tpl-m-dexter-pans",
+ "channel": "markets",
+ "title": "He Shipped Bed Warmers to a Hot Island",
+ "description": "Timothy Dexter was an American merchant in the late 1700s. Stories say he shipped bed-warming pans to the West Indies, where they were used in the molasses trade, and coal to Newcastle during a miners' strike. In 1802 he published a book with no punctuation, then added a page of marks for readers to place themselves.\n\nLucky fool or secret genius?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "timothy dexter",
+  "strange history",
+  "business story",
+  "money"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 208,
+  "mode": "major",
+  "bpm": 116
+ },
+ "story": "How do bad ideas make a man rich? -> Timothy Dexter ships bed warmers to the Caribbean -> they become syrup ladles -> coal to a coal town sells in a strike -> luck made him rich",
+ "beats": [
+  {
+   "text": "Frying pans? No, bed warmers, sent to a boiling hot island.",
+   "scene": "swap",
+   "a": "frying pan",
+   "word": "pans",
+   "b": "emoji:🌴",
+   "label": "WORST IDEA EVER?"
+  },
+  {
+   "text": "Timothy Dexter was a rich American merchant with very strange plans.",
+   "scene": "hero",
+   "a": "treasure chest",
+   "word": "dexter",
+   "tag": "TIMOTHY DEXTER"
+  },
+  {
+   "text": "On the island, nobody needed a warm bed.",
+   "scene": "stamp",
+   "a": "emoji:🌞",
+   "word": "nobody",
+   "stamp": "TOO HOT"
+  },
+  {
+   "text": "But sugar makers bought them, to scoop up syrup.",
+   "scene": "pair",
+   "a": "frying pan",
+   "word": "syrup",
+   "b": "emoji:🍯",
+   "op": "="
+  },
+  {
+   "text": "Then, the story goes, he shipped coal to a coal town.",
+   "scene": "zoom",
+   "a": "wooden crate",
+   "word": "coal",
+   "tag": "COAL TO COAL"
+  },
+  {
+   "text": "The miners there were on strike.",
+   "scene": "stamp",
+   "a": "hard hat",
+   "word": "strike",
+   "stamp": "NO COAL LEFT"
+  },
+  {
+   "text": "So his coal sold for more than ever.",
+   "scene": "hero",
+   "a": "coin pile",
+   "word": "sold",
+   "tag": "SOLD OUT"
+  }
+ ]
+}

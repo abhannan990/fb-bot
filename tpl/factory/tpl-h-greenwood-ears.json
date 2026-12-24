@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-h-greenwood-ears",
+ "channel": "factory",
+ "title": "Cold Ears Made This Teenager a Fortune",
+ "description": "Chester Greenwood of Farmington, Maine was 15 when he bent wire into two loops and asked his grandmother to sew pads on them. He patented improved ear protectors in 1877. In 1936 his factory made about 400,000 pairs.\n\nWhat annoys you enough to invent something?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "chester greenwood",
+  "earmuffs",
+  "teen inventor",
+  "invention story"
+ ],
+ "look": "mint",
+ "music": {
+  "root": 247,
+  "mode": "major",
+  "bpm": 106
+ },
+ "story": "Who fixed cold ears? -> Chester Greenwood, 15, bends wire into loops -> grandma sews on pads -> patent and a factory making 400,000 pairs",
+ "beats": [
+  {
+   "text": "Frozen ears turned this boy into a factory boss.",
+   "scene": "swap",
+   "a": "emoji:👂",
+   "word": "ears",
+   "b": "emoji:🏭",
+   "label": "COLD EARS?"
+  },
+  {
+   "text": "Chester Greenwood was fifteen, and lived in freezing Maine.",
+   "scene": "hero",
+   "a": "emoji:⛄",
+   "word": "fifteen",
+   "tag": "AGE 15"
+  },
+  {
+   "text": "Ears are thin, so they lose heat very fast.",
+   "scene": "zoom",
+   "a": "emoji:👂",
+   "word": "heat",
+   "tag": "LOSING HEAT"
+  },
+  {
+   "text": "He bent some wire into two loops.",
+   "scene": "stamp",
+   "a": "metal coil",
+   "word": "wire",
+   "stamp": "JUST WIRE"
+  },
+  {
+   "text": "Then his grandmother sewed soft pads on them.",
+   "scene": "pair",
+   "a": "metal coil",
+   "word": "pads",
+   "b": "emoji:🧵",
+   "op": "+"
+  },
+  {
+   "text": "He patented his better earmuffs in eighteen seventy-seven.",
+   "scene": "stamp",
+   "a": "envelope",
+   "word": "patented",
+   "stamp": "PATENTED"
+  },
+  {
+   "text": "One year, his factory made around four hundred thousand pairs.",
+   "scene": "count",
+   "a": "emoji:🎧",
+   "word": "four",
+   "n": 30,
+   "tag": "400,000 PAIRS"
+  },
+  {
+   "text": "All because a boy wanted warm ears.",
+   "scene": "hero",
+   "a": "emoji:👂",
+   "word": "warm",
+   "tag": "WARM NOW"
+  }
+ ]
+}

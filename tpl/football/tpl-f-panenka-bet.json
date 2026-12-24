@@ -1,0 +1,71 @@
+{
+ "reel": "tpl-f-panenka-bet",
+ "channel": "football",
+ "title": "He Practised This Penalty to Win Chocolate",
+ "description": "Antonin Panenka used to bet a chocolate bar or a beer on penalties with his club goalkeeper. He started chipping the ball softly down the middle and kept winning. In the 1976 European Championship final he did it for real, and Czechoslovakia beat West Germany.\n\nWould you dare to try it in a final?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "panenka",
+  "penalty",
+  "euro 1976",
+  "football history"
+ ],
+ "look": "mint",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 114
+ },
+ "story": "Where did the Panenka come from? -> bets of chocolate with his keeper -> he chips it down the middle -> wins the 1976 final with it",
+ "beats": [
+  {
+   "text": "A chocolate bet decided a huge football final.",
+   "scene": "swap",
+   "a": "emoji:🍫",
+   "word": "chocolate",
+   "b": "emoji:🏆",
+   "label": "WON BY A BET?"
+  },
+  {
+   "text": "After training, Antonin Panenka took penalties against his own goalkeeper.",
+   "scene": "hero",
+   "a": "football",
+   "word": "panenka",
+   "tag": "PANENKA"
+  },
+  {
+   "text": "The loser had to pay with chocolate or beer.",
+   "scene": "pair",
+   "a": "emoji:🍫",
+   "word": "chocolate",
+   "b": "emoji:🍺",
+   "op": "OR"
+  },
+  {
+   "text": "The keeper kept saving, so Panenka thought hard.",
+   "scene": "zoom",
+   "a": "brain",
+   "word": "thought"
+  },
+  {
+   "text": "Keepers dive early, so why not chip it softly down the middle?",
+   "scene": "stamp",
+   "a": "goal",
+   "word": "middle",
+   "stamp": "DOWN THE MIDDLE"
+  },
+  {
+   "text": "In nineteen seventy-six, he tried it with the final kick.",
+   "scene": "hero",
+   "a": "stopwatch",
+   "word": "tried",
+   "tag": "EURO FINAL"
+  },
+  {
+   "text": "The keeper dived, the ball floated in, and they were champions.",
+   "scene": "stamp",
+   "a": "emoji:🏆",
+   "word": "champions",
+   "stamp": "CHAMPIONS"
+  }
+ ]
+}

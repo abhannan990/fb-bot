@@ -1,0 +1,78 @@
+{
+ "reel": "tpl-m-karas-run",
+ "channel": "markets",
+ "title": "He Turned $50 Into $40 Million, Then Lost It",
+ "description": "In December 1992 Archie Karas drove to Las Vegas with 50 dollars. He borrowed 10,000 dollars from another player and won more than 40 million dollars at pool, poker and dice. In 1995 he lost about 30 million of it in roughly three weeks.\n\nAt what number would you have stopped?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "archie karas",
+  "las vegas",
+  "gambling story",
+  "true story"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 196,
+  "mode": "minor",
+  "bpm": 112
+ },
+ "story": "What happened to 40 million? -> Archie Karas arrives with 50 dollars -> borrows, wins 40 million -> loses about 30 million in three weeks",
+ "beats": [
+  {
+   "text": "Fifty dollars became forty million, and then it vanished.",
+   "scene": "swap",
+   "a": "banknote",
+   "word": "became",
+   "b": "cash stack",
+   "label": "$50 TO $40M?"
+  },
+  {
+   "text": "In nineteen ninety-two, Archie Karas drove to Las Vegas, almost broke.",
+   "scene": "hero",
+   "a": "car",
+   "word": "archie",
+   "tag": "ARCHIE KARAS"
+  },
+  {
+   "text": "He borrowed ten thousand dollars from another player.",
+   "scene": "stamp",
+   "a": "cash bundle",
+   "word": "borrowed",
+   "stamp": "$10,000 LOAN"
+  },
+  {
+   "text": "He won at pool, then poker, then dice.",
+   "scene": "zoom",
+   "a": "emoji:🎲",
+   "word": "dice"
+  },
+  {
+   "text": "By nineteen ninety-five, he had over forty million.",
+   "scene": "count",
+   "a": "cash stack",
+   "word": "forty",
+   "n": 20,
+   "tag": "$40,000,000"
+  },
+  {
+   "text": "But he would not stop playing.",
+   "scene": "stamp",
+   "a": "emoji:🎰",
+   "word": "stop",
+   "stamp": "ONE MORE"
+  },
+  {
+   "text": "In about three weeks, thirty million was gone.",
+   "scene": "swap",
+   "a": "cash stack",
+   "word": "gone",
+   "b": "red x"
+  },
+  {
+   "text": "He could beat every player, but never himself.",
+   "scene": "hero",
+   "a": "wallet",
+   "word": "himself",
+   "tag": "EMPTY"
+  }
+ ]
+}

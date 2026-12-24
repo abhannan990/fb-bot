@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-h-hand-warmer",
+ "channel": "factory",
+ "title": "The Pocket Heater That Runs on Rust",
+ "description": "Air-activated hand warmers hold iron powder, salt, water and charcoal. When you open the wrapper, oxygen reaches the iron and it rusts quickly, which gives off heat for hours. The same reaction on a nail is too slow to feel.\n\nWould you guess it was rust?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "hand warmer",
+  "rust",
+  "how it works",
+  "chemistry"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 102
+ },
+ "story": "What heats a hand warmer? -> it is full of iron powder -> air makes it rust fast -> rusting gives heat -> when all is rust it goes cold",
+ "beats": [
+  {
+   "text": "Cold hands get hot, with no battery and no fire.",
+   "scene": "swap",
+   "a": "emoji:🥶",
+   "word": "hands",
+   "b": "emoji:🔥",
+   "label": "NO BATTERY?"
+  },
+  {
+   "text": "Inside a hand warmer is a bag of iron powder.",
+   "scene": "zoom",
+   "a": "emoji:🧤",
+   "word": "iron",
+   "tag": "IRON POWDER"
+  },
+  {
+   "text": "Open the wrapper, and air rushes in.",
+   "scene": "stamp",
+   "a": "scissors",
+   "word": "air",
+   "stamp": "AIR GETS IN"
+  },
+  {
+   "text": "The iron starts to rust.",
+   "scene": "pair",
+   "a": "metal coil",
+   "word": "rust",
+   "b": "emoji:🟤",
+   "op": ">"
+  },
+  {
+   "text": "Rusting always gives off a little heat.",
+   "scene": "hero",
+   "a": "emoji:🔥",
+   "word": "heat",
+   "tag": "RUST = HEAT"
+  },
+  {
+   "text": "A nail rusts too slowly for you to feel it.",
+   "scene": "stamp",
+   "a": "emoji:🔩",
+   "word": "slowly",
+   "stamp": "TOO SLOW"
+  },
+  {
+   "text": "But powder and salt speed it up, so it warms you for hours.",
+   "scene": "hero",
+   "a": "wall clock",
+   "word": "hours",
+   "tag": "HOURS OF HEAT"
+  },
+  {
+   "text": "When all the iron is rust, your little heater goes cold.",
+   "scene": "stamp",
+   "a": "emoji:🧊",
+   "word": "cold",
+   "stamp": "ALL RUST"
+  }
+ ]
+}
