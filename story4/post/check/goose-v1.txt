@@ -1,0 +1,4 @@
+blob ed65aebfc3-ef3cb243-r previews/reels3/goose-v1.mp4
+{"file": "goose-v1.mp4", "dur": 30.08, "fps": 24.0, "frames": 722, "res_med": -0.75, "soft_frac": 0.008, "luma_med": 124.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.85, "noisy_frac": 0.0, "still_run_s": 0.62, "first_s_motion": 6.79, "first_s_cut": false, "shots": 11, "avg_shot_s": 2.73, "flicker_max": 18.3, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.0, "start_db": -16.4, "pass": true}
+PASS goose-v1.mp4
+  - warn FLICKER: brightness jump 18.3 without a cut
