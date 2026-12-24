@@ -251,6 +251,7 @@
 | military.json | berge-tow | PASS |  |
 | military.json | sandbag-sherman | PASS |  |
 | military.json | fake-m10-panther | PASS |  |
+| military.json | swim-dday | PASS |  |
 | rich-or-broke.json | read-janitor-8m | PASS |  |
 | rich-or-broke.json | hetty-green | PASS |  |
 | rich-or-broke.json | lustig-eiffel | PASS |  |

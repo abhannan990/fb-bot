@@ -1,3 +1,5 @@
-blob 6099829b41-3b0c6afb-r previews/reels3/swim-dday.mp4
+blob 6099829b41-ef3cb243-r previews/reels3/swim-dday.mp4
 {"file": "swim-dday.mp4", "dur": 30.79, "fps": 24.0, "frames": 739, "res_med": -0.81, "soft_frac": 0.0, "luma_med": 158.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.87, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 9.54, "first_s_cut": false, "shots": 10, "avg_shot_s": 3.08, "flicker_max": 31.7, "ui_text_frac": 0.012, "text_cut_frac": 0.008, "lufs": -14.1, "start_db": -17.9, "pass": true}
 PASS swim-dday.mp4
+  - warn SLOW EDIT: average shot 3.08 s
+  - warn FLICKER: brightness jump 31.7 without a cut
