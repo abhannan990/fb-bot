@@ -4,6 +4,7 @@
 // Footage shots (kind 'film') render only the graphics layer here; iwo/sample.py lays it over the footage with ffmpeg.
 // Island shape is a hand-drawn approximation of Iwo Jima (about 8 km SW-NE, Suribachi at the SW tip), heights x2.5.
 import * as THREE from 'three';
+import { preload, model, xray, muzzle, boom, tracer, sparkBurst, smoke, flare, smokeSprite, glowTex } from './tankkit.js';
 export const CAPTIONS = [];
 export const LABELS = [];
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), rg = (t, a, b) => cl((t - a) / (b - a));
@@ -16,10 +17,11 @@ const [PAC, KURI] = await Promise.all(['./assets/pacific.jpg', './assets/kuribay
 PAC.colorSpace = KURI.colorSpace = THREE.SRGBColorSpace; PAC.anisotropy = 8;
 
 // ---------- timeline (local seconds; line times from master.json minus 45.4) ----------
-import { STARTS, DUR, HITS } from './timing.js';   // written by iwo/sample.py from the chapter's voice timeline
-const KINDS = [['map'], ['film', 'airfield'], ['photo'], ['film', 'beach'], ['shore'], ['men'], ['film', 'dig'], ['tunnels'], ['tunnel'], ['suribachi'], ['film', 'arcs'], ['vow']];
-export const PLANT = KINDS.map((k, i) => [STARTS[i], i + 1 < STARTS.length ? STARTS[i + 1] : DUR, ...k]);
-const hit = (name, i) => HITS[name] - STARTS[i];   // key word, in the shot's own seconds
+import { PLAN_T, DUR, HITS } from './timing.js';   // written by iwo/sample.py (chapter 2 sample) or iwo/full.py (whole video): [start, end, kind, which, params]
+export const PLANT = PLAN_T;
+let T0 = 0;                                          // start of the shot being built/updated
+const hit = (name) => { if (!(name in HITS)) console.warn('missing hit ' + name); return HITS[name] - T0; };   // key word, in the shot's own seconds
+const at0 = (abs) => abs - T0;                       // absolute time -> shot seconds
 export const DURATION = DUR;
 export const FADES = [[-1, -0.5, -0.2, 0.5], [DURATION - 1.8, DURATION - 0.2, DURATION, DURATION + 1]];
 
@@ -108,7 +110,7 @@ function dayScene(makeStage) {
   s.top.value.set(0x2f6f9e); s.mid.value.set(0x6fa6c8); s.horizon.value.set(0xc9d9dd); s.floorC.value.set(0x9fb6bf);
   scene.fog = new THREE.Fog(0xb8cdd3, 14, 40); return scene;
 }
-function camAt(cam, p, look) { cam.position.set(...p); cam.lookAt(...look); }
+function camAt(cam, p, look) { cam.position.set(...p); cam.lookAt(...look); cam.aspect = W / H; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); }   // matrices now, so labels project from this frame's camera
 function screen(cam, v) { const p = v.clone().project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H, p.z < 1]; }
 const tag = (x, y, txt, k, col = '#ffd23f', size = 30, sub = '') => k <= 0 ? '' : `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-100%) translateY(${(1 - k) * 14}px);opacity:${k};text-align:center;${F}">
   <div style="font-size:${size}px;color:#fff;background:rgba(8,14,26,.82);padding:7px 16px 6px;border-bottom:5px solid ${col};letter-spacing:1.5px;white-space:nowrap">${txt}</div>
@@ -332,6 +334,400 @@ B.tunnel = ({}) => {   // inside: one cave, 800 feet, lantern light, sulphur haz
     return { gfx: g, night: 0, bloom: 0.9, exposure: 1.25 };
   } };
 };
+// ======================= full video (24 Dec, abdul "Ok done make full"): more 3D shots for chapters 1, 3-9 =======================
+// Times inside a shot come from hit('<chapter>.<line>@<word>') (absolute word time from master.json, written by iwo/full.py).
+const lower = (txt, sub, k, col = '#ffd23f') => k <= 0 ? '' : `<div style="position:absolute;left:70px;bottom:64px;${F}opacity:${k};transform:translateX(${(1 - k) * -40}px)"><div style="font-size:22px;color:${col};letter-spacing:4px">${sub}</div><div style="font-size:40px;color:#fff;text-shadow:0 4px 14px #000">${txt}</div></div>`;
+const at3 = (cam, v, txt, k, col, size = 26, sub = '', dy = -8) => { const [x, y, ok] = screen(cam, v); return ok && x > 30 && x < W - 30 && y > 50 && y < H + 20 ? tag(Math.min(W - (txt.length * size * 0.36 + 24), Math.max(txt.length * size * 0.36 + 24, x)), y + dy, txt, k, col, size, sub) : ''; };
+const kin = (t, h, a = 0.35) => eo(rg(t, h - 0.05, h - 0.05 + a));              // pop in on a word
+const kio = (t, h0, h1, a = 0.35) => eo(rg(t, h0 - 0.05, h0 + a)) * (1 - rg(t, h1, h1 + 0.4));
+const ROCK = () => new THREE.MeshStandardMaterial({ color: 0x5a4c3e, roughness: 1, bumpMap: SURF[1], bumpScale: 3 });
+function guy(color = 0x4fb6ff, s = 1) {           // a person as a clean capsule figure (diagram look, no faces)
+  const g = new THREE.Group(); const m = new THREE.MeshStandardMaterial({ color, roughness: 0.6, emissive: color, emissiveIntensity: 0.35 });
+  const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.22 * s, 0.9 * s, 6, 12), m); b.position.y = 0.67 * s; g.add(b);
+  const h = new THREE.Mesh(new THREE.SphereGeometry(0.2 * s, 16, 12), m); h.position.y = 1.5 * s; g.add(h); return g;
+}
+function spark(color = 0xffa040, size = 1) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); s.scale.setScalar(size); return s; }
+// burning-fuel stream: n glowing blobs along a ballistic arc a -> b; set(t since fire start, k length 0..1)
+function fstream(scene, a, b, { n = 90, up = 2.5, size = 0.9, seed = 3 } = {}) {
+  let s = seed; const rn = () => (s = (s * 16807) % 2147483647) / 2147483647; const parts = [];
+  for (let i = 0; i < n; i++) { const p = spark(i % 4 ? 0xff7a1a : 0xffd27a, size); p.userData.o = [rn() - 0.5, rn() - 0.5, rn() - 0.5, rn()]; scene.add(p); parts.push(p); }
+  const P = u => new THREE.Vector3(lerp(a.x, b.x, u), lerp(a.y, b.y, u) + Math.sin(Math.PI * u) * up, lerp(a.z, b.z, u));
+  return { P, set(age, len = 1, fade = 1) { parts.forEach((p, i) => { const o = p.userData.o; const u = ((i / n + age * 1.6) % 1) * len; p.visible = age >= 0 && fade > 0.01;
+    const q = P(u); const spread = 0.12 + u * 0.9; p.position.set(q.x + o[0] * spread, q.y + o[1] * spread, q.z + o[2] * spread); p.scale.setScalar(size * (0.5 + u * 1.6) * (0.7 + o[3] * 0.6)); p.material.opacity = fade * (0.55 + 0.45 * Math.sin(age * 30 + i)); }); } };
+}
+function fireAt(scene, pos, n = 10, size = 1.2, seed = 5) {      // flickering fire blobs at a point
+  let s = seed; const rn = () => (s = (s * 16807) % 2147483647) / 2147483647; const ps = [];
+  for (let i = 0; i < n; i++) { const p = spark(i % 3 ? 0xff6a10 : 0xffc060, size); p.userData.o = [rn() - 0.5, rn(), rn() - 0.5, rn() * 6]; scene.add(p); ps.push(p); }
+  const L = new THREE.PointLight(0xff7a30, 0, 30, 1.5); L.position.copy(pos); scene.add(L);
+  return { set(k, t) { ps.forEach(p => { const o = p.userData.o; p.visible = k > 0.01; p.position.set(pos.x + o[0] * size, pos.y + o[1] * size * 0.9 * (0.6 + 0.4 * Math.sin(t * 9 + o[3])), pos.z + o[2] * size); p.scale.setScalar(size * (0.6 + 0.5 * Math.sin(t * 13 + o[3] * 3) ** 2) * k); p.material.opacity = k * 0.9; }); L.intensity = 40 * k * (0.8 + 0.2 * Math.sin(t * 17)); } };
+}
+function puffs(scene, pos, n = 12, size = 2, color = 0x3a3632, seed = 4) {
+  let s = seed; const rn = () => (s = (s * 16807) % 2147483647) / 2147483647; const ps = [];
+  for (let i = 0; i < n; i++) { const p = smokeSprite(color); p.userData.v = [rn() - 0.5, rn() * 0.8 + 0.3, rn() - 0.5, rn()]; scene.add(p); ps.push(p); }
+  return { set(age) { ps.forEach(p => { const v = p.userData.v, a = age - v[3] * 0.3; p.visible = a > 0 && a < 6; if (!p.visible) return; p.position.set(pos.x + v[0] * size * (0.4 + a), pos.y + v[1] * size * (0.3 + a * 0.8), pos.z + v[2] * size * (0.4 + a)); p.scale.setScalar(size * (0.8 + a * 0.9)); p.material.opacity = Math.min(0.8, a * 2) * Math.max(0, 1 - a / 5); }); } };
+}
+await preload(['sherman']);
+function tank(scene, { color = null, x = 0, z = 0, ry = 0, s = 1 } = {}) { const o = model('sherman'); o.position.set(x, 0, z); o.rotation.y = ry; o.scale.setScalar(s);
+  if (color) o.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.color && m.material.color.lerp(new THREE.Color(color), 0.35); } }); scene.add(o); return o; }
+function studio(c = 0x0b0d10, floor = 0x15171a) {
+  const scene = darkScene(c); const f = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshStandardMaterial({ color: floor, roughness: 0.9 })); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; scene.add(f);
+  scene.fog = new THREE.Fog(c, 18, 60); return scene;
+}
+function groundPatch(scene, size = 120, c = 0x3b342c, amp = 0.6) {
+  const g = new THREE.PlaneGeometry(size, size, 160, 160); g.rotateX(-Math.PI / 2); const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, (fbm(x * 0.06 + 3, z * 0.06) - 0.45) * amp * 3 * cl((Math.hypot(x, z) - 8) / 20) + (fbm(x * 0.5, z * 0.5) - 0.5) * 0.15); }
+  g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: c, roughness: 1, bumpMap: SURF[1], bumpScale: 2 })); m.receiveShadow = true; scene.add(m); return m;
+}
+function rocks(scene, n, area, seed = 11, c = 0x4a4038) { let s = seed; const rn = () => (s = (s * 16807) % 2147483647) / 2147483647; const mat = new THREE.MeshStandardMaterial({ color: c, roughness: 1, flatShading: true });
+  for (let i = 0; i < n; i++) { const r = new THREE.Mesh(new THREE.DodecahedronGeometry(0.4 + rn() * 1.4, 0), mat); const [x0, x1, z0, z1] = area; r.position.set(lerp(x0, x1, rn()), 0.1, lerp(z0, z1, rn())); r.rotation.set(rn() * 3, rn() * 3, rn() * 3); r.scale.y = 0.5 + rn() * 0.4; r.castShadow = r.receiveShadow = true; scene.add(r); } }
+function outdoor(makeStage, { dusk = false } = {}) {
+  const scene = makeStage({ shadowSize: 30, sunDir: [-14, 10, 8], sun: dusk ? 2.2 : 3.0 }); const s = scene.userData.sky.material.uniforms;
+  if (dusk) { s.top.value.set(0x1c2436); s.mid.value.set(0x5c4c50); s.horizon.value.set(0xc88a5a); s.floorC.value.set(0x3a2e2a); scene.fog = new THREE.Fog(0x7a5a48, 30, 120); }
+  else { s.top.value.set(0x3a6a8e); s.mid.value.set(0x7fa6be); s.horizon.value.set(0xc8d2cf); s.floorC.value.set(0x8a8a80); scene.fog = new THREE.Fog(0xb8c4c4, 40, 160); }
+  return scene;
+}
+const WP = (x, y) => new THREE.Vector3(x - CX, 0, -(y - CZ));              // ring coords -> world (y up added later)
+const onI = (v, dy = 0.02) => v.clone().setY(hgt(v.x, v.z) + dy);
+const BEACH = [[0.9, 0.45], [1.6, 0.8], [2.3, 1.15], [3.0, 1.45], [3.8, 1.85]].map(([x, y]) => WP(x, y));
+const SEA_OFF = new THREE.Vector3(1.1, 0, 0.9);
+// hills that fire on the beach: Suribachi + the plateau edge (pre-aimed)
+const GUNS = [[-2.35, 2.45], [-2.15, 2.25], [-2.5, 2.2], [-1.2, 0.9], [-0.7, 0.3], [-0.2, -0.3], [0.4, -0.9], [0.9, -1.2], [1.4, -1.5], [1.9, -1.1], [2.2, -0.6], [0.6, -0.2], [1.2, -0.5], [-0.3, 0.5], [0.1, -0.6], [1.6, -0.9]].map(([x, z]) => new THREE.Vector3(x, hgt(x, z) + 0.03, z));
+B.dive = ({ makeStage, p }) => {   // ch1 end: "what was waiting for them under the ground" -> dive into the island, the ground turns to x-ray
+  const scene = dayScene(makeStage), cam = new THREE.PerspectiveCamera(36, W / H, 0.01, 200); sea(scene); const solid = island(scene); const xr = island(scene, true);
+  xr.material.color.set(0xffd6a0); xr.material.opacity = 0; xr.userData.wire.material.opacity = 0;
+  const lines = TUN.map(p => { const m = glowLine(p, 0xfff2c0, 0.016, 120); scene.add(m); return m; });
+  return { scene, camera: cam, update(t) {
+    const d = p.dur , k = eio(rg(t, 0, d)); camAt(cam, [lerp(4.6, 0.9, k), lerp(4.2, 0.9, k), lerp(5.4, 1.4, k)], [lerp(0, 0.2, k), 0, lerp(0.3, 0.1, k)]);
+    const x = rg(t, d * 0.45, d * 0.85); solid.material.transparent = true; solid.material.opacity = 1 - x * 0.92; solid.material.depthWrite = x < 0.5;
+    xr.material.opacity = 0.1 * x; xr.userData.wire.material.opacity = 0.16 * x; lines.forEach((m, i) => { grow(m, rg(t, d * 0.5 + (i % 7) * 0.05, d * 0.95)); });
+    scene.background = new THREE.Color().lerpColors(new THREE.Color(0x8fb0c4), new THREE.Color(0x0a0806), x); scene.fog.color.copy(scene.background); scene.fog.far = 40 - 30 * x;
+    return { gfx: lower('UNDER THE GROUND', 'WHAT WAS WAITING', kio(t, hit('iwo01.l10@under'), p.dur - 0.9)), night: 0, bloom: 0.4 + 0.8 * x, exposure: 1.0 };
+  } };
+};
+B.shelling = ({ makeStage, p }) => {   // ch3: battleships shell the island for three days; from the ships nothing could be alive
+  const scene = dayScene(makeStage), cam = new THREE.PerspectiveCamera(32, W / H, 0.01, 300); sea(scene, 0x24526a); island(scene);
+  scene.fog = new THREE.Fog(0xb0b8b8, 6, 30);
+  const shipM = new THREE.MeshStandardMaterial({ color: 0x6a7078, roughness: 0.7 }); const ships = [];
+  for (let i = 0; i < 6; i++) { const g = new THREE.Group(); const hull = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.05, 0.1), shipM); g.add(hull); const top = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.07, 0.06), shipM); top.position.set(-0.05, 0.06, 0); g.add(top);
+    g.position.set(1.8 + i * 0.55, 0.02, 3.6 + (i % 2) * 0.45); g.rotation.y = 0.6; scene.add(g); ships.push(g); }
+  const targets = GUNS.slice(0, 12).concat(BEACH.map(v => onI(v)));
+  const shells = [], booms = [];
+  for (let i = 0; i < 26; i++) { const s = ships[i % ships.length].position.clone().setY(0.08), e = targets[(i * 7) % targets.length].clone();
+    const tr = tracer(scene, s, e, 0xffc080, 0.5); shells.push([tr, i * 0.27 + (i % 3) * 0.08]); const b = boom(scene, e, 0.05, i + 3); b.g.children.forEach(o => { if (o.isSprite && o.material.blending !== THREE.AdditiveBlending) o.material.color.set(0x8a8278); }); booms.push([b, i * 0.27 + (i % 3) * 0.08 + 0.35]); }
+  const smk = smoke(scene, [0, 0.2, 0.3], { n: 40, r: 2.2, h: 0.8, size: 1.4, color: 0x58504a, op: 0.35, seed: 5 });
+  const fl = ships.map(s => { const f = spark(0xffc070, 0.25); f.position.copy(s.position).setY(0.1); scene.add(f); return f; });
+  return { scene, camera: cam, update(t) {
+    const L = p.dur, k = t / L; camAt(cam, [lerp(5.4, 4.6, k), lerp(0.55, 0.7, k), lerp(6.0, 5.4, k)], [lerp(0.2, -0.4, k), 0.25, lerp(0.6, 0.8, k)]);
+    const per = 26 * 0.27 + 0.4; shells.forEach(([tr, d0]) => tr.set(((t - d0) % per) / 0.35)); booms.forEach(([b, d0]) => b.set(((t - d0) % per + per) % per > 2.5 ? -1 : ((t - d0) % per + per) % per));
+    fl.forEach((f, i) => { const ph = ((t * 1.7 + i * 0.37) % 1); f.material.opacity = ph < 0.12 ? 1 - ph / 0.12 : 0; f.scale.setScalar(0.12); });
+    smk.children.forEach((p, i) => { p.material.opacity = 0.35 * rg(t, 0.5, 3) * (0.6 + 0.4 * Math.sin(t * 0.5 + i)); p.position.y = p.userData.base.y + t * 0.04; });
+    const h3 = hit('iwo03.l1@three'); const n = Math.round(3 * eo(rg(t, at0(h3) - 1.0, at0(h3) + 0.1)));
+    let g = big(`${Math.max(1, n)} ${n > 1 ? 'DAYS' : 'DAY'} STRAIGHT`, kio(t, at0(h3) - 1.0, L - 0.6), 'NAVAL SHELLING', 40);
+    g += lower('NOTHING COULD STILL BE ALIVE', 'FROM THE SHIPS', kin(t, (hit('iwo03.l2@nothing'))) , '#9fd0ff');
+    return { gfx: g, night: 0, bloom: 0.6, exposure: 1.0 };
+  } };
+};
+B.untouched = ({ p }) => {   // ch3: under the rock almost nothing was touched (green x-ray: craters on top, tunnels whole below)
+  const scene = darkScene(0x04140c), cam = new THREE.PerspectiveCamera(30, W / H, 0.02, 200); const isl = island(scene, true);
+  isl.material.color.set(0x5cffb0); isl.material.opacity = 0.07; isl.userData.wire.material.color.set(0x6dffb8); isl.userData.wire.material.opacity = 0.12;
+  const lines = TUN.map(p => { const m = glowLine(p, 0xd8fff0, 0.018, 120); scene.add(m); return m; });
+  const hits = []; for (let i = 0; i < 40; i++) { let x, z; do { x = -2.6 + rnd() * 5.6; z = -3.2 + rnd() * 6; } while (!inside(x, z)); const r = ring(0xff6a3a, 0.09); r.position.set(x, hgt(x, z) + 0.02, z); scene.add(r); hits.push([r, rnd() * 2]); }
+  lines.forEach(m => grow(m, 1));
+  return { scene, camera: cam, update(t) {
+    const L = p.dur; camAt(cam, [lerp(-6.2, -5.2, t / L), lerp(1.3, 1.6, t / L), lerp(4.6, 4.0, t / L)], [0.3, -0.25, 0]);
+    hits.forEach(([r, d0], i) => { const p = ((t + d0) % 1.4) / 1.4; r.scale.setScalar(0.5 + p * 2.4); r.material.opacity = (1 - p) * (1 - rg(t, L * 0.45, L * 0.7)); });
+    lines.forEach((m, i) => m.material.color.setRGB(0.85, 1, 0.94).multiplyScalar(1 + 0.6 * rg(t, L * 0.4, L * 0.6)));
+    const g = tag(W * 0.5, 150, 'ON TOP: BOMB CRATERS', kio(t, 0.3, L * 0.5), '#ff6a3a', 28) + tag(W * 0.5, 520, 'UNDERNEATH: UNTOUCHED', kin(t, (hit('iwo03.l3@touched')) - 0.4), '#6dffb8', 30);
+    return { gfx: g, night: 0, bloom: 1.2, exposure: 1.05 };
+  } };
+};
+B.openfire = ({ makeStage, p }) => {   // ch3: the Marines crowd the beach; then the whole island opens fire at once, every gun pre-aimed at the beach
+  const scene = dayScene(makeStage), cam = new THREE.PerspectiveCamera(34, W / H, 0.01, 200); sea(scene); island(scene);
+  const men = new THREE.Group(); scene.add(men); const blue = new THREE.MeshBasicMaterial({ color: 0x4fb6ff, toneMapped: false });
+  for (let i = 0; i < 260; i++) { const j = Math.floor(rnd() * 4), u = rnd(); const a = BEACH[j].clone().lerp(BEACH[j + 1], u).add(new THREE.Vector3((rnd() - 0.3) * 0.2, 0, (rnd() - 0.3) * 0.2)); const m = new THREE.Mesh(new THREE.SphereGeometry(0.012, 6, 4), blue); m.position.copy(onI(a, 0.012)); men.add(m); }
+  const boats = []; for (let i = 0; i < 18; i++) { const j = i % 5; const m = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.015, 0.03), new THREE.MeshStandardMaterial({ color: 0x5a6a62 })); m.position.copy(BEACH[j]).add(SEA_OFF.clone().multiplyScalar(0.25 + (i / 18) * 0.5)).setY(0.01); m.lookAt(BEACH[j].x, 0.01, BEACH[j].z); scene.add(m); boats.push(m); }
+  const arcs = []; GUNS.forEach((g0, i) => { const b = onI(BEACH[i % 5].clone().lerp(BEACH[(i + 1) % 5], (i * 0.37) % 1), 0.01); const mid = g0.clone().lerp(b, 0.5); mid.y += 0.35 + (i % 4) * 0.08;
+    const m = glowLine([g0, mid, b], 0xff3b30, 0.008, 80); m.material.transparent = true; scene.add(m); arcs.push([m, i]); const r = ring(0xff3b30, 0.06); r.position.copy(g0); scene.add(r); arcs[arcs.length - 1].push(r); });
+  const bursts = []; for (let i = 0; i < 16; i++) { const v = onI(BEACH[i % 5].clone().lerp(BEACH[(i + 1) % 5], (i * 0.61) % 1)); const b = boom(scene, v, 0.04, i + 9); b.g.children.forEach(o => { if (o.isSprite && o.material.blending !== THREE.AdditiveBlending) o.material.color.set(0x8a8278); }); bursts.push([b, i * 0.13]); }
+  return { scene, camera: cam, update(t) {
+    const L = p.dur, hf = (hit('iwo03.l9@fire')); const k = eio(rg(t, 0, L));
+    camAt(cam, [lerp(-3.4, -3.0, k), lerp(1.7, 2.1, k), lerp(4.4, 4.0, k)], [lerp(0.2, 0.0, k), 0, lerp(1.0, 0.8, k)]);
+    arcs.forEach(([m, i, r]) => { grow(m, rg(t, hf - 0.6 + i * 0.05, hf - 0.2 + i * 0.05)); r.material.opacity = rg(t, hf - 1.2, hf - 0.8) * (0.6 + 0.4 * Math.sin(t * 8 + i)); r.scale.setScalar(1 + 0.4 * Math.sin(t * 6 + i)); });
+    bursts.forEach(([b, d0]) => { const a = t - (hf + d0); b.set(a < 0 ? -1 : a % 1.9); });
+    const g = lower('KURIBAYASHI WAITED FOR THIS', 'THE BEACH IS FULL', kio(t, 0.3, hf - 0.8), '#4fb6ff') + big('THE ISLAND OPENS FIRE', kin(t, hf - 0.2), 'EVERY GUN AIMED AT THE BEACH IN ADVANCE', 40, '#ff4b3a');
+    return { gfx: g, night: 0, bloom: 1.0, exposure: 1.0 };
+  } };
+};
+B.eight = ({ makeStage, p }) => {   // ch6: eight flame tanks landed: four with each of two tank battalions
+  const scene = dayScene(makeStage), cam = new THREE.PerspectiveCamera(34, W / H, 0.01, 200); sea(scene); island(scene);
+  const pins = []; for (let i = 0; i < 8; i++) { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.14, 16), new THREE.MeshBasicMaterial({ color: 0xff7a1a, toneMapped: false })); c.rotation.x = Math.PI; c.position.y = 0.07; g.add(c);
+    const s = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffb060, toneMapped: false })); s.position.y = 0.16; g.add(s); const r = ring(0xff7a1a, 0.08); r.position.y = 0.005; g.add(r); g.userData.r = r; scene.add(g); pins.push(g); }
+  const grpA = BEACH[1].clone().lerp(BEACH[2], 0.3), grpB = BEACH[3].clone().lerp(BEACH[4], 0.2);
+  return { scene, camera: cam, update(t) {
+    const L = p.dur, he = (hit('iwo06.l1@Eight')), hf = (hit('iwo06.l1@Four')); camAt(cam, [lerp(2.4, 1.9, t / L), lerp(1.9, 1.5, t / L), lerp(3.9, 3.4, t / L)], [0.2, 0, 1.2]);
+    let n = 0; pins.forEach((g, i) => { const d0 = 0.2 + i * (Math.max(0.6, he + 0.1) - 0.2) / 8; const k = eo(rg(t, d0, d0 + 0.4)); if (k > 0.5) n++;
+      const line = BEACH[0].clone().lerp(BEACH[4], 0.1 + i * 0.1); const grp = (i < 4 ? grpA : grpB).clone().add(new THREE.Vector3(((i % 4) - 1.5) * 0.1, 0, ((i % 4) % 2) * 0.08)); const s = eio(rg(t, hf - 0.2, hf + 0.8));
+      const p = line.lerp(grp, s); g.position.set(p.x, hgt(p.x, p.z) + 0.01 + (1 - k) * 0.8, p.z); g.visible = k > 0; const ph = (t * 1.1 + i * 0.2) % 1; g.userData.r.scale.setScalar(1 + ph); g.userData.r.material.opacity = 1 - ph; });
+    let g = big(`${n} FLAME ${n === 1 ? 'TANK' : 'TANKS'}`, kio(t, 0.15, hf + 0.1), 'LANDED ON THE FIRST DAY', 40);
+    const ka = kin(t, hf + 0.5); g += at3(cam, onI(grpA, 0.25), '4', ka, '#ff7a1a', 30, 'TANK BATTALION') + at3(cam, onI(grpB, 0.25), '4', kin(t, hf + 0.8), '#ff7a1a', 30, 'TANK BATTALION');
+    return { gfx: g, night: 0, bloom: 0.9, exposure: 1.0 };
+  } };
+};
+// the Meat Grinder (approximate places on the north-east plateau)
+const MG = { hill: new THREE.Vector3(1.55, 0, -0.35), knob: new THREE.Vector3(1.85, 0, 0.0), amph: new THREE.Vector3(1.35, 0, 0.22) };
+Object.values(MG).forEach(v => v.setY(hgt(v.x, v.z)));
+B.grinder = ({ makeStage, p }) => {
+  const scene = dayScene(makeStage), cam = new THREE.PerspectiveCamera(34, W / H, 0.01, 200); sea(scene); island(scene);
+  const zone = new THREE.Mesh(new THREE.CircleGeometry(0.55, 48), new THREE.MeshBasicMaterial({ color: 0xff3b30, transparent: true, opacity: 0.0, depthWrite: false, toneMapped: false })); zone.rotation.x = -Math.PI / 2; zone.position.set(1.6, 0.45, -0.05); zone.scale.set(1, 0.75, 1); scene.add(zone);
+  const edgeR = ring(0xff3b30, 0.56); edgeR.position.copy(zone.position).setY(0.46); edgeR.scale.set(1, 0.75, 1); scene.add(edgeR);
+  return { scene, camera: cam, update(t) {
+    const L = p.dur, k = eio(rg(t, 0, L * 0.6)); camAt(cam, [lerp(-1.5, 3.4, k), lerp(4.5, 1.6, k), lerp(4.5, 1.9, k)], [lerp(0.3, 1.5, k), 0.2, lerp(0.4, -0.05, k)]);
+    const hz = (hit('iwo08.l2@Meat')); zone.material.opacity = 0.22 * rg(t, hz - 0.3, hz + 0.3) * (0.8 + 0.2 * Math.sin(t * 4)); edgeR.material.opacity = rg(t, hz - 0.3, hz + 0.3);
+    let g = big('THE MEAT GRINDER', kio(t, hz - 0.1, (hit('iwo08.l3')) - 0.3), 'RIDGES · GULLIES · BUNKERS', 40, '#ff4b3a');
+    g += at3(cam, MG.hill.clone().setY(MG.hill.y + 0.05), 'HILL 382', kin(t, (hit('iwo08.l3'))), '#ffd23f', 24);
+    g += at3(cam, MG.knob.clone().setY(MG.knob.y + 0.05), 'TURKEY KNOB', kin(t, (hit('iwo08.l3@Turkey')) - 0.2), '#ffd23f', 24);
+    g += at3(cam, MG.amph.clone().setY(MG.amph.y + 0.05), 'THE AMPHITHEATER', kin(t, (hit('iwo08.l3@Amphitheater')) - 0.2), '#ffd23f', 24);
+    return { gfx: g, night: 0, bloom: 0.8, exposure: 1.0 };
+  } };
+};
+B.force = ({ makeStage, p }) => {   // the tanks of three divisions join into one armoured force; flame tanks at its centre
+  const scene = dayScene(makeStage), cam = new THREE.PerspectiveCamera(34, W / H, 0.01, 200); sea(scene); island(scene);
+  const S = [new THREE.Vector3(-1.3, 0, -0.6), new THREE.Vector3(-0.3, 0, 0.9), new THREE.Vector3(0.5, 0, 1.5)], J = new THREE.Vector3(0.8, 0, 0.3), E = new THREE.Vector3(1.55, 0, -0.1);
+  const arr = S.map(s => { const a = onI(s, 0.06), b = onI(J, 0.1); const m = glowLine([a, a.clone().lerp(b, 0.5).setY(Math.max(a.y, b.y) + 0.1), b], 0x4fb6ff, 0.02, 80); scene.add(m); return m; });
+  const main = glowLine([onI(J, 0.1), onI(J.clone().lerp(E, 0.5), 0.16), onI(E, 0.12)], 0x4fb6ff, 0.05, 80); scene.add(main);
+  const head = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.22, 16), new THREE.MeshBasicMaterial({ color: 0x4fb6ff, toneMapped: false })); scene.add(head);
+  const core = []; for (let i = 0; i < 6; i++) { const s = spark(0xff7a1a, 0.12); scene.add(s); core.push(s); }
+  return { scene, camera: cam, update(t) {
+    const L = p.dur, k = t / L; camAt(cam, [lerp(-0.4, -0.1, k), lerp(2.5, 2.2, k), lerp(3.2, 2.8, k)], [0.6, 0, 0.2]);
+    const h4 = (hit('iwo08.l4@together')); arr.forEach((m, i) => grow(m, rg(t, 0.2 + i * 0.2, h4))); const km = rg(t, h4, h4 + 1.4); grow(main, km);
+    const tip = main.userData.curve.getPoint(Math.max(0.01, km)), pre = main.userData.curve.getPoint(Math.max(0, km - 0.02)); head.position.copy(tip); head.lookAt(tip.clone().add(tip.clone().sub(pre))); head.rotateX(Math.PI / 2); head.visible = km > 0.02;
+    core.forEach((s, i) => { const p = main.userData.curve.getPoint(Math.max(0, km - 0.05 - i * 0.03)); s.position.copy(p).setY(p.y + 0.03); s.visible = km > 0.1; s.material.opacity = 0.8 + 0.2 * Math.sin(t * 9 + i); });
+    let g = tag(W * 0.24, 430, '3 DIVISIONS', kio(t, 0.4, h4 - 0.1), '#4fb6ff', 28, 'ALL THEIR TANKS') + big('ONE ARMOURED FORCE', kin(t, h4 + 0.2), '', 60, '#4fb6ff');
+    g += lower('FLAME TANKS AT THE CENTRE', 'BIGGEST MARINE TANK FORCE OF THE WAR', kin(t, (hit('iwo08.l5@flame')) - 0.2), '#ff7a1a');
+    return { gfx: g, night: 0, bloom: 1.0, exposure: 1.0 };
+  } };
+};
+// ---- a hill cut open (side section). Metres. Attack side is +x. The cut face is z = 0; the hill runs back to z = -8.
+const HILL = [[-18, 0], [-15, 2.2], [-11, 7], [-7, 10.2], [-3, 9.6], [0, 7.4], [2, 5.2], [3.4, 3.6], [5, 1.4], [6.5, 0]];
+const TUNP = [[3.05, 3.85], [1.2, 3.6], [-1.2, 3.0], [-3.6, 2.5], [-6.0, 2.3], [-8.4, 2.4]];   // from the cave mouth (on the slope) deep into the hill
+const TUNB = [[-1.2, 3.0], [-1.6, 5.0], [-0.9, 6.9], [-0.2, 7.9]];                                 // a branch up to a second gun slit
+const MOUTH = new THREE.Vector3(3.15, 3.85, 0.3), SLIT = new THREE.Vector3(-0.1, 8.0, 0.3);
+function hillSection(scene) {
+  const sh = new THREE.Shape(); HILL.forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y)); sh.lineTo(6.5, -1.5); sh.lineTo(-18, -1.5); sh.lineTo(-18, 0);
+  const g = new THREE.ExtrudeGeometry(sh, { depth: 8, bevelEnabled: false, curveSegments: 4 }); g.translate(0, 0, -8);
+  const body = new THREE.Mesh(g, [new THREE.MeshStandardMaterial({ color: 0x1a120c, roughness: 1 }), ROCK()]); body.castShadow = body.receiveShadow = true; scene.add(body);
+  // the cut face: rock layers + tunnels drawn on a canvas
+  const cv = document.createElement('canvas'); cv.width = 2048; cv.height = 1024; const c = cv.getContext('2d'); const X = x => (x + 18) / 26 * 2048, Y = y => 1024 - (y + 1.5) / 13 * 1024;
+  const gr = c.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(0, '#6b5640'); gr.addColorStop(1, '#2e241b'); c.fillStyle = gr; c.fillRect(0, 0, 2048, 1024);
+  let s = 5; const rn = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 14; i++) { c.strokeStyle = `rgba(20,14,8,${0.15 + rn() * 0.2})`; c.lineWidth = 3 + rn() * 8; c.beginPath(); const y0 = rn() * 1024; c.moveTo(0, y0); for (let x = 0; x <= 2048; x += 64) c.lineTo(x, y0 + Math.sin(x * 0.004 + i) * 30 + (rn() - 0.5) * 10); c.stroke(); }
+  for (let i = 0; i < 3000; i++) { c.fillStyle = `rgba(${rn() < 0.5 ? '0,0,0' : '255,230,200'},${rn() * 0.12})`; c.fillRect(rn() * 2048, rn() * 1024, 2 + rn() * 6, 2 + rn() * 6); }
+  const path = (P, w) => { c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#a08a6a'; c.lineWidth = w + 10; c.beginPath(); P.forEach(([x, y], i) => i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y))); c.stroke();
+    c.strokeStyle = '#0d0905'; c.lineWidth = w; c.stroke(); };
+  path(TUNP, 46); path(TUNB, 34); c.fillStyle = '#0d0905'; c.fillRect(X(-9.6), Y(3.4), X(-7.4) - X(-9.6), Y(1.7) - Y(3.4));   // a deep room at the end
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const fg = new THREE.ShapeGeometry(sh); const p = fg.attributes.position, uv = fg.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + 18) / 26, (p.getY(i) + 1.5) / 13);
+  const face = new THREE.Mesh(fg, new THREE.MeshStandardMaterial({ map: tex, roughness: 1 })); face.position.z = 0.01; face.receiveShadow = true; scene.add(face);
+  const rim = new THREE.Line(new THREE.BufferGeometry().setFromPoints(HILL.map(([x, y]) => new THREE.Vector3(x, y, 0.03))), new THREE.LineBasicMaterial({ color: 0xffd23f })); scene.add(rim);
+  const gnd = groundPatch(scene, 160, 0x3a3128, 0.3); gnd.position.set(30, -0.02, -10);
+  return body;
+}
+const TP = (P, u) => { const L = []; let tot = 0; for (let i = 1; i < P.length; i++) { const d = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); L.push(d); tot += d; } let r = cl(u) * tot;
+  for (let i = 0; i < L.length; i++) { if (r <= L[i] || i === L.length - 1) { const k = cl(r / L[i]); return new THREE.Vector3(lerp(P[i][0], P[i + 1][0], k), lerp(P[i][1], P[i + 1][1], k) - 0.55, 0.25); } r -= L[i]; } };
+B.cavecut = ({ makeStage, which, p }) => {
+  const scene = outdoor(makeStage, { dusk: which === 'flame' || which === 'man' }), cam = new THREE.PerspectiveCamera(34, W / H, 0.1, 400); hillSection(scene);
+  scene.userData.key.position.set(30, 30, 40); scene.userData.key.target && scene.userData.key.target.position.set(0, 0, 0);
+  const fill = new THREE.DirectionalLight(0xffe0c0, 0.8); fill.position.set(10, 8, 30); scene.add(fill);
+  const gun = new THREE.Group(); const gb = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.5, 0.6), new THREE.MeshStandardMaterial({ color: 0x2a2a26 })); gun.add(gb); const br = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 1.4, 10), gb.material); br.rotation.z = Math.PI / 2; br.position.x = 0.9; gun.add(br); gun.position.set(1.7, 3.55, 0.25); scene.add(gun);
+  const R = { scene, cam };
+  if (which === 'shell') {
+    const tk = tank(scene, { x: 24, z: -2, ry: Math.PI }); const muz = new THREE.Vector3(24 - 4.4, 2.2, -2 + 0.0);
+    const tr = tracer(scene, muz, MOUTH.clone().add(new THREE.Vector3(0.3, 0.2, -0.3)), 0xffd080, 3); const mz = muzzle(scene, muz, new THREE.Vector3(-1, 0, 0), 1.2); const bm = boom(scene, MOUTH.clone().add(new THREE.Vector3(0.5, -0.2, -0.3)), 0.7, 4); bm.g.children.forEach(o => { if (o.isSprite && o.material.blending !== THREE.AdditiveBlending) o.material.color.set(0x9a9086); });
+    const men = [0, 1, 2].map(i => { const g = guy(0xff5a3a, 0.75); scene.add(g); return g; });
+    R.update = t => {
+      const L = p.dur, he = hit('iwo04.l2@explode'), hd = hit('iwo04.l3@deeper'), hc = hit('iwo04.l3@came'), hb = hit('iwo04.l3@gun');
+      const k = t / L; camAt(cam, [lerp(10, 6, k), lerp(5.5, 5.0, k), lerp(26, 22, k)], [lerp(3, 0, k), 3.6, 0]);
+      const tf = he - 0.35; tr.set(rg(t, tf, tf + 0.3)); mz.set(t > tf - 0.05 && t < tf + 0.12 ? 1 : 0); bm.set(t < he - 0.05 ? -1 : t - he + 0.05);
+      men.forEach((g, i) => { const out = eio(rg(t, hd - 0.4 + i * 0.12, hd + 0.9 + i * 0.12)), back = eio(rg(t, hc - 0.1 + i * 0.15, hb + 0.3 + i * 0.15)); const u = 0.04 + i * 0.05 + (0.82 - i * 0.08) * out * (1 - back);
+        const q = TP(TUNP, u); g.position.copy(q); g.position.y = q.y - 0.05; g.rotation.y = (out > 0 && back < 1 && out < 1) ? -Math.PI / 2 : (back > 0 && back < 1 ? Math.PI / 2 : 0); });
+      let g = at3(cam, MOUTH.clone().add(new THREE.Vector3(0.4, 0.6, 0)), 'SHELL BURSTS ON THE ROCK', kio(t, he, hd - 0.3), '#ff8a2a', 26);
+      g += at3(cam, TP(TUNP, 0.75).setY(4.6), 'THEY MOVE DEEPER', kio(t, hd, hc - 0.2), '#ffd23f', 26) + at3(cam, MOUTH.clone().add(new THREE.Vector3(-1.2, 0.9, 0)), '…AND COME BACK TO THE GUN', kin(t, hc), '#ff5a3a', 26);
+      return { gfx: g, night: 0, bloom: 0.6, exposure: 1.05 };
+    };
+  } else if (which === 'man') {   // one Marine crawls up with a flamethrower; short flame; then every gun nearby finds him
+    const m = guy(0x4fb6ff, 0.8); m.rotation.z = Math.PI / 2 * 0.9; scene.add(m); const pack = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.7, 12), new THREE.MeshStandardMaterial({ color: 0x55603a })); pack.rotation.z = Math.PI / 2; m.add(pack); pack.position.set(0.25, 0.8, -0.2);
+    const bunkers = [new THREE.Vector3(-1.5, 0.6, -14), new THREE.Vector3(12, 0.6, -22), SLIT.clone()]; bunkers.slice(0, 2).forEach(b => { const x = new THREE.Mesh(new THREE.BoxGeometry(3, 1.4, 2.4), new THREE.MeshStandardMaterial({ color: 0x5a5650, roughness: 1 })); x.position.copy(b); scene.add(x); });
+    const fs = fstream(scene, new THREE.Vector3(4.2, 2.5, 0.3), MOUTH.clone(), { n: 40, up: 0.3, size: 0.6 });
+    const lines = bunkers.map(b => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([b, b]), new THREE.LineBasicMaterial({ color: 0xff3b30, toneMapped: false })); scene.add(l); return [l, b]; });
+    R.update = t => {
+      const L = p.dur, hh = hit('iwo04.l7@heavy'), hs = hit('iwo04.l7@short'), hf = hit('iwo04.l8@fired'), hk = hit('iwo04.l8@knew');
+      const k = t / L; camAt(cam, [lerp(16, 12, k), lerp(4, 6, k), lerp(16, 20, k)], [lerp(5, 2, k), 2.6, -2]);
+      const c = eio(rg(t, 0.2, hf - 0.4)); const pos = new THREE.Vector3(lerp(14, 4.6, c), 0, 0.3); pos.y = pos.x > 6.5 ? 0.1 : lerp(1.4, 0.1, (pos.x - 5) / 1.5) + 0.0; if (pos.x < 5) pos.y = 1.4 + (5 - pos.x) * 1.4; m.position.copy(pos); m.position.y += 0.2; m.position.x += Math.sin(t * 9) * 0.03 * (c < 1 ? 1 : 0);
+      fs.set(t - hf, 1, t > hf ? 1 - rg(t, hf + 1.6, hf + 2.0) : 0);
+      lines.forEach(([l, b]) => { const kk = eo(rg(t, hk - 0.5, hk)); const e = b.clone().lerp(m.position.clone().add(new THREE.Vector3(0, 0.5, 0)), kk); const g = l.geometry.attributes.position; g.setXYZ(1, e.x, e.y, e.z); g.needsUpdate = true; l.visible = kk > 0; });
+      m.children.forEach(o => o.material && o.material.emissive && o.material.emissive.set(t > hk ? (Math.sin(t * 20) > 0 ? 0xff2010 : 0x4fb6ff) : 0x4fb6ff));
+      let g = at3(cam, m.position.clone().add(new THREE.Vector3(0, 1.4, 0)), 'HEAVY FUEL TANKS', kio(t, hh, hs - 0.2), '#ffd23f', 24) + at3(cam, MOUTH.clone().add(new THREE.Vector3(0.6, 0.8, 0)), 'SHORT FLAME: HE MUST GET CLOSE', kio(t, hs, hf - 0.3), '#ff8a2a', 24);
+      g += big('EVERY GUN SEES HIM', kin(t, hk - 0.2), '', 60, '#ff4b3a');
+      return { gfx: g, night: 0.1, bloom: 0.9, exposure: 1.05 };
+    };
+  } else if (which === 'need') {   // what they needed: fire from far away, behind armour
+    const gt = tank(scene, { x: 46, z: -3, ry: Math.PI }); const xm = xray(gt, 0x5ab8ff, 0.55, 0.1); xm.uniforms.op.value = 0.55;
+    const dash = []; for (let i = 0; i < 40; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffd23f, toneMapped: false })); scene.add(d); dash.push(d); }
+    const a = new THREE.Vector3(42, 2.3, -3), b = MOUTH.clone(); const P = u => new THREE.Vector3(lerp(a.x, b.x, u), lerp(a.y, b.y, u) + Math.sin(Math.PI * u) * 5, lerp(a.z, b.z, u));
+    R.update = t => {
+      const L = p.dur, hf = hit('iwo04.l10@far'), ha = hit('iwo04.l11@armour'); const k = t / L; camAt(cam, [lerp(20, 24, k), lerp(9, 11, k), lerp(44, 50, k)], [22, 3, -2]);
+      dash.forEach((d, i) => { const u = i / 40; d.position.copy(P(u)); d.visible = u < rg(t, 0.3, hf + 0.2); });
+      xm.uniforms.col.value.set(t > ha ? 0x9fe0ff : 0x5ab8ff); xm.uniforms.op.value = 0.45 + 0.5 * eo(rg(t, ha - 0.1, ha + 0.3)) * (0.8 + 0.2 * Math.sin(t * 6));
+      const g = at3(cam, P(0.5).add(new THREE.Vector3(0, 0.6, 0)), 'FROM FAR AWAY', kin(t, hf - 0.2), '#ffd23f', 28) + at3(cam, new THREE.Vector3(46, 3.4, -3), 'BEHIND ARMOUR', kin(t, ha - 0.1), '#9fe0ff', 28) + lower('A FLAMETHROWER THAT CAN REACH A CAVE', 'WHAT THE MARINES NEEDED', kin(t, 0.3), '#ffd23f');
+      return { gfx: g, night: 0, bloom: 0.9, exposure: 1.0 };
+    };
+  } else {   // 'flame': the flame tank's stream splashes round the rock, into the mouth, and rolls deep inside
+    const tk = tank(scene, { x: 20, z: 0.6, ry: Math.PI }); const noz = new THREE.Vector3(20 - 4.3, 2.25, 0.6);
+    const fs = fstream(scene, noz, MOUTH.clone().add(new THREE.Vector3(0.2, 0.3, -0.2)), { n: 110, up: 1.6, size: 1.1 });
+    const deep = glowLine(TUNP.map(([x, y]) => new THREE.Vector3(x, y, 0.2)), 0xff7a1a, 0.42, 200); deep.material.transparent = true; deep.material.opacity = 0.85; scene.add(deep);
+    const fires = TUNP.slice(0, 5).map(([x, y], i) => fireAt(scene, new THREE.Vector3(x, y - 0.1, 0.4), 8, 0.9, i + 2)); const splash = fireAt(scene, MOUTH.clone().add(new THREE.Vector3(0.6, 0.0, 0)), 12, 1.6, 9);
+    R.update = t => {
+      const L = p.dur, h0 = hit('iwo05.l9'), hc = hit('iwo05.l9@corner'), hm = hit('iwo05.l9@mouth'), hd = hit('iwo05.l9@deep'); const k = t / L;
+      camAt(cam, [lerp(13, 8, k), lerp(5, 5.5, k), lerp(19, 15, k)], [lerp(5, -1, k), 3.4, 0]);
+      fs.set(t - (h0 - 0.2), 1, t > h0 - 0.2 ? 1 : 0); splash.set(rg(t, hc - 0.4, hc), t);
+      grow(deep, rg(t, hm - 0.2, hd + 0.6)); fires.forEach((f, i) => f.set(rg(t, hm + i * 0.3 - 0.2, hm + i * 0.3 + 0.2), t));
+      const g = at3(cam, MOUTH.clone().add(new THREE.Vector3(1.4, 1.2, 0)), 'AROUND THE ROCK', kin(t, hc - 0.2), '#ff8a2a', 26) + at3(cam, TP(TUNP, 0.7).setY(4.3), 'DEEP INSIDE', kin(t, hd - 0.2), '#ffd23f', 28);
+      return { gfx: g, night: 0.25, bloom: 1.2, exposure: 1.0 };
+    };
+  }
+  return { scene, camera: cam, update: R.update };
+};
+const face = (o, from, to) => { o.rotation.y = -Math.atan2(to.z - from.z, to.x - from.x); };
+B.range = ({ makeStage, p }) => {   // ch5: the flame gun throws burning fuel more than a hundred yards (a backpack flamethrower beside it for scale)
+  const scene = outdoor(makeStage, { dusk: true }), cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 500); groundPatch(scene, 260, 0x3a3128, 0.25);
+  const tk = tank(scene, { x: -50, z: 0, ry: 0 }); const noz = new THREE.Vector3(-50 + 4.3, 2.25, 0);
+  const YD = 0.9144, far = noz.clone().setX(noz.x + 110 * YD).setY(0.3); const fs = fstream(scene, noz, far, { n: 160, up: 11, size: 2.0 });
+  const man = guy(0x4fb6ff, 1); man.position.set(-50, 0, 9); scene.add(man); const fsm = fstream(scene, new THREE.Vector3(-49.3, 1.0, 9), new THREE.Vector3(-49.3 + 22 * YD, 0.2, 9), { n: 40, up: 1.2, size: 1.0, seed: 9 });
+  const ticks = []; for (let y = 0; y <= 110; y += 10) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.05, y % 50 ? 1.2 : 2.4), new THREE.MeshBasicMaterial({ color: 0xffd23f, toneMapped: false })); m.position.set(noz.x + y * YD, 0.06, 4.5); scene.add(m); ticks.push([m, y]); }
+  const line = new THREE.Mesh(new THREE.BoxGeometry(110 * YD, 0.04, 0.15), new THREE.MeshBasicMaterial({ color: 0xffd23f, toneMapped: false })); line.position.set(noz.x + 55 * YD, 0.05, 4.5); scene.add(line);
+  const land = fireAt(scene, far.clone(), 14, 3.5, 3);
+  return { scene, camera: cam, update(t) {
+    const L = p.dur, hh = hit('iwo05.l8@hundred'), h0 = hit('iwo05.l8'); const k = t / L;
+    camAt(cam, [lerp(-40, -14, k), lerp(14, 18, k), lerp(72, 80, k)], [lerp(-24, 0, k), 4, 0]);
+    const ks = rg(t, h0, hh + 0.2); fs.set(t - h0, eo(ks), t > h0 ? 1 : 0); fsm.set(t - h0 - 0.3, 1, t > h0 + 0.3 ? 1 : 0); land.set(rg(t, hh + 0.1, hh + 0.5), t);
+    const yd = Math.round(110 * eo(ks)); line.scale.x = Math.max(0.001, eo(ks)); line.position.x = noz.x + 55 * YD * eo(ks); ticks.forEach(([m, y]) => m.visible = y <= yd);
+    let g = big(yd >= 100 ? '100+ YARDS' : `${yd} YARDS`, kin(t, h0 + 0.2), 'BURNING, THICKENED FUEL', 40, '#ff8a2a');
+    g += at3(cam, new THREE.Vector3(-48, 2.6, 9), 'BACKPACK FLAMETHROWER', kio(t, h0 + 0.6, h0 + 2.2), '#4fb6ff', 22);
+    return { gfx: g, night: 0.2, bloom: 1.1, exposure: 1.05 };
+  } };
+};
+B.team = ({ makeStage, p }) => {   // ch6 from above: Shermans keep heads down, riflemen guard, the flame tank fires
+  const scene = outdoor(makeStage), cam = new THREE.PerspectiveCamera(34, W / H, 0.1, 500); groundPatch(scene, 200, 0x463c32, 0.5); rocks(scene, 40, [-40, 40, -40, -18], 3); rocks(scene, 20, [-45, -20, -10, 30], 5); rocks(scene, 20, [20, 45, -10, 30], 7);
+  const bunk = new THREE.Group(); const conc = new THREE.MeshStandardMaterial({ color: 0x6a6560, roughness: 1, bumpMap: SURF[1], bumpScale: 3 });
+  const bb = new THREE.Mesh(new THREE.BoxGeometry(7, 2.6, 5), conc); bb.position.y = 1.3; bb.castShadow = bb.receiveShadow = true; bunk.add(bb);
+  const slit = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.45, 0.2), new THREE.MeshBasicMaterial({ color: 0x050505 })); slit.position.set(0, 1.7, 2.52); bunk.add(slit); bunk.position.set(0, 0, -24); scene.add(bunk);
+  const BK = new THREE.Vector3(0, 1.7, -21.5);
+  const s1 = tank(scene, { x: -16, z: 4 }), s2 = tank(scene, { x: 16, z: 4 }); face(s1, s1.position, BK); face(s2, s2.position, BK);
+  const ft = tank(scene, { x: 0, z: 16 }); face(ft, ft.position, BK); const ring0 = ring(0xff7a1a, 3.4); scene.add(ring0);
+  const tr = [s1, s2].flatMap((s, j) => [0, 1, 2].map(i => [tracer(scene, s.position.clone().setY(2.3).add(BK.clone().sub(s.position).setY(0).normalize().multiplyScalar(4.5)), BK.clone().add(new THREE.Vector3((i - 1) * 1.2, 0, 0)), 0xffd080, 4), j * 0.33 + i * 0.21]));
+  const hitsB = [0, 1, 2].map(i => sparkBurst(scene, BK.clone().add(new THREE.Vector3((i - 1) * 1.2, 0, 0.3)), [0, 0.4, 1], { n: 40, len: 1.4, seed: i + 2 }));
+  const men = []; for (let i = 0; i < 6; i++) { const g = guy(0x4fb6ff, 1.6); scene.add(g); men.push([g, [(i % 3 - 1) * 5.5, (i < 3 ? -1 : 1) * 3.5 + 2]]); }
+  const foe = guy(0xff3b30, 1.6); scene.add(foe); const shot = tracer(scene, new THREE.Vector3(), new THREE.Vector3(), 0xbfe6ff, 2);
+  const smk = puffs(scene, BK.clone(), 10, 2.2, 0x6a625a, 2);
+  const fa = new THREE.Vector3(); const fs = fstream(scene, fa, BK.clone(), { n: 120, up: 2.2, size: 1.6 }); const bf = fireAt(scene, BK.clone().add(new THREE.Vector3(0, 0, 0.6)), 14, 2.6, 4);
+  return { scene, camera: cam, update(t) {
+    const L = p.dur, h5 = hit('iwo06.l5'), h6 = hit('iwo06.l6'), h7 = hit('iwo06.l7'), hfi = hit('iwo06.l7@fired'), hr = hit('iwo06.l7@rolled');
+    const k = t / L; const a = lerp(0.9, 1.35, k); camAt(cam, [Math.cos(a) * lerp(30, 22, eio(rg(t, h7 - 0.5, h7 + 1.5))), lerp(27, 15, eio(rg(t, h7 - 0.5, h7 + 1.5))), Math.sin(a) * 28 + 8], [0, 0, lerp(0, -10, eio(rg(t, h7, hfi)))]);
+    const adv = eio(rg(t, hr - 0.2, hfi - 0.2)); ft.position.z = lerp(16, 2, adv); ring0.position.set(ft.position.x, 0.08, ft.position.z); ring0.material.opacity = 0.7 + 0.3 * Math.sin(t * 5);
+    tr.forEach(([x, d0]) => { const ph = t - h5 - d0; x.set(ph > 0 && ph < (h7 - h5) ? (ph % 0.9) / 0.35 : 2); }); hitsB.forEach((s, i) => { const ph = t - h5 - 0.35 - i * 0.21; s.set(ph > 0 && ph < (h7 - h5) ? ph % 0.9 : -1); }); smk.set(t - h5 - 0.4);
+    men.forEach(([g, [dx, dz]], i) => { g.position.set(ft.position.x + dx + Math.sin(t * 2 + i) * 0.2, 0, ft.position.z + dz); g.lookAt(g.position.x * 2, 0, g.position.z + (i < 3 ? -6 : 6)); });
+    const fk = eio(rg(t, h6 + 0.1, h6 + 2.0)); foe.position.set(lerp(-30, -14, fk), 0, lerp(-6, 6, fk)); foe.rotation.z = rg(t, h6 + 2.1, h6 + 2.4) * 1.5; foe.visible = t < h7 + 0.5;
+    const gun = men[0][0].position.clone().setY(1.4); shot.set(rg(t, h6 + 1.85, h6 + 2.05)); shot.l.geometry.attributes.position.setXYZ(0, gun.x, gun.y, gun.z); shot.l.geometry.attributes.position.setXYZ(1, foe.position.x, 1.2, foe.position.z); shot.l.geometry.attributes.position.needsUpdate = true;
+    fa.copy(ft.position).add(BK.clone().sub(ft.position).setY(0).normalize().multiplyScalar(4.3)).setY(2.25); fs.set(t - hfi, 1, t > hfi ? 1 : 0); bf.set(rg(t, hfi + 0.3, hfi + 0.9), t);
+    let g = at3(cam, s1.position.clone().setY(4), 'SHERMANS: KEEP THEIR HEADS DOWN', kio(t, h5, h7 - 0.2), '#ffd23f', 22) + at3(cam, men[0][0].position.clone().setY(3), 'RIFLEMEN: GUARD THE TANK', kio(t, h6, h7 - 0.2), '#4fb6ff', 22);
+    g += at3(cam, ft.position.clone().setY(4.5), 'FLAME TANK', kin(t, h7 - 0.2), '#ff7a1a', 24) + lower('ONE TEAM', 'TANKS + RIFLEMEN', kio(t, 0.2, h5 - 0.2), '#ffd23f');
+    return { gfx: g, night: 0, bloom: 0.9, exposure: 1.0 };
+  } };
+};
+B.threats = ({ makeStage, p }) => {   // ch7: how the Japanese answered: hidden anti-tank guns, mines in soft sand, men with charges
+  const scene = outdoor(makeStage), cam = new THREE.PerspectiveCamera(34, W / H, 0.1, 500); groundPatch(scene, 200, 0x2c2826, 0.35); rocks(scene, 26, [-10, 14, 12, 24], 9, 0x3e3630); rocks(scene, 14, [-30, -8, -20, 10], 4, 0x3e3630);
+  const tk = tank(scene, { x: 0, z: 0 }); const atg = new THREE.Group(); const am = new THREE.MeshStandardMaterial({ color: 0x5a5a48, roughness: 0.8 }); const sh = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.0, 0.12), am); atg.add(sh); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 2.4, 10), am); b.rotation.x = Math.PI / 2; b.position.set(0, 0.2, -1.1); atg.add(b); atg.position.set(1.5, 0.6, 15); atg.lookAt(0, 0.6, 0); scene.add(atg);
+  const muz = muzzle(scene, new THREE.Vector3(1.4, 0.85, 12.8), new THREE.Vector3(0, 0, -1), 0.8); const tr = tracer(scene, new THREE.Vector3(1.4, 0.85, 12.8), new THREE.Vector3(0.3, 1.2, 1.3), 0xffd080, 3); const sp = sparkBurst(scene, new THREE.Vector3(0.3, 1.2, 1.35), [0, 0.3, 1], { n: 60, len: 1.6 });
+  const mines = []; for (let i = 0; i < 7; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.12, 20), new THREE.MeshStandardMaterial({ color: 0x4a4a40, emissive: 0xff2a10, emissiveIntensity: 0 })); m.position.set(7 + (i % 4) * 2.3, 0.02, -2.5 + Math.floor(i / 4) * 3.2 + (i % 2) * 0.8); scene.add(m); const r = ring(0xff3b30, 0.7); r.position.copy(m.position).setY(0.06); scene.add(r); mines.push([m, r]); }
+  const eng = guy(0x4fb6ff, 1); eng.rotation.x = 0.5; scene.add(eng); const bay = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.6, 6), new THREE.MeshStandardMaterial({ color: 0xc8c8c8, metalness: 0.8, roughness: 0.3 })); scene.add(bay);
+  const foe = guy(0xff3b30, 1); scene.add(foe); const box = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.35, 0.35), new THREE.MeshStandardMaterial({ color: 0x6a5a3a })); scene.add(box);
+  return { scene, camera: cam, update(t) {
+    const L = p.dur, h2 = hit('iwo07.l2'), hs = hit('iwo07.l2@side'), h3 = hit('iwo07.l3'), hb = hit('iwo07.l3@bayonets'), h4 = hit('iwo07.l4');
+    const ph = t < h3 - 0.15 ? 0 : t < h4 - 0.15 ? 1 : 2;
+    if (ph === 0) { const k = rg(t, 0, h3); camAt(cam, [lerp(6, 4, k), 2.4, lerp(26, 24, k)], [0, 1.2, 0]); }
+    else if (ph === 1) { const k = rg(t, h3, h4); camAt(cam, [lerp(22, 20, k), 4.5, lerp(7, 6, k)], [8, 0, -0.5]); }
+    else { const k = rg(t, h4, L); camAt(cam, [lerp(-4, -6, k), 2.2, lerp(-12, -11, k)], [0, 0.8, 0]); }
+    muz.set(t > hs - 0.3 && t < hs - 0.15 ? 1 : 0); tr.set(rg(t, hs - 0.3, hs - 0.05)); sp.set(t - hs);
+    mines.forEach(([m, r], i) => { const k = rg(t, h3 + 0.3 + i * 0.12, h3 + 0.5 + i * 0.12); m.material.emissiveIntensity = k * (0.6 + 0.4 * Math.sin(t * 6 + i)); const q = (t * 1.2 + i * 0.3) % 1; r.scale.setScalar(0.6 + q); r.material.opacity = (1 - q) * k; });
+    eng.position.set(lerp(12, 9.5, rg(t, h3, hb)), 0.3, 3.8); const pk = Math.sin(t * 7) * 0.5 + 0.5; bay.position.set(eng.position.x - 0.6 - pk * 0.3, 0.5, 3.3); bay.rotation.set(0.9, 0, 0.8);
+    const fk = eio(rg(t, h4, L - 0.3)); foe.position.set(lerp(-14, -2.2, fk), 0, lerp(-10, -1.4, fk)); foe.rotation.x = 1.25; foe.rotation.y = 0.9; box.position.copy(foe.position).add(new THREE.Vector3(0.6, 0.3, 0.3));
+    let g = ph === 0 ? at3(cam, atg.position.clone().setY(1.6), 'HIDDEN ANTI-TANK GUN', kin(t, 0.3), '#ff3b30', 26) + at3(cam, new THREE.Vector3(0.3, 2.4, 1.3), 'WAITS FOR THE SIDE', kin(t, hs), '#ffd23f', 24) : '';
+    if (ph === 1) g += at3(cam, new THREE.Vector3(9, 0.6, -1), 'MINES IN SOFT SAND', kin(t, h3 + 0.4), '#ff3b30', 26) + at3(cam, eng.position.clone().setY(2.0), 'FOUND WITH BAYONETS', kin(t, hb - 0.2), '#4fb6ff', 24);
+    if (ph === 2) g += at3(cam, foe.position.clone().setY(1.3), 'A MAN WITH A CHARGE', kin(t, h4 + 0.3), '#ff3b30', 26, 'READY TO DIE UNDER THE TRACKS');
+    return { gfx: g, night: 0, bloom: 0.7, exposure: 1.0 };
+  } };
+};
+B.armour = ({ p }) => {   // ch7: what the crews added: wooden planks (magnetic mines can't stick), concrete, sandbags + spare tracks
+  const scene = studio(0x0c0d10, 0x17181b), cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 200);
+  const key = new THREE.DirectionalLight(0xffe2c0, 2.6); key.position.set(6, 9, 7); key.castShadow = true; scene.add(key); const rim = new THREE.DirectionalLight(0x9fc4ff, 1.6); rim.position.set(-7, 4, -6); scene.add(rim);
+  const tk = tank(scene, {}); tk.updateMatrixWorld(true); const bx = new THREE.Box3().setFromObject(tk); const sz = bx.getSize(new THREE.Vector3());
+  const hw = sz.z / 2, fx = bx.max.x; const add = new THREE.Group(); tk.add(add);
+  const wood = new THREE.MeshStandardMaterial({ color: 0x8a6a44, roughness: 0.85 }), conc = new THREE.MeshStandardMaterial({ color: 0x8a8680, roughness: 1, bumpMap: SURF[1], bumpScale: 2 }), bag = new THREE.MeshStandardMaterial({ color: 0x9a8a62, roughness: 1 }), trk = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, metalness: 0.6, roughness: 0.6 });
+  const planks = []; for (const sd of [-1, 1]) for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.135, 0.06), wood); m.position.set(-0.2, 0.98 + i * 0.15, sd * (hw * 0.62)); m.castShadow = true; add.add(m); planks.push([m, sd, i]); }
+  const slabs = []; for (const [x, y, z, w, h, d, rx] of [[2.0, 1.45, 0, 0.12, 0.9, 2.3, 0], [-0.2, 2.03, 0, 3.2, 0.1, 2.0, 0]]) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), conc); m.position.set(x, y, z); m.rotation.z = x > 1 ? -0.95 : 0; add.add(m); slabs.push(m); }
+  const bags = []; for (let r = 0; r < 3; r++) for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.3, 4, 8), bag); m.rotation.x = Math.PI / 2; m.scale.set(1, 1, 0.75); m.position.set(1.65 - r * 0.22, 1.35 + r * 0.24, (i - 2) * 0.42 + (r % 2) * 0.2); add.add(m); bags.push(m); }
+  const links = []; for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.15, 0.55), trk); m.position.set(2.42, 0.95 - i * 0.0, (i - 2.5) * 0.4); m.rotation.z = -0.55; add.add(m); links.push(m); }
+  return { scene, camera: cam, update(t) {
+    const L = p.dur, h6 = hit('iwo07.l6@planks'), h7 = hit('iwo07.l7@concrete'), h8 = hit('iwo07.l8@sandbags'), h8b = hit('iwo07.l8@tracks');
+    const a = lerp(0.55, 1.05, t / L); camAt(cam, [Math.cos(a) * 10.5, lerp(3.6, 3.0, t / L), Math.sin(a) * 10.5], [0.2, 1.3, 0]);
+    planks.forEach(([m, sd, i]) => { const k = eo(rg(t, h6 - 0.3 + i * 0.08, h6 + 0.1 + i * 0.08)); m.position.z = sd * (hw * 0.62 + (1 - k) * 2.5); m.visible = k > 0; });
+    slabs.forEach((m, i) => { const k = eo(rg(t, h7 - 0.2 + i * 0.15, h7 + 0.3 + i * 0.15)); m.scale.setScalar(Math.max(0.001, k)); m.visible = k > 0; });
+    bags.forEach((m, i) => { const k = eo(rg(t, h8 - 0.3 + i * 0.04, h8 - 0.05 + i * 0.04)); m.visible = k > 0; m.position.y = 1.35 + Math.floor(i / 5) * 0.24 + (1 - k) * 2; });
+    links.forEach((m, i) => { const k = eo(rg(t, h8b - 0.2 + i * 0.05, h8b + 0.1 + i * 0.05)); m.visible = k > 0; m.scale.setScalar(Math.max(0.001, k)); });
+    let g = lower('MAGNETIC MINES CAN\'T STICK', 'WOODEN PLANKS', kio(t, h6, h7 - 0.6), '#c8a070') + lower('A THICK LAYER', 'CONCRETE', kio(t, h7, h8 - 0.6), '#d0d0d0') + lower('AS EXTRA ARMOUR', 'SANDBAGS + SPARE TRACKS', kin(t, h8), '#ffd23f');
+    return { gfx: g, night: 0, bloom: 0.3, exposure: 1.1 };
+  } };
+};
+B.fuel = ({ p }) => {   // ch8: up to ten thousand gallons of fuel a day: 182 drums pile up
+  const scene = studio(0x0d0b09, 0x1a1714), cam = new THREE.PerspectiveCamera(32, W / H, 0.1, 200);
+  const key = new THREE.DirectionalLight(0xffe0b0, 2.4); key.position.set(-6, 10, 8); key.castShadow = true; key.shadow.camera.left = key.shadow.camera.bottom = -12; key.shadow.camera.right = key.shadow.camera.top = 12; scene.add(key);
+  const N = 182, geo = new THREE.CylinderGeometry(0.29, 0.29, 0.88, 20), mats = [0x6a2a1e, 0x4a5236, 0x7a3a22].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55, metalness: 0.4 }));
+  const drums = []; let i = 0; for (let layer = 0; i < N; layer++) { const n = 13 - layer * 2; for (let r = 0; r < n && i < N; r++) for (let c = 0; c < Math.max(1, 9 - layer * 2) && i < N; c++, i++) { const m = new THREE.Mesh(geo, mats[i % 3]); m.castShadow = m.receiveShadow = true; const x = (r - (n - 1) / 2) * 0.62, z = (c - (Math.max(1, 9 - layer * 2) - 1) / 2) * 0.62; m.userData.p = [x, 0.44 + layer * 0.9, z]; scene.add(m); drums.push(m); } }
+  return { scene, camera: cam, update(t) {
+    const L = p.dur, hg = hit('iwo08.l9@gallons'), h0 = 0.2; const k = t / L; camAt(cam, [lerp(9.5, 8.0, k), lerp(5.2, 4.6, k), lerp(9.5, 8.4, k)], [0, 1.2, 0]);
+    const kk = rg(t, h0, hg); let n = 0; drums.forEach((m, j) => { const d0 = h0 + (hg - h0 - 0.4) * j / N; const q = eo(rg(t, d0, d0 + 0.35)); const [x, y, z] = m.userData.p; m.position.set(x, y + (1 - q) * 6, z); m.visible = q > 0; if (q > 0.6) n++; });
+    const gal = Math.min(10000, Math.round(n / N * 10000 / 50) * 50);
+    return { gfx: big(`${num(gal)} GALLONS`, kin(t, 0.15), 'OF FUEL IN A DAY · ONE DIVISION\'S FLAME TANKS', 40, '#ff8a2a'), night: 0, bloom: 0.4, exposure: 1.05 };
+  } };
+};
+B.dots = ({ p }) => {   // ch9: about 21,000 defenders; only 216 taken alive
+  const scene = darkScene(0x050608), cam = new THREE.PerspectiveCamera(34, W / H, 0.01, 200);
+  const N = 21000, cols = 210, pos = new Float32Array(N * 3), col = new Float32Array(N * 3); const alive = new Set(); let s = 3; const rn = () => (s = (s * 16807) % 2147483647) / 2147483647; while (alive.size < 216) alive.add(Math.floor(rn() * N));
+  for (let i = 0; i < N; i++) { const x = (i % cols) - cols / 2, y = Math.floor(i / cols) - 50; pos.set([x * 0.05, y * 0.05, 0], i * 3); col.set([1, 0.42, 0.2], i * 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.032, vertexColors: true, toneMapped: false })); scene.add(pts);
+  const ap = new Float32Array(216 * 3); [...alive].forEach((i, j) => ap.set(pos.slice(i * 3, i * 3 + 3), j * 3)); const ag = new THREE.BufferGeometry(); ag.setAttribute('position', new THREE.BufferAttribute(ap, 3));
+  const apts = new THREE.Points(ag, new THREE.PointsMaterial({ size: 0.12, map: glowTex(), color: 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); scene.add(apts);
+  return { scene, camera: cam, update(t) {
+    const L = p.dur, h21 = hit('iwo09.l5@twenty'), h216 = hit('iwo09.l5@two'), ha = hit('iwo09.l5@alive'); camAt(cam, [0, 0, lerp(7.6, 6.6, t / L)], [0, 0, 0]);
+    const show = rg(t, 0.1, h21 + 0.6), dim = eo(rg(t, h216 - 0.2, h216 + 0.8));
+    for (let i = 0; i < N; i++) { const on = i / N < show; const a = alive.has(i); const v = on ? (a ? 1 : 1 - dim * 0.93) : 0; col[i * 3] = a ? lerp(1, 1, dim) * v : v; col[i * 3 + 1] = (a ? lerp(0.42, 1, dim) : 0.42) * v; col[i * 3 + 2] = (a ? lerp(0.2, 1, dim) : 0.2) * v; }
+    g.attributes.color.needsUpdate = true; apts.material.opacity = dim;
+    const gx = dim < 0.5 ? big(num(21000 * eo(rg(t, 0.1, h21 + 0.6))), kin(t, 0.1), 'DEFENDERS', 30, '#ff8a46') : big('216', kin(t, h216), 'TAKEN ALIVE DURING THE BATTLE', 30, '#ffffff');
+    return { gfx: gx, night: 0, bloom: 0.6, exposure: 1.0 };
+  } };
+};
+B.row8 = ({ p }) => {   // ch1: only eight of these tanks landed on Iwo Jima (eight tanks in a row, each lights up as it is counted)
+  const scene = studio(0x090a0c, 0x141518), cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 300);
+  const key = new THREE.DirectionalLight(0xffe2c0, 1.4); key.position.set(-8, 12, 10); key.castShadow = true; key.shadow.camera.left = -40; key.shadow.camera.right = 40; key.shadow.camera.top = 20; key.shadow.camera.bottom = -20; scene.add(key);
+  const tks = [], glows = []; for (let i = 0; i < 8; i++) { const o = tank(scene, { x: i * 7.2 - 25.2, z: 0, ry: -Math.PI / 2 }); tks.push(o); const g = ring(0xff7a1a, 3.2); g.position.set(o.position.x, 0.03, 0); scene.add(g); const f = flare(scene, [o.position.x, 1.4, 3.6], 0xff8a30, 2.2, 14); glows.push([g, f]); }
+  return { scene, camera: cam, update(t) {
+    const L = p.dur, he = hit('iwo01.l6@eight'); const k = t / L; camAt(cam, [lerp(-30, -8, k), lerp(4.6, 5.4, k), lerp(17, 22, k)], [lerp(-18, 4, k), 1.4, 0]);
+    let n = 0; glows.forEach(([g, f], i) => { const d0 = 0.15 + i * (Math.max(0.8, he - 0.1) - 0.15) / 7; const q = eo(rg(t, d0, d0 + 0.25)); if (q > 0.5) n++; g.material.opacity = q * (0.7 + 0.3 * Math.sin(t * 4 + i)); f.material.opacity = q; f.userData.light.intensity = 14 * q; });
+    return { gfx: big(`${n}`, kin(t, 0.15), n === 8 ? 'FLAME TANKS LANDED ON IWO JIMA' : 'FLAME TANKS', 40, '#ff8a2a'), night: 0, bloom: 0.8, exposure: 1.1 };
+  } };
+};
+
 // footage shots: graphics only (transparent layer over real 1945 film, laid over by iwo/sample.py)
 const FILM = {
   airfield: t => tag(500, 395, 'AIRFIELD No. 1', eo(rg(t, hit('airfields', 1) - 0.2, hit('airfields', 1) + 0.2)), '#ffd23f', 28) + tag(895, 300, 'MOUNT SURIBACHI', eo(rg(t, 0.9, 1.3)), '#ffffff', 28),
@@ -350,7 +746,22 @@ const FILM = {
     return `<svg width="${W}" height="${H}" style="position:absolute;inset:0"><defs><filter id="g"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${s}</svg>` +
       ''; },
 };
-B.film = ({ which }) => { const scene = darkScene(0x000000), cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 200); camAt(cam, [0, 0, 5], [0, 0, 0]);
-  return { scene, camera: cam, update(t) { return { gfx: FILM[which](t), night: 0, bloom: 0, exposure: 1 }; } }; };
+// generic graphics over footage (full video): p.items with absolute times
+const fmtN = (f, n) => f.replace('{n}', num(n));
+FILM.items = (t, p) => { let g = '';
+  for (const it of p.items || []) { const a = at0(it.at), u = it.until != null ? at0(it.until) : 1e9;
+    if (it.type === 'lower') g += lower(it.txt, it.sub || '', kio(t, a, u), it.col || '#ffd23f');
+    else if (it.type === 'big') g += big(it.txt, kio(t, a, u), it.sub || '', it.top || 70, it.col || '#ffd23f');
+    else if (it.type === 'count') { const h = at0(it.hit); const n = (it.from || 0) + ((it.to) - (it.from || 0)) * eo(rg(t, a, h)); g += big(fmtN(it.fmt || '{n}', Math.round(n / (it.step || 1)) * (it.step || 1)), kio(t, a - 0.1, u), it.sub || '', it.top || 70, it.col || '#ffd23f'); }
+    else if (it.type === 'tag') g += tag(it.x, it.y, it.txt, kio(t, a, u), it.col || '#ffd23f', it.size || 28, it.sub || '');
+    else if (it.type === 'quote') { const k = kio(t, a, u); if (k > 0) g += `<div style="position:absolute;left:0;right:0;top:0;bottom:0;background:rgba(4,6,10,${0.55 * k})"></div><div style="position:absolute;left:150px;right:150px;top:200px;text-align:center;opacity:${k};${F}">
+      <div style="font-size:120px;line-height:0.6;color:#ffd23f">“</div><div style="font-size:50px;line-height:1.25;color:#fff;text-shadow:0 6px 22px #000">${it.lines.map((l, i) => `<span style="opacity:${eo(rg(t, at0(it.lt[i]) - 0.1, at0(it.lt[i]) + 0.4))}">${l}</span>`).join('<br>')}</div>
+      <div style="margin-top:26px;font-size:26px;color:#ffd23f;letter-spacing:4px;opacity:${eo(rg(t, a + 0.6, a + 1.1))}">${it.by}</div></div>`; }
+    else if (it.type === 'title') { const k = kio(t, a, u); if (k > 0) g += `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%, rgba(0,0,0,${0.15 * k}), rgba(0,0,0,${0.55 * k}))"></div><div style="position:absolute;left:0;right:0;top:250px;text-align:center;opacity:${k};transform:scale(${1.08 - 0.08 * eo(k)});${F}">
+      <div style="font-size:28px;color:#ffd23f;letter-spacing:10px">${it.sub || ''}</div><div style="font-size:112px;line-height:1;color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:0 10px 30px rgba(0,0,0,.8);margin-top:12px">${it.txt}</div></div>`; }
+  } return g; };
 
-export const SHOTS = PLANT.map(([a, b, kind, which]) => ({ start: a, end: b, cuts: [], build: ctx => B[kind]({ ...ctx, which }) }));
+B.film = ({ which, p }) => { const scene = darkScene(0x000000), cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 200); camAt(cam, [0, 0, 5], [0, 0, 0]);
+  return { scene, camera: cam, update(t) { return { gfx: FILM[which] ? FILM[which](t, p) : '', night: 0, bloom: 0, exposure: 1 }; } }; };
+
+export const SHOTS = PLANT.map(([a, b, kind, which, p]) => ({ start: a, end: b, cuts: (p && p.cuts) || [], build: ctx => { T0 = a; const s = B[kind]({ ...ctx, which, p: { dur: b - a, ...(p || {}) } }); const u = s.update; s.update = (t, g) => { T0 = a; return u(t, g); }; return s; } }));

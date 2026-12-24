@@ -97,7 +97,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
     for a, d, style, text in LABELS:
-        if a.split(':')[0].split('+')[0] not in LINES: continue
+        if os.environ.get('NOLABELS') or a.split(':')[0].split('+')[0] not in LINES: continue   # NOLABELS: v2 draws all labels in the engine
         t = at(a); ev.append(f"Dialogue: 0,{ass_time(t)},{ass_time(t + d)},{style},,0,0,0,,{{\\fad(250,300)}}{text}")
     open(os.path.join(W, 'labels.ass'), 'w').write(head + '\n'.join(ev) + '\n')
 
@@ -121,6 +121,7 @@ def main():
     with ThreadPoolExecutor(4) as ex: res = list(ex.map(lambda j: seg(*j), jobs))
     open(os.path.join(W, 'segs.txt'), 'w').write(''.join(f"file '{p}'\n" for p, _ in res))
     labels()
+    json.dump([dict(t0=j[1], t1=j[2], src=j[3], tin=j[4]) for j in jobs], open(os.path.join(W, 'rows.json'), 'w'))
     fonts = os.path.join(REPO, 'assets/fonts')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', os.path.join(W, 'segs.txt'),
                     '-vf', f"noise=alls=3:allf=t,vignette=PI/{8 if SHD else 6},ass={os.path.join(W, 'labels.ass')}:fontsdir={fonts},fade=t=in:st=0:d=0.4,fade=t=out:st={END - 1.6}:d=1.6",

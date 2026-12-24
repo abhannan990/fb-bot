@@ -26,7 +26,9 @@ def run(*a): subprocess.run(a, check=True)
 cmd = sys.argv[1]
 if cmd == 'timing':
     st, dur = starts(sys.argv[2]); hits = hits_of(sys.argv[2])
-    open(os.path.join(ENG, 'src/timing.js'), 'w').write(f'export const STARTS = {json.dumps(st)};\nexport const DUR = {dur};\nexport const HITS = {json.dumps(hits)};\n'); print(st, dur, hits)
+    KINDS = [['map'], ['film', 'airfield'], ['photo'], ['film', 'beach'], ['shore'], ['men'], ['film', 'dig'], ['tunnels'], ['tunnel'], ['suribachi'], ['film', 'arcs'], ['vow']]
+    plan = [[st[i], st[i + 1] if i + 1 < len(st) else dur, *KINDS[i]] for i in range(len(st))]
+    open(os.path.join(ENG, 'src/timing.js'), 'w').write(f'export const STARTS = {json.dumps(st)};\nexport const PLAN_T = {json.dumps(plan)};\nexport const DUR = {dur};\nexport const HITS = {json.dumps(hits)};\n'); print(st, dur, hits)
 elif cmd == 'film':
     W = sys.argv[2]; os.makedirs(W, exist_ok=True)
     from importlib import util

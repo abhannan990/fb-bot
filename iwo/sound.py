@@ -53,9 +53,11 @@ eng, can, hit, expl, dexp = (load(os.path.join(REC, f)) for f in ['engine_heavy.
 fire = load(os.path.join(REC, 'fire.ogg')); mg = load(os.path.join(OGA, 'lmg_fire01.mp3')); wind = load(os.path.join(OGA, 'wind_0.ogg'))
 clink = load(os.path.join(REC, 'clink.wav')); mh = [load(os.path.join(OGA, f'metal_hit_0{i}.ogg')) for i in (1, 2, 3)]; slam = load(os.path.join(OGA, 'metal_slam_01.ogg'))
 # ---- shot cues
+SKIP = [x for x in json.load(open(os.environ['PLANT'])) if x['kind'] != 'film'] if os.environ.get('PLANT') else []
 rows = sorted([(at(a), s, o) for a, s, t, o in PLAN if not isinstance(a, str) or a.split(':')[0].split('+')[0] in LINES or a in ('0',)], key=lambda r: r[0])
 for i, (t0, s, o) in enumerate(rows):
     t1 = rows[i + 1][0] if i + 1 < len(rows) else END; d = t1 - t0
+    if any(x['start'] - 0.05 <= t0 < x['end'] for x in SKIP): continue   # v2: our 3D shot replaces this footage (its sound comes from EXTRA)
     for k in o.get('fx', '').split():
         if k == 'flame': put(fx, roar(min(d, 4.0) + 0.3, 0.8), t0 + 0.05, fout=0.4); put(fx, fire, t0 + 0.3, 0.3, length=min(d, 3.5), fout=0.4)
         elif k == 'fire': loop(fx, fire, t0, t1, 0.28, 0.3)
@@ -70,6 +72,8 @@ for i, (t0, s, o) in enumerate(rows):
         elif k == 'swap': put(fx, slam, t0 + d * 0.45, 0.5); put(fx, mh[0], t0 + d * 0.2, 0.4); put(fx, mh[2], t0 + d * 0.8, 0.55); put(fx, clink, t0 + d * 0.85, 0.4)
         elif k == 'clank': put(fx, mh[1], t0 + 0.3, 0.4); put(fx, clink, t0 + 0.9, 0.3)
 loop(fx, wind, 0, END, 0.06, 1.0)    # air under everything
+if os.environ.get('EXTRA'):   # v2 sound design for 3D shots + graphics (iwo/full_sound.py), already balanced
+    ex = load(os.environ['EXTRA']) * float(os.environ.get('EXTRAV', '1.0')); put(fx, ex, 0.0, 1.0, fin=0.001, fout=0.5)
 # ---- music: (from, to, file, offset in file, gain); 2 s crossfades
 T = lambda c, a='': ch_start(c) if not a else at(a)
 MUS = [(0.0, T('iwo02'), 'tread_of_war.mp3', 0.0, 0.32),

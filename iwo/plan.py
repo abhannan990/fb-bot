@@ -16,20 +16,16 @@ PLAN = [
  ('iwo01.l9', 'S', 80.0, dict(fx='surf', z=(1.0, 1.1))),                        # Suribachi from the sea
  ('iwo01.l10', 'S', 986.0, {}),                                      # Marine at a cave mouth
  ('iwo01.l10:19', 'S', 1000.1, dict(fx='far', sp=0.6)),                        # smoke out of the cave
- # 2. the island
- ('iwo02.l1', 'S', 61.0, dict(z=(1.0, 1.15))),                       # relief model of Iwo Jima
- ('iwo02.l1:16', 'S', 36.0, dict(z=(1.0, 1.1))),                     # globe
- ('iwo02.l2', 'S', 1176.0, dict(fx='planes')),                                      # P-51s on the Iwo airfield
- ('iwo02.l3', 'IMG', 0, dict(img='kuribayashi.jpg', z=(1.0, 1.1), cy=0.25)),                     # Suribachi over the airfield
- ('iwo02.l4', 'S', 433.0, {}),                                       # landing ships on the empty beach
- ('iwo02.l5', 'S', 459.0, {}),
- ('iwo02.l6', 'S', 987.0, dict(z=(1.1, 1.2))),
- ('iwo02.l7', 'S', 826.0, dict(z=(1.0, 1.1), cx=0.3)),               # bare rock and craters
- ('iwo02.l8', 'S', 66.0, dict(z=(1.0, 1.06))),                       # Warner cutaway of the tunnels
- ('iwo02.l9', 'IMG', 0, dict(img='cave_blast.jpg', z=(1.0, 1.1), cy=0.3, fx='boom')),                                       # blast in a cave mouth
- ('iwo02.l10', 'S', 615.0, dict(z=(1.0, 1.15))),                     # Suribachi
- ('iwo02.l11', 'S', 818.0, dict(fx='wind', cx=0.8)),
- ('iwo02.l12', 'S', 1151.5, {}),                                     # pile of Japanese helmets
+ # 2. the island (v2, 24 Dec: mostly our 3D shots from reels3/iwolong; only these footage shots carry our graphics, times in the HD scan)
+ ('iwo02.l1-0.73', 'S', 1110.6, dict(hd=1)),                         # stand-in under the 3D map dive
+ ('iwo02.l2-0.13', 'S', 1110.6, dict(hd=1, fx='planes')),            # P-51 on airfield No. 1, Suribachi behind
+ ('iwo02.l3-0.13', 'S', 412.6, dict(hd=1)),                          # stand-in under the Kuribayashi photo
+ ('iwo02.l4-0.13', 'S', 412.6, dict(hd=1, fx='surf')),               # the empty beach ("he gave up the beaches")
+ ('iwo02.l5-0.13', 'S', 933.0, dict(hd=1)),                          # stand-in under 3D shots
+ ('iwo02.l7-0.13', 'S', 933.0, dict(hd=1)),                          # digging in heat and sulphur
+ ('iwo02.l8-0.13', 'S', 780.0, dict(hd=1)),                          # stand-in under 3D shots
+ ('iwo02.l11-0.13', 'S', 780.0, dict(hd=1, fx='far')),               # the hills (fire arcs drawn on top)
+ ('iwo02.l12-0.13', 'S', 780.0, dict(hd=1)),                         # stand-in under the vow
  # 3. the landing
  ('iwo03.l1', 'S', 119.5, dict(fx='planes')),                                       # Corsairs
  ('iwo03.l1:7', 'S', 95.0, dict(fx='guns')),                                     # battleship firing
