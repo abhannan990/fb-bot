@@ -1,0 +1,4 @@
+blob c5becaa158-ef3cb243-r previews/reels3/reflex-v1.mp4
+{"file": "reflex-v1.mp4", "dur": 29.25, "fps": 24.0, "frames": 702, "res_med": -0.73, "soft_frac": 0.0, "luma_med": 136.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.85, "noisy_frac": 0.0, "still_run_s": 0.62, "first_s_motion": 3.32, "first_s_cut": false, "shots": 5, "avg_shot_s": 5.85, "flicker_max": 17.1, "ui_text_frac": 0.026, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -15.3, "pass": true}
+PASS reflex-v1.mp4
+  - warn SLOW EDIT: average shot 5.85 s
