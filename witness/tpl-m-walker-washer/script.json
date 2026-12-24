@@ -1,0 +1,55 @@
+{
+ "title": "She Washed Clothes, Then Made a Million",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Dirty laundry paid her about a dollar a day.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Sarah Breedlove was an orphan at seven.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then her hair began falling out.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "She worked on a treatment, and took the name Madam C. J. Walker.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "She sold it door to door.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then she trained thousands of women to sell it too.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The washerwoman became America's first self-made woman millionaire.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
