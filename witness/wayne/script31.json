@@ -1,0 +1,68 @@
+{
+ "title": "He Sold 10% of Apple for $800.",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This man owned ten percent of Apple.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Twelve days later, he sold it for eight hundred dollars.",
+   "at": 3.2,
+   "post": 0.1
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Why? Because Steve Jobs had just borrowed fifteen thousand dollars.",
+   "at": 6.6,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "If Apple failed, the debt could land on Ron Wayne. He had a house, a car and savings to lose.",
+   "at": 10.6,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So he took his name off the contract.",
+   "at": 15.8,
+   "post": 0.12
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Today, that share could be worth hundreds of billions.",
+   "at": 18.6,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He still had the paper they all signed. He sold that too, for five hundred dollars.",
+   "at": 22.4,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Years later, it sold for one point six million.",
+   "at": 26.4,
+   "post": 0.35
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "He says he does not regret selling his share of Apple. He regrets selling the paper.",
+   "at": 29.6,
+   "post": 0.05
+  }
+ ]
+}
