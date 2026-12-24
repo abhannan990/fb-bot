@@ -431,7 +431,7 @@ for o in COL.objects:
 RN=bpy.data.collections.new('RN')
 for o in RT.objects:
     if o!=flo: RN.objects.link(o)
-for i,o in enumerate(TL): o.light_linking.receiver_collection=RT if i in(0,1,4,5) else RN; o.visible_camera=False
+for i,o in enumerate(TL): o.light_linking.receiver_collection=RT if i in(0,1) else RN; o.visible_camera=False
 EL=[o for o in COL.objects if o.type=='LIGHT' and o not in TL and o.parent!=ENG]
 sc.render.engine='CYCLES'; cy=sc.cycles; cy.device='CPU'; cy.samples=int(A.get('spp','32')); cy.use_adaptive_sampling=True; cy.adaptive_threshold=.03; cy.use_denoising=True; cy.denoiser='OPENIMAGEDENOISE'; cy.max_bounces=5; cy.diffuse_bounces=2; cy.glossy_bounces=4; cy.volume_bounces=0; cy.transparent_max_bounces=24; cy.sample_clamp_indirect=4; cy.caustics_reflective=False; cy.caustics_refractive=False
 sc.render.resolution_x=1080; sc.render.resolution_y=1920; sc.render.resolution_percentage=int(A.get('pct','100')); sc.render.film_transparent=False; sc.view_settings.view_transform=A.get('vt','Khronos_PBR_Neutral').replace('_',' '); sc.view_settings.look='AgX - Medium High Contrast' if A.get('vt','Khronos_PBR_Neutral')=='AgX' else 'None'; sc.view_settings.exposure=float(A.get('ev','0')); sc.render.fps=30; sc.render.use_persistent_data=True

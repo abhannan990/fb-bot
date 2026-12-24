@@ -1,1 +1,1 @@
-{"name":"crank3","scene":"scene2.py","parts":36,"frames":"list(range(857,898))+list(range(301,857,34))","args":"pct=100 spp=10"}
+{"name":"crank4","scene":"scene2.py","parts":36,"frames":"range(1,41)","args":"pct=100 spp=10"}
