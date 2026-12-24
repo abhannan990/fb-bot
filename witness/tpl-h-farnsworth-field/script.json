@@ -1,0 +1,61 @@
+{
+ "title": "A Farm Boy Saw Television in a Potato Field",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This field gave a boy the idea for television.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Philo Farnsworth was fourteen, working on a farm.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He looked at the rows, and imagined a picture cut into lines.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He drew the plan for his teacher.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "At twenty-one, he sent the first electronic picture, one single line.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then a giant company fought him over who invented it.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "But his teacher had kept that old drawing.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "It helped the farm boy win.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
