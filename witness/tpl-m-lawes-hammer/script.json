@@ -1,0 +1,55 @@
+{
+ "title": "He Looked for a Hammer and Found Roman Gold",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "One lost hammer led to a Roman fortune.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In nineteen ninety-two, a farmer dropped it in his field.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "His friend Eric Lawes came to help, with a metal detector.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Beep. Gold and silver coins, nearly fifteen thousand of them.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He stopped digging and reported it straight away.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The reward was over one and a half million pounds, and he shared it with the farmer.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And yes, they found the hammer.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
