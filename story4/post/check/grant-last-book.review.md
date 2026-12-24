@@ -1,0 +1,3 @@
+# grant-last-book blunder review (24 Dec 2026)
+Story complete: how did a former President with $80 left earn $450,000 from his last book? -> Grant trusted a young banker and lost his money in a swindle, then learned he had incurable throat cancer and his family would be left with almost nothing -> he wrote his memoirs through the pain, up to 10,000 words in one day, finished, and died seven days later -> it sold over 300,000 copies and his wife received $450,000 (back to the opening portrait: HIS LAST BOOK SAVED HIS FAMILY.).
+- Voice 31 (Qwen3 British narrator), all words right, +28.7 dB over the bed. 31.1 s.

@@ -1,0 +1,3 @@
+blob 1208492559-89eaf0fe-r previews/reels3/woolworth-cash.mp4
+{"file": "woolworth-cash.mp4", "dur": 30.88, "fps": 24.0, "frames": 741, "res_med": -0.7, "soft_frac": 0.0, "luma_med": 64.2, "dark_frac": 0.043, "black_run_s": 0.12, "noise_med": 2.72, "noisy_frac": 0.003, "still_run_s": 0.04, "first_s_motion": 3.29, "first_s_cut": false, "shots": 14, "avg_shot_s": 2.21, "flicker_max": 20.2, "ui_text_frac": 0.109, "text_cut_frac": 0.012, "lufs": -14.2, "start_db": -16.0, "pass": true}
+PASS woolworth-cash.mp4
