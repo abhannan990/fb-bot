@@ -1,0 +1,55 @@
+{
+ "title": "His Own Brother Wanted His Lottery Money",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This ring turned into sixteen million dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Bud Post had two dollars and forty-six cents in the bank.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So he pawned a ring, and forty dollars went on lottery tickets.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "In nineteen eighty-eight, he hit the jackpot.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Within three months, he owed half a million.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then his own brother hired a man to kill him.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He ended up on food stamps, and said he was happier when he was broke.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
