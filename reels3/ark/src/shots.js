@@ -206,8 +206,8 @@ function s_stack({ makeStage, W, H }) {
 // 7 the Savio, October 1944
 function s_savio({ makeStage, W, H }) {
   const w = river(makeStage, { az: 2.9, seed: 12, sun: 2.0, clear: [...CL, [16, 8, 9], [-14, 9, 8]] }), A = ark(w.scene), T = [0, 1, 2, 3].map(() => sher(w.scene)), c = cam(46), d = D(7), t2 = WD('top@l8', 7, 0.55) - 0.15, du = dust(w.scene, 20, 7);
-  return { scene: w.scene, camera: c, update(t) { TT = t; w.tick(t + 1); A.go(hAt, 0); A.ramp(0, 1, DN); A.ramp(1, 1, DN); const X = 9 + t * 2.3; T.forEach((S, i) => S.go(road, X - i * 8.8, 0, 0.012 * Math.sin(t * 21 + i))); du(t, X, TOP, 0, 1); const u = easeInOut(range(t, 0, t2)), q = range(t, t2, d); if (t < t2) place(c, [lerp(13, 11.5, u), lerp(8.4, 7.2, u), lerp(14.5, 13.5, u)], [lerp(1.0, 0.4, u), 0.8, 0]); else place(c, [lerp(4.6, 3.4, q), lerp(1.25, 1.45, q), lerp(8.0, 9.4, q)], [lerp(0.6, 0.2, q), lerp(0.7, 0.9, q), 0]); addShake(c, t, 0.08, 8);
-    return LOOK({ gfx: t < t2 ? HOOK(W, H, t + 0.1, 'SAVIO RIVER<br>OCTOBER 1944', '#ffffff') : HOOK(W, H, t - t2, 'A TANK<br>WITH NO GUN') }); } };
+  return { scene: w.scene, camera: c, update(t) { TT = t; w.tick(t + 1); A.go(hAt, 0); A.ramp(0, 1, DN); A.ramp(1, 1, DN); const X = 9 + t * 2.3; T.forEach((S, i) => S.go(road, X - i * 8.8, 0, 0.012 * Math.sin(t * 21 + i))); du(t, X, TOP, 0, 1); const u = easeInOut(range(t, 0, t2)), q = range(t, t2, d); if (t < t2) place(c, [lerp(13, 11.5, u), lerp(8.4, 7.2, u), lerp(14.5, 13.5, u)], [lerp(1.0, 0.4, u), 0.8, 0]); else place(c, [lerp(4.6, 3.4, q), lerp(1.25, 1.45, q), lerp(8.0, 9.4, q)], [lerp(0.6, 0.2, q), lerp(1.15, 1.35, q), 0]); addShake(c, t, 0.08, 8);
+    return LOOK({ gfx: t < t2 ? HOOK(W, H, t + 0.1, 'SAVIO RIVER<br>OCTOBER 1944', '#ffffff') : HOOK(W, H, t - t2, 'THE BRIDGE<br>IS A TANK') }); } };
 }
 const BUILD = [s_hook, s_why, s_turret, s_ramps, s_gap, s_over, s_stack, s_savio];
 const cutsOf = i => i === 1 ? [WD('tanks@l2', 1, 0.76) - 0.12] : i === 5 ? [WD('whole@l6', 5, 0.5) - 0.12] : i === 7 ? [WD('top@l8', 7, 0.55) - 0.15] : [];
