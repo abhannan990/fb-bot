@@ -1,0 +1,61 @@
+{
+ "title": "Why Coriander Tastes Like Soap to Some",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This herb tastes like soap to some people.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It's coriander, also called cilantro.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Its leaves hold smelly chemicals called aldehydes.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Some soaps contain very similar ones.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Most of what you taste is really smell.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "And your nose has hundreds of tiny smell detectors, built by your genes.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "One version seems to pick up that soapy smell far more strongly.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So you're not fussy, you just have a different nose.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
