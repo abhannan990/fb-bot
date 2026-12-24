@@ -1,0 +1,73 @@
+// Pro Sketchfab soldiers (Mixamo skeleton) driven by our CMU/Kimodo/Quaternius mocap library (20 Dec 2026).
+// "WW2 Panzergrenadier 2k" by britdawgmasterfunk (CC BY) re-dressed as a US soldier: uniform atlas re-dyed olive drab,
+// German scrim + helmet + pouches hidden, a code M1 helmet on the Head bone.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { loadBVH, makeRig } from './mocap.js';
+
+const MAP = { Hips: 'Hips', Spine: 'LowerBack', Spine1: 'Spine', Spine2: 'Spine1', Neck: 'Neck', Head: 'Head',
+  LeftShoulder: 'LeftShoulder', LeftArm: 'LeftArm', LeftForeArm: 'LeftForeArm', LeftHand: 'LeftHand',
+  RightShoulder: 'RightShoulder', RightArm: 'RightArm', RightForeArm: 'RightForeArm', RightHand: 'RightHand',
+  LeftUpLeg: 'LeftUpLeg', LeftLeg: 'LeftLeg', LeftFoot: 'LeftFoot', LeftToeBase: 'LeftToeBase',
+  RightUpLeg: 'RightUpLeg', RightLeg: 'RightLeg', RightFoot: 'RightFoot', RightToeBase: 'RightToeBase' };
+const GL = {}, CL = {};
+export async function loadPros(names, clips = {}) {
+  for (const n of names) if (!GL[n]) GL[n] = await new GLTFLoader().loadAsync(`./assets/${n}.glb`);
+  for (const k in clips) CL[k] = await loadBVH(clips[k]);
+  if (!CLEAN) CLEAN = await new THREE.TextureLoader().loadAsync('./assets/pz_tunic_clean.png').catch(() => null);
+}
+let CLEAN = null;   // uniform atlas with the German eagle, collar tabs and sleeve chevron painted out (for British/US soldiers)
+const dyed = {};
+// re-dye grey-green wool to US olive drab; skin, leather, metal, eyes keep their colours
+function odTexture(tex, hue) {
+  const key = tex.uuid + hue; if (dyed[key]) return dyed[key];
+  const img = tex.image, c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height), a = d.data; const [R, G, B] = hue;
+  for (let i = 0; i < a.length; i += 4) { const r = a[i], g = a[i + 1], b = a[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    const skin = r > g + 18 && r > b + 30; const dark = mx < 40; if (skin || dark || mx - mn > 46) continue;
+    const l = (r * 0.3 + g * 0.55 + b * 0.15) / 128; a[i] = Math.min(255, R * l); a[i + 1] = Math.min(255, G * l); a[i + 2] = Math.min(255, B * l); }
+  x.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.flipY = tex.flipY; t.wrapS = tex.wrapS; t.wrapT = tex.wrapT; t.anisotropy = 8; return dyed[key] = t;
+}
+function m1Shell() {
+  const prof = [[0, 0.92], [0.3, 0.89], [0.55, 0.8], [0.76, 0.62], [0.88, 0.4], [0.94, 0.2], [1.02, 0.12], [1.25, 0.05], [1.42, -0.03], [1.44, -0.06]].map(([r, y]) => new THREE.Vector2(r, y));   // British steel helmet of 1916: shallow bowl, wide flat brim
+  const g = new THREE.LatheGeometry(prof, 64); const P = g.attributes.position;
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), rr = Math.hypot(x, z) || 1, sx = x / rr, cz = z / rr; const low = 1 - Math.min(1, Math.max(0, y / 0.9));
+    P.setY(i, y - 0.05 * sx * sx * low); }
+  g.computeVertexNormals();
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x55523a, roughness: 0.78, metalness: 0.2, side: THREE.DoubleSide })); m.castShadow = true; return m;
+}
+// opts: {who, height, hue [r,g,b] OD dye, helmet: 'm1'|'none'|'own', cap: true (tanker soft cap)}
+export function makePro(scene, opts = {}) {
+  const src = GL[opts.who || 'pzgren']; const m = SkeletonUtils.clone(src.scene); const g = new THREE.Group(); g.add(m);
+  const B = {}; let helmet = null;
+  m.traverse(o => { if (o.isBone) { const mm = o.name.match(/mixamorig:?([A-Za-z]+?)(_\d+)?$/); if (mm && MAP[mm[1]] && !B[MAP[mm[1]]]) B[MAP[mm[1]]] = o; }
+    if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; const mn = (o.material && o.material.name) || '';
+      if (/scrim|ammopouches/.test(mn)) o.visible = false;
+      if (/helmet/.test(mn)) { helmet = o; if (opts.helmet !== 'own') o.visible = false; }
+      if (/Material\.003/.test(mn) && o.material.map && opts.hue) { o.material = o.material.clone(); const src = (opts.clean !== false && CLEAN) ? { uuid: 'clean', image: CLEAN.image, flipY: o.material.map.flipY, wrapS: o.material.map.wrapS, wrapT: o.material.map.wrapT } : o.material.map; o.material.map = odTexture(src, opts.hue); }
+      if (o.material) { o.material = o.material.clone(); o.material.roughness = Math.max(0.6, o.material.roughness ?? 0.8); o.material.metalness = Math.min(0.1, o.material.metalness ?? 0); } } });
+  g.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(m); m.scale.multiplyScalar((opts.height || 1.78) / (bb.max.y - bb.min.y)); g.updateMatrixWorld(true);
+  // code helmet where the German one sat (same centre/size), parented to the Head bone
+  if (helmet && opts.helmet !== 'own' && opts.helmet !== 'none') {
+    const hb = new THREE.Box3().setFromObject(helmet), c = hb.getCenter(new THREE.Vector3()), s = hb.getSize(new THREE.Vector3());
+    const H = B.Head; if (opts.beret) {   // commando beret: soft flattened crown pulled to the right, leather band
+      const bw = new THREE.Group(); const cl = new THREE.MeshStandardMaterial({ color: opts.beret, roughness: 0.95 });
+      const crown = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), cl); crown.scale.set(s.x * 0.5, s.y * 0.13, s.z * 0.5); crown.position.set(-s.x * 0.08, s.y * 0.15, -s.z * 0.02); crown.rotation.z = 0.38; bw.add(crown);
+      const band = new THREE.Mesh(new THREE.TorusGeometry(1, 0.08, 8, 40), new THREE.MeshStandardMaterial({ color: 0x1c1610, roughness: 0.6 })); band.rotation.x = Math.PI / 2; band.scale.set(s.x * 0.395, s.z * 0.42, s.y * 0.22); band.position.y = 0; bw.add(band);
+      const badge = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshStandardMaterial({ color: 0xc8b070, metalness: 0.9, roughness: 0.35 })); badge.scale.set(s.x * 0.06, s.y * 0.07, s.z * 0.02); badge.position.set(s.x * 0.15, s.y * 0.06, s.z * 0.4); bw.add(badge);
+      bw.traverse(o => { if (o.isMesh) { o.castShadow = true; o.userData.noClip = true; } }); bw.position.copy(c).add(new THREE.Vector3(0, s.y * (opts.beretY ?? 0.12), s.z * 0.02)); H.updateMatrixWorld(true); H.attach(bw); }
+    else { const sh = m1Shell(); if (opts.cap) { sh.material.color.set(0x3a3424); } if (opts.helmetColor) { sh.material = sh.material.clone(); sh.material.color.set(opts.helmetColor); }
+    const w = new THREE.Group(); w.add(sh); sh.scale.set(s.x * 0.47, s.y * 0.62, s.z * 0.44); sh.position.y = -s.y * 0.06;
+    w.position.copy(c); H.updateMatrixWorld(true); H.attach(w); } }
+  const FING = { L: [], R: [] }; m.traverse(o => { const f = o.isBone && o.name.match(/mixamorig:?(Left|Right)Hand(Index|Middle|Ring|Pinky)[123]/); if (f) FING[f[1][0]].push(o); });
+  const curl = (amt, side = 'LR') => { for (const k of side) for (const b of FING[k]) { b.userData.q0 = b.userData.q0 || b.quaternion.clone(); b.quaternion.copy(b.userData.q0).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), (k === 'L' ? 1 : -1) * amt * (opts.curlSign ?? 1))); } };
+  curl(opts.grip ?? 0.35);
+  for (const n in B) B[n].name = n;
+  const rig = makeRig(g, B); scene.add(g);
+  return { root: g, B, rig, curl,
+    pose(clip, t, o = {}) { rig.pose(CL[clip], t, o); g.updateMatrixWorld(true); },
+    headPos() { return B.Head.getWorldPosition(new THREE.Vector3()); },
+    hand(s = 'r') { return (s === 'l' ? B.LeftHand : B.RightHand).getWorldPosition(new THREE.Vector3()); } };
+}
+export const OD = [104, 100, 64], OD_DARK = [86, 82, 54];
