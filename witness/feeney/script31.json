@@ -1,0 +1,61 @@
+{
+ "title": "He Gave Away $8 Billion. His Watch Cost $10.",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This billionaire flew economy, with his papers in a plastic bag.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "His name was Chuck Feeney. He sold duty-free at airports, and it made him a fortune.",
+   "at": 4.0,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then, in nineteen eighty-four, he did something strange.",
+   "at": 9.0,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He secretly gave his whole share of the company to charity. About five hundred million dollars.",
+   "at": 12.4,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Not even his business partners knew.",
+   "at": 17.4,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He owned no car, and no house. His watch cost ten dollars.",
+   "at": 20.4,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "In the end, he gave away more than eight billion dollars.",
+   "at": 24.8,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "In twenty twenty, the money was finally gone. And that was the plan.",
+   "at": 28.8,
+   "post": 0.45
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "title": "Why This Woman Burned Her Money",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This woman is burning money. Because it is cheaper than wood.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Germany, nineteen twenty-three. The government kept printing money.",
+   "at": 4.0,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So prices ran away. In nineteen twenty-two, a loaf of bread cost a hundred and sixty marks.",
+   "at": 8.0,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "One year later, it cost two hundred billion.",
+   "at": 13.0,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Workers were paid twice a day, and ran to the shops before prices went up again.",
+   "at": 16.4,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Children built towers with bundles of cash.",
+   "at": 21.4,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "One dollar was worth four trillion marks.",
+   "at": 24.4,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Then came a new money, with twelve zeros cut off. And the old notes were just paper.",
+   "at": 27.4,
+   "post": 0.45
+  }
+ ]
+}
