@@ -25,6 +25,7 @@ if os.path.exists(TL):
     tl = {l['id']: l for l in json.load(open(TL))['lines']}
     starts = [0.0] + [round(round((tl[f'l{i + 1}']['start'] - 0.05) * 24) / 24, 4) for i in range(1, len(BEATS))]
     end = round(round((tl[f'l{len(BEATS)}']['end'] + 2.0) * 24) / 24, 4)
+    starts[2] = round(starts[2] + 8 / 24, 4)   # FAKE stays on screen a moment longer
     for i, b in enumerate(beats): b['start'] = starts[i]; b['dur'] = round((starts[i + 1] if i + 1 < len(beats) else end) - starts[i], 4)
     t = end
 json.dump({'story': 'twobill', 'res': [720, 1280], 'fps': 24, 'beats': beats}, open(os.path.join(H, 'shots.json'), 'w'), indent=1)

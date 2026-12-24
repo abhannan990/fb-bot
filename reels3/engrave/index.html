@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Rich or Broke - the banknote (engraved film)</title>
+<style>
+  @font-face { font-family: 'Play'; src: url('assets/play-lining.woff2') format('woff2'); font-weight: 900; }
+  @font-face { font-family: 'Lab'; src: url('assets/play-lining.woff2') format('woff2'); font-weight: 900; }
+  @font-face { font-family: 'Sans'; src: url('assets/inter9.woff2') format('woff2'); font-weight: 900; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 720px; height: 1280px; }
+  canvas { display: block; position: absolute; left: 0; top: 0; width: 720px; height: 1280px; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body><div id="stage"><canvas id="over"></canvas></div><script type="module" src="./src/main.js"></script></body>
+</html>

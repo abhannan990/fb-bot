@@ -1,0 +1,3 @@
+blob 4ca6d863df-f3a8ba6e-r previews/reels3/two-dollar-police.mp4
+{"file": "two-dollar-police.mp4", "dur": 30.29, "fps": 24.0, "frames": 727, "res_med": -0.74, "soft_frac": 0.139, "luma_med": 177.1, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 18.34, "noisy_frac": 0.993, "still_run_s": 0.54, "first_s_motion": 10.48, "first_s_cut": false, "shots": 1, "avg_shot_s": 30.29, "flicker_max": 49.4, "ui_text_frac": 0.016, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -14.4, "pass": true}
+PASS two-dollar-police.mp4
