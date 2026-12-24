@@ -1,10 +1,10 @@
 {
  "kind": "youtube#channel",
- "etag": "FCPC0AdzkCXUpZZQCC5b2T7AJqM",
+ "etag": "kgpATaVLACaeP0wcqlnmkAzRD0w",
  "id": "UCARAeYxxnu3EWMcYddZCgEA",
  "snippet": {
   "title": "Military Machines 3D",
-  "description": "How does a tank's armour stop a shell? How does a fighter jet turn so fast? Military Machines 3D explains the engineering inside tanks, jets, ships, submarines and radar, with clear 3D animation and real published specs.\n\nEducation only. No combat footage, and no glorifying of war.\n\nNew 3D reel every day.\n\nVisuals are 3D animation. Narration uses a synthetic voice.\n",
+  "description": "True military stories, told in 3D animation and real archive footage.\n\nThe tank that drove under a river. The tank that won a battle without its big gun. The small tricks that kept soldiers alive. Every video tells one story about the soldiers, tanks, weapons and machines behind it, from World War 2 to today.\n\nA new Short every few hours, and longer stories too.\n\nNarration uses a synthetic voice. We do not glorify war.",
   "customUrl": "@militarymachines3d",
   "publishedAt": "2026-12-10T08:25:14.985235Z",
   "thumbnails": {
@@ -27,7 +27,7 @@
   "defaultLanguage": "en",
   "localized": {
    "title": "Military Machines 3D",
-   "description": "How does a tank's armour stop a shell? How does a fighter jet turn so fast? Military Machines 3D explains the engineering inside tanks, jets, ships, submarines and radar, with clear 3D animation and real published specs.\n\nEducation only. No combat footage, and no glorifying of war.\n\nNew 3D reel every day.\n\nVisuals are 3D animation. Narration uses a synthetic voice.\n"
+   "description": "True military stories, told in 3D animation and real archive footage.\n\nThe tank that drove under a river. The tank that won a battle without its big gun. The small tricks that kept soldiers alive. Every video tells one story about the soldiers, tanks, weapons and machines behind it, from World War 2 to today.\n\nA new Short every few hours, and longer stories too.\n\nNarration uses a synthetic voice. We do not glorify war."
   },
   "country": "PK"
  },
@@ -46,8 +46,8 @@
  "brandingSettings": {
   "channel": {
    "title": "Military Machines 3D",
-   "description": "How does a tank's armour stop a shell? How does a fighter jet turn so fast? Military Machines 3D explains the engineering inside tanks, jets, ships, submarines and radar, with clear 3D animation and real published specs.\n\nEducation only. No combat footage, and no glorifying of war.\n\nNew 3D reel every day.\n\nVisuals are 3D animation. Narration uses a synthetic voice.\n",
-   "keywords": "\"military technology\" \"military engineering\" \"how tanks work\" \"fighter jets explained\" \"navy ships\" submarines radar \"defense technology\" \"3D animation\" \"engineering explained\"",
+   "description": "True military stories, told in 3D animation and real archive footage.\n\nThe tank that drove under a river. The tank that won a battle without its big gun. The small tricks that kept soldiers alive. Every video tells one story about the soldiers, tanks, weapons and machines behind it, from World War 2 to today.\n\nA new Short every few hours, and longer stories too.\n\nNarration uses a synthetic voice. We do not glorify war.",
+   "keywords": "\"military history\" \"military stories\" tanks",
    "defaultLanguage": "en",
    "country": "PK"
   },
@@ -55,5 +55,10 @@
    "bannerExternalUrl": "https://yt3.googleusercontent.com/AYeD-zgLg1FZ4Qecz9w5wZnKdy24b4-XyRlHxil7F7WWgyb5bTOl_XdQR6N9oHa0L9k450C9dw"
   }
  },
- "playlists": []
+ "playlists": [
+  [
+   "Military Stories",
+   6
+  ]
+ ]
 }
