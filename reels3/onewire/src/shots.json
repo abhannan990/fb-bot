@@ -1,0 +1,50 @@
+{
+ "story": "hunt",
+ "res": [
+  720,
+  1280
+ ],
+ "fps": 24,
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 4.0
+  },
+  {
+   "shot": 1,
+   "start": 4.0,
+   "dur": 3.2
+  },
+  {
+   "shot": 2,
+   "start": 7.2,
+   "dur": 3.6
+  },
+  {
+   "shot": 3,
+   "start": 10.8,
+   "dur": 4.4
+  },
+  {
+   "shot": 4,
+   "start": 15.2,
+   "dur": 4.8
+  },
+  {
+   "shot": 5,
+   "start": 20.0,
+   "dur": 3.0
+  },
+  {
+   "shot": 6,
+   "start": 23.0,
+   "dur": 5.0
+  },
+  {
+   "shot": 7,
+   "start": 28.0,
+   "dur": 4.4
+  }
+ ]
+}
