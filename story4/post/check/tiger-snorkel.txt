@@ -1,3 +1,5 @@
-blob 718e1fde5e-ca09a27f-r previews/reels3/tiger-snorkel.mp4
+blob 718e1fde5e-ef3cb243-r previews/reels3/tiger-snorkel.mp4
 {"file": "tiger-snorkel.mp4", "dur": 32.88, "fps": 24.0, "frames": 789, "res_med": -0.78, "soft_frac": 0.008, "luma_med": 137.1, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 2.26, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 5.56, "first_s_cut": false, "shots": 7, "avg_shot_s": 4.7, "flicker_max": 18.6, "ui_text_frac": 0.11, "text_cut_frac": 0.027, "lufs": -14.3, "start_db": -17.2, "pass": true}
 PASS tiger-snorkel.mp4
+  - warn SLOW EDIT: average shot 4.7 s
+  - warn FLICKER: brightness jump 18.6 without a cut
