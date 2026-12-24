@@ -16,9 +16,10 @@ const [PAC, KURI] = await Promise.all(['./assets/pacific.jpg', './assets/kuribay
 PAC.colorSpace = KURI.colorSpace = THREE.SRGBColorSpace; PAC.anisotropy = 8;
 
 // ---------- timeline (local seconds; line times from master.json minus 45.4) ----------
-import { STARTS, DUR } from './timing.js';   // written by iwo/sample.py from the chapter's voice timeline
-const KINDS = [['map'], ['film', 'airfield'], ['photo'], ['film', 'beach'], ['shore'], ['men'], ['film', 'dig'], ['tunnels'], ['cave'], ['suribachi'], ['film', 'arcs'], ['vow']];
+import { STARTS, DUR, HITS } from './timing.js';   // written by iwo/sample.py from the chapter's voice timeline
+const KINDS = [['map'], ['film', 'airfield'], ['photo'], ['film', 'beach'], ['shore'], ['men'], ['film', 'dig'], ['tunnels'], ['tunnel'], ['suribachi'], ['film', 'arcs'], ['vow']];
 export const PLANT = KINDS.map((k, i) => [STARTS[i], i + 1 < STARTS.length ? STARTS[i + 1] : DUR, ...k]);
+const hit = (name, i) => HITS[name] - STARTS[i];   // key word, in the shot's own seconds
 export const DURATION = DUR;
 export const FADES = [[-1, -0.5, -0.2, 0.5], [DURATION - 1.8, DURATION - 0.2, DURATION, DURATION + 1]];
 
@@ -182,7 +183,7 @@ B.shore = ({ makeStage }) => {   // the defence line leaves the beach and moves 
       d.position.set(p.x, hgt(p.x, p.z) + 0.04, p.z); d.visible = i % 2 === 0; d.lookAt(b.x, d.position.y, b.z); });
     arrows.forEach((a, i) => { const s = beach[i].clone().add(new THREE.Vector3(1.1, 0, 0.9)); const u = rg(t, 0.2 + i * 0.12, 1.6 + i * 0.12); const p = s.clone().lerp(beach[i], eo(u));
       a.position.set(p.x, 0.06, p.z); a.lookAt(beach[i].x, 0.06, beach[i].z); a.rotateX(Math.PI / 2); a.visible = u > 0; });
-    let g = big('NO FIGHT AT THE SHORE', eo(rg(t, 0.3, 0.7)), 'THE DEFENCE MOVED INTO THE HILLS', 40, '#ffffff');
+    const q = eo(rg(t, 0.8, 1.2)); let g = `<div style="position:absolute;left:70px;bottom:64px;${F}opacity:${q};transform:translateX(${(1 - q) * -40}px)"><div style="font-size:22px;color:#ff5a46;letter-spacing:4px">DEFENCE LINE</div><div style="font-size:40px;color:#fff;text-shadow:0 4px 14px #000">PULLED BACK INTO THE HILLS</div></div>`;
     return { gfx: g, night: 0, bloom: 0.5, exposure: 0.95 };
   } };
 };
@@ -199,21 +200,22 @@ B.men = ({}) => {   // x-ray island: 21,000 men go underground
   const pts = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffc44d, size: 0.035, toneMapped: false, transparent: true, opacity: 0.95 })); scene.add(pts);
   return { scene, camera: cam, update(t) {
     camAt(cam, [lerp(6.4, 5.8, t / 3.1), lerp(6.4, 5.4, t / 3.1), lerp(6.0, 5.4, t / 3.1)], [0, -0.2, 0.2]);
-    for (let i = 0; i < N; i++) { const k = eio(rg(t, 0.3 + (i % 50) * 0.02, 1.9 + (i % 50) * 0.02)); for (let j = 0; j < 3; j++) pos[i * 3 + j] = lerp(from[i][j], to[i][j], k); }
+    for (let i = 0; i < N; i++) { const k = eio(rg(t, 0.6 + (i % 50) * 0.02, 2.2 + (i % 50) * 0.02)); for (let j = 0; j < 3; j++) pos[i * 3 + j] = lerp(from[i][j], to[i][j], k); }
     g.attributes.position.needsUpdate = true;
-    const k = rg(t, 0.3, 2.6); const gx = big(num(21000 * eo(k)), eo(rg(t, 0.2, 0.5)), 'MEN WENT UNDERGROUND', 40);
+    const h = hit('thousand', 5); const k = rg(t, 0.2, h + 0.15); const gx = big(num(21000 * eo(k)), eo(rg(t, 0.1, 0.4)), 'MEN WENT UNDERGROUND', 40);
     return { gfx: gx, night: 0, bloom: 1.0, exposure: 1.0 };
   } };
 };
-B.tunnels = ({}) => {   // the network grows: 11 miles of tunnels
-  const scene = darkScene(0x061320), cam = new THREE.PerspectiveCamera(34, W / H, 0.02, 200); island(scene, true);
-  const lines = TUN.map(p => { const m = glowLine(p, 0xff8a2a, 0.018, 120); scene.add(m); return m; });
+B.tunnels = ({}) => {   // the network grows: 11 miles of tunnels (amber, old-map look: not the blue of the shot before)
+  const scene = darkScene(0x0d0804), cam = new THREE.PerspectiveCamera(34, W / H, 0.02, 200); const isl = island(scene, true);
+  isl.material.color.set(0xd08a3a); isl.material.opacity = 0.08; isl.userData.wire.material.color.set(0xe0a050); isl.userData.wire.material.opacity = 0.13;
+  const lines = TUN.map(p => { const m = glowLine(p, 0xffe9a8, 0.018, 120); scene.add(m); return m; });
   const lamps = TUN.map(p => { const r = ring(0xffd23f, 0.06); const q = p[0]; r.position.set(q.x, hgt(q.x, q.z) + 0.01, q.z); scene.add(r); return r; });
   return { scene, camera: cam, update(t) {
     const a = 0.75 + t * 0.09; camAt(cam, [Math.cos(a) * 7.6, 5.6, Math.sin(a) * 7.6], [0, -0.2, 0]);
-    lines.forEach((m, i) => grow(m, rg(t, 0.2 + (i % 9) * 0.12, 2.4 + (i % 9) * 0.12)));
+    const he = hit('eleven', 7); lines.forEach((m, i) => grow(m, rg(t, 0.1 + (i % 9) * 0.1, he - 0.9 + (i % 9) * 0.1)));
     lamps.forEach((r, i) => { const p = (t * 1.2 + i * 0.17) % 1; r.scale.setScalar(1 + p * 2); r.material.opacity = (1 - p) * rg(t, 0.3, 0.8); });
-    const k = rg(t, 0.2, 3.2); return { gfx: big(`${Math.round(11 * eo(k))} MILES`, eo(rg(t, 0.2, 0.5)), 'OF TUNNELS UNDER THE ISLAND', 40), night: 0, bloom: 1.2, exposure: 1.0 };
+    const k = rg(t, 0.1, he + 0.1); return { gfx: big(`${Math.round(11 * eo(k))} MILES`, eo(rg(t, 0.2, 0.5)), 'OF TUNNELS UNDER THE ISLAND', 40), night: 0, bloom: 1.2, exposure: 1.0 };
   } };
 };
 B.cave = ({}) => {   // one cave: 800 feet, 14 exits (a block of ground cut open)
@@ -248,7 +250,7 @@ B.suribachi = ({ makeStage }) => {   // Suribachi cut open: seven floors
   const sea2 = sea(scene, 0x0f2c3e); sea2.position.y = -0.02; const kl = new THREE.DirectionalLight(0xffd7a8, 2.2); kl.position.set(3, 4, 5); scene.add(kl);
   return { scene, camera: cam, update(t) {
     camAt(cam, [lerp(1.4, 0.4, t / 4.1), lerp(1.4, 1.0, t / 4.1), lerp(5.6, 4.6, eio(t / 4.1))], [0, 0.75, 0]);
-    let n = 0; floors.forEach((f, i) => { const k = eo(rg(t, 0.5 + (6 - i) * 0.3, 0.75 + (6 - i) * 0.3)); f.scale.x = Math.max(0.001, k); f.visible = k > 0; if (k > 0.5) n++; });
+    const hs = hit('seven', 9), st0 = Math.max(0.3, hs - 2.0); let n = 0; floors.forEach((f, i) => { const k = eo(rg(t, st0 + (6 - i) * (hs - st0) / 6.5, st0 + 0.25 + (6 - i) * (hs - st0) / 6.5)); f.scale.x = Math.max(0.001, k); f.visible = k > 0; if (k > 0.5) n++; });
     shaft.scale.y = Math.max(0.001, eo(rg(t, 0.3, 2.6))); shaft.position.y = 1.5 - 0.65 * shaft.scale.y;
     return { gfx: big(`${n} FLOORS DEEP`, eo(rg(t, 0.4, 0.8)), 'INSIDE MOUNT SURIBACHI', 40), night: 0, bloom: 1.0, exposure: 1.2 };
   } };
@@ -273,7 +275,7 @@ B.bunker = ({ makeStage }) => {   // dusk: a concrete pillbox, the gun slit, pus
     const g = q <= 0 ? '' : `<div style="position:absolute;left:0;right:0;top:90px;text-align:center;opacity:${q};${F}">
       <div style="font-size:30px;color:#ffd23f;letter-spacing:6px">THE VOW</div>
       <div style="font-size:72px;color:#fff;line-height:1.05;margin-top:12px;-webkit-text-stroke:4px #000;paint-order:stroke fill;text-shadow:0 8px 26px rgba(0,0,0,.8)">BEFORE YOU DIE,<br>KILL TEN OF THE ENEMY</div>
-      <div style="margin-top:18px;font-size:44px;color:#ff4b3a;letter-spacing:10px">${'|'.repeat(Math.min(10, Math.floor(rg(t, 2.6, 4.6) * 10 + 0.001)))}</div></div>`;
+      <div style="margin-top:18px;font-size:44px;color:#ff4b3a;letter-spacing:10px">${'|'.repeat(Math.min(10, Math.floor(rg(t, hit('kill', 11) - 0.2, hit('enemy', 11) + 0.6) * 10 + 0.001)))}</div></div>`;
     return { gfx: g, night: 0, bloom: 0.5, exposure: 1.0 };
   } };
 };
@@ -283,31 +285,70 @@ B.vow = ({}) => {   // the whole network glows red, slow push towards Suribachi:
   return { scene, camera: cam, update(t) {
     const k = eio(rg(t, 0, 6.4)); camAt(cam, [lerp(4.0, -0.6, k), lerp(4.4, 1.3, k), lerp(5.0, 3.6, k)], [lerp(0, SURI[0], k), 0, lerp(0, SURI[1], k)]);
     lines.forEach((m, i) => m.material.color.setRGB(1, 0.2 + 0.15 * Math.sin(t * 3 + i), 0.12));
-    const q = eo(rg(t, 0.4, 0.9)) * (1 - rg(t, 5.6, 6.2));
+    const q = eo(rg(t, hit('vow', 11) - 1.0, hit('vow', 11) - 0.5)) * (1 - rg(t, 5.0, 5.8));
     const g = q <= 0 ? '' : `<div style="position:absolute;left:0;right:0;top:70px;text-align:center;opacity:${q};${F}">
       <div style="font-size:30px;color:#ffd23f;letter-spacing:6px">EVERY SOLDIER'S VOW</div>
       <div style="font-size:72px;color:#fff;line-height:1.05;margin-top:12px;-webkit-text-stroke:4px #000;paint-order:stroke fill;text-shadow:0 8px 26px rgba(0,0,0,.8)">BEFORE YOU DIE,<br>KILL TEN OF THE ENEMY</div>
-      <div style="margin-top:18px;font-size:44px;color:#ff4b3a;letter-spacing:10px">${'|'.repeat(Math.min(10, Math.floor(rg(t, 2.6, 4.6) * 10 + 0.001)))}</div></div>`;
+      <div style="margin-top:18px;font-size:44px;color:#ff4b3a;letter-spacing:10px">${'|'.repeat(Math.min(10, Math.floor(rg(t, hit('kill', 11) - 0.2, hit('enemy', 11) + 0.6) * 10 + 0.001)))}</div></div>`;
     return { gfx: g, night: 0, bloom: 1.3, exposure: 1.0 };
+  } };
+};
+B.tunnel = ({}) => {   // inside: one cave, 800 feet, lantern light, sulphur haze; daylight shafts = the 14 exits, counted as we fly under them
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0e0b06); scene.fog = new THREE.FogExp2(0x2b2410, 0.16);
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(90, 8, 4), new THREE.MeshBasicMaterial({ color: 0x0e0b06, side: THREE.BackSide })); scene.add(sky); scene.userData.sky = sky;
+  scene.add(new THREE.HemisphereLight(0x8a7040, 0x100a05, 0.35));
+  const pts = []; for (let i = 0; i <= 40; i++) pts.push(new THREE.Vector3(Math.sin(i * 0.31) * 1.2, Math.sin(i * 0.17) * 0.25, -i * 1.6));
+  const path = new THREE.CatmullRomCurve3(pts), L = path.getLength();
+  const tg = new THREE.TubeGeometry(path, 400, 1.1, 24, false); const q = tg.attributes.position, nn = tg.attributes.normal;
+  for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i), z = q.getZ(i); const d = (fbm(x * 1.7 + z * 0.3, y * 1.7 + z * 0.9) - 0.45) * 0.55 + (fbm(x * 6, z * 6 + y * 6) - 0.45) * 0.12;
+    q.setXYZ(i, x - nn.getX(i) * d, y - nn.getY(i) * d + (nn.getY(i) > 0.7 ? 0 : 0), z - nn.getZ(i) * d); }
+  tg.computeVertexNormals();
+  scene.add(new THREE.Mesh(tg, new THREE.MeshStandardMaterial({ color: 0x6b5a40, roughness: 1, side: THREE.BackSide, bumpMap: SURF[1], bumpScale: 4 })));
+  const wood = new THREE.MeshStandardMaterial({ color: 0x4a3220, roughness: 0.9 });
+  const frames = [], lamps = [];
+  for (let i = 1; i < 34; i++) { const u = i / 34, p = path.getPointAt(u), tn = path.getTangentAt(u); const g = new THREE.Group(); g.position.copy(p); g.lookAt(p.clone().add(tn));
+    for (const x of [-0.82, 0.82]) { const post = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.7, 0.14), wood); post.position.set(x, -0.15, 0); g.add(post); }
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.16, 0.16), wood); beam.position.y = 0.72; g.add(beam); scene.add(g); frames.push(g);
+    if (i % 4 === 2) { const l = new THREE.PointLight(0xffa040, 6, 6, 1.6); l.position.set(0.62, 0.45, 0).applyMatrix4(g.matrixWorld.clone()); g.updateMatrixWorld(); l.position.copy(new THREE.Vector3(0.62, 0.45, 0.1).applyMatrix4(g.matrixWorld)); scene.add(l);
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffc070, toneMapped: false })); bulb.position.copy(l.position); scene.add(bulb); lamps.push(l); } }
+  const shafts = []; for (let i = 0; i < 14; i++) { const u = 0.12 + i * 0.055, p = path.getPointAt(u);
+    const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.55, 1.9, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff0c0, transparent: true, opacity: 0.05, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+    sh.position.set(p.x, p.y + 0.05, p.z); scene.add(sh);
+    const hole = new THREE.Mesh(new THREE.CircleGeometry(0.2, 20), new THREE.MeshBasicMaterial({ color: 0xfff6d8, toneMapped: false })); hole.position.set(p.x, p.y + 0.97, p.z); hole.rotation.x = Math.PI / 2; scene.add(hole);
+    const spot = new THREE.Mesh(new THREE.CircleGeometry(0.45, 24), new THREE.MeshBasicMaterial({ color: 0xffe7a8, transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending })); spot.position.set(p.x, p.y - 0.86, p.z); spot.rotation.x = -Math.PI / 2; scene.add(spot);
+    shafts.push([u, sh]); }
+  const dust = new THREE.BufferGeometry(), DP = new Float32Array(900 * 3); for (let i = 0; i < 900; i++) { const p = path.getPointAt(Math.random()); DP.set([p.x + (Math.random() - 0.5) * 1.6, p.y + (Math.random() - 0.5) * 1.4, p.z + (Math.random() - 0.5) * 1.6], i * 3); }
+  dust.setAttribute('position', new THREE.BufferAttribute(DP, 3)); scene.add(new THREE.Points(dust, new THREE.PointsMaterial({ color: 0xffd890, size: 0.02, transparent: true, opacity: 0.7 })));
+  const cam = new THREE.PerspectiveCamera(62, W / H, 0.02, 200);
+  return { scene, camera: cam, update(t) {
+    const hx = hit('exits', 8), u = 0.06 + 0.86 * eio(rg(t, 0, hx + 0.6)) * 0.95; const p = path.getPointAt(u), a = path.getPointAt(Math.min(1, u + 0.03));
+    cam.position.set(p.x, p.y - 0.12 + Math.sin(t * 2.1) * 0.02, p.z); cam.lookAt(a.x, a.y - 0.05, a.z); cam.rotateZ(Math.sin(t * 0.9) * 0.03);
+    let n = 0; shafts.forEach(([su]) => { if (su < u + 0.01) n++; });
+    lamps.forEach((l, i) => l.intensity = 6 * (0.85 + 0.15 * Math.sin(t * 13 + i * 2.7) * Math.sin(t * 7.3 + i)));
+    const he = hit('eight', 8), k = eo(rg(t, he - 0.1, he + 0.3));
+    const g = `<div style="position:absolute;right:70px;top:60px;text-align:right;${F}opacity:${k}"><div style="font-size:76px;color:#ffd23f;line-height:1;-webkit-text-stroke:4px #000;paint-order:stroke fill">800 FT</div>
+      <div style="font-size:26px;color:#fff;background:rgba(8,14,26,.8);padding:6px 14px;margin-top:8px;display:inline-block;letter-spacing:2px">ONE CAVE</div></div>
+      <div style="position:absolute;left:70px;bottom:60px;${F}"><div style="font-size:26px;color:#ffd23f;letter-spacing:4px">EXITS</div><div style="font-size:84px;color:#fff;line-height:1;-webkit-text-stroke:4px #000;paint-order:stroke fill">${Math.min(14, n)}</div></div>`;
+    return { gfx: g, night: 0, bloom: 0.9, exposure: 1.25 };
   } };
 };
 // footage shots: graphics only (transparent layer over real 1945 film, laid over by iwo/sample.py)
 const FILM = {
-  airfield: t => tag(500, 395, 'AIRFIELD No. 1', eo(rg(t, 0.3, 0.7)), '#ffd23f', 28) + tag(895, 300, 'MOUNT SURIBACHI', eo(rg(t, 0.9, 1.3)), '#ffffff', 28),
-  beach: t => { const k = eo(rg(t, 0.4, 0.8)), s = eo(rg(t, 1.6, 2.3)); return k <= 0 ? '' : `<div style="position:absolute;left:0;right:0;top:120px;text-align:center;opacity:${k};${F}">
+  airfield: t => tag(500, 395, 'AIRFIELD No. 1', eo(rg(t, hit('airfields', 1) - 0.2, hit('airfields', 1) + 0.2)), '#ffd23f', 28) + tag(895, 300, 'MOUNT SURIBACHI', eo(rg(t, 0.9, 1.3)), '#ffffff', 28),
+  beach: t => { const hb = hit('beaches', 3); const k = eo(rg(t, hb - 1.4, hb - 1.0)), s = eo(rg(t, hb - 0.05, hb + 0.35)); return k <= 0 ? '' : `<div style="position:absolute;left:0;right:0;top:120px;text-align:center;opacity:${k};${F}">
     <span style="position:relative;display:inline-block;font-size:96px;color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:0 8px 26px rgba(0,0,0,.7)">THE BEACHES
     <span style="position:absolute;left:-10px;top:50%;height:14px;width:${(100 + 3) * s}%;background:#ff3b30;box-shadow:0 0 20px #ff3b30;transform:rotate(-4deg)"></span></span>
     <div style="font-size:30px;color:#ffd23f;letter-spacing:4px;margin-top:6px;opacity:${s}">GIVEN UP</div></div>`; },
   dig: t => { const k = eo(rg(t, 0.2, 0.9)); return `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%, rgba(255,215,60,${0.0}) 30%, rgba(190,160,20,${0.3 * k}) 100%);mix-blend-mode:screen"></div>
     <div style="position:absolute;inset:0;background:rgba(220,190,40,${0.12 * k});mix-blend-mode:overlay"></div>` +
-    tag(410, 330, 'HEAT', eo(rg(t, 0.6, 1.0)), '#ff8a2a', 30) + tag(1030, 260, 'SULPHUR FUMES', eo(rg(t, 1.2, 1.6)), '#ffd23f', 30); },
+    tag(410, 330, 'HEAT', eo(rg(t, hit('sulphur', 6) - 0.7, hit('sulphur', 6) - 0.4)), '#ff8a2a', 30) + tag(1030, 260, 'SULPHUR FUMES', eo(rg(t, hit('sulphur', 6) - 0.1, hit('sulphur', 6) + 0.25)), '#ffd23f', 30); },
   arcs: t => { const pts = [[200, 330], [560, 300], [900, 320], [1120, 360]]; let s = '';
-    for (let i = 0; i < pts.length; i++) for (let j = 0; j < pts.length; j++) if (i !== j && Math.abs(i - j) <= 2) { const [a, b] = [pts[i], pts[j]]; const k = eo(rg(t, 0.4 + (i * 3 + j) * 0.12, 1.0 + (i * 3 + j) * 0.12));
+    for (let i = 0; i < pts.length; i++) for (let j = 0; j < pts.length; j++) if (i !== j && Math.abs(i - j) <= 2) { const [a, b] = [pts[i], pts[j]]; const h0 = hit('fire', 10) - 0.9; const k = eo(rg(t, h0 + (i * 3 + j) * 0.09, h0 + 0.5 + (i * 3 + j) * 0.09));
       const mx = (a[0] + b[0]) / 2, my = Math.min(a[1], b[1]) - 120 - Math.abs(i - j) * 40; const L = 1400;
       s += `<path d="M${a[0]},${a[1]} Q${mx},${my} ${b[0]},${b[1]}" stroke="#ff3b30" stroke-width="5" fill="none" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - k)}" opacity="0.9" filter="url(#g)"/>`; }
     pts.forEach(([x, y], i) => { const k = eo(rg(t, 0.2 + i * 0.1, 0.5 + i * 0.1)); s += `<circle cx="${x}" cy="${y}" r="${12 * k}" fill="#ff3b30" filter="url(#g)"/>`; });
     return `<svg width="${W}" height="${H}" style="position:absolute;inset:0"><defs><filter id="g"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${s}</svg>` +
-      big('EVERY HILL COVERED', eo(rg(t, 1.2, 1.6)), 'BY THE NEXT ONE', 40, '#ffffff'); },
+      ''; },
 };
 B.film = ({ which }) => { const scene = darkScene(0x000000), cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 200); camAt(cam, [0, 0, 5], [0, 0, 0]);
   return { scene, camera: cam, update(t) { return { gfx: FILM[which](t), night: 0, bloom: 0, exposure: 1 }; } }; };

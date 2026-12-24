@@ -12,11 +12,21 @@ def starts(vd):
     L = {l['id']: l for l in tl(vd)['lines']}
     st = [0.0] + [round(L[k]['start'] + LEAD - 0.25, 3) for k in SHOT_LINES[1:]]
     return st, round(L['l12']['end'] + LEAD + TAIL, 3)
+HITWORDS = dict(miles=('l1', 'miles'), airfields=('l2', 'airfields.'), sent=('l3', 'sent'), beaches=('l4', 'beaches.'), shore=('l5', 'shore.'), night=('l5', 'night.'),
+                thousand=('l6', 'thousand'), underground=('l6', 'underground.'), sulphur=('l7', 'sulphur'), eleven=('l8', 'eleven'), eight=('l9', 'eight'),
+                fourteen=('l9', 'fourteen'), exits=('l9', 'exits.'), seven=('l10', 'seven'), hidden=('l11', 'hidden.'), fire=('l11', 'fire'), vow=('l12', 'vow.'),
+                kill=('l12', 'kill'), ten=('l12', 'ten'), enemy=('l12', 'enemy.'))
+def hits_of(vd):   # key words -> video time (s), so numbers, cuts and sound hits land on the word
+    L = {l['id']: l for l in tl(vd)['lines']}; out = {}
+    for k, (lid, w) in HITWORDS.items():
+        ws = [x for x in L[lid]['words'] if x['w'].lower().strip(',') == w.lower().strip(',')]
+        if ws: out[k] = round(ws[0]['s'] + LEAD, 3)
+    return out
 def run(*a): subprocess.run(a, check=True)
 cmd = sys.argv[1]
 if cmd == 'timing':
-    st, dur = starts(sys.argv[2])
-    open(os.path.join(ENG, 'src/timing.js'), 'w').write(f'export const STARTS = {json.dumps(st)};\nexport const DUR = {dur};\n'); print(st, dur)
+    st, dur = starts(sys.argv[2]); hits = hits_of(sys.argv[2])
+    open(os.path.join(ENG, 'src/timing.js'), 'w').write(f'export const STARTS = {json.dumps(st)};\nexport const DUR = {dur};\nexport const HITS = {json.dumps(hits)};\n'); print(st, dur, hits)
 elif cmd == 'film':
     W = sys.argv[2]; os.makedirs(W, exist_ok=True)
     from importlib import util
@@ -45,7 +55,12 @@ elif cmd == 'join':
     open(os.path.join(W, 'parts.txt'), 'w').write(''.join(f"file '{p}'\n" for p in parts))
     run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', os.path.join(W, 'parts.txt'), '-vf', f'fade=t=in:st=0:d=0.4,fade=t=out:st={dur - 1.6}:d=1.6', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', os.path.join(W, 'video.mp4'))
     music = os.path.join(REPO, os.environ.get('MUSIC', 'reels3/sfx_oga/solemnmarch.ogg'))
-    run('ffmpeg', '-v', 'error', '-y', '-i', os.path.join(W, 'video.mp4'), '-i', os.path.join(vd, 'voice.flac'), '-stream_loop', '-1', '-i', music,
-        '-filter_complex', f"[1:a]adelay={int(LEAD*1000)}|{int(LEAD*1000)},apad,aformat=channel_layouts=stereo,asplit[v][k];[2:a]volume=0.6,afade=t=out:st={dur-2.2}:d=2.2[m0];[m0][k]sidechaincompress=threshold=0.02:ratio=6:attack=5:release=500[md];[v][md]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5[a]",
-        '-map', '0:v', '-map', '[a]', '-t', str(dur), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', os.path.join(W, 'sample.mp4'))
+    fx = os.path.join(W, 'fx.wav'); has_fx = os.path.exists(fx); vow = st[-1]   # sound-design bed from iwo/sample_sound.py (v2)
+    dip = f"volume='0.6*(1-0.75*between(t,{vow-0.4:.2f},{vow+1.6:.2f}))':eval=frame" if has_fx else 'volume=0.6'
+    fc = (f"[1:a]adelay={int(LEAD*1000)}|{int(LEAD*1000)},apad,aformat=channel_layouts=stereo,asplit=3[v][k][k2];[2:a]{dip},afade=t=out:st={dur-2.2}:d=2.2[m0];"
+          f"[m0][k]sidechaincompress=threshold=0.02:ratio=6:attack=5:release=500[md];")
+    if has_fx: fc += f"[3:a]volume={os.environ.get('FXV', '1.0')}[f0];[f0][k2]sidechaincompress=threshold=0.03:ratio=3:attack=5:release=300[fd];[v][md][fd]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5[a]"
+    else: fc += "[k2]anullsink;[v][md]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5[a]"
+    run('ffmpeg', '-v', 'error', '-y', '-i', os.path.join(W, 'video.mp4'), '-i', os.path.join(vd, 'voice.flac'), '-stream_loop', '-1', '-i', music, *(['-i', fx] if has_fx else []),
+        '-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-t', str(dur), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', os.path.join(W, 'sample.mp4'))
     print('sample', os.path.join(W, 'sample.mp4'), dur)
