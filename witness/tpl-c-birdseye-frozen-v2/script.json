@@ -1,0 +1,61 @@
+{
+ "title": "Frozen Fish in the Arctic Made Him Rich",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A frozen fish started your whole freezer aisle.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Clarence Birdseye was working in icy northern Canada.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He saw Inuit fishers freeze a catch almost at once.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Cooked months later, it still tasted fresh.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Slow freezing grows big crystals that tear food apart.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Fast freezing makes only tiny ones.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So he built a machine to copy the Arctic wind.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "In 1929, the business sold for 22 million dollars.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
