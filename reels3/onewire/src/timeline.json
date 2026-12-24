@@ -1,1 +1,592 @@
-{"lines": [{"text": "This man owed fifteen dollars. So he sat down with a piece of wire.", "start": 0.1, "end": 3.8, "words": []}, {"text": "Three hours later, he had invented the safety pin.", "start": 4.1, "end": 7.0, "words": []}, {"text": "He sold the rights for four hundred dollars. Others made the fortune.", "start": 7.3, "end": 10.600000000000001, "words": []}, {"text": "And it had happened before. Years earlier, Walter Hunt built a sewing machine.", "start": 10.9, "end": 15.000000000000002, "words": []}, {"text": "But he feared it would take work from women who sewed by hand. So he never patented it.", "start": 15.299999999999999, "end": 19.8, "words": []}, {"text": "Another man did, and he became a millionaire.", "start": 20.1, "end": 22.8, "words": []}, {"text": "At last, Hunt was promised fifty thousand dollars. He died before the deal was paid.", "start": 23.1, "end": 27.8, "words": []}, {"text": "He never got rich. But his pin is probably in your house right now.", "start": 28.1, "end": 32.199999999999996, "words": []}]}
+{
+ "duration": 29.76,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This man owed fifteen dollars. So he sat down with a piece of wire.",
+   "start": 0.1,
+   "end": 3.82,
+   "words": [
+    {
+     "w": "This",
+     "s": 0.28,
+     "e": 0.42
+    },
+    {
+     "w": "man",
+     "s": 0.5,
+     "e": 0.68
+    },
+    {
+     "w": "owed",
+     "s": 0.8,
+     "e": 0.94
+    },
+    {
+     "w": "fifteen",
+     "s": 1.02,
+     "e": 1.401
+    },
+    {
+     "w": "dollars.",
+     "s": 1.481,
+     "e": 1.821
+    },
+    {
+     "w": "So",
+     "s": 2.121,
+     "e": 2.201
+    },
+    {
+     "w": "he",
+     "s": 2.281,
+     "e": 2.341
+    },
+    {
+     "w": "sat",
+     "s": 2.441,
+     "e": 2.601
+    },
+    {
+     "w": "down",
+     "s": 2.681,
+     "e": 2.841
+    },
+    {
+     "w": "with",
+     "s": 2.881,
+     "e": 2.961
+    },
+    {
+     "w": "a",
+     "s": 3.021,
+     "e": 3.042
+    },
+    {
+     "w": "piece",
+     "s": 3.082,
+     "e": 3.262
+    },
+    {
+     "w": "of",
+     "s": 3.322,
+     "e": 3.362
+    },
+    {
+     "w": "wire.",
+     "s": 3.442,
+     "e": 3.742
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Three hours later, he had invented the safety pin.",
+   "start": 4.0,
+   "end": 6.51,
+   "words": [
+    {
+     "w": "Three",
+     "s": 4.012,
+     "e": 4.212
+    },
+    {
+     "w": "hours",
+     "s": 4.252,
+     "e": 4.532
+    },
+    {
+     "w": "later,",
+     "s": 4.592,
+     "e": 4.832
+    },
+    {
+     "w": "he",
+     "s": 4.993,
+     "e": 5.073
+    },
+    {
+     "w": "had",
+     "s": 5.113,
+     "e": 5.193
+    },
+    {
+     "w": "invented",
+     "s": 5.253,
+     "e": 5.653
+    },
+    {
+     "w": "the",
+     "s": 5.733,
+     "e": 5.813
+    },
+    {
+     "w": "safety",
+     "s": 5.873,
+     "e": 6.173
+    },
+    {
+     "w": "pin.",
+     "s": 6.233,
+     "e": 6.393
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He sold the rights for four hundred dollars. Others made the fortune.",
+   "start": 6.57,
+   "end": 9.73,
+   "words": [
+    {
+     "w": "He",
+     "s": 6.713,
+     "e": 6.774
+    },
+    {
+     "w": "sold",
+     "s": 6.854,
+     "e": 7.054
+    },
+    {
+     "w": "the",
+     "s": 7.094,
+     "e": 7.154
+    },
+    {
+     "w": "rights",
+     "s": 7.214,
+     "e": 7.454
+    },
+    {
+     "w": "for",
+     "s": 7.514,
+     "e": 7.614
+    },
+    {
+     "w": "four",
+     "s": 7.714,
+     "e": 7.894
+    },
+    {
+     "w": "hundred",
+     "s": 7.954,
+     "e": 8.174
+    },
+    {
+     "w": "dollars.",
+     "s": 8.194,
+     "e": 8.534
+    },
+    {
+     "w": "Others",
+     "s": 8.715,
+     "e": 8.955
+    },
+    {
+     "w": "made",
+     "s": 9.035,
+     "e": 9.175
+    },
+    {
+     "w": "the",
+     "s": 9.215,
+     "e": 9.275
+    },
+    {
+     "w": "fortune.",
+     "s": 9.335,
+     "e": 9.675
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "And it had happened before. Years earlier, Walter Hunt built a sewing machine.",
+   "start": 9.85,
+   "end": 14.0,
+   "words": [
+    {
+     "w": "And",
+     "s": 9.995,
+     "e": 10.075
+    },
+    {
+     "w": "it",
+     "s": 10.135,
+     "e": 10.175
+    },
+    {
+     "w": "had",
+     "s": 10.215,
+     "e": 10.275
+    },
+    {
+     "w": "happened",
+     "s": 10.335,
+     "e": 10.596
+    },
+    {
+     "w": "before.",
+     "s": 10.636,
+     "e": 10.996
+    },
+    {
+     "w": "Years",
+     "s": 11.256,
+     "e": 11.516
+    },
+    {
+     "w": "earlier,",
+     "s": 11.636,
+     "e": 11.916
+    },
+    {
+     "w": "Walter",
+     "s": 12.196,
+     "e": 12.516
+    },
+    {
+     "w": "Hunt",
+     "s": 12.577,
+     "e": 12.757
+    },
+    {
+     "w": "built",
+     "s": 12.917,
+     "e": 13.097
+    },
+    {
+     "w": "a",
+     "s": 13.177,
+     "e": 13.197
+    },
+    {
+     "w": "sewing",
+     "s": 13.277,
+     "e": 13.537
+    },
+    {
+     "w": "machine.",
+     "s": 13.557,
+     "e": 13.897
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But he feared it would take work from women who sewed by hand. So he never patented it.",
+   "start": 14.24,
+   "end": 18.78,
+   "words": [
+    {
+     "w": "But",
+     "s": 14.267,
+     "e": 14.367
+    },
+    {
+     "w": "he",
+     "s": 14.407,
+     "e": 14.447
+    },
+    {
+     "w": "feared",
+     "s": 14.588,
+     "e": 14.868
+    },
+    {
+     "w": "it",
+     "s": 14.908,
+     "e": 14.948
+    },
+    {
+     "w": "would",
+     "s": 14.988,
+     "e": 15.108
+    },
+    {
+     "w": "take",
+     "s": 15.148,
+     "e": 15.268
+    },
+    {
+     "w": "work",
+     "s": 15.368,
+     "e": 15.548
+    },
+    {
+     "w": "from",
+     "s": 15.628,
+     "e": 15.748
+    },
+    {
+     "w": "women",
+     "s": 15.828,
+     "e": 16.068
+    },
+    {
+     "w": "who",
+     "s": 16.128,
+     "e": 16.228
+    },
+    {
+     "w": "sewed",
+     "s": 16.368,
+     "e": 16.629
+    },
+    {
+     "w": "by",
+     "s": 16.689,
+     "e": 16.809
+    },
+    {
+     "w": "hand.",
+     "s": 16.889,
+     "e": 17.169
+    },
+    {
+     "w": "So",
+     "s": 17.559,
+     "e": 17.639
+    },
+    {
+     "w": "he",
+     "s": 17.719,
+     "e": 17.779
+    },
+    {
+     "w": "never",
+     "s": 17.879,
+     "e": 18.079
+    },
+    {
+     "w": "patented",
+     "s": 18.159,
+     "e": 18.6
+    },
+    {
+     "w": "it.",
+     "s": 18.68,
+     "e": 18.72
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Another man did, and he became a millionaire.",
+   "start": 18.96,
+   "end": 21.11,
+   "words": [
+    {
+     "w": "Another",
+     "s": 19.02,
+     "e": 19.26
+    },
+    {
+     "w": "man",
+     "s": 19.3,
+     "e": 19.48
+    },
+    {
+     "w": "did,",
+     "s": 19.56,
+     "e": 19.72
+    },
+    {
+     "w": "and",
+     "s": 19.88,
+     "e": 19.96
+    },
+    {
+     "w": "he",
+     "s": 20.0,
+     "e": 20.04
+    },
+    {
+     "w": "became",
+     "s": 20.08,
+     "e": 20.361
+    },
+    {
+     "w": "a",
+     "s": 20.401,
+     "e": 20.421
+    },
+    {
+     "w": "millionaire.",
+     "s": 20.501,
+     "e": 20.961
+    }
+   ]
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "At last, Hunt was promised fifty thousand dollars. He died before the deal was paid.",
+   "start": 21.26,
+   "end": 25.8,
+   "words": [
+    {
+     "w": "At",
+     "s": 21.331,
+     "e": 21.371
+    },
+    {
+     "w": "last,",
+     "s": 21.431,
+     "e": 21.711
+    },
+    {
+     "w": "Hunt",
+     "s": 21.811,
+     "e": 21.991
+    },
+    {
+     "w": "was",
+     "s": 22.051,
+     "e": 22.151
+    },
+    {
+     "w": "promised",
+     "s": 22.232,
+     "e": 22.552
+    },
+    {
+     "w": "fifty",
+     "s": 22.622,
+     "e": 22.922
+    },
+    {
+     "w": "thousand",
+     "s": 23.022,
+     "e": 23.422
+    },
+    {
+     "w": "dollars.",
+     "s": 23.462,
+     "e": 23.862
+    },
+    {
+     "w": "He",
+     "s": 24.203,
+     "e": 24.263
+    },
+    {
+     "w": "died",
+     "s": 24.343,
+     "e": 24.623
+    },
+    {
+     "w": "before",
+     "s": 24.683,
+     "e": 24.923
+    },
+    {
+     "w": "the",
+     "s": 24.963,
+     "e": 25.023
+    },
+    {
+     "w": "deal",
+     "s": 25.063,
+     "e": 25.263
+    },
+    {
+     "w": "was",
+     "s": 25.323,
+     "e": 25.443
+    },
+    {
+     "w": "paid.",
+     "s": 25.503,
+     "e": 25.763
+    }
+   ]
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "He never got rich. But his pin is probably in your house right now.",
+   "start": 26.09,
+   "end": 29.71,
+   "words": [
+    {
+     "w": "He",
+     "s": 26.223,
+     "e": 26.284
+    },
+    {
+     "w": "never",
+     "s": 26.364,
+     "e": 26.544
+    },
+    {
+     "w": "got",
+     "s": 26.604,
+     "e": 26.744
+    },
+    {
+     "w": "rich.",
+     "s": 26.804,
+     "e": 27.004
+    },
+    {
+     "w": "But",
+     "s": 27.244,
+     "e": 27.344
+    },
+    {
+     "w": "his",
+     "s": 27.404,
+     "e": 27.504
+    },
+    {
+     "w": "pin",
+     "s": 27.584,
+     "e": 27.764
+    },
+    {
+     "w": "is",
+     "s": 27.844,
+     "e": 27.904
+    },
+    {
+     "w": "probably",
+     "s": 27.984,
+     "e": 28.365
+    },
+    {
+     "w": "in",
+     "s": 28.505,
+     "e": 28.545
+    },
+    {
+     "w": "your",
+     "s": 28.625,
+     "e": 28.785
+    },
+    {
+     "w": "house",
+     "s": 28.845,
+     "e": 29.105
+    },
+    {
+     "w": "right",
+     "s": 29.225,
+     "e": 29.385
+    },
+    {
+     "w": "now.",
+     "s": 29.465,
+     "e": 29.645
+    }
+   ]
+  }
+ ]
+}

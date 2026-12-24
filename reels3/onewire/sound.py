@@ -93,14 +93,16 @@ def stretch(sec, f0, f1):
     w = (np.sin(ph) + 0.4 * np.sin(2.76 * ph)) * np.sin(np.pi * np.linspace(0, 1, n)) ** 0.8; w = (w / np.abs(w).max()).astype(np.float32); return np.stack([w, w], 1)
 def bend(t, d, up=True, g=0.10): put(fx, stretch(d, 240 if up else 620, 620 if up else 240), t, g); put(fx, noise(d, 1500, 7000, lambda x: np.sin(np.pi * x)), t, g * 0.5); put(fx, chime(1900, 0.5), t + d - 0.03, g * 1.1); pluck(fx, 40 if up else 36, t + d - 0.03, g * 2.2, 0.8, 0.985)
 bend(tPiece - 0.75, 0.75, False); bend(B[1] + 0.05, 0.55); bend(tInv - 0.55, 0.8); put(fx, wh(2.31, 0.2), tInv + 0.25, 0.34)     # the pin snaps shut
-bend(tFour - 0.5, 0.75); coins(tFour, tFour + 0.4, 0.07); bend(tOth - 0.1, 0.7, False); coins(tOth + 0.3, tOth + 1.0, 0.05)
+bend(tFour - 0.5, 0.75); coins(tFour, tFour + 0.4, 0.07); bend(tOth - 0.25, 0.7); bend(B[3] + 0.02, 0.8, False)
+for q in range(5): put(fx, TK, B[3] + 0.85 + q * 0.25, 0.2)   # clock
+coins(tOth + 0.3, tOth + 1.0, 0.05)
 bend(tBuilt - 1.0, 1.0)
 for q in range(14): put(fx, wh(2.31, 0.08), tBuilt + 0.05 + q * 0.085, 0.10); put(fx, TK, tBuilt + 0.09 + q * 0.085, 0.10)               # sewing machine runs
 bend(tWom - 0.7, 0.9); bend(tNever - 0.35, 0.6, False); thump(tNever + 0.05, 0.42)
-bend(B[5] + 0.05, 0.9); coins(tMil, tMil + 0.6, 0.07); bend(tFif - 0.7, 0.85); coins(tFif, tFif + 0.5, 0.07)
+bend(B[5] + 0.05, 0.9); coins(tMil, tMil + 0.6, 0.07); bend(B[6] + 0.02, 0.6, False); bend(tFif - 0.7, 0.85); coins(tFif, tFif + 0.5, 0.07)
 put(fx, chime(880, 0.18), tDied - 0.32, 0.14); put(fx, chime(147, 3.0), tDied, 0.24); thump(tDied, 0.4)
 bend(B[7] + 0.1, 0.8); bend(tHouse - 0.75, 0.75); bend(END - 1.75, 0.8); put(fx, wh(2.31, 0.2), END - 0.95, 0.34)
-put(fx, wh(3.4, 0.3), 0.0, 0.4); pluck(fx, 40, 0.0, 0.4, 1.2, 0.99)   # first frame: the wire is hit
+bend(0.0, 0.88, True, 0.13); put(fx, wh(3.4, 0.3), 0.0, 0.4); pluck(fx, 40, 0.0, 0.4, 1.2, 0.99)   # first frame: the wire is hit
 for q in B[1:]: put(fx, sweep(0.45), q - 0.08, 0.10)
 
 os.makedirs(os.path.join(ROOT, 'audio'), exist_ok=True)
