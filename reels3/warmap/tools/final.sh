@@ -13,6 +13,6 @@ done
 wait
 for i in $(seq 0 $((P-1))); do echo "file 'p$i.mp4'" ; done > $O/list.txt
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i $O/list.txt -c copy $O/base.mp4
-ffmpeg -nostdin -v error -y -i $O/base.mp4 -i audio/mix.wav -map 0:v -map 1:a -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -crf 21 -maxrate 14M -bufsize 28M -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -shortest $O/warmap.mp4
+ffmpeg -nostdin -v error -y -i $O/base.mp4 -i audio/mix.wav -filter_complex "[0:v]scale=1080:1920:flags=lanczos,split=3[m0][l0][r0];[l0]crop=18:1920:0:0,gblur=12[l1];[r0]crop=18:1920:1062:0,gblur=12[r1];[m0][l1]overlay=0:0[m1];[m1][r1]overlay=1062:0,format=yuv420p[v]" -map "[v]" -map 1:a -c:v libx264 -crf 21 -maxrate 14M -bufsize 28M -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -shortest $O/warmap.mp4
 ffmpeg -nostdin -v error -y -i $O/warmap.mp4 -vf scale=720:1280 -c:v libx264 -crf 23 -c:a copy $O/warmap-720.mp4
 ls -la $O/*.mp4
