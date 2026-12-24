@@ -1,0 +1,56 @@
+{
+ "title": "This Tiger Tank Drove Under a River #shorts",
+ "speed": 1.08,
+ "duration": 33.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This Tiger tank is driving along the bottom of a river.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It had to. It weighed fifty six tons, and many small bridges could only hold thirty five.",
+   "at": 3.4,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So the crew locked the gun forward, sealed every hatch with rubber, and pumped up a ring under the turret.",
+   "at": 8.4,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "A steel tube went up at the back, so the engine could breathe.",
+   "at": 14.0,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then they let the river in. On purpose. The water kept the engine cool.",
+   "at": 17.6,
+   "post": 0.1
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Now it could go thirteen feet under. Break down here, and the crew could drown.",
+   "at": 22.4,
+   "post": 0.3
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It worked. But it cost too much. After four hundred ninety five Tigers, it was gone. The rest had to find a stronger bridge.",
+   "at": 27.0,
+   "post": 0.05
+  }
+ ]
+}
