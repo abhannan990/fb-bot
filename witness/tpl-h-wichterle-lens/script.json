@@ -1,0 +1,61 @@
+{
+ "title": "Soft Contact Lenses Came From a Toy Set",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A child's toy made the first soft contact lenses.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Christmas, nineteen sixty-one, and Czech chemist Otto Wichterle was working at home.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He took his children's metal building set and a bicycle dynamo.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "At home, he built a tiny spinning machine.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "A drop of liquid plastic went in, and began to spin.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Spinning pushed it outward, into a perfect curve.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That Christmas, he made his first four lenses.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Now millions of people see through his toy box idea.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
