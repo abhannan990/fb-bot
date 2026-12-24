@@ -1,7 +1,7 @@
-"""Sound for the tank-that-became-a-bridge Short -> reels3/dustbin/audio/mix.wav  (24 Dec 2026, real recordings)
+"""Sound for the tank that threw dustbins Short -> reels3/dustbin/audio/mix.wav  (24 Dec 2026, real recordings)
 python3 reels3/dustbin/sound.py
 Recordings: vb/sfx_rec (engine, explosions, fire, clinks, bing) + reels3/sfx_oga (MG, metal hits, wood hits, wind, steps, forest,
-music "The Tread of War" by Jonathan Shaw, CC BY 3.0). Credits in CREDITS.txt there.
+music "November Snow" by cynicmusic, CC0). Credits in CREDITS.txt there.
 """
 import json, os, subprocess
 import numpy as np
@@ -67,34 +67,29 @@ def bubs(t0, t1, g=0.05, rate=16):
     t = t0
     while t < t1:
         n = int(0.07 * SR); x = np.arange(n) / SR; f0 = 320 + 900 * rng.random(); w = (np.sin(2 * np.pi * (f0 * x + f0 * 4 * x * x)) * np.exp(-x * 55)).astype(np.float32); put(fx, np.stack([w, w], 1), t, g * (0.4 + 0.6 * rng.random())); t += rng.exponential(1 / rate)
-tb, ts = wd('blowing@l2', 1, 0.42), wd('tanks@l2', 1, 0.76) - 0.12
-tl, tg = wd('lifted@l3', 2, 0.55) - 0.12, wd('gun@l3', 2, 0.85) - 0.1
-tf, tr = wd('front@l4', 3, 0.45) - 0.35, wd('another@l4', 3, 0.6) - 0.1
-td = wd('dropped@l5', 4, 0.62) - 0.15; t2 = wd('whole@l6', 5, 0.5) - 0.12; tk = wd('second@l7', 6, 0.45) - 0.35; tn = wd('top@l8', 7, 0.55) - 0.15
-# 0 engine flat out, down the bank, into the water, then it idles
-loop(fx, eng, 0, B[1], 0.20, 0.1); put(fx, slam, 0.0, 0.16); put(fx, splash(1.7), 0.35, 0.42); put(fx, splash(1.4), 1.2, 0.26); put(fx, surf(DU[0], rate=0.4), 0, 0.06, fade=0.2); put(fx, slam, 2.9, 0.16)
-# 1 the bridge blows, timber lands in the water, two tanks brake
-put(fx, surf(DU[1], rate=0.4), B[1], 0.06, fade=0.2); put(fx, expl, tb, 0.62, length=2.4, fade=0.8)
-for q in range(6): put(fx, wh(q % 5), tb + 0.15 + q * 0.12, 0.26 - q * 0.03)
-put(fx, splash(1.5), tb + 0.7, 0.30); loop(fx, eng, B[1], B[2], 0.10, 0.2); put(fx, creak(0.7), ts + 0.1, 0.16)
-# 2 chains take the weight, turret lifts off
-put(fx, grind(1.7), tl, 0.07); put(fx, slam, tl, 0.22); put(fx, creak(1.4), tl + 0.2, 0.24)
-for q in range(8): put(fx, clink, tl + 0.1 + q * 0.2, 0.09)
-put(fx, forest, B[2], 0.05, length=DU[2] + DU[3]); put(fx, slam, tg, 0.10)
-# 3 two ramps bolted on
-for q in (tf, tr): put(fx, whoosh, q - 0.1, 0.08); put(fx, slam, q + 0.4, 0.34); put(fx, mh[1], q + 0.4, 0.16); put(fx, thud(), q + 0.4, 0.3); put(fx, clink, q + 0.75, 0.10)
-# 4 into the water, both ramps fall
-loop(fx, eng, B[4], td + 0.2, 0.19, 0.1); put(fx, splash(1.5), B[4] + 0.1, 0.36); put(fx, surf(DU[4], rate=0.4), B[4], 0.06, fade=0.2)
-for q in (td + 0.75, td + 0.93): put(fx, slam, q, 0.42); put(fx, thud(), q, 0.5); put(fx, mh[3], q, 0.14)
-put(fx, creak(0.6), td + 0.1, 0.18)
-# 5 tanks roll over it: engine, tracks on steel, groaning ramps
-loop(fx, eng, B[5], B[6], 0.21, 0.1); put(fx, grind(DU[5]), B[5], 0.07)
-for q in range(int(DU[5] / 0.45)): put(fx, mh[q % 5], B[5] + 0.15 + q * 0.45, 0.06)
-put(fx, creak(1.0), B[5] + 0.6, 0.20); put(fx, creak(0.9), t2 + 0.5, 0.20)
-# 6 the second one drives on top of the first
-loop(fx, eng, tk, B[7], 0.20, 0.15); put(fx, grind(1.3), tk, 0.08); put(fx, slam, tk + 1.75, 0.42); put(fx, thud(), tk + 1.75, 0.5); put(fx, creak(0.9), tk + 0.6, 0.22)
-# 7 the column crosses the Savio
-loop(fx, eng, B[7], END, 0.19, 0.2); put(fx, grind(DU[7] - 0.4), B[7], 0.06); put(fx, surf(DU[7], rate=0.4), B[7], 0.06, fade=0.3); put(fx, creak(1.0), B[7] + 1.2, 0.18); put(fx, creak(1.1), tn + 0.3, 0.20)
+W = lambda w, b, f: wd(f'{w}@l{b + 1}', b, f)
+pop = lambda: noise(0.13, 300, 5000, lambda x: np.exp(-x * 10))
+def beat_(t, g=0.5):   # heart: two low thumps
+    for q, k in ((0, 1.0), (0.24, 0.7)):
+        n = int(0.2 * SR); x = np.arange(n) / SR; w = (np.sin(2 * np.pi * (52 + 30 * np.exp(-x * 40)) * x) * np.exp(-x * 20)).astype(np.float32); put(fx, np.stack([w, w], 1), t + q, g * k)
+C0, C2, C6, C7 = W('threw', 0, .6) - .35, W('smash', 2, .7) - .3, W('drive', 6, .55) - .3, W('called', 7, .55) - .2   # second pictures (same times as src/shots.js)
+def shot(t): put(fx, can, t, 0.34, length=1.6, fade=0.8); put(fx, pop(), t, 0.3)
+def blast(t, g=0.34): put(fx, expl, t, g, length=2.8, fade=1.4); put(fx, hit, t + 0.02, g * 0.5)
+def rubble(t, n=9, g=0.2):
+    for i in range(n): put(fx, thud(), t + 0.35 + 1.1 * rng.random(), g * (0.5 + rng.random())); put(fx, wh(int(rng.integers(0, 5))), t + 0.35 + 1.0 * rng.random(), g * 0.25)
+loop(fx, eng, 0, C0, 0.16, 0.15); shot(C0); put(fx, whoosh, C0 + 0.2, 0.22); blast(C0 + 0.86); rubble(C0 + 0.86)
+put(fx, wh(0), B[1] + 0.30, 0.34); put(fx, slam, B[1] + 0.32, 0.12); put(fx, bing, W('forty', 1, .45) + 0.35, 0.12)
+put(fx, creak(1.4), B[2] + 0.2, 0.18); shot(C2 - 0.02); blast(C2 + 0.23, 0.36); rubble(C2 + 0.23)
+def battle(t0, t1, g=0.12):
+    loop(fx, wind, t0, t1, 0.08, 0.2); t = t0 + 0.2
+    while t < t1 - 0.5: put(fx, dexp, t, g, length=2.0, fade=0.8); t += 0.9 + 0.5 * rng.random()
+    put(fx, mg, t0 + 0.7, g * 0.5, length=1.0)
+battle(B[3], B[7]); put(fx, slam, W('load', 3, .5) - 0.1, 0.18); put(fx, mh[2], W('load', 3, .5) + 0.15, 0.16)
+to = W('slide', 4, .25) - .1; put(fx, creak(0.6), to, 0.30); put(fx, slam, to + 0.45, 0.26); put(fx, whoosh, to + 0.5, 0.10)
+o2 = W('open', 5, .3) - .25; tp = W('pushed', 5, .65) - .15; put(fx, creak(0.55), o2, 0.32); put(fx, mh[1], o2 + 0.5, 0.26); put(fx, wh(2), tp + 0.4, 0.3); put(fx, mh[3], tp + 0.55, 0.2); put(fx, slam, tp + 1.05, 0.34)
+loop(fx, eng, B[6], B[7], 0.26, 0.25)
+for i in range(7): put(fx, mh[i % 5], B[6] + 0.5 + i * 0.55, 0.10)
+t0 = max(B[7] + 0.02, W('hit', 7, .1) - .1 - .45); shot(t0); blast(t0 + 0.5, 0.38); rubble(t0 + 0.5, 12); loop(fx, fire, t0 + 1.2, END, 0.07, 0.4); put(fx, slam, C7, 0.2)
 ns = load(os.path.join(OGA, 'tread_of_war.mp3'), 0.0, END + 1)   # The Tread of War, Jonathan Shaw, CC BY 3.0
 ns = ns[:int(END * SR)].copy(); fo = int(2.4 * SR); ns[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.5; fi = int(0.3 * SR); ns[:fi] *= np.linspace(0, 1, fi)[:, None]
 put(mus, ns, 0, 0.24, fade=0.05)
