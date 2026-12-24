@@ -1,3 +1,4 @@
-blob 9d2b013dd5-06dfb63c-r previews/reels3/woolworth-cash.mp4
+blob 9d2b013dd5-ef3cb243-r previews/reels3/woolworth-cash.mp4
 {"file": "woolworth-cash.mp4", "dur": 28.62, "fps": 24.0, "frames": 687, "res_med": -0.74, "soft_frac": 0.009, "luma_med": 64.0, "dark_frac": 0.041, "black_run_s": 0.12, "noise_med": 2.72, "noisy_frac": 0.003, "still_run_s": 0.04, "first_s_motion": 3.29, "first_s_cut": false, "shots": 14, "avg_shot_s": 2.04, "flicker_max": 20.3, "ui_text_frac": 0.1, "text_cut_frac": 0.022, "lufs": -14.3, "start_db": -16.2, "pass": true}
 PASS woolworth-cash.mp4
+  - warn FLICKER: brightness jump 20.3 without a cut
