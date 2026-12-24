@@ -1,0 +1,61 @@
+{
+ "title": "His World Cup Goal Cost Him His Job",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "One golden goal got this striker thrown out of his club.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It was the two thousand and two World Cup, South Korea against Italy.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Early on, he missed a penalty.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then, in extra time, he jumped and headed the winner.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Italy were out.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "But his day job was at a club in Italy.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The furious owner said he would not pay him any more.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Later they asked him back, and he said no.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}

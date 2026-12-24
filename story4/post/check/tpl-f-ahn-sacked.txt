@@ -1,0 +1,2 @@
+{"file": "tpl-f-ahn-sacked.mp4", "dur": 22.5, "fps": 24.0, "frames": 540, "res_med": -0.67, "soft_frac": 0.056, "luma_med": 116.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.6, "noisy_frac": 0.02, "still_run_s": 0.17, "first_s_motion": 5.75, "first_s_cut": true, "shots": 14, "avg_shot_s": 1.61, "flicker_max": 14.8, "ui_text_frac": 0.039, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -14.2, "pass": true}
+PASS tpl-f-ahn-sacked.mp4
