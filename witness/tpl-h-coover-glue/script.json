@@ -1,0 +1,61 @@
+{
+ "title": "He Rejected Super Glue for Being Too Sticky",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Too sticky, they said, and threw this idea away.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In nineteen forty-two, Harry Coover wanted clear plastic for gun sights.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "One mix ruined everything it touched.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Nine years went by.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then his team put it between two expensive glass prisms.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "They would not come apart.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Tiny traces of water make it lock solid in seconds.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The worst thing about it was the whole point.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
