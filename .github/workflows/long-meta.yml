@@ -1,0 +1,44 @@
+name: Long video details (category + tags)
+# Push story4/post/longmeta/job.json {"ids":[...],"set":{"<id>":{"category":"24","tags":[...]}}}
+# -> saves the full details of the ids to story4/post/longmeta/before-<run>.json, then changes only what "set" names, then reads back.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["story4/post/longmeta/job.json"]
+permissions: { contents: write }
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -r requirements.txt
+      - env:
+          CH: MILITARY
+          YT_CLIENT_ID: ${{ secrets.YT_MILITARY_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_MILITARY_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_MILITARY_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, requests
+          from explainer import upload as U
+          D = "story4/post/longmeta/"; j = json.load(open(D + "job.json")); tok = U.token()
+          def read():
+              return {v["id"]: v for v in U._get("videos?part=snippet,status,statistics,contentDetails,localizations&id=" + ",".join(j["ids"]), tok)["items"]}
+          a = read(); json.dump(a, open(f"{D}before-{os.environ['GITHUB_RUN_NUMBER']}.json", "w"), indent=1)
+          KEEP = ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage")
+          bad = 0
+          for i, s in j.get("set", {}).items():
+              sn = {k: a[i]["snippet"][k] for k in KEEP if k in a[i]["snippet"]}
+              if s.get("category"): sn["categoryId"] = s["category"]
+              if s.get("tags"): sn["tags"] = s["tags"]
+              r = requests.put("https://www.googleapis.com/youtube/v3/videos?part=snippet", headers={"Authorization": f"Bearer {tok}"}, json={"id": i, "snippet": sn}, timeout=60)
+              print(i, r.status_code, r.text[:300] if r.status_code > 299 else ""); bad += r.status_code > 299
+          if j.get("set"): json.dump(read(), open(D + "after.json", "w"), indent=1)
+          raise SystemExit(1 if bad else 0)
+          PY
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add story4/post/longmeta; git commit -qm "long video details [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
