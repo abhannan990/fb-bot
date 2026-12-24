@@ -1,0 +1,61 @@
+{
+ "title": "A Bowl of Soup Revealed the Fifth Taste",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This soup was hiding a brand new taste.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "People knew four: sweet, sour, salty and bitter.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But in Japan, Professor Ikeda tasted something else in his broth.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The broth was made with seaweed.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So he boiled down a mountain of it, until crystals were left.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "It was glutamate, and he called the taste umami.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Your tongue finds it in tomatoes and old cheese too.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "That is one reason pizza tastes so good.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
