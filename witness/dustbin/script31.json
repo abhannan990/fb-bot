@@ -1,0 +1,62 @@
+{
+ "title": "This Tank Threw Dustbins #shorts",
+ "duration": 37.9,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This tank did not fire shells. It threw dustbins.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Each one held forty pounds of explosive.",
+   "at": 3.2,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The gun was short and fat, because it had one job. To smash concrete.",
+   "at": 5.66,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But there was a problem. You could not load it from inside.",
+   "at": 10.38,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So one man had to slide open his hatch, in the middle of the battle, and reach out with his bare hands.",
+   "at": 14.45,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He bent the barrel open like a shotgun, and pushed in a dustbin.",
+   "at": 21.75,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And it only worked from a hundred yards. So the tank had to drive right up to the bunker.",
+   "at": 26.14,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "One hit, and the wall was gone. They called it, the flying dustbin.",
+   "at": 32.47,
+   "post": 0.05
+  }
+ ]
+}
