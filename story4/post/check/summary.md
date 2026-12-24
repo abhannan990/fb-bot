@@ -59,6 +59,7 @@
 | cricket.json | tpl-c-ikeda-umami | PASS |  |
 | cricket.json | tpl-c-priestley-fizz | PASS |  |
 | cricket.json | tpl-c-rohwedder-sliced | PASS |  |
+| cricket.json | tpl-c-pepper-sneeze | PASS |  |
 | factory.json | gum-v3 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.7 s |
 | factory.json | bolt | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.27 s |
 | factory.json | sneeze | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN |
@@ -254,6 +255,7 @@
 | military.json | swim-dday | PASS |  |
 | military.json | sherman-50-turns | PASS |  |
 | military.json | tiger-snorkel | PASS |  |
+| military.json | tank-bridge | PASS |  |
 | rich-or-broke.json | read-janitor-8m | PASS |  |
 | rich-or-broke.json | hetty-green | PASS |  |
 | rich-or-broke.json | lustig-eiffel | PASS |  |
