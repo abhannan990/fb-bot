@@ -1,0 +1,592 @@
+{
+ "4wbKPbzqvbo": {
+  "kind": "youtube#video",
+  "etag": "nViUj67P1EvHzEynpOFNVE-7_gY",
+  "id": "4wbKPbzqvbo",
+  "snippet": {
+   "publishedAt": "2026-12-21T16:29:32Z",
+   "channelId": "UCARAeYxxnu3EWMcYddZCgEA",
+   "title": "Why Germany Covered Its Tigers in Paste",
+   "description": "Summer 1943. German soldiers are told to fear one thing: an enemy soldier running at their tank with a magnetic mine that blows a hole through the armour seven seconds later. So Germany covers its Tigers, Panthers and assault guns in a ridged paste called Zimmerit, about 200 kg on every Tiger. There is just one problem. The only army that used magnetic mines in real numbers was Germany itself.\n\nOne tank-crew story, told start to end.\n\n00:00 The pot with three legs\n00:33 The sticky hollow charge\n01:02 Fear inside a Tiger\n01:28 Paste from a Berlin chemical company\n01:56 Combing the ridges by hand\n02:30 Why paste stops a magnet\n02:55 The enemy that never came\n03:21 The fire rumour\n03:57 Still on the tanks today\n\nSources: Wikipedia, \"Zimmerit\" and \"Hafthohlladung\"; The Tank Museum (Bovington), \"Zimmerit and Why\".\n\nMade with 3D animation and a synthetic (AI) narrator voice. No real war footage. Some scenes are reconstructions. The thumbnail is a frame from this video's own 3D animation.\n\nCredits\n3D models (CC BY): \"Tiger I PzKpfw VI Ausf E\" by M1RON (Sketchfab); \"Soviet T-34/76 medium tank mod. 1942\" by Basic Hsu (Sketchfab); \"WW2 Panzergrenadier 2k\" by britdawgmasterfunk (Sketchfab)\nMotion capture: Quaternius animation library (CC0)\nPhotos: Zimmerit on Tiger II, The Tank Museum Bovington, by Hohum (CC BY 3.0, Wikimedia Commons); US soldier with bazooka, 1944, US Army (public domain)\nMusic: \"Act of War\" by Alexandr Zhelanov (CC BY 3.0); \"Never-Ceasing Militarism\" by spring-spring (CC BY 4.0); \"Dark Ambient Loop 13\" by mundosound (CC BY 3.0); \"Coffee brewed in Times of War\" by gundatsch (CC BY 3.0), all via OpenGameArt\nMap: Natural Earth (public domain).\n\n#ww2 #history #tigertank #tankcrew #zimmerit",
+   "thumbnails": {
+    "default": {
+     "url": "https://i.ytimg.com/vi/4wbKPbzqvbo/default.jpg",
+     "width": 120,
+     "height": 90
+    },
+    "medium": {
+     "url": "https://i.ytimg.com/vi/4wbKPbzqvbo/mqdefault.jpg",
+     "width": 320,
+     "height": 180
+    },
+    "high": {
+     "url": "https://i.ytimg.com/vi/4wbKPbzqvbo/hqdefault.jpg",
+     "width": 480,
+     "height": 360
+    },
+    "standard": {
+     "url": "https://i.ytimg.com/vi/4wbKPbzqvbo/sddefault.jpg",
+     "width": 640,
+     "height": 480
+    },
+    "maxres": {
+     "url": "https://i.ytimg.com/vi/4wbKPbzqvbo/maxresdefault.jpg",
+     "width": 1280,
+     "height": 720
+    }
+   },
+   "channelTitle": "Military Machines 3D",
+   "tags": [
+    "german tanks",
+    "german tanks ww2",
+    "hafthohlladung",
+    "king tiger",
+    "magnetic mine",
+    "military history",
+    "panther tank",
+    "panzer",
+    "tank history",
+    "tiger tank",
+    "what is zimmerit",
+    "why german tanks had ridges",
+    "world war 2",
+    "ww2 history",
+    "ww2 tanks",
+    "wwii",
+    "zimmerit",
+    "zimmerit paste"
+   ],
+   "categoryId": "24",
+   "liveBroadcastContent": "none",
+   "defaultLanguage": "en",
+   "localized": {
+    "title": "Why Germany Covered Its Tigers in Paste",
+    "description": "Summer 1943. German soldiers are told to fear one thing: an enemy soldier running at their tank with a magnetic mine that blows a hole through the armour seven seconds later. So Germany covers its Tigers, Panthers and assault guns in a ridged paste called Zimmerit, about 200 kg on every Tiger. There is just one problem. The only army that used magnetic mines in real numbers was Germany itself.\n\nOne tank-crew story, told start to end.\n\n00:00 The pot with three legs\n00:33 The sticky hollow charge\n01:02 Fear inside a Tiger\n01:28 Paste from a Berlin chemical company\n01:56 Combing the ridges by hand\n02:30 Why paste stops a magnet\n02:55 The enemy that never came\n03:21 The fire rumour\n03:57 Still on the tanks today\n\nSources: Wikipedia, \"Zimmerit\" and \"Hafthohlladung\"; The Tank Museum (Bovington), \"Zimmerit and Why\".\n\nMade with 3D animation and a synthetic (AI) narrator voice. No real war footage. Some scenes are reconstructions. The thumbnail is a frame from this video's own 3D animation.\n\nCredits\n3D models (CC BY): \"Tiger I PzKpfw VI Ausf E\" by M1RON (Sketchfab); \"Soviet T-34/76 medium tank mod. 1942\" by Basic Hsu (Sketchfab); \"WW2 Panzergrenadier 2k\" by britdawgmasterfunk (Sketchfab)\nMotion capture: Quaternius animation library (CC0)\nPhotos: Zimmerit on Tiger II, The Tank Museum Bovington, by Hohum (CC BY 3.0, Wikimedia Commons); US soldier with bazooka, 1944, US Army (public domain)\nMusic: \"Act of War\" by Alexandr Zhelanov (CC BY 3.0); \"Never-Ceasing Militarism\" by spring-spring (CC BY 4.0); \"Dark Ambient Loop 13\" by mundosound (CC BY 3.0); \"Coffee brewed in Times of War\" by gundatsch (CC BY 3.0), all via OpenGameArt\nMap: Natural Earth (public domain).\n\n#ww2 #history #tigertank #tankcrew #zimmerit"
+   },
+   "defaultAudioLanguage": "en"
+  },
+  "contentDetails": {
+   "duration": "PT4M31S",
+   "dimension": "2d",
+   "definition": "hd",
+   "caption": "false",
+   "licensedContent": false,
+   "contentRating": {},
+   "projection": "rectangular",
+   "hasCustomThumbnail": true
+  },
+  "status": {
+   "uploadStatus": "processed",
+   "privacyStatus": "public",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  },
+  "statistics": {
+   "viewCount": "10",
+   "likeCount": "0",
+   "dislikeCount": "0",
+   "favoriteCount": "0",
+   "commentCount": "0"
+  },
+  "localizations": {
+   "en": {
+    "title": "Why Germany Covered Its Tigers in Paste",
+    "description": "Summer 1943. German soldiers are told to fear one thing: an enemy soldier running at their tank with a magnetic mine that blows a hole through the armour seven seconds later. So Germany covers its Tigers, Panthers and assault guns in a ridged paste called Zimmerit, about 200 kg on every Tiger. There is just one problem. The only army that used magnetic mines in real numbers was Germany itself.\n\nOne tank-crew story, told start to end.\n\n00:00 The pot with three legs\n00:33 The sticky hollow charge\n01:02 Fear inside a Tiger\n01:28 Paste from a Berlin chemical company\n01:56 Combing the ridges by hand\n02:30 Why paste stops a magnet\n02:55 The enemy that never came\n03:21 The fire rumour\n03:57 Still on the tanks today\n\nSources: Wikipedia, \"Zimmerit\" and \"Hafthohlladung\"; The Tank Museum (Bovington), \"Zimmerit and Why\".\n\nMade with 3D animation and a synthetic (AI) narrator voice. No real war footage. Some scenes are reconstructions. The thumbnail is a frame from this video's own 3D animation.\n\nCredits\n3D models (CC BY): \"Tiger I PzKpfw VI Ausf E\" by M1RON (Sketchfab); \"Soviet T-34/76 medium tank mod. 1942\" by Basic Hsu (Sketchfab); \"WW2 Panzergrenadier 2k\" by britdawgmasterfunk (Sketchfab)\nMotion capture: Quaternius animation library (CC0)\nPhotos: Zimmerit on Tiger II, The Tank Museum Bovington, by Hohum (CC BY 3.0, Wikimedia Commons); US soldier with bazooka, 1944, US Army (public domain)\nMusic: \"Act of War\" by Alexandr Zhelanov (CC BY 3.0); \"Never-Ceasing Militarism\" by spring-spring (CC BY 4.0); \"Dark Ambient Loop 13\" by mundosound (CC BY 3.0); \"Coffee brewed in Times of War\" by gundatsch (CC BY 3.0), all via OpenGameArt\nMap: Natural Earth (public domain).\n\n#ww2 #history #tigertank #tankcrew #zimmerit"
+   }
+  }
+ },
+ "OW7Rsgk43yc": {
+  "kind": "youtube#video",
+  "etag": "Ghd5r5POK0S1iajPVdjYr_LERb4",
+  "id": "OW7Rsgk43yc",
+  "snippet": {
+   "publishedAt": "2026-12-20T13:45:12Z",
+   "channelId": "UCARAeYxxnu3EWMcYddZCgEA",
+   "title": "His Loader Was Only There for One Day",
+   "description": "On 19 September 1944, Sergeant Lafayette \"War Daddy\" Pool was ordered to hang back for once. His usual loader was at the dentist. A 20-year-old named Paul King jumped off a jeep and said: \"I'm your loader for the day.\"\n\nThe true story of Pool's Sherman crew in the 3rd Armored Division: three tanks all named In the Mood, a P-38 that mistook them for Germans, and the ravine near Stolberg. The 2014 film Fury is fiction; it only shares Pool's nickname.\n\n0:00 19 September 1944\n0:30 A boxer from Texas\n0:57 The crew of In the Mood\n1:26 Normandy: the first tank\n1:42 Shot by our own plane\n1:59 Leading the column\n2:33 The ravine at Munsterbusch\n3:14 \"Take care of my tank\"\n3:31 Coming back\n3:58 The loader for the day\n\nSources: Wikipedia \"Lafayette G. Pool\"; HistoryNet, \"Tanker Ace 'War Daddy': His Final Fight\"; Military Times (Stephen L. Moore, 2023); War History Online. Credited totals are wartime claims.\n\nNarration: AI voice (Qwen3-TTS, Apache 2.0; OpenVoice V2, MIT). All scenes are 3D animation made for this video, not real footage.\n3D model: \"M4 Sherman\" by barking_dogo (CC BY), sketchfab.com/3d-models/m4-sherman-8766b7d04637437e884c511f89126a98\nMusic (opengameart.org): \"Perpetual Tension\" Zander Noriega (CC-BY 3.0); \"Lament of the War\" Cethiel (CC0); \"Death Is Just Another Path\" Otto Halm\u00e9n (CC-BY 3.0); \"Tactical Pursuit\" Matthew Pablo (CC-BY 3.0); \"Decision\" Alexandr Zhelanov (CC-BY 3.0); \"Elegy\" Yubatake (CC-BY 4.0); \"Heroic Demise\" Matthew Pablo (CC-BY 3.0).\nMap: Natural Earth (public domain).\nThumbnail photos: Lafayette G. Pool, 1949 (US Army Signal Corps, public domain, Wikimedia Commons); \"Cobra Coutances\", US Shermans in Coutances, July 1944 (US Army Signal Corps, public domain, Wikimedia Commons).\n\n#ww2 #history #shermantank #tankcrew #wardaddy",
+   "thumbnails": {
+    "default": {
+     "url": "https://i.ytimg.com/vi/OW7Rsgk43yc/default.jpg",
+     "width": 120,
+     "height": 90
+    },
+    "medium": {
+     "url": "https://i.ytimg.com/vi/OW7Rsgk43yc/mqdefault.jpg",
+     "width": 320,
+     "height": 180
+    },
+    "high": {
+     "url": "https://i.ytimg.com/vi/OW7Rsgk43yc/hqdefault.jpg",
+     "width": 480,
+     "height": 360
+    },
+    "standard": {
+     "url": "https://i.ytimg.com/vi/OW7Rsgk43yc/sddefault.jpg",
+     "width": 640,
+     "height": 480
+    },
+    "maxres": {
+     "url": "https://i.ytimg.com/vi/OW7Rsgk43yc/maxresdefault.jpg",
+     "width": 1280,
+     "height": 720
+    }
+   },
+   "channelTitle": "Military Machines 3D",
+   "tags": [
+    "3rd armored division",
+    "in the mood tank",
+    "lafayette pool",
+    "lafayette war daddy pool",
+    "m4 sherman",
+    "military history",
+    "normandy 1944",
+    "sherman tank",
+    "sherman tank crew",
+    "siegfried line",
+    "tank ace",
+    "war daddy",
+    "world war 2",
+    "ww2",
+    "ww2 documentary",
+    "ww2 history",
+    "ww2 stories",
+    "ww2 tanks",
+    "wwii"
+   ],
+   "categoryId": "24",
+   "liveBroadcastContent": "none",
+   "defaultLanguage": "en",
+   "localized": {
+    "title": "His Loader Was Only There for One Day",
+    "description": "On 19 September 1944, Sergeant Lafayette \"War Daddy\" Pool was ordered to hang back for once. His usual loader was at the dentist. A 20-year-old named Paul King jumped off a jeep and said: \"I'm your loader for the day.\"\n\nThe true story of Pool's Sherman crew in the 3rd Armored Division: three tanks all named In the Mood, a P-38 that mistook them for Germans, and the ravine near Stolberg. The 2014 film Fury is fiction; it only shares Pool's nickname.\n\n0:00 19 September 1944\n0:30 A boxer from Texas\n0:57 The crew of In the Mood\n1:26 Normandy: the first tank\n1:42 Shot by our own plane\n1:59 Leading the column\n2:33 The ravine at Munsterbusch\n3:14 \"Take care of my tank\"\n3:31 Coming back\n3:58 The loader for the day\n\nSources: Wikipedia \"Lafayette G. Pool\"; HistoryNet, \"Tanker Ace 'War Daddy': His Final Fight\"; Military Times (Stephen L. Moore, 2023); War History Online. Credited totals are wartime claims.\n\nNarration: AI voice (Qwen3-TTS, Apache 2.0; OpenVoice V2, MIT). All scenes are 3D animation made for this video, not real footage.\n3D model: \"M4 Sherman\" by barking_dogo (CC BY), sketchfab.com/3d-models/m4-sherman-8766b7d04637437e884c511f89126a98\nMusic (opengameart.org): \"Perpetual Tension\" Zander Noriega (CC-BY 3.0); \"Lament of the War\" Cethiel (CC0); \"Death Is Just Another Path\" Otto Halm\u00e9n (CC-BY 3.0); \"Tactical Pursuit\" Matthew Pablo (CC-BY 3.0); \"Decision\" Alexandr Zhelanov (CC-BY 3.0); \"Elegy\" Yubatake (CC-BY 4.0); \"Heroic Demise\" Matthew Pablo (CC-BY 3.0).\nMap: Natural Earth (public domain).\nThumbnail photos: Lafayette G. Pool, 1949 (US Army Signal Corps, public domain, Wikimedia Commons); \"Cobra Coutances\", US Shermans in Coutances, July 1944 (US Army Signal Corps, public domain, Wikimedia Commons).\n\n#ww2 #history #shermantank #tankcrew #wardaddy"
+   },
+   "defaultAudioLanguage": "en"
+  },
+  "contentDetails": {
+   "duration": "PT4M22S",
+   "dimension": "2d",
+   "definition": "hd",
+   "caption": "false",
+   "licensedContent": false,
+   "contentRating": {},
+   "projection": "rectangular",
+   "hasCustomThumbnail": true
+  },
+  "status": {
+   "uploadStatus": "processed",
+   "privacyStatus": "public",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  },
+  "statistics": {
+   "viewCount": "5",
+   "likeCount": "1",
+   "dislikeCount": "0",
+   "favoriteCount": "0",
+   "commentCount": "0"
+  },
+  "localizations": {
+   "en": {
+    "title": "His Loader Was Only There for One Day",
+    "description": "On 19 September 1944, Sergeant Lafayette \"War Daddy\" Pool was ordered to hang back for once. His usual loader was at the dentist. A 20-year-old named Paul King jumped off a jeep and said: \"I'm your loader for the day.\"\n\nThe true story of Pool's Sherman crew in the 3rd Armored Division: three tanks all named In the Mood, a P-38 that mistook them for Germans, and the ravine near Stolberg. The 2014 film Fury is fiction; it only shares Pool's nickname.\n\n0:00 19 September 1944\n0:30 A boxer from Texas\n0:57 The crew of In the Mood\n1:26 Normandy: the first tank\n1:42 Shot by our own plane\n1:59 Leading the column\n2:33 The ravine at Munsterbusch\n3:14 \"Take care of my tank\"\n3:31 Coming back\n3:58 The loader for the day\n\nSources: Wikipedia \"Lafayette G. Pool\"; HistoryNet, \"Tanker Ace 'War Daddy': His Final Fight\"; Military Times (Stephen L. Moore, 2023); War History Online. Credited totals are wartime claims.\n\nNarration: AI voice (Qwen3-TTS, Apache 2.0; OpenVoice V2, MIT). All scenes are 3D animation made for this video, not real footage.\n3D model: \"M4 Sherman\" by barking_dogo (CC BY), sketchfab.com/3d-models/m4-sherman-8766b7d04637437e884c511f89126a98\nMusic (opengameart.org): \"Perpetual Tension\" Zander Noriega (CC-BY 3.0); \"Lament of the War\" Cethiel (CC0); \"Death Is Just Another Path\" Otto Halm\u00e9n (CC-BY 3.0); \"Tactical Pursuit\" Matthew Pablo (CC-BY 3.0); \"Decision\" Alexandr Zhelanov (CC-BY 3.0); \"Elegy\" Yubatake (CC-BY 4.0); \"Heroic Demise\" Matthew Pablo (CC-BY 3.0).\nMap: Natural Earth (public domain).\nThumbnail photos: Lafayette G. Pool, 1949 (US Army Signal Corps, public domain, Wikimedia Commons); \"Cobra Coutances\", US Shermans in Coutances, July 1944 (US Army Signal Corps, public domain, Wikimedia Commons).\n\n#ww2 #history #shermantank #tankcrew #wardaddy"
+   }
+  }
+ },
+ "moq2Wowsfto": {
+  "kind": "youtube#video",
+  "etag": "AXqmctX8IdrZQnQDRnRzTEgeUcc",
+  "id": "moq2Wowsfto",
+  "snippet": {
+   "publishedAt": "2026-12-19T21:44:56Z",
+   "channelId": "UCARAeYxxnu3EWMcYddZCgEA",
+   "title": "He Mailed NATO Secrets to Russia.",
+   "description": "A US Army lieutenant colonel at a NATO base in England is accused of posting a letter to the Russian embassy, offering to spy. The reply, officials say, came from MI5. He has not been convicted; these are allegations. Then three real cases where the same trick worked: a British embassy guard in Berlin, a US Navy engineer who hid memory cards in a sandwich, and an NSA worker in a Denver train station.\n\nAll scenes are 3D reconstructions. No real footage. Narration uses a synthetic voice.\n\nChapters\n0:00 The letter\n0:49 Someone writes back\n1:23 The arrest\n2:06 Berlin: \"Dmitry\" and \"Irina\"\n3:15 The sandwich drops\n4:21 \"My friends!\"\n5:19 Four men, one mistake\n\nSources\nTyner: ThePrint, citing The Washington Post: https://theprint.in/world/no-digital-trail-just-royal-mail-how-a-us-army-officers-alleged-russia-spy-bid-unravelled/3129734/\nTyner: IBTimes UK: https://www.ibtimes.co.uk/suspected-russia-spy-transferred-us-military-custody-1833158\nDavid Smith: ITV News: https://www.itv.com/news/2023-02-17/spy-jailed-for-passing-secrets-to-russia-from-british-embassy-in-germany\nDavid Smith: Al Jazeera: https://www.aljazeera.com/news/2023/2/17/british-embassy-guard-jailed-for-spying-for-moscow\nToebbe: US Justice Department: https://www.justice.gov/opa/pr/maryland-nuclear-engineer-and-wife-sentenced-espionage-related-offenses\nToebbe: USNI News: https://news.usni.org/2021/10/10/fbi-arrests-navy-nuclear-engineer-wife-accused-of-selling-submarine-secrets\nDalke: US Justice Department: https://www.justice.gov/opa/pr/former-nsa-employee-sentenced-over-21-years-prison-attempted-espionage\nDalke: NBC News: https://www.nbcnews.com/politics/national-security/former-nsa-worker-gets-nearly-22-years-prison-selling-secrets-undercov-rcna149913\nDalke: CPR News: https://www.cpr.org/2024/04/29/former-nsa-worker-gets-nearly-22-years-in-prison-for-selling-secrets-to-undercover-fbi-agent/\n\nCredits\nMusic: \"Perpetual Tension\" by Zander Noriega, \"Tactical Pursuit\" by Matthew Pablo, \"Decision\" by Alexandr Zhelanov (CC BY 3.0, OpenGameArt.org)\nThumbnail photos (Wikimedia Commons): \"RIAN archive 100306 Vladimir Putin, FSB Director\", Sergey Subbotin / RIA Novosti, CC BY-SA 3.0; Thames House by Txllxt TxllxT, CC BY-SA 4.0\n\n#spy #MI5 #espionage",
+   "thumbnails": {
+    "default": {
+     "url": "https://i.ytimg.com/vi/moq2Wowsfto/default.jpg",
+     "width": 120,
+     "height": 90
+    },
+    "medium": {
+     "url": "https://i.ytimg.com/vi/moq2Wowsfto/mqdefault.jpg",
+     "width": 320,
+     "height": 180
+    },
+    "high": {
+     "url": "https://i.ytimg.com/vi/moq2Wowsfto/hqdefault.jpg",
+     "width": 480,
+     "height": 360
+    },
+    "standard": {
+     "url": "https://i.ytimg.com/vi/moq2Wowsfto/sddefault.jpg",
+     "width": 640,
+     "height": 480
+    },
+    "maxres": {
+     "url": "https://i.ytimg.com/vi/moq2Wowsfto/maxresdefault.jpg",
+     "width": 1280,
+     "height": 720
+    }
+   },
+   "channelTitle": "Military Machines 3D",
+   "tags": [
+    "counterintelligence",
+    "espionage",
+    "false flag operation",
+    "fbi",
+    "mi5",
+    "nato",
+    "nato spy",
+    "nsa spy",
+    "russia",
+    "russian intelligence",
+    "russian spy",
+    "russian spy caught",
+    "spies",
+    "spy",
+    "spy documentary",
+    "spy stories",
+    "true spy stories",
+    "us navy spy"
+   ],
+   "categoryId": "24",
+   "liveBroadcastContent": "none",
+   "defaultLanguage": "en",
+   "localized": {
+    "title": "He Mailed NATO Secrets to Russia.",
+    "description": "A US Army lieutenant colonel at a NATO base in England is accused of posting a letter to the Russian embassy, offering to spy. The reply, officials say, came from MI5. He has not been convicted; these are allegations. Then three real cases where the same trick worked: a British embassy guard in Berlin, a US Navy engineer who hid memory cards in a sandwich, and an NSA worker in a Denver train station.\n\nAll scenes are 3D reconstructions. No real footage. Narration uses a synthetic voice.\n\nChapters\n0:00 The letter\n0:49 Someone writes back\n1:23 The arrest\n2:06 Berlin: \"Dmitry\" and \"Irina\"\n3:15 The sandwich drops\n4:21 \"My friends!\"\n5:19 Four men, one mistake\n\nSources\nTyner: ThePrint, citing The Washington Post: https://theprint.in/world/no-digital-trail-just-royal-mail-how-a-us-army-officers-alleged-russia-spy-bid-unravelled/3129734/\nTyner: IBTimes UK: https://www.ibtimes.co.uk/suspected-russia-spy-transferred-us-military-custody-1833158\nDavid Smith: ITV News: https://www.itv.com/news/2023-02-17/spy-jailed-for-passing-secrets-to-russia-from-british-embassy-in-germany\nDavid Smith: Al Jazeera: https://www.aljazeera.com/news/2023/2/17/british-embassy-guard-jailed-for-spying-for-moscow\nToebbe: US Justice Department: https://www.justice.gov/opa/pr/maryland-nuclear-engineer-and-wife-sentenced-espionage-related-offenses\nToebbe: USNI News: https://news.usni.org/2021/10/10/fbi-arrests-navy-nuclear-engineer-wife-accused-of-selling-submarine-secrets\nDalke: US Justice Department: https://www.justice.gov/opa/pr/former-nsa-employee-sentenced-over-21-years-prison-attempted-espionage\nDalke: NBC News: https://www.nbcnews.com/politics/national-security/former-nsa-worker-gets-nearly-22-years-prison-selling-secrets-undercov-rcna149913\nDalke: CPR News: https://www.cpr.org/2024/04/29/former-nsa-worker-gets-nearly-22-years-in-prison-for-selling-secrets-to-undercover-fbi-agent/\n\nCredits\nMusic: \"Perpetual Tension\" by Zander Noriega, \"Tactical Pursuit\" by Matthew Pablo, \"Decision\" by Alexandr Zhelanov (CC BY 3.0, OpenGameArt.org)\nThumbnail photos (Wikimedia Commons): \"RIAN archive 100306 Vladimir Putin, FSB Director\", Sergey Subbotin / RIA Novosti, CC BY-SA 3.0; Thames House by Txllxt TxllxT, CC BY-SA 4.0\n\n#spy #MI5 #espionage"
+   },
+   "defaultAudioLanguage": "en"
+  },
+  "contentDetails": {
+   "duration": "PT5M51S",
+   "dimension": "2d",
+   "definition": "hd",
+   "caption": "false",
+   "licensedContent": false,
+   "contentRating": {},
+   "projection": "rectangular",
+   "hasCustomThumbnail": true
+  },
+  "status": {
+   "uploadStatus": "processed",
+   "privacyStatus": "public",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  },
+  "statistics": {
+   "viewCount": "227",
+   "likeCount": "3",
+   "dislikeCount": "0",
+   "favoriteCount": "0",
+   "commentCount": "0"
+  },
+  "localizations": {
+   "en": {
+    "title": "He Mailed NATO Secrets to Russia.",
+    "description": "A US Army lieutenant colonel at a NATO base in England is accused of posting a letter to the Russian embassy, offering to spy. The reply, officials say, came from MI5. He has not been convicted; these are allegations. Then three real cases where the same trick worked: a British embassy guard in Berlin, a US Navy engineer who hid memory cards in a sandwich, and an NSA worker in a Denver train station.\n\nAll scenes are 3D reconstructions. No real footage. Narration uses a synthetic voice.\n\nChapters\n0:00 The letter\n0:49 Someone writes back\n1:23 The arrest\n2:06 Berlin: \"Dmitry\" and \"Irina\"\n3:15 The sandwich drops\n4:21 \"My friends!\"\n5:19 Four men, one mistake\n\nSources\nTyner: ThePrint, citing The Washington Post: https://theprint.in/world/no-digital-trail-just-royal-mail-how-a-us-army-officers-alleged-russia-spy-bid-unravelled/3129734/\nTyner: IBTimes UK: https://www.ibtimes.co.uk/suspected-russia-spy-transferred-us-military-custody-1833158\nDavid Smith: ITV News: https://www.itv.com/news/2023-02-17/spy-jailed-for-passing-secrets-to-russia-from-british-embassy-in-germany\nDavid Smith: Al Jazeera: https://www.aljazeera.com/news/2023/2/17/british-embassy-guard-jailed-for-spying-for-moscow\nToebbe: US Justice Department: https://www.justice.gov/opa/pr/maryland-nuclear-engineer-and-wife-sentenced-espionage-related-offenses\nToebbe: USNI News: https://news.usni.org/2021/10/10/fbi-arrests-navy-nuclear-engineer-wife-accused-of-selling-submarine-secrets\nDalke: US Justice Department: https://www.justice.gov/opa/pr/former-nsa-employee-sentenced-over-21-years-prison-attempted-espionage\nDalke: NBC News: https://www.nbcnews.com/politics/national-security/former-nsa-worker-gets-nearly-22-years-prison-selling-secrets-undercov-rcna149913\nDalke: CPR News: https://www.cpr.org/2024/04/29/former-nsa-worker-gets-nearly-22-years-in-prison-for-selling-secrets-to-undercover-fbi-agent/\n\nCredits\nMusic: \"Perpetual Tension\" by Zander Noriega, \"Tactical Pursuit\" by Matthew Pablo, \"Decision\" by Alexandr Zhelanov (CC BY 3.0, OpenGameArt.org)\nThumbnail photos (Wikimedia Commons): \"RIAN archive 100306 Vladimir Putin, FSB Director\", Sergey Subbotin / RIA Novosti, CC BY-SA 3.0; Thames House by Txllxt TxllxT, CC BY-SA 4.0\n\n#spy #MI5 #espionage"
+   }
+  }
+ },
+ "fDBCz_-ub0I": {
+  "kind": "youtube#video",
+  "etag": "GIU4n64JJ_ut_N4Ji1Z6aZ0DUIA",
+  "id": "fDBCz_-ub0I",
+  "snippet": {
+   "publishedAt": "2026-12-18T12:46:08Z",
+   "channelId": "UCARAeYxxnu3EWMcYddZCgEA",
+   "title": "One Tiger Tank vs a British Army: Villers-Bocage 1944",
+   "description": "13 June 1944, one week after D-Day. A British armoured column stops for tea in the French town of Villers-Bocage. Fifteen minutes later, one German Tiger tank has turned the road into a graveyard. How did one tank do this, and what was the mistake that ended it?\n\nThe true story of Michael Wittmann and the Battle of Villers-Bocage, fully animated, with maps.\n\nChapters\n0:00 Tea in Villers-Bocage\n0:20 One week after D-Day\n0:50 The plan: the Desert Rats\n1:11 Into the town\n1:33 Michael Wittmann\n1:59 The Tiger attacks\n2:46 Captain Dyas hunts the Tiger\n3:07 Wittmann's mistake\n3:28 The afternoon battle\n4:07 The legend and the truth\n\nAll animation, maps and editing were made by us. Narration uses a synthetic voice.\n\nMusic (all from OpenGameArt.org, licences allow commercial use with credit):\n- \"The Tread of War\" composed by Jonathan Shaw (www.jshaw.co.uk), remix by Pixelsphere & Jobromedia - CC-BY 3.0 - https://opengameart.org/content/the-tread-of-war-jonathan-shaw-pixelsphere-jobromedia\n- \"Forging Flames\" by Patrick Maney - CC-BY 3.0 - https://opengameart.org/content/forging-flames-cinematic-dark\n- \"Epic Cinematic Battlefield Theme\" by ISAo (airyluvs.com) - OGA-BY 3.0 - https://opengameart.org/content/epic-cinematic-battlefield-theme\n\nRecorded sound effects (OpenGameArt.org):\n- \"Engine-loop heavy vehicle/tank\" by Nayckron, CC-BY 3.0 - https://opengameart.org/content/engine-loop-heavy-vehicletank\n- \"Muffled Distant Explosion\" by NenadSimic, CC0 - https://opengameart.org/content/muffled-distant-explosion\n- \"Explosion\" by TinyWorlds, CC0 - https://opengameart.org/content/explosion-0\n- \"Cannon fire\" and \"Cannon hit\" by Thimras, CC0 - https://opengameart.org/content/cannon-fire , /cannon-hit\n- \"Metal Impact Sounds\" by BMacZero, CC0 - https://opengameart.org/content/metal-impact-sounds\n- \"Fire Crackling\" by AntumDeluge, CC0 - https://opengameart.org/content/fire-crackling\n\n3D models (Sketchfab, CC BY 4.0):\n- Tiger I (PzKpfw VI Ausf. E) by M1RON https://sketchfab.com/3d-models/tiger-i-pzkpfw-vi-ausf-e-5dde7ae017584613a823784f744935fc\n- Cromwell by ArtCarmesi https://sketchfab.com/3d-models/cromwell-b79435b7a0c24bf398aa31922c9453f2\n- M4 Sherman Firefly by barking_dogo https://sketchfab.com/3d-models/m4-sherman-firefly-c903938af7f347dc9c64cda035e9f7ab\n- Universal Carrier by artfletch https://sketchfab.com/3d-models/universal-carrier-7ae49e2042f447dc983a567b85423b8e\n- German WW2 Soldier by nisuaia https://sketchfab.com/3d-models/german-ww2-soldier-c0302a245520419e8ea78ee30c54b4c8\n- WWII British Soldier by patromes https://sketchfab.com/3d-models/wwii-british-soldier-9af571fa416546f08dfc2ba95e604083\n- \u00c9glise Saint-Cyr et Sainte-Juliette - Les Mathes by Tommy.Lahitte https://sketchfab.com/3d-models/eglise-saint-cyr-et-sainte-juliette-les-mathes-ac392ee4b66149a9b8fe0d634a921aeb\n- Realistic Trees Collection by Jungle Jim https://sketchfab.com/3d-models/realistic-trees-collection-fe67c886eebf4bcb988d7c45e69995ad\n- Realistic HD Lombardy poplar (16/75) by PlantCatalog https://sketchfab.com/3d-models/realistic-hd-lombardy-poplar-1675-df487c1ace6f4b8e9808499cca68ac60\n- Retro Peugot Bicycle by flewfatoo https://sketchfab.com/3d-models/retro-peugot-bicycle-ee74fcdacb694abfb444cbcc5954526a\n- Cart and horse by Depro777 https://sketchfab.com/3d-models/cart-and-horse-1c130992d2d64b4ba127ba1df6735229\n\nThumbnail photos: Michael Wittmann portrait (Wikimedia Commons, public domain), hand-coloured; Adolf Hitler from Bundesarchiv, Bild 146-1989-099-15, CC BY-SA 3.0 DE, via Wikimedia Commons, hand-coloured.\n\n#ww2 #history #tigertank #dday #normandy",
+   "thumbnails": {
+    "default": {
+     "url": "https://i.ytimg.com/vi/fDBCz_-ub0I/default.jpg",
+     "width": 120,
+     "height": 90
+    },
+    "medium": {
+     "url": "https://i.ytimg.com/vi/fDBCz_-ub0I/mqdefault.jpg",
+     "width": 320,
+     "height": 180
+    },
+    "high": {
+     "url": "https://i.ytimg.com/vi/fDBCz_-ub0I/hqdefault.jpg",
+     "width": 480,
+     "height": 360
+    },
+    "standard": {
+     "url": "https://i.ytimg.com/vi/fDBCz_-ub0I/sddefault.jpg",
+     "width": 640,
+     "height": 480
+    },
+    "maxres": {
+     "url": "https://i.ytimg.com/vi/fDBCz_-ub0I/maxresdefault.jpg",
+     "width": 1280,
+     "height": 720
+    }
+   },
+   "channelTitle": "Military Machines 3D",
+   "tags": [
+    "7th armoured division",
+    "battle of villers bocage",
+    "cromwell tank",
+    "desert rats",
+    "michael wittmann",
+    "military history",
+    "normandy 1944",
+    "operation perch",
+    "sherman firefly",
+    "tank battle",
+    "tiger i",
+    "tiger tank",
+    "villers bocage",
+    "villers-bocage",
+    "world war 2",
+    "ww2",
+    "ww2 history",
+    "ww2 tanks",
+    "wwii"
+   ],
+   "categoryId": "24",
+   "liveBroadcastContent": "none",
+   "defaultLanguage": "en",
+   "localized": {
+    "title": "One Tiger Tank vs a British Army: Villers-Bocage 1944",
+    "description": "13 June 1944, one week after D-Day. A British armoured column stops for tea in the French town of Villers-Bocage. Fifteen minutes later, one German Tiger tank has turned the road into a graveyard. How did one tank do this, and what was the mistake that ended it?\n\nThe true story of Michael Wittmann and the Battle of Villers-Bocage, fully animated, with maps.\n\nChapters\n0:00 Tea in Villers-Bocage\n0:20 One week after D-Day\n0:50 The plan: the Desert Rats\n1:11 Into the town\n1:33 Michael Wittmann\n1:59 The Tiger attacks\n2:46 Captain Dyas hunts the Tiger\n3:07 Wittmann's mistake\n3:28 The afternoon battle\n4:07 The legend and the truth\n\nAll animation, maps and editing were made by us. Narration uses a synthetic voice.\n\nMusic (all from OpenGameArt.org, licences allow commercial use with credit):\n- \"The Tread of War\" composed by Jonathan Shaw (www.jshaw.co.uk), remix by Pixelsphere & Jobromedia - CC-BY 3.0 - https://opengameart.org/content/the-tread-of-war-jonathan-shaw-pixelsphere-jobromedia\n- \"Forging Flames\" by Patrick Maney - CC-BY 3.0 - https://opengameart.org/content/forging-flames-cinematic-dark\n- \"Epic Cinematic Battlefield Theme\" by ISAo (airyluvs.com) - OGA-BY 3.0 - https://opengameart.org/content/epic-cinematic-battlefield-theme\n\nRecorded sound effects (OpenGameArt.org):\n- \"Engine-loop heavy vehicle/tank\" by Nayckron, CC-BY 3.0 - https://opengameart.org/content/engine-loop-heavy-vehicletank\n- \"Muffled Distant Explosion\" by NenadSimic, CC0 - https://opengameart.org/content/muffled-distant-explosion\n- \"Explosion\" by TinyWorlds, CC0 - https://opengameart.org/content/explosion-0\n- \"Cannon fire\" and \"Cannon hit\" by Thimras, CC0 - https://opengameart.org/content/cannon-fire , /cannon-hit\n- \"Metal Impact Sounds\" by BMacZero, CC0 - https://opengameart.org/content/metal-impact-sounds\n- \"Fire Crackling\" by AntumDeluge, CC0 - https://opengameart.org/content/fire-crackling\n\n3D models (Sketchfab, CC BY 4.0):\n- Tiger I (PzKpfw VI Ausf. E) by M1RON https://sketchfab.com/3d-models/tiger-i-pzkpfw-vi-ausf-e-5dde7ae017584613a823784f744935fc\n- Cromwell by ArtCarmesi https://sketchfab.com/3d-models/cromwell-b79435b7a0c24bf398aa31922c9453f2\n- M4 Sherman Firefly by barking_dogo https://sketchfab.com/3d-models/m4-sherman-firefly-c903938af7f347dc9c64cda035e9f7ab\n- Universal Carrier by artfletch https://sketchfab.com/3d-models/universal-carrier-7ae49e2042f447dc983a567b85423b8e\n- German WW2 Soldier by nisuaia https://sketchfab.com/3d-models/german-ww2-soldier-c0302a245520419e8ea78ee30c54b4c8\n- WWII British Soldier by patromes https://sketchfab.com/3d-models/wwii-british-soldier-9af571fa416546f08dfc2ba95e604083\n- \u00c9glise Saint-Cyr et Sainte-Juliette - Les Mathes by Tommy.Lahitte https://sketchfab.com/3d-models/eglise-saint-cyr-et-sainte-juliette-les-mathes-ac392ee4b66149a9b8fe0d634a921aeb\n- Realistic Trees Collection by Jungle Jim https://sketchfab.com/3d-models/realistic-trees-collection-fe67c886eebf4bcb988d7c45e69995ad\n- Realistic HD Lombardy poplar (16/75) by PlantCatalog https://sketchfab.com/3d-models/realistic-hd-lombardy-poplar-1675-df487c1ace6f4b8e9808499cca68ac60\n- Retro Peugot Bicycle by flewfatoo https://sketchfab.com/3d-models/retro-peugot-bicycle-ee74fcdacb694abfb444cbcc5954526a\n- Cart and horse by Depro777 https://sketchfab.com/3d-models/cart-and-horse-1c130992d2d64b4ba127ba1df6735229\n\nThumbnail photos: Michael Wittmann portrait (Wikimedia Commons, public domain), hand-coloured; Adolf Hitler from Bundesarchiv, Bild 146-1989-099-15, CC BY-SA 3.0 DE, via Wikimedia Commons, hand-coloured.\n\n#ww2 #history #tigertank #dday #normandy"
+   },
+   "defaultAudioLanguage": "en"
+  },
+  "contentDetails": {
+   "duration": "PT4M39S",
+   "dimension": "2d",
+   "definition": "hd",
+   "caption": "false",
+   "licensedContent": false,
+   "contentRating": {},
+   "projection": "rectangular",
+   "hasCustomThumbnail": true
+  },
+  "status": {
+   "uploadStatus": "processed",
+   "privacyStatus": "public",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  },
+  "statistics": {
+   "viewCount": "5",
+   "likeCount": "0",
+   "dislikeCount": "0",
+   "favoriteCount": "0",
+   "commentCount": "0"
+  },
+  "localizations": {
+   "en": {
+    "title": "One Tiger Tank vs a British Army: Villers-Bocage 1944",
+    "description": "13 June 1944, one week after D-Day. A British armoured column stops for tea in the French town of Villers-Bocage. Fifteen minutes later, one German Tiger tank has turned the road into a graveyard. How did one tank do this, and what was the mistake that ended it?\n\nThe true story of Michael Wittmann and the Battle of Villers-Bocage, fully animated, with maps.\n\nChapters\n0:00 Tea in Villers-Bocage\n0:20 One week after D-Day\n0:50 The plan: the Desert Rats\n1:11 Into the town\n1:33 Michael Wittmann\n1:59 The Tiger attacks\n2:46 Captain Dyas hunts the Tiger\n3:07 Wittmann's mistake\n3:28 The afternoon battle\n4:07 The legend and the truth\n\nAll animation, maps and editing were made by us. Narration uses a synthetic voice.\n\nMusic (all from OpenGameArt.org, licences allow commercial use with credit):\n- \"The Tread of War\" composed by Jonathan Shaw (www.jshaw.co.uk), remix by Pixelsphere & Jobromedia - CC-BY 3.0 - https://opengameart.org/content/the-tread-of-war-jonathan-shaw-pixelsphere-jobromedia\n- \"Forging Flames\" by Patrick Maney - CC-BY 3.0 - https://opengameart.org/content/forging-flames-cinematic-dark\n- \"Epic Cinematic Battlefield Theme\" by ISAo (airyluvs.com) - OGA-BY 3.0 - https://opengameart.org/content/epic-cinematic-battlefield-theme\n\nRecorded sound effects (OpenGameArt.org):\n- \"Engine-loop heavy vehicle/tank\" by Nayckron, CC-BY 3.0 - https://opengameart.org/content/engine-loop-heavy-vehicletank\n- \"Muffled Distant Explosion\" by NenadSimic, CC0 - https://opengameart.org/content/muffled-distant-explosion\n- \"Explosion\" by TinyWorlds, CC0 - https://opengameart.org/content/explosion-0\n- \"Cannon fire\" and \"Cannon hit\" by Thimras, CC0 - https://opengameart.org/content/cannon-fire , /cannon-hit\n- \"Metal Impact Sounds\" by BMacZero, CC0 - https://opengameart.org/content/metal-impact-sounds\n- \"Fire Crackling\" by AntumDeluge, CC0 - https://opengameart.org/content/fire-crackling\n\n3D models (Sketchfab, CC BY 4.0):\n- Tiger I (PzKpfw VI Ausf. E) by M1RON https://sketchfab.com/3d-models/tiger-i-pzkpfw-vi-ausf-e-5dde7ae017584613a823784f744935fc\n- Cromwell by ArtCarmesi https://sketchfab.com/3d-models/cromwell-b79435b7a0c24bf398aa31922c9453f2\n- M4 Sherman Firefly by barking_dogo https://sketchfab.com/3d-models/m4-sherman-firefly-c903938af7f347dc9c64cda035e9f7ab\n- Universal Carrier by artfletch https://sketchfab.com/3d-models/universal-carrier-7ae49e2042f447dc983a567b85423b8e\n- German WW2 Soldier by nisuaia https://sketchfab.com/3d-models/german-ww2-soldier-c0302a245520419e8ea78ee30c54b4c8\n- WWII British Soldier by patromes https://sketchfab.com/3d-models/wwii-british-soldier-9af571fa416546f08dfc2ba95e604083\n- \u00c9glise Saint-Cyr et Sainte-Juliette - Les Mathes by Tommy.Lahitte https://sketchfab.com/3d-models/eglise-saint-cyr-et-sainte-juliette-les-mathes-ac392ee4b66149a9b8fe0d634a921aeb\n- Realistic Trees Collection by Jungle Jim https://sketchfab.com/3d-models/realistic-trees-collection-fe67c886eebf4bcb988d7c45e69995ad\n- Realistic HD Lombardy poplar (16/75) by PlantCatalog https://sketchfab.com/3d-models/realistic-hd-lombardy-poplar-1675-df487c1ace6f4b8e9808499cca68ac60\n- Retro Peugot Bicycle by flewfatoo https://sketchfab.com/3d-models/retro-peugot-bicycle-ee74fcdacb694abfb444cbcc5954526a\n- Cart and horse by Depro777 https://sketchfab.com/3d-models/cart-and-horse-1c130992d2d64b4ba127ba1df6735229\n\nThumbnail photos: Michael Wittmann portrait (Wikimedia Commons, public domain), hand-coloured; Adolf Hitler from Bundesarchiv, Bild 146-1989-099-15, CC BY-SA 3.0 DE, via Wikimedia Commons, hand-coloured.\n\n#ww2 #history #tigertank #dday #normandy"
+   }
+  }
+ },
+ "_SLHFKqh3M8": {
+  "kind": "youtube#video",
+  "etag": "Hz3X-WpQEgZBzuDTddKsd9w78eA",
+  "id": "_SLHFKqh3M8",
+  "snippet": {
+   "publishedAt": "2026-12-16T19:28:42Z",
+   "channelId": "UCARAeYxxnu3EWMcYddZCgEA",
+   "title": "4 Strange WW2 Tricks That Kept Soldiers Alive",
+   "description": "Four small things that kept World War 2 soldiers alive, and the strange reasons behind them.\n\n0:00 Intro\n0:26 #1 The helmet strap soldiers refused to buckle\n2:11 #2 The steel pole on the front of the jeep\n3:54 #3 Why fighter pilots wore silk scarves\n5:26 #4 Why you hear the bullet before the gun\n\nWhich one surprised you most? Tell us in the comments.\n\nAnimated with 3D characters. Narration is AI voice.\n\nSources: Wikipedia - M1 helmet; Wikipedia - Willys MB (wire cutter); Imperial War Museums - Royal Flying Corps flying kit; Max Velocity Tactical - crack and thump.",
+   "thumbnails": {
+    "default": {
+     "url": "https://i.ytimg.com/vi/_SLHFKqh3M8/default.jpg",
+     "width": 120,
+     "height": 90
+    },
+    "medium": {
+     "url": "https://i.ytimg.com/vi/_SLHFKqh3M8/mqdefault.jpg",
+     "width": 320,
+     "height": 180
+    },
+    "high": {
+     "url": "https://i.ytimg.com/vi/_SLHFKqh3M8/hqdefault.jpg",
+     "width": 480,
+     "height": 360
+    },
+    "standard": {
+     "url": "https://i.ytimg.com/vi/_SLHFKqh3M8/sddefault.jpg",
+     "width": 640,
+     "height": 480
+    },
+    "maxres": {
+     "url": "https://i.ytimg.com/vi/_SLHFKqh3M8/maxresdefault.jpg",
+     "width": 1280,
+     "height": 720
+    }
+   },
+   "channelTitle": "Military Machines 3D",
+   "tags": [
+    "crack and thump",
+    "helmet chin strap",
+    "history facts",
+    "jeep wire cutter",
+    "m1 helmet",
+    "military history",
+    "silk scarf pilot",
+    "why soldiers didn't buckle their helmets",
+    "world war 2",
+    "ww2",
+    "ww2 facts",
+    "ww2 helmet",
+    "ww2 history",
+    "ww2 inventions",
+    "ww2 jeep",
+    "ww2 pilots",
+    "ww2 technology",
+    "wwii"
+   ],
+   "categoryId": "24",
+   "liveBroadcastContent": "none",
+   "defaultLanguage": "en",
+   "localized": {
+    "title": "4 Strange WW2 Tricks That Kept Soldiers Alive",
+    "description": "Four small things that kept World War 2 soldiers alive, and the strange reasons behind them.\n\n0:00 Intro\n0:26 #1 The helmet strap soldiers refused to buckle\n2:11 #2 The steel pole on the front of the jeep\n3:54 #3 Why fighter pilots wore silk scarves\n5:26 #4 Why you hear the bullet before the gun\n\nWhich one surprised you most? Tell us in the comments.\n\nAnimated with 3D characters. Narration is AI voice.\n\nSources: Wikipedia - M1 helmet; Wikipedia - Willys MB (wire cutter); Imperial War Museums - Royal Flying Corps flying kit; Max Velocity Tactical - crack and thump."
+   },
+   "defaultAudioLanguage": "en"
+  },
+  "contentDetails": {
+   "duration": "PT7M17S",
+   "dimension": "2d",
+   "definition": "hd",
+   "caption": "false",
+   "licensedContent": false,
+   "contentRating": {},
+   "projection": "rectangular",
+   "hasCustomThumbnail": false
+  },
+  "status": {
+   "uploadStatus": "processed",
+   "privacyStatus": "public",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  },
+  "statistics": {
+   "viewCount": "61",
+   "likeCount": "0",
+   "dislikeCount": "0",
+   "favoriteCount": "0",
+   "commentCount": "0"
+  },
+  "localizations": {
+   "en": {
+    "title": "4 Strange WW2 Tricks That Kept Soldiers Alive",
+    "description": "Four small things that kept World War 2 soldiers alive, and the strange reasons behind them.\n\n0:00 Intro\n0:26 #1 The helmet strap soldiers refused to buckle\n2:11 #2 The steel pole on the front of the jeep\n3:54 #3 Why fighter pilots wore silk scarves\n5:26 #4 Why you hear the bullet before the gun\n\nWhich one surprised you most? Tell us in the comments.\n\nAnimated with 3D characters. Narration is AI voice.\n\nSources: Wikipedia - M1 helmet; Wikipedia - Willys MB (wire cutter); Imperial War Museums - Royal Flying Corps flying kit; Max Velocity Tactical - crack and thump."
+   }
+  }
+ },
+ "on5AtI7EsCk": {
+  "kind": "youtube#video",
+  "etag": "mHsxeQQK14YcX2xF3v7emovKc9k",
+  "id": "on5AtI7EsCk",
+  "snippet": {
+   "publishedAt": "2026-12-24T10:35:52Z",
+   "channelId": "UCARAeYxxnu3EWMcYddZCgEA",
+   "title": "The Tank With No Big Gun That Won Iwo Jima",
+   "description": "In February 1945, Marines on Iwo Jima stopped attacking and waited for one machine: a Sherman tank with its big gun pulled out and a flamethrower put in its place. Only eight of them landed. By the end of the battle, Marines would not attack a cave without one.\n\nThis is the story of the Seabee flame tanks, General Kuribayashi's eleven miles of tunnels, and why one Marine captain said the flame tank, more than any other weapon, won the battle.\n\nWhich weapon do you think mattered most on Iwo Jima? Tell me in the comments.\n\nChapters\n0:00 The tank with no big gun\n0:43 The island that was hollow\n1:36 The landing\n2:23 Why nothing worked\n3:04 The Seabees build a machine\n3:56 First fire\n4:35 The enemy answers\n5:19 The Meat Grinder\n6:09 The end\n\nSources\n- Marine Corps History Division, \"Closing In: Marines in the Seizure of Iwo Jima\" (Col. Joseph H. Alexander)\n- Military.com, \"This Is the Marine Corps Flamethrower Tank That Won at Iwo Jima\" (Capt. Frank C. Caldwell quote)\n- Wikipedia: Battle of Iwo Jima; United States Naval Construction Battalion flame thrower tanks\n\nFootage and photos (public domain, US government works)\n- \"To the Shores of Iwo Jima\" (1945), US Navy, Marine Corps and Coast Guard cameramen\n- National Archives reels NPC-8549, NPC-8552, NPC-8553, NPC-11028 (US Marine Corps, Iwo Jima 1945), via archive.org\n- Photos via Wikimedia Commons: Tadamichi Kuribayashi; Ronson flame tank, Iwo Jima; Marines blast Japanese caves at a ridge on Iwo Jima; US Navy 80-G-304845\n\n3D model\n- \"M4A375W Sherman Medium Tank - Toshueyi\" by Joanthan To, Sketchfab, CC Attribution: https://sketchfab.com/3d-models/m4a375w-sherman-medium-tank-toshueyi-4fc8d15fb5ae4f9490ae053b8c09e10b\n\nMap: Natural Earth (public domain). Island, tunnel and battle diagrams are our own 3D illustrations (positions approximate).\n\nMusic (CC BY)\n- \"The Tread of War\" by Jonathan Shaw (jshaw.co.uk), CC BY 3.0\n- \"Solemn March\" by yubatake, CC BY 4.0\n- \"Battle in the winter\" by Johan Brodd (jobromedia) and cynicmusic.com / pixelsphere.org, CC BY 3.0\n- \"Emotional piano loop\" by extenz, CC0\nSound effects: OpenGameArt.org (KuraiWolf \"Light machine gun\" CC BY 4.0, Sharm \"Breeze\" CC BY 3.0, rubberduck CC0) and our own recordings.\n\nNarrated with a synthetic (AI) voice. Film and photos are real 1945 records; the thumbnail is a colour-toned 1945 photo; the 3D scenes are illustrations.\n\n#IwoJima #WW2 #Sherman #MarineCorps #History",
+   "thumbnails": {
+    "default": {
+     "url": "https://i.ytimg.com/vi/on5AtI7EsCk/default.jpg",
+     "width": 120,
+     "height": 90
+    },
+    "medium": {
+     "url": "https://i.ytimg.com/vi/on5AtI7EsCk/mqdefault.jpg",
+     "width": 320,
+     "height": 180
+    },
+    "high": {
+     "url": "https://i.ytimg.com/vi/on5AtI7EsCk/hqdefault.jpg",
+     "width": 480,
+     "height": 360
+    },
+    "standard": {
+     "url": "https://i.ytimg.com/vi/on5AtI7EsCk/sddefault.jpg",
+     "width": 640,
+     "height": 480
+    },
+    "maxres": {
+     "url": "https://i.ytimg.com/vi/on5AtI7EsCk/maxresdefault.jpg",
+     "width": 1280,
+     "height": 720
+    }
+   },
+   "channelTitle": "Military Machines 3D",
+   "tags": [
+    "flame tank",
+    "iwo jima",
+    "kuribayashi",
+    "marines",
+    "pacific war",
+    "seabees",
+    "sherman",
+    "tank stories",
+    "usmc",
+    "ww2",
+    "ww2 history",
+    "ww2 tanks"
+   ],
+   "categoryId": "1",
+   "liveBroadcastContent": "none",
+   "defaultLanguage": "en",
+   "localized": {
+    "title": "The Tank With No Big Gun That Won Iwo Jima",
+    "description": "In February 1945, Marines on Iwo Jima stopped attacking and waited for one machine: a Sherman tank with its big gun pulled out and a flamethrower put in its place. Only eight of them landed. By the end of the battle, Marines would not attack a cave without one.\n\nThis is the story of the Seabee flame tanks, General Kuribayashi's eleven miles of tunnels, and why one Marine captain said the flame tank, more than any other weapon, won the battle.\n\nWhich weapon do you think mattered most on Iwo Jima? Tell me in the comments.\n\nChapters\n0:00 The tank with no big gun\n0:43 The island that was hollow\n1:36 The landing\n2:23 Why nothing worked\n3:04 The Seabees build a machine\n3:56 First fire\n4:35 The enemy answers\n5:19 The Meat Grinder\n6:09 The end\n\nSources\n- Marine Corps History Division, \"Closing In: Marines in the Seizure of Iwo Jima\" (Col. Joseph H. Alexander)\n- Military.com, \"This Is the Marine Corps Flamethrower Tank That Won at Iwo Jima\" (Capt. Frank C. Caldwell quote)\n- Wikipedia: Battle of Iwo Jima; United States Naval Construction Battalion flame thrower tanks\n\nFootage and photos (public domain, US government works)\n- \"To the Shores of Iwo Jima\" (1945), US Navy, Marine Corps and Coast Guard cameramen\n- National Archives reels NPC-8549, NPC-8552, NPC-8553, NPC-11028 (US Marine Corps, Iwo Jima 1945), via archive.org\n- Photos via Wikimedia Commons: Tadamichi Kuribayashi; Ronson flame tank, Iwo Jima; Marines blast Japanese caves at a ridge on Iwo Jima; US Navy 80-G-304845\n\n3D model\n- \"M4A375W Sherman Medium Tank - Toshueyi\" by Joanthan To, Sketchfab, CC Attribution: https://sketchfab.com/3d-models/m4a375w-sherman-medium-tank-toshueyi-4fc8d15fb5ae4f9490ae053b8c09e10b\n\nMap: Natural Earth (public domain). Island, tunnel and battle diagrams are our own 3D illustrations (positions approximate).\n\nMusic (CC BY)\n- \"The Tread of War\" by Jonathan Shaw (jshaw.co.uk), CC BY 3.0\n- \"Solemn March\" by yubatake, CC BY 4.0\n- \"Battle in the winter\" by Johan Brodd (jobromedia) and cynicmusic.com / pixelsphere.org, CC BY 3.0\n- \"Emotional piano loop\" by extenz, CC0\nSound effects: OpenGameArt.org (KuraiWolf \"Light machine gun\" CC BY 4.0, Sharm \"Breeze\" CC BY 3.0, rubberduck CC0) and our own recordings.\n\nNarrated with a synthetic (AI) voice. Film and photos are real 1945 records; the thumbnail is a colour-toned 1945 photo; the 3D scenes are illustrations.\n\n#IwoJima #WW2 #Sherman #MarineCorps #History"
+   },
+   "defaultAudioLanguage": "en"
+  },
+  "contentDetails": {
+   "duration": "PT7M",
+   "dimension": "2d",
+   "definition": "hd",
+   "caption": "false",
+   "licensedContent": false,
+   "contentRating": {},
+   "projection": "rectangular",
+   "hasCustomThumbnail": true
+  },
+  "status": {
+   "uploadStatus": "processed",
+   "privacyStatus": "public",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  },
+  "statistics": {
+   "viewCount": "1",
+   "likeCount": "0",
+   "dislikeCount": "0",
+   "favoriteCount": "0",
+   "commentCount": "0"
+  },
+  "localizations": {
+   "en": {
+    "title": "The Tank With No Big Gun That Won Iwo Jima",
+    "description": "In February 1945, Marines on Iwo Jima stopped attacking and waited for one machine: a Sherman tank with its big gun pulled out and a flamethrower put in its place. Only eight of them landed. By the end of the battle, Marines would not attack a cave without one.\n\nThis is the story of the Seabee flame tanks, General Kuribayashi's eleven miles of tunnels, and why one Marine captain said the flame tank, more than any other weapon, won the battle.\n\nWhich weapon do you think mattered most on Iwo Jima? Tell me in the comments.\n\nChapters\n0:00 The tank with no big gun\n0:43 The island that was hollow\n1:36 The landing\n2:23 Why nothing worked\n3:04 The Seabees build a machine\n3:56 First fire\n4:35 The enemy answers\n5:19 The Meat Grinder\n6:09 The end\n\nSources\n- Marine Corps History Division, \"Closing In: Marines in the Seizure of Iwo Jima\" (Col. Joseph H. Alexander)\n- Military.com, \"This Is the Marine Corps Flamethrower Tank That Won at Iwo Jima\" (Capt. Frank C. Caldwell quote)\n- Wikipedia: Battle of Iwo Jima; United States Naval Construction Battalion flame thrower tanks\n\nFootage and photos (public domain, US government works)\n- \"To the Shores of Iwo Jima\" (1945), US Navy, Marine Corps and Coast Guard cameramen\n- National Archives reels NPC-8549, NPC-8552, NPC-8553, NPC-11028 (US Marine Corps, Iwo Jima 1945), via archive.org\n- Photos via Wikimedia Commons: Tadamichi Kuribayashi; Ronson flame tank, Iwo Jima; Marines blast Japanese caves at a ridge on Iwo Jima; US Navy 80-G-304845\n\n3D model\n- \"M4A375W Sherman Medium Tank - Toshueyi\" by Joanthan To, Sketchfab, CC Attribution: https://sketchfab.com/3d-models/m4a375w-sherman-medium-tank-toshueyi-4fc8d15fb5ae4f9490ae053b8c09e10b\n\nMap: Natural Earth (public domain). Island, tunnel and battle diagrams are our own 3D illustrations (positions approximate).\n\nMusic (CC BY)\n- \"The Tread of War\" by Jonathan Shaw (jshaw.co.uk), CC BY 3.0\n- \"Solemn March\" by yubatake, CC BY 4.0\n- \"Battle in the winter\" by Johan Brodd (jobromedia) and cynicmusic.com / pixelsphere.org, CC BY 3.0\n- \"Emotional piano loop\" by extenz, CC0\nSound effects: OpenGameArt.org (KuraiWolf \"Light machine gun\" CC BY 4.0, Sharm \"Breeze\" CC BY 3.0, rubberduck CC0) and our own recordings.\n\nNarrated with a synthetic (AI) voice. Film and photos are real 1945 records; the thumbnail is a colour-toned 1945 photo; the 3D scenes are illustrations.\n\n#IwoJima #WW2 #Sherman #MarineCorps #History"
+   }
+  }
+ }
+}
