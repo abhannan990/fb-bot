@@ -1,0 +1,61 @@
+{
+ "title": "A 13-Year-Old Asked for a Better Inhaler",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Hairspray gave a teenager a brilliant idea.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Susie Maison was thirteen, and she had asthma.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Her medicine came in an awkward glass squeeze pump.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Why not a spray can, she asked, like hairspray?",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Her dad ran a medicine company.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "His team added a tiny valve that measures every puff.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It took them about two months.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Her question now sits in millions of pockets.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
