@@ -1,0 +1,61 @@
+{
+ "title": "The Fruit That Can Supercharge a Pill",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Some pills get much stronger with this fruit.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In the nineteen eighties, David Bailey was testing a blood pressure drug.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He used grapefruit juice to hide the taste of alcohol.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then the drug levels in the blood came out far too high.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So he drank it himself, and his blood pressure dropped.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Your gut normally breaks down part of a pill.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Grapefruit switches that helper off.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "That's why some medicine boxes now say, no grapefruit.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
