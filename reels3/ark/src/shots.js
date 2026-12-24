@@ -155,7 +155,7 @@ function s_hook({ makeStage, W, H }) {
   const w = river(makeStage, { az: 2.3, clear: CL }), A = ark(w.scene), c = cam(46), d = D(0), sp = spray(w.scene, 44, 5), du = dust(w.scene);
   return { scene: w.scene, camera: c, update(t) { TT = t; w.tick(t + 3); const x = lerp(-8.3, 0, 1 - Math.pow(1 - range(t, -0.35, 3.0), 1.7)), v = 1 - range(t, 2.3, 3.0); A.go(hAt, x, 0, 0.012 * Math.sin(t * 22) * v); A.ramp(0, 0); A.ramp(1, 0); const wet = range(x, -6.6, -4.6); sp(t * 1.25, Math.min(x + 3.6, 3.4), WL, 0, 0.001 + 1.7 * wet * v, 2.4); du(t, x - 2, TOP, 0, (1 - wet) * 1.2);
     const u = easeInOut(range(t, 0, d)); place(c, [lerp(7.4, 10.0, u), lerp(3.0, 4.4, u), lerp(8.6, 11.8, u)], [lerp(-3.4, 0.2, u), lerp(1.3, 0.8, u), 0]); addShake(c, t, 0.16 * v + 0.03, 1);
-    return LOOK({ gfx: HOOK(W, H, t + 0.4, 'THE TANK THAT<br>BECAME A BRIDGE') }); } };
+    return LOOK({ gfx: HOOK(W, H, t + 0.4, 'THE TANK THAT<br>IS A BRIDGE') }); } };
 }
 // 1 why: the bridge goes up, the tanks stop at the bank
 function s_why({ makeStage, W, H }) {
