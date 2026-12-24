@@ -18,7 +18,7 @@ T=[ # from, to, big lines at the top
  (W(5,'start')-.05,q.WALL-.02,[("STARTER ON",130,WH)]),
  (q.SNAP,q.C_SLOW,[("SNAPPED ROD",160,RD)]),
  (q.C_END+.35,q.END+1,[("50 TURNS. READY.",140,YE)])]
-SIDE=Image.open(H+'/side.png').convert('RGBA').resize((330,176),Image.LANCZOS)
+SIDE=Image.open(H+'/side.png').convert('RGBA').resize((174,93),Image.LANCZOS)
 def text(d,xy,s,f,fill,sh=7,an='mm'): d.text(xy,s,font=f,fill=fill,anchor=an,stroke_width=sh,stroke_fill=INK)
 def caps():
     out=[]
@@ -37,14 +37,15 @@ def arrow(d,a,b,col,w=12):
     d.line((a,m),fill=INK,width=w+10); d.polygon([(x+(x-m[0])*.22,y+(y-m[1])*.22) for x,y in pts],fill=INK); d.line((a,m),fill=col,width=w); d.polygon(pts,fill=col)
 def mix_(a,b,x): return (a[0]+(b[0]-a[0])*x,a[1]+(b[1]-a[1])*x)
 def cylp(f,k,r): return mix_(P[f][9],P[f][k],r/5.6)          # point on cylinder k's axis, r from the shaft
-def badge(d,lab,big,col,x=540):
-    f=ft(A_,96); w=max(f.getlength(big),ft(B_,33).getlength(lab))+68
-    d.rounded_rectangle((x-w/2,1410,x+w/2,1590),18,fill=(6,14,16,232),outline=col,width=6); d.text((x,1444),lab,font=ft(B_,33),fill=col,anchor='mm'); d.text((x,1526),big,font=f,fill=WH,anchor='mm')
+def badge(d,lab,big,col,x=540):                                # one row, above the zone the Shorts player covers (77 % height)
+    f=ft(A_,80); l=ft(B_,34); a=l.getlength(lab); b=f.getlength('50 / 50'); w=(a+b+34)/2+30
+    d.rounded_rectangle((x-w,1376,x+w,1474),16,fill=(6,14,16,235),outline=col,width=5); d.text((x-w+30,1425),lab,font=l,fill=col,anchor='lm'); d.text((x+w-30-b/2,1424),big,font=f,fill=WH,anchor='mm')
 def tag(d,xy,s,to,col=WH,sz=62):
     arrow(d,xy,to,col); f=ft(A_,sz); w=f.getlength(s)/2+22; x,y=xy
     d.rounded_rectangle((x-w,y-sz*.72,x+w,y+sz*.72),14,fill=(6,14,16,240),outline=col,width=5); d.text((x,y),s,font=f,fill=col,anchor='mm')
+EDGE=Image.new('L',(1080,1)); EDGE.putdata([int(225*max(0,1-min(x,1079-x)/46)**1.3) for x in range(1080)]); EDGE=Image.merge('RGBA',[Image.new('L',(1080,1920),c) for c in(3,12,14)]+[EDGE.resize((1080,1920))])
 def frame(f):
-    t=q.t(f); im=Image.new('RGBA',(1080,1920),(0,0,0,0)); d=ImageDraw.Draw(im)
+    t=q.t(f); im=EDGE.copy(); d=ImageDraw.Draw(im)
     if q.SNAP<=t<q.SNAP+.12: im.paste((255,240,225,int(170*(1-(t-q.SNAP)/.12))),(0,0,1080,1920))
     for a,z,ls in T:
         if a<=t<z:
@@ -62,17 +63,17 @@ def frame(f):
         if t>=W(4,'bottom'):                                  # the two that hang upside down
             for k in(4,5): x,y=cylp(f,k,3.95); r=58+6*math.sin(t*9); d.ellipse((x-r,y-r,x+r,y+r),outline=INK,width=16); d.ellipse((x-r+3,y-r+3,x+r-3,y+r-3),outline=WH,width=9)
     if W(4,'oil')-.05<=t<q.C_HIT: o_=(540,cylp(f,4,5.0)[1]+30); arrow(d,o_,cylp(f,4,3.95),AM); tag(d,o_,'OIL',cylp(f,5,3.95),AM,84)
-    if q.C_HIT<=t<W(5,'start')-.05: tag(d,(790,cylp(f,4,5.0)[1]+40),"CAN'T BE SQUEEZED",cylp(f,5,3.8),AM,54)
+    if q.C_HIT<=t<W(5,'start')-.05: tag(d,(745,cylp(f,4,5.0)[1]+40),"CAN'T BE SQUEEZED",cylp(f,5,3.8),AM,54)
     if t>=q.SNAP+.15 and t<q.C_SLOW: x,y=P[f][10]; r=125; d.ellipse((x-r-5,y-r-5,x+r+5,y+r+5),outline=INK,width=21); d.ellipse((x-r,y-r,x+r,y+r),outline=RD,width=11)
-    if q.JAM<=t<q.PLUG: tag(d,(790,cylp(f,4,5.0)[1]+40),'STUCK',cylp(f,5,3.35),RD,80)
-    if q.PLUG<=t<q.DRAIN: x,y=cylp(f,5,5.0+1.5*q.plug(t)); tag(d,(790,cylp(f,4,5.0)[1]+40),'SPARK PLUG',(x+45,y),WH,62)
+    if q.JAM<=t<q.PLUG: tag(d,(745,cylp(f,4,5.0)[1]+40),'STUCK',cylp(f,5,3.35),RD,80)
+    if q.PLUG<=t<q.DRAIN: x,y=cylp(f,5,5.0+1.5*q.plug(t)); tag(d,(745,cylp(f,4,5.0)[1]+40),'SPARK PLUG',(x+45,y),WH,62)
     if q.mode(t)=='engine' :                                   # where we are in the tank
-        x0,y0=480,1398; d.rounded_rectangle((x0,y0,x0+330,y0+206),18,fill=(14,34,34,238),outline=YE,width=5); im.alpha_composite(SIDE,(x0,y0-6)); cx,cy=x0+85,y0+98; r=21+4*math.sin(t*6)
-        d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=RD,outline=WH,width=5); d.text((x0+165,y0+184),'SHERMAN ENGINE',font=ft(B_,30),fill=WH,anchor='mm')
+        x0,y0=300,1372; d.rounded_rectangle((x0,y0,x0+480,y0+104),16,fill=(14,34,34,240),outline=YE,width=5); im.alpha_composite(SIDE,(x0+12,y0+6)); cx,cy=x0+12+45,y0+6+51; r=12+3*math.sin(t*6)
+        d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=RD,outline=WH,width=3); d.text((x0+202,y0+34),'SHERMAN',font=ft(B_,36),fill=WH,anchor='lm'); d.text((x0+202,y0+72),'ENGINE',font=ft(B_,36),fill=YE,anchor='lm')
     for a,z,ws in CAP:
         if a-.03<=t<z-.03:
             fo=ft(B_,58); s=[x['w'] for x in ws]; sp=fo.getlength(' '); w=sum(fo.getlength(x) for x in s)+sp*(len(s)-1); x=540-w/2; act=max([i for i,o in enumerate(ws) if o['s']-.03<=t],default=0)
-            for i,o in enumerate(s): d.text((x,1345),o,font=fo,fill=YE if i==act else WH,anchor='lm',stroke_width=8,stroke_fill=INK); x+=fo.getlength(o)+sp
+            for i,o in enumerate(s): d.text((x,1330),o,font=fo,fill=YE if i==act else WH,anchor='lm',stroke_width=8,stroke_fill=INK); x+=fo.getlength(o)+sp
     return im
 src,wav,out=sys.argv[1:4]; only=[int(x) for x in sys.argv[4].split(',')] if len(sys.argv)>4 else None
 if only:
@@ -81,6 +82,6 @@ if only:
         else: bg=src+'%04d.png'%f
         im=Image.open(bg).convert('RGBA').resize((1080,1920)); im.alpha_composite(frame(f)); im.convert('RGB').save(f'{out}{f:04d}.jpg',quality=88)
     sys.exit()
-p=subprocess.Popen(['ffmpeg','-v','error','-y','-i',src,'-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','30','-i','-','-i',wav,'-filter_complex','[0]scale=1080:1920:flags=lanczos,setsar=1,format=gbrp,split[o][g];[g]scale=270:480,curves=all=0/0 0.62/0 1/0.6,gblur=sigma=9,scale=1080:1920:flags=bicubic[gl];[o][gl]blend=all_mode=screen,format=yuv444p[a];[a][1]overlay=format=auto,format=yuv420p[v]','-map','[v]','-map','2:a','-c:v','libx264','-preset','medium','-crf','17','-c:a','aac','-b:a','256k','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)
+p=subprocess.Popen(['ffmpeg','-v','error','-y','-i',src,'-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','30','-i','-','-i',wav,'-filter_complex','[0]scale=1080:1920:flags=lanczos,setsar=1,unsharp=5:5:0.7:5:5:0,format=gbrp,split[o][g];[g]scale=270:480,curves=all=0/0 0.62/0 1/0.6,gblur=sigma=9,scale=1080:1920:flags=bicubic[gl];[o][gl]blend=all_mode=screen,format=yuv444p[a];[a][1]overlay=format=auto,format=yuv420p[v]','-map','[v]','-map','2:a','-c:v','libx264','-preset','medium','-crf','17','-c:a','aac','-b:a','256k','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)
 for f in range(1,q.N+1): p.stdin.write(frame(f).tobytes())
 p.stdin.close(); sys.exit(p.wait())
