@@ -89,7 +89,7 @@ text(c,'21,000 HID.',40,20,170); text(c,'THEN THIS CAME',40,215,110,fill=(255,25
 c.save('/tmp/iwo/th/out/3.jpg',quality=92)
 
 # v3: simpler words than "cannon" (person 24 Dec 10:26 UTC)
-v=T2.copy(); text(v,'NO GUN.',40,250,190); text(v,'JUST FIRE',40,465,190,fill=(255,255,255))
-v.save('/tmp/iwo/th/out/2b.jpg',quality=92)
-v=T2.copy(); text(v,'THIS TANK',40,300,150,fill=(255,255,255),stroke=10); text(v,'HAD NO GUN',40,470,170)
-v.save('/tmp/iwo/th/out/2c.jpg',quality=92)
+v=T2.copy(); text(v,'NO BIG GUN.',40,250,190); text(v,'JUST FIRE',40,465,190,fill=(255,255,255))
+v.save('/tmp/iwo/th/out/2b2.jpg',quality=92)
+v=T2.copy(); text(v,'THIS TANK',40,300,150,fill=(255,255,255),stroke=10); text(v,'HAD NO BIG GUN',40,470,170)
+v.save('/tmp/iwo/th/out/2c2.jpg',quality=92)
