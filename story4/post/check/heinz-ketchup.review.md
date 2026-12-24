@@ -7,4 +7,4 @@ Story complete: how did a man who went bankrupt and was arrested at 31 end up wi
 - 4 receipt, PAID stamp: OK.
 - 5 F. & J. Heinz card: OK. Fixed: underline struck through the company name (removed).
 - 6 plain ketchup bottle (no brand label art), glide back to the start card, 2.4 s hold + fade: OK.
-- All cards marked ILLUSTRATION. Voice 22 (Caramel-2) laid on the old line times, ASR all correct ("Hines" = right pronunciation of Heinz), +28.9 dB over the bed. 26.7 s.
+- All cards marked ILLUSTRATION. Voice 31 (Qwen3 British narrator, abdul 24 Dec) laid on the old line times, ASR all correct ("Hines" = right pronunciation of Heinz), +27.7 dB over the bed. 26.7 s.

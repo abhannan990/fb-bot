@@ -23,7 +23,7 @@ for i, (shot, dur, text, tone) in enumerate(BEATS):
     beats.append({'shot': shot, 'start': round(t, 3), 'dur': dur})
     lines.append({'id': f'l{i + 1}', 'who': N, 'text': text, 'style': tone, 'at': round(t + (0.1 if i == 0 else 0), 3), 'post': {3: 0.75, 5: 0.5}.get(i, 0.05)})
     t += dur
-TL = os.path.join(H, '..', '..', 'previews', 'witness', 'wool', 'timeline.json')
+TL = os.path.join(H, '..', '..', 'previews', 'witness', 'wool', 'v31', 'timeline.json')
 if os.path.exists(TL):   # real voice timing -> every beat starts where its line starts (frame grid), 2.4 s end hold
     tl = {l['id']: l for l in json.load(open(TL))['lines']}
     starts = [0.0] + [round(round((tl[f'l{i + 1}']['start'] - 0.05) * 24) / 24, 4) for i in range(1, len(BEATS))]

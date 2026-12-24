@@ -1,0 +1,3 @@
+blob c7733cdb38-096a61b7-r previews/reels3/fake-m10-panther.mp4
+{"file": "fake-m10-panther.mp4", "dur": 34.92, "fps": 24.0, "frames": 838, "res_med": -0.73, "soft_frac": 0.0, "luma_med": 147.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.99, "noisy_frac": 0.0, "still_run_s": 1.38, "first_s_motion": 3.88, "first_s_cut": false, "shots": 9, "avg_shot_s": 3.88, "flicker_max": 30.7, "ui_text_frac": 0.011, "text_cut_frac": 0.004, "lufs": -14.1, "start_db": -16.8, "pass": true}
+PASS fake-m10-panther.mp4
