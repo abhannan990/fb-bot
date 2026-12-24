@@ -1,0 +1,5 @@
+Public-domain photos from Wikimedia Commons (licence checked by research/pd/fetch.py, 24 Dec 2026):
+kuribayashi.jpg      File:Tadamichi Kuribayashi.jpg (Japanese photo, public domain)
+flame_tank_iwo.jpg   File:Ronson flame tank Iwo Jima.jpg (US Marine Corps photo, public domain)
+cave_blast.jpg       File:Marines blast Japanese caves at a ridge on Iwo Jima. (49481990773).jpg (US government, public domain)
+flamethrower_iwo.jpg File:80-G-304845 (23872810953).jpg (US Navy photo 80-G-304845, public domain)
