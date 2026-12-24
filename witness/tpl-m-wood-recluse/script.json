@@ -1,0 +1,55 @@
+{
+ "title": "A Hotel Recluse Had $500,000 in Her Dress",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Her old dress was hiding half a million dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In nineteen oh seven, banks were failing, and Ida Wood got scared.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "She took out nearly a million dollars in cash.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then she locked herself inside a New York hotel.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "When lawyers finally got in, a shoebox was stuffed with cash.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then a nurse found fifty more bills, worth ten thousand each.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "They were in a secret pocket, sewn into her dress.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

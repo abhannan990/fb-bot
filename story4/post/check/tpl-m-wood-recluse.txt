@@ -1,0 +1,3 @@
+{"file": "tpl-m-wood-recluse.mp4", "dur": 26.67, "fps": 24.0, "frames": 640, "res_med": -0.86, "soft_frac": 0.093, "luma_med": 113.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.67, "noisy_frac": 0.0, "still_run_s": 0.17, "first_s_motion": 6.69, "first_s_cut": true, "shots": 12, "avg_shot_s": 2.22, "flicker_max": 26.6, "ui_text_frac": 0.005, "text_cut_frac": 0.014, "lufs": -14.2, "start_db": -15.5, "pass": true}
+PASS tpl-m-wood-recluse.mp4
+  - warn FLICKER: brightness jump 26.6 without a cut
