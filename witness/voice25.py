@@ -22,6 +22,14 @@ from witness.voice22 import plain as words_only
 STYLE = "(film documentary narrator, confident and dramatic, firm steady delivery)"
 REF = Path(__file__).with_name("voice25_ref.wav")
 SEEDS = (2, 5, 11, 42)
+# VOICE=31 (picked by abdul 24 Dec for the Iwo Jima long video): Qwen3-TTS 1.7B Base (Apache 2.0) copies sample 31 (the British
+# history narrator Qwen designed in audio-round8), so every take keeps that sound. WEIGHTS_DIR is not used then.
+QWEN = __import__("os").environ.get("VOICE") == "31"
+REF31 = Path(__file__).with_name("voice31_ref.wav")
+REF31_TEXT = ("In eighteen seventy three, Frank Woolworth worked three months for free, just to get a job in a shop. His boss said he was too green to sell. "
+              "Then the shop tried a table where everything cost five cents. It was a hit. So he opened his own five cent store. Within months, it failed. "
+              "He tried again in Lancaster. On the first day, he sold a hundred and twenty eight dollars. "
+              "Thirty four years later, he built the tallest building in the world. And he paid for all of it, thirteen and a half million dollars, in cash.")
 PACE = 3.4          # words per second of the sample abdul picked
 LOUDNESS = -16      # LUFS of voice.flac
 MAX_WORDS = 120     # longer scripts are read in parts of about 40 s, split between lines
@@ -122,8 +130,12 @@ def record(model, asr, lines, folder, name):
         path = folder / f"{name}_{seed}.wav"
         if not path.exists():
             torch.manual_seed(seed)
-            sf.write(path, model().generate(text=STYLE + text, reference_wav_path=str(REF), cfg_value=2.0, inference_timesteps=10),
-                     model().tts_model.sample_rate)
+            if QWEN:
+                wavs, sr = model().generate_voice_clone(text=text, language="English", ref_audio=str(REF31), ref_text=REF31_TEXT)
+                sf.write(path, wavs[0], sr)
+            else:
+                sf.write(path, model().generate(text=STYLE + text, reference_wav_path=str(REF), cfg_value=2.0, inference_timesteps=10),
+                         model().tts_model.sample_rate)
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-af", f"aresample={SR},{ENDS},{PAUSES}", "-f", "f32le", "-ac", "1", "-"],
                              capture_output=True, check=True).stdout
         audio = np.frombuffer(raw, np.float32).copy()
@@ -182,6 +194,10 @@ def main(weights, script_path, out_dir):
     cache = []
 
     def model():
+        if not cache and QWEN:
+            import torch
+            from qwen_tts import Qwen3TTSModel
+            cache.append(Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32))
         if not cache:
             from voxcpm import VoxCPM
             cache.append(VoxCPM.from_pretrained(weights, load_denoiser=False, optimize=False))

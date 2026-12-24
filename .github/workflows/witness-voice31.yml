@@ -1,0 +1,63 @@
+name: Voice 31 (Qwen3-TTS copy of sample 31, British history narrator)
+# Push witness/<story>/script31.json (same fields as script25.json) -> previews/witness/<story>/v31/voice.flac + voice.mp3 + timeline.json.
+# Uses witness/voice25.py with VOICE=31. Does not touch the voice-25 files of the story.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["witness/*/script31.json"]
+  workflow_dispatch:
+    inputs: { stories: { description: "story folders, space separated", required: true } }
+permissions: { contents: write }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { stories: "${{ steps.p.outputs.stories }}" }
+    steps:
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASKED: ${{ github.event.inputs.stories }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -z "$ASKED" ]; then
+            ASKED=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$GITHUB_SHA" -q '.files[]|select(.status!="removed")|.filename' | sed -nE 's#^witness/([^/]+)/script31\.json$#\1#p')
+          fi
+          echo "stories=$(echo "$ASKED" | tr ' ' '\n' | jq -Rnc '[inputs|select(test("^[A-Za-z0-9_-]+$"))]')" | tee -a "$GITHUB_OUTPUT"
+  voice:
+    needs: plan
+    if: needs.plan.outputs.stories != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix: { story: "${{ fromJson(needs.plan.outputs.stories) }}" }
+    env: { STORY: "${{ matrix.story }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /witness/*.py
+            /witness/voice31_ref.wav
+            /witness/${{ matrix.story }}/
+            /previews/witness/${{ matrix.story }}/
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          (command -v ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -qq -y ffmpeg sox > /dev/null)) & b=$!
+          pip install -q qwen-tts==0.1.1 torch torchaudio faster-whisper --extra-index-url https://download.pytorch.org/whl/cpu
+          wait $b
+      - name: Voice
+        env: { VOICE: "31" }
+        run: python -m witness.voice25 none "witness/$STORY/script31.json" "$RUNNER_TEMP/v"
+      - name: Save
+        run: |
+          V="$RUNNER_TEMP/v"; P="previews/witness/$STORY/v31"; mkdir -p "$P"
+          cp "$V/voice.flac" "$V/voice.mp3" "$V/timeline.json" "$P/"
+          git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
+          git add --sparse "$P"; git commit -qm "voice 31: $STORY [skip ci]" || exit 0
+          for i in 1 2 3 4 5 6; do git pull -q --rebase -X theirs origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep $((i * 4)); done
+          exit 1

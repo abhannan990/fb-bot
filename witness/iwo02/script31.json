@@ -1,0 +1,78 @@
+{
+ "title": "Flame tanks of Iwo Jima - The island",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Iwo Jima is a tiny island. About eight square miles of black volcanic sand and rock, halfway between the American bomber bases and Tokyo.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "America wanted its airfields. Japan knew it.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So in nineteen forty four, Japan sent General Tadamichi Kuribayashi to hold it.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Kuribayashi did something no Japanese commander had done before. He gave up the beaches.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "No big fight at the shore. No wild charges in the night.",
+   "post": 0.45
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Instead, his twenty one thousand men went underground.",
+   "post": 0.45
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "They dug for months, in heat and sulphur fumes.",
+   "post": 0.45
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "By the time the Americans came, there were eleven miles of tunnels under the island.",
+   "post": 0.45
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "One cave ran eight hundred feet, with fourteen exits.",
+   "post": 0.45
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "Inside Mount Suribachi, one bunker went seven floors deep.",
+   "post": 0.45
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "Every gun was hidden. Every hill could fire on the hill next to it.",
+   "post": 0.45
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "And every soldier had made a vow. Before you die, kill ten of the enemy.",
+   "post": 0.8
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "title": "Flame tanks of Iwo Jima - The machine",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The answer came from Hawaii, and from an unexpected group of men. The Navy Seabees.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "They were builders, mechanics and welders, many of them civilians only a few years before.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Working with an Army officer, Colonel George Unmacht, they took new Sherman tanks and pulled out the main gun.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "In its place, they fitted a Navy flamethrower called the Mark One.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "From far away, the flame gun still looked like a normal barrel.",
+   "post": 0.45
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Inside the hull went the fuel tanks, and bottles of compressed air to push the fuel out.",
+   "post": 0.45
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Each tank needed a hundred and fifty pounds of welding rod, and eleven hundred electrical connections.",
+   "post": 0.45
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "What came out could throw a stream of burning, thickened fuel more than a hundred yards.",
+   "post": 0.45
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "It could splash around a corner of rock, into a cave mouth, and roll deep inside.",
+   "post": 0.45
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "The Marines called the new tank the Mark One. To them, it was simply the flame tank.",
+   "post": 0.8
+  }
+ ]
+}

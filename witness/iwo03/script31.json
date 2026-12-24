@@ -1,0 +1,72 @@
+{
+ "title": "Flame tanks of Iwo Jima - The landing",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "American planes bombed Iwo Jima for months. Then the Navy's battleships shelled it for three days straight.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "From the ships, it looked like nothing could still be alive.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But under the rock, almost nothing had been touched.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "On the morning of February nineteenth, nineteen forty five, the Marines came ashore.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "At first, it was quiet. Too quiet.",
+   "post": 0.45
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The men struggled up terraces of soft black sand that swallowed their boots.",
+   "post": 0.45
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Then the tanks rolled off the landing craft. Many of them dug into the sand, or threw a track and stopped dead.",
+   "post": 0.45
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "That was the moment Kuribayashi had waited for.",
+   "post": 0.45
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "The whole island opened fire at once. Mortars, machine guns and artillery, all aimed at the beach long before.",
+   "post": 0.45
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "In the first twenty four hours, more than two thousand four hundred Marines were hit.",
+   "post": 0.45
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "And the men who did it could not even be seen.",
+   "post": 0.8
+  }
+ ]
+}
