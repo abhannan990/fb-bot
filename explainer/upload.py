@@ -78,7 +78,7 @@ def upload(video, meta, cover=None, publish_at=None, tok=None):
             tags.append(t)
             n += len(t) + 3
     body = {"snippet": {"title": clean(meta["title"], 100), "description": clean(meta["description"], 4900),
-                        "tags": tags, "categoryId": "27",           # 27 = Education
+                        "tags": tags, "categoryId": str(meta.get("category") or "27"),   # 27 = Education; a queue entry can set another one (24 = Entertainment)
                         "defaultLanguage": "en", "defaultAudioLanguage": "en"},
             "status": status}
     size = os.path.getsize(video)
