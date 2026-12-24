@@ -35,6 +35,13 @@ jobs:
           if j.get("channel"):   # {"description","keywords"}: everything else on the channel page stays
               c = U._get("channels?part=brandingSettings&mine=true", tok)["items"][0]; b = c["brandingSettings"]["channel"]; b.update(j["channel"])
               send("PUT", "channels?part=brandingSettings", {"id": c["id"], "brandingSettings": {"channel": b}})
+          if j.get("scan"):
+              import sys; sys.path.insert(0, D); import outliers; outliers.run(tok, j["scan"], D + "outliers.json")
+          for i, f in j.get("captions", {}).items():   # {video id: srt file}: our own English subtitles
+              h = {"Authorization": f"Bearer {tok}"}; m = {"snippet": {"videoId": i, "language": "en", "name": "English", "isDraft": False}}
+              r = requests.post("https://www.googleapis.com/upload/youtube/v3/captions?part=snippet&uploadType=multipart", headers=h, timeout=60,
+                                files={"meta": (None, json.dumps(m), "application/json"), "media": (os.path.basename(f), open(f, "rb"), "application/octet-stream")})
+              print("CAPTION", i, r.status_code, r.text[:400])
           if j.get("playlist"):  # {"title","description","videos":[ids]}: made once, missing videos added
               q = j["playlist"]; pl = next((p["id"] for p in U._get("playlists?part=snippet&mine=true&maxResults=50", tok).get("items", []) if p["snippet"]["title"] == q["title"]), None)
               pl = pl or send("POST", "playlists?part=snippet,status", {"snippet": {"title": q["title"], "description": q["description"], "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}})["id"]
