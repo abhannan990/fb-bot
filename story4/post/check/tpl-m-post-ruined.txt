@@ -1,3 +1,4 @@
+blob 6f3d0afaed-ef3cb243-r previews/reels3/tpl-m-post-ruined.mp4
 {"file": "tpl-m-post-ruined.mp4", "dur": 22.96, "fps": 24.0, "frames": 551, "res_med": -0.73, "soft_frac": 0.12, "luma_med": 92.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.6, "noisy_frac": 0.0, "still_run_s": 0.25, "first_s_motion": 6.29, "first_s_cut": true, "shots": 12, "avg_shot_s": 1.91, "flicker_max": 19.4, "ui_text_frac": 0.054, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -16.4, "pass": true}
 PASS tpl-m-post-ruined.mp4
   - warn FLICKER: brightness jump 19.4 without a cut

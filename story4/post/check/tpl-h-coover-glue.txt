@@ -1,2 +1,3 @@
+blob 94d33e1bf2-ef3cb243-r previews/reels3/tpl-h-coover-glue.mp4
 {"file": "tpl-h-coover-glue.mp4", "dur": 23.0, "fps": 24.0, "frames": 552, "res_med": -0.65, "soft_frac": 0.076, "luma_med": 118.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.58, "noisy_frac": 0.0, "still_run_s": 0.21, "first_s_motion": 6.39, "first_s_cut": true, "shots": 12, "avg_shot_s": 1.92, "flicker_max": 9.4, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -16.8, "pass": true}
 PASS tpl-h-coover-glue.mp4
