@@ -1,0 +1,63 @@
+{
+ "title": "The Space Rock That Hit Her on the Couch",
+ "duration": 29.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A rock from space crashed through her roof, and hit her on the couch.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "November 1954, Alabama. Ann Hodges was taking an afternoon nap.",
+   "at": 3.6,
+   "post": 0.05,
+   "say": "November, nineteen fifty-four, Alabama. Ann Hodges was taking an afternoon nap."
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A meteorite the size of a grapefruit punched through the ceiling.",
+   "at": 7.0,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "It bounced off her big wooden radio, and slammed into her hip.",
+   "at": 10.2,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "She woke up with a huge black bruise, and a space rock on the floor.",
+   "at": 13.6,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Her landlady said the rock was hers, so Ann had to pay her to keep it.",
+   "at": 17.2,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "She is the first person known to be hit by a meteorite.",
+   "at": 21.0,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "She gave the rock to a museum in Alabama, where it still sits today.",
+   "at": 24.4,
+   "post": 0.05
+  }
+ ]
+}
