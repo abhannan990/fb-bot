@@ -8,7 +8,7 @@ script25.json = the same fields as script22.json (lines with id, who, text, at, 
   "speed": 1.08                 fixed speed; without it every reel gets the same words per second
   "fit_to": "<timeline.json>"   re-voice a finished reel: every line goes on the old line's start time and length
   line "say"                    respelled text for the voice; needed when "text" has digits ("nineteen forty five" for "1945")
-Every word is checked with speech recognition; a take with a wrong word is recorded again (up to 4 seeds, best one kept).
+Every word is checked with speech recognition; a take with a wrong word is recorded again (up to 5 seeds, best one kept).
 Writes OUT_DIR/voice.flac + voice.mp3 + timeline.json (24 kHz mono, same shape as witness/voice22.py, word times measured) and lines/<id>.wav."""
 import difflib, json, re, subprocess, sys, time
 from pathlib import Path
@@ -21,9 +21,10 @@ from witness.voice22 import plain as words_only
 
 STYLE = "(film documentary narrator, confident and dramatic, firm steady delivery)"
 REF = Path(__file__).with_name("voice25_ref.wav")
-SEEDS = (2, 5, 11, 42)
-# VOICE=31 (picked by abdul 24 Dec for the Iwo Jima long video): Qwen3-TTS 1.7B Base (Apache 2.0) copies sample 31 (the British
+SEEDS = (2, 5, 11, 42, 7)
+# VOICE=31 (picked by abdul 24 Dec): Qwen3-TTS 1.7B Base (Apache 2.0) copies sample 31 (the British
 # history narrator Qwen designed in audio-round8), so every take keeps that sound. WEIGHTS_DIR is not used then.
+# The clip has no stops inside its sentences: he copies the rhythm of the clip, and the first one made him hesitate.
 QWEN = __import__("os").environ.get("VOICE") == "31"
 REF31 = Path(__file__).with_name("voice31_ref.wav")
 REF31_TEXT = ("In eighteen seventy three, Frank Woolworth worked three months for free, just to get a job in a shop. His boss said he was too green to sell. "
@@ -32,6 +33,8 @@ REF31_TEXT = ("In eighteen seventy three, Frank Woolworth worked three months fo
               "Thirty four years later, he built the tallest building in the world. And he paid for all of it, thirteen and a half million dollars, in cash.")
 PACE = 3.4          # words per second of the sample abdul picked
 LOUDNESS = -16      # LUFS of voice.flac
+STOPS_OK = 0        # voice 31: a take with more stops inside sentences is recorded again
+SAME_MAN = 1.5      # voice 31: a take this many semitones higher or lower sounds like another man, record it again
 MAX_WORDS = 120     # longer scripts are read in parts of about 40 s, split between lines
 HOP = SR // 100
 BEGAN, RETAKE_UNTIL = time.time(), 45 * 60     # no more retakes after 45 minutes, so a long script still finishes
@@ -121,8 +124,38 @@ def level(audio):
     return 10 * np.log10((audio[:n * HOP].reshape(n, HOP) ** 2).mean(1) + 1e-12)
 
 
-def record(model, asr, lines, folder, name):
-    """one take of these lines -> (audio with long pauses cut, differences to the script)"""
+def hesitations(audio, words, times):
+    """stops of 0.13 s or more between two words with no punctuation: ["three_hundred 0.46", ...]"""
+    db, out = level(audio), []
+    quiet = db < np.percentile(db, 90) - 26
+    for word, after, one, two in zip(words, words[1:], times, times[1:]):
+        if word.rstrip("\"'”’)")[-1:] in tuple(".,;:!?…-–—"):
+            continue
+        run = longest = 0
+        for q in quiet[int((one[0] + one[1]) * 50):int((two[0] + two[1]) * 50)]:
+            run = run + 1 if q else 0
+            longest = max(longest, run)
+        if longest >= 13:
+            out.append(f"{word}_{after} {longest / 100:.2f}")
+    return out
+
+
+def pitch(audio):
+    """the middle pitch of the voice in Hz"""
+    x, found = resample16(audio), []
+    for i in range(0, len(x) - 1024, 320):
+        w = x[i:i + 1024] * np.hanning(1024)
+        if (w ** 2).mean() > 1e-5:
+            r = np.fft.irfft(np.abs(np.fft.rfft(w, 4096)) ** 2)[:267]
+            k = 53 + int(r[53:].argmax())       # 60 to 300 Hz
+            if r[k] > 0.5 * r[0]:
+                found.append(16000 / k)
+    return float(np.median(found))
+
+
+def record(model, asr, lines, folder, name, align=None):
+    """one take of these lines -> (audio with long pauses cut, differences to the script)
+    with align, the takes are also compared for stops inside a sentence and the smoothest right one is kept"""
     import torch
     text, best, seen = " ".join(spoken(l) for l in lines), None, set()
     want = plain(" ".join(l["text"] for l in lines))
@@ -141,13 +174,16 @@ def record(model, asr, lines, folder, name):
         audio = np.frombuffer(raw, np.float32).copy()
         said = " ".join(w.word.strip() for w in heard(asr, audio))
         diff = differences(want, plain(said))
-        print(f"take {name} seed {seed}: {len(audio) / SR:.1f}s, {len(diff)} differences {diff}\n  heard: {said}", flush=True)
-        if best is None or len(diff) < len(best[1]):
-            best = (audio, diff)
-        if time.time() - BEGAN > RETAKE_UNTIL or set(diff) <= seen:       # all right, or heard the same way twice: that is spelling (sulphur/sulfur) or needs "say", not a new take
+        stops = hesitations(audio, text.split(), align(audio, text.split())) if align else []
+        drift = abs(12 * np.log2(pitch(audio) / pitch(sf.read(REF31, dtype="float32")[0]))) if align else 0      # semitones away from sample 31
+        other = drift > SAME_MAN
+        print(f"take {name} seed {seed}: {len(audio) / SR:.1f}s, {len(diff)} differences {diff}, {len(stops)} stops {stops}, pitch {drift:.1f} semitones off\n  heard: {said}", flush=True)
+        if best is None or (len(diff), other, len(stops), drift) < (len(best[1]), *best[2:]):
+            best = (audio, diff, other, len(stops), drift)
+        if time.time() - BEGAN > RETAKE_UNTIL or set(diff) <= seen and len(stops) <= STOPS_OK and not other:       # all right, or heard the same way twice: that is spelling (sulphur/sulfur) or needs "say", not a new take
             break
         seen |= set(diff)
-    return best
+    return best[:2]
 
 
 def split(audio, lines, align):
@@ -205,7 +241,7 @@ def main(weights, script_path, out_dir):
 
     asr, align, rows, wrong = WhisperModel("medium.en", device="cpu", compute_type="int8"), Aligner(), [], []
     for n, part in enumerate(parts(lines)):
-        audio, diff = record(model, asr, part, out / "takes", f"p{n + 1}")
+        audio, diff = record(model, asr, part, out / "takes", f"p{n + 1}", align if QWEN else None)
         wrong += diff
         speed = 1.0 if old else script.get("speed") or min(1.15, max(1.0, PACE * len(audio) / SR / sum(len(spoken(l).split()) for l in part)))
         audio = ffmpeg(audio, f"atempo={speed:.4f}")

@@ -1,6 +1,7 @@
 {
  "title": "Flame tanks of Iwo Jima - Hook",
  "speed": 1.0,
+ "take": 2,
  "lines": [
   {
    "id": "l1",
