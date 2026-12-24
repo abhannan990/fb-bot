@@ -1,0 +1,57 @@
+{
+ "title": "This American Tank Was Secretly German #shorts",
+ "speed": 1.08,
+ "duration": 28.6,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This tank has American stars, and American paint. But the crew inside is German.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It is a German Panther in disguise. December nineteen forty four, the Battle of the Bulge.",
+   "at": 4.2,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Workers covered it in thin sheet metal, to copy an American tank destroyer.",
+   "at": 8.2,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The plan? Drive past the American lines, and grab the big river bridges behind them.",
+   "at": 11.8,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But three things were hard to hide. The wheels, the wide tracks, and the tip of the gun.",
+   "at": 15.8,
+   "post": 0.2
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "At Malmedy, an American lieutenant hit one in the engine with a bazooka. It burned.",
+   "at": 20.8,
+   "post": 0.35,
+   "say": "At Mal-muh-dee, an American lieutenant hit one in the engine with a bazooka. It burned."
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Four were knocked out there. Not one ever reached the river.",
+   "at": 25.0,
+   "post": 0.05
+  }
+ ]
+}
