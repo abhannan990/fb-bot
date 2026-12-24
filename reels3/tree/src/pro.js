@@ -58,7 +58,7 @@ export function makePro(scene, opts = {}) {
       const badge = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshStandardMaterial({ color: 0xc8b070, metalness: 0.9, roughness: 0.35 })); badge.scale.set(s.x * 0.06, s.y * 0.07, s.z * 0.02); badge.position.set(s.x * 0.15, s.y * 0.06, s.z * 0.4); bw.add(badge);
       bw.traverse(o => { if (o.isMesh) { o.castShadow = true; o.userData.noClip = true; } }); bw.position.copy(c).add(new THREE.Vector3(0, s.y * (opts.beretY ?? 0.12), s.z * 0.02)); H.updateMatrixWorld(true); H.attach(bw); }
     else { const sh = m1Shell(); if (opts.cap) { sh.material.color.set(0x3a3424); } if (opts.helmetColor) { sh.material = sh.material.clone(); sh.material.color.set(opts.helmetColor); }
-    const w = new THREE.Group(); w.add(sh); sh.scale.set(s.x * 0.47, s.y * 0.62, s.z * 0.44); sh.position.y = -s.y * 0.06;
+    const w = new THREE.Group(); w.add(sh); sh.scale.set(s.x * 0.47, s.y * 0.62, s.z * 0.44); sh.position.y = s.y * 0.13;
     w.position.copy(c); H.updateMatrixWorld(true); H.attach(w); } }
   const FING = { L: [], R: [] }; m.traverse(o => { const f = o.isBone && o.name.match(/mixamorig:?(Left|Right)Hand(Index|Middle|Ring|Pinky)[123]/); if (f) FING[f[1][0]].push(o); });
   const curl = (amt, side = 'LR') => { for (const k of side) for (const b of FING[k]) { b.userData.q0 = b.userData.q0 || b.quaternion.clone(); b.quaternion.copy(b.userData.q0).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), (k === 'L' ? 1 : -1) * amt * (opts.curlSign ?? 1))); } };

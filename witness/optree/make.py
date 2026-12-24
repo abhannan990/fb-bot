@@ -2,7 +2,7 @@
 Pattern: "How X became Y" + a hidden person (outlier scan 24 Dec); own story and wording.
 Facts: IWM 'Why the British Army built fake trees' (artist sketched the real tree in No Man's Land at night / first light; steel cylinder in sections, painted canvas skin; the original cut down and the replica put
 in its place in the dark while artillery fire covered the noise; about 45 British trees known) + Wikipedia 'Camouflage tree' (March 1916, a dead willow, replaced in one night; periscope; French first, May 1915).
-python3 witness/optree/make.py   (writes shots.json + script22.json for voice 22)"""
+python3 witness/optree/make.py   (writes shots.json + script31.json for voice 31)"""
 import json, os
 H = os.path.dirname(os.path.abspath(__file__))
 N = 'narrator'
@@ -35,6 +35,6 @@ S = {'story': 'optree', 'res': [720, 1280], 'canvas': [1080, 1920], 'no_subs': T
      'end_title': ['', ''], 'beats': beats, 'titles': [], 'sfx': {'dies': [], 'dies_eng': [], 'air': [(0, 0), (t, 0)], 'crackle': [(0, 0), (1, 0)],
      'chimes': [], 'pa': 999, 'sad': [(0, 0), (1, 0)], 'sad_end': 0.0, 'hope': [], 'fade_in': 0.05}}
 json.dump(S, open(os.path.join(H, 'shots.json'), 'w'), indent=1)
-script = {'title': 'How a Dead Tree Became a Spy #shorts', 'speed': 1.08, 'duration': round(script_t, 2), 'lines': lines}
-json.dump(script, open(os.path.join(H, 'script22.json'), 'w'), indent=1)
+script = {'title': 'How a Dead Tree Became a Spy #shorts', 'duration': round(script_t, 2), 'lines': lines}
+json.dump(script, open(os.path.join(H, 'script31.json'), 'w'), indent=1)
 print('reel', round(t, 2), 's', len(beats), 'beats')
