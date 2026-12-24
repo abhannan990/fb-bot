@@ -33,7 +33,8 @@ jobs:
           # every part takes frames p, p+N, p+2N... so the heavy shots are shared out evenly
           FR=$(python3 -c "import json;j=json.load(open('radial/job.json'));print(str([f for f in eval(j['frames']) ][${{ matrix.part }}::j['parts']]).replace(' ',''))")
           ARGS=$(python3 -c "import json;print(json.load(open('radial/job.json'))['args'])")
-          python radial/scene.py -- "frames=$FR" glb=story3/assets/sketchfab/m4_sherman.glb o=/tmp/fr/f_ $ARGS 2>&1 | grep -E "^done|Error|Traceback|line "
+          SCENE=$(python3 -c "import json;print(json.load(open('radial/job.json')).get('scene','scene.py'))")
+          python "radial/$SCENE" -- "frames=$FR" glb=story3/assets/sketchfab/m4_sherman.glb o=/tmp/fr/f_ $ARGS 2>&1 | grep -E "^done|Error|Traceback|line "
           ls /tmp/fr | wc -l
       - uses: actions/upload-artifact@v4
         with: { name: "fr-${{ matrix.part }}", path: /tmp/fr, retention-days: 3 }
@@ -49,6 +50,6 @@ jobs:
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null
           NAME=$(python3 -c 'import json; print(json.load(open("radial/job.json"))["name"])')
           ls /tmp/fr | wc -l; mkdir -p radial/out
-          ffmpeg -v error -y -framerate 30 -pattern_type glob -i '/tmp/fr/f_*.png' -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p "radial/out/$NAME.mp4"
+          ffmpeg -v error -y -framerate 30 -pattern_type glob -i '/tmp/fr/f_*.png' -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p "radial/out/$NAME.mp4"
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add radial/out && git commit -qm "radial: $NAME [skip ci]" && for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i*5)); done
