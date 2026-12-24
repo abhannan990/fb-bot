@@ -85,6 +85,7 @@ jobs:
           FB_USER_TOKEN: ${{ secrets.FB_DAILY_TOKEN }}
           LONG_FILE: long/video.mp4
           LONG_DESC: long/desc.txt
+          LONG_COVER: long/cover.jpg
         run: |
           export FB_PAGE="$(cat long/page.txt)" LONG_TITLE="$(cat long/title.txt)"
           python3 -I ../main/tools/fb_reels.py
