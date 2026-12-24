@@ -1,3 +1,5 @@
-blob fe8d6749b3-573ac5df-r previews/reels3/frozen-sea-army.mp4
+blob fe8d6749b3-ef3cb243-r previews/reels3/frozen-sea-army.mp4
 {"file": "frozen-sea-army.mp4", "dur": 61.5, "fps": 24.0, "frames": 1476, "res_med": -0.87, "soft_frac": 0.0, "luma_med": 139.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.39, "noisy_frac": 0.0, "still_run_s": 0.42, "first_s_motion": 9.57, "first_s_cut": false, "shots": 6, "avg_shot_s": 10.25, "flicker_max": 19.2, "ui_text_frac": 0.01, "text_cut_frac": 0.0, "lufs": -14.0, "start_db": -16.2, "pass": true}
 PASS frozen-sea-army.mp4
+  - warn SLOW EDIT: average shot 10.25 s
+  - warn FLICKER: brightness jump 19.2 without a cut

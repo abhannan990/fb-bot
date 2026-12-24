@@ -1,3 +1,4 @@
-blob 30f63423d3-faccdf31-r previews/reels3/no-salute.mp4
+blob 30f63423d3-ef3cb243-r previews/reels3/no-salute.mp4
 {"file": "no-salute.mp4", "dur": 22.12, "fps": 24.0, "frames": 531, "res_med": -0.85, "soft_frac": 0.0, "luma_med": 132.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.69, "noisy_frac": 0.0, "still_run_s": 1.5, "first_s_motion": 5.48, "first_s_cut": false, "shots": 4, "avg_shot_s": 5.53, "flicker_max": 9.7, "ui_text_frac": 0.051, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -16.2, "pass": true}
 PASS no-salute.mp4
+  - warn SLOW EDIT: average shot 5.53 s

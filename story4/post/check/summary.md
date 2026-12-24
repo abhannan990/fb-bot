@@ -264,6 +264,11 @@
 | military.json | stolen-sand | PASS |  |
 | military.json | tank-log | PASS |  |
 | military.json | bent-rifle | PASS |  |
+| military.json | own-propeller | PASS |  |
+| military.json | calais-normandy | PASS |  |
+| military.json | umbrella-officer | PASS |  |
+| military.json | no-salute | PASS |  |
+| military.json | frozen-sea-army | PASS |  |
 | rich-or-broke.json | read-janitor-8m | PASS |  |
 | rich-or-broke.json | hetty-green | PASS |  |
 | rich-or-broke.json | lustig-eiffel | PASS |  |
