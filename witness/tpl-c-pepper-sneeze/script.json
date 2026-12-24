@@ -1,0 +1,61 @@
+{
+ "title": "What Pepper Does Inside Your Nose",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A pinch of pepper can set off an explosion.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The explosion is your sneeze.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Pepper holds a sharp chemical called piperine.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Its fine dust floats up and lands inside your nose.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "There, it annoys tiny nerve endings.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "They send an alarm to your brain.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "You gulp in air, and your chest squeezes hard.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "One blast of air, and the pepper is thrown out.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
