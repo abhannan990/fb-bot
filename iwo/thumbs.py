@@ -76,6 +76,7 @@ t=ImageEnhance.Contrast(t).enhance(1.12)
 g=Image.new('L',(1,H)); [g.putpixel((0,y),int(255*max(0,1-y/260))) for y in range(H)]; g=g.resize((W,H))
 t=Image.composite(ImageEnhance.Brightness(t).enhance(0.45),t,g); t=vign(t,0.55)
 arrow(t,700,330,860,180,w=26)
+T2=t.copy()
 text(t,'NO CANNON?',40,440,190)
 t.save('/tmp/iwo/th/out/2raw.jpg',quality=92)
 # 3: general + flames, fixed
@@ -86,3 +87,9 @@ mm=Image.new('L',(kw,kh),0); ImageDraw.Draw(mm).ellipse((90,40,kw-40,kh+80),fill
 c.paste(src,(W-kw+10,-20),mm)
 text(c,'21,000 HID.',40,20,170); text(c,'THEN THIS CAME',40,215,110,fill=(255,255,255),stroke=9)
 c.save('/tmp/iwo/th/out/3.jpg',quality=92)
+
+# v3: simpler words than "cannon" (person 24 Dec 10:26 UTC)
+v=T2.copy(); text(v,'NO GUN.',40,250,190); text(v,'JUST FIRE',40,465,190,fill=(255,255,255))
+v.save('/tmp/iwo/th/out/2b.jpg',quality=92)
+v=T2.copy(); text(v,'THIS TANK',40,300,150,fill=(255,255,255),stroke=10); text(v,'HAD NO GUN',40,470,170)
+v.save('/tmp/iwo/th/out/2c.jpg',quality=92)
