@@ -55,7 +55,7 @@ def coins(t0, t1, g=0.05):
     t = t0
     while t < t1: put(fx, chime(2400 + 900 * rng.random(), 0.25), t, g); t += 0.07 + 0.05 * rng.random()
 def punch(t, g=0.1): put(fx, wh(2.31, 0.2), t, g); put(fx, TK, t + 0.01, g)   # time card punched out
-TLD = json.load(open(os.path.join(REPO, 'previews/witness/goodyear/timeline.json')))['lines']
+TLD = json.load(open(os.path.join(REPO, 'previews/witness/goodyear/timeline_t.json')))['lines']
 def WT(word, i, f):   # global time of a spoken word inside beat i (same rule as src/main.js)
     for L in TLD:
         if L['start'] < B[i] - 0.05 or L['start'] >= B[i] + DU[i]: continue
@@ -89,7 +89,7 @@ os.makedirs(os.path.join(ROOT, 'audio'), exist_ok=True)
 tmp = os.path.join(ROOT, 'audio')
 def wav(a, p): subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', p], input=np.clip(a, -1, 1).astype(np.float32).tobytes(), check=True)
 wav(fx, os.path.join(tmp, 'fx.wav')); wav(mus, os.path.join(tmp, 'mus.wav'))
-voice = os.path.join(REPO, 'previews/witness/goodyear/voice.flac')   # voice 22 (Caramel-2)
+voice = os.path.join(REPO, 'previews/witness/goodyear/voice_t.flac')   # voice 22 (Caramel-2)
 # voice compressed + lifted; music ducks hard under it; fx duck lightly; loudness -14 LUFS
 # VOICE FIRST (person 21 Dec: music/fx drowned the voice): bed low + hard duck + 2.8 kHz dip; voice compressed and lifted
 WTS = os.environ.get('WTS', '1 1 1'); LN = '' if os.environ.get('NOLN') else ',loudnorm=I=-14:TP=-1.5:LRA=7'

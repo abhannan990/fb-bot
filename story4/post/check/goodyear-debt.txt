@@ -1,0 +1,3 @@
+blob 9b6d0e0bed-74e59ef8-r previews/reels3/goodyear-debt.mp4
+{"file": "goodyear-debt.mp4", "dur": 33.5, "fps": 24.0, "frames": 804, "res_med": -0.78, "soft_frac": 0.082, "luma_med": 73.0, "dark_frac": 0.029, "black_run_s": 0.08, "noise_med": 2.52, "noisy_frac": 0.009, "still_run_s": 0.04, "first_s_motion": 4.38, "first_s_cut": false, "shots": 8, "avg_shot_s": 4.19, "flicker_max": 19.9, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -15.5, "pass": true}
+PASS goodyear-debt.mp4

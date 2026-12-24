@@ -16,9 +16,9 @@ BEATS = [
 ]
 lines = [{'id': f'l{i + 1}', 'who': N, 'text': x, 'at': 0.1 if i == 0 else 0, 'post': {3: 0.45, 5: 0.4}.get(i, 0.05)} for i, x in enumerate(BEATS)]
 json.dump({'title': 'His Name Is on Millions of Tires. He Died $200,000 in Debt.', 'speed': 1.08, 'duration': 32, 'lines': lines}, open(os.path.join(H, 'script22.json'), 'w'), indent=1)
-TL = os.path.join(H, '..', '..', 'previews', 'witness', 'goodyear', 'timeline.json')
+TL = os.path.join(H, '..', '..', 'previews', 'witness', 'goodyear', 'timeline_t.json')
 if os.path.exists(TL):
     tl = json.load(open(TL))['lines']; r = lambda t: round(round(t * 24) / 24, 4)
-    st = [0.0] + [r(l['start'] - 0.05) for l in tl[1:]] + [r(tl[-1]['end'] + 2.4)]
+    st = [0.0] + [r(l['start'] - 0.05) for l in tl[1:]] + [r(tl[-1]['end'] + 2.1)]
     json.dump({'story': 'goodyear', 'fps': 24, 'beats': [{'shot': i, 'start': st[i], 'dur': round(st[i + 1] - st[i], 4)} for i in range(len(tl))]}, open(os.path.join(H, 'shots.json'), 'w'), indent=1)
     print('reel', st[-1], 's', st)

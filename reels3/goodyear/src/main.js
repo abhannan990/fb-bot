@@ -49,7 +49,7 @@ function stoveScene(x, k, f, t) { x.fillStyle = '#6a4a78'; x.fillRect(0, 0, 760,
   x.fillRect(255, 530, 34, 50); x.strokeRect(255, 530, 34, 50); x.fillRect(470, 530, 34, 50); x.strokeRect(470, 530, 34, 50);
   const gl = 0.75 + 0.25 * Math.sin(t * 13) * Math.sin(t * 7.1); x.fillStyle = `rgba(255,${Math.round(110 + 50 * gl)},30,1)`; x.fillRect(310, 385, 140, 90); x.strokeRect(310, 385, 140, 90); x.lineWidth = 6; for (let i = 1; i < 4; i++) { x.beginPath(); x.moveTo(310 + i * 35, 385); x.lineTo(310 + i * 35, 475); x.stroke(); }
   x.lineWidth = 8; x.fillStyle = `rgb(${Math.round(150 + 80 * gl)},60,40)`; x.beginPath(); x.ellipse(380, 298, 190, 28, 0, 0, 7); x.fill(); x.stroke();   // red-hot top
-  const y = lerp(40, 268, k * k), sq = k >= 1 ? 0.85 : 1.1; x.fillStyle = '#8a6a3a'; x.beginPath(); x.ellipse(350, y, 74, 34 * sq, 0, 0, 7); x.fill(); x.stroke();
+  const y = lerp(-60, 268, k * k), sq = k >= 1 ? 0.85 : 1.1; x.fillStyle = '#8a6a3a'; x.beginPath(); x.ellipse(350, y, 74, 34 * sq, 0, 0, 7); x.fill(); x.stroke();
   if (f > 0) { x.globalAlpha = f; x.fillStyle = '#2a2420'; x.beginPath(); x.ellipse(350, y + 14, 70, 18, 0, 0, 3.14); x.fill(); x.globalAlpha = 1; x.strokeStyle = '#fff6d0'; x.lineWidth = 7; for (let i = 0; i < 4; i++) { const px = 280 + i * 46, r = (t * 0.9 + i * 0.27) % 1; x.globalAlpha = f * (1 - r); x.beginPath(); x.moveTo(px, 225 - r * 90); x.bezierCurveTo(px + 20, 205 - r * 90, px - 20, 185 - r * 90, px, 160 - r * 90); x.stroke(); } x.globalAlpha = 1; } }
 const SC = document.createElement('canvas'); SC.width = 760; SC.height = 620; const sx = SC.getContext('2d');
 const scene = f => { sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalAlpha = 1; sx.lineJoin = sx.lineCap = 'round'; f(sx); return SC; };
@@ -106,7 +106,7 @@ const topFade = (x, y, h) => { const gr = x.createLinearGradient(0, y, 0, y + h)
 const botFade = (x, y, h) => { const gr = x.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, 'rgba(13,15,18,0)'); gr.addColorStop(1, BG); x.fillStyle = gr; x.fillRect(0, y, W, h); };
 const zoom = (x, a, b, k) => { const z = lerp(a, b, ss(k)); x.translate(W / 2, 420); x.scale(z, z); x.translate(-W / 2, -420); };
 // 0 HOOK (documentary): the 1850s portrait, fast push-out; the paradox in words from frame 1; stamp on "debt"
-S[0] = (x, k, b) => { base(x); photo(x, IM.man_doc, 0, 290, W, 790, lerp(1.6, 1.14, eout(k / 1.1)) - 0.08 * ss(k / b.d), 0.5, lerp(0.34, 0.36, eout(k / 1.1))); vignette(x, 0.75); topFade(x, 285, 170); botFade(x, 900, 180);
+S[0] = (x, k, b) => { base(x); const tm = WT('man', b, 0.45); if (k < tm) photo(x, IM.man_doc, 0, 290, W, 790, lerp(1.6, 1.14, eout(k / 1.1)) - 0.06 * ss(k / b.d), 0.5, 0.36); else photo(x, IM.man_doc, 0, 290, W, 790, lerp(1.75, 1.95, (k - tm) / (b.d - tm)), 0.5, 0.33); vignette(x, 0.75); topFade(x, 285, 170); botFade(x, 900, 180);
   tag(x, 'CHARLES GOODYEAR \u00b7 1800-1860', 46, 72, 1); headline(x, [['His name is on', '#fff'], ['millions of tires.', '#fff'], ['He died broke.', YEL]], 116, 68, 1);
   const td = WT('two', b, 0.7); stamp(x, '$200,000 IN DEBT', seg(k, td - 0.05, td + 0.2), W / 2 - 20, 760, -0.05, 62, YEL, 'rgba(13,15,18,.88)'); };
 // 1 STICKY GUM (comic): the boot melts in the sun
@@ -134,14 +134,14 @@ S[4] = (x, k, b) => { comicBg(x); x.save(); zoom(x, 1, 1.12, k / b.d); const tl 
   box(x, ['1839'], 58, 100, 56, seg(k, 0.1, 0.35)); x.restore();
   if (k < tn - 0.15) burst(x, 'TSSS!', 540, 700, 110, seg(k, tl, tl + 0.2), YEL, RED, 60); else burst(x, "DIDN'T MELT!", W / 2 - 30, 665, 185, seg(k, tn - 0.15, tn + 0.1), RED, '#fff', 74); };
 // 5 THE PATENT (documentary): painted portrait, patent card, COPIED stamps
-S[5] = (x, k, b) => { base(x); photo(x, IM.paint_doc, 0, 150, W, 930, lerp(1.12, 1.25, ss(k / b.d)), 0.5, 0.2); vignette(x, 0.85); topFade(x, 145, 130); botFade(x, 900, 180);
+S[5] = (x, k, b) => { base(x); const tw = WT('spent', b, 0.5); photo(x, IM.paint_doc, 0, 150, W, 930, k < tw ? lerp(1.1, 1.2, k / tw) : lerp(1.6, 1.72, (k - tw) / (b.d - tw)), k < tw ? 0.5 : 0.56, k < tw ? 0.2 : 0.17); vignette(x, 0.85); topFade(x, 145, 130); botFade(x, 900, 180);
   headline(x, [['He cracked it.', YEL]], 90, 72, seg(k, 0.05, 0.5)); tag(x, 'U.S. PATENT 3,633 \u00b7 1844', 46, 186, seg(k, 0.4, 0.8));
   const tc = WT('fighting', b, 0.65); [[190, 560, -0.12], [500, 660, 0.08], [250, 760, 0.03]].forEach(([X, Y, r], i) => stamp(x, 'COPIED', seg(k, tc + i * 0.28, tc + i * 0.28 + 0.2), X, Y, r, 66, RED)); };
 // 6 BORROWED NAME (documentary): the Akron plant, 38 years later; back to the portrait and hold
-S[6] = (x, k, b) => { base(x); const gb = seg(k, b.d - 2.5, b.d - 1.9), t8 = WT('thirty', b, 0.3);
-  photo(x, IM.plant_doc, 0, 190, W, 800, 1.05, lerp(0.35, 0.62, ss(k / b.d)), 0.5, 1 - gb); vignette(x, 0.7); topFade(x, 185, 130); botFade(x, 860, 140);
+S[6] = (x, k, b) => { base(x); const gb = seg(k, b.d - 2.2, b.d - 1.7), t8 = WT('thirty', b, 0.3);
+  photo(x, IM.plant_doc, 0, 190, W, 800, 1.05, lerp(0.35, 0.62, ss(k / b.d)), 0.5, 1 - gb); for (const [a, c] of [[0, 170], [W, W - 170]]) { const v = x.createLinearGradient(a, 0, c, 0); v.addColorStop(0, 'rgba(10,11,13,.96)'); v.addColorStop(.3, 'rgba(10,11,13,.8)'); v.addColorStop(1, 'rgba(10,11,13,0)'); x.fillStyle = v; x.fillRect(Math.min(a, c), 0, 170, 1090); } vignette(x, 0.7); topFade(x, 185, 130); botFade(x, 860, 140);
   if (gb < 1) { x.save(); x.globalAlpha = 1 - gb; tag(x, 'GOODYEAR TIRE & RUBBER \u00b7 FOUNDED 1898', 46, 96, seg(k, 0, 0.4)); bigNum(x, Math.round(38 * eout(seg(k, t8, t8 + 0.7))) + ' YEARS', 46, 660, 140, YEL, seg(k, t8 - 0.1, t8 + 0.2)); tag(x, 'AFTER HE DIED', 50, 686, seg(k, t8 + 0.3, t8 + 0.6), RED, '#fff'); x.restore(); }
-  if (gb > 0) { photo(x, IM.man_doc, 0, 290, W, 790, 1.06, 0.5, 0.36, gb); vignette(x, 0.75 * gb); topFade(x, 285, 170); botFade(x, 900, 180); headline(x, [['They only', '#fff'], ['borrowed his name.', YEL]], 116, 68, seg(k, b.d - 2.2, b.d - 1.7)); tag(x, 'CHARLES GOODYEAR \u00b7 1800-1860', 46, 72, seg(k, b.d - 2.0, b.d - 1.6)); } };
+  if (gb > 0) { photo(x, IM.man_doc, 0, 290, W, 790, 1.06, 0.5, 0.36, gb); vignette(x, 0.75 * gb); topFade(x, 285, 170); botFade(x, 900, 180); headline(x, [['They only', '#fff'], ['borrowed his name.', YEL]], 116, 68, seg(k, b.d - 1.95, b.d - 1.5)); tag(x, 'CHARLES GOODYEAR \u00b7 1800-1860', 46, 72, seg(k, b.d - 1.8, b.d - 1.5)); } };
 
 // ---------- frame ----------
 function beatAt(t) { for (let i = 0; i < B.length; i++) if (t < B[i].e) return i; return B.length - 1; }
