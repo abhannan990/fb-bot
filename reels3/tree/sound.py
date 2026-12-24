@@ -69,7 +69,7 @@ def bubs(t0, t1, g=0.05, rate=16):
         n = int(0.07 * SR); x = np.arange(n) / SR; f0 = 320 + 900 * rng.random(); w = (np.sin(2 * np.pi * (f0 * x + f0 * 4 * x * x)) * np.exp(-x * 55)).astype(np.float32); put(fx, np.stack([w, w], 1), t, g * (0.4 + 0.6 * rng.random())); t += rng.exponential(1 / rate)
 tw = wd('watching@l1', 0, 0.66) - 0.12; tsn = wd('sniper@l2', 1, 0.72) - 0.05; tn = wd('nobody@l3', 2, 0.55) - 0.12
 tk = wd('sketched@l4', 3, 0.5) - 0.2; tc, tst = wd('painted@l5', 4, 0.45) - 0.1, wd('steel@l5', 4, 0.75) - 0.15
-tg, tno = wd('fire@l6', 5, 0.32) - 0.12, wd('noise@l6', 5, 0.88) - 0.15; td, tu = wd('cut@l7', 6, 0.42) - 0.05, wd('fake@l7', 6, 0.85) - 0.75; te = wd('except@l8', 7, 0.5) - 0.12
+tg, tno = wd('fire@l6', 5, 0.32) - 0.12, wd('noise@l6', 5, 0.88) - 0.15; td, tu = wd('cut@l7', 6, 0.42) - 0.05, wd('fake@l7', 6, 0.85) - 0.35; te = wd('except@l8', 7, 0.5) - 0.12
 pencil = lambda sec: noise(sec, 1800, 7500, lambda x: (0.25 + 0.75 * np.abs(np.sin(x * sec * 13)) ** 1.5) * np.minimum(1, x * 12) * np.minimum(1, (1 - x) * 8))
 rip = lambda sec=0.5: noise(sec, 700, 8000, lambda x: np.minimum(1, x * 10) * (1 - x) ** 0.7 * (0.6 + 0.4 * np.sin(x * 160)))
 crackle = lambda sec: noise(sec, 150, 3500, lambda x: (np.sin(x * 211) * np.sin(x * 97) > 0.35) * (0.4 + 0.6 * x))
@@ -90,7 +90,7 @@ strokes(tc, tst - 0.2, 0.10); put(fx, rip(0.5), tst, 0.26); put(fx, slam, tst + 
 for q, g in ((tg, 0.7), (tg + 0.32, 0.5), (tg + 0.62, 0.4), (tg + 1.25, 0.55), (tg + 1.5, 0.42), (tg + 1.8, 0.36), (tno, 0.7), (tno + 0.16, 0.55), (tno + 0.3, 0.45)): put(fx, can, q, g, length=1.5, fade=0.8); put(fx, thud(), q, g * 0.7)
 # 6 guns go on in the distance; saw, the tree cracks and falls, ropes haul the copy up
 for q, g in ((0.2, .4), (0.9, .32), (1.5, .4), (2.1, .3), (2.9, .4), (3.5, .32), (4.2, .3)): put(fx, dexp, B[6] + q, g * 0.7, length=2.2, fade=0.8)
-put(fx, crackle(0.9), td - 0.1, 0.30); put(fx, wh(3), td, 0.36); put(fx, thud(), td + 0.92, 0.7); put(fx, slam, td + 0.92, 0.16); put(fx, creak(1.3), tu, 0.30); put(fx, thud(), tu + 1.1, 0.5); put(fx, slam, tu + 1.1, 0.22)
+put(fx, crackle(0.9), td - 0.1, 0.30); put(fx, wh(3), td, 0.36); put(fx, thud(), td + 0.77, 0.7); put(fx, slam, td + 0.77, 0.16); put(fx, creak(1.3), tu, 0.30); put(fx, thud(), tu + 1.1, 0.5); put(fx, slam, tu + 1.1, 0.22)
 # 7 quiet morning, then the eyes
 put(fx, whoosh, te - 0.1, 0.16); put(fx, deep(1.6), te + 0.2, 0.34); put(fx, creak(1.2), te + 1.0, 0.20)
 ns = load(os.path.join(OGA, 'solemnmarch.ogg'), 0.0, END + 1)   # Solemn March, yubatake, CC BY 4.0
