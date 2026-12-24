@@ -7,4 +7,4 @@ Story complete: how did a man who worked for free end up paying cash for a skysc
 - 4 Lancaster, $128 on day one: OK.
 - 5 Woolworth Building, 792 FT: OK.
 - 6 $13,500,000 for the whole building, back to the portrait: OK.
-- Voice 31 (Qwen3 British narrator), stops inside sentences closed (flow31.py), +28.2 dB over the bed. 28.6 s.
+- Voice 31 (Qwen3 British narrator, take 2: smooth reference), no stops inside sentences, all words right, +27.6 dB over the bed. 28.1 s.

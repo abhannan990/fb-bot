@@ -126,7 +126,7 @@ S[2] = (x, k, b) => { comicBg(x); x.save(); const zz = lerp(1, 1.12, ss(k / b.d)
   panel(x, TABLE, 40, 150, 640, 520, -0.02, seg(k, 0, 0.25), 1.0, 0.5, 0.5);
   box(x, ['Then the shop tried', 'a five-cent table...'], 52, 100, 36, seg(k, 0.1, 0.35));
   const tc = WT('cents', b, 0.5); burst(x, '5\u00a2', 520, 640, 120, seg(k, tc - 0.1, tc + 0.25), YEL, RED, 96);
-  x.restore(); const th = WT('hit', b, 0.9); box(x, ['A hit!'], 80, 700, 84, seg(k, th - 0.15, th + 0.1), 0.03); };
+  x.restore(); const th = WT('was', b, 0.85); box(x, ['A hit!'], 80, 700, 84, seg(k, th - 0.15, th + 0.1), 0.03); };
 // 3 HIS OWN STORE -> FAILED (comic, the dramatic turn): panel opens, then cracks grey + FAILED burst
 S[3] = (x, k, b) => { comicBg(x); x.save(); const zz = lerp(1, 1.1, ss(k / b.d)); x.translate(W / 2, 420); x.scale(zz, zz); x.translate(-W / 2, -420);
   const tf = WT('failed', b, 0.9), fail = seg(k, tf - 0.1, tf + 0.15);

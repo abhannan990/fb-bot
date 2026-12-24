@@ -67,7 +67,7 @@ put(fx, noise(0.5, 200, 3000, lambda x: (1 - x) ** 2), 0.0, 0.10); thump(WT('fre
 # 1 verdict clipping
 put(fx, sweep(0.5), B[1] + 0.0, 0.12); thump(WT('green', 1, 0.6) - 0.15, 0.22)
 # 2 comic: panel slam, 5c burst, A HIT box
-put(fx, sweep(0.5), B[2] + 0.0, 0.14); thump(B[2] + 0.12, 0.3); put(fx, bing, WT('cents', 2, 0.5), 0.07, length=0.6); thump(WT('hit', 2, 0.9), 0.3)
+put(fx, sweep(0.5), B[2] + 0.0, 0.14); thump(B[2] + 0.12, 0.3); put(fx, bing, WT('cents', 2, 0.5), 0.07, length=0.6); thump(WT('was', 2, 0.85), 0.3)
 # 3 comic turn: shop panel, FAILED! (a hard low hit)
 put(fx, sweep(0.5), B[3] + 0.0, 0.14); thump(B[3] + 0.12, 0.3); tf = WT('failed', 3, 0.9); thump(tf, 0.5); put(fx, noise(0.6, 40, 300, lambda x: (1 - x) ** 3), tf, 0.5)
 # 4 Lancaster counter ticks
