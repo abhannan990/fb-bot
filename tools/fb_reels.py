@@ -10,7 +10,7 @@ env: FB_USER_TOKEN (user token with pages_manage_posts; the page token is fetche
      YT_FOLLOW=1 + YT_CLIENT_ID/YT_CLIENT_SECRET/YT_REFRESH_TOKEN (+ YT_SINCE ISO time): post ONLY reels the YouTube
        channel has uploaded since YT_SINCE, the same reel right after YouTube posts it (19 Dec person: same reel on the
        channel and the page, no old reels on Facebook)
-     LONG_FILE + LONG_TITLE (+ LONG_DESC file): post one normal page video instead (e.g. a 9:16 cut of a long video)
+     LONG_FILE + LONG_TITLE (+ LONG_DESC file, + LONG_COVER image: set as the cover, also when the video is already posted): post one normal page video instead (e.g. a 9:16 cut of a long video)
 usage: python3 fb_reels.py  (run from the explainer-shorts checkout so queue file paths resolve)
 """
 import datetime as dt, json, os, re, subprocess, sys, tempfile, textwrap, time, urllib.parse, urllib.request
@@ -109,8 +109,17 @@ if os.environ.get("COVER_FIX"):          # "VIDEO_ID path/to/reel.mp4": set the 
 if os.environ.get("LONG_FILE"):          # one normal page video (Reels must be <= 90 s)
     lt = os.environ["LONG_TITLE"]
     have = gget(f"{page}/videos", ptok, fields="title", limit=100).get("data", [])
-    if any(norm(v.get("title") or "") == norm(lt) for v in have):
-        done("Already on the page: " + lt)
+    cov = os.environ.get("LONG_COVER") or ""
+    def long_cover(vid):                   # our own cover image (the auto frame can be black)
+        if cov and os.path.exists(cov):
+            r = subprocess.run(["curl", "-sS", "-X", "POST", f"{G}{vid}/thumbnails", "-F", f"source=@{cov};type=image/jpeg",
+                                "--form-string", "is_preferred=true", "--form-string", "access_token=" + ptok],
+                               capture_output=True, text=True)
+            print("cover:", (r.stdout + r.stderr).replace(ptok, "***")[:300])
+    for v in have:
+        if norm(v.get("title") or "") == norm(lt):
+            long_cover(v["id"])
+            done("Already on the page: " + lt)
     desc = open(os.environ["LONG_DESC"]).read() if os.environ.get("LONG_DESC") else lt
     r = subprocess.run(["curl", "-sS", "-X", "POST", f"https://graph-video.facebook.com/{V}/{page}/videos",
                         "-F", "source=@" + os.environ["LONG_FILE"] + ";type=video/mp4", "--form-string", "title=" + lt,
@@ -121,6 +130,7 @@ if os.environ.get("LONG_FILE"):          # one normal page video (Reels must be 
     vid = json.loads(r.stdout).get("id") if r.stdout.strip().startswith("{") else None
     if not vid:
         raise SystemExit("Upload failed")
+    long_cover(vid)
     print("POSTED", lt, "-> https://www.facebook.com/" + page + "/videos/" + vid)
     sys.exit(0)
 
