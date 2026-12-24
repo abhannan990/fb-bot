@@ -1,0 +1,3 @@
+blob 9af530bfb6-91726708-r previews/reels3/bader-leg.mp4
+{"file": "bader-leg.mp4", "dur": 55.62, "fps": 24.0, "frames": 1335, "res_med": -0.59, "soft_frac": 0.0, "luma_med": 194.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.38, "noisy_frac": 0.0, "still_run_s": 0.62, "first_s_motion": 8.7, "first_s_cut": false, "shots": 14, "avg_shot_s": 3.97, "flicker_max": 33.7, "ui_text_frac": 0.004, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -16.0, "pass": true}
+PASS bader-leg.mp4
