@@ -1,0 +1,61 @@
+{
+ "title": "The Goalkeeper Who Let In 31 Goals",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Thirty-one goals went past him in a single match.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Nicky Salapu was the goalkeeper for tiny American Samoa.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In two thousand and one, Australia beat them thirty-one nil.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He hid his tears from his teammates.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "At home, he replayed the match on a video game.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Ten years went by.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Then he went back in goal, against Tonga.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "They won two one, their first full international win.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
