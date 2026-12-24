@@ -1,7 +1,7 @@
-"""Sound for the tank-that-became-a-bridge Short -> reels3/umbrella/audio/mix.wav  (24 Dec 2026, real recordings)
+"""Sound for the umbrella officer Short -> reels3/umbrella/audio/mix.wav  (24 Dec 2026, real recordings)
 python3 reels3/umbrella/sound.py
 Recordings: vb/sfx_rec (engine, explosions, fire, clinks, bing) + reels3/sfx_oga (MG, metal hits, wood hits, wind, steps, forest,
-music "November Snow" by cynicmusic, CC0). Credits in CREDITS.txt there.
+music "Solemn March"). Credits in CREDITS.txt there.
 """
 import json, os, subprocess
 import numpy as np
@@ -72,21 +72,36 @@ pop = lambda: noise(0.13, 300, 5000, lambda x: np.exp(-x * 10))
 def beat_(t, g=0.5):   # heart: two low thumps
     for q, k in ((0, 1.0), (0.24, 0.7)):
         n = int(0.2 * SR); x = np.arange(n) / SR; w = (np.sin(2 * np.pi * (52 + 30 * np.exp(-x * 40)) * x) * np.exp(-x * 20)).astype(np.float32); put(fx, np.stack([w, w], 1), t + q, g * k)
-t0, tk = W('trouble', 0, .85) - .45, W('killed', 1, .85) - .4; ts = W('salute', 1, .3) - .35
-c1, c2, c3 = W('same', 2, .55) - .15, W('helmet', 2, .75) - .15, W('uniform', 2, .92) - .2; th, tn = W('hand', 3, .25) - .1, W('knows', 3, .6) - .2; te = W('nothing', 4, .7) - .2
-for q in (0.02, t0, B[1], tk, B[2], c1, c2, c3, B[3], tn, B[4], te): put(fx, pop(), q, 0.26); put(fx, thud(), q + 0.04, 0.34)
-def boots(t0, t1, g=0.16):
+CUT = {0: W('stop', 0, .6) - .5, 1: W('bridge', 1, .75) - .9, 4: W('digby', 4, .3) - .25, 5: W('opened', 5, .33) - .5, 6: W('pushed', 6, .35) - .35, 11: W('finding', 11, .6) - .3, 13: W('bad', 13, .4) - .45}   # the second picture of a page (same times as src/shots.js)
+for q in B[1:] + list(CUT.values()): put(fx, whoosh, q - 0.12, 0.15); put(fx, thud(), q + 0.06, 0.30)   # each panel slams onto the page
+def boots(t0, t1, g=0.16, gap=0.52):
     t = t0
-    while t < t1: put(fx, thud(), t, g); put(fx, step, t, g * 0.5, length=0.3); t += 0.52
-boots(0.2, t0); boots(B[4] + 0.1, END - 1.0, 0.15)
-put(fx, slam, t0, 0.14); put(fx, whoosh, ts - 0.05, 0.16); put(fx, whoosh, tk - 0.1, 0.18); put(fx, mh[2], tk + 0.12, 0.16)
-loop(fx, wind, B[1], B[4], 0.12, 0.3)
-t = B[2] + 0.2
-while t < B[4] - 0.3: beat_(t, 0.42); t += 0.95 if t < th else 0.7
-put(fx, whoosh, th - 0.05, 0.15); put(fx, mh[1], tn + 0.2, 0.20); put(fx, mh[3], tn + 0.42, 0.16)   # bolt closes
-put(fx, dexp, B[1] + 0.8, 0.12, length=2.2, fade=0.8); put(fx, dexp, B[4] + 1.4, 0.12, length=2.2, fade=0.8)
-ns = load(os.path.join(OGA, 'november_snow.ogg'), 0.0, END + 1)   # November Snow, cynicmusic, CC0
-ns = ns[:int(END * SR)].copy(); fo = int(2.4 * SR); ns[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.5; fi = int(0.3 * SR); ns[:fi] *= np.linspace(0, 1, fi)[:, None]
+    while t < t1: put(fx, thud(), t, g); put(fx, step, t, g * 0.5, length=0.3); t += gap
+def blast(t, g=0.3): put(fx, expl, t, g, length=2.6, fade=1.2)
+fwump = lambda: noise(0.38, 120, 3200, lambda x: np.minimum(1, x * 22) * np.exp(-x * 6) * (0.7 + 0.3 * np.sin(x * 90)))   # cloth snapping open, made here
+boots(0.2, CUT[0]); blast(0.15, 0.30); blast(1.35, 0.22); loop(fx, eng, CUT[0], B[1], 0.20, 0.3); put(fx, mh[2], CUT[0] + 0.5, 0.18)
+loop(fx, wind, B[1], B[2], 0.16, 0.4); put(fx, fwump(), B[1] + 0.3, 0.22); put(fx, fwump(), B[1] + 1.4, 0.14); put(fx, dexp, CUT[1] + 0.3, 0.16, length=2.4, fade=1)
+put(fx, dexp, B[2] + 1.6, 0.12, length=2.2, fade=0.9); put(fx, squeak, W('remember', 2, .65) - 0.4, 0.10)
+put(fx, fwump(), W('umbrella', 3, .2) - 0.08, 0.5); put(fx, clink, W('umbrella', 3, .2) + 0.18, 0.12)
+loop(fx, eng, B[4], CUT[4], 0.30, 0.2); put(fx, can, CUT[4] - 0.5, 0.22, length=1.6, fade=0.8)
+for q in (0.2, 1.3, 2.4, 3.4): blast(CUT[4] + q, 0.32)
+boots(CUT[4] + 0.2, B[5]); put(fx, mg, CUT[4] + 1.0, 0.07, length=1.0)
+blast(B[5] + 0.4, 0.34); put(fx, fwump(), CUT[5] + 0.05, 0.4); boots(CUT[5] + 0.3, B[6] - 0.2); blast(W('worry', 5, .7) + 0.35, 0.26)
+loop(fx, eng, B[6], W('stopped', 6, .9) - 0.8, 0.30, 0.25); put(fx, slam, CUT[6] + 0.28, 0.40); put(fx, mh[1], CUT[6] + 0.30, 0.34); put(fx, creak(0.9), W('stopped', 6, .9) - 0.9, 0.26); put(fx, hiss(1.0), W('stopped', 6, .9) - 0.6, 0.12)
+loop(fx, fire, B[7], B[8], 0.10, 0.4); put(fx, clink, B[7] + 0.4, 0.2); put(fx, clink, B[7] + 0.75, 0.14); boots(B[7] + 0.9, B[7] + 2.9, 0.14)
+loop(fx, wind, B[8], B[9], 0.10, 0.3)
+for q in (0.3, 0.95, 1.6, 2.2): put(fx, creak(0.4), B[8] + q, 0.20)
+put(fx, brush(0.4), W('papers', 9, .33) - 0.2, 0.2); put(fx, wh(1), W('papers', 9, .33) + 0.1, 0.16)
+loop(fx, forest, B[10], B[12], 0.14, 0.4); loop(fx, eng, B[10], B[11] - 0.1, 0.16, 0.3)
+for q in (0.4, 1.5, 2.6): put(fx, creak(0.8), B[10] + q, 0.22)
+t = B[11] + 0.2
+while t < CUT[11]: put(fx, clink, t, 0.05); t += 0.31
+for i in range(4): put(fx, pop(), CUT[11] + 0.2 + i * 0.45, 0.3)
+loop(fx, surf(5.5, 90, 2600, 0.3), B[12], B[13], 0.16, 0.4)
+for q in (0.5, 1.8, 3.1, 4.3): put(fx, splash(0.9), B[12] + q, 0.09)
+put(fx, bing, B[13] + 0.35, 0.22); put(fx, fwump(), CUT[13] + 0.05, 0.4); boots(CUT[13] + 0.3, END - 0.9, 0.15)
+ns = load(os.path.join(OGA, 'solemnmarch.ogg'), 0.0, END + 1)
+ns = np.tile(ns, (int(END * SR) // len(ns) + 1, 1))[:int(END * SR)].copy(); fo = int(2.4 * SR); ns[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.5; fi = int(0.3 * SR); ns[:fi] *= np.linspace(0, 1, fi)[:, None]
 put(mus, ns, 0, 0.24, fade=0.05)
 fo2 = int(2.2 * SR); fx[-fo2:] *= np.linspace(1, 0.15, fo2)[:, None]
 

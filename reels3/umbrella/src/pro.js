@@ -62,7 +62,7 @@ export function makePro(scene, opts = {}) {
       const R = s.x * 0.40; add(new THREE.CylinderGeometry(R, R * 0.98, s.y * 0.26, 48), cl, 0, 0, 0).scale.z = 1.12; const cr = add(new THREE.SphereGeometry(R * 1.32, 40, 20), cl, 0, s.y * 0.20, 0, -0.16); cr.scale.set(1, 0.28, 1.08); const vz = add(new THREE.CylinderGeometry(R * 1.02, R * 1.16, 0.012 / 1, 40, 1, false, -1.05, 2.1), blk, 0, -s.y * 0.10, R * 0.42, 0.22); vz.scale.y = s.y * 0.6; const bd = add(new THREE.SphereGeometry(R * 0.17, 16, 10), new THREE.MeshStandardMaterial({ color: 0xd8b04a, metalness: 0.8, roughness: 0.3 }), 0, s.y * 0.14, R * 1.24); bd.scale.z = 0.4;
       bw.position.copy(c).add(new THREE.Vector3(0, s.y * 0.16, 0)); H.updateMatrixWorld(true); H.attach(bw); }
     else { const sh = m1Shell(); if (opts.cap) { sh.material.color.set(0x3a3424); } if (opts.helmetColor) { sh.material = sh.material.clone(); sh.material.color.set(opts.helmetColor); }
-    const w = new THREE.Group(); w.add(sh); sh.scale.set(s.x * 0.47, s.y * 0.62, s.z * 0.44); sh.position.y = s.y * 0.10;
+    const w = new THREE.Group(); w.add(sh); sh.scale.set(s.x * 0.47, s.y * 0.62, s.z * 0.44); sh.position.y = s.y * 0.17;
     w.position.copy(c); H.updateMatrixWorld(true); H.attach(w); } }
   const FING = { L: [], R: [] }; m.traverse(o => { const f = o.isBone && o.name.match(/mixamorig:?(Left|Right)Hand(Index|Middle|Ring|Pinky)[123]/); if (f) FING[f[1][0]].push(o); });
   const curl = (amt, side = 'LR') => { for (const k of side) for (const b of FING[k]) { b.userData.q0 = b.userData.q0 || b.quaternion.clone(); b.quaternion.copy(b.userData.q0).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), (k === 'L' ? 1 : -1) * amt * (opts.curlSign ?? 1))); } };

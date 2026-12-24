@@ -23,7 +23,7 @@ if os.path.exists(TL):
         if m and c[2] - c[0] < 0.3: m[-1][1] += ' ' + c[1]; m[-1][2] = c[2]
         else: m.append(c)
     caps = m
-    FIX = {}
+    FIX = {"Digby Tatham-Warter.": "Digby Tatham\u2011Warter.", "He got a medal for it.": "He got a medal\u00a0for\u00a0it."}
     out = []
     for c in caps:
         if c[1] in FIX:
