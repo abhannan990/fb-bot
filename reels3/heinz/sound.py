@@ -55,7 +55,7 @@ def coins(t0, t1, g=0.05):
     t = t0
     while t < t1: put(fx, chime(2400 + 900 * rng.random(), 0.25), t, g); t += 0.07 + 0.05 * rng.random()
 def punch(t, g=0.1): put(fx, wh(2.31, 0.2), t, g); put(fx, TK, t + 0.01, g)   # time card punched out
-TLD = json.load(open(os.path.join(REPO, 'previews/witness/heinz/timeline.json')))['lines']
+TLD = json.load(open(os.path.join(REPO, 'previews/witness/heinz/v31/timeline.json')))['lines']
 def WT(word, i, f):   # global time of a spoken word inside beat i (same rule as src/main.js)
     for L in TLD:
         if L['start'] < B[i] - 0.05 or L['start'] >= B[i] + DU[i]: continue

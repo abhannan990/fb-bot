@@ -5,7 +5,7 @@ export DPR=${DPR:-1.5}   # real 1080x1920 canvas
 cd "$(dirname "$0")/.."; O=${OUT:-/tmp/heinzfin}; rm -rf $O; mkdir -p $O
 cp ../../witness/heinz/shots.json src/shots.json
 # captions read from the timeline: put the apostrophe back that the voice script left out
-cp ../../previews/witness/heinz/timeline.json src/timeline.json
+cp ../../previews/witness/heinz/v31/timeline.json src/timeline.json
 END=$(python3 -c "import json;b=json.load(open('src/shots.json'))['beats'][-1];print(b['start']+b['dur'])"); P=3
 NF=$(python3 -c "import math;print(math.ceil($END*24))")
 for i in $(seq 0 $((P-1))); do
