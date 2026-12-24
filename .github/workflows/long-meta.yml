@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with: { sparse-checkout: "explainer\nstory4/post/longmeta", sparse-checkout-cone-mode: true }
       - run: pip install -q -r requirements.txt
       - env:
           CH: MILITARY
@@ -35,10 +36,26 @@ jobs:
               r = requests.put("https://www.googleapis.com/youtube/v3/videos?part=snippet", headers={"Authorization": f"Bearer {tok}"}, json={"id": i, "snippet": sn}, timeout=60)
               print(i, r.status_code, r.text[:300] if r.status_code > 299 else ""); bad += r.status_code > 299
           if j.get("set"): json.dump(read(), open(D + "after.json", "w"), indent=1)
+          # "search": what the most-watched videos for a phrase call themselves (search has its own daily quota, uploads are not touched)
+          import collections
+          found = {}
+          for q in j.get("search", []):
+              r = requests.get("https://www.googleapis.com/youtube/v3/search", headers={"Authorization": f"Bearer {tok}"}, timeout=60, params=dict(part="snippet", q=q, type="video", maxResults=50, order="relevance", relevanceLanguage="en", regionCode="US")).json()
+              ids = [x["id"]["videoId"] for x in r.get("items", [])]
+              vs = U._get("videos?part=snippet,statistics&id=" + ",".join(ids), tok)["items"] if ids else []
+              vs.sort(key=lambda v: -int(v["statistics"].get("viewCount", 0)))
+              c = collections.Counter(t.lower() for v in vs for t in set(v["snippet"].get("tags", [])))
+              found[q] = dict(error=r.get("error", {}).get("message"), median=int(vs[len(vs) // 2]["statistics"].get("viewCount", 0)) if vs else 0, cats=dict(collections.Counter(v["snippet"]["categoryId"] for v in vs)),
+                              tags=c.most_common(30), top=[(v["snippet"]["title"], int(v["statistics"].get("viewCount", 0)), v["snippet"]["categoryId"]) for v in vs[:8]])
+          if found: json.dump(found, open(D + "search.json", "w"), indent=1, ensure_ascii=False)
           raise SystemExit(1 if bad else 0)
           PY
       - if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add story4/post/longmeta; git commit -qm "long video details [skip ci]" || exit 0
-          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          cd story4/post/longmeta
+          for f in $(git status --short . | awk '{print $2}' | xargs -rn1 basename); do
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/contents/story4/post/longmeta/$f?ref=$GITHUB_REF_NAME" --jq .sha 2>/dev/null) || sha=""
+            jq -n --rawfile c <(base64 -w0 "$f") --arg b "$GITHUB_REF_NAME" --arg s "$sha" --arg m "long video details $f [skip ci]" '{message:$m,branch:$b,content:$c} + (if $s=="" then {} else {sha:$s} end)' > /tmp/b.json
+            for i in 1 2 3; do gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/story4/post/longmeta/$f" --input /tmp/b.json --jq .content.path && break; sleep 4; done
+          done
