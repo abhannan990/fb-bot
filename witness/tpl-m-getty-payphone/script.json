@@ -1,0 +1,61 @@
+{
+ "title": "The Oil Billionaire With a Payphone at Home",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "One phone call at his mansion cost you a coin.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "J Paul Getty was an oil billionaire.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In nineteen fifty-seven, he was named America's richest man.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He bought a giant old mansion in England.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But visitors and workers kept making long calls on his bill.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So he put locks on the phones.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Then he added a payphone for his guests.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "One of the richest men alive was charging for phone calls.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
