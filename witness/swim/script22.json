@@ -1,0 +1,56 @@
+{
+ "title": "27 Swimming Tanks Sank on D-Day #shorts",
+ "speed": 1.08,
+ "duration": 30.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This tank is swimming to D-Day. A thin canvas wall is all that keeps it up.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The trick was simple. Fill the tubes with air, the canvas rises, and thirty tons can float.",
+   "at": 4.4,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Two propellers at the back push it to the beach.",
+   "at": 9.0,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Off Omaha Beach, twenty nine were launched, about three miles out. The waves were six feet high.",
+   "at": 12.0,
+   "post": 0.1
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The canvas folded. One after another, twenty seven tanks went down.",
+   "at": 17.0,
+   "post": 0.4
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "But one captain looked at that sea and said no. Take my tanks all the way in.",
+   "at": 21.4,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Two tanks swam to the beach. His drove straight onto it, and kept fighting.",
+   "at": 26.2,
+   "post": 0.05
+  }
+ ]
+}
