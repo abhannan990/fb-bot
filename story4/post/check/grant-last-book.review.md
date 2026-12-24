@@ -8,5 +8,5 @@ Story complete: how did a former President with $80 left earn $450,000 from his 
 - 4 battle map from his own book glows over him, cannon flashes, pages land, Up to 10,000 words in one day: OK.
 - 5 his last photograph, the iris closes on his face, silence: OK.
 - 6 real first edition cover, 300,000 copies sold, then $450,000 for his wife, Julia: OK.
-- Fixed: old-style numerals made $80 read as $8o; iris closed on his beard.
-- Voice 31, no stops, +24.9 dB over the bed. 29.3 s.
+- Fixed: old-style numerals made $80 read as $8o; first render had 0.8 s of near black (burnt film and closing circle): the burn now glows with embers and the circle stays open on his face.
+- Voice 31 take 2 (0 stops, every word right), +27 dB over the bed. 29.9 s.

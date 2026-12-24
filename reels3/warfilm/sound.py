@@ -65,20 +65,21 @@ def T(i, w):
         v = list(q.values()) if isinstance(q, dict) else q
         if ''.join(c for c in v[0].lower() if c.isalnum() or c == '-') == w: return v[1]
     return TLD[i]['start']
-tDown, tSwin, tThro, tCould, tFam, tPick, tTen, tSeven, tDied, tThree, tWife, tFour = T(0, 'down'), T(1, 'swindle'), T(2, 'throat'), T(2, 'could'), T(3, 'family'), T(3, 'picked'), T(4, 'ten'), T(5, 'seven'), T(5, 'died'), T(6, 'three'), T(6, 'wife'), T(6, 'four')
+tDown, tSwin, tThro, tCould, tFam, tPick, tTen, tSeven, tDied, tThree, tWife, tFour = T(0, 'down'), T(1, 'was') + 0.05, T(2, 'throat'), T(2, 'could'), T(3, 'family'), T(3, 'picked'), T(4, 'ten'), T(5, 'seven'), T(5, 'died'), T(6, 'three'), T(6, 'wife'), T(6, 'four')
+V2 = B[2] + 0.38   # picture cut after the burn (same as src/main.js)
 cannon = load(os.path.join(REC, 'cannon_fire.ogg')); far = load(os.path.join(REC, 'distant_expl.wav')); wind = load(os.path.join(OGA, 'wind_0.ogg'))
 # projector: 12 claw clicks a second under the whole film, stops dead when the film burns and when the iris closes
 def projector(t0, t1, g=0.045):
     t = t0
     while t < t1: put(fx, TK, t, g * (0.7 + 0.6 * rng.random())); put(fx, noise(0.03, 300, 2200, lambda x: (1 - x) ** 2), t + 0.012, g * 0.9); t += 1 / 12
-projector(0, tSwin + 0.1); projector(B[2], tDied + 0.25); projector(B[6] + 0.1, END - 0.3)
+projector(0, tSwin + 0.1); projector(V2, tDied + 0.25); projector(B[6] + 0.1, END - 0.3)
 # war: cannon on the horizon (same flash times as src/main.js)
 for q, g in [(0.02, 0.62), (0.75, 0.30), (1.55, 0.34), (2.4, 0.26), (3.2, 0.24)]: put(fx, far if q > 0.1 else cannon, q, g, fade=0.6, length=2.6)
 for q, g in [(0.15, 0.40), (0.8, 0.28), (1.35, 0.30), (2.0, 0.24)]: put(fx, far, B[4] + q, g, fade=0.6, length=2.4)
-loop(fx, wind, 0, B[1], 0.10); loop(fx, wind, B[2], B[3] + 1.0, 0.09)
+loop(fx, wind, 0, B[1], 0.10); loop(fx, wind, V2, B[3] + 1.0, 0.09)
 thump(tDown, 0.5)                                                               # $80 left
 # the film catches fire on "swindle"
-put(fx, noise(0.8, 200, 5000, lambda x: x ** 0.5 * (1 - x) ** 1.2), tSwin - 0.25, 0.34); loop(fx, fire, tSwin - 0.2, B[2] + 0.05, 0.40, 0.12); thump(tSwin + 0.12, 0.5)
+put(fx, noise(0.8, 200, 5000, lambda x: x ** 0.5 * (1 - x) ** 1.2), tSwin - 0.25, 0.34); loop(fx, fire, tSwin - 0.2, V2 + 0.05, 0.40, 0.12); thump(tSwin + 0.12, 0.5)
 thump(tThro, 0.34); put(fx, chime(196, 2.6), tCould, 0.12); thump(tCould, 0.42)  # low bell: no cure
 # pen on paper from "picked up a pen", pages landing
 for q in range(3): put(fx, pen(0.42), tPick - 0.05 + q * 0.5, 0.09)
@@ -91,7 +92,7 @@ put(fx, noise(0.5, 200, 2600, lambda x: np.abs(np.sin(np.pi * x)) ** 1.5), B[6],
 ticks(tFour, tFour + 0.9, 0.07); put(fx, chime(660, 2.2), tFour + 0.9, 0.08); put(fx, sweep(0.6), END - 2.35, 0.09)
 # music: "Emotional piano loop" by extenz (CC0): burns away with the film, falls silent when he dies, opens up for the book
 pn = load(os.path.join(OGA, 'piano.mp3')); n = int((END + 0.5) * SR); pn = np.tile(pn, (n // len(pn) + 2, 1))[:n].copy()
-pts = [(0, 0.0), (0.2, 0.34), (tSwin - 0.2, 0.36), (tSwin + 0.1, 0.0), (B[2], 0.0), (B[2] + 0.6, 0.30), (tPick, 0.34), (B[4], 0.42), (B[5], 0.36), (tDied, 0.28), (tDied + 0.3, 0.0), (B[6], 0.0), (B[6] + 0.4, 0.46), (END - 2.2, 0.52), (END, 0)]
+pts = [(0, 0.0), (0.2, 0.34), (tSwin - 0.2, 0.36), (tSwin + 0.1, 0.0), (V2, 0.0), (V2 + 0.6, 0.30), (tPick, 0.34), (B[4], 0.42), (B[5], 0.36), (tDied, 0.28), (tDied + 0.3, 0.0), (B[6], 0.0), (B[6] + 0.4, 0.46), (END - 2.2, 0.52), (END, 0)]
 gm = np.interp(np.arange(n) / SR, [a for a, _ in pts], [b for _, b in pts]).astype(np.float32); put(mus, pn * gm[:, None], 0, 1.0, fade=0.3)
 
 os.makedirs(os.path.join(ROOT, 'audio'), exist_ok=True)
