@@ -1,21 +1,27 @@
 {
- "branch": "media-zimmerit",
- "asset": "zimmerit-1080p.mp4",
- "title": "Why Germany Covered Its Tigers in Paste",
- "thumb": "story4/post/long/zimmerit-thumb.jpg",
+ "branch": "media-iwo",
+ "asset": "iwo-v2-1080.mp4",
+ "parts": [
+  "iwo-v2-1080.mp4.part00",
+  "iwo-v2-1080.mp4.part01",
+  "iwo-v2-1080.mp4.part02"
+ ],
+ "title": "The Tank With No Big Gun That Won Iwo Jima",
+ "thumb": "story4/post/long/iwo-thumb.jpg",
  "privacy": "public",
  "tags": [
-  "zimmerit",
-  "tiger tank",
+  "iwo jima",
+  "flame tank",
+  "sherman",
+  "marines",
+  "ww2",
   "ww2 tanks",
-  "tank crew",
-  "magnetic mine",
-  "hafthohlladung",
-  "panzer",
+  "seabees",
+  "kuribayashi",
+  "pacific war",
   "ww2 history",
   "tank stories",
-  "king tiger",
-  "animated history"
+  "usmc"
  ],
- "description": "Summer 1943. German soldiers are told to fear one thing: an enemy soldier running at their tank with a magnetic mine that blows a hole through the armour seven seconds later. So Germany covers its Tigers, Panthers and assault guns in a ridged paste called Zimmerit, about 200 kg on every Tiger. There is just one problem. The only army that used magnetic mines in real numbers was Germany itself.\n\nOne tank-crew story, told start to end.\n\n00:00 The pot with three legs\n00:33 The sticky hollow charge\n01:02 Fear inside a Tiger\n01:28 Paste from a Berlin chemical company\n01:56 Combing the ridges by hand\n02:30 Why paste stops a magnet\n02:55 The enemy that never came\n03:21 The fire rumour\n03:57 Still on the tanks today\n\nSources: Wikipedia, \"Zimmerit\" and \"Hafthohlladung\"; The Tank Museum (Bovington), \"Zimmerit and Why\".\n\nMade with 3D animation and a synthetic (AI) narrator voice. No real war footage. Some scenes are reconstructions. The thumbnail is a frame from this video's own 3D animation.\n\nCredits\n3D models (CC BY): \"Tiger I PzKpfw VI Ausf E\" by M1RON (Sketchfab); \"Soviet T-34/76 medium tank mod. 1942\" by Basic Hsu (Sketchfab); \"WW2 Panzergrenadier 2k\" by britdawgmasterfunk (Sketchfab)\nMotion capture: Quaternius animation library (CC0)\nPhotos: Zimmerit on Tiger II, The Tank Museum Bovington, by Hohum (CC BY 3.0, Wikimedia Commons); US soldier with bazooka, 1944, US Army (public domain)\nMusic: \"Act of War\" by Alexandr Zhelanov (CC BY 3.0); \"Never-Ceasing Militarism\" by spring-spring (CC BY 4.0); \"Dark Ambient Loop 13\" by mundosound (CC BY 3.0); \"Coffee brewed in Times of War\" by gundatsch (CC BY 3.0), all via OpenGameArt\nMap: Natural Earth (public domain).\n\n#ww2 #history #tigertank #tankcrew #zimmerit"
+ "description": "In February 1945, Marines on Iwo Jima stopped attacking and waited for one machine: a Sherman tank with its big gun pulled out and a flamethrower put in its place. Only eight of them landed. By the end of the battle, Marines would not attack a cave without one.\n\nThis is the story of the Seabee flame tanks, General Kuribayashi's eleven miles of tunnels, and why one Marine captain said the flame tank, more than any other weapon, won the battle.\n\nWhich weapon do you think mattered most on Iwo Jima? Tell me in the comments.\n\nChapters\n0:00 The tank with no big gun\n0:43 The island that was hollow\n1:36 The landing\n2:23 Why nothing worked\n3:04 The Seabees build a machine\n3:56 First fire\n4:35 The enemy answers\n5:19 The Meat Grinder\n6:09 The end\n\nSources\n- Marine Corps History Division, \"Closing In: Marines in the Seizure of Iwo Jima\" (Col. Joseph H. Alexander)\n- Military.com, \"This Is the Marine Corps Flamethrower Tank That Won at Iwo Jima\" (Capt. Frank C. Caldwell quote)\n- Wikipedia: Battle of Iwo Jima; United States Naval Construction Battalion flame thrower tanks\n\nFootage and photos (public domain, US government works)\n- \"To the Shores of Iwo Jima\" (1945), US Navy, Marine Corps and Coast Guard cameramen\n- National Archives reels NPC-8549, NPC-8552, NPC-8553, NPC-11028 (US Marine Corps, Iwo Jima 1945), via archive.org\n- Photos via Wikimedia Commons: Tadamichi Kuribayashi; Ronson flame tank, Iwo Jima; Marines blast Japanese caves at a ridge on Iwo Jima; US Navy 80-G-304845\n\n3D model\n- \"M4A375W Sherman Medium Tank - Toshueyi\" by Joanthan To, Sketchfab, CC Attribution: https://sketchfab.com/3d-models/m4a375w-sherman-medium-tank-toshueyi-4fc8d15fb5ae4f9490ae053b8c09e10b\n\nMap: Natural Earth (public domain). Island, tunnel and battle diagrams are our own 3D illustrations (positions approximate).\n\nMusic (CC BY)\n- \"The Tread of War\" by Jonathan Shaw (jshaw.co.uk), CC BY 3.0\n- \"Solemn March\" by yubatake, CC BY 4.0\n- \"Battle in the winter\" by Johan Brodd (jobromedia) and cynicmusic.com / pixelsphere.org, CC BY 3.0\n- \"Emotional piano loop\" by extenz, CC0\nSound effects: OpenGameArt.org (KuraiWolf \"Light machine gun\" CC BY 4.0, Sharm \"Breeze\" CC BY 3.0, rubberduck CC0) and our own recordings.\n\nNarrated with a synthetic (AI) voice. Film and photos are real 1945 records; the thumbnail is a colour-toned 1945 photo; the 3D scenes are illustrations.\n\n#IwoJima #WW2 #Sherman #MarineCorps #History"
 }

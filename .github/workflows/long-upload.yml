@@ -1,5 +1,5 @@
 name: Long video upload (Military)
-# Push story4/post/long/job.json {branch, asset, title, description, tags, thumb, privacy}: takes the mp4 from that branch
+# Push story4/post/long/job.json {branch, asset, parts (optional: files joined in order, for videos over 100 MB), title, description, tags, thumb, privacy}: takes the mp4 from that branch
 # and uploads it to the Military channel with the thumbnail. Skips if a video with the same title is already there.
 on:
   push:
@@ -17,7 +17,10 @@ jobs:
       - name: Download video
         run: |
           BR=$(jq -r .branch story4/post/long/job.json); ASSET=$(jq -r .asset story4/post/long/job.json)
-          git fetch -q --depth 1 origin "$BR" && git show "FETCH_HEAD:$ASSET" > /tmp/video.mp4
+          git fetch -q --depth 1 origin "$BR"
+          PARTS=$(jq -r '.parts // [] | .[]' story4/post/long/job.json)
+          if [ -n "$PARTS" ]; then : > /tmp/video.mp4; for p in $PARTS; do git show "FETCH_HEAD:$p" >> /tmp/video.mp4; done
+          else git show "FETCH_HEAD:$ASSET" > /tmp/video.mp4; fi
           ls -la /tmp/video.mp4
       - name: Upload
         env:
