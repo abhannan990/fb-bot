@@ -1,0 +1,4 @@
+blob eb8eb56063-ef3cb243-r previews/reels3/sherman-50-turns.mp4
+{"file": "sherman-50-turns.mp4", "dur": 34.9, "fps": 30.0, "frames": 1047, "res_med": -1.02, "soft_frac": 0.32, "luma_med": 61.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.35, "noisy_frac": 0.0, "still_run_s": 1.33, "first_s_motion": 4.47, "first_s_cut": false, "shots": 6, "avg_shot_s": 5.82, "flicker_max": 13.0, "ui_text_frac": 0.023, "text_cut_frac": 0.003, "lufs": -14.4, "start_db": -15.4, "pass": true}
+PASS sherman-50-turns.mp4
+  - warn SLOW EDIT: average shot 5.82 s
