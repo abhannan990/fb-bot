@@ -1,3 +1,4 @@
-blob 8e75d48dce-71c958eb-r previews/reels3/tree-spy.mp4
+blob 8e75d48dce-ef3cb243-r previews/reels3/tree-spy.mp4
 {"file": "tree-spy.mp4", "dur": 34.54, "fps": 24.0, "frames": 829, "res_med": -0.79, "soft_frac": 0.0, "luma_med": 114.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.79, "noisy_frac": 0.021, "still_run_s": 1.5, "first_s_motion": 3.02, "first_s_cut": false, "shots": 18, "avg_shot_s": 1.92, "flicker_max": 32.0, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -15.7, "pass": true}
 PASS tree-spy.mp4
+  - warn FLICKER: brightness jump 32.0 without a cut

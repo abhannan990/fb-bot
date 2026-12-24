@@ -256,6 +256,7 @@
 | military.json | sherman-50-turns | PASS |  |
 | military.json | tiger-snorkel | PASS |  |
 | military.json | tank-bridge | PASS |  |
+| military.json | tree-spy | PASS |  |
 | rich-or-broke.json | read-janitor-8m | PASS |  |
 | rich-or-broke.json | hetty-green | PASS |  |
 | rich-or-broke.json | lustig-eiffel | PASS |  |
