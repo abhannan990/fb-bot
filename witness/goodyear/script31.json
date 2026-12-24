@@ -1,0 +1,55 @@
+{
+ "title": "His Name Is on Millions of Tires. He Died $200,000 in Debt.",
+ "duration": 32,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This name is on millions of tires. But the man behind it died two hundred thousand dollars in debt.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Charles Goodyear was obsessed with rubber. In summer heat, it turned into sticky gum.",
+   "at": 0,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He was jailed for his debts. So he kept experimenting in his cell.",
+   "at": 0,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He even sold his children's schoolbooks, for five dollars.",
+   "at": 0,
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then in eighteen thirty nine, some rubber and sulfur landed on a hot stove. It did not melt.",
+   "at": 0,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He had found the secret of modern rubber. But he spent years fighting people who copied it.",
+   "at": 0,
+   "post": 0.35
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The tire company came thirty eight years after he died. It only borrowed his name.",
+   "at": 0,
+   "post": 0.05
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "title": "He Worked for Free. Then He Paid Cash for a Skyscraper.",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "In eighteen seventy three, Frank Woolworth worked three months for free, just to get a job in a shop.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "His boss said he was too green to sell.",
+   "at": 4.0,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then the shop tried a table where everything cost five cents. It was a hit.",
+   "at": 6.8,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So he opened his own five cent store. Within months, it failed.",
+   "at": 10.4,
+   "post": 0.7
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He tried again in Lancaster. On the first day, he sold a hundred and twenty eight dollars.",
+   "at": 13.8,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Thirty four years later, he built the tallest building in the world.",
+   "at": 17.6,
+   "post": 0.35
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And he paid for all of it, thirteen and a half million dollars, in cash.",
+   "at": 20.6,
+   "post": 0.05
+  }
+ ]
+}

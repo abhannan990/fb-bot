@@ -1,0 +1,54 @@
+{
+ "title": "He Had $80 Left. His Last Book Earned $450,000.",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This man had been President. In eighteen eighty four, he was down to eighty dollars.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Ulysses Grant had trusted a young banker with his money. It was a swindle.",
+   "at": 4.4,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then came worse news. He had throat cancer, and it could not be cured.",
+   "at": 8.4,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "His family would be left with almost nothing. So he picked up a pen.",
+   "at": 12.2,
+   "post": 0.35
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He wrote about the war through terrible pain. Up to ten thousand words in one day.",
+   "at": 15.8,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He finished the book. Seven days later, he died.",
+   "at": 20.0,
+   "post": 0.7
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It sold over three hundred thousand copies. His wife received four hundred and fifty thousand dollars.",
+   "at": 23.0,
+   "post": 0.05
+  }
+ ]
+}
