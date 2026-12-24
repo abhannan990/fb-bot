@@ -24,7 +24,7 @@ for i, (shot, dur, text) in enumerate(BEATS):
     t += dur
 script_t = t
 lines[5]['say'] = 'At Mal-muh-dee, an American lieutenant hit one in the engine with a bazooka. It burned.'
-TL = os.path.join(H, '..', '..', 'previews', 'witness', 'fakem10', 'timeline.json')
+TL = os.path.join(H, '..', '..', 'previews', 'witness', 'fakem10', 'timeline_t.json')
 if os.path.exists(TL):
     tl = {l['id']: l for l in json.load(open(TL))['lines']}
     starts = [0.0] + [round(round((tl[f'l{i + 1}']['start'] - 0.05) * 24) / 24, 4) for i in range(1, len(BEATS))]
