@@ -1,0 +1,41 @@
+{
+ "title": "Why Soldiers Never March on a Bridge #shorts",
+ "duration": 40,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Soldiers always march in step. Except in one place. On a bridge.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In eighteen thirty one, seventy four British soldiers marched over a bridge, near Manchester. Left. Right. Left. Right.",
+   "at": 6.1,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The bridge began to bounce with them. They liked it. Some of them even started to whistle a tune.",
+   "at": 12.1,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then came a sound like a gunshot. An iron bolt had snapped. And the bridge went down, with the men on it.",
+   "at": 18.1,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Nobody died. But after that day, the army got a new order. On a bridge, break step.",
+   "at": 24.1,
+   "post": 0.05
+  }
+ ]
+}

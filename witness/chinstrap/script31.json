@@ -1,0 +1,41 @@
+{
+ "title": "Why Did Soldiers Leave Their Helmets Open? #shorts",
+ "duration": 40,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Look at almost any photo of an American soldier in World War Two. His helmet strap is hanging open. Why?",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Many men believed a rumour. If a shell landed close, the blast would catch the helmet, and the strap would break their neck.",
+   "at": 6.1,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Others were afraid of a man behind them. One hand on the helmet, one pull, and your head goes back.",
+   "at": 12.1,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So the army made a new buckle. Pull it hard, and it pops open by itself.",
+   "at": 18.1,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But most men had already made up their minds. They just left it hanging.",
+   "at": 24.1,
+   "post": 0.05
+  }
+ ]
+}

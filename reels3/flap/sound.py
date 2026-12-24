@@ -99,7 +99,7 @@ for q in (0.0, tBag - 0.35, B[1] - 0.1, tFor - 0.4, B[2] - 0.1, tStr - 0.45, B[3
 for q in (tCar, tHou, tTen): rattle(q - 0.25, 0.35, 0.12, 26)
 def gong(t, g=0.10): put(fx, chime(784, 1.4), t, g); put(fx, chime(622, 1.6), t + 0.32, g)   # airport announcement bell
 hall_ = noise(END + 0.4, 120, 1500, lambda x: 0.75 + 0.25 * np.sin(x * 40)); put(fx, hall_, 0, 0.035); gong(0.05)
-def jet(t, sec, g=0.12): put(fx, noise(sec, 80, 2200, lambda x: np.sin(np.pi * x) ** 1.5), t, g)
+def jet(t, sec, g=0.12): put(fx, noise(sec, 80, 2200, lambda x: np.abs(np.sin(np.pi * x)) ** 1.5), t, g)
 jet(0, 3.5, 0.08); jet(B[2], 3.2, 0.10); jet(tGon, END - tGon, 0.20); jet(B[6], 3.5, 0.10)
 for i in range(8): put(fx, wh(3.4, 0.18), 0.35 + i * 0.52, 0.07)   # steps
 for i in range(11): put(fx, chime(2000 + 90 * (i % 5), 0.2), B[1] + 0.1 + i * 0.04, 0.05)
