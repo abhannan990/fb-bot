@@ -1,0 +1,61 @@
+{
+ "title": "What a Stitch in Your Side Really Is",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A stitch feels like a knife in your side.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It hits when you run, often after a big drink.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Doctors are still not completely sure why.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But the best clue is a thin lining inside your belly.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "With every step, a full stomach shakes and pulls.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "That lining probably rubs, and it gets sore.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Its nerves send sharp pain signals to your brain.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Slow down, breathe deep, and the knife goes away.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
