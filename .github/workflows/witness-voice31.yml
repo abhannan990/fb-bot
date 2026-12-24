@@ -1,5 +1,6 @@
 name: Voice 31 (Qwen3-TTS copy of sample 31, British history narrator)
 # Push witness/<story>/script31.json (same fields as script25.json) -> previews/witness/<story>/v31/voice.flac + voice.mp3 + timeline.json.
+# After the take witness/flow31.py closes the stops inside sentences; the untouched take is kept as raw.flac + raw.json.
 # Uses witness/voice25.py with VOICE=31. Does not touch the voice-25 files of the story.
 on:
   push:
@@ -57,6 +58,9 @@ jobs:
         run: |
           V="$RUNNER_TEMP/v"; P="previews/witness/$STORY/v31"; mkdir -p "$P"
           cp "$V/voice.flac" "$V/voice.mp3" "$V/timeline.json" "$P/"
+          rm -f "$P/raw.flac" "$P/raw.json"     # they belong to the take before this one
+          # no stops inside a sentence; a fit_to take must stay on the old line times, so it is left alone
+          grep -q '"fit_to"' "witness/$STORY/script31.json" || python witness/flow31.py "$STORY"
           git config user.name "explainer-test-bot"; git config user.email "actions@users.noreply.github.com"
           git add --sparse "$P"; git commit -qm "voice 31: $STORY [skip ci]" || exit 0
           for i in 1 2 3 4 5 6; do git pull -q --rebase -X theirs origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep $((i * 4)); done
