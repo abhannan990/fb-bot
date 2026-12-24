@@ -1,0 +1,61 @@
+{
+ "title": "She Paid With a $2 Bill. They Called the Police.",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A girl paid for lunch with this, and ended up with the police.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The lunch line said her two-dollar bill was fake.",
+   "at": 4.0,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "They tried the counterfeit pen. It did not work.",
+   "at": 7.0,
+   "post": 0.1
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "She says an officer told her she could be in big trouble.",
+   "at": 10.0,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He traced the bill to the shop that gave it to her grandmother. Then he took it to a bank.",
+   "at": 13.2,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The bank said it was real. It dated back to nineteen fifty-three.",
+   "at": 18.6,
+   "post": 0.12
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "America still prints two-dollar bills. So few people spend them that they look fake.",
+   "at": 23.0,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "In the end, she got no charges, and the bill was returned. But that day, she never got her lunch.",
+   "at": 28.0,
+   "post": 0.05
+  }
+ ]
+}
