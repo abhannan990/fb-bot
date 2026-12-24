@@ -1,0 +1,41 @@
+{
+ "title": "Salute Him Here and He Could Die #shorts",
+ "duration": 23.7,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "On base, forget to salute an officer, and you are in trouble.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "But out here, salute him, and you could get him killed.",
+   "at": 4.05,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Because somewhere out there, a sniper is watching. And to him, everyone looks the same. Same helmet. Same uniform.",
+   "at": 7.69,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then one hand goes up. Now he knows exactly who is in charge.",
+   "at": 13.82,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So on the front line, the polite thing to do, is nothing at all.",
+   "at": 18.09,
+   "post": 0.05
+  }
+ ]
+}
