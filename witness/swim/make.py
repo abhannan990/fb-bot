@@ -14,8 +14,8 @@ BEATS = [   # a tank that swims -> how -> propellers -> launched too far -> they
     (2, 3.0, 'Two propellers at the back push it to the beach.'),
     (3, 5.0, 'Off Omaha Beach, twenty nine were launched, about three miles out. The waves were six feet high.'),
     (4, 4.4, 'The canvas folded. One after another, twenty seven tanks went down.'),
-    (5, 4.8, 'But one captain looked at that sea and said no. Take my tanks all the way in.'),
-    (6, 4.6, 'Two tanks swam to the beach. His drove straight onto it, and kept fighting.'),
+    (5, 4.8, 'But one captain looked at that sea and said no. He ordered his tanks landed right on the sand.'),
+    (6, 4.6, 'Two tanks swam to the beach. His rolled straight onto it, ready to fight.'),
 ]
 beats, lines, t = [], [], 0.0
 for i, (shot, dur, text) in enumerate(BEATS):
