@@ -91,6 +91,7 @@
 | factory.json | asleep-v1 | PASS |  |
 | factory.json | frozen-v1 | PASS |  |
 | factory.json | reflex-v1 | PASS |  |
+| factory.json | koepcke-v1 | PASS |  |
 | factory.json | goose-v1 | PASS |  |
 | football.json | lategoals-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 43% of frames (words/banners run off screen); NO BLUNDER REVIEW; NO CLIP SCAN |
 | football.json | spit-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 53% of frames (words/banners run off screen); NO BLUNDER REVIEW; NO CLIP SCAN |
@@ -260,6 +261,7 @@
 | military.json | tank-bridge | PASS |  |
 | military.json | tree-spy | PASS |  |
 | military.json | dustbin-tank | PASS |  |
+| military.json | stolen-sand | PASS |  |
 | rich-or-broke.json | read-janitor-8m | PASS |  |
 | rich-or-broke.json | hetty-green | PASS |  |
 | rich-or-broke.json | lustig-eiffel | PASS |  |
@@ -282,6 +284,7 @@
 | rich-or-broke.json | wayne-apple | PASS |  |
 | rich-or-broke.json | two-dollar-police | PASS |  |
 | rich-or-broke.json | feeney-watch | PASS |  |
+| rich-or-broke.json | germany-1923 | PASS |  |
 | whatif.json | cherry-v1 | FAIL | SOFT/BLURRY; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.43 s |
 | whatif.json | egg-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 40.5 s |
 | whatif.json | soda-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 40.8 s |

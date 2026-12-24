@@ -1,3 +1,5 @@
-blob fc9b32c7f1-4e6c7b3f-r previews/reels3/germany-1923.mp4
+blob fc9b32c7f1-ef3cb243-r previews/reels3/germany-1923.mp4
 {"file": "germany-1923.mp4", "dur": 29.42, "fps": 24.0, "frames": 706, "res_med": -0.91, "soft_frac": 0.068, "luma_med": 110.1, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 2.06, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 3.44, "first_s_cut": false, "shots": 1, "avg_shot_s": 29.42, "flicker_max": 54.9, "ui_text_frac": 0.004, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -16.4, "pass": true}
 PASS germany-1923.mp4
+  - warn SLOW EDIT: average shot 29.42 s
+  - warn FLICKER: brightness jump 54.9 without a cut

@@ -1,0 +1,5 @@
+blob 8652849846-ef3cb243-r previews/reels3/koepcke-v1.mp4
+{"file": "koepcke-v1.mp4", "dur": 34.33, "fps": 24.0, "frames": 824, "res_med": -0.74, "soft_frac": 0.0, "luma_med": 98.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.28, "noisy_frac": 0.03, "still_run_s": 0.67, "first_s_motion": 8.23, "first_s_cut": false, "shots": 10, "avg_shot_s": 3.43, "flicker_max": 25.8, "ui_text_frac": 0.018, "text_cut_frac": 0.0, "lufs": -14.0, "start_db": -17.6, "pass": true}
+PASS koepcke-v1.mp4
+  - warn SLOW EDIT: average shot 3.43 s
+  - warn FLICKER: brightness jump 25.8 without a cut
