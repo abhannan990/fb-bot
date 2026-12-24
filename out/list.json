@@ -1,36 +1,7 @@
 {
- "full:npc8552": {
-  "src": "NPC-8552",
-  "title": "Marine Combat On Iwo Jima, 2/26/1945",
-  "dur": 621.2
- },
- "full:npc8553": {
-  "src": "NPC-8553",
-  "title": "Marine Combat On Iwo Jima, 1945 D+8",
-  "dur": 627.9
- },
- "full:npc8614": {
-  "src": "NPC-8614",
-  "title": "25th Marines In Action On Iwo Jima 03/25 - 3/28 1945",
-  "dur": 662.5
- },
- "full:npc8549": {
-  "src": "NPC-8549",
-  "title": "Air Strip #1, Marine Combat On Iwo Jima, 1945, D+4 - D+8",
-  "dur": 645.1
- },
- "full:npc11022": {
-  "src": "NPC-11022",
-  "title": "Inside Marine Tanks Maneuvering On Okinawa, 1945",
-  "dur": 660.9
- },
- "NPC-8549": {
-  "src": "ia",
-  "title": "Air Strip #1, Marine Combat On Iwo Jima, 1945, D+4 - D+8",
-  "date": "1945-02",
-  "rights": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "sheet": "sheets/NPC-8549.jpg",
-  "dur": 645.1,
-  "file": "NPC-8549.mp4"
+ "full:shoreshd": {
+  "src": "yt_h4E9t2D1obo",
+  "title": "US National Archives - To the Shores of Iwo Jima (YouTube)",
+  "dur": 1157.0
  }
 }

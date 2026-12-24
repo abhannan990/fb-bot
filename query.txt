@@ -1,8 +1,2 @@
-# Long video (24 Dec): NARA Iwo Jima reels, whole
-full: NPC-8552 npc8552
-full: NPC-8553 npc8553
-full: NPC-8614 npc8614
-full: NPC-8549 npc8549
-full: NPC-11022 npc11022
-ia: Seabees flame thrower tank 1945
-ia: Iwo Jima Kuribayashi caves tunnels film
+# 24 Dec: National Archives' own 720p scan of To the Shores of Iwo Jima (replaces the 544x444 copy)
+full: yt_h4E9t2D1obo shoreshd
