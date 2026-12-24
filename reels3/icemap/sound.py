@@ -1,5 +1,5 @@
-"""Sound for the tank-that-became-a-bridge Short -> reels3/warmap/audio/mix.wav  (24 Dec 2026, real recordings)
-python3 reels3/warmap/sound.py
+"""Sound for the tank-that-became-a-bridge Short -> reels3/icemap/audio/mix.wav  (24 Dec 2026, real recordings)
+python3 reels3/icemap/sound.py
 Recordings: vb/sfx_rec (engine, explosions, fire, clinks, bing) + reels3/sfx_oga (MG, metal hits, wood hits, wind, steps, forest,
 music "Battle in the winter" by Johan Brodd and cynicmusic, CC BY 3.0). Credits in CREDITS.txt there.
 """
@@ -7,7 +7,7 @@ import json, os, subprocess
 import numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(ROOT))
 SR = 44100
-shots = json.load(open(os.path.join(REPO, 'witness/fortitude/shots.json')))
+shots = json.load(open(os.path.join(REPO, 'witness/belts/shots.json')))
 B = [b['start'] for b in shots['beats']]; DU = [b['dur'] for b in shots['beats']]; END = B[-1] + DU[-1]
 REC, OGA = os.path.join(REPO, 'vb/sfx_rec'), os.path.join(REPO, 'reels3/sfx_oga')
 
@@ -48,7 +48,7 @@ def pumps(t0, t1, g=0.12):
     t = t0
     while t < t1: put(fx, noise(0.32, 400, 3000, lambda x: np.sin(np.pi * x) ** 2), t, g); put(fx, clink, t + 0.3, g * 0.8); t += 0.62
 # swim (7 beats): at sea / air tubes + canvas / propellers underwater / rough launch / canvas folds, sinking / the captain / onto the sand
-TL = json.load(open(os.path.join(REPO, 'previews/witness/fortitude/v31/timeline.json')))
+TL = json.load(open(os.path.join(REPO, 'previews/witness/belts/v31/timeline.json')))
 WT = {}
 for ln in TL['lines']:
     for w in ln['words']: WT.setdefault(w['w'].lower().strip('.,!?') + '@' + ln['id'], w['s'])
@@ -79,28 +79,31 @@ def keys(t0, t1, g=0.12):
     while t < t1: put(fx, mh[int(rng.integers(3))], t, g * (0.7 + 0.5 * rng.random()), length=0.06, fade=0.03); t += 0.065 + 0.05 * rng.random()
 # camera moves and headline tapes
 for i in range(1, len(B)): put(fx, whoosh, B[i] - 0.05, 0.10)
-taps = [0.1, W('why', 0, .75), W('day', 1, .72) - .2, W('army', 2, .5), W('concrete', 2, .85) - .3, W('normandy', 3, .25) - .3, W('fewer', 3, .8) - .2, W('guessed', 4, .35) - .3, W('push', 4, .78) - .1, W('exist', 5, .3) - .6, W('here', 6, .18), W('patton', 6, .92) - .35, W('garbo', 7, .45) - .5, B[8] + .1, W('hundred', 8, .55) - .3, W('message', 9, .35) - .2, W('week', 10, .35) - .2, W('wrong', 10, .85) - .4, W('late', 11, .35) - .3, W('shortest', 11, .45) + .3]
-for q in taps: put(fx, flap(), q, 0.26); put(fx, thud(), q + 0.05, 0.26)
-# 0-1 sea and gulls-free wind over the strait
-loop(fx, wind, 0, B[2], 0.08, 0.3); put(fx, surf(B[2]), 0, 0.09, fade=0.4)
-# 2 blocks dropped one by one, concrete laid along the coast
-for q in range(7): put(fx, wh(q % 5), W('army', 2, .5) - 0.1 + q * 0.18, 0.22)
-for q in range(9): put(fx, thud(), W('concrete', 2, .85) - 0.95 + q * 0.14, 0.26); put(fx, slam, W('concrete', 2, .85) - 0.95 + q * 0.14, 0.05)
-# 3-4 arrows, then the army rushes and the landing breaks
-put(fx, slide(1.1), W('sea', 3, .6) - 0.9, 0.12); put(fx, slide(1.2), W('rush', 4, .55) - 0.2, 0.2); loop(fx, eng, W('rush', 4, .55) - 0.2, B[5] - 0.1, 0.10, 0.4); put(fx, expl, W('push', 4, .78), 0.40, length=2.0, fade=0.8)
-# 5 the fake army: air into rubber, hammering and water, morse
-r_ = W('rubber', 5, .36); put(fx, air(1.1), r_ - 0.1, 0.20); put(fx, squeak, r_ + 0.7, 0.10); o_ = W('boats', 5, .5); put(fx, surf(max(0.8, W('radio', 5, .76) - o_)), o_ - 0.1, 0.10, fade=0.2)
-for q in range(4): put(fx, wh(q), o_ + 0.1 + q * 0.22, 0.20)
-morse(W('radio', 5, .76), B[6] - 0.1, 0.055)
-# 6 stars, 7 the message to Berlin, 8 D-Day: sea, engines, guns
-put(fx, bing, W('general', 6, .5) - 0.1, 0.10); morse(W('garbo', 7, .45), B[8] - 0.2, 0.05)
-put(fx, surf(DU[8]), B[8], 0.13, fade=0.3); loop(fx, eng, B[8], B[9], 0.10, 0.5)
-for q in (0.2, 0.75, 1.2, 1.9, 2.3): put(fx, dexp, W('landed', 8, .8) - 0.6 + q, 0.26, length=2.2, fade=0.8)
-# 9 the typed telegram, 10 calendar leaves, 11 too late
-keys(W('message', 9, .35), W('coming', 9, .85) - 0.6, 0.12); morse(W('message', 9, .35) - 0.6, W('message', 9, .35), 0.04)
-u_ = (W('wrong', 10, .85) + 0.8 - B[10] - 0.3) / 2.4
-for q in (1, 2): put(fx, flap(), B[10] + 0.3 + u_ * q, 0.30)
-loop(fx, wind, B[10], B[11], 0.10, 0.4); put(fx, deep(1.5), W('late', 11, .35) - 0.3, 0.36); put(fx, slam, W('never', 11, .85), 0.24); put(fx, thud(), W('never', 11, .85), 0.4)
+foot, froze, stuck2, king = W('foot', 0, .75), W('froze', 3, .9), W('stuck', 4, .3), W('king', 4, .55); test, hold = W('test', 5, .5), W('hold', 5, .9); thou = W('thousands', 6, .4); crack_, broke, sled, out = W('cracked', 7, .1), W('broke', 7, .35), W('sledge', 7, .65), W('out', 7, .97); wide, same, peace, lost, wint = W('wider', 9, .3), W('same', 9, .75), W('peace', 10, .55), W('lost', 10, .7), W('winter', 11, .6)
+taps = [0.1, foot - .1, W('stuck', 1, .2) - .4, W('capital', 1, .6) - .25, B[2] + .1, W('no', 2, .85) - .3, W('winter', 3, .4) - .4, froze - .5, stuck2 - .3, king - .15, B[5] + .1, hold - .2, B[6] + .1, thou - .3, crack_ - .15, sled - .4, W('kept', 8, .3) - .2, wide - .4, same - .4, peace - .6, lost - .2, W('trusted', 11, .15) - .3, wint - .3]
+for q in taps: put(fx, flap(), max(q, 0.02), 0.26); put(fx, thud(), max(q, 0.02) + 0.05, 0.26)
+def ice(t, g=0.3):   # ice giving way: sharp ticks with a falling ring, made here
+    for q in range(6):
+        n = int(0.35 * SR); x = np.arange(n) / SR; f = 2600 * np.exp(-x * 9) + 260; w = (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 16)).astype(np.float32); put(fx, np.stack([w, w * .8], 1), t + 0.10 * q * rng.random() + 0.05 * q, g * (1 - 0.1 * q)); put(fx, noise(0.09, 900, 9000, lambda x: np.exp(-x * 12)), t + 0.05 * q, g * 0.8)
+def march(t0, t1, g=0.2, gap=0.5):   # boots on snow, men and horses
+    t = t0
+    while t < t1:
+        for k in range(3): put(fx, step, t + 0.05 * k + 0.05 * rng.random(), g * (0.5 + 0.4 * rng.random()), length=0.32)
+        put(fx, thud(), t + 0.02, g * 0.5); t += gap
+def hoofs(t0, t1, g=0.12):
+    t = t0
+    while t < t1:
+        for k in range(4): put(fx, thud(), t + 0.13 * k, g * (0.7 + 0.5 * rng.random()))
+        t += 0.62
+put(fx, surf(B[3] - B[1] + 1.0), B[1], 0.08, fade=0.6); put(fx, surf(foot), 0, 0.09, fade=0.3); march(foot, B[1], 0.26)
+loop(fx, wind, B[3], END, 0.20, 0.6); ice(froze - 0.3, 0.16); ice(stuck2 - 0.1, 0.14); put(fx, creak(1.2), stuck2, 0.26); put(fx, bing, king - 0.1, 0.10)
+for q in np.arange(B[5] + 0.2, B[6] - 0.3, 0.55): put(fx, step, float(q), 0.22, length=0.32)
+for q in (0, 0.45, 0.9): put(fx, wh(1), test - 0.2 + q, 0.22)
+march(B[6], crack_ - 0.05, 0.26); hoofs(thou, crack_, 0.13)
+ice(crack_, 0.42); put(fx, creak(1.6), crack_ + 0.3, 0.34); put(fx, slam, broke, 0.2); ice(broke, 0.36)
+for q in (0.1, 0.24, 0.4, 0.55): put(fx, splash(1.2), broke + q, 0.26)
+put(fx, slide(1.0), sled - 0.5, 0.16); ice(out - 0.8, 0.34); put(fx, splash(1.4), out - 0.62, 0.36)
+march(B[8], same, 0.20); march(B[10], peace - 0.5, 0.16); put(fx, thud(), lost - .15, 0.5); put(fx, slam, lost - .15, 0.16); march(wint, END - 1.2, 0.18)
 ns = load(os.path.join(OGA, 'winter.ogg'), 0.0, END + 1)   # Battle in the winter, Johan Brodd + cynicmusic, CC BY 3.0
 ns = ns[:int(END * SR)].copy(); fo = int(2.4 * SR); ns[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.5; fi = int(0.3 * SR); ns[:fi] *= np.linspace(0, 1, fi)[:, None]
 put(mus, ns, 0, 0.24, fade=0.05)
@@ -110,7 +113,7 @@ os.makedirs(os.path.join(ROOT, 'audio'), exist_ok=True)
 tmp = os.path.join(ROOT, 'audio')
 def wav(a, p): subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', p], input=np.clip(a, -1, 1).astype(np.float32).tobytes(), check=True)
 wav(fx, os.path.join(tmp, 'fx.wav')); wav(mus, os.path.join(tmp, 'mus.wav'))
-voice = os.path.join(REPO, 'previews/witness/fortitude/v31/voice.flac')
+voice = os.path.join(REPO, 'previews/witness/belts/v31/voice.flac')
 # voice compressed + lifted; music ducks hard under it; fx duck lightly; loudness -14 LUFS
 # VOICE FIRST (person 21 Dec: music/fx drowned the voice): bed low + hard duck + 2.8 kHz dip; voice compressed and lifted
 WTS = os.environ.get('WTS', '1 1 1'); LN = '' if os.environ.get('NOLN') else ',loudnorm=I=-14:TP=-1.5:LRA=7'

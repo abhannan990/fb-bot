@@ -1,0 +1,3 @@
+blob d5c51e42cb-58df2fa2-r previews/reels3/tank-log.mp4
+{"file": "tank-log.mp4", "dur": 31.12, "fps": 24.0, "frames": 747, "res_med": -0.73, "soft_frac": 0.0, "luma_med": 136.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.66, "noisy_frac": 0.0, "still_run_s": 0.17, "first_s_motion": 5.41, "first_s_cut": false, "shots": 4, "avg_shot_s": 7.78, "flicker_max": 31.4, "ui_text_frac": 0.032, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -15.4, "pass": true}
+PASS tank-log.mp4
