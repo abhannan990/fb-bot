@@ -31,6 +31,7 @@ jobs:
           bad = 0
           for i, s in j.get("set", {}).items():
               sn = {k: a[i]["snippet"][k] for k in KEEP if k in a[i]["snippet"]}
+              if s.get("title"): sn["title"] = s["title"]
               if s.get("category"): sn["categoryId"] = s["category"]
               if s.get("tags"): sn["tags"] = s["tags"]
               r = requests.put("https://www.googleapis.com/youtube/v3/videos?part=snippet", headers={"Authorization": f"Bearer {tok}"}, json={"id": i, "snippet": sn}, timeout=60)
