@@ -1,0 +1,4 @@
+blob fcc3226205-ef3cb243-r previews/reels3/hodges-v1.mp4
+{"file": "hodges-v1.mp4", "dur": 30.25, "fps": 24.0, "frames": 726, "res_med": -0.84, "soft_frac": 0.017, "luma_med": 109.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 2.06, "noisy_frac": 0.0, "still_run_s": 0.67, "first_s_motion": 5.57, "first_s_cut": false, "shots": 8, "avg_shot_s": 3.78, "flicker_max": 13.5, "ui_text_frac": 0.037, "text_cut_frac": 0.0, "lufs": -13.8, "start_db": -16.0, "pass": true}
+PASS hodges-v1.mp4
+  - warn SLOW EDIT: average shot 3.78 s

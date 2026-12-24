@@ -93,6 +93,7 @@
 | factory.json | reflex-v1 | PASS |  |
 | factory.json | koepcke-v1 | PASS |  |
 | factory.json | goose-v1 | PASS |  |
+| factory.json | hodges-v1 | PASS |  |
 | football.json | lategoals-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 43% of frames (words/banners run off screen); NO BLUNDER REVIEW; NO CLIP SCAN |
 | football.json | spit-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 53% of frames (words/banners run off screen); NO BLUNDER REVIEW; NO CLIP SCAN |
 | football.json | telstar-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN |
@@ -222,7 +223,7 @@
 | military.json | onoda-29-years | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 49.7 s |
 | military.json | u1206-toilet | FAIL | SOFT/BLURRY; WEAK HOOK; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 48.53 s |
 | military.json | pilot-scarf | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN |
-| military.json | helmet-strap | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 36.17 s |
+| military.json | helmet-strap | PASS |  |
 | military.json | jeep-wire-cutter | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN |
 | military.json | crack-loop | FAIL | NO CLIP SCAN |
 | military.json | alkemade-fall | PASS |  |
@@ -269,6 +270,8 @@
 | military.json | umbrella-officer | PASS |  |
 | military.json | no-salute | PASS |  |
 | military.json | frozen-sea-army | PASS |  |
+| military.json | bader-leg | PASS |  |
+| military.json | whisky-war | PASS |  |
 | rich-or-broke.json | read-janitor-8m | PASS |  |
 | rich-or-broke.json | hetty-green | PASS |  |
 | rich-or-broke.json | lustig-eiffel | PASS |  |
