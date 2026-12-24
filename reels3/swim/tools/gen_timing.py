@@ -18,6 +18,11 @@ if os.path.exists(TL):
                 caps.append([round(cur[0]['s'], 3), text, round(cur[-1]['e'], 3)]); cur = []
         if cur: caps.append([round(cur[0]['s'], 3), ' '.join(x['w'] for x in cur), round(cur[-1]['e'], 3)])
         end = l['end']
+    m = []
+    for c in caps:   # a word that would flash by joins the caption before it
+        if m and c[2] - c[0] < 0.3: m[-1][1] += ' ' + c[1]; m[-1][2] = c[2]
+        else: m.append(c)
+    caps = m
     FIX = {}
     out = []
     for c in caps:

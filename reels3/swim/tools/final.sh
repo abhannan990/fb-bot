@@ -4,7 +4,7 @@ set -e
 export DPR=${DPR:-1.5}   # clarity_patch: real 1080x1920 render, no upscale
 export DPR=${DPR:-1.5}   # clarity_patch: real 1080x1920 render, no upscale
 cd "$(dirname "$0")/.."; O=${OUT:-/tmp/swimfin}; rm -rf $O; mkdir -p $O
-END=$(python3 -c "import json;b=json.load(open('../../witness/swim/shots.json'))['beats'][-1];print(b['start']+b['dur'])"); P=3
+END=$(python3 -c "import json;b=json.load(open('../../witness/swim/shots.json'))['beats'][-1];print(b['start']+b['dur'])"); P=2
 NF=$(python3 -c "import math;print(math.ceil($END*24))")
 for i in $(seq 0 $((P-1))); do
   F=$(python3 -c "print(round(($i*$NF//$P+0.01)/24,4))"); T=$(python3 -c "print(round((($i+1)*$NF//$P+0.01)/24,4))")

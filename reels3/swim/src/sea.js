@@ -45,14 +45,15 @@ export function screen({ color = 0x7c7a52 } = {}) {
   geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(ix);
   const mat = new THREE.MeshStandardMaterial({ color, map: noiseTex('#d8d4c0', '#a8a48c', { seed: 21, blobs: 1500, rep: 1, streak: 1 }), roughness: 0.92, metalness: 0, side: THREE.DoubleSide, transparent: false });
   const cloth = new THREE.Mesh(geo, mat); cloth.castShadow = cloth.receiveShadow = true; cloth.frustumCulled = false; g.add(cloth);
+  { const sh = new THREE.Shape(); for (let i = 0; i <= 72; i++) { const [x, z] = foot(i / 72 * 6.28319); sh[i ? 'lineTo' : 'moveTo'](x, -z); } const fl = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshStandardMaterial({ color: 0x3a3c28, roughness: 0.95, side: THREE.DoubleSide })); fl.rotation.x = -Math.PI / 2; fl.position.y = Y0 + 0.01; fl.receiveShadow = true; g.add(fl); }   // sealed to the hull all round
   const steel = new THREE.MeshStandardMaterial({ color: 0x4a4a34, roughness: 0.6, metalness: 0.5 }), rub = new THREE.MeshStandardMaterial({ color: 0x24241f, roughness: 0.6, emissive: 0x3ab4ff, emissiveIntensity: 0 });
-  const cyl = new THREE.CylinderGeometry(1, 1, 1, 8), hoops = new THREE.InstancedMesh(cyl, steel, NU * 3), tubes = new THREE.InstancedMesh(cyl, rub, 36 * 3); for (const o of [hoops, tubes]) { o.frustumCulled = false; o.castShadow = true; g.add(o); }
+  const cyl = new THREE.CylinderGeometry(1, 1, 1, 8), hoops = new THREE.InstancedMesh(cyl, steel, NU * 3), tubes = new THREE.InstancedMesh(cyl, rub, 36 * 8); for (const o of [hoops, tubes]) { o.frustumCulled = false; o.castShadow = true; g.add(o); }
   const A = new THREE.Vector3(), B = new THREE.Vector3(), Q = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), D = new THREE.Vector3(), M = new THREE.Matrix4(), S = new THREE.Vector3(), C = new THREE.Vector3();
   const rod = (im, n, r) => { D.copy(B).sub(A); const L = D.length() || 1e-4; Q.setFromUnitVectors(UP, D.divideScalar(L)); M.compose(C.copy(A).lerp(B, 0.5), Q, S.set(r, L * 1.03, r)); im.setMatrixAt(n, M); };
   g.traverse(o => { o.userData.noClip = true; });
   const set = (h, fold = 0, t = 0, { glow = 0, clear = 0 } = {}) => { st.h = h; st.fold = fold; st.t = t; let q = 0; for (let j = 0; j <= NR; j++) for (let i = 0; i <= NU; i++) { pt(i / NU * Math.PI * 2, j / NR, A); P[q++] = A.x; P[q++] = A.y; P[q++] = A.z; } geo.attributes.position.needsUpdate = true; geo.computeVertexNormals();
     let n = 0; for (const v of [0.34, 0.67, 1]) for (let i = 0; i < NU; i++) { pt(i / NU * 6.28319, v, A); pt((i + 1) / NU * 6.28319, v, B); rod(hoops, n++, v === 1 ? 0.034 : 0.02); }
-    n = 0; for (let i = 0; i < 36; i++) for (let j = 0; j < 3; j++) { const a = i / 36 * 6.28319; pt(a, j / 3, A); pt(a, (j + 1) / 3, B); A.x *= 0.975; B.x *= 0.975; A.z *= 0.96; B.z *= 0.96; rod(tubes, n++, 0.045); }
+    n = 0; for (let i = 0; i < 36; i++) for (let j = 0; j < 8; j++) { const a = i / 36 * 6.28319; pt(a, j / 8, A); pt(a, (j + 1) / 8, B); const f = foot(a), ox = f[0] * 0.026, oz = f[1] * 0.045; A.x -= ox; B.x -= ox; A.z -= oz; B.z -= oz; rod(tubes, n++, 0.045); }
     hoops.instanceMatrix.needsUpdate = tubes.instanceMatrix.needsUpdate = true; rub.emissiveIntensity = glow; mat.transparent = clear > 0; mat.opacity = 1 - clear; mat.depthWrite = clear < 0.05; mat.needsUpdate = mat.userData.c !== (clear > 0); mat.userData.c = clear > 0; };
   set(1); return { g, set, top: Y0 + HH };
 }

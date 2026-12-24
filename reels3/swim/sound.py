@@ -69,8 +69,8 @@ def bubs(t0, t1, g=0.05, rate=16):
         n = int(0.07 * SR); x = np.arange(n) / SR; f0 = 320 + 900 * rng.random(); w = (np.sin(2 * np.pi * (f0 * x + f0 * 4 * x * x)) * np.exp(-x * 55)).astype(np.float32); put(fx, np.stack([w, w], 1), t, g * (0.4 + 0.6 * rng.random())); t += rng.exponential(1 / rate)
 tair, trise, tthirty = wd('air@l2', 1, 0.45), wd('rises@l2', 1, 0.6), wd('thirty@l2', 1, 0.75) - 0.12
 t3, tw = wd('three@l4', 3, 0.45) - 0.15, wd('waves@l4', 3, 0.72) - 0.2
-tfold, tone, ttw = wd('folded@l5', 4, 0.2), wd('one@l5', 4, 0.32) - 0.12, wd('twenty@l5', 4, 0.55) - 0.05
-tno, tord, this_ = wd('no@l6', 5, 0.42) - 0.1, wd('ordered@l6', 5, 0.55) - 0.1, wd('his@l7', 6, 0.4) - 0.1
+tfold, tone, ttw = wd('folded@l5', 4, 0.2), wd('one@l5', 4, 0.32) + 0.12, wd('twenty@l5', 4, 0.55) - 0.05
+tno, tord, this_ = wd('said@l6', 5, 0.42) - 0.05, wd('tanks@l6', 5, 0.55) - 0.05, wd('his@l7', 6, 0.4) - 0.1
 # 0 the sea and an engine under canvas
 put(fx, surf(B[1] + 0.1), 0, 0.20, fade=0.2); loop(fx, eng, 0, B[1], 0.10, 0.2); put(fx, splash(), 0.0, 0.22); put(fx, splash(0.9), 1.9, 0.12); put(fx, creak(0.7), wd('canvas@l1', 0, 0.55) - 0.1, 0.12)
 # 1 air rushes into the tubes, the hoops clank up, then it is afloat
@@ -104,7 +104,7 @@ voice = os.path.join(REPO, 'previews/witness/swim/voice_t.flac')
 # VOICE FIRST (person 21 Dec: music/fx drowned the voice): bed low + hard duck + 2.8 kHz dip; voice compressed and lifted
 WTS = os.environ.get('WTS', '1 1 1'); LN = '' if os.environ.get('NOLN') else ',loudnorm=I=-14:TP=-1.5:LRA=7'
 fc = ('[0:a]aformat=channel_layouts=stereo,volume=-7.6dB,apad,asplit=3[v][vk][vk2];[1:a]adelay=60:all=1,volume=0.42,equalizer=f=2800:t=q:w=1.2:g=-6[m0];[m0][vk]sidechaincompress=threshold=0.008:ratio=20:attack=5:release=450:makeup=1[md];'
-      '[2:a]adelay=60:all=1,volume=0.6,equalizer=f=2800:t=q:w=1.2:g=-4[f0];[f0][vk2]sidechaincompress=threshold=0.01:ratio=8:attack=5:release=300[fd];'
+      '[2:a]adelay=60:all=1,volume=0.48,equalizer=f=2800:t=q:w=1.2:g=-4[f0];[f0][vk2]sidechaincompress=threshold=0.01:ratio=8:attack=5:release=300[fd];'
       '[v]highpass=f=90,acompressor=threshold=0.06:ratio=4:attack=4:release=120:makeup=2.6,equalizer=f=3000:t=q:w=1.5:g=2[v2];'
       f'[md][fd][v2]amix=inputs=3:normalize=0:weights={WTS}{LN}[o]')
 OUT = os.environ.get('OUT', os.path.join(tmp, 'mix.wav'))
