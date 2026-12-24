@@ -1,0 +1,61 @@
+{
+ "title": "He Owed $15. So He Invented the Safety Pin.",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This man owed fifteen dollars. So he sat down with a piece of wire.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Three hours later, he had invented the safety pin.",
+   "at": 4.0,
+   "post": 0.1
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He sold the rights for four hundred dollars. Others made the fortune.",
+   "at": 7.2,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "And it had happened before. Years earlier, Walter Hunt built a sewing machine.",
+   "at": 10.8,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But he feared it would take work from women who sewed by hand. So he never patented it.",
+   "at": 15.2,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Another man did, and he became a millionaire.",
+   "at": 20.0,
+   "post": 0.15
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "At last, Hunt was promised fifty thousand dollars. He died before the deal was paid.",
+   "at": 23.0,
+   "post": 0.45
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "He never got rich. But his pin is probably in your house right now.",
+   "at": 28.0,
+   "post": 0.05
+  }
+ ]
+}
