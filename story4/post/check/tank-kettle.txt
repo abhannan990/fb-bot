@@ -1,3 +1,4 @@
-blob d6594d87e7-b14a2e86-r previews/reels3/tank-kettle.mp4
+blob d6594d87e7-ef3cb243-r previews/reels3/tank-kettle.mp4
 {"file": "tank-kettle.mp4", "dur": 29.92, "fps": 24.0, "frames": 718, "res_med": -0.77, "soft_frac": 0.0, "luma_med": 149.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.44, "noisy_frac": 0.0, "still_run_s": 0.71, "first_s_motion": 4.03, "first_s_cut": false, "shots": 10, "avg_shot_s": 2.99, "flicker_max": 23.0, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -16.0, "pass": true}
 PASS tank-kettle.mp4
+  - warn FLICKER: brightness jump 23.0 without a cut
