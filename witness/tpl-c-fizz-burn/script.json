@@ -1,0 +1,61 @@
+{
+ "title": "Why Fizzy Drinks Sting Your Tongue",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Popping bubbles are not what stings your tongue.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The gas in fizzy drinks is carbon dioxide.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Your tongue quickly turns that gas into a weak acid.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Nerves feel the acid as a tiny sting.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Mountain climbers found a strange clue.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "They took a pill that blocks this trick.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Their beer was full of bubbles, but it tasted flat.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So that fizz you love is really a little bit of pain.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
