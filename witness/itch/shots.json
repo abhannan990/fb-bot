@@ -1,0 +1,70 @@
+{
+ "story": "itch",
+ "res": [
+  720,
+  1280
+ ],
+ "canvas": [
+  1080,
+  1920
+ ],
+ "no_subs": true,
+ "fps": 24,
+ "end_card": 0.0,
+ "end_title": [
+  "",
+  ""
+ ],
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 3.2,
+   "cost": 1.0
+  },
+  {
+   "shot": 1,
+   "start": 3.2,
+   "dur": 3.6,
+   "cost": 1.0
+  },
+  {
+   "shot": 2,
+   "start": 6.8,
+   "dur": 3.2,
+   "cost": 1.0
+  },
+  {
+   "shot": 3,
+   "start": 10.0,
+   "dur": 2.6,
+   "cost": 1.0
+  },
+  {
+   "shot": 4,
+   "start": 12.6,
+   "dur": 3.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 5,
+   "start": 15.6,
+   "dur": 5.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 6,
+   "start": 20.6,
+   "dur": 3.0,
+   "cost": 1.0
+  },
+  {
+   "shot": 7,
+   "start": 23.6,
+   "dur": 4.0,
+   "cost": 1.0
+  }
+ ],
+ "titles": [],
+ "sfx": {}
+}
