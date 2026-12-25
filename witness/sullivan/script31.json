@@ -1,0 +1,64 @@
+{
+ "title": "Lightning Hit Him Seven Times",
+ "duration": 26.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Lightning hit park ranger Roy Sullivan seven times, and he lived through every one.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The first bolt, in 1942, burned a hole right through his shoe.",
+   "at": 3.6,
+   "post": 0.05,
+   "say": "The first bolt, in nineteen forty-two, burned a hole right through his shoe."
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In 1969, it found him in his truck and burned off his eyebrows.",
+   "at": 6.6,
+   "post": 0.05,
+   "say": "In nineteen sixty-nine, it found him in his truck and burned off his eyebrows."
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The next year, it jumped from a power pole to his shoulder.",
+   "at": 9.8,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Three more bolts set his hair on fire.",
+   "at": 12.8,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Even out fishing, the seventh bolt found him.",
+   "at": 15.4,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Most people's odds of being hit even once are about one in fifteen thousand.",
+   "at": 18.0,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Two of his burned ranger hats are now in a museum. Roy survived all seven.",
+   "at": 21.6,
+   "post": 0.05
+  }
+ ]
+}
