@@ -1,0 +1,61 @@
+{
+ "title": "The First Mobile Call Was to Annoy a Rival",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This brick made the first mobile phone call.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In nineteen seventy-three, two companies were racing to build one.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Martin Cooper, from Motorola, got there first.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "His phone weighed more than a kilo.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The battery gave about half an hour of talking.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He stood on a New York street and dialled a number.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It was his rival, the man building the other phone.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Cooper said the line went very quiet.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
