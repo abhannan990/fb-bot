@@ -278,9 +278,9 @@
 | military.json | tiger-snorkel | PASS |  |
 | military.json | tank-bridge | PASS |  |
 | military.json | tree-spy | PASS |  |
+| military.json | tank-log | PASS |  |
 | military.json | dustbin-tank | PASS |  |
 | military.json | stolen-sand | PASS |  |
-| military.json | tank-log | PASS |  |
 | military.json | bent-rifle | PASS |  |
 | military.json | own-propeller | PASS |  |
 | military.json | calais-normandy | PASS |  |
