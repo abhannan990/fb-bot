@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-c-brearley-knife",
+ "channel": "cooking",
+ "title": "A Gun Problem Gave You Shiny Knives",
+ "description": "In 1913 Harry Brearley of Sheffield was testing steel for gun barrels. Steel with added chromium resisted the acid used to test it. He then tried food acids such as vinegar and lemon juice and saw it would be ideal for cutlery. He called it rustless steel before it became known as stainless.\n\nDo your knives ever rust?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "stainless steel",
+  "harry brearley",
+  "kitchen knives",
+  "invention story"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 165,
+  "mode": "minor",
+  "bpm": 104
+ },
+ "story": "Why don't your knives rust? -> Brearley wants better gun barrels -> adds chromium -> acid can't mark it -> tests lemon and vinegar -> cutlery",
+ "beats": [
+  {
+   "text": "Your fork is shiny because of a problem with guns.",
+   "scene": "swap",
+   "a": "emoji:🍴",
+   "word": "fork",
+   "b": "metal coil",
+   "label": "FORKS FROM GUNS?"
+  },
+  {
+   "text": "In nineteen thirteen, Harry Brearley wanted steel for better gun barrels.",
+   "scene": "hero",
+   "a": "metal coil",
+   "word": "steel",
+   "tag": "GUN STEEL"
+  },
+  {
+   "text": "He mixed in a metal called chromium.",
+   "scene": "pair",
+   "a": "metal coil",
+   "word": "chromium",
+   "b": "box:CHROMIUM",
+   "op": "+"
+  },
+  {
+   "text": "Then he tried to mark it with strong acid.",
+   "scene": "zoom",
+   "a": "emoji:🧪",
+   "word": "acid",
+   "tag": "ACID TEST"
+  },
+  {
+   "text": "The acid did almost nothing.",
+   "scene": "stamp",
+   "a": "emoji:🧪",
+   "word": "nothing",
+   "stamp": "NO MARK"
+  },
+  {
+   "text": "He lived in a city of knife makers, so he tried lemon and vinegar.",
+   "scene": "pair",
+   "a": "emoji:🍋",
+   "word": "lemon",
+   "b": "box:VINEGAR",
+   "op": "+"
+  },
+  {
+   "text": "Still no stains.",
+   "scene": "stamp",
+   "a": "emoji:🍋",
+   "word": "stains",
+   "stamp": "STILL SHINY"
+  },
+  {
+   "text": "That steel is in your kitchen drawer today.",
+   "scene": "hero",
+   "a": "emoji:🍴",
+   "word": "kitchen",
+   "tag": "STAINLESS"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-c-polar-liver",
+ "channel": "cooking",
+ "title": "The Dinner That Made Their Skin Peel Off",
+ "description": "Gerrit de Veer wrote that three men on Willem Barentsz's Arctic voyage became very sick after eating polar bear liver, and their skin peeled from head to foot. They recovered. Polar bear liver holds a huge amount of vitamin A, which is poisonous in very large doses.\n\nWhat is the strangest thing you have eaten?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "polar bear liver",
+  "vitamin a",
+  "arctic history",
+  "food facts"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 174,
+  "mode": "minor",
+  "bpm": 110
+ },
+ "story": "What dinner makes skin peel? -> trapped sailors eat polar bear liver -> three fall sick and peel -> far too much vitamin A -> a good vitamin can be poison",
+ "beats": [
+  {
+   "text": "One dinner made these sailors' skin peel off.",
+   "scene": "swap",
+   "a": "plate",
+   "word": "dinner",
+   "b": "emoji:😱",
+   "label": "SKIN PEELED OFF?"
+  },
+  {
+   "text": "Over four hundred years ago, a Dutch ship got stuck in Arctic ice.",
+   "scene": "hero",
+   "a": "emoji:⛵",
+   "word": "stuck",
+   "tag": "STUCK IN ICE"
+  },
+  {
+   "text": "The hungry crew cooked the liver of a polar bear.",
+   "scene": "pair",
+   "a": "emoji:🐻",
+   "word": "liver",
+   "b": "frying pan",
+   "op": ">"
+  },
+  {
+   "text": "Three men became terribly sick.",
+   "scene": "count",
+   "a": "emoji:🤢",
+   "word": "three",
+   "n": 3,
+   "tag": "3 MEN SICK"
+  },
+  {
+   "text": "Gerrit de Veer wrote that they peeled from head to foot.",
+   "scene": "zoom",
+   "a": "emoji:📜",
+   "word": "peeled",
+   "tag": "HIS DIARY"
+  },
+  {
+   "text": "The liver was packed with vitamin A.",
+   "scene": "stamp",
+   "a": "emoji:💊",
+   "word": "vitamin",
+   "stamp": "VITAMIN A"
+  },
+  {
+   "text": "A little keeps you healthy. That much is poison.",
+   "scene": "pair",
+   "a": "emoji:🥕",
+   "word": "poison",
+   "b": "emoji:💀",
+   "op": "OR"
+  },
+  {
+   "text": "Luckily, all three men got better.",
+   "scene": "stamp",
+   "a": "green tick",
+   "word": "better",
+   "stamp": "SURVIVED"
+  }
+ ]
+}

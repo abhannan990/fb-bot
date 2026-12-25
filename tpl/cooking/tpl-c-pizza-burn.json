@@ -1,0 +1,72 @@
+{
+ "reel": "tpl-c-pizza-burn",
+ "channel": "cooking",
+ "title": "Why Pizza Always Burns the Same Spot",
+ "description": "The skin on the roof of your mouth is thin and sits right over bone. Melted cheese holds a lot of heat and sticks, so it keeps burning after the first touch. Mouth tissue heals fast, so most small pizza burns are gone in a few days to a week.\n\nDo you wait, or do you bite?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "pizza burn",
+  "mouth",
+  "cheese",
+  "your body"
+ ],
+ "look": "sunny",
+ "music": {
+  "root": 262,
+  "mode": "major",
+  "bpm": 122
+ },
+ "story": "Why does pizza burn the roof of your mouth? -> cheese holds heat -> it sticks -> thin skin over bone -> but the mouth heals fast",
+ "beats": [
+  {
+   "text": "Hot pizza always burns the same spot in your mouth.",
+   "scene": "swap",
+   "a": "emoji:🍕",
+   "word": "pizza",
+   "b": "fire",
+   "label": "SAME SPOT AGAIN?"
+  },
+  {
+   "text": "The bread cools fast, but melted cheese holds its heat.",
+   "scene": "pair",
+   "a": "loaf of bread",
+   "word": "cheese",
+   "b": "emoji:🧀",
+   "op": "VS"
+  },
+  {
+   "text": "You bite, and the cheese sticks to the roof of your mouth.",
+   "scene": "stamp",
+   "a": "emoji:🧀",
+   "word": "sticks",
+   "stamp": "STUCK"
+  },
+  {
+   "text": "The skin up there is very thin, right over bone.",
+   "scene": "zoom",
+   "a": "emoji:🦴",
+   "word": "thin",
+   "tag": "THIN SKIN"
+  },
+  {
+   "text": "So the heat keeps burning, even after you say ouch.",
+   "scene": "stamp",
+   "a": "fire",
+   "word": "burning",
+   "stamp": "OUCH"
+  },
+  {
+   "text": "The good news is that your mouth heals very fast.",
+   "scene": "hero",
+   "a": "emoji:🩹",
+   "word": "heals",
+   "tag": "FAST REPAIR"
+  },
+  {
+   "text": "In a few days the burn is gone, just in time for more pizza.",
+   "scene": "stamp",
+   "a": "emoji:🍕",
+   "word": "gone",
+   "stamp": "READY AGAIN"
+  }
+ ]
+}

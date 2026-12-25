@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-h-tap-valve",
+ "channel": "factory",
+ "title": "Why Your Tap Bangs When You Shut It Fast",
+ "description": "Water in a pipe is heavy and moving. When a tap or washing machine valve closes suddenly, the water stops at once and sends a pressure wave back along the pipe. Plumbers call the bang water hammer. Closing the tap slowly or fitting an air cushion device can stop it.\n\nDo your pipes bang at night?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "water hammer",
+  "pipes",
+  "plumbing",
+  "how it works"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 165,
+  "mode": "minor",
+  "bpm": 100
+ },
+ "story": "Why do pipes bang? -> water in the pipe is heavy and moving -> the tap shuts and it has to stop -> a shock wave runs back -> close it slowly",
+ "beats": [
+  {
+   "text": "Shut a tap fast, and your walls can go bang.",
+   "scene": "swap",
+   "a": "sink",
+   "word": "tap",
+   "b": "emoji:💥",
+   "label": "WHY THE BANG?"
+  },
+  {
+   "text": "The water in your pipes is heavy, and it is moving.",
+   "scene": "hero",
+   "a": "emoji:💧",
+   "word": "heavy",
+   "tag": "HEAVY WATER"
+  },
+  {
+   "text": "Think of a long train behind that tap.",
+   "scene": "zoom",
+   "a": "emoji:🚂",
+   "word": "train",
+   "tag": "LIKE A TRAIN"
+  },
+  {
+   "text": "Close it slowly, and the train rolls to a stop.",
+   "scene": "pair",
+   "a": "emoji:🚂",
+   "word": "slowly",
+   "b": "green tick",
+   "op": "="
+  },
+  {
+   "text": "Slam it shut, and the train crashes.",
+   "scene": "stamp",
+   "a": "emoji:💥",
+   "word": "crashes",
+   "stamp": "CRASH"
+  },
+  {
+   "text": "A shock runs back through the water, and shakes the pipe.",
+   "scene": "hero",
+   "a": "emoji:🌊",
+   "word": "shock",
+   "tag": "SHOCK WAVE"
+  },
+  {
+   "text": "Plumbers call it water hammer.",
+   "scene": "stamp",
+   "a": "emoji:🔨",
+   "word": "hammer",
+   "stamp": "WATER HAMMER"
+  },
+  {
+   "text": "So turn the tap gently, and your walls stay quiet.",
+   "scene": "hero",
+   "a": "house",
+   "word": "gently",
+   "tag": "QUIET AGAIN"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-m-norton-emperor",
+ "channel": "markets",
+ "title": "He Went Broke, Then Printed His Own Money",
+ "description": "Joshua Norton lost his fortune trying to buy up rice in San Francisco when more ships arrived and the price crashed. In 1859 he declared himself Emperor of the United States. Some local businesses accepted the notes he issued, and around 10,000 people are said to have lined the streets when he died.\n\nWould you accept an emperor's money?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "emperor norton",
+  "san francisco",
+  "strange money",
+  "money story"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 247,
+  "mode": "major",
+  "bpm": 116
+ },
+ "story": "What do you do when you lose everything? -> Norton's rice deal crashes -> he names himself emperor -> his own money is accepted -> thousands at his funeral",
+ "beats": [
+  {
+   "text": "A broke man printed his own money, and shops took it.",
+   "scene": "swap",
+   "a": "wallet",
+   "word": "broke",
+   "b": "green note",
+   "label": "HIS OWN MONEY?"
+  },
+  {
+   "text": "Joshua Norton spent a fortune on one ship full of rice.",
+   "scene": "hero",
+   "a": "emoji:🍚",
+   "word": "rice",
+   "tag": "ALL ON RICE"
+  },
+  {
+   "text": "Then more rice ships sailed in, and the price crashed.",
+   "scene": "count",
+   "a": "emoji:🚢",
+   "word": "more",
+   "n": 9,
+   "tag": "MORE SHIPS"
+  },
+  {
+   "text": "He lost everything.",
+   "scene": "stamp",
+   "a": "emoji:📉",
+   "word": "lost",
+   "stamp": "BROKE"
+  },
+  {
+   "text": "So in eighteen fifty-nine, he named himself Emperor of the United States.",
+   "scene": "zoom",
+   "a": "emoji:👑",
+   "word": "emperor",
+   "tag": "EMPEROR"
+  },
+  {
+   "text": "San Francisco loved it, and some places accepted his homemade notes.",
+   "scene": "pair",
+   "a": "green note",
+   "word": "accepted",
+   "b": "green tick",
+   "op": "="
+  },
+  {
+   "text": "When he died, about ten thousand people came to say goodbye.",
+   "scene": "stamp",
+   "a": "emoji:🎩",
+   "word": "ten",
+   "stamp": "10,000 PEOPLE"
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "reel": "tpl-m-thorp-blackjack",
+ "channel": "markets",
+ "title": "The Maths Teacher Who Beat the Casinos",
+ "description": "Mathematician Edward Thorp worked out that counting cards could beat blackjack. A gambler gave him 10,000 dollars and he won 11,000 dollars in one weekend. His 1962 book Beat the Dealer sold over 700,000 copies, and he later ran an investment fund.\n\nWould you trust maths with your money?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "edward thorp",
+  "blackjack",
+  "maths",
+  "casino story"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 208,
+  "mode": "major",
+  "bpm": 118
+ },
+ "story": "Can maths beat a casino? -> Thorp counts the cards already played -> wins 11,000 dollars in a weekend -> writes the book, needs disguises",
+ "beats": [
+  {
+   "text": "Simple counting helped a maths teacher beat the casino.",
+   "scene": "swap",
+   "a": "emoji:🔢",
+   "word": "counting",
+   "b": "cash stack",
+   "label": "MATHS BEAT VEGAS?"
+  },
+  {
+   "text": "Edward Thorp noticed that used cards do not come back right away.",
+   "scene": "hero",
+   "a": "emoji:🃏",
+   "word": "used",
+   "tag": "USED CARDS"
+  },
+  {
+   "text": "When many high cards are left, the player has a better chance.",
+   "scene": "pair",
+   "a": "emoji:🃏",
+   "word": "better",
+   "b": "green tick",
+   "op": "="
+  },
+  {
+   "text": "So he counted, and only bet big at the right moment.",
+   "scene": "zoom",
+   "a": "brain",
+   "word": "counted",
+   "tag": "COUNT, THEN BET"
+  },
+  {
+   "text": "With a gambler's money, he won eleven thousand dollars in one weekend.",
+   "scene": "stamp",
+   "a": "cash bundle",
+   "word": "eleven",
+   "stamp": "$11,000"
+  },
+  {
+   "text": "Then he put the secret in a book.",
+   "scene": "hero",
+   "a": "emoji:📖",
+   "word": "book",
+   "tag": "THE SECRET"
+  },
+  {
+   "text": "After that, he sometimes had to play in a false beard.",
+   "scene": "stamp",
+   "a": "emoji:🧔",
+   "word": "beard",
+   "stamp": "IN DISGUISE"
+  }
+ ]
+}

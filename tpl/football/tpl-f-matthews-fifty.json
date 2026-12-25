@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-f-matthews-fifty",
+ "channel": "football",
+ "title": "He Played Top-Level Football at 50",
+ "description": "Stanley Matthews played his last First Division game for Stoke City on 6 February 1965, five days after his 50th birthday. He trained early every morning, never smoked and fasted one day a week. The records say he was never booked or sent off.\n\nWhat age do you think you will stop playing?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "stanley matthews",
+  "football legend",
+  "fitness",
+  "football history"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 165,
+  "mode": "major",
+  "bpm": 106
+ },
+ "story": "How do you play top football at 50? -> training every morning -> no smoking, no food on Mondays -> last game in 1965 -> never booked",
+ "beats": [
+  {
+   "text": "Fifty candles on his cake, and still a top footballer.",
+   "scene": "swap",
+   "a": "candle",
+   "word": "candles",
+   "b": "football",
+   "label": "PLAYING AT 50?"
+  },
+  {
+   "text": "Stanley Matthews trained early every single morning.",
+   "scene": "hero",
+   "a": "emoji:🌅",
+   "word": "morning",
+   "tag": "EVERY DAY"
+  },
+  {
+   "text": "Many players smoked back then. He never did.",
+   "scene": "stamp",
+   "a": "emoji:🚬",
+   "word": "never",
+   "stamp": "NEVER"
+  },
+  {
+   "text": "And on Mondays, he ate nothing at all.",
+   "scene": "pair",
+   "a": "plate",
+   "word": "nothing",
+   "b": "calendar",
+   "op": "="
+  },
+  {
+   "text": "In nineteen fifty-six, he won the very first Ballon d'Or, at forty-one.",
+   "scene": "zoom",
+   "a": "emoji:🏆",
+   "word": "first",
+   "tag": "AGE 41"
+  },
+  {
+   "text": "Nine years later, just after turning fifty, he played his last league match.",
+   "scene": "count",
+   "a": "candle",
+   "word": "fifty",
+   "n": 20,
+   "tag": "50 YEARS OLD"
+  },
+  {
+   "text": "His team won.",
+   "scene": "stamp",
+   "a": "goal",
+   "word": "won",
+   "stamp": "3-1"
+  },
+  {
+   "text": "And in his whole career, he was never booked once.",
+   "scene": "hero",
+   "a": "emoji:🟨",
+   "word": "booked",
+   "tag": "ZERO CARDS"
+  }
+ ]
+}

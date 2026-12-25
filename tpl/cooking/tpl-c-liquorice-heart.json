@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-c-liquorice-heart",
+ "channel": "cooking",
+ "title": "Too Much Black Liquorice Can Stop a Heart",
+ "description": "Real black liquorice contains glycyrrhizic acid, which makes the body lose potassium. Doctors reported that a 54-year-old man in Massachusetts collapsed and died after eating a bag and a half a day for a few weeks. The FDA warns people over 40 about eating 2 ounces a day for two weeks. A few pieces now and then are fine for most people.\n\nBlack liquorice: love it or hate it?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "black liquorice",
+  "heart",
+  "potassium",
+  "food science"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 196,
+  "mode": "minor",
+  "bpm": 106
+ },
+ "story": "Can sweets stop a heart? -> liquorice root has a special acid -> your body loses potassium -> the heart needs it to beat -> the FDA limit",
+ "beats": [
+  {
+   "text": "This black sweet can upset your heartbeat.",
+   "scene": "swap",
+   "a": "emoji:🍬",
+   "word": "sweet",
+   "b": "heart",
+   "label": "SWEETS VS HEART"
+  },
+  {
+   "text": "Real black liquorice comes from a plant root.",
+   "scene": "hero",
+   "a": "emoji:🌿",
+   "word": "root",
+   "tag": "PLANT ROOT"
+  },
+  {
+   "text": "The root holds an acid that makes your body lose potassium.",
+   "scene": "pair",
+   "a": "emoji:🌿",
+   "word": "potassium",
+   "b": "emoji:🍌",
+   "op": "VS"
+  },
+  {
+   "text": "Your heart needs potassium to keep a steady beat.",
+   "scene": "zoom",
+   "a": "heart",
+   "word": "steady",
+   "tag": "NEEDS POTASSIUM"
+  },
+  {
+   "text": "One American man ate more than a bag every day for weeks.",
+   "scene": "count",
+   "a": "candy box",
+   "word": "bag",
+   "n": 12,
+   "tag": "EVERY DAY"
+  },
+  {
+   "text": "His potassium crashed, and his heart stopped.",
+   "scene": "hero",
+   "a": "heart",
+   "word": "stopped",
+   "tag": "STOPPED"
+  },
+  {
+   "text": "A few pieces are fine for most people. Bags every day are not.",
+   "scene": "stamp",
+   "a": "emoji:🍬",
+   "word": "few",
+   "stamp": "JUST A FEW"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-h-donald-scan",
+ "channel": "factory",
+ "title": "A Baby Scanner Began With a Piece of Steak",
+ "description": "In July 1955 Ian Donald, a doctor in Glasgow, took tissue samples to a boiler factory that used ultrasound to find cracks in metal. He tested them against a big steak. The echoes were different, and in 1958 his team published ultrasound pictures in a medical journal.\n\nHave you seen your own baby scan?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "ultrasound",
+  "ian donald",
+  "baby scan",
+  "how it works"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 208,
+  "mode": "major",
+  "bpm": 104
+ },
+ "story": "Where did baby scans come from? -> factories used sound echoes to find cracks -> Dr Donald tests tumours and a steak -> echoes differ -> scans of babies",
+ "beats": [
+  {
+   "text": "A steak helped invent the baby scan.",
+   "scene": "swap",
+   "a": "emoji:🥩",
+   "word": "steak",
+   "b": "emoji:👶",
+   "label": "STEAK TO BABY?"
+  },
+  {
+   "text": "Factories were using sound to find hidden cracks in metal.",
+   "scene": "hero",
+   "a": "metal coil",
+   "word": "cracks",
+   "tag": "HIDDEN CRACKS"
+  },
+  {
+   "text": "The sound goes in, and an echo comes back from the crack.",
+   "scene": "pair",
+   "a": "emoji:🔊",
+   "word": "echo",
+   "b": "metal coil",
+   "op": ">"
+  },
+  {
+   "text": "Doctor Ian Donald wondered if it worked on people.",
+   "scene": "zoom",
+   "a": "emoji:🩺",
+   "word": "people",
+   "tag": "IAN DONALD"
+  },
+  {
+   "text": "So in nineteen fifty-five, he took samples from patients to a boiler factory.",
+   "scene": "hero",
+   "a": "emoji:🏭",
+   "word": "factory",
+   "tag": "BOILER FACTORY"
+  },
+  {
+   "text": "He compared them with a big steak.",
+   "scene": "stamp",
+   "a": "emoji:🥩",
+   "word": "compared",
+   "stamp": "TEST MEAT"
+  },
+  {
+   "text": "Each one gave a different echo.",
+   "scene": "zoom",
+   "a": "emoji:🔊",
+   "word": "different",
+   "tag": "IT WORKS"
+  },
+  {
+   "text": "Today, those echoes draw your first ever picture.",
+   "scene": "hero",
+   "a": "emoji:👶",
+   "word": "picture",
+   "tag": "FIRST PHOTO"
+  }
+ ]
+}

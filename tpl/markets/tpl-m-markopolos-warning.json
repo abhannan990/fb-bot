@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-m-markopolos-warning",
+ "channel": "markets",
+ "title": "He Warned Them About Madoff for Years",
+ "description": "Harry Markopolos looked at Bernie Madoff's results in 2000 and said he doubted them within about five minutes. He sent warnings to the US regulator, the SEC, in 2000, 2001 and 2005. The fraud only came out in December 2008, when Madoff's own sons turned him in.\n\nWould you have kept warning them?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "bernie madoff",
+  "harry markopolos",
+  "ponzi scheme",
+  "money story"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 174,
+  "mode": "minor",
+  "bpm": 104
+ },
+ "story": "Who saw Madoff's fraud first? -> Markopolos doubts the numbers in five minutes -> warns the SEC in 2000, 2001, 2005 -> ignored until 2008",
+ "beats": [
+  {
+   "text": "Five minutes were enough to spot a giant fraud.",
+   "scene": "swap",
+   "a": "stopwatch",
+   "word": "minutes",
+   "b": "red x",
+   "label": "SPOTTED IN 5 MIN?"
+  },
+  {
+   "text": "In two thousand, Harry Markopolos studied Bernie Madoff's amazing profits.",
+   "scene": "zoom",
+   "a": "sales chart",
+   "word": "profits",
+   "tag": "TOO GOOD"
+  },
+  {
+   "text": "The line went up almost every month, and never really fell.",
+   "scene": "pair",
+   "a": "emoji:📈",
+   "word": "fell",
+   "b": "emoji:📉",
+   "op": "NOT"
+  },
+  {
+   "text": "Real markets do not behave like that.",
+   "scene": "stamp",
+   "a": "magnifier",
+   "word": "not",
+   "stamp": "IMPOSSIBLE"
+  },
+  {
+   "text": "So he warned the government, three separate times.",
+   "scene": "count",
+   "a": "envelope",
+   "word": "three",
+   "n": 3,
+   "tag": "3 WARNINGS"
+  },
+  {
+   "text": "Each time, nobody stopped Madoff.",
+   "scene": "stamp",
+   "a": "law book",
+   "word": "nobody",
+   "stamp": "IGNORED"
+  },
+  {
+   "text": "In two thousand and eight, the whole thing collapsed.",
+   "scene": "swap",
+   "a": "cash stack",
+   "word": "collapsed",
+   "b": "shredded money"
+  },
+  {
+   "text": "Harry had been right for eight years.",
+   "scene": "hero",
+   "a": "calendar",
+   "word": "right",
+   "tag": "RIGHT ALL ALONG"
+  }
+ ]
+}

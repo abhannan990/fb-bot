@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-h-johnson-soaker",
+ "channel": "factory",
+ "title": "A Bathroom Leak Became the Super Soaker",
+ "description": "In 1982 NASA engineer Lonnie Johnson was testing a water-based heat pump at home when a jet of water shot across the bathroom. He built a water gun that you pump full of air, so the squeezed air pushes the water out hard. It became the Super Soaker, one of the best-selling toys in the world.\n\nWho had one of these as a kid?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "super soaker",
+  "lonnie johnson",
+  "water gun",
+  "how it works"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 247,
+  "mode": "major",
+  "bpm": 124
+ },
+ "story": "How does a Super Soaker shoot so far? -> a leak in Johnson's bathroom -> pump air into the tank -> squeezed air pushes water out -> best-selling toy",
+ "beats": [
+  {
+   "text": "A leak in a bathroom became a famous toy.",
+   "scene": "swap",
+   "a": "sink",
+   "word": "leak",
+   "b": "emoji:🔫",
+   "label": "TOY FROM A LEAK?"
+  },
+  {
+   "text": "Lonnie Johnson was an engineer, building a cooling machine at home.",
+   "scene": "hero",
+   "a": "emoji:🔧",
+   "word": "engineer",
+   "tag": "LONNIE JOHNSON"
+  },
+  {
+   "text": "Suddenly, water blasted across the room.",
+   "scene": "stamp",
+   "a": "emoji:💦",
+   "word": "blasted",
+   "stamp": "WHOOSH"
+  },
+  {
+   "text": "He thought it would make a great water gun.",
+   "scene": "zoom",
+   "a": "light bulb",
+   "word": "thought",
+   "tag": "THE IDEA"
+  },
+  {
+   "text": "You pump air into the tank, and the air gets squeezed.",
+   "scene": "pair",
+   "a": "emoji:💨",
+   "word": "squeezed",
+   "b": "gas tank",
+   "op": ">"
+  },
+  {
+   "text": "Pull the trigger, and that air pushes the water out hard.",
+   "scene": "zoom",
+   "a": "emoji:💦",
+   "word": "pushes",
+   "tag": "AIR PUSHES"
+  },
+  {
+   "text": "His first model used a soda bottle.",
+   "scene": "stamp",
+   "a": "water bottle",
+   "word": "bottle",
+   "stamp": "SODA BOTTLE"
+  },
+  {
+   "text": "In nineteen ninety-two, it was the best-selling toy in the world.",
+   "scene": "hero",
+   "a": "emoji:🏆",
+   "word": "best-selling",
+   "tag": "NUMBER ONE"
+  }
+ ]
+}

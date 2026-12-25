@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-h-morgan-hood",
+ "channel": "factory",
+ "title": "He Tested His Smoke Hood in a Deadly Tunnel",
+ "description": "Garrett Morgan's safety hood had a long tube that took cleaner air from near the ground and a wet sponge to filter and cool it. In July 1916 he and his brother wore it into a gas-filled tunnel under Lake Erie in Cleveland and brought out survivors. The city's leaders left him off the list of heroes.\n\nWould you have gone into the tunnel?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "garrett morgan",
+  "smoke hood",
+  "inventor story",
+  "how it works"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 174,
+  "mode": "minor",
+  "bpm": 112
+ },
+ "story": "How do you breathe in smoke? -> clean air stays low -> Morgan's hood has a tube to the floor and a wet sponge -> 1916 tunnel rescue -> left off the hero list",
+ "beats": [
+  {
+   "text": "Thick smoke fills a tunnel, and one man walks in.",
+   "scene": "swap",
+   "a": "emoji:💨",
+   "word": "smoke",
+   "b": "emoji:👤",
+   "label": "WHY WALK IN?"
+  },
+  {
+   "text": "Garrett Morgan had invented a smoke hood.",
+   "scene": "hero",
+   "a": "emoji:👨",
+   "word": "hood",
+   "tag": "THE INVENTOR"
+  },
+  {
+   "text": "Smoke rises, so the best air is near the floor.",
+   "scene": "pair",
+   "a": "emoji:💨",
+   "word": "floor",
+   "b": "yellow arrow",
+   "op": "VS"
+  },
+  {
+   "text": "His hood had a long tube that reached down to it.",
+   "scene": "zoom",
+   "a": "emoji:🐘",
+   "word": "tube",
+   "tag": "LIKE A TRUNK"
+  },
+  {
+   "text": "A wet sponge cleaned and cooled the air.",
+   "scene": "stamp",
+   "a": "sponge",
+   "word": "sponge",
+   "stamp": "WET SPONGE"
+  },
+  {
+   "text": "In nineteen sixteen, gas exploded in a tunnel in Cleveland.",
+   "scene": "hero",
+   "a": "fire",
+   "word": "exploded",
+   "tag": "EXPLOSION"
+  },
+  {
+   "text": "Garrett wore his own hood, and carried men out.",
+   "scene": "count",
+   "a": "hard hat",
+   "word": "men",
+   "n": 4,
+   "tag": "4 TRIPS"
+  },
+  {
+   "text": "The city left his name off its list of heroes.",
+   "scene": "hero",
+   "a": "emoji:📜",
+   "word": "heroes",
+   "tag": "LEFT OFF"
+  }
+ ]
+}

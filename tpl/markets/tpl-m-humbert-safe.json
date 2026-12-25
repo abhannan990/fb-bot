@@ -1,0 +1,81 @@
+{
+ "reel": "tpl-m-humbert-safe",
+ "channel": "markets",
+ "title": "She Got Rich From a Nearly Empty Safe",
+ "description": "Therese Humbert told Paris that an American millionaire had left her a fortune, locked in a safe. Lenders gave her huge loans for about twenty years. When a court ordered the safe opened in 1902, there was almost nothing of value inside, and she was sentenced to five years of hard labour.\n\nWould you have asked to look inside?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "therese humbert",
+  "famous fraud",
+  "paris",
+  "money story"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 108
+ },
+ "story": "How do you get rich from an empty safe? -> Therese Humbert says a fortune is locked inside -> lenders give her loans for years -> 1902 it is opened, almost nothing there",
+ "beats": [
+  {
+   "text": "One locked safe made her rich, and it was nearly empty.",
+   "scene": "swap",
+   "a": "vault door",
+   "word": "safe",
+   "b": "emoji:💎",
+   "label": "RICH FROM NOTHING"
+  },
+  {
+   "text": "Therese Humbert said an American millionaire had left her a fortune.",
+   "scene": "hero",
+   "a": "envelope",
+   "word": "fortune",
+   "tag": "THE STORY"
+  },
+  {
+   "text": "The papers were in her safe, but nobody could open it yet.",
+   "scene": "zoom",
+   "a": "keys",
+   "word": "nobody",
+   "tag": "DO NOT OPEN"
+  },
+  {
+   "text": "Paris believed her, and lent her money for years.",
+   "scene": "count",
+   "a": "cash bundle",
+   "word": "lent",
+   "n": 16,
+   "tag": "LOANS"
+  },
+  {
+   "text": "She bought a mansion and gave grand parties.",
+   "scene": "pair",
+   "a": "house",
+   "word": "parties",
+   "b": "emoji:🍾",
+   "op": "+"
+  },
+  {
+   "text": "In nineteen hundred and two, a judge ordered the safe open.",
+   "scene": "stamp",
+   "a": "vault door",
+   "word": "open",
+   "stamp": "OPEN IT"
+  },
+  {
+   "text": "Inside were old newspapers and a button.",
+   "scene": "pair",
+   "a": "emoji:📰",
+   "word": "button",
+   "b": "emoji:🔘",
+   "op": "+"
+  },
+  {
+   "text": "She was sent to prison for five years.",
+   "scene": "stamp",
+   "a": "jail bars",
+   "word": "prison",
+   "stamp": "5 YEARS"
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "reel": "tpl-f-spit-drink",
+ "channel": "football",
+ "title": "Why Footballers Spit Out Their Drink",
+ "description": "Some players swill a sugary drink around the mouth and spit it out, called carb rinsing. In a 2014 review, 8 of 11 studies found it helped in hard exercise of up to about an hour. Scientists think sensors in the mouth signal the brain, but they are still not sure how well it works in a real match.\n\nHave you ever tried it?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "carb rinse",
+  "football science",
+  "sports drink",
+  "your body"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 120
+ },
+ "story": "Why spit out a good drink? -> it is sugary -> the mouth senses sugar -> the brain may feel fresher -> no heavy stomach",
+ "beats": [
+  {
+   "text": "That drink is not for drinking. Players spit it out.",
+   "scene": "swap",
+   "a": "water bottle",
+   "word": "drink",
+   "b": "emoji:💦",
+   "label": "WHY SPIT IT OUT?"
+  },
+  {
+   "text": "It is full of sugar, and they swill it for a few seconds.",
+   "scene": "hero",
+   "a": "box:SUGAR",
+   "word": "sugar",
+   "tag": "SUGARY DRINK"
+  },
+  {
+   "text": "Sensors in your mouth notice the sugar.",
+   "scene": "zoom",
+   "a": "emoji:👅",
+   "word": "sensors",
+   "tag": "SUGAR FOUND"
+  },
+  {
+   "text": "They may tell your brain that energy is on the way.",
+   "scene": "pair",
+   "a": "emoji:👅",
+   "word": "brain",
+   "b": "brain",
+   "op": ">"
+  },
+  {
+   "text": "So your tired legs can feel a little fresher.",
+   "scene": "stamp",
+   "a": "emoji:🦵",
+   "word": "fresher",
+   "stamp": "FRESHER"
+  },
+  {
+   "text": "In lab tests, it often gave a small boost.",
+   "scene": "hero",
+   "a": "stopwatch",
+   "word": "boost",
+   "tag": "2 TO 3 PERCENT"
+  },
+  {
+   "text": "And with nothing swallowed, there is no heavy belly to carry.",
+   "scene": "stamp",
+   "a": "emoji:🏃",
+   "word": "nothing",
+   "stamp": "NO FULL BELLY"
+  }
+ ]
+}

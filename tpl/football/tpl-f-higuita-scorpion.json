@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-f-higuita-scorpion",
+ "channel": "football",
+ "title": "The Goalkeeper Who Saved With His Heels",
+ "description": "In September 1995, Colombia goalkeeper Rene Higuita jumped forward at Wembley and kicked the ball away with his heels behind him. He said he got the idea from watching children try bicycle kicks. He had waited about five years for the right ball.\n\nGenius or madness?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "rene higuita",
+  "scorpion kick",
+  "goalkeeper",
+  "wembley"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 122
+ },
+ "story": "Why save a ball with your heels? -> kids doing bicycle kicks give Higuita the idea -> he waits five years -> does it at Wembley in 1995 -> the scorpion kick",
+ "beats": [
+  {
+   "text": "Two heels made the craziest save in football.",
+   "scene": "swap",
+   "a": "emoji:👟",
+   "word": "heels",
+   "b": "emoji:🦂",
+   "label": "SAVED WITH HEELS"
+  },
+  {
+   "text": "Rene Higuita kept goal for Colombia.",
+   "scene": "hero",
+   "a": "goal",
+   "word": "higuita",
+   "tag": "HIGUITA"
+  },
+  {
+   "text": "He saw children in the street trying bicycle kicks.",
+   "scene": "zoom",
+   "a": "emoji:👦",
+   "word": "children",
+   "tag": "THE IDEA"
+  },
+  {
+   "text": "What if a goalkeeper did that backwards?",
+   "scene": "pair",
+   "a": "emoji:👦",
+   "word": "backwards",
+   "b": "emoji:🔄",
+   "op": ">"
+  },
+  {
+   "text": "He waited five years for the perfect ball.",
+   "scene": "count",
+   "a": "calendar",
+   "word": "five",
+   "n": 5,
+   "tag": "5 YEARS"
+  },
+  {
+   "text": "At Wembley, in nineteen ninety-five, it finally came.",
+   "scene": "hero",
+   "a": "football",
+   "word": "wembley",
+   "tag": "WEMBLEY"
+  },
+  {
+   "text": "He dived forward, and flicked it away with both heels.",
+   "scene": "zoom",
+   "a": "emoji:👟",
+   "word": "flicked",
+   "tag": "SAVED"
+  },
+  {
+   "text": "The world named it the scorpion kick.",
+   "scene": "stamp",
+   "a": "emoji:🦂",
+   "word": "scorpion",
+   "stamp": "SCORPION KICK"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-c-cardini-caesar",
+ "channel": "cooking",
+ "title": "Caesar Salad Has Nothing to Do With Rome",
+ "description": "The popular story is that Caesar Cardini, an Italian running a restaurant in Tijuana, Mexico, was swamped with guests on 4 July 1924. With the kitchen nearly empty, lettuce, egg, cheese, oil and Worcestershire sauce were mixed in a big bowl. Some say his brother made it first.\n\nWould you eat a salad made from leftovers?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "caesar salad",
+  "food history",
+  "tijuana",
+  "kitchen story"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 208,
+  "mode": "major",
+  "bpm": 112
+ },
+ "story": "Is Caesar salad Roman? -> no, Caesar Cardini ran a restaurant in Mexico -> the food ran out in 1924 -> leftovers in a bowl became famous",
+ "beats": [
+  {
+   "text": "No Roman emperor ever ate a Caesar salad.",
+   "scene": "swap",
+   "a": "emoji:👑",
+   "word": "emperor",
+   "b": "emoji:🥗",
+   "label": "NOT ROMAN?"
+  },
+  {
+   "text": "It is named after Caesar Cardini, who ran a restaurant in Mexico.",
+   "scene": "hero",
+   "a": "emoji:👨",
+   "word": "cardini",
+   "tag": "CAESAR CARDINI"
+  },
+  {
+   "text": "On a busy holiday in nineteen twenty-four, guests ate almost everything.",
+   "scene": "count",
+   "a": "plate",
+   "word": "everything",
+   "n": 16,
+   "tag": "FULL HOUSE"
+  },
+  {
+   "text": "The kitchen was nearly empty.",
+   "scene": "stamp",
+   "a": "freezer",
+   "word": "empty",
+   "stamp": "EMPTY"
+  },
+  {
+   "text": "The story goes that he grabbed what was left.",
+   "scene": "zoom",
+   "a": "emoji:🥬",
+   "word": "left",
+   "tag": "LETTUCE"
+  },
+  {
+   "text": "Lettuce, egg, cheese and oil went into one big bowl.",
+   "scene": "pair",
+   "a": "emoji:🥚",
+   "word": "cheese",
+   "b": "emoji:🧀",
+   "op": "+"
+  },
+  {
+   "text": "The guests loved it.",
+   "scene": "stamp",
+   "a": "emoji:🥗",
+   "word": "loved",
+   "stamp": "MORE PLEASE"
+  },
+  {
+   "text": "A dish made from leftovers now has the name of an emperor.",
+   "scene": "hero",
+   "a": "emoji:🥗",
+   "word": "leftovers",
+   "tag": "LEFTOVERS"
+  }
+ ]
+}

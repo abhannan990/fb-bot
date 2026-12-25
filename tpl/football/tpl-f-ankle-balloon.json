@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-f-ankle-balloon",
+ "channel": "football",
+ "title": "Why a Twisted Ankle Blows Up Like a Balloon",
+ "description": "When you twist an ankle, the ligaments that hold the bones together can stretch or tear. Small blood vessels leak, and the body sends extra fluid and repair cells to the area. That fluid is the swelling. If you cannot put weight on it, see a doctor.\n\nHow long did your worst ankle twist last?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "twisted ankle",
+  "ankle sprain",
+  "football injury",
+  "your body"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 108
+ },
+ "story": "Why does a twisted ankle swell? -> the ligament stretches -> tiny vessels leak -> the body sends fluid and repair cells -> swelling is the repair crew",
+ "beats": [
+  {
+   "text": "Your ankle can swell like a balloon after one bad step.",
+   "scene": "swap",
+   "a": "emoji:🦶",
+   "word": "ankle",
+   "b": "emoji:🎈",
+   "label": "WHY SO BIG?"
+  },
+  {
+   "text": "Strong bands called ligaments hold your ankle bones together.",
+   "scene": "hero",
+   "a": "emoji:🦴",
+   "word": "ligaments",
+   "tag": "LIGAMENTS"
+  },
+  {
+   "text": "Twist too far, and those fibres stretch or tear.",
+   "scene": "stamp",
+   "a": "muscle fibres",
+   "word": "tear",
+   "stamp": "TORN"
+  },
+  {
+   "text": "Tiny blood vessels nearby start to leak.",
+   "scene": "zoom",
+   "a": "emoji:🩸",
+   "word": "leak",
+   "tag": "LEAKING"
+  },
+  {
+   "text": "Then your body rushes in fluid and repair cells.",
+   "scene": "count",
+   "a": "emoji:💧",
+   "word": "rushes",
+   "n": 20,
+   "tag": "REPAIR CREW"
+  },
+  {
+   "text": "There is little room under the skin, so it puffs up.",
+   "scene": "pair",
+   "a": "emoji:💧",
+   "word": "puffs",
+   "b": "emoji:🎈",
+   "op": "="
+  },
+  {
+   "text": "The swelling looks scary, but it is your body starting the repair.",
+   "scene": "stamp",
+   "a": "emoji:🩹",
+   "word": "repair",
+   "stamp": "REPAIR MODE"
+  }
+ ]
+}

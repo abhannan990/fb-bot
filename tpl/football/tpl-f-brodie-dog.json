@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-f-brodie-dog",
+ "channel": "football",
+ "title": "A Dog Ran On and Wrecked His Career",
+ "description": "On 27 November 1970, Brentford goalkeeper Chic Brodie was collecting the ball at Colchester when a dog ran onto the pitch and hit his leg. The knee ligament damage ended his professional career, though he later played part-time. He said the dog was small, but it just happened to be solid.\n\nWhat is the strangest thing you have seen on a pitch?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "chic brodie",
+  "goalkeeper",
+  "football history",
+  "dog on pitch"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 196,
+  "mode": "minor",
+  "bpm": 114
+ },
+ "story": "How can a dog end a career? -> Chic Brodie picks up the ball -> a dog crashes into his knee -> ligaments damaged -> his joke about it",
+ "beats": [
+  {
+   "text": "This dog ended a goalkeeper's career.",
+   "scene": "swap",
+   "a": "emoji:🐕",
+   "word": "dog",
+   "b": "emoji:🦵",
+   "label": "DOG VS KEEPER"
+  },
+  {
+   "text": "In nineteen seventy, Chic Brodie was in goal for Brentford.",
+   "scene": "hero",
+   "a": "goal",
+   "word": "goal",
+   "tag": "CHIC BRODIE"
+  },
+  {
+   "text": "The ball rolled back, and he bent down to pick it up.",
+   "scene": "zoom",
+   "a": "football",
+   "word": "rolled",
+   "tag": "EASY BALL"
+  },
+  {
+   "text": "But a dog was chasing it too, at full speed.",
+   "scene": "pair",
+   "a": "emoji:🐕",
+   "word": "chasing",
+   "b": "football",
+   "op": ">"
+  },
+  {
+   "text": "It crashed straight into his leg.",
+   "scene": "stamp",
+   "a": "emoji:💥",
+   "word": "crashed",
+   "stamp": "CRASH"
+  },
+  {
+   "text": "The ligaments in his knee were badly damaged.",
+   "scene": "hero",
+   "a": "emoji:🦴",
+   "word": "knee",
+   "tag": "KNEE"
+  },
+  {
+   "text": "He never got back to his best, and soon left the professional game.",
+   "scene": "stamp",
+   "a": "emoji:🧤",
+   "word": "left",
+   "stamp": "CAREER OVER"
+  },
+  {
+   "text": "He joked that the dog was small, but solid.",
+   "scene": "hero",
+   "a": "emoji:🐕",
+   "word": "solid",
+   "tag": "SMALL BUT SOLID"
+  }
+ ]
+}

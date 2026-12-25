@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-f-banks-one-eye",
+ "channel": "football",
+ "title": "The One-Eyed Goalkeeper Voted the Best",
+ "description": "World Cup winner Gordon Banks lost the sight in his right eye after a car crash in October 1972 and retired the next summer. In 1977 he played for the Fort Lauderdale Strikers in the American league. He conceded only 29 goals in 26 games and was named goalkeeper of the year.\n\nCould you catch a ball with one eye closed?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "gordon banks",
+  "goalkeeper",
+  "world cup 1966",
+  "football history"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 174,
+  "mode": "major",
+  "bpm": 110
+ },
+ "story": "Can you keep goal with one eye? -> Banks loses the sight in one eye in a crash -> judging distance gets hard -> plays in America in 1977 -> goalkeeper of the year",
+ "beats": [
+  {
+   "text": "One eye was all this goalkeeper had, and he was voted the best.",
+   "scene": "swap",
+   "a": "emoji:👀",
+   "word": "eye",
+   "b": "emoji:🏆",
+   "label": "ONE-EYED KEEPER"
+  },
+  {
+   "text": "Gordon Banks won the World Cup with England.",
+   "scene": "hero",
+   "a": "emoji:🏆",
+   "word": "banks",
+   "tag": "1966"
+  },
+  {
+   "text": "Six years later, a car crash took the sight in his right eye.",
+   "scene": "stamp",
+   "a": "car",
+   "word": "crash",
+   "stamp": "CAR CRASH"
+  },
+  {
+   "text": "Two eyes help you judge how far away a ball is.",
+   "scene": "pair",
+   "a": "emoji:👀",
+   "word": "judge",
+   "b": "football",
+   "op": ">"
+  },
+  {
+   "text": "So he retired.",
+   "scene": "stamp",
+   "a": "emoji:🧤",
+   "word": "retired",
+   "stamp": "RETIRED"
+  },
+  {
+   "text": "But in nineteen seventy-seven, he tried again in America.",
+   "scene": "zoom",
+   "a": "goal",
+   "word": "again",
+   "tag": "ONE MORE TRY"
+  },
+  {
+   "text": "He let in just twenty-nine goals in twenty-six games.",
+   "scene": "count",
+   "a": "football",
+   "word": "twenty-nine",
+   "n": 29,
+   "tag": "29 GOALS"
+  },
+  {
+   "text": "He was named goalkeeper of the year.",
+   "scene": "hero",
+   "a": "emoji:🥇",
+   "word": "year",
+   "tag": "BEST KEEPER"
+  }
+ ]
+}

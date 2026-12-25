@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-h-cubitt-treadmill",
+ "channel": "factory",
+ "title": "The Treadmill Was Invented as a Punishment",
+ "description": "Engineer William Cubitt introduced the prison treadwheel in 1818. Prisoners climbed its steps for about six hours a day, and some wheels pumped water or ground corn. Britain stopped using them around 1902. The gym treadmill came along much later.\n\nDoes your gym feel like prison?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "treadmill",
+  "william cubitt",
+  "prison history",
+  "everyday objects"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 185,
+  "mode": "minor",
+  "bpm": 118
+ },
+ "story": "Was the treadmill a punishment? -> Cubitt puts prisoners on a turning wheel in 1818 -> they climb for hours -> it grinds corn -> banned, then gyms bring it back",
+ "beats": [
+  {
+   "text": "A gym machine you pay for was once a prison punishment.",
+   "scene": "swap",
+   "a": "emoji:🏃",
+   "word": "gym",
+   "b": "jail bars",
+   "label": "GYM OR PRISON?"
+  },
+  {
+   "text": "In eighteen eighteen, William Cubitt wanted to keep prisoners busy.",
+   "scene": "hero",
+   "a": "emoji:🎩",
+   "word": "cubitt",
+   "tag": "WILLIAM CUBITT"
+  },
+  {
+   "text": "He built a giant wheel covered in steps.",
+   "scene": "zoom",
+   "a": "emoji:🎡",
+   "word": "wheel",
+   "tag": "GIANT WHEEL"
+  },
+  {
+   "text": "Step up, the wheel turns, and the step sinks away.",
+   "scene": "pair",
+   "a": "emoji:👞",
+   "word": "sinks",
+   "b": "emoji:🔄",
+   "op": ">"
+  },
+  {
+   "text": "So you climb, but never get anywhere.",
+   "scene": "stamp",
+   "a": "emoji:👞",
+   "word": "never",
+   "stamp": "GOING NOWHERE"
+  },
+  {
+   "text": "Some prisoners did it for six hours a day.",
+   "scene": "count",
+   "a": "wall clock",
+   "word": "six",
+   "n": 6,
+   "tag": "6 HOURS A DAY"
+  },
+  {
+   "text": "Some wheels ground corn, and some did nothing at all.",
+   "scene": "hero",
+   "a": "emoji:🌽",
+   "word": "ground",
+   "tag": "MILL = GRINDER"
+  },
+  {
+   "text": "Britain gave it up, and later we put it in the gym.",
+   "scene": "stamp",
+   "a": "emoji:💪",
+   "word": "gym",
+   "stamp": "NOW IT IS FUN"
+  }
+ ]
+}

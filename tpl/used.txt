@@ -228,3 +228,27 @@ factory | tpl-h-greenwood-ears | Cold Ears Made This Teenager a Fortune
 factory | tpl-h-engelbart-mouse | The First Computer Mouse Was Made of Wood
 factory | tpl-h-breathalyser | How a Breath Test Finds Beer in Your Blood
 factory | tpl-h-hand-warmer | The Pocket Heater That Runs on Rust
+markets | tpl-m-markopolos-warning | He Warned Them About Madoff for Years
+markets | tpl-m-humbert-safe | She Got Rich From a Nearly Empty Safe
+markets | tpl-m-meegeren-fake | He Sold a Fake Painting to a Nazi Boss
+markets | tpl-m-thorp-blackjack | The Maths Teacher Who Beat the Casinos
+markets | tpl-m-mccarty-laundry | She Washed Clothes and Gave Away $150,000
+markets | tpl-m-norton-emperor | He Went Broke, Then Printed His Own Money
+football | tpl-f-brodie-dog | A Dog Ran On and Wrecked His Career
+football | tpl-f-banks-one-eye | The One-Eyed Goalkeeper Voted the Best
+football | tpl-f-matthews-fifty | He Played Top-Level Football at 50
+football | tpl-f-higuita-scorpion | The Goalkeeper Who Saved With His Heels
+football | tpl-f-spit-drink | Why Footballers Spit Out Their Drink
+football | tpl-f-ankle-balloon | Why a Twisted Ankle Blows Up Like a Balloon
+cooking | tpl-c-cardini-caesar | Caesar Salad Has Nothing to Do With Rome
+cooking | tpl-c-brearley-knife | A Gun Problem Gave You Shiny Knives
+cooking | tpl-c-wise-tupperware | She Made Tupperware Famous, Then Got Fired
+cooking | tpl-c-polar-liver | The Dinner That Made Their Skin Peel Off
+cooking | tpl-c-liquorice-heart | Too Much Black Liquorice Can Stop a Heart
+cooking | tpl-c-pizza-burn | Why Pizza Always Burns the Same Spot
+factory | tpl-h-morgan-hood | He Tested His Smoke Hood in a Deadly Tunnel
+factory | tpl-h-johnson-soaker | A Bathroom Leak Became the Super Soaker
+factory | tpl-h-cubitt-treadmill | The Treadmill Was Invented as a Punishment
+factory | tpl-h-donald-scan | A Baby Scanner Began With a Piece of Steak
+factory | tpl-h-cumming-bend | The Bend in Your Toilet Stops the Stink
+factory | tpl-h-tap-valve | Why Your Tap Bangs When You Shut It Fast

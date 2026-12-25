@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-h-cumming-bend",
+ "channel": "factory",
+ "title": "The Bend in Your Toilet Stops the Stink",
+ "description": "Watchmaker Alexander Cumming patented a flush toilet in London in 1775. His design had a bent pipe that always keeps some water in it. The water blocks smelly sewer gas from coming back into the house, and most toilets still use a bend like it.\n\nDid you know that water had a job?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "toilet",
+  "alexander cumming",
+  "how it works",
+  "inventions"
+ ],
+ "look": "mint",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 108
+ },
+ "story": "Why is a toilet pipe bent? -> sewer gas came up the pipe -> a watchmaker bends it in 1775 -> water stays in the bend -> it blocks the smell",
+ "beats": [
+  {
+   "text": "Your toilet has a bend that saves your nose.",
+   "scene": "swap",
+   "a": "emoji:🚽",
+   "word": "toilet",
+   "b": "emoji:👃",
+   "label": "WHY IS IT BENT?"
+  },
+  {
+   "text": "Early indoor toilets had a big problem.",
+   "scene": "hero",
+   "a": "emoji:🚽",
+   "word": "problem",
+   "tag": "OLD TOILETS"
+  },
+  {
+   "text": "The smell from the sewer came straight back up the pipe.",
+   "scene": "stamp",
+   "a": "emoji:🤢",
+   "word": "smell",
+   "stamp": "STINKY"
+  },
+  {
+   "text": "In seventeen seventy-five, a watchmaker called Alexander Cumming fixed it.",
+   "scene": "zoom",
+   "a": "clock",
+   "word": "watchmaker",
+   "tag": "A WATCHMAKER"
+  },
+  {
+   "text": "He bent the pipe, like the letter S.",
+   "scene": "hero",
+   "a": "emoji:🐍",
+   "word": "bent",
+   "tag": "S SHAPE"
+  },
+  {
+   "text": "After each flush, some water stays in the bend.",
+   "scene": "pair",
+   "a": "emoji:💧",
+   "word": "stays",
+   "b": "emoji:🐍",
+   "op": ">"
+  },
+  {
+   "text": "Gas cannot get through the water.",
+   "scene": "stamp",
+   "a": "emoji:💧",
+   "word": "cannot",
+   "stamp": "BLOCKED"
+  },
+  {
+   "text": "So that puddle in the bowl is really a lid for the stink.",
+   "scene": "hero",
+   "a": "emoji:🚽",
+   "word": "lid",
+   "tag": "A WATER LID"
+  }
+ ]
+}
