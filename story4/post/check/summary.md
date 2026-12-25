@@ -283,6 +283,7 @@
 | military.json | dustbin-tank | PASS |  |
 | military.json | tank-kettle | PASS |  |
 | military.json | stolen-sand | PASS |  |
+| military.json | spare-gearbox | PASS |  |
 | military.json | bent-rifle | PASS |  |
 | military.json | own-propeller | PASS |  |
 | military.json | calais-normandy | PASS |  |
