@@ -1,0 +1,55 @@
+{
+ "title": "He Practised This Penalty to Win Chocolate",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A chocolate bet decided a huge football final.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "After training, Antonin Panenka took penalties against his own goalkeeper.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The loser had to pay with chocolate or beer.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The keeper kept saving, so Panenka thought hard.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Keepers dive early, so why not chip it softly down the middle?",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In nineteen seventy-six, he tried it with the final kick.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The keeper dived, the ball floated in, and they were champions.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
