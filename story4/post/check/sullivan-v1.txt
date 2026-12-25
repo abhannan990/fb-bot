@@ -1,0 +1,4 @@
+blob 47e501768c-ef3cb243-r previews/reels3/sullivan-v1.mp4
+{"file": "sullivan-v1.mp4", "dur": 29.79, "fps": 24.0, "frames": 715, "res_med": -0.82, "soft_frac": 0.017, "luma_med": 52.0, "dark_frac": 0.094, "black_run_s": 0.0, "noise_med": 1.65, "noisy_frac": 0.091, "still_run_s": 0.04, "first_s_motion": 15.19, "first_s_cut": true, "shots": 30, "avg_shot_s": 0.99, "flicker_max": 25.1, "ui_text_frac": 0.008, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -16.1, "pass": true}
+PASS sullivan-v1.mp4
+  - warn FLICKER: brightness jump 25.1 without a cut
