@@ -1,0 +1,63 @@
+{
+ "title": "The Man Who Didn't Believe the Missile Alarm",
+ "duration": 28.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "One man's screen said nuclear missiles were coming. He decided not to believe it.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "September 1983. Stanislav Petrov was on duty in a Soviet bunker.",
+   "at": 3.8,
+   "post": 0.05,
+   "say": "September, nineteen eighty-three. Stanislav Petrov was on duty in a Soviet bunker."
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Suddenly the alarm screamed. The computer said America had launched five missiles.",
+   "at": 7.2,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "His job was to report it, and the Soviets could fire back.",
+   "at": 10.8,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But Petrov thought: a real attack would send hundreds, not five.",
+   "at": 14.2,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He called it a false alarm, and waited.",
+   "at": 17.6,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Minutes passed. Nothing hit. Sunlight on clouds had fooled the satellites.",
+   "at": 20.4,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "He got no medal that night. Years later, the world called him the man who saved it.",
+   "at": 23.8,
+   "post": 0.05
+  }
+ ]
+}
