@@ -1,0 +1,55 @@
+{
+ "title": "Why Your Voice Disappears After a Match",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Your shouting is loud today, and gone tomorrow.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Inside your throat are two tiny folds.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "When you talk, they clap together over a hundred times a second.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "When you scream at the referee, they smash together much harder.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "After ninety minutes, they are puffy and swollen.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Now they cannot close, so air leaks out as a croak.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Rest and water let them heal, just in time for the next match.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
