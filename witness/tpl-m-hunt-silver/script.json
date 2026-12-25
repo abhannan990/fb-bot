@@ -1,0 +1,55 @@
+{
+ "title": "Two Brothers Tried to Buy the World's Silver",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Two silver coins became a mountain that crushed two brothers.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Bunker and Herbert Hunt were Texas oil billionaires.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "They kept buying silver, almost two hundred million ounces.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The price jumped from under ten dollars to fifty.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But much of it was bought with borrowed money.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In March nineteen eighty, silver crashed to eleven dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Eight years later, both brothers were bankrupt.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

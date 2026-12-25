@@ -1,0 +1,373 @@
+{
+ "duration": 18.19,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Two silver coins became a mountain that crushed two brothers.",
+   "start": 0.0,
+   "end": 2.78,
+   "words": [
+    {
+     "w": "Two",
+     "s": 0.0,
+     "e": 0.12
+    },
+    {
+     "w": "silver",
+     "s": 0.24,
+     "e": 0.5
+    },
+    {
+     "w": "coins",
+     "s": 0.56,
+     "e": 0.88
+    },
+    {
+     "w": "became",
+     "s": 0.941,
+     "e": 1.181
+    },
+    {
+     "w": "a",
+     "s": 1.221,
+     "e": 1.241
+    },
+    {
+     "w": "mountain",
+     "s": 1.301,
+     "e": 1.581
+    },
+    {
+     "w": "that",
+     "s": 1.621,
+     "e": 1.721
+    },
+    {
+     "w": "crushed",
+     "s": 1.821,
+     "e": 2.081
+    },
+    {
+     "w": "two",
+     "s": 2.181,
+     "e": 2.321
+    },
+    {
+     "w": "brothers.",
+     "s": 2.381,
+     "e": 2.681
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Bunker and Herbert Hunt were Texas oil billionaires.",
+   "start": 2.83,
+   "end": 5.6,
+   "words": [
+    {
+     "w": "Bunker",
+     "s": 3.062,
+     "e": 3.362
+    },
+    {
+     "w": "and",
+     "s": 3.482,
+     "e": 3.562
+    },
+    {
+     "w": "Herbert",
+     "s": 3.622,
+     "e": 3.882
+    },
+    {
+     "w": "Hunt",
+     "s": 3.922,
+     "e": 4.082
+    },
+    {
+     "w": "were",
+     "s": 4.162,
+     "e": 4.282
+    },
+    {
+     "w": "Texas",
+     "s": 4.342,
+     "e": 4.663
+    },
+    {
+     "w": "oil",
+     "s": 4.803,
+     "e": 4.943
+    },
+    {
+     "w": "billionaires.",
+     "s": 5.023,
+     "e": 5.483
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "They kept buying silver, almost two hundred million ounces.",
+   "start": 5.73,
+   "end": 8.86,
+   "words": [
+    {
+     "w": "They",
+     "s": 5.873,
+     "e": 5.973
+    },
+    {
+     "w": "kept",
+     "s": 6.013,
+     "e": 6.193
+    },
+    {
+     "w": "buying",
+     "s": 6.253,
+     "e": 6.514
+    },
+    {
+     "w": "silver,",
+     "s": 6.614,
+     "e": 6.914
+    },
+    {
+     "w": "almost",
+     "s": 7.134,
+     "e": 7.394
+    },
+    {
+     "w": "two",
+     "s": 7.514,
+     "e": 7.654
+    },
+    {
+     "w": "hundred",
+     "s": 7.754,
+     "e": 8.014
+    },
+    {
+     "w": "million",
+     "s": 8.054,
+     "e": 8.315
+    },
+    {
+     "w": "ounces.",
+     "s": 8.435,
+     "e": 8.735
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The price jumped from under ten dollars to fifty.",
+   "start": 8.99,
+   "end": 11.18,
+   "words": [
+    {
+     "w": "The",
+     "s": 9.115,
+     "e": 9.195
+    },
+    {
+     "w": "price",
+     "s": 9.235,
+     "e": 9.475
+    },
+    {
+     "w": "jumped",
+     "s": 9.575,
+     "e": 9.795
+    },
+    {
+     "w": "from",
+     "s": 9.815,
+     "e": 9.936
+    },
+    {
+     "w": "under",
+     "s": 9.996,
+     "e": 10.156
+    },
+    {
+     "w": "ten",
+     "s": 10.216,
+     "e": 10.356
+    },
+    {
+     "w": "dollars",
+     "s": 10.416,
+     "e": 10.696
+    },
+    {
+     "w": "to",
+     "s": 10.736,
+     "e": 10.816
+    },
+    {
+     "w": "fifty.",
+     "s": 10.876,
+     "e": 11.136
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But much of it was bought with borrowed money.",
+   "start": 11.44,
+   "end": 13.16,
+   "words": [
+    {
+     "w": "But",
+     "s": 11.44,
+     "e": 11.526
+    },
+    {
+     "w": "much",
+     "s": 11.606,
+     "e": 11.767
+    },
+    {
+     "w": "of",
+     "s": 11.827,
+     "e": 11.867
+    },
+    {
+     "w": "it",
+     "s": 11.947,
+     "e": 11.987
+    },
+    {
+     "w": "was",
+     "s": 12.087,
+     "e": 12.207
+    },
+    {
+     "w": "bought",
+     "s": 12.267,
+     "e": 12.487
+    },
+    {
+     "w": "with",
+     "s": 12.527,
+     "e": 12.627
+    },
+    {
+     "w": "borrowed",
+     "s": 12.667,
+     "e": 12.947
+    },
+    {
+     "w": "money.",
+     "s": 12.987,
+     "e": 13.16
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In March nineteen eighty, silver crashed to eleven dollars.",
+   "start": 13.34,
+   "end": 16.26,
+   "words": [
+    {
+     "w": "In",
+     "s": 13.488,
+     "e": 13.528
+    },
+    {
+     "w": "March",
+     "s": 13.588,
+     "e": 13.768
+    },
+    {
+     "w": "nineteen",
+     "s": 13.848,
+     "e": 14.128
+    },
+    {
+     "w": "eighty,",
+     "s": 14.148,
+     "e": 14.328
+    },
+    {
+     "w": "silver",
+     "s": 14.568,
+     "e": 14.828
+    },
+    {
+     "w": "crashed",
+     "s": 14.928,
+     "e": 15.249
+    },
+    {
+     "w": "to",
+     "s": 15.369,
+     "e": 15.449
+    },
+    {
+     "w": "eleven",
+     "s": 15.529,
+     "e": 15.809
+    },
+    {
+     "w": "dollars.",
+     "s": 15.869,
+     "e": 16.189
+    }
+   ]
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Eight years later, both brothers were bankrupt.",
+   "start": 16.47,
+   "end": 18.19,
+   "words": [
+    {
+     "w": "Eight",
+     "s": 16.489,
+     "e": 16.629
+    },
+    {
+     "w": "years",
+     "s": 16.649,
+     "e": 16.829
+    },
+    {
+     "w": "later,",
+     "s": 16.869,
+     "e": 17.07
+    },
+    {
+     "w": "both",
+     "s": 17.17,
+     "e": 17.33
+    },
+    {
+     "w": "brothers",
+     "s": 17.37,
+     "e": 17.63
+    },
+    {
+     "w": "were",
+     "s": 17.67,
+     "e": 17.77
+    },
+    {
+     "w": "bankrupt.",
+     "s": 17.81,
+     "e": 18.17
+    }
+   ]
+  }
+ ]
+}
