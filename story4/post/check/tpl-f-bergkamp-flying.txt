@@ -1,0 +1,2 @@
+{"file": "tpl-f-bergkamp-flying.mp4", "dur": 21.75, "fps": 24.0, "frames": 522, "res_med": -0.64, "soft_frac": 0.069, "luma_med": 137.9, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.76, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 7.32, "first_s_cut": true, "shots": 14, "avg_shot_s": 1.55, "flicker_max": 15.4, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -15.1, "pass": true}
+PASS tpl-f-bergkamp-flying.mp4

@@ -1,0 +1,55 @@
+{
+ "title": "The Football Star Who Refused to Fly",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "No planes for this football star, only cars and trains.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Dennis Bergkamp hated flying in small, shaky planes to matches.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "After the nineteen ninety-four World Cup, he said never again.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "At Arsenal, some far away games meant a very long drive.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Others he had to miss completely.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He still became one of the club's greatest players.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Now his statue stands outside the stadium, and it shows him flying.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
