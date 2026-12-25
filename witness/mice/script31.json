@@ -1,0 +1,55 @@
+{
+ "title": "Mice Stopped These German Tanks",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "How did mice stop German tanks?",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Near Stalingrad, in 1942, a German tank division was running short of fuel.",
+   "at": 2.5,
+   "post": 0.05,
+   "say": "Near Stalingrad, in nineteen forty-two, a German tank division was running short of fuel."
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So the crews parked their tanks, and covered them with straw against the frost.",
+   "at": 7.5,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Field mice moved in. And inside the tanks, they chewed through the wires.",
+   "at": 12.5,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then the Soviets attacked. The crews ran to their tanks. Many would not start.",
+   "at": 17.5,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Out of about a hundred tanks, only about thirty were ready to fight.",
+   "at": 23.5,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Weeks later came an order. This must never happen again.",
+   "at": 28.0,
+   "post": 0.45
+  }
+ ]
+}
