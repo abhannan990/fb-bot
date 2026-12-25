@@ -1,0 +1,61 @@
+{
+ "title": "He Built a Kidney From Sausage Skins",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Sausage skins once cleaned a dying woman's blood.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "When kidneys fail, waste builds up in your blood.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In wartime Holland, doctor Willem Kolff had almost no supplies.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So he used sausage skins, old cans and car parts.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Blood ran through the skins, and waste leaked out.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "His first fifteen patients died.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "But in nineteen forty-five, one woman woke up.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Today, machines like his keep millions of people alive.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
