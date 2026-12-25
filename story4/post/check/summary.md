@@ -286,6 +286,7 @@
 | military.json | spare-gearbox | PASS |  |
 | military.json | bent-rifle | PASS |  |
 | military.json | own-propeller | PASS |  |
+| military.json | mice-tanks | PASS |  |
 | military.json | calais-normandy | PASS |  |
 | military.json | umbrella-officer | PASS |  |
 | military.json | no-salute | PASS |  |
