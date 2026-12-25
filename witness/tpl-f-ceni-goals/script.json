@@ -1,0 +1,55 @@
+{
+ "title": "This Goalkeeper Scored Over 100 Goals",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "These gloves scored more goals than many strikers.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Rogerio Ceni was the goalkeeper for Sao Paulo, in Brazil.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But he was also brilliant at free kicks.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So he ran the whole pitch to take them.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He took the penalties too.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In twenty eleven, he curled in goal number one hundred.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It was against his club's big rivals, and it helped win the match.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
