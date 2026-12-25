@@ -1,0 +1,62 @@
+{
+ "title": "Why Your Teeth Chatter When You're Cold",
+ "duration": 26.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Your teeth chatter in the cold because your body is making heat.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Deep in your brain, a tiny thermostat notices you are getting cold.",
+   "at": 3.4,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It sends a signal to your muscles: squeeze and relax, really fast.",
+   "at": 6.6,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Your jaw muscles do it many times a second.",
+   "at": 9.8,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So your teeth bang together.",
+   "at": 12.8,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Every tiny squeeze burns fuel, and turns it into heat.",
+   "at": 15.2,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Shivering can make up to five times more heat than sitting still.",
+   "at": 18.2,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So the chattering is not the problem. It is your body keeping you warm.",
+   "at": 21.6,
+   "post": 0.05
+  }
+ ]
+}
