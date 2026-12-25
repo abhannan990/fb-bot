@@ -1,0 +1,4 @@
+blob d21437c001-ef3cb243-r previews/reels3/chatter-v1.mp4
+{"file": "chatter-v1.mp4", "dur": 27.0, "fps": 24.0, "frames": 648, "res_med": -0.73, "soft_frac": 0.0, "luma_med": 149.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.93, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 3.64, "first_s_cut": false, "shots": 5, "avg_shot_s": 5.4, "flicker_max": 17.8, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -16.1, "pass": true}
+PASS chatter-v1.mp4
+  - warn SLOW EDIT: average shot 5.4 s
