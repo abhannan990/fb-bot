@@ -1,0 +1,3 @@
+blob a7e0f98dab-7099d85a-r previews/reels3/spare-gearbox.mp4
+{"file": "spare-gearbox.mp4", "dur": 26.5, "fps": 24.0, "frames": 636, "res_med": -0.76, "soft_frac": 0.0, "luma_med": 147.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.53, "noisy_frac": 0.0, "still_run_s": 0.25, "first_s_motion": 5.56, "first_s_cut": false, "shots": 11, "avg_shot_s": 2.41, "flicker_max": 19.9, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -15.4, "pass": true}
+PASS spare-gearbox.mp4
