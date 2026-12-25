@@ -1,0 +1,61 @@
+{
+ "title": "This Money Is at the Bottom of the Sea. It Still Works.",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This money is at the bottom of the sea. It still works.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "On the island of Yap, big money was made of stone. The biggest piece weighs four tons.",
+   "at": 4.0,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Men cut the stones on another island, and brought them home by canoe.",
+   "at": 9.5,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "One sank in a storm. Nobody ever saw it again.",
+   "at": 14.0,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But everyone agreed it was still down there. So its owner stayed rich.",
+   "at": 17.6,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then the Germans wanted better roads. So they painted black crosses on the stones.",
+   "at": 22.1,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Suddenly the island was poor. The roads were fixed, and the crosses washed off.",
+   "at": 27.1,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And everyone was rich again.",
+   "at": 32.1,
+   "post": 0.45
+  }
+ ]
+}
