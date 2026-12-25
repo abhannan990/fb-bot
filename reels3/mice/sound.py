@@ -71,7 +71,7 @@ pop = lambda: noise(0.13, 300, 5000, lambda x: np.exp(-x * 10))
 def beat_(t, g=0.5):   # heart: two low thumps
     for q, k in ((0, 1.0), (0.24, 0.7)):
         n = int(0.2 * SR); x = np.arange(n) / SR; w = (np.sin(2 * np.pi * (52 + 30 * np.exp(-x * 40)) * x) * np.exp(-x * 20)).astype(np.float32); put(fx, np.stack([w, w], 1), t + q, g * k)
-T0 = W('stop', 0, .5) - .25; F1 = W('running', 1, .65) - .35; S1 = W('straw', 2, .7) - .6; I1 = W('inside', 3, .45) - .2; C1, M1 = W('crews', 4, .35) - .25, W('many', 4, .68) - .3; O1 = W('only', 5, .5) - .8; V1 = W('never', 6, .55) - .35   # same times as src/shots.js
+T0 = W('stop', 0, .5) - .02; F1 = W('running', 1, .65) - .35; S1 = W('straw', 2, .7) - .6; I1 = W('inside', 3, .45) - .2; C1, M1 = W('crews', 4, .35) - .25, W('many', 4, .68) - .3; O1 = W('only', 5, .5) - .8; V1 = W('never', 6, .55) - .35   # same times as src/shots.js
 def tanks(t0, t1, g=0.2): loop(fx, eng, t0, t1, g, 0.2)
 def ting(t, g=0.12): put(fx, clink, t, g)
 rustle = lambda sec: noise(sec, 1800, 9500, lambda x: np.abs(np.sin(np.pi * x)) * (0.3 + 0.7 * (np.sin(x * sec * 61) * np.sin(x * sec * 23) > 0.1)))   # straw, made here
@@ -84,7 +84,7 @@ def scurry(t0, t1, g=0.06):
     t = t0
     while t < t1: put(fx, noise(0.03, 1200, 6000, lambda x: np.exp(-x * 7)), t, g * (0.6 + 0.6 * rng.random())); t += 0.06
 starter = lambda: noise(0.34, 90, 900, lambda x: (0.4 + 0.6 * (np.sin(x * 75) > 0)) * np.exp(-x * 2.2))   # a starter that only groans
-loop(fx, wind, 0, B[3] + 0.3, 0.13, 0.05); scurry(0, 0.5, 0.12); eek(0.5, 0.13); eek(0.68, 0.10); put(fx, whoosh, T0 - 0.1, 0.22); put(fx, thud(), T0 + 0.25, 0.4)
+loop(fx, wind, 0, B[3] + 0.3, 0.13, 0.05); scurry(0, 0.35, 0.12); eek(0.42, 0.13); eek(0.6, 0.10); put(fx, whoosh, T0 - 0.1, 0.22); put(fx, thud(), T0 + 0.25, 0.4)
 put(fx, whoosh, B[1] - 0.12, 0.14); put(fx, squeak, F1 + 0.3, 0.12); put(fx, slam, F1 + 0.98, 0.22)
 t = B[2]
 while t < S1 - 0.2: put(fx, rustle(0.5), t, 0.12); t += 0.62
