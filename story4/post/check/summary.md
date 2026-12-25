@@ -272,6 +272,8 @@
 | military.json | frozen-sea-army | PASS |  |
 | military.json | bader-leg | PASS |  |
 | military.json | whisky-war | PASS |  |
+| military.json | planter-escape | PASS |  |
+| military.json | break-step | PASS |  |
 | rich-or-broke.json | read-janitor-8m | PASS |  |
 | rich-or-broke.json | hetty-green | PASS |  |
 | rich-or-broke.json | lustig-eiffel | PASS |  |
