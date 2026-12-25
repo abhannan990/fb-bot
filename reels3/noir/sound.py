@@ -87,7 +87,7 @@ def vibe(m, sec=1.3):
 WALK = [38, 41, 45, 48, 43, 46, 50, 46, 38, 40, 41, 42, 43, 45, 45, 37]; CHV = [[65, 69, 72], [65, 70, 74], [65, 69, 72], [64, 67, 73]]; MEL = [None, 81, None, 80, 81, None, 77, None, 74, None, None, None, 76, 77, None, 74, None, 81, None, 84, 82, None, 81, None, 77, None, None, None, 76, None, 73, None]; bt = 60 / 104; t, k = 0.0, 0
 while t < END - 0.8:
     if not (VA - 0.05 <= t < B[4] - 0.05):
-        pluck(mus, WALK[k % 16], t, 0.44, 0.7, 0.993); put(mus, noise(0.16 if k % 2 else 0.28, 2500, 9000, lambda x: np.sin(np.pi * x) ** 1.5), t, 0.10 if k % 2 else 0.055); put(mus, noise(0.05, 5000, 11000, lambda x: np.exp(-x * 6)), t + bt * 0.66, 0.05 if k % 2 else 0)
+        pluck(mus, WALK[k % 16], t, 0.44, 0.7, 0.993); put(mus, noise(0.16 if k % 2 else 0.28, 2500, 9000, lambda x: np.abs(np.sin(np.pi * x)) ** 1.5), t, 0.10 if k % 2 else 0.055); put(mus, noise(0.05, 5000, 11000, lambda x: np.exp(-x * 6)), t + bt * 0.66, 0.05 if k % 2 else 0)
         if k % 4 == 1:
             for m in CHV[(k // 4) % 4]: put(mus, vibe(m, 0.9), t + bt * 0.66, 0.06)
         for h in (0, 1):
