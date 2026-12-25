@@ -1,0 +1,55 @@
+{
+ "title": "The First Computer Mouse Was Made of Wood",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A wooden block became the thing under your hand.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In the nineteen sixties, you typed every order to a computer.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Douglas Engelbart wanted to just point.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "His team put two wheels and a button in a wooden box.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The wire looked like a tail, so they called it a mouse.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "But the patent ran out in nineteen eighty-seven.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Billions were sold, and he earned nothing from them.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
