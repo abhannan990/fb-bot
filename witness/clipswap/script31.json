@@ -1,0 +1,61 @@
+{
+ "title": "He Swapped a Paperclip for a House",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This man had one red paperclip. One year later, he had a house.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In two thousand five, he put the paperclip on the internet. Who wants to swap?",
+   "at": 4.6,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He got a pen. He swapped it for a doorknob. The doorknob for a stove. The stove for a generator.",
+   "at": 9.7,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then a snowmobile. A truck. And one afternoon with a rock star.",
+   "at": 16.5,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "And he swapped that, for a snow globe. It looked like a terrible deal.",
+   "at": 20.7,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "But one movie actor collected snow globes. He gave him a part in a film.",
+   "at": 25.5,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And a small town in Canada wanted that part so much, they gave him a house.",
+   "at": 30.6,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Fourteen trades. One paperclip.",
+   "at": 36.1,
+   "post": 0.45
+  }
+ ]
+}
