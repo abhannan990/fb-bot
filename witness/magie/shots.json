@@ -1,0 +1,45 @@
+{
+ "story": "magie",
+ "res": [
+  720,
+  1280
+ ],
+ "fps": 24,
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 4
+  },
+  {
+   "shot": 1,
+   "start": 4.0,
+   "dur": 5
+  },
+  {
+   "shot": 2,
+   "start": 9.0,
+   "dur": 5
+  },
+  {
+   "shot": 3,
+   "start": 14.0,
+   "dur": 4
+  },
+  {
+   "shot": 4,
+   "start": 18.0,
+   "dur": 5
+  },
+  {
+   "shot": 5,
+   "start": 23.0,
+   "dur": 4
+  },
+  {
+   "shot": 6,
+   "start": 27.0,
+   "dur": 5
+  }
+ ]
+}

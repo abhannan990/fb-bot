@@ -1,0 +1,55 @@
+{
+ "title": "The Woman Who Got $500 for Monopoly",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "She invented the game behind Monopoly. She got five hundred dollars.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1904, Lizzie Magie patented a board game. Players bought land, and charged rent.",
+   "at": 4.0,
+   "post": 0.05,
+   "say": "In nineteen oh four, Lizzie Magie patented a board game. Players bought land, and charged rent."
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But she made it as a warning. One player gets rich, and everyone else goes broke.",
+   "at": 9.0,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "People loved it. For thirty years, they copied it by hand.",
+   "at": 14.0,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then Charles Darrow sold a version, and said the idea was his. He became a millionaire.",
+   "at": 18.0,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "And Lizzie? They bought her patent for five hundred dollars.",
+   "at": 23.0,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Her game showed how one player takes everything. Then it happened to her.",
+   "at": 27.0,
+   "post": 0.45
+  }
+ ]
+}
