@@ -1,0 +1,61 @@
+{
+ "title": "He Turned $50 Into $40 Million, Then Lost It",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Fifty dollars became forty million, and then it vanished.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In nineteen ninety-two, Archie Karas drove to Las Vegas, almost broke.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He borrowed ten thousand dollars from another player.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He won at pool, then poker, then dice.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "By nineteen ninety-five, he had over forty million.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "But he would not stop playing.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "In about three weeks, thirty million was gone.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "He could beat every player, but never himself.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
