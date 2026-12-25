@@ -1,0 +1,3 @@
+blob a1a0490060-59771b23-r previews/reels3/paperclip-house.mp4
+{"file": "paperclip-house.mp4", "dur": 32.29, "fps": 24.0, "frames": 775, "res_med": -0.81, "soft_frac": 0.038, "luma_med": 180.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.54, "noisy_frac": 0.0, "still_run_s": 0.5, "first_s_motion": 3.9, "first_s_cut": false, "shots": 15, "avg_shot_s": 2.15, "flicker_max": 22.2, "ui_text_frac": 0.062, "text_cut_frac": 0.019, "lufs": -14.6, "start_db": -17.4, "pass": true}
+PASS paperclip-house.mp4
