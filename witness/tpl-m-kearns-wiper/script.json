@@ -1,0 +1,55 @@
+{
+ "title": "He Took On Ford by Himself and Won",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "One blinking eye cost Ford ten million dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Old car wipers could not pause between wipes.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Robert Kearns noticed that our eyes blink, then rest.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So he built a wiper that waits.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He showed Ford, and later Ford sold cars with wipers that paused.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He sued, and the fight took twelve years.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "In nineteen ninety, Ford paid him over ten million.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
