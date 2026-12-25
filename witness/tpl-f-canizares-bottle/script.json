@@ -1,0 +1,55 @@
+{
+ "title": "A Perfume Bottle Cost Him the World Cup",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A falling bottle knocked this goalkeeper out of the World Cup.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Santiago Canizares was set to be Spain's keeper in two thousand and two.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Before the first game, he dropped his aftershave.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The glass smashed right on his foot.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It cut a tendon, the cord that lifts your toe.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "His World Cup was over.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "A young keeper called Iker Casillas took the gloves instead.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}

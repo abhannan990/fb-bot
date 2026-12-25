@@ -1,0 +1,2 @@
+{"file": "tpl-f-canizares-bottle.mp4", "dur": 20.33, "fps": 24.0, "frames": 488, "res_med": -0.63, "soft_frac": 0.037, "luma_med": 120.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.65, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 6.56, "first_s_cut": true, "shots": 12, "avg_shot_s": 1.69, "flicker_max": 13.0, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -14.6, "pass": true}
+PASS tpl-f-canizares-bottle.mp4
