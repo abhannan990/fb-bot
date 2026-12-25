@@ -1,0 +1,61 @@
+{
+ "title": "The Lemon Test That Saved Sailors' Lives",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "One lemon did what no ship's doctor could.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "On long trips, sailors' gums bled and their teeth fell out.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In seventeen forty-seven, James Lind tested twelve sick men.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Some got vinegar, and some got sea water.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Two got oranges and lemons.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Within days, those two were almost well.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The secret was vitamin C.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Yet the navy waited more than forty years to use it.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
