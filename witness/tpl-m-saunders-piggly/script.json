@@ -1,0 +1,61 @@
+{
+ "title": "He Invented the Supermarket and Lost It All",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This shopping bag made one man rich, then ruined him.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Before nineteen sixteen, a clerk fetched your groceries for you.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Clarence Saunders let shoppers pick their own.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "His Piggly Wiggly grew to over twelve hundred shops.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then traders bet that his shares would fall.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He borrowed ten million dollars to fight them.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He lost his company, and even his pink marble mansion.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "But every supermarket still works his way.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
