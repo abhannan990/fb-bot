@@ -1,0 +1,61 @@
+{
+ "title": "Sick Chickens Showed Why Brown Rice Matters",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "White rice made these chickens fall over.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Doctor Christiaan Eijkman was hunting for a germ that made people weak.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then his chickens got weak too.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "They were eating leftover white rice.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "A new cook stopped it, so they got brown rice.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In days, the birds were fine.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The brown skin held vitamin B one, and white rice had lost it.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Those chickens led him to a Nobel Prize.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
