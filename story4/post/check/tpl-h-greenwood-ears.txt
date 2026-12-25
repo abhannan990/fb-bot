@@ -1,0 +1,2 @@
+{"file": "tpl-h-greenwood-ears.mp4", "dur": 21.62, "fps": 24.0, "frames": 519, "res_med": -0.65, "soft_frac": 0.011, "luma_med": 156.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.79, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 5.65, "first_s_cut": true, "shots": 12, "avg_shot_s": 1.8, "flicker_max": 13.1, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -14.9, "pass": true}
+PASS tpl-h-greenwood-ears.mp4

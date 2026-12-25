@@ -1,0 +1,61 @@
+{
+ "title": "Cold Ears Made This Teenager a Fortune",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Frozen ears turned this boy into a factory boss.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Chester Greenwood was fifteen, and lived in freezing Maine.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Ears are thin, so they lose heat very fast.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He bent some wire into two loops.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then his grandmother sewed soft pads on them.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He patented his better earmuffs in eighteen seventy-seven.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "One year, his factory made around four hundred thousand pairs.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "All because a boy wanted warm ears.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
