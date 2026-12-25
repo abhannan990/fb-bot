@@ -1,0 +1,61 @@
+{
+ "title": "This Berry Makes Lemons Taste Like Candy",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Sour lemon turns into candy, after one small berry.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It is called the miracle berry, from West Africa.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Alone, it hardly tastes of anything.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But something in it sticks to your tongue's sweet sensors.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then you bite a lemon, and the acid switches them on.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Your brain shouts sugar.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It can last for half an hour or more.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The lemon never changed. Only your tongue did.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
