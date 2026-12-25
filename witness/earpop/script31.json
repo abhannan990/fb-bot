@@ -1,0 +1,62 @@
+{
+ "title": "Why Your Ears Pop on a Plane",
+ "duration": 26.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Your ears pop on a plane because the air is pushing on your eardrum.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "As the plane climbs, the air in the cabin gets thinner.",
+   "at": 3.4,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But behind your eardrum, a tiny pocket of air stays the same.",
+   "at": 6.4,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So it pushes your eardrum outward, like a drum skin pulled tight.",
+   "at": 9.6,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "That is the full, muffled feeling in your ears.",
+   "at": 13.0,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then you swallow or yawn, and a tiny tube to your throat opens.",
+   "at": 15.6,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Air slips through, the pressure evens out, and pop.",
+   "at": 19.2,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "That is why chewing gum on a plane really works. Every chew is a swallow.",
+   "at": 22.4,
+   "post": 0.05
+  }
+ ]
+}
