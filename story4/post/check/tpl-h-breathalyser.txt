@@ -1,0 +1,3 @@
+{"file": "tpl-h-breathalyser.mp4", "dur": 20.79, "fps": 24.0, "frames": 499, "res_med": -0.71, "soft_frac": 0.024, "luma_med": 120.9, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.7, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 5.88, "first_s_cut": true, "shots": 13, "avg_shot_s": 1.6, "flicker_max": 24.5, "ui_text_frac": 0.018, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -16.2, "pass": true}
+PASS tpl-h-breathalyser.mp4
+  - warn FLICKER: brightness jump 24.5 without a cut

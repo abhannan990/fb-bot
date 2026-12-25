@@ -1,0 +1,55 @@
+{
+ "title": "How a Breath Test Finds Beer in Your Blood",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Your breath can tell on your blood.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "When you drink beer, alcohol goes into your blood.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Your blood flows past tiny air bags in your lungs.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Some of the alcohol slips across, into the air.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Blow into the tester, and it turns that alcohol into electricity.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "More alcohol makes more current, so the number climbs.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Mints cannot hide it, because it comes from deep inside you.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
