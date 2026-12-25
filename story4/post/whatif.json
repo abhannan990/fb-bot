@@ -843,5 +843,83 @@
    "shorts"
   ],
   "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-breathalyser.mp4",
+  "title": "How a Breath Test Finds Beer in Your Blood #shorts",
+  "description": "Alcohol in your blood passes into the air deep in your lungs. Many breath testers use a fuel cell, which turns that alcohol into a small electric current: more alcohol, more current. Mints cannot hide it, because the alcohol comes from the lungs.\n\nDid you think mints would work?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "breathalyser",
+   "how it works",
+   "lungs",
+   "blood alcohol",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-cooper-call.mp4",
+  "title": "The First Mobile Call Was to Annoy a Rival #shorts",
+  "description": "On April 3, 1973, Motorola engineer Martin Cooper made the first public call on a handheld mobile phone from a New York street. He rang Joel Engel, his rival at Bell Labs. The phone weighed over one kilogram, and a charge gave roughly half an hour of talk.\n\nWho would you have called first?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "martin cooper",
+   "first mobile phone",
+   "motorola",
+   "invention story",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-engelbart-mouse.mp4",
+  "title": "The First Computer Mouse Was Made of Wood #shorts",
+  "description": "Douglas Engelbart and Bill English built the first computer mouse at the Stanford Research Institute in 1964, in a wooden case. He showed it to the public in 1968. The patent belonged to his employer and ran out in 1987, and he earned no royalties from it.\n\nDo you still use a mouse?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "douglas engelbart",
+   "computer mouse",
+   "invention story",
+   "tech history",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-greenwood-ears.mp4",
+  "title": "Cold Ears Made This Teenager a Fortune #shorts",
+  "description": "Chester Greenwood of Farmington, Maine was 15 when he bent wire into two loops and asked his grandmother to sew pads on them. He patented improved ear protectors in 1877. In 1936 his factory made about 400,000 pairs.\n\nWhat annoys you enough to invent something?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "chester greenwood",
+   "earmuffs",
+   "teen inventor",
+   "invention story",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-hand-warmer.mp4",
+  "title": "The Pocket Heater That Runs on Rust #shorts",
+  "description": "Air-activated hand warmers hold iron powder, salt, water and charcoal. When you open the wrapper, oxygen reaches the iron and it rusts quickly, which gives off heat for hours. The same reaction on a nail is too slow to feel.\n\nWould you guess it was rust?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "hand warmer",
+   "rust",
+   "how it works",
+   "chemistry",
+   "shorts"
+  ],
+  "template": true
+ },
+ {
+  "file": "previews/reels3/tpl-h-kolff-kidney.mp4",
+  "title": "He Built a Kidney From Sausage Skins #shorts",
+  "description": "In 1943, in the Nazi-occupied Netherlands, doctor Willem Kolff built an early dialysis machine from sausage casings, cans and car parts. His first 15 patients died. In 1945 a 67-year-old woman recovered. Dialysis now keeps millions of people alive.\n\nWould you have kept trying after 15 failures?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+  "tags": [
+   "willem kolff",
+   "dialysis",
+   "kidney",
+   "medical invention",
+   "shorts"
+  ],
+  "template": true
  }
 ]
