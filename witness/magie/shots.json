@@ -9,37 +9,37 @@
   {
    "shot": 0,
    "start": 0.0,
-   "dur": 4
+   "dur": 3.7083
   },
   {
    "shot": 1,
-   "start": 4.0,
-   "dur": 5
+   "start": 3.7083,
+   "dur": 4.875
   },
   {
    "shot": 2,
-   "start": 9.0,
-   "dur": 5
+   "start": 8.5833,
+   "dur": 4.2917
   },
   {
    "shot": 3,
-   "start": 14.0,
-   "dur": 4
+   "start": 12.875,
+   "dur": 3.0417
   },
   {
    "shot": 4,
-   "start": 18.0,
-   "dur": 5
+   "start": 15.9167,
+   "dur": 4.5833
   },
   {
    "shot": 5,
-   "start": 23.0,
-   "dur": 4
+   "start": 20.5,
+   "dur": 2.9583
   },
   {
    "shot": 6,
-   "start": 27.0,
-   "dur": 5
+   "start": 23.4583,
+   "dur": 5.625
   }
  ]
 }

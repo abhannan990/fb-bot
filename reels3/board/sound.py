@@ -80,7 +80,7 @@ for ln in TLD:
     for w in ln['words']: WTT.setdefault(w['w'].lower().strip('.,!?') + '@' + ln['id'], w['s'])
 def W(w, i, f): return WTT.get(f'{w}@l{i + 1}', B[i] + DU[i] * f)
 # times: the same as in src/shots.js
-HK = W('got', 0, .56) - .3; BL, RT = W('bought', 1, .6) - .35, W('charged', 1, .8) - .2; ON, EV = W('one', 2, .45) - .25, W('everyone', 2, .72) - .2; TH = W('thirty', 3, .45) - .4; SD, BC = W('said', 4, .45) - .3, W('became', 4, .72) - .25; FV = W('five', 5, .6) - .35; TN = W('then', 6, .6) - .2
+HK = W('got', 0, .56) - .3; BL, RT = W('bought', 1, .6) - .35, W('charged', 1, .8) - .2; ON, EV = W('one', 2, .45) - .25, W('everyone', 2, .72) - .2; TH = W('copied', 3, .6) - .3; SD, BC = W('said', 4, .45) - .3, W('became', 4, .72) - .25; FV = W('five', 5, .6) - .35; TN = W('then', 6, .6) - .2
 # music made here: a small 1900s parlour rag in A minor (plucked strings + music box), no licence needed; the tune thins out for Lizzie
 def box(m, sec=0.7):
     x = np.arange(int(sec * SR)) / SR; f = MID(m); w = (np.sin(2 * np.pi * f * x) * np.exp(-x * 6) + 0.35 * np.sin(2 * np.pi * f * 3.9 * x) * np.exp(-x * 14)) * np.minimum(1, x / 0.003); w = w.astype(np.float32); return np.stack([w, w * 0.9], 1)
@@ -105,7 +105,8 @@ def tiles(t, n=8, g=0.10):
     for i in range(n): put(fx, wh(3.4 if i % 2 else 2.31, 0.05), t + i * 0.022, g)
 wood_(0.30, 0.8); put(fx, noise(0.22, 60, 300, lambda x: np.exp(-x * 7)), 0.30, 0.5); tiles(HK); put(fx, paper(1.0), HK - 0.15, 0.22); put(fx, paper(0.2), HK + 0.8, 0.3)
 tiles(B[1], 4)
-for i in range(5): wood_(B[1] + 0.05 + 0.36 * (i + 1), 0.36)
+for i in range(3): wood_(B[1] + 0.15 + 0.42 * (i + 1), 0.36)
+wood_(RT - 0.02, 0.4)
 tiles(BL)
 for i in range(4): pop(BL + i * 0.18, 480 + 70 * i, 0.2); wood_(BL + i * 0.18 + 0.12, 0.26)
 tiles(RT)
@@ -116,7 +117,7 @@ tiles(EV)
 for i in range(4): wood_(EV + 0.34 + i * 0.16, 0.7); wood_(EV + 0.44 + i * 0.16, 0.25)
 t = B[3]; tiles(B[3])
 while t < B[4] - 0.3: put(fx, paper(0.25), t, 0.16); put(fx, wh(3.4, 0.1), t + 0.18, 0.16); t += 0.17
-ticks(TH, B[4] - 0.4, 0.10)
+ticks(B[3] + 0.1, TH - 0.2, 0.10); tiles(TH, 10)
 tiles(B[4], 4); put(fx, sweep(0.7), B[4] + 0.1, 0.22); thump(B[4] + SD * 0 + (SD - B[4]) * 0.55, 0.5); thump(SD + 0.08, 0.8); tiles(SD, 10, 0.14); wood_(SD + 0.5, 0.8)
 tiles(BC); coins(BC, BC + 1.5, 0.12)
 tiles(B[5]); wood_(B[5] + 0.33, 0.4); put(fx, paper(0.7), FV - 0.65, 0.28); put(fx, paper(0.6), FV - 0.05, 0.26); tiles(FV, 4, 0.14); put(fx, wh(3.4, 0.2), FV + 0.6, 0.4)
