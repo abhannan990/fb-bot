@@ -1,0 +1,54 @@
+{
+ "title": "Why Do British Tanks Have a Kettle Inside?",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why does a British tank have a kettle inside?",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In World War Two, crews climbed out to make tea, on a fire in an old petrol can.",
+   "at": 3.2,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "That was dangerous. In Normandy, a Tiger surprised men standing beside their tanks. Fourteen tanks were lost in fifteen minutes.",
+   "at": 8.4,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The army counted. Late in the war, over a third of tank unit casualties were outside their vehicles.",
+   "at": 15.9,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then came a new tank, the Centurion, with an electric box inside.",
+   "at": 21.9,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "It boils water, heats dinner, and nobody opens the hatch.",
+   "at": 26.4,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "British tanks still carry one today.",
+   "at": 30.2,
+   "post": 0.45
+  }
+ ]
+}

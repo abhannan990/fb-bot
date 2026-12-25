@@ -1,0 +1,45 @@
+{
+ "story": "kettle",
+ "res": [
+  720,
+  1280
+ ],
+ "fps": 24,
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 3.2
+  },
+  {
+   "shot": 1,
+   "start": 3.2,
+   "dur": 5.2
+  },
+  {
+   "shot": 2,
+   "start": 8.4,
+   "dur": 7.5
+  },
+  {
+   "shot": 3,
+   "start": 15.9,
+   "dur": 6
+  },
+  {
+   "shot": 4,
+   "start": 21.9,
+   "dur": 4.5
+  },
+  {
+   "shot": 5,
+   "start": 26.4,
+   "dur": 3.8
+  },
+  {
+   "shot": 6,
+   "start": 30.2,
+   "dur": 3.5
+  }
+ ]
+}
