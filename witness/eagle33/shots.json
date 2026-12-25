@@ -1,0 +1,45 @@
+{
+ "story": "eagle33",
+ "res": [
+  720,
+  1280
+ ],
+ "fps": 24,
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 5
+  },
+  {
+   "shot": 1,
+   "start": 5.0,
+   "dur": 6
+  },
+  {
+   "shot": 2,
+   "start": 11.0,
+   "dur": 4
+  },
+  {
+   "shot": 3,
+   "start": 15.0,
+   "dur": 3
+  },
+  {
+   "shot": 4,
+   "start": 18.0,
+   "dur": 5
+  },
+  {
+   "shot": 5,
+   "start": 23.0,
+   "dur": 6
+  },
+  {
+   "shot": 6,
+   "start": 29.0,
+   "dur": 4
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "title": "Why This $20 Coin Was Illegal to Own",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This twenty dollar coin was illegal to own. Then it sold for almost nineteen million.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1933, America made almost half a million of them. But none were ever released. Nearly all were melted down.",
+   "at": 5.0,
+   "post": 0.05,
+   "say": "In nineteen thirty-three, America made almost half a million of them. But none were ever released. Nearly all were melted down."
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A few slipped out of the Mint. One went to the king of Egypt.",
+   "at": 11.0,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then it vanished. For forty years.",
+   "at": 15.0,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "In 1996, a dealer brought one to a New York hotel. The buyers were secret agents.",
+   "at": 18.0,
+   "post": 0.05,
+   "say": "In nineteen ninety-six, a dealer brought one to a New York hotel. The buyers were secret agents."
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "After five years in court, just one could be sold. The buyer paid seven million, plus twenty dollars extra.",
+   "at": 23.0,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Why the extra twenty? To make it real money at last.",
+   "at": 29.0,
+   "post": 0.45
+  }
+ ]
+}
