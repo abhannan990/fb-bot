@@ -1,0 +1,61 @@
+{
+ "title": "The Pocket Heater That Runs on Rust",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Cold hands get hot, with no battery and no fire.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Inside a hand warmer is a bag of iron powder.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Open the wrapper, and air rushes in.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The iron starts to rust.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Rusting always gives off a little heat.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "A nail rusts too slowly for you to feel it.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "But powder and salt speed it up, so it warms you for hours.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "When all the iron is rust, your little heater goes cold.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
