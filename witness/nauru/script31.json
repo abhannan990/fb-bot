@@ -1,0 +1,61 @@
+{
+ "title": "This Island Got Rich From Bird Droppings",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This tiny island got rich from bird droppings.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Over thousands of years, the droppings turned to rock. And farms all over the world wanted it.",
+   "at": 3.0,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "By nineteen seventy-five, only one country was richer per person. Saudi Arabia.",
+   "at": 8.5,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "They bought Lamborghinis, for an island with nineteen miles of road.",
+   "at": 13.5,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "They bought planes, ships, hotels. And a London musical about Leonardo da Vinci.",
+   "at": 17.7,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "It ran for nearly four hours. It closed in five weeks.",
+   "at": 22.7,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Then the rock was almost gone. And in two thousand five, the bank took their only plane.",
+   "at": 26.7,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "They dug up their own island, and spent it.",
+   "at": 32.2,
+   "post": 0.45
+  }
+ ]
+}

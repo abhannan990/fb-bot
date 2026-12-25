@@ -1,0 +1,50 @@
+{
+ "story": "nauru",
+ "res": [
+  720,
+  1280
+ ],
+ "fps": 24,
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 3
+  },
+  {
+   "shot": 1,
+   "start": 3.0,
+   "dur": 5.5
+  },
+  {
+   "shot": 2,
+   "start": 8.5,
+   "dur": 5
+  },
+  {
+   "shot": 3,
+   "start": 13.5,
+   "dur": 4.2
+  },
+  {
+   "shot": 4,
+   "start": 17.7,
+   "dur": 5
+  },
+  {
+   "shot": 5,
+   "start": 22.7,
+   "dur": 4
+  },
+  {
+   "shot": 6,
+   "start": 26.7,
+   "dur": 5.5
+  },
+  {
+   "shot": 7,
+   "start": 32.2,
+   "dur": 3.5
+  }
+ ]
+}
