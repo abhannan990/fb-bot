@@ -1,0 +1,11 @@
+# itch-v1 blunder review (Why Mosquito Bites Itch, 27.0 s, voice 31)
+Story complete: Why do mosquito bites itch? -> only female mosquitoes bite; she slides her needle mouth into a blood vessel and spits in saliva that stops your blood from clotting; your body treats the saliva as an invader, guard (mast) cells burst and release histamine -> histamine makes the vessels leak (the bump) and wakes the itch nerves, and scratching makes the cells release even more, so the more you scratch the more it itches (ending returns to the opening mosquito on the same patch of skin, now full of blood and flying off over the swollen bump).
+- Shot 0 macro of arm skin; a striped mosquito stands with her needle sinking in from frame 1, her belly fills red; yellow WHY DO MOSQUITO BITES ITCH?: OK. She first sat twice as far away (group offset bug, not on screen) -> placed on the skin; camera first cut her belly at the edge and hid her under the question -> side view, pulled back.
+- Shot 1 skin cross-section (skin, dermis, fat), the needle slides down into a blood vessel with red cells flowing, ONLY FEMALES BITE / NEEDLE MOUTH: OK. Vessel first looked like a torn red flap and the cells like rings -> clear tube with disc cells.
+- Shot 2 green saliva spreads from the needle tip, SALIVA / STOPS CLOTTING: OK.
+- Shot 3 the purple guard cells pulse red, INVADER!: OK.
+- Shot 4 guard cells shrink and spray orange granules, GUARD CELLS / HISTAMINE: OK.
+- Shot 5 fluid dots rise from the vessel, the skin top swells into a bump, white signals run down the yellow itch nerve, LEAKY VESSEL / BUMP / ITCH NERVE: OK.
+- Shot 6 side view of a fingertip raking back and forth across the red bump, SCRATCH = MORE HISTAMINE: OK. First angle put the nail straight into the lens (white glare blob) and the nail read as a blade -> side camera, matte rounded nail.
+- Shot 7 the bump swells bigger and redder while the blood-full mosquito lifts off and flies away, MORE SCRATCH / MORE ITCH, held ~2 s while the music fades: OK. Hairs first looked like thick black sticks -> thinner, lighter.
+- Simplified labelled diagram; description says not medical advice. Whip blur at cuts is the engine transition. Clipping scan: see itch-v1.clip.json.
