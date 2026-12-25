@@ -1,0 +1,55 @@
+{
+ "title": "He Shipped Bed Warmers to a Hot Island",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Frying pans? No, bed warmers, sent to a boiling hot island.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Timothy Dexter was a rich American merchant with very strange plans.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "On the island, nobody needed a warm bed.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But sugar makers bought them, to scoop up syrup.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then, the story goes, he shipped coal to a coal town.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The miners there were on strike.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So his coal sold for more than ever.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

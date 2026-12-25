@@ -1,0 +1,2 @@
+{"file": "tpl-m-dexter-pans.mp4", "dur": 20.5, "fps": 24.0, "frames": 492, "res_med": -0.61, "soft_frac": 0.0, "luma_med": 157.1, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.73, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 5.1, "first_s_cut": true, "shots": 11, "avg_shot_s": 1.86, "flicker_max": 13.6, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -13.9, "start_db": -15.6, "pass": true}
+PASS tpl-m-dexter-pans.mp4
