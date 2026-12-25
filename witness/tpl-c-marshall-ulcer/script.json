@@ -1,0 +1,61 @@
+{
+ "title": "He Drank Bacteria to Prove Doctors Wrong",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Spicy chillies got the blame for a germ's crime.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "For years, doctors blamed stomach ulcers on stress and spicy food.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Barry Marshall blamed a tiny germ.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Few believed him.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So in nineteen eighty-four, he drank a cup of it.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Within days, he was vomiting, and his stomach was inflamed.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Now a simple course of pills can cure most ulcers.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And that horrible drink won a Nobel Prize.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
