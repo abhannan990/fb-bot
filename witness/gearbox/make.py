@@ -21,6 +21,8 @@ if os.path.exists(TL):
     end = round(round((tl[f'l{len(BEATS)}']['end'] + 2.0) * 24) / 24, 4)
     for i, b in enumerate(beats): b['start'] = starts[i]; b['dur'] = round((starts[i + 1] if i + 1 < len(beats) else end) - starts[i], 4)
     t = end
+lines[1]['say'] = 'In nineteen forty-one, the T thirty-four shocked the Germans. Their shells bounced right off.'
+lines[6]['say'] = 'In nineteen forty-three, a better gearbox arrived. This time, with five speeds.'
 json.dump({'story': 'gearbox', 'res': [720, 1280], 'fps': 24, 'beats': beats}, open(os.path.join(H, 'shots.json'), 'w'), indent=1)
 json.dump({'title': 'Why T-34 Crews Carried a Spare Gearbox Into Battle', 'lines': lines}, open(os.path.join(H, 'script31.json'), 'w'), indent=1)
 print('reel', round(t, 2), 's')

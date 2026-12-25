@@ -13,7 +13,8 @@
    "who": "narrator",
    "text": "In 1941, the T-34 shocked the Germans. Their shells bounced right off.",
    "at": 3.0,
-   "post": 0.05
+   "post": 0.05,
+   "say": "In nineteen forty-one, the T thirty-four shocked the Germans. Their shells bounced right off."
   },
   {
    "id": "l3",
@@ -48,7 +49,8 @@
    "who": "narrator",
    "text": "In 1943, a better gearbox arrived. This time, with five speeds.",
    "at": 23.8,
-   "post": 0.45
+   "post": 0.45,
+   "say": "In nineteen forty-three, a better gearbox arrived. This time, with five speeds."
   }
  ]
 }
