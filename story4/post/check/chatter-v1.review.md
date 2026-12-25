@@ -1,0 +1,11 @@
+# chatter-v1 blunder review (Why Your Teeth Chatter When You're Cold, 27.0 s, voice 31)
+Story complete: Why do your teeth chatter in the cold? -> a tiny thermostat deep in your brain (hypothalamus) notices you are getting cold and signals your muscles to squeeze and relax very fast; your jaw muscles do it many times a second, so the teeth bang together -> every squeeze burns fuel and turns it into heat, shivering can make up to five times more heat than sitting still, so the chattering is your body keeping you warm (ending returns to the chattering face from shot 4, now calming in the warm lamp light).
+- Shot 0 x-ray skull, the lower jaw rattles open and shut on its hinge with two rows of teeth clacking, red jaw muscles squeeze, JAW MUSCLE tag, yellow WHY DO TEETH CHATTER? from frame 1: OK. First camera was inside the skull (huge blurry muscles) -> pulled back; no teeth in the anatomy set -> built upper and lower tooth rows on the real jaw arch; muscles first sat under the eyes -> placed from cheekbone to jaw angle like the real masseter.
+- Shot 1 the hypothalamus glows blue, BRAIN THERMOSTAT tag, TOO COLD! chip: OK.
+- Shot 2 yellow signal dots run from the thermostat to both jaw muscles, SQUEEZE! then RELAX! as the jaw starts rattling: OK. Head sat low behind the caption -> camera re-aimed.
+- Shot 3 close on the jaw muscle pumping and the teeth clacking, MANY TIMES / EVERY SECOND: OK.
+- Shot 4 the woman in the snowy park, close on her face, teeth chattering, breath misting, snow falling, CHATTER!: OK. Snowflakes drifted past the lens as big blobs -> snow kept behind her, smaller flakes.
+- Shot 5 the jaw muscles turn orange with heat waves rising, SQUEEZE = HEAT: OK.
+- Shot 6 she shivers hard with misting breath while a warm glow builds on her, UP TO 5X MORE HEAT: OK. First render felt static -> stronger shiver, breath puffs and warm light; a big yellow glow ellipse looked fake -> removed. Short-sleeve suit in the snow -> kept to chest-up framing.
+- Shot 7 she calms down, chattering stops, small smile in the warm lamp light, YOUR BODY / KEEPING YOU WARM, held ~2 s with a slow camera drift while the music fades: OK.
+- Whip blur at cuts is the engine transition (one frame), not a glitch. Anatomy simplified and labelled; description says not medical advice. Clipping scan: see chatter-v1.clip.json.
