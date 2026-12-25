@@ -1,0 +1,54 @@
+{
+ "title": "Why T-34 Crews Carried a Spare Gearbox Into Battle",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Why did this tank carry a spare gearbox on its back?",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1941, the T-34 shocked the Germans. Their shells bounced right off.",
+   "at": 3.0,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But its own gearbox kept breaking.",
+   "at": 7.5,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Just changing gear could take over a hundred kilos of force.",
+   "at": 10.0,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "And when it failed, there were hardly any recovery trucks to help.",
+   "at": 13.8,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So crews tied a spare one on the back, drove into battle, and swapped it in the field.",
+   "at": 17.8,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "In 1943, a better gearbox arrived. This time, with five speeds.",
+   "at": 23.8,
+   "post": 0.45
+  }
+ ]
+}
