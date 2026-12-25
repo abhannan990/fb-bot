@@ -1,0 +1,4 @@
+blob 9d4d5dadd5-ef3cb243-r previews/reels3/earpop-v1.mp4
+{"file": "earpop-v1.mp4", "dur": 28.79, "fps": 24.0, "frames": 691, "res_med": -0.8, "soft_frac": 0.0, "luma_med": 73.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.61, "noisy_frac": 0.0, "still_run_s": 0.71, "first_s_motion": 2.01, "first_s_cut": false, "shots": 7, "avg_shot_s": 4.11, "flicker_max": 16.0, "ui_text_frac": 0.087, "text_cut_frac": 0.0, "lufs": -13.9, "start_db": -15.3, "pass": true}
+PASS earpop-v1.mp4
+  - warn SLOW EDIT: average shot 4.11 s
