@@ -1,3 +1,4 @@
+blob 778bfc3f7c-ef3cb243-r previews/reels3/tpl-m-kearns-wiper.mp4
 {"file": "tpl-m-kearns-wiper.mp4", "dur": 19.58, "fps": 24.0, "frames": 470, "res_med": -0.71, "soft_frac": 0.114, "luma_med": 131.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.68, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 6.88, "first_s_cut": true, "shots": 13, "avg_shot_s": 1.51, "flicker_max": 24.6, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -15.0, "pass": true}
 PASS tpl-m-kearns-wiper.mp4
   - warn FLICKER: brightness jump 24.6 without a cut

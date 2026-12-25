@@ -1,2 +1,3 @@
+blob 844a0d5db7-ef3cb243-r previews/reels3/tpl-c-marshall-ulcer.mp4
 {"file": "tpl-c-marshall-ulcer.mp4", "dur": 21.5, "fps": 24.0, "frames": 516, "res_med": -0.67, "soft_frac": 0.128, "luma_med": 149.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.76, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 5.48, "first_s_cut": true, "shots": 15, "avg_shot_s": 1.43, "flicker_max": 9.1, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -17.0, "pass": true}
 PASS tpl-c-marshall-ulcer.mp4

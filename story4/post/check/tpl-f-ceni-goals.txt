@@ -1,2 +1,3 @@
+blob ed42ace86b-ef3cb243-r previews/reels3/tpl-f-ceni-goals.mp4
 {"file": "tpl-f-ceni-goals.mp4", "dur": 20.29, "fps": 24.0, "frames": 487, "res_med": -0.68, "soft_frac": 0.11, "luma_med": 182.9, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.87, "noisy_frac": 0.0, "still_run_s": 0.17, "first_s_motion": 5.48, "first_s_cut": true, "shots": 13, "avg_shot_s": 1.56, "flicker_max": 15.3, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.5, "start_db": -15.8, "pass": true}
 PASS tpl-f-ceni-goals.mp4

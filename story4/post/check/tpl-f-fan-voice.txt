@@ -1,2 +1,3 @@
+blob db7d29b7cc-ef3cb243-r previews/reels3/tpl-f-fan-voice.mp4
 {"file": "tpl-f-fan-voice.mp4", "dur": 22.17, "fps": 24.0, "frames": 532, "res_med": -0.61, "soft_frac": 0.034, "luma_med": 141.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.76, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 5.79, "first_s_cut": true, "shots": 14, "avg_shot_s": 1.58, "flicker_max": 11.3, "ui_text_frac": 0.022, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -15.1, "pass": true}
 PASS tpl-f-fan-voice.mp4
