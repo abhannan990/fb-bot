@@ -1,3 +1,4 @@
-blob 84b26dfba4-1baedf24-r previews/reels3/walker-mansion.mp4
+blob 84b26dfba4-ef3cb243-r previews/reels3/walker-mansion.mp4
 {"file": "walker-mansion.mp4", "dur": 33.88, "fps": 24.0, "frames": 813, "res_med": -0.93, "soft_frac": 0.015, "luma_med": 163.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 2.02, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 4.11, "first_s_cut": false, "shots": 4, "avg_shot_s": 8.47, "flicker_max": 14.2, "ui_text_frac": 0.011, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -15.6, "pass": true}
 PASS walker-mansion.mp4
+  - warn SLOW EDIT: average shot 8.47 s
