@@ -1,0 +1,62 @@
+{
+ "title": "Why Your Face Turns Red When You Are Embarrassed",
+ "duration": 24.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Your phone rings in a silent room, and your face turns bright red. Why?",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The moment you feel embarrassed, your brain sounds an alarm.",
+   "at": 3.4,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Two small glands on top of your kidneys release adrenaline.",
+   "at": 6.2,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "It races through your blood in seconds.",
+   "at": 9.4,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "And the veins in your face react in a special way. They open wide.",
+   "at": 12.0,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Extra warm blood rushes in, and your cheeks glow red.",
+   "at": 15.2,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Scientists think it is a signal that says, sorry, I know I messed up.",
+   "at": 17.8,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And in tests, people forgive and trust someone who blushes more.",
+   "at": 20.8,
+   "post": 0.05
+  }
+ ]
+}
