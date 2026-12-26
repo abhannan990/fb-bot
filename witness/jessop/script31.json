@@ -1,0 +1,64 @@
+{
+ "title": "She Survived All Three Sinking Ships",
+ "duration": 25.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Three giant sister ships met disaster, and one woman, Violet Jessop, was on board all three.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 1911, she was a stewardess on the Olympic when a warship rammed it.",
+   "at": 3.6,
+   "post": 0.05,
+   "say": "In nineteen eleven, she was a stewardess on the Olympic when a warship rammed it."
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A year later, she sailed on its sister, the Titanic.",
+   "at": 6.8,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "As it sank, an officer put her in a lifeboat and handed her a baby to keep safe.",
+   "at": 9.4,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "In 1916, she was a nurse on the third sister, the Britannic, when it hit a mine.",
+   "at": 12.8,
+   "post": 0.05,
+   "say": "In nineteen sixteen, she was a nurse on the third sister, the Britannic, when it hit a mine."
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Her lifeboat was dragged toward the giant propellers, so she jumped into the sea.",
+   "at": 16.0,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "She hit her head, but she survived.",
+   "at": 19.2,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And she went back to work at sea for decades. They called her Miss Unsinkable.",
+   "at": 21.6,
+   "post": 0.05
+  }
+ ]
+}
