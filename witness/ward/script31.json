@@ -1,0 +1,125 @@
+{
+ "title": "Why He Climbed Onto the Wing of a Flying Bomber",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This man is climbing out of a flying bomber. On purpose.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "July 1941. James Ward is twenty-two, a co-pilot from New Zealand.",
+   "at": 4.02,
+   "post": 0.05,
+   "say": "July, nineteen forty-one. James Ward is twenty-two, a co-pilot from New Zealand."
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "His Wellington bomber is on its way home from Germany. More than two miles up, over the sea.",
+   "at": 8.04,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "A German fighter comes up from below. Its shells rip into the right wing.",
+   "at": 14.39,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "A fuel pipe splits. Now the wing is on fire.",
+   "at": 19.41,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "And this wing is covered in cloth.",
+   "at": 23.09,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The crew try everything. Fire extinguishers. Even the coffee from their flasks.",
+   "at": 25.77,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Nothing works. The captain tells them to get ready to jump.",
+   "at": 30.12,
+   "post": 0.05
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "But Ward has another idea. He takes a canvas engine cover, ties on a rope, and climbs out through the roof.",
+   "at": 34.14,
+   "post": 0.05
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "The wind almost tears him off the plane.",
+   "at": 41.49,
+   "post": 0.05
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "So he punches holes in the cloth. Every hole is a step. Every hole is a handhold.",
+   "at": 44.51,
+   "post": 0.05
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "Three feet down to the wing. Then three more feet, to the fire.",
+   "at": 50.53,
+   "post": 0.05
+  },
+  {
+   "id": "l13",
+   "who": "narrator",
+   "text": "He lies flat, and pushes the canvas onto the flames.",
+   "at": 55.21,
+   "post": 0.05
+  },
+  {
+   "id": "l14",
+   "who": "narrator",
+   "text": "The burning cloth goes out. Then the wind rips the canvas out of his hands.",
+   "at": 58.89,
+   "post": 0.05
+  },
+  {
+   "id": "l15",
+   "who": "narrator",
+   "text": "He crawls back, hole by hole. And the bomber makes it home, with everyone alive.",
+   "at": 64.24,
+   "post": 0.05
+  },
+  {
+   "id": "l16",
+   "who": "narrator",
+   "text": "Britain gave him its highest medal.",
+   "at": 69.59,
+   "post": 0.05
+  },
+  {
+   "id": "l17",
+   "who": "narrator",
+   "text": "Two months later, over Hamburg, his plane was on fire again. He told his crew to jump. And he stayed at the controls.",
+   "at": 71.94,
+   "post": 0.45
+  }
+ ]
+}

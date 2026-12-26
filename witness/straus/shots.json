@@ -1,0 +1,50 @@
+{
+ "story": "straus",
+ "res": [
+  720,
+  1280
+ ],
+ "fps": 24,
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 3.5
+  },
+  {
+   "shot": 1,
+   "start": 3.5,
+   "dur": 4
+  },
+  {
+   "shot": 2,
+   "start": 7.5,
+   "dur": 4
+  },
+  {
+   "shot": 3,
+   "start": 11.5,
+   "dur": 5
+  },
+  {
+   "shot": 4,
+   "start": 16.5,
+   "dur": 4
+  },
+  {
+   "shot": 5,
+   "start": 20.5,
+   "dur": 3.5
+  },
+  {
+   "shot": 6,
+   "start": 24.0,
+   "dur": 4.5
+  },
+  {
+   "shot": 7,
+   "start": 28.5,
+   "dur": 3.5
+  }
+ ]
+}
