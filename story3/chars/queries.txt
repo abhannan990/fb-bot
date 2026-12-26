@@ -1,6 +1,5 @@
-M26 Pershing
-Pershing tank
-T26E3
-Panther tank
-Panther Ausf G
-Panzer V Panther
+moose animated
+moose
+elk moose walk run
+alces alces
+animated deer stag
