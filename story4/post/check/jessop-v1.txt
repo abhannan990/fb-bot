@@ -1,0 +1,5 @@
+blob ce8ae74ccc-ef3cb243-r previews/reels3/jessop-v1.mp4
+{"file": "jessop-v1.mp4", "dur": 31.75, "fps": 24.0, "frames": 762, "res_med": -0.77, "soft_frac": 0.0, "luma_med": 115.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.58, "noisy_frac": 0.0, "still_run_s": 0.79, "first_s_motion": 2.36, "first_s_cut": false, "shots": 10, "avg_shot_s": 3.17, "flicker_max": 31.8, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -15.5, "pass": true}
+PASS jessop-v1.mp4
+  - warn SLOW EDIT: average shot 3.17 s
+  - warn FLICKER: brightness jump 31.8 without a cut
