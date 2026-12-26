@@ -1,0 +1,3 @@
+{"file": "tpl-c-liquorice-heart.mp4", "dur": 21.58, "fps": 24.0, "frames": 518, "res_med": -0.68, "soft_frac": 0.011, "luma_med": 116.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.63, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 6.22, "first_s_cut": true, "shots": 13, "avg_shot_s": 1.66, "flicker_max": 19.8, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.5, "start_db": -16.5, "pass": true}
+PASS tpl-c-liquorice-heart.mp4
+  - warn FLICKER: brightness jump 19.8 without a cut

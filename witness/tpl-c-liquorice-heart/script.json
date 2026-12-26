@@ -1,0 +1,55 @@
+{
+ "title": "Too Much Black Liquorice Can Stop a Heart",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This black sweet can upset your heartbeat.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Real black liquorice comes from a plant root.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The root holds an acid that makes your body lose potassium.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Your heart needs potassium to keep a steady beat.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "One American man ate more than a bag every day for weeks.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "His potassium crashed, and his heart stopped.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "A few pieces are fine for most people. Bags every day are not.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
