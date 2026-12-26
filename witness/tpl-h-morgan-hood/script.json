@@ -1,0 +1,61 @@
+{
+ "title": "He Tested His Smoke Hood in a Deadly Tunnel",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Thick smoke fills a tunnel, and one man walks in.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Garrett Morgan had invented a smoke hood.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Smoke rises, so the best air is near the floor.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "His hood had a long tube that reached down to it.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "A wet sponge cleaned and cooled the air.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In nineteen sixteen, gas exploded in a tunnel in Cleveland.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Garrett wore his own hood, and carried men out.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The city left his name off its list of heroes.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}

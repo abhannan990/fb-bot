@@ -1,0 +1,2 @@
+{"file": "tpl-h-morgan-hood.mp4", "dur": 23.12, "fps": 24.0, "frames": 555, "res_med": -0.61, "soft_frac": 0.043, "luma_med": 141.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.72, "noisy_frac": 0.0, "still_run_s": 0.17, "first_s_motion": 6.53, "first_s_cut": true, "shots": 16, "avg_shot_s": 1.45, "flicker_max": 6.7, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.0, "start_db": -16.4, "pass": true}
+PASS tpl-h-morgan-hood.mp4
