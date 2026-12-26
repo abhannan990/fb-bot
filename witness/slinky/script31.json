@@ -1,0 +1,68 @@
+{
+ "title": "He Left Her With Six Kids and a Failing Toy",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Her husband left her with six children, and a toy company that was failing.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Years before, he saw a spring fall off a shelf. And it walked.",
+   "at": 4.84,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Betty opened a dictionary, and found its name. Slinky.",
+   "at": 9.25,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The first four hundred sold in ninety minutes, for a dollar each.",
+   "at": 12.37,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But by nineteen sixty, sales had crashed. And Richard left for Bolivia.",
+   "at": 16.46,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Betty didn't quit. She put one little song on television, over and over.",
+   "at": 20.55,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Slinky came back. She ran the company for almost forty years.",
+   "at": 24.97,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "She kept the price low, so more children could have one.",
+   "at": 28.74,
+   "post": 0.05
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Around three hundred million were made. From one spring that fell.",
+   "at": 32.51,
+   "post": 0.05
+  }
+ ]
+}
