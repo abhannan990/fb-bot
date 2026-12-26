@@ -1,2 +1,3 @@
+blob 154f65b30c-ef3cb243-r previews/reels3/tpl-m-mccarty-laundry.mp4
 {"file": "tpl-m-mccarty-laundry.mp4", "dur": 20.67, "fps": 24.0, "frames": 496, "res_med": -0.65, "soft_frac": 0.012, "luma_med": 134.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.73, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 6.18, "first_s_cut": true, "shots": 14, "avg_shot_s": 1.48, "flicker_max": 8.4, "ui_text_frac": 0.048, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -15.0, "pass": true}
 PASS tpl-m-mccarty-laundry.mp4

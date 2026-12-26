@@ -1,3 +1,4 @@
+blob 433e83ad2a-ef3cb243-r previews/reels3/tpl-h-tap-valve.mp4
 {"file": "tpl-h-tap-valve.mp4", "dur": 22.0, "fps": 24.0, "frames": 528, "res_med": -0.65, "soft_frac": 0.011, "luma_med": 120.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.68, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 7.64, "first_s_cut": true, "shots": 15, "avg_shot_s": 1.47, "flicker_max": 24.1, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -17.0, "pass": true}
 PASS tpl-h-tap-valve.mp4
   - warn FLICKER: brightness jump 24.1 without a cut

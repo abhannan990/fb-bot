@@ -1,2 +1,3 @@
+blob 6fa734e0da-ef3cb243-r previews/reels3/tpl-m-meegeren-fake.mp4
 {"file": "tpl-m-meegeren-fake.mp4", "dur": 22.0, "fps": 24.0, "frames": 528, "res_med": -0.68, "soft_frac": 0.0, "luma_med": 137.9, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.67, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 4.6, "first_s_cut": true, "shots": 17, "avg_shot_s": 1.29, "flicker_max": 12.9, "ui_text_frac": 0.028, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -16.4, "pass": true}
 PASS tpl-m-meegeren-fake.mp4

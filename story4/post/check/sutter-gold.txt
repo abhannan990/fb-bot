@@ -1,3 +1,6 @@
-blob cd7c4397d8-a1d18a6c-r previews/reels3/sutter-gold.mp4
+blob cd7c4397d8-ef3cb243-r previews/reels3/sutter-gold.mp4
 {"file": "sutter-gold.mp4", "dur": 31.79, "fps": 24.0, "frames": 763, "res_med": -0.68, "soft_frac": 0.0, "luma_med": 143.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 4.27, "noisy_frac": 0.608, "still_run_s": 0.08, "first_s_motion": 4.19, "first_s_cut": false, "shots": 4, "avg_shot_s": 7.95, "flicker_max": 29.7, "ui_text_frac": 0.016, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -16.3, "pass": true}
 PASS sutter-gold.mp4
+  - warn NOISY: 61% of frames grainy/fireflies
+  - warn SLOW EDIT: average shot 7.95 s
+  - warn FLICKER: brightness jump 29.7 without a cut

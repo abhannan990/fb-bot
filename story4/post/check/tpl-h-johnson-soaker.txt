@@ -1,3 +1,4 @@
+blob 605a4aed3b-ef3cb243-r previews/reels3/tpl-h-johnson-soaker.mp4
 {"file": "tpl-h-johnson-soaker.mp4", "dur": 23.08, "fps": 24.0, "frames": 554, "res_med": -0.61, "soft_frac": 0.054, "luma_med": 138.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.77, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 5.0, "first_s_cut": true, "shots": 15, "avg_shot_s": 1.54, "flicker_max": 18.9, "ui_text_frac": 0.027, "text_cut_frac": 0.0, "lufs": -13.9, "start_db": -14.9, "pass": true}
 PASS tpl-h-johnson-soaker.mp4
   - warn FLICKER: brightness jump 18.9 without a cut
