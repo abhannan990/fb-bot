@@ -1,0 +1,3 @@
+{"file": "tpl-m-markopolos-warning.mp4", "dur": 20.79, "fps": 24.0, "frames": 499, "res_med": -0.75, "soft_frac": 0.024, "luma_med": 135.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.65, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 4.56, "first_s_cut": true, "shots": 13, "avg_shot_s": 1.6, "flicker_max": 19.6, "ui_text_frac": 0.018, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -15.6, "pass": true}
+PASS tpl-m-markopolos-warning.mp4
+  - warn FLICKER: brightness jump 19.6 without a cut

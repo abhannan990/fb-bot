@@ -1,0 +1,61 @@
+{
+ "title": "He Warned Them About Madoff for Years",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Five minutes were enough to spot a giant fraud.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In two thousand, Harry Markopolos studied Bernie Madoff's amazing profits.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The line went up almost every month, and never really fell.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Real markets do not behave like that.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So he warned the government, three separate times.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Each time, nobody stopped Madoff.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "In two thousand and eight, the whole thing collapsed.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Harry had been right for eight years.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
