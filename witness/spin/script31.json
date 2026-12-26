@@ -1,0 +1,62 @@
+{
+ "title": "Why the Room Spins After You Spin",
+ "duration": 25.8,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Spin around ten times, stop, and the whole room keeps spinning. Why?",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Deep inside each ear are three tiny loops filled with fluid.",
+   "at": 3.4,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "When you turn, the fluid sloshes and bends tiny hairs, and they tell your brain you are spinning.",
+   "at": 6.4,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Keep spinning, and the fluid catches up and turns with you.",
+   "at": 10.2,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The hairs stand straight again, and your brain thinks you stopped.",
+   "at": 12.8,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then you really stop. But the fluid keeps swirling, and bends the hairs the other way.",
+   "at": 15.6,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Your ears say you are turning, your eyes say you are not, and you stagger.",
+   "at": 19.0,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So the spinning room is just the fluid in your ears, still going round.",
+   "at": 22.4,
+   "post": 0.05
+  }
+ ]
+}
