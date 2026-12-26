@@ -1,0 +1,55 @@
+{
+ "title": "Why You See Stars When You Stand Up Fast",
+ "duration": 22.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The doorbell rings, you jump off the couch, and the room goes dark and sparkly. Why?",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Standing up fast lets gravity pull about half a litre of blood into your legs.",
+   "at": 4.0,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Your eyes get less oxygen, so your vision greys out and fills with stars.",
+   "at": 7.6,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But pressure sensors in your neck feel the drop.",
+   "at": 11.0,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "They make your heart beat faster and your blood vessels squeeze.",
+   "at": 13.4,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Blood rushes back up to your head, and the stars fade.",
+   "at": 16.4,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "A few seconds later, you make it to the door. Pizza!",
+   "at": 19.2,
+   "post": 0.05
+  }
+ ]
+}
