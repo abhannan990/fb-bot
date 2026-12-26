@@ -3,13 +3,55 @@
  "subs": "12",
  "videos": [
   {
+   "id": "spYhJfuvd34",
+   "title": "The Poem That Hid a Million Dollar Chest #shorts",
+   "published": "2026-12-26T13:29:20Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "0",
+   "likes": "0",
+   "dur": "PT27S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "OeZHD_TKns0",
+   "title": "He Sold His Apple Share for $800 #shorts",
+   "published": "2026-12-25T13:23:57Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "16",
+   "likes": "1",
+   "dur": "PT29S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
    "id": "Zn6kkmAhs5E",
    "title": "Why Rockefeller Handed Strangers Dimes #shorts",
    "published": "2026-12-24T13:32:15Z",
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "36",
+   "views": "37",
    "likes": "0",
    "dur": "PT26S",
    "status": {
@@ -240,7 +282,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "271",
+   "views": "272",
    "likes": "2",
    "dur": "PT26S",
    "status": {
@@ -576,7 +618,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "517",
+   "views": "518",
    "likes": "9",
    "dur": "PT23S",
    "status": {
@@ -999,48 +1041,6 @@
    "views": "8",
    "likes": "0",
    "dur": "PT8H59M19S",
-   "status": {
-    "privacyStatus": "public",
-    "uploadStatus": "processed",
-    "madeForKids": false,
-    "selfDeclaredMadeForKids": false,
-    "containsSyntheticMedia": null,
-    "license": "youtube",
-    "embeddable": false,
-    "publicStatsViewable": false
-   }
-  },
-  {
-   "id": "DxGI0D6QOvI",
-   "title": "Bitcoin Live $49,766 | Crypto, Gold, Forex & Oil Prices 24/7, Live Charts, Market News",
-   "published": "2026-12-10T05:08:46Z",
-   "cat": "17",
-   "tags": 27,
-   "lang": "en-US",
-   "views": "9",
-   "likes": "0",
-   "dur": "PT5H44M58S",
-   "status": {
-    "privacyStatus": "public",
-    "uploadStatus": "processed",
-    "madeForKids": false,
-    "selfDeclaredMadeForKids": false,
-    "containsSyntheticMedia": null,
-    "license": "youtube",
-    "embeddable": false,
-    "publicStatsViewable": false
-   }
-  },
-  {
-   "id": "5iXI19WYCe8",
-   "title": "Bitcoin Live $48,136 | Crypto & Gold Prices 24/7, Live Charts, Market News",
-   "published": "2026-12-09T20:56:25Z",
-   "cat": "17",
-   "tags": 20,
-   "lang": "en-US",
-   "views": "0",
-   "likes": "0",
-   "dur": "PT1H12M24S",
    "status": {
     "privacyStatus": "public",
     "uploadStatus": "processed",
