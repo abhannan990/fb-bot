@@ -1,0 +1,61 @@
+{
+ "title": "The Goalkeeper Who Saved With His Heels",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Two heels made the craziest save in football.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Rene Higuita kept goal for Colombia.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He saw children in the street trying bicycle kicks.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "What if a goalkeeper did that backwards?",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He waited five years for the perfect ball.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "At Wembley, in nineteen ninety-five, it finally came.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He dived forward, and flicked it away with both heels.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The world named it the scorpion kick.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
