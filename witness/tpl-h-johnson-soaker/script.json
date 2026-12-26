@@ -1,0 +1,61 @@
+{
+ "title": "A Bathroom Leak Became the Super Soaker",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A leak in a bathroom became a famous toy.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Lonnie Johnson was an engineer, building a cooling machine at home.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Suddenly, water blasted across the room.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He thought it would make a great water gun.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "You pump air into the tank, and the air gets squeezed.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Pull the trigger, and that air pushes the water out hard.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "His first model used a soda bottle.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "In nineteen ninety-two, it was the best-selling toy in the world.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
