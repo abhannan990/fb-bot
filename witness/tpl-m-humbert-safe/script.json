@@ -1,0 +1,61 @@
+{
+ "title": "She Got Rich From a Nearly Empty Safe",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "One locked safe made her rich, and it was nearly empty.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Therese Humbert said an American millionaire had left her a fortune.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The papers were in her safe, but nobody could open it yet.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Paris believed her, and lent her money for years.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "She bought a mansion and gave grand parties.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In nineteen hundred and two, a judge ordered the safe open.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Inside were old newspapers and a button.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "She was sent to prison for five years.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
