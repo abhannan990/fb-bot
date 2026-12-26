@@ -1,0 +1,63 @@
+{
+ "title": "He Flew a Lawn Chair to 16,000 Feet",
+ "duration": 26.4,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "In 1982, Larry Walters tied forty-two weather balloons to a lawn chair, and took off.",
+   "at": 0.1,
+   "post": 0.05,
+   "say": "In nineteen eighty-two, Larry Walters tied forty-two weather balloons to a lawn chair, and took off."
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "He packed sandwiches, a soda, and a pellet gun to pop balloons when he wanted to come down.",
+   "at": 3.6,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But the chair shot up much faster than he planned.",
+   "at": 7.0,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "At sixteen thousand feet, people on two airliners spotted him.",
+   "at": 9.4,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He shot a few balloons, then dropped the gun.",
+   "at": 12.8,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He drifted down until his cables caught a power line, and the neighborhood went dark.",
+   "at": 15.4,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He landed safely, and got a fifteen hundred dollar fine.",
+   "at": 19.4,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "His reason? He said he had dreamed of it for twenty years.",
+   "at": 22.2,
+   "post": 0.05
+  }
+ ]
+}
