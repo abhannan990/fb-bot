@@ -1,0 +1,5 @@
+blob 77b0692c6d-ef3cb243-r previews/reels3/spin-v1.mp4
+{"file": "spin-v1.mp4", "dur": 33.58, "fps": 24.0, "frames": 806, "res_med": -0.76, "soft_frac": 0.0, "luma_med": 102.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.99, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 17.04, "first_s_cut": false, "shots": 7, "avg_shot_s": 4.8, "flicker_max": 19.6, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -13.7, "start_db": -16.0, "pass": true}
+PASS spin-v1.mp4
+  - warn SLOW EDIT: average shot 4.8 s
+  - warn FLICKER: brightness jump 19.6 without a cut
