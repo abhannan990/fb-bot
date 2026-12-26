@@ -1,0 +1,55 @@
+{
+ "title": "He Went Broke, Then Printed His Own Money",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A broke man printed his own money, and shops took it.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Joshua Norton spent a fortune on one ship full of rice.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then more rice ships sailed in, and the price crashed.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He lost everything.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So in eighteen fifty-nine, he named himself Emperor of the United States.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "San Francisco loved it, and some places accepted his homemade notes.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "When he died, about ten thousand people came to say goodbye.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
