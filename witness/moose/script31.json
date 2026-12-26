@@ -1,0 +1,96 @@
+{
+ "title": "If a Moose Charges You",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A moose is walking towards you. Slowly. It is not trying to be your friend.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Look at its ears. Laid back, like an angry dog. The hair on its hump stands up. It even licks its lips.",
+   "at": 5.35,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "All of that means one thing. It may charge.",
+   "at": 12.93,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "With a bear, everyone tells you the same rule. Never run.",
+   "at": 16.18,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "With a moose, forget that rule. Run.",
+   "at": 20.1,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "It does not want to eat you. It wants you gone. So it usually won't chase you far.",
+   "at": 22.68,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "But don't just run in the open. Get behind something solid. A car. Or a tree.",
+   "at": 28.93,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "You can go around a tree faster than a moose can. So keep the tree between you.",
+   "at": 34.52,
+   "post": 0.05
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Did it knock you down? Don't get up. Curl into a ball, cover your head, and keep still.",
+   "at": 40.43,
+   "post": 0.05
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "If you stand up too soon, it may attack again. Wait until it has gone well away.",
+   "at": 46.68,
+   "post": 0.05
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "Got a dog with you? Stay even further back. A moose sees a dog as an enemy.",
+   "at": 52.6,
+   "post": 0.05
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "And in Alaska, moose hurt more people every year than bears do.",
+   "at": 58.52,
+   "post": 0.05
+  },
+  {
+   "id": "l13",
+   "who": "narrator",
+   "text": "So remember. Bear, don't run. Moose, run.",
+   "at": 62.77,
+   "post": 0.05
+  }
+ ]
+}
