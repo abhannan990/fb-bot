@@ -1,0 +1,4 @@
+# straus-titanic blunder review (26 Dec 2026)
+Story complete: she could leave the Titanic, she stayed -> Ida and Isidor Straus, owner of Macy's -> 15 April 1912, women first, Ida says no -> a survivor remembered her words, "as we have lived, so we will die, together" -> fur coat to her maid, maid into a lifeboat -> seen arm in arm on deck -> the maid lived, the family told her to keep the coat -> they owned one of the biggest stores in the world, she chose him; the water closes over them.
+- New look (rising water over real photos): couple portrait, ship, lifeboat = photos, sinking = Willy Stoewer painting 1912, all public domain. 8 scenes, 12 pictures, all checked on a contact sheet. Voice 31, 24.2 dB over the bed. 30.3 s.
+- Quote is given as a survivor's memory (Archibald Gracie), not an imitation of her. Facts: witness/straus/SOURCES.txt.
