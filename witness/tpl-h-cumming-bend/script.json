@@ -1,0 +1,61 @@
+{
+ "title": "The Bend in Your Toilet Stops the Stink",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Your toilet has a bend that saves your nose.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Early indoor toilets had a big problem.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The smell from the sewer came straight back up the pipe.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "In seventeen seventy-five, a watchmaker called Alexander Cumming fixed it.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He bent the pipe, like the letter S.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "After each flush, some water stays in the bend.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Gas cannot get through the water.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So that puddle in the bowl is really a lid for the stink.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}

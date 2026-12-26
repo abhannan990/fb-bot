@@ -1,0 +1,2 @@
+{"file": "tpl-h-cumming-bend.mp4", "dur": 22.29, "fps": 24.0, "frames": 535, "res_med": -0.6, "soft_frac": 0.056, "luma_med": 159.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.77, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 3.84, "first_s_cut": true, "shots": 15, "avg_shot_s": 1.49, "flicker_max": 11.7, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -14.9, "pass": true}
+PASS tpl-h-cumming-bend.mp4
