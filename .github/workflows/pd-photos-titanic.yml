@@ -1,0 +1,17 @@
+# Same public-domain photo finder as pd-photos.yml, but downloads only its own folder of the repo, so a slow checkout cannot use up the 10 minutes. Result: an artifact, no commit.
+name: Public-domain photo finder (light)
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["research/pd/query.txt"]
+permissions: { contents: read }
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { filter: "blob:none", sparse-checkout: "research/pd", sparse-checkout-cone-mode: false }
+      - run: rm -rf research/pd/out && pip install -q requests && (python research/pd/fetch.py || true)
+      - uses: actions/upload-artifact@v4
+        with: { name: pd-photos, path: research/pd/out }
