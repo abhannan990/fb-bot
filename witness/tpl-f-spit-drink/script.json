@@ -1,0 +1,55 @@
+{
+ "title": "Why Footballers Spit Out Their Drink",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "That drink is not for drinking. Players spit it out.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It is full of sugar, and they swill it for a few seconds.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Sensors in your mouth notice the sugar.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "They may tell your brain that energy is on the way.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So your tired legs can feel a little fresher.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In lab tests, it often gave a small boost.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And with nothing swallowed, there is no heavy belly to carry.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}

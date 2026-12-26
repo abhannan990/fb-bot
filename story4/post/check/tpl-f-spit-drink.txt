@@ -1,0 +1,2 @@
+{"file": "tpl-f-spit-drink.mp4", "dur": 19.96, "fps": 24.0, "frames": 479, "res_med": -0.76, "soft_frac": 0.05, "luma_med": 161.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.77, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 3.84, "first_s_cut": true, "shots": 12, "avg_shot_s": 1.66, "flicker_max": 11.2, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -13.9, "start_db": -16.0, "pass": true}
+PASS tpl-f-spit-drink.mp4
