@@ -1,0 +1,55 @@
+{
+ "title": "Why a Twisted Ankle Blows Up Like a Balloon",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Your ankle can swell like a balloon after one bad step.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Strong bands called ligaments hold your ankle bones together.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Twist too far, and those fibres stretch or tear.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Tiny blood vessels nearby start to leak.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then your body rushes in fluid and repair cells.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "There is little room under the skin, so it puffs up.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The swelling looks scary, but it is your body starting the repair.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
