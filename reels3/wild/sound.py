@@ -116,7 +116,7 @@ for t in (aE, aH, aL): pop(t)
 put(fx, noise(.6, 900, 5000, lambda q: np.sin(np.pi * q) * .8), aH, .16); put(fx, grunt, aE + .2, .30)
 for k in range(2): put(fx, noise(.22, 500, 2600, lambda q: np.sin(np.pi * q)), aL + .15 + k * .6, .22)
 tC = T(2, 'it') - .05; u = B[2]
-while u < tC: put(fx, noise(.34, 300, 5000, lambda q: np.sin(np.pi * q) ** 1.5), u + .25, .42); hit(u + .5, .22); u += .67
+while u < tC: put(fx, noise(.34, 300, 5000, lambda q: np.abs(np.sin(np.pi * q)) ** 1.5), u + .25, .42); hit(u + .5, .22); u += .67
 snort(B[2] + .2, .5); put(fx, grunt, tC - .15, .6); steps(tC, B[3], .155, .8); hit(tC, .5)
 n3, e3 = T(3, 'never') - .1, T(3, 'everyone') - .05
 steps(B[3] + .1, e3, .5, .45); put(fx, growl, B[3] + .15, .55); put(fx, growl, n3 - .3, .35); pop(n3 + .05)
@@ -129,7 +129,7 @@ g6, o6 = T(6, 'get') - .05, T(6, 'or') - .1
 steps(B[6], g6, .16, .55); steps(B[6], g6 + .7, .19, .32, 0); pop(T(6, 'open') - .1); pop(T(6, 'car') - .15); pop(o6 + .1); snort(g6 + .9, .4); snort(o6 + .4, .4)
 steps(B[7], B[8], .17, .5); steps(B[7] + .05, B[8], .21, .32, 0); pop(T(7, 'faster') - .1); put(fx, grunt, B[7] + 1.0, .35)
 d8, k8 = T(8, "don't") - .3, T(8, 'curl') - .05
-steps(B[8], B[8] + .55, .13, .8); hit(B[8] + .52, 1.0); whoosh(B[8] + .55, .5); crunch(B[8] + 1.15, .9, 1); snort(d8 + .3, .5); snort(k8 + 1.6, .35)
+steps(B[8], B[8] + .3, .12, .8); hit(B[8] + .26, 1.0); whoosh(B[8] + .3, .5); crunch(B[8] + .95, .9, 1); snort(d8 + .3, .5); snort(k8 + 1.6, .35)
 for q in ('curl', 'cover', 'keep'): pop(T(8, q) - .1)
 hit(T(9, 'soon') - .05, .45); at9 = T(9, 'attack') - .35; put(fx, grunt, at9 - .1, .5); w9 = T(9, 'wait') - .05; steps(at9, w9, .155, .75); steps(w9 + .1, B[10], .42, .30)
 s10, a10 = T(10, 'stay') - .05, T(10, 'a', 2) - .05
@@ -173,8 +173,8 @@ voice = os.path.join(REPO, 'previews/witness/moose/v31/voice.flac')   # voice 31
 # voice compressed + lifted; music ducks hard under it; fx duck lightly; loudness -14 LUFS
 # VOICE FIRST (person 21 Dec: music/fx drowned the voice): bed low + hard duck + 2.8 kHz dip; voice compressed and lifted
 WTS = os.environ.get('WTS', '1 1 1'); LN = '' if os.environ.get('NOLN') else ',loudnorm=I=-14:TP=-1.5:LRA=7'
-fc = ('[0:a]aformat=channel_layouts=stereo,volume=-7.6dB,apad,asplit=3[v][vk][vk2];[1:a]adelay=60:all=1,volume=0.26,equalizer=f=2800:t=q:w=1.2:g=-6[m0];[m0][vk]sidechaincompress=threshold=0.008:ratio=20:attack=5:release=450:makeup=1[md];'
-      '[2:a]adelay=60:all=1,volume=0.40,equalizer=f=2800:t=q:w=1.2:g=-4[f0];[f0][vk2]sidechaincompress=threshold=0.01:ratio=8:attack=5:release=300[fd];'
+fc = ('[0:a]aformat=channel_layouts=stereo,volume=-7.6dB,apad,asplit=3[v][vk][vk2];[1:a]adelay=60:all=1,volume=0.205,equalizer=f=2800:t=q:w=1.2:g=-6[m0];[m0][vk]sidechaincompress=threshold=0.008:ratio=20:attack=5:release=450:makeup=1[md];'
+      '[2:a]adelay=60:all=1,volume=0.31,equalizer=f=2800:t=q:w=1.2:g=-4[f0];[f0][vk2]sidechaincompress=threshold=0.01:ratio=8:attack=5:release=300[fd];'
       '[v]highpass=f=90,acompressor=threshold=0.06:ratio=4:attack=4:release=120:makeup=2.6,equalizer=f=3000:t=q:w=1.5:g=2[v2];'
       f'[md][fd][v2]amix=inputs=3:normalize=0:weights={WTS}{LN}[o]')
 OUT = os.environ.get('OUT', os.path.join(tmp, 'mix.wav'))
