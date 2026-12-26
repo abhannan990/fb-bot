@@ -1,0 +1,4 @@
+blob 8c8abb9f66-ef3cb243-r previews/reels3/blush-v1.mp4
+{"file": "blush-v1.mp4", "dur": 28.0, "fps": 24.0, "frames": 672, "res_med": -0.75, "soft_frac": 0.0, "luma_med": 91.2, "dark_frac": 0.004, "black_run_s": 0.0, "noise_med": 0.76, "noisy_frac": 0.0, "still_run_s": 0.62, "first_s_motion": 2.21, "first_s_cut": false, "shots": 8, "avg_shot_s": 3.5, "flicker_max": 15.5, "ui_text_frac": 0.138, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -15.6, "pass": true}
+PASS blush-v1.mp4
+  - warn SLOW EDIT: average shot 3.5 s
