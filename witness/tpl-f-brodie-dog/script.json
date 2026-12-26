@@ -1,0 +1,61 @@
+{
+ "title": "A Dog Ran On and Wrecked His Career",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This dog ended a goalkeeper's career.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In nineteen seventy, Chic Brodie was in goal for Brentford.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The ball rolled back, and he bent down to pick it up.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But a dog was chasing it too, at full speed.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It crashed straight into his leg.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The ligaments in his knee were badly damaged.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He never got back to his best, and soon left the professional game.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "He joked that the dog was small, but solid.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}

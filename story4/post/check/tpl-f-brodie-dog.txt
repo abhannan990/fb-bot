@@ -1,0 +1,2 @@
+{"file": "tpl-f-brodie-dog.mp4", "dur": 23.25, "fps": 24.0, "frames": 558, "res_med": -0.63, "soft_frac": 0.086, "luma_med": 142.1, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.75, "noisy_frac": 0.039, "still_run_s": 0.04, "first_s_motion": 5.15, "first_s_cut": true, "shots": 17, "avg_shot_s": 1.37, "flicker_max": 12.1, "ui_text_frac": 0.005, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -15.9, "pass": true}
+PASS tpl-f-brodie-dog.mp4
