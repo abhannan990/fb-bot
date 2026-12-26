@@ -1,10 +1,10 @@
-"""Sound for "If a Moose Charges You" -> reels3/wild/audio/mix.wav  (27 Dec 2026)
-python3 reels3/wild/sound.py"""
+"""Sound for "Is This Bear Bluffing?" -> reels3/grizzly/audio/mix.wav  (27 Dec 2026)
+python3 reels3/grizzly/sound.py"""
 import json, os, subprocess
 import numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(ROOT))
 SR = 44100
-shots = json.load(open(os.path.join(REPO, 'witness/moose/shots.json')))
+shots = json.load(open(os.path.join(REPO, 'witness/bear/shots.json')))
 MUS0 = float(os.environ.get('MUS0', 0))
 B = [b['start'] for b in shots['beats']]; DU = [b['dur'] for b in shots['beats']]; END = B[-1] + DU[-1]
 REC, OGA = os.path.join(REPO, 'vb/sfx_rec'), os.path.join(REPO, 'reels3/sfx_oga')
@@ -53,7 +53,7 @@ def coins(t0, t1, g=0.05):
     t = t0
     while t < t1: put(fx, chime(2400 + 900 * rng.random(), 0.25), t, g); t += 0.07 + 0.05 * rng.random()
 def punch(t, g=0.1): put(fx, wh(2.31, 0.2), t, g); put(fx, TK, t + 0.01, g)   # time card punched out
-TLD = json.load(open(os.path.join(REPO, 'previews/witness/moose/v31/timeline.json')))['lines']
+TLD = json.load(open(os.path.join(REPO, 'previews/witness/bear/v31/timeline.json')))['lines']
 def WT(word, i, f):   # global time of a spoken word inside beat i (same rule as src/main.js)
     for L in TLD:
         if L['start'] < B[i] - 0.05 or L['start'] >= B[i] + DU[i]: continue
@@ -108,39 +108,42 @@ def hit(t, g=.6): put(fx, noise(.45, 35, 180, lambda q: np.exp(-q * 6)), t, g); 
 def whoosh(t, g=.25): put(fx, noise(.36, 500, 5000, lambda q: np.sin(np.pi * q) ** 2), max(0, t - .18), g)
 def pop(t, g=.22):
     n = int(.12 * SR); x = np.arange(n) / SR; put(fx, st(np.sin(2 * np.pi * (380 * x + 1400 * x * x)) * np.exp(-x * 32)), t, g)
+def paw(t, g=.5):      # a heavy paw on grass
+    put(fx, noise(.20, 40, 210, lambda q: np.exp(-q * 7)), t, g * 1.4); put(fx, noise(.12, 700, 4200, lambda q: np.sin(np.pi * np.minimum(1, q * 3)) * np.exp(-q * 4)), t, g * .35)
+def gallop(t0, t1, sp, g=.6):      # four paws close together, then a gap
+    t = t0
+    while t < t1:
+        for k, o in enumerate((0, .12, .52, .64)):
+            if t + o / sp < t1: paw(t + o / sp, g * (1 if k % 2 else .8))
+        t += 1 / sp
+def feet(t0, t1, dt, g=.25):
+    t = t0
+    while t < t1: put(fx, noise(.10, 300, 3500, lambda q: np.exp(-q * 6)), t, g); t += dt
+roar = voice_like(120, 66, 1.3, [(420, 110, 1), (900, 160, .8), (1900, 300, .3)], .8, .10, 1.5)
 # scene by scene, same word times as the picture
-c = [T(0, 'slowly') - .05, T(0, 'it') - .05, T(0, 'friend') - .25]
-steps(.1, c[0], .42, .5); steps(c[0], c[1], .40, .7); snort(c[1] + .1, .4); snort(.5, .25)
-aE, aH, aL = T(1, 'laid') - .1, T(1, 'stands') - .15, T(1, 'licks') - .25
-for t in (aE, aH, aL): pop(t)
-put(fx, noise(.6, 900, 5000, lambda q: np.sin(np.pi * q) * .8), aH, .16); put(fx, grunt, aE + .2, .30)
-for k in range(2): put(fx, noise(.22, 500, 2600, lambda q: np.sin(np.pi * q)), aL + .15 + k * .6, .22)
-tC = T(2, 'it') - .05; u = B[2]
-while u < tC: put(fx, noise(.34, 300, 5000, lambda q: np.abs(np.sin(np.pi * q)) ** 1.5), u + .25, .42); hit(u + .5, .22); u += .67
-snort(B[2] + .2, .5); put(fx, grunt, tC - .15, .6); steps(tC, B[3], .155, .8); hit(tC, .5)
-n3, e3 = T(3, 'never') - .1, T(3, 'everyone') - .05
-steps(B[3] + .1, e3, .5, .45); put(fx, growl, B[3] + .15, .55); put(fx, growl, n3 - .3, .35); pop(n3 + .05)
-r4 = T(4, 'run') - .12; steps(B[4], r4, .2, .55); hit(r4, .5); steps(r4, B[5], .15, .75); steps(r4 + .05, B[5], .19, .3, 0); put(fx, grunt, r4 + .1, .4); pop(r4 + .06)
-s5a, s5b = T(5, 'it', 2), T(5, 'so') - .05
-t = B[5] + .15
-while t < s5a - .1: put(fx, noise(.10, 900, 6000, lambda q: np.exp(-q * 5)), t, .16); t += .24
-pop(T(5, 'eat') - .15); snort(s5a + .5, .9); put(fx, grunt, s5a + .15, .5); steps(s5b, s5b + 1.1, .16, .6); steps(s5b, B[6], .19, .32, 0); steps(s5b + 1.15, s5b + 1.8, .33, .4); pop(T(5, "won't") - .1)
-g6, o6 = T(6, 'get') - .05, T(6, 'or') - .1
-steps(B[6], g6, .16, .55); steps(B[6], g6 + .7, .19, .32, 0); pop(T(6, 'open') - .1); pop(T(6, 'car') - .15); pop(o6 + .1); snort(g6 + .9, .4); snort(o6 + .4, .4)
-steps(B[7], B[8], .17, .5); steps(B[7] + .05, B[8], .21, .32, 0); pop(T(7, 'faster') - .1); put(fx, grunt, B[7] + 1.0, .35)
-d8, k8 = T(8, "don't") - .3, T(8, 'curl') - .05
-steps(B[8], B[8] + .3, .12, .8); hit(B[8] + .26, 1.0); whoosh(B[8] + .3, .5); crunch(B[8] + .95, .9, 1); snort(d8 + .3, .5); snort(k8 + 1.6, .35)
-for q in ('curl', 'cover', 'keep'): pop(T(8, q) - .1)
-hit(T(9, 'soon') - .05, .45); at9 = T(9, 'attack') - .35; put(fx, grunt, at9 - .1, .5); w9 = T(9, 'wait') - .05; steps(at9, w9, .155, .75); steps(w9 + .1, B[10], .42, .30)
-s10, a10 = T(10, 'stay') - .05, T(10, 'a', 2) - .05
-put(fx, bark, B[10] + .25, .35)
-steps(s10, a10, .5, .28, 0); t = a10 + .1
-while t < B[11] - .1: put(fx, bark, t, .5); t += .42
-snort(a10 + .5, .5); pop(T(10, 'enemy') - .15)
-pop(T(11, 'more') - .15); pop(T(11, 'bears') - .15); put(fx, grunt, B[11] + .4, .25)
-b12, m12 = T(12, 'bear') - .1, T(12, 'moose') - .1
-put(fx, growl, b12 + .1, .45); steps(m12, END, .42, .5); snort(m12 + .3, .4); pop(T(12, "don't") - .1); hit(T(12, 'run', 2), .5)
-for i in range(1, 13): whoosh(B[i], .16)
+y0, l0 = T(0, 'you', 2) - .08, T(0, 'look') - .08
+gallop(.02, y0, 1.75, .8); put(fx, growl, .1, .6)
+for k in range(5): put(fx, noise(.14, 38, 120, lambda q: np.exp(-q * 6)), y0 + .1 + k * .32, .5)
+gallop(l0, B[1], .75, .5); pop(T(0, 'ears') - .15)
+i1 = T(1, 'it') - .05; gallop(B[1], i1, 1.25, .7)
+for q in ('ears', 'head', 'big'): pop(T(1, q) - .1)
+put(fx, roar, i1 + .15, .8); hit(i1 + .5, .4); pop(T(1, 'bluffing') - .15)
+a2, tt = T(2, 'at') - .08, T(2, 'turns') - .1
+gallop(B[2], a2, 1.75, .4); gallop(a2, tt + 1.0, 1.7, .75); whoosh(tt + .1, .5); pop(tt)
+h3 = T(3, 'this') - .1; put(fx, growl, B[3] + .1, .7); pop(T(3, 'head') - .05); pop(T(3, 'flat') - .15); gallop(B[3], h3, 1.1, .45); gallop(h3, B[4], 2.1, .95); hit(h3, .6)
+a4 = T(4, 'a') - .05; gallop(B[4], a4, 2.0, .6); feet(B[4], B[5], .19); pop(T(4, 'run') - .1); gallop(a4, B[5], 2.2, .8); put(fx, noise(max(.5, B[5] - a4), 300, 2600, lambda q: np.sin(np.pi * q)), a4, .22); pop(T(4, 'racehorse') - .2)
+b5 = T(5, 'bears') - .08; pop(T(5, 'tree') + .05); t = b5 + .05
+while t < B[6]: put(fx, noise(.20, 900, 6500, lambda q: np.sin(np.pi * q) * (.5 + .5 * np.sign(np.sin(q * 90)))), t, .30); t += .28
+pop(T(6, 'stand')); pop(T(6, 'wave') - .1); pop(T(6, 'talk')); put(fx, growl, B[6] + .5, .25)
+hit(T(7, 'hit'), .45); pop(T(7, 'which') - .1); pop(T(7, 'colour') - .15); pop(T(7, 'brown') - .25); put(fx, grunt, T(7, 'a'), .25)
+pop(T(8, 'hump') - .1); feet(B[8], T(8, 'that'), .42, .3); put(fx, growl, T(8, 'that'), .6)
+pop(T(9, 'play') - .1); hit(B[9] + .15, .5); pop(T(9, 'stomach') - .3); pop(T(9, 'cover') - .1); f9 = T(9, 'fight') - .08
+for k in range(5): put(fx, noise(.20, 400, 3000, lambda q: np.sin(np.pi * q) ** 1.5), f9 + .1 + k * .34, .32)
+n10, h10 = T(10, 'never') - .06, T(10, 'hit') - .1; feet(B[10], n10, .42, .3); pop(T(10, 'hump')); pop(T(10, 'dead') - .1); t = h10
+while t < B[11] - .3: whoosh(t + .42, .45); put(fx, wood[int(2.31 * SR):int(2.6 * SR)], t + .48, .7); t += .95
+put(fx, roar, h10 + .5, .45)
+h11, n11 = T(11, 'hump') - .1, T(11, 'no') - .08; pop(h11 + .1); pop(T(11, 'lie') - .1); pop(n11 + .1); pop(T(11, 'fight') - .1); e11 = max(T(11, 'back') + .45, n11 + 1.0); gallop(e11, END, 1.75, .8)
+for i in range(1, 12): whoosh(B[i], .16)
 # music made here: sneaky plucked bass and marimba, drums join when it charges
 def mar(m, sec=.5):
     n = int(sec * SR); x = np.arange(n) / SR; f = MID(m); return st(np.sin(2 * np.pi * f * x) * np.exp(-x * 7) + .35 * np.sin(2 * np.pi * f * 3.93 * x) * np.exp(-x * 22) + .1 * np.sin(2 * np.pi * f * 9.2 * x) * np.exp(-x * 45), .9)
@@ -150,11 +153,11 @@ def mm(m, t, g):
     put(mus, MC[m], t, g)
 def kick(t, g): put(mus, noise(.2, 35, 110, lambda q: np.exp(-q * 6)), t, g)
 def snare(t, g): put(mus, noise(.12, 900, 7000, lambda q: np.exp(-q * 7)), t, g)
-FAST = [(tC, B[3]), (r4, s5a), (s5b, T(5, "won't") + .4), (B[6], g6), (B[7], B[8] + .5), (at9, w9), (T(12, 'moose') - .1, END)]
-BASS = [40, 40, 43, 38]; TOP = [64, 67, 71, 70, 67, 64, 63, 59]
+FAST = [(0, y0), (B[1], i1), (a2, B[3]), (h3, B[6]), (h10, B[11]), (e11, END)]
+BASS = [38, 38, 41, 36]; TOP = [62, 65, 69, 68, 65, 69, 62, 57]
 bt = 60 / 116 / 2; k = 0; t = 0.0
 while t < END - .2:
-    fast = any(a <= t < b for a, b in FAST); br = BASS[(k // 16) % 4]; calm = B[10] <= t < s10 or B[5] <= t < s5a
+    fast = any(a <= t < b for a, b in FAST); br = BASS[(k // 16) % 4]; calm = B[7] <= t < B[9]
     if k % 4 == 0 or (fast and k % 2 == 0): pluck(mus, br + (12 if k % 8 == 4 else 0), t, .5, .5, .985)
     n = TOP[k % 8] + (br - 40)
     if fast or k % 8 in (0, 3, 5, 6): mm(n + (1 if calm and k % 8 == 6 else 0), t, .30 if not fast else .24)
@@ -169,7 +172,7 @@ os.makedirs(os.path.join(ROOT, 'audio'), exist_ok=True)
 tmp = os.path.join(ROOT, 'audio')
 def wav(a, p): subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', p], input=np.clip(a, -1, 1).astype(np.float32).tobytes(), check=True)
 wav(fx, os.path.join(tmp, 'fx.wav')); wav(mus, os.path.join(tmp, 'mus.wav'))
-voice = os.path.join(REPO, 'previews/witness/moose/v31/voice.flac')   # voice 31 (Qwen3 British narrator)
+voice = os.path.join(REPO, 'previews/witness/bear/v31/voice.flac')   # voice 31 (Qwen3 British narrator)
 # voice compressed + lifted; music ducks hard under it; fx duck lightly; loudness -14 LUFS
 # VOICE FIRST (person 21 Dec: music/fx drowned the voice): bed low + hard duck + 2.8 kHz dip; voice compressed and lifted
 WTS = os.environ.get('WTS', '1 1 1'); LN = '' if os.environ.get('NOLN') else ',loudnorm=I=-14:TP=-1.5:LRA=7'
