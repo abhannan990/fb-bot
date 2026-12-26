@@ -1,0 +1,96 @@
+{
+ "title": "Is This Bear Bluffing?",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A bear is running straight at you. You have one second. Look at its ears.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Ears up, head up, big jumps? It is probably bluffing. It wants to scare you.",
+   "at": 5.16,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Most charges are like that. At the last second, the bear turns away.",
+   "at": 10.22,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But if the head is down, and the ears are flat back, this one is real.",
+   "at": 14.65,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Either way, do not run. A bear can run as fast as a racehorse.",
+   "at": 20.03,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "And forget the tree. Bears climb too.",
+   "at": 24.77,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Stand still. Wave your arms slowly. Talk to it in a calm voice.",
+   "at": 27.3,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "If you have bear spray, now is the time.",
+   "at": 31.72,
+   "post": 0.05
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "And if it does hit you, the colour of the bear can save your life.",
+   "at": 34.88,
+   "post": 0.05
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "Brown bear? Play dead. Lie on your stomach, keep your backpack on, and cover your neck.",
+   "at": 39.94,
+   "post": 0.05
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "Then stay down for several minutes, even when it seems to be gone.",
+   "at": 45.32,
+   "post": 0.05
+  },
+  {
+   "id": "l12",
+   "who": "narrator",
+   "text": "Black bear? Never play dead. Fight back. Hit it in the face.",
+   "at": 49.75,
+   "post": 0.05
+  },
+  {
+   "id": "l13",
+   "who": "narrator",
+   "text": "So remember. Brown, lie down. Black, fight back.",
+   "at": 53.86,
+   "post": 0.05
+  }
+ ]
+}
