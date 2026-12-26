@@ -1,3 +1,4 @@
-blob 7a1336919e-5884892d-r previews/reels3/helmets-open.mp4
+blob 7a1336919e-ef3cb243-r previews/reels3/helmets-open.mp4
 {"file": "helmets-open.mp4", "dur": 27.5, "fps": 24.0, "frames": 660, "res_med": -0.82, "soft_frac": 0.0, "luma_med": 140.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.76, "noisy_frac": 0.0, "still_run_s": 0.92, "first_s_motion": 4.48, "first_s_cut": false, "shots": 7, "avg_shot_s": 3.93, "flicker_max": 11.9, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.0, "start_db": -16.7, "pass": true}
 PASS helmets-open.mp4
+  - warn SLOW EDIT: average shot 3.93 s
