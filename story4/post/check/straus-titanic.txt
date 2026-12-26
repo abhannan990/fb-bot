@@ -1,3 +1,5 @@
-blob 8c4da23d30-fe4b3a9f-r previews/reels3/straus-titanic.mp4
+blob 8c4da23d30-ef3cb243-r previews/reels3/straus-titanic.mp4
 {"file": "straus-titanic.mp4", "dur": 30.29, "fps": 24.0, "frames": 727, "res_med": -0.87, "soft_frac": 0.238, "luma_med": 52.9, "dark_frac": 0.052, "black_run_s": 0.0, "noise_med": 2.82, "noisy_frac": 0.018, "still_run_s": 0.04, "first_s_motion": 6.7, "first_s_cut": false, "shots": 1, "avg_shot_s": 30.29, "flicker_max": 19.4, "ui_text_frac": 0.004, "text_cut_frac": 0.004, "lufs": -13.8, "start_db": -15.3, "pass": true}
 PASS straus-titanic.mp4
+  - warn SLOW EDIT: average shot 30.29 s
+  - warn FLICKER: brightness jump 19.4 without a cut

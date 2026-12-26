@@ -347,6 +347,7 @@
 | rich-or-broke.json | monopoly-500 | PASS |  |
 | rich-or-broke.json | eagle-1933 | PASS |  |
 | rich-or-broke.json | four-dollar-frame | PASS |  |
+| rich-or-broke.json | straus-titanic | PASS |  |
 | rich-or-broke.json | sutter-gold | PASS |  |
 | rich-or-broke.json | lottery-buyer | PASS |  |
 | rich-or-broke.json | walker-mansion | PASS |  |
