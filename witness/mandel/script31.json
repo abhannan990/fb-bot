@@ -1,0 +1,75 @@
+{
+ "title": "He Bought Almost Every Lottery Ticket",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "He found a way to win the lottery. Buy every ticket.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Stefan Mandel did the maths. In Virginia, there were seven million combinations.",
+   "at": 3.5,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "One dollar each. And the jackpot was twenty-seven million.",
+   "at": 7.5,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So thirty computers in Australia printed the tickets. A ton of paper.",
+   "at": 11.0,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "His team had only days to pay for them all.",
+   "at": 15.0,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then a big store chain stopped selling. They ran out of time.",
+   "at": 18.0,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Many numbers were still missing.",
+   "at": 21.5,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And they won anyway. Twenty-seven million dollars.",
+   "at": 24.0,
+   "post": 0.05
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "But over two thousand investors had to share it. Three years later, he was bankrupt.",
+   "at": 27.0,
+   "post": 0.05
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "He beat the lottery. And still went broke.",
+   "at": 31.5,
+   "post": 0.45
+  }
+ ]
+}
