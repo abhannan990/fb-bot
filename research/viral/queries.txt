@@ -1,12 +1,45 @@
-365
-# 20 Dec: saturation check round 2 (named-crew Tiger/tank stories)
-long: tiger 131 captured
-long: how the british captured a tiger tank
-long: lafayette pool tank
-long: kurt knispel
-long: otto carius story
-long: tank crew trapped inside
-long: sherman crew escape story
-long: tiger tank crew surrendered
-long: tank crew pow ww2 story
-long: tank ace killed story
+30
+# 27 Dec PKT: wide topic scan for abdul ("what are the best niches we can work on"), first two = our own topic as the yardstick
+short: ww2 tank why
+short: military history animation story
+short: true survival story animated
+short: medieval life explained
+short: ancient rome daily life animation
+short: ancient egypt explained animation
+short: pirate ship life explained
+short: deep sea creature explained 3d
+short: why do animals animation explained
+short: ants bees insects 3d animation
+short: dinosaur animation what happened
+short: planets space simulation explained
+short: geography map strange border why
+short: remote island true story
+short: why airplanes explained 3d
+short: ship sinking animation story
+short: train railway explained why
+short: how engine works 3d animation
+short: how was it built bridge tunnel dam 3d
+short: how lock mechanism works 3d
+short: human body 3d medical animation
+short: parasite disease animation
+short: origin of food history animated
+short: company founder brand story animated
+short: scam heist true story animated
+short: prison escape story animated
+short: accidental invention story
+short: marble physics simulation
+short: math visual animation
+short: football player story animation
+short: psychology stick figure animation
+short: bible story animation
+short: islamic history story animation
+short: greek mythology animation story
+short: why do we say this word origin
+short: riddle puzzle test animation
+short: evolution of then vs now animation
+short: how to survive 3d animation
+short: tornado tsunami volcano simulation
+short: kings queens royal history animated
+short: dangerous jobs oil rig explained
+short: farm agriculture machine how it works
+short: old inventions no one uses explained
