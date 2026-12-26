@@ -1,0 +1,11 @@
+# spin-v1 blunder review (Why the Room Spins After You Spin, 33.6 s, voice 31)
+Story complete: Why does the room keep spinning after you spin? -> each inner ear has three tiny fluid-filled loops; turning makes the fluid lag and bend tiny hairs that tell the brain you are spinning; keep spinning and the fluid catches up, the hairs straighten and the brain thinks you stopped -> when you really stop, the fluid keeps swirling and bends the hairs the other way, so the ears say turning while the eyes say not and you stagger (ending returns to her back in the same office chair with the room still swirling).
+- Shot 0 office, she spins fast in a swivel chair from frame 1 (faces the camera on frame 1), stops, the room keeps swirling around her (camera keeps circling + roll), yellow WHY DOES THE ROOM SPIN?: OK. Frame 1 first showed only the chair back -> spin timed so she faces the lens at the start and end; her knees first sat wide apart (seated mocap) -> thighs turned in; the camera first circled behind the bookshelf -> slower circle.
+- Shot 1 x-ray head, the tiny golden inner ear (3 loops + snail) glows beside the ear, INNER EAR / 3 LOOPS OF FLUID: OK. Ear first sat too high in the brain -> lowered to ear level, glow made smaller.
+- Shot 2 one fluid loop close-up: the fluid dots lag, the jelly flap and hairs bend, green signals run up the nerve, FLUID SLOSHES / FLUID / HAIRS / SPINNING!: OK. Loop first ran off the frame edges -> camera pulled back; HAIRS label first sat under the Shorts buttons (gate FAIL) -> moved left.
+- Shot 3 the loop turns and the fluid turns with it, KEEP SPINNING / FLUID CATCHES UP: OK. Nerve first stayed behind while the loop turned -> hidden in this shot.
+- Shot 4 x-ray head turning, the inner ear's glow fades, SIGNAL FADES / BRAIN: STOPPED?: OK.
+- Shot 5 the loop stops, the fluid keeps swirling, flap bends the other way, red signals, YOU STOP / FLUID DOESN'T / BENT THE OTHER WAY: OK.
+- Shot 6 she staggers across the office leaning side to side, camera sways, EARS: TURNING! / EYES: NOT: OK (desk lamp enters at the frame edge for ~0.5 s, a real room prop).
+- Shot 7 callback in the same chair, swaying, camera slowly circling, STILL GOING ROUND, ~2 s hold with motion, fade_out 2.0: OK.
+- Clipping: clipscan PASS. Text: ui_text 0, text_cut 0. FLICKER warn = the whip transition into the stagger shot.
