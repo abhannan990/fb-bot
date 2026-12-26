@@ -1,0 +1,61 @@
+{
+ "title": "A Baby Scanner Began With a Piece of Steak",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A steak helped invent the baby scan.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Factories were using sound to find hidden cracks in metal.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The sound goes in, and an echo comes back from the crack.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Doctor Ian Donald wondered if it worked on people.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So in nineteen fifty-five, he took samples from patients to a boiler factory.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He compared them with a big steak.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Each one gave a different echo.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Today, those echoes draw your first ever picture.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
