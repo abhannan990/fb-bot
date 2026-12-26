@@ -1,3 +1,4 @@
-blob f7d37121a2-7bf8cc6e-r previews/reels3/ward-wing.mp4
+blob f7d37121a2-ef3cb243-r previews/reels3/ward-wing.mp4
 {"file": "ward-wing.mp4", "dur": 66.62, "fps": 24.0, "frames": 1599, "res_med": -0.82, "soft_frac": 0.0, "luma_med": 105.1, "dark_frac": 0.001, "black_run_s": 0.0, "noise_med": 2.07, "noisy_frac": 0.004, "still_run_s": 0.04, "first_s_motion": 5.86, "first_s_cut": false, "shots": 14, "avg_shot_s": 4.76, "flicker_max": 15.7, "ui_text_frac": 0.004, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -14.8, "pass": true}
 PASS ward-wing.mp4
+  - warn SLOW EDIT: average shot 4.76 s
