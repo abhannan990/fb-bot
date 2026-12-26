@@ -1,0 +1,55 @@
+{
+ "story": "walker",
+ "res": [
+  720,
+  1280
+ ],
+ "fps": 24,
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 4
+  },
+  {
+   "shot": 1,
+   "start": 4.0,
+   "dur": 4
+  },
+  {
+   "shot": 2,
+   "start": 8.0,
+   "dur": 4
+  },
+  {
+   "shot": 3,
+   "start": 12.0,
+   "dur": 3
+  },
+  {
+   "shot": 4,
+   "start": 15.0,
+   "dur": 4
+  },
+  {
+   "shot": 5,
+   "start": 19.0,
+   "dur": 3
+  },
+  {
+   "shot": 6,
+   "start": 22.0,
+   "dur": 3.5
+  },
+  {
+   "shot": 7,
+   "start": 25.5,
+   "dur": 3.5
+  },
+  {
+   "shot": 8,
+   "start": 29.0,
+   "dur": 3
+  }
+ ]
+}

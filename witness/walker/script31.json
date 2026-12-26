@@ -1,0 +1,70 @@
+{
+ "title": "She Washed Clothes for $1.50 a Day. Then She Built a Mansion.",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "She washed clothes for a dollar fifty a day. Then she built a mansion.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Sarah Breedlove was an orphan at seven. Then a widow, with a little girl.",
+   "at": 4.0,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "For years, she washed other people's clothes. Then her hair began to fall out.",
+   "at": 8.0,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "She started selling a hair cream for another woman.",
+   "at": 12.0,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "In 1905, she moved to Denver and made her own. She started with a dollar twenty-five.",
+   "at": 15.0,
+   "post": 0.05,
+   "say": "In nineteen oh five, she moved to Denver and made her own. She started with a dollar twenty-five."
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "She put a new name on the tin. Madam C. J. Walker.",
+   "at": 19.0,
+   "post": 0.05,
+   "say": "She put a new name on the tin. Madam See Jay Walker."
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And she did not sell alone. About forty thousand people sold for her.",
+   "at": 22.0,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "In her last year, sales passed half a million dollars.",
+   "at": 25.5,
+   "post": 0.05
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "And it all began with a dollar twenty-five.",
+   "at": 29.0,
+   "post": 0.45
+  }
+ ]
+}
