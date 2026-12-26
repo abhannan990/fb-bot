@@ -1,0 +1,55 @@
+{
+ "story": "frame4",
+ "res": [
+  720,
+  1280
+ ],
+ "fps": 24,
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 4
+  },
+  {
+   "shot": 1,
+   "start": 4.0,
+   "dur": 5
+  },
+  {
+   "shot": 2,
+   "start": 9.0,
+   "dur": 4.5
+  },
+  {
+   "shot": 3,
+   "start": 13.5,
+   "dur": 4
+  },
+  {
+   "shot": 4,
+   "start": 17.5,
+   "dur": 5
+  },
+  {
+   "shot": 5,
+   "start": 22.5,
+   "dur": 6
+  },
+  {
+   "shot": 6,
+   "start": 28.5,
+   "dur": 4
+  },
+  {
+   "shot": 7,
+   "start": 32.5,
+   "dur": 4
+  },
+  {
+   "shot": 8,
+   "start": 36.5,
+   "dur": 3
+  }
+ ]
+}

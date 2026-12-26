@@ -1,0 +1,71 @@
+{
+ "title": "He Paid $4 for a Frame. A Fortune Was Behind It.",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "He paid four dollars for an old picture. He only wanted the frame.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It was a flea market in Pennsylvania, in 1989. The painting was torn.",
+   "at": 4.0,
+   "post": 0.05,
+   "say": "It was a flea market in Pennsylvania, in nineteen eighty-nine. The painting was torn."
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So at home, he tried to take it out. And the frame fell apart.",
+   "at": 9.0,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But behind the canvas, there was a folded sheet of paper.",
+   "at": 13.5,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It looked like the Declaration of Independence. A friend said, get it checked.",
+   "at": 17.5,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "It was real. Printed in July 1776, in the very first batch.",
+   "at": 22.5,
+   "post": 0.05,
+   "say": "It was real. Printed in July, seventeen seventy-six, in the very first batch."
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "In 1991, it sold for 2.4 million dollars.",
+   "at": 28.5,
+   "post": 0.05,
+   "say": "In nineteen ninety-one, it sold for two point four million dollars."
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Nine years later, it sold again. For eight million.",
+   "at": 32.5,
+   "post": 0.05
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "All because he wanted the frame.",
+   "at": 36.5,
+   "post": 0.45
+  }
+ ]
+}
