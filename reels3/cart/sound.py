@@ -1,10 +1,10 @@
-"""Sound for Rich or Broke reel 32 (Betty James and the Slinky, enamel and gold wire) -> reels3/wire/audio/mix.wav  (26 Dec 2026)
-python3 reels3/wire/sound.py"""
+"""Sound for Rich or Broke reel 33 (Sylvan Goldman and the shopping cart, 1930s printed ad) -> reels3/cart/audio/mix.wav  (26 Dec 2026)
+python3 reels3/cart/sound.py"""
 import json, os, subprocess
 import numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(ROOT))
 SR = 44100
-shots = json.load(open(os.path.join(REPO, 'witness/slinky/shots.json')))
+shots = json.load(open(os.path.join(REPO, 'witness/goldman/shots.json')))
 MUS0 = float(os.environ.get('MUS0', 0))
 B = [b['start'] for b in shots['beats']]; DU = [b['dur'] for b in shots['beats']]; END = B[-1] + DU[-1]
 REC, OGA = os.path.join(REPO, 'vb/sfx_rec'), os.path.join(REPO, 'reels3/sfx_oga')
@@ -53,7 +53,7 @@ def coins(t0, t1, g=0.05):
     t = t0
     while t < t1: put(fx, chime(2400 + 900 * rng.random(), 0.25), t, g); t += 0.07 + 0.05 * rng.random()
 def punch(t, g=0.1): put(fx, wh(2.31, 0.2), t, g); put(fx, TK, t + 0.01, g)   # time card punched out
-TLD = json.load(open(os.path.join(REPO, 'previews/witness/slinky/v31/timeline.json')))['lines']
+TLD = json.load(open(os.path.join(REPO, 'previews/witness/goldman/v31/timeline.json')))['lines']
 def WT(word, i, f):   # global time of a spoken word inside beat i (same rule as src/main.js)
     for L in TLD:
         if L['start'] < B[i] - 0.05 or L['start'] >= B[i] + DU[i]: continue
@@ -77,74 +77,73 @@ def pluck(buf, m, t, g, sec=1.4, damp=0.996):
     if (m, sec, damp) not in CACHE: CACHE[(m, sec, damp)] = string(MID(m), sec, damp)
     put(buf, CACHE[(m, sec, damp)], t, g)
 W = T
-tLeft, tSix, tToy, tFail = W(0, 'left'), W(0, 'six'), W(0, 'toy'), W(0, 'failing')
-tFall, tWalk, tDic, tSl, t400, t90, tDol = W(1, 'fall'), W(1, 'walked'), W(2, 'dictionary'), W(2, 'slinky'), W(3, 'four'), W(3, 'ninety'), W(3, 'dollar')
-t60, tCr, tRic, tQuit, tSong, tOver = W(4, 'nineteen'), W(4, 'crashed'), W(4, 'richard'), W(5, 'quit'), W(5, 'song'), W(5, 'over')
-tBack, tForty, tLow, tMore, tOne, tFell = W(6, 'back'), W(6, 'forty'), W(7, 'low'), W(7, 'more'), W(8, 'one'), W(8, 'fell')
+def T2(i, w, n=1):
+    k = 0
+    for q in TLD[i]['words']:
+        if ''.join(c for c in q['w'].lower() if c.isalnum()) == w:
+            k += 1
+            if k == n: return q['s']
+    print('NO WORD', i, w); return TLD[i]['start']
+W = T2
+tHe, tPaid, tWhen, tHvy, tStop, tCh, tWh, tBa = W(0, 'so'), W(0, 'paid'), W(1, 'when'), W(1, 'heavy'), W(1, 'stopped'), W(2, 'folding'), W(2, 'wheels'), W(2, 'basket')
+tFi, tWo, tCar, tMe, tWk, tHi, tPre, tCo, tSev = W(3, 'first'), W(4, 'women'), W(4, 'carriages'), W(4, 'men'), W(4, 'weak'), W(5, 'hired'), W(5, 'pretend'), W(6, 'copied'), W(7, 'seven')
+tMul, tAnd, tYou = W(8, 'multimillionaire'), W(8, 'and'), W(8, 'pushed')
 def st(w): w = (w / (np.abs(w).max() or 1)).astype(np.float32); return np.stack([w, w], 1)
-# music made here: a bouncy toy-shop tune (upright bass, toy piano, brushes); it slows to single notes while things are bad
-def ubass(m, sec=0.34):
-    x = np.arange(int(sec * SR)) / SR; f = MID(m); return st(sum(np.sin(2 * np.pi * f * k * x) / k ** 1.4 * np.exp(-x * 5 * k ** 0.7) for k in range(1, 6)) * np.minimum(1, x / 0.005) * np.minimum(1, (sec - x) / 0.04))
-def toy(m, sec=0.55):
-    x = np.arange(int(sec * SR)) / SR; f = MID(m); return st((np.sin(2 * np.pi * f * x) * np.exp(-x * 7) + 0.35 * np.sin(2 * np.pi * f * 2.99 * x) * np.exp(-x * 14) + 0.15 * np.sin(2 * np.pi * f * 5.9 * x) * np.exp(-x * 26)) * np.minimum(1, x / 0.002))
+# music made here: a small 1930s swing band (tuba, brushes, banjo, muted trumpet)
+def tuba(m, sec=0.30):
+    x = np.arange(int(sec * SR)) / SR; f = MID(m); return st(sum(np.sin(2 * np.pi * f * k * x) / k ** 1.2 for k in range(1, 6)) * np.minimum(1, x / 0.015) * np.exp(-x * 4) * np.minimum(1, (sec - x) / 0.05))
+def horn1(m, sec=0.24):
+    x = np.arange(int(sec * SR)) / SR; f = MID(m); ph = 2 * np.pi * (f * x + 0.10 * np.sin(2 * np.pi * 5.6 * x) * np.minimum(1, x / 0.15)); return st(sum(np.sin(ph * k) * a for k, a in ((1, .5), (2, .8), (3, 1), (4, .8), (5, .5), (6, .3), (7, .2))) * np.minimum(1, x / 0.02) * np.minimum(1, (sec - x) / 0.05) * np.exp(-x * 2.0))
 CC = {}
-def play(kind, m, t, g):
-    if (kind, m) not in CC: CC[(kind, m)] = kind(m)
-    put(mus, CC[(kind, m)], t, g)
-CH = [[48, 72, 76, 79], [45, 69, 72, 76], [41, 69, 72, 77], [43, 67, 71, 74]]; TUNE = [3, 0, 2, 1, 3, 2, 0, 0, 2, 1, 3, 1, 2, 3, 1, 0]
-bt = 60 / 126 / 2; k, t = 0, 0.0
-sad = lambda t: t < tFall - 0.2 or tCr - 0.3 <= t < tQuit - 0.4
+def play(kind, m, t, g, sec=None):
+    key = (kind, m, sec)
+    if key not in CC: CC[key] = kind(m, sec) if sec else kind(m)
+    put(mus, CC[key], t, g)
+CH = [(36, [64, 67, 72]), (33, [64, 67, 69]), (38, [65, 69, 72]), (31, [65, 67, 71])]
+RIFF = [(0, 72), (1, 76), (1.67, 79), (3, 76), (4, 74), (5, 77), (5.67, 81), (7, 77)]
+bt = 60 / 172; n = 0; t = 0.0
+low = lambda t: B[4] <= t < tWo - .1
 while t < END - 0.2:
-    c = CH[(k // 8) % 4]; s = bt * (0.12 if k % 2 else 0)      # a little swing
-    if sad(t):
-        if k % 4 == 0: play(toy, c[1 + (k // 4) % 3], t, 0.16)
-        if k % 8 == 0: play(ubass, c[0] - 12, t, 0.24)
-    else:
-        if k % 4 == 0: play(ubass, c[0] - 12, t, 0.44)
-        if k % 4 == 2: play(ubass, c[0] - 5, t, 0.34); put(mus, noise(0.07, 1500, 8000, lambda x: np.exp(-x * 6)), t, 0.18)
-        if k % 8 != 7: play(toy, c[1 + TUNE[k % 16] % 3] + (12 if TUNE[k % 16] == 3 else 0), t + s, 0.19)
-        put(mus, noise(0.03, 6000, 12000, lambda x: np.exp(-x * 5)), t + s, 0.06)
-    t += bt; k += 1
-def boing(t, f=300, g=0.16, up=1.5, sec=0.38):      # a spring jumps
-    x = np.arange(int(sec * SR)) / SR; fr = f * (1 + (up - 1) * x / sec) * (1 + 0.10 * np.sin(2 * np.pi * 17 * x) * np.exp(-x * 5)); p = 2 * np.pi * np.cumsum(fr) / SR
-    put(fx, st((np.sin(p) + 0.4 * np.sin(2 * p) + 0.2 * np.sin(3.02 * p)) * np.exp(-x * 8) * np.minimum(1, x / 0.004)), max(0, t), g)
-def shing(t, d=0.4, g=0.10):      # coils sliding over each other
-    n = noise(d, 2500, 9000, lambda x: np.sin(np.pi * x) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 26 * d * x)))); put(fx, n, max(0, t), g)
+    r, c = CH[(n // 4) % 4]
+    if n % 2 == 0: play(tuba, r if n % 4 == 0 else r + 7, t, .46)
+    elif not low(t):
+        for q in c: pluck(mus, q, t, .13, .30, .95)
+    put(mus, noise(.10, 2500, 9000, lambda x: np.exp(-x * 5)), t, .12 if n % 2 else .05); put(mus, noise(.05, 4000, 10000, lambda x: np.exp(-x * 5)), t + bt * .67, .06)
+    if n % 8 == 0 and not low(t) and (n // 8) % 2 == 0:
+        for o, m in RIFF:
+            if t + o * bt < END - .3: play(horn1, m, t + o * bt, .13)
+    t += bt; n += 1
 def pop(t, g=0.12): put(fx, chime(1760, 0.35), max(0, t), g * 0.6); put(fx, wh(2.31, 0.15), max(0, t), g * 1.3)
 def cash(t, g=0.10): put(fx, chime(2637, 0.7), t, g); put(fx, chime(3520, 0.6), t + 0.05, g * 0.8); put(fx, wh(2.31, 0.2), t, g * 1.6)
-def horn(t, f, sec, g):      # sad little slide down
-    x = np.arange(int(sec * SR)) / SR; fr = f * 2 ** (-x / sec * 0.6); p = 2 * np.pi * np.cumsum(fr) / SR; put(fx, st(sum(np.sin(p * h) / h for h in range(1, 6)) * np.abs(np.sin(np.pi * np.minimum(1, x / sec))) ** 0.6), t, g)
-def steps3(t0, k3):      # the spring walks down three steps
-    for i in range(3): shing(t0 + i * k3, k3 * 0.8, 0.11); thump(t0 + (i + 1) * k3 - 0.04, 0.34); boing(t0 + (i + 1) * k3 - 0.02, 300 - 40 * i, 0.10)
-for i in range(4): thump(0.05 + i * 0.17, 0.2)
-for i in range(4): boing(tSix - 0.35 + i * 0.10, 380 + 60 * i, 0.08, sec=0.2)
-thump(tToy - 0.35, 0.3); horn(tFail - 0.05, 330, 0.7, 0.05)
-for q in np.arange(B[1] + 0.05, tFall - 0.2, 0.07): put(fx, TK, float(q), 0.14)
-steps3(tFall - 0.15, max(0.5, tWalk + 0.5 - tFall) / 3)
-put(fx, noise(0.35, 1500, 9000, lambda x: np.abs(np.sin(np.pi * x))), tDic - 0.35, 0.18); put(fx, noise(0.25, 1500, 9000, lambda x: np.abs(np.sin(np.pi * x))), tDic + 0.15, 0.14)
-boing(tSl - 0.25, 260, 0.20, 2.2, 0.6); put(fx, chime(1568, 0.9), tSl - 0.2, 0.09)
-t = t400 + 0.1
-while t < tDol + 0.2: pop(t, 0.07); t += 0.13
-cash(tDol - 0.05); coins(tDol, tDol + 0.5, 0.05)
-shing(t60, 0.5, 0.07); horn(tCr - 0.45, 520, 0.8, 0.07); thump(tCr + 0.1, 0.6)
-put(fx, noise(max(0.8, B[5] - tRic + 0.3), 80, 420, lambda x: np.abs(np.sin(np.pi * np.minimum(1, x * 1.1))) ** 0.7), tRic - 0.35, 0.24)
-thump(tQuit - 0.45, 0.4); put(fx, wh(2.31, 0.3), tSong - 0.45, 0.35)
-for i, m in enumerate((79, 76, 79, 84, 79, 76, 72)): put(fx, toy(m), tSong - 0.3 + i * 0.15, 0.10)
-for i in range(4): boing(tOver - 0.1 + i * 0.28, 320, 0.08, sec=0.24)
-for i in range(int((B[7] - B[6]) / 0.42)): thump(B[6] + i * 0.42, 0.14); boing(B[6] + i * 0.42 + 0.1, 300 + 30 * (i % 3), 0.05, sec=0.2)
-cash(tBack - 0.15, 0.07); put(fx, chime(1320, 1.0), tForty, 0.06)
-put(fx, noise(0.3, 900, 6000, lambda x: np.abs(np.sin(np.pi * x))), tLow - 0.4, 0.14); cash(tLow - 0.05, 0.08)
-for i in range(3): boing(tMore - 0.1 + i * 0.13, 360 + 70 * i, 0.09, sec=0.22)
-for i in range(9): pop(B[8] - 0.05 + i * 0.085, 0.07); shing(B[8] + i * 0.085, 0.12, 0.05)
-steps3(tFell - 0.55, 1.7 / 3); put(fx, chime(1568, 0.8), min(END - 0.6, tFell + 1.1), 0.08)
-for a in B[1:]: put(fx, sweep(0.35), a - 0.18, 0.12)
+def stamp(t, g=.4): thump(t, g); put(fx, noise(.07, 800, 5000, lambda x: np.exp(-x * 7)), t, g * .5)
+def clink(t, g=.07): put(fx, chime(2100 + 1500 * rng.random(), .16), max(0, t), g); put(fx, noise(.04, 2500, 9000, lambda x: np.exp(-x * 6)), max(0, t), g)
+def rattle(t0, t1, g=.05, dt=.09):      # wire basket and small wheels
+    t = t0
+    while t < t1: clink(t, g * (.6 + .6 * rng.random())); t += dt * (.7 + .6 * rng.random())
+    put(fx, noise(max(.2, t1 - t0), 250, 1200, lambda x: np.minimum(1, x * 9) * np.minimum(1, (1 - x) * 9) * (.7 + .3 * np.sin(x * (t1 - t0) * 60))), t0, g * 1.5)
+def squeak(t, g=.05):
+    x = np.arange(int(.16 * SR)) / SR; put(fx, st(np.sin(2 * np.pi * (1500 * x + 1900 * x * x)) * np.sin(np.pi * x / .16) ** .7), max(0, t), g)
+def paper(t, g=.14): put(fx, noise(.20, 1500, 9000, lambda x: np.abs(np.sin(np.pi * x))), max(0, t), g)
+stamp(.03); rattle(.1, tHe - .2, .035, .2); squeak(.5); squeak(1.1)
+cash(tHe + .05); [paper(tPaid + i * .12, .12) for i in range(3)]; rattle(tHe + .4, B[1], .05)
+stamp(B[1] + .1); put(fx, chime(1320, .8), B[1] + .3, .07); put(fx, noise(.5, 200, 900, lambda x: np.sin(np.pi * x)), tWhen, .12); [clink(tHvy + i * .11, .09) for i in range(5)]; stamp(tStop - .1, .5)
+pop(tCh - .1); stamp(tWh - .1, .5); squeak(tWh + .05, .07); squeak(tWh + .2, .06); stamp(tBa - .1, .5); [clink(tBa - .05 + i * .05, .10) for i in range(5)]; cash(tBa + .1, .06)
+stamp(B[3] + .05); cash(tFi - .1, .10); rattle(tFi, B[4], .04)
+put(fx, noise(max(.4, tWo - B[4]), 250, 900, lambda x: np.sin(np.pi * x) * (.6 + .4 * np.sin(x * 9))), B[4], .20); squeak(B[4] + .4, .04)
+stamp(tWo); stamp(tCar + .05, .7); stamp(tMe); stamp(tWk - .05, .7)
+rattle(B[5], B[6], .06); [squeak(B[5] + .3 + i * .55, .045) for i in range(6)]; cash(tHi - .1, .09); pop(tPre)
+rattle(B[6], B[7], .10, .05); stamp(tCo - .2, .5)
+for i in range(7): paper(tSev - .7 + i * .15, .16); put(fx, TK, tSev - .7 + i * .15, .3)
+stamp(tSev + .3, .6); coins(tMul - .3, tAnd - .15, .06); cash(tMul - .3, .10)
+rattle(tAnd - .1, END - .2, .06); squeak(tAnd + .4); squeak(tAnd + 1.0); cash(tYou, .07)
+for a in B[1:] + [tHe - .1, tWhen - .1, tWo - .1, tMe - .1, tAnd - .1]: put(fx, sweep(.32), a - .16, .11)
 
 os.makedirs(os.path.join(ROOT, 'audio'), exist_ok=True)
 tmp = os.path.join(ROOT, 'audio')
 def wav(a, p): subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', p], input=np.clip(a, -1, 1).astype(np.float32).tobytes(), check=True)
 mus *= 0.78; fx *= 0.85
 wav(fx, os.path.join(tmp, 'fx.wav')); wav(mus, os.path.join(tmp, 'mus.wav'))
-voice = os.path.join(REPO, 'previews/witness/slinky/v31/voice.flac')   # voice 31 (Qwen3 British narrator)
+voice = os.path.join(REPO, 'previews/witness/goldman/v31/voice.flac')   # voice 31 (Qwen3 British narrator)
 # voice compressed + lifted; music ducks hard under it; fx duck lightly; loudness -14 LUFS
 # VOICE FIRST (person 21 Dec: music/fx drowned the voice): bed low + hard duck + 2.8 kHz dip; voice compressed and lifted
 WTS = os.environ.get('WTS', '1 1 1'); LN = '' if os.environ.get('NOLN') else ',loudnorm=I=-14:TP=-1.5:LRA=7'
