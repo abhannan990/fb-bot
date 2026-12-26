@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-m-morgan-scratch",
+ "channel": "markets",
+ "title": "TV Asked Him to Act Out His Win. He Won Again",
+ "description": "In 1998 Australian truck driver Bill Morgan was clinically dead for more than 14 minutes, then spent 12 days in a coma. He recovered and won a car on a scratch card. In May 1999 a TV crew asked him to scratch another card for the camera, and he won A$250,000.\n\nWould you have stopped after the car?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "bill morgan",
+  "scratch card",
+  "lucky",
+  "money story"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 208,
+  "mode": "minor",
+  "bpm": 105
+ },
+ "story": "Can you win while pretending to win? -> Bill Morgan's heart stops -> he wakes and wins a car -> TV asks him to act it out -> he wins $250,000 on camera",
+ "beats": [
+  {
+   "text": "He was pretending to win, and then he really won.",
+   "scene": "swap",
+   "a": "old camera",
+   "word": "pretending",
+   "b": "money bag",
+   "label": "HE WON TWICE?"
+  },
+  {
+   "text": "Bill Morgan was a truck driver in Australia.",
+   "scene": "hero",
+   "a": "delivery truck",
+   "word": "truck",
+   "tag": "BILL MORGAN"
+  },
+  {
+   "text": "In nineteen ninety-eight, his heart stopped for fourteen minutes.",
+   "scene": "stamp",
+   "a": "heart",
+   "word": "stopped",
+   "stamp": "STOPPED"
+  },
+  {
+   "text": "Doctors saved him, and he woke up after twelve days.",
+   "scene": "zoom",
+   "a": "calendar",
+   "word": "twelve",
+   "tag": "12 DAYS"
+  },
+  {
+   "text": "Then he won a car on a scratch card.",
+   "scene": "hero",
+   "a": "car",
+   "word": "car",
+   "tag": "A NEW CAR"
+  },
+  {
+   "text": "A TV crew asked him to scratch another one, just for the camera.",
+   "scene": "pair",
+   "a": "old camera",
+   "word": "scratch",
+   "b": "gold seal",
+   "op": "+"
+  },
+  {
+   "text": "He went quiet. He had just won a quarter of a million dollars.",
+   "scene": "count",
+   "a": "cash bundle",
+   "word": "quarter",
+   "n": 25,
+   "tag": "$250,000"
+  },
+  {
+   "text": "The cameras caught it all.",
+   "scene": "stamp",
+   "a": "old camera",
+   "word": "caught",
+   "stamp": "ON FILM"
+  }
+ ]
+}

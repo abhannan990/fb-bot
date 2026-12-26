@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-c-crane-lifesavers",
+ "channel": "cooking",
+ "title": "Why Life Savers Candy Has a Hole",
+ "description": "In 1912 Clarence Crane, a chocolate maker in Ohio, wanted a summer candy that would not melt. He used a machine made for pressing pills, and it could punch a hole in the middle. The mint looked like a life ring, so he called it Life Savers. In 1913 he sold the idea for $2,900.\n\nDo you suck it or crunch it?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "life savers",
+  "clarence crane",
+  "candy history",
+  "food history"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 247,
+  "mode": "minor",
+  "bpm": 111
+ },
+ "story": "Why the hole? -> chocolate melted in summer -> Clarence Crane borrows a pill machine -> it can punch a hole -> looks like a life ring -> he sells it for $2,900",
+ "beats": [
+  {
+   "text": "This candy has a hole because of a pill machine.",
+   "scene": "swap",
+   "a": "emoji:🍬",
+   "word": "candy",
+   "b": "emoji:🛟",
+   "label": "WHY THE HOLE?"
+  },
+  {
+   "text": "In nineteen twelve, Clarence Crane sold chocolate.",
+   "scene": "hero",
+   "a": "candy box",
+   "word": "chocolate",
+   "tag": "MR CRANE"
+  },
+  {
+   "text": "But in summer, it melted, and people stopped buying.",
+   "scene": "stamp",
+   "a": "half chocolate egg",
+   "word": "melted",
+   "stamp": "MELTED"
+  },
+  {
+   "text": "So he wanted a hard mint that could take the heat.",
+   "scene": "pair",
+   "a": "emoji:🌞",
+   "word": "mint",
+   "b": "emoji:🍬",
+   "op": "VS"
+  },
+  {
+   "text": "He used a machine made for pressing round pills.",
+   "scene": "zoom",
+   "a": "emoji:💊",
+   "word": "pills",
+   "tag": "PILL PRESS"
+  },
+  {
+   "text": "It could also punch a hole right in the middle.",
+   "scene": "stamp",
+   "a": "emoji:🍩",
+   "word": "punch",
+   "stamp": "PUNCH"
+  },
+  {
+   "text": "The mint looked just like the ring that saves you at sea.",
+   "scene": "zoom",
+   "a": "emoji:🛟",
+   "word": "ring",
+   "tag": "LIFE SAVER"
+  },
+  {
+   "text": "A year later, he sold the whole idea for just twenty-nine hundred dollars.",
+   "scene": "hero",
+   "a": "cash stack",
+   "word": "sold",
+   "tag": "$2,900"
+  }
+ ]
+}

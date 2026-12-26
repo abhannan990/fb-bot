@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-m-reynolds-quadrillion",
+ "channel": "markets",
+ "title": "PayPal Made Him Worth $92 Quadrillion",
+ "description": "In 2013 Chris Reynolds from Pennsylvania opened his monthly PayPal statement and saw $92,233,720,368,547,800. It was a mistake. When he logged in, his balance was the correct one: $0. PayPal said sorry and offered to give money to a charity he chose.\n\nWhat would you do in those few minutes?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "paypal",
+  "chris reynolds",
+  "bank error",
+  "money story"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 165,
+  "mode": "major",
+  "bpm": 98
+ },
+ "story": "How did one man become the richest ever? -> a PayPal statement error -> far richer than any billionaire -> he logs in -> balance is zero",
+ "beats": [
+  {
+   "text": "His email said he was the richest man ever.",
+   "scene": "swap",
+   "a": "envelope",
+   "word": "email",
+   "b": "flying bills",
+   "label": "RICHEST MAN EVER?"
+  },
+  {
+   "text": "In twenty thirteen, Chris Reynolds opened his monthly PayPal statement.",
+   "scene": "hero",
+   "a": "phone",
+   "word": "statement",
+   "tag": "STATEMENT"
+  },
+  {
+   "text": "It said he had ninety-two quadrillion dollars.",
+   "scene": "count",
+   "a": "cash bundle",
+   "word": "quadrillion",
+   "n": 30,
+   "tag": "$92"
+  },
+  {
+   "text": "That was about a million times more than the richest billionaire.",
+   "scene": "pair",
+   "a": "money bag",
+   "word": "million",
+   "b": "coin",
+   "op": "VS"
+  },
+  {
+   "text": "He knew it had to be a mistake.",
+   "scene": "stamp",
+   "a": "cash stack",
+   "word": "mistake",
+   "stamp": "MISTAKE"
+  },
+  {
+   "text": "So he logged in to check.",
+   "scene": "zoom",
+   "a": "old computer",
+   "word": "logged",
+   "tag": "LOG IN"
+  },
+  {
+   "text": "His real balance was zero.",
+   "scene": "stamp",
+   "a": "wallet",
+   "word": "zero",
+   "stamp": "$0"
+  },
+  {
+   "text": "PayPal said sorry, and offered to give some money to a charity he picked.",
+   "scene": "hero",
+   "a": "heart",
+   "word": "charity",
+   "tag": "CHARITY"
+  }
+ ]
+}

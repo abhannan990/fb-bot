@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-c-poppy-test",
+ "channel": "cooking",
+ "title": "A Poppy Seed Bagel Can Fail a Drug Test",
+ "description": "Poppy seeds come from the same plant as opium and can carry tiny traces of morphine on the outside. That can show up in a urine test. In 1998 the US government raised its workplace limit from 300 to 2,000 nanograms per millilitre so food would cause fewer false alarms.\n\nWould you skip the bagel before a test?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "poppy seeds",
+  "bagel",
+  "drug test",
+  "food science"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 113
+ },
+ "story": "Can breakfast fail a drug test? -> poppy seeds come from the opium poppy -> traces of morphine stay on them -> the test sees it -> the US raised its limit in 1998",
+ "beats": [
+  {
+   "text": "This bagel can make you fail a drug test.",
+   "scene": "swap",
+   "a": "emoji:🥯",
+   "word": "bagel",
+   "b": "red x",
+   "label": "GUILTY BAGEL?"
+  },
+  {
+   "text": "Poppy seeds come from the same plant that gives us morphine.",
+   "scene": "hero",
+   "a": "emoji:🌺",
+   "word": "plant",
+   "tag": "POPPY"
+  },
+  {
+   "text": "The seeds can carry tiny traces of it on the outside.",
+   "scene": "zoom",
+   "a": "magnifier",
+   "word": "traces",
+   "tag": "TRACES"
+  },
+  {
+   "text": "It is far too little to feel anything.",
+   "scene": "stamp",
+   "a": "emoji:🥯",
+   "word": "little",
+   "stamp": "NO HIGH"
+  },
+  {
+   "text": "But a test can still find it in your pee.",
+   "scene": "pair",
+   "a": "emoji:🥯",
+   "word": "test",
+   "b": "emoji:🧪",
+   "op": ">"
+  },
+  {
+   "text": "People kept failing by mistake, so America changed the rule.",
+   "scene": "stamp",
+   "a": "rule book",
+   "word": "changed",
+   "stamp": "NEW RULE"
+  },
+  {
+   "text": "In nineteen ninety-eight, the limit went up almost seven times.",
+   "scene": "zoom",
+   "a": "sales chart",
+   "word": "seven",
+   "tag": "LIMIT UP"
+  },
+  {
+   "text": "Now one bagel is far less likely to cause trouble.",
+   "scene": "hero",
+   "a": "emoji:🥯",
+   "word": "trouble",
+   "tag": "PHEW"
+  }
+ ]
+}

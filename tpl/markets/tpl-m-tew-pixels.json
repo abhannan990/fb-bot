@@ -1,0 +1,73 @@
+{
+ "reel": "tpl-m-tew-pixels",
+ "channel": "markets",
+ "title": "He Sold a Web Page One Dot at a Time",
+ "description": "In August 2005 Alex Tew, 21, from England, built the Million Dollar Homepage to help pay for university. It had one million pixels at $1 each, sold in blocks of 100. The last 1,000 were auctioned on eBay in January 2006, and the page took $1,037,100 in total.\n\nWhat would you put in your 100 dots?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "million dollar homepage",
+  "alex tew",
+  "internet history",
+  "money story"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 262,
+  "mode": "major",
+  "bpm": 112
+ },
+ "story": "Can an empty web page make a million? -> Alex Tew, 21, needs student money -> sells a million dots at $1 each -> ads fill it -> $1,037,100",
+ "beats": [
+  {
+   "text": "An empty web page made this student a million dollars.",
+   "scene": "swap",
+   "a": "old computer",
+   "word": "web",
+   "b": "cash stack",
+   "label": "EMPTY PAGE, $1M?"
+  },
+  {
+   "text": "In two thousand five, Alex Tew was twenty-one and needed money for university.",
+   "scene": "hero",
+   "a": "school desk",
+   "word": "university",
+   "tag": "ALEX TEW"
+  },
+  {
+   "text": "His page had one million tiny dots, called pixels.",
+   "scene": "count",
+   "a": "emoji:🟦",
+   "word": "million",
+   "n": 36,
+   "tag": "1 MILLION"
+  },
+  {
+   "text": "He sold each dot for one dollar.",
+   "scene": "pair",
+   "a": "emoji:🟦",
+   "word": "dollar",
+   "b": "coin",
+   "op": "="
+  },
+  {
+   "text": "Companies bought blocks of them to show tiny adverts.",
+   "scene": "zoom",
+   "a": "magnifier",
+   "word": "adverts",
+   "tag": "TINY ADS"
+  },
+  {
+   "text": "News spread, and the page filled up in about five months.",
+   "scene": "stamp",
+   "a": "calendar",
+   "word": "filled",
+   "stamp": "SOLD OUT"
+  },
+  {
+   "text": "He took in just over one million dollars, from a page of dots.",
+   "scene": "hero",
+   "a": "money bag",
+   "word": "million",
+   "tag": "$1,037,100"
+  }
+ ]
+}

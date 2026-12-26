@@ -99,9 +99,18 @@ def main(spec_p, queue=True, skip_voice=False):
     sh([sys.executable, '-m', 'witness.sfx', cp, os.path.join(pdir, 'voice.flac'), os.path.join(ENG, 'audio', 'mix.wav')], cwd=REPO)
     # 4. render: 4 parallel parts at DPR 1.5 (real 1080x1920)
     O = f'/tmp/tplr_{R}'; shutil.rmtree(O, ignore_errors=True); os.makedirs(O); P = 4; env = dict(os.environ, DPR='1.5', GL='swiftshader')
-    procs = [subprocess.Popen(['node', 'render.mjs', 'video', f'{O}/p{i}.mp4', '24', str(round(i * end / P, 4)), str(round((i + 1) * end / P, 4))],
-                              cwd=ENG, env=env, stdout=open(f'{O}/log{i}.txt', 'w'), stderr=subprocess.STDOUT) for i in range(P)]
-    if any(p.wait() for p in procs): print(open(f'{O}/log0.txt').read()[-3000:]); sys.exit('render failed')
+    def part(i):
+        with open(f'{O}/log{i}.txt', 'w') as log:
+            return subprocess.Popen(['node', 'render.mjs', 'video', f'{O}/p{i}.mp4', '24', str(round(i * end / P, 4)), str(round((i + 1) * end / P, 4))],
+                                    cwd=ENG, env=env, stdout=log, stderr=subprocess.STDOUT)
+    # slow runners sometimes crash one part: print its log and render only the crashed parts once more
+    todo = list(range(P))
+    for attempt in (1, 2):
+        procs = {i: part(i) for i in todo}
+        todo = [i for i, p in procs.items() if p.wait()]
+        for i in todo: print(f'render part {i} crashed (try {attempt}):\n' + open(f'{O}/log{i}.txt').read()[-3000:], flush=True)
+        if not todo: break
+    if todo: sys.exit('render failed')
     open(f'{O}/list.txt', 'w').write(''.join(f"file 'p{i}.mp4'\n" for i in range(P)))
     ff = os.environ.get('FFMPEG', 'ffmpeg')
     sh([ff, '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{O}/list.txt', '-c', 'copy', f'{O}/base.mp4'])

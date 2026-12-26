@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-f-kiessling-net",
+ "channel": "football",
+ "title": "He Missed the Goal, and It Still Counted",
+ "description": "On 18 October 2013 Stefan Kiessling of Bayer Leverkusen headed wide at Hoffenheim, but the ball went through a hole in the side netting and ended up in the goal. The referee gave it. Leverkusen won 2-1 and the result was not changed.\n\nShould he have told the referee?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "stefan kiessling",
+  "ghost goal",
+  "bundesliga",
+  "football story"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 175,
+  "mode": "minor",
+  "bpm": 121
+ },
+ "story": "How can a miss count? -> Kiessling heads wide in 2013 -> ball slips through a hole in the side net -> referee gives it -> the result stands",
+ "beats": [
+  {
+   "text": "He missed the goal, and they gave it to him anyway.",
+   "scene": "swap",
+   "a": "red x",
+   "word": "missed",
+   "b": "green tick",
+   "label": "MISS = GOAL?"
+  },
+  {
+   "text": "In twenty thirteen, Stefan Kiessling headed the ball in a German league game.",
+   "scene": "hero",
+   "a": "football",
+   "word": "headed",
+   "tag": "KIESSLING"
+  },
+  {
+   "text": "It went wide, and he turned away, upset.",
+   "scene": "stamp",
+   "a": "football",
+   "word": "wide",
+   "stamp": "WIDE"
+  },
+  {
+   "text": "But then the ball was lying inside the net.",
+   "scene": "zoom",
+   "a": "emoji:👀",
+   "word": "inside",
+   "tag": "INSIDE?"
+  },
+  {
+   "text": "The side of the net had a hole in it.",
+   "scene": "stamp",
+   "a": "goal",
+   "word": "hole",
+   "stamp": "A HOLE"
+  },
+  {
+   "text": "The ball had slipped in from the outside.",
+   "scene": "pair",
+   "a": "football",
+   "word": "outside",
+   "b": "goal",
+   "op": ">"
+  },
+  {
+   "text": "Nobody checked in time, so the referee gave the goal.",
+   "scene": "stamp",
+   "a": "green tick",
+   "word": "referee",
+   "stamp": "GIVEN"
+  },
+  {
+   "text": "His team won by one, thanks to a hole in a net.",
+   "scene": "hero",
+   "a": "emoji:🏆",
+   "word": "hole",
+   "tag": "TWO ONE"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-m-hope-moon",
+ "channel": "markets",
+ "title": "This Man Sells Land on the Moon",
+ "description": "Dennis Hope has sold pieces of the Moon since 1980. He says the 1967 Outer Space Treaty bars countries, not people, from owning it. Space law experts disagree and say nobody can own the Moon. He says millions of people have bought a certificate.\n\nWould you hang one on your wall?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "moon land",
+  "dennis hope",
+  "space law",
+  "money story"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 185,
+  "mode": "major",
+  "bpm": 107
+ },
+ "story": "Can you buy the Moon? -> Dennis Hope claims it in 1980 -> he says a treaty only stops countries -> millions buy a piece -> lawyers say he owns nothing",
+ "beats": [
+  {
+   "text": "You can buy the Moon from this man for about twenty dollars.",
+   "scene": "swap",
+   "a": "$20 bill",
+   "word": "moon",
+   "b": "emoji:🌕",
+   "label": "MOON FOR SALE?"
+  },
+  {
+   "text": "In nineteen eighty, Dennis Hope said the Moon was his.",
+   "scene": "hero",
+   "a": "emoji:🌕",
+   "word": "his",
+   "tag": "DENNIS HOPE"
+  },
+  {
+   "text": "He even wrote to the United Nations to tell them.",
+   "scene": "zoom",
+   "a": "envelope",
+   "word": "wrote",
+   "tag": "DEAR UN"
+  },
+  {
+   "text": "A space treaty says no country can own the Moon.",
+   "scene": "stamp",
+   "a": "law book",
+   "word": "country",
+   "stamp": "NO OWNER"
+  },
+  {
+   "text": "Hope says it never mentions people.",
+   "scene": "pair",
+   "a": "law book",
+   "word": "people",
+   "b": "magnifier",
+   "op": "VS"
+  },
+  {
+   "text": "Space lawyers say he is wrong, and nobody can own it.",
+   "scene": "stamp",
+   "a": "balance scale",
+   "word": "wrong",
+   "stamp": "WRONG"
+  },
+  {
+   "text": "Yet he says millions of people have paid him.",
+   "scene": "count",
+   "a": "flying bills",
+   "word": "millions",
+   "n": 20,
+   "tag": "MILLIONS"
+  },
+  {
+   "text": "What they really own is a very nice piece of paper.",
+   "scene": "hero",
+   "a": "gold frame",
+   "word": "paper",
+   "tag": "JUST PAPER"
+  }
+ ]
+}

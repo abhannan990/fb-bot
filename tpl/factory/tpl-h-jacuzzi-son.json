@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-h-jacuzzi-son",
+ "channel": "factory",
+ "title": "The Jacuzzi Was Built for a Sick Little Boy",
+ "description": "Candido Jacuzzi's family made propellers and then water pumps. His son Ken had rheumatoid arthritis, and hospital water treatment eased his pain. In 1948 Candido made a pump that turned a home bathtub into a whirlpool. In 1968 Roy Jacuzzi made a whole tub with the jets built in.\n\nHot tub or cold shower?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "jacuzzi",
+  "ken jacuzzi",
+  "inventions",
+  "how it works"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 185,
+  "mode": "major",
+  "bpm": 103
+ },
+ "story": "Why was the jacuzzi invented? -> the Jacuzzi family makes water pumps -> young Ken has painful joints -> hospital water baths help -> his father builds a pump for the home tub in 1948",
+ "beats": [
+  {
+   "text": "The hot tub was made for a little boy in pain.",
+   "scene": "swap",
+   "a": "emoji:🛁",
+   "word": "tub",
+   "b": "emoji:👦",
+   "label": "NOT FOR FUN?"
+  },
+  {
+   "text": "Jacuzzi is a family name, and the family made water pumps.",
+   "scene": "hero",
+   "a": "gas tank",
+   "word": "pumps",
+   "tag": "JACUZZI"
+  },
+  {
+   "text": "Young Ken Jacuzzi had a disease in his joints.",
+   "scene": "zoom",
+   "a": "emoji:🦴",
+   "word": "joints",
+   "tag": "SORE JOINTS"
+  },
+  {
+   "text": "Moving water at the hospital helped him.",
+   "scene": "stamp",
+   "a": "emoji:🌊",
+   "word": "helped",
+   "stamp": "RELIEF"
+  },
+  {
+   "text": "But he could only go there now and then.",
+   "scene": "hero",
+   "a": "calendar",
+   "word": "only",
+   "tag": "TOO RARE"
+  },
+  {
+   "text": "So in nineteen forty-eight, his father built a pump for their bathtub.",
+   "scene": "pair",
+   "a": "gas tank",
+   "word": "pump",
+   "b": "emoji:🛁",
+   "op": "+"
+  },
+  {
+   "text": "It pushed out fast water, and rubbed his sore body.",
+   "scene": "stamp",
+   "a": "emoji:💦",
+   "word": "fast",
+   "stamp": "WHOOSH"
+  },
+  {
+   "text": "Twenty years later, the family put the jets inside the tub.",
+   "scene": "hero",
+   "a": "emoji:🛁",
+   "word": "jets",
+   "tag": "THE JETS"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-c-mege-margarine",
+ "channel": "cooking",
+ "title": "An Emperor Held a Contest to Replace Butter",
+ "description": "In 1869 French chemist Hippolyte Mege-Mouries made margarine from beef fat after Emperor Napoleon III asked for a cheap butter substitute for soldiers and poor families. The name comes from the Greek word for pearl. Most margarine today is made from plant oils.\n\nButter or margarine on your toast?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "margarine",
+  "butter",
+  "napoleon iii",
+  "food history"
+ ],
+ "look": "night",
+ "music": {
+  "root": 185,
+  "mode": "major",
+  "bpm": 118
+ },
+ "story": "Who asked for fake butter? -> Napoleon III needs cheap fat for soldiers and the poor -> Mege-Mouries uses beef fat -> margarine wins in 1869 -> later some US states forced it to be pink",
+ "beats": [
+  {
+   "text": "Fake butter was ordered by an emperor.",
+   "scene": "swap",
+   "a": "emoji:🧈",
+   "word": "butter",
+   "b": "emoji:👑",
+   "label": "WHO WANTED THIS?"
+  },
+  {
+   "text": "In the eighteen sixties, butter in France cost too much.",
+   "scene": "stamp",
+   "a": "emoji:🧈",
+   "word": "cost",
+   "stamp": "TOO DEAR"
+  },
+  {
+   "text": "Napoleon the Third needed something cheap for soldiers and poor families.",
+   "scene": "hero",
+   "a": "emoji:👑",
+   "word": "cheap",
+   "tag": "NAPOLEON 3"
+  },
+  {
+   "text": "So he set a challenge, and a chemist won.",
+   "scene": "zoom",
+   "a": "emoji:🧪",
+   "word": "chemist",
+   "tag": "CHALLENGE"
+  },
+  {
+   "text": "He took fat from cows and mixed it until it spread like butter.",
+   "scene": "pair",
+   "a": "emoji:🐄",
+   "word": "fat",
+   "b": "plate",
+   "op": ">"
+  },
+  {
+   "text": "He named it after the Greek word for pearl.",
+   "scene": "hero",
+   "a": "emoji:🦪",
+   "word": "pearl",
+   "tag": "A PEARL"
+  },
+  {
+   "text": "That word became margarine.",
+   "scene": "stamp",
+   "a": "emoji:🧈",
+   "word": "margarine",
+   "stamp": "MARGARINE"
+  },
+  {
+   "text": "Today it is mostly plant oil, but it is still pretending to be butter.",
+   "scene": "hero",
+   "a": "emoji:🌻",
+   "word": "plant",
+   "tag": "PLANT OIL"
+  }
+ ]
+}

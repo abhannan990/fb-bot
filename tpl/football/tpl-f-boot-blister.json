@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-f-boot-blister",
+ "channel": "football",
+ "title": "What New Football Boots Do to Your Heel",
+ "description": "A blister starts when skin is pulled back and forth again and again. The top layers stay with the boot while the layers below move with the bone, and they split. Clear fluid fills the gap and protects the new skin growing underneath. Doctors advise leaving small blisters unpopped.\n\nHow long do your new boots take to feel good?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "blister",
+  "football boots",
+  "skin",
+  "your body"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 262,
+  "mode": "major",
+  "bpm": 123
+ },
+ "story": "Why do new boots give blisters? -> stiff heel sticks to the skin -> layers slide and tear apart -> clear fluid fills the gap -> it is a cushion, so do not pop it",
+ "beats": [
+  {
+   "text": "New boots can tear your skin apart from the inside.",
+   "scene": "swap",
+   "a": "emoji:👟",
+   "word": "boots",
+   "b": "emoji:🦶",
+   "label": "TORN INSIDE?"
+  },
+  {
+   "text": "The stiff heel grips the top layer of your skin.",
+   "scene": "hero",
+   "a": "emoji:👟",
+   "word": "grips",
+   "tag": "STIFF HEEL"
+  },
+  {
+   "text": "But when you run, your bone keeps sliding underneath.",
+   "scene": "zoom",
+   "a": "emoji:🦴",
+   "word": "sliding",
+   "tag": "SLIDING"
+  },
+  {
+   "text": "The skin is pulled both ways, again and again.",
+   "scene": "pair",
+   "a": "yellow arrow",
+   "word": "both",
+   "b": "emoji:🦶",
+   "op": "VS"
+  },
+  {
+   "text": "Soon the layers split, and there is a gap.",
+   "scene": "stamp",
+   "a": "emoji:🦶",
+   "word": "split",
+   "stamp": "SPLIT"
+  },
+  {
+   "text": "Your body fills that gap with clear fluid.",
+   "scene": "hero",
+   "a": "emoji:💧",
+   "word": "fluid",
+   "tag": "FLUID"
+  },
+  {
+   "text": "That bubble is a cushion for the new skin below.",
+   "scene": "stamp",
+   "a": "bubble wrap",
+   "word": "cushion",
+   "stamp": "CUSHION"
+  },
+  {
+   "text": "So do not pop it. It is your own plaster.",
+   "scene": "hero",
+   "a": "emoji:🩹",
+   "word": "pop",
+   "tag": "LEAVE IT"
+  }
+ ]
+}

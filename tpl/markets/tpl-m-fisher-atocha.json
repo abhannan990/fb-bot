@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-m-fisher-atocha",
+ "channel": "markets",
+ "title": "He Hunted One Sunken Ship for 16 Years",
+ "description": "The Spanish ship Nuestra Senora de Atocha sank off Florida in a 1622 hurricane. Mel Fisher's team searched from 1969 until 1985. His son Dirk, Dirk's wife Angel and a diver died when a search boat sank in 1975. The treasure found has been valued at hundreds of millions of dollars.\n\nHow many years would you have kept looking?\n\nAnimated explainer (3D animation and AI voice, simplified). Not financial advice.",
+ "tags": [
+  "mel fisher",
+  "atocha",
+  "shipwreck treasure",
+  "money story"
+ ],
+ "look": "night",
+ "music": {
+  "root": 247,
+  "mode": "minor",
+  "bpm": 100
+ },
+ "story": "Would you search the sea for 16 years? -> a Spanish ship sinks in 1622 -> Mel Fisher searches from 1969 -> he loses his son -> in 1985 he finds a mountain of silver",
+ "beats": [
+  {
+   "text": "For sixteen years, he looked for one ship at the bottom of the sea.",
+   "scene": "swap",
+   "a": "wall clock",
+   "word": "years",
+   "b": "treasure chest",
+   "label": "16 YEARS LOOKING?"
+  },
+  {
+   "text": "The Atocha was a Spanish ship full of silver and gold.",
+   "scene": "hero",
+   "a": "treasure chest",
+   "word": "silver",
+   "tag": "THE ATOCHA"
+  },
+  {
+   "text": "A hurricane sank it near Florida in sixteen twenty-two.",
+   "scene": "stamp",
+   "a": "emoji:🌀",
+   "word": "sank",
+   "stamp": "SUNK"
+  },
+  {
+   "text": "Mel Fisher began his search in nineteen sixty-nine.",
+   "scene": "zoom",
+   "a": "magnifier",
+   "word": "search",
+   "tag": "MEL FISHER"
+  },
+  {
+   "text": "It cost him terribly. His son died when a search boat sank.",
+   "scene": "hero",
+   "a": "candle",
+   "word": "son",
+   "tag": "HIS SON"
+  },
+  {
+   "text": "But he kept diving, year after year.",
+   "scene": "count",
+   "a": "calendar",
+   "word": "year",
+   "n": 16,
+   "tag": "16 YEARS"
+  },
+  {
+   "text": "In nineteen eighty-five, his team found piles of silver bars.",
+   "scene": "stamp",
+   "a": "coin pile",
+   "word": "found",
+   "stamp": "FOUND IT"
+  },
+  {
+   "text": "The treasure was worth hundreds of millions of dollars.",
+   "scene": "hero",
+   "a": "gold seal",
+   "word": "hundreds",
+   "tag": "MILLIONS"
+  }
+ ]
+}

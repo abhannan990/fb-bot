@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-h-dyson-5127",
+ "channel": "factory",
+ "title": "He Failed 5,126 Times to Build a Vacuum",
+ "description": "James Dyson noticed that vacuum bags clog and lose suction. A sawmill used a big spinning cone, a cyclone, to pull dust out of air, and he shrank the idea. Between 1979 and 1984 he built 5,127 prototypes before he was happy with it.\n\nWhat would make you give up?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "james dyson",
+  "vacuum cleaner",
+  "inventions",
+  "how it works"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 165,
+  "mode": "major",
+  "bpm": 120
+ },
+ "story": "Why build 5,127 vacuums? -> bags clog and lose suction -> Dyson sees a sawmill spin dust out of air -> five years of models -> number 5,127 works",
+ "beats": [
+  {
+   "text": "He built this vacuum more than five thousand times.",
+   "scene": "swap",
+   "a": "cardboard box",
+   "word": "vacuum",
+   "b": "emoji:🌀",
+   "label": "5,127 TRIES?"
+  },
+  {
+   "text": "James Dyson's old vacuum kept losing its suck.",
+   "scene": "hero",
+   "a": "emoji:🧹",
+   "word": "losing",
+   "tag": "NO SUCK"
+  },
+  {
+   "text": "The bag was the problem. Dust blocked its tiny holes.",
+   "scene": "stamp",
+   "a": "shopping bag",
+   "word": "blocked",
+   "stamp": "CLOGGED"
+  },
+  {
+   "text": "Then he saw a sawmill spin the dust out of its air.",
+   "scene": "zoom",
+   "a": "emoji:🌀",
+   "word": "spin",
+   "tag": "SPINNING"
+  },
+  {
+   "text": "Spin air fast enough, and dirt is thrown to the side.",
+   "scene": "pair",
+   "a": "emoji:🌀",
+   "word": "thrown",
+   "b": "emoji:🧱",
+   "op": ">"
+  },
+  {
+   "text": "So he built a small one, and it failed. So did the next.",
+   "scene": "stamp",
+   "a": "cardboard box",
+   "word": "failed",
+   "stamp": "FAILED"
+  },
+  {
+   "text": "For five years, he kept going.",
+   "scene": "count",
+   "a": "cardboard box",
+   "word": "five",
+   "n": 36,
+   "tag": "5 YEARS"
+  },
+  {
+   "text": "Number five thousand, one hundred and twenty-seven worked.",
+   "scene": "hero",
+   "a": "green tick",
+   "word": "worked",
+   "tag": "NO. 5,127"
+  }
+ ]
+}

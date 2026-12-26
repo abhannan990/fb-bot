@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-f-batista-56",
+ "channel": "football",
+ "title": "Sent Off After 56 Seconds at a World Cup",
+ "description": "On 13 June 1986 Uruguay's Jose Batista was shown a red card 56 seconds into the World Cup match against Scotland, for a foul on Gordon Strachan. It was the fastest red card the World Cup had seen. Uruguay held on with ten men, drew 0-0 and went through.\n\nWas the referee too strict?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "jose batista",
+  "red card",
+  "world cup 1986",
+  "football story"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 165,
+  "mode": "major",
+  "bpm": 109
+ },
+ "story": "How fast can you be sent off? -> Batista fouls Strachan in the first minute -> straight red at 56 seconds -> ten men hold on for 0-0 -> Uruguay go through",
+ "beats": [
+  {
+   "text": "His World Cup match lasted fifty-six seconds.",
+   "scene": "swap",
+   "a": "football",
+   "word": "world",
+   "b": "stopwatch",
+   "label": "56 SECONDS?"
+  },
+  {
+   "text": "In nineteen eighty-six, Uruguay played Scotland.",
+   "scene": "pair",
+   "a": "emoji:🔵",
+   "word": "scotland",
+   "b": "football",
+   "op": "VS"
+  },
+  {
+   "text": "Jose Batista ran in and kicked Gordon Strachan from behind.",
+   "scene": "stamp",
+   "a": "emoji:👟",
+   "word": "kicked",
+   "stamp": "CRUNCH"
+  },
+  {
+   "text": "The referee did not wait. He showed a red card.",
+   "scene": "hero",
+   "a": "emoji:🟥",
+   "word": "red",
+   "tag": "RED CARD"
+  },
+  {
+   "text": "Some fans had not even sat down yet.",
+   "scene": "zoom",
+   "a": "stopwatch",
+   "word": "sat",
+   "tag": "56 SEC"
+  },
+  {
+   "text": "Uruguay had to play almost the whole match with ten men.",
+   "scene": "count",
+   "a": "emoji:👕",
+   "word": "ten",
+   "n": 10,
+   "tag": "10 MEN"
+  },
+  {
+   "text": "But Scotland could not score.",
+   "scene": "stamp",
+   "a": "goal",
+   "word": "score",
+   "stamp": "NIL NIL"
+  },
+  {
+   "text": "So the team with ten men went through, and Scotland went home.",
+   "scene": "hero",
+   "a": "emoji:✋",
+   "word": "home",
+   "tag": "GO HOME"
+  }
+ ]
+}

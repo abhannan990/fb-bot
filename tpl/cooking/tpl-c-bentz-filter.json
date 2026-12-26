@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-c-bentz-filter",
+ "channel": "cooking",
+ "title": "She Fixed Bad Coffee With School Paper",
+ "description": "Melitta Bentz of Dresden, Germany, was tired of bitter coffee with grounds in the cup. She put blotting paper from her son's school book in a brass pot with holes and poured hot water through it. She got a patent in 1908 and started a company that still sells filters as Melitta.\n\nPaper filter or no filter?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "coffee filter",
+  "melitta bentz",
+  "coffee",
+  "kitchen inventions"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 104
+ },
+ "story": "How did coffee lose its grit? -> cups were full of bitter grounds -> Melitta Bentz punches holes in a pot -> adds her son's blotting paper -> patent in 1908 and a big company",
+ "beats": [
+  {
+   "text": "Your coffee is clear because of a page from a school book.",
+   "scene": "swap",
+   "a": "emoji:☕",
+   "word": "coffee",
+   "b": "rule book",
+   "label": "PAPER IN COFFEE?"
+  },
+  {
+   "text": "Over a hundred years ago, coffee left gritty bits in your cup.",
+   "scene": "zoom",
+   "a": "emoji:☕",
+   "word": "gritty",
+   "tag": "GRITTY"
+  },
+  {
+   "text": "Melitta Bentz, a mother in Germany, was sick of it.",
+   "scene": "stamp",
+   "a": "emoji:😖",
+   "word": "sick",
+   "stamp": "YUCK"
+  },
+  {
+   "text": "So she took a brass pot full of holes.",
+   "scene": "hero",
+   "a": "emoji:🍲",
+   "word": "holes",
+   "tag": "HOLES"
+  },
+  {
+   "text": "Then she tore some blotting paper from her son's book.",
+   "scene": "zoom",
+   "a": "rule book",
+   "word": "tore",
+   "tag": "RIP"
+  },
+  {
+   "text": "She poured hot water through, and the bits stayed behind.",
+   "scene": "pair",
+   "a": "emoji:💧",
+   "word": "stayed",
+   "b": "envelope",
+   "op": "+"
+  },
+  {
+   "text": "In nineteen oh eight, she got a patent.",
+   "scene": "stamp",
+   "a": "gold seal",
+   "word": "patent",
+   "stamp": "PATENT"
+  },
+  {
+   "text": "Coffee filters still carry her first name, Melitta.",
+   "scene": "hero",
+   "a": "box:MELITTA",
+   "word": "name",
+   "tag": "HER NAME"
+  }
+ ]
+}

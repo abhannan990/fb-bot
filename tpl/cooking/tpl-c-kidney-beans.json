@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-c-kidney-beans",
+ "channel": "cooking",
+ "title": "Five Raw Kidney Beans Can Make You Ill",
+ "description": "Raw red kidney beans contain a natural toxin called phytohaemagglutinin. As few as four or five raw beans can cause vomiting within one to three hours. Soak dried beans for at least five hours, throw that water away and boil them in fresh water for at least 30 minutes. Tinned beans are already cooked.\n\nDid you know this one?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "kidney beans",
+  "food safety",
+  "cooking tips",
+  "your body"
+ ],
+ "look": "candy",
+ "music": {
+  "root": 175,
+  "mode": "minor",
+  "bpm": 106
+ },
+ "story": "Can beans poison you? -> raw red beans hold a natural toxin -> 4-5 beans can make you vomit -> a slow cooker may be too cool -> a hard boil destroys it",
+ "beats": [
+  {
+   "text": "Just five of these beans could ruin your night.",
+   "scene": "swap",
+   "a": "emoji:🫘",
+   "word": "five",
+   "b": "emoji:🤢",
+   "label": "POISON BEANS?"
+  },
+  {
+   "text": "Raw red kidney beans hide a natural poison.",
+   "scene": "stamp",
+   "a": "emoji:🫘",
+   "word": "poison",
+   "stamp": "TOXIC"
+  },
+  {
+   "text": "It protects the plant from animals that want to eat it.",
+   "scene": "hero",
+   "a": "emoji:🌱",
+   "word": "protects",
+   "tag": "DEFENCE"
+  },
+  {
+   "text": "In you, it upsets the gut, and you throw up within hours.",
+   "scene": "zoom",
+   "a": "stopwatch",
+   "word": "hours",
+   "tag": "1-3 HOURS"
+  },
+  {
+   "text": "A slow cooker may not get hot enough to stop it.",
+   "scene": "pair",
+   "a": "emoji:🍲",
+   "word": "slow",
+   "b": "pressure gauge",
+   "op": "VS"
+  },
+  {
+   "text": "So soak them, throw the water out, and boil them hard for thirty minutes.",
+   "scene": "hero",
+   "a": "kitchen timer",
+   "word": "thirty",
+   "tag": "30 MINUTES"
+  },
+  {
+   "text": "That breaks the poison down.",
+   "scene": "stamp",
+   "a": "green tick",
+   "word": "breaks",
+   "stamp": "SAFE"
+  },
+  {
+   "text": "Beans from a tin are already cooked, so enjoy your chilli.",
+   "scene": "hero",
+   "a": "soda can",
+   "word": "tin",
+   "tag": "ALL COOKED"
+  }
+ ]
+}

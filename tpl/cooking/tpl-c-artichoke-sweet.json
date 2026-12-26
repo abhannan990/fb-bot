@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-c-artichoke-sweet",
+ "channel": "cooking",
+ "title": "This Vegetable Makes Plain Water Taste Sweet",
+ "description": "Artichokes contain cynarin, which can block the sweet taste sensors on your tongue. When a sip of water washes it off, the sensors rebound and the brain reads that as sweetness. It does not work for everyone. Scientists described the effect in 1972.\n\nHas it ever happened to you?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "artichoke",
+  "taste",
+  "tongue",
+  "your body"
+ ],
+ "look": "grape",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 99
+ },
+ "story": "Why does water taste sweet after artichoke? -> cynarin covers sweet sensors -> water rinses it off -> sensors switch back on -> the brain reads it as sugar",
+ "beats": [
+  {
+   "text": "Eat this, and plain water tastes like sugar.",
+   "scene": "swap",
+   "a": "glass of water",
+   "word": "eat",
+   "b": "box:SUGAR",
+   "label": "SWEET WATER?"
+  },
+  {
+   "text": "It is an artichoke, a big green flower bud.",
+   "scene": "hero",
+   "a": "emoji:🥬",
+   "word": "artichoke",
+   "tag": "ARTICHOKE"
+  },
+  {
+   "text": "It holds a chemical that sticks to your tongue.",
+   "scene": "zoom",
+   "a": "molecule",
+   "word": "sticks",
+   "tag": "CYNARIN"
+  },
+  {
+   "text": "There, it blocks the sensors that taste sweet things.",
+   "scene": "stamp",
+   "a": "emoji:👅",
+   "word": "blocks",
+   "stamp": "BLOCKED"
+  },
+  {
+   "text": "Then you take a sip of water, and it washes off.",
+   "scene": "pair",
+   "a": "glass of water",
+   "word": "washes",
+   "b": "emoji:👅",
+   "op": ">"
+  },
+  {
+   "text": "The sensors jump back on, all at once.",
+   "scene": "stamp",
+   "a": "light bulb",
+   "word": "jump",
+   "stamp": "ON"
+  },
+  {
+   "text": "Your brain thinks that means sugar.",
+   "scene": "zoom",
+   "a": "brain",
+   "word": "sugar",
+   "tag": "SUGAR?"
+  },
+  {
+   "text": "It does not work on everyone, so try it at dinner.",
+   "scene": "hero",
+   "a": "plate",
+   "word": "dinner",
+   "tag": "TRY IT"
+  }
+ ]
+}

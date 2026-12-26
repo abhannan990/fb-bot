@@ -252,3 +252,29 @@ factory | tpl-h-cubitt-treadmill | The Treadmill Was Invented as a Punishment
 factory | tpl-h-donald-scan | A Baby Scanner Began With a Piece of Steak
 factory | tpl-h-cumming-bend | The Bend in Your Toilet Stops the Stink
 factory | tpl-h-tap-valve | Why Your Tap Bangs When You Shut It Fast
+markets | tpl-m-reynolds-quadrillion | PayPal Made Him Worth $92 Quadrillion
+markets | tpl-m-morgan-scratch | TV Asked Him to Act Out His Win. He Won Again
+markets | tpl-m-tew-pixels | He Sold a Web Page One Dot at a Time
+markets | tpl-m-dahl-petrock | A Rock in a Box Made Him a Millionaire
+markets | tpl-m-fisher-atocha | He Hunted One Sunken Ship for 16 Years
+markets | tpl-m-hope-moon | This Man Sells Land on the Moon
+football | tpl-f-bent-beachball | A Beach Ball Scored a Premier League Goal
+football | tpl-f-kiessling-net | He Missed the Goal, and It Still Counted
+football | tpl-f-milla-dance | A Phone Call Turned a Retired Man Into a Star
+football | tpl-f-batista-56 | Sent Off After 56 Seconds at a World Cup
+football | tpl-f-sore-two-days | Why Your Legs Hurt Two Days After a Match
+football | tpl-f-boot-blister | What New Football Boots Do to Your Heel
+cooking | tpl-c-bentz-filter | She Fixed Bad Coffee With School Paper
+cooking | tpl-c-crane-lifesavers | Why Life Savers Candy Has a Hole
+cooking | tpl-c-mege-margarine | An Emperor Held a Contest to Replace Butter
+cooking | tpl-c-artichoke-sweet | This Vegetable Makes Plain Water Taste Sweet
+cooking | tpl-c-kidney-beans | Five Raw Kidney Beans Can Make You Ill
+cooking | tpl-c-poppy-test | A Poppy Seed Bagel Can Fail a Drug Test
+factory | tpl-h-dyson-5127 | He Failed 5,126 Times to Build a Vacuum
+factory | tpl-h-rubik-month | Rubik Took a Month to Solve His Own Cube
+factory | tpl-h-einthoven-ecg | The First Heart Test Used Three Buckets
+factory | tpl-h-forssmann-heart | He Pushed a Tube Into His Own Heart
+factory | tpl-h-bowerman-waffle | A Waffle Iron Changed Your Running Shoes
+factory | tpl-h-jacuzzi-son | The Jacuzzi Was Built for a Sick Little Boy
+markets | tpl-m-norton-emperor-v2 | He Went Broke, Then Printed His Own Money
+cooking | tpl-c-brearley-knife-v2 | A Gun Problem Gave You Shiny Knives

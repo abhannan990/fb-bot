@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-h-einthoven-ecg",
+ "channel": "factory",
+ "title": "The First Heart Test Used Three Buckets",
+ "description": "In the early 1900s Willem Einthoven recorded the heart's electricity with a very thin silver-coated quartz string between magnets. Patients put both arms and the left leg in buckets of salt water. The machine weighed about 600 pounds and needed five people. He won the 1924 Nobel Prize.\n\nHave you ever had a heart test?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "ecg",
+  "willem einthoven",
+  "heart",
+  "how it works"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 262,
+  "mode": "major",
+  "bpm": 108
+ },
+ "story": "How did we first draw a heartbeat? -> the heart makes tiny electric signals -> hands and foot go in salt water -> a hair-thin string wobbles -> a 600 lb machine becomes a watch",
+ "beats": [
+  {
+   "text": "To test your heart, you once sat with your arms in buckets.",
+   "scene": "swap",
+   "a": "heart",
+   "word": "heart",
+   "b": "emoji:🪣",
+   "label": "WHY THE BUCKETS?"
+  },
+  {
+   "text": "Every heartbeat makes a tiny bit of electricity.",
+   "scene": "zoom",
+   "a": "heart",
+   "word": "electricity",
+   "tag": "TINY SPARK"
+  },
+  {
+   "text": "Around nineteen hundred, Willem Einthoven wanted to draw it.",
+   "scene": "hero",
+   "a": "pencil",
+   "word": "draw",
+   "tag": "EINTHOVEN"
+  },
+  {
+   "text": "Both arms and one leg went into salty water.",
+   "scene": "count",
+   "a": "emoji:🪣",
+   "word": "salty",
+   "n": 3,
+   "tag": "SALT WATER"
+  },
+  {
+   "text": "The water carried the signal to a string thinner than a hair.",
+   "scene": "pair",
+   "a": "glass of water",
+   "word": "string",
+   "b": "metal coil",
+   "op": ">"
+  },
+  {
+   "text": "With each beat, the string wobbled.",
+   "scene": "stamp",
+   "a": "metal coil",
+   "word": "wobbled",
+   "stamp": "WOBBLE"
+  },
+  {
+   "text": "The machine weighed as much as a piano, and needed five people.",
+   "scene": "zoom",
+   "a": "emoji:🎹",
+   "word": "piano",
+   "tag": "600 POUNDS"
+  },
+  {
+   "text": "Today, some watches can do it on your wrist.",
+   "scene": "hero",
+   "a": "emoji:⌚",
+   "word": "wrist",
+   "tag": "YOUR WRIST"
+  }
+ ]
+}

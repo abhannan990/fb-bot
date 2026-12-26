@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-f-bent-beachball",
+ "channel": "football",
+ "title": "A Beach Ball Scored a Premier League Goal",
+ "description": "On 17 October 2009 Darren Bent's shot for Sunderland hit a beach ball that had been thrown on from the Liverpool fans' end, and went past the keeper. It finished 1-0. Under the rules, play should have stopped for a drop ball because an outside object got in the way.\n\nFair goal or not?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "darren bent",
+  "beach ball goal",
+  "premier league",
+  "football story"
+ ],
+ "look": "ember",
+ "music": {
+  "root": 233,
+  "mode": "major",
+  "bpm": 114
+ },
+ "story": "Can a beach ball score? -> Sunderland v Liverpool 2009 -> Bent's shot hits a beach ball -> keeper goes the wrong way -> the goal should not have counted",
+ "beats": [
+  {
+   "text": "The keeper faced two balls, and he chased the wrong one.",
+   "scene": "swap",
+   "a": "football",
+   "word": "two",
+   "b": "emoji:🏐",
+   "label": "WHICH BALL?"
+  },
+  {
+   "text": "In two thousand nine, Sunderland played Liverpool.",
+   "scene": "hero",
+   "a": "goal",
+   "word": "sunderland",
+   "tag": "SUNDERLAND"
+  },
+  {
+   "text": "A fan had thrown a red beach ball onto the pitch.",
+   "scene": "zoom",
+   "a": "emoji:🎈",
+   "word": "thrown",
+   "tag": "BEACH BALL"
+  },
+  {
+   "text": "Darren Bent took a shot, and it smacked right into it.",
+   "scene": "stamp",
+   "a": "football",
+   "word": "smacked",
+   "stamp": "SMACK"
+  },
+  {
+   "text": "The real ball bounced one way. The beach ball went the other.",
+   "scene": "pair",
+   "a": "football",
+   "word": "other",
+   "b": "emoji:🏐",
+   "op": "VS"
+  },
+  {
+   "text": "The keeper was fooled, and it was a goal.",
+   "scene": "hero",
+   "a": "goal",
+   "word": "goal",
+   "tag": "ONE NIL"
+  },
+  {
+   "text": "The rules said play should have stopped.",
+   "scene": "stamp",
+   "a": "rule book",
+   "word": "stopped",
+   "stamp": "STOP"
+  },
+  {
+   "text": "But the referee let it count, and Sunderland won by that one goal.",
+   "scene": "hero",
+   "a": "emoji:🏆",
+   "word": "count",
+   "tag": "IT COUNTED"
+  }
+ ]
+}

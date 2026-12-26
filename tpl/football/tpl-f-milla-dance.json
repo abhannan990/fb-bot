@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-f-milla-dance",
+ "channel": "football",
+ "title": "A Phone Call Turned a Retired Man Into a Star",
+ "description": "Roger Milla had stopped playing for Cameroon when President Paul Biya asked him to return for the 1990 World Cup. He scored four goals there at 38 and danced at the corner flag. In 1994 he scored against Russia at 42, the oldest World Cup scorer at that time.\n\nWho is the best older player you have seen?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "roger milla",
+  "cameroon",
+  "world cup",
+  "football story"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 220,
+  "mode": "major",
+  "bpm": 102
+ },
+ "story": "Can you be a star after you retire? -> Milla quits Cameroon at 36 -> the president calls -> four goals at 38 -> he scores again at 42",
+ "beats": [
+  {
+   "text": "One phone call made a retired player a World Cup star.",
+   "scene": "swap",
+   "a": "phone",
+   "word": "phone",
+   "b": "emoji:🏆",
+   "label": "BACK AT 38?"
+  },
+  {
+   "text": "Roger Milla had stopped playing for Cameroon.",
+   "scene": "hero",
+   "a": "emoji:👋",
+   "word": "stopped",
+   "tag": "RETIRED"
+  },
+  {
+   "text": "Then, in nineteen ninety, the president of his country called.",
+   "scene": "zoom",
+   "a": "phone",
+   "word": "president",
+   "tag": "PRESIDENT"
+  },
+  {
+   "text": "He asked Milla to come back, and Milla said yes.",
+   "scene": "stamp",
+   "a": "green tick",
+   "word": "yes",
+   "stamp": "YES"
+  },
+  {
+   "text": "At thirty-eight, he scored four goals.",
+   "scene": "count",
+   "a": "football",
+   "word": "four",
+   "n": 4,
+   "tag": "4 GOALS"
+  },
+  {
+   "text": "After each one, he danced at the corner flag.",
+   "scene": "hero",
+   "a": "emoji:🕺",
+   "word": "danced",
+   "tag": "THE DANCE"
+  },
+  {
+   "text": "Four years later, he played at the World Cup again.",
+   "scene": "pair",
+   "a": "calendar",
+   "word": "again",
+   "b": "goal",
+   "op": ">"
+  },
+  {
+   "text": "He scored at forty-two, the oldest anyone had ever done it.",
+   "scene": "stamp",
+   "a": "emoji:👑",
+   "word": "oldest",
+   "stamp": "AGE 42"
+  }
+ ]
+}

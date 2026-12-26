@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-h-rubik-month",
+ "channel": "factory",
+ "title": "Rubik Took a Month to Solve His Own Cube",
+ "description": "In 1974 Erno Rubik, a teacher in Budapest, built a cube whose parts could turn without falling apart. After mixing it up he needed about a month to put it right. It has around 43 quintillion positions, yet any of them can be solved in 20 moves or fewer.\n\nWhat is your best time?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "rubiks cube",
+  "erno rubik",
+  "puzzle",
+  "inventions"
+ ],
+ "look": "night",
+ "music": {
+  "root": 208,
+  "mode": "minor",
+  "bpm": 101
+ },
+ "story": "Could the inventor solve it? -> Rubik builds a block with moving parts in 1974 -> he twists it and gets lost -> 43 quintillion positions -> about a month later he solves it -> any cube needs 20 moves at most",
+ "beats": [
+  {
+   "text": "The man who made this puzzle could not solve it.",
+   "scene": "swap",
+   "a": "wooden crate",
+   "word": "man",
+   "b": "emoji:🧩",
+   "label": "HE GOT STUCK?"
+  },
+  {
+   "text": "In nineteen seventy-four, Erno Rubik taught in Hungary.",
+   "scene": "hero",
+   "a": "school desk",
+   "word": "taught",
+   "tag": "MR RUBIK"
+  },
+  {
+   "text": "He wanted a cube with parts that turn but never fall apart.",
+   "scene": "zoom",
+   "a": "wooden crate",
+   "word": "turn",
+   "tag": "IT TURNS"
+  },
+  {
+   "text": "He coloured the sides and gave it a few twists.",
+   "scene": "pair",
+   "a": "colour pencils",
+   "word": "coloured",
+   "b": "wooden crate",
+   "op": "+"
+  },
+  {
+   "text": "Then he could not get the colours back.",
+   "scene": "stamp",
+   "a": "emoji:🧩",
+   "word": "back",
+   "stamp": "OOPS"
+  },
+  {
+   "text": "There are more than forty-three quintillion ways to mix it.",
+   "scene": "count",
+   "a": "emoji:🟥",
+   "word": "quintillion",
+   "n": 36,
+   "tag": "SO MANY"
+  },
+  {
+   "text": "It took him about a month to solve it.",
+   "scene": "hero",
+   "a": "calendar",
+   "word": "month",
+   "tag": "ONE MONTH"
+  },
+  {
+   "text": "Yet any mixed cube needs only twenty moves.",
+   "scene": "stamp",
+   "a": "green tick",
+   "word": "twenty",
+   "stamp": "20 MOVES"
+  }
+ ]
+}

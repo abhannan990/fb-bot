@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-h-forssmann-heart",
+ "channel": "factory",
+ "title": "He Pushed a Tube Into His Own Heart",
+ "description": "In 1929 German doctor Werner Forssmann slid a thin tube about 60 cm through a vein in his arm until it reached his heart, then had an X-ray taken to prove it. He lost a job over it. In 1956 he shared the Nobel Prize, and tubes like this now help treat hearts every day. Never try this.\n\nBrave or crazy?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "werner forssmann",
+  "heart catheter",
+  "medical history",
+  "how it works"
+ ],
+ "look": "steel",
+ "music": {
+  "root": 196,
+  "mode": "major",
+  "bpm": 115
+ },
+ "story": "Can you reach a beating heart without cutting the chest? -> bosses say no -> Forssmann tricks a nurse -> slides 60 cm of tube up his arm vein -> walks to the X-ray -> Nobel Prize 1956",
+ "beats": [
+  {
+   "text": "This doctor pushed a tube into his own beating heart.",
+   "scene": "swap",
+   "a": "metal coil",
+   "word": "doctor",
+   "b": "heart",
+   "label": "INTO HIS HEART?"
+  },
+  {
+   "text": "In nineteen twenty-nine, Werner Forssmann had a wild idea.",
+   "scene": "hero",
+   "a": "light bulb",
+   "word": "idea",
+   "tag": "FORSSMANN"
+  },
+  {
+   "text": "A vein in your arm is a road that leads to your heart.",
+   "scene": "pair",
+   "a": "emoji:💪",
+   "word": "road",
+   "b": "heart",
+   "op": ">"
+  },
+  {
+   "text": "His boss said no, so he did it in secret.",
+   "scene": "stamp",
+   "a": "red x",
+   "word": "no",
+   "stamp": "NO"
+  },
+  {
+   "text": "He slid the tube in, sixty centimetres deep.",
+   "scene": "zoom",
+   "a": "metal coil",
+   "word": "sixty",
+   "tag": "60 CM"
+  },
+  {
+   "text": "Then he walked to the X-ray room to prove it.",
+   "scene": "hero",
+   "a": "emoji:🩻",
+   "word": "walked",
+   "tag": "X-RAY"
+  },
+  {
+   "text": "There it was, inside his heart. Later, he lost his job.",
+   "scene": "stamp",
+   "a": "heart",
+   "word": "inside",
+   "stamp": "IT WORKED"
+  },
+  {
+   "text": "In nineteen fifty-six, he won the Nobel Prize for it.",
+   "scene": "hero",
+   "a": "emoji:🏅",
+   "word": "nobel",
+   "tag": "NOBEL"
+  }
+ ]
+}

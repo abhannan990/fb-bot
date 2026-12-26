@@ -1,0 +1,79 @@
+{
+ "reel": "tpl-h-bowerman-waffle",
+ "channel": "factory",
+ "title": "A Waffle Iron Changed Your Running Shoes",
+ "description": "Around 1971 Bill Bowerman, a running coach in Oregon and co-founder of Nike, wanted a sole that gripped without metal spikes. He tried rubber in his wife's waffle iron and ruined it. The idea led to the Waffle Trainer in 1974, a big early hit for Nike.\n\nWhat is under your shoes right now?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "nike",
+  "bill bowerman",
+  "waffle trainer",
+  "inventions"
+ ],
+ "look": "lime",
+ "music": {
+  "root": 247,
+  "mode": "minor",
+  "bpm": 122
+ },
+ "story": "Why do trainers have bumpy soles? -> metal spikes tear up the track -> Bowerman looks at a waffle at breakfast -> pours rubber in the iron and ruins it -> grippy light soles for Nike",
+ "beats": [
+  {
+   "text": "Breakfast gave your running shoes their bumps.",
+   "scene": "swap",
+   "a": "emoji:🧇",
+   "word": "breakfast",
+   "b": "emoji:👟",
+   "label": "WAFFLE SHOES?"
+  },
+  {
+   "text": "Bill Bowerman was a running coach in America.",
+   "scene": "hero",
+   "a": "stopwatch",
+   "word": "coach",
+   "tag": "THE COACH"
+  },
+  {
+   "text": "He wanted shoes that grip without metal spikes.",
+   "scene": "stamp",
+   "a": "emoji:👟",
+   "word": "spikes",
+   "stamp": "NO SPIKES"
+  },
+  {
+   "text": "Then, around nineteen seventy-one, he looked hard at a waffle.",
+   "scene": "zoom",
+   "a": "emoji:🧇",
+   "word": "waffle",
+   "tag": "LOOK HERE"
+  },
+  {
+   "text": "What if those squares were made of rubber?",
+   "scene": "pair",
+   "a": "emoji:🧇",
+   "word": "rubber",
+   "b": "tyre",
+   "op": "+"
+  },
+  {
+   "text": "So he put rubber in his wife's waffle iron.",
+   "scene": "hero",
+   "a": "frying pan",
+   "word": "iron",
+   "tag": "HER IRON"
+  },
+  {
+   "text": "The iron was ruined.",
+   "scene": "stamp",
+   "a": "frying pan",
+   "word": "ruined",
+   "stamp": "RUINED"
+  },
+  {
+   "text": "But the bumpy sole was light and gripped well, and it helped make Nike huge.",
+   "scene": "hero",
+   "a": "emoji:👟",
+   "word": "bumpy",
+   "tag": "THE SOLE"
+  }
+ ]
+}

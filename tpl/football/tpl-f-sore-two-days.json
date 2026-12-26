@@ -1,0 +1,80 @@
+{
+ "reel": "tpl-f-sore-two-days",
+ "channel": "football",
+ "title": "Why Your Legs Hurt Two Days After a Match",
+ "description": "Muscle soreness that arrives late is called DOMS. Sprinting, stopping and landing cause very small damage in the muscle fibres. The repair work brings swelling and makes nerves sensitive, usually worst one to three days later. It is not caused by leftover lactic acid, which clears within about an hour or two.\n\nWhich stairs did you regret the most?\n\nAnimated explainer (3D animation and AI voice, simplified).",
+ "tags": [
+  "sore muscles",
+  "doms",
+  "football science",
+  "your body"
+ ],
+ "look": "ocean",
+ "music": {
+  "root": 208,
+  "mode": "minor",
+  "bpm": 116
+ },
+ "story": "Why does the pain come late? -> hard stops and sprints make tiny tears -> the body sends fluid and repair cells -> swelling peaks at 1-3 days -> muscle comes back stronger",
+ "beats": [
+  {
+   "text": "You feel fine after the match, then two days later you can hardly walk.",
+   "scene": "swap",
+   "a": "football",
+   "word": "match",
+   "b": "emoji:🦵",
+   "label": "WHY SO LATE?"
+  },
+  {
+   "text": "Every sprint and hard stop makes tiny tears in your muscles.",
+   "scene": "zoom",
+   "a": "muscle fibres",
+   "word": "tears",
+   "tag": "TINY TEARS"
+  },
+  {
+   "text": "At first, you barely notice.",
+   "scene": "hero",
+   "a": "emoji:👍",
+   "word": "barely",
+   "tag": "FEELS FINE"
+  },
+  {
+   "text": "Then your body sends in a repair crew.",
+   "scene": "count",
+   "a": "emoji:🔧",
+   "word": "repair",
+   "n": 12,
+   "tag": "REPAIR"
+  },
+  {
+   "text": "Extra fluid moves in, and the muscle swells a little.",
+   "scene": "stamp",
+   "a": "muscle fibres",
+   "word": "swells",
+   "stamp": "SWOLLEN"
+  },
+  {
+   "text": "Your nerves get touchy, so even stairs hurt.",
+   "scene": "pair",
+   "a": "brain",
+   "word": "stairs",
+   "b": "emoji:😖",
+   "op": ">"
+  },
+  {
+   "text": "It is worst after one to three days.",
+   "scene": "hero",
+   "a": "calendar",
+   "word": "worst",
+   "tag": "DAY 2"
+  },
+  {
+   "text": "Then it fades, and the muscle is ready for more.",
+   "scene": "stamp",
+   "a": "emoji:💪",
+   "word": "ready",
+   "stamp": "STRONGER"
+  }
+ ]
+}
