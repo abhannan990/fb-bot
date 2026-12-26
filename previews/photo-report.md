@@ -1,34 +1,27 @@
 # Photos and logos for upcoming matches
 
-Checked 2026-12-25 13:37 UTC. To fix a missing photo, put a picture named after the player (e.g. `finn-allen.jpg`) in `assets/players/`. To fix a missing logo, put `team-name.png` in `assets/logos/`.
+Checked 2026-12-26 12:54 UTC. To fix a missing photo, put a picture named after the player (e.g. `finn-allen.jpg`) in `assets/players/`. To fix a missing logo, put `team-name.png` in `assets/logos/`.
 
 ## Australia v New Zealand
 Starts 2026-12-25T23:30:00Z
 
 Missing logos: New Zealand tour of Australia 2026/27 (tournament)
-- Australia: 11/13 photos. Missing: Michael Neser, Mitchell Swepson
-- New Zealand: 12/14 photos. Missing: Jacob Duffy, Matthew Fisher
-
-## Sydney Sixers v Brisbane Heat
-Starts 2026-12-26T07:05:00Z
-
-Logos: all found
-- Sydney Sixers: 2/12 photos. Missing: Ben Dwarshuis, Hayden Kerr, Jack Edwards, Jafer Chohan, Jake Scott, Joel Davies, Jordan Silk, Josh Philippe, Lachlan Shaw, Sean Abbott
-- Brisbane Heat: squad not named yet
+- Australia: 9/11 photos. Missing: Jake Weatherald, Todd Murphy
+- New Zealand: 11/11 photos
 
 ## South Africa v England
 Starts 2026-12-26T08:00:00Z
 
 Missing logos: England tour of South Africa 2026/27 (tournament)
-- South Africa: 13/22 photos. Missing: Anrich Nortje, Eathan Bosch, Lhuan-dre Pretorius, Marco Jansen, Marques Ackerman, Nqobani Mokoena, Simon Harmer, Wiaan Mulder, Zubayr Hamza
-- England: 3/11 photos. Missing: Asa Tribe, Ben Duckett, Dan Lawrence, Emilio Gay, Gus Atkinson, Harry Brook, Jofra Archer, Jordan Cox
+- South Africa: 5/11 photos. Missing: Marques Ackerman, David Bedingham, Wiaan Mulder, Marco Jansen, Anrich Nortje, Dane Paterson
+- England: 3/11 photos. Missing: Emilio Gay, Ben Duckett, Jamie Smith, Harry Brook, Dan Lawrence, Jordan Cox, Gus Atkinson, Jofra Archer
 
 ## Perth Scorchers v Melbourne Stars
 Starts 2026-12-26T10:15:00Z
 
 Logos: all found
-- Perth Scorchers: 11/13 photos. Missing: Lance Morris, Mahli Beardman
-- Melbourne Stars: squad not named yet
+- Perth Scorchers: 10/12 photos. Missing: Lance Morris, Mahli Beardman
+- Melbourne Stars: 4/12 photos. Missing: Sam Harper, Thomas Rogers, Hilton Cartwright, Jamie Overton, Blake Macdonald, Matthew Spoors, Liam Hatcher, Macalister Wright
 
 ## South Africa Women v India Women
 Starts 2026-12-26T16:00:00Z
@@ -49,5 +42,12 @@ Starts 2026-12-27T13:30:00Z
 
 Missing logos: Sri Lanka tour of India 2026/27 (tournament)
 - India: 12/22 photos. Missing: Abhishek Sharma, Axar Patel, Naman Dhir, Prince Yadav, Shivam Dube, Shreyas Iyer, Tilak Varma, Vaibhav Sooryavanshi, Varun Chakravarthy, Washington Sundar
-- Sri Lanka: 9/18 photos. Missing: Asitha Fernando (not searched yet), Avishka Fernando (not searched yet), Eshan Malinga (not searched yet), Kamindu Mendis (not searched yet), Lahiru Udara (not searched yet), Nuwan Thushara (not searched yet), Sineth Jayawardena (not searched yet), Tharindu Ratnayake (not searched yet), Vijayakanth Viyaskanth (not searched yet)
+- Sri Lanka: 9/18 photos. Missing: Asitha Fernando, Avishka Fernando, Eshan Malinga, Kamindu Mendis, Lahiru Udara, Nuwan Thushara, Sineth Jayawardena, Tharindu Ratnayake, Vijayakanth Viyaskanth
+
+## Brisbane Heat v Adelaide Strikers
+Starts 2026-12-28T08:15:00Z
+
+Logos: all found
+- Brisbane Heat: 1/12 photos. Missing: Bevon Jacobs, Gurinder Sandhu (not searched yet), Hugh Weibgen (not searched yet), Jack Wildermuth (not searched yet), Jimmy Peirson (not searched yet), Marnus Labuschagne (not searched yet), Max Bryant (not searched yet), Nathan McSweeney (not searched yet), Spencer Johnson (not searched yet), Thomas Balkin (not searched yet), Tim Robinson (not searched yet)
+- Adelaide Strikers: 4/13 photos. Missing: Harry Nielsen (not searched yet), Jason Sangha (not searched yet), Jerrssis Wadia (not searched yet), Lachlan Bangs (not searched yet), Lloyd Pope (not searched yet), Mackenzie Harvey (not searched yet), Mark Chapman (not searched yet), Matthew Short (not searched yet), Nathan McAndrew (not searched yet)
 

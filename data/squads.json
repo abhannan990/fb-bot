@@ -40,6 +40,8 @@
   "Cameron Green",
   "Corey Rocchiccioli",
   "Jack Clayton",
+  "Jake Weatherald",
+  "Josh Hazlewood",
   "Josh Inglis",
   "Matt Renshaw",
   "Michael Neser",
@@ -48,6 +50,7 @@
   "Pat Cummins",
   "Scott Boland",
   "Steven Smith",
+  "Todd Murphy",
   "Travis Head"
  ],
  "Bangladesh": [
@@ -62,6 +65,20 @@
   "Tanzid Hasan",
   "Taskin Ahmed",
   "Towhid Hridoy"
+ ],
+ "Brisbane Heat": [
+  "Bevon Jacobs",
+  "Gurinder Sandhu",
+  "Hugh Weibgen",
+  "Jack Wildermuth",
+  "Jimmy Peirson",
+  "Marnus Labuschagne",
+  "Max Bryant",
+  "Nathan McSweeney",
+  "Spencer Johnson",
+  "Thomas Balkin",
+  "Tim Robinson",
+  "Tom Curran"
  ],
  "Desert Vipers": [
   "Andries Gous",
@@ -106,6 +123,7 @@
   "Emilio Gay",
   "Gus Atkinson",
   "Harry Brook",
+  "Jamie Smith",
   "Joe Root",
   "Jofra Archer",
   "Jordan Cox",
@@ -229,6 +247,20 @@
   "Tom Rogers",
   "Will Sutherland"
  ],
+ "Melbourne Stars": [
+  "Blake Macdonald",
+  "Craig Overton",
+  "Finn Allen",
+  "Glenn Maxwell",
+  "Hilton Cartwright",
+  "Jamie Overton",
+  "Liam Hatcher",
+  "Macalister Wright",
+  "Matthew Spoors",
+  "Peter Siddle",
+  "Sam Harper",
+  "Thomas Rogers"
+ ],
  "New Zealand": [
   "Daryl Mitchell",
   "Devon Conway",
@@ -311,6 +343,8 @@
   "Anrich Nortje",
   "Bjorn Fortuin",
   "Connor Esterhuizen",
+  "Dane Paterson",
+  "David Bedingham",
   "Dewald Brevis",
   "Donovan Ferreira",
   "Eathan Bosch",
@@ -326,6 +360,7 @@
   "Sinethemba Qeshile",
   "Temba Bavuma",
   "Tiaan van Vuuren",
+  "Tony de Zorzi",
   "Tristan Stubbs",
   "Wiaan Mulder",
   "Zubayr Hamza"
@@ -370,6 +405,7 @@
  ],
  "Sydney Sixers": [
   "Ben Dwarshuis",
+  "Chris Jordan",
   "Hayden Kerr",
   "Jack Edwards",
   "Jafer Chohan",
