@@ -1,0 +1,61 @@
+{
+ "title": "He Played Top-Level Football at 50",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Fifty candles on his cake, and still a top footballer.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Stanley Matthews trained early every single morning.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Many players smoked back then. He never did.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "And on Mondays, he ate nothing at all.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "In nineteen fifty-six, he won the very first Ballon d'Or, at forty-one.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Nine years later, just after turning fifty, he played his last league match.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "His team won.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And in his whole career, he was never booked once.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
