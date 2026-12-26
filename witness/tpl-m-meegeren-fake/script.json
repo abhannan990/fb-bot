@@ -1,0 +1,61 @@
+{
+ "title": "He Sold a Fake Painting to a Nazi Boss",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A fake painting cost a Nazi leader a fortune.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Han van Meegeren copied the style of an old Dutch master.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Hermann Goering wanted one, and traded over a hundred paintings for it.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "After the war, Han was arrested for selling a national treasure.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So he told them the truth. It was fake.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Nobody believed him.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So he painted a new one, while they watched.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Being a faker saved him.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
