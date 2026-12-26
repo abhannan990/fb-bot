@@ -4,7 +4,7 @@ const W = 720, H = 1280, DPR = window.devicePixelRatio || 1;
 const cv = document.getElementById('c'); cv.width = W * DPR; cv.height = H * DPR; const g = cv.getContext('2d');
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ss = x => { x = clamp(x); return x * x * (3 - 2 * x); }, eout = x => 1 - Math.pow(1 - clamp(x), 3), lerp = (a, b, k) => a + (b - a) * k, seg = (t, a, b) => clamp((t - a) / (b - a));
 const img = s => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = s; }), json = s => fetch(s).then(r => r.json());
-const NM = ['couple','macys','ship','boat','boat2','deck','boats'];
+const NM = ['couple','ship','boat','sink'];
 const [SH, TL, ...IMS] = await Promise.all([json('src/shots.json'), json('src/timeline.json'), ...NM.map(n => img('assets/' + n + '.jpg'))]); const IM = Object.fromEntries(NM.map((n, i) => [n, IMS[i]]));
 await document.fonts.load('900 52px Sans', 'A$4'); await document.fonts.load('600 90px Play', 'A$4');
 const B = SH.beats.map(b => b.start), D = SH.beats.map(b => b.dur), END = B.at(-1) + D.at(-1); window.DURATION = END;
@@ -67,13 +67,13 @@ const LV = (i, t) => { const l = LEVEL[i] - 26 * seg(t, B[i], B[i] + D[i]) + 10 
 const cut = (t, a) => ss(seg(t, a - 0.12, a + 0.12)); const sway = t => Math.sin(t * 0.8) * 0.006;
 const S = [
   (t, v, q) => { photo('couple', lerp(1.0, 1.10, q), 0.48, 0.38, 505, -0.015 + sway(t)); return 0.12; },
-  (t, v, q) => { photo('couple', 1.85 + 0.10 * q, 0.61, 0.45, 560, sway(t)); const a = cut(t, tHus); if (a) photo('couple', 1.95 + 0.10 * q, 0.34, 0.31, 540, sway(t), a); const b = cut(t, tMacy + 0.1); if (b) photo('macys', 1.04 + 0.05 * q, 0.5, 0.45, 520, sway(t), b); return 0.55; },
-  (t, v, q) => { photo('ship', 1.06 + 0.10 * q, 0.42, 0.45, 520, 0.02 + 0.05 * q); const a = cut(t, tBoat - 0.15); if (a) photo('boat', 1.05 + 0.06 * q, 0.5, 0.45, 560, 0.02 + sway(t), a); const b = cut(t, T(2, 'would') - 0.1); if (b) photo('couple', 2.1 + 0.12 * q, 0.61, 0.45, 570, 0.03 + sway(t), b); return 0; },
+  (t, v, q) => { photo('couple', 1.85 + 0.10 * q, 0.61, 0.45, 560, sway(t)); const a = cut(t, tHus); if (a) photo('couple', 1.95 + 0.10 * q, 0.34, 0.31, 540, sway(t), a); return 0.55; },
+  (t, v, q) => { photo('ship', 1.0 + 0.10 * q, 0.70, 0.52, 620, 0.01 + sway(t)); const c = cut(t, T(2, 'went') - 0.05); if (c) photo('sink', 1.02 + 0.10 * q, 0.62, 0.42, 560, 0.02 + sway(t), c); const a = cut(t, tBoat - 0.15); if (a) photo('boat', 1.0 + 0.08 * q, 0.42, 0.5, 580, 0.02 + sway(t), a); const b = cut(t, T(2, 'would') - 0.1); if (b) photo('couple', 2.1 + 0.12 * q, 0.61, 0.45, 570, 0.03 + sway(t), b); return 0; },
   (t, v, q) => { photo('couple', lerp(1.05, 1.42, ss(q)), 0.48, 0.38, lerp(520, 560, q), 0.045 + sway(t)); return 0.25; },
-  (t, v, q) => { photo('couple', lerp(1.5, 1.68, q), 0.60, 0.60, 620, 0.055 + sway(t)); const a = cut(t, tMaid + 0.35); if (a) photo('boat2', 1.05 + 0.07 * q, 0.5, 0.45, 560, 0.03 + sway(t), a); return 0; },
-  (t, v, q) => { photo('deck', 1.05 + 0.10 * q, 0.5, 0.5, 520, 0.075 + sway(t)); return 0; },
-  (t, v, q) => { photo('boats', 1.05 + 0.10 * q, 0.5, 0.45, 520, sway(t)); return 0.3; },
-  (t, v, q) => { photo('macys', 1.10 + 0.08 * q, 0.5, 0.45, 520, sway(t)); const a = cut(t, tChose - 0.15); if (a) photo('couple', 1.0 + 0.03 * (t - tChose), 0.48, 0.38, 505, sway(t), a); return lerp(0.5, 0.25, a); },
+  (t, v, q) => { photo('couple', lerp(1.5, 1.68, q), 0.60, 0.58, 670, 0.055 + sway(t)); const a = cut(t, tMaid + 0.35); if (a) photo('boat', 1.55 + 0.10 * q, 0.30, 0.45, 580, 0.03 + sway(t), a); return 0; },
+  (t, v, q) => { photo('sink', 1.75 + 0.25 * q, 0.60, 0.30, 500, 0.06 + sway(t)); return 0; },
+  (t, v, q) => { photo('boat', 1.95 - 0.35 * q, 0.62, 0.5, 560, sway(t)); return 0.3; },
+  (t, v, q) => { photo('couple', 1.65 + 0.06 * q, 0.34, 0.33, 540, sway(t)); const a = cut(t, tChose - 0.15); if (a) photo('couple', 1.0 + 0.03 * (t - tChose), 0.48, 0.38, 505, sway(t), a); return lerp(0.5, 0.25, a); },
 ];
 const TI = [
   t => { title([['She could leave', 84], ['the Titanic.', 84]], 44, 1.6 * seg(t, -0.5, 0.15), 1 - seg(t, tStay0 - 0.45, tStay0 - 0.25)); title([['She stayed.', 128, GOLD]], 62, seg(t, tStay0 - 0.25, tStay0 + 0.1) * 1.6); },
