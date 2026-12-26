@@ -1,0 +1,2 @@
+{"file": "tpl-c-cardini-caesar.mp4", "dur": 22.75, "fps": 24.0, "frames": 546, "res_med": -0.61, "soft_frac": 0.011, "luma_med": 139.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.72, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 5.76, "first_s_cut": false, "shots": 14, "avg_shot_s": 1.62, "flicker_max": 17.9, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -14.7, "pass": true}
+PASS tpl-c-cardini-caesar.mp4

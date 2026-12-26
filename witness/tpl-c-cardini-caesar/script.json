@@ -1,0 +1,61 @@
+{
+ "title": "Caesar Salad Has Nothing to Do With Rome",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "No Roman emperor ever ate a Caesar salad.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It is named after Caesar Cardini, who ran a restaurant in Mexico.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "On a busy holiday in nineteen twenty-four, guests ate almost everything.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The kitchen was nearly empty.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The story goes that he grabbed what was left.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Lettuce, egg, cheese and oil went into one big bowl.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The guests loved it.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "A dish made from leftovers now has the name of an emperor.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
