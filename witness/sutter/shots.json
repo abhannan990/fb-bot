@@ -1,0 +1,60 @@
+{
+ "story": "sutter",
+ "res": [
+  720,
+  1280
+ ],
+ "fps": 24,
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 3
+  },
+  {
+   "shot": 1,
+   "start": 3.0,
+   "dur": 4.5
+  },
+  {
+   "shot": 2,
+   "start": 7.5,
+   "dur": 4.5
+  },
+  {
+   "shot": 3,
+   "start": 12.0,
+   "dur": 3.5
+  },
+  {
+   "shot": 4,
+   "start": 15.5,
+   "dur": 2
+  },
+  {
+   "shot": 5,
+   "start": 17.5,
+   "dur": 3.5
+  },
+  {
+   "shot": 6,
+   "start": 21.0,
+   "dur": 4.5
+  },
+  {
+   "shot": 7,
+   "start": 25.5,
+   "dur": 2.5
+  },
+  {
+   "shot": 8,
+   "start": 28.0,
+   "dur": 5
+  },
+  {
+   "shot": 9,
+   "start": 33.0,
+   "dur": 3
+  }
+ ]
+}

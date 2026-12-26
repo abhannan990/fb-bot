@@ -1,0 +1,77 @@
+{
+ "title": "Gold on His Land Made Him Poor",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "They found gold on his land. And it ruined him.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "John Sutter owned fifty thousand acres in California, and twenty thousand cattle.",
+   "at": 3.0,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In January 1848, a worker brought him some yellow flakes. He tested them. Real gold.",
+   "at": 7.5,
+   "post": 0.05,
+   "say": "In January, eighteen forty-eight, a worker brought him some yellow flakes. He tested them. Real gold."
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Sutter asked his men to keep it secret for six weeks.",
+   "at": 12.0,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It leaked in two.",
+   "at": 15.5,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "His workers ran off to dig. Even the cook.",
+   "at": 17.5,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Then strangers camped all over his land, and his herds disappeared.",
+   "at": 21.0,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "By 1852, he was bankrupt.",
+   "at": 25.5,
+   "post": 0.05,
+   "say": "By eighteen fifty-two, he was bankrupt."
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "He asked Congress to pay him back. They went home without a vote. Two days later, he died.",
+   "at": 28.0,
+   "post": 0.05
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "All that gold. And it ruined him.",
+   "at": 33.0,
+   "post": 0.45
+  }
+ ]
+}
