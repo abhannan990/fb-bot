@@ -1,0 +1,61 @@
+{
+ "title": "The Treadmill Was Invented as a Punishment",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A gym machine you pay for was once a prison punishment.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In eighteen eighteen, William Cubitt wanted to keep prisoners busy.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He built a giant wheel covered in steps.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Step up, the wheel turns, and the step sinks away.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So you climb, but never get anywhere.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Some prisoners did it for six hours a day.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Some wheels ground corn, and some did nothing at all.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Britain gave it up, and later we put it in the gym.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
