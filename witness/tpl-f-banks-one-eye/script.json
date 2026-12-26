@@ -1,0 +1,61 @@
+{
+ "title": "The One-Eyed Goalkeeper Voted the Best",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "One eye was all this goalkeeper had, and he was voted the best.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Gordon Banks won the World Cup with England.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Six years later, a car crash took the sight in his right eye.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Two eyes help you judge how far away a ball is.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So he retired.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "But in nineteen seventy-seven, he tried again in America.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He let in just twenty-nine goals in twenty-six games.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "He was named goalkeeper of the year.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}

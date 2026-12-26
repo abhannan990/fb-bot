@@ -1,0 +1,2 @@
+{"file": "tpl-f-banks-one-eye.mp4", "dur": 22.75, "fps": 24.0, "frames": 546, "res_med": -0.66, "soft_frac": 0.099, "luma_med": 137.8, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.76, "noisy_frac": 0.015, "still_run_s": 0.08, "first_s_motion": 5.72, "first_s_cut": true, "shots": 14, "avg_shot_s": 1.62, "flicker_max": 17.1, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -15.1, "pass": true}
+PASS tpl-f-banks-one-eye.mp4
