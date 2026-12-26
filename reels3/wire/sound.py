@@ -113,7 +113,7 @@ def shing(t, d=0.4, g=0.10):      # coils sliding over each other
 def pop(t, g=0.12): put(fx, chime(1760, 0.35), max(0, t), g * 0.6); put(fx, wh(2.31, 0.15), max(0, t), g * 1.3)
 def cash(t, g=0.10): put(fx, chime(2637, 0.7), t, g); put(fx, chime(3520, 0.6), t + 0.05, g * 0.8); put(fx, wh(2.31, 0.2), t, g * 1.6)
 def horn(t, f, sec, g):      # sad little slide down
-    x = np.arange(int(sec * SR)) / SR; fr = f * 2 ** (-x / sec * 0.6); p = 2 * np.pi * np.cumsum(fr) / SR; put(fx, st(sum(np.sin(p * h) / h for h in range(1, 6)) * np.sin(np.pi * np.minimum(1, x / sec)) ** 0.6), t, g)
+    x = np.arange(int(sec * SR)) / SR; fr = f * 2 ** (-x / sec * 0.6); p = 2 * np.pi * np.cumsum(fr) / SR; put(fx, st(sum(np.sin(p * h) / h for h in range(1, 6)) * np.abs(np.sin(np.pi * np.minimum(1, x / sec))) ** 0.6), t, g)
 def steps3(t0, k3):      # the spring walks down three steps
     for i in range(3): shing(t0 + i * k3, k3 * 0.8, 0.11); thump(t0 + (i + 1) * k3 - 0.04, 0.34); boing(t0 + (i + 1) * k3 - 0.02, 300 - 40 * i, 0.10)
 for i in range(4): thump(0.05 + i * 0.17, 0.2)
@@ -127,7 +127,7 @@ t = t400 + 0.1
 while t < tDol + 0.2: pop(t, 0.07); t += 0.13
 cash(tDol - 0.05); coins(tDol, tDol + 0.5, 0.05)
 shing(t60, 0.5, 0.07); horn(tCr - 0.45, 520, 0.8, 0.07); thump(tCr + 0.1, 0.6)
-put(fx, noise(max(0.8, B[5] - tRic + 0.3), 80, 420, lambda x: np.sin(np.pi * np.minimum(1, x * 1.1)) ** 0.7), tRic - 0.35, 0.24)
+put(fx, noise(max(0.8, B[5] - tRic + 0.3), 80, 420, lambda x: np.abs(np.sin(np.pi * np.minimum(1, x * 1.1))) ** 0.7), tRic - 0.35, 0.24)
 thump(tQuit - 0.45, 0.4); put(fx, wh(2.31, 0.3), tSong - 0.45, 0.35)
 for i, m in enumerate((79, 76, 79, 84, 79, 76, 72)): put(fx, toy(m), tSong - 0.3 + i * 0.15, 0.10)
 for i in range(4): boing(tOver - 0.1 + i * 0.28, 320, 0.08, sec=0.24)

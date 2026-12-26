@@ -53,7 +53,7 @@ def coins(t0, t1, g=0.05):
     t = t0
     while t < t1: put(fx, chime(2400 + 900 * rng.random(), 0.25), t, g); t += 0.07 + 0.05 * rng.random()
 def punch(t, g=0.1): put(fx, wh(2.31, 0.2), t, g); put(fx, TK, t + 0.01, g)   # time card punched out
-TLD = json.load(open(os.path.join(REPO, 'previews/witness/bear/v31/timeline.json')))['lines']
+TLD = json.load(open(os.path.join(REPO, 'previews/witness/bear/v31p/timeline.json')))['lines']
 def WT(word, i, f):   # global time of a spoken word inside beat i (same rule as src/main.js)
     for L in TLD:
         if L['start'] < B[i] - 0.05 or L['start'] >= B[i] + DU[i]: continue
@@ -138,7 +138,7 @@ pop(T(6, 'stand')); pop(T(6, 'wave') - .1); pop(T(6, 'talk')); put(fx, growl, B[
 hit(T(7, 'hit'), .45); pop(T(7, 'which') - .1); pop(T(7, 'colour') - .15); pop(T(7, 'brown') - .25); put(fx, grunt, T(7, 'a'), .25)
 pop(T(8, 'hump') - .1); feet(B[8], T(8, 'that'), .42, .3); put(fx, growl, T(8, 'that'), .6)
 pop(T(9, 'play') - .1); hit(B[9] + .15, .5); pop(T(9, 'stomach') - .3); pop(T(9, 'cover') - .1); f9 = T(9, 'fight') - .08
-for k in range(5): put(fx, noise(.20, 400, 3000, lambda q: np.sin(np.pi * q) ** 1.5), f9 + .1 + k * .34, .32)
+for k in range(5): put(fx, noise(.20, 400, 3000, lambda q: np.abs(np.sin(np.pi * q)) ** 1.5), f9 + .1 + k * .34, .32)
 n10, h10 = T(10, 'never') - .06, T(10, 'hit') - .1; feet(B[10], n10, .42, .3); pop(T(10, 'hump')); pop(T(10, 'dead') - .1); t = h10
 while t < B[11] - .3: whoosh(t + .42, .45); put(fx, wood[int(2.31 * SR):int(2.6 * SR)], t + .48, .7); t += .95
 put(fx, roar, h10 + .5, .45)
@@ -172,12 +172,12 @@ os.makedirs(os.path.join(ROOT, 'audio'), exist_ok=True)
 tmp = os.path.join(ROOT, 'audio')
 def wav(a, p): subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', p], input=np.clip(a, -1, 1).astype(np.float32).tobytes(), check=True)
 wav(fx, os.path.join(tmp, 'fx.wav')); wav(mus, os.path.join(tmp, 'mus.wav'))
-voice = os.path.join(REPO, 'previews/witness/bear/v31/voice.flac')   # voice 31 (Qwen3 British narrator)
+voice = os.path.join(REPO, 'previews/witness/bear/v31p/voice.flac')   # voice 31 (Qwen3 British narrator)
 # voice compressed + lifted; music ducks hard under it; fx duck lightly; loudness -14 LUFS
 # VOICE FIRST (person 21 Dec: music/fx drowned the voice): bed low + hard duck + 2.8 kHz dip; voice compressed and lifted
 WTS = os.environ.get('WTS', '1 1 1'); LN = '' if os.environ.get('NOLN') else ',loudnorm=I=-14:TP=-1.5:LRA=7'
-fc = ('[0:a]aformat=channel_layouts=stereo,volume=-7.6dB,apad,asplit=3[v][vk][vk2];[1:a]adelay=60:all=1,volume=0.205,equalizer=f=2800:t=q:w=1.2:g=-6[m0];[m0][vk]sidechaincompress=threshold=0.008:ratio=20:attack=5:release=450:makeup=1[md];'
-      '[2:a]adelay=60:all=1,volume=0.31,equalizer=f=2800:t=q:w=1.2:g=-4[f0];[f0][vk2]sidechaincompress=threshold=0.01:ratio=8:attack=5:release=300[fd];'
+fc = ('[0:a]aformat=channel_layouts=stereo,volume=-7.6dB,apad,asplit=3[v][vk][vk2];[1:a]adelay=60:all=1,volume=0.19,equalizer=f=2800:t=q:w=1.2:g=-6[m0];[m0][vk]sidechaincompress=threshold=0.008:ratio=20:attack=5:release=450:makeup=1[md];'
+      '[2:a]adelay=60:all=1,volume=0.265,equalizer=f=2800:t=q:w=1.2:g=-4[f0];[f0][vk2]sidechaincompress=threshold=0.01:ratio=8:attack=5:release=300[fd];'
       '[v]highpass=f=90,acompressor=threshold=0.06:ratio=4:attack=4:release=120:makeup=2.6,equalizer=f=3000:t=q:w=1.5:g=2[v2];'
       f'[md][fd][v2]amix=inputs=3:normalize=0:weights={WTS}{LN}[o]')
 OUT = os.environ.get('OUT', os.path.join(tmp, 'mix.wav'))

@@ -2,8 +2,8 @@
 python3 witness/bear/make.py times shots.json from the voice timeline."""
 import json, os
 H = os.path.dirname(os.path.abspath(__file__)); L = json.load(open(os.path.join(H, 'script31.json')))['lines']
-TL = os.path.join(H, '..', '..', 'previews', 'witness', os.path.basename(H), 'v31', 'timeline.json'); q = lambda v: round(round(v * 24) / 24, 4)
-if os.path.exists(TL): tl = {l['id']: l for l in json.load(open(TL))['lines']}; S = [0.0] + [q(tl[l['id']]['start'] - 0.05) for l in L[1:]]; end = q(tl[L[-1]['id']]['end'] + 1.4)
+TL = os.path.join(H, '..', '..', 'previews', 'witness', os.path.basename(H), 'v31p', 'timeline.json'); q = lambda v: round(round(v * 24) / 24, 4)
+if os.path.exists(TL): tl = {l['id']: l for l in json.load(open(TL))['lines']}; S = [0.0] + [q(tl[l['id']]['start'] - 0.05) for l in L[1:]]; end = q(tl[L[-1]['id']]['end'] + 1.6)
 else:
     S, t = [], 0.0
     for l in L: S.append(q(t)); t += len(l['text'].split()) / 3.15 + 0.3

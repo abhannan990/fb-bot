@@ -1,11 +1,11 @@
-"""witness/bear/shots.json + previews/witness/bear/v31/timeline.json -> reels3/wild/src/timing.js
+"""witness/bear/shots.json + previews/witness/bear/v31p/timeline.json -> reels3/wild/src/timing.js
 2-word captions (reference format). Without a timeline, word times are estimated from script.json.
 python3 reels3/grizzly/tools/gen_timing.py"""
 import json, os, re
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REPO = os.path.dirname(os.path.dirname(R))
 S = json.load(open(os.path.join(REPO, 'witness/bear/shots.json')))
 B = [[b['start'], round(b['start'] + b['dur'], 4)] for b in S['beats']]
-TL = os.path.join(REPO, 'previews/witness/bear/v31/timeline.json')
+TL = os.path.join(REPO, 'previews/witness/bear/v31p/timeline.json')
 if os.path.exists(TL):
     lines = json.load(open(TL))['lines']; src = 'voice timeline'
 else:
