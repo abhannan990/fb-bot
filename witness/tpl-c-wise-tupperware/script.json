@@ -1,0 +1,55 @@
+{
+ "title": "She Made Tupperware Famous, Then Got Fired",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Plastic boxes sat in shops, and almost nobody bought them.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Brownie Wise knew why. People had to see the lid work.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So she sold them at parties, in people's homes.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "They sold so well that the shops lost them.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "She was the first woman on the cover of Business Week.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then in nineteen fifty-eight, the boss pushed her out.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "She owned no shares, and left with thirty thousand dollars.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
