@@ -1,0 +1,3 @@
+blob 9c4f3bbc8b-e45fed2e-r previews/reels3/goldman-cart.mp4
+{"file": "goldman-cart.mp4", "dur": 33.04, "fps": 24.0, "frames": 793, "res_med": -0.85, "soft_frac": 0.0, "luma_med": 129.9, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 5.87, "noisy_frac": 1.0, "still_run_s": 0.04, "first_s_motion": 2.97, "first_s_cut": false, "shots": 10, "avg_shot_s": 3.3, "flicker_max": 13.0, "ui_text_frac": 0.102, "text_cut_frac": 0.038, "lufs": -13.8, "start_db": -14.1, "pass": true}
+PASS goldman-cart.mp4
