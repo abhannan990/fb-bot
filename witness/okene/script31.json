@@ -1,0 +1,64 @@
+{
+ "title": "Trapped 3 Days in an Air Bubble Under the Sea",
+ "duration": 26.2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A diver searches a sunken tugboat for bodies. Then a hand grabs him.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In 2013, this tugboat flipped over off the coast of Nigeria and sank a hundred feet.",
+   "at": 3.4,
+   "post": 0.05,
+   "say": "In twenty thirteen, this tugboat flipped over off the coast of Nigeria and sank a hundred feet."
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Twelve men were aboard. The cook, Harrison Okene, was trapped in a small cabin.",
+   "at": 7.0,
+   "post": 0.05,
+   "say": "Twelve men were aboard. The cook, Harrison Okeneh, was trapped in a small cabin."
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But the boat was upside down, so a bubble of air was stuck at the top.",
+   "at": 10.4,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "For almost three days, he waited in cold, black water, with one bottle of Coke.",
+   "at": 13.6,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then, a light. Divers had come for the bodies. He grabbed a hand.",
+   "at": 17.2,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The diver thought he was a corpse. Then he heard, he is alive!",
+   "at": 20.2,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Of twelve men, Harrison was the only one who came home.",
+   "at": 23.2,
+   "post": 0.05
+  }
+ ]
+}
