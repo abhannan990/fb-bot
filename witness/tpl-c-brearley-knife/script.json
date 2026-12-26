@@ -1,0 +1,61 @@
+{
+ "title": "A Gun Problem Gave You Shiny Knives",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Your fork is shiny because of a problem with guns.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In nineteen thirteen, Harry Brearley wanted steel for better gun barrels.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He mixed in a metal called chromium.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then he tried to mark it with strong acid.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The acid did almost nothing.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He lived in a city of knife makers, so he tried lemon and vinegar.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Still no stains.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "That steel is in your kitchen drawer today.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}

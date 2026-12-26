@@ -1,0 +1,4 @@
+{"file": "tpl-c-brearley-knife.mp4", "dur": 21.5, "fps": 24.0, "frames": 516, "res_med": -0.67, "soft_frac": 0.047, "luma_med": 131.0, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.78, "noisy_frac": 0.014, "still_run_s": 0.04, "first_s_motion": 7.63, "first_s_cut": true, "shots": 11, "avg_shot_s": 1.95, "flicker_max": 22.2, "ui_text_frac": 0.0, "text_cut_frac": 0.07, "lufs": -14.2, "start_db": -14.3, "pass": false}
+FAIL tpl-c-brearley-knife.mp4
+  - FAIL TEXT CUT OFF at the frame edge in 7% of frames (words/banners run off screen)
+  - warn FLICKER: brightness jump 22.2 without a cut
