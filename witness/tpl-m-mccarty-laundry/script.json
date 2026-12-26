@@ -1,0 +1,55 @@
+{
+ "title": "She Washed Clothes and Gave Away $150,000",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Dirty laundry paid for strangers to go to college.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Oseola McCarty left school as a child, to care for her sick aunt.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "She washed other people's clothes for most of her life.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "She had no car, and walked everywhere.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Every spare coin went into the bank.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "At eighty-seven, she gave a university about one hundred and fifty thousand dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It paid for students to get the schooling she missed.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
