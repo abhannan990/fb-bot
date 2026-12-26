@@ -1,0 +1,47 @@
+# Animal Shorts (reels3/wild): push reels3/wild/job.json -> the picture is rendered in parts on several runners -> one artifact per part.
+# job.json: {"story": "moose", "n": 10, "only": []}   (only = part numbers to do again; empty = all)
+name: wild-render
+on:
+  push:
+    paths: ["reels3/wild/job.json"]
+permissions: { contents: read }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { idx: "${{ steps.p.outputs.idx }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "reels3/wild/job.json", sparse-checkout-cone-mode: false }
+      - id: p
+        run: python3 -c "import json;j=json.load(open('reels3/wild/job.json'));print('idx='+json.dumps(j.get('only') or list(range(j['n']))))" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { i: "${{ fromJson(needs.plan.outputs.idx) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            reels3/wild
+            reels3/lib/mocap
+            reels3/mhreal/assets/bvh
+            previews/mh/real_dad.glb
+            witness/*/shots.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: tools
+        run: |
+          cd reels3/wild && rm -f node_modules && npm i -q --no-save three@0.187.0 @fontsource/montserrat@5.3.1 playwright@1.63.0
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: render
+        env: { DPR: "1.5", ANIM_BROWSER: chrome, GL: swiftshader }
+        run: |
+          cd reels3/wild; mkdir -p /tmp/out
+          read F T < <(python3 -c "
+          import json,math; j=json.load(open('job.json')); b=json.load(open('../../witness/'+j['story']+'/shots.json'))['beats'][-1]; N=math.ceil((b['start']+b['dur'])*24); i=${{ matrix.i }}; n=j['n']
+          print(round((i*N//n+.01)/24,4), round(((i+1)*N//n+.01)/24,4))")
+          node render.mjs video /tmp/out/p${{ matrix.i }}.mp4 24 $F $T 2>&1 | grep -v "GL Driver"
+      - uses: actions/upload-artifact@v4
+        with: { name: "seg-${{ matrix.i }}", path: "/tmp/out/*.mp4", retention-days: 5, compression-level: 0 }
