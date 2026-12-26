@@ -1,18 +1,26 @@
 [
  {
   "n": 0,
-  "q": "File:US $2 obverse-high.jpg",
-  "title": "File:US $2 obverse-high.jpg",
+  "q": "File:RMS Titanic 3.jpg",
+  "title": "File:RMS Titanic 3.jpg",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:US_$2_obverse-high.jpg",
-  "credit": "MikeSwanson"
+  "page": "https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg",
+  "credit": "Francis Godolphin Osbourne Stuart"
  },
  {
   "n": 1,
-  "q": "File:US $2 obverse.jpg",
-  "title": "File:US $2 obverse.jpg",
+  "q": "File:Titanic lifeboat.jpg",
+  "title": "File:Titanic lifeboat.jpg",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:US_$2_obverse.jpg",
-  "credit": ""
+  "page": "https://commons.wikimedia.org/wiki/File:Titanic_lifeboat.jpg",
+  "credit": "Louis Ogden"
+ },
+ {
+  "n": 2,
+  "q": "File:St\u00f6wer Titanic.jpg",
+  "title": "File:St\u00f6wer Titanic.jpg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:St%C3%B6wer_Titanic.jpg",
+  "credit": "Willy St\u00f6wer"
  }
 ]
