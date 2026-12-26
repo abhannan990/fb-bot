@@ -1,0 +1,61 @@
+{
+ "title": "What an Ice Bath Does to Your Legs",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Hot legs, straight into ice, right after the match.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Ninety minutes of running leaves your muscles sore.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Icy water makes your blood vessels squeeze tight.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "It also numbs the nerves that shout pain.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So tomorrow, your legs feel fresher.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "But there is a catch.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Do it after every gym session, and your muscles can grow less.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Ice helps you play again soon, not get stronger.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
