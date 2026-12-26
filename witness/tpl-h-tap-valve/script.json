@@ -1,0 +1,61 @@
+{
+ "title": "Why Your Tap Bangs When You Shut It Fast",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Shut a tap fast, and your walls can go bang.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The water in your pipes is heavy, and it is moving.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Think of a long train behind that tap.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Close it slowly, and the train rolls to a stop.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Slam it shut, and the train crashes.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "A shock runs back through the water, and shakes the pipe.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Plumbers call it water hammer.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So turn the tap gently, and your walls stay quiet.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
