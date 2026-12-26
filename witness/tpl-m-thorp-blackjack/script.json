@@ -1,0 +1,55 @@
+{
+ "title": "The Maths Teacher Who Beat the Casinos",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Simple counting helped a maths teacher beat the casino.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Edward Thorp noticed that used cards do not come back right away.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "When many high cards are left, the player has a better chance.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So he counted, and only bet big at the right moment.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "With a gambler's money, he won eleven thousand dollars in one weekend.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then he put the secret in a book.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "After that, he sometimes had to play in a false beard.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
