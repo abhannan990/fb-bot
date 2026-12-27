@@ -68,6 +68,16 @@
 | cricket.json | tpl-c-cardini-caesar | PASS |  |
 | cricket.json | tpl-c-liquorice-heart | PASS |  |
 | cricket.json | tpl-c-wise-tupperware | PASS |  |
+| cricket.json | tpl-c-albius-vanilla | PASS |  |
+| cricket.json | tpl-c-artichoke-sweet | PASS |  |
+| cricket.json | tpl-c-bentz-filter | PASS |  |
+| cricket.json | tpl-c-brearley-knife-v2 | PASS |  |
+| cricket.json | tpl-c-crane-lifesavers | PASS |  |
+| cricket.json | tpl-c-kidney-beans | PASS |  |
+| cricket.json | tpl-c-mege-margarine | PASS |  |
+| cricket.json | tpl-c-pizza-burn | PASS |  |
+| cricket.json | tpl-c-polar-liver | PASS |  |
+| cricket.json | tpl-c-poppy-test | PASS |  |
 | factory.json | gum-v3 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.7 s |
 | factory.json | bolt | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.27 s |
 | factory.json | sneeze | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN |
@@ -183,6 +193,12 @@
 | football.json | tpl-f-ice-bath | PASS |  |
 | football.json | tpl-f-matthews-fifty | PASS |  |
 | football.json | tpl-f-spit-drink | PASS |  |
+| football.json | tpl-f-batista-56 | PASS |  |
+| football.json | tpl-f-bent-beachball | PASS |  |
+| football.json | tpl-f-boot-blister | PASS |  |
+| football.json | tpl-f-kiessling-net | PASS |  |
+| football.json | tpl-f-milla-dance | PASS |  |
+| football.json | tpl-f-sore-two-days | PASS |  |
 | markets.json | cash-v2 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 38.12 s |
 | markets.json | burn-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.0 s |
 | markets.json | shred-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; TEXT CUT OFF at the frame edge in 7% of frames (words/banners run off screen); NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.0 s |
@@ -257,6 +273,13 @@
 | markets.json | tpl-m-mccarty-laundry | PASS |  |
 | markets.json | tpl-m-meegeren-fake | PASS |  |
 | markets.json | tpl-m-thorp-blackjack | PASS |  |
+| markets.json | tpl-m-dahl-petrock | PASS |  |
+| markets.json | tpl-m-fisher-atocha | PASS |  |
+| markets.json | tpl-m-hope-moon | PASS |  |
+| markets.json | tpl-m-livermore-crash | PASS |  |
+| markets.json | tpl-m-morgan-scratch | PASS |  |
+| markets.json | tpl-m-reynolds-quadrillion | PASS |  |
+| markets.json | tpl-m-tew-pixels | PASS |  |
 | military-hold.json | sherman-iwo-wood-nails | PASS |  |
 | military-hold.json | sherman-spare-track-armour | PASS |  |
 | military-hold.json | sherman-lucky-iwo-jima | PASS |  |
@@ -357,6 +380,7 @@
 | rich-or-broke.json | walker-mansion | PASS |  |
 | rich-or-broke.json | slinky-betty | PASS |  |
 | rich-or-broke.json | goldman-cart | PASS |  |
+| rich-or-broke.json | worgl-money | PASS |  |
 | whatif.json | cherry-v1 | FAIL | SOFT/BLURRY; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 39.43 s |
 | whatif.json | egg-v1 | FAIL | SOFT/BLURRY; TEXT UNDER SHORTS BUTTONS; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 40.5 s |
 | whatif.json | soda-v1 | FAIL | SOFT/BLURRY; WEAK HOOK; NO BLUNDER REVIEW; NO CLIP SCAN; LENGTH 40.8 s |
@@ -430,6 +454,12 @@
 | whatif.json | tpl-h-johnson-soaker | PASS |  |
 | whatif.json | tpl-h-morgan-hood | PASS |  |
 | whatif.json | tpl-h-tap-valve | PASS |  |
+| whatif.json | tpl-h-bowerman-waffle | PASS |  |
+| whatif.json | tpl-h-dyson-5127 | PASS |  |
+| whatif.json | tpl-h-einthoven-ecg | PASS |  |
+| whatif.json | tpl-h-forssmann-heart | PASS |  |
+| whatif.json | tpl-h-jacuzzi-son | PASS |  |
+| whatif.json | tpl-h-rubik-month | PASS |  |
 | queue.json | money-race | FAIL | WEAK HOOK; NO BLUNDER REVIEW; LOUDNESS -20.3 LUFS (want -14) |
 | queue.json | ball-escape | FAIL | NO BLUNDER REVIEW; LOUDNESS -18.3 LUFS (want -14) |
 | queue.json | glass-puzzle | PASS |  |

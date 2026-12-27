@@ -1,3 +1,4 @@
+blob 8a54724d2f-ef3cb243-r previews/reels3/tpl-m-tew-pixels.mp4
 {"file": "tpl-m-tew-pixels.mp4", "dur": 22.79, "fps": 24.0, "frames": 547, "res_med": -0.77, "soft_frac": 0.033, "luma_med": 118.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.75, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 7.2, "first_s_cut": true, "shots": 11, "avg_shot_s": 2.07, "flicker_max": 22.5, "ui_text_frac": 0.005, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -15.3, "pass": true}
 PASS tpl-m-tew-pixels.mp4
   - warn FLICKER: brightness jump 22.5 without a cut

@@ -1,3 +1,4 @@
+blob 1b7795d10e-ef3cb243-r previews/reels3/tpl-c-brearley-knife-v2.mp4
 {"file": "tpl-c-brearley-knife-v2.mp4", "dur": 21.5, "fps": 24.0, "frames": 516, "res_med": -0.61, "soft_frac": 0.012, "luma_med": 133.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.79, "noisy_frac": 0.012, "still_run_s": 0.04, "first_s_motion": 7.62, "first_s_cut": true, "shots": 11, "avg_shot_s": 1.95, "flicker_max": 22.2, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -14.3, "pass": true}
 PASS tpl-c-brearley-knife-v2.mp4
   - warn FLICKER: brightness jump 22.2 without a cut

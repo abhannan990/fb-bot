@@ -1,3 +1,4 @@
+blob 5950436eea-ef3cb243-r previews/reels3/tpl-m-fisher-atocha.mp4
 {"file": "tpl-m-fisher-atocha.mp4", "dur": 25.33, "fps": 24.0, "frames": 608, "res_med": -0.69, "soft_frac": 0.118, "luma_med": 102.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.71, "noisy_frac": 0.0, "still_run_s": 0.21, "first_s_motion": 8.04, "first_s_cut": true, "shots": 15, "avg_shot_s": 1.69, "flicker_max": 29.3, "ui_text_frac": 0.059, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -16.1, "pass": true}
 PASS tpl-m-fisher-atocha.mp4
   - warn FLICKER: brightness jump 29.3 without a cut

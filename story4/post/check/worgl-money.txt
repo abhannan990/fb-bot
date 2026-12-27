@@ -1,3 +1,3 @@
-blob a3130da71a-36d6d5b5-r previews/reels3/worgl-money.mp4
+blob a3130da71a-ef3cb243-r previews/reels3/worgl-money.mp4
 {"file": "worgl-money.mp4", "dur": 32.54, "fps": 24.0, "frames": 781, "res_med": -0.86, "soft_frac": 0.008, "luma_med": 110.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 1.66, "noisy_frac": 0.001, "still_run_s": 0.04, "first_s_motion": 7.75, "first_s_cut": false, "shots": 17, "avg_shot_s": 1.91, "flicker_max": 9.9, "ui_text_frac": 0.054, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -14.4, "pass": true}
 PASS worgl-money.mp4

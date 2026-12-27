@@ -1,3 +1,4 @@
+blob 2bc25c7f3a-ef3cb243-r previews/reels3/tpl-m-hope-moon.mp4
 {"file": "tpl-m-hope-moon.mp4", "dur": 23.79, "fps": 24.0, "frames": 571, "res_med": -0.69, "soft_frac": 0.021, "luma_med": 137.4, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.69, "noisy_frac": 0.0, "still_run_s": 0.08, "first_s_motion": 5.52, "first_s_cut": false, "shots": 10, "avg_shot_s": 2.38, "flicker_max": 25.1, "ui_text_frac": 0.01, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -14.9, "pass": true}
 PASS tpl-m-hope-moon.mp4
   - warn FLICKER: brightness jump 25.1 without a cut
