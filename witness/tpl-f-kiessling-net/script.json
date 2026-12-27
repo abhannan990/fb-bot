@@ -1,0 +1,61 @@
+{
+ "title": "He Missed the Goal, and It Still Counted",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "He missed the goal, and they gave it to him anyway.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In twenty thirteen, Stefan Kiessling headed the ball in a German league game.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It went wide, and he turned away, upset.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But then the ball was lying inside the net.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The side of the net had a hole in it.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The ball had slipped in from the outside.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Nobody checked in time, so the referee gave the goal.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "His team won by one, thanks to a hole in a net.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}

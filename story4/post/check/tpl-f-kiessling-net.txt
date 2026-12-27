@@ -1,0 +1,3 @@
+{"file": "tpl-f-kiessling-net.mp4", "dur": 22.25, "fps": 24.0, "frames": 534, "res_med": -0.67, "soft_frac": 0.112, "luma_med": 140.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.71, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 3.96, "first_s_cut": true, "shots": 10, "avg_shot_s": 2.23, "flicker_max": 24.2, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.1, "start_db": -14.9, "pass": true}
+PASS tpl-f-kiessling-net.mp4
+  - warn FLICKER: brightness jump 24.2 without a cut
