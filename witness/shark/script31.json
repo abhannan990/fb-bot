@@ -1,0 +1,82 @@
+{
+ "title": "This Shark Is Warning You. Look at the Fins.",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A shark is swimming straight at you. You have seconds to read it. Don't look at its teeth. Look at its fins.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Fins out flat, swimming slow and smooth? It is only curious. Most sharks take a look, and leave.",
+   "at": 5.1,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But if the fins point down, and the back is hunched, that is a threat.",
+   "at": 10.1,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "It is telling you that you are too close. Next, it may swim away. Or it may bite.",
+   "at": 15.1,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So do not splash. And never turn your back.",
+   "at": 20.1,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Look it in the eye. Move away slowly, and keep watching it.",
+   "at": 25.1,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Is there a rock? Put your back against it. Now it can only come from the front.",
+   "at": 30.1,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And if it attacks anyway, hit it on the nose. Use your camera, or anything you have.",
+   "at": 35.1,
+   "post": 0.05
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "If it bites, do not play dead. That does not work on a shark. Claw at its eyes and its gills.",
+   "at": 40.1,
+   "post": 0.05
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "Then get out of the water, fast. It can come back.",
+   "at": 45.1,
+   "post": 0.05
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "So remember. Fins flat, stay calm. Fins down, back away.",
+   "at": 50.1,
+   "post": 0.05
+  }
+ ]
+}
