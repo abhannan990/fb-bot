@@ -1,0 +1,25 @@
+name: Jungle vlog voice
+# Push tools/jungle/voice.py on claude/jungle-vlog. No secrets used; takes stay in 5-day artifacts; posts nothing.
+on:
+  push:
+    branches: ["claude/jungle-vlog"]
+    paths: ["tools/jungle/voice.py"]
+permissions: { contents: read }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: { kind: [hushed, raw], seed: [2, 5, 11] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/jungle }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get install -qq -y sox > /dev/null || true
+      - run: pip install -q qwen-tts==0.1.1 faster-whisper torch torchaudio --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: python tools/jungle/voice.py ${{ matrix.kind }} ${{ matrix.seed }} out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "voice-${{ matrix.kind }}-${{ matrix.seed }}", path: out, retention-days: 5, if-no-files-found: ignore }
