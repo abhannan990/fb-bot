@@ -1,0 +1,61 @@
+{
+ "title": "A Poppy Seed Bagel Can Fail a Drug Test",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This bagel can make you fail a drug test.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Poppy seeds come from the same plant that gives us morphine.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The seeds can carry tiny traces of it on the outside.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "It is far too little to feel anything.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But a test can still find it in your pee.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "People kept failing by mistake, so America changed the rule.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "In nineteen ninety-eight, the limit went up almost seven times.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Now one bagel is far less likely to cause trouble.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
