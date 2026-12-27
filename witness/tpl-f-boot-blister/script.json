@@ -1,0 +1,61 @@
+{
+ "title": "What New Football Boots Do to Your Heel",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "New boots can tear your skin apart from the inside.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The stiff heel grips the top layer of your skin.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But when you run, your bone keeps sliding underneath.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The skin is pulled both ways, again and again.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Soon the layers split, and there is a gap.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Your body fills that gap with clear fluid.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That bubble is a cushion for the new skin below.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So do not pop it. It is your own plaster.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
