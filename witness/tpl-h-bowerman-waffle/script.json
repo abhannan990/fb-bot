@@ -1,0 +1,61 @@
+{
+ "title": "A Waffle Iron Changed Your Running Shoes",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Breakfast gave your running shoes their bumps.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Bill Bowerman was a running coach in America.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He wanted shoes that grip without metal spikes.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then, around nineteen seventy-one, he looked hard at a waffle.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "What if those squares were made of rubber?",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So he put rubber in his wife's waffle iron.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The iron was ruined.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "But the bumpy sole was light and gripped well, and it helped make Nike huge.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
