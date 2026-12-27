@@ -1,0 +1,39 @@
+# New realistic look (Blender Cycles): push reels3/darktank/job.json {"n": 36, "spp": 14, "frames": "all"} -> frames as artifacts dk-0..n. Never uploads anywhere.
+name: darktank-render
+on:
+  push:
+    paths: ["reels3/darktank/job.json"]
+permissions: { contents: read }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { parts: "${{ steps.p.outputs.parts }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "/reels3/darktank/", sparse-checkout-cone-mode: false }
+      - id: p
+        run: echo "parts=$(python3 -c 'import json; print(json.dumps(list(range(json.load(open("reels3/darktank/job.json"))["n"]))))')" >> $GITHUB_OUTPUT
+  render:
+    needs: plan
+    strategy: { fail-fast: false, matrix: { part: "${{ fromJson(needs.plan.outputs.parts) }}" } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "/reels3/darktank/\n/story3/assets/sketchfab/panzer4.glb", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 > /dev/null) || true
+          pip install -q "bpy==5.3.1" numpy
+          mkdir -p /tmp/fr; cd reels3/darktank
+          # every machine takes frames p, p+n, p+2n... ; the three-panel scene needs three pictures only
+          read SPP FR <<< $(python3 - <<'PY'
+          import json; j = json.load(open('job.json')); T = json.load(open('timeline.json')); N = round(T[-1][1] * 24); a, b = (round(x * 24) for x in T[7])
+          f = [i for i in range(N) if not a <= i < b] + [a + 2, a + 26, a + 50] if j['frames'] == 'all' else eval(j['frames']); print(j['spp'], str(f[${{ matrix.part }}::j['n']]).replace(' ', ''))
+          PY
+          )
+          python scene.py -- "frames=$FR" o=/tmp/fr/f_ spp=$SPP 2>&1 | grep -E "^done|Error|Traceback|line "
+          test $(ls /tmp/fr/*.jpg | wc -l) -gt 0
+      - uses: actions/upload-artifact@v4
+        with: { name: "dk-${{ matrix.part }}", path: /tmp/fr, retention-days: 3 }
