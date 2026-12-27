@@ -1,0 +1,2 @@
+{"file": "tpl-c-polar-liver.mp4", "dur": 21.46, "fps": 24.0, "frames": 515, "res_med": -0.62, "soft_frac": 0.128, "luma_med": 135.2, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.71, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 5.11, "first_s_cut": true, "shots": 13, "avg_shot_s": 1.65, "flicker_max": 15.2, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -14.5, "pass": true}
+PASS tpl-c-polar-liver.mp4

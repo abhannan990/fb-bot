@@ -1,0 +1,61 @@
+{
+ "title": "The Dinner That Made Their Skin Peel Off",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "One dinner made these sailors' skin peel off.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Over four hundred years ago, a Dutch ship got stuck in Arctic ice.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The hungry crew cooked the liver of a polar bear.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Three men became terribly sick.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Gerrit de Veer wrote that they peeled from head to foot.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The liver was packed with vitamin A.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "A little keeps you healthy. That much is poison.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Luckily, all three men got better.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
