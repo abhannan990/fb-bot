@@ -1,0 +1,61 @@
+{
+ "title": "He Failed 5,126 Times to Build a Vacuum",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "He built this vacuum more than five thousand times.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "James Dyson's old vacuum kept losing its suck.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The bag was the problem. Dust blocked its tiny holes.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then he saw a sawmill spin the dust out of its air.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Spin air fast enough, and dirt is thrown to the side.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So he built a small one, and it failed. So did the next.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "For five years, he kept going.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Number five thousand, one hundred and twenty-seven worked.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
