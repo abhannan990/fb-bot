@@ -1,0 +1,61 @@
+{
+ "title": "Sent Off After 56 Seconds at a World Cup",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "His World Cup match lasted fifty-six seconds.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In nineteen eighty-six, Uruguay played Scotland.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Jose Batista ran in and kicked Gordon Strachan from behind.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The referee did not wait. He showed a red card.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Some fans had not even sat down yet.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Uruguay had to play almost the whole match with ten men.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "But Scotland could not score.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "So the team with ten men went through, and Scotland went home.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
