@@ -1,0 +1,61 @@
+{
+ "title": "This Man Sells Land on the Moon",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "You can buy the Moon from this man for about twenty dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In nineteen eighty, Dennis Hope said the Moon was his.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He even wrote to the United Nations to tell them.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "A space treaty says no country can own the Moon.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Hope says it never mentions people.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Space lawyers say he is wrong, and nobody can own it.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Yet he says millions of people have paid him.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "What they really own is a very nice piece of paper.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
