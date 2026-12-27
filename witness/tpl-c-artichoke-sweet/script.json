@@ -1,0 +1,61 @@
+{
+ "title": "This Vegetable Makes Plain Water Taste Sweet",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Eat this, and plain water tastes like sugar.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It is an artichoke, a big green flower bud.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It holds a chemical that sticks to your tongue.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "There, it blocks the sensors that taste sweet things.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then you take a sip of water, and it washes off.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The sensors jump back on, all at once.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Your brain thinks that means sugar.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "It does not work on everyone, so try it at dinner.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
