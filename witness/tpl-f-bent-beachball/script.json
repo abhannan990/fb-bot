@@ -1,0 +1,61 @@
+{
+ "title": "A Beach Ball Scored a Premier League Goal",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The keeper faced two balls, and he chased the wrong one.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In two thousand nine, Sunderland played Liverpool.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A fan had thrown a red beach ball onto the pitch.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Darren Bent took a shot, and it smacked right into it.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The real ball bounced one way. The beach ball went the other.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The keeper was fooled, and it was a goal.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The rules said play should have stopped.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "But the referee let it count, and Sunderland won by that one goal.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
