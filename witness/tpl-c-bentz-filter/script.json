@@ -1,0 +1,61 @@
+{
+ "title": "She Fixed Bad Coffee With School Paper",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Your coffee is clear because of a page from a school book.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Over a hundred years ago, coffee left gritty bits in your cup.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Melitta Bentz, a mother in Germany, was sick of it.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So she took a brass pot full of holes.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then she tore some blotting paper from her son's book.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "She poured hot water through, and the bits stayed behind.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "In nineteen oh eight, she got a patent.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Coffee filters still carry her first name, Melitta.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
