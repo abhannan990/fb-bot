@@ -1,0 +1,61 @@
+{
+ "title": "PayPal Made Him Worth $92 Quadrillion",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "His email said he was the richest man ever.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In twenty thirteen, Chris Reynolds opened his monthly PayPal statement.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It said he had ninety-two quadrillion dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "That was about a million times more than the richest billionaire.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He knew it had to be a mistake.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So he logged in to check.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "His real balance was zero.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "PayPal said sorry, and offered to give some money to a charity he picked.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}

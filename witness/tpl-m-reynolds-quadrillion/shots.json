@@ -1,0 +1,100 @@
+{
+ "story": "tpl-m-reynolds-quadrillion",
+ "res": [
+  720,
+  1280
+ ],
+ "canvas": [
+  1080,
+  1920
+ ],
+ "no_subs": true,
+ "fps": 24,
+ "end_card": 0.0,
+ "end_title": [
+  "",
+  ""
+ ],
+ "beats": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "dur": 2.4583
+  },
+  {
+   "shot": 1,
+   "start": 2.4583,
+   "dur": 3.8334
+  },
+  {
+   "shot": 2,
+   "start": 6.2917,
+   "dur": 3.0
+  },
+  {
+   "shot": 3,
+   "start": 9.2917,
+   "dur": 3.0833
+  },
+  {
+   "shot": 4,
+   "start": 12.375,
+   "dur": 1.7083
+  },
+  {
+   "shot": 5,
+   "start": 14.0833,
+   "dur": 1.375
+  },
+  {
+   "shot": 6,
+   "start": 15.4583,
+   "dur": 1.625
+  },
+  {
+   "shot": 7,
+   "start": 17.0833,
+   "dur": 5.4167
+  }
+ ],
+ "titles": [],
+ "sfx": {
+  "dies": [],
+  "dies_eng": [],
+  "air": [
+   [
+    0,
+    0
+   ],
+   [
+    22.5,
+    0
+   ]
+  ],
+  "crackle": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "chimes": [],
+  "pa": 999,
+  "sad": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "sad_end": 0.0,
+  "hope": [],
+  "fade_in": 0.05
+ }
+}
