@@ -1,0 +1,3 @@
+{"file": "tpl-h-jacuzzi-son.mp4", "dur": 23.5, "fps": 24.0, "frames": 564, "res_med": -0.62, "soft_frac": 0.032, "luma_med": 139.5, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.74, "noisy_frac": 0.0, "still_run_s": 0.17, "first_s_motion": 6.15, "first_s_cut": true, "shots": 15, "avg_shot_s": 1.57, "flicker_max": 19.5, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.4, "start_db": -15.8, "pass": true}
+PASS tpl-h-jacuzzi-son.mp4
+  - warn FLICKER: brightness jump 19.5 without a cut

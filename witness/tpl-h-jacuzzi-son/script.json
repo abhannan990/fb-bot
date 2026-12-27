@@ -1,0 +1,61 @@
+{
+ "title": "The Jacuzzi Was Built for a Sick Little Boy",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The hot tub was made for a little boy in pain.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Jacuzzi is a family name, and the family made water pumps.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Young Ken Jacuzzi had a disease in his joints.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Moving water at the hospital helped him.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "But he could only go there now and then.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So in nineteen forty-eight, his father built a pump for their bathtub.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It pushed out fast water, and rubbed his sore body.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Twenty years later, the family put the jets inside the tub.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
