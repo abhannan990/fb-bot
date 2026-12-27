@@ -1,0 +1,61 @@
+{
+ "title": "Rubik Took a Month to Solve His Own Cube",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The man who made this puzzle could not solve it.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In nineteen seventy-four, Erno Rubik taught in Hungary.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He wanted a cube with parts that turn but never fall apart.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He coloured the sides and gave it a few twists.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then he could not get the colours back.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "There are more than forty-three quintillion ways to mix it.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It took him about a month to solve it.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Yet any mixed cube needs only twenty moves.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
