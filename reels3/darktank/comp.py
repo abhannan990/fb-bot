@@ -46,17 +46,24 @@ for i, L in enumerate(WORDS):
         if x[-1] in '.,!?' or len(cur) == 3 or j == len(L) - 1: CAPS.append([cur[0][0], cur[-1][1], cur, i]); cur = []
 for a, b in zip(CAPS, CAPS[1:]): a[1] = min(b[0], a[1] + .30)
 def load(name): return np.asarray(Image.open(name).convert('RGB').resize((W, HH), Image.LANCZOS), np.float32) / 255
+_g = np.clip(1 - np.arange(HH, dtype=np.float32) / (HH * .43), 0, 1)[:, None, None] ** .8; DUSK = 1 - _g * (1 - np.array((.30, .46, .86), np.float32))  # night sky above, fire glow only at the horizon
+def grade(a, s):
+    if s in (4, 5, 6, 7, 8): a = a * DUSK
+    if s == 2: a = np.where(a > .38, .38 + (a - .38) * .42, a) * np.array((1.04, .97, .82), np.float32)
+    return np.clip(a, 0, 1) ** (.66 if s > 3 else .73) * 1.05  # night, but readable on a phone in daylight
 def glow(a, inf, tank=1, k=1.):
     for x, y, z in inf['win'][tank]:
         if z > 0 and -.3 < x < 1.3: s = max(5.6, 26 / z * 1.2); spot(a, x * W, (1 - y) * HH, s, (.80, 1, .62), .92 * k if z > 6 else .25); spot(a, x * W, (1 - y) * HH, max(26, 300 / z), GRN, .17 * k)
 def finish(a, t, inf):
     fl = inf['flash']; r = rain(t, inf['s'])[..., None]; a = 1 - (1 - a) * (1 - r * (.50 + .45 * fl) * np.array((.80, .92, 1.0), np.float32)); a = a * VIG; return a + (rng.standard_normal((HH // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1) * .012).astype(np.float32)
 def frame(f):
-    t = f / FPS; i = next((i for i, (a, b) in enumerate(TL) if t < b), len(TL) - 1); s, u = i, t - TL[i][0]; inf = INFO.get(f'{f:04d}') or dict(s=s, t=u, flash=.06); a = load(f'{D}/f_{f:04d}.jpg') if s != 7 else None
+    t = f / FPS; i = next((i for i, (a, b) in enumerate(TL) if t < b), len(TL) - 1); s, u = i, t - TL[i][0]; inf = INFO.get(f'{f:04d}') or dict(s=s, t=u, flash=.06); a = grade(load(f'{D}/f_{f:04d}.jpg'), s) if s != 7 else None
     if s == 7:
-        n = sum(u >= w_(7, k) - .12 for k in ('two', 'four')); a = np.zeros((HH, W, 3), np.float32) + .02; P = HH // 3
-        for q in range(n + 1):
-            pf = PANEL[q]; b = load(pf[0]); glow(b, pf[1]); y0 = int(max(0, min(HH - P, (1 - pf[1]['win'][1][1][1]) * HH - P * .5))); b = b[y0:y0 + P - 8]; a[q * P:q * P + P - 8] = b
+        n = sum(u >= w_(7, k) - .12 for k in ('two', 'four')); a = np.zeros((HH, W, 3), np.float32) + .02
+        for q in range(3):  # panels 540, 540 and 840 high, so the last words stay clear of the Shorts title; each picture creeps in
+            pf = PANEL[q]; b = grade(load(pf[0]), 7); glow(b, pf[1]); PH = (532, 532, 840)[q]; cx, cy = pf[1]['win'][1][1][0] * W, (1 - pf[1]['win'][1][1][1]) * HH; z = 1 + .035 * max(0, u - (0, w_(7, 'two'), w_(7, 'four'))[q] + .12)
+            y0 = max(0., min(HH - PH, cy - 280.)); X0, Y0 = cx - cx / z, cy - (cy - y0) / z
+            a[q * 540:q * 540 + PH] = np.asarray(Image.fromarray((np.clip(b, 0, 1) * 255).astype(np.uint8)).transform((W, PH), Image.AFFINE, (1 / z, 0, X0, 0, 1 / z, Y0), Image.BICUBIC), np.float32) / 255 * (1 if q <= n else .30)
     else: glow(a, inf) if s in (4, 5, 6, 8) else (glow(a, inf, 1) if s in (1, 3) else None)
     if s == 2 and inf.get('head'):
         x, y = inf['head'][0] * W, (1 - inf['head'][1]) * HH; fl = .92 + .08 * math.sin(t * 31)
@@ -65,13 +72,13 @@ def frame(f):
     if s == 0: text(im, 'NO HEADLIGHTS.', L, 150, 96, WHITE, k=1); text(im, 'HOW DO THEY SEE?', L, 262, 84, LIME, k=1)
     if s == 1: text(im, 'DO NOT HIT IT', L, 150, 100, WHITE, k=pop(u, w_(1, 'hit') - .1))
     if s == 2: text(im, 'ONE LAMP =', L, 150, 100, WHITE, k=pop(u, w_(2, 'lamp') - .15)); text(im, 'THE ENEMY SEES YOU', L, 268, 74, RED, k=pop(u, w_(2, 'enemy') - .15))
-    if s == 3: text(im, 'FOUR TINY WINDOWS', L, 150, 80, LIME, k=pop(u, w_(3, 'four') - .15))
+    if s == 3: text(im, 'FOUR TINY WINDOWS', L, 150, 72, LIME, k=pop(u, w_(3, 'four') - .15))
     if s == 4: lens(im, 800, 360, 190, 1, WHITE, u, .1); text(im, 'ONE LIGHT', L, 210, 88, WHITE, k=pop(u, w_(4, 'one') - .15)); text(im, 'TOO FAR', L, 318, 116, RED, k=pop(u, w_(4, 'too') - .15))
     if s == 5: lens(im, 800, 360, 190, 2, LIME, u, w_(5, 'two') - .15); text(im, 'TWO LIGHTS', L, 210, 82, WHITE, k=pop(u, w_(5, 'two') - .15)); text(im, 'PERFECT', L, 318, 112, LIME, k=pop(u, w_(5, 'perfect') - .15))
-    if s == 6: lens(im, 800, 360, 190, 4, RED, u, w_(6, 'four') - .15 if any(x[2].lower().startswith('four') for x in WORDS[6]) else .8); text(im, 'FOUR LIGHTS', L, 210, 78, WHITE, k=pop(u, w_(6, 'four') - .15)); text(im, 'BRAKE!', L, 312, 138, RED, k=pop(u, w_(6, 'brake') - .1))
+    if s == 6: lens(im, 800, 360, 190, 4, RED, u, w_(6, 'four') - .15 if any(x[2].lower().startswith('four') for x in WORDS[6]) else .8); text(im, 'FOUR LIGHTS', L, 210, 78, WHITE, k=pop(u, w_(6, 'four') - .15)); text(im, 'BRAKE!', L, 312, 124, RED, k=pop(u, w_(6, 'brake') - .1))
     if s == 7:
         for q, (big, sm, c) in enumerate((('1', 'TOO FAR', WHITE), ('2', 'JUST RIGHT', LIME), ('4', 'TOO CLOSE', RED))):
-            if q <= n: y = q * 640; text(im, big, L, y + 90, 230, c, k=pop(u, [w_(7, k) - .12 for k in ('one', 'two', 'four')][q])); text(im, sm, L, y + 360, 82, c, k=pop(u, [w_(7, k) - .12 for k in ('one', 'two', 'four')][q] + .15))
+            if q <= n: y = q * 540; text(im, big, L, y + 60, 230, c, k=pop(u, [w_(7, k) - .12 for k in ('one', 'two', 'four')][q])); text(im, sm, L, y + 320, 82, c, k=pop(u, [w_(7, k) - .12 for k in ('one', 'two', 'four')][q] + .15))
     if s == 8: text(im, "DON'T LOOK.", L, 150, 100, WHITE, k=pop(u, .1)); text(im, 'COUNT.', L, 268, 140, LIME, k=pop(u, w_(8, 'count') - .15))
     c = next((c for c in CAPS if c[0] - .03 <= t < c[1]), None)
     if c and s != 7:

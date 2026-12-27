@@ -178,6 +178,7 @@ for name, s, t in jobs:
     k = time.time(); st = shots.frame(E, int(s), t); bpy.context.view_layer.update()
     # where the light box and the four windows land in the picture (for the glow and the rings added later)
     from bpy_extras.object_utils import world_to_camera_view as wc
+    bpy.context.view_layer.update()  # the camera must have moved before we project
     info[name] = dict(s=int(s), t=round(t, 4), win=[[list(map(lambda v: round(v, 5), wc(sc, CAM, (lb.matrix_world @ V((x, .045, .034)))))) for x in (-.074, -.036, .036, .074)] for lb in (LB, LB2)], **(st or {}))
-    sc.render.filepath = A['o'] + name + '.jpg'; bpy.ops.render.render(write_still=True); (info[name].update(head=list(map(float, wc(sc, CAM, HEAD.matrix_world.translation)))) if HEAD.data.energy > 0 else None); print('done', name, s, t, round(time.time() - k, 1), flush=True)
+    sc.render.filepath = A['o'] + name + '.jpg'; A.get('dry') or bpy.ops.render.render(write_still=True); (info[name].update(head=list(map(float, wc(sc, CAM, HEAD.matrix_world.translation)))) if HEAD.data.energy > 0 else None); print('done', name, s, t, round(time.time() - k, 1), flush=True)
     json.dump(info, open(A['o'] + 'info_' + jobs[0][0] + '.json', 'w'))
