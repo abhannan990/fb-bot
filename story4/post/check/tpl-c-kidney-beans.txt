@@ -1,0 +1,2 @@
+{"file": "tpl-c-kidney-beans.mp4", "dur": 23.62, "fps": 24.0, "frames": 567, "res_med": -0.78, "soft_frac": 0.0, "luma_med": 150.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.72, "noisy_frac": 0.0, "still_run_s": 0.12, "first_s_motion": 5.72, "first_s_cut": true, "shots": 14, "avg_shot_s": 1.69, "flicker_max": 13.3, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -13.8, "start_db": -16.0, "pass": true}
+PASS tpl-c-kidney-beans.mp4

@@ -1,0 +1,61 @@
+{
+ "title": "Five Raw Kidney Beans Can Make You Ill",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Just five of these beans could ruin your night.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Raw red kidney beans hide a natural poison.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It protects the plant from animals that want to eat it.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "In you, it upsets the gut, and you throw up within hours.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "A slow cooker may not get hot enough to stop it.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So soak them, throw the water out, and boil them hard for thirty minutes.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That breaks the poison down.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Beans from a tin are already cooked, so enjoy your chilli.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
