@@ -1,0 +1,61 @@
+{
+ "title": "The First Heart Test Used Three Buckets",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "To test your heart, you once sat with your arms in buckets.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Every heartbeat makes a tiny bit of electricity.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Around nineteen hundred, Willem Einthoven wanted to draw it.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Both arms and one leg went into salty water.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The water carried the signal to a string thinner than a hair.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "With each beat, the string wobbled.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The machine weighed as much as a piano, and needed five people.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Today, some watches can do it on your wrist.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
