@@ -1,0 +1,2 @@
+{"file": "tpl-c-pizza-burn.mp4", "dur": 20.79, "fps": 24.0, "frames": 499, "res_med": -0.61, "soft_frac": 0.131, "luma_med": 180.6, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.83, "noisy_frac": 0.0, "still_run_s": 0.17, "first_s_motion": 2.56, "first_s_cut": true, "shots": 11, "avg_shot_s": 1.89, "flicker_max": 12.0, "ui_text_frac": 0.0, "text_cut_frac": 0.0, "lufs": -14.3, "start_db": -16.6, "pass": true}
+PASS tpl-c-pizza-burn.mp4

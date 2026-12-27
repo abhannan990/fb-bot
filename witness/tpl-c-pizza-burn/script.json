@@ -1,0 +1,55 @@
+{
+ "title": "Why Pizza Always Burns the Same Spot",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Hot pizza always burns the same spot in your mouth.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The bread cools fast, but melted cheese holds its heat.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "You bite, and the cheese sticks to the roof of your mouth.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The skin up there is very thin, right over bone.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So the heat keeps burning, even after you say ouch.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The good news is that your mouth heals very fast.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "In a few days the burn is gone, just in time for more pizza.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
