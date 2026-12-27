@@ -1,0 +1,55 @@
+{
+ "title": "A 12-Year-Old Gave the World Vanilla",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This vanilla ice cream exists because of a child.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Far from Mexico, vanilla plants grew flowers, but almost never any pods.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In eighteen forty-one, Edmond Albius was twelve, and enslaved.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He lifted a tiny flap with a stick.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then he pressed the pollen in with his thumb.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Vanilla farmers still copy him, flower by flower.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Others got rich, but Edmond died poor.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
