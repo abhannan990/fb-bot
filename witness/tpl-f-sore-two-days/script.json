@@ -1,0 +1,61 @@
+{
+ "title": "Why Your Legs Hurt Two Days After a Match",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "You feel fine after the match, then two days later you can hardly walk.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Every sprint and hard stop makes tiny tears in your muscles.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "At first, you barely notice.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then your body sends in a repair crew.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Extra fluid moves in, and the muscle swells a little.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Your nerves get touchy, so even stairs hurt.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "It is worst after one to three days.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Then it fades, and the muscle is ready for more.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}
