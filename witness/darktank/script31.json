@@ -1,0 +1,68 @@
+{
+ "title": "How German Tanks Followed Each Other in the Dark",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "You are driving a German tank at night. No headlights. Rain in your eyes.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Another tank is just ahead. Hit it, and the whole column stops.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But switch on one lamp, and the enemy can see you.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So look at the small box on its back. It has four tiny green windows.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "From far away, they blur into one light. You are too far back. Speed up!",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Get closer, and one light turns into two. Perfect. Stay right there.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "But if you suddenly see all four, brake!",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "One, too far. Two, just right. Four, too close.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "You never had to see the tank. You only had to count.",
+   "at": 0.1,
+   "post": 0.05
+  }
+ ]
+}
