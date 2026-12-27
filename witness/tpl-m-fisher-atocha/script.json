@@ -1,0 +1,61 @@
+{
+ "title": "He Hunted One Sunken Ship for 16 Years",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "For sixteen years, he looked for one ship at the bottom of the sea.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The Atocha was a Spanish ship full of silver and gold.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A hurricane sank it near Florida in sixteen twenty-two.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Mel Fisher began his search in nineteen sixty-nine.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It cost him terribly. His son died when a search boat sank.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "But he kept diving, year after year.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "In nineteen eighty-five, his team found piles of silver bars.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The treasure was worth hundreds of millions of dollars.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
