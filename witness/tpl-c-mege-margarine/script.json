@@ -1,0 +1,61 @@
+{
+ "title": "An Emperor Held a Contest to Replace Butter",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Fake butter was ordered by an emperor.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In the eighteen sixties, butter in France cost too much.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Napoleon the Third needed something cheap for soldiers and poor families.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So he set a challenge, and a chemist won.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He took fat from cows and mixed it until it spread like butter.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "He named it after the Greek word for pearl.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That word became margarine.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Today it is mostly plant oil, but it is still pretending to be butter.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
