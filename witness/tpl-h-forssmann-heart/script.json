@@ -1,0 +1,61 @@
+{
+ "title": "He Pushed a Tube Into His Own Heart",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This doctor pushed a tube into his own beating heart.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In nineteen twenty-nine, Werner Forssmann had a wild idea.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A vein in your arm is a road that leads to your heart.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "His boss said no, so he did it in secret.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He slid the tube in, sixty centimetres deep.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then he walked to the X-ray room to prove it.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "There it was, inside his heart. Later, he lost his job.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "In nineteen fifty-six, he won the Nobel Prize for it.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_heart",
+   1.08
+  ]
+ },
+ "fx": {}
+}
