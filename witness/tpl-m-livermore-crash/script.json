@@ -1,0 +1,61 @@
+{
+ "title": "He Made $100 Million From the 1929 Crash",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Everyone's money burned, but this man got richer.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Jesse Livermore began at fourteen, writing share prices on a board.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In nineteen twenty-nine, he bet that prices would fall.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The market crashed.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He made about one hundred million dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "But he kept on betting, and the bets went wrong.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Five years later, he owed two and a half million.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "He was bankrupt for the third time.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
