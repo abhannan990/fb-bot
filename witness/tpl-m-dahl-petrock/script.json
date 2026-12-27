@@ -1,0 +1,61 @@
+{
+ "title": "A Rock in a Box Made Him a Millionaire",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This rock made a man a millionaire.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In nineteen seventy-five, Gary Dahl's friends moaned about their pets.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He joked that a rock was the perfect pet. No food, no walks.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So he put one in a box with air holes and straw.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He even wrote a book on how to train it.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Each stone cost less than a penny. He charged almost four dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "More than a million people took one home.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "He laughed all the way to the bank.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
