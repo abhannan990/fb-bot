@@ -1,0 +1,61 @@
+{
+ "title": "Why Life Savers Candy Has a Hole",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This candy has a hole because of a pill machine.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In nineteen twelve, Clarence Crane sold chocolate.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "But in summer, it melted, and people stopped buying.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So he wanted a hard mint that could take the heat.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He used a machine made for pressing round pills.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "It could also punch a hole right in the middle.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The mint looked just like the ring that saves you at sea.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "A year later, he sold the whole idea for just twenty-nine hundred dollars.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "af_bella",
+   1.08
+  ]
+ },
+ "fx": {}
+}
