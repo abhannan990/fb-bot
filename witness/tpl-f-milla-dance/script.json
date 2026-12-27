@@ -1,0 +1,61 @@
+{
+ "title": "A Phone Call Turned a Retired Man Into a Star",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "One phone call made a retired player a World Cup star.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Roger Milla had stopped playing for Cameroon.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then, in nineteen ninety, the president of his country called.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He asked Milla to come back, and Milla said yes.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "At thirty-eight, he scored four goals.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "After each one, he danced at the corner flag.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Four years later, he played at the World Cup again.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "He scored at forty-two, the oldest anyone had ever done it.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_fenrir",
+   1.08
+  ]
+ },
+ "fx": {}
+}

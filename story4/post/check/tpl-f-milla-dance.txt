@@ -1,0 +1,2 @@
+{"file": "tpl-f-milla-dance.mp4", "dur": 23.0, "fps": 24.0, "frames": 552, "res_med": -0.64, "soft_frac": 0.087, "luma_med": 160.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 0.77, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 4.65, "first_s_cut": true, "shots": 13, "avg_shot_s": 1.77, "flicker_max": 14.0, "ui_text_frac": 0.016, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -15.9, "pass": true}
+PASS tpl-f-milla-dance.mp4
