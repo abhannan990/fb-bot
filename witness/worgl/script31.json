@@ -1,0 +1,68 @@
+{
+ "title": "Why This Town's Money Lost Value on Purpose",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This money lost value every month. That was the whole idea.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Austria, nineteen thirty-two. In one small town, hundreds had no work, and people were afraid to spend.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So the mayor printed his own money. With one strange rule.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Every month, you had to buy a small stamp and stick it on. No stamp, and the note was no good.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So nobody saved it. They spent it, fast.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "That money built a bridge, repaired the roads, and even paid for a ski jump.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Other villages copied it. Then the central bank stopped it.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "After thirteen months, it was over, and the jobs disappeared again.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Would you spend money that shrinks?",
+   "at": 0.1,
+   "post": 0.05
+  }
+ ]
+}
