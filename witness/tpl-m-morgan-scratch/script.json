@@ -1,0 +1,61 @@
+{
+ "title": "TV Asked Him to Act Out His Win. He Won Again",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "He was pretending to win, and then he really won.",
+   "post": 0.08
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Bill Morgan was a truck driver in Australia.",
+   "post": 0.08
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In nineteen ninety-eight, his heart stopped for fourteen minutes.",
+   "post": 0.08
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Doctors saved him, and he woke up after twelve days.",
+   "post": 0.08
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then he won a car on a scratch card.",
+   "post": 0.08
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "A TV crew asked him to scratch another one, just for the camera.",
+   "post": 0.08
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "He went quiet. He had just won a quarter of a million dollars.",
+   "post": 0.08
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The cameras caught it all.",
+   "post": 0.08
+  }
+ ],
+ "voices": {
+  "narrator": [
+   "a",
+   "am_michael",
+   1.08
+  ]
+ },
+ "fx": {}
+}
