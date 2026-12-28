@@ -2,24 +2,25 @@
 import json, sys
 from pathlib import Path
 
+import librosa
 import soundfile as sf
 import torch
 from faster_whisper import WhisperModel
 from qwen_tts import Qwen3TTSModel
 
-TEXT = ("Okay. That is a prison. And tonight, I'm breaking in. "
-        "I'm alone. No team. No weapon. Just this lantern. And you. "
-        "See that light? If it finds me, it's over. "
+TEXT = ("Behind me is a prison that nobody escapes. So tonight, I'm breaking in! "
+        "One mask. One lantern. Zero plan. Let's go! "
+        "See that light? If it touches me, it's over. "
         "Go, go, go! Why does it keep finding me? "
-        "Wait. My lantern. They're following my lantern! "
-        "Sorry, my friend. You're going to sea. "
-        "Look! They're chasing an empty boat. "
-        "And nobody is watching the gate. "
-        "I'm in! Now, how do I get out? Tell me in the comments. Quickly.")
+        "Wait. I brought a lantern, to hide in the dark. Genius. "
+        "Sorry, little guy. You're going on a boat trip. "
+        "Ha! They're chasing an empty boat! "
+        "And who is watching the gate? Nobody. "
+        "I'm in! So, how do I get out? I did not think about that. Help me in the comments!")
 DESIGN = {
-    "vlog": "A young man of about twenty five filming his own vlog outside at night, holding the camera at arm's length. Warm, low, friendly voice, playful and a little nervous, talking to his viewers like close friends. Quick natural everyday speech with real reactions, not a narrator, not an actor. Neutral international English accent.",
-    "hushed": "A young man of about twenty five secretly filming himself somewhere dangerous at night. He keeps his voice low so the guards do not hear him, close to the microphone, excited and out of breath, with a small smile in his voice. Spontaneous everyday speech, like a video message to a friend, never a narrator.",
-    "dry": "A calm confident man of about thirty talking to his own camera during a dangerous stunt. Low, slightly husky voice, dry humour, relaxed at first and then truly alarmed. Natural vlogger speech with small pauses and quick bursts, not a narrator, not an announcer.",
+    "vlog": "A cheerful young man of about twenty five filming his own adventure vlog outside, holding the camera at arm's length. Bright, warm, playful voice with a grin, fast and energetic, big changes of tone, talking to his viewers like close friends. Real spontaneous reactions, not a narrator, not an actor. Neutral international English accent.",
+    "hype": "A famous young adventure YouTuber opening his video with huge excitement. Fast, punchy, breathless and funny, he jumps from thrilled to scared to joking. Clear low male voice, everyday speech, talking straight into his phone, never a narrator or announcer. Neutral international English accent.",
+    "cheeky": "A confident cheeky man in his twenties filming himself doing something forbidden at night. Quick, lively, half laughing, dry humour, urgent and excited, close to the microphone. Slightly husky natural voice, like joking with his best friend on a video call, not a narrator.",
 }
 kind, seed, out = sys.argv[1], int(sys.argv[2]), Path(sys.argv[3])
 out.mkdir(parents=True, exist_ok=True)
@@ -28,6 +29,7 @@ torch.manual_seed(seed)
 wavs, sr = model.generate_voice_design(text=TEXT, language="English", instruct=DESIGN[kind])
 wav = out / f"{kind}_{seed}.wav"
 sf.write(wav, wavs[0], sr)
-words = [w for s in WhisperModel("small.en", compute_type="int8").transcribe(str(wav), word_timestamps=True)[0] for w in s.words]
+audio = librosa.resample(wavs[0].astype('float32'), orig_sr=sr, target_sr=16000)
+words = [w for s in WhisperModel("small.en", compute_type="int8").transcribe(audio, word_timestamps=True)[0] for w in s.words]
 wav.with_suffix(".json").write_text(json.dumps([[w.word.strip(), round(w.start, 2), round(w.end, 2)] for w in words]))
 print(kind, seed, f"{len(wavs[0]) / sr:.1f}s", " ".join(w.word.strip() for w in words))
