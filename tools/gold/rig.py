@@ -30,12 +30,40 @@ line=lambda p:cz(""")
 r("m_=sh.modifiers.new('sm','SMOOTH')","vgw(sh,su);m_=sh.modifiers.new('sm','SMOOTH')");r("sb','SUBSURF').levels=2","sb','SUBSURF').levels=1")
 r("sh.modifiers.clear();sh.vertex_groups.clear();sh.data=me","WSH=rdw(me);sh.modifiers.clear();sh.vertex_groups.clear();sh.data=me")
 r("M=70000 if sty","M=26000 if sty")
+r("cm=fabric('CLOTH',col,11.)","cm=fabric('CLOTH',col,11.,nstr=.5)")
+r("sh.vertex_groups.clear();sh.data=me;s.frame_set(1);","""sh.vertex_groups.clear();sh.data=me;s.frame_set(1)
+v_=np.array([q.co for q in sh.data.vertices]);zt_=1.36;ny_=v_.copy()
+for i_ in np.nonzero((np.abs(v_[:,0])<.16)&(v_[:,2]>.93)&(v_[:,2]<zt_))[0]:
+    p_=v_[i_];sl_=v_[(np.abs(v_[:,2]-p_[2])<.01)&(np.abs(v_[:,0])<.17)];ym_=(sl_[:,1].min()+sl_[:,1].max())/2
+    if p_[1]>ym_:continue
+    up_=v_[(np.abs(v_[:,0]-p_[0])<.015)&(v_[:,2]>=p_[2])&(v_[:,2]<zt_+.02)&(v_[:,1]<ym_)]
+    if len(up_):
+        tg_=up_[:,1].min()-.004*(zt_-p_[2])/.4;sw_=np.clip((.16-abs(p_[0]))/.05,0,1)
+        if tg_<p_[1]:ny_[i_,1]=p_[1]+(tg_-p_[1])*sw_
+ed_=np.array([e.vertices[:] for e in sh.data.edges]);sel_=(np.abs(v_[:,0])<.17)&(v_[:,2]>.95)&(v_[:,2]<1.42)
+for p_ in v_[sel_]:pass
+fr_=np.zeros(len(v_),bool)
+for zz_ in np.unique(np.round(v_[sel_,2],2)):
+    m_=np.abs(v_[:,2]-zz_)<.006;sl_=v_[(np.abs(v_[:,2]-zz_)<.01)&(np.abs(v_[:,0])<.17),1];fr_|=m_&sel_&(v_[:,1]<(sl_.min()+sl_.max())/2)
+wq_=np.clip((.17-np.abs(v_[:,0]))/.05,0,1)*np.clip((v_[:,2]-.95)/.04,0,1)*np.clip((1.42-v_[:,2])/.05,0,1)*fr_
+for it_ in range(60):
+    S_=np.zeros_like(ny_);N_=np.zeros(len(ny_))
+    np.add.at(S_,ed_[:,0],ny_[ed_[:,1]]);np.add.at(S_,ed_[:,1],ny_[ed_[:,0]]);np.add.at(N_,ed_[:,0],1);np.add.at(N_,ed_[:,1],1)
+    av_=S_/np.maximum(N_,1)[:,None];ny_[:,1]+=(av_[:,1]-ny_[:,1])*wq_*.8;ny_[:,1]=np.minimum(ny_[:,1],v_[:,1]+.012)
+dd_=np.abs(ny_-v_)[:,1];print("HANG",(dd_>.003).sum(),(dd_>.02).sum(),v_[dd_.argmax()],ny_[dd_.argmax()])
+for q,p_ in zip(sh.data.vertices,ny_):q.co=p_
+print('ATTR',[a.name for a in sh.data.attributes])
+for an_ in ('custom_normal',):
+    if an_ in sh.data.attributes:sh.data.attributes.remove(sh.data.attributes[an_])
+""")
+r("for k in 'lr':tg(f'eyes/{k}-eye-height2-incr',.18)","""for k in 'lr':tg(f'eyes/{k}-eye-height2-incr',.18)
+for p_,w_ in(('torso/torso-muscle-pectoral-decr',.9),('breast/breast-volume-vert-down',.8),('breast/breast-point-decr',1.),('breast/nipple-point-decr',1.),('torso/measure-bust-circ-decr',.5),('torso/torso-vshape-incr',.7),('torso/measure-shoulder-dist-incr',.6),('hip/hip-scale-horiz-decr',.6),('torso/measure-hips-circ-decr',.5),('torso/measure-waist-circ-decr',.15)):tg(p_,w_)""")
 i=src.index("# ---------------- light, sky, camera");src=src[:i]+"""
 armw=sum(WM[:,k] for b,k in BI.items() if b[:4] in('hand','inde','midd','ring','pink','thum','lowe','uppe'))
 def garment(nm,flt,off,it,mat,sub=1):
     o,uu=grp(nm,'body',flt);vgw(o,uu);m_=o.modifiers.new('sm','SMOOTH');m_.factor=.5;m_.iterations=it;m_=o.modifiers.new('di','DISPLACE');m_.strength=off;m_.mid_level=0;o.modifiers.new('su','SUBSURF').levels=sub;bpy.context.view_layer.objects.active=o;[bpy.ops.object.modifier_apply(modifier=q) for q in('sm','di','su')];w=rdw(o.data);o.vertex_groups.clear();o.data.materials.append(mat);return o,w
 WT={'shirt':WSH}
-pa,WT['pants']=garment('pants',lambda f:all(.085<O[i,2]<1.06 and armw[i]<.4 for i in f),.032,5,fabric('PANTS',(.013,.013,.016),11.))
+pa,WT['pants']=garment('pants',lambda f:all(.085<O[i,2]<1.06 and armw[i]<.4 for i in f),.040,8,fabric('PANTS',(.013,.013,.016),11.))
 wh=hardm('SHOE',(.82,.82,.80),.45,bump=.2,bscale=700);so=hardm('SOLE',(.90,.90,.88),.5);go=hardm('GTRIM',(1.,.55,.13),.25,1)
 shu,WT['shoes']=garment('shoes',lambda f:all(O[i,2]<.115 for i in f),.008,12,wh,2)
 from scipy.spatial import ConvexHull
