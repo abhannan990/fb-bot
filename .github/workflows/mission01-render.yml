@@ -1,0 +1,62 @@
+# Mission 01 reel in three looks (cartoon film, anime, low-poly). Push tools/mission01/job.json -> finished frames as artifacts. Never uploads anywhere.
+name: mission01-render
+on:
+  push:
+    branches: ["claude/jungle-vlog"]
+    paths: ["tools/mission01/job.json"]
+permissions: { contents: read }
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs: { parts: "${{ steps.p.outputs.parts }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "/tools/mission01/", sparse-checkout-cone-mode: false }
+      - id: p
+        run: |
+          echo "parts=$(python3 -c 'import json; j = json.load(open("tools/mission01/job.json")); print(json.dumps([{"style": s, "part": i, "n": j[s]} for s in ("toon", "low") for i in range(j[s])]))')" >> $GITHUB_OUTPUT
+          cd tools/mission01 && python3 get.py modular_wooden_pier modular_fort_01 large_castle_door:1k coastal_cliff_02 coastal_cliff_04 coast_land_rocks_02 coast_rocks_05 Lantern_01 && du -sh a
+      - uses: actions/upload-artifact@v4
+        with: { name: assets, path: tools/mission01/a, retention-days: 2 }
+  cloth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { shot: [A, B, C, D, E, F, G, I, J] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "/tools/mission01/", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 > /dev/null) || true
+          pip install -q "bpy==5.3.1" numpy scipy
+          mkdir -p /tmp/sim; python tools/mission01/m1/sim.py ${{ matrix.shot }} /tmp/sim 2>&1 | grep -E "^Z|Error|line "; test -f /tmp/sim/sim_${{ matrix.shot }}.npz
+      - uses: actions/upload-artifact@v4
+        with: { name: "cloth-${{ matrix.shot }}", path: /tmp/sim, retention-days: 3, compression-level: 0 }
+  render:
+    needs: [prep, cloth]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { p: "${{ fromJson(needs.prep.outputs.parts) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "/tools/mission01/", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/download-artifact@v4
+        with: { name: assets, path: tools/mission01/a }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "cloth-*", path: /tmp/sim, merge-multiple: true }
+      - run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 > /dev/null) || true
+          pip install -q "bpy==5.3.1" numpy scipy OpenEXR opencv-python-headless
+          S=${{ matrix.p.style }}; SPP=$(python3 -c "import json; print(json.load(open('tools/mission01/job.json'))['spp_$S'])"); cd tools/mission01
+          python plan.py $S ${{ matrix.p.part }} ${{ matrix.p.n }} | while read K F; do
+            for Q in $(echo $F | tr ',' '\n' | xargs -n 24 | tr ' ' ','); do   # small batches keep the raw passes from filling the disk
+              for TRY in 1 2; do python m1/render.py $S $K $Q 1 $SPP /tmp/raw /tmp/sim < /dev/null 2>&1 | grep -E "^Z|Error|line "; [ $(ls /tmp/raw/*.jpg 2>/dev/null | wc -l) -eq $(echo $Q | tr ',' '\n' | wc -l) ] && break; done
+              python m1/finish.py /tmp/raw /tmp/out $S; rm -rf /tmp/raw
+            done
+          done
+          find /tmp/out -name '*.jpg' | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "fr-${{ matrix.p.style }}-${{ matrix.p.part }}", path: /tmp/out, retention-days: 4, compression-level: 0 }
