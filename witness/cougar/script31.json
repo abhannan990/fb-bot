@@ -1,0 +1,61 @@
+{
+ "title": "If a Mountain Lion Stalks You",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A mountain lion is watching you. What do you do?",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Your legs scream, run. Don't. Running tells a lion you are prey, and it will chase.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Don't crouch, either. Stand tall. Face it. Look it in the eye.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Now, make yourself bigger. Raise your arms. Open your jacket.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Wave your arms slowly, and speak loud and firm.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Most lions want to avoid a fight. So give it a way out, and back away slowly.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And if it still attacks? Stay on your feet, and fight back. Sticks. Rocks. Your jacket. Your bare hands.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Because to a lion, a tall, loud human is just the wrong shape for prey.",
+   "at": 0.1,
+   "post": 0.05
+  }
+ ]
+}
