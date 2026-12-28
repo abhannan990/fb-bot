@@ -106,7 +106,7 @@ def bootshape(V):
         toe=np.clip((c[1]-.09-q[:,1])/.09,0,1);q[:,2]=np.where(ft>.3,np.maximum(q[:,2],0)*(1+.55*toe)+0,q[:,2]);q[:,1]-=.018*toe*ft;q[:,2]=np.where(q[:,2]<.022,np.minimum(q[:,2],.004)-.010,q[:,2]);V[m]=q
     return V
 if Z is not None:
-    Z=dict(Z);AC=act(k)[PR:];BV=bootshape(REST['boots']);WB=S['w_boots'].astype(float);Z['boots']=np.array([skin(BV,WB,f['R'],f['P']) for f in AC],np.float32)
+    Z=dict(Z);AC=act(k);import shots;PR=shots.PR;AC=AC[PR:];BV=bootshape(REST['boots']);WB=S['w_boots'].astype(float);Z['boots']=np.array([skin(BV,WB,f['R'],f['P']) for f in AC],np.float32)
 def setv(o,A):o.data.vertices.foreach_set('co',np.asarray(A,np.float32).ravel());o.data.update()
 def man(i):
     M=Z['headM'][i];Rm=M[:3,:3];d=BLw*Z['blink'][i]+OPw*Z['wide'][i]*.9
@@ -139,6 +139,12 @@ SX=dict(A=.10,B=.08,D=.04,E=.03,H=.05,J=.04)
 bpy.ops.mesh.primitive_cylinder_add(vertices=16,radius=.0085,depth=1);STK=bpy.context.object;STK.name='stick';STK.data.transform(Matrix.Translation((0,0,.5)));STK.data.materials.append(simple('stk',(.03,.032,.04),.35))
 if Z is not None:   # lens path: tip of the stick, a little smoothed like a phone does
     HD=np.array([(f['R'][BI['head']]@R0[BI['head']].T@(np.array((0,fy*.6,ez-.03))-P0[BI['head']])+f['P'][BI['head']]) for f in AC]);GR=np.array([f['grip'] for f in AC]);dr_=np.array([rz(AC[0]['yaw'])@nz((.02,-.98,.14))]);sf=lambda A,w:np.stack([np.convolve(np.pad(A[:,j],w//2,'edge'),np.hanning(w+2)[1:-1]/np.hanning(w+2)[1:-1].sum(),'valid') for j in range(3)],1);TIP=sf(GR+dr_*STICK,7);HS=sf(HD,9);SP=list(zip(HS,TIP,GR))
+def afloat(bx,by,rot):   # the boat rides on the highest water under it, so no water shows inside
+    dg=bpy.context.evaluated_depsgraph_get();so=E['sea_o'].evaluated_get(dg);IM=so.matrix_world.inverted();hs=[]
+    for a,b in((0,0),(0,1.3),(0,-1.3),(.45,0),(-.45,0),(.4,.8),(-.4,.8),(.4,-.8),(-.4,-.8),(0,.65),(0,-.65)):
+        p=Vector((bx+a*math.cos(rot)-b*math.sin(rot),by+a*math.sin(rot)+b*math.cos(rot),5));ok,l,_,_=so.ray_cast(IM@p,Vector((0,0,-1)))
+        if ok:hs.append((so.matrix_world@l).z)
+    return (max(hs) if hs else -1.4)-.03
 def frame(i):
     t=i/FPS;u=i/max(1,n-1);sm=u*u*(3-2*u);oc=E['sea'];oc.time=1.5+NM.index(k)*2.3+t*.9;E['boat'].hide_render=k not in'FGH';E['set_doors'](0);STK.hide_render=True
     if k=='H':E['boat'].matrix_world=Matrix.Translation((9.5+2*u,24,-1.47))@Matrix.Rotation(.9,4,'Z')
@@ -166,18 +172,21 @@ def frame(i):
         if k=='A' and t>=LN[8][1]-.05:c.lens=30
         if k=='J' and LN[8][1]-.05<=t<LN[14][1]-.05:c.lens=33
         if k=='E' and t>=LN[10][1]-.08:c.lens=36
+        elif k=='E' and t>=LN[1][1]-.06:   # he holds the lantern up and stares at it
+            LP=Vector(hd)+Vector((.17,.40,.03));lc=LP-Vector((0,0,.12));co.location=lc+Vector((.05,.66,.03))+hsh(t,.005);co.rotation_euler=(lc+Vector((-.09,0,.02))-co.location).to_track_quat('-Z','Y').to_euler();c.lens=30+3*t;STK.hide_render=True;lamp(LP,(.16*math.sin(t*4),0),.8,fl(5.5),True)
         if k=='A':E['aim']((-16+30*sm,33,0),2.8,.9);lights(h,(-.2,-1,0),9,130,10)
         elif k=='B':E['aim']((14-28*sm,31,0),2.8,.9);lights(h,(-.2,-1,0),10,130,11)
-        elif k=='D':bk=-8+8.*ss(.0,.75,u);E['aim']((.25*math.sin(t*4),y+bk,.6),1.9,.8,.30);lights(h,(.3,1,0),9,140,10)
+        elif k=='D':bk=-7.5+2.6*u;E['beamF'].inputs[1].default_value=.2;E['beamF'].inputs[2].default_value=3.;E['aim']((.95*math.sin(t*3.4),y+bk,0),1.5,1.8,.6);lights(h,(.3,1,0),9,140,10)
         elif k=='E':E['aim']((h.x,h.y-.3,.8),2.0,.5,.10);lights(h,(-.3,1,0),6,90,8)
         elif k=='H':E['aim']((26,24,-1.4),2.9);lights(h,(-.2,-1,.1),16,150,12)
         else:E['set_doors'](1.25*(1-ss(.05,.70,t)));E['aim']((26,24,-1.4),2.9,0);lights(h,(.15,1,0),26,90,10);KEY.data.color=(1,.70,.42);E['door_glow'].data.energy=160*(1-ss(.05,.70,t))
     elif k=='C':
         p=Vector(SP[i][0])+Vector((-.10,.24,.06));cam(p,p+Vector((.25*math.sin(t*1.3),10,2.6-1.7*ss(.9,1.5,t))),24,t,.012);E['aim']((-13+13.5*ss(.1,1.,u),y+13-4.5*u,0),2.5);lights((.35,y+.6,1.1),(0,-1,.2),5,30,6);lamp(Z['grip'][i],Z['swing'][i],1.0,fl(16))
     elif k=='F':
-        bx=2.05+1.15*ss(.3,1.,u);by=31.7-.35*u;B=Matrix.Translation((bx,by,-1.47+.05*math.sin(t*2.4)))@Matrix.Rotation(1.15+.25*u,4,'Z')@Matrix.Rotation(.05*math.sin(t*2.1),4,'Y')@Matrix.Rotation(.04*math.sin(t*1.7+1),4,'X');E['boat'].matrix_world=B;lp=B@Vector((0,.05,.37+.285*1.4));cam((.85,34.2,1.10),(.95,31.5,-.12),22,0,0.);E['aim']((-6,y-9+4*sm,0),2.4,.7);lights((.5,31.5,.8),(.4,1,.2),60,200,40);lamp(lp,(.05*math.sin(t*2.1),0),1.4,fl(46))
+        KEY.visible_glossy=RIM.visible_glossy=FILL.visible_glossy=False
+        bx=2.05+1.15*ss(.3,1.,u);by=31.7-.35*u;B=Matrix.Translation((bx,by,afloat(bx,by,1.15+.25*u)))@Matrix.Rotation(1.15+.25*u,4,'Z')@Matrix.Rotation(.05*math.sin(t*2.1),4,'Y')@Matrix.Rotation(.04*math.sin(t*1.7+1),4,'X');E['boat'].matrix_world=B;lp=B@Vector((0,.05,.37+.285*1.4));cam((1.25,34.3,1.15),(1.42,31.5,-.20),22,0,0.);E['aim']((-12,y-16+5*sm,0),2.4,.7);lights((.5,31.5,.8),(.4,1,.2),60,200,40);lamp(lp,(.05*math.sin(t*2.1),0),1.4,fl(46))
     elif k=='G':
-        bx=8.5+3.2*u;by=33.5-1.*u;B=Matrix.Translation((bx,by,-1.47+.06*math.sin(t*2.4)))@Matrix.Rotation(.7+.2*u,4,'Z')@Matrix.Rotation(.06*math.sin(t*2.1),4,'Y');E['boat'].matrix_world=B;lp=B@Vector((0,.05,.37+.285*1.6));z=ss(.55,.95,t);cam((1.0,25.5,1.55),(bx-1.6+1.5*z,by,2.6-3.2*z),24+30*z,t,.016);j=1-ss(0,.35,u);E['aim']((bx-10*j,by+3*j,-1.4),2.6);lamp(lp,(0,0),1.6,fl(80))
+        bx=8.5+3.2*u;by=33.5-1.*u;B=Matrix.Translation((bx,by,afloat(bx,by,.7+.2*u)))@Matrix.Rotation(.7+.2*u,4,'Z')@Matrix.Rotation(.06*math.sin(t*2.1),4,'Y');E['boat'].matrix_world=B;lp=B@Vector((0,.05,.37+.285*1.6));z=ss(.55,.95,t);cam((1.0,25.5,1.55),(bx-1.6+1.5*z,by,2.6-3.2*z),24+30*z,t,.016);j=1-ss(0,.35,u);E['aim']((bx-10*j,by+3*j,-1.4),2.6);lamp(lp,(0,0),1.6,fl(80))
     elif k=='I':
         yy=39.6+6.2*(t/TL[8]);cam((.15*math.sin(t*5.2),yy,1.45+.055*abs(math.sin(t*8.5))),(.1+.5*math.sin(t*4),yy+8,1.75),21,t,.022);E['aim']((26,24,-1.4),2.9,0);E['set_doors'](.45+.85*ss(0,.9,t));lamp((0,0,-9),on=False);E['door_glow'].data.energy=0
 l=bpy.data.lights.new('dg','AREA');l.color=(.62,.82,1);l.size=2.4;l.energy=0;dgl=bpy.data.objects.new('dg',l);s.collection.objects.link(dgl);dgl.location=(0,45.,1.9);dgl.rotation_euler=(math.pi/2,0,0);E['door_glow']=dgl

@@ -18,7 +18,7 @@ for k,t in zip('ABCDEFGHIJ',TL):
             if a<=T<b:
                 w=[d.textlength(x,font=f) for x in ws];sp=22;x=(W-sum(w)-sp*(len(w)-1))/2
                 for j,q in enumerate(ws):
-                    on=T>=st[j]-.02 and (j+1==len(ws) or T<st[j+1]-.02);text(d,x,1235,q,f,(255,220,60) if on else (255,255,255));x+=w[j]+sp
+                    on=T>=st[j]-.02 and (j+1==len(ws) or T<st[j+1]-.02);text(d,x,430 if k=='F' else 1235,q,f,(255,220,60) if on else (255,255,255));x+=w[j]+sp
         F_=lambda z:ImageFont.truetype(D+'../Bebas.ttf',int(z));mid=lambda y,tx,z,col,sw=9:d.text((W/2,y),tx,font=F_(z),fill=col,anchor='mm',stroke_width=sw,stroke_fill=(10,12,20))
         if T<2.4:mid(215,'I AM BREAKING INTO',104,(255,255,255));mid(345,'PRISON',158,(255,168,60))
         if k=='B':

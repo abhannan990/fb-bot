@@ -23,7 +23,7 @@ SH=dict(
  A=dict(body=W('q_Walk_Loop',1.),yaw=0.,start=(0,21.,0),lamp=1,head=lambda t,n:(.62*(ss(1.05,1.4,t)-ss(2.3,2.65,t)),-.10*(ss(1.05,1.4,t)-ss(2.3,2.65,t)),.7),gaze=lambda t,n:(.35*(ss(.95,1.15,t)-ss(2.2,2.4,t)),0),blink=[1.0,2.3,4.2],wide=lambda t:.5*ss(1.6,1.9,t),wind=(-1.,.35,.1),ws=700),
  B=dict(body=W('q_Idle_Loop',2.2),yaw=0.,start=(0,16.,0),lamp=1,head=lambda t,n:(.17*np.sin((t-BT[1])*11)*ss(BT[1],BT[1]+.1,t)*(1-ss(BT[2]-.15,BT[2],t)),-.05*ss(BT[2],BT[2]+.15,t),.75),gaze=lambda t,n:(0,0),blink=[BT[1]+.05],wide=lambda t:.9*ss(BT[2],BT[2]+.1,t),wind=(-1.,.3,.1),ws=700),
  C=dict(body=W('q_Walk_Loop',.8),yaw=np.pi,start=(0,14.,0),lamp=2,blink=[],wind=(-1.,-.2,.15),ws=600),
- D=dict(body=W('q_Sprint_Loop',.92),yaw=np.pi,start=(0,17.,0),lamp=1,head=lambda t,n:(.75*(ss(.75,.95,t)-ss(1.35,1.6,t)),0,.6),gaze=lambda t,n:(.4*(ss(.7,.85,t)-ss(1.3,1.45,t)),0),blink=[1.4],wide=lambda t:.8,wind=(-.15,-1.,.02),ws=600,mass=.62,bend=1.6),
+ D=dict(body=W('q_Sprint_Loop',.92),yaw=np.pi,start=(0,17.,0),lamp=1,head=lambda t,n:(.75*(ss(.75,.95,t)-ss(1.35,1.6,t)),0,.6),gaze=lambda t,n:(.4*(ss(.7,.85,t)-ss(1.3,1.45,t)),0),blink=[1.4],wide=lambda t:.8,wind=(-.35,-1.,-.10),ws=230,mass=.62,bend=1.6),
  E=dict(body=W('q_Idle_Loop',1.9),yaw=np.pi,start=(0,31.,0),lamp=1,head=lambda t,n:(.0-.16*(ss(.55,.85,t)-ss(2.45,2.75,t)),.36*(ss(.55,.85,t)-ss(2.45,2.75,t)),.7),gaze=lambda t,n:(-.25*(ss(.45,.6,t)-ss(2.35,2.5,t)),.40*(ss(.45,.6,t)-ss(2.35,2.5,t))),blink=[.45,2.45,3.0],wide=lambda t:0.,wind=(-1.,-.4,.1),ws=700),
  F=dict(body=lambda t:clip('q_Crouch_Idle_Loop').at(t),yaw=np.pi/2+.5,start=(.55,31.5,0),lamp=0,reach=1,head=lambda t,n:(0,.15,.5),blink=[],wind=(-1.,.2,.1),ws=600),
  G=dict(none=1),
@@ -34,6 +34,7 @@ SH=dict(
 PR=30
 SPREAD=1
 def act(k):
+    global PR;PR=66 if k=='D' else 30   # the run needs longer to settle the cloak
     s=SH[k];n=round(TL[NM.index(k)]*FPS);fr=[]
     if s.get('none'):return None
     stay=k in'BEFHJ';F0=[]

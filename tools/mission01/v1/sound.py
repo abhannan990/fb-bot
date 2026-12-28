@@ -30,11 +30,11 @@ wd=bp(nz(N),140,520);wd=wd/np.abs(wd).max()*(1+.8*np.sin(tt*.9)+.5*np.sin(tt*2.3
 def thunder(t,g):x=X(3.);a=bp(nz(len(x)),28,240)*np.exp(-x*1.3)*(1+.6*np.sin(x*19))*2.4+bp(nz(len(x)),300,4500)*np.exp(-x*9)*.9;put(fx,a,t,g)
 thunder(S['B']+BT[2]+.35,.45);thunder(S['E']+.2,.22);thunder(S['I'],.25)
 # --- steps on wood, timed from the animation
-from shots import act,SH,BI,PR
+from shots import act,SH,BI;import shots
 wh=load(D+'../sfx/wood_hits.mp3')
 def step(t,g,p=0):x=X(.22);f=r.uniform(85,120);a=np.sin(2*np.pi*f*x)*np.exp(-x*26)+.55*bp(nz(len(x)),250,1900)*np.exp(-x*42)+.25*np.sin(2*np.pi*f*2.7*x)*np.exp(-x*34);put(fx,a,t,g*r.uniform(.8,1.1),p)
 for k,g in(('A',.34),('C',.30),('D',.66)):
-    fr=act(k)[PR:]
+    fr=act(k)[shots.PR:]
     for q in('l','r'):
         z=np.array([min(f['P'][BI['foot_'+q]][2],f['P'][BI['ball_'+q]][2]+.055) for f in fr]);lo=z.min()+.035
         for i in range(1,len(z)):

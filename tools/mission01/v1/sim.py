@@ -1,7 +1,7 @@
 """cloth of one shot -> sim_<K>.npz (body, clothes, cloak, hood per frame). python sim.py K [out dir]"""
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import bpy;from shots import *;from mathutils import Vector
-k=sys.argv[1];OUTD=(sys.argv[2] if len(sys.argv)>2 else D)+'/';fr=act(k);bpy.ops.wm.open_mainfile(filepath=D+'man.blend',load_ui=False);s=bpy.context.scene;OB=bpy.data.objects
+k=sys.argv[1];OUTD=(sys.argv[2] if len(sys.argv)>2 else D)+'/';fr=act(k);import shots;PR=shots.PR;bpy.ops.wm.open_mainfile(filepath=D+'man.blend',load_ui=False);s=bpy.context.scene;OB=bpy.data.objects
 g=lambda n:np.array([v.co for v in OB[n].data.vertices],np.float64)
 top,hy,ez,exx,fy,neckz,z1,z0,hw=s['m'];n=len(fr);N=len(BN)
 bv,sv_,pv,btv,cv,hv=g('body'),g('shirt'),g('pants'),g('boots'),g('cloak'),g('hood')

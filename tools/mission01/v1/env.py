@@ -146,7 +146,7 @@ def build(STY):
         a=E['SL'];d=Vector(to)-a;L_=d.length*1.02;ang=2*math.atan(rad/d.length);so.location=a;so.rotation_euler=d.to_track_quat('-Z','Y').to_euler();so.data.spot_size=ang*1.05;so.data.energy=170000*power
         # cone tip at the lamp (its local 0), base along -Z
         cn.matrix_world=Matrix.Translation(a)@d.to_track_quat('-Z','Y').to_matrix().to_4x4()@Matrix.Diagonal((rad*1.02,rad*1.02,L_*2,1))@Matrix.Translation((0,0,0));cn.hide_render=vis<=0;q.inputs[1].default_value=.10*vis
-    E['aim']=aim
+    E['aim']=aim;E['beamF']=fa
     # torches at the gate + windows
     for x in(-2.75,2.75):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=.11,location=(x,GY-1.75,2.9),segments=16 if not LOW else 6,ring_count=8 if not LOW else 4);o=bpy.context.object;o.scale=(1,1,1.7);m=bpy.data.materials.new('FIRE');m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Emission Color'].default_value=(1,.42,.10,1);b.inputs['Emission Strength'].default_value=16;o.data.materials.append(m);o.visible_shadow=False
