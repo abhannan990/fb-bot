@@ -8,16 +8,13 @@ import torch
 from faster_whisper import WhisperModel
 from qwen_tts import Qwen3TTSModel
 
-TEXT = ("Behind me is a prison that nobody escapes. So tonight, I'm breaking in! "
-        "One mask. One lantern. Zero plan. Let's go! "
-        "See that light? If it touches me, it's over. "
-        "Go, go, go! Why does it keep finding me? "
-        "Wait. I brought a lantern, to hide in the dark. Genius. "
-        "Sorry, little guy. You're going on a boat trip. "
-        "Ha! They're chasing an empty boat! "
-        "And who is watching the gate? Nobody. "
-        "I'm in! So, how do I get out? I did not think about that. Help me in the comments!")
+TEXT = ("They locked me in the most expensive cell in the world. And I have thirty seconds! "
+        "Plan A: kick the door! ... Ow. Ow, ow, ow. "
+        "Plan B: go under the lasers. Easy... Nope! Nope! Nope! "
+        "Wait. My mask... is a mirror. Bye bye, lasers! "
+        "One second left! Okay. Now I just need to get out of the building.")
 DESIGN = {
+    "hype": "A man of about thirty with a strong, low baritone voice, filming himself on a crazy challenge. Very energetic and excited like a top YouTube challenge creator, loud and punchy, quick reactions, funny pain, real panic, then a big happy shout. Baritone throughout, natural speech, not a narrator.",
     "dry": "A calm confident man of about thirty talking to his own camera during a dangerous stunt. Low, slightly husky voice, dry humour, relaxed at first and then truly alarmed. Natural vlogger speech with small pauses and quick bursts, not a narrator, not an announcer.",
     "deep": "A grown man of about thirty with a deep, low, masculine chest voice, filming his own adventure vlog. Lively and playful, fast everyday speech, joking with his viewers, grinning, then alarmed, then triumphant. His voice stays deep even when he is excited. Not a narrator, not an announcer.",
     "rogue": "A daring man of about thirty with a low, warm, slightly rough baritone voice, talking into his phone in the middle of a crazy mission. Energetic, quick, cheeky and funny, half whispering at times, bursting out when he gets excited. Baritone throughout, natural speech, not a narrator.",
