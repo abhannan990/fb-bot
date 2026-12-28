@@ -21,7 +21,7 @@ for a,b,t,w in seg:
     g=[];
     for j,x in enumerate(w):
         g.append(x)
-        if len(g)==3 or x['w'][-1] in'.,?!' or j==len(w)-1:caps.append([g[0]['s']-a+t-.04,g[-1]['e']-a+t+.10,[z['w'].strip('.,').upper() for z in g],[z['s']-a+t for z in g]]);g=[]
+        if len(g)>=3 and j!=len(w)-2 or x['w'][-1] in'.,?!' or j==len(w)-1:caps.append([g[0]['s']-a+t-.04,g[-1]['e']-a+t+.10,[z['w'].strip('.,').upper() for z in g],[z['s']-a+t for z in g]]);g=[]
 for a,b in zip(caps,caps[1:]):
     if b[0]-a[1]<.35:a[1]=b[0]
 json.dump(caps,open(D+'caps.json','w'))
