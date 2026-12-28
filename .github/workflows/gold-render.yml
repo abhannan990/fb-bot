@@ -27,7 +27,7 @@ jobs:
       - run: |
           (sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 > /dev/null) || true
           pip install -q "bpy==5.3.1" numpy scipy
-          cd tools/gold && python run.py ${{ matrix.p.w }} ${{ matrix.p.f }} ${{ matrix.p.sc }} ${{ matrix.p.sp }} /tmp/out 2>&1 | grep -E "^Z|Error|line "
+          cd tools/gold && if [ "${{ matrix.p.w }}" = cell ]; then python cell.py ${{ matrix.p.f }} ${{ matrix.p.sc }} ${{ matrix.p.sp }} /tmp/out 2>&1 | grep -E "^Z|Error|line "; else python run.py ${{ matrix.p.w }} ${{ matrix.p.f }} ${{ matrix.p.sc }} ${{ matrix.p.sp }} /tmp/out 2>&1 | grep -E "^Z|Error|line "; fi
           ls /tmp/out | wc -l
       - uses: actions/upload-artifact@v4
         with: { name: "gf-${{ strategy.job-index }}", path: /tmp/out, retention-days: 3, compression-level: 0 }
