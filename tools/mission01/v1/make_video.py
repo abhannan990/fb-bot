@@ -25,9 +25,9 @@ for k,t in zip('ABCDEFGHIJ',TL):
             t0=i/FPS;n_=sum(t0>=q for q in BT);z=1+.35*np.exp(-(t0-([0]+BT)[n_])*16);tx=('ONE MASK','ONE LANTERN','ZERO PLAN',"LET'S GO!")[n_];mid(1330,tx,200*z,(255,168,60) if n_==3 else (255,255,255),12)
             if n_==3:mid(250,'MISSION 01',190*z,(255,255,255),12)
         E=N/FPS
-        if T>E-1.5:mid(225,'MISSION 01',150,(255,168,60));mid(345,'HOW DOES HE GET OUT?',96,(255,255,255))
+        if T>E-1.5:mid(225,'MISSION 01',150,(255,168,60));mid(345,'HOW DO I GET OUT?',96,(255,255,255))
         if not(T<2.4 or k=='B' or T>E-1.5):   # camera screen
             if T%1<.6:d.ellipse((60,150,88,178),fill=(255,60,50))
-            d.text((104,164),f'REC  00:{int(T):02d}',font=fs,fill=(255,255,255),anchor='lm',stroke_width=3,stroke_fill=(10,12,20))
+            d.text((104,164),f'REC  00:{int(T):02d}',font=ImageFont.truetype(D+'../Barlow.ttf',52),fill=(255,255,255),anchor='lm',stroke_width=3,stroke_fill=(10,12,20))
         p.stdin.write(im.tobytes());g+=1
 p.stdin.close();p.wait();print('frames',g)
