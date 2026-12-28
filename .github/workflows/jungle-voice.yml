@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      matrix: { kind: [hushed, raw], seed: [2, 5, 11] }
+      matrix: { kind: [vlog, hushed, dry], seed: [3, 7, 11, 21] }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools/jungle }

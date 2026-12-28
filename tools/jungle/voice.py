@@ -1,4 +1,4 @@
-"""Sam, the jungle vlogger: Qwen3-TTS VoiceDesign (Apache 2.0) invents his voice from words. python voice.py KIND SEED OUT_DIR"""
+"""The masked vlogger speaks for himself (Mission 01): Qwen3-TTS VoiceDesign (Apache 2.0) invents his voice from words. python voice.py KIND SEED OUT_DIR"""
 import json, sys
 from pathlib import Path
 
@@ -7,16 +7,19 @@ import torch
 from faster_whisper import WhisperModel
 from qwen_tts import Qwen3TTSModel
 
-TEXT = ("Don't run. Don't run. He is right behind me. "
-        "My boat hit a tree. No radio. No map. Just this phone. Forty one percent. "
-        "First, water. Green bamboo. If it's clear, and has no smell, you can drink it. "
-        "Then I saw this. No claw marks. Cats hide their claws when they walk. "
-        "So you never run. You back away, slowly, and keep watching him. "
-        "It worked. I built a bed off the ground. "
-        "But he followed me.")
+TEXT = ("Okay. That is a prison. And tonight, I'm breaking in. "
+        "I'm alone. No team. No weapon. Just this lantern. And you. "
+        "See that light? If it finds me, it's over. "
+        "Go, go, go! Why does it keep finding me? "
+        "Wait. My lantern. They're following my lantern! "
+        "Sorry, my friend. You're going to sea. "
+        "Look! They're chasing an empty boat. "
+        "And nobody is watching the gate. "
+        "I'm in! Now, how do I get out? Tell me in the comments. Quickly.")
 DESIGN = {
-    "hushed": "A man around thirty talking quietly into his phone while he is lost and in danger. Hushed, breathless, tense, close to the microphone, slightly hoarse and tired. Real and unpolished, like a private video message, not a narrator. Neutral international English accent.",
-    "raw": "A thirty year old man filming himself alone in the jungle. Low rough voice, exhausted and scared but trying to stay calm, short breaths between sentences, almost whispering. Natural everyday speech, not an actor, not a narrator.",
+    "vlog": "A young man of about twenty five filming his own vlog outside at night, holding the camera at arm's length. Warm, low, friendly voice, playful and a little nervous, talking to his viewers like close friends. Quick natural everyday speech with real reactions, not a narrator, not an actor. Neutral international English accent.",
+    "hushed": "A young man of about twenty five secretly filming himself somewhere dangerous at night. He keeps his voice low so the guards do not hear him, close to the microphone, excited and out of breath, with a small smile in his voice. Spontaneous everyday speech, like a video message to a friend, never a narrator.",
+    "dry": "A calm confident man of about thirty talking to his own camera during a dangerous stunt. Low, slightly husky voice, dry humour, relaxed at first and then truly alarmed. Natural vlogger speech with small pauses and quick bursts, not a narrator, not an announcer.",
 }
 kind, seed, out = sys.argv[1], int(sys.argv[2]), Path(sys.argv[3])
 out.mkdir(parents=True, exist_ok=True)
