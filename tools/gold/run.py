@@ -120,7 +120,7 @@ else:
     WN.nodes['Background'].inputs[0].default_value=(.02,.025,.04,1);WN.nodes['Background'].inputs[1].default_value=1.;volume(.007,an=.5)
     wh=rough_noise(mat('WH',(.42,.45,.52),.25,0,coat=.6),4,.16,.34);dk=rough_noise(mat('DK',(.025,.027,.032),.3,.6),5,.18,.42);gd=rough_noise(mat('GD',(1.,.56,.14),.18,1),6,.12,.30);st=rough_noise(mat('ST',(.50,.52,.56),.3,1),7,.20,.42,.25,220,.0008);led=mat('LED',(1,1,1),.5,emit=6,ecol=(.55,.76,1));warm=mat('LEDW',(1,1,1),.5,emit=7,ecol=(1,.58,.20));red=mat('RED',(1,.02,.01),.4,emit=30,ecol=(1,.03,.01));hz=mat('HZ',(.95,.62,.02),.35);blk=mat('BL',(.015,.015,.015),.4)
     fl=mat('FL',(.018,.019,.023),.08,0,coat=1.);rough_noise(fl,2.2,.035,.16);WX,HT,ST=2.05,4.1,3.85
-    box((0,-20,-.05),(4.4,80,.1),fl,0);y=14.;k=0
+    box((0,-40,-.05),(4.4,130,.1),fl,0);y=14.;k=0
     while y>-82:
         for sx in(-1,1):
             X=sx*WX;box((sx*(WX+.16),y,1.0),(.2,ST-.24,1.75),wh,.03,seg=3);box((sx*(WX+.16),y,2.72),(.2,ST-.24,1.45),wh,.03,seg=3);box((sx*(WX+.13),y,1.93),(.16,ST-.2,.07),led,0);box((sx*(WX+.10),y,.10),(.2,ST,.16),gd,.02)
