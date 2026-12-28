@@ -1,7 +1,49 @@
 {
  "channel": "AH MARKETS",
- "subs": "12",
+ "subs": "11",
  "videos": [
+  {
+   "id": "XiKbm9yfbYE",
+   "title": "He Was Broke at 65, Then Sold KFC #shorts",
+   "published": "2026-12-28T13:25:50Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "257",
+   "likes": "2",
+   "dur": "PT30S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "2nsubbGZXQU",
+   "title": "He Sold Land in a Made-Up Country #shorts",
+   "published": "2026-12-27T13:28:51Z",
+   "cat": "27",
+   "tags": 5,
+   "lang": "en",
+   "views": "14",
+   "likes": "0",
+   "dur": "PT32S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
   {
    "id": "spYhJfuvd34",
    "title": "The Poem That Hid a Million Dollar Chest #shorts",
@@ -9,7 +51,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "13",
+   "views": "32",
    "likes": "0",
    "dur": "PT27S",
    "status": {
@@ -30,7 +72,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "16",
+   "views": "20",
    "likes": "1",
    "dur": "PT29S",
    "status": {
@@ -387,7 +429,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "977",
+   "views": "978",
    "likes": "4",
    "dur": "PT24S",
    "status": {
@@ -450,7 +492,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "854",
+   "views": "855",
    "likes": "11",
    "dur": "PT28S",
    "status": {
@@ -492,7 +534,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "430",
+   "views": "431",
    "likes": "5",
    "dur": "PT25S",
    "status": {
@@ -513,7 +555,7 @@
    "cat": "27",
    "tags": 5,
    "lang": "en",
-   "views": "253",
+   "views": "254",
    "likes": "3",
    "dur": "PT26S",
    "status": {
@@ -786,7 +828,7 @@
    "cat": "27",
    "tags": 9,
    "lang": "en",
-   "views": "1289",
+   "views": "1290",
    "likes": "27",
    "dur": "PT33S",
    "status": {
@@ -999,48 +1041,6 @@
    "views": "1",
    "likes": "0",
    "dur": "PT5H36M17S",
-   "status": {
-    "privacyStatus": "public",
-    "uploadStatus": "processed",
-    "madeForKids": false,
-    "selfDeclaredMadeForKids": false,
-    "containsSyntheticMedia": null,
-    "license": "youtube",
-    "embeddable": false,
-    "publicStatsViewable": false
-   }
-  },
-  {
-   "id": "ZPzZDYjx_B4",
-   "title": "Bitcoin Live $48,701 | Crypto, Gold, Forex & Oil Prices 24/7, Live Charts, Market News",
-   "published": "2026-12-10T11:54:31Z",
-   "cat": "17",
-   "tags": 27,
-   "lang": "en-US",
-   "views": "1",
-   "likes": "0",
-   "dur": "PT5H44M53S",
-   "status": {
-    "privacyStatus": "public",
-    "uploadStatus": "processed",
-    "madeForKids": false,
-    "selfDeclaredMadeForKids": false,
-    "containsSyntheticMedia": null,
-    "license": "youtube",
-    "embeddable": false,
-    "publicStatsViewable": false
-   }
-  },
-  {
-   "id": "5kSKjTqr5o0",
-   "title": "Bitcoin Live $49,464 | Crypto, Gold, Forex & Oil Prices 24/7, Live Charts, Market News",
-   "published": "2026-12-10T06:24:43Z",
-   "cat": "17",
-   "tags": 27,
-   "lang": "en-US",
-   "views": "8",
-   "likes": "0",
-   "dur": "PT8H59M19S",
    "status": {
     "privacyStatus": "public",
     "uploadStatus": "processed",
