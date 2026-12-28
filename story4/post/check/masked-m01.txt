@@ -1,0 +1,3 @@
+{"file": "masked-m01.mp4", "dur": 34.54, "fps": 24.0, "frames": 829, "res_med": -0.91, "soft_frac": 0.072, "luma_med": 74.7, "dark_frac": 0.001, "black_run_s": 0.0, "noise_med": 1.25, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 6.22, "first_s_cut": false, "shots": 10, "avg_shot_s": 3.45, "flicker_max": 17.0, "ui_text_frac": 0.0, "text_cut_frac": 0.004, "lufs": -14.0, "start_db": -17.2, "pass": true}
+PASS masked-m01.mp4
+  - warn SLOW EDIT: average shot 3.45 s

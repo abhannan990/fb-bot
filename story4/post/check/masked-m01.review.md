@@ -1,0 +1,11 @@
+# masked-m01 "I Broke Into a Prison Nobody Escapes" (34.6 s, anime look) - per-shot review, 28 Dec
+- Story complete: he says he will break into a prison nobody escapes -> the searchlight keeps finding him -> his own lantern gives him away -> he sends the lantern out on a boat -> the gate is unwatched -> he is in and has no plan to get out (question for the comments).
+- A selfie, prison and searchlight behind him: OK.
+- B fast cuts mask / lantern / zero plan / let's go: OK, cuts sit on his words.
+- C his own-eyes view of the searchlight: OK.
+- D run: OK. Fixed: cloak flew over his head, light was not following him. Cloak still swings a lot.
+- E lantern joke: OK. Fixed: lantern was at the frame edge.
+- F boat: OK. Fixed: sea water showed inside the boat.
+- G the light follows the boat: OK.
+- H gate behind him / I run through the gate / J inside, door shuts: OK.
+- Voice read back from the finished mix by speech recognition: all lines understood.

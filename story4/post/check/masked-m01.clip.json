@@ -1,0 +1,23 @@
+{
+ "tool": "tools/mission01/v1/clipscan.py (Blender version of the scan, on claude/jungle-vlog)",
+ "step_frames": 6,
+ "moments": [],
+ "hidden_contacts": [
+  {
+   "prop": "hood",
+   "mm": 20,
+   "where": "ear, under the hood, all shots"
+  },
+  {
+   "prop": "mask",
+   "mm": 8.5,
+   "where": "lower edge against the throat when he looks down, 15.3-16.9 s, behind the mask"
+  },
+  {
+   "prop": "cloak",
+   "mm": 9,
+   "where": "neck and left hand under the cloth in the run, 12.3-14.6 s"
+  }
+ ],
+ "judged": "full-size frames viewed, none of these can be seen"
+}
