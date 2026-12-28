@@ -1,0 +1,68 @@
+{
+ "title": "One Man Broke INTO a Prison",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Everyone wants out of this prison. Tonight, one man is breaking in.",
+   "at": 0.1,
+   "post": 0.12
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "No team. No weapon. Just a mask and a lantern.",
+   "at": 0.1,
+   "post": 0.12
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "One searchlight guards the only way in.",
+   "at": 0.1,
+   "post": 0.12
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He runs. But the light keeps finding him.",
+   "at": 0.1,
+   "post": 0.12
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Why? Because they are following his lantern.",
+   "at": 0.1,
+   "post": 0.12
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So he gives it to the sea.",
+   "at": 0.1,
+   "post": 0.12
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The light chases an empty boat.",
+   "at": 0.1,
+   "post": 0.12
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And nobody is watching the gate.",
+   "at": 0.1,
+   "post": 0.12
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "He is in. Now, he needs a way out.",
+   "at": 0.1,
+   "post": 0.12
+  }
+ ]
+}
