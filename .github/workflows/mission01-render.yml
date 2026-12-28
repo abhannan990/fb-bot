@@ -8,20 +8,22 @@ permissions: { contents: read }
 jobs:
   prep:
     runs-on: ubuntu-latest
-    outputs: { parts: "${{ steps.p.outputs.parts }}" }
+    outputs: { parts: "${{ steps.p.outputs.parts }}", shots: "${{ steps.p.outputs.shots }}" }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "/tools/mission01/", sparse-checkout-cone-mode: false }
       - id: p
         run: |
           echo "parts=$(python3 -c 'import json; j = json.load(open("tools/mission01/job.json")); print(json.dumps([{"style": s, "part": i, "n": j[s]} for s in ("toon", "low") for i in range(j[s])]))')" >> $GITHUB_OUTPUT
+          echo "shots=$(python3 -c 'import json; print(json.dumps([k for k in (json.load(open("tools/mission01/job.json")).get("only") or "ABCDEFGHIJ") if k != "H"]))')" >> $GITHUB_OUTPUT
           cd tools/mission01 && python3 get.py modular_wooden_pier modular_fort_01 large_castle_door:1k coastal_cliff_02 coastal_cliff_04 coast_land_rocks_02 coast_rocks_05 Lantern_01 && du -sh a
       - uses: actions/upload-artifact@v4
         with: { name: assets, path: tools/mission01/a, retention-days: 2 }
   cloth:
+    needs: prep
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: { fail-fast: false, matrix: { shot: [A, B, C, D, E, F, G, I, J] } }
+    strategy: { fail-fast: false, matrix: { shot: "${{ fromJson(needs.prep.outputs.shots) }}" } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "/tools/mission01/", sparse-checkout-cone-mode: false }

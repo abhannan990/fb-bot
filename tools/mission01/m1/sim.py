@@ -23,7 +23,7 @@ o=OB['cloak'];cache(o,CK);r=np.hypot(cv[:,0],cv[:,1]-hy-.035);pin=((cv[:,2]>neck
 # the shoulders hold the cloth a little, it must not slide off when he runs
 sh=np.clip((cv[:,2]-(neckz-.16))/.10,0,1)*.16;pin=np.maximum(pin,sh)
 vg=o.vertex_groups.new(name='pin');[vg.add([i],float(p),'REPLACE') for i,p in enumerate(pin) if p>0]
-cl=o.modifiers.new('cloth','CLOTH');q=cl.settings;q.quality=8;q.mass=.28;q.tension_stiffness=q.compression_stiffness=18;q.shear_stiffness=8;q.bending_stiffness=.6;q.air_damping=1.4;q.vertex_group_mass='pin';q.pin_stiffness=1.;cs=cl.collision_settings;cs.collision_quality=3;cs.distance_min=.006;cs.use_self_collision=k not in'DH';cs.self_distance_min=.005;cl.point_cache.frame_end=n
+cl=o.modifiers.new('cloth','CLOTH');q=cl.settings;q.quality=8;q.mass=SH[k].get('mass',.28);q.tension_stiffness=q.compression_stiffness=18;q.shear_stiffness=8;q.bending_stiffness=SH[k].get('bend',.6);q.air_damping=1.4;q.vertex_group_mass='pin';q.pin_stiffness=1.;cs=cl.collision_settings;cs.collision_quality=3;cs.distance_min=.006;cs.use_self_collision=k not in'DH';cs.self_distance_min=.005;cl.point_cache.frame_end=n
 w=bpy.data.objects.new('wind',None);s.collection.objects.link(w);bpy.context.view_layer.objects.active=w;w.select_set(True);bpy.ops.object.forcefield_toggle();w.field.type='WIND';w.field.strength=SH[k]['ws'];w.field.noise=3.;w.field.flow=.5;w.field.seed=7;d=Vector(SH[k]['wind']);w.rotation_euler=d.to_track_quat('Z','Y').to_euler();w.location=Vector(SH[k]['start'])-d*3
 C=[]
 for f in range(1,n+1):

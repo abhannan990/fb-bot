@@ -151,7 +151,7 @@ def frame(i):
     elif k=='D':
         cam((-1.6+.6*u,39.5,12.5-.6*u),(.3,ym+1.2,0),54,t,.02);E['aim']((-9.5+17*sm,ym+4.0-2.4*u,0),2.5,.7);lights((0,y,1.),(0,1,.5),40,160,20);lamp(Z['grip'][i],Z['swing'][i],1.4,fl(60))
     elif k=='E':
-        cam((.95-.15*u,ym+3.5-.5*u,.95),(.0,ym+.1,1.10),31,t,.016);bk=-5.2+4.9*ss(.1,.85,u);E['aim']((.2+.5*math.sin(t*3),y+bk,0),1.9);lights((0,y,1.2),(.5,1,0),55,170,24);lamp(Z['grip'][i],Z['swing'][i],1.25,fl(26))
+        cam((.95-.15*u,ym+3.5-.5*u,.95),(.0,ym+.1,1.10),31,t,.016);bk=-5.2+4.9*ss(.1,.85,u);E['aim']((.2+.5*math.sin(t*3),y+bk,0),1.9,.6);lights((0,y,1.2),(.5,1,0),55,170,24);lamp(Z['grip'][i],Z['swing'][i],1.25,fl(26))
     elif k=='F':
         dn=ss(.9,1.5,t)-ss(2.45,2.95,t);ctr=Vector((h.x+.05+.13*dn,h.y,h.z-.07-.10*dn));cam(ctr+Vector((-.42,1.42-.12*u,-.02)),ctr,37,t,.004,h,2.8);E['aim']((h.x,h.y+.1,h.z),2.2,.18,.16+.5*math.exp(-t/.09));lights(h,(-.3,1,0),8,60,14);lamp(Z['grip'][i],Z['swing'][i],1.25,fl(15))
     elif k=='G':
@@ -159,7 +159,7 @@ def frame(i):
     elif k=='H':
         bx=9.5+2.6*u;by=33-1.*u;B=Matrix.Translation((bx,by,-1.47+.06*math.sin(t*2.4)))@Matrix.Rotation(.7+.2*u,4,'Z')@Matrix.Rotation(.06*math.sin(t*2.1),4,'Y');E['boat'].matrix_world=B;lp=B@Vector((0,.05,.37+.285*1.6));cam((3.4+.5*u,17.5,3.6),(8.2+1.2*u,36.5,6.0),25,t,.014);j=1-ss(0,.45,u);E['aim']((bx-9*j,by+5*j,-1.4),2.9);lamp(lp,(0,0),1.6,fl(80));KEY.data.energy=0
     elif k=='I':
-        cam((-.85+.3*u,ym-3.7,1.25),(.12,ym+6,2.25),26,t,.014);E['aim']((26,24,-1.4),2.9);E['set_doors'](.55+.75*sm);lights((0,y,1.2),(-.2,-1,.1),22,150,18);lamp((0,0,-9),on=False)
+        cam((-.75+.3*u,ym-3.3,1.2),(.12,ym+6,2.35),26,t,.014);E['aim']((26,24,-1.4),2.9);E['set_doors'](.55+.75*sm);lights((0,y,1.2),(-.2,-1,.1),22,150,18);lamp((0,0,-9),on=False)
     elif k=='J':
         w=ss(2.2,4.6,t);ctr=Vector((h.x,h.y,h.z-.07+.03*w));cam(ctr+Vector((.30-.2*w,1.75-.62*w,.0)),ctr,44,t,.003,h,2.8);E['set_doors'](1.25*(1-ss(.1,1.05,t)));E['aim']((26,24,-1.4),2.9,0);lights(h,(.15,1,0),24,80,10);lamp((0,0,-9),on=False)
         E['door_glow'].data.energy=160*(1-ss(.1,1.05,t))+0
