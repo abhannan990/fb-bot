@@ -9,7 +9,7 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: { fail-fast: false, matrix: { cam: [walk, teacher, teachcu, aisle, pov, back] } }
+    strategy: { fail-fast: false, matrix: { cam: [wide, pair, herocu, samicu, teacher, teachcu, sheet, aisle, pov, back, walk] } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "/tools/stop/", sparse-checkout-cone-mode: false }
@@ -18,7 +18,7 @@ jobs:
       - run: |
           (sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 > /dev/null) || true
           pip install -q "bpy==5.3.1" numpy
-          mkdir -p /tmp/out && cd tools/stop && python room.py ${{ matrix.cam }} .8 20 /tmp/out 2>&1 | grep -E "^done|Error"
+          mkdir -p /tmp/out && cd tools/stop && python room.py ${{ matrix.cam }} 1 32 /tmp/out 2>&1 | grep -E "^done|Error"
           ls /tmp/out
       - uses: actions/upload-artifact@v4
         with: { name: "room-${{ matrix.cam }}", path: /tmp/out, retention-days: 3 }

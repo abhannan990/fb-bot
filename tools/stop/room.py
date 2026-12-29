@@ -87,12 +87,50 @@ box('hand1',(0,.1,2.92),(.02,.01,.15),mat('ink','#1c1624'),0);box('hand2',(.06,.
 for i,(y,c) in enumerate([(3.2,'#f4b942'),(5.0,'#5aa9e6'),(6.8,'#ef6f6c'),(8.6,'#8ac926')]):
     box(f'post{i}',(-W/2+.02,y,1.9),(.02,1.0,.7),mat(f'pc{i}',c,.7),0);box(f'postb{i}',(-W/2+.03,y,1.85),(.02,.7,.25),trim,0)
 box('door',(-W/2+.04,1.3,1.05),(.06,1.0,2.1),mat('doorc','#d8704a',.5),.01);cyl('knob',(-W/2+.1,1.65,1.0),.04,.08,mat('gold','#e8b84a',.3,metal=1),rot=(0,math.pi/2,0))
+# image posters on left wall (over the colour boards)
+def imgmat(name,path):
+    m=bpy.data.materials.new(name);m.use_nodes=True;nt=m.node_tree;b=nt.nodes['Principled BSDF'];tx=nt.nodes.new('ShaderNodeTexImage');tx.image=bpy.data.images.load(path);nt.links.new(tx.outputs[0],b.inputs['Base Color']);b.inputs['Roughness'].default_value=.7;return m
+import os
+TEXD=os.path.dirname(os.path.abspath(__file__))+'/tex/'
+for i,y in enumerate([3.2,5.0,6.8,8.6]):
+    bpy.ops.mesh.primitive_plane_add(size=1,location=(-W/2+.04,y,1.9),rotation=(math.pi/2,0,-math.pi/2));pp=bpy.context.object;pp.scale=(.95,.66,1);pp.data.materials.append(imgmat(f'pimg{i}',TEXD+f'p{i+1}.png'))
+# bookshelves under posters
+for k,y in enumerate([4.1,7.7]):
+    box(f'bsh{k}',(-W/2+.25,y,.6),(.45,1.6,1.2),wood,.02)
+    for r_ in range(3):
+        for b_ in range(9):
+            hh=.22+random.random()*.08;box(f'bk{k}{r_}{b_}',(-W/2+.32,y-.7+b_*.16,.08+r_*.38+hh/2+.02),(.28,.12,hh),mat(f'bkc{(b_+r_)%6}',['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#fdd835'][(b_+r_)%6],.6),.01)
+# backpacks hanging on chairs + globe
+for i,(x,y,c) in enumerate([(-3.33,4.0,'#ff7043'),(0.33,5.5,'#42a5f5'),(-2.67,7.0,'#66bb6a'),(3.33,8.5,'#ab47bc'),(-0.33,8.5,'#ffca28'),(2.67,8.5,'#26a69a')]):
+    box(f'bag{i}',(x,y+.97,.62),(.32,.16,.38),mat(f'bagc{i}',c,.7),.06)
+sph('globe',(-.55,1.75,.98),.15,mat('globec','#42a5f5',.4));cyl('globest',(-.55,1.75,.86),.02,.14,mat('gold','#e8b84a',.3,metal=1))
 # lockers back wall + shelves
 lc=['#e57373','#64b5f6','#81c784','#ffd54f','#ba68c8','#4db6ac','#ff8a65']
 for i in range(12):box(f'lock{i}',(-4.3+i*.62,D-.25,.95),(.58,.45,1.9),mat(f'l{i%7}',lc[i%7],.45),.01)
 for i in range(4):
     p=cyl(f'pot{i}',(4.6,1.2+i*0.0,.2) if i==0 else (-4.6,9.6-i*.0,.2),.22,.4,mat('potc','#c96f4a',.6))
 sph('plant',(4.6,1.2,.65),.38,mat('leaf','#4caf6a',.7),(1,1,1.3));sph('plant2',(-4.6,9.6,.65),.38,M['leaf'],(1,1,1.3))
+# back wall detail (seen behind the kids)
+def wplane(name,tex,loc,w,h):
+    bpy.ops.mesh.primitive_plane_add(size=1,location=loc,rotation=(math.pi/2,0,0));o=bpy.context.object;o.name=name;o.scale=(w,h,1);o.data.materials.append(imgmat(name+'m',TEXD+tex));return o
+box('bframe',(3.75,D-.03,1.85),(2.2,.04,1.28),mat('frame','#8d5a32',.5),.01);wplane('board','board.png',(3.75,D-.06,1.85),2.05,1.14)
+box('bnframe',(.9,D-.03,2.6),(1.9,.03,.5),trim,.01);wplane('banner','banner.png',(.9,D-.05,2.6),1.8,.44)
+cyl('clockr',(3.75,D-.05,2.85),.26,.05,mat('clk','#263238',.4),rot=(math.pi/2,0,0));bpy.ops.mesh.primitive_circle_add(vertices=48,radius=.23,fill_type='NGON',location=(3.75,D-.085,2.85),rotation=(math.pi/2,0,0));ck_=bpy.context.object;ck_.data.materials.append(imgmat('clkf',TEXD+'clock.png'))
+# locker handles + vents + bags on top
+for i in range(12):
+    x=-4.3+i*.62;box(f'lh{i}',(x+.2,D-.48,1.0),(.03,.03,.16),mat('steel','#cfd8dc',.25,metal=1),.008)
+    for v in range(3):box(f'lv{i}{v}',(x,D-.475,1.6+v*.06),(.36,.01,.02),mat('vent','#00000',.6) if False else mat('vent','#37474f',.6),.003)
+for i,(x,c) in enumerate([(-3.7,'#ef5350'),(-2.5,'#42a5f5'),(-.6,'#66bb6a'),(1.9,'#ffa726'),(3.4,'#ab47bc')]):
+    box(f'topbag{i}',(x,D-.3,2.08),(.38,.3,.32),mat(f'tb{i}',c,.75),.08)
+for i,x in enumerate([-3.1,0.4,2.7]):
+    for k in range(4):box(f'tbk{i}{k}',(x+k*.07,D-.3,2.04),(.05,.24,.26+.03*(k%2)),mat(f'bkc{(i+k)%6}','#000000'),.006)
+# bunting across back wall
+for i in range(22):
+    x=-4.6+i*.44;z=3.0-0.12*math.sin(i/21*math.pi)
+    bpy.ops.mesh.primitive_cone_add(vertices=3,radius1=.13,depth=.01,location=(x,D-.08,z-.12),rotation=(math.pi/2,math.pi/2,0));o=bpy.context.object;o.data.materials.append(mat(f'bun{i%5}',['#ef5350','#ffca28','#42a5f5','#66bb6a','#ab47bc'][i%5],.6))
+# hanging plant at window + curtains
+for a,bq in [(4.2,6.6),(7.2,9.6)]:
+    for yy in (a+.12,bq-.12):box(f'cur{a}{yy}',(W/2-.15,yy,1.95),(.08,.35,2.0),mat('curt','#ffd180',.9),.04)
 # ceiling lamps
 for x in (-2.5,2.5):
     for y in (2.5,5.5,8.5):box(f'lamp{x}{y}',(x,y,H-.04),(1.4,.5,.06),mat('lampc','#fffbe8',.5,emit=6),.01)
@@ -127,7 +165,7 @@ wd=bpy.data.worlds.new('w');S.world=wd;wd.use_nodes=True;bg=wd.node_tree.nodes['
 # ---- cameras: name: (pos, look, lens, front tags)
 CAMS={
  'wide':((-4.2,.7,2.5),(1.6,7.2,.7),17,[f'desk_r{r}_c{c}' for r in range(4) for c in range(3)]),
- 'pair':((2.95,5.35,1.12),(2.97,6.9,.98),26,['desk_r2_c2']),
+ 'pair':((2.75,5.2,1.22),(3.05,7.0,1.3),22,['desk_r2_c2']),
  'herocu':((2.5,5.45,1.3),(2.7,7.0,1.18),30,['desk_r2_c2']),
  'samicu':((3.5,5.45,1.3),(3.3,7.0,1.18),30,['desk_r2_c2']),
  'teacher':((1.0,4.4,1.3),(-.5,1.1,1.25),30,['tdesk']),
@@ -137,8 +175,10 @@ CAMS={
  'pov':((2.75,6.95,1.15),(-1.0,2.0,.85),22,['desk_r2_c2']),
  'back':((4.4,10.1,2.7),(-.6,2.0,.6),18,[]),
  'window':((3.0,6.0,1.35),(6.0,7.6,1.6),28,[]),
+ 'pair2':((2.75,5.2,1.22),(3.05,7.0,1.3),22,['desk_r2_c2']),
  'walk':((1.15,1.75,.55),(1.55,8.0,1.0),17,[f'desk_r{r}_c{c}' for r in range(4) for c in range(3)]),
 }
+DOF={'pair2':(1.65,1.8),'pair':(1.75,2.2),'herocu':(1.6,2.2),'samicu':(1.6,2.2)}
 def look(o,t):
     d=Vector(t)-o.location;o.rotation_euler=d.to_track_quat('-Z','Y').to_euler()
 info={}
@@ -150,6 +190,7 @@ for ri,y in enumerate(ROWS):
         for s,n in ((-.33,'l'),(.33,'r')):ANCH[f'k{ri}{ci}{n}']=(x+s,y+.58,.47)
 for name,(pos,lk,lens,front) in CAMS.items():
     bpy.ops.object.camera_add(location=pos);c=bpy.context.object;c.name='cam_'+name;c.data.lens=lens;c.data.sensor_width=36;c.data.clip_start=.25;look(c,lk)
+    if name in DOF:c.data.dof.use_dof=True;c.data.dof.focus_distance=DOF[name][0];c.data.dof.aperture_fstop=DOF[name][1]
     S.camera=c;bpy.context.view_layer.update()
     d={}
     for an,p in ANCH.items():
