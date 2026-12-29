@@ -9,6 +9,10 @@ from faster_whisper import WhisperModel
 from qwen_tts import Qwen3TTSModel
 
 TEXTS = {
+ "tn": "Everyone at school thinks you're just a normal kid. ... But you have one little secret. ... Snap your fingers, and time stops. For exactly ten seconds. ... And today, you're going to need it. ... Question one. You have no idea. ... Question two. Still no idea. ... Snap. ... The whole class freezes. A paper plane hangs in the air. The teacher is stuck in the middle of a sneeze. ... You walk to her desk. The answer sheet is right there. ... Seven seconds. ... You read the first answer. Then the second. Then the third. ... Two seconds. ... You sprint back, dive into your chair, and... ... time starts again. ... Ten minutes later, the teacher hands back the tests. ... Thirty heads turn to you. ... Snap. ... Everyone freezes. Except one person. ... Sami can move too.",
+ "tt": "Surprise test! Phones away. Pens out. ... Achoo! ... Perfect score. Every single answer. ... Even the one I got wrong on my own sheet.",
+ "ts": "Bro. Why are you breathing like that? ... You sat down two seconds ago. ... Okay. So what's the plan? ... What? You thought you were the only one?",
+ "th": "Long walk.",
  "serious": ("I don't know my name. I don't know this room. I only know one thing. In sixty seconds... it kills me. "
    "And this mask... it won't come off. Like it grew on me. "
    "Last time? "
@@ -20,6 +24,10 @@ TEXTS = {
    "Good. Now you remember how to run."),
 }
 DESIGN = {
+    "tn": "A friendly young man in his twenties telling a funny story to a friend. Warm, lively, playful and quick, with a smile in his voice and light suspense on short lines. Natural everyday speech, clear, not an announcer, not a documentary voice.",
+    "tt": "A strict middle-aged female school teacher with a sharp, loud classroom voice. Bossy and dramatic, then suspicious and amazed. Clear and expressive.",
+    "ts": "A cheeky, laid-back teenage boy of about fifteen, the listener's best friend. Funny, relaxed, teasing and a little sly. Natural casual speech.",
+    "th": "A nervous teenage boy of about fifteen, out of breath after running, trying to sound casual. Panting, short words.",
     "serious": "A man of about thirty with a deep, low, slightly rough baritone voice, alone and trapped, speaking his thoughts quietly to himself. Tense, scared but controlled, breathing between phrases, long pauses, a whisper at times, then cold determination. Cinematic and emotional, never funny, never a narrator, never an announcer.",
     "keeper": "An older man with a calm, smooth, very deep voice speaking through a prison loudspeaker. Polite, slow and quietly menacing, slightly amused, like he owns the place. Every word is calm and precise.",
     "hype": "A man of about thirty with a strong, low baritone voice, filming himself on a crazy challenge. Very energetic and excited like a top YouTube challenge creator, loud and punchy, quick reactions, funny pain, real panic, then a big happy shout. Baritone throughout, natural speech, not a narrator.",
