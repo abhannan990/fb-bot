@@ -76,11 +76,11 @@ box('sidewalk',(13,D/2,-.55),(3,80,.12),mat('swalk','#dfe5ee',.8),0)
 box('board',(0,.04,1.75),(4.6,.05,1.35),mat('chalk','#2e5a4a',.9),.01);box('bframe',(0,.02,1.75),(4.8,.04,1.5),wood,.01)
 box('tray',(0,.12,1.06),(4.6,.14,.04),wood,.01)
 ch=mat('chalkw','#eef2ea',.9,emit=.15)
-def text(s,loc,size,m,rot=(math.pi/2,0,0),tag=None):
+def text(s,loc,size,m,rot=(math.pi/2,0,math.pi),tag=None):
     bpy.ops.object.text_add(location=loc,rotation=rot);t=bpy.context.object;t.data.body=s;t.data.size=size;t.data.extrude=.002;t.data.align_x='LEFT';t.data.materials.append(m)
     if tag:TAG.setdefault(tag,[]).append(t)
     return t
-text('SURPRISE TEST',(-1.9,.07,2.15),.22,ch);text('1)  3x + 7 = 22',(-1.9,.07,1.8),.16,ch);text('2)  x² - 9 = 0',(-1.9,.07,1.55),.16,ch);text('3)  ?',(-1.9,.07,1.3),.16,ch)
+text('SURPRISE TEST',(1.9,.07,2.15),.22,ch);text('1)  3x + 7 = 22',(1.9,.07,1.8),.16,ch);text('2)  x² - 9 = 0',(1.9,.07,1.55),.16,ch);text('3)  ?',(1.9,.07,1.3),.16,ch)
 cyl('clock',(0,.06,2.85),.25,.05,mat('clk','#ffffff',.3),rot=(math.pi/2,0,0));cyl('clockr',(0,.05,2.85),.28,.04,mat('clkr','#c0392b',.4),rot=(math.pi/2,0,0))
 box('hand1',(0,.1,2.92),(.02,.01,.15),mat('ink','#1c1624'),0);box('hand2',(.06,.1,2.85),(.12,.01,.02),M['ink'],0)
 # posters left wall + door
@@ -130,14 +130,14 @@ CAMS={
  'pair':((2.95,5.35,1.12),(2.97,6.9,.98),26,['desk_r2_c2']),
  'herocu':((2.5,5.45,1.3),(2.7,7.0,1.18),30,['desk_r2_c2']),
  'samicu':((3.5,5.45,1.3),(3.3,7.0,1.18),30,['desk_r2_c2']),
- 'teacher':((1.9,5.6,1.25),(-.2,1.2,1.25),30,['tdesk']),
- 'teachcu':((-.1,3.3,1.5),(-.55,1.0,1.5),42,[]),
+ 'teacher':((1.0,4.4,1.3),(-.5,1.1,1.25),30,['tdesk']),
+ 'teachcu':((.1,3.9,1.4),(-.8,1.05,1.3),38,[]),
  'sheet':((.25,1.9,1.75),(.25,1.62,.8),30,[]),
  'aisle':((1.5,9.3,.45),(1.2,1.0,1.3),16,[]),
  'pov':((2.75,6.95,1.15),(-1.0,2.0,.85),22,['desk_r2_c2']),
  'back':((4.4,10.1,2.7),(-.6,2.0,.6),18,[]),
  'window':((3.0,6.0,1.35),(6.0,7.6,1.6),28,[]),
- 'walk':((1.15,1.75,.55),(1.55,8.0,1.0),17,[]),
+ 'walk':((1.15,1.75,.55),(1.55,8.0,1.0),17,[f'desk_r{r}_c{c}' for r in range(4) for c in range(3)]),
 }
 def look(o,t):
     d=Vector(t)-o.location;o.rotation_euler=d.to_track_quat('-Z','Y').to_euler()
