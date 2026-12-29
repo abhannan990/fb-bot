@@ -1,0 +1,61 @@
+{
+ "title": "$1 vs $1,000,000 Hotel Room",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This hotel room costs one million dollars a night. But you only get in, if you survive every cheaper room first.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Room one costs one dollar. It's a mattress, in a closet. And something inside the wall is moving.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Room two. One hundred dollars. A real bed. A TV. And a window, with a perfect view of a brick wall.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Room three. Ten thousand dollars. Your own pool. Your own chef. And a robot that folds your socks.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Room four. One hundred thousand dollars. A private cinema. A slide instead of stairs. And a butler who laughs at all your jokes.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "And finally, room five. One million dollars. The walls are a giant aquarium. The bed floats. And the bathtub is solid gold.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "You jump into bed. You close your eyes. And then, the phone rings.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Checkout is in five minutes.",
+   "at": 0.1,
+   "post": 0.05
+  }
+ ]
+}
