@@ -1,0 +1,448 @@
+{
+ "named_endpoints": {
+  "/toggle_seed": {
+   "parameters": [
+    {
+     "label": "Random seed",
+     "parameter_name": "randomize",
+     "parameter_has_default": true,
+     "parameter_default": true,
+     "type": {
+      "type": "boolean"
+     },
+     "python_type": {
+      "type": "bool",
+      "description": ""
+     },
+     "component": "Checkbox",
+     "example_input": true
+    }
+   ],
+   "returns": [
+    {
+     "label": "Seed",
+     "type": {
+      "type": "integer"
+     },
+     "python_type": {
+      "type": "int",
+      "description": ""
+     },
+     "component": "Number"
+    }
+   ],
+   "description": ""
+  },
+  "/generate_image": {
+   "parameters": [
+    {
+     "label": "Your prompt",
+     "parameter_name": "prompt",
+     "parameter_has_default": false,
+     "parameter_default": null,
+     "type": {
+      "type": "string"
+     },
+     "python_type": {
+      "type": "str",
+      "description": ""
+     },
+     "component": "Textbox",
+     "example_input": "Hello!!"
+    },
+    {
+     "label": "Height",
+     "parameter_name": "height",
+     "parameter_has_default": true,
+     "parameter_default": 1024,
+     "type": {
+      "type": "number",
+      "description": "numeric value between 512 and 2048"
+     },
+     "python_type": {
+      "type": "float",
+      "description": ""
+     },
+     "component": "Slider",
+     "example_input": 512
+    },
+    {
+     "label": "Width",
+     "parameter_name": "width",
+     "parameter_has_default": true,
+     "parameter_default": 1024,
+     "type": {
+      "type": "number",
+      "description": "numeric value between 512 and 2048"
+     },
+     "python_type": {
+      "type": "float",
+      "description": ""
+     },
+     "component": "Slider",
+     "example_input": 512
+    },
+    {
+     "label": "Inference Steps",
+     "parameter_name": "num_inference_steps",
+     "parameter_has_default": true,
+     "parameter_default": 9,
+     "type": {
+      "type": "number",
+      "description": "numeric value between 1 and 20"
+     },
+     "python_type": {
+      "type": "float",
+      "description": ""
+     },
+     "component": "Slider",
+     "example_input": 1
+    },
+    {
+     "label": "Seed",
+     "parameter_name": "seed",
+     "parameter_has_default": true,
+     "parameter_default": 42,
+     "type": {
+      "type": "integer"
+     },
+     "python_type": {
+      "type": "int",
+      "description": ""
+     },
+     "component": "Number",
+     "example_input": 3
+    },
+    {
+     "label": "Random seed",
+     "parameter_name": "randomize_seed",
+     "parameter_has_default": true,
+     "parameter_default": true,
+     "type": {
+      "type": "boolean"
+     },
+     "python_type": {
+      "type": "bool",
+      "description": ""
+     },
+     "component": "Checkbox",
+     "example_input": true
+    }
+   ],
+   "returns": [
+    {
+     "label": "Generated Image",
+     "type": {
+      "properties": {
+       "path": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Path to a local file",
+        "title": "Path"
+       },
+       "url": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Publicly available url or base64 encoded image",
+        "title": "Url"
+       },
+       "size": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Size of image in bytes",
+        "title": "Size"
+       },
+       "orig_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Original filename",
+        "title": "Orig Name"
+       },
+       "mime_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "mime type of image",
+        "title": "Mime Type"
+       },
+       "is_stream": {
+        "default": false,
+        "description": "Can always be set to False",
+        "title": "Is Stream",
+        "type": "boolean"
+       },
+       "meta": {
+        "additionalProperties": true,
+        "default": {
+         "_type": "gradio.FileData"
+        },
+        "title": "Meta",
+        "type": "object"
+       }
+      },
+      "title": "ImageData",
+      "type": "object",
+      "additional_description": "A local filepath or publicly available URL."
+     },
+     "python_type": {
+      "type": "filepath",
+      "description": ""
+     },
+     "component": "Image"
+    },
+    {
+     "label": "Seed used",
+     "type": {
+      "type": "number"
+     },
+     "python_type": {
+      "type": "float",
+      "description": ""
+     },
+     "component": "Number"
+    }
+   ],
+   "description": "Generate an image from the given prompt."
+  },
+  "/generate_image_1": {
+   "parameters": [
+    {
+     "label": "Your prompt",
+     "parameter_name": "prompt",
+     "parameter_has_default": false,
+     "parameter_default": null,
+     "type": {
+      "type": "string"
+     },
+     "python_type": {
+      "type": "str",
+      "description": ""
+     },
+     "component": "Textbox",
+     "example_input": "Hello!!"
+    },
+    {
+     "label": "Height",
+     "parameter_name": "height",
+     "parameter_has_default": true,
+     "parameter_default": 1024,
+     "type": {
+      "type": "number",
+      "description": "numeric value between 512 and 2048"
+     },
+     "python_type": {
+      "type": "float",
+      "description": ""
+     },
+     "component": "Slider",
+     "example_input": 512
+    },
+    {
+     "label": "Width",
+     "parameter_name": "width",
+     "parameter_has_default": true,
+     "parameter_default": 1024,
+     "type": {
+      "type": "number",
+      "description": "numeric value between 512 and 2048"
+     },
+     "python_type": {
+      "type": "float",
+      "description": ""
+     },
+     "component": "Slider",
+     "example_input": 512
+    },
+    {
+     "label": "Inference Steps",
+     "parameter_name": "num_inference_steps",
+     "parameter_has_default": true,
+     "parameter_default": 9,
+     "type": {
+      "type": "number",
+      "description": "numeric value between 1 and 20"
+     },
+     "python_type": {
+      "type": "float",
+      "description": ""
+     },
+     "component": "Slider",
+     "example_input": 1
+    },
+    {
+     "label": "Seed",
+     "parameter_name": "seed",
+     "parameter_has_default": true,
+     "parameter_default": 42,
+     "type": {
+      "type": "integer"
+     },
+     "python_type": {
+      "type": "int",
+      "description": ""
+     },
+     "component": "Number",
+     "example_input": 3
+    },
+    {
+     "label": "Random seed",
+     "parameter_name": "randomize_seed",
+     "parameter_has_default": true,
+     "parameter_default": true,
+     "type": {
+      "type": "boolean"
+     },
+     "python_type": {
+      "type": "bool",
+      "description": ""
+     },
+     "component": "Checkbox",
+     "example_input": true
+    }
+   ],
+   "returns": [
+    {
+     "label": "Generated Image",
+     "type": {
+      "properties": {
+       "path": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Path to a local file",
+        "title": "Path"
+       },
+       "url": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Publicly available url or base64 encoded image",
+        "title": "Url"
+       },
+       "size": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Size of image in bytes",
+        "title": "Size"
+       },
+       "orig_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Original filename",
+        "title": "Orig Name"
+       },
+       "mime_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "mime type of image",
+        "title": "Mime Type"
+       },
+       "is_stream": {
+        "default": false,
+        "description": "Can always be set to False",
+        "title": "Is Stream",
+        "type": "boolean"
+       },
+       "meta": {
+        "additionalProperties": true,
+        "default": {
+         "_type": "gradio.FileData"
+        },
+        "title": "Meta",
+        "type": "object"
+       }
+      },
+      "title": "ImageData",
+      "type": "object",
+      "additional_description": "A local filepath or publicly available URL."
+     },
+     "python_type": {
+      "type": "filepath",
+      "description": ""
+     },
+     "component": "Image"
+    },
+    {
+     "label": "Seed used",
+     "type": {
+      "type": "number"
+     },
+     "python_type": {
+      "type": "float",
+      "description": ""
+     },
+     "component": "Number"
+    }
+   ],
+   "description": "Generate an image from the given prompt."
+  }
+ },
+ "unnamed_endpoints": {}
+}
