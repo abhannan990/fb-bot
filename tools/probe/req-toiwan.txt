@@ -1,0 +1,2 @@
+# 29 Dec TOI-quality test: 2 s clip from the AI still
+wan_i2v.py toi1 tools/probe/in/toi1.png The_yellow_round-headed_boy_in_the_red_hoodie_turns_his_head_to_his_friend_and_talks_excitedly,_the_friend_leans_in_and_listens,_smooth_2D_cartoon_animation,_camera_slowly_pushes_in 2
