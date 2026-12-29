@@ -1,0 +1,3 @@
+HF_TOKEN set: True
+ok 9.4 s
+saved previews/probe/toidiff/zimg-diff1.png 1033209
