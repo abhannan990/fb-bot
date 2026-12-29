@@ -1,0 +1,1 @@
+wan_i2v.py diff2 tools/probe/in/diff2.png Time_is_frozen:_everyone_in_the_classroom_stays_perfectly_still_like_statues,_only_the_boy_in_the_red_hoodie_moves,_he_slowly_reaches_up_and_pokes_the_paper_airplane_frozen_in_the_air,_amazed,_camera_slowly_pushes_in 3
