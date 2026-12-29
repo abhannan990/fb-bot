@@ -1,0 +1,4 @@
+HF_TOKEN set: True
+try zerogpu-aoti/wan2-2-fp8da-aoti-faster /generate_video ['input_image', 'prompt', 'duration_seconds']
+ok 18.5 s
+saved previews/probe/toiwan/wan-toi1.mp4 195933
