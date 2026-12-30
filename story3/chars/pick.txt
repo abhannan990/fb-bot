@@ -4,3 +4,10 @@ dcaa822909ae4e04ad7eb85bc371a8c4 toon_girl   # Free Stylized Cartoon Girl Rigged
 60dfa6ac87e84e7dae8dba220526946d young_boy   # 3D Character Young Boy - Sunny (by)
 e4575969810f4ab881e674d7a93ec044 peter   # Peter a stylized character - nitul656 (by)
 # [fetch] 30 Dec cartoon test cast
+c24dc835a6aa4d3c827450513525cdb8 dolphin_real   # Dolphin (by)
+4bb04fa58d6846938e07bb38507e3f3a dolphin_b   # Bottlenose Dolphin (by)
+743135725a1c4beb93631143cec269d0 sharks7   # Seven sharks species (by)
+d0542617315a457f9049fb915bdc06a6 shark_a   # Shark (by)
+5d24b4f1b10c432693d7848aa82766cc mullet   # CC0    Flathead Mullet, Mugil cephalus (cc0)
+5de19cd89d9f4af6884cfcb903427073 seagrass   # Seagrass (by)
+e806105d83bc440499495e62bb010f7a mangrove   # red-mangrove-tree (by)
