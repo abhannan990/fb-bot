@@ -9,6 +9,9 @@ from faster_whisper import WhisperModel
 from qwen_tts import Qwen3TTSModel
 
 TEXTS = {
+ "mn": "Everyone at this school thinks you're just a normal student. ... But you've got a little secret. ... You're the boss of the most powerful mafia in the country. ... And right now? ... You just got bumped by a guy who wants YOU to say sorry. ... And you, the man who runs hundreds of men... ... Except your men saw everything. ... And clearly, they liked it a lot less than you did. ... Outside, six car doors open at the same time. ... You pick up your notebook with one hand... and with the other, you wave them back in.",
+ "mb": "Hey! Watch where you're going! ... Uh... what are you doing with your hands?",
+ "mm": "Sorry. ... Quick, quick, quick!",
  "hn": "What if your headphones let you hear everyone's thoughts... for exactly one minute? ... You press play. ... And the whole hallway gets loud. ... Okay. Cool. Funny. ... Then you hear your best friend, Leo. ... Moving away?! ... Forty seconds left. You look outside... and his dad is packing the car. ... Twenty seconds. You could pretend you heard nothing. ... Or... ... Five seconds. ... And just before the thoughts go quiet... you hear one more. ... Your teacher.",
  "hk": "I forgot my homework. Again.",
  "hg": "Does my hair look weird today?",
@@ -38,6 +41,9 @@ TEXTS = {
    "Good. Now you remember how to run."),
 }
 DESIGN = {
+    "mn": "A friendly young man in his twenties telling a funny story to a friend, fast-paced and lively, with a sly smug smile in his voice, quick comic timing and light suspense on short lines. Natural everyday speech, clear, quick, not an announcer, not a documentary voice.",
+    "mb": "A rude, cocky teenage boy of about sixteen, a school bully, shouting angrily in a hallway, then suddenly confused and a bit scared.",
+    "mm": "A kind teenage boy of about thirteen. First a small calm polite apology, then a hurried urgent whisper. Natural casual speech.",
     "hn": "A friendly young man in his twenties telling a funny but touching story to a friend. Warm, lively, playful and quick, with a smile in his voice, light suspense on short lines and real feeling when it gets sad. Natural everyday speech, clear, not an announcer, not a documentary voice.",
     "hk": "A tired teenage boy of about thirteen grumbling to himself, flat and annoyed.",
     "hg": "A teenage girl of about thirteen worrying to herself, quick, a little dramatic.",
