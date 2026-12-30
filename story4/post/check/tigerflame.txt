@@ -1,0 +1,3 @@
+blob 1bd5f014f7-bc247ca5-r previews/reels3/tigerflame.mp4
+{"file": "tigerflame.mp4", "dur": 34.79, "fps": 24.0, "frames": 835, "res_med": -0.95, "soft_frac": 0.179, "luma_med": 95.3, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 3.36, "noisy_frac": 0.087, "still_run_s": 0.04, "first_s_motion": 9.26, "first_s_cut": false, "shots": 6, "avg_shot_s": 5.8, "flicker_max": 20.2, "ui_text_frac": 0.05, "text_cut_frac": 0.014, "lufs": -13.9, "start_db": -15.6, "pass": true}
+PASS tigerflame.mp4

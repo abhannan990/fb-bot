@@ -8,7 +8,7 @@ def side_flame(a, x, y, m, sx, t, g, seed):
     if not p: return
     X, Y, add, _ = p; u = (X - x) / m * sx; v = (y - Y) / m - .16 * np.clip(u, 0, 2) ** 1.6; n = nz(u * .55 - t * 1.6 + seed, v * .8 + seed); add(heat(np.clip((1.05 - np.abs(v) / (.05 + .10 * np.clip(u, 0, 1)) * .8 - u * 2.0) * (u > -.05) * (.35 + 1.3 * n), 0, 1.2) * g))
 def frame(f):
-    np.random.seed(f); t, i, u = S.where(f); a = load(f'{S.D}/f_{f:04d}.jpg'); st = S.INFO[f'{f:04d}']; fl, sd = st['fl'], st['side']; q = []
+    np.random.seed(f); t, i, u = S.where(f); a = crisp(load(f'{S.D}/f_{f:04d}.jpg'), (.06, .06, .05, .17, .07, .06, .06, .06, .15)[i]); st = S.INFO[f'{f:04d}']; fl, sd = st['fl'], st['side']; q = []
     for n, k in enumerate('ab'):
         X, Y, Z = st['pts'][k]; X2, Y2, _ = st['pts'][k + '1']; q.append((X * W, (1 - Y) * HH, abs(Y2 - Y) * HH, n))
     if fl > .2 and i != 1:
@@ -21,10 +21,10 @@ def frame(f):
                 for sx in (-1, 1): side_flame(a, x + sx * m * .10, y - m * .02, m, sx, t, sd * fl, n * 1.7 + sx)
     for x, y, m, n in q if fl <= .3 else []:   # warm breath from the exhaust
         if i != 1: [smoke(a, x + m * .1 * k, y - m * (.25 + .35 * k), m * (.28 + .16 * k), t, .20, (.55, .60, .68), n + k * .7 + t * .06) for k in range(3)]
-    a = finish(a, snow(t, 1.), (.92, .96, 1.), .75); a = np.clip(a, 0, 1) ** .86; im = to8(a)
+    a = finish(a, snow(t, 1.), (.92, .96, 1.), .75); a = np.clip(a, 0, 1) ** .80; im = to8(a)
     if i == 0: text(im, 'THIS TIGER TANK', W / 2, 240, 98, WHITE, 'mm', pop(u, -.3) if u < .3 else 1); text(im, 'IS NOT ON FIRE', W / 2, 352, 106, AMBER, 'mm', pop(u, -.2) if u < .3 else 1)
     elif i == 1: text(im, 'WINTER 1942', W / 2, 250, 116, WHITE, 'mm', pop(u, .1)); text(im, 'NEAR LENINGRAD', W / 2, 362, 76, AMBER, 'mm', pop(u, w(1, 'leningrad') - .1))
-    elif i == 2: text(im, 'EXHAUST FLAMES', W / 2, 250, 104, AMBER, 'mm', pop(u, w(2, 'flames')))
+    elif i == 2: text(im, 'EXHAUST FLAMES', W / 2, 250, 94, AMBER, 'mm', pop(u, w(2, 'flames')))
     elif i == 3:
         text(im, 'FLAMES = TIGER', W / 2, 250, 108, RED, 'mm', pop(u, w(3, 'tiger'))); k = pop(u, w(3, 'flames'))
         if k: x = (q[0][0] + q[1][0]) / 2; y = q[0][1] - 20; r = 175 * k; ImageDraw.Draw(im).ellipse((x - r, y - r, x + r, y + r), outline=RED, width=11)

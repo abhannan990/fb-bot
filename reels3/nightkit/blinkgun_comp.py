@@ -30,7 +30,7 @@ def lids(a, k):
     if k <= 0: return a
     c = (xx2 / W - .5) * 2; top = -140 + (HH * .54 + 140) * k - 150 * (1 - k * .6) * (1 - c ** 2) * (k < 1); bot = HH + 140 - (HH * .46 + 140) * k + 120 * (1 - k * .6) * (1 - c ** 2) * (k < 1); d = np.minimum(yy2 - top, bot - yy2); m = np.clip(d / 46 + .5, 0, 1)[..., None]; skin = np.array((.060, .022, .016)) * (1 + .5 * np.clip(1 - np.abs(d) / 300, 0, 1)[..., None]); return a * m + skin * (1 - m)
 def frame(f):
-    np.random.seed(f); t, i, u = S.where(f); a = load(f'{S.D}/f_{f:04d}.jpg'); st = S.INFO[f'{f:04d}']; P = lambda k: (st['pts'][k][0] * W, (1 - st['pts'][k][1]) * HH, st['pts'][k][2]); shots = B.SHOTS.get(i, ()); ago = min([u - h for h in shots if u >= h] or [99.]); wet = 1.
+    np.random.seed(f); t, i, u = S.where(f); a = crisp(load(f'{S.D}/f_{f:04d}.jpg'), .05); st = S.INFO[f'{f:04d}']; P = lambda k: (st['pts'][k][0] * W, (1 - st['pts'][k][1]) * HH, st['pts'][k][2]); shots = B.SHOTS.get(i, ()); ago = min([u - h for h in shots if u >= h] or [99.]); wet = 1.
     if i in (0, 8):
         x, y, z = P('muz'); gunshot(a, x, y, 960 / math.tan(math.radians(20.5)) / z, ago, 1 + i + (u > 1))
     elif i in (1, 4, 6):

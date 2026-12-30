@@ -72,6 +72,11 @@ def snow(t, k=1.):
     return out[..., None] / 255
 yy, xx = np.mgrid[0:HH // 4, 0:W // 4].astype(np.float32); VIG = np.clip(1.06 - .50 * (((xx / (W / 4) - .5) * 1.1) ** 2 + ((yy / (HH / 4) - .5) * .95) ** 2) * 2, .4, 1); VIG = np.asarray(Image.fromarray(VIG).resize((W, HH), Image.BILINEAR))[..., None]
 def finish(a, weather, col=(.86, .93, 1.), g=.6): a = 1 - (1 - np.clip(a, 0, 1)) * (1 - weather * g * np.array(col, np.float32)); return a * VIG + (np.random.standard_normal((HH // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1) * .010).astype(np.float32)
+def blur(a, r):
+    q = 1 if r < 4 else 4; im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)); im = im.resize((W // q, HH // q), Image.BILINEAR) if q > 1 else im; im = im.filter(ImageFilter.GaussianBlur(r / q)); return np.asarray(im.resize((W, HH), Image.BICUBIC) if q > 1 else im, np.float32) / 255
+def crisp(a, haze=.10, local=.30, fine=1.2):
+    """take out the milky mist, bring out shapes and fine detail"""
+    a = np.clip((a - haze) / (1 - haze * 1.35), 0, 1.2); g = a.mean(2, keepdims=True); d = g - blur(a, 46).mean(2, keepdims=True); f = g - blur(a, .75).mean(2, keepdims=True); return a + d * local + np.clip(f, -.06, .06) * fine
 def load(p): return np.asarray(Image.open(p).convert('RGB').resize((W, HH), Image.LANCZOS), np.float32) / 255
 def to8(a): return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
 class Story:
@@ -97,7 +102,7 @@ class Story:
             for f in map(int, sys.argv[3].split(',')): frame(f).save(f'{s.OUT}/{f:04d}.jpg', quality=92)
             return
         import multiprocessing as mp
-        N = round(s.TL[-1][1] * FPS); p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{HH}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', s.OUT], stdin=subprocess.PIPE)
+        N = round(s.TL[-1][1] * FPS); p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{HH}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', s.OUT], stdin=subprocess.PIPE)
         with mp.get_context('fork').Pool(4) as pool:
             for im in pool.imap(frame, range(N), chunksize=4): p.stdin.write(im.tobytes())
         p.stdin.close(); p.wait()
