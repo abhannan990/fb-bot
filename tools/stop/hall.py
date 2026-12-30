@@ -124,7 +124,9 @@ while yy<L+20:
         for k in range(int((w-.6)/.4)):box(f'aw{yy}_{k}',(XR+11.0,yy+.3+.2+k*.4,2.9),(.9,.4,.1),mat('awn'+str(k%2)+ac,ac if k%2 else '#fbf3e6',.6),.0,rot=(0,.3,0))
     yy+=w+.2
 def gl(n,loc,rot=0,sc=1.0):
-    before=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=f'{PH}{n}/{n}.gltf');new=[o for o in bpy.data.objects if o not in before]
+    before=set(bpy.data.objects)
+    if not os.path.exists(f'{PH}{n}/{n}.gltf'):print('MISSING',n,os.listdir(PH+n) if os.path.isdir(PH+n) else 'nodir',flush=True);return []
+    bpy.ops.import_scene.gltf(filepath=f'{PH}{n}/{n}.gltf');new=[o for o in bpy.data.objects if o not in before]
     for o in new:
         if o.parent is None:o.location=loc;o.rotation_euler=(0,0,rot);o.scale=(sc,sc,sc)
     return new
