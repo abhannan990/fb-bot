@@ -3,3 +3,4 @@ a69c8962f4a14ea89bf623d716a81411 toon_man   # Free Cartoon Game Man Character (R
 dcaa822909ae4e04ad7eb85bc371a8c4 toon_girl   # Free Stylized Cartoon Girl Rigged Character - Canino3d (by)
 60dfa6ac87e84e7dae8dba220526946d young_boy   # 3D Character Young Boy - Sunny (by)
 e4575969810f4ab881e674d7a93ec044 peter   # Peter a stylized character - nitul656 (by)
+# [fetch] 30 Dec cartoon test cast
