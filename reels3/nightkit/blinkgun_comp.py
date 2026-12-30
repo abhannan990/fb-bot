@@ -59,7 +59,7 @@ def frame(f):
                 R_ = lambda k: (q * k) % 1; an = -math.pi * (.10 + .80 * R_(.618)); sp = m * (.5 + 5.6 * R_(.377)); vx, vy = math.cos(an) * sp, math.sin(an) * sp; pos = lambda v_: (x + vx * v_, y + vy * v_ + 4.9 * m * v_ * v_); r = m * (.006 + .022 * R_(.271) ** 2)
                 if pos(v)[1] < y + m * .3: (x0, y0), (x1, y1) = pos(max(0, v - .03)), pos(v); d.line([(x0, y0), (x1, y1)], fill=235, width=max(2, int(r * 2)))
             q_ = np.asarray(im.filter(ImageFilter.GaussianBlur(1.6)), np.float32)[..., None] / 255; a = a * (1 - q_) + q_ * np.array((.06, .05, .045))
-    a = finish(a, rain(t, .75), g=.42 * wet); a = np.clip(a, 0, 1) ** .84; im = to8(a)
+    a = finish(a, rain(t, .75), g=.42 * wet); a = np.clip(a, 0, 1) ** (.68 if i in (2, 5) else .80); im = to8(a)
     if i == 0: text(im, 'HE SHUTS HIS EYES', W / 2, 250, 92, WHITE, 'mm', pop(u, -.3) if u < .3 else 1); text(im, 'EVERY TIME HE FIRES', W / 2, 360, 82, AMBER, 'mm', pop(u, -.2) if u < .3 else 1)
     elif i == 1: text(im, 'BLINDED', W / 2, 250, 130, RED, 'mm', pop(u, w(1, 'blind')))
     elif i == 2: text(im, 'SHERMAN FIREFLY', W / 2, 230, 92, WHITE, 'mm', pop(u, w(2, 'sherman'))); text(im, 'CAN KNOCK OUT A TIGER', W / 2, 335, 68, LIME, 'mm', pop(u, w(2, 'knock')))
