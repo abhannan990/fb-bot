@@ -9,7 +9,7 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 50
-    strategy: { fail-fast: false, matrix: { cam: [t0, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17, t18, t19, m_low, m_wide] } }
+    strategy: { fail-fast: false, matrix: { cam: [t0, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17, t18, t19] } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "/tools/stop/", sparse-checkout-cone-mode: false }
@@ -20,7 +20,7 @@ jobs:
           pip install -q "bpy==5.3.1" numpy
           mkdir -p /tmp/out && cd $GITHUB_WORKSPACE/tools/stop
           if [[ "${{ matrix.cam }}" == m_* ]]; then python mansion.py ${{ matrix.cam }} 1 64 /tmp/out 2>&1 | grep -E "^done|Error|Traceback" || true
-          else mkdir -p /tmp/ph && (cd /tmp/ph && python $GITHUB_WORKSPACE/tools/stop/ph_get.py $(cat $GITHUB_WORKSPACE/tools/stop/toi30_job.txt)); MAFIA=1 PHA=/tmp/ph/a/ python hall.py ${{ matrix.cam }} 1 48 /tmp/out 2>&1 | grep -E "^done|Error|Traceback" || true; fi
+          else mkdir -p /tmp/ph && (cd /tmp/ph && python $GITHUB_WORKSPACE/tools/stop/ph_get.py $(head -1 $GITHUB_WORKSPACE/tools/stop/toi30_job.txt)); MAFIA=1 PHA=/tmp/ph/a/ python hall.py ${{ matrix.cam }} 1 48 /tmp/out > /tmp/log.txt 2>&1 || true; grep -E "^done" /tmp/log.txt || grep -v Deprecation /tmp/log.txt | tail -40; fi
           ls /tmp/out
       - uses: actions/upload-artifact@v4
         with: { name: "tplate-${{ matrix.cam }}", path: /tmp/out, retention-days: 3 }
