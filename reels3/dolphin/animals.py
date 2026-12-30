@@ -110,7 +110,18 @@ class Dolphin(Beast):
         return h.mix(h.m('MULTIPLY', h.m('MULTIPLY', ring, half), .5), c, rgb('d3cfce'))
 
 class Tiger(Beast):
+    """tiger shark: olive grey back that melts into a pale belly, broken dark bars down the sides"""
     def __init__(s, sea, length=3.8):
         s.load('sharks7.glb', length, 'TigerShark')
         for o in s.mesh:
-            for sl in o.material_slots: sl.material = m = sl.material.copy(); m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .5; sea.wrap(m)
+            for sl in o.material_slots:
+                sl.material = m = sl.material.copy(); h = N(m.node_tree); p = h.n['Principled BSDF']; g = h.new('ShaderNodeTexCoord').outputs['Generated']; x, z, y = h.sep(g)   # this mesh: second axis is up, third runs nose to tail
+                z = h.m('SUBTRACT', 1, z); z = h.m('ADD', z, h.rng(h.m('ABSOLUTE', h.m('SUBTRACT', x, .5)), .22, .32, 0, .4, True))   # fins stay dark on top
+                n = h.noise(g, 6, 3); zz = h.m('ADD', z, h.m('MULTIPLY', h.m('SUBTRACT', n, .5), .10)); base = p.inputs['Base Color'].links[0].from_socket
+                c = h.mix(h.rng(zz, .30, .47, 0, 1, True), rgb('c9c8bd'), rgb('66706c')); c = h.mix(h.rng(zz, .47, .66, 0, 1, True), c, rgb('343c3b'))
+                wob = h.m('ADD', h.m('MULTIPLY', y, 105), h.m('MULTIPLY', h.noise(g, 7, 2), 9)); bar = h.rng(h.m('SINE', wob), .15, .75, 0, 1, True)
+                mask = h.m('MULTIPLY', h.m('MULTIPLY', h.rng(zz, .36, .46, 0, 1, True), h.rng(y, .20, .32, 0, 1, True)), h.rng(h.noise(g, 9, 2), .34, .56, .25, 1, True))
+                c = h.mix(h.m('MULTIPLY', h.m('MULTIPLY', bar, mask), .72), c, rgb('161b1b')); c = h.mix(h.rng(y, .05, .16, .75, .0, True), c, base)   # keep the artist's face
+                h.put(p.inputs['Base Color'], c)
+                for l in list(p.inputs['Roughness'].links): h.l.remove(l)
+                p.inputs['Roughness'].default_value = .5; sea.wrap(m)

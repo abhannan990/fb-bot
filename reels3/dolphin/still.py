@@ -24,7 +24,7 @@ def s2():   # her open eye
 def s3():   # the free ride: calf tucked beside mum's fin, sunlit
     S = start('day', 5, (3.5, -2.0, -2.75), (.15, -.1, -2.15), 40); D(S, (0, 0, -2.05), (.25, -1, .06), .3); D(S, (.50, .10, -2.32), (.25, -1, .06), .7, .5, calf=True); S.rays((0, 3, 0), 16, 9, .035); S.snow(260, .0022)
 def s5():   # hunting: mullet runs over the grass, she is right behind
-    S = start('green', 4, (2.0, -2.7, -3.05), (.2, -.75, -2.98), 30, floor=-4.0); D(S, (.1, .75, -2.95), (.28, -1, -.05), .2, extra={'jaw': (12, 0, 0)}); F(S, 9, (.35, -1.75, -3.1), (.3, -1, .1), .55); S.grass((0, 0, 0), 7, 1300); S.rays((0, 3, 0), 10, 7, .02); S.snow(420, .0022)
+    S = start('green', 4, (2.0, -2.7, -3.05), (.2, -.75, -2.98), 30, floor=-4.0); D(S, (.1, .75, -2.95), (.28, -1, -.05), .2, extra={'jaw': (-9, 0, 0)}); F(S, 9, (.35, -1.75, -3.1), (.3, -1, .1), .55); S.grass((0, 0, 0), 7, 1300); S.rays((0, 3, 0), 10, 7, .02); S.snow(420, .0022)
 def s6():   # play: a blade of seagrass on his nose
     S = start('day', 8, (1.15, -1.35, -2.62), (.05, -.30, -2.50), 38, floor=-3.6); d = D(S, (0, 0, -2.45), (.42, -1, .12), .4, .5, roll=8, calf=True); blade(S, d.root.matrix_world @ V((0, -1.19, -.135))); S.grass((-1, 2, 0), 7, 1300); S.rays((0, 3, 0), 12, 7, .035); S.snow(260, .0018)
 def s7():   # the shape: the calf small in front, the tiger shark coming out of the haze
