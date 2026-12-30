@@ -9,6 +9,9 @@ from faster_whisper import WhisperModel
 from qwen_tts import Qwen3TTSModel
 
 TEXTS = {
+ "an": "Day one at a brand new school. ... You walk in... and the whole hallway goes silent. ... Nobody here knows your secret. ... Yet.",
+ "ak": "Wait... is that him?",
+ "ah": "Okay... why is everyone staring at me?",
  "rn": "You wake up. And something is very wrong. ... Your bed is the size of a swimming pool. And there's a giant gold statue of you, next to the bed. ... You look in the mirror. ... Perfect hair. Perfect teeth. Abs you did not earn. You are Cristiano Ronaldo. ... Your phone has six hundred million followers. And forty missed calls. ... Small problem. You have never played football in your life. ... The last time you kicked a ball, it landed on your own head. ... In the tunnel, eighty thousand fans are screaming your name. ... What thing? You panic. So you jump. You spin. And you shout the first word in your head. ... The stadium explodes. The match has not even started. ... Minute one. The ball comes to you. ... You run at it as fast as you can, and run straight past it. ... Minute eighty nine. Zero, zero. Penalty. ... Every single person looks at you. ... You place the ball. Three big steps back. Hands on hips. Exactly like on TV. ... You close your eyes, and kick. ... The ball hits the post. Then the keeper's head. Then the net. ... Goal. ... Eighty thousand people do the jump with you. ... That night, you fall asleep smiling. And then, you wake up. In your own tiny bed. ... Your phone buzzes. One new message. From Mom.",
  "rc": "Where are you?! The final starts in one hour!",
  "rm": "Boss. Do the thing. Like always.",
@@ -29,6 +32,9 @@ TEXTS = {
    "Good. Now you remember how to run."),
 }
 DESIGN = {
+    "an": "A friendly young man in his twenties telling a funny story to a friend, fast-paced and lively, with a smile in his voice and light suspense on short lines. Natural everyday speech, clear, quick, not an announcer.",
+    "ak": "A teenage girl of about fourteen whispering to her friend in a school hallway, shocked and curious, quick and breathy.",
+    "ah": "A teenage boy of about fifteen, a little nervous and awkward, muttering to himself, then speaking up, half confused and half funny. Natural casual speech.",
     "rn": "A friendly young man in his twenties telling a funny story to a friend, fast and lively, with a dry sarcastic smile in his voice and quick comic timing. Natural everyday speech, clear, not an announcer, not a documentary voice.",
     "rc": "A stressed football coach in his fifties shouting into a phone, loud, panicked and furious, rough voice.",
     "rm": "A big football player in his twenties whispering excitedly to his team captain in a stadium tunnel, deep, eager and hyped.",
