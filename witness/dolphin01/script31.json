@@ -1,0 +1,72 @@
+{
+ "title": "Dolphin day - half asleep",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "It is eight minutes to five in the morning.",
+   "post": 0.5
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Half of this mother's brain is asleep.",
+   "post": 0.6
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The other half is keeping her son alive.",
+   "post": 1.0
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Dolphins can never fully switch off. They have to choose every breath they take.",
+   "post": 0.5
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "If she slept the way you sleep, she would drown.",
+   "post": 0.8
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So she rests one side of her brain at a time.",
+   "post": 0.4
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "One eye closed. One eye open.",
+   "post": 0.6
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "And the open eye is watching him.",
+   "post": 1.2
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Her real name is not a word. It is a whistle. So we will call her Echo.",
+   "post": 0.6
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "The little one is Pip.",
+   "post": 0.5
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "He is four months old, and he has never been alone in his life.",
+   "post": 1.2
+  }
+ ]
+}
