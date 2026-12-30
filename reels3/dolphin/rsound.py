@@ -41,7 +41,7 @@ boom(LAND, .42, -12, 420, 2.6, .2); rise(LAND+.3, LAND+1.5, -21)
 p = rd('mus/pad.wav'); add(fade(norm(loop(p, int((t0-C['R17']-1.4)*R), 2.5), -23), 1.2, 1.0), C['R17']+1.4); call(C['R18']+3.0, .84, -29); bub(C['R18']+1.4, -30, .8, 'wat/bubbles-loop1-amp.wav')
 heart(C['R19']+.4, t0-.6, -23, k=.9); music('hcin.mp3', 0, C['R19']+2.4, t0-.1, -23, 1.2, 1.4); boom(C['R19']+3.4, .24, -14, 200, 4)
 # the voices: close, a little water round them, everything else steps back
-e = np.sqrt(flt(V0**2, 'lowpass', 6, 1).clip(0)); mix *= (1-.62*np.clip(e/.05, 0, 1))[:, None]; vv = np.tanh(flt(V0, 'highpass', 90)*3.2)*.42; vv = vv+.35*flt(vv, 'bandpass', [1800, 4200], 1) if False else vv; add(verb(vv, .9, .16), 0)
+e = np.sqrt(flt(V0**2, 'lowpass', 6, 1).clip(0)); mix *= (1-.76*np.clip(e/.05, 0, 1))[:, None]; vv = np.tanh(flt(V0, 'highpass', 90)*3.6)*.56; vv = vv+.35*flt(vv, 'bandpass', [1800, 4200], 1) if False else vv; add(verb(vv, .9, .16), 0)
 mix[-int(2.0*R):] *= np.linspace(1, 0, int(2.0*R))[:, None]**1.2; mix = np.tanh(mix*1.3)/1.1; wavfile.write('/tmp/rm0.wav', R, (np.clip(mix, -1, 1)*32767).astype(np.int16))
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/rm0.wav', '-af', 'highpass=f=35,bass=g=-4:f=80,equalizer=f=1400:t=o:w=2.4:g=4,loudnorm=I=-14:TP=-1.2:LRA=13,aresample=48000', sys.argv[1]])
 print(round(t0, 2), {k: round(v, 2) for k, v in C.items()})
