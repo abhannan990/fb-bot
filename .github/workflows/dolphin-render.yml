@@ -1,0 +1,37 @@
+# Dolphin day (Blender Cycles): push reels3/dolphin/job.json -> frames as artifacts dol-0..n. Never uploads anywhere.
+name: dolphin-render
+on:
+  push:
+    paths: ["reels3/dolphin/job.json"]
+permissions: { contents: read }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { parts: "${{ steps.p.outputs.parts }}" }
+    steps:
+      - id: p
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/contents/reels3/dolphin/job.json?ref=$GITHUB_SHA" > job.json
+          echo "parts=$(python3 -c 'import json; print(json.dumps(list(range(json.load(open("job.json"))["n"]))))')" >> $GITHUB_OUTPUT
+  render:
+    needs: plan
+    strategy: { fail-fast: false, matrix: { part: "${{ fromJson(needs.plan.outputs.parts) }}" } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          # only the files needed, no slow checkout of the whole repository
+          get() { for i in 1 2 3; do gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/contents/$1?ref=$GITHUB_SHA" > "$2" && return; sleep 5; done; return 1; }
+          mkdir -p w/a /tmp/fr
+          for f in sea animals still film todo; do get reels3/dolphin/$f.py w/$f.py; done; get reels3/dolphin/job.json w/job.json
+          for f in dolphin_b sharks7 mullet; do get story3/assets/sketchfab/$f.glb w/a/$f.glb; done
+          (sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 > /dev/null) || true
+          pip install -q "bpy==5.3.1" numpy
+          cd w; python todo.py ${{ matrix.part }} > run.sh; cat run.sh; bash run.sh 2>&1 | grep -E "^done|^TIME|Error|Traceback|line " | cut -c1-200
+          test $(ls /tmp/fr | wc -l) -gt 0
+      - uses: actions/upload-artifact@v4
+        with: { name: "dol-${{ matrix.part }}", path: /tmp/fr, retention-days: 5 }
