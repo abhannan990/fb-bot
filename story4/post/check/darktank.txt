@@ -1,3 +1,4 @@
-blob 13e32d79e9-31069d3d-r previews/reels3/darktank.mp4
+blob 13e32d79e9-ef3cb243-r previews/reels3/darktank.mp4
 {"file": "darktank.mp4", "dur": 31.54, "fps": 24.0, "frames": 757, "res_med": -0.99, "soft_frac": 0.346, "luma_med": 60.3, "dark_frac": 0.07, "black_run_s": 0.0, "noise_med": 2.13, "noisy_frac": 0.0, "still_run_s": 0.04, "first_s_motion": 9.42, "first_s_cut": true, "shots": 16, "avg_shot_s": 1.97, "flicker_max": 25.6, "ui_text_frac": 0.008, "text_cut_frac": 0.0, "lufs": -14.2, "start_db": -13.6, "pass": true}
 PASS darktank.mp4
+  - warn FLICKER: brightness jump 25.6 without a cut
