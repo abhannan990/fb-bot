@@ -101,14 +101,18 @@ def car(n,x,y,c,model):
         try:bpy.ops.object.shade_smooth()
         except Exception:pass
         o.select_set(False)
-for i,y in enumerate(range(-6,L+16,5)):
-    if i!=4:car(f'car{i}',XR+5.6,y+random.random(),['#141419','#141419','#1e2230','#141419','#2a2f3a'][i%5],CARS[i%len(CARS)])
-car('dadvan',XR+5.4,15.2,'#e9e6dc','van')
+MAFIA=os.environ.get('MAFIA')=='1'
+if MAFIA:
+    for i,y in enumerate(range(-10,L+20,5)):car(f'car{i}',XR+5.6,y+.3,'#0e0e12',['suvLuxury','sedan'][i%2])
+else:
+    for i,y in enumerate(range(-6,L+16,5)):
+        if i!=4:car(f'car{i}',XR+5.6,y+random.random(),['#141419','#141419','#1e2230','#141419','#2a2f3a'][i%5],CARS[i%len(CARS)])
+    car('dadvan',XR+5.4,15.2,'#e9e6dc','van')
 for i in range(0):
     y=-8+i*4.2;cyl(f'tt{i}',(XR+2.5,y,.9),.1,1.8,mat('trunk','#7a5236',.8))
     for k in range(16):sph(f'tl{i}{k}',(XR+2.5+random.uniform(-.6,.6),y+random.uniform(-.6,.6),2.4+random.uniform(-.4,.7)),random.uniform(.28,.42),mat(f'tleaf{k%3}',['#7fc45a','#9bd66a','#b6e47e'][k%3],.75))
 import sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import facade
-PH=os.environ.get('PHA','/home/user/ph/a/')
+PH='/home/user/ph/a/'
 def lin(h):return hexc(h)
 WALLC=['#f2d6b8','#c96a52','#f5e6c8','#9fc4b0','#e8b27a','#d9c2e6','#f0c7a8','#b8d0e8']
 yy=-14
@@ -133,7 +137,7 @@ for y in (1.0,9.8,22.0):gl('trashbag',(XR+10.6,y,0),random.random()*6)
 for y in (5.5,13.8,26.0):gl('planter_box_01',(XR+10.75,y,0),math.pi/2,1.4)
 for y in (7.3,20.5):gl('utility_box_01',(XR+4.35,y,0),math.pi/2)
 for y in (11.6,24.2):gl('potted_plant_02',(XR+10.7,y,0),random.random()*6,1.3)
-for i,(x,y,z,r) in enumerate([(XR+4.2,14.2,0,.2),(XR+4.3,14.9,0,1.1),(XR+4.25,14.5,.5,.6),(XR+4.5,16.6,0,2.0)]):gl('cardboard_box_01',(x,y,z),r,1.6)
+for i,(x,y,z,r) in enumerate([] if MAFIA else [(XR+4.2,14.2,0,.2),(XR+4.3,14.9,0,1.1),(XR+4.25,14.5,.5,.6),(XR+4.5,16.6,0,2.0)]):gl('cardboard_box_01',(x,y,z),r,1.6)
 for y in (2.0,21.0,28.0):gl('jacaranda_tree',(XR+2.5,y,-.1),random.random()*6,.28)
 def texmat(name,d,s,rough=None):
     m=bpy.data.materials.new(name);m.use_nodes=True;nt=m.node_tree;b=nt.nodes['Principled BSDF']
@@ -179,6 +183,23 @@ CAMS={
  'v_leo':((1.2,13.8,1.3),(-0.8,11.4,1.1),32,(2.6,2.8)),
  'v_teach':((0.1,19.5,1.3),(0.0,30,1.25),28,(7,4)),
  'v_low':((-0.2,10.9,.55),(-0.9,12.3,1.45),22,(1.6,3)),
+ 't0':((0.1,2.5,1.25),(0.15,16,1.05),24,(6.5,6)),
+ 't4':((0.05,8.6,1.35),(0.25,13,1.1),28,(2.6,4)),
+ 't5':((0.95,12.6,1.3),(-1.6,10.2,1.2),30,(1.9,3)),
+ 't6':((-1.05,9.7,1.3),(1.6,11.7,1.1),28,(1.5,3)),
+ 't7':((0.55,11.7,.85),(-1.6,10.0,1.7),26,(1.6,3)),
+ 't8':((-1.0,5.0,1.3),(0.6,12,1.1),22,(6,6)),
+ 't9':((-1.25,10.3,1.25),(1.6,11.9,1.2),34,(1.6,2.8)),
+ 't10':((5.2,13.8,1.45),(0.5,11.0,1.2),26,(4.8,5)),
+ 't11':((4.7,13.0,1.25),(6.3,14.9,1.0),35,(1.1,2.8)),
+ 't12':((4.3,11.9,1.45),(6.5,14.8,1.25),30,(1.6,3)),
+ 't13':((4.9,15.6,1.0),(7.25,17.4,1.0),26,(2.6,4)),
+ 't14':((5.4,0.0,6.5),(7.4,20,0),24,None),
+ 't15':((4.4,20.3,.7),(6.8,21.6,1.0),26,(2.2,4)),
+ 't16':((-0.95,8.3,1.0),(0.7,12.6,.75),24,(3.2,4)),
+ 't17':((-1.15,9.5,1.25),(1.6,11.3,1.15),30,(1.7,3)),
+ 't18':((4.5,17.6,1.0),(6.8,19.6,1.1),28,(2.2,4)),
+ 't19':((-1.15,9.2,1.3),(1.6,11.2,1.2),24,(2.0,4)),
 }
 def look(o,t):
     from mathutils import Vector
