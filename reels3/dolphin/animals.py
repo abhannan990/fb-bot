@@ -87,7 +87,7 @@ class Dolphin(Beast):
         h.put(p.inputs['Base Color'], c); 
         for l in list(p.inputs['Roughness'].links)+list(p.inputs['Metallic'].links): h.l.remove(l)
         p.inputs['Metallic'].default_value = 0; h.put(p.inputs['Roughness'], h.rng(n, .3, .7, .30, .46)); p.inputs['Specular IOR Level'].default_value = .42
-        bu = h.new('ShaderNodeBump'); bu.inputs['Distance'].default_value = .3; bu.inputs['Strength'].default_value = .035; h.put(bu.inputs['Height'], n2); h.put(p.inputs['Normal'], bu.outputs[0])
+        bu = h.new('ShaderNodeBump'); bu.inputs['Distance'].default_value = .3; bu.inputs['Strength'].default_value = .008; h.put(bu.inputs['Height'], n2); h.put(p.inputs['Normal'], bu.outputs[0])
         p.inputs['Subsurface Weight'].default_value = 0
     up, belly = 2, (.12, .72)
     def marks(s, h, c, g, a):
