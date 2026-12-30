@@ -1,3 +1,4 @@
-blob e5f0b40cad-da53fa64-r previews/reels3/blinkgun.mp4
+blob e5f0b40cad-ef3cb243-r previews/reels3/blinkgun.mp4
 {"file": "blinkgun.mp4", "dur": 32.42, "fps": 24.0, "frames": 778, "res_med": -0.93, "soft_frac": 0.123, "luma_med": 86.2, "dark_frac": 0.008, "black_run_s": 0.0, "noise_med": 2.98, "noisy_frac": 0.006, "still_run_s": 0.04, "first_s_motion": 12.07, "first_s_cut": true, "shots": 21, "avg_shot_s": 1.54, "flicker_max": 42.1, "ui_text_frac": 0.042, "text_cut_frac": 0.019, "lufs": -14.0, "start_db": -14.5, "pass": true}
 PASS blinkgun.mp4
+  - warn FLICKER: brightness jump 42.1 without a cut
