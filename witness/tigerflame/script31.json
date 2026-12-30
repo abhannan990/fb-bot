@@ -1,0 +1,68 @@
+{
+ "title": "This Tiger Tank Was Not on Fire",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This Tiger tank is not on fire. That is just its engine.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Winter, 1942. The first Tigers fight near Leningrad.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "At night, flames shoot out of the exhausts on the back.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "And the enemy learns fast. See those flames, and you know it's a Tiger.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Fifty seven tons of steel, and it can't hide in the dark.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So the crews try their own fix. They put long pipes on top.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Then the factory steps in. From January 1943, new Tigers get steel covers around the exhausts.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "A small plate on top pushes the flames sideways, so they stay inside the cover.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "No new gun. No thicker armour. Just two metal covers, and the Tiger could hide again.",
+   "at": 0.1,
+   "post": 0.05
+  }
+ ]
+}

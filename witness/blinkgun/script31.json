@@ -1,0 +1,68 @@
+{
+ "title": "Why This Gunner Shut His Eyes Every Time He Fired",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This gunner shuts his eyes every time he fires.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "He is not scared. His own gun can blind him.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "This is the Sherman Firefly. Its long British gun could knock out a Tiger.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But the flash was huge. After a shot or two, it could set the hedge on fire.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "In US Army tests, crews needed over three seconds to see the target again.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In a tank fight, three seconds is forever.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "So the gunner and the commander learned one trick. Blink, just as the gun fires.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Then move, fast! That flash just showed everyone where you are.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "A gun that could kill a Tiger, and you had to fire it with your eyes shut.",
+   "at": 0.1,
+   "post": 0.05
+  }
+ ]
+}
