@@ -4,7 +4,7 @@ S = math.sin; clamp = lambda x, a=0., b=1.: max(a, min(b, x)); ss = lambda x: cl
 import json, os
 _p = os.path.dirname(os.path.abspath(__file__)) + '/blinkgun/'; _T, _W = json.load(open(_p + 'timeline.json')), json.load(open(_p + 'words.json'))
 def word(i, k, n=0): r = [a for a, b, x in _W[i] if x.lower().strip('.,!?') == k]; return r[min(n, len(r) - 1)] - _T[i][0]
-SHOTS = {0: (.14, word(0, 'fires')), 1: (word(1, 'gun') + .1,), 3: (.75,), 6: (word(6, 'fires'),), 8: (word(8, 'shut'),)}; HIT = word(7, 'showed')   # seconds in the scene when a gun fires
+SHOTS = {0: (.14, word(0, 'fires')), 1: (word(1, 'gun') + .1,), 3: (.75,), 6: (word(6, 'as'),), 8: (word(8, 'shut'),)}; HIT = word(7, 'showed')   # seconds in the scene when a gun fires
 def setup(E):
     V, pbr, fogged = E['V'], E['pbr'], E['fogged']; E['F'] = E['Tank'](E['FIREFLY']); E['G'] = E['Tank'](E['TIGER'])
     r = random.Random(4); P = []   # a thick hedge beside the road

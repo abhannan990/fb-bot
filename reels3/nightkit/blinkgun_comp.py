@@ -66,7 +66,7 @@ def frame(f):
     elif i == 3: text(im, 'IT SET HEDGES ON FIRE', W / 2, 250, 78, AMBER, 'mm', pop(u, w(3, 'set')))
     elif i == 4:
         text(im, 'US ARMY TEST', W / 2, 160, 62, WHITE, 'mm', pop(u, .1)); c = min(3.4, max(0, u - .2) * 3.4 / max(.5, w(4, 'seconds') + .2)); text(im, f'{c:.1f} s', W / 2, 262, 130, RED if c < 3.4 else AMBER, 'mm')
-        if c >= 3.4: text(im, 'TO SEE AGAIN', W / 2, 1420, 70, WHITE, 'mm', pop(u, w(4, 'see')))
+        if c >= 3.4: text(im, 'TO SEE AGAIN', W / 2, 372, 70, WHITE, 'mm', pop(u, w(4, 'see')))
     elif i == 6: text(im, 'BLINK!', W / 2, 220, 150, AMBER, 'mm', pop(u, w(6, 'blink')))
     elif i == 7: text(im, 'NOW MOVE!', W / 2, 250, 130, WHITE, 'mm', pop(u, w(7, 'move')))
     elif i == 8: text(im, 'EYES SHUT.', W / 2, 250, 120, WHITE, 'mm', pop(u, w(8, 'eyes'))); text(im, 'FIRE!', W / 2, 385, 130, RED, 'mm', pop(u, w(8, 'shut')))
