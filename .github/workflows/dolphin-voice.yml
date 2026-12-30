@@ -1,0 +1,23 @@
+# Dolphin day voices: push reels3/dolphin/voice.py -> takes as 5-day artifacts. No secrets, posts nothing.
+name: dolphin-voice
+on:
+  push:
+    paths: ["reels3/dolphin/voice.py"]
+permissions: { contents: read }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { kind: [echo, pip], seed: [3, 11, 21, 34] } }
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get install -qq -y sox > /dev/null || true
+      - run: pip install -q qwen-tts==0.1.1 faster-whisper torch torchaudio --extra-index-url https://download.pytorch.org/whl/cpu
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/contents/reels3/dolphin/voice.py?ref=$GITHUB_SHA" > voice.py
+          python voice.py ${{ matrix.kind }} ${{ matrix.seed }} out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "v-${{ matrix.kind }}-${{ matrix.seed }}", path: out, retention-days: 5, if-no-files-found: ignore }
