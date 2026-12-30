@@ -34,12 +34,12 @@ def lids(S, d, left, right):
 def A(t):   # 4:52 AM. mother and calf hang under the surface, camera drifts in towards her head
     x = ease(t/7); cam = lerp((3.5, -1.2, -1.95), (2.35, -1.75, -1.55), x); aim = lerp((0, -.2, -1.45), (0, -.75, -1.38), x)
     S = still.start('night', 2+t, cam+V((.02*math.sin(t*.7), 0, .03*math.sin(t*.5))), aim, 38, exp=.6, res=(1920, 1080))
-    swim(S, lambda u: (0, -.10*u, -1.3+.03*math.sin(u*.8)), t, .28, .1, .7); swim(S, lambda u: (.50, .10-.10*u, -1.62+.03*math.sin(u*.8+.7)), t, .42, .5, .8, .5, calf=True)
+    swim(S, lambda u: (0, -.10*u, -1.3+.03*math.sin(u*.8)), t, .28, .1, .45); swim(S, lambda u: (.64, .20-.10*u, -1.62+.03*math.sin(u*.8+.7)), t, .42, .5, .8, .5, calf=True)
     S.rays((0, 2, 0), 12, 8, .03); snow(S, 700, .0022)
 def B(t):   # the free ride: camera swims backwards with them
     v = 1.35; y = -v*t; x = ease(t/6); cam = lerp((3.7, -2.6, -2.95), (3.0, -1.55, -2.45), x)+V((0, y, .03*math.sin(t*.8)))
     S = still.start('day', 5+t, cam, V((.15, -.1+y, -2.15)), 38, res=(1920, 1080))
-    swim(S, lambda u: (.05*math.sin(u*.6), -v*u, -2.05+.05*math.sin(u*.7)), t, .85, .3); swim(S, lambda u: (.50+.05*math.sin(u*.6), .10-v*u, -2.32+.05*math.sin(u*.7+.5)), t, 1.25, .7, 1.4, .5, calf=True)
+    swim(S, lambda u: (.05*math.sin(u*.6), -v*u, -2.05+.05*math.sin(u*.7)), t, .85, .3, tone=.86); swim(S, lambda u: (.64+.05*math.sin(u*.6), .20-v*u, -2.32+.05*math.sin(u*.7+.5)), t, 1.25, .7, 1.4, .5, calf=True, tone=.9)
     S.rays((0, -2, 0), 22, 13, .035); snow(S, 700, .0022)
 def C(t):   # the shape: it slides out of the haze past the calf, who stops and backs off
     sea.LOOKS['danger']['k'] = .092

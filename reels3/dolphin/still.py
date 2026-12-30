@@ -54,7 +54,7 @@ def blade(S, p):
     import math
     Vv, Fc = [], []; n = 26
     for i in range(n):
-        q = i/(n-1)-.5; c = V((q*.05, q*.34, -abs(q)**1.7*.60+.012)); w = .0045*(1-abs(q)*.9); Vv += [c+V((w, 0, .002)), c-V((w, 0, 0))]
+        q = i/(n-1)-.5; c = V((q*.05+.05*q*q, q*.40*(1.25 if q > 0 else .8), -abs(q)**1.7*(.42 if q > 0 else .62)+.012+.02*math.sin(q*9)*abs(q))); w = .0085*(1-abs(q)*1.2); Vv += [c+V((w, 0, .002)), c-V((w, 0, 0))]
         if i: j = len(Vv)-4; Fc.append((j, j+1, j+3, j+2))
     me = bpy.data.meshes.new('blade'); me.from_pydata([tuple(v) for v in Vv], [], Fc); o = bpy.data.objects.new('blade', me); bpy.context.collection.objects.link(o); o.location = p; o.rotation_euler = (0, 0, 1.95)
     m = bpy.data.materials.new('bl'); m.use_nodes = True; m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = sea.rgb('4f7a22'); S.wrap(m); me.materials.append(m); so = o.modifiers.new('s', 'SOLIDIFY'); so.thickness = .002
