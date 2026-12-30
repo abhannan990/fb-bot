@@ -13,7 +13,8 @@
    "who": "narrator",
    "text": "Winter, 1942. The first Tigers fight near Leningrad.",
    "at": 0.1,
-   "post": 0.05
+   "post": 0.05,
+   "say": "Winter, nineteen forty-two. The first Tigers fight near Leningrad."
   },
   {
    "id": "l3",
@@ -48,7 +49,8 @@
    "who": "narrator",
    "text": "Then the factory steps in. From January 1943, new Tigers get steel covers around the exhausts.",
    "at": 0.1,
-   "post": 0.05
+   "post": 0.05,
+   "say": "Then the factory steps in. From January nineteen forty-three, new Tigers get steel covers around the exhausts."
   },
   {
    "id": "l8",
