@@ -9,6 +9,12 @@ from faster_whisper import WhisperModel
 from qwen_tts import Qwen3TTSModel
 
 TEXTS = {
+ "hn": "What if your headphones let you hear everyone's thoughts... for exactly one minute? ... You press play. ... And the whole hallway gets loud. ... Okay. Cool. Funny. ... Then you hear your best friend, Leo. ... Moving away?! ... Forty seconds left. You look outside... and his dad is packing the car. ... Twenty seconds. You could pretend you heard nothing. ... Or... ... Five seconds. ... And just before the thoughts go quiet... you hear one more. ... Your teacher.",
+ "hk": "I forgot my homework. Again.",
+ "hg": "Does my hair look weird today?",
+ "hl": "I can't tell him. I'm moving away tomorrow. ... Yeah! Totally fine! ... Not fine. Not fine at all. ... What? How?! ... Best friend ever.",
+ "hm": "Leo... are you okay? ... I know you're leaving. ... Lucky guess. ... Then let's make today the best day ever. ... Not me.",
+ "ht": "Who keeps eating my sandwiches?",
  "an": "Day one at a brand new school. ... You walk in... and the whole hallway goes silent. ... Nobody here knows your secret. ... Yet.",
  "ak": "Wait... is that him?",
  "ah": "Okay... why is everyone staring at me?",
@@ -32,6 +38,12 @@ TEXTS = {
    "Good. Now you remember how to run."),
 }
 DESIGN = {
+    "hn": "A friendly young man in his twenties telling a funny but touching story to a friend. Warm, lively, playful and quick, with a smile in his voice, light suspense on short lines and real feeling when it gets sad. Natural everyday speech, clear, not an announcer, not a documentary voice.",
+    "hk": "A tired teenage boy of about thirteen grumbling to himself, flat and annoyed.",
+    "hg": "A teenage girl of about thirteen worrying to herself, quick, a little dramatic.",
+    "hl": "A cheerful teenage boy of about thirteen, the listener's best friend, hiding sad news. Quiet and sad when he thinks, fake-happy and too loud when he talks, then shocked, then warm and moved. Natural casual speech.",
+    "hm": "A kind teenage boy of about thirteen talking to his best friend. Gentle and worried, then brave and warm, then a little cheeky and guilty at the end. Natural casual speech.",
+    "ht": "A middle-aged male school teacher thinking to himself, grumpy, suspicious and very serious about his lunch.",
     "an": "A friendly young man in his twenties telling a funny story to a friend, fast-paced and lively, with a smile in his voice and light suspense on short lines. Natural everyday speech, clear, quick, not an announcer.",
     "ak": "A teenage girl of about fourteen whispering to her friend in a school hallway, shocked and curious, quick and breathy.",
     "ah": "A teenage boy of about fifteen, a little nervous and awkward, muttering to himself, then speaking up, half confused and half funny. Natural casual speech.",
