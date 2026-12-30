@@ -11,7 +11,7 @@ still.start = start; made = []
 def shot(t, cam, lens, floor=-6, exp=.45, fstop=None, look='moon', **k): S = F.shot(look, t, cam, lens, floor=floor, exp=exp, fstop=fstop, **k); made.append(S); bpy.context.scene.cycles.transparent_max_bounces = 90; return S
 def dol(S, t, path, who='echo', shut=None, **k):
     """echo = scarred, dark; sis = lighter; bull = big old male.  shut = (left, right) eyelids"""
-    q = dict(echo=dict(scar=True, tone=.9), sis=dict(tone=1.2), bull=dict(tone=.72, length=2.95))[who]; b = animals.Dolphin(S, **q); F.actor(S, b, path, **k); S.anim[-1][1](t)
+    q = dict(echo=dict(scar=True, tone=.9), sis=dict(tone=1.2), bull=dict(tone=.72, length=2.95), kid=dict(tone=1.08, length=1.72))[who]; b = animals.Dolphin(S, **q); F.actor(S, b, path, **k); S.anim[-1][1](t)
     if shut and max(shut) > .01:
         old = set(bpy.data.objects); film.lids(S, b, *shut, col='3b464c')
         for o in set(bpy.data.objects)-old: o.parent = b.root; o.matrix_parent_inverse.identity(); o.matrix_basis.identity()
@@ -24,7 +24,7 @@ amb = lambda S, n=1100: film.snow(S, n, .0028)
 def pod(S, t, wake=None):
     """three asleep, one above the other"""
     z = lambda k: (lambda u: V((-.45+.25*k, -1, .03*math.sin(u*.8+k)-.04)))
-    dol(S, t, rest((.05, -.2, -2.55), .1), amp=.35, roll=breathe(0), face=z(0), shut=(1, 1)); dol(S, t, rest((-.55, .9, -1.55), .5), 'sis', amp=.35, roll=breathe(2), face=z(.6), shut=(1, 1)); dol(S, t, rest((.45, 1.1, -3.65), .3), 'bull', amp=.35, roll=breathe(4), face=z(-.5), shut=(1, 1))
+    dol(S, t, rest((.05, -.2, -2.55), .1), amp=.35, roll=breathe(0), face=z(0), shut=(1, 1)); dol(S, t, rest((-.55, .9, -1.50), .5), 'bull', amp=.35, roll=breathe(2), face=z(.6), shut=(1, 1)); dol(S, t, rest((-.02, -.75, -3.25), .3), 'kid', amp=.4, roll=breathe(4), face=z(-.2), shut=(1, 1))
 def R01(t):  # they are asleep. it is not.
     S = shot(t, lambda q: (lerp((1.5, -5.9, -2.9), (1.25, -5.2, -2.8), q/4.4), (.05, 0, -2.5), 0, .03), 37); pod(S, t)
     shk(S, Path((0, (2.1, 2.9, -2.35)), (2.2, (.2, 2.45, -2.45)), (4.4, (-2.1, 1.8, -2.75)), b0=.2, b1=.22), 5.2, amp=1.3); F.lights(1.3, (-2.6, -2.4, -.5), (0, 0, -2.3)); F.lights(.9, (2.5, 1.8, -.7), (-.4, 2.4, -2.8)); S.rays((0, 1, 0), 16, 6, .05); amb(S)
@@ -33,7 +33,7 @@ def R02(t):  # her face: shut eye. and the shape behind it
     dol(S, t, P, amp=.3, roll=breathe(0), shut=(1, 1)); shk(S, Path((0, (-3.2, 3.0, -1.85)), (3.2, (-.7, 1.55, -1.95)), b0=.2, b1=.2), 4.2, amp=1.2, face=lambda u: V((.75, -.62, -.03))); F.lights(1.0, (1.5, -2.8, -.7), P(t)+V((0, -.9, -.1))); F.lights(.6, (-1.6, -.6, -.6), (-1.6, 1.4, -1.9)); S.rays((0, 1, 0), 12, 6, .05); amb(S)
 def R03(t):  # from below: three shapes against the light, and it slides between us and them
     sea.UP[:] = [.2, .5, .2]; S = shot(t, lambda q: ((.1, .75-.1*q, -6.0), (0, .15, -1.6), 0, .05), 25, floor=-9, exp=-.75)
-    for w, p, h in (('echo', (.62, -.25, -1.6), .1), ('sis', (-.62, .35, -1.4), .5), ('bull', (.0, 1.75, -1.9), .3)): dol(S, t, rest(p, h), w, amp=.35, roll=breathe(h*9))
+    for w, p, h in (('echo', (.62, -.25, -1.6), .1), ('kid', (.02, -.75, -1.75), .5), ('bull', (-.45, 1.75, -1.7), .3)): dol(S, t, rest(p, h), w, amp=.35, roll=breathe(h*9))
     shk(S, Path((0, (-.9, 5.4, -3.6)), (1.5, (-.25, 1.6, -3.55)), (3.0, (.35, -2.6, -3.4)), b0=.25, b1=.25), 4.6, amp=1.5); S.rays((0, .5, 0), 10, 4, .04); amb(S, 700)
 def R04(t):  # the eye opens
     P = Path((0, (0, 0, -2.4)), (1.4, (0, -.05, -2.4)), b0=.16, b1=.2); S = shot(t, lambda q: ((.70, -1.52, -2.50), (.12, -.99, -2.545), -3, .04+.5*ease((q-.55)/.2)), 50, fstop=4)
@@ -45,8 +45,8 @@ H6 = .55
 def R06(t):  # the strike: up from the dark into the sleeping three
     h = lambda u: max(0, u-H6); C = V((0, .25, -2.35)); S = shot(t, lambda q: (lerp((3.6, -4.6, -3.2), (3.1, -4.0, -2.9), ease(q/2.4)), lerp((0, .5, -2.75), (-.05, .1, -2.2), ease(q/1.2)), -3, .15+1.3*math.exp(-h(q)*4)*(q > H6)), 33)
     Q = Path((0, (.05, 3.6, -5.3)), (H6, (.0, 1.55, -3.65)), (1.0, (-.2, .75, -2.75)), (2.4, (-1.0, -1.2, -1.75)), b0=.5, b1=.35); shk(S, Q, 4.4, jaw=lambda u: 30*ease(u/.35)*(1-.85*ease((u-H6)/.10)), amp=1.6, roll=lambda u: 24*ease(h(u)/.6))
-    dol(S, t, Path((0, (0, .1, -2.25)), (H6, (0, .07, -2.25)), (1.0, (.15, -.35, -1.75)), (2.4, (.55, -.9, -1.5)), b0=.2, b1=.6), 'sis', amp=1.2, face=lambda u: V((-.35, -1, .0)).lerp(V((.5, -.8, .55)), ease(h(u)/.3)), roll=lambda u: 70*ease(h(u)/.5)); g = lambda u: max(0, u-H6-.08)
-    dol(S, t, Path((0, (.75, -.66, -3.3)), (.45, (.75, -.69, -3.3)), (H6+.08, (.75, -.76, -3.3)), (.82, (.78, -1.15, -3.33)), (1.3, (1.0, -3.2, -3.75)), (2.4, (1.1, -8, -4.0)), b0=.3, b1=.5), amp=1.6); dol(S, t, Path((0, (-.75, .54, -3.7)), (.45, (-.75, .51, -3.7)), (H6+.08, (-.76, .44, -3.7)), (.84, (-.86, .10, -3.72)), (1.4, (-2.0, -1.2, -3.9)), (2.4, (-5, -3.0, -3.8)), b0=.3, b1=.5), 'bull', amp=1.6)
+    dol(S, t, Path((0, (0, .1, -2.25)), (H6, (0, .07, -2.25)), (1.0, (.15, -.35, -1.75)), (2.4, (.55, -.9, -1.5)), b0=.2, b1=.6), 'bull', amp=1.2, face=lambda u: V((-.35, -1, .0)).lerp(V((.5, -.8, .55)), ease(h(u)/.3)), roll=lambda u: 70*ease(h(u)/.5)); g = lambda u: max(0, u-H6-.08)
+    dol(S, t, Path((0, (.75, -.66, -3.3)), (.45, (.75, -.69, -3.3)), (H6+.08, (.75, -.76, -3.3)), (.82, (.78, -1.15, -3.33)), (1.3, (1.0, -3.2, -3.75)), (2.4, (1.1, -8, -4.0)), b0=.3, b1=.5), amp=1.6); dol(S, t, Path((0, (.35, -1.35, -3.85)), (.45, (.35, -1.38, -3.85)), (H6+.08, (.35, -1.45, -3.85)), (.80, (.38, -1.95, -3.95)), (1.3, (.7, -4.6, -4.2)), (2.4, (.9, -9.6, -4.3)), b0=.4, b1=.55), 'kid', amp=1.7, face=lambda u: V((.10, -1, -.14*ease((u-.55)/.3))))
     F.lights(1.3, (-2.4, -2.4, -.6), C); F.lights(.7, (1.6, 2.4, -.8), C); S.rays((0, 0, 0), 14, 6, .05); amb(S); a = h(t)
     if a > 0: F.burst(S, C, a*1.7, 800, .017, .19, 5); k = min(1, a/.12); T.smoke(C+V((0, -.1, -.05)), .2+1.0*(1-math.exp(-a*1.8)), '5a0b08', .85*k, 3+a*.5); T.smoke(C+V((-.2, .2, -.45)), .15+.7*(1-math.exp(-a*1.5)), '6e0d09', .7*k, 9+a*.5)
 def R07(t):  # out of the blood, looking for the next one
@@ -82,8 +82,8 @@ def R12(t):  # she sinks. silence. it circles
     F.lights(1.2, (1.4, -2.6, -.5), P(t)); F.lights(.9, (-2.2, .5, -.5), P(t)); S.rays((0, 0, 0), 16, 5, .07); amb(S); F.trail(S, lambda u: P(t)+V((.12, .35, -.25+(t-u)*.42)), t, 10, '5a0b08', .10, .85, .17, (0, 0, 0), 2)
 def R13(t):  # over her back: it has turned to her sister
     P = Path((0, (.55, -.1, -3.2)), (3, (.5, -.25, -3.18)), b0=.25, b1=.3); S = shot(t, lambda q: (lerp((1.15, 2.6, -2.62), (1.05, 2.35, -2.55), q/3), (-.3, -4.5, -2.45), 2, .06), 30, fstop=6)
-    dol(S, t, P, amp=.6, face=lambda u: V((-.16, -1, .10)), roll=lambda u: 6*math.sin(u*2)); dol(S, t, rest((-.75, -4.9, -1.95), .2), 'sis', amp=.55, face=lambda u: V((.75, .45, .30)), roll=lambda u: 38+8*math.sin(u*1.7)); Q = Path((0, (3.0, -8.6, -2.9)), (1.6, (1.75, -7.6, -2.65)), (3, (.85, -6.6, -2.35)), b0=.25, b1=.25); shk(S, Q, 5.4, amp=1.3, jaw=lambda u: 18*ease((u-1.7)/1))
-    F.lights(1.2, (-2.4, -4, -.5), (-.4, -5.2, -2)); F.lights(.7, (2.0, .8, -.6), P(t)); F.lights(2.2, (1.2, -4.6, -.5), Q(t)); S.rays((0, -5, 0), 16, 6, .05); amb(S); T.smoke((-.6, -5.1, -2.2), .75+.08*t, '5a0b08', .75, 4+t*.2); T.smoke((-.2, -5.4, -1.7), .5+.06*t, '6e0d09', .6, 9+t*.2)
+    dol(S, t, P, amp=.6, face=lambda u: V((-.16, -1, .10)), roll=lambda u: 6*math.sin(u*2)); dol(S, t, rest((-.62, -4.1, -2.05), .2), 'kid', amp=.7, face=lambda u: V((.62, .75, -.10)), roll=lambda u: 8*math.sin(u*2.6), extra=lambda u: {'jaw': (-jw('kid', 'R13', u), 0, 0)}); Q = Path((0, (3.0, -8.6, -2.9)), (1.6, (1.75, -7.6, -2.65)), (3, (.85, -6.6, -2.35)), b0=.25, b1=.25); shk(S, Q, 5.4, amp=1.3, jaw=lambda u: 18*ease((u-1.7)/1))
+    F.lights(1.2, (-2.4, -4, -.5), (-.4, -5.2, -2)); F.lights(.7, (2.0, .8, -.6), P(t)); F.lights(2.2, (1.2, -4.6, -.5), Q(t)); S.rays((0, -5, 0), 16, 6, .05); amb(S); F.trail(S, lambda u: P(t)+V((.15, .2+(t-u)*.3, .15+(t-u)*.35)), t, 7, '5a0b08', .10, .7, .18, (0, 0, 0), 2)
 def R14(t):  # she could run
     P = Path((0, (0, 0, -3)), (1.75, (.0, -.10, -3)), (2.1, (-.15, -.85, -2.9)), (2.4, (-.5, -2.4, -2.7)), b0=.3, b1=.5); S = shot(t, lambda q: ((.92, -2.32+.2*ease(q/1.7), -2.98), (.0, -.92, -3.06), 3, .05+.5*ease((q-1.75)/.3)), 42, fstop=2.8, floor=-7)
     b = max(0, 1-abs(t-.75)/.13); dol(S, t, P, amp=.6, face=lambda u: V((-.2*ease((u-1.6)/.4), -1, .12*ease((u-1.6)/.4))), roll=lambda u: 5*math.sin(u*2.4)-12*ease((u-1.5)/.4), extra=lambda u: {'jaw': (-3-9*ease((u-1.2)/.4), 0, 0)}, shut=(b, b)); F.lights(1.0, (1.6, -2.7, -1.2), (0, -.9, -3)); F.lights(.8, (-1.2, .9, -1), (0, -.4, -3)); S.rays((0, 1, 0), 12, 6, .05); amb(S); F.trail(S, lambda u: P(t)+V((.1, .6+(t-u)*.4, .05+(t-u)*.2)), t, 8, '5a0b08', .09, .8, .16, (0, 0, 0), 2)
@@ -106,15 +106,50 @@ def R17(t):  # it falls, hits the sand, and leaves
     if t > .72:
         a = t-.72
         for i in range(7): x, y = -1.1+i*.40, -1.4+.5*math.sin(i*2); T.smoke((x*(1+.5*a), y, S.hgt(x, y)-5.0+.25*(1-math.exp(-a*1.6))), .35+.95*(1-math.exp(-a*2.2)), '7d8570', .6*ease(a/.15)*math.exp(-a*.9), 11+i+a*.4, (1.3, .8), .7)
-def R18(t):  # she goes under her sister and lifts her to the air
-    s = V((0, 0, .40)); P = Path(*[(i, V((.12, -.35*i, -2.75))+s*i) for i in range(6)], b0=.4, b1=.3); Z = Path(*[(i, V((-.08, .05-.35*i, -2.08))+s*i) for i in range(6)], b0=.2, b1=.1, ph=.4); S = shot(t, lambda q: (V((2.5, -4.2-.2*q, -2.85+.22*q)), P(q)+V((-.05, -.2, .30)), 2, .05), 33, floor=-7, exp=.6)
-    f = V((-.25, -1, .42)); dol(S, t, P, amp=.9, face=lambda u: f, roll=lambda u: 4*math.sin(u*2)); dol(S, t, Z, 'sis', amp=.35, face=lambda u: f+V((0, 0, -.12+.05*math.sin(u*1.5))), roll=lambda u: 16*(1-ease(u/3))+3*math.sin(u*2)); F.lights(1.3, (2.0, -2.8, -.3), P(t)); F.lights(1, (-2, -.5, -.25), P(t)); S.rays((0, -1, 0), 16, 5, .08); amb(S); F.trail(S, lambda u: P(t)+V((.1, .5+(t-u)*.4, -.05-(t-u)*.3)), t, 7, '5a0b08', .07, .6, .2, (0, 0, 0), 2)
+def R18(t):  # side by side to the air
+    s = V((0, 0, .42)); P = Path(*[(i, V((.05, -.45*i, -2.55))+s*i) for i in range(6)], b0=.4, b1=.3); Z = Path(*[(i, V((.42, -.55-.45*i, -3.02))+s*i) for i in range(6)], b0=.6, b1=.4, ph=.4); S = shot(t, lambda q: (V((2.0, -4.1-.3*q, -3.05+.25*q)), P(q)+V((.1, -.75, -.10)), 2, .05), 36, floor=-7, exp=.6)
+    f = V((-.25, -1, .42)); dol(S, t, P, amp=.9, face=lambda u: f, roll=lambda u: 4*math.sin(u*2), extra=lambda u: {'jaw': (-jw('ma', 'R18', u), 0, 0)}); dol(S, t, Z, 'kid', amp=.8, face=lambda u: f+V((-.1, 0, .06)), roll=lambda u: 5*math.sin(u*2.6), extra=lambda u: {'jaw': (-jw('kid', 'R18', u), 0, 0)})
+    F.lights(1.2, (2.0, -2.8, -.3), P(t)); F.lights(1, (-2, -.5, -.25), P(t)); S.rays((0, -1, 0), 16, 5, .08); amb(S); F.trail(S, lambda u: P(t)+V((.1, .5+(t-u)*.4, -.05-(t-u)*.3)), t, 7, '5a0b08', .07, .6, .2, (0, 0, 0), 2)
+# ------------------------------------------------- mother and child, flat out
+import json; J = json.load(open(os.path.join(HERE, 'rjaw.json'))) if os.path.exists(os.path.join(HERE, 'rjaw.json')) else {}
+def jw(who, sh, u):
+    a = J.get(sh, {}).get(who); i = int(max(0, u*24)); return 0 if not a else a[min(i, len(a)-1)]*(1-(u*24-i))+a[min(i+1, len(a)-1)]*(u*24-i)
+def flee(v=5.0, z=-2.9, gap=3.6, sx=-.55, sz=.95, kid=(.62, -.55, -.38)):
+    """her path, the child tucked at her side, the shark behind"""
+    n = range(12); P = Path(*[(i*.35, (.24*math.sin(i*.8), -v*i*.35, z+.14*math.sin(i*1.2))) for i in n], b0=.6, b1=.4); g = gap if callable(gap) else (lambda u: gap)
+    return P, Path(*[(i*.35, V(P(i*.35))+V((kid[0]+.07*math.sin(i*1.7), kid[1]+.10*math.sin(i*1.1), kid[2]+.06*math.sin(i*2.1)))) for i in n], b0=.9, b1=.5, ph=.35), Path(*[(i*.35, V(P(i*.35))+V((sx+.2*math.sin(i*.9), g(i*.35), sz))) for i in n], b0=.4, b1=.27, ph=.4)
+def run(S, t, sh, p, jaw=lambda u: 14+14*math.sin(u*3.4)**2, ma=True, kid=True, shark=True):
+    P, K, Q = p
+    if ma: dol(S, t, P, amp=1.55, roll=lambda u: 10*math.sin(u*2.4), extra=lambda u: {'jaw': (-1.5*jw('ma', sh, u), 0, 0)})
+    if kid: dol(S, t, K, 'kid', amp=1.7, roll=lambda u: 12*math.sin(u*3+1), extra=lambda u: {'jaw': (-1.5*jw('kid', sh, u), 0, 0)})
+    if shark: shk(S, Q, 4.6, jaw=jaw, amp=1.7)
+    F.lights(1.3, (-2.2, P(t).y-1.8, -.7), P(t)); F.lights(.8, (1.9, Q(t).y-1.2, -.8), Q(t)); S.rays((0, P(t).y+2, 0), 18, 7, .05); amb(S, 1500)
+def C1(t):  # both of them at the lens, the jaws behind
+    p = flee(gap=lambda u: 4.4-.9*ease(u/2.4)); P = p[0]; S = shot(t, lambda q: (V((.75, P(q).y-4.2+.6*ease(q/2.4), -3.45)), V((.20, P(q).y+.1, -2.72)), -5, .6), 33, floor=-5.2); run(S, t, 'C1', p)
+def C2(t):  # the child's face, running beside it
+    p = flee(gap=3.4, sx=-.9, sz=.8); K = p[1]; S = shot(t, lambda q: (K(q)+lerp((1.35, -1.55, .02), (1.15, -1.75, -.10), q/2.2), K(q)+V((-.10, -.10, .16)), 5, .5), 33, floor=-5.4); run(S, t, 'C2', p, jaw=lambda u: 20)
+def C3(t):  # from above, it gains on them
+    p = flee(v=4.6, z=-4.5, gap=lambda u: 4.0-1.3*ease(u/1.9), sx=-.15, sz=.25, kid=(.62, .15, -.15)); P, K, Q = p; c = lambda q: P(q).y+1.4; S = shot(t, lambda q: (V((.45, c(q)+.5, -.25)), V((.25, c(q)-.1, -4.5)), 14-10*q, .55), 25, floor=-6.2, exp=.5); run(S, t, 'C3', p, jaw=lambda u: 24*ease(u/1.0))
+def C4(t):  # over its nose: what it sees
+    p = flee(gap=lambda u: 3.5-.7*ease(u/1.5), sx=-.45, sz=.35); P, K, Q = p; S = shot(t, lambda q: (Q(q)+V((.92, .10, .62)), P(q)+V((.30, -.3, .05)), -8+6*q, .7), 24, floor=-5.6); run(S, t, 'C4', p, jaw=lambda u: 12+12*ease(u))
+def C5(t):  # her face: the plan
+    p = flee(gap=3.3, sx=-1.1, sz=.7, kid=(-.15, -.75, -.62)); P = p[0]; S = shot(t, lambda q: (P(q)+lerp((1.25, -2.25, .22), (1.05, -2.45, .02), q/2.6), P(q)+V((-.05, -.65, -.12)), -5, .42), 34, floor=-5.4); run(S, t, 'C5', p, jaw=lambda u: 16)
+def C6(t):  # along the sand at us, NOW: she goes right, the child left, and it follows the child
+    P = Path((0, (-.55, 6.0, -4.35)), (.7, (-.35, 2.7, -4.60)), (1.05, (-.45, 1.1, -4.45)), (1.45, (-1.6, -.6, -4.0)), (2.1, (-4.2, -2.2, -3.4)), b0=.6, b1=.42); K = Path((0, (.05, 5.5, -4.75)), (.7, (.22, 2.2, -4.92)), (1.05, (.50, .7, -4.75)), (1.45, (1.25, -1.1, -4.35)), (2.1, (3.0, -3.6, -3.7)), b0=.9, b1=.5, ph=.3); Q = Path((0, (-.5, 9.6, -3.7)), (.7, (-.3, 6.2, -3.95)), (1.4, (.0, 2.7, -4.1)), (2.2, (.65, -1.5, -3.85)), b0=.4, b1=.27)
+    S = shot(t, lambda q: ((-.05, -2.9, -4.95), lerp((-.15, 2, -4.6), (.12, 1.5, -4.2), ease(q/2)), 6, .35+1.0*math.exp(-abs(q-1.35)*4)), 26, floor=-5.55, exp=.25); dol(S, t, P, amp=1.6, roll=lambda u: 60*ease((u-.95)/.35), extra=lambda u: {'jaw': (-1.5*jw('ma', 'C6', u), 0, 0)}); dol(S, t, K, 'kid', amp=1.7, roll=lambda u: -60*ease((u-1.0)/.3)); shk(S, Q, 4.6, jaw=lambda u: 8+22*ease((u-1.0)/.7), amp=1.6)
+    F.lights(.7, (-2.2, .5, -1.0), P(t)); F.lights(.6, (2.0, 3.0, -1.2), Q(t)); S.rays((0, 3, 0), 16, 7, .05); amb(S, 1400)
+    for i in range(6):
+        ti = .30+i*.15; a = t-ti
+        if a > 0: p = P(ti); T.smoke((p.x-.1+.1*i, p.y+.6, S.hgt(p.x, p.y)-5.38), (.22+.75*(1-math.exp(-a*2.2))), '7d8570', .5*ease(a/.18)*math.exp(-a*.6), 11+i+a*.4, (1.3, .7), .7)
+def C7(t):  # the child alone, and it has chosen
+    P, K, Q = flee(v=4.7, gap=lambda u: 3.3-1.0*ease(u/1.8), sx=-.35, sz=.55); Kk = Path(*[(i*.35, V(P(i*.35))) for i in range(12)], b0=1.0, b1=.5); S = shot(t, lambda q: (V((.55, P(q).y-2.7+.35*q, -3.15)), V((-.05, P(q).y+.4, -2.72)), 9, .65), 30, floor=-5.2)
+    dol(S, t, Kk, 'kid', amp=1.8, roll=lambda u: 16*math.sin(u*4), extra=lambda u: {'jaw': (-1.5*jw('kid', 'C7', u), 0, 0)}); shk(S, Q, 4.6, jaw=lambda u: 12+20*ease(u/1.4), amp=1.7); F.lights(1.2, (-2.2, P(t).y-1.8, -.7), P(t)); F.lights(1.0, (1.9, Q(t).y-1.2, -.8), Q(t)); S.rays((0, P(t).y+2, 0), 18, 7, .05); amb(S, 1500)
 def R19(t):  # the first picture again. one eye stays open. and far behind it
     z = lambda k: (lambda u: V((-.45+.25*k, -1, .03*math.sin(u*.8+k)-.04))); w = ease(t/5.5); S = shot(t, lambda q: (lerp((1.5, -6.3, -2.85), (1.12, -3.35, -2.45), ease(q/6.0)), lerp((0, 0, -2.45), (-.12, -.75, -2.50), ease(q/6.0)), 0, .03), 37)
-    dol(S, t, rest((.05, -.2, -2.55), .1, .02), amp=.35, roll=breathe(0), face=z(0)); dol(S, t, rest((-.55, .9, -1.55), .5, .02), 'sis', amp=.35, roll=breathe(2), face=z(.6), shut=(1, 1)); dol(S, t, rest((.45, 1.1, -3.65), .3, .02), 'bull', amp=.35, roll=breathe(4), face=z(-.5), shut=(1, 1))
+    dol(S, t, rest((.05, -.2, -2.55), .1, .02), amp=.35, roll=breathe(0), face=z(0)); dol(S, t, rest((-.55, .9, -1.50), .5, .02), 'bull', amp=.35, roll=breathe(2), face=z(.6), shut=(1, 1)); dol(S, t, rest((.04, -.75, -3.22), .3, .02), 'kid', amp=.4, roll=breathe(4), face=z(-.2), shut=(1, 1))
     if t > 3: shk(S, Path((3, (-3.9, 6.2, -2.2)), (7.4, (1.9, 4.6, -2.0)), b0=.22, b1=.22), 4.6, amp=1.2)
     F.lights(1.3, (-2.6, -2.4, -.5), (0, 0, -2.3)); F.lights(.8, (1.6, -2.8, -.7), (0, -1, -2.4)); S.rays((0, 1, 0), 16, 6, .05); amb(S)
-LEN = dict(R01=4.4, R02=3.2, R03=3.0, R04=1.4, R05=1.6, R06=2.4, R07=2.4, R08=3.0, R09=2.5, R10=2.4, R11=2.5, R12=4.0, R13=3.0, R14=2.4, R15=1.4, R16=3.0, R17=3.0, R18=4.2, R19=7.4)
+LEN = dict(R01=4.3, R02=2.7, R03=2.3, R04=1.4, R05=1.5, R06=2.3, R07=2.0, C1=2.4, C2=2.0, C3=1.8, C4=1.4, C5=2.9, C6=2.0, C7=1.7, R11=2.4, R12=3.1, R13=2.9, R14=2.3, R15=1.35, R16=2.9, R17=2.5, R18=4.0, R19=6.8)
 N = {k: round(v*FPS) for k, v in LEN.items()}
 def grade(p, out, seed=1):
     """film finish for a phone: full height, deep but readable, cold shadows, light grain"""
