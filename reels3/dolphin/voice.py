@@ -9,12 +9,12 @@ from faster_whisper import WhisperModel
 from qwen_tts import Qwen3TTSModel
 
 TEXTS = {
- "echo": "Snapping shrimp, love. That's our alarm clock. ... Half of me was. ... The other half was watching you. ... Every night, Pip. ... Come on. Up we go. ... Breathe.",
- "pip": "Mum? ... Mum! What's that noise? ... Were you asleep? ... Which half? ... All night? ... Every single night?",
+ "ma": "Wake up! ... Swim! Don't look back! ... Stay under me! ... Listen to me. When I say now, go left. ... Now! ... No. ... For tonight.",
+ "kid": "Mama, it's right behind us! ... I can't! I can't! ... Mama! ... Mama... get up. ... Is it gone?",
 }
 DESIGN = {
- "echo": "A warm mother in her late thirties with a soft, low, slightly husky voice, just waking up before dawn and speaking close to her little son. Gentle, calm, a little sleepy and quietly amused. Natural film acting, intimate, never a narrator, never an announcer, not a cartoon voice.",
- "pip": "A curious little boy of about seven years old with a clear, light, natural child voice, just woken by a strange noise. Whispering at first, then wide awake and full of questions. Natural film acting, real child, not a cartoon voice.",
+ "ma": "A tough mother in her forties with a deep, rough, husky low voice, running for her life with her child beside her. Breathless, urgent, commanding, fear held down by force. The last two lines are very quiet and exhausted. Raw realistic acting from a dark survival thriller for adults, never a narrator, never an announcer, not a cartoon voice.",
+ "kid": "A frightened boy of about eleven, out of breath, running from something that wants to kill him. Real panic, voice shaking and breaking, then whispering in tears near the end. Raw realistic acting from a dark survival thriller for adults, not cute, not cheerful, not a cartoon voice.",
 }
 kind, seed, out = sys.argv[1], int(sys.argv[2]), Path(sys.argv[3])
 out.mkdir(parents=True, exist_ok=True)

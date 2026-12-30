@@ -8,7 +8,7 @@ jobs:
   voice:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy: { fail-fast: false, matrix: { kind: [echo, pip], seed: [3, 11, 21, 34] } }
+    strategy: { fail-fast: false, matrix: { kind: [ma, kid], seed: [3, 11, 21, 34] } }
     steps:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
