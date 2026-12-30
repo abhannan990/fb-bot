@@ -2,7 +2,9 @@
 import json, os, sys
 N = sys.argv[1]
 H = os.path.dirname(os.path.abspath(__file__)); R = f'{H}/../..'; p = f'{R}/previews/witness/{N}/v31/timeline.json'; q = lambda v: round(round(v * 24) / 24, 4)
-if os.path.exists(p): W = [[[w['s'], w['e'], w['w']] for w in l['words']] for l in json.load(open(p))['lines']]
+v = f'{H}/{N}/voice.json'
+if os.path.exists(v): W = json.load(open(v))
+elif os.path.exists(p): W = [[[w['s'], w['e'], w['w']] for w in l['words']] for l in json.load(open(p))['lines']]
 else:
     W, t = [], .1
     for l in json.load(open(f'{R}/witness/{N}/script31.json'))['lines']:

@@ -1,7 +1,10 @@
 """Why Firefly gunners shut their eyes when they fired: scenes. Grey wet dawn, one Firefly, one Tiger, one hedge. Forward is -y."""
 import math, random
 S = math.sin; clamp = lambda x, a=0., b=1.: max(a, min(b, x)); ss = lambda x: clamp(x) ** 2 * (3 - 2 * clamp(x))
-SHOTS = {0: (.14, 1.75), 1: (2.05,), 3: (.75,), 6: (2.35,), 8: (2.9,)}   # seconds in the scene when the gun fires; sync() sets them from the words
+import json, os
+_p = os.path.dirname(os.path.abspath(__file__)) + '/blinkgun/'; _T, _W = json.load(open(_p + 'timeline.json')), json.load(open(_p + 'words.json'))
+def word(i, k, n=0): r = [a for a, b, x in _W[i] if x.lower().strip('.,!?') == k]; return r[min(n, len(r) - 1)] - _T[i][0]
+SHOTS = {0: (.14, word(0, 'fires')), 1: (word(1, 'gun') + .1,), 3: (.75,), 6: (word(6, 'fires'),), 8: (word(8, 'shut'),)}; HIT = word(7, 'showed')   # seconds in the scene when a gun fires
 def setup(E):
     V, pbr, fogged = E['V'], E['pbr'], E['fogged']; E['F'] = E['Tank'](E['FIREFLY']); E['G'] = E['Tank'](E['TIGER'])
     r = random.Random(4); P = []   # a thick hedge beside the road
@@ -23,16 +26,16 @@ def frame(E, s, t):
     if s in (0, 8):    # the shot, from the front
         a = t * .10; F.tur.rotation_euler = (0, 0, -.30 if s == 0 else .34); look((-3.0 + a, -9.6 + a * 1.2, 1.15) if s == 0 else (2.9 - a, -9.6 + a, 1.15), (-.30, -1.6, 1.62) if s == 0 else (.45, -1.6, 1.62), 41); pts = dict(muz=muz)
     elif s in (1, 4, 6):   # through the gun sight: a Tiger on the road
-        F.show(False); far = 62; dr = t * .9; G.at(.35, -far, math.pi - .55 + .02 * t); G.tur.rotation_euler = (0, 0, .30 - .05 * t); G.drive(0); k = .012 * math.exp(-ago * 3) * S(ago * 40) if ago < 3 else 0; look((0, 0, 2.2), (.10 + k * 60, -far, 1.25 + abs(k) * 90 + .03 * S(t * 1.7)), 8.2); pts = dict(tg=(.35, -far + 1, 1.7)); fog = .009; st['fl'] = 0; fl = fl * .3
+        F.show(False); far = 62; dr = t * .9; G.at(.35, -far, math.pi - .45 + .02 * t); G.tur.rotation_euler = (0, 0, .30 - .05 * t); G.drive(0); k = .012 * math.exp(-ago * 3) * S(ago * 40) if ago < 3 else 0; look((0, 0, 2.2), (.35 + k * 60, -far, 1.05 + abs(k) * 90 + .03 * S(t * 1.7)), 11.5); pts = dict(tg=(.35, -far + 1, 1.7)); fog = .009; st['fl'] = 0; fl = fl * .3
     elif s == 2:       # along the long barrel
         k = ss(t / 3.6); F.tur.rotation_euler = (0, 0, .05); G.show(False); look((-2.1 - .3 * k, 2.2 - 8.6 * k, 2.95 - .55 * k), (.05, -2.0 + .2 * k, 2.05), 44)
     elif s == 3:       # the flash reaches the hedge
-        F.tur.rotation_euler = (0, 0, .42); look((-4.6 + .12 * t, -10.6 + .1 * t, 1.55), (.9, -3.9, 1.55), 46); hot = clamp((ago - .25) / 1.3) if ago < 9 else 0.; pts = dict(muz=muz, f0=(2.35, -5.6, 1.35), f1=(2.2, -6.5, 1.1), f2=(2.45, -4.7, 1.5), f3=(2.3, -7.3, 1.2))
+        F.tur.rotation_euler = (0, 0, .42); look((-4.6 + .12 * t, -10.6 + .1 * t, 1.55), (1.35, -3.9, 1.6), 50); hot = clamp((ago - .25) / 1.3) if ago < 9 else 0.; pts = dict(muz=muz, f0=(2.35, -5.6, 1.35), f1=(2.2, -6.5, 1.1), f2=(2.45, -4.7, 1.5), f3=(2.3, -7.3, 1.2))
     elif s == 5:       # the Tiger turns its gun on you
         F.show(False); G.at(0, -9.4, math.pi); G.tur.rotation_euler = (0, 0, -.95 * (1 - ss(t / 1.9))); look((-.55, 1.2 - .25 * t, 1.55), (-.05, -8, 1.95), 38); fog = .035
     elif s == 7:       # gone before the answer comes
-        d = 3.1 * ss(t / 1.2) * max(0, t - .1); F.at(0, 1.0 + d, 0, .012 * S(t * 7), .008 * S(t * 5)); F.drive(-d); look((-4.6, -7.6, 1.15), (-.2, .2 + d * .55, 1.45), 44); pts = dict(hit=(-.3, -3.0, .1))
+        d = 3.1 * ss(t / 1.2) * max(0, t - .1); F.at(0, 1.0 + d, 0, .012 * S(t * 7), .008 * S(t * 5)); F.drive(-d); look((-4.6, -7.6, 1.15), (-.2, .2 + d * .55, 1.45), 44); pts = dict(hit=(-1.0, -.6, .1))
     E['MF'].data.energy = 5200 * fl; E['MF'].location = (muz() if s not in (1, 4, 6) else V((0, 0, 9))) + V((0, -.45, 0))
     for i, l in enumerate(E['HL']): l.location = (2.0, -5.0 - i * 1.1, 1.5 + .1 * S(t * 11 + i)); l.data.energy = 130 * hot * (.8 + .3 * S(t * 17 + i * 2) * S(t * 7.3))
-    if s == 7: E['MF'].location = (-.3, -3.0, .9); h = t - st.get('hitt', 2.0); E['MF'].data.energy = 4200 * (math.exp(-h * 6) if h >= 0 else 0)
+    if s == 7: E['MF'].location = (-1.0, -.6, .9); h = t - HIT; E['MF'].data.energy = 4200 * (math.exp(-h * 6) if h >= 0 else 0)
     E['setv'](flash=base, time=t + s * 7.3, fog=fog, fire=0); E['FIRE'].data.energy = 0; E['MOON'].data.energy = 1.15; E['sun'](E['MOON'], (-.45, -.55, .62)); E['BOLT'].data.energy = .55; E['sun'](E['BOLT'], (.6, .5, .5)); st['hot'] = round(hot, 3); st['pts'] = pts; return st
