@@ -41,6 +41,7 @@ def rgb(h, a=1):
     c = [int(h[i:i+2], 16)/255 for i in (0, 2, 4)]
     return tuple(x/12.92 if x < .04045 else ((x+.055)/1.055)**2.4 for x in c) + (a,)
 
+SANDK = 1   # darker sand for the thriller
 UP = [1, 1, 0]   # surface: speed, small ripple size, softness (looking straight up needs slower, calmer, softer)
 LOOKS = {  # deep = colour looking down/level, up = colour looking to the light, k = fog per metre, sun, amb, caustic
  'day':   dict(deep='084a66', mid='157f98', up='a8f0e2', k=.032, sun=4.0, amb=.6, ca=1.0, sunc=(1, .98, .92), sky=3.2),
@@ -150,7 +151,7 @@ class Sea:
         m = bpy.data.materials.new('sand'); m.use_nodes = True; h = N(m.node_tree); b = h.n['Principled BSDF']
         p = h.new('ShaderNodeNewGeometry').outputs['Position']
         n1, n2 = h.noise(p, .22, 4), h.noise(p, 14, 4)
-        col = h.mix(h.rng(n1, .38, .66, 0, 1, True), rgb('c4bb9c'), rgb('8b8868')); col = h.mix(h.rng(n2, .3, .75, 0, .45), col, rgb('6f6748'))
+        col = h.mix(h.rng(n1, .38, .66, 0, 1, True), rgb('c4bb9c'), rgb('8b8868')); col = h.mix(h.rng(n2, .3, .75, 0, .45), col, rgb('6f6748')); col = h.mix(1.0, col, (SANDK, SANDK, SANDK*1.06, 1), 'MULTIPLY')
         h.put(b.inputs['Base Color'], col); b.inputs['Roughness'].default_value = .95; b.inputs['Specular IOR Level'].default_value = .1
         wv = h.new('ShaderNodeTexWave', wave_type='BANDS'); h.put(wv.inputs['Vector'], h.v('ADD', p, h.v('SCALE', h.new('ShaderNodeTexNoise').outputs[1], scale=0))); wv.inputs['Scale'].default_value = .8; wv.inputs['Distortion'].default_value = 5; wv.inputs['Detail'].default_value = 2; wv.inputs['Detail Scale'].default_value = .7
         bu = h.new('ShaderNodeBump'); bu.inputs['Distance'].default_value = .06; bu.inputs['Strength'].default_value = .45; h.put(bu.inputs['Height'], h.m('ADD', wv.outputs[1], h.m('MULTIPLY', n2, .5))); h.put(b.inputs['Normal'], bu.outputs[0])
