@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      matrix: { kind: [qn, qh, qc], seed: [3, 11, 21] }
+      matrix: { kind: [cn, cv, ck, cs], seed: [3, 11, 21] }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools/jungle }

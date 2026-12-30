@@ -9,6 +9,10 @@ from faster_whisper import WhisperModel
 from qwen_tts import Qwen3TTSModel
 
 TEXTS = {
+ "cn": "July sixth, two thousand nine. You are Cristiano Ronaldo. And today, you are the most expensive football player in history. Eighty million pounds. ... That's enough money to buy a small island. With a football pitch on it. ... Real Madrid wants to show you to the fans. ... Eighty thousand people fill the stadium. ... For a guy who hasn't kicked a single ball yet. ... Backstage, they hand you your shirt. You want number seven. ... Small problem. ... Number seven belongs to Raúl. The club legend. ... So you get... number nine. ... You walk out. Eighty thousand people scream your name. ... And your legs turn into spaghetti. ... Then someone throws you a ball. ... The whole stadium goes quiet. If you drop it... the whole world will see. ... One touch. Two. Ten. ... You flick it up... and catch it on your neck. ... And the stadium explodes. ... You kiss the badge. And you shout the Spanish you practised all night. ... That day, you were just the new guy. ... Nine years later, you leave as the club's greatest scorer of all time. Four hundred and fifty goals. ... And it all started... with one ball you couldn't drop.",
+ "cv": "Number nine? ... Okay. Nine is good. ... Hala Madrid!",
+ "ck": "Sorry, señor. Number seven is taken.",
+ "cs": "Mom! He looked at me! He looked at me!",
  "qn": "What if today was your first day at Real Madrid? ... Yesterday, you were playing in your street, with a ball that had three holes in it. ... Today, a car picks you up. A real car. With seats. ... You walk into the stadium. ... Eighty thousand empty seats stare at you. ... In the locker room, there's a shirt with your name on it. ... Spelled wrong. ... And the captain's first words to you? ... You were holding the captain's banana. ... Training starts. The coach says: warm up. ... You warm up so hard, you pull a muscle. ... In the warm up. ... Then the coach passes you the ball. Your first touch at the biggest club in the world. ... It goes perfectly. ... Into the coach's face. ... Thirty players stare at you. ... This time, you don't think. You do what you did every day in your street. ... Left. Right. The little trick your grandma always laughed at. ... And the ball flies into the top corner. ... The captain drops his banana. ... And that's when you realize... day one isn't over. ... Because tonight... is your first real match.",
  "qh": "Is this... for me? ... That's... not how you spell my name. ... Sorry! Sorry, sorry! ... My street.",
  "qc": "Welcome, kid. ... First rule: nobody touches the captain's banana. ... Who taught you that?",
@@ -45,6 +49,10 @@ TEXTS = {
    "Good. Now you remember how to run."),
 }
 DESIGN = {
+    "cn": "A friendly young man in his twenties telling a funny story to a friend, fast-paced and lively, with a sly smug smile in his voice, quick comic timing and light suspense on short lines. Natural everyday speech, clear, quick, not an announcer, not a documentary voice.",
+    "cv": "A confident, cheerful young man of about twenty-four, a football star, slightly nervous then proud and joyful, shouting happily at the end. Natural speech.",
+    "ck": "A polite, apologetic older kit man in his sixties with a soft, warm voice and a light Spanish accent.",
+    "cs": "An overexcited little boy of about nine, shouting with joy, breathless and squeaky.",
     "qn": "A friendly young man in his twenties telling a funny story to a friend, fast-paced and lively, with a sly smug smile in his voice, quick comic timing and light suspense on short lines. Natural everyday speech, clear, quick, not an announcer, not a documentary voice.",
     "qh": "An excited, nervous teenage boy of about sixteen on his first day at a big football club. Amazed and shy, then embarrassed and quick, then quietly proud. Natural casual speech.",
     "qc": "A confident, warm football team captain, a man of about twenty-eight with a strong low voice. Friendly but serious about a silly rule, then truly amazed. Natural speech.",
