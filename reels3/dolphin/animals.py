@@ -84,12 +84,13 @@ class Dolphin(Beast):
         n2 = h.noise(g, 60, 3); c = h.mix(h.rng(n2, .55, .8, 0, .16), c, rgb('a8b0b4'))
         c = s.marks(h, c, g, .5 if calf else 1)
         if scar: c = s.scar(h, c)
+        if s.rake: c = s.rakes(h, c, g)
         h.put(p.inputs['Base Color'], c); 
         for l in list(p.inputs['Roughness'].links)+list(p.inputs['Metallic'].links): h.l.remove(l)
         p.inputs['Metallic'].default_value = 0; h.put(p.inputs['Roughness'], h.rng(n, .3, .7, .30, .46)); p.inputs['Specular IOR Level'].default_value = .42
         bu = h.new('ShaderNodeBump'); bu.inputs['Distance'].default_value = .3; bu.inputs['Strength'].default_value = .008; h.put(bu.inputs['Height'], n2); h.put(p.inputs['Normal'], bu.outputs[0])
         p.inputs['Subsurface Weight'].default_value = 0
-    up, belly = 2, (.12, .72)
+    up, belly, rake = 2, (.12, .72), 0
     def marks(s, h, c, g, a):
         """thin pale scratches every wild dolphin carries, broken up by a mask"""
         for sc, rot in (((8, 1.6, 46), .35), ((8, 2.2, 34), -.5)):
@@ -97,6 +98,14 @@ class Dolphin(Beast):
             l = h.rng(h.m('ABSOLUTE', h.m('SUBTRACT', h.noise(mp.outputs[0], 1, 2), .5)), 0, .012, 1, 0, True)
             c = h.mix(h.m('MULTIPLY', h.m('MULTIPLY', l, h.m('MULTIPLY', h.rng(h.noise(g, 4.3+sc[0]*.1, 2), .54, .68, 0, 1, True), h.rng(h.sep(g)[1], .22, .34, 0, 1, True))), .20*a), c, rgb('c3c8c8'))
         return c
+    def rakes(s, h, c, g):
+        """tooth rakes: bundles of 5-6 parallel healed cuts from other dolphins, crossing the body at different angles; and old dark blotches"""
+        for k, (rx, f, th, off) in enumerate(((.5, 420, .60, 0), (-.9, 520, .62, 3.1), (1.5, 460, .62, 7.7), (.1, 480, .63, 12.3))):
+            mp = h.new('ShaderNodeMapping'); h.put(mp.inputs[0], g); mp.inputs['Rotation'].default_value = (rx, 0, 0); mp.inputs['Location'].default_value = (off, off, off)
+            u = h.sep(mp.outputs[0])[2]; ln = h.rng(h.m('SINE', h.m('ADD', h.m('MULTIPLY', u, f), h.m('MULTIPLY', h.noise(g, 5, 3), 26))), .80, .97, 0, 1, True)
+            sm = h.new('ShaderNodeMapping'); h.put(sm.inputs[0], mp.outputs[0]); sm.inputs['Scale'].default_value = (3, 5, 11); ma = h.rng(h.noise(sm.outputs[0], 1, 2), th, th+.05, 0, 1, True)
+            c = h.mix(h.m('MULTIPLY', h.m('MULTIPLY', ln, ma), h.m('MULTIPLY', h.rng(h.sep(g)[1], .10, .26, .12, 1, True), .55*s.rake)), c, rgb('a3adad'))
+        c = h.mix(h.rng(h.noise(g, 26, 5), .50, .70, 0, .45*s.rake, True), c, rgb('8b9596')); return h.mix(h.rng(h.noise(g, 9, 5), .48, .70, 0, .75*s.rake, True), c, rgb('12181b'))
     def scar(s, h, c):
         """an old shark bite: a crescent of healed tooth marks on the flank behind the fin"""
         x, y, z = h.sep(s.gen); dy = h.m('SUBTRACT', y, .585); dz = h.m('MULTIPLY', h.m('SUBTRACT', z, .43), .34)
@@ -118,7 +127,7 @@ class Tiger(Beast):
                 sl.material = m = sl.material.copy(); h = N(m.node_tree); p = h.n['Principled BSDF']; g = h.new('ShaderNodeTexCoord').outputs['Generated']; x, z, y = h.sep(g)   # this mesh: second axis is up, third runs nose to tail
                 z = h.m('SUBTRACT', 1, z); z = h.m('ADD', z, h.rng(h.m('ABSOLUTE', h.m('SUBTRACT', x, .5)), .22, .32, 0, .4, True))   # fins stay dark on top
                 n = h.noise(g, 6, 3); zz = h.m('ADD', z, h.m('MULTIPLY', h.m('SUBTRACT', n, .5), .10)); base = p.inputs['Base Color'].links[0].from_socket
-                c = h.mix(h.rng(zz, .30, .47, 0, 1, True), rgb('c9c8bd'), rgb('66706c')); c = h.mix(h.rng(zz, .47, .66, 0, 1, True), c, rgb('343c3b'))
+                c = h.mix(h.rng(zz, .30, .47, 0, 1, True), rgb('a9aaa0'), rgb('5c6662')); c = h.mix(h.rng(zz, .47, .66, 0, 1, True), c, rgb('343c3b'))
                 wob = h.m('ADD', h.m('MULTIPLY', y, 105), h.m('MULTIPLY', h.noise(g, 7, 2), 9)); bar = h.rng(h.m('SINE', wob), .15, .75, 0, 1, True)
                 mask = h.m('MULTIPLY', h.m('MULTIPLY', h.rng(zz, .36, .46, 0, 1, True), h.rng(y, .20, .32, 0, 1, True)), h.rng(h.noise(g, 9, 2), .34, .56, .25, 1, True))
                 c = h.mix(h.m('MULTIPLY', h.m('MULTIPLY', bar, mask), .72), c, rgb('161b1b')); c = h.mix(h.rng(y, .05, .16, .75, .0, True), c, base)   # keep the artist's face
