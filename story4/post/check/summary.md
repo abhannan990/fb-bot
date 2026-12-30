@@ -347,6 +347,7 @@
 | military.json | planter-escape | PASS |  |
 | military.json | break-step | PASS |  |
 | military.json | darktank | PASS |  |
+| military.json | tigerflame | PASS |  |
 | rich-or-broke.json | read-janitor-8m | PASS |  |
 | rich-or-broke.json | hetty-green | PASS |  |
 | rich-or-broke.json | lustig-eiffel | PASS |  |
