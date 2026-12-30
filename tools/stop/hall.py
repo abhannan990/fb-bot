@@ -5,8 +5,8 @@ cam_sel,SC,SPP,OUT=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
 random.seed(7);os.makedirs(OUT,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S=bpy.context.scene;S.render.engine='CYCLES';S.cycles.samples=SPP;S.cycles.use_denoising=True
-S.render.resolution_x=1920;S.render.resolution_y=1080;S.render.resolution_percentage=int(SC*100)
-S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Punchy';S.view_settings.exposure=0.15
+VERT=os.environ.get('VERT')=='1';S.render.resolution_x=1080 if VERT else 1920;S.render.resolution_y=1920 if VERT else 1080;S.render.resolution_percentage=int(SC*100)
+S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Punchy';S.view_settings.exposure=0.45
 S.cycles.max_bounces=6
 def hexc(h):h=h.lstrip('#');return tuple((int(h[i:i+2],16)/255)**2.2 for i in (0,2,4))+(1,)
 M={}
@@ -17,6 +17,17 @@ def mat(name,col,rough=.6,emit=0,metal=0,coat=0):
     if coat:b.inputs['Coat Weight'].default_value=coat;b.inputs['Coat Roughness'].default_value=.05
     if emit:b.inputs['Emission Color'].default_value=hexc(col);b.inputs['Emission Strength'].default_value=emit
     M[name]=m;return m
+
+def grime(m,scale=8,amt=.12,bump=.15,detail=6):
+    nt=m.node_tree;b=nt.nodes['Principled BSDF'];src=b.inputs['Base Color']
+    nz=nt.nodes.new('ShaderNodeTexNoise');nz.inputs['Scale'].default_value=scale;nz.inputs['Detail'].default_value=detail
+    mx=nt.nodes.new('ShaderNodeMix');mx.data_type='RGBA';mx.blend_type='MULTIPLY';mx.inputs['Factor'].default_value=amt
+    if src.links:nt.links.new(src.links[0].from_socket,mx.inputs['A'])
+    else:mx.inputs['A'].default_value=src.default_value
+    nt.links.new(nz.outputs['Color'],mx.inputs['B']);nt.links.new(mx.outputs['Result'],src)
+    rn=nt.nodes.new('ShaderNodeMapRange');nt.links.new(nz.outputs['Fac'],rn.inputs['Value']);rn.inputs['To Min'].default_value=b.inputs['Roughness'].default_value*.7;rn.inputs['To Max'].default_value=min(1,b.inputs['Roughness'].default_value*1.4+.05);nt.links.new(rn.outputs['Result'],b.inputs['Roughness'])
+    bp=nt.nodes.new('ShaderNodeBump');bp.inputs['Strength'].default_value=bump;bp.inputs['Distance'].default_value=.02;nt.links.new(nz.outputs['Fac'],bp.inputs['Height']);nt.links.new(bp.outputs['Normal'],b.inputs['Normal'])
+    return m
 def box(name,loc,size,m,bev=.015,rot=(0,0,0)):
     bpy.ops.mesh.primitive_cube_add(location=loc,rotation=rot);o=bpy.context.object;o.name=name;o.scale=(size[0]/2,size[1]/2,size[2]/2)
     bpy.ops.object.transform_apply(scale=True)
@@ -66,34 +77,92 @@ box('topw',(XR,L/2,H-.1),(.24,L,.2),trim,0)
 # outside: lawn strip, sidewalk, road, cars, trees, townhouses
 box('lawn',(XR+1.2,L/2,-.02),(2.0,L+40,.04),mat('lawnc','#7fc46a',.8),0)
 for i in range(40):sph(f'bush{i}',(XR+.6,-6+i*1.2,.2),.32,mat('bushc','#6fbf5a',.7),(1,1,.75))
-box('walk',(XR+3.4,L/2,-.01),(2.4,L+60,.06),mat('walkc','#e7d3b4',.7),0)
+box('walk',(XR+3.4,L/2,-.01),(2.4,L+60,.06),mat('walkc','#f4dfba',.6),0)
+for y in range(-30,L+30):box(f'wt{y}',(XR+3.4,y,.025),(2.36,.03,.01),mat('wtl','#e2c79c',.7),0)
 box('road',(XR+7.2,L/2,-.03),(5.4,L+80,.04),mat('roadc','#56565f',.8),0)
 for y in range(-20,L+20,4):box(f'dash{y}',(XR+7.2,y,.0),(.12,1.6,.01),mat('dashc','#f4efe2',.6),0)
-def car(n,x,y,c):
-    m=mat('car'+c,c,.15,coat=1);box(n+'b',(x,y,.55),(1.8,4.4,.6),m,.12);box(n+'t',(x,y-.2,1.05),(1.6,2.4,.5),m,.12)
-    box(n+'w',(x,y-.2,1.06),(1.62,2.2,.42),mat('cglass','#1e2430',.05,coat=1),.1)
-    for dy in (-1.4,1.4):
-        for dx in (-.9,.9):cyl(n+f'wh{dx}{dy}',(x+dx,y+dy,.34),.34,.25,mat('tyre','#1a1a1f',.7),rot=(0,math.pi/2,0));cyl(n+f'hub{dx}{dy}',(x+dx*1.07,y+dy,.34),.2,.04,mat('hub','#c9ccd2',.2,metal=1),rot=(0,math.pi/2,0))
-for i,y in enumerate(range(-6,L+16,5)):car(f'car{i}',XR+5.6,y+random.random(),'#15151b' if i%4 else '#2a2f3a')
-for i in range(14):
+CARD=os.path.dirname(os.path.abspath(__file__))+'/cars/'
+CARS=['suvLuxury','sedan','sedanSports','van','hatchbackSports']
+def car(n,x,y,c,model):
+    before=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=CARD+model+'.glb');new=[o for o in bpy.data.objects if o not in before]
+    root=[o for o in new if o.parent is None][0];root.location=(x,y,0);root.scale=(1.65,1.65,1.65);root.rotation_euler=(0,0,math.pi if random.random()<.5 else 0)
+    for o in new:
+        if o.type!='MESH':continue
+        for i,m in enumerate(o.data.materials):
+            nm=m.name.lower()
+            if nm.startswith('paint'):o.data.materials[i]=mat('carpaint'+c,c,.12,coat=1)
+            elif 'window' in nm:o.data.materials[i]=mat('cwin','#1b2330',.05,coat=1)
+            elif 'lightfront' in nm:o.data.materials[i]=mat('clf','#fff6d0',.2,emit=1.5)
+            elif 'lightback' in nm:o.data.materials[i]=mat('clb','#d6302e',.2,emit=1)
+        if 'wheel' not in o.name.lower():
+            bv=o.modifiers.new('bev','BEVEL');bv.width=.035;bv.segments=4;bv.limit_method='ANGLE';bv.angle_limit=math.radians(30);bv.harden_normals=True
+            o.modifiers.new('wn','WEIGHTED_NORMAL').keep_sharp=True
+        bpy.context.view_layer.objects.active=o;o.select_set(True)
+        try:bpy.ops.object.shade_smooth()
+        except Exception:pass
+        o.select_set(False)
+for i,y in enumerate(range(-6,L+16,5)):
+    if i!=4:car(f'car{i}',XR+5.6,y+random.random(),['#141419','#141419','#1e2230','#141419','#2a2f3a'][i%5],CARS[i%len(CARS)])
+car('dadvan',XR+5.4,15.2,'#e9e6dc','van')
+for i in range(0):
     y=-8+i*4.2;cyl(f'tt{i}',(XR+2.5,y,.9),.1,1.8,mat('trunk','#7a5236',.8))
-    for k in range(5):sph(f'tl{i}{k}',(XR+2.5+random.uniform(-.5,.5),y+random.uniform(-.5,.5),2.3+random.uniform(-.3,.5)),random.uniform(.5,.75),mat(f'tleaf{k%2}',['#8bcf5c','#a7dc6e'][k%2],.7))
-HC=['#e8a98a','#f2c97a','#9fc9b4','#d98a7a','#c9b6e4','#f0b27a','#a9c7e8','#e6c3a0']
+    for k in range(16):sph(f'tl{i}{k}',(XR+2.5+random.uniform(-.6,.6),y+random.uniform(-.6,.6),2.4+random.uniform(-.4,.7)),random.uniform(.28,.42),mat(f'tleaf{k%3}',['#7fc45a','#9bd66a','#b6e47e'][k%3],.75))
+import sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import facade
+PH=os.environ.get('PHA','/home/user/ph/a/')
+def lin(h):return hexc(h)
+WALLC=['#f2d6b8','#c96a52','#f5e6c8','#9fc4b0','#e8b27a','#d9c2e6','#f0c7a8','#b8d0e8']
 yy=-14
 while yy<L+20:
-    w=random.choice([5,6,7]);h=random.choice([10,13,16]);c=HC[random.randrange(len(HC))]
-    box(f'h{yy}',(XR+13,yy+w/2,h/2),(3,w-.1,h),mat('house'+c,c,.8),.03);box(f'hr{yy}',(XR+11.45,yy+w/2,h-.2),(.2,w,.3),trim,0)
-    for fl_ in range(1,int(h/2.2)):
-        for k in range(int(w/1.6)):
-            wx=yy+.8+k*1.6
-            box(f'win{yy}{fl_}{k}',(XR+11.48,wx,fl_*2.2),(.05,.8,1.2),mat('winc','#4a6a8c',.1,coat=1),.01);box(f'wf{yy}{fl_}{k}',(XR+11.46,wx,fl_*2.2),(.04,.95,1.35),trim,.01)
-            if fl_>1:box(f'sh{yy}{fl_}{k}',(XR+11.45,wx-.55,fl_*2.2),(.04,.2,1.2),mat('shut'+c,'#8a4a3a' if k%2 else '#3f6a8a',.6),.005)
-    box(f'aw{yy}',(XR+11.1,yy+w/2,2.6),(.9,w-.6,.12),mat('awn','#d9534f' if random.random()<.5 else '#3f8a6a',.6),.03,rot=(0,.3,0))
-    yy+=w
+    nb=random.choice([2,3,3]);fls=random.choice([3,4,4,5]);w=nb*3.0
+    facade.building(XR+11.45,yy+w,nb,fls,random.choice(['large','small','double']),(lin(random.choice(WALLC)),lin(random.choice(['#fbf6ec','#fbf6ec','#3b3b44','#2f4a3a']))))
+    ac=random.choice(['#d9534f','#3f8a6a','#e0a030','#3f6aa8'])
+    if random.random()<.6:
+        for k in range(int((w-.6)/.4)):box(f'aw{yy}_{k}',(XR+11.0,yy+.3+.2+k*.4,2.9),(.9,.4,.1),mat('awn'+str(k%2)+ac,ac if k%2 else '#fbf3e6',.6),.0,rot=(0,.3,0))
+    yy+=w+.2
+def gl(n,loc,rot=0,sc=1.0):
+    before=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=f'{PH}{n}/{n}.gltf');new=[o for o in bpy.data.objects if o not in before]
+    for o in new:
+        if o.parent is None:o.location=loc;o.rotation_euler=(0,0,rot);o.scale=(sc,sc,sc)
+    return new
+def keep_first(new,names):
+    for o in new:
+        if o.type=='MESH' and not any(o.name.startswith(n) for n in names):bpy.data.objects.remove(o)
+for i,y in enumerate(range(-8,L+16,7)):gl('street_lamp_01',(XR+4.45,y,0),math.pi/2)
+for y in (3.2,17.5):keep_first(gl('fire_hydrant',(XR+4.3,y,0),math.pi/2),['fire_hydrant_cap','fire_hydrant_chain'] and ['fire_hydrant'])
+for y in (1.0,9.8,22.0):gl('trashbag',(XR+10.6,y,0),random.random()*6)
+for y in (5.5,13.8,26.0):gl('planter_box_01',(XR+10.75,y,0),math.pi/2,1.4)
+for y in (7.3,20.5):gl('utility_box_01',(XR+4.35,y,0),math.pi/2)
+for y in (11.6,24.2):gl('potted_plant_02',(XR+10.7,y,0),random.random()*6,1.3)
+for i,(x,y,z,r) in enumerate([(XR+4.2,14.2,0,.2),(XR+4.3,14.9,0,1.1),(XR+4.25,14.5,.5,.6),(XR+4.5,16.6,0,2.0)]):gl('cardboard_box_01',(x,y,z),r,1.6)
+for y in (2.0,21.0,28.0):gl('jacaranda_tree',(XR+2.5,y,-.1),random.random()*6,.28)
+def texmat(name,d,s,rough=None):
+    m=bpy.data.materials.new(name);m.use_nodes=True;nt=m.node_tree;b=nt.nodes['Principled BSDF']
+    tc=nt.nodes.new('ShaderNodeTexCoord');mp=nt.nodes.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(1/s,1/s,1/s);nt.links.new(tc.outputs['Object'],mp.inputs['Vector'])
+    import glob
+    def T(k,col=True):
+        f=glob.glob(f'{PH}{d}/textures/*_{k}_*.jpg')
+        if not f:return None
+        t=nt.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(f[0]);t.image.colorspace_settings.name='sRGB' if col else 'Non-Color';nt.links.new(mp.outputs['Vector'],t.inputs['Vector']);return t
+    t=T('diff');nt.links.new(t.outputs['Color'],b.inputs['Base Color'])
+    n=T('nor_gl',False);nm=nt.nodes.new('ShaderNodeNormalMap');nt.links.new(n.outputs['Color'],nm.inputs['Color']);nt.links.new(nm.outputs['Normal'],b.inputs['Normal'])
+    a=T('arm',False) or T('rough',False)
+    if a and a.image.filepath.find('_arm_')>0:
+        sp=nt.nodes.new('ShaderNodeSeparateColor');nt.links.new(a.outputs['Color'],sp.inputs['Color']);nt.links.new(sp.outputs['Green'],b.inputs['Roughness'])
+    elif a:nt.links.new(a.outputs['Color'],b.inputs['Roughness'])
+    return m
+for o in bpy.data.objects:
+    if o.name=='road':o.data.materials.clear();o.data.materials.append(texmat('roadt','asphalt_02',3))
+    if o.name=='walk':o.data.materials.clear();o.data.materials.append(texmat('walkt','brick_pavement_02',1.6))
+    if o.name.startswith('wt') and o.type=='MESH' and o.name[2:].lstrip('-').isdigit():o.hide_render=True
+for nm,sc,am,bu in [('wall',6,.10,.08),('floor',3,.08,.03),('walkc',4,.18,.25),('roadc',9,.25,.3),('lawnc',20,.3,.2),('ceil',5,.06,.05),('sillc',6,.12,.1),('wood',14,.18,.2)]:
+    if nm in M or nm in bpy.data.materials:grime(M.get(nm) or bpy.data.materials[nm],sc,am,bu)
+for k,v in list(M.items()):
+    if k.startswith('house') or k.startswith('lk'):grime(v,5,.12,.12)
 # lights: warm sun from the street side + soft fill
-bpy.ops.object.light_add(type='SUN',location=(10,0,10));sun=bpy.context.object;sun.data.energy=4.5;sun.data.color=(1,.95,.86);sun.rotation_euler=(math.radians(55),0,math.radians(65));sun.data.angle=math.radians(3)
+bpy.ops.object.light_add(type='SUN',location=(10,0,10));sun=bpy.context.object;sun.data.energy=6.5;sun.data.color=(1,.88,.72);sun.rotation_euler=(math.radians(66),0,math.radians(58));sun.data.angle=math.radians(3)
 bpy.ops.object.light_add(type='AREA',location=(0,L/2,H-.3));a=bpy.context.object;a.data.size=10;a.scale=(.3,3,1);a.data.energy=1500;a.data.color=(1,.96,.9)
-wd=bpy.data.worlds.new('w');S.world=wd;wd.use_nodes=True;bg=wd.node_tree.nodes['Background'];bg.inputs[0].default_value=(.62,.8,1,1);bg.inputs[1].default_value=1.6
+wd=bpy.data.worlds.new('w');S.world=wd;wd.use_nodes=True;wnt=wd.node_tree;bg=wnt.nodes['Background'];env=wnt.nodes.new('ShaderNodeTexEnvironment');env.image=bpy.data.images.load(os.path.dirname(os.path.abspath(__file__))+'/hdr/sky.hdr')
+mp=wnt.nodes.new('ShaderNodeMapping');tc=wnt.nodes.new('ShaderNodeTexCoord');wnt.links.new(tc.outputs['Generated'],mp.inputs['Vector']);mp.inputs['Rotation'].default_value=(0,0,math.radians(150));wnt.links.new(mp.outputs['Vector'],env.inputs['Vector']);wnt.links.new(env.outputs['Color'],bg.inputs['Color']);bg.inputs[1].default_value=1.3
 # cameras: name -> (pos, look, lens, dof (dist, f))
 CAMS={
  'wide':((0.35,1.2,1.25),(0.1,14,1.0),20,None),
@@ -102,6 +171,14 @@ CAMS={
  'out':((-.6,9.0,1.35),(4.5,12.5,1.5),24,(2.0,4)),
  'lock':((1.1,11.0,1.2),(-1.6,13.0,1.15),24,(2.6,3)),
  'end':((0.2,30.0,1.6),(0.0,10.0,1.0),26,None),
+ 'two':((-0.4,10.0,1.5),(4.0,12.6,1.15),30,(1.4,7)),
+ 'v_mint':((0.6,9.6,1.3),(-0.9,12.3,1.1),30,(3.1,2.8)),
+ 'v_hall':((0.2,2.5,1.35),(0.0,14,1.0),20,None),
+ 'v_two':((-0.6,9.9,1.45),(4.0,12.8,1.1),24,(1.5,5)),
+ 'v_out':((1.2,12.8,1.4),(6.5,15.3,1.1),32,None),
+ 'v_leo':((1.2,13.8,1.3),(-0.8,11.4,1.1),32,(2.6,2.8)),
+ 'v_teach':((0.1,19.5,1.3),(0.0,30,1.25),28,(7,4)),
+ 'v_low':((-0.2,10.9,.55),(-0.9,12.3,1.45),22,(1.6,3)),
 }
 def look(o,t):
     from mathutils import Vector
