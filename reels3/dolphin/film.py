@@ -62,6 +62,7 @@ def talkdata():
 def T(t):   # 4:52 AM, the wake-up talk. cuts and jaw movement come from talk.json (made from the recorded voices)
     J = talkdata(); C = J['cuts']; i = max(k for k, c in enumerate(C) if t >= c[0]-1e-6); a, n = C[i][0], C[i][1]; b = C[i+1][0] if i+1 < len(C) else J['len']; x = ease((t-a)/(b-a)); lin = (t-a)/(b-a)
     f = min(int(round(t*FPS)), len(J['jaw']['echo'])-1); je, jp = J['jaw']['echo'][f], J['jaw']['pip'][f]; up = ease((t-J['up'])/3.2); u = max(0, t-J['up'])
+    sea.UP[:] = [.2, .5, .2] if n == 'rise' else [1, 1, 0]
     sea.LOOKS['night'].update(sun=2.5, amb=.8, k=.040)
     E = lambda q: V((.02*math.sin(q*.5), -.06*q-.55*max(0, q-J['up'])**1.35*.5, -1.95+.03*math.sin(q*.8)+.42*max(0, q-J['up'])**1.2*.55)); P = lambda q: E(q-.25)+V((.80+.03*math.sin(q*.7), -.30, -.20+.02*math.sin(q*1.3)))
     e, p = E(t), P(t); eye, peye = e+V((.10, -.97, -.13)), p+V((.05, -.52, -.07))

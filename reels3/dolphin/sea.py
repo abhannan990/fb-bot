@@ -41,6 +41,7 @@ def rgb(h, a=1):
     c = [int(h[i:i+2], 16)/255 for i in (0, 2, 4)]
     return tuple(x/12.92 if x < .04045 else ((x+.055)/1.055)**2.4 for x in c) + (a,)
 
+UP = [1, 1, 0]   # surface: speed, small ripple size, softness (looking straight up needs slower, calmer, softer)
 LOOKS = {  # deep = colour looking down/level, up = colour looking to the light, k = fog per metre, sun, amb, caustic
  'day':   dict(deep='084a66', mid='157f98', up='a8f0e2', k=.032, sun=4.0, amb=.6, ca=1.0, sunc=(1, .98, .92), sky=3.2),
  'green': dict(deep='2c6350', mid='5d9a76', up='d2efb0', k=.075, sun=3.4, amb=.95, ca=.7, sunc=(1, .95, .75), sky=2.6),
@@ -129,10 +130,10 @@ class Sea:
         o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
         m = bpy.data.materials.new('surface'); m.use_nodes = True; h = N(m.node_tree); h.n.clear()
         geo = h.new('ShaderNodeNewGeometry'); p = geo.outputs['Position']; away = h.v('SCALE', geo.outputs['Incoming'], scale=-1)
-        hgt = h.m('ADD', h.m('MULTIPLY', h.noise(p, .35, 2, s.t*.25), 1.5), h.m('ADD', h.m('MULTIPLY', h.noise(p, 1.5, 3, s.t*.6), .42), h.m('MULTIPLY', h.noise(p, 5.5, 2, s.t*1.1), .07)))
+        hgt = h.m('ADD', h.m('MULTIPLY', h.noise(p, .35, 2, s.t*.25*UP[0]), 1.5), h.m('ADD', h.m('MULTIPLY', h.noise(p, 1.5, 3, s.t*.6*UP[0]), .42*UP[1]), h.m('MULTIPLY', h.noise(p, 5.5, 2, s.t*1.1*UP[0]), .07*UP[1])))
         bu = h.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = 1; bu.inputs['Distance'].default_value = .75; h.put(bu.inputs['Height'], hgt)
         c = h.m('ABSOLUTE', h.v('DOT_PRODUCT', bu.outputs[0], away))
-        win = h.rng(c, .50, .80, 0, 1, True)
+        win = h.rng(c, .50-UP[2], .80+UP[2], 0, 1, True)
         spark = h.m('POWER', h.m('MAXIMUM', h.v('DOT_PRODUCT', h.v('NORMALIZE', h.v('ADD', away, h.v('SCALE', bu.outputs[0], scale=.55))), tuple(SUN)), 0), 26)
         mir = h.mix(h.rng(c, .1, .6, 0, 1), rgb(s.L['mid']), rgb(s.L['deep']))
         col = h.mix(win, mir, h.mix(.30, rgb(s.L['up']), (1, 1, 1, 1)))
