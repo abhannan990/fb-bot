@@ -9,6 +9,10 @@ from faster_whisper import WhisperModel
 from qwen_tts import Qwen3TTSModel
 
 TEXTS = {
+ "rn": "What if today was your first day at Real Madrid? ... Yesterday, you were playing in your street, with a ball that had three holes in it. ... Today, a car picks you up. A real car. With seats. ... You walk into the stadium. ... Eighty thousand empty seats stare at you. ... In the locker room, there's a shirt with your name on it. ... Spelled wrong. ... And the captain's first words to you? ... You were holding the captain's banana. ... Training starts. The coach says: warm up. ... You warm up so hard, you pull a muscle. ... In the warm up. ... Then the coach passes you the ball. Your first touch at the biggest club in the world. ... It goes perfectly. ... Into the coach's face. ... Thirty players stare at you. ... This time, you don't think. You do what you did every day in your street. ... Left. Right. The little trick your grandma always laughed at. ... And the ball flies into the top corner. ... The captain drops his banana. ... And that's when you realize... day one isn't over. ... Because tonight... is your first real match.",
+ "rh": "Is this... for me? ... That's... not how you spell my name. ... Sorry! Sorry, sorry! ... My street.",
+ "rc": "Welcome, kid. ... First rule: nobody touches the captain's banana. ... Who taught you that?",
+ "rk": "Kid. We haven't started yet. ... Again.",
  "mn": "Everyone at this school thinks you're just a normal student. ... But you've got a little secret. ... You're the boss of the most powerful mafia in the country. ... And right now? ... You just got bumped by a guy who wants YOU to say sorry. ... And you, the man who runs hundreds of men... ... Except your men saw everything. ... And clearly, they liked it a lot less than you did. ... Outside, six car doors open at the same time. ... You pick up your notebook with one hand... and with the other, you wave them back in.",
  "mb": "Hey! Watch where you're going! ... Uh... what are you doing with your hands?",
  "mm": "Sorry. ... Quick, quick, quick!",
@@ -41,6 +45,10 @@ TEXTS = {
    "Good. Now you remember how to run."),
 }
 DESIGN = {
+    "rn": "A friendly young man in his twenties telling a funny story to a friend, fast-paced and lively, with a sly smug smile in his voice, quick comic timing and light suspense on short lines. Natural everyday speech, clear, quick, not an announcer, not a documentary voice.",
+    "rh": "An excited, nervous teenage boy of about sixteen on his first day at a big football club. Amazed and shy, then embarrassed and quick, then quietly proud. Natural casual speech.",
+    "rc": "A confident, warm football team captain, a man of about twenty-eight with a strong low voice. Friendly but serious about a silly rule, then truly amazed. Natural speech.",
+    "rk": "A strict, gruff football coach in his fifties with a rough low voice. Dry, tired, deadpan, very short words.",
     "mn": "A friendly young man in his twenties telling a funny story to a friend, fast-paced and lively, with a sly smug smile in his voice, quick comic timing and light suspense on short lines. Natural everyday speech, clear, quick, not an announcer, not a documentary voice.",
     "mb": "A rude, cocky teenage boy of about sixteen, a school bully, shouting angrily in a hallway, then suddenly confused and a bit scared.",
     "mm": "A kind teenage boy of about thirteen. First a small calm polite apology, then a hurried urgent whisper. Natural casual speech.",
