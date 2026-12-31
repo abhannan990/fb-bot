@@ -1,18 +1,9 @@
-# gas chamber, MEPS, reception, grenade
-get: 919510
-get: 1004444
-get: 588829
-get: 919454
-get: 919507
-get: 931014
-get: 715711
-get: 858250
-get: 966357
-get: 930864
-get: 889376
-get: 919468
-get: 919448
-get: 919458
-get: 919513
-get: 919481
-get: 888620
+# Army recruiter, live grenade, night crawl
+get: 709384
+get: 990782
+get: 967579
+get: 976390
+get: 850877
+get: 991521
+get: 999237
+get: 987072
