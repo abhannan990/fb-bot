@@ -24,6 +24,15 @@ def do(l):
         for pg in (1, 2):
             h = S.get('https://www.dvidshub.net/search/', params={'q': v, 'filter[type]': 'video', 'sort': 'relevance', 'page': pg}, timeout=60); t = h.text; o += [(a, html.unescape(re.sub(r'[-_]', ' ', b))) for a, b in dict(re.findall(r'/video/(\d+)/([a-z0-9-]+)', t)).items()]; time.sleep(1)
         return dict(search=v, code=h.status_code, found=o)
+    if k == 'near':   # the clips filmed next to a known one, slowly, one after another
+        o = []
+        for a in v.split():
+            x, y = (list(map(int, a.split('-'))) * 2)[:2]
+            for i in range(x, y + 1):
+                q = page(i); time.sleep(.6)
+                if q['code'] == 200: o.append([i, q['title'], q['by'].strip()[:40], q['pd'], q['urls'][:1]])
+                elif q['code'] in (202, 403, 429): return dict(near=v, stopped=q['code'], found=o)
+        return dict(near=v, found=o)
     return page(v) if k == 'page' else get(*v.split())
 with ThreadPoolExecutor(3) as ex:
     for l, f in [(l, ex.submit(do, l)) for l in open(sys.argv[1]).read().splitlines() if ':' in l and l[0] != '#']:

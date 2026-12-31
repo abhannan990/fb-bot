@@ -1,13 +1,5 @@
-page: 888619
-search: basic combat training fort jackson b-roll
-search: basic combat training rifle range Enterprise Multimedia Center
-search: basic combat training reception haircut
-search: MEPS oath of enlistment b-roll
-search: army recruiter station b-roll
-search: the forge basic combat training
-search: basic combat training graduation family day
-search: basic combat training gas chamber
-search: basic combat training hand grenade
-search: drill sergeant bus arrival trainees
-search: first 100 yards basic combat training
-search: basic combat training ruck march night
+near: 887905-887935 888260-888295
+near: 888405-888425 888636-888655 888150-888165
+near: 919460-919466 919515-919525 965105 969989 878809 878808 929992 930937 931073 937591 734186-734190 773754 118781 914335 1000855 990782 995677 740872 888800-888815
+get: 888619
+get: 919518
