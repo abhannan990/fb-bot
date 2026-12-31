@@ -1,0 +1,18 @@
+# Public-domain US Army footage for the long videos: push longday/dvids/query.txt -> artifact "dvids" (clips, contact sheets, list.json). Never uploads anywhere.
+name: dvids-footage
+on:
+  push:
+    paths: ["longday/dvids/query.txt"]
+permissions: { contents: read }
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "/longday/dvids/", sparse-checkout-cone-mode: false }
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg fonts-dejavu-core > /dev/null; pip install -q requests yt-dlp
+          mkdir -p /tmp/w && cd /tmp/w && python3 $GITHUB_WORKSPACE/longday/dvids/fetch.py $GITHUB_WORKSPACE/longday/dvids/query.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: dvids, path: /tmp/w/out, retention-days: 7, compression-level: 0 }
