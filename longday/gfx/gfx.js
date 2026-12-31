@@ -44,4 +44,4 @@ const C={
  bg(t,d,p){return `<div class=a style="inset:0;opacity:${cl(t/.1)};background:${p.css??'radial-gradient(1300px 800px at 50% 40%,#59663f,#2a3220 62%,#171b11)'}"></div>`},
 };
 let SPEC=null;async function load(u){SPEC=await(await fetch(u)).json();await document.fonts.ready;for(const f of['80px Anton','900 40px Inter','700 40px Inter','500 40px Inter'])await document.fonts.load(f)}
-function draw(T,layer){let h='',n=0;for(const g of SPEC.gfx){if(T<g.t0-1e-4||T>=g.t1-1e-4)continue;if((g.p.layer??(g.c=='behind'?'b':'f'))!=layer)continue;h+=C[g.c](T-g.t0,g.t1-g.t0,g.p,T);n++}document.getElementById('r').innerHTML=h;return n}
+function draw(T,layer){let h='',n=0;for(const g of SPEC.gfx){if(T<g.t0-1e-4||T>=g.t1-1e-4)continue;if((g.p.layer??(g.c=='behind'?'b':'f'))!=layer)continue;h+=C[g.c](T-g.t0,g.t1-g.t0,g.p,T);n++}document.getElementById('r').innerHTML=h.replace(/(=[^\s"'<>]+)\/>/g,'$1 />');return n}
