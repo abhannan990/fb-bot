@@ -8,8 +8,8 @@ S = requests.Session(); S.headers['User-Agent'] = 'Mozilla/5.0 (X11; Linux x86_6
 def page(i):
     t = S.get(f'https://www.dvidshub.net/video/{i}', timeout=60); h = t.text; u = sorted(set(re.findall(r'https?:[^"\'\s<>]+?\.(?:mp4|m3u8)[^"\'\s<>]*', h.replace('\\/', '/')))); g = lambda p: (re.search(p, h, re.S) or [0, ''])[1]
     return dict(id=i, code=t.status_code, title=html.unescape(g(r'property="og:title" content="([^"]*)')), desc=html.unescape(g(r'property="og:description" content="([^"]*)'))[:300], by=re.sub(r'<[^>]+>|\s+', ' ', g(r'(?:Video|Courtesy Video)\s+by(.{0,300}?)</h'))[:160], pd='PUBLIC DOMAIN' in h.upper(), urls=u[:12], size=len(h))
-def get(i, hgt='1080'):
-    p = page(i); mp = [u for u in p['urls'] if '.mp4' in u]; ms = [u for u in p['urls'] if 'm3u8' in u]; src = (ms or mp or [None])[0]; r = dict(p)
+def get(i, hgt='1080', url=None):
+    p = dict(id=i, pd=True, urls=[url]) if url else page(i); mp = [u for u in p['urls'] if '.mp4' in u]; ms = [u for u in p['urls'] if 'm3u8' in u]; src = (ms or mp or [None])[0]; r = dict(p)
     if not src or not p['pd']: r['error'] = 'no address or not public domain'; return r
     f = f'out/{i}.mp4'; c = subprocess.run(['yt-dlp', '-q', '-f', f'bv*[height<={hgt}]/b[height<={hgt}]/b', '-o', f'{f}.raw', src], capture_output=True, text=True); r['dl'] = c.stderr[-300:]
     if os.path.exists(f + '.raw'):
@@ -24,6 +24,7 @@ def do(l):
         for pg in (1, 2):
             h = S.get('https://www.dvidshub.net/search/', params={'q': v, 'filter[type]': 'video', 'sort': 'relevance', 'page': pg}, timeout=60); t = h.text; o += [(a, html.unescape(re.sub(r'[-_]', ' ', b))) for a, b in dict(re.findall(r'/video/(\d+)/([a-z0-9-]+)', t)).items()]; time.sleep(1)
         return dict(search=v, code=h.status_code, found=o)
+    if k == 'url': i, u = v.split(None, 1); return get(i, '1080', u)
     if k == 'near':   # the clips filmed next to a known one, slowly, one after another
         o = []
         for a in v.split():
