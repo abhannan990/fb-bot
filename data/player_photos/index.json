@@ -60,7 +60,7 @@
   "team": "Sharjah Warriorz"
  },
  "adam-zampa": {
-  "checked": 1798378822,
+  "checked": 1798698963,
   "file": null,
   "name": "Adam Zampa",
   "team": "Hobart Hurricanes"
@@ -333,7 +333,7 @@
   "team": "Desert Vipers"
  },
  "beau-webster": {
-  "checked": 1798378861,
+  "checked": 1798699003,
   "file": null,
   "name": "Beau Webster",
   "team": "Hobart Hurricanes"
@@ -345,7 +345,7 @@
   "team": "England"
  },
  "ben-dwarshuis": {
-  "checked": 1798206048,
+  "checked": 1798698224,
   "file": null,
   "name": "Ben Dwarshuis",
   "team": "Sydney Sixers"
@@ -362,7 +362,7 @@
   "team": "Melbourne Renegades"
  },
  "ben-mcdermott": {
-  "checked": 1798378899,
+  "checked": 1798699041,
   "file": null,
   "name": "Ben McDermott",
   "team": "Hobart Hurricanes"
@@ -390,13 +390,13 @@
   "team": "England Under-19s"
  },
  "bevon-jacobs": {
-  "checked": 1798378127,
+  "checked": 1798698611,
   "file": null,
   "name": "Bevon Jacobs",
   "team": "Brisbane Heat"
  },
  "billy-stanlake": {
-  "checked": 1798378939,
+  "checked": 1798699079,
   "file": null,
   "name": "Billy Stanlake",
   "team": "Hobart Hurricanes"
@@ -412,7 +412,7 @@
   "team": "South Africa"
  },
  "blake-macdonald": {
-  "checked": 1798557748,
+  "checked": 1798697746,
   "file": null,
   "name": "Blake Macdonald",
   "team": "Melbourne Stars"
@@ -968,7 +968,7 @@
   "team": "Pakistan Women"
  },
  "gurinder-sandhu": {
-  "checked": 1798378165,
+  "checked": 1798698650,
   "file": null,
   "name": "Gurinder Sandhu",
   "team": "Brisbane Heat"
@@ -1070,8 +1070,14 @@
   "source": "web",
   "team": "Melbourne Renegades"
  },
+ "harry-manenti": {
+  "checked": 1798698068,
+  "file": null,
+  "name": "Harry Manenti",
+  "team": "Melbourne Renegades"
+ },
  "harry-nielsen": {
-  "checked": 1798557408,
+  "checked": 1798697399,
   "file": null,
   "name": "Harry Nielsen",
   "team": "Adelaide Strikers"
@@ -1122,7 +1128,7 @@
   "team": "Dubai Capitals"
  },
  "hayden-kerr": {
-  "checked": 1798206086,
+  "checked": 1798698263,
   "file": null,
   "name": "Hayden Kerr",
   "team": "Sydney Sixers"
@@ -1167,13 +1173,13 @@
   "team": "Adelaide Strikers"
  },
  "hilton-cartwright": {
-  "checked": 1798557787,
+  "checked": 1798697785,
   "file": null,
   "name": "Hilton Cartwright",
   "team": "Melbourne Stars"
  },
  "hugh-weibgen": {
-  "checked": 1798378204,
+  "checked": 1798698689,
   "file": null,
   "name": "Hugh Weibgen",
   "team": "Brisbane Heat"
@@ -1278,7 +1284,7 @@
   "team": "Australia"
  },
  "jack-edwards": {
-  "checked": 1798206124,
+  "checked": 1798698301,
   "file": null,
   "name": "Jack Edwards",
   "team": "Sydney Sixers"
@@ -1295,7 +1301,7 @@
   "team": "England Under-19s"
  },
  "jack-wildermuth": {
-  "checked": 1798378243,
+  "checked": 1798698729,
   "file": null,
   "name": "Jack Wildermuth",
   "team": "Brisbane Heat"
@@ -1307,7 +1313,7 @@
   "team": "New Zealand"
  },
  "jafer-chohan": {
-  "checked": 1798206163,
+  "checked": 1798698340,
   "file": null,
   "name": "Jafer Chohan",
   "team": "Sydney Sixers"
@@ -1319,13 +1325,13 @@
   "team": "West Indies Women"
  },
  "jake-fraser-mcgurk": {
-  "checked": 1798322487,
+  "checked": 1798698105,
   "file": null,
   "name": "Jake Fraser-McGurk",
   "team": "Melbourne Renegades"
  },
  "jake-scott": {
-  "checked": 1798206201,
+  "checked": 1798698378,
   "file": null,
   "name": "Jake Scott",
   "team": "Sydney Sixers"
@@ -1364,7 +1370,7 @@
   "team": "Sharjah Warriorz"
  },
  "jamie-overton": {
-  "checked": 1798557823,
+  "checked": 1798697823,
   "file": null,
   "name": "Jamie Overton",
   "team": "Melbourne Stars"
@@ -1404,7 +1410,7 @@
   "team": "Abu Dhabi Knight Riders"
  },
  "jason-sangha": {
-  "checked": 1798557447,
+  "checked": 1798697440,
   "file": null,
   "name": "Jason Sangha",
   "team": "Adelaide Strikers"
@@ -1432,7 +1438,7 @@
   "team": "India Women"
  },
  "jerrssis-wadia": {
-  "checked": 1798557484,
+  "checked": 1798697478,
   "file": null,
   "name": "Jerrssis Wadia",
   "team": "Adelaide Strikers"
@@ -1515,7 +1521,7 @@
   "team": "Perth Scorchers"
  },
  "joel-davies": {
-  "checked": 1798206240,
+  "checked": 1798698418,
   "file": null,
   "name": "Joel Davies",
   "team": "Sydney Sixers"
@@ -1554,13 +1560,13 @@
   "team": "South Africa"
  },
  "jordan-silk": {
-  "checked": 1798206279,
+  "checked": 1798698457,
   "file": null,
   "name": "Jordan Silk",
   "team": "Sydney Sixers"
  },
  "josh-brown": {
-  "checked": 1798322526,
+  "checked": 1798698145,
   "file": null,
   "name": "Josh Brown",
   "team": "Melbourne Renegades"
@@ -1588,7 +1594,7 @@
   "team": "Australia"
  },
  "josh-philippe": {
-  "checked": 1798206318,
+  "checked": 1798698496,
   "file": null,
   "name": "Josh Philippe",
   "team": "Sydney Sixers"
@@ -1724,13 +1730,13 @@
   "team": "MI Emirates"
  },
  "lachlan-bangs": {
-  "checked": 1798557521,
+  "checked": 1798697515,
   "file": null,
   "name": "Lachlan Bangs",
   "team": "Adelaide Strikers"
  },
  "lachlan-shaw": {
-  "checked": 1798206356,
+  "checked": 1798698533,
   "file": null,
   "name": "Lachlan Shaw",
   "team": "Sydney Sixers"
@@ -1771,13 +1777,13 @@
   "team": "South Africa"
  },
  "liam-blackford": {
-  "checked": 1798557860,
+  "checked": 1798697848,
   "file": null,
   "name": "Liam Blackford",
   "team": "Melbourne Stars"
  },
  "liam-hatcher": {
-  "checked": 1798557899,
+  "checked": 1798697875,
   "file": null,
   "name": "Liam Hatcher",
   "team": "Melbourne Stars"
@@ -1815,7 +1821,7 @@
   "team": "Bangladesh"
  },
  "lloyd-pope": {
-  "checked": 1798557559,
+  "checked": 1798697554,
   "file": null,
   "name": "Lloyd Pope",
   "team": "Adelaide Strikers"
@@ -1878,13 +1884,13 @@
   "team": "Sharjah Warriorz"
  },
  "macalister-wright": {
-  "checked": 1798557936,
+  "checked": 1798697913,
   "file": null,
   "name": "Macalister Wright",
   "team": "Melbourne Stars"
  },
  "mackenzie-harvey": {
-  "checked": 1798557597,
+  "checked": 1798697593,
   "file": null,
   "name": "Mackenzie Harvey",
   "team": "Adelaide Strikers"
@@ -1911,7 +1917,7 @@
   "team": "South Africa"
  },
  "marcus-bean": {
-  "checked": 1798378976,
+  "checked": 1798699117,
   "file": null,
   "name": "Marcus Bean",
   "team": "Hobart Hurricanes"
@@ -1950,7 +1956,7 @@
   "team": "Dubai Capitals"
  },
  "mark-chapman": {
-  "checked": 1798557634,
+  "checked": 1798697631,
   "file": null,
   "name": "Mark Chapman",
   "team": "Adelaide Strikers"
@@ -1985,7 +1991,7 @@
   "team": "Gulf Giants"
  },
  "matt-hennig": {
-  "checked": 1798322565,
+  "checked": 1798698184,
   "file": null,
   "name": "Matt Hennig",
   "team": "Melbourne Renegades"
@@ -2025,13 +2031,13 @@
   "team": "Sydney Thunder"
  },
  "matthew-short": {
-  "checked": 1798557671,
+  "checked": 1798697669,
   "file": null,
   "name": "Matthew Short",
   "team": "Adelaide Strikers"
  },
  "matthew-spoors": {
-  "checked": 1798557973,
+  "checked": 1798697950,
   "file": null,
   "name": "Matthew Spoors",
   "team": "Melbourne Stars"
@@ -2048,7 +2054,7 @@
   "team": "Abu Dhabi Knight Riders"
  },
  "max-bryant": {
-  "checked": 1798378283,
+  "checked": 1798698769,
   "file": null,
   "name": "Max Bryant",
   "team": "Brisbane Heat"
@@ -2322,14 +2328,20 @@
   "source": "web",
   "team": "Bangladesh"
  },
+ "nathan-ellis": {
+  "checked": 1798699154,
+  "file": null,
+  "name": "Nathan Ellis",
+  "team": "Hobart Hurricanes"
+ },
  "nathan-mcandrew": {
-  "checked": 1798557709,
+  "checked": 1798697707,
   "file": null,
   "name": "Nathan McAndrew",
   "team": "Adelaide Strikers"
  },
  "nathan-mcsweeney": {
-  "checked": 1798378323,
+  "checked": 1798698807,
   "file": null,
   "name": "Nathan McSweeney",
   "team": "Brisbane Heat"
@@ -2368,13 +2380,13 @@
   "team": "MI Emirates"
  },
  "nick-hobson": {
-  "checked": 1798379014,
+  "checked": 1798699192,
   "file": null,
   "name": "Nick Hobson",
   "team": "Hobart Hurricanes"
  },
  "nikhil-chaudhary": {
-  "checked": 1798379052,
+  "checked": 1798699230,
   "file": null,
   "name": "Nikhil Chaudhary",
   "team": "Hobart Hurricanes"
@@ -2688,7 +2700,7 @@
   "team": "Bangladesh"
  },
  "rishad-hossain": {
-  "checked": 1798379089,
+  "checked": 1798699268,
   "file": null,
   "name": "Rishad Hossain",
   "team": "Hobart Hurricanes"
@@ -2812,7 +2824,7 @@
   "team": "Dubai Capitals"
  },
  "sam-harper": {
-  "checked": 1798558012,
+  "checked": 1798697992,
   "file": null,
   "name": "Sam Harper",
   "team": "Melbourne Stars"
@@ -2867,7 +2879,7 @@
   "team": "Australia"
  },
  "sean-abbott": {
-  "checked": 1798206396,
+  "checked": 1798698573,
   "file": null,
   "name": "Sean Abbott",
   "team": "Sydney Sixers"
@@ -2915,7 +2927,7 @@
   "team": "Pakistan"
  },
  "shai-hope": {
-  "checked": 1798379128,
+  "checked": 1798699307,
   "file": null,
   "name": "Shai Hope",
   "team": "Hobart Hurricanes"
@@ -3083,7 +3095,7 @@
   "team": "England"
  },
  "spencer-johnson": {
-  "checked": 1798378360,
+  "checked": 1798698846,
   "file": null,
   "name": "Spencer Johnson",
   "team": "Brisbane Heat"
@@ -3240,13 +3252,13 @@
   "team": "Sri Lanka"
  },
  "thomas-balkin": {
-  "checked": 1798378399,
+  "checked": 1798698884,
   "file": null,
   "name": "Thomas Balkin",
   "team": "Brisbane Heat"
  },
  "thomas-rogers": {
-  "checked": 1798558049,
+  "checked": 1798698029,
   "file": null,
   "name": "Thomas Rogers",
   "team": "Melbourne Stars"
@@ -3268,13 +3280,13 @@
   "team": "India"
  },
  "tim-david": {
-  "checked": 1798379166,
+  "checked": 1798699345,
   "file": null,
   "name": "Tim David",
   "team": "Hobart Hurricanes"
  },
  "tim-robinson": {
-  "checked": 1798378438,
+  "checked": 1798698924,
   "file": null,
   "name": "Tim Robinson",
   "team": "Brisbane Heat"
@@ -3566,7 +3578,7 @@
   "team": "New Zealand"
  },
  "will-prestwidge": {
-  "checked": 1798379204,
+  "checked": 1798699382,
   "file": null,
   "name": "Will Prestwidge",
   "team": "Hobart Hurricanes"
