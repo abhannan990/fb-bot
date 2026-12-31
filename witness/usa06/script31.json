@@ -1,0 +1,43 @@
+{
+ "title": "How the US Army makes a soldier - Yellow and red",
+ "speed": 1.0,
+ "take": 2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "From now on, your day starts at four thirty in the morning. By five, you are outside, training. Lights go out at nine.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "You sleep in a room with about forty strangers. You do nothing alone. Everyone has a battle buddy.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "The first two weeks are about basics. How to march. How to use a radio. How to stop a friend from bleeding, and carry them out.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then the training gets higher. You tie a rope around your own waist and legs, climb a tower as tall as a four floor building, and step off backwards.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "And then, the gas room. Now you know why it is there. The Army wants you to learn two things. Your mask works. And you can be scared, and still do what you have to do.",
+   "post": 0.45
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "In that Missouri company, every single person got through it on the first try.",
+   "post": 0.45
+  }
+ ]
+}

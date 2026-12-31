@@ -1,0 +1,31 @@
+{
+ "title": "How the US Army makes a soldier - The Forge",
+ "speed": 1.0,
+ "take": 2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "And then, the last test. They call it the Forge.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Four days. Ninety six hours. Little sleep, cold nights, and one problem after another. You carry the wounded. You guard the camp. You use everything you were taught since the first day.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "These people started in burning summer heat. By now, the nights were close to freezing.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "And when you think it is over, there is one more thing. You put your pack on your back, and you walk home. Ten miles.",
+   "post": 0.45
+  }
+ ]
+}

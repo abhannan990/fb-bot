@@ -1,0 +1,49 @@
+{
+ "title": "How the US Army makes a soldier - The test",
+ "speed": 1.0,
+ "take": 2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "It is called MEPS. The place where the military decides if it wants you. There are sixty five of them across the country.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "First, your head. A test called the ASVAB checks your maths, your reading, and how well you understand machines.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It is not only pass or fail. Your score decides which jobs you can have. Medic, mechanic, tank crew, cook.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Next, your body. They test your eyes and your ears. They take your blood. They measure your waist against your height. They make you bend, squat and balance, to see how every joint moves.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Plenty of people find a problem here that they never knew they had.",
+   "post": 0.45
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "But if you pass, you sit across a desk from a counselor, pick a job from the list, and sign.",
+   "post": 0.45
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Then you stand in front of a flag, raise your right hand, and repeat the oath. A few seconds of words. And you have joined the United States Army.",
+   "post": 0.45
+  }
+ ]
+}

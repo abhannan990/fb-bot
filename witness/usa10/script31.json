@@ -1,0 +1,61 @@
+{
+ "title": "How the US Army makes a soldier - Soldier",
+ "speed": 1.0,
+ "take": 2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "At the end of that walk, there is a fire burning in a circle of stones.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "You stand around it, dirty and tired, next to people who were strangers nine weeks ago. And someone puts a patch on your shoulder. It says, U S Army.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then, for the first time, they call you by a new name. Soldier.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "About nine out of ten people who start this make it to the end.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then comes family day, and graduation. And your family sees a very different person from the one who got on that bus.",
+   "post": 0.45
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "And no, it is not finished. Next is another school, where you learn your real job. For some that takes weeks. For others, many months.",
+   "post": 0.45
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "But remember that first day, and the mountain of bags. A hundred people, all searching alone.",
+   "post": 0.45
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Ask any of them now what the Army really taught them. It was not the rifle. It was to call out the next person's name.",
+   "post": 0.45
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "So be honest. Which part would have stopped you? The gas, the grenade, or the four thirty alarm?",
+   "post": 0.45
+  }
+ ]
+}

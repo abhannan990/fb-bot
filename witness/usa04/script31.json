@@ -1,0 +1,37 @@
+{
+ "title": "How the US Army makes a soldier - Reception",
+ "speed": 1.0,
+ "take": 2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The bus leaves you at a training base. But the shouting does not start yet. First comes a place called reception.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "For four to six days, you mostly stand in lines.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A line for paperwork. A line for needles. A line for your eyes, your teeth, your hearing. And for most men, a line for the barber. They walk in as different people, and walk out looking the same.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "You get boots, a uniform, and an ID card.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "One base in Missouri does this for up to thirty thousand people every year.",
+   "post": 0.45
+  }
+ ]
+}

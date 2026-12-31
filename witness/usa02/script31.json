@@ -1,0 +1,37 @@
+{
+ "title": "How the US Army makes a soldier - The recruiter",
+ "speed": 1.0,
+ "take": 2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "It starts with a conversation. You sit down with an Army recruiter, and the first questions are simple.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Are you between seventeen and forty two? In twenty twenty six, the Army raised that limit to forty two.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Are you a citizen, or do you have a green card? Did you finish high school?",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then comes the big one. Have you ever been in trouble, or badly hurt? Tell the truth here. Hiding something can end everything later.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "If the answers are good, the recruiter sends you to the next stop. The Army even pays for the hotel.",
+   "post": 0.45
+  }
+ ]
+}

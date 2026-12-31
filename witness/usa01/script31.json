@@ -1,0 +1,49 @@
+{
+ "title": "How the US Army makes a soldier - The gas room",
+ "speed": 1.0,
+ "take": 2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "It is week three. They walk you into a small room, and the door closes behind you.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The room is full of tear gas.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "For now, your mask is keeping you safe. Then a drill sergeant gives the order. Break the seal.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "You let the gas in. Your eyes burn. Your nose runs. Your chest says get out. And you are not allowed to run.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Three weeks ago, you were at home, on your own sofa.",
+   "post": 0.45
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Nobody here calls you a soldier. Not yet. That word has to be earned, and most of a company of a hundred people will not hear it until week nine.",
+   "post": 0.45
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "This is how the United States Army turns an ordinary person into a soldier. One step at a time.",
+   "post": 0.45
+  }
+ ]
+}

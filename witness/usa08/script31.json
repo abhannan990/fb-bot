@@ -1,0 +1,37 @@
+{
+ "title": "How the US Army makes a soldier - Blue phase",
+ "speed": 1.0,
+ "take": 2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Now it gets loud.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In week eight, they hand you a live grenade. You have thrown three fakes already. This one is heavier than you expect, and the pin is much harder to pull.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "You throw. You drop behind the wall. And you feel the blast inside your chest. Then you do it once more.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "In week nine, they wait for the sun to go down. You lie flat in the dirt, with barbed wire above you. Smoke. Flares. And real machine gun fire, passing over your head in glowing lines.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "You crawl. Slowly. One arm, then the other. Everybody has to finish this, or they do not graduate.",
+   "post": 0.45
+  }
+ ]
+}

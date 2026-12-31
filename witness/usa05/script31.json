@@ -1,0 +1,55 @@
+{
+ "title": "How the US Army makes a soldier - Day zero",
+ "speed": 1.0,
+ "take": 2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Then comes the day everyone remembers. The Army calls it day zero.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In September twenty twenty six, more than a hundred recruits stepped off the buses at that base in Missouri. The heat felt like more than one hundred degrees Fahrenheit.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Drill sergeants were waiting. All of them shouting. All at the same time.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "In front of the recruits was a mountain of green bags, and every bag looked the same. Find yours. Now!",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So everyone ran in and searched alone. And it was a disaster.",
+   "post": 0.45
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then somebody worked it out. They started reading the names out loud, and passing the bags back. Suddenly, it was fast.",
+   "post": 0.45
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "That was the whole point. The noise was planned. The mess was planned. The first lesson of the Army is that alone, you are slow.",
+   "post": 0.45
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "That night, each of them got their phone back for one minute. One minute, to call home. Then the phones went into envelopes, and the envelopes were taken away.",
+   "post": 0.45
+  }
+ ]
+}

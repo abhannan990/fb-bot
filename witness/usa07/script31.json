@@ -1,0 +1,37 @@
+{
+ "title": "How the US Army makes a soldier - The rifle",
+ "speed": 1.0,
+ "take": 2,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "In week four, you sleep in the forest for the first time. You find your way with a map and a compass. No phone. And you dig a hole, and take turns keeping watch in the rain.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "In week five, you finally fire a real rifle at a real target. But you have been practising for a week already, on a giant video screen, learning how to breathe and how to squeeze.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Week six is the exam. Forty targets. Hit enough of them, and you get your first badge.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The best shot in that company hit thirty eight.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "One woman in the same company had never held a gun in her life. At first, she was scared to even hold it. Two weeks after that exam, she was running forward and shooting, while her partner covered her.",
+   "post": 0.45
+  }
+ ]
+}
