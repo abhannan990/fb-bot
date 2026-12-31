@@ -1,0 +1,22 @@
+# The chosen public-domain Army clips, straight from their file addresses, in 12 small jobs: push longday/dvids/files.txt -> artifacts sheets-N (contact sheets), clips-N. Never uploads anywhere.
+name: dvids-files
+on:
+  push:
+    paths: ["longday/dvids/files.txt"]
+permissions: { contents: read }
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { n: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "/longday/dvids/", sparse-checkout-cone-mode: false }
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg fonts-dejavu-core > /dev/null; pip install -q requests yt-dlp
+          mkdir -p /tmp/w && cd /tmp/w && awk 'NR % 12 == ${{ matrix.n }}' $GITHUB_WORKSPACE/longday/dvids/files.txt > q.txt && python3 $GITHUB_WORKSPACE/longday/dvids/fetch.py q.txt
+          mkdir sheets; mv out/*.jpg out/list.json sheets/; ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: "sheets-${{ matrix.n }}", path: /tmp/w/sheets, retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        with: { name: "clips-${{ matrix.n }}", path: /tmp/w/out, retention-days: 7, compression-level: 0 }
