@@ -1,7 +1,70 @@
 {
  "channel": "Military Machines 3D",
- "subs": "113",
+ "subs": "116",
  "videos": [
+  {
+   "id": "hHABY8Qv9iU",
+   "title": "Why This Gunner Shut His Eyes Every Time He Fired #shorts",
+   "published": "2026-12-31T03:33:16Z",
+   "cat": "24",
+   "tags": 12,
+   "lang": "en",
+   "views": "2058",
+   "likes": "27",
+   "dur": "PT33S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "edH0AUDvIKc",
+   "title": "This Tiger Tank Was Not on Fire #shorts",
+   "published": "2026-12-30T23:32:58Z",
+   "cat": "24",
+   "tags": 12,
+   "lang": "en",
+   "views": "3316",
+   "likes": "72",
+   "dur": "PT35S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
+  {
+   "id": "TR4x7vDfmBw",
+   "title": "How German Tanks Followed Each Other in the Dark #shorts",
+   "published": "2026-12-30T19:39:59Z",
+   "cat": "24",
+   "tags": 12,
+   "lang": "en",
+   "views": "2125",
+   "likes": "28",
+   "dur": "PT32S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
   {
    "id": "SeLDMaqwfk8",
    "title": "Why Soldiers Never March on a Bridge #shorts",
@@ -9,7 +72,7 @@
    "cat": "24",
    "tags": 12,
    "lang": "en",
-   "views": "1687",
+   "views": "1708",
    "likes": "21",
    "dur": "PT27S",
    "status": {
@@ -51,7 +114,7 @@
    "cat": "24",
    "tags": 12,
    "lang": "en",
-   "views": "1110",
+   "views": "1111",
    "likes": "11",
    "dur": "PT56S",
    "status": {
@@ -72,7 +135,7 @@
    "cat": "24",
    "tags": 12,
    "lang": "en",
-   "views": "9327",
+   "views": "9398",
    "likes": "41",
    "dur": "PT28S",
    "status": {
@@ -93,7 +156,7 @@
    "cat": "24",
    "tags": 11,
    "lang": "en",
-   "views": "1340",
+   "views": "1344",
    "likes": "23",
    "dur": "PT56S",
    "status": {
@@ -135,7 +198,7 @@
    "cat": "24",
    "tags": 11,
    "lang": "en",
-   "views": "1271",
+   "views": "1279",
    "likes": "19",
    "dur": "PT23S",
    "status": {
@@ -156,7 +219,7 @@
    "cat": "24",
    "tags": 13,
    "lang": "en",
-   "views": "1077",
+   "views": "1075",
    "likes": "17",
    "dur": "PT1M9S",
    "status": {
@@ -177,7 +240,7 @@
    "cat": "24",
    "tags": 13,
    "lang": "en",
-   "views": "4023",
+   "views": "4062",
    "likes": "56",
    "dur": "PT1M10S",
    "status": {
@@ -198,7 +261,7 @@
    "cat": "24",
    "tags": 13,
    "lang": "en",
-   "views": "1143",
+   "views": "1145",
    "likes": "13",
    "dur": "PT27S",
    "status": {
@@ -282,8 +345,8 @@
    "cat": "24",
    "tags": 13,
    "lang": "en",
-   "views": "5535",
-   "likes": "57",
+   "views": "5540",
+   "likes": "58",
    "dur": "PT27S",
    "status": {
     "privacyStatus": "public",
@@ -450,7 +513,7 @@
    "cat": "24",
    "tags": 11,
    "lang": "en",
-   "views": "23835",
+   "views": "23914",
    "likes": "294",
    "dur": "PT35S",
    "status": {
@@ -534,7 +597,7 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "4349",
+   "views": "4351",
    "likes": "98",
    "dur": "PT35S",
    "status": {
@@ -555,7 +618,7 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "6329",
+   "views": "6330",
    "likes": "141",
    "dur": "PT32S",
    "status": {
@@ -576,7 +639,7 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "9825",
+   "views": "9829",
    "likes": "231",
    "dur": "PT27S",
    "status": {
@@ -597,7 +660,7 @@
    "cat": "27",
    "tags": 11,
    "lang": "en",
-   "views": "1254",
+   "views": "1255",
    "likes": "8",
    "dur": "PT32S",
    "status": {
@@ -618,7 +681,7 @@
    "cat": "27",
    "tags": 11,
    "lang": "en",
-   "views": "2110",
+   "views": "2112",
    "likes": "19",
    "dur": "PT33S",
    "status": {
@@ -639,7 +702,7 @@
    "cat": "27",
    "tags": 11,
    "lang": "en",
-   "views": "6809",
+   "views": "6815",
    "likes": "90",
    "dur": "PT35S",
    "status": {
@@ -660,7 +723,7 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "4441",
+   "views": "4442",
    "likes": "66",
    "dur": "PT32S",
    "status": {
@@ -702,7 +765,7 @@
    "cat": "27",
    "tags": 12,
    "lang": "en",
-   "views": "1255",
+   "views": "1256",
    "likes": "17",
    "dur": "PT29S",
    "status": {
@@ -723,7 +786,7 @@
    "cat": "27",
    "tags": 13,
    "lang": "en",
-   "views": "5108",
+   "views": "5110",
    "likes": "31",
    "dur": "PT26S",
    "status": {
@@ -765,7 +828,7 @@
    "cat": "27",
    "tags": 12,
    "lang": "en",
-   "views": "1558",
+   "views": "1559",
    "likes": "18",
    "dur": "PT34S",
    "status": {
@@ -786,7 +849,7 @@
    "cat": "27",
    "tags": 12,
    "lang": "en",
-   "views": "12568",
+   "views": "12576",
    "likes": "177",
    "dur": "PT32S",
    "status": {
@@ -870,7 +933,7 @@
    "cat": "27",
    "tags": 15,
    "lang": "en",
-   "views": "18683",
+   "views": "18685",
    "likes": "346",
    "dur": "PT34S",
    "status": {
@@ -912,7 +975,7 @@
    "cat": "27",
    "tags": 16,
    "lang": "en",
-   "views": "2592",
+   "views": "2593",
    "likes": "34",
    "dur": "PT34S",
    "status": {
@@ -954,7 +1017,7 @@
    "cat": "27",
    "tags": 13,
    "lang": "en",
-   "views": "4663",
+   "views": "4665",
    "likes": "19",
    "dur": "PT25S",
    "status": {
@@ -978,69 +1041,6 @@
    "views": "5",
    "likes": "1",
    "dur": "PT4M22S",
-   "status": {
-    "privacyStatus": "public",
-    "uploadStatus": "processed",
-    "madeForKids": false,
-    "selfDeclaredMadeForKids": false,
-    "containsSyntheticMedia": null,
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": true
-   }
-  },
-  {
-   "id": "C-ZMIrS9vZ0",
-   "title": "Why Marines Had a Phone on the Back of Their Tanks #shorts",
-   "published": "2026-12-20T10:55:25Z",
-   "cat": "27",
-   "tags": 13,
-   "lang": "en",
-   "views": "5799",
-   "likes": "57",
-   "dur": "PT28S",
-   "status": {
-    "privacyStatus": "public",
-    "uploadStatus": "processed",
-    "madeForKids": false,
-    "selfDeclaredMadeForKids": false,
-    "containsSyntheticMedia": null,
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": true
-   }
-  },
-  {
-   "id": "6oB2crtE-gU",
-   "title": "Why Tiger Tanks Had a Grenade Launcher on the Roof #shorts",
-   "published": "2026-12-20T06:17:19Z",
-   "cat": "27",
-   "tags": 12,
-   "lang": "en",
-   "views": "1830",
-   "likes": "21",
-   "dur": "PT30S",
-   "status": {
-    "privacyStatus": "public",
-    "uploadStatus": "processed",
-    "madeForKids": false,
-    "selfDeclaredMadeForKids": false,
-    "containsSyntheticMedia": null,
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": true
-   }
-  },
-  {
-   "id": "EiRcTWzyZog",
-   "title": "Why Tiger Crews Ripped Off Their Own Tracks #shorts",
-   "published": "2026-12-20T01:54:04Z",
-   "cat": "27",
-   "tags": 12,
-   "lang": "en",
-   "views": "7522",
-   "likes": "79",
-   "dur": "PT30S",
    "status": {
     "privacyStatus": "public",
     "uploadStatus": "processed",
