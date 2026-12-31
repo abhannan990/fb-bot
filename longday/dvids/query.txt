@@ -1,58 +1,18 @@
-# clips whose pages say PUBLIC DOMAIN (list of 31 Dec 2026)
-url: 887907 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109722484/DOD_109722484.mp4
-url: 887909 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109722494/DOD_109722494.mp4
-url: 887911 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109722497/DOD_109722497.mp4
-url: 887912 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109722499/DOD_109722499.mp4
-url: 887921 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109722611/DOD_109722611.mp4
-url: 887922 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109722619/DOD_109722619.mp4
-url: 887923 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109722620/DOD_109722620.mp4
-url: 887926 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109722690/DOD_109722690.mp4
-url: 887929 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109722774/DOD_109722774.mp4
-url: 887931 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109722778/DOD_109722778.mp4
-url: 887932 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109722820/DOD_109722820.mp4
-url: 887935 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109722917/DOD_109722917.mp4
-url: 888269 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109729194/DOD_109729194.mp4
-url: 888270 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109729203/DOD_109729203.mp4
-url: 888271 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109729204/DOD_109729204.mp4
-url: 888272 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109729205/DOD_109729205.mp4
-url: 888273 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109729206/DOD_109729206.mp4
-url: 888275 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109729230/DOD_109729230.mp4
-url: 888414 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109731237/DOD_109731237.mp4
-url: 888416 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109731246/DOD_109731246.mp4
-url: 888417 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109731247/DOD_109731247.mp4
-url: 888418 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109731248/DOD_109731248.mp4
-url: 888419 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109731249/DOD_109731249.mp4
-url: 888424 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109731417/DOD_109731417.mp4
-url: 888643 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109734010/DOD_109734010.mp4
-url: 888644 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109734012/DOD_109734012.mp4
-url: 888645 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109734026/DOD_109734026.mp4
-url: 888647 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109734029/DOD_109734029.mp4
-url: 888648 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109734030/DOD_109734030.mp4
-url: 888155 https://d34w7g4gy10iej.cloudfront.net/video/2306/DOD_109726380/DOD_109726380.mp4
-url: 919463 https://d34w7g4gy10iej.cloudfront.net/video/2404/DOD_110239855/DOD_110239855.mp4
-url: 919518 https://d34w7g4gy10iej.cloudfront.net/video/2404/DOD_110240342/DOD_110240342.mp4
-url: 919521 https://d34w7g4gy10iej.cloudfront.net/video/2404/DOD_110240363/DOD_110240363.mp4
-url: 919523 https://d34w7g4gy10iej.cloudfront.net/video/2404/DOD_110240369/DOD_110240369.mp4
-url: 965105 https://d34w7g4gy10iej.cloudfront.net/video/2506/DOD_111042928/DOD_111042928.mp4
-url: 969989 https://d34w7g4gy10iej.cloudfront.net/video/2507/DOD_111147697/DOD_111147697.mp4
-url: 878809 https://d34w7g4gy10iej.cloudfront.net/video/2304/DOD_109559055/DOD_109559055.mp4
-url: 878808 https://d34w7g4gy10iej.cloudfront.net/video/2304/DOD_109559044/DOD_109559044.mp4
-url: 929992 https://d34w7g4gy10iej.cloudfront.net/video/2407/DOD_110429152/DOD_110429152.mp4
-url: 930937 https://d34w7g4gy10iej.cloudfront.net/video/2407/DOD_110448820/DOD_110448820.mp4
-url: 931073 https://d34w7g4gy10iej.cloudfront.net/video/2407/DOD_110452056/DOD_110452056.mp4
-url: 734186 https://d34w7g4gy10iej.cloudfront.net/video/2001/DOD_107583469/DOD_107583469-1024x576-1769k.mp4
-url: 734189 https://d34w7g4gy10iej.cloudfront.net/video/2001/DOD_107583470/DOD_107583470-1024x576-1769k.mp4
-url: 773754 https://d34w7g4gy10iej.cloudfront.net/video/2011/DOD_108074354/DOD_108074354-1024x576-1769k.mp4
-url: 914335 https://d34w7g4gy10iej.cloudfront.net/video/2403/DOD_110154117/DOD_110154117.mp4
-url: 118781 https://d34w7g4gy10iej.cloudfront.net/video/1106/DOD_100195665/DOD_100195665-720x406-800k.mp4
-page: 888282
-page: 888017
-page: 888043
-page: 888020
-page: 889377
-page: 889375
-page: 887951
-page: 887972
-page: 888810
-page: 888277
-page: 888619
+# gas chamber, MEPS, reception, grenade
+get: 919510
+get: 1004444
+get: 588829
+get: 919454
+get: 919507
+get: 931014
+get: 715711
+get: 858250
+get: 966357
+get: 930864
+get: 889376
+get: 919468
+get: 919448
+get: 919458
+get: 919513
+get: 919481
+get: 888620
