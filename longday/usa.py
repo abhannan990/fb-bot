@@ -1,6 +1,50 @@
 """Long video 1: how an ordinary person becomes a US soldier. Shots, graphics and music on the words of voice 31 (witness/usa01..usa10)."""
 ST = ['RECRUITER', 'MEPS', 'RECEPTION', 'DAY ZERO', 'THE GAS', 'THE RIFLE', 'GRENADE', 'THE FORGE', 'SOLDIER']
 SHOTS, GFX, MUSIC = [], [], []
-def S(a, s, t=0, **k): SHOTS.append(dict(a=a, s=s, t=t, **k))
-def G(c, a, b, **p): GFX.append((c, a, b, p))
-MUSIC += [('0', 'usa01.l4:16', 'pulse', .30), ('usa01.l5', 'usa01.l7~0.2' if 0 else 'usa01.l7', 'piano.mp3', .34), ('usa01.l7', 'usa02.l1', 'epic.mp3', .42)]
+def S(a, s, t=0, /, **k): SHOTS.append(dict(a=a, s=s, t=t, **k))
+def G(c, a, b, /, **p): GFX.append((c, a, b, p))
+MUSIC += [('0', 'usa01.l4:16', 'pulse', .30), ('usa01.l5:4', 'usa01.l6:14', 'piano.mp3', .40), ('usa01.l6:14', 'usa01.l7', 'pulse', .3), ('usa01.l7', 'usa02.l1', 'epic.mp3', .45)]
+# ---- 1. the gas room
+S('0', '919510', 17.55, z=(1.0, 1.12), c=(.5, .4), snd='mask=.8 room steps=.6')
+G('week', '0+0.25', 'usa01.l1:7', **{'from': 0, 'to': 3, 'wait': .1, 'roll': .55})
+S('usa01.l1:7', '919510', 19.78, z=(1.0, 1.1), tr='whip', g='gas', snd='mask=.8 room')
+G('doors', 'usa01.l1:12', 'usa01.l1:14+0.95', hit='usa01.l1:14')
+S('usa01.l1:14+0.7', '931014', 43.9, z=(1.24, 1.34), g='gas', snd='hiss mask=.6 room')
+G('gas', 'usa01.l1:14+0.7', 'usa01.l3', o=.75); G('behind', 'usa01.l2:5', 'usa01.l3', w='TEAR GAS', s=430, y=90, layer='f')
+S('usa01.l3', '919510', 11.42, z=(1.0, 1.14), c=(.45, .4), tr='punch', snd='mask=1.1')
+S('usa01.l3:3', 'filter', .35, sp=1.0, z=(1, 1), tr='flash', g='none', snd='mask hiss=.7')
+G('point', 'usa01.l3:4', 'usa01.l3:8', x=1010, y=640, r=190, w='GAS STOPS HERE', lx=1235, ly=930, s=104)
+G('point', 'usa01.l3:6', 'usa01.l3:8', x=250, y=530, r=150, w='CLEAN AIR', lx=300, ly=230, s=104, mute=1)
+S('usa01.l3:8', '888270', 23.6, z=(1.0, 1.12), c=(.5, .3), tr='whipl', snd='room')
+S('usa01.l3:15', '919521', 25.36, z=(1.02, 1.12), c=(.5, .35), tr='glitch', shake=9, snd='mask=1.2 heart')
+G('slam', 'usa01.l3:15', 'usa01.l4', w='BREAK|THE|SEAL', s=250, y=690, hits=['usa01.l3:15', 'usa01.l3:16', 'usa01.l3:17'])
+S('usa01.l4', '919510', 21.75, z=(1.05, 1.2), c=(.5, .3), g='gas', snd='hiss=1.3 heart')
+G('gas', 'usa01.l4', 'usa01.l4:16', o=.6, **{'in': .5})
+S('usa01.l4:5', '931014', 101.0, z=(1.08, 1.14), c=(.4, .25), snd='heart hiss')
+G('point', 'usa01.l4:6', 'usa01.l4:8', path=[[.05, 622, 215], [.4, 668, 238], [.57, 710, 303], [.73, 722, 338], [.9, 730, 372]], x=0, y=0, r=72, ry=2.0, w='EYES BURN', lx=1230, ly=260, s=120)
+G('point', 'usa01.l4:9', 'usa01.l4:11', path=[[.09, 672, 491], [.26, 634, 484], [.43, 568, 499], [.6, 507, 510], [.77, 480, 503]], x=0, y=0, r=95, w='NOSE RUNS', lx=1230, ly=560, s=120)
+S('usa01.l4:11', '919510', 26.15, z=(1.0, 1.1), tr='punch', shake=6, snd='heart=1.2')
+G('slam', 'usa01.l4:14', 'usa01.l4:16', w='GET|OUT', s=300, y=640, hits=['usa01.l4:14', 'usa01.l4:15'])
+S('usa01.l4:16', '919510', 20.75, z=(1.15, 1.32), c=(.6, .4), hold=.35, g='cold', tr='glitch', m=1, dk=.12, snd='heart=1.2')
+G('slam', 'usa01.l4:18', 'usa01.l5', w='NOT|ALLOWED|TO RUN', s=200, y=660, hits=['usa01.l4:18', 'usa01.l4:20', 'usa01.l4:21'])
+# rewind to the sofa
+S('usa01.l5', '919521', 28.3, rev=1, sp=2.6, tr='glitch', snd='rewind'); S('usa01.l5+0.36', '888270', 0.6, rev=1, sp=3, snd='rewind'); S('usa01.l5+0.7', '887929', 1, rev=1, sp=3, snd='rewind')
+G('rewind', 'usa01.l5', 'usa01.l5:4', unit='DAYS AGO', **{'from': 1, 'to': 21})
+S('usa01.l5:4', 'sofa.png', 0, z=(1.0, 1.2), c=(.47, .72), ez=1, tr='flash', g='none')
+G('low', 'usa01.l5:6', 'usa01.l6', w='YOUR OWN SOFA', x=110, b=520, s=110, bar=420)
+# the word that has to be earned
+S('usa01.l6', '888644', 33.2, z=(1.0, 1.1), c=(.6, .4), tr='whip', snd='room')
+G('earn', 'usa01.l6:4', 'usa01.l6:8', w='SOLDIER', strike='usa01.l6:6', y=640, s=300)
+S('usa01.l6:8', '888417', 233.0, z=(1.0, 1.12), c=(.4, .35), tr='punch', snd='steps')
+S('usa01.l6:14', 'black', 0, g='none')
+G('bg', 'usa01.l6:14', 'usa01.l7', mute=1); G('crowd', 'usa01.l6:14', 'usa01.l7', n=100, hit='usa01.l6:28', y0=560, y1=1010)
+G('num', 'usa01.l6:20', 'usa01.l6:27', to=100, w='', y=90, s=300, roll=.5); G('week', 'usa01.l6:27', 'usa01.l7', x=720, y=130, **{'from': 1, 'to': 9, 'wait': .1, 'roll': .7})
+# ordinary person -> soldier
+S('usa01.l7', '919463', 41.0, z=(1.0, 1.1), tr='whip', snd='steps=1.2')
+G('behind', 'usa01.l7:4', 'usa01.l7:7', w='U.S. ARMY', s=400, y=60, layer='b')
+S('usa01.l7:7', '919454', 5.25, sp=.6, z=(1.08, 1.2), c=(.4, .4), snd='room')
+G('low', 'usa01.l7:8', 'usa01.l7:11', w='ORDINARY PERSON', x=90, b=120, s=104)
+S('usa01.l7:11', '919521', 44.75, z=(1.0, 1.1), c=(.5, .3), tr='flash', m=1)
+G('behind', 'usa01.l7:12', 'usa01.l7:14', w='SOLDIER', s=560, y=60, col='#ffc21a')
+S('usa01.l7:14', 'black', 0, g='none')
+G('road', 'usa01.l7:14', 'usa01.l7+8.0', st=['YOU'] + ST, wait=.25, run=1.9, **{'from': 0, 'to': 1})

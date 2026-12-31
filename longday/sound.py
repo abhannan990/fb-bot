@@ -100,6 +100,7 @@ for g in SPEC['gfx']:
         [put(fx, pop(260 + 30 * i), t + i * .045, .25) for i in range(len(p['w']))]
         if p.get('strike'): put(fx, whoosh(.25), p['strike'] - .05, .5); put(fx, thud(), p['strike'] + .12, .5)
         if p.get('hit'): put(fx, boom(1.5, 46), p['hit'], .8)
+    elif c == 'doors': put(fx, whoosh(.4), p['hit'] - .36, .5); put(fx, thud(), p['hit'], 1.); put(fx, boom(1.5, 40), p['hit'], .9); put(fx, load('metal_hit_02.ogg'), p['hit'] + .28, .5); put(fx, whoosh(.35), g['t1'] - .3, .4)
     elif c == 'crowd':
         [put(fx, pop(300 + 12 * i), t + i * .035, .13, rng.uniform(-.7, .7)) for i in range(20)]
         if p.get('hit'): put(fx, boom(1., 50), p['hit'], .5)
@@ -120,3 +121,4 @@ fc = (f'[0:a]aformat=channel_layouts=stereo,apad=pad_dur=4,asplit=3[v][vk][vk2];
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{W}/voice.wav', '-i', f'{W}/mus.wav', '-i', f'{W}/fx.wav', '-filter_complex', fc, '-map', '[o]', '-ar', '48000', '-t', f'{END:.3f}', f'{W}/mix.wav', '-map', '[bo]', '-ar', '48000', '-t', f'{END:.3f}', f'{W}/bed.wav'], check=True)
 v, _ = sf.read(f'{W}/voice.wav'); b, _ = sf.read(f'{W}/bed.wav'); b = b.mean(1); n = min(len(v), len(b)) // 2400; r = lambda x: np.sqrt((x[:n * 2400].reshape(n, 2400) ** 2).mean(1) + 1e-12)
 rv, rb = r(v * 2.4), r(b); k = rv > .02; q = 20 * np.log10(rv[k] / rb[k]); print(f'mix {END:.1f}s voice over bed median {np.median(q):.1f} dB, under 10 dB {100 * (q < 10).mean():.1f}%')
+if 'where' in sys.argv: t = np.arange(n) * .05; bad = t[k][q < 10]; print('close to the voice at', ' '.join(f'{x:.2f}' for x in bad))

@@ -2,7 +2,7 @@
 STORY = longday/<story>.py with SHOTS and GFX. WORK holds master.json (iwo/master.py), clips/<id>.mp4, gfx pngs (g/b, g/f).
 Shot keys: a anchor ('usa01.l3', ':word', '+sec'), s clip, t source second, sp speed (or list [(frac, speed)] = ramp), z (from,to), c (x,y) zoom centre,
 tr way in: cut whip whipl whipu punch flash glitch dip; shake; hold = freeze from this output second; m=1 people matte (words go behind them); g grade name; rev = play backwards; bl blur, dk darken."""
-import json, os, subprocess, sys, importlib.util
+import glob, json, os, subprocess, sys, importlib.util
 import numpy as np, cv2
 from concurrent.futures import ProcessPoolExecutor
 cv2.setNumThreads(1); FPS, W, H = 30, 1920, 1080
@@ -33,7 +33,9 @@ def mblur(x, n, ax):
     n = int(n) | 1
     return x if n < 3 else cv2.blur(x, (n, 1) if ax == 0 else (1, n))
 def png(layer, f):
-    p = f'{WORK}/g/{layer}/{f:05d}.png'; return cv2.imread(p, cv2.IMREAD_UNCHANGED) if os.path.exists(p) else None
+    p = f'{WORK}/g/{layer}/{f:05d}.png'; 
+    if not os.path.exists(p): return None
+    x = cv2.imread(p, cv2.IMREAD_UNCHANGED); return x if x.shape[2] == 4 else cv2.cvtColor(x, cv2.COLOR_BGR2BGRA)      # a full picture is saved without alpha
 def over(x, p):
     if p is None: return x
     a = p[..., 3:].astype(np.float32) / 255; return x * (1 - a) + p[..., :3].astype(np.float32) / 255 * a
@@ -45,17 +47,22 @@ def srcframes(s, n):
         out.append(t); u = k / max(1, n)
         t += (np.interp(u, [q[0] for q in v], [q[1] for q in v]) if isinstance(v, list) else v) / FPS
     return np.array(out)
+def find(i, t, d):
+    """clips/ID.mp4 or a kept piece clips/ID_START.mp4 that covers t..t+d; returns path and its start"""
+    if os.path.exists(f'{WORK}/clips/{i}.mp4'): return f'{WORK}/clips/{i}.mp4', 0
+    c = sorted((float(p[:-4].rsplit('_', 1)[1]), p) for p in glob.glob(f'{WORK}/clips/{i}_*.mp4')); c = [q for q in c if q[0] <= t + .001]
+    return (c[-1][1], c[-1][0]) if c else (f'{WORK}/clips/{i}.mp4', 0)
 def shot(s):
     n = s['f1'] - s['f0']; out = f"{WORK}/seg/{s['i']:04d}.mp4"; key = repr((sorted((k, str(v)) for k, v in s.items() if k != 'i'), os.environ.get('GV', '')))
     stamp = [os.path.getmtime(p) for l in 'bf' for p in [f"{WORK}/g/{l}/{f:05d}.png" for f in range(s['f0'], s['f1'], 5)] if os.path.exists(p)]; key += repr(stamp)
     if os.path.exists(out + '.key') and open(out + '.key').read() == key: return out
     T = srcframes(s, n); img = s['s'].endswith(('.jpg', '.png')); span = T[-1] + .2
-    path = f"{WORK}/clips/{s['s']}" + ('' if img else '.mp4')
+    path, off = (f"{WORK}/clips/{s['s']}", 0) if img else find(s['s'], s['t'], span)
     if s['s'] == 'black': src = [np.zeros((H, W, 3), np.uint8)]; pick = lambda k: src[0]
     elif img: im = cv2.imread(path); src = [im]; pick = lambda k: src[0]
     else:
         fr = 60 if T[-1] / max(1, n - 1) * FPS < .8 else 30
-        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(s['t']), '-t', f'{span:.3f}', '-i', path, '-vf', f"fps={fr},crop='min(iw,ih*16/9)':'min(ih,iw*9/16)',scale={W}:{H}:flags=lanczos", '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], capture_output=True).stdout
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f"{s['t'] - off:.3f}", '-t', f'{span:.3f}', '-i', path, '-vf', f"fps={fr},crop='min(iw,ih*16/9)':'min(ih,iw*9/16)',scale={W}:{H}:flags=lanczos", '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], capture_output=True).stdout
         src = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
         if len(src) == 0: print('NO FRAMES', s['i'], s['s'], s['t']); src = np.zeros((1, H, W, 3), np.uint8)
         if len(src) < T[-1] * fr - 2: print('CLIP ENDS EARLY', s['i'], s['s'], s['t'], len(src) / fr, T[-1])
@@ -65,7 +72,7 @@ def shot(s):
         import onnxruntime as o
         so = o.SessionOptions(); so.intra_op_num_threads = 1; sess = o.InferenceSession('/tmp/seg/rvm.onnx', so); rec = [np.zeros((1, 1, 1, 1), np.float32)] * 4
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', '-threads', '1', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
-    z0, z1 = s.get('z', (1.0, 1.05)); cx, cy = s.get('c', (.5, .45)); tr = s.get('tr', 'cut'); rng = np.random.default_rng(s['i']); pha = None
+    z0, z1 = s.get('z', (1.0, 1.05)); cr = s.get('cr', 1.09 if s['s'] in ('888414', '888417', '888419', '888643', '888418', '888620', '588829', '887923', '887929') else 1.0); z0, z1 = z0 * cr, z1 * cr; cx, cy = s.get('c', (.5, .45)); tr = s.get('tr', 'cut'); rng = np.random.default_rng(s['i']); pha = None
     for k in range(n):
         u = k / max(1, n - 1); f = pick(k); z = z0 + (z1 - z0) * (smooth(u) if s.get('ez') else u); dx = dy = 0.0; bx = by = 0
         if tr == 'punch': z *= 1 + .22 * np.exp(-k / 2.2)
@@ -102,7 +109,7 @@ def shot(s):
     ff.stdin.close(); ff.wait(); open(out + '.key', 'w').write(key); return out
 if __name__ == '__main__':
     os.makedirs(f'{WORK}/seg', exist_ok=True); R = rows()
-    json.dump(dict(end=END, shots=[dict(i=r['i'], t0=r['f0'] / FPS, t1=r['f1'] / FPS, tr=r.get('tr', 'cut'), snd=r.get('snd', ''), s=r['s']) for r in R], gfx=[dict(c=g[0], t0=at(g[1]), t1=at(g[2]), p={k: ([at(q) for q in v] if k == 'hits' else at(v) if k == 'hit' else v) for k, v in g[3].items()}) for g in story.GFX if str(g[1]).split('.')[0].split('+')[0] in {l['ch'] for l in M['lines']} | {'0'}]), open(f'{WORK}/spec.json', 'w'))
+    json.dump(dict(end=END, shots=[dict(i=r['i'], t0=r['f0'] / FPS, t1=r['f1'] / FPS, tr=r.get('tr', 'cut'), snd=r.get('snd', ''), s=r['s']) for r in R], gfx=[dict(c=g[0], t0=at(g[1]), t1=at(g[2]), p={k: ([at(q) for q in v] if k in ('hits', 'show') else at(v) if k in ('hit', 'strike', 'pass', 'env', 'pickAt') else v) for k, v in g[3].items()}) for g in story.GFX if str(g[1]).split('.')[0].split('+')[0] in {l['ch'] for l in M['lines']} | {'0'}]), open(f'{WORK}/spec.json', 'w'))
     if 'spec' in sys.argv: print(len(R), 'shots', END); sys.exit()
     if len(sys.argv) > 4: a, b = float(sys.argv[3]), float(sys.argv[4]); R2 = [r for r in R if r['f1'] / FPS > a and r['f0'] / FPS < b]
     else: R2 = R

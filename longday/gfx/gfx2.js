@@ -3,6 +3,10 @@ const Y='#ffc21a',K='#14170f',RD='#ff4a2e',WH='#f4f1e6';
 const txt=(x,y,s,t,o='')=>`<text x=${x} y=${y} font-family=Anton font-size=${s} fill="${WH}" ${o}>${t}</text>`;
 const plate=(o,h,p={})=>`<div class=a style="inset:0;opacity:${o}">${p.bg===0?'':`<div class=a style="inset:0;background:${p.css??'radial-gradient(1300px 850px at 50% 42%,#5d6b43,#2c3522 60%,#161a10)'}"></div><div class=a style="inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 60px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 60px)"></div>`}${h}</div>`;
 Object.assign(C,{
+ // two steel doors slam shut over the picture at p.hit, bolt drops, then they fly open at the end
+ doors(t,d,p,T){const u=inq((T-p.hit+.34)/.34),o=inq((t-(d-.22))/.22),x=(1-u)*990+o*1000,k=T-p.hit,sh=k>0&&k<.35?Math.sin(k*90)*14*(1-k/.35):0;if(u<=0)return'';
+  const door=(s)=>`<div class=a style="top:-30px;height:1140px;width:980px;${s<0?'left:-20px':'right:-20px'};transform:translate(${s*x}px,${sh}px);background:linear-gradient(${s<0?90:270}deg,#39402f,#5a644a 60%,#434b37);box-shadow:0 0 60px rgba(0,0,0,.8)"><svg width=980 height=1140><rect x=70 y=80 width=840 height=440 fill=none stroke="#2a3022" stroke-width=16 /><rect x=70 y=600 width=840 height=440 fill=none stroke="#2a3022" stroke-width=16 />${[...Array(12).keys()].map(i=>`<circle cx=${s<0?945:35} cy=${70+i*92} r=13 fill="#7e8a68" stroke="#20251a" stroke-width=4 />`).join('')}<path d="M${s<0?600:0} 555H${s<0?980:380}" stroke="#ffc21a" stroke-width=62 stroke-dasharray="52 40"/></svg></div>`;
+  return `<div class=a style="inset:0">${door(-1)}${door(1)}${k>.0&&k<.5?`<div class=a style="inset:0;background:radial-gradient(900px 700px at 50% 50%,rgba(255,240,200,${.35*(1-k/.5)}),transparent)"></div>`:''}</div>`},
  // side view of a head in a gas mask, cut open. gas dots hit the filter; after p.hit the seal opens and gas comes in
  mask(t,d,p,T){const k=p.hit?sm((T-p.hit)/.35):0,z=mix(1,1.12,sm(t/d));let g='';
   for(let i=0;i<150;i++){const s=rnd(i),sp=.25+.3*rnd(i+3),u=(t*sp+s)%1,ty=rnd(i+9);let x=mix(1900,1165,u),y=250+ty*640,a=.85;if(y>560&&y<760){x=mix(1900,1262,u)}
