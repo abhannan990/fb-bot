@@ -86,7 +86,16 @@ for s in SPEC['shots']:
         elif k == 'rain': put(fx, bp(nz(d + .3), 1500, 9000) * .2, t0, .5 * v, fi=.3, fo=.3)
         elif k == 'fire': put(fx, load('fire.ogg', 0, d + .3), t0, .35 * v, fi=.2, fo=.3)
         elif k == 'engine': w = load('engine_heavy.wav'); put(fx, np.tile(w, (int(d * SR) // len(w) + 2, 1))[:int((d + .3) * SR)], t0, .22 * v, fi=.2, fo=.2)
+        elif k == 'clip': put(fx, nm(bp(nz(d), 90, 3200) * .25 + np.sign(np.sin(2 * np.pi * 118 * T(d))) * .16 + np.sin(2 * np.pi * 236 * T(d)) * .2), t0, .22 * v, fi=.03, fo=.06)
+        elif k == 'dig': [put(fx, nm(bp(nz(.32), 400, 3800) * np.sin(np.pi * T(.32) / .32) ** 2), t0 + .1 + i * .62, .3 * v) for i in range(max(1, int(d / .62)))]
+        elif k == 'crawl': [put(fx, nm(bp(nz(.5), 250, 2400) * np.sin(np.pi * T(.5) / .5) ** 2), t0 + .05 + i * .72, .3 * v, rng.uniform(-.4, .4)) for i in range(max(1, int(d / .72)))]
+        elif k == 'wire': [put(fx, nm(np.sin(2 * np.pi * f * T(.5)) * np.exp(-T(.5) * 9)), t0 + .1 + i * .09, .12 * v, .3) for i, f in enumerate((1870, 2440, 3110))]
+        elif k == 'breath': put(fx, breath(d + .2), t0, .4 * v, fi=.1, fo=.2)
+        elif k == 'velcro': put(fx, nm(bp(nz(.35), 1500, 8000) * (T(.35) / .35) * (rng.random(int(.35 * SR)) > .5)), t0 + .5, .3 * v)
+        elif k == 'crowd': put(fx, nm(bp(nz(d + .3), 300, 2200) * (.6 + .4 * np.sin(2 * np.pi * 3.1 * T(d + .3)) * np.sin(2 * np.pi * 1.3 * T(d + .3)))), t0, .16 * v, fi=.3, fo=.3)
+        elif k == 'tape': put(fx, tape(.4), t0 + .9, .3 * v)
         elif k == 'clink': put(fx, load('clink.wav'), t0 + .1, .45 * v)
+    for i, h in enumerate(s.get('pips', [])): put(fx, whoosh(.34), h - .06, .42, .4 if i % 2 else -.4); put(fx, tick(900), h + .24, .4)
 # graphics
 for g in SPEC['gfx']:
     t, p, c = g['t0'], g['p'], g['c']
@@ -105,6 +114,32 @@ for g in SPEC['gfx']:
         [put(fx, pop(300 + 12 * i), t + i * .035, .13, rng.uniform(-.7, .7)) for i in range(20)]
         if p.get('hit'): put(fx, boom(1., 50), p['hit'], .5)
     elif c == 'road': [put(fx, pop(330 + 25 * i), t + .08 * i, .18) for i in range(len(p['st']))]; put(fx, whoosh(1.2), t + p.get('wait', .5) - .1, .3)
+    elif c == 'list': put(fx, whoosh(.4), t, .4); [put(fx, tick(1500), h, .4) for h in p['show']]; [(put(fx, pencil(.22), h - .05, .45), put(fx, pop(), h + .1, .4)) for h in p['hits']]
+    elif c in ('cards', 'pose'): [(put(fx, whoosh(.3), h - .1, .4, -.4 + .3 * i), put(fx, tick(700 + 120 * i), h + .16, .6)) for i, h in enumerate(p['show'])]
+    elif c == 'score': [(put(fx, tick(900), h, .5), put(fx, nm(np.sin(2 * np.pi * (300 * T(.6) + 330 * T(.6) ** 2)) * np.sin(np.pi * T(.6) / .6)), h, .14)) for h in p['show']]
+    elif c == 'num': [put(fx, tick(1500 + 25 * i), t + p.get('roll', .7) * (i / 14) ** 1.6, .32) for i in range(15)]; put(fx, boom(.7, 56), t + p.get('roll', .7), .4)
+    elif c == 'usa':
+        put(fx, whoosh(.7), t, .3); [put(fx, pop(380 + 9 * i), t + p.get('d0', .2) + i * .026, .16, rng.uniform(-.7, .7)) for i in range(40 if p.get('dots') else 0)]
+        if p.get('zoom'): put(fx, whoosh(p.get('fly', 1.6)), t + p.get('wait', 1.2), .5); put(fx, boom(.7, 52), t + p.get('pinAt', 2.2) + .1, .5)
+    elif c == 'bags':
+        if p.get('pass'): [put(fx, whoosh(.24), p['pass'] + i * .16, .3, -.6 if i % 2 else .6) for i in range(max(1, int((g['t1'] - p['pass']) / .16)))]
+        else: [put(fx, nm(lp(nz(.14), 400) * np.exp(-T(.14) * 30)), t + .02 + i * .045, .45, rng.uniform(-.7, .7)) for i in range(16)]
+        if p.get('hit'): put(fx, boom(.8, 50), p['hit'], .5)
+    elif c == 'phone':
+        d = min(p.get('run', 2.6), (p.get('env') or 1e9) - p['hit']); n = int(d / .2); [put(fx, tick(1900 if i % 2 else 1400), p['hit'] + i * .2, .3 + .4 * i / max(1, n)) for i in range(n)]
+        if p.get('env'): put(fx, whoosh(.45), p['env'], .5); put(fx, thud(), p['env'] + .5, .35)
+    elif c == 'day': [(put(fx, whoosh(.45), h - .35, .3), put(fx, nm(np.sin(2 * np.pi * 880 * T(.5)) * np.exp(-T(.5) * 7) + np.sin(2 * np.pi * 1320 * T(.5)) * np.exp(-T(.5) * 9)), h, .28)) for h in p['hits']]
+    elif c == 'tower': [put(fx, nm(lp(nz(.16), 500) * np.exp(-T(.16) * 26)), t + .1 + i * .12, .6) for i in range(4)]; put(fx, whoosh(1.3), t + 1.0, .3)
+    elif c == 'targets':
+        if p.get('hit'): [put(fx, load('lmg_fire01.mp3', 0, .12), p['hit'] + i * .102, .28, rng.uniform(-.6, .6), fo=.06) for i in range(max(1, min(int(p['n'] * .034 / .102), int((g['t1'] - p['hit']) / .102))))]; put(fx, boom(.8, 54), min(g['t1'] - .3, p['hit'] + p['n'] * .034), .5)
+    elif c == 'crawl': [put(fx, whoosh(.2), t + .2 + i * .19, .24, rng.uniform(-.9, .9)) for i in range(int((g['t1'] - t) / .19))]
+    elif c == 'four': [put(fx, tick(1200 + 90 * i), t + .2 + i * .1, .35) for i in range(int(p.get('run', 2) / .1))]; put(fx, boom(1., 48), t + .2 + p.get('run', 2), .5)
+    elif c == 'route': [put(fx, pop(330 + 35 * i), t + .3 + i * p.get('run', 2) / 10, .3) for i in range(11)]
+    elif c == 'temp': put(fx, nm(np.sin(2 * np.pi * np.cumsum(np.linspace(300, 300 + 5 * (p['to'] - p['from']), int(p.get('run', 1.4) * SR))) / SR)), t + p.get('wait', .3), .08, fi=.1, fo=.2)
+    elif c == 'vial': put(fx, bp(nz(.9), 200, 900) * .5, t + .15, .25, fi=.1, fo=.2)
+    elif c == 'measure': put(fx, pencil(.4), t, .35); put(fx, pop(), t + .4, .4)
+    elif c == 'rain': put(fx, bp(nz(g['t1'] - t), 1200, 8000), t, .10, fi=.3, fo=.3)
+    elif c == 'tag': put(fx, tick(1100), t, .4)
     for h in p.get('ticks', []): put(fx, pop(), at(h), .35)
 for a, b, f, g, *off in story.MUSIC:
     a, b = at(a), at(b)

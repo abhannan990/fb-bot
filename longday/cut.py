@@ -33,7 +33,7 @@ def mblur(x, n, ax):
     n = int(n) | 1
     return x if n < 3 else cv2.blur(x, (n, 1) if ax == 0 else (1, n))
 def png(layer, f):
-    p = f'{WORK}/g/{layer}/{f:05d}.png'; 
+    p = f'{WORK}/g/{layer}/{f:05d}.webp'; 
     if not os.path.exists(p): return None
     x = cv2.imread(p, cv2.IMREAD_UNCHANGED); return x if x.shape[2] == 4 else cv2.cvtColor(x, cv2.COLOR_BGR2BGRA)      # a full picture is saved without alpha
 def over(x, p):
@@ -52,13 +52,43 @@ def find(i, t, d):
     if os.path.exists(f'{WORK}/clips/{i}.mp4'): return f'{WORK}/clips/{i}.mp4', 0
     c = sorted((float(p[:-4].rsplit('_', 1)[1]), p) for p in glob.glob(f'{WORK}/clips/{i}_*.mp4')); c = [q for q in c if q[0] <= t + .001]
     return (c[-1][1], c[-1][0]) if c else (f'{WORK}/clips/{i}.mp4', 0)
+PL = None
+def plate():
+    global PL
+    if PL is None:
+        r = np.sqrt(((xx - W / 2) / 1300) ** 2 + ((yy - H * .42) / 850) ** 2)[..., None]; c = lambda h: np.array([int(h[i:i + 2], 16) / 255 for i in (4, 2, 0)], np.float32)
+        PL = np.where(r < .6, c('6d7c50') + (c('38432b') - c('6d7c50')) * r / .6, c('38432b') + (c('1e2515') - c('38432b')) * np.clip((r - .6) / .4, 0, 1))
+        PL[::60] += .02; PL[:, ::60] += .02
+    return PL
+def pips(s, n):
+    """framed windows of video on the green board: pip=[(clip, second, x, y, w, h, delay, tilt), ...]"""
+    L = []
+    for c, t, x, y, w, h, d, tilt in s['pip']:
+        d = at(d) - s['f0'] / FPS if isinstance(d, str) else d; m = max(1, n - round(d * FPS)); path, off = find(c, t, m / FPS); cr = 1.09 if c in LB else 1
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t - off:.3f}', '-t', f'{m / FPS + .2:.3f}', '-i', path, '-vf', f"fps=30,crop=iw/{cr}:ih/{cr},scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}", '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], capture_output=True).stdout
+        F = np.frombuffer(raw, np.uint8).reshape(-1, h, w, 3)
+        if len(F) < m - 2: print('PIP ENDS EARLY', s['i'], c, t, len(F) / FPS, m / FPS)
+        L.append((F, x, y, w, h, d, tilt))
+    def pick(k):
+        X = plate().copy(); u = k / FPS
+        for j, (F, x, y, w, h, d, tilt) in enumerate(L):
+            e = (u - d) / .32
+            if e <= 0: continue
+            q = 1 - (1 - min(1, e)) ** 4; f = F[min(len(F) - 1, int((u - d) * FPS))].astype(np.float32) / 255; b = 12; card = np.full((h + 2 * b, w + 2 * b, 3), .96, np.float32); card[b:-b, b:-b] = grade(f, '')
+            z = 1 + .025 * (u - d); A = cv2.getRotationMatrix2D(((w + 2 * b) / 2, (h + 2 * b) / 2), tilt * (1 + 2.5 * (1 - q)), z); A[0, 2] += x - b + (1 - q) * (900 if x > W / 2 - w / 2 else -900); A[1, 2] += y - b
+            al = cv2.warpAffine(np.ones(card.shape[:2], np.float32), A, (W, H), flags=cv2.INTER_LINEAR)[..., None]; sh = cv2.GaussianBlur(cv2.resize(np.roll(al[..., 0], 26, 0), (480, 270)), (0, 0), 7); sh = cv2.resize(sh, (W, H))[..., None]
+            X = X * (1 - .55 * sh); X = X * (1 - al) + cv2.warpAffine(card, A, (W, H), flags=cv2.INTER_CUBIC) * al
+        return (np.clip(X, 0, 1) * 255).astype(np.uint8)
+    return pick
+LB = ('888414', '888417', '888419', '888643', '888418', '888620', '588829', '887923', '887929')
 def shot(s):
     n = s['f1'] - s['f0']; out = f"{WORK}/seg/{s['i']:04d}.mp4"; key = repr((sorted((k, str(v)) for k, v in s.items() if k != 'i'), os.environ.get('GV', '')))
-    stamp = [os.path.getmtime(p) for l in 'bf' for p in [f"{WORK}/g/{l}/{f:05d}.png" for f in range(s['f0'], s['f1'], 5)] if os.path.exists(p)]; key += repr(stamp)
+    stamp = [os.path.getmtime(p) for l in 'bf' for p in [f"{WORK}/g/{l}/{f:05d}.webp" for f in range(s['f0'], s['f1'], 5)] if os.path.exists(p)]; key += repr(stamp)
     if os.path.exists(out + '.key') and open(out + '.key').read() == key: return out
     T = srcframes(s, n); img = s['s'].endswith(('.jpg', '.png')); span = T[-1] + .2
-    path, off = (f"{WORK}/clips/{s['s']}", 0) if img else find(s['s'], s['t'], span)
-    if s['s'] == 'black': src = [np.zeros((H, W, 3), np.uint8)]; pick = lambda k: src[0]
+    path, off = (f"{WORK}/clips/{s['s']}", 0) if img or s.get('pip') else find(s['s'], s['t'], span)
+    if s.get('pip'): pick = pips(s, n); s.setdefault('g', 'none'); s.setdefault('z', (1, 1))
+    elif s['s'] == 'black': src = [np.zeros((H, W, 3), np.uint8)]; pick = lambda k: src[0]
     elif img: im = cv2.imread(path); src = [im]; pick = lambda k: src[0]
     else:
         fr = 60 if T[-1] / max(1, n - 1) * FPS < .8 else 30
@@ -72,7 +102,7 @@ def shot(s):
         import onnxruntime as o
         so = o.SessionOptions(); so.intra_op_num_threads = 1; sess = o.InferenceSession('/tmp/seg/rvm.onnx', so); rec = [np.zeros((1, 1, 1, 1), np.float32)] * 4
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', '-threads', '1', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
-    z0, z1 = s.get('z', (1.0, 1.05)); cr = s.get('cr', 1.09 if s['s'] in ('888414', '888417', '888419', '888643', '888418', '888620', '588829', '887923', '887929') else 1.0); z0, z1 = z0 * cr, z1 * cr; cx, cy = s.get('c', (.5, .45)); tr = s.get('tr', 'cut'); rng = np.random.default_rng(s['i']); pha = None
+    z0, z1 = s.get('z', (1.0, 1.05)); cr = s.get('cr', 1.09 if s['s'] in LB and not s.get('pip') else 1.0); z0, z1 = z0 * cr, z1 * cr; cx, cy = s.get('c', (.5, .45)); tr = s.get('tr', 'cut'); rng = np.random.default_rng(s['i']); pha = None
     for k in range(n):
         u = k / max(1, n - 1); f = pick(k); z = z0 + (z1 - z0) * (smooth(u) if s.get('ez') else u); dx = dy = 0.0; bx = by = 0
         if tr == 'punch': z *= 1 + .22 * np.exp(-k / 2.2)
@@ -109,7 +139,7 @@ def shot(s):
     ff.stdin.close(); ff.wait(); open(out + '.key', 'w').write(key); return out
 if __name__ == '__main__':
     os.makedirs(f'{WORK}/seg', exist_ok=True); R = rows()
-    json.dump(dict(end=END, shots=[dict(i=r['i'], t0=r['f0'] / FPS, t1=r['f1'] / FPS, tr=r.get('tr', 'cut'), snd=r.get('snd', ''), s=r['s']) for r in R], gfx=[dict(c=g[0], t0=at(g[1]), t1=at(g[2]), p={k: ([at(q) for q in v] if k in ('hits', 'show') else at(v) if k in ('hit', 'strike', 'pass', 'env', 'pickAt') else v) for k, v in g[3].items()}) for g in story.GFX if str(g[1]).split('.')[0].split('+')[0] in {l['ch'] for l in M['lines']} | {'0'}]), open(f'{WORK}/spec.json', 'w'))
+    json.dump(dict(end=END, shots=[dict(i=r['i'], t0=r['f0'] / FPS, t1=r['f1'] / FPS, tr=r.get('tr', 'cut'), snd=r.get('snd', ''), s=r['s'], pips=[at(q[6]) if isinstance(q[6], str) else r['f0'] / FPS + q[6] for q in r.get('pip', [])]) for r in R], gfx=[dict(c=g[0], t0=at(g[1]), t1=at(g[2]), p={k: ([at(q) for q in v] if k in ('hits', 'show') else at(v) if k in ('hit', 'strike', 'pass', 'env', 'pickAt') else v) for k, v in g[3].items()}) for g in story.GFX if str(g[1]).split('.')[0].split('+')[0] in {l['ch'] for l in M['lines']} | {'0'}]), open(f'{WORK}/spec.json', 'w'))
     if 'spec' in sys.argv: print(len(R), 'shots', END); sys.exit()
     if len(sys.argv) > 4: a, b = float(sys.argv[3]), float(sys.argv[4]); R2 = [r for r in R if r['f1'] / FPS > a and r['f0'] / FPS < b]
     else: R2 = R
