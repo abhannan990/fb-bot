@@ -1,9 +1,9 @@
-# Army recruiter, live grenade, night crawl
-get: 709384
-get: 990782
-get: 967579
-get: 976390
-get: 850877
-get: 991521
-get: 999237
-get: 987072
+# gas mask training, tower, grenade lesson
+get: 888017
+get: 888043
+get: 888020
+get: 888619
+get: 888282
+get: 889377
+get: 889375
+get: 887951
