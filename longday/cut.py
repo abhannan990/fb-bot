@@ -74,13 +74,13 @@ def pips(s, n):
         for j, (F, x, y, w, h, d, tilt) in enumerate(L):
             e = (u - d) / .32
             if e <= 0: continue
-            q = 1 - (1 - min(1, e)) ** 4; f = F[min(len(F) - 1, int((u - d) * FPS))].astype(np.float32) / 255; b = 12; card = np.full((h + 2 * b, w + 2 * b, 3), .96, np.float32); card[b:-b, b:-b] = grade(f, '')
+            q = 1 - (1 - min(1, e)) ** 4; f = F[min(len(F) - 1, int((u - d) * FPS))]; b = 12; card = np.full((h + 2 * b, w + 2 * b, 3), .96, np.float32); card[b:-b, b:-b] = grade(f, '')
             z = 1 + .025 * (u - d); A = cv2.getRotationMatrix2D(((w + 2 * b) / 2, (h + 2 * b) / 2), tilt * (1 + 2.5 * (1 - q)), z); A[0, 2] += x - b + (1 - q) * (900 if x > W / 2 - w / 2 else -900); A[1, 2] += y - b
             al = cv2.warpAffine(np.ones(card.shape[:2], np.float32), A, (W, H), flags=cv2.INTER_LINEAR)[..., None]; sh = cv2.GaussianBlur(cv2.resize(np.roll(al[..., 0], 26, 0), (480, 270)), (0, 0), 7); sh = cv2.resize(sh, (W, H))[..., None]
             X = X * (1 - .55 * sh); X = X * (1 - al) + cv2.warpAffine(card, A, (W, H), flags=cv2.INTER_CUBIC) * al
         return (np.clip(X, 0, 1) * 255).astype(np.uint8)
     return pick
-LB = ('888414', '888417', '888419', '888643', '888418', '888620', '588829', '887923', '887929')
+LB = ('888414', '888417', '888419', '888643', '888418', '888620', '588829', '887923', '887929', '889376')
 def shot(s):
     n = s['f1'] - s['f0']; out = f"{WORK}/seg/{s['i']:04d}.mp4"; key = repr((sorted((k, str(v)) for k, v in s.items() if k != 'i'), os.environ.get('GV', '')))
     stamp = [os.path.getmtime(p) for l in 'bf' for p in [f"{WORK}/g/{l}/{f:05d}.webp" for f in range(s['f0'], s['f1'], 5)] if os.path.exists(p)]; key += repr(stamp)
