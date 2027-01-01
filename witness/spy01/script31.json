@@ -1,0 +1,13 @@
+{
+ "title": "What if you were a spy and your parents did not know - opening",
+ "speed": 1.0,
+ "lines": [
+  {"id": "l1", "who": "narrator", "text": "It is three in the morning. You have nine seconds to become a normal teenager.", "post": 0.5},
+  {"id": "l2", "who": "narrator", "text": "Wet jacket, under the bed. Second phone, inside the wall. Slow your breathing. She is already on the stairs.", "post": 0.5},
+  {"id": "l3", "who": "narrator", "text": "Your mother looks at you for a long time. Then she closes the door.", "post": 0.5},
+  {"id": "l4", "who": "narrator", "text": "She thinks you fail your exams because you are lazy. She does not know that you speak five languages.", "post": 0.5},
+  {"id": "l5", "who": "narrator", "text": "And she does not know that two hours ago, a man in a grey coat gave you a new mission, and a photograph of the targets.", "post": 0.5},
+  {"id": "l6", "who": "narrator", "text": "You wait until her steps are gone. Then you turn the photograph over.", "post": 0.5},
+  {"id": "l7", "who": "narrator", "text": "You have seen these two people every day of your life.", "post": 0.5}
+ ]
+}
