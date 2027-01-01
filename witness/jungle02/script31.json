@@ -1,0 +1,48 @@
+{
+ "title": "What if humans lived in the jungle and animals lived in the cities - serious opening",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "New York, five in the morning. No engines. No voices. Only a tiger, watching the road where the crowds used to walk.",
+   "post": 0.5
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Elephants have taken the avenues. The streets belong to whatever is strong enough to hold them.",
+   "post": 0.5
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In this world, we traded places. The animals took the cities. And we were left with this.",
+   "post": 0.5
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "No walls. No medicine. No fire. In this place, a single cut can kill you in days.",
+   "post": 0.5
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "By day, you search for clean water. By night, something searches for you.",
+   "post": 0.5
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "It can see you in the dark. You cannot see it.",
+   "post": 0.5
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "This is one day in that world. And most people will not live to see the morning.",
+   "post": 0.5
+  }
+ ]
+}
