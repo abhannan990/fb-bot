@@ -1,27 +1,32 @@
 {
- "branch": "media-iwo",
- "asset": "iwo-v2-1080.mp4",
+ "branch": "media-usa10",
+ "asset": "usa10.mp4",
  "parts": [
-  "iwo-v2-1080.mp4.part00",
-  "iwo-v2-1080.mp4.part01",
-  "iwo-v2-1080.mp4.part02"
+  "usa10.mp4.part00",
+  "usa10.mp4.part01",
+  "usa10.mp4.part02",
+  "usa10.mp4.part03",
+  "usa10.mp4.part04",
+  "usa10.mp4.part05"
  ],
- "title": "The Tank With No Big Gun That Won Iwo Jima",
- "thumb": "story4/post/long/iwo-thumb.jpg",
+ "title": "What the US Army Does to You in 10 Weeks",
+ "thumb": "story4/post/long/usa-thumb.jpg",
  "privacy": "public",
+ "category": "24",
  "tags": [
-  "iwo jima",
-  "flame tank",
-  "sherman",
-  "marines",
-  "ww2",
-  "ww2 tanks",
-  "seabees",
-  "kuribayashi",
-  "pacific war",
-  "ww2 history",
-  "tank stories",
-  "usmc"
+  "us army",
+  "basic training",
+  "army basic training",
+  "us army training",
+  "how to join the us army",
+  "boot camp",
+  "drill sergeant",
+  "gas chamber army",
+  "fort jackson",
+  "fort leonard wood",
+  "the forge",
+  "military",
+  "soldier"
  ],
- "description": "In February 1945, Marines on Iwo Jima stopped attacking and waited for one machine: a Sherman tank with its big gun pulled out and a flamethrower put in its place. Only eight of them landed. By the end of the battle, Marines would not attack a cave without one.\n\nThis is the story of the Seabee flame tanks, General Kuribayashi's eleven miles of tunnels, and why one Marine captain said the flame tank, more than any other weapon, won the battle.\n\nWhich weapon do you think mattered most on Iwo Jima? Tell me in the comments.\n\nChapters\n0:00 The tank with no big gun\n0:43 The island that was hollow\n1:36 The landing\n2:23 Why nothing worked\n3:04 The Seabees build a machine\n3:56 First fire\n4:35 The enemy answers\n5:19 The Meat Grinder\n6:09 The end\n\nSources\n- Marine Corps History Division, \"Closing In: Marines in the Seizure of Iwo Jima\" (Col. Joseph H. Alexander)\n- Military.com, \"This Is the Marine Corps Flamethrower Tank That Won at Iwo Jima\" (Capt. Frank C. Caldwell quote)\n- Wikipedia: Battle of Iwo Jima; United States Naval Construction Battalion flame thrower tanks\n\nFootage and photos (public domain, US government works)\n- \"To the Shores of Iwo Jima\" (1945), US Navy, Marine Corps and Coast Guard cameramen\n- National Archives reels NPC-8549, NPC-8552, NPC-8553, NPC-11028 (US Marine Corps, Iwo Jima 1945), via archive.org\n- Photos via Wikimedia Commons: Tadamichi Kuribayashi; Ronson flame tank, Iwo Jima; Marines blast Japanese caves at a ridge on Iwo Jima; US Navy 80-G-304845\n\n3D model\n- \"M4A375W Sherman Medium Tank - Toshueyi\" by Joanthan To, Sketchfab, CC Attribution: https://sketchfab.com/3d-models/m4a375w-sherman-medium-tank-toshueyi-4fc8d15fb5ae4f9490ae053b8c09e10b\n\nMap: Natural Earth (public domain). Island, tunnel and battle diagrams are our own 3D illustrations (positions approximate).\n\nMusic (CC BY)\n- \"The Tread of War\" by Jonathan Shaw (jshaw.co.uk), CC BY 3.0\n- \"Solemn March\" by yubatake, CC BY 4.0\n- \"Battle in the winter\" by Johan Brodd (jobromedia) and cynicmusic.com / pixelsphere.org, CC BY 3.0\n- \"Emotional piano loop\" by extenz, CC0\nSound effects: OpenGameArt.org (KuraiWolf \"Light machine gun\" CC BY 4.0, Sharm \"Breeze\" CC BY 3.0, rubberduck CC0) and our own recordings.\n\nNarrated with a synthetic (AI) voice. Film and photos are real 1945 records; the thumbnail is a colour-toned 1945 photo; the 3D scenes are illustrations.\n\n#IwoJima #WW2 #Sherman #MarineCorps #History"
+ "description": "You sit on your own sofa. Three weeks later you stand in a room full of tear gas, and a drill sergeant tells you to break the seal of your mask.\n\nThis is every step the US Army takes to turn an ordinary person into a soldier: the recruiter, the medical, the barber, day zero, the gas room, the rifle, the live grenade, the night crawl under machine gun fire, and the last test they call the Forge.\n\nWhich part would have stopped you? Tell me in the comments.\n\nChapters\n0:00 The gas room\n0:36 The recruiter\n1:02 The place that says yes or no\n1:50 Reception\n2:19 Day zero\n3:07 The training gets higher\n3:49 The first real rifle\n4:26 A live grenade\n4:57 The Forge\n5:23 Soldier\n\nSources\n- US Army, goarmy.com: Basic Combat Training; Processing and Screening\n- army.mil: \"Send Me: The making of a Soldier\" (Company A, 3-10 Infantry, Fort Leonard Wood, 2026) and the Fort Leonard Wood reception story\n- Task & Purpose and Military Times, 2026: enlistment age raised to 42\n\nFootage: US Army and Department of War videos from DVIDS (public domain), filmed at several bases and in different years, so the soldiers you see are not always the company in the story. Many of the scenes: Christopher Coyer, Fort Jackson.\nThe appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.\n\nThe gas mask cutaway, the grenade, the sofa and the campfire are our own 3D pictures.\n\nMusic\n- \"Epic Cinematic Battlefield Theme\" by ISAo (airyluvs.com), OGA-BY 3.0\n- \"Emotional piano loop\" by extenz, CC0\n- Other music is our own\nSounds: OpenGameArt.org (KuraiWolf \"Light machine gun\" CC BY 4.0, Sharm \"Breeze\" CC BY 3.0, Nayckron \"Engine-loop heavy vehicle/tank\" CC BY 3.0, TinyWorlds, rubberduck, AntumDeluge and BMacZero CC0) and our own.\n\nNarrated with a synthetic (AI) voice. The video of soldiers is real. The thumbnail is an AI-made picture, not a real soldier.\n\n#USArmy #BasicTraining #Military"
 }
