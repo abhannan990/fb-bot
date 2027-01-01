@@ -1,2 +1,11 @@
-# Navy SEAL Hell Week: what is filmed next to the two known series
-near: 889278-889296 916230-916242
+# SEAL clips (Hell Week) and Ranger School clips, to choose the next long video by what is really on film
+get: 916236
+get: 884018
+get: 889036
+get: 108852
+get: 108853
+get: 108855
+get: 957010
+get: 537937
+get: 661963
+get: 889289
