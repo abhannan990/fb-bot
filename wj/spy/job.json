@@ -1,1 +1,1 @@
-{"n": 38, "scale": 100, "spp": 12, "script": "shots2.py", "shots": "G1,G2,G3,G4,G5,G6,G7,G8,G9,G10,G11,G12,G13,G14,G15,G16,G17,G18,G19,G20,G21", "run": 6}
+{"n": 24, "scale": 100, "spp": 12, "script": "shots2.py", "shots": "B7,C5,D3,D5,D6", "run": 7}

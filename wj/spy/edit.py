@@ -11,7 +11,7 @@ def words(t):
     if 2.05 <= t < 11.35: r = max(0., 9 * (1 - (t - 2.05) / 9.1)); return tx(96, 980, 78, f'0:0{r:.1f}', '#ff5a46' if r < 3 else '#f4efe4')
     if 21.15 <= t < 23.3: n = int((t - 21.15) / .045); return tx(96, 980, 64, 'TWO HOURS EARLIER'[:n])
     return ''
-p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', '30', '-i', '-', '-i', f'{W}/mix.wav', '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-t', str(END), OUT], stdin=subprocess.PIPE); miss = 0; x = None
+p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', '30', '-i', '-', '-i', f'{W}/mix.wav', '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-map_metadata', '-1', '-bsf:v', 'filter_units=remove_types=6', '-metadata:s:v:0', 'encoder=', '-fflags', '+bitexact', '-flags:v', '+bitexact', '-flags:a', '+bitexact', '-movflags', '+faststart', '-t', str(END), OUT], stdin=subprocess.PIPE); miss = 0; x = None
 for (t0, s), (t1, _) in zip(T, T[1:]):
     f0, f1 = round(t0 * FPS), round(t1 * FPS)
     for f in range(f0, f1):
