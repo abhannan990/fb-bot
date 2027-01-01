@@ -1,0 +1,3 @@
+// which 3D frames must be made between two rendered ones: lines "filmframe lo hi fraction"
+const F=require('./film.js'),fs=require('fs');const D={a:'/tmp/fr_full',b:'/tmp/fr2',s:'/tmp/rooms'},C={};const fr=(d,s)=>C[d+s]||(C[d+s]=(()=>{const a=fs.readdirSync(D[d]).filter(n=>n.startsWith(s+'_')&&n.endsWith('.jpg')).sort(),p=a.filter(n=>/_p\d/.test(n));return(p.length?p:a).map(n=>D[d]+'/'+n)})());
+const o=[];for(let i=0;i<Math.round(F.END*30);i++){const r=F.frame(i/30);if(!r.seq)continue;const L=fr(r.dir,r.seq),x=Math.max(0,Math.min(L.length-1,r.fr)),a=Math.floor(x+1e-6),q=x-a;if(q>.03&&q<.97&&a+1<L.length)o.push([i,L[a],L[a+1],q.toFixed(3),r.seq].join(' '))}console.log(o.join('\n'))

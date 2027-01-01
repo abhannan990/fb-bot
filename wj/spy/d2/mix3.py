@@ -9,7 +9,7 @@ def M(x):
 B0 = film2.build
 def build(v=True): TL, LN, _, _ = B0(False); return [(at2[s], s) for _, s in TL], [(c, i, M(s), M(e), x, [(w, M(u)) for w, u in ws]) for c, i, s, e, x, ws in LN], [], END
 film2.build = build; import numpy as np, soundfile as sf
-m2 = open(f'{H}/mix2.py').read(); m1 = open(f'{H}/mix.py').read()
+m2 = open(f'{H}/mix2.py').read().replace("t = A('G18', .45)", "t = A('G18', 1.41)").replace("(en['H5'] - at['H5']) * .66", '2.85').replace("(en['D6'] - at['D6']) * .7", '2.65').replace("A('D9', 1.55), A('D9', 2.3)", "A('D9', 1.85), A('D9', 2.45)").replace("A('D9', 1.6), .8", "A('D9', 1.9), .8"); m1 = open(f'{H}/mix.py').read()
 # ---- the opening: every sound moves with its picture, the pulses are laid again on the new time
 op = m1[:m1.index('# ---- one room around')].replace("W, END = sys.argv[1], float(sys.argv[2])", "pass").replace("os.path.dirname(os.path.abspath(__file__))", "H")
 i = op.index('# ---- music, D minor'); head, rest = op[:i], op[i:]
