@@ -43,7 +43,7 @@ def hair_mesh(style, k):
     d = d + .0010 * np.sin((x - .016) * 190 + y * 60) * np.clip((z + .02) / .05, 0, 1) if style == 'mom' else d
     return tomesh(d, lo, st, 'hair')
 def beard_mesh(k):
-    P, lo, st = grid((-.11, -.15, -.10), (.11, .06, .07)); x, y, z = P[..., 0], P[..., 1], P[..., 2]; d = skull(P, k) - .0085; top = np.where(np.abs(x) < .030, -.018 + .0, -.018 + (np.abs(x) - .030) * 1.9); d = np.maximum(d, (z - top) * .8); d = np.maximum(d, (y - .012)); d = np.maximum(d, -ell(P, (0, -.10, -.0155), (.017, .06, .0085))); d = np.minimum(d, np.minimum(cap(P, (.002, -.1035, -.003), (.030, -.088, -.018), .0075, .004), cap(P, (-.002, -.1035, -.003), (-.030, -.088, -.018), .0075, .004))); return tomesh(d, lo, st, 'beard')
+    P, lo, st = grid((-.11, -.15, -.10), (.11, .06, .07)); x, y, z = P[..., 0], P[..., 1], P[..., 2]; d = skull(P, k) - .0085; top = np.where(np.abs(x) < .030, -.018 + .0, -.018 + (np.abs(x) - .030) * 1.9); d = np.maximum(d, (z - top) * .8); d = np.maximum(d, (y - .012)); d = np.maximum(d, -ell(np.stack([x, y, z - 9 * x ** 2], -1), (0, -.10, -.0175), (.025, .06, .0058))); d = np.minimum(d, np.minimum(cap(P, (.002, -.1035, -.003), (.030, -.088, -.018), .0075, .004), cap(P, (-.002, -.1035, -.003), (-.030, -.088, -.018), .0075, .004))); return tomesh(d, lo, st, 'beard')
 # ---------------------------------------------------------------- the drawn face: 1 unit = 1 mm, x right, y down, origin = Head bone height in the middle
 def face_svg(who, e):
     """e: brow (-1 angry .. 1 worried), lid 0..1 closed, look (dx, dy), mouth 'line|open|small|sad|smile', wide"""

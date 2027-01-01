@@ -17,6 +17,9 @@ for (t0, s), (t1, _) in zip(T, T[1:]):
     for f in range(f0, f1):
         q = f'{FR}/{s}_{f - f0:04d}.jpg'; y = cv2.imread(q) if os.path.exists(q) else None
         if y is None: miss += 1; y = x if x is not None else np.zeros((1080, 1920, 3), np.uint8)
+        if s == 'S3':            # the hidden phone: start close, pull back; a little brighter
+            u = min(1, (f - f0) / 27); z = 1 + .75 * (1 - u * u * (3 - 2 * u)); h_, w_ = 1080 / z, 1920 / z; X0 = min(max(0, .455 * 1920 - w_ / 2), 1920 - w_); Y0 = min(max(0, .55 * 1080 - h_ / 2), 1080 - h_)
+            y = cv2.warpAffine(y, np.float32([[z, 0, -X0 * z], [0, z, -Y0 * z]]), (1920, 1080), flags=cv2.INTER_CUBIC); y = (255 * (y / 255.) ** .86).astype(np.uint8)
         x = y; t = f / FPS; o = y.astype(np.float32); b = words(t)
         if b:
             if b not in C: C.clear(); C[b] = svg(b)
