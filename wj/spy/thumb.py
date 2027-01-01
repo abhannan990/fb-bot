@@ -1,0 +1,14 @@
+"""Thumbnail for the spy film: python3 thumb.py OUT.jpg [scale]"""
+import sys; O_, SC_ = sys.argv[1], int((sys.argv + ['100'])[2]); sys.argv = ['x']
+from shots2 import *; import shots2 as sh, comp, cv2, cairosvg, numpy as np
+w.LIB.clear(); CB.clear(); w.S = start(FPS); hs.S = w.S
+dark(.55, (.9, .9, 1)); m = bpy.data.materials.new('bg'); m.use_nodes = True; N_, L_ = m.node_tree.nodes, m.node_tree.links; b = N_['Principled BSDF']; g = N_.new('ShaderNodeTexGradient'); g.gradient_type = 'SPHERICAL'; tc = N_.new('ShaderNodeTexCoord'); mp = N_.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (.26, .26, .26); mp.inputs['Location'].default_value = (-.15, 0, -.1); r = N_.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].color = (.0, .05, .35, 1); r.color_ramp.elements[1].color = (.02, .55, 1, 1); L_.new(tc.outputs['Object'], mp.inputs[0]); L_.new(mp.outputs[0], g.inputs[0]); L_.new(g.outputs[0], r.inputs[0]); L_.new(r.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1.0; b.inputs['Base Color'].default_value = (0, 0, 0, 1)
+o = box((0, 4.2, 1.5), (12, .1, 8), m)
+E = who(60, 'teen', (-.20, .32, .03), 16, 'q_Idle_Loop', 30, face=dict(brow=1, wide=1, look=(5, 0), mouth='open'), hood=True)
+M = who(60, 'mom', (.30, .86, .15), -14, 'q_Idle_Loop', 30, face=dict(brow=-.8, look=(-6, 0), lid=.15)); D = who(60, 'dad', (.62, .98, -.08), -20, 'q_Idle_Loop', 40, face=dict(brow=-.9, look=(-6, 0), lid=.15))
+area((-1.3, -.9, 2.0), (-.3, .3, 1.5), 50, .7, (1, .95, .9)); area((.7, -.5, 2.1), (.5, 1, 1.5), 40, .6, (1, .95, .9)); area((-1.2, 1.2, 1.9), (-.3, .3, 1.5), 60, .4, (.4, .75, 1))
+cam((.08, -.72, 1.48), (.10, 1, 1.56), 31, 16); passes(); f = 30; w.S.frame_set(f); [q(f) for q in CB]; bpy.context.view_layer.update(); render('/tmp/th.exr', SC_, 24, (4, 60), threads=4)
+i = comp.look('/tmp/th.exr', 'day', 1.25, seed=1); i = cv2.resize(i, (1280, 720), interpolation=cv2.INTER_AREA).astype(np.float32)
+h = cv2.cvtColor((i / 255).clip(0, 1), cv2.COLOR_BGR2HSV); h[..., 1] = (h[..., 1] * 1.25).clip(0, 1); h[..., 2] = (h[..., 2] * 1.08).clip(0, 1); i = cv2.cvtColor(h, cv2.COLOR_HSV2BGR) * 255
+def txt(t, y, s, c): p = f'x="870" y="{y}" font-family="Lilita One, Inter Display, DejaVu Sans" font-weight="900" font-size="{s}" text-anchor="middle" letter-spacing="-3"'; return f'<text {p} fill="#000" stroke="#000" stroke-width="44" stroke-linejoin="round">{t}</text><text {p} fill="#fff" stroke="#fff" stroke-width="22" stroke-linejoin="round">{t}</text><text {p} fill="{c}">{t}</text>'
+q = cv2.imdecode(np.frombuffer(cairosvg.svg2png(bytestring=f'<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720">{txt("THEY KNOW", 150, 128, "#ffdd00")}</svg>'.encode()), np.uint8), cv2.IMREAD_UNCHANGED).astype(np.float32); al = q[..., 3:] / 255; cv2.imwrite(O_.replace('.jpg', '-notext.jpg'), i, [1, 93]); i = i * (1 - al) + q[..., :3] * al; cv2.imwrite(O_, i, [1, 93])
