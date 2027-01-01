@@ -54,6 +54,7 @@ put(fx, boom(1.8), 20.95, .55); [put(fx, step(), t, .4, -.3) for t in (21.1, 21.
 [put(fx, step(), t, g, -.4) for t, g in ((27.5, .5), (28.0, .38), (28.5, .26), (29.0, .15))]; put(fx, breath(.9), 28.8, .25)
 put(fx, load(S('paper1')), 30.25, .8); put(fx, load(S('paper2')), 30.5, .7); put(fx, boom(2.4, 38), 30.78, 1.); put(fx, heart(), 31.1, .5)
 [put(fx, tick(i % 2 == 0), 31.6 + i * .5, .13, .3) for i in range(9)]; t = T(1.6); put(fx, nm(F(nz(1.6), 'bandpass', 2000, 7000)) * .5, 31.55, .05, fi=.3, fo=.6); put(fx, boom(2.0, 36), 34.25, .6)
+whoo = lambda: F(nz(.3), 'bandpass', 400, 2600) * np.hanning(int(.3 * SR)); [put(fx, nm(whoo()), t - .14, .16) for t in (3.05, 17.05, 22.95, 24.25)]
 # ---- one room around everything, then the same chain as longday/sound.py
 ir = np.stack([F(nz(1.5), 'lowpass', 2600) * np.exp(-T(1.5) * 4.2) for _ in (0, 1)], 1); ir /= np.sqrt((ir ** 2).sum(0)); wet = lambda x, g: x + g * np.stack([fftconvolve(x[:, c], ir[:, c])[:N] for c in (0, 1)], 1)
 mus, fx = wet(mus, .35), wet(fx, .16); sf.write(f'{W}/mus.wav', np.clip(mus * .55, -1, 1), SR); sf.write(f'{W}/fx.wav', np.clip(fx * .6, -1, 1), SR); MV, FV = os.environ.get('MUSV', '1.5'), os.environ.get('FXV', '1.0')
