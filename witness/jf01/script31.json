@@ -1,0 +1,54 @@
+{
+ "title": "What if humans lived in the jungle and animals lived in the cities - jf01",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "You are the father. This is your son.",
+   "post": 0.5
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Yesterday, he cut his hand on a thorn. It was small. You forgot about it.",
+   "post": 0.5
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "This morning, his hand is hot. And red lines are climbing up his arm.",
+   "post": 0.5
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "That is an infection. And it is moving towards his blood.",
+   "post": 0.5
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "In our world, this is a few cheap pills. Here, it is a countdown.",
+   "post": 0.5
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Before antibiotics, a cut like this really did kill healthy people.",
+   "post": 0.5
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The pills still exist. They are on a shelf, in a pharmacy, in New York.",
+   "post": 0.5
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Eight kilometres away. And nobody who walked there has ever come back.",
+   "post": 0.5
+  }
+ ]
+}

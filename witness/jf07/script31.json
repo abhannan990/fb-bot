@@ -1,0 +1,54 @@
+{
+ "title": "What if humans lived in the jungle and animals lived in the cities - jf07",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Six in the evening. You reach the trees as the light goes out.",
+   "post": 0.5
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "You have the pills. You have four kilometres left. And you are not alone.",
+   "post": 0.5
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A jaguar does not warn you. You only notice that the forest went quiet.",
+   "post": 0.5
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Two eyes. Then four. Then you stop counting.",
+   "post": 0.5
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Your hand finds the lighter.",
+   "post": 0.5
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "One spark. Nothing. One more spark. Nothing.",
+   "post": 0.5
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And then, for the first time in years, there is fire in the jungle.",
+   "post": 0.5
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The eyes stop. And one by one, they go out.",
+   "post": 0.5
+  }
+ ]
+}

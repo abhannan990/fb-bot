@@ -1,0 +1,66 @@
+{
+ "title": "What if humans lived in the jungle and animals lived in the cities - jf06",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "A tiger is standing in the doorway.",
+   "post": 0.5
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It is faster than you. It is stronger than you. And it has already seen you.",
+   "post": 0.5
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Everything in your body says run.",
+   "post": 0.5
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "But you know the rule. You stand tall. You look straight at it. And you step back. Slowly.",
+   "post": 0.5
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then, the floor begins to shake.",
+   "post": 0.5
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "There is one thing in this city that even a tiger walks around.",
+   "post": 0.5
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The elephants are coming down the avenue.",
+   "post": 0.5
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The tiger looks at them. It looks at you. And it leaves.",
+   "post": 0.5
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "So you do the only thing left. You walk out with the herd.",
+   "post": 0.5
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "Tons of muscle, on both sides of you. And nothing in New York dares to come near.",
+   "post": 0.5
+  }
+ ]
+}

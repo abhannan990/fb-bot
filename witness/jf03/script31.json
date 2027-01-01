@@ -1,0 +1,54 @@
+{
+ "title": "What if humans lived in the jungle and animals lived in the cities - jf03",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Ten o'clock. The trees end, and the city begins.",
+   "post": 0.5
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "When the people left, the pumps stopped. Those pumps lifted thirteen million gallons of water out of the subway, every single day.",
+   "post": 0.5
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "So the tunnels filled up. The subway belongs to the crocodiles now.",
+   "post": 0.5
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The avenues belong to the elephants. Each one eats a hundred and fifty kilos of plants a day. And now, there is green in every street.",
+   "post": 0.5
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "And everything between the buildings belongs to the tiger.",
+   "post": 0.5
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Your pharmacy is right in the middle.",
+   "post": 0.5
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "You have three rules. Stay downwind. Stay behind something. And whatever happens, do not run.",
+   "post": 0.5
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "A big cat chases what runs.",
+   "post": 0.5
+  }
+ ]
+}

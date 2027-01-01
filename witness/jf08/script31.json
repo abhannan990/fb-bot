@@ -1,0 +1,54 @@
+{
+ "title": "What if humans lived in the jungle and animals lived in the cities - jf08",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Your son takes the first pill at nine o'clock.",
+   "post": 0.5
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "All night, you sit between him and the dark. You keep the fire alive. And the fire keeps you alive.",
+   "post": 0.5
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Five in the morning. You touch his forehead. The fever is breaking.",
+   "post": 0.5
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "One small cut. One bottle of pills. That is how thin the line always was.",
+   "post": 0.5
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "We thought we owned the cities because we were strong. We were never strong. We had walls, medicine, and fire.",
+   "post": 0.5
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Take them away for one day, and we are just another animal, hoping to see the morning.",
+   "post": 0.5
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Far away, in New York, a tiger lifts its head. There is smoke above the trees.",
+   "post": 0.5
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "The humans are coming back.",
+   "post": 0.5
+  }
+ ]
+}

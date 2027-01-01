@@ -1,0 +1,48 @@
+{
+ "title": "What if humans lived in the jungle and animals lived in the cities - jf02",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Seven in the morning. His mother stays with him. You go alone.",
+   "post": 0.5
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "The first thing between you and the city is the river.",
+   "post": 0.5
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "You need to drink. But you are not the only one waiting at the water.",
+   "post": 0.5
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "A crocodile can stay under for an hour without a breath.",
+   "post": 0.5
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It does not chase. It waits for the animal that stops looking.",
+   "post": 0.5
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So you never kneel. You fill the bottle, you step back, and you watch every floating log.",
+   "post": 0.5
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "One of the logs has eyes.",
+   "post": 0.5
+  }
+ ]
+}
