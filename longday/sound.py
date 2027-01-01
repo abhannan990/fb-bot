@@ -11,9 +11,10 @@ def at(a):
     if isinstance(a, (int, float)): return float(a)
     off = 0.0
     if '+' in a: a, o = a.split('+'); off = float(o)
+    elif '~' in a: a, o = a.split('~'); off = -float(o)
     if a in ('', '0'): return off
     if a == 'end': return END
-    i, _, w = a.partition(':'); l = LINES.get(i); return None if l is None else (l['words'][int(w)]['s'] if w else l['start'] - .1) + off
+    i, _, w = a.partition(':'); l = LINES.get(i); e = 'e' if w.endswith('e') else 's'; w = w.rstrip('e'); return None if l is None else (l['words'][int(w)][e] if w else l['start'] - .1) + off
 N = int((END + .5) * SR); fx = np.zeros((N, 2), np.float32); mus = np.zeros((N, 2), np.float32)
 def load(p, start=0., dur=None):
     p = next(q for q in (p, f'{REPO}/vb/sfx_rec/{p}', f'{REPO}/reels3/sfx_oga/{p}', f'{REPO}/vb/music/{p}') if os.path.exists(q))

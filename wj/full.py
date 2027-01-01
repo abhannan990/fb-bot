@@ -36,7 +36,7 @@ def b4(n): river(random.Random(19)); croc((-1.2, 2.6, -.06), 62, n, .3); light((
 def b5(n): river(random.Random(17)); croc((-.5, 1.9, -.03), 150, n, .22); dad((.7, 7.6, .1), 6, 'q_Idle_Loop', 20, n); MUD(); light((-2.5, 2, 3), (.6, 7, 1), 130, 2, COOL); light((1.5, 0, 1.6), (-.3, 1.9, .4), 40, 1.2, COOL); cam_(n, ((-.9, -1.2, .46), (.0, 4, .62)), ((-.8, -1.0, .45), (.05, 4, .62)), 34, 3, (-.4, 1.2, .45)); return GREY
 def b6(n): river(random.Random(17)); croc((1.6, 3.4, -.03), -70, n, .35); dad((.3, 8.0, .1), 178, 'q_Walk_Loop', 2, n, v=.9); MUD(); light((-2.5, 2, 3), (.6, 7, 1), 130, 2, COOL); cam_(n, ((-1.8, -.6, .7), (.4, 7, 1.0)), ((-1.5, -.6, .62), (.4, 7, 1.0)), 34, 4, (.3, 8, 1)); return GREY
 # ---- c: the edge of the city
-def c0(n): road(14, ((-4.6, 14, 8), (4.9, 20, 186)), 3.0); cam_(n, ((0, 0, 1.5), (0, 10, 2.0)), ((0, 0, 1.5), (0, 10, 2.0)), 30, None); return DAWN
+def c0(n): road(31, ((-4.2, 9, 8), (4.4, 15, 186), (-4.8, 23, 20), (3.2, 31, 150)), 2.8); cam_(n, ((.4, -2.5, 1.1), (0, 14, 3.4)), ((.2, .5, 1.5), (0, 14, 4.4)), 24, None); return DAWN
 def c1(n): avenue(5, 2.4, cross=(-14,)); dawn(sune=1.4); dad((.5, 3.4, 0), 178, 'q_Walk_Loop', 5, n, v=.8); dirty(('real',), .5, (.07, .05, .033), .9, 11); light((-2.5, 0, 3), (.4, 4, 1.2), 90, 2, COOL); cam_(n, ((-.5, -.6, 1.25), (.4, 14, 3.0)), ((-.3, .2, 1.15), (.4, 14, 3.2)), 24, 4, lambda t: V((.5, 3.4 + .8 * t, 1.2))); return DAWN
 def tile():
     m = flat((.5, .5, .5), .22); N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']; k = N.new('ShaderNodeTexBrick'); tc = N.new('ShaderNodeTexCoord'); g = N.new('ShaderNodeNewGeometry'); sx = N.new('ShaderNodeSeparateXYZ'); cb = N.new('ShaderNodeCombineXYZ'); L.new(g.outputs['Position'], sx.inputs[0]); L.new(sx.outputs[1], cb.inputs[0]); L.new(sx.outputs[2], cb.inputs[1]); L.new(cb.outputs[0], k.inputs['Vector'])
@@ -302,6 +302,30 @@ def h8(n): fire_camp(n, 45, False); son((.9, 5.75, .03), -88, 'sl_sleep', 10, n)
 def h9(n): fire_camp(n, 30, False, 43); box((-.62, 3.75, .1), (.5, .3, .05), tex('bark_brown_02', .5), .01); bottle((-.66, 3.74, .125)); light((-1.8, 2.6, 1.6), (-.6, 3.7, .2), 9, .7, COOL); cam_(n, ((-.35, 2.95, .27), (-.64, 3.9, .2)), ((-.45, 3.1, .25), (-.64, 3.9, .2)), 42, 3, (-.66, 3.72, .18), hand=.003); return (5, 55), 'gloom'
 def h10(n): road(25, ((-3.3, 12, 8), (3.4, 20, 186), (-3.2, 30, 30)), 2.6); herd(n, [('eleB', 1.0, 34, 0, 1.0, None), ('eleB', -2.6, 42, 0, 1.0, None)]); cam_(n, ((-1.5, -6, 13), (0, 40, 9)), ((-1.0, -2, 16), (0, 40, 10)), 26, None, (0, 30, 5)); return (30, 300), 'dawn'
 def h11(n): fire_camp(n, 260, True, 47); family(n); cam_(n, ((.8, -3.6, 2.2), (-.1, 5.4, 1.5)), ((1.0, -5.2, 2.9), (-.1, 5.4, 1.9)), 28, None); return NIGHT
+def arm(n, who='real_mom', side='Left', grow=(0, 1)):
+    """his arm: red lines climb from the wrist to the elbow"""
+    wood(random.Random(67), 2.2); e = man(who, (0, 4.0, 0), 8, 'q_Idle_Torch_Loop', 4, [0], h=1.68); a, _ = hand(e); w.S.frame_set(0); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); B = lambda b, t=0: a.matrix_world @ (a.pose.bones[side + b].tail if t else a.pose.bones[side + b].head)
+    el, wr = B('ForeArm'), B('Hand'); ax_ = (el - wr).normalized(); dn = V((.35, -.1, 1)); dn = (dn - ax_ * dn.dot(ax_)).normalized(); C0 = (el + wr) / 2 + dn * .55; m = bpy.data.materials.new('inf'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']; b.inputs['Base Color'].default_value = (.42, .012, .012, 1); b.inputs['Roughness'].default_value = .45; tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .62; L.new(tr.outputs[0], mx.inputs[1]); L.new(b.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], N['Material Output'].inputs[0])
+    ax = (el - wr); up = ax.normalized().cross((C0 - wr).normalized()).normalized(); R = random.Random(3)
+    m2 = m.copy(); m2.node_tree.nodes['Mix Shader'].inputs[0].default_value = .10
+    def line(*k): line_(*k); line_(*k, 3.2)
+    def line_(u0, u1, off, amp, rad, ph, t0, t1, fat=0):
+        P = []; rad *= (fat or .72)
+        for i in range(41):
+            u = u0 + (u1 - u0) * i / 40; c = wr + ax * u + up * (off(u) + amp * math.sin(u * 11 + ph) + amp * .35 * math.sin(u * 31 + ph * 2)); d = (c - C0).normalized(); ok, h_, nr, _, o, _ = w.S.ray_cast(dg, C0, d)
+            if ok and (h_ - c).length < .12: P.append(h_ + nr * .0004)
+        if len(P) < 4: return
+        cu = bpy.data.curves.new('l', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = rad; cu.bevel_resolution = 3; sp = cu.splines.new('NURBS'); sp.points.add(len(P) - 1); sp.use_endpoint_u = True
+        for i, q in enumerate(P): sp.points[i].co = (*q, 1); sp.points[i].radius = 1.0 - .55 * i / len(P)
+        o = bpy.data.objects.new('l', cu); w.S.collection.objects.link(o); cu.materials.append(m2 if fat else m); cu.bevel_factor_mapping_end = 'SPLINE'; cu.bevel_factor_end = 0; cu.keyframe_insert('bevel_factor_end', frame=int(n * t0)); cu.bevel_factor_end = 1; cu.keyframe_insert('bevel_factor_end', frame=int(n * t1))
+    line(-.12, .98, lambda u: .002, .005, .0021, .4, .05, .85); line(.1, .9, lambda u: .006, .004, .0014, 2, .2, .9); line(.0, .7, lambda u: -.012, .004, .0015, 4, .12, .75); line(.3, .95, lambda u: -.004 - .014 * u, .003, .0011, 5, .35, .95); line(.25, .6, lambda u: .006 + .03 * (u - .25), .003, .001, 1, .3, .7)
+    for o in e.children_recursive:
+        if o.type == 'MESH':
+            for q in o.material_slots:
+                if any(x in (q.material.name + o.name).lower() for x in ('shirt', 'cloth', 'top', 'jean', 'pant', 'suit', 'shoe', 'casual')): q.material = flat((.035, .038, .036), .9)
+    print('MATS', [(o.name, [q.material.name for q in o.material_slots]) for o in e.children_recursive if o.type == 'MESH'])
+    light(tuple(C0 + V((-.8, -.3, .2))), tuple(wr), 9, .5, COOL); light(tuple(C0 + V((.9, .2, -.2))), tuple(wr), 4, .4, (1, .85, .7)); return wr, el, dn, up
+def a8(n): wr, el, dn, up = arm(n); ax = el - wr; cam_(n, (tuple(wr + ax * .0 + dn * .36 - ax * .35), tuple(wr + ax * .18)), (tuple(wr + ax * .35 + dn * .42 - ax * .2), tuple(wr + ax * .62)), 42, 3.5, tuple(wr + ax * .45 + dn * .03), hand=.0015); return GREY
 LEN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'full_len.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'full_len.json')) else {}
 ALL = [k for k in globals() if len(k) in (2, 3) and k[0] in 'abcdefgh' and k[1:].isdigit()]
 for k in ALL: LEN.setdefault(k, 90)
