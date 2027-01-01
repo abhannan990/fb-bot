@@ -1,0 +1,31 @@
+{
+ "title": "Army Ranger School - The mountains",
+ "speed": 1.0,
+ "take": 1,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Then they take you up, to the mountains of north Georgia.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "You learn to tie a knot with cold hands. And then you hang your life on it.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "At night, you climb with everything you own. By the end of this school, you will have walked more than two hundred miles like this.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Not on a road. Through the forest, uphill, and in the dark.",
+   "post": 0.45
+  }
+ ]
+}

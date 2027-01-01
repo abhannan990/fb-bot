@@ -1,0 +1,43 @@
+{
+ "title": "Army Ranger School - The swamp",
+ "speed": 1.0,
+ "take": 1,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The last part is Florida. Warm, sunny Florida. And it can be the most dangerous place of all.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Here, the water comes up to your chest, and you cannot see what is under it.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "In February of nineteen ninety five, a class went into this swamp. Heavy rain, far up the river, had lifted the water. First to their waists. Then to their necks. They were in and out of it for more than six hours.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Cold water pulls the heat out of a body much faster than cold air. And these men had almost no fat left to protect them.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Four of them died. Not from a bullet. From the cold, in Florida.",
+   "post": 0.45
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "After that night, the Army changed the rules. Now, sensors in the river measure how deep and how cold it is, and the time in the water is limited.",
+   "post": 0.45
+  }
+ ]
+}

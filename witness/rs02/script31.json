@@ -1,0 +1,43 @@
+{
+ "title": "Army Ranger School - The first days",
+ "speed": 1.0,
+ "take": 1,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Day one. It is still dark, and the first test has already started.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "You would think most people fail at the end, in the mountains, or in the swamp. They don't. They fail here.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Out of every ten soldiers who fail this school, about six are gone in the first few days.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "First, they take away your sleep, and give you a map and a compass. You have to find points hidden in a dark forest, alone. Use a flashlight to walk, and you are out.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then comes the log. It is thirty five feet above the water, and no rope is holding you. You walk across, you hang, and you let go.",
+   "post": 0.45
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "And then, the march. Twelve miles, with forty five pounds on your back, before you even add the water. You have three hours. One minute late is a fail.",
+   "post": 0.45
+  }
+ ]
+}

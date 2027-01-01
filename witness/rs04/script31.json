@@ -1,0 +1,37 @@
+{
+ "title": "Army Ranger School - The real test",
+ "speed": 1.0,
+ "take": 1,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Because here is the secret. This is not a fitness school. It is a school for leaders.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "At any moment, an instructor can point at you and say, you are in charge now.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "You have not slept. Your soldiers have not slept. Some of them are falling asleep on their feet. And now you have to plan an attack, in the dark, and get every one of them to follow you.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "The instructor does not help. He writes.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "And he is not the only one who grades you. Your own squad does it too. If the men beside you do not want you there, you can lose your place.",
+   "post": 0.45
+  }
+ ]
+}

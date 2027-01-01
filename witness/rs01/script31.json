@@ -1,0 +1,49 @@
+{
+ "title": "Army Ranger School - The body",
+ "speed": 1.0,
+ "take": 1,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "This soldier's body is eating itself.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "He sleeps about three and a half hours a night. He eats two meals a day, sometimes less. And on his back, he can carry up to ninety pounds.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "He has to do this for sixty one days.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "There is no enemy here. Nobody is shooting at him. This is a school.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It is called Ranger School. And in some years, more than half of the soldiers who walked in did not finish.",
+   "post": 0.45
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "So what do they get at the end? This. A small piece of cloth, with six letters on it.",
+   "post": 0.45
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And this is what it costs.",
+   "post": 0.45
+  }
+ ]
+}

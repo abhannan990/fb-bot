@@ -1,0 +1,49 @@
+{
+ "title": "Army Ranger School - The hunger",
+ "speed": 1.0,
+ "take": 1,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "If you are still here, the real test begins. And this one is quiet.",
+   "post": 0.45
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It is hunger.",
+   "post": 0.45
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "A student eats around two thousand two hundred calories a day. His body burns far more than that, so it starts to look for food inside him.",
+   "post": 0.45
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "First, it takes the fat. Army doctors once measured a whole class. At the start, their bodies were sixteen percent fat. At the end, five.",
+   "post": 0.45
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "When the fat is almost gone, the body goes for the muscle.",
+   "post": 0.45
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "On average, that class lost fourteen percent of their weight. Picture a man of a hundred and eighty pounds. He goes home at a hundred and fifty five.",
+   "post": 0.45
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And while this is happening, he has to think.",
+   "post": 0.45
+  }
+ ]
+}
