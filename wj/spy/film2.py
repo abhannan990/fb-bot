@@ -26,9 +26,9 @@ def build(voice=True):
                 if 'footprints' in x: W = [dict(q, s=6.02 + .24 * k if k < 9 else 9.04 + .31 * (k - 9)) for k, q in enumerate(W)]
                 if 'Seventeen' in x: W = [dict(q, s=12.3 + .33 * k if k < 11 else 16.76 + .28 * (k - 11)) for k, q in enumerate(W)]
             else: l = tl[ni]; ni += 1; s, e, W, seg = l['start'], l['end'], l['words'], a
-            prev = i and L[i - 1]; g = .0 if i == 0 else .55 if (x[:2] == 'M:') != (prev[:2] == 'M:') else .42
+            prev = i and L[i - 1]; g = .0 if i == 0 else .55 if (x[:2] == 'M:') != (prev[:2] == 'M:') else .5
             if c == 'spy07' and i == 1: g = .9
-            if c == 'spy08' and i == 7: g = .8
+            g = {('spy07', 2): 1.0, ('spy07', 8): .6, ('spy07', 9): .8, ('spy05', 4): .85, ('spy05', 7): .75, ('spy08', 7): .9, ('spy02', 4): .8, ('spy07', 14): .8}.get((c, i), g)
             t += g; WW = [(nw(q['w']), t + q['s'] - s) for q in W]; st, en = t, t + e - s
             if voice: p0, p1 = int((s - .05) * SR), int((e + .14) * SR); q = seg[max(0, p0):p1].astype(np.float32).copy(); n = 480; q[:n] *= np.linspace(0, 1, n); q[-n * 4:] *= np.linspace(1, 0, n * 4); parts.append((st - .05, q * (1.0 if x[:2] != 'M:' else 1.0), x[:2] == 'M:'))
             M = MAP[c][i]; M = (M,) if isinstance(M, str) else M; cur = st - (.12 if i or c == 'spy02' else .45); TL.append((cur if TL else O, M[0])); rest = list(M[1:])
@@ -37,7 +37,7 @@ def build(voice=True):
                 if len(hit) <= int(no): raise SystemExit(f'{c} line {i}: word {k} not in {[v for v, _ in WW]}')
                 TL.append((hit[int(no)] - .1, nm_))
             LINES.append((c, i, st, en, x, WW)); t = en
-        t += .75
+        t += 1.0
     END = LINES[-1][3] + 3.2; return TL, LINES, parts, END
 def plan(TL, LINES, END):
     F = [round(a * FPS) for a, _ in TL] + [round(END * FPS)]; ws = sorted(u for l in LINES for _, u in l[5]); P, C = {}, {}
