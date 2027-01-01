@@ -1,7 +1,7 @@
 # scenes.py OUT clip... : middle frame of every scene with its true start-end
 import sys,subprocess,os,re,glob
 from concurrent.futures import ThreadPoolExecutor
-D='/tmp/ld/A/clips/'; J=[]
+D=os.environ.get('CL','/tmp/ld/A/clips/'); J=[]
 def sc(c):
     r=subprocess.run(['ffmpeg','-hide_banner','-i',D+c+'.mp4','-vf',"scale=320:-2,select='gt(scene,0.16)',metadata=print",'-an','-f','null','-'],capture_output=True,text=True).stderr
     d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',D+c+'.mp4'],capture_output=True,text=True).stdout); t=[0]+[float(x) for x in re.findall(r'pts_time:([0-9.]+)',r)]+[d]

@@ -117,6 +117,10 @@ for g in SPEC['gfx']:
     elif c == 'list': put(fx, whoosh(.4), t, .4); [put(fx, tick(1500), h, .4) for h in p['show']]; [(put(fx, pencil(.22), h - .05, .45), put(fx, pop(), h + .1, .4)) for h in p['hits']]
     elif c in ('cards', 'pose'): [(put(fx, whoosh(.3), h - .1, .4, -.4 + .3 * i), put(fx, tick(700 + 120 * i), h + .16, .6)) for i, h in enumerate(p['show'])]
     elif c == 'score': [(put(fx, tick(900), h, .5), put(fx, nm(np.sin(2 * np.pi * (300 * T(.6) + 330 * T(.6) ** 2)) * np.sin(np.pi * T(.6) / .6)), h, .14)) for h in p['show']]
+    elif c == 'sleep': put(fx, whoosh(.5), t, .35); put(fx, boom(1., 50), p['hit'], .7); put(fx, pop(300), p['hit'] + .15, .4)
+    elif c == 'meals': [put(fx, thud(), h + .1, .55, -.3 + .4 * i) for i, h in enumerate(p['show'])]; put(fx, whoosh(.5), p['less'] - .1, .6); put(fx, boom(.8, 46), p['less'] + .25, .4)
+    elif c == 'days': [put(fx, tick(900 + 14 * i), p['hit'] + p.get('run', 1.) * i / 61, .3, rng.uniform(-.5, .5)) for i in range(0, 61, 2)]; put(fx, boom(1.3, 46), p['hit'] + p.get('run', 1.), .8)
+    elif c == 'drop': [put(fx, pop(300 + 12 * i), t + i * .02, .12, rng.uniform(-.7, .7)) for i in range(14)]; [put(fx, lp(thud(), 500), p['hit'] + p.get('run', 1.) * i / 22, .28, rng.uniform(-.7, .7)) for i in range(22)]; put(fx, boom(1.3, 44), p['hit'] + p.get('run', 1.) + .2, .7)
     elif c == 'num': [put(fx, tick(1500 + 25 * i), t + p.get('roll', .7) * (i / 14) ** 1.6, .32) for i in range(15)]; put(fx, boom(.7, 56), t + p.get('roll', .7), .4)
     elif c == 'usa':
         put(fx, whoosh(.7), t, .3); [put(fx, pop(380 + 9 * i), t + p.get('d0', .2) + i * .026, .16, rng.uniform(-.7, .7)) for i in range(40 if p.get('dots') else 0)]
