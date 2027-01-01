@@ -1,8 +1,4 @@
-# Army Ranger School and the same obstacles (what each clip shows is in the page text)
-url: 990279 https://d34w7g4gy10iej.cloudfront.net/video/2512/DOD_111439216/DOD_111439216.mp4
-url: 990301 https://d34w7g4gy10iej.cloudfront.net/video/2512/DOD_111439497/DOD_111439497.mp4
-url: 919046 https://d34w7g4gy10iej.cloudfront.net/video/2404/DOD_110233612/DOD_110233612.mp4
-url: 961422 https://d34w7g4gy10iej.cloudfront.net/video/2505/DOD_110977886/DOD_110977886.mp4
-url: 932103 https://d34w7g4gy10iej.cloudfront.net/video/2407/DOD_110470881/DOD_110470881.mp4
-url: 941536 https://d34w7g4gy10iej.cloudfront.net/video/2410/DOD_110648841/DOD_110648841.mp4
-url: 941537 https://d34w7g4gy10iej.cloudfront.net/video/2410/DOD_110648842/DOD_110648842.mp4
+url: 961423 https://d34w7g4gy10iej.cloudfront.net/video/2505/DOD_110977888/DOD_110977888.mp4
+url: 961420 https://d34w7g4gy10iej.cloudfront.net/video/2505/DOD_110977882/DOD_110977882.mp4
+url: 921664 https://d34w7g4gy10iej.cloudfront.net/video/2405/DOD_110276975/DOD_110276975.mp4
+url: 958915 https://d34w7g4gy10iej.cloudfront.net/video/2504/DOD_110927749/DOD_110927749.mp4
