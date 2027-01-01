@@ -6,6 +6,9 @@ P = dict(   # who, yaw, head turn, face, lights (side, energy, colour), lens, ca
   teen=('teen', 7, (4, 2, -6), dict(brow=1.5, wide=3.2, ir=.58, look=(9, 0), mouth='shock'), [(-1, 60, (.62, .80, 1)), (1.5, 150, (1, .55, .15))], 62, 1.25, dict(hood=True, top='#24408a')),
   mom=('mom', 0, (3, 0, 0), dict(brow=.15, look=(0, 0), mouth='grin'), [(-1, 80, (1, .95, .88)), (1, 50, (1, .95, .9))], 62, 1.2, dict(top='#19b47e')),
   spy=('mom', 0, (3, 0, 0), dict(brow=-1.3, lid=.12, look=(0, 0), mouth='line'), [(1, 70, (.45, .68, 1)), (-1, 14, (.5, .7, 1))], 62, 1.0, dict(top='#14161f')),
+  mom_s=('mom', -16, (4, -6, 6), dict(brow=-1.2, lid=.25, look=(-9, 1), mouth='small'), [(-1, 80, (1, .95, .88)), (1, 40, (1, .9, .8))], 62, 1.2, dict(top='#19b47e')),
+  dad_s=('dad', -16, (4, -6, -6), dict(brow=-1.2, lid=.15, look=(-8, 1), mouth='line'), [(-1, 80, (1, .95, .88)), (1, 40, (1, .9, .8))], 62, 1.25, dict(top='#ffb400')),
+  teen_s=('teen', -4, (6, -4, 7), dict(brow=1.5, wide=3.2, ir=.58, look=(10, -1), mouth='shock'), [(-1, 90, (1, .95, .9)), (1, 50, (1, .9, .8))], 62, 1.25, dict(hood=True, top='#2450c8')),
   pair_m=('mom', -10, (5, 0, 0), dict(brow=-1), [(-1, 50, (1, 1, 1))], 34, 1, {}), pair_d=('dad', -6, (5, 0, 0), dict(brow=-1), [(-1, 50, (1, 1, 1))], 34, 1, {}))
 n, yaw, head, fc, li, lens, ex, op = P[K_]
 E = who(60, n, (0, .9, 0), yaw, 'q_Idle_Loop', 30, face=fc, head=head, **op); f = 30; w.S.frame_set(f); [q(f) for q in CB]; bpy.context.view_layer.update()
