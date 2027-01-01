@@ -1,7 +1,7 @@
 # shots.py WORK a b OUT : first and last frame of the source of every shot, with number, clip, second and the words said
 import sys,os,json,subprocess,glob
 from concurrent.futures import ThreadPoolExecutor
-sys.argv,ARG=[ 'cut.py',sys.argv[1],'usa'],sys.argv[1:]
+sys.argv,ARG=[ 'cut.py',sys.argv[1],os.environ.get('STORY','usa')],sys.argv[1:]
 sys.path.insert(0,'/home/user/fb-bot/longday'); import cut
 R=[r for r in cut.rows() if float(ARG[1])<=r['f0']/30<float(ARG[2])]; J=[]
 for r in R:

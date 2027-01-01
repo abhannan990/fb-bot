@@ -83,6 +83,9 @@ for s in SPEC['shots']:
         elif k == 'blast': put(fx, load('explosion.wav'), t0 + .02, .9 * v); put(fx, boom(1.6, 38), t0, .7 * v)
         elif k == 'wind': w = load('wind_0.ogg'); put(fx, np.tile(w, (int(d * SR) // len(w) + 2, 1))[:int((d + .4) * SR)], t0, .22 * v, fi=.3, fo=.3)
         elif k == 'forest': put(fx, load('forest_amb.mp3', 3, d + .4), t0, .3 * v, fi=.3, fo=.3)
+        elif k == 'water': put(fx, nm(bp(nz(d + .3), 180, 1400) * (.65 + .35 * np.sin(2 * np.pi * .7 * T(d + .3)) * np.sin(2 * np.pi * 1.9 * T(d + .3)))), t0, .15 * v, fi=.2, fo=.3)
+        elif k == 'splash': put(fx, nm(bp(nz(1.1), 250, 6000) * np.exp(-T(1.1) * 4)), t0 + .05, .5 * v); put(fx, boom(.6, 54), t0 + .03, .5 * v)
+        elif k == 'heli': q = T(d + .3); put(fx, nm(lp(nz(d + .3), 420) * np.maximum(0, np.sin(2 * np.pi * 10.5 * q)) ** 2), t0, .30 * v, fi=.2, fo=.3)
         elif k == 'rain': put(fx, bp(nz(d + .3), 1500, 9000) * .2, t0, .5 * v, fi=.3, fo=.3)
         elif k == 'fire': put(fx, load('fire.ogg', 0, d + .3), t0, .35 * v, fi=.2, fo=.3)
         elif k == 'engine': w = load('engine_heavy.wav'); put(fx, np.tile(w, (int(d * SR) // len(w) + 2, 1))[:int((d + .3) * SR)], t0, .22 * v, fi=.2, fo=.2)
@@ -117,6 +120,19 @@ for g in SPEC['gfx']:
     elif c == 'list': put(fx, whoosh(.4), t, .4); [put(fx, tick(1500), h, .4) for h in p['show']]; [(put(fx, pencil(.22), h - .05, .45), put(fx, pop(), h + .1, .4)) for h in p['hits']]
     elif c in ('cards', 'pose'): [(put(fx, whoosh(.3), h - .1, .4, -.4 + .3 * i), put(fx, tick(700 + 120 * i), h + .16, .6)) for i, h in enumerate(p['show'])]
     elif c == 'score': [(put(fx, tick(900), h, .5), put(fx, nm(np.sin(2 * np.pi * (300 * T(.6) + 330 * T(.6) ** 2)) * np.sin(np.pi * T(.6) / .6)), h, .14)) for h in p['show']]
+    elif c == 'landnav': put(fx, pencil(.38), t + .1, .3); put(fx, pencil(.6), p['go'], .3); [put(fx, pop(420 + 40 * i), p['go'] + p.get('run', 2) * (i + 1) / 4, .4) for i in range(4)]; p.get('hit') and put(fx, boom(.8, 50), p['hit'], .5)
+    elif c == 'height': put(fx, whoosh(.6), t, .45); put(fx, boom(.7, 50), t + .5, .5)
+    elif c == 'march':
+        [put(fx, tick(700 if i % 2 else 560), p['go'] + i * .22, .3, .2 if i % 2 else -.2) for i in range(int(p['run'] / .22))]
+        if p.get('fail'): put(fx, nm(np.sign(np.sin(2 * np.pi * 150 * T(.55)))) * np.exp(-T(.55) * 2), p['fail'], .16); put(fx, boom(1., 46), p['fail'], .8)
+    elif c == 'fuel': put(fx, pop(330), p['hit'], .5); put(fx, whoosh(1.), p['out'], .5); put(fx, nm(bp(nz(1.6), 400, 2600)), p['out'] + .1, .12); put(fx, boom(.9, 46), p['out'] + 1., .5)
+    elif c in ('fat', 'scale'): put(fx, whoosh(.4), p['hit'] - .1, .35); [put(fx, tick(1500 - 30 * i), p['drop'] + .8 * i / 16, .32) for i in range(16)]; put(fx, boom(1., 46), p['drop'] + .75, .7)
+    elif c == 'pick': put(fx, whoosh(.7), p['hit'] - .7, .35); put(fx, load('metal_hit_02.ogg'), p['hit'], .4); put(fx, boom(1.1, 44), p['hit'], .8)
+    elif c == 'note': put(fx, whoosh(.35), t, .35); [put(fx, pencil(.42), h, .5) for h in p['show']]; p.get('stamp') and (put(fx, thud(), p['hit'] + .05, 1.), put(fx, boom(.8, 46), p['hit'] + .05, .7))
+    elif c == 'where': put(fx, whoosh(.9), t + .1, .45); put(fx, pop(360), t + 1.05, .5); put(fx, boom(.7, 52), t + 1.05, .45)
+    elif c == 'climb': [put(fx, tick(600 if i % 2 else 480), p['go'] + i * .24, .28, .2 if i % 2 else -.2) for i in range(int(p['run'] / .24))]; put(fx, boom(1., 48), p['go'] + p['run'], .6)
+    elif c == 'river': put(fx, nm(lp(nz(g['t1'] - t), 700)), t, .14, fi=.2, fo=.3); [(put(fx, tick(1700), h, .4), put(fx, boom(.5, 60), h, .35)) for h in p['show']]
+    elif c == 'four': put(fx, nm(bp(nz(g['t1'] - t), 700, 6000)), t, .07, fi=.3, fo=.4); [put(fx, boom(1.2, 44), p['hit'] + i * .22 + .1, .5) for i in range(4)]
     elif c == 'sleep': put(fx, whoosh(.5), t, .35); put(fx, boom(1., 50), p['hit'], .7); put(fx, pop(300), p['hit'] + .15, .4)
     elif c == 'meals': [put(fx, thud(), h + .1, .55, -.3 + .4 * i) for i, h in enumerate(p['show'])]; put(fx, whoosh(.5), p['less'] - .1, .6); put(fx, boom(.8, 46), p['less'] + .25, .4)
     elif c == 'days': [put(fx, tick(900 + 14 * i), p['hit'] + p.get('run', 1.) * i / 61, .3, rng.uniform(-.5, .5)) for i in range(0, 61, 2)]; put(fx, boom(1.3, 46), p['hit'] + p.get('run', 1.), .8)

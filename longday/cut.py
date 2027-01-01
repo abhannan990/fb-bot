@@ -139,7 +139,7 @@ def shot(s):
     ff.stdin.close(); ff.wait(); open(out + '.key', 'w').write(key); return out
 if __name__ == '__main__':
     os.makedirs(f'{WORK}/seg', exist_ok=True); R = rows()
-    json.dump(dict(end=END, shots=[dict(i=r['i'], t0=r['f0'] / FPS, t1=r['f1'] / FPS, tr=r.get('tr', 'cut'), snd=r.get('snd', ''), s=r['s'], pips=[at(q[6]) if isinstance(q[6], str) else r['f0'] / FPS + q[6] for q in r.get('pip', [])]) for r in R], gfx=[dict(c=g[0], t0=at(g[1]), t1=at(g[2]), p={k: ([at(q) for q in v] if k in ('hits', 'show') else at(v) if k in ('hit', 'less', 'strike', 'pass', 'env', 'pickAt') else v) for k, v in g[3].items()}) for g in story.GFX if str(g[1]).split('.')[0].split('+')[0] in {l['ch'] for l in M['lines']} | {'0'}]), open(f'{WORK}/spec.json', 'w'))
+    json.dump(dict(end=END, shots=[dict(i=r['i'], t0=r['f0'] / FPS, t1=r['f1'] / FPS, tr=r.get('tr', 'cut'), snd=r.get('snd', ''), s=r['s'], pips=[at(q[6]) if isinstance(q[6], str) else r['f0'] / FPS + q[6] for q in r.get('pip', [])]) for r in R], gfx=[dict(c=g[0], t0=at(g[1]), t1=at(g[2]), p={k: ([at(q) for q in v] if k in ('hits', 'show') else at(v) if k in ('hit', 'less', 'go', 'fail', 'strike', 'pass', 'env', 'pickAt') else v) for k, v in g[3].items()}) for g in story.GFX if str(g[1]).split('.')[0].split('+')[0] in {l['ch'] for l in M['lines']} | {'0'}]), open(f'{WORK}/spec.json', 'w'))
     if 'spec' in sys.argv: print(len(R), 'shots', END); sys.exit()
     if len(sys.argv) > 4: a, b = float(sys.argv[3]), float(sys.argv[4]); R2 = [r for r in R if r['f1'] / FPS > a and r['f0'] / FPS < b]
     else: R2 = R
