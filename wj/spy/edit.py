@@ -1,0 +1,25 @@
+"""Join frames + words + sound. python3 wj/spy/edit.py FRAMES WORK OUT.mp4 (FRAMES/S1_0000.jpg ..., WORK/mix.wav)"""
+import os, sys, subprocess, numpy as np, cv2, cairosvg
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+FR, W, OUT = sys.argv[1:4]; FPS = 30
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shots.py')).read(); ln = next(l for l in src.split('\n') if l.startswith('T = [')); exec(ln); END = T[-1][0]
+def svg(body): x = cv2.imdecode(np.frombuffer(cairosvg.svg2png(bytestring=f'<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">{body}</svg>'.encode()), np.uint8), cv2.IMREAD_UNCHANGED).astype(np.float32); return x[..., :3], x[..., 3:] / 255
+tx = lambda x, y, s, t, c='#f4efe4', a='start', sp=0: ''.join(f'<text x="{x}" y="{y}" font-family="DejaVu Sans Mono" font-weight="bold" font-size="{s}" text-anchor="{a}" letter-spacing="{sp}" {k}>{t}</text>' for k in ('fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity=".55"', f'fill="{c}"'))
+C = {}
+def words(t):
+    if .15 <= t < 2.05: n = min(7, int((t - .15) / .045)); return tx(96, 980, 78, '3:00 AM'[:n])
+    if 2.05 <= t < 11.35: r = max(0., 9 * (1 - (t - 2.05) / 9.1)); return tx(96, 980, 78, f'0:0{r:.1f}', '#ff5a46' if r < 3 else '#f4efe4')
+    if 21.15 <= t < 23.3: n = int((t - 21.15) / .045); return tx(96, 980, 64, 'TWO HOURS EARLIER'[:n])
+    return ''
+p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', '30', '-i', '-', '-i', f'{W}/mix.wav', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-t', str(END), OUT], stdin=subprocess.PIPE); miss = 0; x = None
+for (t0, s), (t1, _) in zip(T, T[1:]):
+    f0, f1 = round(t0 * FPS), round(t1 * FPS)
+    for f in range(f0, f1):
+        q = f'{FR}/{s}_{f - f0:04d}.jpg'; y = cv2.imread(q) if os.path.exists(q) else None
+        if y is None: miss += 1; y = x if x is not None else np.zeros((1080, 1920, 3), np.uint8)
+        x = y; t = f / FPS; o = y.astype(np.float32); b = words(t)
+        if b:
+            if b not in C: C.clear(); C[b] = svg(b)
+            c, a = C[b]; o = o * (1 - a) + c * a
+        k = min(1, max(0, (END - .08 - t) / .55)) if t > END - .7 else 1; p.stdin.write((o * k).clip(0, 255).astype(np.uint8).tobytes())
+p.stdin.close(); p.wait(); print('missing frames', miss)
