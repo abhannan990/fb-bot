@@ -1,0 +1,1 @@
+All CC0 from opengameart.org: rain.ogg amb-rain-loop-1, rainwin.ogg rain-on-window-loop, door.ogg 4-door-closes (StarNinjas), paper1/2.ogg various-paper-sound-effects. Music: our own (wj/spy/mix.py).

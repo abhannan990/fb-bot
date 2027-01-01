@@ -37,7 +37,7 @@ jobs:
         with: { python-version: "3.13" }
       - run: |
           (sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libcairo2 fonts-dejavu-core > /dev/null) || true
-          pip install -q "bpy==5.3.1" numpy opencv-python-headless OpenEXR scikit-image cairosvg scipy; mkdir -p /tmp/wj/glb /tmp/wj/bvh; cp previews/mh/real_*.glb /tmp/wj/glb/; cp wj/bvh/*.bvh reels3/lib/mocap/*/*.bvh /tmp/wj/bvh/
+          pip install -q "bpy==5.3.1" numpy opencv-python-headless OpenEXR scikit-image cairosvg scipy; mkdir -p /tmp/wj/glb /tmp/wj/bvh; cp previews/mh/real_*.glb /tmp/wj/glb/; cp reels3/lib/mocap/*/*.bvh /tmp/wj/bvh/
           read N SC SP SH <<< $(python3 -c 'import json; j = json.load(open("wj/spy/job.json")); print(j["n"], j["scale"], j["spp"], j["shots"])')
           cd wj/spy; python shots.py /tmp/out $PART $N $SC $SP 1 $SH 2>&1 | grep -E "^FRAME|Error|Traceback|line "
           test $(ls /tmp/out/*.jpg | wc -l) -gt 0
