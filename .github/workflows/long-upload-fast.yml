@@ -1,0 +1,42 @@
+name: Long video upload, fast (Military)
+# Push longday/post/job.json {branch, asset, parts (optional: files joined in order, for videos over 100 MB), title, description, tags, thumb, privacy}: takes the mp4 from that branch
+# and uploads it to the Military channel with the thumbnail. Skips if a video with the same title is already there.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["longday/post/job.json"]
+permissions: { contents: read }
+concurrency: { group: long-upload, cancel-in-progress: false }
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "explainer\nbot\nlongday/post\nstory4/post/long", filter: "blob:none" }
+      - run: pip install -q -r requirements.txt
+      - name: Download video
+        run: |
+          BR=$(jq -r .branch longday/post/job.json); ASSET=$(jq -r .asset longday/post/job.json)
+          git fetch -q --depth 1 origin "$BR"
+          PARTS=$(jq -r '.parts // [] | .[]' longday/post/job.json)
+          if [ -n "$PARTS" ]; then : > /tmp/video.mp4; for p in $PARTS; do git show "FETCH_HEAD:$p" >> /tmp/video.mp4; done
+          else git show "FETCH_HEAD:$ASSET" > /tmp/video.mp4; fi
+          ls -la /tmp/video.mp4
+      - name: Upload
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_MILITARY_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_MILITARY_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_MILITARY_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from explainer import upload as U
+          j = json.load(open("longday/post/job.json")); tok = U.token()
+          titles = [h.get("title", "").strip().lower() for h in U.history(tok, pages=2)]
+          if j["title"].strip().lower() in titles:
+              print("Already on the channel:", j["title"]); raise SystemExit
+          os.environ["EXPLAINER_PRIVACY"] = j.get("privacy", "public")
+          vid, st = U.upload("/tmp/video.mp4", j, cover=j.get("thumb"), tok=tok)
+          print("VIDEO_URL https://www.youtube.com/watch?v=" + vid, json.dumps(st))
+          PY
