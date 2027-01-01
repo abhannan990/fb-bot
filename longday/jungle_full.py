@@ -37,8 +37,8 @@ S('jf03.l8', 'c6', 0, snd='wind')
 # 4 the rhino
 S('jf04.l1', 'd1', 0, tr='dip', snd='wind=1.3 steps=.3'); G('low', 'jf04.l1+.1', 'jf04.l2', w='12:00', sub='CAR TO CAR', bar=300)
 S('jf04.l2', 'd2', 0, snd='wind=1.1'); S('jf04.l2:6', 'd9', 0, snd='wind=1.1'); S('jf04.l3', 'd3', 0, snd='wind'); S('jf04.l3:4', 'd4', 0, snd='heart=.7 wind=.7'); S('jf04.l3:13', 'd6', 0, snd='breath=.5 wind=.6')
-B('jf04.l4', 'wind', 'jf04.l5~.1', snd='wind=1.6'); S('jf04.l5', 'd5', 0, snd='wind=2')
-B('jf04.l5:3', 'wind', 'jf04.l6', hit='jf04.l5:3e', snd='wind=2'); S('jf04.l6', 'd6', 1.2, z=(1.25, 1.35), c=(.6, .4), snd='heart breath=.6')
+B('jf04.l4', 'wind', 'jf04.l4:6', snd='wind=1.6'); S('jf04.l4:6', 'd5', 0, snd='wind=1.8')
+B('jf04.l5', 'wind', 'jf04.l6', hit='jf04.l5:3', snd='wind=2'); S('jf04.l6', 'd6', 1.2, z=(1.25, 1.35), c=(.6, .4), snd='heart breath=.6')
 S('jf04.l7', 'd7', 0, snd='heart=.8 wind=.7'); S('jf04.l7:9', 'd10', 0, snd='heart breath=.4'); S('jf04.l7:15', 'd7', 2.6, z=(1.3, 1.36), c=(.4, .6), snd='heart')
 S('jf04.l8', 'd8', 0, snd='wind=1.2')
 # 5 the pharmacy
@@ -66,7 +66,8 @@ S('jf08.l5', 'c0', 0, tr='dip', snd='wind=1.4'); S('jf08.l5:10', 'h10', 2.0, z=(
 S('jf08.l6', 'h11', 2.6, z=(1.2, 1.3), c=(.5, .7), snd='fire=.6'); S('jf08.l6:6', 'h3', 1.6, z=(1.2, 1.28), c=(.6, .6), snd='fire=.6 forest=.5')
 S('jf08.l7', 'h5', 0, tr='dip', snd='wind=1.4'); S('jf08.l7:10', 'h6', 0, snd='wind=1.2', fadeout=1.2)
 U = D + 'unforgiving.ogg'; MUSIC = list(o_.MUSIC[:-1])
-MUSIC += [(29.0, 'jf02.l1', U, .5, 40), ('jf02.l1', 'jf03.l1', U, .5, 8), ('jf03.l1', 'jf04.l5', U, .55, 20), ('jf04.l5', 'jf05.l1', U, .6, 60), ('jf05.l1', 'jf05.l6:6', U, .32, 2), ('jf06.l1', 'jf06.l7', U, .5, 44), ('jf06.l7', 'jf07.l1', U, .75, 30), ('jf07.l1', 'jf07.l7', U, .4, 4), ('jf07.l7', 'jf08.l5', U, .6, 24), ('jf08.l5', 'end', U, .8, 50)]
+CO, BL, WA = D + 'cold.ogg', D + 'bleed.ogg', D + 'waste.ogg'
+MUSIC += [(29.0, 'jf01.l1', U, .5, 40), ('jf01.l1', 'jf02.l1', BL, .5, 8), ('jf02.l1', 'jf03.l1', CO, .5, 0), ('jf03.l1', 'jf04.l1', U, .55, 0), ('jf04.l1', 'jf05.l1', CO, .55, 90), ('jf05.l1', 'jf05.l7', WA, .4, 36), ('jf06.l1', 'jf06.l7', WA, .5, 74), ('jf06.l7', 'jf07.l1', U, .75, 30), ('jf07.l1', 'jf07.l7', CO, .5, 200), ('jf07.l7', 'jf08.l1', U, .6, 36), ('jf08.l1', 'jf08.l5', BL, .55, 56), ('jf08.l5', 'end', U, .8, 24)]
 F('jf04.l6+.1', 'jaguar', .25); F('jf06.l6+.05', 'tiger', 1.3); F('jf06.l2', 'tiger', .35); F('jf07.l3', 'jaguar', .8); F('jf08.l8', 'tiger', .5)
 for a in ('jf07.l1:8', 'jf07.l3', 'jf08.l1', 'jf08.l2:9'): F(a, 'crickets', .2, 0, 6)
 for a, g in (('jf06.l5:4', .9), ('jf06.l5:5', 1.), ('jf06.l5:5e', 1.1), ('jf06.l6:4', .9), ('jf06.l6:8', 1.), ('jf06.l7', 1.2), ('jf06.l7:3', 1.2), ('jf06.l7:5', 1.2), ('jf06.l9:8', .9), ('jf06.l9:12', .9), ('jf06.l10:3', .9), ('jf06.l10:6', .9), ('jf03.l4', .8), ('jf03.l4:3', .8), ('jf03.l4:7', .7)): F(a, 'step', g)

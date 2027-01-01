@@ -29,3 +29,4 @@ Sounds and music (OpenGameArt.org):
 unforgiving.ogg = "Unforgiving Lands" by HorrorPen, CC BY 3.0, https://opengameart.org/content/unforgiving-lands
 jaguar.ogg = "Jaguar Saw" by AntumDeluge, recording by About Zoos, CC BY 3.0, https://opengameart.org/content/jaguar-saw
 tiger.ogg = "CC0 Deep Monster Roar" + "Gorilla Sounds", CC0; crickets.ogg, heart.ogg (bart), forest_amb.mp3 (TinyWorlds): CC0. wind_0.ogg = "Breeze" by Sharm, CC BY 3.0
+cold.ogg = "Cold Silence" by Eponasoft, CC0; bleed.ogg = "Bleeding out" by HaelDB, CC0; waste.ogg = "Post Apocalyptic Wastelands" by Juhani Junkala (SubspaceAudio), CC0
