@@ -50,13 +50,14 @@ S('jf05.l6', 'e11', 0, snd='room=1.5'); S('jf05.l6:6', 'e7', 0, snd='room=1.5 he
 # 6 the tiger
 S('jf06.l1', 'f1', 0, tr='dip', snd='heart room=1.5'); S('jf06.l2', 'f2', 0, snd='room heart=.7'); S('jf06.l2:10', 'f12', 0, snd='heart')
 S('jf06.l3', 'f4', 0, snd='heart breath=.4'); S('jf06.l4', 'f3', 0, snd='heart=.8 room'); S('jf06.l4:8', 'f4', 1.2, z=(1.35, 1.45), c=(.45, .4), snd='heart=.8'); S('jf06.l4:13', 'f13', 0, snd='heart room')
-S('jf06.l5', 'f16', 0, shake=2, snd='room'); S('jf06.l6', 'f5', 0, snd='room'); S('jf06.l6:7', 'f12', 1.4, z=(1.3, 1.36), snd='room')
+S('jf06.l5', 'f16', 0, shake=2, snd='room'); S('jf06.l6', 'f5', 0, snd='room'); S('jf06.l6:7', 'f12', 1.4, z=(1.2, 1.26), c=(.5, .95), snd='room')
 S('jf06.l7', 'f7', 0, tr='cut', shake=2, snd='wind=1.3'); S('jf06.l8', 'f11', 0, snd='wind=1.2'); S('jf06.l8:5', 'f2', 1.6, z=(1.25, 1.32), c=(.6, .4), snd='room'); S('jf06.l8:9', 'f8', 0, snd='room')
 S('jf06.l9', 'f14', 0, snd='room wind=.5 steps=.3'); S('jf06.l9:7', 'f9', 0, snd='wind=1.4'); S('jf06.l10', 'f15', 0, snd='wind=1.4'); S('jf06.l10:8', 'f10', 0, snd='wind=1.5')
 # 7 night
 S('jf07.l1', 'g1', 0, tr='dip', snd='forest steps=.3'); G('low', 'jf07.l1+.1', 'jf07.l1:8', w='6:00 PM', sub='4 KM LEFT', bar=300)
 S('jf07.l2', 'g2', 0, snd='forest=.8 steps=.3'); S('jf07.l2:9', 'g9', 0, snd='forest=.5'); S('jf07.l3', 'g3', 0, snd='heart=.7'); S('jf07.l4~.15', 'g4', 0, snd='heart')
-S('jf07.l5', 'g5', 0, snd='heart'); S('jf07.l6', 'g6', 0, snd='heart=.8'); S('jf07.l7', 'g7', 0, snd='fire=1.6'); S('jf07.l8', 'g8', 0, snd='fire=1.2')
+S('jf07.l5', 'g5', 0, snd='heart'); S('jf07.l6', 'g6', 0, snd='heart=.8'); S('jf07.l6:3~.05', 'g6', 1.13, sp=.85, z=(1.28, 1.34), c=(.45, .35), snd='heart=.9'); S('jf07.l7', 'g4', 2.4, z=(1.3, 1.45), c=(.55, .5), snd='heart'); S('jf07.l7:8~.1', 'g7', 0, snd='fire=1.8')
+for a in ('jf07.l6:1', 'jf07.l6:5'): SFX.append((a, 'clink.wav', .4)); S('jf07.l8', 'g8', 0, snd='fire=1.2')
 # 8 the fire
 S('jf08.l1', 'h4', 0, tr='dip', snd='fire'); G('low', 'jf08.l1+.1', 'jf08.l2', w='9:00 PM', sub='THE FIRST PILL', bar=300)
 S('jf08.l2', 'h2', 0, snd='fire'); S('jf08.l2:9', 'h1', 0, snd='fire=1.2'); S('jf08.l2:14', 'h11', 0, snd='fire=.7')
@@ -67,7 +68,7 @@ S('jf08.l6', 'h11', 2.6, z=(1.2, 1.3), c=(.5, .7), snd='fire=.6'); S('jf08.l6:6'
 S('jf08.l7', 'h5', 0, tr='dip', snd='wind=1.4'); S('jf08.l7:10', 'h6', 0, snd='wind=1.2', fadeout=1.2)
 U = D + 'unforgiving.ogg'; MUSIC = list(o_.MUSIC[:-1])
 CO, BL, WA = D + 'cold.ogg', D + 'bleed.ogg', D + 'waste.ogg'
-MUSIC += [(29.0, 'jf01.l1', U, .5, 40), ('jf01.l1', 'jf02.l1', BL, .5, 8), ('jf02.l1', 'jf03.l1', CO, .5, 0), ('jf03.l1', 'jf04.l1', U, .55, 0), ('jf04.l1', 'jf05.l1', CO, .55, 90), ('jf05.l1', 'jf05.l7', WA, .4, 36), ('jf06.l1', 'jf06.l7', WA, .5, 74), ('jf06.l7', 'jf07.l1', U, .75, 30), ('jf07.l1', 'jf07.l7', CO, .5, 200), ('jf07.l7', 'jf08.l1', U, .6, 36), ('jf08.l1', 'jf08.l5', BL, .55, 56), ('jf08.l5', 'end', U, .8, 24)]
+MUSIC += [(29.0, 'jf01.l1', U, .5, 40), ('jf01.l1', 'jf02.l1', BL, .5, 8), ('jf02.l1', 'jf03.l1', CO, .5, 0), ('jf03.l1', 'jf04.l1', U, .55, 0), ('jf04.l1', 'jf05.l1', CO, .55, 90), ('jf05.l1', 'jf05.l7', WA, .4, 36), ('jf06.l1', 'jf06.l7', WA, .5, 74), ('jf06.l7', 'jf07.l1', U, .75, 30), ('jf07.l1', 'jf07.l7', CO, .5, 200), ('jf07.l7:8', 'jf08.l1', U, .6, 36), ('jf08.l1', 'jf08.l5', BL, .55, 56), ('jf08.l5', 'end', U, .8, 24)]
 F('jf04.l6+.1', 'jaguar', .25); F('jf06.l6+.05', 'tiger', 1.3); F('jf06.l2', 'tiger', .35); F('jf07.l3', 'jaguar', .8); F('jf08.l8', 'tiger', .5)
 for a in ('jf07.l1:8', 'jf07.l3', 'jf08.l1', 'jf08.l2:9'): F(a, 'crickets', .2, 0, 6)
 for a, g in (('jf06.l5:4', .9), ('jf06.l5:5', 1.), ('jf06.l5:5e', 1.1), ('jf06.l6:4', .9), ('jf06.l6:8', 1.), ('jf06.l7', 1.2), ('jf06.l7:3', 1.2), ('jf06.l7:5', 1.2), ('jf06.l9:8', .9), ('jf06.l9:12', .9), ('jf06.l10:3', .9), ('jf06.l10:6', .9), ('jf03.l4', .8), ('jf03.l4:3', .8), ('jf03.l4:7', .7)): F(a, 'step', g)
