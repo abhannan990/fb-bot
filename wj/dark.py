@@ -72,12 +72,14 @@ def wood(R, sune=3.0, hdr='kloofendal_overcast_puresky', n=54, y1=90):
 FEAR = dict(browInnerUp=1, browOuterUpLeft=.35, browOuterUpRight=.35, eyeWideLeft=.22, eyeWideRight=.22, mouthFrownLeft=.4, jawOpen=.16, mouthStretchLeft=.3)
 TIRED = dict(browInnerUp=.55, mouthFrownLeft=.5, eyeSquintLeft=.5, eyeSquintRight=.5)
 MUD = lambda: (dirty(('real', 'body', 'cloth', 'shirt', 'suit', 'jean', 'pant', 'shoe', 'dress', 'fedora', 'casual', 'sport', 'male', 'female', 'elegant', 'worksuit', 'top'), .52, (.07, .05, .033), .9, 11), green())
-def J1(n):      # the edge of the jungle: the city they lost
+def J1(n, who=None):      # the edge of the jungle: the city they lost
     R = random.Random(21); P = st.forest(R, 40, 12, 60, 46, gap=9); sky('kloofendal_overcast_puresky', 0, .6, sun=(.9, 1.1, .4), sune=2.2, sunc=(1, .78, .6), ang=4)
     for i in range(150): y = R.uniform(1.5, 50); x = R.choice((-1, 1)) * R.uniform(1.0 + y * .12, 7 + y * .5); put(P[R.choice(('fern', 'fern', 'cal', 'ant', 'shr', 'fern'))], (x, y, -.25), R.uniform(0, 360), R.uniform(.7, 1.7))
     for x, y, k, s_ in ((-52, 215, 'bMid1', 1.5), (-20, 240, 'bMid1', 2.1), (4, 225, 'bLow2', 1.7), (24, 260, 'bMid1', 2.6), (52, 230, 'bLow4', 2.2), (74, 245, 'bMid1', 1.8), (-78, 240, 'bLow3', 2.0), (-38, 270, 'bLow2', 2.6)): put(proto(k, f'{ROOT}/glb/{k}.glb', .01), (x * 2.0, y * 2.3, -2), 0, s_)
     box((0, 620, -3), (1500, 900, 1), flat((.07, .09, .05), 1)); fr = range(0, n + 1)
-    go(man('real_dad', (.35, 4.6, 0), 176, 'q_Walk_Loop', 6, fr, h=1.8), .7, 176, n); go(man('real_teen', (-.5, 5.6, 0), 178, 'q_Walk_Loop', 20, fr, h=1.42), .7, 178, n); MUD()
+    who = who or [('real_dad', .35, 4.6, 176, 'q_Walk_Loop', 6, .7), ('real_teen', -.5, 5.6, 178, 'q_Walk_Loop', 20, .7)]
+    for nm, x, y, yw, cl, at, v in who: e = man(nm, (x, y, 0), yw, cl, at, fr, h=1.42 if nm == 'real_teen' else 1.8); go(e, v, yw, n) if v else None
+    MUD()
     c = cam((0, 0, 2), (0, 9, 3), 30, 5); path(c, n, ((-.6, .9, 1.45), (.6, 40, 4.6)), ((-1.0, -.3, 1.95), (1.0, 40, 5.6)), fo=lambda t: V((.1, 4.6 + .7 * t, 1.3))); return (14, 900), 'grey'
 def J2(n):
     R = random.Random(11); wood(R); fr = range(0, n + 1)
