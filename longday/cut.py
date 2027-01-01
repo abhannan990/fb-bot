@@ -82,7 +82,7 @@ def pips(s, n):
     return pick
 LB = ('888414', '888417', '888419', '888643', '888418', '888620', '588829', '887923', '887929', '889376')
 def shot(s):
-    n = s['f1'] - s['f0']; out = f"{WORK}/seg/{s['i']:04d}.mp4"; key = repr((sorted((k, str(v)) for k, v in s.items() if k != 'i'), os.environ.get('GV', '')))
+    n = s['f1'] - s['f0']; out = f"{WORK}/seg/{s['f0']:05d}.mp4"; key = repr((sorted((k, str(v)) for k, v in s.items() if k != 'i'), os.environ.get('GV', '')))
     stamp = [os.path.getmtime(p) for l in 'bf' for p in [f"{WORK}/g/{l}/{f:05d}.webp" for f in range(s['f0'], s['f1'], 5)] if os.path.exists(p)]; key += repr(stamp)
     if os.path.exists(out + '.key') and open(out + '.key').read() == key: return out
     T = srcframes(s, n); img = s['s'].endswith(('.jpg', '.png')); span = T[-1] + .2
@@ -139,10 +139,11 @@ def shot(s):
     ff.stdin.close(); ff.wait(); open(out + '.key', 'w').write(key); return out
 if __name__ == '__main__':
     os.makedirs(f'{WORK}/seg', exist_ok=True); R = rows()
-    json.dump(dict(end=END, shots=[dict(i=r['i'], t0=r['f0'] / FPS, t1=r['f1'] / FPS, tr=r.get('tr', 'cut'), snd=r.get('snd', ''), s=r['s'], pips=[at(q[6]) if isinstance(q[6], str) else r['f0'] / FPS + q[6] for q in r.get('pip', [])]) for r in R], gfx=[dict(c=g[0], t0=at(g[1]), t1=at(g[2]), p={k: ([at(q) for q in v] if k in ('hits', 'show') else at(v) if k in ('hit', 'less', 'go', 'fail', 'strike', 'pass', 'env', 'pickAt') else v) for k, v in g[3].items()}) for g in story.GFX if str(g[1]).split('.')[0].split('+')[0] in {l['ch'] for l in M['lines']} | {'0'}]), open(f'{WORK}/spec.json', 'w'))
+    json.dump(dict(end=END, shots=[dict(i=r['i'], t0=r['f0'] / FPS, t1=r['f1'] / FPS, tr=r.get('tr', 'cut'), snd=r.get('snd', ''), s=r['s'], pips=[at(q[6]) if isinstance(q[6], str) else r['f0'] / FPS + q[6] for q in r.get('pip', [])]) for r in R], gfx=[dict(c=g[0], t0=at(g[1]), t1=at(g[2]), p={k: ([at(q) for q in v] if k in ('hits', 'show') else at(v) if k in ('hit', 'less', 'go', 'fail', 'out', 'drop', 'stop', 'strike', 'pass', 'env', 'pickAt') else v) for k, v in g[3].items()}) for g in story.GFX if str(g[1]).split('.')[0].split('+')[0] in {l['ch'] for l in M['lines']} | {'0'}]), open(f'{WORK}/spec.json', 'w'))
     if 'spec' in sys.argv: print(len(R), 'shots', END); sys.exit()
     if len(sys.argv) > 4: a, b = float(sys.argv[3]), float(sys.argv[4]); R2 = [r for r in R if r['f1'] / FPS > a and r['f0'] / FPS < b]
     else: R2 = R
+    if os.environ.get('SKIP'): R2 = [r for r in R2 if '3d' not in r['s'] or os.path.exists(f"{WORK}/clips/{r['s']}.mp4")]
     with ProcessPoolExecutor(4) as ex: done = list(ex.map(shot, R2))
     open(f'{WORK}/segs.txt', 'w').write(''.join(f"file '{p}'\n" for p in done))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{WORK}/segs.txt', '-c', 'copy', f'{WORK}/video.mp4'], check=True); print('video', len(done))
