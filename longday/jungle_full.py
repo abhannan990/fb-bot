@@ -50,7 +50,7 @@ S('jf05.l6', 'e11', 0, snd='room=1.5'); S('jf05.l6:6', 'e7', 0, snd='room=1.5 he
 # 6 the tiger
 S('jf06.l1', 'f1', 0, tr='dip', snd='heart room=1.5'); S('jf06.l2', 'f2', 0, snd='room heart=.7'); S('jf06.l2:10', 'f12', 0, snd='heart')
 S('jf06.l3', 'f4', 0, snd='heart breath=.4'); S('jf06.l4', 'f3', 0, snd='heart=.8 room'); S('jf06.l4:8', 'f4', 1.2, z=(1.35, 1.45), c=(.45, .4), snd='heart=.8'); S('jf06.l4:13', 'f13', 0, snd='heart room')
-S('jf06.l5', 'f6', 0, shake=2, snd='room'); S('jf06.l6', 'f5', 0, snd='room'); S('jf06.l6:7', 'f12', 1.4, z=(1.3, 1.36), snd='room')
+S('jf06.l5', 'f16', 0, shake=2, snd='room'); S('jf06.l6', 'f5', 0, snd='room'); S('jf06.l6:7', 'f12', 1.4, z=(1.3, 1.36), snd='room')
 S('jf06.l7', 'f7', 0, tr='cut', shake=2, snd='wind=1.3'); S('jf06.l8', 'f11', 0, snd='wind=1.2'); S('jf06.l8:5', 'f2', 1.6, z=(1.25, 1.32), c=(.6, .4), snd='room'); S('jf06.l8:9', 'f8', 0, snd='room')
 S('jf06.l9', 'f14', 0, snd='room wind=.5 steps=.3'); S('jf06.l9:7', 'f9', 0, snd='wind=1.4'); S('jf06.l10', 'f15', 0, snd='wind=1.4'); S('jf06.l10:8', 'f10', 0, snd='wind=1.5')
 # 7 night

@@ -108,11 +108,11 @@ def rack(x, y, L, R, full=.3, yaw=0, lv=5):
             if R.random() < full: d = (R.uniform(.05, .11), R.uniform(.06, .15), R.uniform(.07, .17)); o = box((x + R.uniform(-.12, .12), y + k, .265 + z * .42 + d[2] / 2), d, R.choice(M)); o.rotation_euler.z = R.uniform(-.5, .5)
             k += R.uniform(.13, .34)
     for s in (-1, 1): box((x - .2, y + s * L / 2, 1.05), (.04, .04, 2.1), mt); box((x + .2, y + s * L / 2, 1.05), (.04, .04, 2.1), mt)
-def bottle(loc, s=1.0):
+def bottle(loc, s=1.0, tx=('ANTIBIOTIC', '500 mg')):
     bpy.ops.mesh.primitive_cylinder_add(radius=.034 * s, depth=.085 * s, location=V(loc) + V((0, 0, .0425 * s)), vertices=48); o = bpy.context.object; o.data.materials.append(flat((.42, .12, .012), .18)); q = o.modifiers.new('b', 'BEVEL'); q.width = .004 * s; q.segments = 3
     bpy.ops.mesh.primitive_cylinder_add(radius=.036 * s, depth=.026 * s, location=V(loc) + V((0, 0, .1 * s)), vertices=48); o = bpy.context.object; o.data.materials.append(flat((.78, .78, .75), .4)); q = o.modifiers.new('b', 'BEVEL'); q.width = .004 * s; q.segments = 3
     bpy.ops.mesh.primitive_cylinder_add(radius=.0346 * s, depth=.05 * s, location=V(loc) + V((0, 0, .04 * s)), vertices=48); bpy.context.object.data.materials.append(flat((.72, .71, .66), .7)); k = flat((.02, .03, .05), .6); 
-    for q, z, h in (('ANTIBIOTIC', .05, .0092), ('500 mg', .034, .0078)):
+    for q, z, h in ((tx[0], .05, .0092), (tx[1], .034, .0078)):
         o = text(q, (0, 0, 0), h * s, k, (0, 0, 0), 0); o.data.resolution_u = 6; bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o); r = .0349 * s
         for v in me.vertices: a = v.co.x / r; v.co = V((r * math.sin(a), -r * math.cos(a), v.co.y))
         o = bpy.data.objects.new(q, me); w.S.collection.objects.link(o); o.location = V(loc) + V((0, 0, z * s)); o.visible_shadow = False
@@ -165,6 +165,14 @@ def f6(n):     # the floor shakes: the shelf trembles
         if o.type == 'CAMERA' or o.type == 'LIGHT': continue
         if (o.location - V((0, 0, 1.05))).length < .75 and o.location.z > 1.0:
             p = o.location.copy()
+            for f in range(0, n + 1, 2): q = math.exp(-((f % 22) / 5)); o.location = p + V((R.uniform(-1, 1), R.uniform(-1, 1), R.uniform(0, 1.3))) * .0035 * q; o.keyframe_insert('location', frame=f)
+    return r
+def f16(n):     # the floor shakes: the shelf trembles
+    r = SHOP; shop(n); table(); [bpy.data.objects.remove(o) for o in list(w.S.objects) if o.type == 'MESH' and o.location.z > 1.02 and o.location.y < .15 and abs(o.location.x) < .7 and o.location.z < 1.1]; bottle((.44, .06, 1.0), 1.0, ('VITAMIN C', '100 mg')); bottle((.57, .13, 1.0), 1.25, ('ASPIRIN', '100')); bottle((.50, .22, 1.0), .9, ('ZINC', '50 mg')); tig((.05, 8.6, 0), 10, 20); light((.1, -.7, 1.6), (.5, .1, 1.05), 3, .35, (.8, .92, 1)); light((1.1, .5, 1.5), (.5, .1, 1.05), 4, .3, (.8, .92, 1)); cam_(n, ((.34, -.62, 1.16), (.36, 1, 1.08)), ((.30, -.55, 1.15), (.33, 1, 1.08)), 34, 4, (.5, .1, 1.05)); R = random.Random(2)
+    for o in w.S.objects:
+        if o.type == 'CAMERA' or o.type == 'LIGHT': continue
+        if (o.location - V((0, 0, 1.05))).length < .9 and o.location.z > 1.0:
+            p = o.location.copy(); R = random.Random(round(p.x * 100) * 31 + round(p.y * 100))
             for f in range(0, n + 1, 2): q = math.exp(-((f % 22) / 5)); o.location = p + V((R.uniform(-1, 1), R.uniform(-1, 1), R.uniform(0, 1.3))) * .0035 * q; o.keyframe_insert('location', frame=f)
     return r
 def f7(n): road(14, ((-4.6, 9, 8), (4.9, 15, 186)), 3.2); herd(n, [('eleB', -1.1, 7.5, 2, 1.25, None), ('eleB', 1.9, 10.5, 0, 1.25, None), ('eleB', -2.6, 14.5, 3, 1.25, None), ('eleB', .8, 19, 0, 1.2, None), ('eleB', 3.3, 23, -2, 1.2, None)]); light((2.6, -1, 3), (0, 6, 1.6), 240, 2.5, COOL); cam_(n, ((.5, -.6, .22), (-.2, 7, 1.5)), ((.4, -1.2, .22), (-.2, 6, 1.7)), 22, 5, lambda t: V((-1, 7 - 1.25 * t, 1.5)), hand=.03); return DAWN
