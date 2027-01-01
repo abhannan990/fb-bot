@@ -1,1 +1,1 @@
-{"n": 38, "scale": 100, "spp": 12, "script": "shots2.py", "shots": "B1,B6,B7,C5,D3,D5,D6,H4,H7", "run": 8}
+{"n": 38, "scale": 100, "spp": 30, "script": "d2/plates2.py", "shots": ""}

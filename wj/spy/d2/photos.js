@@ -1,0 +1,6 @@
+const {person}=require('./cast.js'),{chromium}=require('playwright'),fs=require('fs');const b64=p=>'data:image/jpeg;base64,'+fs.readFileSync(p).toString('base64');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1152,height:648}});
+const g=(x,y,s,h)=>`<g transform="translate(${x},${y}) scale(${s})">${h}</g>`;
+const shot=async(o,w,h,bg,body,f)=>{await p.setViewportSize({width:w,height:h});await p.setContent(`<body style="margin:0;background:${bg.startsWith('#')?bg:`url(${b64(bg)}) center/cover`}"><svg width=${w} height=${h} style="position:absolute;filter:drop-shadow(-8px 10px 9px rgba(20,8,30,.4))">${body}</svg><div style="position:absolute;inset:0;background:${f}"></div>`);await p.screenshot({path:o,type:'jpeg',quality:95})};
+await shot('../parents.jpg',1152,648,'/tmp/plates/two.jpg',g(345,255,.62,person('mom',{e:'smile',yaw:.12,tilt:4}))+g(800,240,.64,person('dad',{e:'smile',yaw:-.12,tilt:-3})),'rgba(255,190,110,.10)');
+await shot('../young.jpg',1152,648,'/tmp/p2/P1b/P1_p0030.jpg',g(375,260,.60,person('agent',{e:'cold',e2:'calm',eu:.5,yaw:.1}))+g(770,262,.62,person('grey',{e:'cold',yaw:-.1})),'rgba(150,110,60,.22)');
+await shot('../idmom.jpg',466,648,'#a9b4bd',g(233,285,.74,person('agent',{e:'calm',pale:1})),'rgba(160,140,110,.14)');await b.close()})()
