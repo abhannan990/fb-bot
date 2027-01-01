@@ -13,7 +13,7 @@ def go(n, a, a1, b, b1, lens=40, fst=5, fo=None, sway=True, on=None):
             k = sum(f >= q for q in K); c.data.lens = lens; c.data.shift_x = c.data.shift_y = 0
             if k % 2:
                 bpy.context.view_layer.update(); p = V(z[1](f / FPS) if callable(z[1]) else z[1]); u = wc(w.S, c, p)
-                if callable(z[1]) or k not in st: st[k] = (u.x, u.y)
+                if 1: st[k] = (u.x, u.y)
                 u_, v_ = st[k]; m = z[0] * (1 + .05 * (f - K[k - 1]) / FPS); c.data.lens = lens * m; c.data.shift_x = (u_ - .5) * m; c.data.shift_y = (v_ - .5) * m * 9 / 16; c.data.dof.focus_distance = u.z
         CB.append(g)
     return c

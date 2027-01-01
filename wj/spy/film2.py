@@ -42,7 +42,7 @@ def build(voice=True):
 def plan(TL, LINES, END):
     F = [round(a * FPS) for a, _ in TL] + [round(END * FPS)]; ws = sorted(u for l in LINES for _, u in l[5]); P, C = {}, {}
     for (a, s), f0, f1 in zip(TL, F, F[1:]):
-        n = f1 - f0; P[s] = n; d = n / FPS; cu = [] if d < 2.7 else [.5] if d < 5.2 else [.36, .70] if d < 8 else [.26, .5, .76]
+        n = f1 - f0; P[s] = n + 2; d = n / FPS; cu = [] if d < 2.7 else [.5] if d < 5.2 else [.36, .70] if d < 8 else [.26, .5, .76]
         if s in ('B6', 'F2', 'D4', 'D6', 'E2', 'H3', 'E4', 'D8'): cu = []
         if s == 'C6': cu = [.52]
         C[s] = [round(min((u - .07 for u in ws if abs(u - .07 - (f0 / FPS + q * d)) < .5), key=lambda u: abs(u - (f0 / FPS + q * d)), default=f0 / FPS + q * d) * FPS) - f0 for q in cu]
