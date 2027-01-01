@@ -1,13 +1,5 @@
-# Army Ranger School
-near: 957005-957016
-page: 191233
-page: 932103
-page: 990279
-page: 990301
-page: 941536
-page: 941537
-page: 919046
-page: 961422
-search: ranger school
-search: ranger students
-search: ranger training battalion
+# Ranger School Florida phase and Airborne/Ranger brigade: neighbours of known pages
+page: 921664
+page: 958915
+near: 961415-961430
+near: 990274-990284
