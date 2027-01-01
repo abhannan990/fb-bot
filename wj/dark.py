@@ -77,11 +77,11 @@ def J1(n):      # the edge of the jungle: the city they lost
     for i in range(150): y = R.uniform(1.5, 50); x = R.choice((-1, 1)) * R.uniform(1.0 + y * .12, 7 + y * .5); put(P[R.choice(('fern', 'fern', 'cal', 'ant', 'shr', 'fern'))], (x, y, -.25), R.uniform(0, 360), R.uniform(.7, 1.7))
     for x, y, k, s_ in ((-52, 215, 'bMid1', 1.5), (-20, 240, 'bMid1', 2.1), (4, 225, 'bLow2', 1.7), (24, 260, 'bMid1', 2.6), (52, 230, 'bLow4', 2.2), (74, 245, 'bMid1', 1.8), (-78, 240, 'bLow3', 2.0), (-38, 270, 'bLow2', 2.6)): put(proto(k, f'{ROOT}/glb/{k}.glb', .01), (x * 2.0, y * 2.3, -2), 0, s_)
     box((0, 620, -3), (1500, 900, 1), flat((.07, .09, .05), 1)); fr = range(0, n + 1)
-    go(man('real_dad', (.35, 4.6, 0), 176, 'q_Walk_Loop', 6, fr, h=1.8), .7, 176, n); go(man('real_girl', (-.5, 5.6, 0), 178, 'q_Walk_Loop', 20, fr, h=1.35), .7, 178, n); MUD()
+    go(man('real_dad', (.35, 4.6, 0), 176, 'q_Walk_Loop', 6, fr, h=1.8), .7, 176, n); go(man('real_teen', (-.5, 5.6, 0), 178, 'q_Walk_Loop', 20, fr, h=1.42), .7, 178, n); MUD()
     c = cam((0, 0, 2), (0, 9, 3), 30, 5); path(c, n, ((-.6, .9, 1.45), (.6, 40, 4.6)), ((-1.0, -.3, 1.95), (1.0, 40, 5.6)), fo=lambda t: V((.1, 4.6 + .7 * t, 1.3))); return (14, 900), 'grey'
 def J2(n):
     R = random.Random(11); wood(R); fr = range(0, n + 1)
-    for who, x, y, yw, at, h in (('real_mom', -.75, 5.2, 8, 6, 1.68), ('real_dad', .6, 6.4, -3, 14, 1.8), ('real_girl', -.15, 7.4, 2, 9, 1.35), ('real_teen', 1.5, 8.6, -8, 24, 1.72)): go(man(who, (x, y, 0), yw, 'q_Walk_Loop', at, fr, h=h, face=TIRED), .85, yw, n)
+    for who, x, y, yw, at, h in (('real_mom', -.75, 5.2, 8, 6, 1.68), ('real_dad', .6, 6.4, -3, 14, 1.8), ('real_teen', -.2, 7.4, 2, 9, 1.45)): go(man(who, (x, y, 0), yw, 'q_Walk_Loop', at, fr, h=h, face=TIRED), .85, yw, n)
     MUD(); light((-2.5, 0, 3), (0, 5, 1.4), 120, 2.5, (.85, .95, 1)); c = cam((.25, -.4, 1.05), (.1, 7, 2), 27, 4); path(c, n, ((.35, -.3, .8), (.1, 7, 2.1)), ((.2, -1.1, 1.1), (.1, 7, 1.8)), fo=lambda t: V((0, 5.4 - .85 * t, 1.3))); return (5, 60), 'grey'
 def J3(n, who='real_dad'):
     R = random.Random(5); wood(R, 2.0); man(who, (.15, 4.4, 0), -12, 'q_Idle_Loop', 10, range(0, n + 1), h=1.8, face=FEAR); MUD(); light((-1.6, 2.4, 2.4), (.15, 4.4, 1.6), 38, 1.2, (.85, .95, 1))
@@ -93,7 +93,7 @@ def J4(n):      # water, and what lives in it
     c = cam((0, -.5, .8), (0, 6, 1), 32, 4); path(c, n, ((-.9, -.9, .62), (.3, 7, .95)), ((-.5, -.3, .58), (.35, 7, .95)), fo=(-.6, 2.6, .5)); return (5, 60), 'grey'
 def J5(n):      # a small wound, and no doctor
     R = random.Random(23); wood(R, 1.8); fr = range(0, n + 1); bk = tex('bark_brown_02', 1.6, tint=(.6, .55, .46), bump=1.5); limb([(-4.5, 5.3, .1), (-2, 5.1, .2), (.3, 5, .22), (2.4, 5.2, .2), (5, 5.6, .05)], [.34, .30, .28, .27, .2], bk)
-    man('real_dad', (.25, 4.78, .0), 14, 'q_Sitting_Idle_Loop', 5, fr, h=1.8, face=TIRED); man('real_girl', (-.75, 4.5, .0), 62, 'q_Idle_Loop', 20, fr, h=1.35, face=FEAR); MUD(); light((-2.2, 1.8, 2.6), (.1, 4.7, .9), 60, 1.6, (.85, .95, 1))
+    man('real_dad', (.25, 4.78, .0), 14, 'q_Sitting_Idle_Loop', 5, fr, h=1.8, face=TIRED); man('real_teen', (-.75, 4.5, .0), 50, 'q_Idle_Loop', 20, fr, h=1.45, face=FEAR); MUD(); light((-2.2, 1.8, 2.6), (.1, 4.7, .9), 60, 1.6, (.85, .95, 1))
     c = cam((0, 1, 1), (0, 5, 1), 34, 3); path(c, n, ((.7, .6, .95), (-.1, 4.8, .88)), ((.35, 1.35, 1.0), (-.12, 4.8, .9)), fo=(.1, 4.6, 1.0)); return (4, 50), 'grey'
 # ---- the night
 def moon(e=1.5, st_=.07): sky('rooitou_park', 60, st_, sun=(-.5, .9, 1.1), sune=e, sunc=(.55, .72, 1), ang=1.2)

@@ -161,6 +161,7 @@ for g in SPEC['gfx']:
     elif c == 'rain': put(fx, bp(nz(g['t1'] - t), 1200, 8000), t, .10, fi=.3, fo=.3)
     elif c == 'tag': put(fx, tick(1100), t, .4)
     for h in p.get('ticks', []): put(fx, pop(), at(h), .35)
+for t, f, g, *o in getattr(story, 'SFX', []): put(fx, load(f, *(o[:2] or [0.])), at(t), g, fi=.05, fo=.25) if at(t) is not None else None      # own sounds of a story: (anchor, file, gain[, start, seconds])
 for a, b, f, g, *off in story.MUSIC:
     a, b = at(a), at(b)
     if a is None or a >= END: continue

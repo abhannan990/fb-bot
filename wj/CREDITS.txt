@@ -25,3 +25,7 @@ dTaxi=2429a825 "2001 Crown Victoria Taxi Game Prop" by haoliu95, CC BY 4.0, http
 dTL=bad8aa49 "NYC 80's Traffic Light" by evgenymur, CC BY 4.0, https://sketchfab.com/3d-models/bad8aa4988474919be8f48920dde7e3d
 croA=d80372b7 "Alligator animation" by dinomaster, CC BY 4.0, https://sketchfab.com/3d-models/d80372b71bc74dd9af6a0865ccb9091f
 Other models, textures and skies: Poly Haven (CC0). People: MakeHuman (CC0). Movement: Quaternius (CC0).
+Sounds and music (OpenGameArt.org):
+unforgiving.ogg = "Unforgiving Lands" by HorrorPen, CC BY 3.0, https://opengameart.org/content/unforgiving-lands
+jaguar.ogg = "Jaguar Saw" by AntumDeluge, recording by About Zoos, CC BY 3.0, https://opengameart.org/content/jaguar-saw
+tiger.ogg = "CC0 Deep Monster Roar" + "Gorilla Sounds", CC0; crickets.ogg, heart.ogg (bart), forest_amb.mp3 (TinyWorlds): CC0. wind_0.ogg = "Breeze" by Sharm, CC BY 3.0
