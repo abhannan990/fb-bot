@@ -1,0 +1,54 @@
+{
+ "title": "What if you were a spy and your parents did not know - spy05",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Day two. Your mother goes shopping. You have forty minutes.",
+   "post": 0.5
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "You search every drawer, every pocket, every shelf. Nothing. She is clean. Too clean.",
+   "post": 0.5
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Then you look up. There is one place in this house where you were never allowed to go.",
+   "post": 0.5
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "In the attic, behind the old boxes, there is a passport.",
+   "post": 0.5
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "It has your mother's face. It does not have your mother's name.",
+   "post": 0.5
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "The last stamp is from the night you were born.",
+   "post": 0.5
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "And under the passport, there is a photograph. She is young. And next to her, there is a man in a grey coat.",
+   "post": 0.5
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "He did not choose you because you are good. He chose you because you are her son.",
+   "post": 0.5
+  }
+ ]
+}

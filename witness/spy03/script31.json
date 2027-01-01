@@ -1,0 +1,36 @@
+{
+ "title": "What if you were a spy and your parents did not know - spy03",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Nobody watches a boy who fails. So for two years, you made yourself invisible.",
+   "post": 0.5
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "You know every answer in the exam. You write the wrong ones.",
+   "post": 0.5
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "You practised being late. You practised falling asleep in class.",
+   "post": 0.5
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Every Friday you brought home a bad report, and your mother signed it without a word.",
+   "post": 0.5
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "You thought she was tired. You should have looked at her eyes.",
+   "post": 0.5
+  }
+ ]
+}

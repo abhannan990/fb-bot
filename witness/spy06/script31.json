@@ -1,0 +1,36 @@
+{
+ "title": "What if you were a spy and your parents did not know - spy06",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The third night. The hidden phone lights up. Two words. Which one?",
+   "post": 0.5
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "If you write her name, she will be gone before sunrise.",
+   "post": 0.5
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "If you write nothing, he will send somebody else. Somebody who does not love them.",
+   "post": 0.5
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "So you write the only answer that gives you time. The old station. Two o'clock.",
+   "post": 0.5
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Then you climb out of the window, to lie to the best liar you have ever met.",
+   "post": 0.5
+  }
+ ]
+}

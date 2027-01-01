@@ -1,0 +1,48 @@
+{
+ "title": "What if you were a spy and your parents did not know - spy04",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Day one. You start with your father.",
+   "post": 0.5
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "He says he sells kitchens. So you check. The shop closed four years ago.",
+   "post": 0.5
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "That night he kisses your mother, takes his keys, and drives away. You follow him through the rain.",
+   "post": 0.5
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He does not meet anyone. He does not call anyone.",
+   "post": 0.5
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "He turns one corner, parks in the dark, and switches off the lights.",
+   "post": 0.5
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "And then he sits there, alone, for four hours.",
+   "post": 0.5
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "You write two words in your notebook. Father. Lying.",
+   "post": 0.5
+  }
+ ]
+}

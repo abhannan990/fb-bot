@@ -1,0 +1,42 @@
+{
+ "title": "What if you were a spy and your parents did not know - spy02",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Seven in the morning. She makes you breakfast. He asks about your maths test.",
+   "post": 0.5
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "You sit in front of them, and you study them like two strangers.",
+   "post": 0.5
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Your orders are simple. One of your parents is selling secrets. You have three days to find out which one.",
+   "post": 0.5
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "On the third night, you will give him one name. And that person will disappear.",
+   "post": 0.5
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Your father smiles, and pushes the last croissant to your side of the table.",
+   "post": 0.5
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "You cannot swallow it.",
+   "post": 0.5
+  }
+ ]
+}

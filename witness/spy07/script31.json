@@ -1,0 +1,72 @@
+{
+ "title": "What if you were a spy and your parents did not know - spy07",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The last train left an hour ago. The platform is empty.",
+   "post": 0.5
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Almost empty.",
+   "post": 0.5
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Magpie. It is your code name. Your mother should not know that name.",
+   "post": 0.5
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Seventeen years ago, she was the best agent they had. Then you were born, and that same night, she ran away from them.",
+   "post": 0.5
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "They never stopped looking. So she sent them secrets, one page at a time, to keep them far away from your house.",
+   "post": 0.5
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "And your father? He was never meeting anyone.",
+   "post": 0.5
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "From that dark corner, you can see only one thing. Your window.",
+   "post": 0.5
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Then you hear steps. The man in the grey coat walks out of the dark. He wants his name.",
+   "post": 0.5
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "Your mother gives him an envelope instead.",
+   "post": 0.5
+  },
+  {
+   "id": "l10",
+   "who": "narrator",
+   "text": "And behind him, on the empty road, two headlights switch on.",
+   "post": 0.5
+  },
+  {
+   "id": "l11",
+   "who": "narrator",
+   "text": "He looks at her. He looks at the car. Then he turns around, and he walks back into the rain.",
+   "post": 0.5
+  }
+ ]
+}
