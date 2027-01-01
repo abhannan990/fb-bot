@@ -1,0 +1,31 @@
+name: Long video description (Military)
+# Push longday/post/desc.json {id, description, optional title/tags}: changes only those on that one video, then reads it back.
+on:
+  push:
+    branches: ["claude/explainer-shorts"]
+    paths: ["longday/post/desc.json"]
+permissions: { contents: read }
+jobs:
+  desc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "explainer\nbot\nlongday/post", filter: "blob:none" }
+      - run: pip install -q -r requirements.txt
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_MILITARY_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_MILITARY_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_MILITARY_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, requests, time
+          from explainer import upload as U
+          j = json.load(open("longday/post/desc.json")); tok = U.token()
+          get = lambda: U._get("videos?part=snippet,status,contentDetails,processingDetails,statistics&id=" + j["id"], tok)["items"][0]
+          a = get()["snippet"]; sn = {k: a[k] for k in ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in a}
+          sn.update({k: j[k] for k in ("title", "description", "tags") if k in j})
+          r = requests.put("https://www.googleapis.com/youtube/v3/videos?part=snippet", headers={"Authorization": f"Bearer {tok}"}, json={"id": j["id"], "snippet": sn}, timeout=60)
+          print("PUT", r.status_code, r.text[:300] if r.status_code > 299 else ""); r.raise_for_status(); time.sleep(8); b = get()
+          print("BACK", json.dumps(dict(title=b["snippet"]["title"], same=b["snippet"]["description"].strip() == j["description"].strip(), cat=b["snippet"]["categoryId"], thumbs=list(b["snippet"]["thumbnails"]), status=b["status"], hd=b["contentDetails"]["definition"], proc=b.get("processingDetails", {}).get("processingStatus"), views=b["statistics"].get("viewCount"))))
+          PY
