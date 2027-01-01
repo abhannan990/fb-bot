@@ -3,7 +3,7 @@ import json, sys, os, gzip, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 O = sys.argv[1]; UA = {'User-Agent': 'Mozilla/5.0 (asset fetch script)'}; HF = 'https://huggingface.co/datasets/allenai/objaverse/resolve/main/'
 GLB = dict(l.split('=') for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models.txt')).read().split())
-PH = 'h:kloofendal_48d_partly_cloudy_puresky h:rooitou_park h:kloppenheim_06_puresky t:asphalt_02 t:concrete_pavement t:forest_ground_04 t:bark_brown_02 m:calathea_orbifolia_01 m:anthurium_botany_01 m:pachira_aquatica_01 m:shrub_02 m:street_lamp_01'.split()
+PH = 'h:kloofendal_48d_partly_cloudy_puresky h:rooitou_park h:kloppenheim_06_puresky h:kloofendal_overcast_puresky t:asphalt_02 t:concrete_pavement t:forest_ground_04 t:bark_brown_02 m:calathea_orbifolia_01 m:anthurium_botany_01 m:pachira_aquatica_01 m:shrub_02 m:street_lamp_01'.split()
 def rd(u):
     for t in range(5):
         try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()

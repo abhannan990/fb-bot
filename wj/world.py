@@ -13,7 +13,7 @@ def bbox(obs):
             e = o.evaluated_get(dg); me = e.to_mesh(); n = len(me.vertices); st = max(1, n // 3000); P += [e.matrix_world @ me.vertices[i].co for i in range(0, n, st)]; e.to_mesh_clear()
     return V([min(p[i] for p in P) for i in range(3)]), V([max(p[i] for p in P) for i in range(3)])
 # name: real height in metres of the whole bounding box, yaw that turns the face to -Y, hide words
-ANI = dict(eleB=(3.1, 180), girA=(5.2, 0), girD=(5.0, 0), rhiB=(1.75, 0), hipA=(1.55, 0), tigA=(1.05, 0), tigB=(1.05, 0), beaB=(1.25, 0), gorB=(1.55, 0), gorA=(1.75, 0), zebA=(1.5, 0), zebB=(1.55, 90), croA=(.55, 0), jagA=(.85, 0), kanA=(1.6, 0), foxA=(.5, 0), goaA=(.95, 0), pigA=(.3, 0), macA=(.6, 0), eagA=(.6, 0),
+ANI = dict(eleB=(3.1, 180), girA=(5.2, 0), girD=(5.0, 0), rhiB=(1.75, 0), hipA=(1.55, 0), tigA=(1.05, 0), tigB=(1.05, 0), beaB=(1.25, 0), gorB=(1.55, 0), gorA=(1.75, 0), zebA=(1.5, 0), zebB=(1.55, 90), croA=(.55, 0), jagA=(.85, 0), kanA=(1.6, 0), foxA=(.5, 0), goaA=(.95, 0), pigA=(.3, 0), macA=(.6, 0), eagA=(.6, 0), wolA=(.95, 0), deeA=(1.5, 0), deeB=(1.5, 0), lioA=(1.15, 0),
            real_dad=(1.8, 0), real_teen=(1.72, 0), real_girl=(1.5, 0), real_mom=(1.66, 0))
 def clip(obs, act=None, at=0, speed=1.0, rng=None):
     """play one action (looped) so that scene frame 0 shows action frame `at`; rng limits a long combined take"""
@@ -135,7 +135,7 @@ def man(n, loc, yaw=0, clip='q_Idle_Loop', at=0, frames=(0,), h=None, hide=(), f
             if o.data.shape_keys:
                 o.data.shape_keys.animation_data_clear()
                 for q in o.data.shape_keys.key_blocks[1:]: q.value = (face or {}).get(q.name, 0)
-    arm.animation_data_clear(); a0 = set(bpy.data.objects); bpy.ops.import_anim.bvh(filepath=f'{ROOT}/bvh/{clip}.bvh', rotate_mode='NATIVE', axis_forward='-Z', axis_up='Y', use_fps_scale=False, frame_start=1); src = next(o for o in bpy.data.objects if o not in a0); fr = src.animation_data.action.frame_range
+    bpy.context.view_layer.update(); iris(obs); arm.animation_data_clear(); a0 = set(bpy.data.objects); bpy.ops.import_anim.bvh(filepath=f'{ROOT}/bvh/{clip}.bvh', rotate_mode='NATIVE', axis_forward='-Z', axis_up='Y', use_fps_scale=False, frame_start=1); src = next(o for o in bpy.data.objects if o not in a0); fr = src.animation_data.action.frame_range
     bpy.context.view_layer.update(); skip = ('Finger', 'Thumb', 'HipJoint', 'Toe'); AM = arm.matrix_world.to_3x3().normalized(); SM = src.matrix_world.to_3x3().normalized(); AL = {}
     for b in arm.data.bones:
         q = src.data.bones.get(b.name)
@@ -159,6 +159,16 @@ def man(n, loc, yaw=0, clip='q_Idle_Loop', at=0, frames=(0,), h=None, hide=(), f
     for o in obs:
         if o.parent is None: o.parent = E
     bpy.context.view_layer.update(); k = H / 1.8; a, b = bbox(obs); E.scale = (k,) * 3; E.rotation_euler = (0, 0, math.radians(yaw)); E.location = V(loc) - mu.Matrix.Rotation(math.radians(yaw), 3, 'Z') @ V(((a.x + b.x) / 2, (a.y + b.y) / 2, a.z)) * k; E['top'] = (b.z - a.z) * k; return E
+def iris(obs, col=(.075, .035, .014)):
+    """these people came without an eye picture: paint pupil, iris and white onto the eyeballs by angle from the front"""
+    import numpy as np
+    for o in obs:
+        if o.type != 'MESH' or 'high-poly' not in o.name: continue
+        P = np.array([v.co for v in o.data.vertices]); mid = (P[:, 0].min() + P[:, 0].max()) / 2; C = np.ones((len(P), 4)); up = o.matrix_world.to_3x3(); f = up.inverted() @ V((0, -1, 0)); f = np.array(f.normalized())
+        for s in (0, 1):
+            k = (P[:, 0] > mid) == bool(s); c = (P[k].min(0) + P[k].max(0)) / 2; d = P[k] - c; d /= np.linalg.norm(d, axis=1)[:, None] + 1e-9; a = np.degrees(np.arccos(np.clip(d @ f, -1, 1)))[:, None]
+            q = np.where(a < 11, (.004,) * 3, np.where(a < 27, np.array(col) * (.55 + .03 * (a - 11)), np.where(a < 30, np.array(col) * .3, (.62, .58, .55)))); C[k, :3] = q
+        at = o.data.color_attributes.new('iris', 'FLOAT_COLOR', 'POINT'); at.data.foreach_set('color', C.ravel()); m = bpy.data.materials.new('eye high-poly'); m.use_nodes = True; N = m.node_tree; b = N.nodes['Principled BSDF']; n = N.nodes.new('ShaderNodeVertexColor'); n.layer_name = 'iris'; N.links.new(n.outputs[0], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .12; o.data.materials.clear(); o.data.materials.append(m)
 # ------------------------------------------------ jungle
 def limb(pts, rad, m, res=10):
     """branch or trunk: smooth tube through points with a radius each, bark displaced"""

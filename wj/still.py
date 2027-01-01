@@ -32,13 +32,13 @@ def forest(R, n=26, y0=8, y1=90, half=45, z=0, gap=2.2):
     for i in range(n * 9):
         y = R.uniform(y0 - 6, y1 * .7); x = R.choice((-1, 1)) * R.uniform(gap + y * .05, half * .7); k = R.choice(('ban', 'fern', 'fern', 'pac', 'shr', 'cal', 'ant', 'ban')); put(P[k], (x, y, z - .3), R.uniform(0, 360), R.uniform(.8, 1.9))
     return P
-def s3(frames=(0,)):      # you, a branch, and something below
+def s3(frames=(0,), js=1):      # you, a branch, and something below
     R = random.Random(5); P = forest(R, 34, 4, 60, 34, -15); bk = tex('bark_brown_02', 1.6, tint=(.6, .55, .46), bump=1.5); sky('rooitou_park', 60, .22, sun=(-.5, .7, 1.2), sune=4.2, sunc=(.8, .95, 1), ang=2)
     limb([(-9, 1.0, -1.6), (-5, .4, -.6), (-1.5, 0, -.27), (1.5, .1, -.3), (5, .5, .1), (10, 1.6, 1.3)], [1.0, .6, .4, .34, .27, .16], bk); limb([(-9, 5.6, -4.4), (-4, 4.9, -3.6), (-.5, 4.5, -3.4), (3, 4.4, -3.4), (9, 4.9, -2.6)], [1, .6, .46, .4, .25], bk)
     limb([(-8, 5, -18), (-8.4, 4.6, -8), (-8, 4.2, 0), (-8.6, 4.6, 9), (-8, 5, 20)], [2.6, 1.9, 1.7, 1.6, 1.5], bk)
     man('real_dad', (.0, .33, -.40), 172, 'q_Sitting_Idle_Loop', 5, frames, h=1.8)
     for i in range(16): put(P[R.choice(('jt', 'by', 'jt'))], (R.uniform(-30, 30), R.uniform(-45, -14), -15.8), R.uniform(0, 360), R.uniform(.9, 1.4))
-    for i in range(5): put(P['by'], (R.uniform(-26, 20), R.uniform(-20, -12), -14), R.uniform(0, 360), 1.3); animal('jagA', (4.3, 4.5, -2.92), -62, at=8, h=1.05, rng=(0, 58))
+    for i in range(5): put(P['by'], (R.uniform(-26, 20), R.uniform(-20, -12), -14), R.uniform(0, 360), 1.3); animal('jagA', (4.3, 4.5, -2.92), -62, at=8, h=1.05, rng=(0, 58), speed=js)
     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
     for i in range(34):      # plants sit where a line straight down meets the bark
         u = i % 2; x = R.uniform(-6, 7); y = (.1 if not u else 4.55) + R.uniform(-.22, .22) + abs(x) * (.06 if not u else .03); z = 1.2 if not u else -1.4

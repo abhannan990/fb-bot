@@ -61,10 +61,11 @@ def G0(n):      # the same street in the evening: they own it
     for nm, x, y, yw, v, act in (('eleB', -2.2, 12, 4, 1.25, None), ('rhiB', 2.6, 8.5, -4, 1.3, 'walking'), ('beaB', -5.6, 7.5, 6, 1.2, None), ('girA', 5.4, 22, 0, 1.5, None)): e = animal(nm, (x, y, 0), yw, act); go(e, v, yw, n)
     c = cam((0, 0, 1), (0, 9, 2), 26, 5); path(c, n, ((-1.9, -.6, .4), (.1, 9, 2.0)), ((1.1, -1.0, .5), (0, 9, 1.9)), fo=lambda t: V((0, 9 - 1.25 * t, 1.5))); return (25, 200), 'dusk'
 LEN = dict(A1=57, A2=93, B1=58, B2=91, C1=91, C2=54, D1=39, D2=52, E0=81, E1=64, E2=49, F1=104, G0=72, G1=132)
-if __name__ == '__main__':
+def main(table):
     OUT, PART, N = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); SC, SP, STEP = [int(x) for x in (sys.argv[4:7] + ['100', '16', '1'][len(sys.argv[4:7]):])]; only = sys.argv[7].split(',') if len(sys.argv) > 7 else list(LEN); os.makedirs(OUT, exist_ok=True)
     F = [(s, f) for s in only for f in range(0, LEN[s], STEP)]; F = F[len(F) * PART // N:len(F) * (PART + 1) // N]; sys.path.insert(0, os.path.dirname(__file__)); from look import look; import cv2
     cur = None
     for s, f in F:
-        if s != cur: w.LIB.clear(); st.S = w.S = start(FPS); S = w.S; mist, lk = globals()[s](LEN[s]); cur = s; globals()['S'] = w.S
-        t0 = time.time(); w.S.frame_set(f); render('/tmp/fr%d.exr' % PART, SC, SP, mist, mb=True); cv2.imwrite(f'{OUT}/{s}_{f:04d}.jpg', look('/tmp/fr%d.exr' % PART, lk, seed=f), [1, 95]); print('FRAME', s, f, round(time.time() - t0, 1), flush=True)
+        if s != cur: w.LIB.clear(); st.S = w.S = start(FPS); S = w.S; mist, lk = table[s](LEN[s]); cur = s; globals()['S'] = w.S; table['S'] = w.S
+        t0 = time.time(); w.S.frame_set(f); render('/tmp/fr%d.exr' % os.getpid(), SC, SP, mist, mb=True); cv2.imwrite(f'{OUT}/{s}_{f:04d}.jpg', look('/tmp/fr%d.exr' % os.getpid(), lk, seed=f), [1, 95]); print('FRAME', s, f, round(time.time() - t0, 1), flush=True)
+if __name__ == '__main__': main(globals())

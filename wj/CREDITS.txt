@@ -23,4 +23,5 @@ bLow4=be7583ca "Low rise wall to wall office building" by aitortilla01, CC BY 4.
 bLow6=38dbab09 "Low rise wall to wall office building" by aitortilla01, CC BY 4.0, https://sketchfab.com/3d-models/38dbab09788c4121bee3837e442d7d0f
 dTaxi=2429a825 "2001 Crown Victoria Taxi Game Prop" by haoliu95, CC BY 4.0, https://sketchfab.com/3d-models/2429a825ff1646568e8e6e1453f9c501
 dTL=bad8aa49 "NYC 80's Traffic Light" by evgenymur, CC BY 4.0, https://sketchfab.com/3d-models/bad8aa4988474919be8f48920dde7e3d
+croA=d80372b7 "Alligator animation" by dinomaster, CC BY 4.0, https://sketchfab.com/3d-models/d80372b71bc74dd9af6a0865ccb9091f
 Other models, textures and skies: Poly Haven (CC0). People: MakeHuman (CC0). Movement: Quaternius (CC0).
