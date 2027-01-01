@@ -1,9 +1,2 @@
-# gas mask training, tower, grenade lesson
-get: 888017
-get: 888043
-get: 888020
-get: 888619
-get: 888282
-get: 889377
-get: 889375
-get: 887951
+# Navy SEAL Hell Week: what is filmed next to the two known series
+near: 889278-889296 916230-916242
