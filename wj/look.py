@@ -1,0 +1,15 @@
+"""python3 look.py in.exr out.jpg LOOK : haze by distance, glow, film grade, vignette, grain"""
+import sys, numpy as np, cv2, OpenEXR
+LOOKS = dict(city=dict(haze=(1.0, .80, .58), amt=.5, ex=1.15, sat=1.16, warm=(1.04, 1.0, .95)), jungle=dict(haze=(.72, .80, .50), amt=.62, ex=1.15, sat=1.12, warm=(1.0, 1.02, .93)), deep=dict(haze=(.075, .135, .115), amt=.9, ex=1.45, sat=1.0, warm=(.97, 1.02, 1.0)), dusk=dict(haze=(.40, .50, .78), amt=.55, ex=1.15, sat=1.1, warm=(.95, 1.0, 1.1)))
+def look(p, name, ex=1.0, seed=0):
+    L = LOOKS[name]; P = {q.name(): q.channels for q in OpenEXR.File(p, separate_channels=True).parts}; c = P['ViewLayer.Combined']
+    rgb = np.stack([c['ViewLayer.Combined.' + k].pixels for k in 'RGB'], -1); m = list(P['ViewLayer.Mist'].values())[0].pixels
+    x = np.nan_to_num(rgb.astype(np.float32)) * L['ex'] * ex; h, w = x.shape[:2]; m = np.clip(np.nan_to_num(m.astype(np.float32)), 0, 1); m = cv2.medianBlur(cv2.medianBlur(m, 5), 5)[..., None]
+    a = (1 - np.exp(-2.2 * m)) * L['amt']; x = x * (1 - a) + np.array(L['haze'], np.float32) * a
+    g = cv2.GaussianBlur(np.clip(x - .85, 0, 6), (0, 0), w / 60) + .6 * cv2.GaussianBlur(np.clip(x - .85, 0, 6), (0, 0), w / 220); x = x + g * .28
+    x = np.clip((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0, 1) ** (1 / 2.2)       # film curve
+    l = x @ np.array([.3, .59, .11], np.float32); x = l[..., None] + (x - l[..., None]) * L['sat']; x *= np.array(L['warm'], np.float32)
+    x = x + (x - cv2.GaussianBlur(x, (0, 0), w / 900)) * .45
+    yy, xx = np.mgrid[0:h, 0:w]; x *= (1 - .32 * np.clip((((xx / w - .5) ** 2 + (yy / h - .5) ** 2) * 2 - .2), 0, 1))[..., None]; x += np.random.default_rng(seed).normal(0, .010, (h, w, 1))
+    return (np.clip(x, 0, 1)[..., ::-1] * 255).astype(np.uint8)
+if __name__ == '__main__': cv2.imwrite(sys.argv[2], look(sys.argv[1], sys.argv[3], float(sys.argv[4]) if len(sys.argv) > 4 else 1), [1, 94])

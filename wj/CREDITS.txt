@@ -1,0 +1,26 @@
+3D models (Objaverse / Sketchfab):
+eleB=50e17ba5 "Elephant CYCLE" by exegetpro, CC BY 4.0, https://sketchfab.com/3d-models/50e17ba5c2dc4e3d9ed0effc7d2f9fd5
+girA=bcdf8a14 "girafe" by erinaekasyaharani, CC BY 4.0, https://sketchfab.com/3d-models/bcdf8a1419e74e6093df6ce21387cf74
+rhiB=7613d14a "Gray Rhino" by Yapoco, CC BY 4.0, https://sketchfab.com/3d-models/7613d14a507b42f7b83a227e1dc772fa
+hipA=e3244268 "Hippopotamus" by Mehrus, CC BY 4.0, https://sketchfab.com/3d-models/e3244268216244808d2603d23ef37310
+tigA=51ed5186 "Tiger" by Nyilonelycompany, CC BY 4.0, https://sketchfab.com/3d-models/51ed5186afb04487ae6adb51f8ffd09b
+tigB=64376228 "tiger animation" by dinomaster, CC BY 4.0, https://sketchfab.com/3d-models/6437622824da4767b7f967af26a5ae54
+beaB=bb4cbf36 "Bear Walk Animation 🐻" by Nyilonelycompany, CC BY 4.0, https://sketchfab.com/3d-models/bb4cbf36165e47a2a1331be6a968c4f6
+gorB=dcb017d5 "Gorilla idle animation" by dinomaster, CC BY 4.0, https://sketchfab.com/3d-models/dcb017d573b845ff90ababb4532fcb99
+zebA=439c950d "zebra idle animation" by dinomaster, CC BY 4.0, https://sketchfab.com/3d-models/439c950dd1f242868dd9d8fc0a2dcd57
+jagA=8b2b7bf7 "Jaguar animation" by dinomaster, CC BY 4.0, https://sketchfab.com/3d-models/8b2b7bf7334e4882b92337a74bfcfb93
+kanA=b9c8518e "Kangaroo animation" by dinomaster, CC BY 4.0, https://sketchfab.com/3d-models/b9c8518e06804043b4479eb3e73894f1
+cBanyan=2a0dbcdf "Chinese Banyan (Ficus Microcarpa)" by Valery.Li, CC BY 4.0, https://sketchfab.com/3d-models/2a0dbcdf8f5d48f5ad79987c7a8170ce
+cJtree=46f83ec5 "Jungle Tree" by kobaltsecond6c7d, CC BY 4.0, https://sketchfab.com/3d-models/46f83ec5f6c04abf9d509c1070f67d1e
+cBanana=3b658eca "Banana tree" by Nzr.3d, CC BY 4.0, https://sketchfab.com/3d-models/3b658ecad29f4d9a9606dbf8fea7c9bb
+cFern=165f3870 "3D Fern - 01" by GrandDogStudio, CC BY 4.0, https://sketchfab.com/3d-models/165f3870237f488885faf406d9deddc0
+cPalm=24bc514a "Realistic Palm Tree Model vol.1" by aliyeredon, CC BY 4.0, https://sketchfab.com/3d-models/24bc514ac5e04e56a97fcb9b555aa67d
+bLow1=dcf171dc "Low rise wall to wall office building" by aitortilla01, CC BY 4.0, https://sketchfab.com/3d-models/dcf171dca9174000a0fa8d44660253d0
+bLow2=1f341f82 "Low rise wall to wall office building" by aitortilla01, CC BY 4.0, https://sketchfab.com/3d-models/1f341f8261af4fb6a0dc910c2aae37a6
+bMid1=4d2c3f34 "Mid rise wall to wall office building" by aitortilla01, CC BY 4.0, https://sketchfab.com/3d-models/4d2c3f3450ef4e849056b88b49873ce2
+bLow3=2dd3bdd5 "Low rise wall to wall office building" by aitortilla01, CC BY 4.0, https://sketchfab.com/3d-models/2dd3bdd5e0724eb1b1025a922fa754cf
+bLow4=be7583ca "Low rise wall to wall office building" by aitortilla01, CC BY 4.0, https://sketchfab.com/3d-models/be7583ca46f5411d8921ac85d8c33f3f
+bLow6=38dbab09 "Low rise wall to wall office building" by aitortilla01, CC BY 4.0, https://sketchfab.com/3d-models/38dbab09788c4121bee3837e442d7d0f
+dTaxi=2429a825 "2001 Crown Victoria Taxi Game Prop" by haoliu95, CC BY 4.0, https://sketchfab.com/3d-models/2429a825ff1646568e8e6e1453f9c501
+dTL=bad8aa49 "NYC 80's Traffic Light" by evgenymur, CC BY 4.0, https://sketchfab.com/3d-models/bad8aa4988474919be8f48920dde7e3d
+Other models, textures and skies: Poly Haven (CC0). People: MakeHuman (CC0). Movement: Quaternius (CC0).
