@@ -1,0 +1,37 @@
+name: Channel check (read-only)
+# Reads public numbers and status of our own videos. Changes nothing on YouTube. Push run.txt to run.
+on:
+  push:
+    branches: ["claude/channel-check"]
+    paths: ["run.txt"]
+permissions: { contents: write }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - env:
+          ID: ${{ secrets.YT_CLIENT_ID }}
+          SE: ${{ secrets.YT_CLIENT_SECRET }}
+          RT: ${{ secrets.YT_REFRESH_TOKEN }}
+          MILITARY: ${{ toJSON(secrets.YT_MILITARY_REFRESH_TOKEN) }}
+          MILITARY_ID: ${{ secrets.YT_MILITARY_CLIENT_ID }}
+          MILITARY_SE: ${{ secrets.YT_MILITARY_CLIENT_SECRET }}
+          FACTORY: ${{ toJSON(secrets.YT_FACTORY_REFRESH_TOKEN) }}
+          FACTORY_ID: ${{ secrets.YT_FACTORY_CLIENT_ID }}
+          FACTORY_SE: ${{ secrets.YT_FACTORY_CLIENT_SECRET }}
+          WHATIF: ${{ toJSON(secrets.YT_WHATIF_REFRESH_TOKEN) }}
+          WHATIF_ID: ${{ secrets.YT_WHATIF_CLIENT_ID }}
+          WHATIF_SE: ${{ secrets.YT_WHATIF_CLIENT_SECRET }}
+          MARKETS: ${{ toJSON(secrets.YT_MARKETS_REFRESH_TOKEN) }}
+          MARKETS_ID: ${{ secrets.YT_MARKETS_CLIENT_ID }}
+          MARKETS_SE: ${{ secrets.YT_MARKETS_CLIENT_SECRET }}
+          FOOTBALL: ${{ toJSON(secrets.YT_FOOTBALL_REFRESH_TOKEN) }}
+          FOOTBALL_ID: ${{ secrets.YT_FOOTBALL_CLIENT_ID }}
+          FOOTBALL_SE: ${{ secrets.YT_FOOTBALL_CLIENT_SECRET }}
+        run: python check.py
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out; git commit -qm "channel check results [skip ci]" && git push -q
