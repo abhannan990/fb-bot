@@ -1,0 +1,1 @@
+const F=require('./film.js');const q=process.argv.slice(3),fr=process.argv[2].split(',').map(Number);console.log(F.PLAN.shots.map(([s,a],i)=>[s,a,(F.PLAN.shots[i+1]||[0,F.END])[1]]).filter(x=>!/^B/.test(x[0])&&(!q.length||q.includes(x[0]))).flatMap(([s,a,b])=>fr.map(k=>(a+(b-a)*k).toFixed(2))).join(','))

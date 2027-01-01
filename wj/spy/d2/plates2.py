@@ -36,7 +36,7 @@ def main():
                 except Exception as e: J.append(dict(who=str(nm_), err=str(e)))
             json.dump(J, open(f'{OUT}/{s}_{f:04d}.json', 'w'))
             for o in w.S.objects:
-                if o in HID or o.get('drop'): o.hide_render = True
+                if o in HID or o.get('drop') or (s == 'S2' and o.name.split('.')[0] in ('jacket', 'hd')): o.hide_render = True
         render(x, SC, SP, mist, threads=int(os.environ.get('THREADS', 0))); im = comp.look(x, lk, EX2.get(s, s1.EX.get(s, 1)), seed=f)
         cv2.imwrite(f'{OUT}/{s}_{"p" if ppl else ""}{f:04d}.jpg', im, [1, 95])
         if ppl: O = comp.rd(x); Z = O.get('Depth.Z', O.get('Depth.V', O.get('Z.Z'))); cv2.imwrite(f'{OUT}/{s}_z{f:04d}.png', np.clip(Z * 500, 0, 65535).astype(np.uint16))
