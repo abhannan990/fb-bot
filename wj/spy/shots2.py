@@ -1,12 +1,17 @@
 """Chapters 2-8 of the spy film, one function per shot. python shots2.py OUT PART PARTS [scale spp step shots]; lengths from plan2.json"""
 from sets2 import *; import sets2 as s2, json
 N3, WM, W3 = ((3, 30), 'night'), ((4, 60), 'warm'), ((5, 60), 'day'); HERE = os.path.dirname(os.path.abspath(__file__))
+def clock7():
+    """hands of the kitchen clock: two minutes past seven"""
+    for o in bpy.data.objects:
+        for k, a in (('minute_hand', 12 - 57.5), ('hours_hand', 211 - 305.5)):
+            if k in o.name and o.type == 'MESH' and not o.data.get('set7'): o.data['set7'] = 1; o.data.transform(mu.Matrix.Rotation(math.radians(a), 4, 'Y'))
 def brk(): area((-1.6, -2.2, 2.4), (0, .8, 1.1), 130, 1.1, (1, .88, .72)); area((2.4, 1.2, 2.4), (.6, 1.9, 1.3), 30, .8, (1, .9, .75))
 def still(n, name, loc, yaw, fn, at=30, clip='q_Idle_Loop', **k): E = who(n, name, loc, yaw, clip, at, face={}, **k); face(E, name, fn); return E
 def plate(x, y, z=.765): bpy.ops.mesh.primitive_cylinder_add(radius=.12, depth=.012, location=(x, y, z), vertices=60); o = bpy.context.object; o.data.materials.append(flat((.72, .70, .66), .25)); return o
 # ================================================================ 2 breakfast
 def B1(n):
-    kitchen(); brk(); E = still(n, 'teen', (0, .50, .02), 0, lambda t: dict(brow=.4, look=(0, 4), lid=blink(t, 1.1, 3.4)), 20, 'q_Sitting_Idle_Loop', top='#39404e', head=(6, 0, 0)); still(n, 'mom', (-.92, 1.55, 0), 24, lambda t: dict(brow=.1, mouth='smile', look=(4, 1), lid=blink(t, 1.6, 4)), 20, 'q_Idle_Talking_Loop', head=(-2, 8, 0)); M = still(n, 'dad', (.92, 1.65, 0), -22, lambda t: dict(brow=-.3, look=(-4, 1), mouth=talk(2.4, 4.6)(t), lid=blink(t, 2.1)), 20, 'q_Idle_Talking_Loop', head=(-4, -4, 0))
+    kitchen(); clock7(); brk(); E = still(n, 'teen', (0, .50, .02), 0, lambda t: dict(brow=.4, look=(0, 4), lid=blink(t, 1.1, 3.4)), 20, 'q_Sitting_Idle_Loop', top='#39404e', head=(6, 0, 0)); still(n, 'mom', (-.92, 1.55, 0), 24, lambda t: dict(brow=.1, mouth='smile', look=(4, 1), lid=blink(t, 1.6, 4)), 20, 'q_Idle_Talking_Loop', head=(-2, 8, 0)); M = still(n, 'dad', (.92, 1.65, 0), -22, lambda t: dict(brow=-.3, look=(-4, 1), mouth=talk(2.4, 4.6)(t), lid=blink(t, 2.1)), 20, 'q_Idle_Talking_Loop', head=(-4, -4, 0))
     cups(-.34, .02); rest('cro', ph('croissant'), .16, -.14, 30); rest('bowl', ph('wooden_bowl_01'), .58, .02, 0, 1.0); go(n, (-.10, -1.95, 1.42), (0, .9, 1.16), (.04, -1.5, 1.36), (0, .9, 1.16), 31, 9, (0, .6, 1.2)); return WM
 def B2(n):
     kitchen(0); brk(); E = still(n, 'teen', (0, .55, .02), 0, lambda t: dict(brow=.3, look=((-6, 0) if t < 1.3 else (6, 0) if t < 2.5 else (0, 0)), lid=blink(t, 1.25, 2.45)), 20, 'q_Sitting_Idle_Loop', top='#39404e'); turn(E, lambda t: (0, -12 + 24 * ease((t - 1.2) / .3) - 12 * ease((t - 2.45) / .3), 0)); cups(-.34, .02); go(n, (.06, -.75, 1.30), (0, .6, 1.24), (.0, -.50, 1.28), (0, .6, 1.24), 50, 4, (0, .45, 1.3), on=E); return WM
@@ -17,10 +22,10 @@ def B4(n):
 def B5(n):
     table2(24); phone(pscreen('3 DAYS', '', 'ONE NAME', sub='delete after reading'), (.0, .0, .012), (0, 0, math.radians(-9)), 1.3, 1.7); rest('enc', ph('book_encyclopedia_set_01'), .25, .58, 0, .8); go(n, (-.10, -.34, .42), (0, .0, 0), (-.03, -.20, .33), (0, .01, 0), 44, 5, (0, 0, 0)); return (2, 20), 'night'
 def B6(n):      # one of them will disappear
-    kitchen(0); brk(); a = snap(); still(n, 'mom', (-.38, 1.35, 0), 8, lambda t: dict(mouth='smile', lid=blink(t, 1.2))); b = snap(); still(n, 'dad', (.34, 1.50, 0), -9, lambda t: dict(mouth='smile', lid=blink(t, .9))); T0 = n / FPS * .56; showat([o for o in w.S.objects if o not in b and o.type == 'MESH' and not o.hide_render], -1, T0)
+    kitchen(0); clock7(); brk(); a = snap(); still(n, 'mom', (-.38, 1.35, 0), 8, lambda t: dict(mouth='smile', lid=blink(t, 1.2))); b = snap(); still(n, 'dad', (.34, 1.50, 0), -9, lambda t: dict(mouth='smile', lid=blink(t, .9))); T0 = n / FPS * .56; showat([o for o in w.S.objects if o not in b and o.type == 'MESH' and not o.hide_render], -1, T0)
     go(n, (0, -1.25, 1.40), (0, .9, 1.38), (.02, -.85, 1.42), (0, .9, 1.42), 38, 8, (0, 1.35, 1.4)); return WM
 def B7(n):      # the last croissant
-    kitchen(0); brk(); still(n, 'dad', (.05, .95, 0), 0, lambda t: dict(brow=.1, mouth='smile', look=(0, 5), lid=blink(t, 1.3)), 30, head=(14, 0, 0)); cups(-.48, .12); bpy.context.view_layer.update(); P = plate(0, 0, .757); C = put(proto('cro', ph('croissant')), (0, 0, .78), 25, 1.15)
+    kitchen(0); clock7(); brk(); still(n, 'dad', (.05, .95, 0), 0, lambda t: dict(brow=.1, mouth='smile', look=(0, 5), lid=blink(t, 1.3)), 30, head=(14, 0, 0)); cups(-.48, .12); bpy.context.view_layer.update(); P = plate(0, 0, .757); C = put(proto('cro', ph('croissant')), (0, 0, .78), 25, 1.15)
     def g(f): u = ease((two(f) / FPS - .7) / .9); y = .22 - .42 * u; P.location = (.04, y, .757); C.location = (.04, y, .763)
     CB.append(g); go(n, (-.02, -1.62, 1.22), (.02, .3, 1.20), (.0, -1.45, 1.18), (.02, .3, 1.20), 34, 7, (.04, -.05, .8)); return WM
 def B8(n):
@@ -219,10 +224,20 @@ def H3(n):      # a dry towel, a warm cup
     for i, (a, b) in enumerate(((.46, .32), (.455, .315), (.45, .31))): o = box((-.05, -.66, .595 + i * .036), (a, b, .032), tw, .014)
     box((-.05, -.66, .689), (.455, .05, .006), flat(hx('#2f6a66'), .9)); put(proto('ns', ph('ClassicNightstand_01')), (.78, .32, 0), 0, 1.0); bpy.context.view_layer.update(); hit = w.S.ray_cast(bpy.context.evaluated_depsgraph_get(), V((.62, .25, 1.4)), V((0, 0, -1))); z = hit[1].z if hit[0] else .6
     bpy.ops.mesh.primitive_cylinder_add(radius=.046, depth=.095, location=(.62, .22, z + .048), vertices=48); c = bpy.context.object; c.data.materials.append(flat(hx('#b8432c'), .35)); bpy.ops.mesh.primitive_cylinder_add(radius=.041, depth=.002, location=(.62, .22, z + .0965), vertices=48); bpy.context.object.data.materials.append(flat((.10, .035, .012), .1)); bpy.ops.mesh.primitive_torus_add(major_radius=.026, minor_radius=.007, location=(.675, .22, z + .05), rotation=(math.pi / 2, 0, 0)); bpy.context.object.data.materials.append(flat(hx('#b8432c'), .35)); steam(.62, .22, z + .11); spot((-.3, -1.9, 1.9), (.25, -.3, .65), 60, 50, (1, .78, .5), .08, .7); area((-1.9, -1.0, 1.8), (0, -.5, .6), 26, .6, (.5, .68, 1)); go(n, (-.75, -2.15, 1.25), (.10, -.45, .66), (-.35, -1.75, 1.10), (.42, -.1, .70), 38, 5, lambda t: V((-.05, -.6, .65)).lerp(V((.62, .2, .7)), ease((t - n / FPS * .4) / (n / FPS * .4)))); return N3
+def rag():
+    """a towel bunched up under the hand (height 1 = half height, scaled each frame)"""
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=1); o = bpy.context.object; o.data.materials.append(flat((.50, .56, .60), .98)); R_ = random.Random(4); K = [(R_.uniform(2, 7), R_.uniform(0, 6.28), R_.uniform(-1, 1)) for _ in range(5)]
+    for v in o.data.vertices:       # a cloth pressed down from above: narrow under the hand, folds running out on the floor
+        c = v.co.copy(); a = math.atan2(c.y, c.x); u = max(0, min(1, (1 - c.z) / 1.7)); q = 1 + u * .13 * sum(math.sin(round(k) * a + p + s * 2 * u) for k, p, s in K) / 1.6 + u * .05 * math.sin(13 * a + 1); ra = (.034 + .135 * u ** 1.7) * q * min(1, math.hypot(c.x, c.y) * 4); v.co = (ra * math.cos(a) * 1.15, ra * math.sin(a) * .85, c.z - .25 * max(0, u - .6) * (1 + math.sin(5 * a)) * .6)
+    [setattr(p, 'use_smooth', True) for p in o.data.polygons]; return o
 def H4(n):      # she wiped your footprints
-    bedroom(0, .8); outside(1.0); raincb(); prints(); E = still(n, 'mom', (.12, 1.66, 0), -8, lambda t: dict(brow=.5, look=(0, 6), lid=max(.3, blink(t, 1.5))), 12, 'q_Fixing_Kneeling', head=(6, 0, 0)); t_ = box((0, 0, 0), (.24, .17, .035), flat((.62, .60, .56), .98), .015)
-    def g(f): t = two(f) / FPS; p = V((-.02 + .11 * math.sin(t * 4.4), 1.33 + .04 * math.cos(t * 4.4), .02)); reach(E, 'Right', p + V((-.04, .06, .06)), (-.6, 0, .4)); reach(E, 'Left', p + V((.06, .07, .06)), (.6, 0, .4)); bpy.context.view_layer.update(); a = bpy.data.objects[E['arm']]; h = a.matrix_world @ a.pose.bones['RightHand'].tail; t_.location = (h.x + .05, h.y - .03, .02)
+    bedroom(0, .8); outside(1.0); raincb(); prints(); E = still(n, 'mom', (.12, 1.66, 0), -8, lambda t: dict(brow=.5, look=(0, 6), lid=max(.3, blink(t, 1.5))), 12, 'q_Fixing_Kneeling', head=(6, 0, 0)); t_ = rag()
+    def g(f): t = two(f) / FPS; p = V((-.02 + .11 * math.sin(t * 4.4), 1.33 + .04 * math.cos(t * 4.4), .02)); reach(E, 'Right', p + V((-.04, .06, .06)), (-.6, 0, .4)); reach(E, 'Left', p + V((.06, .07, .06)), (.6, 0, .4)); bpy.context.view_layer.update(); a = bpy.data.objects[E['arm']]; h = a.matrix_world @ a.pose.bones['RightHand'].tail; t_.location = (h.x + .01, h.y - .02, max(.03, h.z * .42)); t_.scale = (1, 1, max(.03, h.z * .46))
+    PB = bpy.data.objects[E['arm']].pose.bones; w.S.frame_set(14); bpy.context.view_layer.update(); POSE = [(b, b.location.copy(), b.rotation_quaternion.copy()) for b in PB]
     def bend(f):
+        fr = w.S.frame_current; u = two(f) / FPS       # she stays down: one kneeling pose, the body rocks with the wiping
+        for b, l, r_ in POSE: b.location = l; b.rotation_quaternion = r_; b.keyframe_insert('location', frame=fr); b.keyframe_insert('rotation_quaternion', frame=fr)
+        q0 = 3.5 * math.sin(u * 4.4); b = PB['LowerBack']; b.rotation_quaternion = b.rotation_quaternion @ mu.Quaternion((0, 0, 1), math.radians(q0)); b.keyframe_insert('rotation_quaternion', frame=fr)
         for k, q in (('LowerBack', 18), ('Spine', 17), ('Spine1', 12), ('Neck', -32)): b = bpy.data.objects[E['arm']].pose.bones[k]; b.rotation_quaternion = b.rotation_quaternion @ mu.Quaternion((1, 0, 0), math.radians(q)); b.keyframe_insert('rotation_quaternion', frame=w.S.frame_current)
     CB.append(bend); CB.append(g); area((1.9, 2.3, 2.0), (.1, 1.4, .8), 120, .7, (.62, .74, 1)); key((0, 1.3, .9), 46, -1, (1, .78, .55)); go(n, (-1.05, -.95, .95), (.1, 1.4, .58), (-.75, -.70, .85), (.1, 1.4, .58), 36, 5, (0, 1.2, .7)); return N3
 def H5(n):      # until your light went out
@@ -230,7 +245,7 @@ def H5(n):      # until your light went out
 def H6(n):      # you learned to lie to the whole world
     bedroom(0, .0); outside(); raincb(); E = still(n, 'teen', (1.0, 1.7, 0), 196, lambda t: {}, 30, hood=True); rim(.7); go(n, (.15, -.9, 1.5), (1.0, 2.3, 1.42), (.35, -.35, 1.5), (1.05, 2.3, 1.45), 38, 5, (1, 1.7, 1.5)); return N3
 def H7(n):      # two people who let you lie
-    kitchen(0); brk(); [face(still(n, a, p, y, lambda t: {}, k, head=(2, 0, 0)), a, lambda t, a=a: dict(brow=.3, mouth='smile', look=(0, 2), lid=blink(t, .9 if a == 'mom' else 1.5))) for a, p, y, k in (('mom', (-.34, 1.25, 0), 10, 30), ('dad', (.32, 1.35, 0), -9, 55))]; cups(-.34, .02); go(n, (0, -1.15, 1.44), (0, .9, 1.42), (0, -.62, 1.46), (0, .9, 1.47), 42, 7, (0, 1.25, 1.45)); return WM
+    kitchen(0); clock7(); brk(); [face(still(n, a, p, y, lambda t: {}, k, head=(2, 0, 0)), a, lambda t, a=a: dict(brow=.3, mouth='smile', look=(0, 2), lid=blink(t, .9 if a == 'mom' else 1.5))) for a, p, y, k in (('mom', (-.34, 1.25, 0), 10, 30), ('dad', (.32, 1.35, 0), -9, 55))]; cups(-.34, .02); go(n, (0, -1.15, 1.44), (0, .9, 1.42), (0, -.62, 1.46), (0, .9, 1.47), 42, 7, (0, 1.25, 1.45)); return WM
 def H8(n):      # you thought your parents did not know
     kitchen(0); brk(); D = n / FPS; E = still(n, 'teen', (0, .55, .02), 0, lambda t: dict(brow=.6 if t < 1.6 else .2, look=(0, 5) if t < .9 else (0, 0), mouth='line' if t < 1.9 else 'smile', lid=blink(t, .85, 2.9)), 60, 'q_Sitting_Idle_Loop', top='#39404e'); turn(E, lambda t: (12 * (1 - ease((t - .8) / .4)), 0, 0)); cups(-.34, .02); go(n, (.0, -.95, 1.32), (0, .6, 1.24), (.0, -.38, 1.28), (0, .6, 1.27), 48, 4, (0, .45, 1.3), on=E); return WM
 ORDER = [k for k, v in list(globals().items()) if len(k) <= 3 and k[0] in 'BCDEFGH' and k[1:].isdigit() and callable(v)]
