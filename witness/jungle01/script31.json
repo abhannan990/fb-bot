@@ -3,10 +3,10 @@
  "speed": 1.0,
  "lines": [
   {"id": "l1", "who": "narrator", "text": "Eight in the morning, New York. A tiger is waiting for the light to turn green.", "post": 0.45},
-  {"id": "l2", "who": "narrator", "text": "An elephant takes up two lanes. A giraffe looks straight into a third floor window.", "post": 0.45},
+  {"id": "l2", "who": "narrator", "text": "An elephant takes up two lanes. A giraffe looks straight into a second floor window.", "post": 0.45},
   {"id": "l3", "who": "narrator", "text": "Nobody screams. Because there is nobody left to scream.", "post": 0.45},
   {"id": "l4", "who": "narrator", "text": "The humans do not live here anymore. They live in the jungle. And one of them is you.", "post": 0.45},
-  {"id": "l5", "who": "narrator", "text": "No phone. No shoes. No door to lock. Just you, a branch, and something big moving in the dark below.", "post": 0.45},
+  {"id": "l5", "who": "narrator", "text": "No phone. No food. No door to lock. Just you, a branch, and something big moving in the dark below.", "post": 0.45},
   {"id": "l6", "who": "narrator", "text": "You have one day to learn what every animal already knows.", "post": 0.45},
   {"id": "l7", "who": "narrator", "text": "And by tonight, you will want your city back. There is only one problem. It has a new owner.", "post": 0.45}
  ]
