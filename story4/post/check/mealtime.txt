@@ -1,0 +1,3 @@
+blob 797e71f2ad-2f4a0931-r previews/reels3/mealtime.mp4
+{"file": "mealtime.mp4", "dur": 31.96, "fps": 24.0, "frames": 767, "res_med": -1.03, "soft_frac": 0.266, "luma_med": 107.7, "dark_frac": 0.0, "black_run_s": 0.0, "noise_med": 3.67, "noisy_frac": 0.218, "still_run_s": 0.04, "first_s_motion": 7.55, "first_s_cut": false, "shots": 8, "avg_shot_s": 3.99, "flicker_max": 29.2, "ui_text_frac": 0.008, "text_cut_frac": 0.016, "lufs": -14.4, "start_db": -14.4, "pass": true}
+PASS mealtime.mp4

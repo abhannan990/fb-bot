@@ -5,6 +5,7 @@ _p = os.path.dirname(os.path.abspath(__file__)) + '/mealtime/'; _T, _W = json.lo
 def word(i, k, n=0): r = [a for a, b, x in _W[i] if x.lower().strip('.,!?') == k]; return r[min(n, len(r) - 1)] - _T[i][0]
 Q = math.pi / 4; L8 = _T[8][1] - _T[8][0]
 HIT = {0: word(0, 'away'), 2: word(2, 'steel'), 4: word(4, 'eighteen'), 7: word(7, 'open'), 8: word(8, 'shells') + .25}   # seconds in the scene when a shell lands
+MORE = [HIT[8] + .95, HIT[8] + 1.75]   # two more shells in the last scene (picture work only)
 BACK = word(8, 'lunch') + .25   # the Tiger answers
 def setup(E):
     V, bpy = E['V'], E['bpy']; E['G'] = E['Tank'](E['TIGER']); E['F'] = E['Tank'](E['FIREFLY'])
