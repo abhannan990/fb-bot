@@ -54,6 +54,6 @@ for i, f in enumerate((55, 51.9, 58.3, 49, 46.2, 43.7, 55, 49, 55) if gun else (
 t = 0.
 while t < END - .3: x = X(.22); a = np.sin(2 * np.pi * (52 + 40 * np.exp(-x * 40)) * x) * np.exp(-x * 17); put(mus, a, t, .26); put(mus, a, t + .21, .16); t += .55 if (B[4] <= t < B[6]) == gun and gun else .62 if lun else .95
 vo = load(f'{H}/{ST}/voice.flac'); vo = np.pad(vo, (0, max(0, N - len(vo))))[:N]; k = np.convolve(np.abs(vo), np.ones(4800) / 4800, 'same'); du = np.clip(k / .05, 0, 1); sm = int(.12 * SR); du = np.convolve(du, np.ones(sm) / sm, 'same')
-bed = (fx * .55 + mus * .75) * (1 - .84 * du)[:, None] * .75 + hits * .53 * (1 - .84 * du)[:, None]; out = bed + np.repeat(vo[:, None], 2, 1) * .82; f = int(.25 * SR); out[-f:] *= np.linspace(1, .15, f)[:, None]
+bed = (fx * .55 + mus * .75) * (1 - .84 * du)[:, None] * (.75 if not lun else .55) + hits * (.53 if not lun else .46) * (1 - .84 * du)[:, None]; out = bed + np.repeat(vo[:, None], 2, 1) * .82; f = int(.25 * SR); out[-f:] *= np.linspace(1, .15, f)[:, None]
 sp = du > .95; rms = lambda a: 20 * np.log10(np.sqrt((a ** 2).mean()) + 1e-9); print('voice over bed while speaking', round(rms(vo[sp] * .82) - rms(bed[sp]), 1), 'dB; bed in the gaps', round(rms(bed[du < .05]), 1))
 out /= max(1, np.abs(out).max() / .98); os.makedirs(f'{H}/{ST}/audio', exist_ok=True); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11', '-ar', '48000', f'{H}/{ST}/audio/mix.wav'], input=out.astype(np.float32).tobytes(), check=True)

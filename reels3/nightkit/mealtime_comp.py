@@ -57,7 +57,7 @@ def frame(f):
     if i == 8 and 0 <= st['back'] < 3:
         x, y, z = P('muz'); m = 960 / math.tan(math.radians(20)) / z; v = st['back']
         for k in range(4): smoke(a, x + m * .5 * math.sin(k * 2.3), y - m * .2 * k, m * (.5 + 1.1 * (1 - math.exp(-v * 2.2))), v, .6 * math.exp(-v * 1.5), (.62, .58, .54), k * 1.7)
-        if v < .32: e = 1 - ss((v - .07) / .25); glow(a, x, y, m * 2, (1, .6, .25), .8 * e); blast(a, x, y, m * (.9 + 2 * v), v, 5, e); glow(a, x, y, m * .5, (1, .95, .8), e)
+        if v < .32: e = 1 - ss((v - .07) / .25); glow(a, x, y, m * 1.1, (1, .6, .25), .7 * e); blast(a, x, y, m * (.50 + 1.5 * v), v, 5, e); glow(a, x, y, m * .5, (1, .95, .8), e)
     if i == 7: k = ss((u - .9) / .5) * .30 * (1 if ago < 0 else 0); x, y, z = P('hit'); glow(a, x, y, 260, (1, .12, .05), k * (1 + .4 * math.sin(u * 14)))
     a = finish(a, NOSKY, g=0); g_ = a.mean(2, keepdims=True); a = np.clip(g_ + (a - g_) * 1.22, 0, 1) ** .86; im = to8(a); T = lambda s, y, z_, c, at: text(im, s, W / 2, y, z_, c, 'mm', at)
     if i == 0: T('HE TURNS AWAY', 250, 112, WHITE, 1); T('FROM THE ENEMY GUN', 365, 82, AMBER, 1)
