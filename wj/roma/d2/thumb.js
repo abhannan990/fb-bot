@@ -1,0 +1,12 @@
+// thumbnail. PL=plates node thumb.js OUT.jpg
+const {person:P,cel,O,hand,tube,S}=require('./cast.js'),X=require('./props.js'),{at,rot}=X,{chromium}=require('playwright'),fs=require('fs');const PL=process.env.PL;
+const big=(s,x,y,z,c,r)=>`<g transform="translate(${x},${y}) rotate(${r})"><text text-anchor="middle" font-family="Anton" font-size="${z}" fill="${c}" stroke="#fff" stroke-width="40" stroke-linejoin="round" paint-order="stroke">${s}</text><text text-anchor="middle" font-family="Anton" font-size="${z}" fill="${c}" stroke="#14081f" stroke-width="26" stroke-linejoin="round" paint-order="stroke">${s}</text></g>`;
+const w='filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 10px 14px rgba(40,10,10,.45)) saturate(1.2) brightness(1.06)';
+const V=(g,f)=>`<svg viewBox="0 0 1280 720" style="position:absolute;left:0;top:0;width:1280px;height:720px;${f||''}">${g}</svg>`;
+const nero=at(935,380,.78,P('nero',{t:0,e:'grin',e2:'cold',eu:.55,lx:-.95,ly:.15,yaw:-.35,tilt:-6,L:[-250,760,'fist'],R:[250,760,'fist']}));
+const gd=[[660,300,.34],[1190,330,.42]].map(([x,y,s])=>at(x,y,s,P('gd',{t:0,e:'cold',lx:-.6,R:[250,640,'fist'],front:(a,b)=>at(b.hand[0],b.hand[1]-60,1,X.spear)}))).join('');
+const you=at(315,290,.95,P('youT',{t:0,e:'shock',lx:.9,ly:.05,yaw:.25,tilt:-5,L:[-250,430,'fist'],R:[250,430,'fist']}));
+const bag=at(315,745,1.3,X.bagO(X.coins(70,185,80,-76)));
+const fly=[[90,120,.5,30],[610,420,.4,80],[610,90,.3,10],[60,430,.42,60],[720,600,.44,20],[1180,620,.5,70]].map(([x,y,s,r])=>at(x,y,s,rot(r,X.gold))).join('');
+const html=`<body style="margin:0;overflow:hidden;background:#fc8"><img src="file://${PL}/ST2_0000.jpg" style="position:absolute;width:1500px;left:-110px;top:-60px;filter:blur(1.6px) saturate(1.5) brightness(1.3)"><div style="position:absolute;inset:0;background:radial-gradient(circle at 60% 25%,rgba(255,240,170,.5),rgba(255,170,60,.12) 60%,rgba(200,80,20,.25))"></div>${V(gd,w)}${V(nero,w)}${V(you,w)}${V(bag+fly,w)}${V(big('HE WANTS IT!',905,690,120,'#ffe500',-3)+big('$10,000,000',900,112,108,'#3dff7c',2))}</body>`;
+(async()=>{fs.writeFileSync('/tmp/rth.html',html);const b=await chromium.launch(),p=await b.newPage({viewport:{width:1280,height:720}});await p.goto('file:///tmp/rth.html');await p.waitForTimeout(300);await p.screenshot({path:process.argv[2],type:'jpeg',quality:94});await b.close()})()

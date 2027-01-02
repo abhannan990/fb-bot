@@ -1,0 +1,5 @@
+// node sheet.js OUT.jpg : everybody, once
+const {person,S}=require('./cast.js'),{chromium}=require('playwright'),fs=require('fs');
+const Q=[['you',{e:'smile'}],['liv',{e:'smile',yaw:.3}],['sen',{e:'grin'}],['nero',{e:'cold',yaw:-.3}],['gd',{e:'sus'}],['youT',{e:'grin'}],['youS',{e:'fear'}],['rich',{e:'calm'}],['lady',{e:'smile'}],['c1',{}],['c2',{e:'grin'}],['c3',{e:'smile'}],['c4',{e:'worry'}],['c5',{e:'smile'}],['you',{back:1}],['liv',{back:1}],['sen',{back:1}],['gd',{back:1}],['nero',{back:1}],['youT',{back:1}]];
+const g=Q.map(([w,p],i)=>`<g transform="translate(${100+(i%10)*192},${120+(i/10|0)*520}) scale(.27)">${person(w,{full:1,...p})}</g>`).join('');
+(async()=>{fs.writeFileSync('/tmp/cs.html',`<body style="margin:0;background:#b9a98a"><svg viewBox="0 0 1940 1060" width="1940" height="1060">${g}</svg>`);const b=await chromium.launch(),p=await b.newPage({viewport:{width:1940,height:1060}});await p.goto('file:///tmp/cs.html');await p.screenshot({path:process.argv[2],type:'jpeg',quality:92});await b.close()})()
