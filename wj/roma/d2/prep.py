@@ -1,6 +1,6 @@
 """python prep.py DIR : S_fg.png = what stands in front of the people, from the distance picture"""
 import sys, cv2, numpy as np; D = sys.argv[1]
-FG = dict(BK1=[(3.2, (0, .6, 1, 1))], BK2=[(2.6, (0, .55, 1, 1))], DIN=[(4.1, (.28, .55, .72, 1))], BKN=[(7.6, (.68, 0, 1, 1))], ROM=[(3.45, (0, .55, 1, 1))])
+FG = dict(BK1=[(3.2, (0, .6, 1, 1))], BK2=[(2.6, (0, .55, 1, 1))], DIN=[(5.35, (.31, .46, .69, .715)), (4.1, (.28, .55, .72, 1))], BKN=[(7.6, (.68, 0, 1, 1))], ROM=[(3.45, (0, .55, 1, 1))])
 for s, L in FG.items():
     import os
     if not os.path.exists(f'{D}/{s}_z.png'): continue
