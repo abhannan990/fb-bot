@@ -1,7 +1,28 @@
 {
  "channel": "Military Machines 3D",
- "subs": "116",
+ "subs": "117",
  "videos": [
+  {
+   "id": "pf3qr7hq0ow",
+   "title": "How the U.S. Military Trains Its Soldiers",
+   "published": "2027-01-01T04:41:27Z",
+   "cat": "24",
+   "tags": 6,
+   "lang": "en",
+   "views": "3",
+   "likes": "0",
+   "dur": "PT6M16S",
+   "status": {
+    "privacyStatus": "public",
+    "uploadStatus": "processed",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": null,
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true
+   }
+  },
   {
    "id": "hHABY8Qv9iU",
    "title": "Why This Gunner Shut His Eyes Every Time He Fired #shorts",
@@ -9,8 +30,8 @@
    "cat": "24",
    "tags": 12,
    "lang": "en",
-   "views": "2058",
-   "likes": "27",
+   "views": "3021",
+   "likes": "29",
    "dur": "PT33S",
    "status": {
     "privacyStatus": "public",
@@ -30,8 +51,8 @@
    "cat": "24",
    "tags": 12,
    "lang": "en",
-   "views": "3316",
-   "likes": "72",
+   "views": "3922",
+   "likes": "71",
    "dur": "PT35S",
    "status": {
     "privacyStatus": "public",
@@ -51,8 +72,8 @@
    "cat": "24",
    "tags": 12,
    "lang": "en",
-   "views": "2125",
-   "likes": "28",
+   "views": "2475",
+   "likes": "30",
    "dur": "PT32S",
    "status": {
     "privacyStatus": "public",
@@ -72,7 +93,7 @@
    "cat": "24",
    "tags": 12,
    "lang": "en",
-   "views": "1708",
+   "views": "1711",
    "likes": "21",
    "dur": "PT27S",
    "status": {
@@ -135,7 +156,7 @@
    "cat": "24",
    "tags": 12,
    "lang": "en",
-   "views": "9398",
+   "views": "9421",
    "likes": "41",
    "dur": "PT28S",
    "status": {
@@ -177,7 +198,7 @@
    "cat": "24",
    "tags": 12,
    "lang": "en",
-   "views": "1044",
+   "views": "1049",
    "likes": "5",
    "dur": "PT1M2S",
    "status": {
@@ -198,7 +219,7 @@
    "cat": "24",
    "tags": 11,
    "lang": "en",
-   "views": "1279",
+   "views": "1281",
    "likes": "19",
    "dur": "PT23S",
    "status": {
@@ -240,7 +261,7 @@
    "cat": "24",
    "tags": 13,
    "lang": "en",
-   "views": "4062",
+   "views": "4063",
    "likes": "56",
    "dur": "PT1M10S",
    "status": {
@@ -345,7 +366,7 @@
    "cat": "24",
    "tags": 13,
    "lang": "en",
-   "views": "5540",
+   "views": "5542",
    "likes": "58",
    "dur": "PT27S",
    "status": {
@@ -387,7 +408,7 @@
    "cat": "24",
    "tags": 14,
    "lang": "en",
-   "views": "1858",
+   "views": "1861",
    "likes": "26",
    "dur": "PT30S",
    "status": {
@@ -429,7 +450,7 @@
    "cat": "24",
    "tags": 13,
    "lang": "en",
-   "views": "1441",
+   "views": "1442",
    "likes": "39",
    "dur": "PT32S",
    "status": {
@@ -471,7 +492,7 @@
    "cat": "24",
    "tags": 13,
    "lang": "en",
-   "views": "3097",
+   "views": "3106",
    "likes": "49",
    "dur": "PT32S",
    "status": {
@@ -492,7 +513,7 @@
    "cat": "24",
    "tags": 11,
    "lang": "en",
-   "views": "1362",
+   "views": "1363",
    "likes": "16",
    "dur": "PT33S",
    "status": {
@@ -513,7 +534,7 @@
    "cat": "24",
    "tags": 11,
    "lang": "en",
-   "views": "23914",
+   "views": "23946",
    "likes": "294",
    "dur": "PT35S",
    "status": {
@@ -534,7 +555,7 @@
    "cat": "24",
    "tags": 10,
    "lang": "en",
-   "views": "4202",
+   "views": "4203",
    "likes": "64",
    "dur": "PT31S",
    "status": {
@@ -555,8 +576,8 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "2958",
-   "likes": "67",
+   "views": "2959",
+   "likes": "68",
    "dur": "PT35S",
    "status": {
     "privacyStatus": "public",
@@ -576,7 +597,7 @@
    "cat": "24",
    "tags": 6,
    "lang": "en",
-   "views": "10",
+   "views": "12",
    "likes": "0",
    "dur": "PT7M",
    "status": {
@@ -639,7 +660,7 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "9829",
+   "views": "9831",
    "likes": "231",
    "dur": "PT27S",
    "status": {
@@ -660,7 +681,7 @@
    "cat": "27",
    "tags": 11,
    "lang": "en",
-   "views": "1255",
+   "views": "1257",
    "likes": "8",
    "dur": "PT32S",
    "status": {
@@ -702,7 +723,7 @@
    "cat": "27",
    "tags": 11,
    "lang": "en",
-   "views": "6815",
+   "views": "6817",
    "likes": "90",
    "dur": "PT35S",
    "status": {
@@ -723,7 +744,7 @@
    "cat": "27",
    "tags": 10,
    "lang": "en",
-   "views": "4442",
+   "views": "4450",
    "likes": "66",
    "dur": "PT32S",
    "status": {
@@ -765,7 +786,7 @@
    "cat": "27",
    "tags": 12,
    "lang": "en",
-   "views": "1256",
+   "views": "1257",
    "likes": "17",
    "dur": "PT29S",
    "status": {
@@ -786,7 +807,7 @@
    "cat": "27",
    "tags": 13,
    "lang": "en",
-   "views": "5110",
+   "views": "5114",
    "likes": "31",
    "dur": "PT26S",
    "status": {
@@ -849,7 +870,7 @@
    "cat": "27",
    "tags": 12,
    "lang": "en",
-   "views": "12576",
+   "views": "12578",
    "likes": "177",
    "dur": "PT32S",
    "status": {
@@ -870,7 +891,7 @@
    "cat": "27",
    "tags": 11,
    "lang": "en",
-   "views": "9468",
+   "views": "9472",
    "likes": "142",
    "dur": "PT33S",
    "status": {
@@ -975,7 +996,7 @@
    "cat": "27",
    "tags": 16,
    "lang": "en",
-   "views": "2593",
+   "views": "2598",
    "likes": "34",
    "dur": "PT34S",
    "status": {
@@ -1020,27 +1041,6 @@
    "views": "4665",
    "likes": "19",
    "dur": "PT25S",
-   "status": {
-    "privacyStatus": "public",
-    "uploadStatus": "processed",
-    "madeForKids": false,
-    "selfDeclaredMadeForKids": false,
-    "containsSyntheticMedia": null,
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": true
-   }
-  },
-  {
-   "id": "OW7Rsgk43yc",
-   "title": "The Real War Daddy's Last Day in His Sherman Tank",
-   "published": "2026-12-20T13:45:12Z",
-   "cat": "24",
-   "tags": 19,
-   "lang": "en",
-   "views": "5",
-   "likes": "1",
-   "dur": "PT4M22S",
    "status": {
     "privacyStatus": "public",
     "uploadStatus": "processed",
