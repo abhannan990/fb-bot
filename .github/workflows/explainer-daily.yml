@@ -1,0 +1,69 @@
+name: Explainer - daily Shorts
+
+# The geography & space channel: makes the next true-size country Short and uploads it, scheduled for the next free
+# publishing time (variable EXPLAINER_SLOTS, hours in UTC, default "17,20,0" = 3 a day; "13,17,20,0" = 4 a day).
+# Nothing happens until the secret YT_EXPLAINER_REFRESH_TOKEN exists. Pause: variable EXPLAINER_ENABLED = false.
+# Started every hour by the Live watcher (GitHub's own timer is unreliable); the cron is only a backup.
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      pair:
+        description: "Optional: make this pair next, e.g. MDG-GBR"
+        default: ""
+
+concurrency:
+  group: explainer-daily
+  cancel-in-progress: false
+
+jobs:
+  make:
+    if: vars.EXPLAINER_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Channel connected?
+        id: key
+        env:
+          HAS_KEY: ${{ secrets.YT_EXPLAINER_REFRESH_TOKEN != '' }}
+        run: |
+          if [ "$HAS_KEY" = "true" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Explainer channel not connected yet (secret YT_EXPLAINER_REFRESH_TOKEN)"; fi
+      - if: steps.key.outputs.go == '1'
+        uses: actions/checkout@v4
+      - if: steps.key.outputs.go == '1'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        if: steps.key.outputs.go == '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Cache NASA imagery, flags and voice model
+        if: steps.key.outputs.go == '1'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/explainer
+            ~/.cache/kokoro
+          key: explainer-assets-v1
+      - name: Make and upload what is due
+        if: steps.key.outputs.go == '1'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_EXPLAINER_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_EXPLAINER_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_EXPLAINER_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_EXPLAINER_KEY: ${{ secrets.GEMINI_EXPLAINER_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          EXPLAINER_SLOTS: ${{ vars.EXPLAINER_SLOTS }}
+          EXPLAINER_MAKE: ${{ vars.EXPLAINER_MAKE }}
+          EXPLAINER_VOICE: ${{ vars.EXPLAINER_VOICE }}
+        run: |
+          P="${{ github.event.inputs.pair }}"
+          python -m explainer.daily --out out ${P:+--pair "$P"}
