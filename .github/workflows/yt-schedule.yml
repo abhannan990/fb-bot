@@ -37,6 +37,7 @@ jobs:
           YT_LIVE_PRIVACY: ${{ vars.YT_LIVE_PRIVACY }}
           LIVE_TEAM: ${{ vars.LIVE_TEAM }}
           LIVE_LANG: ${{ vars.LIVE_LANG || 'en' }}   # commentary + search words: en (default, international), hi, ur
+          LIVE_MAX: ${{ vars.LIVE_MAX || '2' }}
           RETHUMB: ${{ inputs.rethumb }}
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

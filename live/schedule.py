@@ -54,6 +54,14 @@ def main():
             continue
         todo.append((st + day * 86400, league, event, name, start, day))
     todo.sort()
+    if not words:   # only as many Upcoming videos at one time as can really go live (no empty scheduled videos)
+        keep = []
+        for item in sorted(todo, key=lambda x: (auto.priority(x[3], espn.LEAGUE_NAMES.get(x[1], "")), x[0])):
+            if sum(1 for k in keep if abs(k[0] - item[0]) < 4 * 3600) < auto.MAX:
+                keep.append(item)
+            else:
+                log(f"  skipped (already {auto.MAX} bigger matches at that time): {item[3]}")
+        todo = sorted(keep)
     log(f"{len(todo)} matches to schedule in the next {HOURS} hours")
     for st, league, event, name, start, day in todo[:MAX_NEW]:
         try:
