@@ -1,0 +1,40 @@
+# 3D Rome without people: push wj/roma/job.json {"n","scale","spp","shots"} -> pictures as 5-day artifacts roma-N. Never uploads anywhere.
+name: roma-render
+on:
+  push:
+    paths: ["wj/roma/job.json"]
+permissions: { contents: read }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { parts: "${{ steps.p.outputs.parts }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "/wj/", sparse-checkout-cone-mode: false }
+      - id: p
+        run: |
+          python3 -c 'import json; print("parts=" + json.dumps(list(range(json.load(open("wj/roma/job.json"))["n"]))))' >> $GITHUB_OUTPUT
+          python3 wj/roma/get_roma.py /tmp/ra
+      - uses: actions/upload-artifact@v4
+        with: { name: assets, path: /tmp/ra, retention-days: 3, compression-level: 1 }
+  render:
+    needs: plan
+    strategy: { fail-fast: false, matrix: { part: "${{ fromJson(needs.plan.outputs.parts) }}" } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "/wj/", sparse-checkout-cone-mode: false }
+      - uses: actions/download-artifact@v4
+        with: { name: assets, path: /tmp/ra }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libcairo2 fonts-dejavu-core > /dev/null) || true
+          pip install -q "bpy==5.3.1" numpy opencv-python-headless OpenEXR cairosvg
+          read N SC SP SH <<< $(python3 -c 'import json; j = json.load(open("wj/roma/job.json")); print(j["n"], j["scale"], j["spp"], j["shots"])')
+          WJ=/tmp/ra python wj/roma/shoot.py /tmp/out ${{ matrix.part }} $N $SC $SP 1 $SH 2>&1 | grep -E "^FRAME|Error|Traceback|line "
+          test $(ls /tmp/out/*.jpg | wc -l) -gt 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "roma-${{ matrix.part }}", path: /tmp/out, retention-days: 5 }
