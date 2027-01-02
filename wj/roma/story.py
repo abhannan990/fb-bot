@@ -1,0 +1,61 @@
+"""What if you had millions of dollars in the Roman Empire? (AH MARKETS, 16:9). N = narrator (voice 31); L: bread girl Livia, S: senator, E: emperor Nero, G: guard.
+python3 wj/roma/story.py writes witness/rm01..07/script31.json. Facts + sources: FACTS.md"""
+import json, os
+S = {
+'rm01': ["You wake up in ancient Rome, with ten million dollars. And you cannot buy a loaf of bread.",
+  "You put a hundred dollar bill on the counter. The bread girl smells it.",
+  "L:Is this a leaf?",
+  "It is the year sixty five. Nobody here has ever seen paper money. Your whole fortune is a bag of green leaves.",
+  "Your stomach growls so loudly that a donkey turns around.",
+  "L:Take it. Pay me when you are rich.",
+  "She breaks the loaf in half. And she gives you the bigger piece."],
+'rm02': ["Then your bag gets heavy. Very heavy. Every dollar inside has turned into Roman gold.",
+  "Ten million dollars makes about eleven thousand gold coins. That is eighty seven kilos. You pull. The bag does not move.",
+  "One of these coins pays a soldier for forty days. You could pay him for twelve hundred years.",
+  "To sit with the senators of Rome, you must own one million sesterces. You own a little more.",
+  "So you pay the girl. One loaf, one gold coin.",
+  "L:This buys two hundred loaves! I have no change!",
+  "Keep it, you say. You will regret that later."],
+'rm03': ["Day one. You buy a house on the hill. Marble floors. A pool in the living room. And a toilet in the kitchen.",
+  "Day two. You give a dinner. Rich Romans eat lying down. And the best dish of the night is a mouse, covered in honey.",
+  "Day three. Forty strangers wait at your door before sunrise. They all want coins. They all call you their best friend.",
+  "S:My dear friend! I have always loved you!",
+  "You met him eleven seconds ago.",
+  "Nobody asks for your name. They only ask how much."],
+'rm04': ["Only one person in Rome does not want your money.",
+  "L:Sell the house. Hide the gold. Rich men do not get old here.",
+  "You laugh. Then you look at the house next door. Empty. And the next one. Empty.",
+  "Every rich Roman knows this story. Six men owned half of Roman Africa. The emperor had all six of them killed. And then, one man owned it.",
+  "His name is Nero. Last year, his city burned down. Now he is building a palace of gold, and he has run out of money.",
+  "And tonight, he has invited you to dinner."],
+'rm05': ["The ceiling opens, and flowers fall on your head. Then the emperor sings. For four hours.",
+  "Nobody is allowed to leave. One guest pretends to be dead, just to be carried out.",
+  "You clap until your hands hurt. Then the music stops. And Nero looks straight at you.",
+  "E:You are the rich one. Funny. I need money, and you have it.",
+  "He smiles, and he gives you a present. It is a letter. It is your own last will.",
+  "Everything you own goes to the emperor. Only the date is missing.",
+  "E:No hurry, my friend. Tomorrow is fine."],
+'rm06': ["You run home. Eighty seven kilos of gold. You cannot carry it, and you cannot leave it.",
+  "So you run to your best friends. You knock on forty doors.",
+  "S:I have never met this man.",
+  "Torches are coming up the hill. You can pay for twelve hundred years. But tonight, you cannot buy one hour.",
+  "Then a small door opens, and you smell bread.",
+  "L:Quick. Into the flour.",
+  "The soldiers kick the door open. And there you stand, white from head to toe. You do not breathe.",
+  "G:What is that?",
+  "L:My new statue. It was cheap.",
+  "G:It is ugly."],
+'rm07': ["By morning, Nero owns everything. Your house. Your gold. Even your mouse.",
+  "He melts the coins, and he makes them again. A little smaller. Same number on the coin, less gold inside. He really did that.",
+  "And you? You have nothing. Your stomach growls. The donkey turns around again.",
+  "She breaks the loaf in half. And she gives you the bigger piece.",
+  "Ten million dollars could not buy this bread. Not on the first day. And not on the last.",
+  "Then you wake up, in your own bed. No palace. No gold. But your pockets are strangely heavy.",
+  "Three hundred and ninety eight small bronze coins.",
+  "She finally found your change."]}
+if __name__ == '__main__':
+    R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    for c, L in S.items():
+        os.makedirs(f'{R}/witness/{c}', exist_ok=True); N = [x for x in L if x[1] != ':']
+        json.dump(dict(title='What if you had millions of dollars in the Roman Empire - ' + c, speed=1.0, lines=[dict(id=f'l{i + 1}', who='narrator', text=x, **({'say': x.replace('sesterces', 'sess-tur-seez')} if 'sesterces' in x else {}), post=.3) for i, x in enumerate(N)]), open(f'{R}/witness/{c}/script31.json', 'w'), indent=1)
+    print(sum(len(x.split()) for L in S.values() for x in L), 'words')

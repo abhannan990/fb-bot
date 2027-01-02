@@ -1,0 +1,36 @@
+{
+ "title": "What if you had millions of dollars in the Roman Empire - rm03",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Day one. You buy a house on the hill. Marble floors. A pool in the living room. And a toilet in the kitchen.",
+   "post": 0.3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Day two. You give a dinner. Rich Romans eat lying down. And the best dish of the night is a mouse, covered in honey.",
+   "post": 0.3
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Day three. Forty strangers wait at your door before sunrise. They all want coins. They all call you their best friend.",
+   "post": 0.3
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "You met him eleven seconds ago.",
+   "post": 0.3
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Nobody asks for your name. They only ask how much.",
+   "post": 0.3
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "title": "What if you had millions of dollars in the Roman Empire - rm07",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "By morning, Nero owns everything. Your house. Your gold. Even your mouse.",
+   "post": 0.3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "He melts the coins, and he makes them again. A little smaller. Same number on the coin, less gold inside. He really did that.",
+   "post": 0.3
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "And you? You have nothing. Your stomach growls. The donkey turns around again.",
+   "post": 0.3
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "She breaks the loaf in half. And she gives you the bigger piece.",
+   "post": 0.3
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Ten million dollars could not buy this bread. Not on the first day. And not on the last.",
+   "post": 0.3
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Then you wake up, in your own bed. No palace. No gold. But your pockets are strangely heavy.",
+   "post": 0.3
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "Three hundred and ninety eight small bronze coins.",
+   "post": 0.3
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "She finally found your change.",
+   "post": 0.3
+  }
+ ]
+}

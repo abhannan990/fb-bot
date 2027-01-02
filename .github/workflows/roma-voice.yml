@@ -1,0 +1,21 @@
+# Roman story voices: push wj/roma/voice.py -> takes as 5-day artifacts. No secrets, posts nothing.
+name: roma-voice
+on:
+  push:
+    paths: ["wj/roma/voice.py"]
+permissions: { contents: read }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { kind: [L, S, E, G], seed: [3, 11, 21] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "/wj/roma/", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get install -qq -y sox > /dev/null || true
+      - run: pip install -q qwen-tts==0.1.1 faster-whisper librosa torch torchaudio --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: python wj/roma/voice.py ${{ matrix.kind }} ${{ matrix.seed }} out
+      - uses: actions/upload-artifact@v4
+        with: { name: "roma-${{ matrix.kind }}-${{ matrix.seed }}", path: out, retention-days: 5 }

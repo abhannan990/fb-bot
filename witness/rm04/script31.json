@@ -1,0 +1,36 @@
+{
+ "title": "What if you had millions of dollars in the Roman Empire - rm04",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Only one person in Rome does not want your money.",
+   "post": 0.3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "You laugh. Then you look at the house next door. Empty. And the next one. Empty.",
+   "post": 0.3
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Every rich Roman knows this story. Six men owned half of Roman Africa. The emperor had all six of them killed. And then, one man owned it.",
+   "post": 0.3
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "His name is Nero. Last year, his city burned down. Now he is building a palace of gold, and he has run out of money.",
+   "post": 0.3
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "And tonight, he has invited you to dinner.",
+   "post": 0.3
+  }
+ ]
+}

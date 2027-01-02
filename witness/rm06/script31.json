@@ -1,0 +1,36 @@
+{
+ "title": "What if you had millions of dollars in the Roman Empire - rm06",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "You run home. Eighty seven kilos of gold. You cannot carry it, and you cannot leave it.",
+   "post": 0.3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "So you run to your best friends. You knock on forty doors.",
+   "post": 0.3
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Torches are coming up the hill. You can pay for twelve hundred years. But tonight, you cannot buy one hour.",
+   "post": 0.3
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Then a small door opens, and you smell bread.",
+   "post": 0.3
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The soldiers kick the door open. And there you stand, white from head to toe. You do not breathe.",
+   "post": 0.3
+  }
+ ]
+}

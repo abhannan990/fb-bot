@@ -1,0 +1,36 @@
+{
+ "title": "What if you had millions of dollars in the Roman Empire - rm05",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The ceiling opens, and flowers fall on your head. Then the emperor sings. For four hours.",
+   "post": 0.3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Nobody is allowed to leave. One guest pretends to be dead, just to be carried out.",
+   "post": 0.3
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "You clap until your hands hurt. Then the music stops. And Nero looks straight at you.",
+   "post": 0.3
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "He smiles, and he gives you a present. It is a letter. It is your own last will.",
+   "post": 0.3
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "Everything you own goes to the emperor. Only the date is missing.",
+   "post": 0.3
+  }
+ ]
+}

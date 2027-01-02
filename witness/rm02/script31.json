@@ -1,0 +1,43 @@
+{
+ "title": "What if you had millions of dollars in the Roman Empire - rm02",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "Then your bag gets heavy. Very heavy. Every dollar inside has turned into Roman gold.",
+   "post": 0.3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "Ten million dollars makes about eleven thousand gold coins. That is eighty seven kilos. You pull. The bag does not move.",
+   "post": 0.3
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "One of these coins pays a soldier for forty days. You could pay him for twelve hundred years.",
+   "post": 0.3
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "To sit with the senators of Rome, you must own one million sesterces. You own a little more.",
+   "say": "To sit with the senators of Rome, you must own one million sess-tur-seez. You own a little more.",
+   "post": 0.3
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "So you pay the girl. One loaf, one gold coin.",
+   "post": 0.3
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "Keep it, you say. You will regret that later.",
+   "post": 0.3
+  }
+ ]
+}

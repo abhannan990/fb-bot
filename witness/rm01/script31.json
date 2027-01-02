@@ -1,0 +1,36 @@
+{
+ "title": "What if you had millions of dollars in the Roman Empire - rm01",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "You wake up in ancient Rome, with ten million dollars. And you cannot buy a loaf of bread.",
+   "post": 0.3
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "You put a hundred dollar bill on the counter. The bread girl smells it.",
+   "post": 0.3
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "It is the year sixty five. Nobody here has ever seen paper money. Your whole fortune is a bag of green leaves.",
+   "post": 0.3
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Your stomach growls so loudly that a donkey turns around.",
+   "post": 0.3
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "She breaks the loaf in half. And she gives you the bigger piece.",
+   "post": 0.3
+  }
+ ]
+}
