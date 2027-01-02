@@ -1,0 +1,5 @@
+Mahlzeitstellung: Tiger crews taught to angle the hull with meal times
+- https://en.wikipedia.org/wiki/Tiger_I : crews encouraged to angle the hull to the 10:30 or 1:30 clock position (45 degrees), "Mahlzeit Stellung" (meal position), 10:30 breakfast, 1:30 lunch; effective front hull armour given as 180 mm, side 140 mm; hull front 100 mm; side superstructure 80 mm, lower side 60 mm.
+- https://community.battlefront.com/topic/97087-tiger-mealtime-position : Tigerfibel says the 10 cm front behaves like 18 cm at 45 degrees (second-hand).
+- https://community.battlefront.com/topic/4565-mahlzeit-how-your-armor-survives-a-little-longer : Tiger and Panther Fibel: breakfast 10:30, lunch 1:30, coffee 4:30, supper 7:30, bearings of 45 degrees to the enemy gun.
+The "18" is the manual's claim and the script says so ("the manual said").

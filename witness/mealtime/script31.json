@@ -1,0 +1,68 @@
+{
+ "title": "How Lunch Time Saved Tiger Tank Crews",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narrator",
+   "text": "The enemy gun is right there. But this Tiger turns its nose away.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l2",
+   "who": "narrator",
+   "text": "It is not running. The driver is thinking about lunch.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l3",
+   "who": "narrator",
+   "text": "Face a gun straight on, and the shell meets ten centimetres of steel.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l4",
+   "who": "narrator",
+   "text": "Turn a little, and it hits at an angle. Now it has to dig much further.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l5",
+   "who": "narrator",
+   "text": "The crew's manual said ten could now work like eighteen.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l6",
+   "who": "narrator",
+   "text": "But how do you teach that to a scared driver? With a clock, and food.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l7",
+   "who": "narrator",
+   "text": "The enemy is at twelve. Point at breakfast, half past ten. Or at lunch, half past one.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l8",
+   "who": "narrator",
+   "text": "Turn too far, and your thin side is wide open.",
+   "at": 0.1,
+   "post": 0.05
+  },
+  {
+   "id": "l9",
+   "who": "narrator",
+   "text": "So when the shells came in, a good Tiger crew always knew the time. Lunch.",
+   "at": 0.1,
+   "post": 0.05
+  }
+ ]
+}
