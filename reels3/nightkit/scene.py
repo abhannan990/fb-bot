@@ -2,7 +2,7 @@
 Used by blinkgun.py and tigerflame.py (scenes).  python3 scene.py -- story=blinkgun frames=0,24 o=/tmp/f_ [spp=10 pct=33 test="shot:sec,.." dry=1]"""
 import bpy, bmesh, sys, math, os, random, mathutils, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-A = dict(x.split('=', 1) for x in sys.argv[sys.argv.index('--') + 1:]); V = mathutils.Vector; PI = math.pi; rnd = random.Random(5); SNOW = A['story'] == 'tigerflame'
+A = dict(x.split('=', 1) for x in sys.argv[sys.argv.index('--') + 1:]); V = mathutils.Vector; PI = math.pi; rnd = random.Random(5); SNOW = A['story'] == 'tigerflame'; WARM = A['story'] == 'mealtime'   # WARM: low evening sun, no rain
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; COL = sc.collection; FIREFLY = 'firefly.glb'; TIGER = 'tiger1_miron.glb'
 # ---------------------------------------------------------------- values that change per frame, read by the shaders
 CTL = bpy.data.objects.new('CTL', None); COL.objects.link(CTL)
@@ -24,7 +24,7 @@ def ramp(nt, f, stops):
     while len(e) < len(stops): e.new(.5)
     for q, (p, c) in zip(e, stops): q.position = p; q.color = (*c, 1) if len(c) == 3 else c
     nt.links.new(f, n.inputs[0]); return n.outputs[0]
-FOGC = [(0.0065, .0125, .0235), (.105, .155, .25)]   # night air, and the same air in a lightning flash
+FOGC = [(0.0065, .0125, .0235), (.105, .155, .25)] if not WARM else [(.10, .08, .07), (.42, .40, .40)]   # night air, and the same air in a lightning flash
 def fogged(m):
     """mist by distance, for what the camera sees and for what the puddles mirror"""
     nt = m.node_tree; out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); src = out.inputs['Surface'].links[0].from_socket
@@ -132,9 +132,9 @@ b.inputs['Specular IOR Level'].default_value = .7; ring = None
 for sc_, off in ((2.6, 0.), (3.7, 5.3), (5.1, 9.1)):
     vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.voronoi_dimensions = '2D'; vo.inputs['Scale'].default_value = sc_; mp = nt.nodes.new('ShaderNodeVectorMath'); mp.inputs[1].default_value = (off, off * .7, 0); L.new(g.outputs['Position'], mp.inputs[0]); L.new(mp.outputs[0], vo.inputs['Vector']); cs = nt.nodes.new('ShaderNodeSeparateColor'); L.new(vo.outputs['Color'], cs.inputs[0])
     age = M(nt, 'FRACT', M(nt, 'ADD', M(nt, 'MULTIPLY', val(nt, 'time'), 1.7), cs.outputs[0])); dd = M(nt, 'SUBTRACT', vo.outputs['Distance'], M(nt, 'MULTIPLY', age, .42)); w_ = M(nt, 'MULTIPLY', M(nt, 'MULTIPLY', M(nt, 'SINE', M(nt, 'MULTIPLY', dd, 60)), M(nt, 'EXPONENT', M(nt, 'MULTIPLY', M(nt, 'MULTIPLY', dd, dd), -420))), M(nt, 'SUBTRACT', 1, age)); ring = w_ if ring is None else M(nt, 'ADD', ring, w_)
-hgt = M(nt, 'ADD', M(nt, 'MULTIPLY', M(nt, 'MULTIPLY', n2.outputs[0], M(nt, 'SUBTRACT', 1, wat)), 1.0), M(nt, 'MULTIPLY', M(nt, 'MULTIPLY', ring, wat), .10)); bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .8; bp.inputs['Distance'].default_value = .035; L.new(hgt, bp.inputs['Height']); L.new(bp.outputs[0], b.inputs['Normal']); fogged(RD); obj('road', mesh('road', vv, ff), RD)
+hgt = M(nt, 'ADD', M(nt, 'MULTIPLY', M(nt, 'MULTIPLY', n2.outputs[0], M(nt, 'SUBTRACT', 1, wat)), 1.0), M(nt, 'MULTIPLY', M(nt, 'MULTIPLY', ring, wat), .10 if not WARM else 0)); bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .8; bp.inputs['Distance'].default_value = .035; L.new(hgt, bp.inputs['Height']); L.new(bp.outputs[0], b.inputs['Normal']); fogged(RD); obj('road', mesh('road', vv, ff), RD)
 # grass, trees, poles
-GR = fogged(pbr('grass', (.030, .036, .014) if not SNOW else (.10, .09, .07), .55, 0, .3)); gv, gf = [], []
+GR = fogged(pbr('grass', (.055, .085, .018) if WARM else (.030, .036, .014) if not SNOW else (.10, .09, .07), .55, 0, .3)); gv, gf = [], []
 for i in range(36000 if not SNOW else 9000):
     s = rnd.choice((-1, 1)); x = s * (2.15 + abs(rnd.gauss(0, 2.4))); y = rnd.uniform(-60, 22); z = ground(x, y) - .02; a = rnd.uniform(0, PI); q = rnd.uniform(.10, .42); dx, dy = math.cos(a) * .010, math.sin(a) * .010; lx, ly = rnd.gauss(0, .10), rnd.gauss(0, .10); k = len(gv); gv += [(x - dx, y - dy, z), (x + dx, y + dy, z), (x + lx * .5 + dx * .6, y + ly * .5 + dy * .6, z + q * .6), (x + lx * 1.5, y + ly * 1.5, z + q)]; gf += [(k, k + 1, k + 2), (k, k + 2, k + 3)]
 obj('grass', mesh('grass', gv, gf, False), GR)
@@ -166,7 +166,7 @@ def mixc(f, a, b_, blend='MIX'):
         elif isinstance(q, (int, float)): x.inputs[i].default_value = q
         else: L.new(q, x.inputs[i])
     return x.outputs[2]
-night = mixc(M(nt, 'MULTIPLY', M(nt, 'MAXIMUM', sp.outputs[2], 0), 2.2), FOGC[0], ramp(nt, n.outputs[0], [(.34, (.004, .007, .015)), (.62, (.030, .046, .078)), (.78, (.075, .105, .16))])); bolt = mixc(M(nt, 'MULTIPLY', M(nt, 'MAXIMUM', sp.outputs[2], 0), 2.0), FOGC[1], ramp(nt, n.outputs[0], [(.30, (.035, .055, .10)), (.55, (.22, .30, .46)), (.74, (1.1, 1.3, 1.7))])); fd = M(nt, 'MULTIPLY', M(nt, 'EXPONENT', M(nt, 'MULTIPLY', M(nt, 'POWER', M(nt, 'DIVIDE', M(nt, 'SUBTRACT', sp.outputs[0], .20), .42), 2), -1)), M(nt, 'EXPONENT', M(nt, 'MULTIPLY', M(nt, 'ABSOLUTE', sp.outputs[2]), -5.5))); fd = M(nt, 'MULTIPLY', M(nt, 'MULTIPLY', fd, M(nt, 'LESS_THAN', sp.outputs[1], 0)), val(nt, 'fire'))
+night = mixc(M(nt, 'MULTIPLY', M(nt, 'MAXIMUM', sp.outputs[2], 0), 2.2), FOGC[0], ramp(nt, n.outputs[0], [(.34, (.004, .007, .015)), (.62, (.030, .046, .078)), (.78, (.075, .105, .16))])); bolt = mixc(M(nt, 'MULTIPLY', M(nt, 'MAXIMUM', sp.outputs[2], 0), 2.0), FOGC[1], ramp(nt, n.outputs[0], [(.30, (.035, .055, .10)), (.55, (.22, .30, .46)), (.74, (1.1, 1.3, 1.7))] if not WARM else [(.32, (.10, .20, .40)), (.52, (.40, .46, .56)), (.70, (1.7, 1.30, .92))])); fd = M(nt, 'MULTIPLY', M(nt, 'EXPONENT', M(nt, 'MULTIPLY', M(nt, 'POWER', M(nt, 'DIVIDE', M(nt, 'SUBTRACT', sp.outputs[0], .20), .42), 2), -1)), M(nt, 'EXPONENT', M(nt, 'MULTIPLY', M(nt, 'ABSOLUTE', sp.outputs[2]), -5.5))); fd = M(nt, 'MULTIPLY', M(nt, 'MULTIPLY', fd, M(nt, 'LESS_THAN', sp.outputs[1], 0)), val(nt, 'fire'))
 L.new(mixc(fd, mixc(val(nt, 'flash'), night, bolt), (.95, .30, .07), 'ADD'), bg.inputs[0]); bg.inputs[1].default_value = 1
 def lamp(name, kind, col, e, **k):
     l = bpy.data.objects.new(name, bpy.data.lights.new(name, kind)); l.data.color = col; l.data.energy = e; COL.objects.link(l)
